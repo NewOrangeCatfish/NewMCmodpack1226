@@ -1,0 +1,14 @@
+{
+  "block.btcf.hibachi": "Hibachi",
+  "block.btcf.bellows": "Bellows",
+  "block.btcf.stoked_fire": "Stoked Fire",
+  "block.btcf.loose_brick": "Loose Brick",
+  "block.btcf.kiln": "Kiln",
+  "block.btcf.cauldron": "Cauldron",
+  "block.btcf.crucible": "Crucible",
+  "block.btcf.campfire": "Campfire",
+  "block.btcf.oven": "Brick Oven",
+  "block.btcf.soulforge": "Soulforge",
+  "container.btcf.oven": "Brick Oven",
+  "container.btcf.soulforge": "Soulforge"
+}

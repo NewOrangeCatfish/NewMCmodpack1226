@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "btcf:hibachi",
+    "btcf:loose_brick",
+    "btcf:kiln",
+    "btcf:cauldron",
+    "btcf:oven",
+    "btcf:soulforge",
+    "btcf:crucible"
+  ]
+}
