@@ -63,22 +63,19 @@ public class PulleyBlock extends MechanicalConsumerBlock implements EntityBlock 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof PulleyBlockEntity be)) return InteractionResult.PASS;
-        ItemStack held = player.getItemInHand(hand);
-        var rope = PowerBreaks.modItem("rope");
-        if (!level.isClientSide) {
-            if (rope != net.minecraft.world.item.Items.AIR && held.is(rope)) {
-                int taken = be.addRope(held.getCount());
-                if (!player.getAbilities().instabuild) held.shrink(taken);
-            } else if (held.isEmpty() && player.isShiftKeyDown() && rope != net.minecraft.world.item.Items.AIR) {
-                int all = be.takeAllRope();
-                while (all > 0) {
-                    int n = Math.min(all, 64);
-                    PowerBreaks.drop(level, pos.above(), rope, n);
-                    all -= n;
+        if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            net.minecraftforge.network.NetworkHooks.openScreen(sp, new net.minecraft.world.MenuProvider() {
+                @Override
+                public Component getDisplayName() {
+                    return Component.translatable("block.btcf.pulley");
                 }
-            }
-            player.displayClientMessage(Component.translatable("message.btcf.pulley.rope", be.getRope()), true);
-            level.scheduleTick(pos, this, 1);
+
+                @Override
+                public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id, net.minecraft.world.entity.player.Inventory inv, Player p) {
+                    return new PulleyMenu(id, inv, be.getItems(), net.minecraft.world.inventory.ContainerLevelAccess.create(level, pos));
+                }
+            }, pos);
+            level.scheduleTick(pos, this, 20);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -87,7 +84,7 @@ public class PulleyBlock extends MechanicalConsumerBlock implements EntityBlock 
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
         if (!state.is(newState.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof PulleyBlockEntity be) {
             int all = be.takeAllRope();
-            var rope = PowerBreaks.modItem("rope");
+            var rope = PowerRegistry.ROPE_ITEM.get();
             while (all > 0) {
                 int n = Math.min(all, 64);
                 PowerBreaks.drop(level, pos, rope, n);
