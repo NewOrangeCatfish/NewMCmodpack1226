@@ -1,60 +1,57 @@
 # STATE
 
-Current state only. Last updated 2026-12-18 (day 1). Tags: (ran) tested today, (read) read from a doc or page, (inferred) reasoning, (unknown) not checked.
+Current state only. Last updated 2026-12-18, evening (day 1). Tags: (ran) tested today, (read) read from a doc or page, (inferred) reasoning, (unknown) not checked.
 
 ## Where we are
 
-- Steps 1 to 3 of MODPACK_Claude_Capabilities section 9 are done: decision written (docs/DECISIONS.md), smoke build run, environment checked.
-- Nothing else exists in the repo yet: no CLAUDE.md, no .claude/settings.json fence, no pack, no mod code (steps 4 and later are not started).
-- No agent wave started. No public action taken. Nothing outside this repo was touched.
-- Waiting for the owner: answer to the one question in DECISIONS.md (allow `maven.minecraftforge.net`), and a go for step 4.
+- Steps 1 to 3 of MODPACK_Claude_Capabilities section 9 are done (decision, smoke build, environment report).
+- Owner decided: **1.20.1 Forge first**, Fabric or other versions later (stated in chat).
+- Forge 1.20.1 builds in the cloud (ran, details below). The owner allowed `maven.minecraftforge.net` and it returns 200 (ran).
+- Feature inventory of BTW CE 3.1.1 exists: `docs/FEATURES.md` and `docs/features/*.tsv`.
+- Not started: CLAUDE.md, `.claude/settings.json` fence, pack, any mod code, any agent wave. No public action taken. Nothing outside this repo was touched.
 
-## Environment report (claude.ai Project chat workspace, 2026-12-18)
+## Environment (claude.ai Project chat workspace)
 
-Not yet checked in a Claude Code on the web session; repeat there (the doc expects a similar but not identical allow-list).
+Not yet checked in a Claude Code on the web session; repeat there.
 
 | Item | Result | Tag |
 |---|---|---|
-| Tools present | java, javac, gradle, git, gh, node, python3, go, xvfb-run: all yes | (ran) |
-| Default Java | OpenJDK 21.0.13.1 | (ran) |
-| Java 25 | Installed with `apt-get install -y -qq openjdk-25-jdk-headless`: 25.0.5.1. Not preinstalled; it must go in the environment setup script. | (ran) |
-| Java 17 | `openjdk-17-jdk-headless` candidate 17.0.21.1 in apt; not installed yet | (read: apt-cache) |
-| CPU / RAM / disk | 2 cores; 8023 MB RAM (7694 MB free at start); 61 GB available on / | (ran) |
+| Tools | java, javac, gradle, git, gh, node, python3, go, xvfb-run all present | (ran) |
+| Hardware | 2 cores, 8 GB RAM, 61 GB free | (ran) |
+| Java installed this session | 8 (1.8.0_514), 17 (17.0.21.1), 25 (25.0.5.1), plus preinstalled 21, all from apt | (ran) |
+| Reachable | maven.fabricmc.net, maven.minecraftforge.net, piston-meta.mojang.com, libraries.minecraft.net, api.modrinth.com, cdn.modrinth.com, repo.maven.apache.org, plugins.gradle.org, services.gradle.org, github.com (public clone) | (ran) |
+| Blocked (403 from agent proxy) | api.foojay.io (seen in the Forge build log), maven.neoforged.net, files.minecraftforge.net, api.curseforge.com | (ran) |
+| Not fetchable | wiki.btwce.com (WebFetch reported a site error; not retried) | (ran) |
 
-Hosts (HTTP status from curl, the doc's script):
+## Smoke builds
 
-| Status | Host |
-|---|---|
-| 200 | maven.fabricmc.net |
-| 200 | piston-meta.mojang.com (version manifest) |
-| 404 (normal for a root page) | libraries.minecraft.net, api.modrinth.com/v2/ |
-| 200 | repo.maven.apache.org, plugins.gradle.org, services.gradle.org |
-| 403 from agent proxy (blocked) | maven.neoforged.net, maven.minecraftforge.net, api.curseforge.com |
+1. **Fabric example mod, Minecraft 26.4, Java 25, Gradle 9.8.2, Loom 1.19.7:** BUILD SUCCESSFUL in 1m 7s, `modid-1.0.0.jar`, class major 69, no proxy 403s. (ran)
+2. **Forge 1.20.1-47.4.29 MDK, Java 17 toolchain, ForgeGradle 7, Gradle 9.8.2:**
+   - MDK taken from `maven.minecraftforge.net`; sha1 and sha256 match the published files. (ran)
+   - First run failed: ForgeGradle needs a Java 8 for the 1.20.1 mappings and tried to download it from `api.foojay.io` (403). (ran)
+   - Fix: Java 8 and 17 from apt plus `org.gradle.java.installations.paths` in `~/.gradle/gradle.properties` (`tools/setup-cloud-env.sh`). (ran)
+   - Second run: **BUILD SUCCESSFUL in 5m 39s**; `examplemod-1.0.jar` (10,676 bytes) and an unobfuscated jar; class major 61 = Java 17; no proxy 403s. (ran)
+   - Zero tests exist in the MDK, so no test claim. (ran)
+   - Not yet tried: `runServer` headless boot, `runClient`, Gradle GameTest; a Claude Code on the web session. (unknown)
+   - Whether the project-level `gradle.properties` could replace the home-folder file: (unknown).
 
-Hosts to ask the owner to allow, by need: `maven.minecraftforge.net` (Forge side of the 1.20.1 target). `maven.neoforged.net` and `api.curseforge.com` only if NeoForge or CurseForge downloads become necessary.
+## Feature inventory (done today)
 
-Modrinth API queries work from the workspace with a User-Agent and URL-encoded parameters (ran).
-
-## Smoke build result
-
-- Project: FabricMC/fabric-example-mod, shallow clone into an empty scratch folder outside this repo.
-- Config read from the clone: Minecraft 26.4, Fabric Loader 0.20.1, Loom 1.19-SNAPSHOT (log: Loom 1.19.7), Gradle wrapper 9.8.2 from services.gradle.org.
-- Command: as in the doc, `JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64`, `gradlew build --no-daemon --console=plain`, run in the background.
-- Result: **BUILD SUCCESSFUL in 1m 7s**, exit 0. (ran)
-- Output: `build/libs/modid-1.0.0.jar` (8295 bytes) and a sources jar. The jar holds a valid `fabric.mod.json`; class files are major version 69 = Java 25. (ran)
-- No `[agent-proxy]` 403 lines in the log, so no blocked host on this chain. (ran)
-- Tests: `:test` was NO-SOURCE, so zero tests ran. No test claim is made. (ran)
-- Limit: this proves the 26.4 Fabric chain on Java 25 only. It does not prove 1.20.1 (Java 17, older Loom) and does not prove Forge. (inferred)
+- Source: BTW CE 3.1.1 jar from Modrinth, hash matches the API. Tables hold names and counts only. (ran)
+- 513 block names, 230 item names, 154 achievements (42 / 51 / 30 / 15 / 16 by tab), 118 system strings, 14 crafting-manager systems, 734 own classes. (ran)
+- Gaps: recipes, numbers, world generation and vanilla patches are not in the tables. Needs decompiling BTW's own classes next. (unknown size)
 
 ## Open items
 
-1. Owner: allow `maven.minecraftforge.net` (the one question).
-2. Owner: Claude Code on the web environment setup script for Java 25 (and Java 17 for 1.20.1) per capabilities doc 5.3; the apt installs here do not persist to other sessions. (inferred)
-3. Owner: message BTW authors before any of their code is copied (see licences in DECISIONS.md).
-4. Unknown: size of BTW CE source in lines of code.
+1. Owner: confirm decision 2 (write new code from the ideas, old code as the specification). Recommendation is in DECISIONS.md.
+2. Owner: Claude Code on the web needs the repo connected and the setup script (`tools/setup-cloud-env.sh`) in its environment, plus the Forge host allowed there too. Not verified. (unknown)
+3. Owner: decide overnight mode (see the chat reply). No scheduled task exists.
+4. Owner: PC playtest folder and Java 17 JDK, only when he wants to run the game.
+5. Unknown: how much code the BTW CE own classes contain once decompiled.
 
-## Next (not started, waiting for the owner's go)
+## Next (waiting for the owner's go)
 
-- Step 1 of the next round: 1.20.1 Fabric smoke build with Java 17, to confirm the online chain for the recommended target.
-- Step 4: repo skeleton, CLAUDE.md, `.claude/settings.json` fence from section 8, docs/LICENSES.md.
-- Then measure BTW CE source and split it into features before any agent wave; state the wave size and models in one line and wait for the owner's okay.
+- Step 4: repo skeleton, CLAUDE.md, `.claude/settings.json` fence (a text file, not a folder), `docs/LICENSES.md`, BTW credit notice.
+- M0: turn the 1.20.1 MDK into the real project (mod id, package, CI); add a headless server boot test.
+- Decompile BTW's own classes into a scratch folder to extract recipes and numbers, then extend the tables.
+- Any agent wave: state count and models in one line first and wait for the owner's yes.
