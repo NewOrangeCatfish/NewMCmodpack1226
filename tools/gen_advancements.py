@@ -8,7 +8,7 @@ Usage (repo root):
 Inputs : data/achievements.json (BTW CE 3.1.1 facts, CC BY 4.0), tools/advancement_ids.json (hand overrides),
          src/main/java/** (scanned for DeferredRegister-style `.register("name"` calls, see icon_for()).
 Outputs: src/main/resources/data/btcf/advancements/<tab>/<id>.json   (155 files: 150 achievements + 5 tab roots)
-         src/main/resources/assets/btcf/lang/en_us.json
+         src/main/resources/assets/btcf/lang/en_us.json   (shared file: only keys starting with advancements.btcf. are ours)
          src/main/resources/data/btcf/tags/items/*.json
          docs/advancement-events.md
 Design in docs/threads/port-advancements.md. Written new; BTW CE is only the specification of names, tabs, links, texts.
@@ -343,12 +343,21 @@ def event_doc(d, events):
         len(events), len([n for n in events if n not in HOOKED])), ""]
     return "\n".join(lines)
 
+OWNED_PREFIX = "advancements.btcf."
+
+def merged_lang(mine):
+    """The lang file is shared with other feature threads: keep every key that is not ours, replace ours."""
+    old = json.loads(LANG.read_text()) if LANG.exists() else {}
+    merged = {k: v for k, v in old.items() if not k.startswith(OWNED_PREFIX)}
+    merged.update(dict(sorted(mine.items())))
+    return json.dumps(merged, indent=2, ensure_ascii=False) + "\n"
+
 def files():
     d, adv, lang, events = build()
     f = {}
     for k, v in adv.items():
         f[ADV_DIR / (k + ".json")] = json.dumps(v, indent=2) + "\n"
-    f[LANG] = json.dumps(lang, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+    f[LANG] = merged_lang(lang)
     for name, members in TAG_MEMBERS.items():
         f[TAG_DIR / (name + ".json")] = json.dumps({"replace": False, "values": members}, indent=2) + "\n"
     f[EVENT_DOC] = event_doc(d, events)

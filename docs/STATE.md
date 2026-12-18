@@ -9,7 +9,7 @@ Current state only. Last updated 2026-12-19, 00:30 local (integration thread: PR
 - **Integration branch `dev` exists** (created from `main`). All ten wave PRs (1 to 10) are merged into `dev`, none into `main` (`main` is still `fe2bfb3`) (ran). New work branches from `dev`. Merges into `main` are not confirmed by the owner, so none are done. No public action taken. Nothing outside this repo was touched.
 - Mod is now **Better Than Catfish**, id `btcf`, package `io.github.neworangecatfish.btcf`, licence MIT (code) plus CC BY 4.0 for reused BTW CE assets (`CREDITS.md`). Owner answers are in `docs/DECISIONS.md` Decision 4.
 - M1 core rules is in progress (separate thread). All E data items (E0 to E10) are done and on `dev`.
-- Not started: any BTW feature in mod code (only the empty skeleton exists), any feature row flipped to `done`. All `docs/features/*.tsv` rows are still `todo`: no feature has a headless test yet.
+- Not started: most BTW features in mod code, any feature row flipped to `done`. Feature rows are `todo` or `wip` (achievements); no feature row is `done` yet.
 
 ## Wave 1 to 3 results (all merged into `dev`, see the merge log)
 
@@ -37,6 +37,15 @@ Cross-branch note: the E5 report points to `docs/vanilla-changes/mobs.md` on the
 
 Each PR was retargeted to base `dev` first, so GitHub shows it as merged. Order, merge commit: PR 2 `61674c6`, PR 1 `6b3d1d9`, PR 3 `885aff9`, PR 4 `97221a1`, PR 5 `e5b66f1`, PR 6 `79a9e12`, PR 7 `0bf5651`, PR 9 `52a0aa8`, PR 10 `4ca46aa`, PR 8 `6399e9d` (PR 8's STATE.md and docs won). PR 10 already carried the `machines.json` axle correction, so the PR 5 amendment is done on `dev`. **`dev` build check (ran, 2026-12-18 22:3x UTC, JDK 17, 4 cores): `./gradlew build --no-daemon` BUILD SUCCESSFUL, 4 JUnit tests passed (`BtcfInfoTest`), `tools/run_gametests.sh` printed "All 2 required tests passed" (2 GameTests under `btcf`).** JEI is `compileOnly` (see Decision 4); a first try with JEI on the runtime classpath failed the GameTest run because JEI 15.75 needs `mezz_config`. Then the rename commit on `dev` (nbtw to btcf, MIT, CREDITS.md, JEI optional, DECISIONS.md Decision 4) and this file.
 
+## Worldgen port (thread `port-worldgen`, branch `claude/project-thread-jv247z`)
+
+Merged into `dev` as PR 12 (merge commit `40d6b7b`, 2026-12-18 22:5x UTC), after build, 16 JUnit and 8 GameTests passed on the branch (ran).
+
+Done on the branch (ran: `./gradlew build` 16 JUnit tests, `tools/run_gametests.sh` 8 GameTests passed): third strata block `btcf:deep_strata_stone` below y -40 (post-pass placed feature, vanilla deepslate kept in the middle), exposed diamond vein (custom feature, y -54 to -51), deep brown mushroom patches, biome spawn rules (no passive animals in desert, beach, river; no sheep or cows in swamp and jungles; horses in hills and snow). Not done: fortress and swamp witch spawn weights, spawn caps, structure loot and block swaps, BTW surface features (need BTW blocks). Needs a playtest in a generated world. Details: `docs/threads/port-worldgen.md`. Feature rows stay `todo` (tsv rows are per BTW block).
+
+## Advancements, config, server pack (thread `port-advancements`, branch `claude/project-thread-uja04z`)
+
+Merged into `dev` after `dev` was merged into the branch and build, 29 JUnit tests and 11 GameTests (8 earlier + 3 new) passed (ran). Delivers: `tools/gen_advancements.py` generating 155 advancements (150 BTW achievements in tabs 47/45/31/11/16 plus 5 tab roots), lang keys (prefix `advancements.btcf.`, shared lang file is merged, not overwritten), 7 item tags and `docs/advancement-events.md`; custom triggers `btcf:item_obtained` and `btcf:event` with BTW's prerequisite rule; hook API `BtcfAdvancementApi.fire(player, event, facts, stack)` for feature threads; Forge hooks for 5 events (item_obtained, equip_armor, entity_killed, player_death, dimension_travel); `BtcfConfig` with the 14 BTW options; `tools/build_server_pack.sh` (pack builds, Forge installs from its own installer, stops at the EULA); README rewrite. 148 achievement rows in `docs/features/achievements.tsv` are `wip` (not `done`: 32 of 37 event names still need a hook, and most item ids are not registered yet). Not tested: layout in the real advancement screen, a server boot with the mod (needs the EULA). Details: `docs/threads/port-advancements.md`.
 ## Running or not started
 
 - M1 core rules (hardcore spawn, hunger/health/fat/gloom ladders, difficulty modes, commands): running, reads `data/player-systems.json`. Its branch was stacked on PR 2, so rebase or merge it onto `dev` (the package is now `btcf`). (per coordinator)

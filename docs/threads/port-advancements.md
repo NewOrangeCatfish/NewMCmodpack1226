@@ -13,7 +13,7 @@ Date: 2026-12-18. Branch `claude/project-thread-uja04z`, from `dev`. Tags: (ran)
 
 ## Evidence
 
-- `./gradlew build --no-daemon`: BUILD SUCCESSFUL, 17 JUnit tests passed, 0 failed (ran).
+- `./gradlew build --no-daemon`: BUILD SUCCESSFUL, 17 JUnit tests passed, 0 failed (ran). After merging `dev` (worldgen PR 12) into the branch: 29 JUnit tests passed and `tools/run_gametests.sh` printed "All 11 required tests passed" (ran).
 - `tools/run_gametests.sh`: "All 5 required tests passed" (2 old + 3 new) (ran). The 3 new: all 155 advancement files are accepted by the running server (counts loaded advancements, so a bad file would show), a stack in the inventory completes `find_reeds` through the trigger, and `max_level_butcher` waits for its prerequisite and ignores the wrong profession and level.
 - Server pack: built, unzipped, `install-forge.sh` ran and installed Forge 1.20.1-47.4.29 from maven.minecraftforge.net; `start.sh` stopped at the EULA check with `eula=false` written by Forge. Nothing accepted the EULA. A real dedicated-server boot with our mod is **not** tested (needs the EULA, owner decision). (ran)
 
@@ -35,4 +35,5 @@ Date: 2026-12-18. Branch `claude/project-thread-uja04z`, from `dev`. Tags: (ran)
 - `EatenEvent` (2 rows) is mapped to a `item_eaten` event, from the event note "finishes eating"; the item names look odd for that (bone carving, knitting), so the meaning may be wrong. (unknown)
 - Translated expressions (38) are my reading of short Java expressions: villagers become a `profession` fact, metadata variants become separate ids (`btcf:runed_skull`, `btcf:infused_skull`, `btcf:packed_earth`, `btcf:nether_plant`, `btcf:companion_slab`). (inferred)
 - Not done: lang for other languages, tab icons with real art (BTW CE textures are reusable with credit, none copied yet), a CI step for `gen_advancements.py --check`, a JEI plugin.
+- The shared `assets/btcf/lang/en_us.json` is written by many threads: the generator now keeps every key outside the `advancements.btcf.` prefix and only replaces its own (a first version overwrote the file and conflicted with the worldgen thread).
 - Merge note: another thread editing `BtcfMod.java` will conflict on its constructor; keep the `BtcfConfig.register(...)` line.
