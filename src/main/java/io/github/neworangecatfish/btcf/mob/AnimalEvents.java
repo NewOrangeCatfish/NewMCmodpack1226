@@ -259,6 +259,7 @@ public final class AnimalEvents {
             return;
         }
         ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
+        headDrop(event, e, key);
         MobDropManager.Rule rule = key == null ? null : MobDropManager.INSTANCE.rule(key);
         if (rule == null || (e instanceof AgeableMob m && m.isBaby())) {
             return;
@@ -270,6 +271,25 @@ public final class AnimalEvents {
             ItemEntity ie = new ItemEntity(e.level(), e.getX(), e.getY(), e.getZ(), s);
             ie.setDefaultPickUpDelay();
             event.getDrops().add(ie);
+        }
+    }
+
+    private static void headDrop(LivingDropsEvent event, LivingEntity e, ResourceLocation key) {
+        String head = key == null ? null : HeadDrop.HEADS.get(key.toString());
+        if (head == null || e.isBaby() || !e.level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBLOOT)
+                || event.getSource().is(net.minecraft.world.damagesource.DamageTypes.GENERIC)) {
+            return;
+        }
+        boolean axe = event.getSource().getEntity() instanceof Player p
+                && ForgeRegistries.ITEMS.getKey(p.getMainHandItem().getItem()) != null
+                && ForgeRegistries.ITEMS.getKey(p.getMainHandItem().getItem()).toString().equals("btcf:battleaxe");
+        if (HeadDrop.roll(e.getRandom()::nextInt, event.getLootingLevel(), axe)) {
+            Item item = itemOrNull(head);
+            if (item != null) {
+                ItemEntity ie = new ItemEntity(e.level(), e.getX(), e.getY(), e.getZ(), new ItemStack(item));
+                ie.setDefaultPickUpDelay();
+                event.getDrops().add(ie);
+            }
         }
     }
 
