@@ -8,6 +8,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -35,12 +36,23 @@ public final class PowerRegistry {
     public static final RegistryObject<Block> MECHANICAL_INDICATOR = BLOCKS.register("mechanical_indicator",
             () -> new MechanicalIndicatorBlock(wood(2.0f).lightLevel(s -> s.getValue(MechanicalConsumerBlock.POWERED) ? 8 : 0)));
 
+    public static final RegistryObject<Block> ROPE = BLOCKS.register("rope",
+            () -> new RopeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.5f).sound(SoundType.WOOL).noOcclusion().noCollission()));
+    public static final RegistryObject<Block> ANCHOR = BLOCKS.register("anchor",
+            () -> new AnchorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0f).sound(SoundType.STONE)));
+    public static final RegistryObject<Block> PLATFORM = BLOCKS.register("platform",
+            () -> new PlatformBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD)));
+    public static final RegistryObject<Block> PULLEY = BLOCKS.register("pulley", () -> new PulleyBlock(wood(2.0f)));
+
     // Items
     public static final RegistryObject<Item> AXLE_ITEM = ITEMS.register("axle", () -> new BlockItem(AXLE.get(), new Item.Properties()));
     public static final RegistryObject<Item> GEAR_BOX_ITEM = ITEMS.register("gear_box", () -> new BlockItem(GEAR_BOX.get(), new Item.Properties()));
     public static final RegistryObject<Item> REDSTONE_CLUTCH_ITEM = ITEMS.register("redstone_clutch", () -> new BlockItem(REDSTONE_CLUTCH.get(), new Item.Properties()));
     public static final RegistryObject<Item> HAND_CRANK_ITEM = ITEMS.register("hand_crank", () -> new BlockItem(HAND_CRANK.get(), new Item.Properties()));
     public static final RegistryObject<Item> MECHANICAL_INDICATOR_ITEM = ITEMS.register("mechanical_indicator", () -> new BlockItem(MECHANICAL_INDICATOR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> PULLEY_ITEM = ITEMS.register("pulley", () -> new BlockItem(PULLEY.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ANCHOR_ITEM = ITEMS.register("anchor", () -> new BlockItem(ANCHOR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> PLATFORM_ITEM = ITEMS.register("platform", () -> new BlockItem(PLATFORM.get(), new Item.Properties()));
     public static final RegistryObject<Item> GEAR = ITEMS.register("gear", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> SAIL = ITEMS.register("sail", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> WINDMILL = ITEMS.register("windmill", () -> new MillItem(new Item.Properties().stacksTo(1), MillItem.Kind.WIND));
@@ -58,12 +70,21 @@ public final class PowerRegistry {
             () -> EntityType.Builder.<WaterWheelEntity>of(WaterWheelEntity::new, MobCategory.MISC).sized(4.8f, 4.8f)
                     .fireImmune().clientTrackingRange(10).updateInterval(20).build("water_wheel"));
 
+    public static final RegistryObject<EntityType<MovingPlatformEntity>> MOVING_PLATFORM_ENTITY = ENTITIES.register("moving_platform",
+            () -> EntityType.Builder.<MovingPlatformEntity>of(MovingPlatformEntity::new, MobCategory.MISC).sized(0.98f, 0.98f)
+                    .fireImmune().clientTrackingRange(10).updateInterval(1).build("moving_platform"));
+
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, BtcfInfo.MOD_ID);
+    public static final RegistryObject<BlockEntityType<PulleyBlockEntity>> PULLEY_ENTITY_TYPE = BLOCK_ENTITIES.register("pulley",
+            () -> BlockEntityType.Builder.of(PulleyBlockEntity::new, PULLEY.get()).build(null));
+
     private PowerRegistry() {}
 
     public static void register(IEventBus modBus) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
         modBus.addListener(PowerRegistry::onCreativeTab);
     }
 
@@ -74,6 +95,9 @@ public final class PowerRegistry {
             e.accept(REDSTONE_CLUTCH_ITEM);
             e.accept(HAND_CRANK_ITEM);
             e.accept(MECHANICAL_INDICATOR_ITEM);
+            e.accept(PULLEY_ITEM);
+            e.accept(ANCHOR_ITEM);
+            e.accept(PLATFORM_ITEM);
         } else if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             e.accept(GEAR);
             e.accept(SAIL);
