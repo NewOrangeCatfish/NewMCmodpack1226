@@ -14,7 +14,7 @@ Credit: Better Than Wolves by FlowerChild; Community Edition by the BTW Communit
 |---|---|---|
 | `blocks.tsv` | 513 | Every block display name in BTW's lang file, including colour and wood variants and "Vanilla Blocks Renamed" |
 | `items.tsv` | 230 | Every item display name, including "Vanilla Items Renamed" and coloured items |
-| `achievements.tsv` | 154 | BTW's achievement tree: name and description, by tab |
+| `achievements.tsv` | 154 | BTW's achievement tree: name and description. 154 lang keys: 148 distinct registered achievements (150 registrations) and 6 unused keys; tab counts in the Progression paragraph below |
 | `systems-strings.tsv` | 118 | Status effects, potions, entities, commands, attributes, death and chat messages, menus |
 | `registry-blocks.tsv` | 332 | Static fields of `BTWBlocks` (the code-side block list) |
 | `registry-items.tsv` | 211 | Static fields of `BTWItems` |
@@ -34,7 +34,7 @@ Limits of this inventory (important):
 
 ## Systems BTW changes (from names and class folders)
 
-**Progression (achievement tabs, 154 total):** Getting Started 42, The Iron Age 51, Automation 30, End Game 15, Extras 16 (ran, first count). A second script read from `BTWAchievements` gives 46 / 43 / 30 / 10 / 16 with 9 unplaced, so the tab split is uncertain until checked (unknown which is right). Early names hint at the opening game: sharpening a stone, sticks and clubs, a bedroll, campfire cooking, "No More Punching", sunbaked clay, an oven, then iron tools (read: achievements.tsv). The tree is the best ordering guide for the port.
+**Progression (achievement tabs):** 150 registered entries (148 distinct names): Getting Started 47, The Iron Age 45, Automation 31, End Game 11, Extras 16. Two entries are registered twice (`craft_soul_urn`, `enter_end`) as hidden root copies in the next tab. The lang file holds 154 keys: 148 match, 6 are unused leftovers. The old counts (42/51/30/15/16 and 46/43/30/10/16) were lang sections, not tabs, and are wrong (ran, `data/achievements.json`, PR 4). Early names hint at the opening game: sharpening a stone, sticks and clubs, a bedroll, campfire cooking, "No More Punching", sunbaked clay, an oven, then iron tools (read: achievements.tsv). The tree is the best ordering guide for the port.
 
 **Processing and crafting machines (14 crafting managers):** bulk crafting, campfire, cauldron, stoked cauldron, crucible, stoked crucible, hopper filtering, kiln, loom, mill stone, piston packing, saw, soulforge, turntable (ran: `btw/crafting/manager`).
 
@@ -63,10 +63,10 @@ Limits of this inventory (important):
 | M-1 | Data extraction E0 to E10 (`docs/DATA_EXTRACTION.md`): recipes, numbers, vanilla changes | Ports need the real numbers; runs in parallel with M0 |
 | M0 | Forge 1.20.1 project, mod id, CI, build on a 1.20.1 MDK | Nothing else can be tested without it |
 | M1 | Core rules: hardcore spawn, hunger/health/fat/gloom ladders, difficulty modes, commands | Everything later depends on these |
-| M2 | Getting Started tab (42): primitive tools, campfire, bedroll, clay, oven, wood and stone changes | First hours of play |
-| M3 | Iron Age tab (51): iron tools, anvil, kiln, crucible, cauldron, food and farming (hemp, flour, bread) | Core crafting loop |
-| M4 | Automation tab (30): mechanical power, axles, gearboxes, mill stone, saw, hopper, turntable, piston packing, loom | The tech tree |
-| M5 | End Game tab (15): soulforge, steel, beacons, nether and ender content | Late game |
+| M2 | Getting Started tab (47): primitive tools, campfire, bedroll, clay, oven, wood and stone changes | First hours of play |
+| M3 | Iron Age tab (45): iron tools, anvil, kiln, crucible, cauldron, food and farming (hemp, flour, bread) | Core crafting loop |
+| M4 | Automation tab (31): mechanical power, axles, gearboxes, mill stone, saw, hopper, turntable, piston packing, loom | The tech tree |
+| M5 | End Game tab (11): soulforge, steel, beacons, nether and ender content | Late game |
 | M6 | Extras tab (16), villagers and trades, mobs, world generation, remaining aesthetic blocks (289 blocks fall in the building heuristic; the lang file suggests many are wool slabs, wool knit, vases and candles in 16 colours each, (inferred)) | Long tail |
 | M7 | Textures, sounds, lang, JEI recipes, config, server pack | Polish |
 
