@@ -60,3 +60,9 @@ Owner plans to message authors; do that before any of their code goes in. No pub
 
 - Size of BTW CE source in lines of code (unknown). First job after the owner's go: measure it, split it into features, estimate.
 - Exact Forge and Fabric Loader/API versions to pin (Forge 47.4.x is read from the MooMods doc, not checked online).
+
+## Decision 3: placeholder mod id and package (thread A, 2026-12-18)
+
+- Mod id: `nbtw` ("new Better Than Wolves"). **Placeholder, owner may rename.** (inferred)
+- Base package: `io.github.neworangecatfish.nbtw`. Group id in `gradle.properties` matches it.
+- To rename: change `mod_id`, `mod_name`, `mod_group_id` in `gradle.properties`, `NbtwInfo.MOD_ID`, the package and folder names, and `src/main/resources/data/nbtw/` (the JUnit test `modsTomlDeclaresSameModId` fails if the code constant and `mods.toml` disagree). (read)
