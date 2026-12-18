@@ -697,7 +697,7 @@
    "flammable": null,
    "drops_todo": true,
    "base": {
-    "btcf": "white_stone"
+    "btcf": "white_stone_block"
    },
    "texture_resolved": "btcf:block/white_stone_slab_side"
   },
@@ -756,7 +756,7 @@
    "flammable": null,
    "drops_todo": false,
    "base": {
-    "btcf": "white_stone_brick"
+    "btcf": "white_stone_brick_block"
    },
    "texture_resolved": "btcf:block/white_stone_brick"
   },
@@ -784,7 +784,7 @@
    "flammable": null,
    "drops_todo": false,
    "base": {
-    "btcf": "white_stone_brick"
+    "btcf": "white_stone_brick_block"
    },
    "texture_resolved": "btcf:block/white_stone_brick"
   },
@@ -1091,7 +1091,7 @@
    "flammable": null,
    "drops_todo": false,
    "base": {
-    "btcf": "white_stone"
+    "btcf": "white_stone_block"
    },
    "variants_todo": [
     "cobble",

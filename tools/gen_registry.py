@@ -338,7 +338,7 @@ def derived_hardness(n, by_name):
     """Stairs and slabs whose hardness BTW copies from the base block at runtime: take the base block's value."""
     b = base_of(n, by_name)
     if b and "btcf" in b:
-        r = by_name.get(next((k for k in by_name if snake(k) == b["btcf"]), ""), None)
+        r = by_name.get(b["btcf"])
         if r and isinstance(r["properties"].get("hardness"), (int, float)):
             return r["properties"]["hardness"]
     if b and "minecraft" in b:
@@ -352,7 +352,7 @@ def base_of(n, by_name):
         return None
     b = lc(m.group(1))
     if b in by_name and b not in VANILLA_OVERRIDE:
-        return {"btcf": snake(b)}
+        return {"btcf": b}  # BTW name for now; build_blocks swaps in the registry name
     if VANILLA_BASE.get(b):
         return {"minecraft": VANILLA_BASE[b]}
     return None
@@ -425,6 +425,10 @@ def build_blocks(bj, ij, lang, step_info):
             if subs:
                 spec["variants_todo"] = subs
         out.append(spec)
+    reg_of = {sp["bw"]: sp["name"] for sp in out}
+    for sp in out:
+        if sp.get("base") and sp["base"].get("btcf"):
+            sp["base"]["btcf"] = reg_of[sp["base"]["btcf"]]
     return out, skipped, merged, block_item_of
 
 
