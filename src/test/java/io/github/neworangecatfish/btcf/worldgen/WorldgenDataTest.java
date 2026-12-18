@@ -37,7 +37,38 @@ class WorldgenDataTest {
         JsonObject cfg = json("data/btcf/worldgen/configured_feature/strata_deep.json").getAsJsonObject("config");
         assertEquals(StrataLayers.DEEP_TOP_Y, cfg.get("top_y").getAsInt());
         assertEquals(StrataLayers.DEEP_TOP_RANDOM, cfg.get("top_random").getAsInt());
-        assertEquals(WorldgenIds.DEEP_STRATA_STONE.toString(), cfg.getAsJsonObject("state").get("Name").getAsString());
+        JsonArray rules = cfg.getAsJsonArray("rules");
+        assertEquals(WorldgenIds.DEEP_ORES.size() + 1, rules.size(), "one rule per ore plus the stone rule");
+        // Ore rules first, in the same order as the Java list, plain stone last.
+        for (int i = 0; i < WorldgenIds.DEEP_ORES.size(); i++) {
+            String ore = WorldgenIds.DEEP_ORES.get(i);
+            JsonObject rule = rules.get(i).getAsJsonObject();
+            assertEquals(WorldgenIds.deepOre(ore).toString(), rule.getAsJsonObject("to").get("Name").getAsString());
+            JsonArray from = rule.getAsJsonArray("from");
+            assertEquals("minecraft:" + ore + "_ore", from.get(0).getAsString());
+            assertEquals("minecraft:deepslate_" + ore + "_ore", from.get(1).getAsString());
+        }
+        JsonObject last = rules.get(rules.size() - 1).getAsJsonObject();
+        assertEquals("#minecraft:base_stone_overworld", last.get("from").getAsString());
+        assertEquals(WorldgenIds.DEEP_STRATA_STONE.toString(), last.getAsJsonObject("to").get("Name").getAsString());
+    }
+
+    @Test
+    void everyDeepStrataBlockHasItsAssetsLootAndName() throws IOException {
+        JsonObject lang = json("assets/btcf/lang/en_us.json");
+        java.util.List<String> names = new java.util.ArrayList<>();
+        names.add("deep_strata_stone");
+        for (String ore : WorldgenIds.DEEP_ORES) names.add("deep_strata_" + ore + "_ore");
+        for (String n : names) {
+            assertTrue(exists("assets/btcf/blockstates/" + n + ".json"), n + " blockstate");
+            assertTrue(exists("assets/btcf/models/block/" + n + ".json"), n + " block model");
+            assertTrue(exists("assets/btcf/models/item/" + n + ".json"), n + " item model");
+            assertTrue(exists("assets/btcf/textures/block/" + n + ".png"), n + " texture");
+            assertTrue(exists("data/btcf/loot_tables/blocks/" + n + ".json"), n + " loot table");
+            assertTrue(lang.has("block.btcf." + n), n + " lang key");
+            JsonArray pick = json("data/minecraft/tags/blocks/mineable/pickaxe.json").getAsJsonArray("values");
+            assertTrue(pick.contains(new com.google.gson.JsonPrimitive("btcf:" + n)), n + " is mineable with a pickaxe");
+        }
     }
 
     @Test
