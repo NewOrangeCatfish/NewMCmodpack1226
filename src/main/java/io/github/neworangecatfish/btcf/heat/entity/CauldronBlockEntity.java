@@ -3,7 +3,8 @@ package io.github.neworangecatfish.btcf.heat.entity;
 import io.github.neworangecatfish.btcf.heat.HeatRegistry;
 import io.github.neworangecatfish.btcf.heat.HeatTags;
 import io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes;
-import io.github.neworangecatfish.btcf.heat.recipe.VesselRecipe;
+import io.github.neworangecatfish.btcf.heat.recipe.VesselMatch;
+import io.github.neworangecatfish.btcf.recipe.BulkSystem;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -61,11 +62,11 @@ public class CauldronBlockEntity extends VesselBlockEntity {
     @Override
     protected boolean canCook(ServerLevel level, boolean stoked) {
         if (stoked) {
-            Optional<VesselRecipe> r = findRecipe(HeatRecipes.STOKED_CAULDRON);
+            Optional<VesselMatch> r = findRecipe(BulkSystem.STOKED_CAULDRON);
             if (r.isPresent()) return outputsFit(r.get().outputs());
             return hasExplosives();
         }
-        Optional<VesselRecipe> r = findRecipe(HeatRecipes.CAULDRON);
+        Optional<VesselMatch> r = findRecipe(BulkSystem.CAULDRON);
         if (r.isPresent()) return outputsFit(r.get().outputs());
         if (uncookedFoodSlot(level) >= 0) return true;
         return hasDung() && hasTaintableFood();
@@ -74,7 +75,7 @@ public class CauldronBlockEntity extends VesselBlockEntity {
     @Override
     protected void completeCook(ServerLevel level, BlockPos pos, boolean stoked) {
         if (stoked) {
-            Optional<VesselRecipe> r = findRecipe(HeatRecipes.STOKED_CAULDRON);
+            Optional<VesselMatch> r = findRecipe(BulkSystem.STOKED_CAULDRON);
             if (r.isPresent()) {
                 if (outputsFit(r.get().outputs()) && r.get().consume(items)) insertOutputs(r.get().outputs());
             } else if (hasExplosives()) {
@@ -83,7 +84,7 @@ public class CauldronBlockEntity extends VesselBlockEntity {
             setChanged();
             return;
         }
-        Optional<VesselRecipe> r = findRecipe(HeatRecipes.CAULDRON);
+        Optional<VesselMatch> r = findRecipe(BulkSystem.CAULDRON);
         if (r.isPresent()) {
             if (outputsFit(r.get().outputs()) && r.get().consume(items)) insertOutputs(r.get().outputs());
         } else {
