@@ -38,7 +38,7 @@ Branch `claude/port-recipes` (from `dev`). Tags: (ran) measured, (read) read fro
 
 ## Follow-up (second PR into `dev`): tags and the custom recipe classes
 
-(ran) after merging `dev` at `d66c38b`: `./gradlew build` 99 JUnit tests passed; `tools/run_gametests.sh` "All 91 required tests passed"; `generate_recipes.py --check` up to date.
+(ran) after merging `dev` at `d66c38b`: `./gradlew build` 99 JUnit tests passed; `tools/run_gametests.sh` "All 95 required tests passed"; `generate_recipes.py --check` up to date.
 
 - **Tags**: `tools/extract_tags.py` reads `BTWTags` (read) into `data/tags.json`: 276 tags (260 fields plus 16 coloured dye tags), 1,019 entries, 0 warnings. The generator writes 276 `data/btcf/tags/items/*.json`. Recipes now name 635 btcf ids and 69 btcf tags (was 571 and 40) because ANY-meta rows now use real tags or id lists. Only BTW's own four empty tags are empty. The generator first deleted other threads' hand-written tag files in that folder (caught by their GameTest `stokedCrucibleRecipeAndIncineration`); it now owns only the files in its previous manifest and stops on a clash.
 - **Knitting, FishingRodBaiting, wool colours**: `btcf:knitting`, `btcf:fishing_rod_baiting`, `btcf:wool_shaped` (4 wool armour rows and the wool block row), plus `recipe/logic/WoolColors`. The two directly registered classes are emitted to `data/btcf/recipes/crafting/custom/`; manifest system `custom-crafting`, 18 systems now, 1,423 recipe files. Unregistered items keep them off through conditions, like the other grid recipes.
