@@ -3,7 +3,7 @@
  "category": "misc",
  "ingredients": [
   {
-   "item": "btcf:web"
+   "item": "minecraft:cobweb"
   }
  ],
  "result": {
@@ -12,11 +12,5 @@
  },
  "btcf": {
   "source": "CraftingRecipeList.addAlternateVanillaRecipes"
- },
- "conditions": [
-  {
-   "type": "forge:item_exists",
-   "item": "btcf:web"
-  }
- ]
+ }
 }

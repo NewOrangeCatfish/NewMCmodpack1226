@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "btcf:block/stonebrick_cracked_strata_2"
+ }
+}
