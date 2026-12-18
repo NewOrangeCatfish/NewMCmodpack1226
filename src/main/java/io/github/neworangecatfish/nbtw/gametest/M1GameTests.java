@@ -1,0 +1,447 @@
+package io.github.neworangecatfish.nbtw.gametest;
+
+import com.mojang.authlib.GameProfile;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import io.github.neworangecatfish.nbtw.NbtwInfo;
+import io.netty.channel.embedded.EmbeddedChannel;
+import io.github.neworangecatfish.nbtw.command.NbtwCommands;
+import io.github.neworangecatfish.nbtw.config.NbtwConfig;
+import io.github.neworangecatfish.nbtw.core.difficulty.DifficultyMode;
+import io.github.neworangecatfish.nbtw.core.difficulty.DifficultyModes;
+import io.github.neworangecatfish.nbtw.core.status.StatusCategory;
+import io.github.neworangecatfish.nbtw.difficulty.DifficultyData;
+import io.github.neworangecatfish.nbtw.player.NbtwFoodData;
+import io.github.neworangecatfish.nbtw.player.NbtwPlayerData;
+import io.github.neworangecatfish.nbtw.player.PlayerRules;
+import io.github.neworangecatfish.nbtw.spawn.HardcoreSpawn;
+import java.util.List;
+import java.util.Random;
+import java.util.UUID;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+/** M1 core rules, headless. One survival test player per test; every test sets the difficulty mode it needs. */
+@GameTestHolder(NbtwInfo.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class M1GameTests {
+
+    // ---- helpers ----
+
+    private static ServerPlayer survivalPlayer(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        MinecraftServer server = level.getServer();
+        server.setDifficulty(Difficulty.NORMAL, true);
+        DifficultyData.get(server).set(DifficultyModes.get().byId("btw:standard"));
+        ServerPlayer p = new ServerPlayer(server, level, new GameProfile(UUID.randomUUID(), "nbtw-test"));
+        Connection conn = new Connection(PacketFlow.SERVERBOUND);
+        EmbeddedChannel ch = new EmbeddedChannel();
+        ch.pipeline().addLast("packet_handler", conn);
+        ch.pipeline().fireChannelActive();
+        // Forge reads this attribute when sending; "NONE" marks a vanilla client, so mod packets are skipped.
+        ch.attr(io.netty.util.AttributeKey.<String>valueOf("fml:netversion")).set("NONE");
+        server.getPlayerList().placeNewPlayer(conn, p);
+        p.setGameMode(GameType.SURVIVAL);
+        Vec3 at = h.absoluteVec(new Vec3(1.5, 1.0, 1.5));
+        p.teleportTo(level, at.x, at.y, at.z, 0f, 0f);
+        return p;
+    }
+
+    /** Runs the player's own tick n times, then the body (ServerPlayer.doTick is normally called by the network handler). */
+    private static void after(GameTestHelper h, ServerPlayer p, int n, Runnable body) {
+        h.runAfterDelay(1, () -> {
+            for (int i = 0; i < n; i++) {
+                p.doTick();
+            }
+            body.run();
+        });
+    }
+
+    private static void finish(GameTestHelper h, ServerPlayer... players) {
+        for (ServerPlayer p : players) {
+            h.getLevel().getServer().getPlayerList().remove(p);
+        }
+        h.succeed();
+    }
+
+    private static void setMode(GameTestHelper h, String id) {
+        DifficultyData.get(h.getLevel().getServer()).set(DifficultyModes.get().byId(id));
+    }
+
+    private static CommandSourceStack source(GameTestHelper h) {
+        return h.getLevel().getServer().createCommandSourceStack().withPermission(4);
+    }
+
+    // ---- food data ----
+
+    @GameTest(template = "empty")
+    public static void foodDataIsReplaced(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        h.assertTrue(p.getFoodData() instanceof NbtwFoodData, "food data is NbtwFoodData");
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        h.assertTrue(d != null && d.hunger.food() == 60, "new player has food 60");
+        h.assertTrue(p.getFoodData().getFoodLevel() == 20, "vanilla view is 20");
+        finish(h, p);
+    }
+
+    @GameTest(template = "empty")
+    public static void eatingUsesThreePointsPerShank(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        d.hunger.setFood(30);
+        d.hunger.setSaturation(0f);
+        p.getFoodData().eat(5, 0.6f); // vanilla bread: 5 shanks
+        h.assertTrue(d.hunger.food() == 45, "food 45, got " + d.hunger.food());
+        h.assertTrue(Math.abs(d.hunger.saturation() - 6f) < 1e-4, "saturation 6, got " + d.hunger.saturation());
+        h.assertTrue(p.getFoodData().getFoodLevel() == 15, "vanilla level 15");
+        finish(h, p);
+    }
+
+    @GameTest(template = "empty")
+    public static void exhaustionCostsFoodPoint(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        d.hunger.setFood(30);
+        d.hunger.setSaturation(0f);
+        p.getFoodData().addExhaustion(1.4f);
+        after(h, p, 3, () -> {
+            h.assertTrue(d.hunger.food() == 29, "food 29, got " + d.hunger.food());
+            finish(h, p);
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void regenHealsOnceAfter400Ticks(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        d.hunger.restore(60, 0f, 0f, 399, 0);
+        p.setHealth(10f);
+        after(h, p, 3, () -> {
+            h.assertTrue(p.getHealth() >= 11f && p.getHealth() < 12f, "healed one half heart, health " + p.getHealth());
+            finish(h, p);
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void noRegenAtTwentyFourFood(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        d.hunger.restore(24, 0f, 0f, 399, 0);
+        p.setHealth(10f);
+        after(h, p, 5, () -> {
+            h.assertTrue(p.getHealth() == 10f, "no regen at food 24, health " + p.getHealth());
+            finish(h, p);
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void starvationHurtsAndStarvingLadderApplies(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        d.hunger.restore(0, 0f, 0f, 79, 0);
+        p.setHealth(20f);
+        h.succeedWhen(() -> {
+            p.doTick();
+            h.assertTrue(p.getHealth() < 20f, "starvation damage taken, health " + p.getHealth());
+            h.assertTrue(d.levels[StatusCategory.HUNGER.ordinal()] == 5, "hunger level 5 (starving)");
+            h.assertTrue(p.hasEffect(MobEffects.CONFUSION), "starving adds nausea");
+            h.getLevel().getServer().getPlayerList().remove(p);
+        });
+    }
+
+    // ---- status ladders applied to a player ----
+
+    @GameTest(template = "empty")
+    public static void famishedBlocksJumpAndSprintAndSlowsPlayer(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        d.hunger.restore(10, 0f, 0f, 0, 0);   // standard: famished (6 < food <= 12)
+        p.setSprinting(true);
+        after(h, p, 3, () -> {
+            h.assertTrue(d.levels[StatusCategory.HUNGER.ordinal()] == 3, "famished, got " + d.levels[1]);
+            h.assertTrue(!p.isSprinting(), "sprint blocked");
+            var mod = p.getAttribute(Attributes.MOVEMENT_SPEED).getModifier(UUID.fromString("5b2f4c7e-1a0d-4e0a-9a54-6a2d9d3c1b01"));
+            h.assertTrue(mod != null && Math.abs(mod.getAmount() + 0.5) < 1e-6, "movement x0.5");
+            var atk = p.getAttribute(Attributes.ATTACK_DAMAGE).getModifier(UUID.fromString("5b2f4c7e-1a0d-4e0a-9a54-6a2d9d3c1b02"));
+            h.assertTrue(atk != null && Math.abs(atk.getAmount() + 0.5) < 1e-6, "attack x0.5");
+            p.setOnGround(true);
+            p.jumpFromGround();
+            h.assertTrue(p.getDeltaMovement().y == 0.0, "jump blocked, dy " + p.getDeltaMovement().y);
+            finish(h, p);
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void healthLadderFollowsHealth(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        d.hunger.restore(60, 0f, 0f, 0, 0);
+        p.setHealth(5f);   // standard: wounded (4 < health <= 6)
+        after(h, p, 3, () -> {
+            h.assertTrue(d.levels[StatusCategory.HEALTH.ordinal()] == 3, "wounded, got " + d.levels[2]);
+            p.setHealth(1f);
+            after(h, p, 3, () -> {
+                h.assertTrue(d.levels[StatusCategory.HEALTH.ordinal()] == 5, "dying, got " + d.levels[2]);
+                finish(h, p);
+            });
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void fatLadderFollowsSaturation(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        d.hunger.restore(60, 15f, 0f, 0, 0);
+        after(h, p, 3, () -> {
+            h.assertTrue(d.levels[StatusCategory.FAT.ordinal()] == 2, "chubby, got " + d.levels[3]);
+            finish(h, p);
+        });
+    }
+
+    @GameTest(template = "empty", batch = "modes_relaxed")
+    public static void relaxedModeWidensTheBands(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        d.hunger.restore(10, 0f, 0f, 0, 0);
+        setMode(h, "btw:relaxed");   // gap 2: food 10 is only hungry (level 2), not famished
+        after(h, p, 3, () -> {
+            h.assertTrue(d.levels[StatusCategory.HUNGER.ordinal()] == 2, "relaxed: hungry, got " + d.levels[1]);
+            setMode(h, "btw:standard");
+            finish(h, p);
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void creativeHasNoLadders(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        p.setGameMode(GameType.CREATIVE);
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        d.hunger.restore(0, 0f, 0f, 0, 0);
+        after(h, p, 3, () -> {
+            h.assertTrue(d.levels[StatusCategory.HUNGER.ordinal()] == 0, "creative: no hunger level");
+            finish(h, p);
+        });
+    }
+
+    // ---- gloom ----
+
+    @GameTest(template = "empty")
+    public static void gloomDamageBypassesArmor(GameTestHelper h) {
+        var src = PlayerRules.gloomSource(h.getLevel());
+        h.assertTrue(src.is(DamageTypeTags.BYPASSES_ARMOR), "gloom bypasses armor");
+        h.assertTrue("nbtw_gloom".equals(src.type().msgId()), "message id");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void darknessRaisesGloomAndLightResetsIt(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        // a closed stone box around the player's cell (1, 1..2, 1)
+        for (int x = -1; x <= 3; x++) {
+            for (int y = -1; y <= 4; y++) {
+                for (int z = -1; z <= 3; z++) {
+                    boolean inside = x == 1 && z == 1 && (y == 1 || y == 2);
+                    h.setBlock(new BlockPos(x, y, z), inside ? Blocks.AIR : Blocks.STONE);
+                }
+            }
+        }
+        h.succeedWhen(() -> {
+            p.doTick();
+            h.assertTrue(d.gloom.level() >= 1, "gloom level at least 1, got " + d.gloom.level());
+            h.assertTrue(d.levels[StatusCategory.GLOOM.ordinal()] >= 1, "gloom ladder level synced");
+            var mod = p.getAttribute(Attributes.MOVEMENT_SPEED).getModifier(UUID.fromString("5b2f4c7e-1a0d-4e0a-9a54-6a2d9d3c1b01"));
+            h.assertTrue(mod != null && mod.getAmount() < 0, "gloom slows movement");
+            h.getLevel().getServer().getPlayerList().remove(p);
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void gloomResetsInLight(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        d.gloom.restore(2, 500);
+        // put a light source next to the player so the test cell is lit
+        h.setBlock(new BlockPos(1, 1, 1), Blocks.AIR);
+        h.setBlock(new BlockPos(1, 0, 1), Blocks.GLOWSTONE);
+        after(h, p, 5, () -> {
+            h.assertTrue(d.gloom.level() == 0, "gloom reset in light, got " + d.gloom.level());
+            finish(h, p);
+        });
+    }
+
+    // ---- difficulty and commands ----
+
+    @GameTest(template = "empty", batch = "modes_cmd")
+    public static void difficultyCommandShowsAndSetsMode(GameTestHelper h) throws CommandSyntaxException {
+        MinecraftServer s = h.getLevel().getServer();
+        DifficultyData.get(s).set(DifficultyModes.get().byId("btw:standard"));
+        var disp = s.getCommands().getDispatcher();
+        h.assertTrue(disp.execute("difficulty", source(h)) == 1, "show works");
+        h.assertTrue(disp.execute("difficulty relaxed", source(h)) == 1, "set relaxed works");
+        h.assertTrue(DifficultyData.current(s).id().equals("btw:relaxed"), "mode is relaxed");
+        h.assertTrue(disp.execute("difficulty btw:hostile", source(h)) == 1, "set hostile works");
+        h.assertTrue(DifficultyData.current(s).id().equals("btw:hostile"), "mode is hostile");
+        h.assertTrue(disp.execute("difficulty nonsense", source(h)) == 0, "unknown mode refused");
+        DifficultyData.get(s).set(DifficultyModes.get().byId("btw:standard"));
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "modes_locked")
+    public static void lockedHostileRefusesChanges(GameTestHelper h) throws CommandSyntaxException {
+        MinecraftServer s = h.getLevel().getServer();
+        DifficultyData.get(s).set(DifficultyModes.get().byId("btw:hostile_locked"));
+        var disp = s.getCommands().getDispatcher();
+        h.assertTrue(disp.execute("difficulty relaxed", source(h)) == 0, "locked: change refused");
+        h.assertTrue(DifficultyData.current(s).id().equals("btw:hostile_locked"), "still locked hostile");
+        DifficultyData.get(s).set(DifficultyModes.get().byId("btw:standard"));
+        h.assertTrue(disp.execute("difficulty btw:hostile_locked", source(h)) == 0, "cannot switch into the locked mode");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "modes_vanilla")
+    public static void vanillaDifficultyNamesStillWork(GameTestHelper h) throws CommandSyntaxException {
+        MinecraftServer s = h.getLevel().getServer();
+        var disp = s.getCommands().getDispatcher();
+        h.assertTrue(disp.execute("difficulty hard", source(h)) == 1, "vanilla name accepted");
+        h.assertTrue(s.getWorldData().getDifficulty() == Difficulty.HARD, "vanilla difficulty is hard");
+        s.setDifficulty(Difficulty.NORMAL, true);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void locCommandWorksAndGlobalIsGatedByConfig(GameTestHelper h) throws CommandSyntaxException {
+        MinecraftServer s = h.getLevel().getServer();
+        var disp = s.getCommands().getDispatcher();
+        h.assertTrue(disp.execute("loc", source(h)) == 1, "/loc runs");
+        h.assertTrue(!NbtwConfig.ENABLE_LOCAL_CHAT.get(), "local chat is off by default");
+        boolean refused = false;
+        try {
+            disp.execute("g hello", source(h));
+        } catch (CommandSyntaxException e) {
+            refused = true;
+        }
+        h.assertTrue(refused, "/g not available while local chat is off");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void localChatReachesOnlyNearbyPlayers(GameTestHelper h) {
+        ServerPlayer a = survivalPlayer(h);
+        ServerPlayer b = survivalPlayer(h);
+        ServerPlayer far = survivalPlayer(h);
+        Vec3 at = h.absoluteVec(new Vec3(1.5, 1.0, 1.5));
+        far.teleportTo(h.getLevel(), at.x + 300, at.y, at.z, 0f, 0f);
+        List<ServerPlayer> heard = NbtwCommands.localRecipients(a, List.of(a, b, far), 128);
+        h.assertTrue(heard.contains(a) && heard.contains(b) && !heard.contains(far), "range filter, got " + heard.size());
+        finish(h, a, b, far);
+    }
+
+    // ---- persistence ----
+
+    @GameTest(template = "empty")
+    public static void playerDataRoundTrips(GameTestHelper h) {
+        NbtwPlayerData a = new NbtwPlayerData();
+        a.hungerInitialized = true;
+        a.hunger.restore(41, 7.5f, 2.25f, 123, 77);
+        a.gloom.restore(2, 345);
+        a.lastAssignTime = 99999L;
+        a.hasSpawn = true;
+        a.spawnDimension = "minecraft:overworld";
+        a.spawnX = 1234.5;
+        a.spawnY = 70;
+        a.spawnZ = -987.5;
+        CompoundTag t = a.serializeNBT();
+        NbtwPlayerData b = new NbtwPlayerData();
+        b.deserializeNBT(t);
+        h.assertTrue(b.hungerInitialized && b.hunger.food() == 41 && b.hunger.saturation() == 7.5f
+                && b.hunger.exhaustion() == 2.25f && b.hunger.regenTimer() == 123 && b.hunger.timeTimer() == 77, "hunger");
+        h.assertTrue(b.gloom.level() == 2 && b.gloom.counter() == 345, "gloom");
+        h.assertTrue(b.lastAssignTime == 99999L && b.hasSpawn && b.spawnX == 1234.5 && b.spawnZ == -987.5, "spawn");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void vanillaSaveTagsStayReadable(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        d.hunger.setFood(31);
+        CompoundTag t = new CompoundTag();
+        p.getFoodData().addAdditionalSaveData(t);
+        h.assertTrue(t.getInt("foodLevel") == 11, "vanilla foodLevel 11, got " + t.getInt("foodLevel"));
+        finish(h, p);
+    }
+
+    // ---- hardcore spawn ----
+
+    @GameTest(template = "empty", timeoutTicks = 600)
+    public static void hardcoreSpawnPlacesPlayerInTheRingThenSoftRespawns(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        BlockPos center = h.getLevel().getSharedSpawnPos();
+        d.lastAssignTime = 0;
+        d.hasSpawn = false;
+        HardcoreSpawn.Outcome o = HardcoreSpawn.assign(p, Integer.MIN_VALUE, new Random(42));
+        h.assertTrue(o == HardcoreSpawn.Outcome.NEW, "new assignment, got " + o);
+        double dist = Math.hypot(p.getX() - center.getX(), p.getZ() - center.getZ());
+        h.assertTrue(dist >= 995 && dist <= 2005, "distance from world spawn 1000..2000, got " + dist);
+        h.assertTrue(d.hasSpawn && d.lastAssignTime == h.getLevel().getServer().overworld().getGameTime(), "bookkeeping");
+        // soft respawn: same place, 10 health, food penalty
+        double x = p.getX(), z = p.getZ();
+        p.teleportTo(h.getLevel(), center.getX(), 80, center.getZ(), 0f, 0f);
+        d.foodAtDeath = 60;
+        p.setHealth(20f);
+        HardcoreSpawn.Outcome o2 = HardcoreSpawn.assign(p, Integer.MIN_VALUE, new Random(1));
+        h.assertTrue(o2 == HardcoreSpawn.Outcome.SOFT, "soft respawn, got " + o2);
+        h.assertTrue(Math.abs(p.getX() - x) < 1e-6 && Math.abs(p.getZ() - z) < 1e-6, "back at the same place");
+        h.assertTrue(p.getHealth() == 10f, "health 10");
+        h.assertTrue(d.hunger.food() == 54, "food 54, got " + d.hunger.food());
+        finish(h, p);
+    }
+
+    @GameTest(template = "empty", batch = "modes_classic")
+    public static void classicModeSkipsHardcoreSpawn(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        setMode(h, "btw:classic");
+        HardcoreSpawn.Outcome o = HardcoreSpawn.assign(p, Integer.MIN_VALUE, new Random(1));
+        setMode(h, "btw:standard");
+        h.assertTrue(o == HardcoreSpawn.Outcome.NOT_APPLICABLE, "classic: no hardcore spawn, got " + o);
+        finish(h, p);
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 600)
+    public static void secondPlayerSpawnsNearTheFirst(GameTestHelper h) {
+        ServerPlayer a = survivalPlayer(h);
+        ServerPlayer b = survivalPlayer(h);
+        HardcoreSpawn.assign(a, Integer.MIN_VALUE, new Random(5));
+        HardcoreSpawn.Outcome o = HardcoreSpawn.assign(b, Integer.MIN_VALUE, new Random(6));
+        h.assertTrue(o == HardcoreSpawn.Outcome.TOGETHER, "together, got " + o);
+        double dist = Math.hypot(a.getX() - b.getX(), a.getZ() - b.getZ());
+        h.assertTrue(dist <= 101, "within 100 blocks, got " + dist);
+        finish(h, a, b);
+    }
+
+    @GameTest(template = "empty")
+    public static void difficultyTableMatchesDocumentedModes(GameTestHelper h) {
+        DifficultyMode c = DifficultyModes.get().byId("btw:classic");
+        h.assertTrue(c.getInt(DifficultyMode.STATUS_EFFECT_GAP) == 10, "classic gap 10");
+        h.assertTrue(DifficultyModes.get().all().size() == 5, "five modes");
+        h.succeed();
+    }
+}

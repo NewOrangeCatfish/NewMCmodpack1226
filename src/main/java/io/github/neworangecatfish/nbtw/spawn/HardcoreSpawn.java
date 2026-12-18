@@ -1,0 +1,246 @@
+package io.github.neworangecatfish.nbtw.spawn;
+
+import io.github.neworangecatfish.nbtw.NbtwInfo;
+import io.github.neworangecatfish.nbtw.config.NbtwConfig;
+import io.github.neworangecatfish.nbtw.core.difficulty.DifficultyMode;
+import io.github.neworangecatfish.nbtw.core.spawn.HardcoreSpawnMath;
+import io.github.neworangecatfish.nbtw.difficulty.DifficultyData;
+import io.github.neworangecatfish.nbtw.player.NbtwPlayerData;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/**
+ * BTW's hardcore spawn: after death a player is cast to a random place in a ring around the world spawn
+ * instead of the spawn point. Rules from E7 data "hardcore_spawn" (BTW CE 3.1.1, CC BY 4.0), written new.
+ */
+@Mod.EventBusSubscriber(modid = NbtwInfo.MOD_ID)
+public final class HardcoreSpawn {
+
+    public enum Outcome { NOT_APPLICABLE, SOFT, TOGETHER, NEW, FALLBACK }
+
+    @SubscribeEvent
+    public static void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.isEndConquered()) {
+            return;   // a player who killed the dragon respawns at the world spawn
+        }
+        if (p.getRespawnPosition() != null) {
+            return;   // an explicit respawn point (bed) wins; BTW's beacon respawn is a later milestone
+        }
+        assign(p, p.serverLevel().getSeaLevel(), new Random());
+    }
+
+    @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) {
+            return;
+        }
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        if (d == null || d.spawnInitDone) {
+            return;
+        }
+        d.spawnInitDone = true;
+        if (NbtwConfig.INITIAL_SPAWN_IS_HARDCORE.get() && p.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)) == 0) {
+            assign(p, p.serverLevel().getSeaLevel(), new Random());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onDimension(PlayerEvent.PlayerChangedDimensionEvent e) {
+        MinecraftServer s = e.getEntity().getServer();
+        if (s == null) {
+            return;
+        }
+        WorldProgressData w = WorldProgressData.get(s);
+        if (e.getTo() == Level.NETHER && !w.netherReached) {
+            w.netherReached = true;
+            w.setDirty();
+        } else if (e.getTo() == Level.END && !w.endReached) {
+            w.endReached = true;
+            w.setDirty();
+        }
+    }
+
+    @SubscribeEvent
+    public static void onJoin(EntityJoinLevelEvent e) {
+        if (e.getEntity() instanceof WitherBoss && !e.loadedFromDisk() && !e.getLevel().isClientSide
+                && e.getLevel().getServer() != null) {
+            WorldProgressData w = WorldProgressData.get(e.getLevel().getServer());
+            if (!w.witherSummoned) {
+                w.witherSummoned = true;
+                w.setDirty();
+            }
+        }
+    }
+
+    /**
+     * Gives the player a hardcore spawn and moves them there.
+     *
+     * @param minSurfaceY lowest surface height accepted for a new assignment (the sea level in a real world)
+     */
+    public static Outcome assign(ServerPlayer p, int minSurfaceY, Random rng) {
+        MinecraftServer server = p.getServer();
+        NbtwPlayerData d = NbtwPlayerData.get(p);
+        DifficultyMode mode = DifficultyData.current(server);
+        if (server == null || d == null || !mode.getBool(DifficultyMode.SHOULD_PLAYERS_HARDCORE_SPAWN)) {
+            return Outcome.NOT_APPLICABLE;
+        }
+        ServerLevel level = p.serverLevel();
+        long now = server.overworld().getGameTime();
+        WorldProgressData prog = WorldProgressData.get(server);
+
+        // 1. soft respawn: shortly after the last assignment, go back to the same place with a small penalty
+        if (d.hasSpawn && d.spawnDimension.equals(level.dimension().location().toString())
+                && HardcoreSpawnMath.isSoftRespawn(now, d.lastAssignTime)) {
+            move(p, level, d.spawnX, d.spawnY, d.spawnZ);
+            p.setHealth(HardcoreSpawnMath.SOFT_RESPAWN_HEALTH);
+            int food = d.foodAtDeath >= 0 ? d.foodAtDeath : d.hunger.food();
+            d.hunger.setFood(HardcoreSpawnMath.softRespawnFood(food));
+            p.sendSystemMessage(Component.translatable("message.death.oldSpawn"));
+            return Outcome.SOFT;
+        }
+
+        // 2. near other players who were cast out recently
+        if (mode.getBool(DifficultyMode.CAN_PLAYERS_SPAWN_TOGETHER)
+                && (!prog.netherReached || NbtwConfig.ALWAYS_SPAWN_TOGETHER.get())) {
+            NbtwPlayerData best = null;
+            List<NbtwPlayerData> recent = new ArrayList<>();
+            for (ServerPlayer o : server.getPlayerList().getPlayers()) {
+                NbtwPlayerData od = NbtwPlayerData.get(o);
+                if (o != p && od != null && od.hasSpawn && od.spawnDimension.equals(level.dimension().location().toString())
+                        && HardcoreSpawnMath.isSoftRespawn(now, od.lastAssignTime)) {
+                    recent.add(od);
+                    if (best == null || od.lastAssignTime > best.lastAssignTime) {
+                        best = od;
+                    }
+                }
+            }
+            if (best != null) {
+                final NbtwPlayerData anchor = best;
+                long sharing = recent.stream().filter(od -> Math.hypot(od.spawnX - anchor.spawnX, od.spawnZ - anchor.spawnZ)
+                        <= HardcoreSpawnMath.RAPID_RESPAWN_RADIUS).count();
+                if (sharing < NbtwConfig.MAX_PLAYERS_PER_HC_SPAWN.get()) {
+                    for (int i = 0; i < HardcoreSpawnMath.ATTEMPTS; i++) {
+                        double[] o = HardcoreSpawnMath.pointInRing(0, HardcoreSpawnMath.RAPID_RESPAWN_RADIUS, rng.nextDouble(), rng.nextDouble());
+                        BlockPos pos = surface(level, (int) Math.floor(anchor.spawnX + o[0]), (int) Math.floor(anchor.spawnZ + o[1]), minSurfaceY);
+                        if (pos != null) {
+                            record(d, level, now, pos);
+                            move(p, level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+                            p.sendSystemMessage(Component.translatable("message.death.newSpawnNearPlayers"));
+                            return Outcome.TOGETHER;
+                        }
+                    }
+                }
+            }
+        }
+
+        // 3. a new random place in the ring around the world spawn
+        BlockPos center = level.getSharedSpawnPos();
+        double progress = HardcoreSpawnMath.progressMultiplier(prog.netherReached, prog.witherSummoned, prog.endReached,
+                mode.getBool(DifficultyMode.SHOULD_HC_RADIUS_INCREASE));
+        boolean large = isLargeBiomes(level);
+        boolean largeCfg = NbtwConfig.INCREASE_LARGE_BIOME_HCS.get();
+        double rMin = HardcoreSpawnMath.innerRadius(progress, large, largeCfg);
+        double rMax = HardcoreSpawnMath.outerRadius(progress, large, largeCfg);
+        BlockPos blacklisted = null;
+        for (int i = 0; i < HardcoreSpawnMath.ATTEMPTS; i++) {
+            double[] o = HardcoreSpawnMath.pointInRing(rMin, rMax, rng.nextDouble(), rng.nextDouble());
+            BlockPos pos = surface(level, center.getX() + (int) o[0], center.getZ() + (int) o[1], minSurfaceY);
+            if (pos == null) {
+                continue;
+            }
+            if (isBlacklisted(level, pos)) {
+                if (blacklisted == null) {
+                    blacklisted = pos;
+                }
+                continue;
+            }
+            return finish(p, level, d, now, pos);
+        }
+        if (blacklisted != null) {
+            return finish(p, level, d, now, blacklisted);
+        }
+
+        // 4. fallback: the world spawn with a little jitter, and the assignment time reset
+        int jx = center.getX() + rng.nextInt(21) - 10;
+        int jz = center.getZ() + rng.nextInt(21) - 10;
+        BlockPos pos = surface(level, jx, jz, Integer.MIN_VALUE);
+        if (pos == null) {
+            pos = center;
+        }
+        move(p, level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        d.lastAssignTime = 0;
+        d.hasSpawn = false;
+        p.sendSystemMessage(Component.translatable("message.death.newSpawn"));
+        return Outcome.FALLBACK;
+    }
+
+    private static Outcome finish(ServerPlayer p, ServerLevel level, NbtwPlayerData d, long now, BlockPos pos) {
+        record(d, level, now, pos);
+        move(p, level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        p.sendSystemMessage(Component.translatable("message.death.newSpawn"));
+        return Outcome.NEW;
+    }
+
+    private static void record(NbtwPlayerData d, ServerLevel level, long now, BlockPos pos) {
+        d.lastAssignTime = now;
+        d.hasSpawn = true;
+        d.spawnDimension = level.dimension().location().toString();
+        d.spawnX = pos.getX() + 0.5;
+        d.spawnY = pos.getY();
+        d.spawnZ = pos.getZ() + 0.5;
+    }
+
+    private static void move(ServerPlayer p, ServerLevel level, double x, double y, double z) {
+        p.teleportTo(level, x, y, z, p.getYRot(), p.getXRot());
+    }
+
+    /** First free block above a non-fluid surface at x, z (loads the chunk), or null if unusable. */
+    public static BlockPos surface(ServerLevel level, int x, int z, int minY) {
+        if (!level.getWorldBorder().isWithinBounds(x, z)) {
+            return null;
+        }
+        level.getChunk(x >> 4, z >> 4);
+        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+        if (y <= level.getMinBuildHeight() || y < minY) {
+            return null;
+        }
+        BlockPos below = new BlockPos(x, y - 1, z);
+        if (!level.getFluidState(below).isEmpty() || !level.getFluidState(below.above()).isEmpty()) {
+            return null;
+        }
+        return below.above();
+    }
+
+    public static boolean isBlacklisted(ServerLevel level, BlockPos pos) {
+        var biome = level.getBiome(pos);
+        return biome.is(BiomeTags.IS_JUNGLE) || biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER)
+                || biome.is(BiomeTags.IS_BEACH) || biome.is(Biomes.MUSHROOM_FIELDS);
+    }
+
+    public static boolean isLargeBiomes(ServerLevel level) {
+        ChunkGenerator g = level.getChunkSource().getGenerator();
+        return g instanceof NoiseBasedChunkGenerator n && n.generatorSettings().is(NoiseGeneratorSettings.LARGE_BIOMES);
+    }
+
+    private HardcoreSpawn() {}
+}
