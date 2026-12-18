@@ -390,4 +390,55 @@ public class PowerGameTests {
             h.succeed();
         });
     }
+
+    /** Dye colours the four wind mill blades, one per click, in turn; it wraps after four. */
+    @GameTest(template = ARENA, timeoutTicks = 100)
+    public static void dyeColoursWindMillBladesInTurn(GameTestHelper h) {
+        BlockPos c = new BlockPos(8, 7, 8);
+        h.setBlock(c, axle(Direction.Axis.X));
+        spawnMill(h, PowerRegistry.WINDMILL_ENTITY.get(), c, Direction.Axis.X);
+        io.github.neworangecatfish.btcf.power.WindMillEntity m = (io.github.neworangecatfish.btcf.power.WindMillEntity) findMill(h, c);
+        Player player = h.makeMockPlayer();
+        net.minecraft.world.item.Item[] dyes = {net.minecraft.world.item.Items.RED_DYE, net.minecraft.world.item.Items.BLUE_DYE,
+                net.minecraft.world.item.Items.LIME_DYE, net.minecraft.world.item.Items.YELLOW_DYE, net.minecraft.world.item.Items.PINK_DYE};
+        for (net.minecraft.world.item.Item d : dyes) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(d, 3));
+            m.interact(player, InteractionHand.MAIN_HAND);
+            h.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).getCount() == 2, "one dye is used per click");
+        }
+        h.assertTrue(m.getBladeColor(0) == net.minecraft.world.item.DyeColor.PINK.getId(), "blade 0 was dyed again after the wrap, is " + m.getBladeColor(0));
+        h.assertTrue(m.getBladeColor(1) == net.minecraft.world.item.DyeColor.BLUE.getId(), "blade 1 is blue");
+        h.assertTrue(m.getBladeColor(2) == net.minecraft.world.item.DyeColor.LIME.getId(), "blade 2 is lime");
+        h.assertTrue(m.getBladeColor(3) == net.minecraft.world.item.DyeColor.YELLOW.getId(), "blade 3 is yellow");
+        h.succeed();
+    }
+
+    /** A platform that rises into a block crushes what stands on it (damage 1.0 per hit). */
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void risingPlatformCrushesAnimalAgainstCeiling(GameTestHelper h) {
+        BlockPos pulley = new BlockPos(3, 8, 3);
+        buildHangingPlatform(h, pulley, 2, 5);
+        h.setBlock(new BlockPos(4, 6, 3), Blocks.STONE);
+        var pig = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.PIG, new BlockPos(4, 5, 3));
+        h.setBlock(pulley.west(), sourceAxle(Direction.Axis.X));
+        h.runAfterDelay(80, () -> {
+            h.assertTrue(pig.getHealth() < pig.getMaxHealth() || !pig.isAlive(), "the pig was crushed, health " + pig.getHealth());
+            h.succeed();
+        });
+    }
+
+    /** The pulley keeps rope in 4 slots that accept rope only. */
+    @GameTest(template = ARENA, timeoutTicks = 50)
+    public static void pulleyHoldsRopeInFourSlotsOnly(GameTestHelper h) {
+        BlockPos pulley = new BlockPos(3, 3, 3);
+        h.setBlock(pulley, PowerRegistry.PULLEY.get());
+        var be = (io.github.neworangecatfish.btcf.power.PulleyBlockEntity) h.getBlockEntity(pulley);
+        h.assertTrue(be.getItems().getSlots() == 4, "4 slots");
+        h.assertTrue(be.addRope(300) == 256, "takes at most 256 rope, took more or less");
+        h.assertTrue(be.getRope() == 256, "holds 256");
+        h.assertTrue(!be.getItems().isItemValid(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STICK)), "sticks are refused");
+        h.assertTrue(be.takeRope(10) && be.getRope() == 246, "takes 10 out");
+        h.assertTrue(!be.takeRope(1000), "cannot take more than it holds");
+        h.succeed();
+    }
 }

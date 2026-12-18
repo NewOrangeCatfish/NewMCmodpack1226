@@ -2,7 +2,7 @@
   "parent": "btcf:automation/killed_wither",
   "display": {
     "icon": {
-      "item": "minecraft:anvil"
+      "item": "btcf:soulforge"
     },
     "title": {
       "translate": "advancements.btcf.automation.convert_soulforge.title"

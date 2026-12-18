@@ -27,7 +27,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class HandCrankBlock extends Block {
     /** 0 = off, 1..7 = stages of the turn. */
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 7);
-    private static final VoxelShape SHAPE = Block.box(4, 0, 4, 12, 9, 12);
+    // BTW CE: base slab 16 x 4 x 16 plus the shaft (handle sweeps along one axis, 2 px thick)
+    private static final VoxelShape SHAPE = net.minecraft.world.phys.shapes.Shapes.or(Block.box(0, 0, 0, 16, 4, 16), Block.box(0, 4, 6, 16, 16, 10));
 
     public HandCrankBlock(Properties props) {
         super(props);

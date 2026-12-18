@@ -39,6 +39,7 @@ public class MovingPlatformEntity extends Entity {
     private static final EntityDataAccessor<CompoundTag> MEMBERS = SynchedEntityData.defineId(MovingPlatformEntity.class, EntityDataSerializers.COMPOUND_TAG);
     public static final int STEP_TICKS = 20;
     public static final int BOX_HALF = 2;
+    public static final float CRUSH_DAMAGE = 1.0f;
 
     /** A carried block, relative to the anchor cell. */
     public record Member(BlockPos rel, BlockState state) {}
@@ -229,6 +230,17 @@ public class MovingPlatformEntity extends Entity {
         if (dir > 0) {
             for (Entity e : sl.getEntities(this, bb.inflate(0.0, 0.05, 0.0), x -> !(x instanceof MovingPlatformEntity) && !(x instanceof MillEntity))) {
                 e.move(MoverType.SHULKER_BOX, new Vec3(0, 0.05, 0));
+                // pushed into a block: crushed (damage 1.0 per hit, the usual hurt immunity spaces the hits)
+                if (e instanceof net.minecraft.world.entity.LivingEntity le && sl.getBlockCollisions(le, le.getBoundingBox()).iterator().hasNext()) {
+                    le.hurt(sl.damageSources().generic(), CRUSH_DAMAGE);
+                }
+            }
+        } else {
+            // coming down on something that stands under the platform
+            for (Entity e : sl.getEntities(this, bb.inflate(0.0, 0.05, 0.0), x -> x instanceof net.minecraft.world.entity.LivingEntity)) {
+                if (e.getBoundingBox().minY < bb.minY && e.getBoundingBox().maxY > bb.minY + 0.05 && e.getBoundingBox().intersects(bb)) {
+                    ((net.minecraft.world.entity.LivingEntity) e).hurt(sl.damageSources().generic(), CRUSH_DAMAGE);
+                }
             }
         }
     }
