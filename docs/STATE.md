@@ -43,6 +43,10 @@ Merged into `dev` as PR 12 (merge commit `40d6b7b`, 2026-12-18 22:5x UTC), after
 
 Done on the branch (ran: `./gradlew build` 16 JUnit tests, `tools/run_gametests.sh` 8 GameTests passed): third strata block `btcf:deep_strata_stone` below y -40 (post-pass placed feature, vanilla deepslate kept in the middle), exposed diamond vein (custom feature, y -54 to -51), deep brown mushroom patches, biome spawn rules (no passive animals in desert, beach, river; no sheep or cows in swamp and jungles; horses in hills and snow). Follow-up (second PR): third-layer ore variants (8), swamp witch and fortress skeleton weights in code, mob caps 90/10, BTW CE strata textures with credit (ran: 17 JUnit, 11 GameTests). Not done: structure loot and block swaps, BTW surface features (wait for BTW blocks on `dev`). Needs a playtest in a generated world. Details: `docs/threads/port-worldgen.md`. Feature rows stay `todo` (tsv rows are per BTW block).
 
+## Power port (thread `port-power`, branch `claude/project-thread-2nrg7e`)
+
+Done on the branch (ran: `./gradlew build` 26 JUnit tests, `tools/run_gametests.sh` 21 GameTests passed, after merging `dev` at `942cb34`): axles (levels 0 to 3, whole-line recompute, 4th axle breaks), powered axle, gear box and redstone clutch (on 10 ticks, off 9, restart at 4), hand crank (48 ticks, breaks with 2 machines), the consumer interface (`MechanicalConsumer`, `MechPower`, `MechanicalConsumerBlock`, test block `mechanical_indicator`), wind mill, vertical wind mill and water wheel as entities (storm overpower after 600 ticks breaks the first machine at each axle end), BTW CE textures with credit. Rows flipped to `done`: axle, powered axle, gear box, clutch, hand crank. Not done: pulley, anchor, platform, recipes, mill dyeing, the real machines (they implement the interface), playtest of models and rendering. Details: `docs/threads/port-power.md`.
+
 ## Running or not started
 
 - M1 core rules (hardcore spawn, hunger/health/fat/gloom ladders, difficulty modes, commands): running, reads `data/player-systems.json`. Its branch was stacked on PR 2, so rebase or merge it onto `dev` (the package is now `btcf`). (per coordinator)

@@ -1,4 +1,5 @@
 {
+  "block.btcf.axle": "Axle",
   "block.btcf.deep_strata_coal_ore": "Deep Strata Coal Ore",
   "block.btcf.deep_strata_copper_ore": "Deep Strata Copper Ore",
   "block.btcf.deep_strata_diamond_ore": "Deep Strata Diamond Ore",
@@ -7,5 +8,21 @@
   "block.btcf.deep_strata_iron_ore": "Deep Strata Iron Ore",
   "block.btcf.deep_strata_lapis_ore": "Deep Strata Lapis Ore",
   "block.btcf.deep_strata_redstone_ore": "Deep Strata Redstone Ore",
-  "block.btcf.deep_strata_stone": "Deep Strata Stone"
+  "block.btcf.deep_strata_stone": "Deep Strata Stone",
+  "block.btcf.gear_box": "Gear Box",
+  "block.btcf.hand_crank": "Hand Crank",
+  "block.btcf.mechanical_indicator": "Mechanical Indicator",
+  "block.btcf.powered_axle": "Powered Axle",
+  "block.btcf.redstone_clutch": "Redstone Clutch",
+  "entity.btcf.vertical_windmill": "Vertical Windmill",
+  "entity.btcf.water_wheel": "Water Wheel",
+  "entity.btcf.windmill": "Windmill",
+  "item.btcf.gear": "Gear",
+  "item.btcf.sail": "Sail",
+  "item.btcf.vertical_windmill": "Vertical Windmill",
+  "item.btcf.water_wheel": "Water Wheel",
+  "item.btcf.windmill": "Windmill",
+  "message.btcf.mill.already_there": "There is already a mill here",
+  "message.btcf.mill.needs_vertical_axle": "Needs a column of 7 vertical axles",
+  "message.btcf.mill.not_enough_room": "Not enough free room around the axle"
 }
