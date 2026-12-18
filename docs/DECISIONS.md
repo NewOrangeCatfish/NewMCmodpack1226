@@ -36,7 +36,9 @@ Owner allowed `maven.minecraftforge.net`; it returns 200 (ran). The first Forge 
 
 ## Decision 2: translate the old code, or write new code from the ideas?
 
-### Recommendation (owner has not confirmed yet): write new code from the ideas, using the old code as the specification. Translate only small self-contained pieces.
+### Owner decision (2026-12-18, 22:07 local): CONFIRMED. Write new code from the ideas, using the old code as the specification. Translate only small self-contained pieces.
+
+Owner's words: new code from the ideas; the old code may be read or not, as needed; program absolutely everything about how the modpack works from scratch. He also asked for a list of every idea from the other ports (BTWR, Better Than Ocelots, the Forge 1.20.1 port) for him to review; study only, no copying of their code.
 
 Reasons:
 

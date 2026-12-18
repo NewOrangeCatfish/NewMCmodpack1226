@@ -34,7 +34,7 @@ Limits of this inventory (important):
 
 ## Systems BTW changes (from names and class folders)
 
-**Progression (achievement tabs, 154 total):** Getting Started 42, The Iron Age 51, Automation 30, End Game 15, Extras 16 (ran). Early names hint at the opening game: sharpening a stone, sticks and clubs, a bedroll, campfire cooking, "No More Punching", sunbaked clay, an oven, then iron tools (read: achievements.tsv). The tree is the best ordering guide for the port.
+**Progression (achievement tabs, 154 total):** Getting Started 42, The Iron Age 51, Automation 30, End Game 15, Extras 16 (ran, first count). A second script read from `BTWAchievements` gives 46 / 43 / 30 / 10 / 16 with 9 unplaced, so the tab split is uncertain until checked (unknown which is right). Early names hint at the opening game: sharpening a stone, sticks and clubs, a bedroll, campfire cooking, "No More Punching", sunbaked clay, an oven, then iron tools (read: achievements.tsv). The tree is the best ordering guide for the port.
 
 **Processing and crafting machines (14 crafting managers):** bulk crafting, campfire, cauldron, stoked cauldron, crucible, stoked crucible, hopper filtering, kiln, loom, mill stone, piston packing, saw, soulforge, turntable (ran: `btw/crafting/manager`).
 

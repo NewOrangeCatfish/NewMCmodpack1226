@@ -38,12 +38,14 @@ Not yet checked in a Claude Code on the web session; repeat there.
 ## Feature inventory (done today)
 
 - Source: BTW CE 3.1.1 jar from Modrinth, hash matches the API. Tables hold names and counts only. (ran)
-- 513 block names, 230 item names, 154 achievements (42 / 51 / 30 / 15 / 16 by tab), 118 system strings, 14 crafting-manager systems, 734 own classes. (ran)
+- 513 block names, 230 item names, 154 achievements (tab split uncertain: 42/51/30/15/16 by one count, 46/43/30/10/16 plus 9 unplaced by another; verify before using), 118 system strings, 14 crafting-manager systems, 734 own classes. (ran)
 - Gaps: recipes, numbers, world generation and vanilla patches are not in the tables. Needs decompiling BTW's own classes next. (unknown size)
 
 ## Open items
 
-1. Owner: confirm decision 2 (write new code from the ideas, old code as the specification). Recommendation is in DECISIONS.md.
+1. Decision 2 CONFIRMED by owner 2026-12-18 (new code from the ideas, old code as the specification). Overnight schedule NOT wanted; owner is trying a Claude Code Project (coordinator plus cloud threads) instead.
+1b. Owner is reviewing the readable feature list (Claude doc "Better Than Wolves feature list (to confirm)"). Default is: port everything; he will name what to skip.
+1c. TODO: build a list of ideas from BTWR, Better Than Ocelots and the Forge 1.20.1 port for the owner to review (study only, no code copied).
 2. Owner: Claude Code on the web needs the repo connected and the setup script (`tools/setup-cloud-env.sh`) in its environment, plus the Forge host allowed there too. Not verified. (unknown)
 3. Owner: decide overnight mode (see the chat reply). No scheduled task exists.
 4. Owner: PC playtest folder and Java 17 JDK, only when he wants to run the game.
