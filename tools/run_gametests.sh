@@ -4,6 +4,8 @@
 # Usage (from repo root): tools/run_gametests.sh
 set -uo pipefail
 mkdir -p build
+# A world left over from an earlier run changes weather, time and loaded entities and made 3 power tests fail (ran). Start clean.
+rm -rf run/world
 LOG=build/gametest.log
 ./gradlew runGameTestServer --no-daemon 2>&1 | tee "$LOG"
 STATUS=${PIPESTATUS[0]}

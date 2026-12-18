@@ -168,7 +168,7 @@ public class RecipeGameTests {
         ConditionalRecipe r = BtcfRecipeSerializers.CONDITIONAL.fromJson(new ResourceLocation(BtcfInfo.MOD_ID, "test/conditional"), wrapper);
         helper.assertTrue(r.inner() != null && r.getResultItem(helper.getLevel().registryAccess()).is(Items.STONE_PICKAXE), "inner result");
         helper.assertTrue(!io.github.neworangecatfish.btcf.recipe.RecipeConditions.value("CanMakeEasyStoneTools", helper.getLevel()),
-                "unregistered parameter must be false");
+                "parameter is false in the standard mode");
         helper.assertTrue(io.github.neworangecatfish.btcf.recipe.RecipeConditions.test("CanMakeEasyStoneTools", false, helper.getLevel()),
                 "must_be false is met while the parameter is false");
         // the wrapper only matches while the condition holds: a crafting grid with the right items
@@ -192,7 +192,8 @@ public class RecipeGameTests {
         try {
             helper.assertTrue(!r.matches(grid, helper.getLevel()), "must not match while the parameter is true");
         } finally {
-            io.github.neworangecatfish.btcf.recipe.RecipeConditions.register("CanMakeEasyStoneTools", lvl -> false);
+            // restore the real condition (it follows the difficulty mode, registered by the M1 rules)
+            io.github.neworangecatfish.btcf.difficulty.DifficultyRecipeConditions.registerAll();
         }
         helper.succeed();
     }

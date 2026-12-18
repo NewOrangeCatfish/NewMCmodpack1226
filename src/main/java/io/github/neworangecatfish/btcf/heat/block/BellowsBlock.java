@@ -130,7 +130,12 @@ public class BellowsBlock extends HorizontalDirectionalBlock implements Mechanic
         if (!isFire(level.getBlockState(firePos))) return false;
         BlockState below = level.getBlockState(firePos.below());
         if (!below.is(HeatRegistry.HIBACHI.get()) || !below.getValue(HibachiBlock.LIT)) return false;
+        boolean alreadyStoked = level.getBlockState(firePos).is(HeatRegistry.STOKED_FIRE.get());
         level.setBlock(firePos, HeatRegistry.STOKED_FIRE.get().defaultBlockState(), 3);
+        if (!alreadyStoked) {
+            // achievement hook (docs/advancement-events.md): credit the players around the fire
+            io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.fireNear(level, firePos, 16.0, "stoke_fire", java.util.Map.of());
+        }
         return true;
     }
 }
