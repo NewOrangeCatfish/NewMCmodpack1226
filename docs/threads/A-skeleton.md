@@ -8,7 +8,7 @@ Branch `claude/project-thread-vtghjc`, draft PR. Date 2026-12-18. Tags: (ran) me
 - Empty mod class `NbtwMod`, pure constants `NbtwInfo`. No BTW feature ported.
 - Tests: 4 JUnit tests (`NbtwInfoTest`) and 2 GameTests (`SkeletonGameTests`, template `nbtw:empty` from `data/nbtw/structures/empty.nbt`, made by `tools/make_empty_structure.py`).
 - `tools/run_gametests.sh` runs `runGameTestServer` and fails unless at least 1 test ran and all passed. The build fails if JUnit runs 0 tests.
-- `.github/workflows/build.yml`: builds, runs JUnit and GameTests, uploads the jar (artifact `nbtw-jar`) and test reports. Triggers: pull_request, push to `claude/**`, manual. No release, no secrets. **The workflow has not run yet.** (unknown)
+- `.github/workflows/build.yml`: builds, runs JUnit and GameTests, uploads the jar (artifact `nbtw-jar`) and test reports. Triggers: pull_request, push to `claude/**`, manual. No release, no secrets. **The workflow ran on GitHub for this PR: both runs (push, pull_request) succeeded in about 7 to 8 minutes, JUnit and GameTest steps passed, artifacts `nbtw-jar` (5.4 KB) and `test-reports` uploaded.** (ran)
 - `settings.gradle`: the MDK's foojay resolver plugin is removed (api.foojay.io is blocked).
 
 ## Results (ran)
@@ -25,7 +25,7 @@ Branch `claude/project-thread-vtghjc`, draft PR. Date 2026-12-18. Tags: (ran) me
 - Setup script cached: (unknown) this session did not show whether it came from a cache; the JDK 8 and 17 were already present at start.
 
 ## Next
-- Owner or coordinator: check that the workflow runs on GitHub (needs Actions enabled). Setup-java installs 8, 17, 25 and passes them to Gradle via `-Dorg.gradle.java.installations.fromEnv`; not yet proven.
+- CI proven: setup-java installs 8, 17, 25 and passes them to Gradle via `-Dorg.gradle.java.installations.fromEnv`. (ran)
 - Update `tools/setup-cloud-env.sh`, `docs/CODE_PROJECT_SETUP.md` and `CLAUDE.md` toolchain line to mention JDK 25 (not my files).
 - Features can now add GameTests in `src/main/java/.../gametest/` and flip rows to `done` only after `tools/run_gametests.sh` passes.
 - `mod_license` is "All Rights Reserved" (MDK default), owner to choose. (unknown)
