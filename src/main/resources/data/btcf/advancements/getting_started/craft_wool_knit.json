@@ -1,0 +1,39 @@
+{
+  "parent": "btcf:getting_started/craft_knitting_needles",
+  "display": {
+    "icon": {
+      "item": "minecraft:white_wool"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.craft_wool_knit.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.craft_wool_knit.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "item_eaten",
+        "item": {
+          "items": [
+            "btcf:knitting"
+          ]
+        },
+        "requires": [
+          "btcf:getting_started/craft_knitting_needles"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

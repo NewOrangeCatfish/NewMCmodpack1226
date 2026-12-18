@@ -1,0 +1,45 @@
+{
+  "parent": "btcf:extras/possess_sheep",
+  "display": {
+    "icon": {
+      "item": "minecraft:lead"
+    },
+    "title": {
+      "translate": "advancements.btcf.extras.lead_possessed_sheep.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.extras.lead_possessed_sheep.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "entity_interacted",
+        "facts": {
+          "entity": "minecraft:sheep",
+          "sheared": "false",
+          "fully_possessed": "true"
+        },
+        "item": {
+          "items": [
+            "minecraft:lead"
+          ],
+          "allow_empty": true
+        },
+        "requires": [
+          "btcf:extras/possess_sheep"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

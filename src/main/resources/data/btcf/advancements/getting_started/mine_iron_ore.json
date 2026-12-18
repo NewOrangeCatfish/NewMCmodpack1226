@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:getting_started/craft_sharp_stone",
+  "display": {
+    "icon": {
+      "item": "minecraft:raw_iron"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.mine_iron_ore.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.mine_iron_ore.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:iron_ore_chunk"
+        ],
+        "requires": [
+          "btcf:getting_started/craft_sharp_stone"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

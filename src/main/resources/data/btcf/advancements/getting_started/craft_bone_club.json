@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:getting_started/find_bones",
+  "display": {
+    "icon": {
+      "item": "minecraft:bone"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.craft_bone_club.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.craft_bone_club.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:bone_club"
+        ],
+        "requires": [
+          "btcf:getting_started/find_bones"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

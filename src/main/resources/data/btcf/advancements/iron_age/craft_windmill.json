@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/craft_sail",
+  "display": {
+    "icon": {
+      "item": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.craft_windmill.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.craft_windmill.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:wind_mill"
+        ],
+        "requires": [
+          "btcf:iron_age/craft_sail"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}
