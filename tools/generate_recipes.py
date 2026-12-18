@@ -34,11 +34,14 @@ FOLDER = {"cauldron": "cauldron", "stoked-cauldron": "stoked_cauldron", "crucibl
           "saw": "saw", "turntable": "turntable", "piston-packing": "piston_packing",
           "hopper-filtering": "hopper_filtering", "soulforge": "soulforge", "log-chopping": "log_chopping",
           "shaped-crafting": "crafting/shaped", "shapeless-crafting": "crafting/shapeless",
-          "smelting": "smelting", "campfire": "campfire"}
+          "smelting": "smelting", "campfire": "campfire", "custom-crafting": "crafting/custom"}
 TYPE = {"kiln": "btcf:kiln", "saw": "btcf:saw", "turntable": "btcf:turntable", "piston-packing": "btcf:piston_packing",
         "hopper-filtering": "btcf:hopper_filtering", "soulforge": "btcf:soulforge", "log-chopping": "btcf:log_chopping",
         "shaped-crafting": "minecraft:crafting_shaped", "shapeless-crafting": "minecraft:crafting_shapeless",
-        "smelting": "minecraft:smelting", "campfire": "minecraft:campfire_cooking"}
+        "smelting": "minecraft:smelting", "campfire": "minecraft:campfire_cooking",
+        "custom-crafting": "btcf:custom_crafting"}
+# custom grid classes: BTW class -> (btcf type, colour mode)
+WOOL_SHAPED_MODE = {"WoolArmorRecipe": "armor", "WoolBlockRecipe": "block"}
 TYPE.update(BULK)
 FURNACE_BASE_COOK = 400      # BTW furnace: 400 << shift (read, data/machines.json furnace_vanilla_changes)
 CAMPFIRE_COOK = 4800         # BTW campfire cook_ticks (read, data/machines.json campfire)
@@ -212,6 +215,9 @@ class Gen:
             getattr(self, "sys_" + system.replace("-", "_"))(system, data["rows"])
             ms = self.manifest_systems[system]
             ms["generated"] = len(ms["ids"])
+        recipe_tags = dict(self.ids.tags_used)
+        self.gen_tags(jload(os.path.join(ROOT, "data", "tags.json")))
+        self.ids.tags_used = recipe_tags
         self.removed_vanilla(jload(os.path.join(DATA, "removed-vanilla.json"))["rows"])
         self.custom_deferred(jload(os.path.join(DATA, "custom-crafting.json")))
 
@@ -358,9 +364,36 @@ class Gen:
                 self.emit_conditional(system, n, row, wrapped)
                 continue
             if row.get("custom_class"):
-                self.deferred.append({"system": system, "class": row["custom_class"], "output": row["output"],
-                                      "emitted_as": "plain shaped recipe, result is the first variant"})
+                mode = WOOL_SHAPED_MODE[row["custom_class"]]    # KeyError = a new custom class needs code
+                body["type"] = "btcf:wool_shaped"
+                body["colour_mode"] = mode
+                self.deferred.append({"system": system, "class": row["custom_class"], "type": "btcf:wool_shaped",
+                                      "colour_mode": mode})
             self.emit(system, n, row, body)
+
+    # custom grid recipes that are registered directly (no pattern): data in code, so the JSON names the parts
+    def sys_custom_crafting(self, system, rows):
+        specs = {
+            "KnittingRecipe": ("knitting", OrderedDict(
+                type="btcf:knitting",
+                needles=self.custom_ing({"item": "btw:knittingNeedles"}),
+                wool=self.custom_ing({"tag": "wools"}),
+                result=self.custom_ing({"item": "btw:knitting"}), damage=599)),
+            "FishingRodBaitingRecipe": ("fishing_rod_baiting", OrderedDict(
+                type="btcf:fishing_rod_baiting",
+                rod=self.custom_ing({"item": "vanilla:fishing_rod"}),
+                bait=self.custom_ing({"tag": "fishingBait"}),
+                result=self.custom_ing({"item": "btw:baitedFishingRod"}))),
+        }
+        for n, row in enumerate(rows):
+            name, body = specs[row["class"]]
+            body["btcf"] = self.meta(row)
+            items, tags = self.needs(body)
+            body["conditions"] = self.conditions(items, tags)
+            rel = f"btcf/recipes/crafting/custom/{name}.json"
+            self.files[rel] = body
+            self.manifest_systems[system]["needs"][f"btcf:crafting/custom/{name}"] = {"items": items, "tags": tags}
+            self.manifest_systems[system]["ids"].append(f"btcf:crafting/custom/{name}")
 
     def emit_conditional(self, system, order, row, wrapped):
         hint = wrapped["recipe"]["result"].get("item", "x")
@@ -398,6 +431,41 @@ class Gen:
 
     def sys_campfire(self, system, rows):
         self.cooking(system, rows, lambda r: CAMPFIRE_COOK)
+
+    # ---------- item tags (members of BTWTags)
+    def gen_tags(self, data):
+        self.tag_files = []
+        for t in data["tags"]:
+            values, seen = [], set()
+
+            def add(v):
+                key = v if isinstance(v, str) else v["id"]
+                if key not in seen:
+                    seen.add(key)
+                    values.append(v)
+
+            for e in t["entries"]:
+                if "tag" in e:
+                    ref = {"tag": self.ids.tag(e["tag"] if "[" in e["tag"] else e["tag"])}
+                    ref = {"tag": self.ids.tag_ids().get(e["tag"]) or self.ids.tag(e["tag"])}
+                else:
+                    ref = self.ids.resolve(e)
+                members = []
+                if "tag" in ref:
+                    members.append("#" + ref["tag"])
+                elif "any" in ref:
+                    members += ref["any"]
+                else:
+                    members.append(ref["id"])
+                for m in members:
+                    # our own ids and tags may not exist yet: optional entries
+                    add({"id": m, "required": False} if "btcf:" in m else m)
+            rel = f"btcf/tags/items/{t['id']}.json"
+            body = OrderedDict(values=values)
+            if t.get("note"):
+                body["btcf"] = {"note": t["note"]}
+            self.files[rel] = body
+            self.tag_files.append("btcf:" + t["id"])
 
     # ---------- removed vanilla recipes
     REMOVE_IDS = {
@@ -455,6 +523,7 @@ class Gen:
                                    unknown_rows=unknown)
 
     def custom_deferred(self, data):
+        # what each custom class became (the rows of WoolArmor/WoolBlock were recorded where they were emitted)
         for c in data["classes"]:
             self.deferred.append({"class": c["class"], "kind": c["kind"], "behaviour": c["behaviour"]})
 
@@ -465,7 +534,8 @@ class Gen:
         m["note"] = "Do not edit. Counts and ids of the generated recipe files; read by tests."
         m["systems"] = self.manifest_systems
         m["removed_vanilla"] = self.removed
-        m["deferred_custom_classes"] = self.deferred
+        m["custom_classes"] = self.deferred
+        m["tags"] = OrderedDict(count=len(self.tag_files), ids=self.tag_files)
         m["unresolved_ids"] = OrderedDict(sorted(self.ids.unresolved.items()))
         m["notes"] = sorted(set(self.notes))
         used = OrderedDict(sorted(self.ids.used.items()))
@@ -473,6 +543,7 @@ class Gen:
         m["btcf_tags_referenced"] = OrderedDict(sorted(self.ids.tags_used.items()))
         m["totals"] = OrderedDict(
             recipe_files=sum(1 for p in self.files if p.startswith("btcf/recipes/")),
+            tag_files=len(self.tag_files),
             vanilla_overrides=sum(1 for p in self.files if p.startswith("minecraft/recipes/")),
             source_rows=sum(s["source_rows"] for s in self.manifest_systems.values()) + self.removed["source_rows"],
             skipped_rows=sum(sum(s["skipped"].values()) for s in self.manifest_systems.values()))
@@ -490,6 +561,21 @@ def main():
     g.files["btcf/recipe_manifest.json"] = g.manifest()
     rendered = {rel: dumps(js) for rel, js in g.files.items()}
     managed = [os.path.join(OUT, "btcf", "recipes"), os.path.join(OUT, "minecraft", "recipes")]
+    # Tag files are shared with the other threads (they keep hand-written ones in the same folder), so the generator owns
+    # only the tag files the previous manifest lists, and refuses to overwrite a hand-written tag that has members.
+    mp = os.path.join(OUT, "btcf", "recipe_manifest.json")
+    old_tags = set()
+    if os.path.exists(mp):
+        with open(mp, encoding="utf-8") as f:
+            old_tags = {"btcf/tags/items/" + i.split(":", 1)[1] + ".json" for i in json.load(f).get("tags", {}).get("ids", [])}
+    tag_rels = [r for r in rendered if r.startswith("btcf/tags/items/")]
+    for rel in tag_rels:
+        p = os.path.join(OUT, rel)
+        if os.path.exists(p) and rel not in old_tags:
+            with open(p, encoding="utf-8") as f:
+                if json.load(f).get("values"):
+                    print("TAG CLASH: a hand-written tag with members already exists:", rel)
+                    sys.exit(1)
     if check:
         existing = {}
         for base in managed:
@@ -497,7 +583,10 @@ def main():
                 for f in fn:
                     p = os.path.join(dp, f)
                     existing[os.path.relpath(p, OUT).replace(os.sep, "/")] = open(p, encoding="utf-8").read()
-        mp = os.path.join(OUT, "btcf", "recipe_manifest.json")
+        for rel in set(tag_rels) | old_tags:
+            p = os.path.join(OUT, rel)
+            if os.path.exists(p):
+                existing[rel] = open(p, encoding="utf-8").read()
         if os.path.exists(mp):
             existing["btcf/recipe_manifest.json"] = open(mp, encoding="utf-8").read()
         bad = [p for p in set(rendered) | set(existing) if rendered.get(p) != existing.get(p)]
@@ -508,6 +597,9 @@ def main():
         return
     for base in managed:
         shutil.rmtree(base, ignore_errors=True)
+    for rel in old_tags:
+        if os.path.exists(os.path.join(OUT, rel)):
+            os.remove(os.path.join(OUT, rel))
     for rel, text in rendered.items():
         p = os.path.join(OUT, rel)
         os.makedirs(os.path.dirname(p), exist_ok=True)

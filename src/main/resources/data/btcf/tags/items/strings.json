@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#btcf:strings/fine",
+   "required": false
+  },
+  {
+   "id": "btcf:hemp_fibers",
+   "required": false
+  }
+ ]
+}

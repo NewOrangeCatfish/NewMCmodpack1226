@@ -3,7 +3,7 @@
  "category": "misc",
  "ingredients": [
   {
-   "tag": "forge:dyes/light_blue"
+   "tag": "btcf:dyes/light_blue"
   },
   {
    "item": "btcf:candle"
@@ -23,6 +23,13 @@
   {
    "type": "forge:item_exists",
    "item": "btcf:candle"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:dyes/light_blue"
+   }
   }
  ]
 }

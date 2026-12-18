@@ -16,7 +16,7 @@
    "item": "minecraft:redstone"
   },
   "Y": {
-   "tag": "btcf:stone_brick_items"
+   "tag": "btcf:bricks/stone"
   },
   "Z": {
    "item": "btcf:soul_urn"

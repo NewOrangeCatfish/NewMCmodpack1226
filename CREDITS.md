@@ -30,6 +30,7 @@ Owner decision (2026-12-19, see `docs/DECISIONS.md`): BTW CE art, textures, soun
 | `src/main/resources/assets/btcf/textures/entity/windmill_cloth.png`, `windmill_wood_horizontal.png`, `windmill_wood_vertical.png` | Mill sail and arm textures | BTW CE 3.1.1 `assets/btw/textures/entity/` (CC BY 4.0) | Copied unchanged; the box models that use them are our own |
 | `src/main/resources/assets/btcf/textures/block/` `hibachi*.png`, `bellows*.png`, `cauldron*.png`, `crucible*.png`, `loose_brick.png`, `kiln_cooking_overlay_1..7.png`, `oven*.png`, `campfire*.png`, `burned_campfire.png`, `soulforge_{front,side,top}.png`, `stoked_fire_base_{0,1}.png` (+ `.mcmeta` for the animated ones) | Block textures of the heat and cooking machines | BTW CE 3.1.1 `assets/btw/textures/blocks/` (CC BY 4.0) | Copied unchanged by `tools/gen_heat_assets.py`, same file names as in BTW |
 | `src/main/resources/assets/btcf/textures/gui/cooking_vessel.png`, `soulforge.png` | Cauldron/crucible and soulforge screens | BTW CE 3.1.1 `assets/btw/textures/gui/` (CC BY 4.0) | Copied unchanged |
+| `src/main/resources/assets/btcf/textures/{block,item,models/armor}/*`, `src/main/resources/assets/btcf/sounds/block/*` (except the rows above) | All other block and item textures, armour layers and block sounds of the BTW block and item registry | BTW CE 3.1.1 `assets/btw/textures/`, `assets/btw/sound/block/` (CC BY 4.0) | Copied unchanged; folders renamed (`blocks` to `block`, `items` to `item`), files keep their names. 129 files carry per-file MIT notices from other mods (Better with Mods, Create, Create: Crafts and Additions, Farmer's Delight, Variant Crafting Tables); the full per-file list with licence and source path is `docs/assets-register.tsv`, written by `tools/gen_registry.py`. `textures/block/placeholder.png` and the two `legacy_stone_and_oak_*` blocks use a generated stand-in (ours, MIT). Some BTW CE textures may be edits of Mojang textures; that is not checked (unknown). |
 
 ## Minecraft
 Minecraft code, jars, textures and sounds belong to Mojang/Microsoft and are never stored in this repo. The Minecraft EULA is never accepted by automation.
@@ -37,3 +38,4 @@ Minecraft code, jars, textures and sounds belong to Mojang/Microsoft and are nev
 ## Other
 - JEI (Just Enough Items) is an optional dependency, not bundled.
 - Code and data written for this repo are MIT licensed, see `LICENSE`.
+- `recipe/logic/WoolColors.java`: colour table and nearest-colour search translated from BTW CE `WoolItem` (CC BY 4.0).

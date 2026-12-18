@@ -1,0 +1,40 @@
+{
+ "values": [
+  {
+   "id": "#btcf:loose_cobblestones",
+   "required": false
+  },
+  {
+   "id": "#btcf:loose_cobblestone_slabs",
+   "required": false
+  },
+  {
+   "id": "#btcf:loose_cobblestone_stairs",
+   "required": false
+  },
+  {
+   "id": "#btcf:loose_stone_bricks",
+   "required": false
+  },
+  {
+   "id": "#btcf:loose_stone_brick_slabs",
+   "required": false
+  },
+  {
+   "id": "#btcf:loose_stone_brick_stairs",
+   "required": false
+  },
+  {
+   "id": "#btcf:loose_bricks",
+   "required": false
+  },
+  {
+   "id": "#btcf:loose_nether_bricks",
+   "required": false
+  },
+  {
+   "id": "btcf:idle_loose_oven",
+   "required": false
+  }
+ ]
+}

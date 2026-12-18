@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "btcf:planter",
+   "required": false
+  },
+  {
+   "id": "btcf:planter_soul_sand",
+   "required": false
+  },
+  {
+   "id": "btcf:planter_with_soil",
+   "required": false
+  }
+ ]
+}

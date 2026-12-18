@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:shears",
+  {
+   "id": "btcf:diamond_shears",
+   "required": false
+  }
+ ]
+}

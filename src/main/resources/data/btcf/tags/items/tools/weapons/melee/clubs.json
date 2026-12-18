@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "btcf:bone_club",
+   "required": false
+  },
+  {
+   "id": "btcf:wooden_club",
+   "required": false
+  }
+ ]
+}

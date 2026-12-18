@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "btcf:block/creeper_oyster_block"
+ }
+}

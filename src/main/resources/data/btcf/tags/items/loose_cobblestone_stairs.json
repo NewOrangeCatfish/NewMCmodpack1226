@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "btcf:loose_cobblestone_stairs",
+   "required": false
+  },
+  {
+   "id": "btcf:loose_cobbled_deepslate_stairs",
+   "required": false
+  },
+  {
+   "id": "btcf:loose_cobbled_blackstone_stairs",
+   "required": false
+  },
+  {
+   "id": "btcf:loose_white_cobble_stairs",
+   "required": false
+  }
+ ]
+}

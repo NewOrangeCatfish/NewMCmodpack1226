@@ -365,9 +365,12 @@ public class HeatGameTests {
         h.assertBlockState(pos, s -> s.getValue(CampfireBlock.LEVEL) == 1, () -> "small fire while warming up");
         for (int i = 0; i < 200; i++) be.tickOnce(level, abs);
         h.assertBlockState(pos, s -> s.getValue(CampfireBlock.LEVEL) >= 2, () -> "medium or large after 200 ticks");
+        // btcf:burned_meat exists now (blocks/items thread), so a large fire burns food instead of cooking it:
+        // drop to a medium fire (burn below the blaze level) before the beef goes on
+        be.fire().load(true, 2000, 300, 0);
         be.setHeld(new ItemStack(Items.BEEF));
         for (int i = 0; i < 4800; i++) {
-            if (be.fire().burn() < 1000) be.fire().load(true, 4000, 300, 0); // keep it burning, test only
+            if (be.fire().burn() < 1000) be.fire().load(true, 2000, 300, 0); // keep it burning at medium, test only
             be.tickOnce(level, abs);
         }
         h.assertTrue(be.held().is(Items.COOKED_BEEF), "beef cooked after 4800 ticks (held: " + be.held() + ")");

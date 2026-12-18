@@ -8,7 +8,7 @@
  ],
  "key": {
   "#": {
-   "tag": "minecraft:logs"
+   "tag": "btcf:logs"
   },
   "X": {
    "item": "minecraft:stick"
@@ -25,6 +25,13 @@
   {
    "type": "forge:item_exists",
    "item": "btcf:gear"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:logs"
+   }
   }
  ]
 }

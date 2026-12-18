@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "btcf:wool_boots",
+   "required": false
+  },
+  {
+   "id": "btcf:wool_leggings",
+   "required": false
+  },
+  {
+   "id": "btcf:wool_chest",
+   "required": false
+  },
+  {
+   "id": "btcf:wool_helmet",
+   "required": false
+  }
+ ]
+}

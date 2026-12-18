@@ -3,7 +3,7 @@
  "order": 0,
  "inputs": [
   {
-   "tag": "btcf:whole_leathers"
+   "tag": "btcf:leathers/whole"
   }
  ],
  "outputs": [

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "powered=false": {
+   "model": "btcf:block/steel_pressure_plate"
+  },
+  "powered=true": {
+   "model": "btcf:block/steel_pressure_plate_down"
+  }
+ }
+}

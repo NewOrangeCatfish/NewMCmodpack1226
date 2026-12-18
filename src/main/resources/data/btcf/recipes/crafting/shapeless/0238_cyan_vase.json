@@ -3,7 +3,7 @@
  "category": "misc",
  "ingredients": [
   {
-   "tag": "forge:dyes/cyan"
+   "tag": "btcf:dyes/cyan"
   },
   {
    "item": "btcf:vase"
@@ -23,6 +23,13 @@
   {
    "type": "forge:item_exists",
    "item": "btcf:vase"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:dyes/cyan"
+   }
   }
  ]
 }

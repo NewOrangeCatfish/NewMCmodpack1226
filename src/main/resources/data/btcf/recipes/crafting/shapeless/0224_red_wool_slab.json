@@ -3,7 +3,7 @@
  "category": "misc",
  "ingredients": [
   {
-   "tag": "forge:dyes/red"
+   "tag": "btcf:dyes/red"
   },
   {
    "item": "btcf:white_wool_slab"
@@ -23,6 +23,13 @@
   {
    "type": "forge:item_exists",
    "item": "btcf:white_wool_slab"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:dyes/red"
+   }
   }
  ]
 }

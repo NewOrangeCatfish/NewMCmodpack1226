@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "btcf:block/infernal_enchanter",
+  "top": "btcf:block/infernal_enchanter_top",
+  "bottom": "btcf:block/infernal_enchanter_bottom"
+ }
+}

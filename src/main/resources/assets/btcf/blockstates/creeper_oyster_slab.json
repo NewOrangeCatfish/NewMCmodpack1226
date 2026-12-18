@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "btcf:block/creeper_oyster_slab"
+  },
+  "type=top": {
+   "model": "btcf:block/creeper_oyster_slab_top"
+  },
+  "type=double": {
+   "model": "btcf:block/creeper_oyster_slab_double"
+  }
+ }
+}

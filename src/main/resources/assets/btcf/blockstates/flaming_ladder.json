@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "btcf:block/flaming_ladder"
+  },
+  "facing=east": {
+   "model": "btcf:block/flaming_ladder",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "btcf:block/flaming_ladder",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "btcf:block/flaming_ladder",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "values": [
+  {
+   "id": "#btcf:tools/firestarters/low_quality",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/firestarters/high_quality",
+   "required": false
+  },
+  "minecraft:fire_charge"
+ ]
+}

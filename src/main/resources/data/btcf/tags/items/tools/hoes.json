@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#btcf:tools/hoes/low_quality",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/hoes/high_quality",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "values": [
+  "minecraft:leather_helmet",
+  "minecraft:chainmail_helmet",
+  "minecraft:iron_helmet",
+  "minecraft:golden_helmet",
+  "minecraft:diamond_helmet",
+  {
+   "id": "btcf:wool_helmet",
+   "required": false
+  },
+  {
+   "id": "btcf:padded_helmet",
+   "required": false
+  },
+  {
+   "id": "btcf:tanned_leather_helmet",
+   "required": false
+  },
+  {
+   "id": "btcf:gimp_helmet",
+   "required": false
+  },
+  {
+   "id": "btcf:plate_helmet",
+   "required": false
+  }
+ ]
+}

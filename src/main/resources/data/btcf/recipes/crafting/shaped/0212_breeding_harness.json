@@ -11,7 +11,7 @@
    "item": "btcf:leather_strap"
   },
   "L": {
-   "tag": "btcf:tanned_leathers"
+   "tag": "btcf:leathers/tanned"
   }
  },
  "result": {
@@ -33,7 +33,7 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:tanned_leathers"
+    "tag": "btcf:leathers/tanned"
    }
   }
  ]
