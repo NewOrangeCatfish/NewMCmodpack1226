@@ -177,6 +177,7 @@ MOB_TYPES = {
     "SheepEntity": "sheep", "CowEntity": "cow", "ChickenEntity": "chicken", "WolfEntity": "wolf",
     "MooshroomEntity": "mooshroom", "SnowGolemEntity": "snow_golem", "OcelotEntity": "ocelot",
     "IronGolemEntity": "iron_golem", "VillagerEntity": "villager",
+    "BTWSquidEntity": "squid", "BTWCaveSpiderEntity": "cave_spider",  # BTW replaces these two, we change the vanilla ones
 }
 # 1.6.4 movement speeds of these mobs are on another scale in 1.20.1 (spider 0.8 vs 0.3 and so on) or are
 # shared with a mob that 1.20.1 splits up, so the speed is not copied (inferred, not verifiable in the jar).

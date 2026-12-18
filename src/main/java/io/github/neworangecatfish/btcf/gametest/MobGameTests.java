@@ -52,7 +52,7 @@ public class MobGameTests {
     @GameTest(template = "empty")
     public static void dataIsLoaded(GameTestHelper helper) {
         helper.assertTrue(MobDropManager.INSTANCE.ruleCount() == 33, "33 mob drop rules, got " + MobDropManager.INSTANCE.ruleCount());
-        helper.assertTrue(MobModEvents.appliedAttributes() == 36, "36 attribute values applied, got " + MobModEvents.appliedAttributes());
+        helper.assertTrue(MobModEvents.appliedAttributes() == 38, "38 attribute values applied, got " + MobModEvents.appliedAttributes());
         int top = 0;
         for (String name : BtcfVillagers.PROFESSIONS) {
             TradeData.Profession p = TradeManager.INSTANCE.profession(name);
@@ -107,6 +107,7 @@ public class MobGameTests {
         near(helper, 100.0, helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, POS).getMaxHealth(), "iron golem health");
         near(helper, 26.0, helper.spawnWithNoFreeWill(EntityType.WITCH, POS).getMaxHealth(), "witch health");
         near(helper, 40.0, helper.spawnWithNoFreeWill(EntityType.ENDERMAN, POS).getMaxHealth(), "enderman health");
+        near(helper, 20.0, helper.spawnWithNoFreeWill(EntityType.SQUID, POS).getMaxHealth(), "squid health");
         near(helper, 0.25, helper.spawnWithNoFreeWill(EntityType.CREEPER, POS).getAttributeValue(Attributes.MOVEMENT_SPEED), "creeper speed");
         helper.succeed();
     }
