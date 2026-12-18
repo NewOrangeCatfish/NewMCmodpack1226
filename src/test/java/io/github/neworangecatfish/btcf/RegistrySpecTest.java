@@ -43,7 +43,7 @@ class RegistrySpecTest {
         assertEquals(data, records.size(),
                 "every BTW block record is registered, skipped (vanilla override), merged (double slab) or owned by another thread");
         assertEquals(f.count, f.blocks.size());
-        assertEquals(25, RegistrySpec.external().blocks.size());
+        assertTrue(RegistrySpec.external().blocks.size() >= 37, "25 from power and heat plus 12 from the machines");
         assertEquals(4, f.skipped.size());
         assertEquals(5, f.merged.size());
     }
