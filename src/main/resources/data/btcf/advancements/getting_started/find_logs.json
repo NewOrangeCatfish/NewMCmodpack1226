@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:getting_started/craft_stone_axe",
+  "display": {
+    "icon": {
+      "item": "minecraft:oak_log"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.find_logs.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.find_logs.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "tags": [
+          "minecraft:logs"
+        ],
+        "requires": [
+          "btcf:getting_started/craft_stone_axe"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

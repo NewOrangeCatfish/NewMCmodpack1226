@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:end_game/craft_steel",
+  "display": {
+    "icon": {
+      "item": "minecraft:enchanting_table"
+    },
+    "title": {
+      "translate": "advancements.btcf.end_game.craft_infernal_enchanter.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.end_game.craft_infernal_enchanter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:infernal_enchanter"
+        ],
+        "requires": [
+          "btcf:end_game/craft_steel"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

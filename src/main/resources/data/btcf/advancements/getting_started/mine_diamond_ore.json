@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:getting_started/craft_iron_chisel",
+  "display": {
+    "icon": {
+      "item": "minecraft:diamond"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.mine_diamond_ore.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.mine_diamond_ore.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "minecraft:diamond"
+        ],
+        "requires": [
+          "btcf:getting_started/craft_iron_chisel"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

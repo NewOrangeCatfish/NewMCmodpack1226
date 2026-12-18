@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/craft_turntable",
+  "display": {
+    "icon": {
+      "item": "minecraft:clay"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.spin_pottery.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.spin_pottery.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:unfired_pottery"
+        ],
+        "requires": [
+          "btcf:iron_age/craft_turntable"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

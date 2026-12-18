@@ -1,0 +1,34 @@
+{
+  "parent": "btcf:extras/possess_chicken",
+  "display": {
+    "icon": {
+      "item": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancements.btcf.extras.possessed_chicken_explodes.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.extras.possessed_chicken_explodes.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "chicken_explodes",
+        "requires": [
+          "btcf:extras/possess_chicken"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}
