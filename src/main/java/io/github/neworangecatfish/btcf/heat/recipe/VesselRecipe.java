@@ -13,7 +13,7 @@ import net.minecraft.world.item.crafting.Ingredient;
  * together. An input is satisfied when the vessel holds at least {@code count} items matching the ingredient;
  * for a tag ingredient the count must come from one single member item. First matching recipe wins (order matters).
  */
-public final class VesselRecipe {
+public final class VesselRecipe implements VesselMatch {
     public record Input(Ingredient ingredient, int count) {}
 
     private final List<Input> inputs;
@@ -26,6 +26,7 @@ public final class VesselRecipe {
 
     public List<Input> inputs() { return inputs; }
 
+    @Override
     public List<ItemStack> outputs() { return outputs.stream().map(ItemStack::copy).toList(); }
 
     public boolean matches(List<ItemStack> contents) {
@@ -33,6 +34,7 @@ public final class VesselRecipe {
     }
 
     /** Removes the inputs from the given slot list. Returns false (and changes nothing) when it does not match. */
+    @Override
     public boolean consume(List<ItemStack> contents) {
         Map<Integer, Integer> plan = plan(contents);
         if (plan == null) return false;
