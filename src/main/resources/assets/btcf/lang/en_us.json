@@ -1,3 +1,11 @@
 {
+  "block.btcf.deep_strata_coal_ore": "Deep Strata Coal Ore",
+  "block.btcf.deep_strata_copper_ore": "Deep Strata Copper Ore",
+  "block.btcf.deep_strata_diamond_ore": "Deep Strata Diamond Ore",
+  "block.btcf.deep_strata_emerald_ore": "Deep Strata Emerald Ore",
+  "block.btcf.deep_strata_gold_ore": "Deep Strata Gold Ore",
+  "block.btcf.deep_strata_iron_ore": "Deep Strata Iron Ore",
+  "block.btcf.deep_strata_lapis_ore": "Deep Strata Lapis Ore",
+  "block.btcf.deep_strata_redstone_ore": "Deep Strata Redstone Ore",
   "block.btcf.deep_strata_stone": "Deep Strata Stone"
 }

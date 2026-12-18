@@ -1,1 +1,14 @@
-{ "replace": false, "values": ["btcf:deep_strata_stone"] }
+{
+  "replace": false,
+  "values": [
+    "btcf:deep_strata_stone",
+    "btcf:deep_strata_coal_ore",
+    "btcf:deep_strata_copper_ore",
+    "btcf:deep_strata_iron_ore",
+    "btcf:deep_strata_gold_ore",
+    "btcf:deep_strata_redstone_ore",
+    "btcf:deep_strata_lapis_ore",
+    "btcf:deep_strata_diamond_ore",
+    "btcf:deep_strata_emerald_ore"
+  ]
+}

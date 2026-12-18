@@ -20,7 +20,9 @@ Owner decision (2026-12-19, see `docs/DECISIONS.md`): BTW CE art, textures, soun
 ### Register
 | Path in this repo | What | Source | Changes |
 |---|---|---|---|
-| (none yet) | | | |
+| `src/main/resources/assets/btcf/textures/block/deep_strata_stone.png` | Deep strata stone texture | BTW CE 3.1.1 `assets/btw/textures/blocks/stone_strata_3.png` (CC BY 4.0, BTW CE Team) | copied unchanged, renamed |
+| `src/main/resources/assets/btcf/textures/block/deep_strata_{coal,iron,gold,redstone,lapis,diamond,emerald}_ore.png` | Deep strata ore textures (7) | BTW CE 3.1.1 `assets/btw/textures/blocks/<ore>_ore_strata_3.png` (CC BY 4.0, BTW CE Team) | copied unchanged, renamed |
+| `src/main/resources/assets/btcf/textures/block/deep_strata_copper_ore.png` | Deep strata copper ore texture | derived from BTW CE `iron_ore_strata_3.png` and `stone_strata_3.png` (CC BY 4.0, BTW CE Team) | ore pixels recoloured to copper by `tools/gen_strata_data.py` (BTW 1.6.4 has no copper) |
 
 ## Minecraft
 Minecraft code, jars, textures and sounds belong to Mojang/Microsoft and are never stored in this repo. The Minecraft EULA is never accepted by automation.

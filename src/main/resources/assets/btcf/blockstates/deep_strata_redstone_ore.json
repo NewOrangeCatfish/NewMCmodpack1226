@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "btcf:block/deep_strata_redstone_ore"
+    },
+    "lit=true": {
+      "model": "btcf:block/deep_strata_redstone_ore"
+    }
+  }
+}
