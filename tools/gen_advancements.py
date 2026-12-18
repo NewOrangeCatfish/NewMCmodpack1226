@@ -349,10 +349,12 @@ OWNED_PREFIX = "advancements.btcf."
 def merged_lang(mine):
     """The lang file is shared with other feature threads: keep every key that is not ours, replace ours."""
     old = json.loads(LANG.read_text()) if LANG.exists() else {}
-    merged = {k: v for k, v in old.items() if not k.startswith(OWNED_PREFIX)}
-    merged.update(mine)
-    merged = dict(sorted(merged.items()))  # one stable order for the whole shared file, so parallel branches conflict less
-    return json.dumps(merged, indent=2, ensure_ascii=False) + "\n"
+    # keep every foreign key where it is, update our keys in place, append new keys of ours at the end:
+    # a stable order means fewer merge conflicts between threads that all edit this file
+    merged = {k: v for k, v in old.items() if not k.startswith(OWNED_PREFIX) or k in mine}
+    for k, v in sorted(mine.items()):
+        merged[k] = v
+    return json.dumps(merged, indent=1, ensure_ascii=False) + "\n"
 
 def files():
     d, adv, lang, events = build()

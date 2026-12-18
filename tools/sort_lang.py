@@ -16,7 +16,7 @@ def main():
         entries = [l.strip().rstrip(",") for l in lines if l.strip().startswith('"')]
         text = "{" + ",".join(entries) + "}"
     data = json.loads(text)
-    LANG.write_text(json.dumps(dict(sorted(data.items())), indent=2, ensure_ascii=False) + "\n")
+    LANG.write_text(json.dumps(dict(sorted(data.items())), indent=1, ensure_ascii=False) + "\n")
     print(f"{len(data)} keys sorted")
 
 if __name__ == "__main__":
