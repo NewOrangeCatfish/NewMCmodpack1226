@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "btcf:block/mycelium_slab",
+  "top": "btcf:block/mycelium_slab",
+  "side": "btcf:block/mycelium_slab"
+ }
+}

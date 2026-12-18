@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "btcf:block/crucible",
+  "top": "btcf:block/crucible_top",
+  "bottom": "btcf:block/crucible_bottom"
+ }
+}

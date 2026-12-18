@@ -1,0 +1,160 @@
+package io.github.neworangecatfish.btcf.gametest;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
+import io.github.neworangecatfish.btcf.registry.BtcfCreativeTabs;
+import io.github.neworangecatfish.btcf.registry.BtcfFlammability;
+import io.github.neworangecatfish.btcf.registry.BtcfItems;
+import io.github.neworangecatfish.btcf.registry.BtcfSounds;
+import io.github.neworangecatfish.btcf.registry.BtcfTags;
+import io.github.neworangecatfish.btcf.registry.spec.RegistrySpec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FireBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraftforge.common.ForgeHooks;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Registration and stat tests for the BTW blocks and items. Headless, no EULA: `tools/run_gametests.sh`. */
+@GameTestHolder(BtcfInfo.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class RegistryGameTests {
+
+    private static long count(Iterable<net.minecraft.resources.ResourceLocation> keys) {
+        long n = 0;
+        for (var k : keys) if (BtcfInfo.MOD_ID.equals(k.getNamespace())) n++;
+        return n;
+    }
+
+    @GameTest(template = "empty")
+    public static void registrationCounts(GameTestHelper helper) {
+        var blocks = RegistrySpec.blocks().blocks;
+        long torches = blocks.stream().filter(b -> b.kind.equals("torch")).count();
+        long autoItems = blocks.stream().filter(b -> b.blockItem == null).count();
+        helper.assertTrue(count(ForgeRegistries.BLOCKS.getKeys()) == blocks.size() + torches,
+                "btcf blocks: " + count(ForgeRegistries.BLOCKS.getKeys()) + " expected " + (blocks.size() + torches));
+        long expItems = autoItems + RegistrySpec.items().items.size();
+        helper.assertTrue(count(ForgeRegistries.ITEMS.getKeys()) == expItems,
+                "btcf items: " + count(ForgeRegistries.ITEMS.getKeys()) + " expected " + expItems);
+        helper.assertTrue(count(ForgeRegistries.SOUND_EVENTS.getKeys()) == BtcfSounds.eventCount(), "sound events");
+        helper.assertTrue(count(BuiltInRegistries.CREATIVE_MODE_TAB.keySet()) == BtcfCreativeTabs.TABS.size(), "creative tabs");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void blockStatsMatchSpec(GameTestHelper helper) {
+        List<String> bad = new ArrayList<>();
+        for (var s : RegistrySpec.blocks().blocks) {
+            Block b = BtcfBlocks.get(s.name);
+            BlockState st = b.defaultBlockState();
+            float hard = st.getDestroySpeed(helper.getLevel(), BlockPos.ZERO);
+            if (Math.abs(hard - s.hardness) > 1e-4) bad.add(s.name + " hardness " + hard + " vs " + s.hardness);
+            if (Math.abs(b.getExplosionResistance() - s.resistance) > 1e-4 && s.hardness >= 0) bad.add(s.name + " resistance " + b.getExplosionResistance() + " vs " + s.resistance);
+            if (st.getLightEmission() != s.light) bad.add(s.name + " light " + st.getLightEmission() + " vs " + s.light);
+            if (s.level != null && !st.requiresCorrectToolForDrops()) bad.add(s.name + " should need a tool");
+        }
+        helper.assertTrue(bad.isEmpty(), "block stat mismatches: " + bad.stream().limit(5).toList() + " (" + bad.size() + ")");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void everyBlockCanBePlaced(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(0, 1, 0);
+        List<String> bad = new ArrayList<>();
+        for (var s : RegistrySpec.blocks().blocks) {
+            Block b = BtcfBlocks.get(s.name);
+            helper.setBlock(pos, b);
+            if (!helper.getBlockState(pos).is(b)) bad.add(s.name);
+        }
+        helper.setBlock(pos, Blocks.AIR);
+        helper.assertTrue(bad.isEmpty(), "blocks that did not place: " + bad);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void lootTablesAndTagsLoaded(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        List<String> bad = new ArrayList<>();
+        for (var s : RegistrySpec.blocks().blocks) {
+            Block b = BtcfBlocks.get(s.name);
+            if (server.getLootData().getLootTable(b.getLootTable()) == LootTable.EMPTY) bad.add(s.name);
+        }
+        helper.assertTrue(bad.isEmpty(), "blocks without a loot table: " + bad.stream().limit(5).toList());
+        BlockState anyPick = null;
+        for (var s : RegistrySpec.blocks().blocks) {
+            if ("pickaxe".equals(s.tool)) { anyPick = BtcfBlocks.get(s.name).defaultBlockState(); break; }
+        }
+        helper.assertTrue(anyPick != null && anyPick.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE), "mineable/pickaxe tag has btcf blocks");
+        BlockState chiselable = null;
+        for (var s : RegistrySpec.blocks().blocks) {
+            if (s.chisel) { chiselable = BtcfBlocks.get(s.name).defaultBlockState(); break; }
+        }
+        helper.assertTrue(chiselable != null && chiselable.is(BtcfTags.MINEABLE_WITH_CHISEL), "mineable/chisel tag has btcf blocks");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void itemStatsMatchSpec(GameTestHelper helper) {
+        List<String> bad = new ArrayList<>();
+        for (var s : RegistrySpec.items().items) {
+            Item it = BtcfItems.get(s.name);
+            ItemStack st = new ItemStack(it);
+            if (s.kind.equals("armor")) {
+                ArmorItem a = (ArmorItem) it;
+                if (a.getDefense() != s.armor.points) bad.add(s.name + " defense " + a.getDefense());
+                if (st.getMaxDamage() != s.armor.durability) bad.add(s.name + " durability " + st.getMaxDamage());
+            } else if (s.durability != null && st.getMaxDamage() != s.durability) {
+                bad.add(s.name + " durability " + st.getMaxDamage() + " vs " + s.durability);
+            }
+            if (s.food != null) {
+                var f = it.getFoodProperties(st, null);
+                if (f == null || f.getNutrition() != s.food.nutrition || Math.abs(f.getSaturationModifier() - s.food.saturation) > 1e-4) bad.add(s.name + " food");
+            } else if (it.isEdible()) {
+                bad.add(s.name + " is edible but the spec has no food");
+            }
+        }
+        helper.assertTrue(bad.isEmpty(), "item stat mismatches: " + bad.stream().limit(5).toList() + " (" + bad.size() + ")");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void steelPickaxeNumbers(GameTestHelper helper) {
+        Item pick = BtcfItems.get("steel_pickaxe");
+        helper.assertTrue(pick instanceof PickaxeItem p && p.getTier().getLevel() == 4, "steel pickaxe is tier 4");
+        helper.assertTrue(new ItemStack(pick).getMaxDamage() == 2250, "steel pickaxe has 2250 uses");
+        helper.assertTrue(((PickaxeItem) pick).getTier().getSpeed() == 12.0F, "steel speed 12");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void fuelAndFire(GameTestHelper helper) {
+        // BTW nethercoal burns 3200 (data/items.json furnace_burn_time)
+        int burn = ForgeHooks.getBurnTime(new ItemStack(BtcfItems.get("nethercoal")), RecipeType.SMELTING);
+        helper.assertTrue(burn == 3200, "nethercoal burn time " + burn);
+        helper.assertTrue(ForgeHooks.getBurnTime(new ItemStack(Items.STONE), RecipeType.SMELTING) == 0, "vanilla stone does not burn");
+        long flammable = RegistrySpec.blocks().blocks.stream().filter(b -> b.flammable != null).count();
+        helper.assertTrue(flammable > 0, "spec has flammable blocks");
+        helper.assertTrue(BtcfFlammability.apply() == flammable, "all flammable blocks got fire chances");
+        var first = RegistrySpec.blocks().blocks.stream().filter(b -> b.flammable != null).findFirst().orElseThrow();
+        BlockState st = BtcfBlocks.get(first.name).defaultBlockState();
+        int odds = ((FireBlock) Blocks.FIRE).getIgniteOdds(st);
+        helper.assertTrue(odds == first.flammable[1], "ignite odds of " + first.name + " = " + odds + " expected " + first.flammable[1]);
+        helper.succeed();
+    }
+}

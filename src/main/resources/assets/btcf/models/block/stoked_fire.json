@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "btcf:block/stoked_fire_base_0"
+ }
+}

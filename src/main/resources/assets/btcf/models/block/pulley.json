@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "btcf:block/pulley",
+  "top": "btcf:block/pulley_top",
+  "bottom": "btcf:block/pulley_bottom"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "btcf:block/bone_block_top",
+  "top": "btcf:block/bone_block_top",
+  "side": "btcf:block/bone_block"
+ }
+}

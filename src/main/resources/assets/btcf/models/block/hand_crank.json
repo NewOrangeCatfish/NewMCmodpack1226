@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "btcf:block/hand_crank",
+  "top": "btcf:block/hand_crank_top",
+  "bottom": "btcf:block/hand_crank_bottom"
+ }
+}

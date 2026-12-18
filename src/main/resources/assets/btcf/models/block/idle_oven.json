@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "btcf:block/oven",
+  "top": "btcf:block/oven_top",
+  "bottom": "btcf:block/oven_top"
+ }
+}
