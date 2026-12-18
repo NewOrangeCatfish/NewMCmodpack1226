@@ -1,0 +1,4174 @@
+{
+ "source": "BTW CE 3.1.1 btw.achievement.BTWAchievements (CC BY 4.0). Extracted by tools/extract_achievements.py",
+ "registered_count": 150,
+ "distinct_lang_keys_registered": 148,
+ "repeated_lang_keys": [
+  "craft_soul_urn",
+  "enter_end"
+ ],
+ "lang_key_count": 154,
+ "lang_keys_without_registration": [
+  "cleanFarmer",
+  "eatMysteryMeat",
+  "eatOysters",
+  "eatOysters.name",
+  "milkBucket",
+  "question_mark"
+ ],
+ "registered_without_lang_entry": [],
+ "tabs": [
+  {
+   "field": "TAB_GETTING_STARTED",
+   "id": "getting_started",
+   "icon": "BTWItems.firePlough",
+   "count": 47
+  },
+  {
+   "field": "TAB_IRON_AGE",
+   "id": "iron_age",
+   "icon": "Item.IRON_PICKAXE",
+   "count": 45
+  },
+  {
+   "field": "TAB_AUTOMATION",
+   "id": "automation",
+   "icon": "BTWItems.redstoneLatch",
+   "count": 31
+  },
+  {
+   "field": "TAB_END_GAME",
+   "id": "end_game",
+   "icon": "BTWItems.soulforgedSteelIngot",
+   "count": 11
+  },
+  {
+   "field": "TAB_EXTRAS",
+   "id": "extras",
+   "icon": "BTWItems.creeperOysters",
+   "count": 16
+  }
+ ],
+ "events": {
+  "BTWAchievementEvents.AngerPigmenWithPlantsEvent": {
+   "meaning": "Nether plants or spores anger zombie pigmen.",
+   "fired_from": "NetherGrothSporesItem and AestheticVegetationBlockItem (BTW)",
+   "used_by": [
+    "anger_pigmen_with_plants"
+   ]
+  },
+  "BTWAchievementEvents.BaitFishingRodEvent": {
+   "meaning": "The player baits a fishing rod.",
+   "fired_from": "FishingRodItem",
+   "used_by": [
+    "bait_fishing_rod"
+   ]
+  },
+  "BTWAchievementEvents.BoatWithSailEvent": {
+   "meaning": "A boat with a sail moves under wind power.",
+   "fired_from": "BoatEntity",
+   "used_by": [
+    "boat_with_sail"
+   ]
+  },
+  "BTWAchievementEvents.ChickenExplodesEvent": {
+   "meaning": "A chicken explodes.",
+   "fired_from": "ChickenEntity",
+   "used_by": [
+    "possessed_chicken_explodes"
+   ]
+  },
+  "BTWAchievementEvents.CowMutantBirthEvent": {
+   "meaning": "A cow gives birth to a mutant.",
+   "fired_from": "CowEntity",
+   "used_by": [
+    "cow_mutant_birth"
+   ]
+  },
+  "BTWAchievementEvents.CureVillagerEvent": {
+   "meaning": "A zombie villager is cured.",
+   "fired_from": "ZombieEntity",
+   "used_by": [
+    "cure_villager"
+   ]
+  },
+  "BTWAchievementEvents.EnderDragonKilledEvent": {
+   "meaning": "The ender dragon dies and its portal opens.",
+   "fired_from": "EndPortalBlock",
+   "used_by": [
+    "killed_dragon"
+   ]
+  },
+  "BTWAchievementEvents.FertilizeNetherPlantEvent": {
+   "meaning": "The player fertilises a Nether plant.",
+   "fired_from": "NetherGrothBlock (BTW)",
+   "used_by": [
+    "fertilize_nether_plant"
+   ]
+  },
+  "BTWAchievementEvents.ListenToMusicEvent": {
+   "meaning": "A music disc plays in a jukebox near the player.",
+   "fired_from": "JukeboxBlock",
+   "used_by": [
+    "listen_to_music"
+   ]
+  },
+  "BTWAchievementEvents.LocateFortressBoundsWithPileEvent": {
+   "meaning": "A pile locates the bounds of a fortress.",
+   "fired_from": "SoulSandPileItem (BTW)",
+   "used_by": [
+    "locate_fortress_bounds_with_pile"
+   ]
+  },
+  "BTWAchievementEvents.LocateFortressWithPileEvent": {
+   "meaning": "A soul sand pile points the player to a Nether fortress.",
+   "fired_from": "SoulSandPileItem (BTW)",
+   "used_by": [
+    "locate_fortress_with_pile"
+   ]
+  },
+  "BTWAchievementEvents.PistonPackEvent": {
+   "meaning": "A piston packs a block (packing recipe).",
+   "fired_from": "PistonBlockEntity",
+   "used_by": [
+    "make_packed_earth"
+   ]
+  },
+  "BTWAchievementEvents.PistonShovelEvent": {
+   "meaning": "A piston shovels a block.",
+   "fired_from": "PistonBlock",
+   "used_by": [
+    "use_piston_shovel"
+   ]
+  },
+  "BTWAchievementEvents.PokeCompanionEvent": {
+   "meaning": "The player pokes a companion cube.",
+   "fired_from": "CompanionCubeBlock (BTW)",
+   "used_by": [
+    "poke_companion"
+   ]
+  },
+  "BTWAchievementEvents.PowerCakeEvent": {
+   "meaning": "A cake is powered or eaten in the special way the achievement names.",
+   "fired_from": "CakeBlock",
+   "used_by": [
+    "power_the_cake"
+   ]
+  },
+  "BTWAchievementEvents.RedneckFishingEvent": {
+   "meaning": "Fishing done the joke way the achievement names.",
+   "fired_from": "BTW fishing code",
+   "used_by": [
+    "redneck_fishing"
+   ]
+  },
+  "BTWAchievementEvents.SheepDiveBombEvent": {
+   "meaning": "A sheep dive-bombs.",
+   "fired_from": "SheepEntity",
+   "used_by": [
+    "sheep_dive_bomb"
+   ]
+  },
+  "BTWAchievementEvents.SquidTransformsIntoGhastEvent": {
+   "meaning": "A squid turns into a ghast.",
+   "fired_from": "BTWSquidEntity (BTW)",
+   "used_by": [
+    "squid_transforms_into_ghast"
+   ]
+  },
+  "BTWAchievementEvents.SteelBeaconRespawnEvent": {
+   "meaning": "The player respawns at a steel beacon.",
+   "fired_from": "PlayerManager",
+   "used_by": [
+    "steel_beacon_respawn_across_dimensions"
+   ]
+  },
+  "BTWAchievementEvents.StokeFireEvent": {
+   "meaning": "Fire is stoked into a stoked fire block.",
+   "fired_from": "StokedFireBlock (BTW)",
+   "used_by": [
+    "stoke_fire"
+   ]
+  },
+  "BTWAchievementEvents.SummonWitherEvent": {
+   "meaning": "A wither is built.",
+   "fired_from": "UrnEntity (BTW)",
+   "used_by": [
+    "summon_wither"
+   ]
+  },
+  "BTWAchievementEvents.TossTheMilkEvent": {
+   "meaning": "The player throws milk at a villager.",
+   "fired_from": "VillagerEntity",
+   "used_by": [
+    "toss_the_milk"
+   ]
+  },
+  "BTWAchievementEvents.UseLocatorPileEvent": {
+   "meaning": "The player uses a locator pile item (stack recorded).",
+   "fired_from": "LocatorPileItem (BTW)",
+   "used_by": [
+    "use_diamond_pile",
+    "use_emerald_pile"
+   ]
+  },
+  "BeaconEvent": {
+   "meaning": "A beacon starts working for the player.",
+   "fired_from": "BeaconBlockEntity",
+   "used_by": [
+    "max_steel_beacon"
+   ]
+  },
+  "BlockConvertedEvent": {
+   "meaning": "A block is converted by a tool (for example a chisel or hoe style conversion).",
+   "fired_from": "ServerPlayerInteractionManager",
+   "used_by": [
+    "make_work_stump"
+   ]
+  },
+  "DimensionTravelEvent": {
+   "meaning": "The player arrives in another dimension.",
+   "fired_from": "ServerPlayerEntity",
+   "used_by": [
+    "enter_end",
+    "enter_end_root",
+    "enter_nether"
+   ]
+  },
+  "EatEntityWithBlockDispenserEvent": {
+   "meaning": "A block dispenser feeds an entity to something that eats it.",
+   "fired_from": "BlockDispenserBlock (BTW)",
+   "used_by": [
+    "make_companion_cube",
+    "shear_possessed_sheep_with_block_dispenser"
+   ]
+  },
+  "EatenEvent": {
+   "meaning": "The player finishes eating a food item.",
+   "fired_from": "ItemStack (finish use of food)",
+   "used_by": [
+    "craft_bone_hook",
+    "craft_wool_knit"
+   ]
+  },
+  "EntityInteractedEvent": {
+   "meaning": "The player right-clicks an entity, with the held item recorded.",
+   "fired_from": "PlayerEntity (interact with entity)",
+   "used_by": [
+    "lead_possessed_sheep",
+    "max_level_blacksmith",
+    "max_level_butcher",
+    "max_level_farmer",
+    "max_level_librarian",
+    "max_level_priest",
+    "traded_with_blacksmith",
+    "traded_with_butcher",
+    "traded_with_farmer",
+    "traded_with_librarian",
+    "traded_with_priest"
+   ]
+  },
+  "EntityKilledEvent": {
+   "meaning": "The player kills an entity, with the held item recorded.",
+   "fired_from": "PlayerEntity (on killed other)",
+   "used_by": [
+    "killed_skeleton_with_club"
+   ]
+  },
+  "EquipArmorEvent": {
+   "meaning": "The player puts an item into an armor slot.",
+   "fired_from": "PlayerEntity and the armor slot class",
+   "used_by": [
+    "equip_diamond_armor",
+    "equip_iron_armor",
+    "equip_steel_armor",
+    "equip_wool_armor"
+   ]
+  },
+  "InfernalEnchantEvent": {
+   "meaning": "The player enchants an item at the infernal enchanter.",
+   "fired_from": "InfernalEnchanterContainer (BTW)",
+   "used_by": [
+    "max_infernal_enchant",
+    "use_infernal_enchanter"
+   ]
+  },
+  "ItemEvent": {
+   "meaning": "An item stack enters the player's inventory, or comes out of a crafting or cooking step.",
+   "fired_from": "PlayerInventory (stack added), ItemEntity (pickup), OvenBlock and CampfireBlock (cooked result), crafting result slot",
+   "used_by": [
+    "convert_eyes_of_ender",
+    "convert_soulforge",
+    "cook_food",
+    "craft_bark_box",
+    "craft_basket",
+    "craft_bedroll",
+    "craft_bellows",
+    "craft_bone_club",
+    "craft_bow_drill",
+    "craft_campfire",
+    "craft_cauldron",
+    "craft_chest",
+    "craft_compass",
+    "craft_crucible",
+    "craft_diamond_ingot",
+    "craft_diamond_pickaxe",
+    "craft_dynamite",
+    "craft_fire_plough",
+    "craft_gear",
+    "craft_hamper",
+    "craft_hand_crank",
+    "craft_hibachi",
+    "craft_hopper",
+    "craft_infernal_enchanter",
+    "craft_iron_axe",
+    "craft_iron_chisel",
+    "craft_iron_hoe",
+    "craft_iron_ingot",
+    "craft_iron_pickaxe",
+    "craft_iron_shears",
+    "craft_knitting_needles",
+    "craft_millstone",
+    "craft_nether_coal",
+    "craft_nether_plant",
+    "craft_oven",
+    "craft_piston",
+    "craft_planks",
+    "craft_planter",
+    "craft_pointy_stick",
+    "craft_sail",
+    "craft_saw",
+    "craft_sharp_stone",
+    "craft_soul_urn",
+    "craft_soul_urn_root",
+    "craft_steel",
+    "craft_steel_combo_tool",
+    "craft_stone_axe",
+    "craft_stone_hoe",
+    "craft_stone_pickaxe",
+    "craft_stone_shovel",
+    "craft_tanned_leather",
+    "craft_turntable",
+    "craft_urn",
+    "craft_water_wheel",
+    "craft_wet_bricks",
+    "craft_wicker",
+    "craft_windmill",
+    "craft_wooden_club",
+    "crafted_beacon",
+    "dry_bricks",
+    "find_blaze_rod",
+    "find_bones",
+    "find_creeper_oysters",
+    "find_diamonds",
+    "find_dormant_soulforge",
+    "find_dung",
+    "find_hemp_seeds",
+    "find_logs",
+    "find_obsidian",
+    "find_reeds",
+    "find_shaft",
+    "find_stone_brick",
+    "find_string",
+    "get_bootsies",
+    "get_infused_skull",
+    "get_runed_skull",
+    "grind_hemp_fibers",
+    "harvest_hemp",
+    "iron_age",
+    "killed_wither",
+    "make_companion_slab",
+    "make_hellfire_dust",
+    "mine_diamond_ore",
+    "mine_iron_ore",
+    "mine_redstone_ore",
+    "smelt_iron",
+    "spin_pottery"
+   ]
+  },
+  "ItemUsedEvent": {
+   "meaning": "The player uses an item on the world.",
+   "fired_from": "ItemStack and ServerPlayerInteractionManager (item use)",
+   "used_by": [
+    "place_tool"
+   ]
+  },
+  "PlayerDeathEvent": {
+   "meaning": "The player dies.",
+   "fired_from": "ServerPlayerEntity",
+   "used_by": [
+    "exploded_with_blasting_oil"
+   ]
+  },
+  "PossessionEvent": {
+   "meaning": "A mob becomes possessed by a soul, or a possessed mob is used.",
+   "fired_from": "PathAwareEntity and WolfEntity",
+   "used_by": [
+    "possess_chicken",
+    "possess_cow",
+    "possess_entity",
+    "possess_entity_with_death",
+    "possess_horse",
+    "possess_pig",
+    "possess_sheep",
+    "possess_squid_with_wolf",
+    "possess_villager",
+    "possess_wolf"
+   ]
+  }
+ },
+ "achievements": [
+  {
+   "id": "find_reeds",
+   "key": "achievement.btw.find_reeds",
+   "name": "Sugar Rush",
+   "description": "Find Sugar Cane in a Swamp or Jungle",
+   "tab": "getting_started",
+   "x": 19,
+   "y": -3,
+   "icon": "Item.SUGARCANE",
+   "prerequisites": [],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.SUGARCANE"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.SUGARCANE.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.FIND_REEDS"
+  },
+  {
+   "id": "craft_wicker",
+   "key": "achievement.btw.craft_wicker",
+   "name": "Weave Me Alone",
+   "description": "Weave some Sugar Cane together to make Wicker",
+   "tab": "getting_started",
+   "x": 20,
+   "y": -3,
+   "icon": "BTWItems.wickerWeaving",
+   "prerequisites": [
+    "find_reeds"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.wickerWeaving"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.wickerWeaving.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_WICKER"
+  },
+  {
+   "id": "find_bones",
+   "key": "achievement.btw.find_bones",
+   "name": "Get Boned",
+   "description": "Find some Bones",
+   "tab": "getting_started",
+   "x": 0,
+   "y": 3,
+   "icon": "Item.BONE",
+   "prerequisites": [],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.BONE"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.BONE.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.FIND_BONES"
+  },
+  {
+   "id": "craft_bone_club",
+   "key": "achievement.btw.craft_bone_club",
+   "name": "Let's Go Clubbing!",
+   "description": "One plus one equals SMASH",
+   "tab": "getting_started",
+   "x": 1,
+   "y": 3,
+   "icon": "BTWItems.boneClub",
+   "prerequisites": [
+    "find_bones"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.boneClub"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.boneClub.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_BONE_CLUB"
+  },
+  {
+   "id": "killed_skeleton_with_club",
+   "key": "achievement.btw.killed_skeleton_with_club",
+   "name": "That Was My Friend!",
+   "description": "Kill a Skeleton using a Bone Club",
+   "tab": "getting_started",
+   "x": 2,
+   "y": 3,
+   "icon": "new ItemStack(Item.SKULL, 1, 0)",
+   "prerequisites": [
+    "craft_bone_club"
+   ],
+   "event": "EntityKilledEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.entity() instanceof SkeletonEntity && data.heldItem().isPresent() && data.heldItem().get().id == BTWItems.boneClub.id"
+   },
+   "unlock_text": "Event: The player kills an entity, with the held item recorded. Extra test (BTW code, names remapped): data -> data.entity() instanceof SkeletonEntity && data.heldItem().isPresent() && data.heldItem().get().id == BTWItems.boneClub.id",
+   "hidden": true,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.KILLED_SKELETON_WITH_CLUB"
+  },
+  {
+   "id": "craft_bone_hook",
+   "key": "achievement.btw.craft_bone_hook",
+   "name": "Capt'n Hook",
+   "description": "Break down a Bone",
+   "tab": "getting_started",
+   "x": 1,
+   "y": 4,
+   "icon": "BTWItems.boneFishHook",
+   "prerequisites": [
+    "find_bones"
+   ],
+   "event": "EatenEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.boneCarving"
+    ]
+   },
+   "unlock_text": "The player finishes eating a food item. Item match: BTWItems.boneCarving.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_BONE_HOOK"
+  },
+  {
+   "id": "bait_fishing_rod",
+   "key": "achievement.btw.bait_fishing_rod",
+   "name": "Fishy Business",
+   "description": "Instantly bait a fishing rod by using a fishing rod while bait is on the hotbar",
+   "tab": "getting_started",
+   "x": 2,
+   "y": 4,
+   "icon": "BTWItems.baitedFishingRod",
+   "prerequisites": [
+    "craft_bone_hook"
+   ],
+   "event": "BTWAchievementEvents.BaitFishingRodEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: The player baits a fishing rod.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.BAIT_FISHING_ROD"
+  },
+  {
+   "id": "find_shaft",
+   "key": "achievement.btw.find_shaft",
+   "name": "You Got Shafted",
+   "description": "Just keep punching that tree!",
+   "tab": "getting_started",
+   "x": 0,
+   "y": 0,
+   "icon": "Item.STICK",
+   "prerequisites": [],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.STICK"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.STICK.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.FIND_SHAFT"
+  },
+  {
+   "id": "craft_wooden_club",
+   "key": "achievement.btw.craft_wooden_club",
+   "name": "My First Weapon",
+   "description": "Obtain a Wooden Club",
+   "tab": "getting_started",
+   "x": 1,
+   "y": -1,
+   "icon": "BTWItems.woodenClub",
+   "prerequisites": [
+    "find_shaft"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.woodenClub"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.woodenClub.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_WOODEN_CLUB"
+  },
+  {
+   "id": "craft_fire_plough",
+   "key": "achievement.btw.craft_fire_plough",
+   "name": "Rub Them Hard, Rub Them Good",
+   "description": "Obtain a Fire Plough for starting fires",
+   "tab": "getting_started",
+   "x": 1,
+   "y": 1,
+   "icon": "BTWItems.firePlough",
+   "prerequisites": [
+    "find_shaft"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.firePlough"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.firePlough.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_FIRE_PLOUGH"
+  },
+  {
+   "id": "craft_campfire",
+   "key": "achievement.btw.craft_campfire",
+   "name": "BBQ Time",
+   "description": "Obtain a Campfire to cook meat",
+   "tab": "getting_started",
+   "x": 2,
+   "y": 1,
+   "icon": "BTWBlocks.unlitCampfire",
+   "prerequisites": [
+    "craft_fire_plough"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.unlitCampfire"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.unlitCampfire.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_CAMPFIRE"
+  },
+  {
+   "id": "craft_pointy_stick",
+   "key": "achievement.btw.craft_pointy_stick",
+   "name": "Don't Poke Your Eyes Out!",
+   "description": "Sharpen your Shaft",
+   "tab": "getting_started",
+   "x": 3,
+   "y": 0,
+   "icon": "BTWItems.pointyStick",
+   "prerequisites": [
+    "find_shaft"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.pointyStick"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.pointyStick.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_POINTY_STICK"
+  },
+  {
+   "id": "cook_food",
+   "key": "achievement.btw.cook_meat",
+   "name": "What's Cooking Doc?",
+   "description": "Roast meat on a Campfire or Oven",
+   "tab": "getting_started",
+   "x": 4,
+   "y": 1,
+   "icon": "Item.STEAK",
+   "prerequisites": [
+    "craft_campfire",
+    "craft_pointy_stick"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "tag",
+    "tag": "BTWTags.cookedMeats"
+   },
+   "unlock_text": "Get any item with this tag into the inventory: BTWTags.cookedMeats.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.COOK_FOOD"
+  },
+  {
+   "id": "craft_knitting_needles",
+   "key": "achievement.btw.craft_knitting_needles",
+   "name": "Granny Mode Unlocked",
+   "description": "Use Pointy Sticks to make a pair of Knitting Needles",
+   "tab": "getting_started",
+   "x": 5,
+   "y": -4,
+   "icon": "BTWItems.knittingNeedles",
+   "prerequisites": [
+    "craft_pointy_stick"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.knittingNeedles"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.knittingNeedles.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_KNITTING_NEEDLES"
+  },
+  {
+   "id": "craft_wool_knit",
+   "key": "achievement.btw.craft_wool_knit",
+   "name": "Soft and Warm",
+   "description": "Put those Knitting Needles to work!",
+   "tab": "getting_started",
+   "x": 6,
+   "y": -4,
+   "icon": "BTWItems.woolKnit",
+   "prerequisites": [
+    "craft_knitting_needles"
+   ],
+   "event": "EatenEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.knitting"
+    ]
+   },
+   "unlock_text": "The player finishes eating a food item. Item match: BTWItems.knitting.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_WOOL_KNIT"
+  },
+  {
+   "id": "equip_wool_armor",
+   "key": "achievement.btw.equip_wool_armor",
+   "name": "Getting Out of the Cold",
+   "description": "Wear some clothes made from Wool Knit",
+   "tab": "getting_started",
+   "x": 7,
+   "y": -4,
+   "icon": "BTWItems.woolChest",
+   "prerequisites": [
+    "craft_wool_knit"
+   ],
+   "event": "EquipArmorEvent",
+   "unlock": {
+    "kind": "tag",
+    "tag": "BTWTags.woolArmor"
+   },
+   "unlock_text": "Get any item with this tag into the inventory: BTWTags.woolArmor.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.EQUIP_WOOL_ARMOR"
+  },
+  {
+   "id": "craft_sharp_stone",
+   "key": "achievement.btw.craft_sharp_stone",
+   "name": "Sharpen Your Stone",
+   "description": "Obtain a Sharp Stone",
+   "tab": "getting_started",
+   "x": 5,
+   "y": 0,
+   "icon": "BTWItems.sharpStone",
+   "prerequisites": [
+    "craft_pointy_stick"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.sharpStone"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.sharpStone.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_SHARP_STONE"
+  },
+  {
+   "id": "find_string",
+   "key": "achievement.btw.find_string",
+   "name": "A Sticky Situation",
+   "description": "Get some String from a Spider",
+   "tab": "getting_started",
+   "x": 6,
+   "y": 0,
+   "icon": "Item.STRING",
+   "prerequisites": [
+    "craft_sharp_stone"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.STRING"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.STRING.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.FIND_STRING"
+  },
+  {
+   "id": "craft_bedroll",
+   "key": "achievement.btw.craft_bedroll",
+   "name": "A Good Nights' Rest",
+   "description": "Obtain a Bedroll to pass the time at night",
+   "tab": "getting_started",
+   "x": 7,
+   "y": -3,
+   "icon": "BTWItems.bedroll",
+   "prerequisites": [
+    "find_string",
+    "craft_wool_knit"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.bedroll"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.bedroll.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_BEDROLL"
+  },
+  {
+   "id": "craft_bow_drill",
+   "key": "achievement.btw.craft_bow_drill",
+   "name": "Drill Sergeant",
+   "description": "Obtain a Bow Drill to start fires faster",
+   "tab": "getting_started",
+   "x": 7,
+   "y": -2,
+   "icon": "BTWItems.bowDrill",
+   "prerequisites": [
+    "find_string"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.bowDrill"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.bowDrill.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_BOW_DRILL"
+  },
+  {
+   "id": "craft_bark_box",
+   "key": "achievement.btw.craft_bark_box",
+   "name": "Thinking Inside the Box",
+   "description": "Obtain a bark box to store your valuables",
+   "tab": "getting_started",
+   "x": 7,
+   "y": -1,
+   "icon": "BTWBlocks.oakBarkBox",
+   "prerequisites": [
+    "find_string"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "tag",
+    "tag": "BTWTags.barkBoxes"
+   },
+   "unlock_text": "Get any item with this tag into the inventory: BTWTags.barkBoxes.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_BARK_BOX"
+  },
+  {
+   "id": "craft_stone_shovel",
+   "key": "achievement.btw.craft_stone_shovel",
+   "name": "Everyday I'm Shovelin'",
+   "description": "Obtain a Stone Shovel",
+   "tab": "getting_started",
+   "x": 7,
+   "y": 2,
+   "icon": "Item.STONE_SHOVEL",
+   "prerequisites": [
+    "find_string"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.STONE_SHOVEL"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.STONE_SHOVEL.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_STONE_SHOVEL"
+  },
+  {
+   "id": "place_tool",
+   "key": "achievement.btw.place_tool",
+   "name": "Stickin It In",
+   "description": "Place a tool in a suitable block to store it by using ctrl right click",
+   "tab": "getting_started",
+   "x": 7,
+   "y": 0,
+   "icon": "Item.GOLD_AXE",
+   "prerequisites": [
+    "find_string"
+   ],
+   "event": "ItemUsedEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "itemStack -> itemStack.getItem() instanceof ToolItem && itemStack.getUseAction() == UseAction.NONE"
+   },
+   "unlock_text": "Event: The player uses an item on the world. Extra test (BTW code, names remapped): itemStack -> itemStack.getItem() instanceof ToolItem && itemStack.getUseAction() == UseAction.NONE",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.PLACE_TOOL"
+  },
+  {
+   "id": "craft_stone_axe",
+   "key": "achievement.btw.craft_stone_axe",
+   "name": "Can I Axe You a Question?",
+   "description": "Obtain a Stone Axe",
+   "tab": "getting_started",
+   "x": 7,
+   "y": 1,
+   "icon": "Item.STONE_AXE",
+   "prerequisites": [
+    "find_string"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.STONE_AXE"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.STONE_AXE.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_STONE_AXE"
+  },
+  {
+   "id": "find_logs",
+   "key": "achievement.btw.find_logs",
+   "name": "No More Punching",
+   "description": "Use an axe to chop down a tree",
+   "tab": "getting_started",
+   "x": 8,
+   "y": 1,
+   "icon": "Block.LOG",
+   "prerequisites": [
+    "craft_stone_axe"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "tag",
+    "tag": "BTWTags.logs"
+   },
+   "unlock_text": "Get any item with this tag into the inventory: BTWTags.logs.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.FIND_LOGS"
+  },
+  {
+   "id": "craft_wet_bricks",
+   "key": "achievement.btw.craft_wet_bricks",
+   "name": "Moulding the Future",
+   "description": "Mould a clay ball into a crude clay brick",
+   "tab": "getting_started",
+   "x": 8,
+   "y": 2,
+   "icon": "BTWItems.unfiredCrudeBrick",
+   "prerequisites": [
+    "craft_stone_shovel"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.unfiredCrudeBrick"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.unfiredCrudeBrick.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_WET_BRICKS"
+  },
+  {
+   "id": "dry_bricks",
+   "key": "achievement.btw.dry_bricks",
+   "name": "Sunbaked Clay Cookies",
+   "description": "Shape clay into bricks and let them dry in the sun",
+   "tab": "getting_started",
+   "x": 9,
+   "y": 2,
+   "icon": "Item.BRICK",
+   "prerequisites": [
+    "craft_wet_bricks"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.BRICK"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.BRICK.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.DRY_BRICKS"
+  },
+  {
+   "id": "craft_oven",
+   "key": "achievement.btw.craft_oven",
+   "name": "Oven Fired",
+   "description": "Construct a Brick Oven out of brick slabs",
+   "tab": "getting_started",
+   "x": 10,
+   "y": 2,
+   "icon": "BTWBlocks.idleLooseOven",
+   "prerequisites": [
+    "dry_bricks"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.idleLooseOven"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.idleLooseOven.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_OVEN"
+  },
+  {
+   "id": "mine_iron_ore",
+   "key": "achievement.btw.mine_iron_ore",
+   "name": "Chunked",
+   "description": "Obtain a Chunk of Iron Ore",
+   "tab": "getting_started",
+   "x": 11,
+   "y": 4,
+   "icon": "BTWItems.ironOreChunk",
+   "prerequisites": [
+    "craft_sharp_stone"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.ironOreChunk"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.ironOreChunk.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.MINE_IRON_ORE"
+  },
+  {
+   "id": "smelt_iron",
+   "key": "achievement.btw.smelt_iron",
+   "name": "Is That All?",
+   "description": "Smelt an Iron Chunk",
+   "tab": "getting_started",
+   "x": 12,
+   "y": 2,
+   "icon": "BTWItems.ironNugget",
+   "prerequisites": [
+    "craft_oven",
+    "mine_iron_ore"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.ironNugget"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.ironNugget.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.SMELT_IRON"
+  },
+  {
+   "id": "craft_iron_chisel",
+   "key": "achievement.btw.craft_iron_chisel",
+   "name": "My First Iron Tool",
+   "description": "Obtain an iron chisel",
+   "tab": "getting_started",
+   "x": 13,
+   "y": 2,
+   "icon": "BTWItems.ironChisel",
+   "prerequisites": [
+    "smelt_iron"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.ironChisel"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.ironChisel.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_IRON_CHISEL"
+  },
+  {
+   "id": "make_work_stump",
+   "key": "achievement.btw.make_work_stump",
+   "name": "Benchmarking",
+   "description": "Create a Work Stump by using an Iron Chisel on a Tree Stump",
+   "tab": "getting_started",
+   "x": 14,
+   "y": 2,
+   "icon": "BTWBlocks.workStump",
+   "prerequisites": [
+    "craft_iron_chisel"
+   ],
+   "event": "BlockConvertedEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.newID() == BTWBlocks.workStump.id && ((WorkStumpBlock)BTWBlocks.workStump).isFinishedWorkStump(data.newMetadata())"
+   },
+   "unlock_text": "Event: A block is converted by a tool (for example a chisel or hoe style conversion). Extra test (BTW code, names remapped): data -> data.newID() == BTWBlocks.workStump.id && ((WorkStumpBlock)BTWBlocks.workStump).isFinishedWorkStump(data.newMetadata())",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.MAKE_WORK_STUMP"
+  },
+  {
+   "id": "craft_stone_hoe",
+   "key": "achievement.btw.craft_stone_hoe",
+   "name": "A Hoe Lot of Work",
+   "description": "Craft a Stone Hoe to start your agricultural journey",
+   "tab": "getting_started",
+   "x": 15,
+   "y": 1,
+   "icon": "Item.STONE_HOE",
+   "prerequisites": [
+    "make_work_stump"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.STONE_HOE"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.STONE_HOE.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_STONE_HOE"
+  },
+  {
+   "id": "find_hemp_seeds",
+   "key": "achievement.btw.find_hemp_seeds",
+   "name": "A Seedy Place",
+   "description": "Find Hemp Seeds by tilling grass",
+   "tab": "getting_started",
+   "x": 16,
+   "y": 1,
+   "icon": "BTWItems.hempSeeds",
+   "prerequisites": [
+    "craft_stone_hoe"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.hempSeeds"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.hempSeeds.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.FIND_HEMP_SEEDS"
+  },
+  {
+   "id": "craft_gear",
+   "key": "achievement.btw.craft_gear",
+   "name": "Gearing Up",
+   "description": "Obtain a Gear",
+   "tab": "getting_started",
+   "x": 15,
+   "y": -1,
+   "icon": "BTWItems.gear",
+   "prerequisites": [
+    "find_logs",
+    "make_work_stump"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.gear"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.gear.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_GEAR"
+  },
+  {
+   "id": "craft_millstone",
+   "key": "achievement.btw.craft_millstone",
+   "name": "On the Grind",
+   "description": "Obtain a Millstone",
+   "tab": "getting_started",
+   "x": 17,
+   "y": -2,
+   "icon": "BTWBlocks.millstone",
+   "prerequisites": [
+    "craft_gear"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.millstone"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.millstone.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_MILLSTONE"
+  },
+  {
+   "id": "craft_hand_crank",
+   "key": "achievement.btw.craft_hand_crank",
+   "name": "Cranky Business",
+   "description": "Obtain a Hand Crank",
+   "tab": "getting_started",
+   "x": 17,
+   "y": -3,
+   "icon": "BTWBlocks.handCrank",
+   "prerequisites": [
+    "craft_gear"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.handCrank"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.handCrank.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_HAND_CRANK"
+  },
+  {
+   "id": "harvest_hemp",
+   "key": "achievement.btw.harvest_hemp",
+   "name": "Getting Industrial",
+   "description": "Harvest the top part of a Hemp plant",
+   "tab": "getting_started",
+   "x": 17,
+   "y": 0,
+   "icon": "BTWItems.hemp",
+   "prerequisites": [
+    "find_hemp_seeds",
+    "craft_millstone"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.hemp"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.hemp.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.HARVEST_HEMP"
+  },
+  {
+   "id": "grind_hemp_fibers",
+   "key": "achievement.btw.grind_hemp_fibers",
+   "name": "High Fiber Content",
+   "description": "Grind Hemp in a Millstone",
+   "tab": "getting_started",
+   "x": 20,
+   "y": -1,
+   "icon": "BTWItems.hempFibers",
+   "prerequisites": [
+    "harvest_hemp",
+    "craft_millstone"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.hempFibers"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.hempFibers.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.GRIND_HEMP_FIBERS"
+  },
+  {
+   "id": "craft_basket",
+   "key": "achievement.btw.craft_basket",
+   "name": "Time for a Picnic!",
+   "description": "Make a Basket out of Wicker",
+   "tab": "getting_started",
+   "x": 21,
+   "y": -2,
+   "icon": "BTWBlocks.wickerBasket",
+   "prerequisites": [
+    "craft_wicker",
+    "grind_hemp_fibers"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.wickerBasket"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.wickerBasket.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_BASKET"
+  },
+  {
+   "id": "find_stone_brick",
+   "key": "achievement.btw.find_stone_brick",
+   "name": "A Squared One",
+   "description": "Use an Iron Chisel to carve out stone",
+   "tab": "getting_started",
+   "x": 14,
+   "y": 4,
+   "icon": "BTWItems.stoneBrick",
+   "prerequisites": [
+    "craft_iron_chisel"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "tag",
+    "tag": "BTWTags.stoneBrickItems"
+   },
+   "unlock_text": "Get any item with this tag into the inventory: BTWTags.stoneBrickItems.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.FIND_STONE_BRICK"
+  },
+  {
+   "id": "craft_stone_pickaxe",
+   "key": "achievement.btw.craft_stone_pickaxe",
+   "name": "Time to Mine",
+   "description": "Obtain a Stone Pickaxe",
+   "tab": "getting_started",
+   "x": 15,
+   "y": 2,
+   "icon": "Item.STONE_PICKAXE",
+   "prerequisites": [
+    "make_work_stump"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.STONE_PICKAXE"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.STONE_PICKAXE.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_STONE_PICKAXE"
+  },
+  {
+   "id": "craft_iron_ingot",
+   "key": "achievement.btw.craft_iron_ingot",
+   "name": "Acquire Hardware",
+   "description": "Obtain an Iron Ingot",
+   "tab": "getting_started",
+   "x": 18,
+   "y": 2,
+   "icon": "Item.IRON_INGOT",
+   "prerequisites": [
+    "craft_stone_pickaxe"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.IRON_INGOT"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.IRON_INGOT.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_IRON_INGOT"
+  },
+  {
+   "id": "mine_diamond_ore",
+   "key": "achievement.btw.mine_diamond_ore",
+   "name": "Diamonds!",
+   "description": "Mine some Diamonds",
+   "tab": "getting_started",
+   "x": 18,
+   "y": 3,
+   "icon": "Item.DIAMOND",
+   "prerequisites": [
+    "craft_iron_chisel"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.DIAMOND"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.DIAMOND.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.MINE_DIAMOND_ORE"
+  },
+  {
+   "id": "mine_redstone_ore",
+   "key": "achievement.btw.mine_redstone_ore",
+   "name": "Sparky!",
+   "description": "Mine some Redstone",
+   "tab": "getting_started",
+   "x": 14,
+   "y": 5,
+   "icon": "Item.REDSTONE",
+   "prerequisites": [
+    "craft_iron_chisel"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.REDSTONE"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.REDSTONE.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.MINE_REDSTONE_ORE"
+  },
+  {
+   "id": "power_the_cake",
+   "key": "achievement.btw.power_the_cake",
+   "name": "You Know You Want To",
+   "description": "Power the Cake",
+   "tab": "getting_started",
+   "x": 15,
+   "y": 6,
+   "icon": "Item.CAKE",
+   "prerequisites": [
+    "mine_redstone_ore"
+   ],
+   "event": "BTWAchievementEvents.PowerCakeEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: A cake is powered or eaten in the special way the achievement names.",
+   "hidden": true,
+   "secret": true,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.POWER_THE_CAKE"
+  },
+  {
+   "id": "craft_compass",
+   "key": "achievement.btw.craft_compass",
+   "name": "Recovery",
+   "description": "Obtain a Compass to find your original Spawn Point",
+   "tab": "getting_started",
+   "x": 15,
+   "y": 5,
+   "icon": "Item.COMPASS",
+   "prerequisites": [
+    "mine_redstone_ore"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.COMPASS"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.COMPASS.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_COMPASS"
+  },
+  {
+   "id": "iron_age",
+   "key": "achievement.btw.iron_age",
+   "name": "The Iron Age",
+   "description": "Obtain an Iron Ingot",
+   "tab": "iron_age",
+   "x": 0,
+   "y": 0,
+   "icon": "Item.IRON_INGOT",
+   "prerequisites": [
+    "craft_stone_pickaxe"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.IRON_INGOT"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.IRON_INGOT.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": true,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.IRON_AGE"
+  },
+  {
+   "id": "equip_iron_armor",
+   "key": "achievement.btw.equip_iron_armor",
+   "name": "Suit Up",
+   "description": "Protect yourself with a piece of Iron Armor",
+   "tab": "iron_age",
+   "x": 1,
+   "y": -3,
+   "icon": "Item.IRON_CHESTPLATE",
+   "prerequisites": [
+    "iron_age"
+   ],
+   "event": "EquipArmorEvent",
+   "unlock": {
+    "kind": "tag",
+    "tag": "BTWTags.ironArmor"
+   },
+   "unlock_text": "Get any item with this tag into the inventory: BTWTags.ironArmor.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.EQUIP_IRON_ARMOR"
+  },
+  {
+   "id": "craft_iron_pickaxe",
+   "key": "achievement.btw.craft_iron_pickaxe",
+   "name": "Isn't It Iron Pick",
+   "description": "Obtain an Iron Pickaxe",
+   "tab": "iron_age",
+   "x": 1,
+   "y": -2,
+   "icon": "Item.IRON_PICKAXE",
+   "prerequisites": [
+    "iron_age"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.IRON_PICKAXE"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.IRON_PICKAXE.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_IRON_PICKAXE"
+  },
+  {
+   "id": "craft_iron_axe",
+   "key": "achievement.btw.craft_iron_axe",
+   "name": "Amateur Carpenter",
+   "description": "Use iron and shafts to make an axe",
+   "tab": "iron_age",
+   "x": 1,
+   "y": -1,
+   "icon": "Item.IRON_AXE",
+   "prerequisites": [
+    "iron_age"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.IRON_AXE"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.IRON_AXE.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_IRON_AXE"
+  },
+  {
+   "id": "craft_iron_hoe",
+   "key": "achievement.btw.craft_iron_hoe",
+   "name": "Time to Farm",
+   "description": "Obtain an Iron Hoe",
+   "tab": "iron_age",
+   "x": 1,
+   "y": 0,
+   "icon": "Item.IRON_HOE",
+   "prerequisites": [
+    "iron_age"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.IRON_HOE"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.IRON_HOE.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_IRON_HOE"
+  },
+  {
+   "id": "craft_iron_shears",
+   "key": "achievement.btw.craft_iron_shears",
+   "name": "Snip Snip!",
+   "description": "Obtain a pair of Iron Shears. These are great for cutting Hemp, and.. other green things",
+   "tab": "iron_age",
+   "x": 1,
+   "y": 1,
+   "icon": "Item.SHEARS",
+   "prerequisites": [
+    "iron_age"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.SHEARS"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.SHEARS.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_IRON_SHEARS"
+  },
+  {
+   "id": "craft_planks",
+   "key": "achievement.btw.craft_planks",
+   "name": "Plank You Very Much",
+   "description": "Obtain planks",
+   "tab": "iron_age",
+   "x": 2,
+   "y": -1,
+   "icon": "Block.PLANKS",
+   "prerequisites": [
+    "craft_iron_axe"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "tag",
+    "tag": "BTWTags.planks"
+   },
+   "unlock_text": "Get any item with this tag into the inventory: BTWTags.planks.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_PLANKS"
+  },
+  {
+   "id": "craft_hamper",
+   "key": "achievement.btw.craft_hamper",
+   "name": "A Bigger Basket",
+   "description": "Obtain a Hamper",
+   "tab": "iron_age",
+   "x": 3,
+   "y": -1,
+   "icon": "BTWBlocks.hamper",
+   "prerequisites": [
+    "craft_planks"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.hamper"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.hamper.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_HAMPER"
+  },
+  {
+   "id": "craft_sail",
+   "key": "achievement.btw.craft_sail",
+   "name": "Chasing the Wind",
+   "description": "Obtain a Sail from Fabric",
+   "tab": "iron_age",
+   "x": 4,
+   "y": 1,
+   "icon": "BTWItems.windMillBlade",
+   "prerequisites": [
+    "craft_planks"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.windMillBlade"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.windMillBlade.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_SAIL"
+  },
+  {
+   "id": "craft_windmill",
+   "key": "achievement.btw.craft_windmill",
+   "name": "You Spin My Head Right Round",
+   "description": "Obtain a Windmill",
+   "tab": "iron_age",
+   "x": 5,
+   "y": 1,
+   "icon": "BTWItems.windMill",
+   "prerequisites": [
+    "craft_sail"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.windMill"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.windMill.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_WINDMILL"
+  },
+  {
+   "id": "boat_with_sail",
+   "key": "achievement.btw.boat_with_sail",
+   "name": "The High Seas",
+   "description": "Use a Sail to travel faster in a Boat",
+   "tab": "iron_age",
+   "x": 5,
+   "y": 0,
+   "icon": "Item.BOAT",
+   "prerequisites": [
+    "craft_sail"
+   ],
+   "event": "BTWAchievementEvents.BoatWithSailEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: A boat with a sail moves under wind power.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.BOAT_WITH_SAIL"
+  },
+  {
+   "id": "craft_cauldron",
+   "key": "achievement.btw.craft_cauldron",
+   "name": "Don't Mind the Bones in the Soup",
+   "description": "Obtain a Cauldron",
+   "tab": "iron_age",
+   "x": 2,
+   "y": 2,
+   "icon": "BTWBlocks.cauldron",
+   "prerequisites": [
+    "iron_age"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.cauldron"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.cauldron.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_CAULDRON"
+  },
+  {
+   "id": "find_dung",
+   "key": "achievement.btw.find_dung",
+   "name": "Gross!",
+   "description": "Find a piece of Dung from a Wolf",
+   "tab": "iron_age",
+   "x": 3,
+   "y": 3,
+   "icon": "BTWItems.dung",
+   "prerequisites": [],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.dung"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.dung.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.FIND_DUNG"
+  },
+  {
+   "id": "craft_tanned_leather",
+   "key": "achievement.btw.craft_tanned_leather",
+   "name": "Getting That Summer Tan",
+   "description": "Make a piece of Tanned Leather",
+   "tab": "iron_age",
+   "x": 4,
+   "y": 2,
+   "icon": "BTWItems.tannedLeather",
+   "prerequisites": [
+    "craft_cauldron",
+    "find_dung"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.tannedLeather"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.tannedLeather.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_TANNED_LEATHER"
+  },
+  {
+   "id": "craft_saw",
+   "key": "achievement.btw.craft_saw",
+   "name": "Master Carpenter",
+   "description": "Obtain a Saw",
+   "tab": "iron_age",
+   "x": 6,
+   "y": 2,
+   "icon": "BTWBlocks.saw",
+   "prerequisites": [
+    "craft_windmill",
+    "craft_tanned_leather"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.saw"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.saw.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_SAW"
+  },
+  {
+   "id": "craft_chest",
+   "key": "achievement.btw.craft_chest",
+   "name": "Look At All That Space",
+   "description": "Obtain a Chest",
+   "tab": "iron_age",
+   "x": 7,
+   "y": 0,
+   "icon": "BTWBlocks.chest",
+   "prerequisites": [
+    "craft_saw"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.chest"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.chest.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_CHEST"
+  },
+  {
+   "id": "find_creeper_oysters",
+   "key": "achievement.btw.find_creeper_oysters",
+   "name": "Deez Nuts",
+   "description": "Snip an Oyster off a Creeper",
+   "tab": "iron_age",
+   "x": 3,
+   "y": 4,
+   "icon": "BTWItems.creeperOysters",
+   "prerequisites": [],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.creeperOysters"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.creeperOysters.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.FIND_CREEPER_OYSTERS"
+  },
+  {
+   "id": "find_diamonds",
+   "key": "achievement.btw.find_diamonds",
+   "name": "Diamonds!",
+   "description": "Mine some Diamonds",
+   "tab": "iron_age",
+   "x": 3,
+   "y": 6,
+   "icon": "Item.DIAMOND",
+   "prerequisites": [
+    "craft_iron_chisel"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.DIAMOND"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.DIAMOND.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": true,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.FIND_DIAMONDS"
+  },
+  {
+   "id": "craft_diamond_ingot",
+   "key": "achievement.btw.craft_diamond_ingot",
+   "name": "Shiny!",
+   "description": "Obtain a Diamond Ingot",
+   "tab": "iron_age",
+   "x": 3,
+   "y": 5,
+   "icon": "BTWItems.diamondIngot",
+   "prerequisites": [
+    "find_diamonds",
+    "find_creeper_oysters",
+    "iron_age"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.diamondIngot"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.diamondIngot.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_DIAMOND_INGOT"
+  },
+  {
+   "id": "listen_to_music",
+   "key": "achievement.btw.listen_to_music",
+   "name": "Time to Raise Hell",
+   "description": "Listen to a music disc",
+   "tab": "iron_age",
+   "x": 5,
+   "y": 6,
+   "icon": "Block.JUKEBOX",
+   "prerequisites": [
+    "craft_diamond_ingot"
+   ],
+   "event": "BTWAchievementEvents.ListenToMusicEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: A music disc plays in a jukebox near the player.",
+   "hidden": true,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.LISTEN_TO_MUSIC"
+  },
+  {
+   "id": "craft_diamond_pickaxe",
+   "key": "achievement.btw.craft_diamond_pick",
+   "name": "Digging Deep",
+   "description": "Obtain a Diamond Pickaxe",
+   "tab": "iron_age",
+   "x": 5,
+   "y": 4,
+   "icon": "Item.DIAMOND_PICKAXE",
+   "prerequisites": [
+    "craft_diamond_ingot"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.DIAMOND_PICKAXE"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.DIAMOND_PICKAXE.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_DIAMOND_PICKAXE"
+  },
+  {
+   "id": "equip_diamond_armor",
+   "key": "achievement.btw.equip_diamond_armor",
+   "name": "Cover Me With Diamonds",
+   "description": "Equip a piece of Diamond Armor",
+   "tab": "iron_age",
+   "x": 5,
+   "y": 5,
+   "icon": "Item.DIAMOND_CHESTPLATE",
+   "prerequisites": [
+    "craft_diamond_ingot"
+   ],
+   "event": "EquipArmorEvent",
+   "unlock": {
+    "kind": "tag",
+    "tag": "BTWTags.diamondArmor"
+   },
+   "unlock_text": "Get any item with this tag into the inventory: BTWTags.diamondArmor.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.EQUIP_DIAMOND_ARMOR"
+  },
+  {
+   "id": "find_obsidian",
+   "key": "achievement.btw.find_obsidian",
+   "name": "Ice Bucket Challenge",
+   "description": "Obtain a block of Obsidian",
+   "tab": "iron_age",
+   "x": 6,
+   "y": 4,
+   "icon": "Block.OBSIDIAN",
+   "prerequisites": [
+    "craft_diamond_pickaxe"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Block.OBSIDIAN"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Block.OBSIDIAN.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.FIND_OBSIDIAN"
+  },
+  {
+   "id": "enter_nether",
+   "key": "achievement.btw.enter_nether",
+   "name": "We Need to Go Deeper",
+   "description": "Travel to the Nether",
+   "tab": "iron_age",
+   "x": 7,
+   "y": 4,
+   "icon": "Block.NETHERRACK",
+   "prerequisites": [
+    "find_obsidian"
+   ],
+   "event": "DimensionTravelEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "dimensionID -> dimensionID == -1"
+   },
+   "unlock_text": "Event: The player arrives in another dimension. Extra test (BTW code, names remapped): dimensionID -> dimensionID == -1",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.ENTER_NETHER"
+  },
+  {
+   "id": "craft_hopper",
+   "key": "achievement.btw.craft_hopper",
+   "name": "Hop on It",
+   "description": "Obtain a Hopper",
+   "tab": "iron_age",
+   "x": 7,
+   "y": 2,
+   "icon": "BTWBlocks.hopper",
+   "prerequisites": [
+    "craft_saw"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.hopper"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.hopper.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_HOPPER"
+  },
+  {
+   "id": "make_hellfire_dust",
+   "key": "achievement.btw.make_hellfire_dust",
+   "name": "Free Range Souls",
+   "description": "Filter Ground Netherrack into Hellfire Dust",
+   "tab": "iron_age",
+   "x": 9,
+   "y": 3,
+   "icon": "BTWItems.hellfireDust",
+   "prerequisites": [
+    "craft_hopper",
+    "enter_nether"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.hellfireDust"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.hellfireDust.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.MAKE_HELLFIRE_DUST"
+  },
+  {
+   "id": "find_blaze_rod",
+   "key": "achievement.btw.find_blaze_rod",
+   "name": "Into Fire",
+   "description": "Relieve a Blaze of its Rod",
+   "tab": "iron_age",
+   "x": 8,
+   "y": 4,
+   "icon": "Item.BLAZE_ROD",
+   "prerequisites": [
+    "enter_nether"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.BLAZE_ROD"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.BLAZE_ROD.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.FIND_BLAZE_ROD"
+  },
+  {
+   "id": "locate_fortress_with_pile",
+   "key": "achievement.btw.locate_fortress_with_pile",
+   "name": "Whispers of the Fortress",
+   "description": "Use a Pile of Soul Sand to locate a nearby Fortress in the nether",
+   "tab": "iron_age",
+   "x": 8,
+   "y": 5,
+   "icon": "BTWItems.soulSandPile",
+   "prerequisites": [
+    "enter_nether"
+   ],
+   "event": "BTWAchievementEvents.LocateFortressWithPileEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: A soul sand pile points the player to a Nether fortress.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.LOCATE_FORTRESS_WITH_PILE"
+  },
+  {
+   "id": "locate_fortress_bounds_with_pile",
+   "key": "achievement.btw.locate_fortress_bounds_with_pile",
+   "name": "Scorched Domain",
+   "description": "Use a Pile of Soul Sand to visualize a Fortress' spawning area",
+   "tab": "iron_age",
+   "x": 9,
+   "y": 5,
+   "icon": "Item.BLAZE_POWDER",
+   "prerequisites": [
+    "locate_fortress_with_pile"
+   ],
+   "event": "BTWAchievementEvents.LocateFortressBoundsWithPileEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: A pile locates the bounds of a fortress.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.LOCATE_FORTRESS_BOUNDS_WITH_PILE"
+  },
+  {
+   "id": "craft_nether_coal",
+   "key": "achievement.btw.craft_nether_coal",
+   "name": "Better Torches",
+   "description": "Obtain some Nethercoal",
+   "tab": "iron_age",
+   "x": 10,
+   "y": 3,
+   "icon": "BTWItems.nethercoal",
+   "prerequisites": [
+    "make_hellfire_dust"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.nethercoal"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.nethercoal.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_NETHER_COAL"
+  },
+  {
+   "id": "craft_hibachi",
+   "key": "achievement.btw.craft_hibachi",
+   "name": "Fire on Demand",
+   "description": "Obtain a Hibachi",
+   "tab": "iron_age",
+   "x": 11,
+   "y": 4,
+   "icon": "BTWBlocks.hibachi",
+   "prerequisites": [
+    "find_blaze_rod",
+    "make_hellfire_dust"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.hibachi"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.hibachi.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_HIBACHI"
+  },
+  {
+   "id": "craft_turntable",
+   "key": "achievement.btw.craft_turntable",
+   "name": "Getting Dizzy",
+   "description": "Obtain a Turntable",
+   "tab": "iron_age",
+   "x": 9,
+   "y": 1,
+   "icon": "BTWBlocks.turntable",
+   "prerequisites": [
+    "craft_saw"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.turntable"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.turntable.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_TURNTABLE"
+  },
+  {
+   "id": "craft_bellows",
+   "key": "achievement.btw.craft_bellows",
+   "name": "Blow Me Away",
+   "description": "Obtain a Bellows",
+   "tab": "iron_age",
+   "x": 10,
+   "y": 1,
+   "icon": "BTWBlocks.bellows",
+   "prerequisites": [
+    "craft_turntable"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.bellows"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.bellows.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_BELLOWS"
+  },
+  {
+   "id": "stoke_fire",
+   "key": "achievement.btw.stoke_fire",
+   "name": "Stoking the Flames",
+   "description": "Use Bellows and Hibachis to stoke Fire",
+   "tab": "iron_age",
+   "x": 12,
+   "y": 1,
+   "icon": "Block.FIRE",
+   "prerequisites": [
+    "craft_bellows",
+    "craft_hibachi"
+   ],
+   "event": "BTWAchievementEvents.StokeFireEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: Fire is stoked into a stoked fire block.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.STOKE_FIRE"
+  },
+  {
+   "id": "spin_pottery",
+   "key": "achievement.btw.spin_pottery",
+   "name": "Potter's Talent",
+   "description": "Turn clay on a Turntable into a piece of pottery",
+   "tab": "iron_age",
+   "x": 12,
+   "y": -2,
+   "icon": "BTWBlocks.unfiredPottery",
+   "prerequisites": [
+    "craft_turntable"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.unfiredPottery"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.unfiredPottery.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.SPIN_POTTERY"
+  },
+  {
+   "id": "craft_crucible",
+   "key": "achievement.btw.craft_crucible",
+   "name": "Recycling Time!",
+   "description": "Cook an unfired Crucible in a Kiln",
+   "tab": "iron_age",
+   "x": 13,
+   "y": -2,
+   "icon": "BTWBlocks.crucible",
+   "prerequisites": [
+    "stoke_fire",
+    "spin_pottery"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.crucible"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.crucible.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_CRUCIBLE"
+  },
+  {
+   "id": "use_emerald_pile",
+   "key": "achievement.btw.use_emerald_pile",
+   "name": "Trail of Trades",
+   "description": "Use a Pile of Emerald Dust to Locate nearby Villages in the overworld",
+   "tab": "iron_age",
+   "x": 14,
+   "y": -3,
+   "icon": "BTWItems.emeraldPile",
+   "prerequisites": [
+    "craft_crucible"
+   ],
+   "event": "BTWAchievementEvents.UseLocatorPileEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.emeraldPile"
+    ]
+   },
+   "unlock_text": "The player uses a locator pile item (stack recorded). Item match: BTWItems.emeraldPile.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.USE_EMERALD_PILE"
+  },
+  {
+   "id": "use_diamond_pile",
+   "key": "achievement.btw.use_diamond_pile",
+   "name": "Trail of Treasures",
+   "description": "Use a Pile of Diamond Dust to Locate nearby Temples and Witch huts in the overworld",
+   "tab": "iron_age",
+   "x": 14,
+   "y": -2,
+   "icon": "BTWItems.diamondPile",
+   "prerequisites": [
+    "craft_crucible"
+   ],
+   "event": "BTWAchievementEvents.UseLocatorPileEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.diamondPile"
+    ]
+   },
+   "unlock_text": "The player uses a locator pile item (stack recorded). Item match: BTWItems.diamondPile.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.USE_DIAMOND_PILE"
+  },
+  {
+   "id": "craft_planter",
+   "key": "achievement.btw.craft_planter",
+   "name": "Weed-less Hemp Growth?!",
+   "description": "Put loose dirt in a cooked Planter to grow crops without weeds",
+   "tab": "iron_age",
+   "x": 13,
+   "y": -1,
+   "icon": "BTWBlocks.planterWithSoil",
+   "prerequisites": [
+    "stoke_fire",
+    "spin_pottery"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.planterWithSoil"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.planterWithSoil.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_PLANTER"
+  },
+  {
+   "id": "craft_urn",
+   "key": "achievement.btw.craft_urn",
+   "name": "Prepared to Contain",
+   "description": "Cook an unfired Urn in a Kiln",
+   "tab": "iron_age",
+   "x": 13,
+   "y": 0,
+   "icon": "BTWItems.urn",
+   "prerequisites": [
+    "stoke_fire",
+    "spin_pottery"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.urn"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.urn.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_URN"
+  },
+  {
+   "id": "craft_soul_urn",
+   "key": "achievement.btw.craft_soul_urn",
+   "name": "Bottles Up!",
+   "description": "Place an Urn below a powered hopper to capture filtered Souls",
+   "tab": "iron_age",
+   "x": 15,
+   "y": 0,
+   "icon": "BTWItems.soulUrn",
+   "prerequisites": [
+    "craft_urn"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.soulUrn"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.soulUrn.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_SOUL_URN"
+  },
+  {
+   "id": "craft_water_wheel",
+   "key": "achievement.btw.craft_water_wheel",
+   "name": "Water Power",
+   "description": "Obtain a Water Wheel",
+   "tab": "iron_age",
+   "x": 13,
+   "y": 2,
+   "icon": "BTWItems.waterWheel",
+   "prerequisites": [
+    "stoke_fire"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.waterWheel"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.waterWheel.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_WATER_WHEEL"
+  },
+  {
+   "id": "craft_dynamite",
+   "key": "achievement.btw.craft_dynamite",
+   "name": "With a Laser Beam!",
+   "description": "Obtain Dynamite",
+   "tab": "iron_age",
+   "x": 13,
+   "y": 3,
+   "icon": "BTWItems.dynamite",
+   "prerequisites": [
+    "stoke_fire"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.dynamite"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.dynamite.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_DYNAMITE"
+  },
+  {
+   "id": "redneck_fishing",
+   "key": "achievement.btw.redneck_fishing",
+   "name": "Yeehaw!",
+   "description": "Throw Dynamite into a Lake to get Fish",
+   "tab": "iron_age",
+   "x": 14,
+   "y": 3,
+   "icon": "Item.FISH",
+   "prerequisites": [
+    "craft_dynamite"
+   ],
+   "event": "BTWAchievementEvents.RedneckFishingEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: Fishing done the joke way the achievement names.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.REDNECK_FISHING"
+  },
+  {
+   "id": "exploded_with_blasting_oil",
+   "key": "achievement.btw.blew_up_with_blasting_oil",
+   "name": "Blasted Away",
+   "description": "Blow yourself up with Blasting Oil. Oops!",
+   "tab": "iron_age",
+   "x": 13,
+   "y": 4,
+   "icon": "BTWItems.blastingOil",
+   "prerequisites": [
+    "stoke_fire"
+   ],
+   "event": "PlayerDeathEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "damageSource -> damageSource == BTWDamageSources.damageSourceBlastingOil"
+   },
+   "unlock_text": "Event: The player dies. Extra test (BTW code, names remapped): damageSource -> damageSource == BTWDamageSources.damageSourceBlastingOil",
+   "hidden": true,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.EXPLODED_WITH_BLASTING_OIL"
+  },
+  {
+   "id": "craft_soul_urn_root",
+   "key": "achievement.btw.craft_soul_urn",
+   "name": "Bottles Up!",
+   "description": "Place an Urn below a powered hopper to capture filtered Souls",
+   "tab": "automation",
+   "x": 0,
+   "y": 0,
+   "icon": "BTWItems.soulUrn",
+   "prerequisites": [
+    "craft_urn"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.soulUrn"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.soulUrn.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": true,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_SOUL_URN_ROOT"
+  },
+  {
+   "id": "craft_piston",
+   "key": "achievement.btw.craft_piston",
+   "name": "Pushover",
+   "description": "Obtain a Piston",
+   "tab": "automation",
+   "x": 1,
+   "y": -1,
+   "icon": "Block.PISTON",
+   "prerequisites": [
+    "craft_soul_urn_root"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Block.PISTON"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Block.PISTON.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_PISTON"
+  },
+  {
+   "id": "make_packed_earth",
+   "key": "achievement.btw.make_packed_earth",
+   "name": "Solid Floating Dirt!",
+   "description": "Use a Piston to pack 2 Loose Dirt Blocks into a Packed Earth Block",
+   "tab": "automation",
+   "x": 2,
+   "y": -1,
+   "icon": "new ItemStack(BTWBlocks.aestheticEarth, 1, 6)",
+   "prerequisites": [
+    "craft_piston"
+   ],
+   "event": "BTWAchievementEvents.PistonPackEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.id() == BTWBlocks.aestheticEarth.id && data.metadata() == 6"
+   },
+   "unlock_text": "Event: A piston packs a block (packing recipe). Extra test (BTW code, names remapped): data -> data.id() == BTWBlocks.aestheticEarth.id && data.metadata() == 6",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.MAKE_PACKED_EARTH"
+  },
+  {
+   "id": "use_piston_shovel",
+   "key": "achievement.btw.use_piston_shovel",
+   "name": "Shoveling It In",
+   "description": "Use a Piston Shovel to pick up a block",
+   "tab": "automation",
+   "x": 2,
+   "y": -2,
+   "icon": "BTWBlocks.pistonShovel",
+   "prerequisites": [
+    "craft_piston"
+   ],
+   "event": "BTWAchievementEvents.PistonShovelEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: A piston shovels a block.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.USE_PISTON_SHOVEL"
+  },
+  {
+   "id": "craft_nether_plant",
+   "key": "achievement.btw.craft_nether_plant",
+   "name": "It's... Alive!",
+   "description": "Create new life",
+   "tab": "automation",
+   "x": 1,
+   "y": 1,
+   "icon": "BTWItems.netherGrothSpores",
+   "prerequisites": [
+    "craft_soul_urn_root"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "itemStack -> itemStack.id == BTWItems.netherGrothSpores.id || itemStack.id == BTWBlocks.aestheticVegetation.id && itemStack.getData() == 2"
+   },
+   "unlock_text": "Event: An item stack enters the player's inventory, or comes out of a crafting or cooking step. Extra test (BTW code, names remapped): itemStack -> itemStack.id == BTWItems.netherGrothSpores.id || itemStack.id == BTWBlocks.aestheticVegetation.id && itemStack.getData() == 2",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_NETHER_PLANT"
+  },
+  {
+   "id": "fertilize_nether_plant",
+   "key": "achievement.btw.fertilize_nether_plant",
+   "name": "Nourishing Souls",
+   "description": "Fertilize your new creation with a Soul Urn",
+   "tab": "automation",
+   "x": 2,
+   "y": 1,
+   "icon": "new ItemStack(BTWBlocks.aestheticVegetation, 1, 2)",
+   "prerequisites": [
+    "craft_nether_plant"
+   ],
+   "event": "BTWAchievementEvents.FertilizeNetherPlantEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: The player fertilises a Nether plant.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.FERTILIZE_NETHER_PLANT"
+  },
+  {
+   "id": "anger_pigmen_with_plants",
+   "key": "achievement.btw.anger_pigmen_with_plants",
+   "name": "It Stinks and They Don't Like It",
+   "description": "Anger a zombie pigman by planting Nether Groth or Blood Wood",
+   "tab": "automation",
+   "x": 2,
+   "y": 2,
+   "icon": "Item.GOLD_SWORD",
+   "prerequisites": [
+    "craft_nether_plant"
+   ],
+   "event": "BTWAchievementEvents.AngerPigmenWithPlantsEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: Nether plants or spores anger zombie pigmen.",
+   "hidden": true,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.ANGER_PIGMEN_WITH_PLANTS"
+  },
+  {
+   "id": "cure_villager",
+   "key": "achievement.btw.cure_villager",
+   "name": "Zombie Doctor",
+   "description": "Put the soul back into a Zombie Villager",
+   "tab": "automation",
+   "x": 3,
+   "y": 0,
+   "icon": "Item.EMERALD",
+   "prerequisites": [
+    "craft_soul_urn_root"
+   ],
+   "event": "BTWAchievementEvents.CureVillagerEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: A zombie villager is cured.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CURE_VILLAGER"
+  },
+  {
+   "id": "traded_with_butcher",
+   "key": "achievement.btw.traded_with_butcher",
+   "name": "Apprentice Butcher",
+   "description": "Trade with a Butcher",
+   "tab": "automation",
+   "x": 4,
+   "y": -4,
+   "icon": "BTWBlocks.cauldron",
+   "prerequisites": [
+    "cure_villager"
+   ],
+   "event": "EntityInteractedEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.entity() instanceof ButcherVillagerEntity"
+   },
+   "unlock_text": "Event: The player right-clicks an entity, with the held item recorded. Extra test (BTW code, names remapped): data -> data.entity() instanceof ButcherVillagerEntity",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.TRADED_WITH_BUTCHER"
+  },
+  {
+   "id": "max_level_butcher",
+   "key": "achievement.btw.max_level_butcher",
+   "name": "Master Butcher",
+   "description": "Get a Butcher to the maximum level",
+   "tab": "automation",
+   "x": 5,
+   "y": -4,
+   "icon": "new ItemStack(BTWBlocks.aestheticOpaque, 1, 12)",
+   "prerequisites": [
+    "traded_with_butcher"
+   ],
+   "event": "EntityInteractedEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.entity() instanceof ButcherVillagerEntity villager && villager.getCurrentTradeLevel() == 5"
+   },
+   "unlock_text": "Event: The player right-clicks an entity, with the held item recorded. Extra test (BTW code, names remapped): data -> data.entity() instanceof ButcherVillagerEntity villager && villager.getCurrentTradeLevel() == 5",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.MAX_LEVEL_BUTCHER"
+  },
+  {
+   "id": "traded_with_priest",
+   "key": "achievement.btw.traded_with_priest",
+   "name": "Apprentice Priest",
+   "description": "Trade with a Priest",
+   "tab": "automation",
+   "x": 4,
+   "y": -2,
+   "icon": "Block.ENCHANTING_TABLE",
+   "prerequisites": [
+    "cure_villager"
+   ],
+   "event": "EntityInteractedEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.entity() instanceof PriestVillagerEntity"
+   },
+   "unlock_text": "Event: The player right-clicks an entity, with the held item recorded. Extra test (BTW code, names remapped): data -> data.entity() instanceof PriestVillagerEntity",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.TRADED_WITH_PRIEST"
+  },
+  {
+   "id": "max_level_priest",
+   "key": "achievement.btw.max_level_priest",
+   "name": "Master Priest",
+   "description": "Get a Priest to the maximum level",
+   "tab": "automation",
+   "x": 5,
+   "y": -2,
+   "icon": "BTWBlocks.infernalEnchanter",
+   "prerequisites": [
+    "traded_with_priest"
+   ],
+   "event": "EntityInteractedEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.entity() instanceof PriestVillagerEntity villager && villager.getCurrentTradeLevel() == 5"
+   },
+   "unlock_text": "Event: The player right-clicks an entity, with the held item recorded. Extra test (BTW code, names remapped): data -> data.entity() instanceof PriestVillagerEntity villager && villager.getCurrentTradeLevel() == 5",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.MAX_LEVEL_PRIEST"
+  },
+  {
+   "id": "traded_with_librarian",
+   "key": "achievement.btw.traded_with_librarian",
+   "name": "Apprentice Librarian",
+   "description": "Trade with a Librarian",
+   "tab": "automation",
+   "x": 4,
+   "y": 3,
+   "icon": "Item.ENCHANTED_BOOK",
+   "prerequisites": [
+    "cure_villager"
+   ],
+   "event": "EntityInteractedEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.entity() instanceof LibrarianVillagerEntity"
+   },
+   "unlock_text": "Event: The player right-clicks an entity, with the held item recorded. Extra test (BTW code, names remapped): data -> data.entity() instanceof LibrarianVillagerEntity",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.TRADED_WITH_LIBRARIAN"
+  },
+  {
+   "id": "make_companion_cube",
+   "key": "achievement.btw.make_companion_cube",
+   "name": "Best Friends Forever",
+   "description": "Turn a Wolf into a Companion Cube",
+   "tab": "automation",
+   "x": 5,
+   "y": 2,
+   "icon": "BTWBlocks.companionCube",
+   "prerequisites": [
+    "traded_with_librarian"
+   ],
+   "event": "EatEntityWithBlockDispenserEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "entity -> entity instanceof WolfEntity"
+   },
+   "unlock_text": "Event: A block dispenser feeds an entity to something that eats it. Extra test (BTW code, names remapped): entity -> entity instanceof WolfEntity",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.MAKE_COMPANION_CUBE"
+  },
+  {
+   "id": "make_companion_slab",
+   "key": "achievement.btw.make_companion_slab",
+   "name": "A More Compact Friend",
+   "description": "Turn your friend into a slab",
+   "tab": "automation",
+   "x": 6,
+   "y": 2,
+   "icon": "new ItemStack(BTWBlocks.companionCube, 1, 8)",
+   "prerequisites": [
+    "make_companion_cube"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "itemStack -> itemStack.id == BTWBlocks.companionCube.id && ((CompanionCubeBlock)BTWBlocks.companionCube).getIsSlabFromMetadata(itemStack.getData())"
+   },
+   "unlock_text": "Event: An item stack enters the player's inventory, or comes out of a crafting or cooking step. Extra test (BTW code, names remapped): itemStack -> itemStack.id == BTWBlocks.companionCube.id && ((CompanionCubeBlock)BTWBlocks.companionCube).getIsSlabFromMetadata(itemStack.getData())",
+   "hidden": true,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.MAKE_COMPANION_SLAB"
+  },
+  {
+   "id": "poke_companion",
+   "key": "achievement.btw.poke_companion",
+   "name": "A Thrust-worthy Friend",
+   "description": "Make your best friend hold your sword for you.",
+   "tab": "automation",
+   "x": 6,
+   "y": 1,
+   "icon": "BTWBlocks.companionCube",
+   "prerequisites": [
+    "make_companion_cube"
+   ],
+   "event": "BTWAchievementEvents.PokeCompanionEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: The player pokes a companion cube.",
+   "hidden": true,
+   "secret": true,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.POKE_COMPANION"
+  },
+  {
+   "id": "traded_with_blacksmith",
+   "key": "achievement.btw.traded_with_blacksmith",
+   "name": "Apprentice Blacksmith",
+   "description": "Trade with a Blacksmith",
+   "tab": "automation",
+   "x": 4,
+   "y": 4,
+   "icon": "BTWBlocks.hibachi",
+   "prerequisites": [
+    "cure_villager"
+   ],
+   "event": "EntityInteractedEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.entity() instanceof BlacksmithVillagerEntity"
+   },
+   "unlock_text": "Event: The player right-clicks an entity, with the held item recorded. Extra test (BTW code, names remapped): data -> data.entity() instanceof BlacksmithVillagerEntity",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.TRADED_WITH_BLACKSMITH"
+  },
+  {
+   "id": "max_level_blacksmith",
+   "key": "achievement.btw.max_level_blacksmith",
+   "name": "Master Blacksmith",
+   "description": "Get a Blacksmith to the maximum level",
+   "tab": "automation",
+   "x": 5,
+   "y": 4,
+   "icon": "BTWItems.soulforgedSteelIngot",
+   "prerequisites": [
+    "traded_with_blacksmith"
+   ],
+   "event": "EntityInteractedEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.entity() instanceof BlacksmithVillagerEntity villager && villager.getCurrentTradeLevel() == 5"
+   },
+   "unlock_text": "Event: The player right-clicks an entity, with the held item recorded. Extra test (BTW code, names remapped): data -> data.entity() instanceof BlacksmithVillagerEntity villager && villager.getCurrentTradeLevel() == 5",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.MAX_LEVEL_BLACKSMITH"
+  },
+  {
+   "id": "traded_with_farmer",
+   "key": "achievement.btw.traded_with_farmer",
+   "name": "Apprentice Farmer",
+   "description": "Trade with a Farmer",
+   "tab": "automation",
+   "x": 4,
+   "y": 5,
+   "icon": "Item.IRON_HOE",
+   "prerequisites": [
+    "cure_villager"
+   ],
+   "event": "EntityInteractedEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.entity() instanceof FarmerVillagerEntity"
+   },
+   "unlock_text": "Event: The player right-clicks an entity, with the held item recorded. Extra test (BTW code, names remapped): data -> data.entity() instanceof FarmerVillagerEntity",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.TRADED_WITH_FARMER"
+  },
+  {
+   "id": "max_level_farmer",
+   "key": "achievement.btw.max_level_farmer",
+   "name": "Master Farmer",
+   "description": "Get a Farmer to the maximum level",
+   "tab": "automation",
+   "x": 5,
+   "y": 5,
+   "icon": "BTWBlocks.planterWithSoil",
+   "prerequisites": [
+    "traded_with_farmer"
+   ],
+   "event": "EntityInteractedEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.entity() instanceof FarmerVillagerEntity villager && villager.getCurrentTradeLevel() == 5"
+   },
+   "unlock_text": "Event: The player right-clicks an entity, with the held item recorded. Extra test (BTW code, names remapped): data -> data.entity() instanceof FarmerVillagerEntity villager && villager.getCurrentTradeLevel() == 5",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.MAX_LEVEL_FARMER"
+  },
+  {
+   "id": "toss_the_milk",
+   "key": "achievement.btw.toss_the_milk",
+   "name": "Toss the Milk",
+   "description": "Toss the Milk",
+   "tab": "automation",
+   "x": 4,
+   "y": 6,
+   "icon": "Item.MILK_BUCKET",
+   "prerequisites": [
+    "cure_villager"
+   ],
+   "event": "BTWAchievementEvents.TossTheMilkEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: The player throws milk at a villager.",
+   "hidden": true,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.TOSS_THE_MILK"
+  },
+  {
+   "id": "get_runed_skull",
+   "key": "achievement.btw.get_runed_skull",
+   "name": "Spooky Scary Skeleton",
+   "description": "Get a Runed Skull",
+   "tab": "automation",
+   "x": 6,
+   "y": -3,
+   "icon": "new ItemStack(Item.SKULL, 1, 1)",
+   "prerequisites": [
+    "traded_with_butcher"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "itemStack -> itemStack.id == Item.SKULL.id && itemStack.getData() == 1"
+   },
+   "unlock_text": "Event: An item stack enters the player's inventory, or comes out of a crafting or cooking step. Extra test (BTW code, names remapped): itemStack -> itemStack.id == Item.SKULL.id && itemStack.getData() == 1",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.GET_RUNED_SKULL"
+  },
+  {
+   "id": "get_infused_skull",
+   "key": "achievement.btw.get_infused_skull",
+   "name": "Now With Glowing Eyes!",
+   "description": "Turn a Runed Skull into an Infused Skull",
+   "tab": "automation",
+   "x": 7,
+   "y": -1,
+   "icon": "new ItemStack(Item.SKULL, 1, 5)",
+   "prerequisites": [
+    "traded_with_priest",
+    "get_runed_skull"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "itemStack -> itemStack.id == Item.SKULL.id && itemStack.getData() == 5"
+   },
+   "unlock_text": "Event: An item stack enters the player's inventory, or comes out of a crafting or cooking step. Extra test (BTW code, names remapped): itemStack -> itemStack.id == Item.SKULL.id && itemStack.getData() == 5",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.GET_INFUSED_SKULL"
+  },
+  {
+   "id": "summon_wither",
+   "key": "achievement.btw.summon_wither",
+   "name": "Withering Heights",
+   "description": "Summon the Wither",
+   "tab": "automation",
+   "x": 8,
+   "y": -1,
+   "icon": "new ItemStack(BTWBlocks.aestheticOpaque, 1, 15)",
+   "prerequisites": [
+    "get_infused_skull"
+   ],
+   "event": "BTWAchievementEvents.SummonWitherEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: A wither is built.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.SUMMON_WITHER"
+  },
+  {
+   "id": "killed_wither",
+   "key": "achievement.btw.killed_wither",
+   "name": "Withered Away",
+   "description": "Defeat the Wither",
+   "tab": "automation",
+   "x": 9,
+   "y": -1,
+   "icon": "Item.NETHER_STAR",
+   "prerequisites": [
+    "summon_wither"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.NETHER_STAR"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.NETHER_STAR.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.KILLED_WITHER"
+  },
+  {
+   "id": "crafted_beacon",
+   "key": "achievement.btw.crafted_beacon",
+   "name": "Bring Home the Beacon",
+   "description": "Obtain a Beacon",
+   "tab": "automation",
+   "x": 10,
+   "y": -1,
+   "icon": "Block.BEACON",
+   "prerequisites": [
+    "killed_wither"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Block.BEACON"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Block.BEACON.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFTED_BEACON"
+  },
+  {
+   "id": "find_dormant_soulforge",
+   "key": "achievement.btw.find_dormant_soulforge",
+   "name": "Shhhh It's Sleeping",
+   "description": "Find a Dormant Soulforge",
+   "tab": "automation",
+   "x": 9,
+   "y": 1,
+   "icon": "BTWBlocks.dormandSoulforge",
+   "prerequisites": [
+    "enter_nether"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.dormandSoulforge"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.dormandSoulforge.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.FIND_DORMANT_SOULFORGE"
+  },
+  {
+   "id": "convert_soulforge",
+   "key": "achievement.btw.convert_soulforge",
+   "name": "Awaken the Forge",
+   "description": "Awaken a Dormant Soulforge",
+   "tab": "automation",
+   "x": 10,
+   "y": 0,
+   "icon": "BTWBlocks.soulforge",
+   "prerequisites": [
+    "killed_wither",
+    "traded_with_librarian",
+    "find_dormant_soulforge"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.soulforge"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.soulforge.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CONVERT_SOULFORGE"
+  },
+  {
+   "id": "max_level_librarian",
+   "key": "achievement.btw.max_level_librarian",
+   "name": "Master Librarian",
+   "description": "Get a Librarian to the maximum level",
+   "tab": "automation",
+   "x": 11,
+   "y": 3,
+   "icon": "BTWItems.enderSpectacles",
+   "prerequisites": [
+    "traded_with_librarian",
+    "convert_soulforge"
+   ],
+   "event": "EntityInteractedEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.entity() instanceof LibrarianVillagerEntity villager && villager.getCurrentTradeLevel() == 5"
+   },
+   "unlock_text": "Event: The player right-clicks an entity, with the held item recorded. Extra test (BTW code, names remapped): data -> data.entity() instanceof LibrarianVillagerEntity villager && villager.getCurrentTradeLevel() == 5",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.MAX_LEVEL_LIBRARIAN"
+  },
+  {
+   "id": "convert_eyes_of_ender",
+   "key": "achievement.btw.convert_eyes_of_ender",
+   "name": "The All Seeing Eye",
+   "description": "Trade Ender Pearls for Eyes of Ender",
+   "tab": "automation",
+   "x": 12,
+   "y": 3,
+   "icon": "Item.EYE_OF_ENDER",
+   "prerequisites": [
+    "max_level_librarian"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "Item.EYE_OF_ENDER"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): Item.EYE_OF_ENDER.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CONVERT_EYES_OF_ENDER"
+  },
+  {
+   "id": "enter_end",
+   "key": "achievement.btw.enter_end",
+   "name": "The End?",
+   "description": "Enter the End",
+   "tab": "automation",
+   "x": 13,
+   "y": 3,
+   "icon": "Block.END_STONE",
+   "prerequisites": [
+    "convert_eyes_of_ender"
+   ],
+   "event": "DimensionTravelEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "dimensionID -> dimensionID == 1"
+   },
+   "unlock_text": "Event: The player arrives in another dimension. Extra test (BTW code, names remapped): dimensionID -> dimensionID == 1",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.ENTER_END"
+  },
+  {
+   "id": "enter_end_root",
+   "key": "achievement.btw.enter_end",
+   "name": "The End?",
+   "description": "Enter the End",
+   "tab": "end_game",
+   "x": 0,
+   "y": 0,
+   "icon": "Block.END_STONE",
+   "prerequisites": [
+    "convert_eyes_of_ender"
+   ],
+   "event": "DimensionTravelEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "dimensionID -> dimensionID == 1"
+   },
+   "unlock_text": "Event: The player arrives in another dimension. Extra test (BTW code, names remapped): dimensionID -> dimensionID == 1",
+   "hidden": false,
+   "secret": false,
+   "no_announce": true,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.ENTER_END_ROOT"
+  },
+  {
+   "id": "killed_dragon",
+   "key": "achievement.btw.killed_dragon",
+   "name": "Free the End",
+   "description": "Defeat the Ender Dragon",
+   "tab": "end_game",
+   "x": 1,
+   "y": 0,
+   "icon": "Block.DRAGON_EGG",
+   "prerequisites": [
+    "enter_end_root"
+   ],
+   "event": "BTWAchievementEvents.EnderDragonKilledEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: The ender dragon dies and its portal opens.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.KILLED_DRAGON"
+  },
+  {
+   "id": "craft_steel",
+   "key": "achievement.btw.craft_steel",
+   "name": "Tougher Than Diamonds",
+   "description": "Obtain a Soulforged Steel Ingot",
+   "tab": "end_game",
+   "x": 2,
+   "y": 0,
+   "icon": "BTWItems.soulforgedSteelIngot",
+   "prerequisites": [
+    "killed_dragon"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.soulforgedSteelIngot"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.soulforgedSteelIngot.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_STEEL"
+  },
+  {
+   "id": "craft_steel_combo_tool",
+   "key": "achievement.btw.craft_steel_combo_tool",
+   "name": "Refined Tools!",
+   "description": "Obtain a Mattock or a Battleaxe to save inventory space",
+   "tab": "end_game",
+   "x": 3,
+   "y": -1,
+   "icon": "BTWItems.mattock",
+   "prerequisites": [
+    "craft_steel"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.mattock",
+     "BTWItems.battleaxe"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.mattock, BTWItems.battleaxe.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_STEEL_COMBO_TOOL"
+  },
+  {
+   "id": "equip_steel_armor",
+   "key": "achievement.btw.equip_steel_armor",
+   "name": "Cover Me in Souls",
+   "description": "Equip a piece of Plate Armor",
+   "tab": "end_game",
+   "x": 3,
+   "y": -2,
+   "icon": "BTWItems.plateBreastplate",
+   "prerequisites": [
+    "craft_steel"
+   ],
+   "event": "EquipArmorEvent",
+   "unlock": {
+    "kind": "tag",
+    "tag": "BTWTags.steelArmor"
+   },
+   "unlock_text": "Get any item with this tag into the inventory: BTWTags.steelArmor.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.EQUIP_STEEL_ARMOR"
+  },
+  {
+   "id": "craft_infernal_enchanter",
+   "key": "achievement.btw.craft_infernal_enchanter",
+   "name": "Dark Rituals",
+   "description": "Obtain an Infernal Enchanter",
+   "tab": "end_game",
+   "x": 3,
+   "y": 1,
+   "icon": "BTWBlocks.infernalEnchanter",
+   "prerequisites": [
+    "craft_steel"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWBlocks.infernalEnchanter"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWBlocks.infernalEnchanter.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.CRAFT_INFERNAL_ENCHANTER"
+  },
+  {
+   "id": "use_infernal_enchanter",
+   "key": "achievement.btw.use_infernal_enchanter",
+   "name": "Scroll Apprentice",
+   "description": "Use an Arcane Scroll at an Infernal Enchanter",
+   "tab": "end_game",
+   "x": 4,
+   "y": 1,
+   "icon": "BTWItems.arcaneScroll",
+   "prerequisites": [
+    "craft_infernal_enchanter"
+   ],
+   "event": "InfernalEnchantEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: The player enchants an item at the infernal enchanter.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.USE_INFERNAL_ENCHANTER"
+  },
+  {
+   "id": "max_infernal_enchant",
+   "key": "achievement.btw.max_infernal_enchant",
+   "name": "Scroll Master",
+   "description": "Enchant an item to maximum power using the Infernal Enchanter",
+   "tab": "end_game",
+   "x": 5,
+   "y": 1,
+   "icon": "BTWItems.battleaxe",
+   "prerequisites": [
+    "use_infernal_enchanter"
+   ],
+   "event": "InfernalEnchantEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.xpSpent() == ToolMaterial.SOULFORGED_STEEL.getInfernalMaxNumEnchants() * ToolMaterial.SOULFORGED_STEEL.getInfernalMaxEnchantmentCost()"
+   },
+   "unlock_text": "Event: The player enchants an item at the infernal enchanter. Extra test (BTW code, names remapped): data -> data.xpSpent() == ToolMaterial.SOULFORGED_STEEL.getInfernalMaxNumEnchants() * ToolMaterial.SOULFORGED_STEEL.getInfernalMaxEnchantmentCost()",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.MAX_INFERNAL_ENCHANT"
+  },
+  {
+   "id": "max_steel_beacon",
+   "key": "achievement.btw.max_steel_beacon",
+   "name": "Endgame",
+   "description": "Construct a tier 4 Steel Beacon",
+   "tab": "end_game",
+   "x": 6,
+   "y": 0,
+   "icon": "Item.BED",
+   "prerequisites": [
+    "craft_steel"
+   ],
+   "event": "BeaconEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.effect() == BTWBeaconEffects.SPAWN_ANCHOR_EFFECT && data.level() == 4"
+   },
+   "unlock_text": "Event: A beacon starts working for the player. Extra test (BTW code, names remapped): data -> data.effect() == BTWBeaconEffects.SPAWN_ANCHOR_EFFECT && data.level() == 4",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.MAX_STEEL_BEACON"
+  },
+  {
+   "id": "steel_beacon_respawn_across_dimensions",
+   "key": "achievement.btw.steel_beacon_respawn_across_dimensions",
+   "name": "Across the 2nd Dimension",
+   "description": "Respawn at a Steel Beacon in a different dimension than you died",
+   "tab": "end_game",
+   "x": 7,
+   "y": 0,
+   "icon": "BTWItems.rawMysteryMeat",
+   "prerequisites": [
+    "max_steel_beacon"
+   ],
+   "event": "BTWAchievementEvents.SteelBeaconRespawnEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.respawnDimension() != data.oldDimension()"
+   },
+   "unlock_text": "Event: The player respawns at a steel beacon. Extra test (BTW code, names remapped): data -> data.respawnDimension() != data.oldDimension()",
+   "hidden": true,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.STEEL_BEACON_RESPAWN_ACROSS_DIMENSIONS"
+  },
+  {
+   "id": "get_bootsies",
+   "key": "achievement.btw.get_bootsies",
+   "name": "Better Than Socks",
+   "description": "Obtain a pair of Bootsies",
+   "tab": "end_game",
+   "x": 7,
+   "y": 1,
+   "icon": "BTWItems.woolBoots",
+   "prerequisites": [
+    "max_steel_beacon"
+   ],
+   "event": "ItemEvent",
+   "unlock": {
+    "kind": "items",
+    "items": [
+     "BTWItems.woolBoots"
+    ]
+   },
+   "unlock_text": "Get one of these items into the inventory (pickup, crafting or cooking result): BTWItems.woolBoots.",
+   "hidden": true,
+   "secret": true,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.GET_BOOTSIES"
+  },
+  {
+   "id": "possess_entity",
+   "key": "achievement.btw.possess_entity",
+   "name": "Souls Just Want a Home",
+   "description": "Possess an animal (or Villager, we don't judge) with a soul of the damned",
+   "tab": "extras",
+   "x": 0,
+   "y": 0,
+   "icon": "BTWItems.soulUrn",
+   "prerequisites": [],
+   "event": "PossessionEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: A mob becomes possessed by a soul, or a possessed mob is used.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.POSSESS_ENTITY"
+  },
+  {
+   "id": "possess_entity_with_death",
+   "key": "achievement.btw.possess_entity_with_death",
+   "name": "Host Hopping",
+   "description": "Kill a possessed animal and have its soul find a new host",
+   "tab": "extras",
+   "x": 1,
+   "y": 0,
+   "icon": "Item.IRON_SWORD",
+   "prerequisites": [
+    "possess_entity"
+   ],
+   "event": "PossessionEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.source() instanceof EntityDeath"
+   },
+   "unlock_text": "Event: A mob becomes possessed by a soul, or a possessed mob is used. Extra test (BTW code, names remapped): data -> data.source() instanceof EntityDeath",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.POSSESS_ENTITY_WITH_DEATH"
+  },
+  {
+   "id": "possess_wolf",
+   "key": "achievement.btw.possess_wolf",
+   "name": "Is Its Head Supposed to Do That?",
+   "description": "Possess a Wolf",
+   "tab": "extras",
+   "x": 1,
+   "y": -2,
+   "icon": "Item.BONE",
+   "prerequisites": [
+    "possess_entity"
+   ],
+   "event": "PossessionEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.possessedEntity() instanceof WolfEntity"
+   },
+   "unlock_text": "Event: A mob becomes possessed by a soul, or a possessed mob is used. Extra test (BTW code, names remapped): data -> data.possessedEntity() instanceof WolfEntity",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.POSSESS_WOLF"
+  },
+  {
+   "id": "possess_squid_with_wolf",
+   "key": "achievement.btw.possess_squid_with_wolf",
+   "name": "Now You're Thinking With Souls",
+   "description": "Possess a Squid using a Wolf... hopefully that was on purpose!",
+   "tab": "extras",
+   "x": 2,
+   "y": -2,
+   "icon": "Item.GHAST_TEAR",
+   "prerequisites": [
+    "possess_wolf"
+   ],
+   "event": "PossessionEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.possessedEntity() instanceof BTWSquidEntity && data.source() instanceof Wolf"
+   },
+   "unlock_text": "Event: A mob becomes possessed by a soul, or a possessed mob is used. Extra test (BTW code, names remapped): data -> data.possessedEntity() instanceof BTWSquidEntity && data.source() instanceof Wolf",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.POSSESS_SQUID_WITH_WOLF"
+  },
+  {
+   "id": "squid_transforms_into_ghast",
+   "key": "achievement.btw.squid_transforms_into_ghast",
+   "name": "These Ones Aren't Happy",
+   "description": "Transform a Squid into a Ghast by possessing it",
+   "tab": "extras",
+   "x": 3,
+   "y": -2,
+   "icon": "Item.FIREBALL",
+   "prerequisites": [
+    "possess_squid_with_wolf"
+   ],
+   "event": "BTWAchievementEvents.SquidTransformsIntoGhastEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: A squid turns into a ghast.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.SQUID_TRANSFORMS_INTO_GHAST"
+  },
+  {
+   "id": "possess_chicken",
+   "key": "achievement.btw.possess_chicken",
+   "name": "Wait For It...",
+   "description": "Possess a Chicken",
+   "tab": "extras",
+   "x": 1,
+   "y": -3,
+   "icon": "Item.EGG",
+   "prerequisites": [
+    "possess_entity"
+   ],
+   "event": "PossessionEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.possessedEntity() instanceof ChickenEntity"
+   },
+   "unlock_text": "Event: A mob becomes possessed by a soul, or a possessed mob is used. Extra test (BTW code, names remapped): data -> data.possessedEntity() instanceof ChickenEntity",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.POSSESS_CHICKEN"
+  },
+  {
+   "id": "possessed_chicken_explodes",
+   "key": "achievement.btw.possessed_chicken_explodes",
+   "name": "Kaboom!",
+   "description": "Detonate a Chicken into far too many feathers",
+   "tab": "extras",
+   "x": 2,
+   "y": -3,
+   "icon": "Item.FEATHER",
+   "prerequisites": [
+    "possess_chicken"
+   ],
+   "event": "BTWAchievementEvents.ChickenExplodesEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: A chicken explodes.",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.POSSESSED_CHICKEN_EXPLODES"
+  },
+  {
+   "id": "possess_cow",
+   "key": "achievement.btw.possess_cow",
+   "name": "This Milk Tastes Funny...",
+   "description": "Possess a Cow",
+   "tab": "extras",
+   "x": 1,
+   "y": -4,
+   "icon": "Item.LEATHER",
+   "prerequisites": [
+    "possess_entity"
+   ],
+   "event": "PossessionEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.possessedEntity() instanceof CowEntity"
+   },
+   "unlock_text": "Event: A mob becomes possessed by a soul, or a possessed mob is used. Extra test (BTW code, names remapped): data -> data.possessedEntity() instanceof CowEntity",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.POSSESS_COW"
+  },
+  {
+   "id": "cow_mutant_birth",
+   "key": "achievement.btw.cow_mutant_birth",
+   "name": "Lovecraft Would Be Proud",
+   "description": "Birth a mutant from a possessed Cow",
+   "tab": "extras",
+   "x": 2,
+   "y": -4,
+   "icon": "new ItemStack(Item.DYES, 1, Color.BLACK.colorID)",
+   "prerequisites": [
+    "possess_cow"
+   ],
+   "event": "BTWAchievementEvents.CowMutantBirthEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "Optional::isPresent"
+   },
+   "unlock_text": "Event: A cow gives birth to a mutant. Extra test (BTW code, names remapped): Optional::isPresent",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.COW_MUTANT_BIRTH"
+  },
+  {
+   "id": "possess_sheep",
+   "key": "achievement.btw.possess_sheep",
+   "name": "Lighter Than Air",
+   "description": "Possess a Sheep",
+   "tab": "extras",
+   "x": 1,
+   "y": -5,
+   "icon": "BTWItems.wool",
+   "prerequisites": [
+    "possess_entity"
+   ],
+   "event": "PossessionEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.possessedEntity() instanceof SheepEntity"
+   },
+   "unlock_text": "Event: A mob becomes possessed by a soul, or a possessed mob is used. Extra test (BTW code, names remapped): data -> data.possessedEntity() instanceof SheepEntity",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.POSSESS_SHEEP"
+  },
+  {
+   "id": "shear_possessed_sheep_with_block_dispenser",
+   "key": "achievement.btw.shear_possessed_sheep_with_block_dispenser",
+   "name": "The Mechanical Shearing Marvel",
+   "description": "Shear a possessed Sheep with a Block Dispenser while it is floating",
+   "tab": "extras",
+   "x": 2,
+   "y": -5,
+   "icon": "BTWBlocks.blockDispenser",
+   "prerequisites": [
+    "possess_sheep"
+   ],
+   "event": "EatEntityWithBlockDispenserEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "entity -> entity instanceof SheepEntity sheep && sheep.isFullyPossessed() && !sheep.onGround"
+   },
+   "unlock_text": "Event: A block dispenser feeds an entity to something that eats it. Extra test (BTW code, names remapped): entity -> entity instanceof SheepEntity sheep && sheep.isFullyPossessed() && !sheep.onGround",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.SHEAR_POSSESSED_SHEEP_WITH_BLOCK_DISPENSER"
+  },
+  {
+   "id": "lead_possessed_sheep",
+   "key": "achievement.btw.lead_possessed_sheep",
+   "name": "Balloon Man",
+   "description": "Lead a floating Sheep",
+   "tab": "extras",
+   "x": 2,
+   "y": -6,
+   "icon": "Item.LEAD",
+   "prerequisites": [
+    "possess_sheep"
+   ],
+   "event": "EntityInteractedEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.entity() instanceof SheepEntity sheep && !sheep.isSheared() && sheep.isFullyPossessed() && data.heldItem().stream().allMatch(stack -> stack.getItem() == Item.LEAD)"
+   },
+   "unlock_text": "Event: The player right-clicks an entity, with the held item recorded. Extra test (BTW code, names remapped): data -> data.entity() instanceof SheepEntity sheep && !sheep.isSheared() && sheep.isFullyPossessed() && data.heldItem().stream().allMatch(stack -> stack.getItem() == Item.LEAD)",
+   "hidden": true,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.LEAD_POSSESSED_SHEEP"
+  },
+  {
+   "id": "sheep_dive_bomb",
+   "key": "achievement.btw.sheep_dive_bomb",
+   "name": "Nature is Healing",
+   "description": "Witness a Sheep donate its possessing soul",
+   "tab": "extras",
+   "x": 2,
+   "y": -7,
+   "icon": "new ItemStack(BTWItems.wool, 1, Color.RED.colorID)",
+   "prerequisites": [
+    "possess_sheep"
+   ],
+   "event": "BTWAchievementEvents.SheepDiveBombEvent",
+   "unlock": {
+    "kind": "always"
+   },
+   "unlock_text": "Fires every time the event happens, with no extra test. Event: A sheep dive-bombs.",
+   "hidden": true,
+   "secret": true,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.SHEEP_DIVE_BOMB"
+  },
+  {
+   "id": "possess_pig",
+   "key": "achievement.btw.possess_pig",
+   "name": "Oinking Mad",
+   "description": "Possess a Pig",
+   "tab": "extras",
+   "x": 1,
+   "y": 2,
+   "icon": "Item.COOKED_PORKCHOP",
+   "prerequisites": [
+    "possess_entity"
+   ],
+   "event": "PossessionEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.possessedEntity() instanceof PigEntity"
+   },
+   "unlock_text": "Event: A mob becomes possessed by a soul, or a possessed mob is used. Extra test (BTW code, names remapped): data -> data.possessedEntity() instanceof PigEntity",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.POSSESS_PIG"
+  },
+  {
+   "id": "possess_horse",
+   "key": "achievement.btw.possess_horse",
+   "name": "Off to the Glue Factory",
+   "description": "Possess a Horse",
+   "tab": "extras",
+   "x": 1,
+   "y": 3,
+   "icon": "Item.SADDLE",
+   "prerequisites": [
+    "possess_entity"
+   ],
+   "event": "PossessionEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.possessedEntity() instanceof HorseBaseEntity"
+   },
+   "unlock_text": "Event: A mob becomes possessed by a soul, or a possessed mob is used. Extra test (BTW code, names remapped): data -> data.possessedEntity() instanceof HorseBaseEntity",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.POSSESS_HORSE"
+  },
+  {
+   "id": "possess_villager",
+   "key": "achievement.btw.possess_villager",
+   "name": "That's Wicked",
+   "description": "Possess a Villager",
+   "tab": "extras",
+   "x": 1,
+   "y": 4,
+   "icon": "Item.EMERALD",
+   "prerequisites": [
+    "possess_entity"
+   ],
+   "event": "PossessionEvent",
+   "unlock": {
+    "kind": "expr",
+    "expr": "data -> data.possessedEntity() instanceof VillagerEntity"
+   },
+   "unlock_text": "Event: A mob becomes possessed by a soul, or a possessed mob is used. Extra test (BTW code, names remapped): data -> data.possessedEntity() instanceof VillagerEntity",
+   "hidden": false,
+   "secret": false,
+   "no_announce": false,
+   "challenge": false,
+   "source": "btw.achievement.BTWAchievements.POSSESS_VILLAGER"
+  }
+ ]
+}
