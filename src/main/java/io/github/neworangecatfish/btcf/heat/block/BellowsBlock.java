@@ -2,6 +2,7 @@ package io.github.neworangecatfish.btcf.heat.block;
 
 import io.github.neworangecatfish.btcf.heat.HeatRegistry;
 import io.github.neworangecatfish.btcf.heat.MechPower;
+import io.github.neworangecatfish.btcf.power.MechanicalConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -26,7 +27,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * sides of that line) it stokes plain or stoked fire that has a lit hibachi directly below, and pushes loose items.
  * (data/machines.json "bellows")
  */
-public class BellowsBlock extends HorizontalDirectionalBlock {
+public class BellowsBlock extends HorizontalDirectionalBlock implements MechanicalConsumer {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty CONTRACTED = BooleanProperty.create("contracted");
     public static final int BLOW_RANGE = 3;
@@ -54,6 +55,22 @@ public class BellowsBlock extends HorizontalDirectionalBlock {
         return state.getValue(CONTRACTED) ? SHORT : FULL;
     }
 
+    /** Axle from any side except its own front and the top (data/power.json "bellows"); a hand crank works too. */
+    @Override
+    public boolean acceptsAxleFrom(BlockState state, Direction side) {
+        return side != Direction.UP && side != state.getValue(FACING);
+    }
+
+    @Override
+    public boolean acceptsHandCrankFrom(BlockState state, Direction side) {
+        return side != Direction.UP && side != state.getValue(FACING);
+    }
+
+    @Override
+    public int powerTickRate(BlockState state) {
+        return 35;
+    }
+
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
         if (level instanceof ServerLevel sl) refresh(sl, pos);
@@ -61,7 +78,15 @@ public class BellowsBlock extends HorizontalDirectionalBlock {
 
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moving) {
-        if (level instanceof ServerLevel sl) refresh(sl, pos);
+        if (level instanceof ServerLevel sl) {
+            refresh(sl, pos);
+            if (!level.getBlockTicks().hasScheduledTick(pos, this)) level.scheduleTick(pos, this, powerTickRate(state));
+        }
+    }
+
+    @Override
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource rand) {
+        refresh(level, pos); // power is re-read every 35 ticks while the neighbourhood changes
     }
 
     /** Asks the power network and applies the result. */

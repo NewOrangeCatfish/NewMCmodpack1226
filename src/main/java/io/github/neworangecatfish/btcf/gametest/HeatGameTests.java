@@ -448,4 +448,34 @@ public class HeatGameTests {
         h.assertTrue(menu.resultContainer().getItem(0).isEmpty(), "an extra item breaks the pattern");
         h.succeed();
     }
+
+    // ---------------------------------------------------------------- power network
+    @GameTest(template = "arena")
+    public static void bellowsAndVesselAcceptPowerSides(GameTestHelper h) {
+        BlockState bellows = HeatRegistry.BELLOWS.get().defaultBlockState().setValue(BellowsBlock.FACING, net.minecraft.core.Direction.SOUTH);
+        var b = (io.github.neworangecatfish.btcf.power.MechanicalConsumer) bellows.getBlock();
+        h.assertTrue(b.acceptsAxleFrom(bellows, net.minecraft.core.Direction.NORTH), "bellows takes an axle behind it");
+        h.assertTrue(b.acceptsAxleFrom(bellows, net.minecraft.core.Direction.DOWN), "bellows takes an axle below");
+        h.assertFalse(b.acceptsAxleFrom(bellows, net.minecraft.core.Direction.SOUTH), "not through its own front");
+        h.assertFalse(b.acceptsAxleFrom(bellows, net.minecraft.core.Direction.UP), "not from the top");
+        BlockState v = HeatRegistry.CAULDRON.get().defaultBlockState();
+        var vb = (io.github.neworangecatfish.btcf.power.MechanicalConsumer) v.getBlock();
+        h.assertTrue(vb.acceptsAxleFrom(v, net.minecraft.core.Direction.EAST), "vessel takes horizontal axles");
+        h.assertFalse(vb.acceptsAxleFrom(v, net.minecraft.core.Direction.UP), "vessel does not take vertical axles");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void poweredVesselTipsItemsOut(GameTestHelper h) {
+        BlockPos vessel = new BlockPos(3, 3, 3);
+        h.setBlock(vessel, HeatRegistry.CAULDRON.get().defaultBlockState()
+                .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, net.minecraft.core.Direction.EAST));
+        CauldronBlockEntity be = (CauldronBlockEntity) h.getBlockEntity(vessel);
+        be.setItem(0, new ItemStack(Items.COBBLESTONE, 20));
+        MechPower.force(h.getLevel(), h.absolutePos(vessel), true);
+        tickVessel(h, vessel, 1);
+        MechPower.force(h.getLevel(), h.absolutePos(vessel), null);
+        h.assertTrue(be.getItem(0).getCount() == 12, "powered vessel spills 8 items per tick (left " + be.getItem(0).getCount() + ")");
+        h.succeed();
+    }
 }

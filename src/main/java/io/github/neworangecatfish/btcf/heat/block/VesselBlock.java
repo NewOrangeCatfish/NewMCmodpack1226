@@ -24,11 +24,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.network.NetworkHooks;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.Direction;
+import io.github.neworangecatfish.btcf.power.MechanicalConsumer;
 import javax.annotation.Nullable;
 import java.util.function.Supplier;
 
 /** Base of the cauldron and the crucible blocks. The facing is the side it tips toward when it gets mechanical power. */
-public abstract class VesselBlock extends BaseEntityBlock {
+public abstract class VesselBlock extends BaseEntityBlock implements MechanicalConsumer {
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 16, 15);
 
     protected VesselBlock(Properties props) {
@@ -44,6 +45,26 @@ public abstract class VesselBlock extends BaseEntityBlock {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, ctx.getHorizontalDirection().getOpposite());
+    }
+
+    /** Vessels take axles and hand cranks from the 4 horizontal sides (data/power.json "vessel"). */
+    @Override
+    public boolean acceptsAxleFrom(BlockState state, Direction side) {
+        return side.getAxis().isHorizontal();
+    }
+
+    @Override
+    public boolean acceptsHandCrankFrom(BlockState state, Direction side) {
+        return side.getAxis().isHorizontal();
+    }
+
+    /** A vessel ignores overpower. */
+    @Override
+    public void onOverpower(Level level, BlockPos pos, BlockState state) {}
+
+    @Override
+    public int powerTickRate(BlockState state) {
+        return 1;
     }
 
     @Override

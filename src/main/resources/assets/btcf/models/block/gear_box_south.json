@@ -1,0 +1,12 @@
+{
+ "parent": "minecraft:block/cube",
+ "textures": {
+  "down": "btcf:block/gear_box_output",
+  "up": "btcf:block/gear_box_output",
+  "north": "btcf:block/gear_box_output",
+  "south": "btcf:block/gear_box_input",
+  "west": "btcf:block/gear_box_output",
+  "east": "btcf:block/gear_box_output",
+  "particle": "btcf:block/gear_box"
+ }
+}

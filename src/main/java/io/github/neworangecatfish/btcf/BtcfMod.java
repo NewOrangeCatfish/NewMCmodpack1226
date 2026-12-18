@@ -2,16 +2,18 @@ package io.github.neworangecatfish.btcf;
 
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import io.github.neworangecatfish.btcf.power.PowerRegistry;
 import org.slf4j.Logger;
 
-/** Mod entry point. Heat and cooking machines are registered in {@code heat.HeatRegistry}. */
+/** Mod entry point. Registries: {@code power.PowerRegistry}, {@code heat.HeatRegistry}. */
 @Mod(BtcfInfo.MOD_ID)
 public class BtcfMod {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     public BtcfMod() {
-        net.minecraftforge.eventbus.api.IEventBus bus = net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();
-        io.github.neworangecatfish.btcf.heat.HeatRegistry.register(bus);
+        PowerRegistry.register(FMLJavaModLoadingContext.get().getModEventBus());
+        io.github.neworangecatfish.btcf.heat.HeatRegistry.register(FMLJavaModLoadingContext.get().getModEventBus());
         LOGGER.info("{} skeleton loaded", BtcfInfo.MOD_ID);
     }
 }

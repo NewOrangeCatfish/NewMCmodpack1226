@@ -4,7 +4,7 @@ Branch `claude/project-thread-bs0vfj`, from `dev`. Evidence tags: (ran) measured
 
 ## Result
 
-The heat and cooking machines exist as native 1.20.1 Forge code (blocks, block entities, menus, screens, block states, models, loot, tags, language file). 19 JUnit tests and 26 GameTests pass (24 of them are new, one or more per machine). (ran, details below)
+The heat and cooking machines exist as native 1.20.1 Forge code (blocks, block entities, menus, screens, block states, models, loot, tags, language file). The merged branch (with `dev` at `892312f`, power and worldgen ports) has 41 JUnit tests and 47 GameTests passing; 26 GameTests and 15 JUnit tests are new from this thread. (ran, details below)
 
 All code is under `io.github.neworangecatfish.btcf.heat`. Numbers come from `data/machines.json`; each class says which entry.
 
@@ -26,7 +26,7 @@ Pure logic with JUnit (`HeatMathTest`, 15 tests): fire factor, cook ticks, explo
 ## Seams to the other threads (important for merging)
 
 1. **Recipes.** `heat/recipe/HeatRecipes` holds plain in-code lists (`CAULDRON`, `STOKED_CAULDRON`, `CRUCIBLE`, `STOKED_CRUCIBLE`, `KILN`, `SOULFORGE`) and the `find*` methods. The machines only call these. The recipe-type thread replaces the bodies of the `find*` methods (or fills the lists on data reload). Nothing is registered by default, so cauldron and kiln do nothing useful until recipes are wired. Food cooking in the cauldron and the campfire fall back to vanilla smelting and campfire recipes. (ran)
-2. **Mechanical power.** `heat/MechPower.source` is the one question the bellows and the vessels ask ("is this block powered"). The default says no. The power thread sets `MechPower.source`, or calls `BellowsBlock.setMechanicalPower`. `MechPower.force` pins an answer per position (used by the tests). (ran)
+2. **Mechanical power (wired).** The power port landed on `dev` while this thread ran. `BellowsBlock` and `VesselBlock` now implement `power.MechanicalConsumer` (bellows: any side but its front and the top; vessels: the 4 horizontal sides, ignore overpower, per `data/power.json`). `heat/MechPower.source` defaults to `power.MechPower.isPowered`; `MechPower.force` pins an answer per position (used by the tests). A powered vessel spills 8 items per tick away from the powered side. Not done: a powered vessel breaking the axle on the opposite side and other horizontal axles (read in `data/power.json`, unknown if needed). (ran: `bellowsAndVesselAcceptPowerSides`, `poweredVesselTipsItemsOut`)
 3. **Registry ids.** This thread registers these ids itself, from `heat/HeatRegistry`: `hibachi`, `bellows`, `stoked_fire`, `loose_brick`, `kiln`, `cauldron`, `crucible`, `campfire`, `oven`, `soulforge` (blocks, block items except stoked fire), block entity types `cauldron`, `crucible`, `campfire`, `oven`, menu types `vessel`, `oven`, `soulforge`. If the block registration thread registers any of these, a duplicate id crashes at load: drop one side. `HeatRegistry.register(bus)` is called from `BtcfMod`. (ran: builds and boots)
 4. **Items by id, looked up at run time, absent means skip:** `btcf:hellfire_dust`, `btcf:blasting_oil` (explosion power), `btcf:foul_food` (dung rule), `btcf:burned_meat` (large campfire burns food). The item thread should register these ids or change the strings in `VesselBlockEntity`, `CauldronBlockEntity`, `CampfireBlockEntity`.
 5. **Tags (data, `data/btcf/tags`).** Items: `vessel_keeps`, `incinerated_in_crucible`, `dung`, `never_foul`, `oven_shift_2`, `oven_shift_3`. Blocks: `loose_kiln_bricks`, `kiln_walls`. Entries are optional (`required: false`), so missing ids do not break loading. The item thread should fill them (bricks, unfired bricks, ore chunks, dung).
@@ -38,13 +38,12 @@ Pure logic with JUnit (`HeatMathTest`, 15 tests): fire factor, cook ticks, explo
 - **Rendering of held items** (campfire item, vessel contents) and any block entity renderer.
 - **Anvil block entity** (`AnvilTileEntity`, 16-bit mould mask, 4x4): purpose of the mask is unclear from the data, not ported. (unknown)
 - Stoked fire's "tries to burn neighbours" chance, loose oven block (the `looseOven` variant), unfired crucible and pottery, unfired brick sun baking (`unfired_brick` entry), cement, finite torch.
-- Vessel tipping is built (up to 8 items per tick toward the facing) but only tested through the power seam default (no test sets power on a vessel). (inferred)
 - Recipes themselves, JEI display, advancements.
 
 ## Evidence (ran)
 
 - `./gradlew test --no-daemon`: `JUnit: 19 tests, 19 passed, 0 failed`.
 - `tools/run_gametests.sh`: `All 26 required tests passed` (2 skeleton, 24 new). First run had 5 failures, all test mistakes or one rule ambiguity: fire placed without a floor vanished (4 tests), bellows state was reset by the power poll (fixed with `MechPower.force`), and the campfire level order (warm-up now wins over blaze, `(inferred)`, one BTW ambiguity). Then one wrong ring count in a test.
-- Full `./gradlew build`: see STATE.md.
+- Full `./gradlew build` on the merged branch: `BUILD SUCCESSFUL`, `JUnit: 41 tests, 41 passed`; `tools/run_gametests.sh`: `All 47 required tests passed`. Merge with `dev` had conflicts only in `BtcfMod`, the language file and the pickaxe tag; all three kept both sides.
 - A `Tunnel failed, got: 403` line for `files.minecraftforge.net` in the GameTest log is harmless (update check). (ran)
 - Feature rows flipped to `needs-playtest` in `docs/features/blocks.tsv`: Kiln, Soulforge, Hibachi, Cauldron, Bellows, Crucible, Campfire, Brick Oven (headless tests passed, look and GUI need a person).

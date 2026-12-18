@@ -139,6 +139,9 @@ public abstract class VesselBlockEntity extends RandomizableContainerBlockEntity
         if (st.hasProperty(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING)) {
             facing = st.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING);
         }
+        for (Direction d : Direction.Plane.HORIZONTAL) { // tips away from the side it is powered from
+            if (io.github.neworangecatfish.btcf.power.MechPower.isPoweredByAxleToSide(level, pos, d)) { facing = d.getOpposite(); break; }
+        }
         BlockPos target = pos.relative(facing);
         BlockState ts = level.getBlockState(target);
         if (!(ts.isAir() || ts.canBeReplaced() || !ts.isSolid())) return;

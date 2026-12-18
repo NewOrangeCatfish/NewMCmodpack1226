@@ -4,9 +4,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
 /**
- * Seam to the mechanical power network (owned by another thread, rules in data/power.json). The bellows and the
- * vessels ask this one question. Until the power network lands the default says "no power"; tests and the power
- * code replace {@link #source}.
+ * What the heat machines ask the mechanical power network (rules in data/power.json, code in the {@code power}
+ * package). The default {@link #source} asks {@link io.github.neworangecatfish.btcf.power.MechPower#isPowered}, so
+ * the block must implement {@link io.github.neworangecatfish.btcf.power.MechanicalConsumer}. {@link #force} pins an
+ * answer per position (the tests use it).
  */
 public final class MechPower {
     private MechPower() {}
@@ -16,7 +17,8 @@ public final class MechPower {
         boolean isPowered(Level level, BlockPos pos);
     }
 
-    public static volatile Source source = (level, pos) -> false;
+    public static volatile Source source = (level, pos) ->
+            io.github.neworangecatfish.btcf.power.MechPower.isPowered(level, pos, level.getBlockState(pos));
 
     private static final java.util.Map<String, Boolean> FORCED = new java.util.concurrent.ConcurrentHashMap<>();
 

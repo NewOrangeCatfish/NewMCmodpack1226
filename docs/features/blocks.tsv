@@ -29,14 +29,14 @@ todo	BTW Blocks	tile.fcBlockDetectorBlock.name	Detector Block	machines-processin
 todo	BTW Blocks	tile.fcBlockDetectorLogic.name	Detector Logic	machines-processing
 todo	BTW Blocks	tile.fcBlockLens.name	Lens	machines-processing
 todo	BTW Blocks	tile.fcBlockHemp.name	Hemp Crop	farming-food
-todo	BTW Blocks	tile.fcBlockHandCrank.name	Hand Crank	mechanical-power
+done	BTW Blocks	tile.fcBlockHandCrank.name	Hand Crank	mechanical-power
 todo	BTW Blocks	tile.fcBlockMillStone.name	Millstone	machines-processing
 todo	BTW Blocks	tile.fcBlockAnchor.name	Anchor	machines-processing
 todo	BTW Blocks	tile.fcBlockRope.name	Rope	materials-metals
 todo	BTW Blocks	tile.fcBlockOmniSlab.name	Old Siding	building-aesthetic
-todo	BTW Blocks	tile.fcBlockAxle.name	Axle	mechanical-power
-todo	BTW Blocks	tile.fcBlockAxlePowerSource.name	Powered Axle	mechanical-power
-todo	BTW Blocks	tile.fcBlockGearBox.name	Gear Box	mechanical-power
+done	BTW Blocks	tile.fcBlockAxle.name	Axle	mechanical-power
+done	BTW Blocks	tile.fcBlockAxlePowerSource.name	Powered Axle	mechanical-power
+done	BTW Blocks	tile.fcBlockGearBox.name	Gear Box	mechanical-power
 todo	BTW Blocks	tile.fcBlockTurntable.name	Turntable	machines-processing
 needs-playtest	BTW Blocks	tile.fcBlockBellows.name	Bellows	machines-processing
 todo	BTW Blocks	tile.fcBlockStokedFire.name	Stoked Fire	machines-processing
@@ -149,7 +149,7 @@ todo	BTW Blocks	tile.fcBlockHamper.name	Hamper	other
 todo	BTW Blocks	tile.fcBlockCreeperOysters.name	Block of Oysters	machines-processing
 todo	BTW Blocks	tile.fcBlockCreeperOystersSlab.name	Oyster Slab	building-aesthetic
 todo	BTW Blocks	tile.fcBlockTorchNetherBurning.name	Burning Torch	nether-end-magic
-todo	BTW Blocks	tile.fcBlockRedstoneClutch.name	Redstone Clutch	building-aesthetic
+done	BTW Blocks	tile.fcBlockRedstoneClutch.name	Redstone Clutch	building-aesthetic
 todo	BTW Blocks	tile.fcBlockSpikeIron.name	Iron Spike	materials-metals
 todo	BTW Blocks	tile.fcBlockLightningRod.name	Lightning Rod	other
 todo	BTW Blocks	tile.fcBlockToolPlaced.name	Placed Tool	other
