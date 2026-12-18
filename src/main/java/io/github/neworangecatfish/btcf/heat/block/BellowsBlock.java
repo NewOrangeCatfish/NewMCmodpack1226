@@ -130,7 +130,14 @@ public class BellowsBlock extends HorizontalDirectionalBlock implements Mechanic
         if (!isFire(level.getBlockState(firePos))) return false;
         BlockState below = level.getBlockState(firePos.below());
         if (!below.is(HeatRegistry.HIBACHI.get()) || !below.getValue(HibachiBlock.LIT)) return false;
+        boolean fresh = !level.getBlockState(firePos).is(HeatRegistry.STOKED_FIRE.get());
         level.setBlock(firePos, HeatRegistry.STOKED_FIRE.get().defaultBlockState(), 3);
+        if (fresh) { // advancement "Stoking the Flames": goes to players within 16 blocks (inferred, BTW has no owner of a bellows)
+            for (net.minecraft.server.level.ServerPlayer p : level.getEntitiesOfClass(net.minecraft.server.level.ServerPlayer.class,
+                    new AABB(firePos).inflate(16))) {
+                io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.fire(p, "stoke_fire");
+            }
+        }
         return true;
     }
 }
