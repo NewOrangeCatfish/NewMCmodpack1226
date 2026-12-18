@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "btcf:block/packed_earth",
+  "top": "btcf:block/packed_earth",
+  "side": "btcf:block/packed_earth"
+ }
+}

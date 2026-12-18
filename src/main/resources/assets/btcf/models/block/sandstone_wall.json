@@ -1,0 +1,42 @@
+{
+ "textures": {
+  "particle": "minecraft:block/sandstone",
+  "side": "minecraft:block/sandstone",
+  "top": "minecraft:block/sandstone",
+  "bottom": "minecraft:block/sandstone"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    4
+   ],
+   "to": [
+    16,
+    16,
+    12
+   ],
+   "faces": {
+    "down": {
+     "texture": "#bottom"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    }
+   }
+  }
+ ]
+}

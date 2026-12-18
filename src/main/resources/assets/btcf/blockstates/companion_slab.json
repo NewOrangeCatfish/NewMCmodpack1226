@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "btcf:block/companion_slab"
+  },
+  "type=top": {
+   "model": "btcf:block/companion_slab_top"
+  },
+  "type=double": {
+   "model": "btcf:block/companion_slab_double"
+  }
+ }
+}

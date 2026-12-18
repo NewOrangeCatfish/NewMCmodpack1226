@@ -15,7 +15,9 @@ Usage: python3 -I tools/gen_registry.py         (needs work/jar)
 Textures and sounds are BTW CE assets (CC BY 4.0, a few files MIT from other authors, see CREDITS.md). Vanilla
 Minecraft textures are never copied: models point at minecraft:block/... names instead.
 """
-import json, os, re, shutil, struct, sys, zlib
+import copy, json, os, re, shutil, struct, sys, zlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen_variants as GV  # noqa: E402  (our own module next to this script)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JAR = os.path.join(ROOT, "work", "jar")
@@ -81,6 +83,8 @@ EXTERNAL_REG = {"axlePowerSource": "powered_axle", "ropeBlock": "rope", "unlitCa
                 "mediumCampfire": "campfire", "largeCampfire": "campfire", "idleOven": "oven", "burningOven": "oven",
                 "idleLooseOven": "oven", "burningLooseOven": "oven",
                 "glowingDetectorLogic": "detector_logic", "lightBlockOff": "light_block", "lightBlockOn": "light_block"}
+# ids of variant blocks that other threads already register (worldgen: deep strata stone and the deep ores)
+VARIANT_EXTERNAL = {"deep_strata_stone": "worldgen"}
 EXTERNAL_ITEMS = {"gear": "power", "waterWheel": "power", "windMill": "power", "verticalWindMill": "power",
                   "windMillBlade": "power", "rope": "power", "hempFibers": "power", "sawDust": "power"}
 EXTERNAL_ITEM_REG = {"windMill": "windmill", "verticalWindMill": "vertical_windmill", "windMillBlade": "sail"}
@@ -257,6 +261,19 @@ class Tex:
         return {"side": ref(side), "top": ref(top or side), "bottom": ref(bottom or top or side), "front": ref(front)}
 
 
+def faces_for(t, tex):
+    """Texture key from tools/gen_variants.py: a BTW texture base name, 'minecraft:x', or (side, top[, bottom])."""
+    if isinstance(t, str):
+        return tex.faces(t)
+    fs = [tex.faces(x) for x in t]
+    if not all(fs):
+        return None
+    side = fs[0]["side"]
+    top = fs[1]["side"] if len(fs) > 1 else fs[0]["top"]
+    bottom = fs[2]["side"] if len(fs) > 2 else top
+    return {"side": side, "top": top, "bottom": bottom, "front": None}
+
+
 def block_faces(rec, tex, by_name, seen=None):
     seen = seen or set()
     n = rec["name"]
@@ -398,6 +415,79 @@ def base_of(n, by_name):
 EXTERNAL_REPORT = {"blocks": [], "items": []}
 
 
+REC_OF = {}   # variant block name -> BTW record it takes its stats from
+TEX_OF = {}   # variant block name -> texture key (str, or tuple side/top/bottom)
+
+# boxes in pixels (x0,y0,z0,x1,y1,z1) in the default pose, and how the part rotates
+PART_SHAPES = {
+    "siding": ("dir6", [[0, 0, 0, 16, 8, 16]]),
+    "corner": ("quad8", [[0, 0, 0, 8, 8, 8]]),
+    "moulding": ("quad8", [[0, 0, 0, 16, 8, 8]]),
+    "bench": ("horiz4", [[0, 6, 3, 16, 8, 13], [1, 0, 4, 3, 6, 12], [13, 0, 4, 15, 6, 12]]),
+    "wall": ("horiz4", [[0, 0, 4, 16, 16, 12]]),
+    "column": ("none", [[4, 0, 4, 12, 16, 12]]),
+    "pedestal": ("none", [[3, 0, 3, 13, 3, 13], [5, 3, 5, 11, 13, 11], [3, 13, 3, 13, 16, 13]]),
+    "table": ("none", [[0, 12, 0, 16, 16, 16], [6, 0, 6, 10, 12, 10]]),
+}
+
+
+def expand_block_variants(out, by_rec, by_name):
+    """Replace combined metadata records by one block per variant (see tools/gen_variants.py)."""
+    vlist, replaced = GV.block_variants()
+    parts = []
+    for rec in by_name:
+        pf = GV.part_family(rec)
+        if pf and rec in by_rec:
+            parts.append((rec, pf[0], pf[1]))
+            replaced.add(rec)
+    extras = []
+    for v in vlist:
+        if v.name in VARIANT_EXTERNAL:  # another thread registers this id
+            EXTERNAL_REPORT["blocks"].append({"bw": None, "id": v.name, "owner": VARIANT_EXTERNAL[v.name]})
+            continue
+        base = by_rec[v.base]
+        sp = copy.deepcopy(base)
+        for k in ("block_item", "base", "variants_todo"):
+            sp.pop(k, None)
+        kind = v.kind or base["kind"]
+        o = v.over
+        sp.update({"name": v.name, "display": v.display or pretty(v.name), "kind": kind, "extra": True,
+                   "bw": v.base if v.base in replaced else None})
+        for k in ("hardness", "resistance", "light", "tool", "level", "sound"):
+            if k in o:
+                sp[k] = o[k]
+        if "hardness" in o and "resistance" not in o:
+            sp["resistance"] = max(o["hardness"] * 3, 0.0)
+        sp["opaque"] = bool(base["opaque"] and kind in ("full", "falling", "machine", "log"))
+        if kind in ("plant", "slab", "wall"):
+            sp["random_ticks"] = False
+        if kind == "plant":
+            sp["opaque"] = False
+        REC_OF[v.name] = by_name[base["bw"]]
+        TEX_OF[v.name] = v.tex
+        extras.append(sp)
+    for rec, fam, shapes in parts:
+        base = by_rec[rec]
+        for shape in shapes:
+            orient, boxes = PART_SHAPES[shape]
+            sp = copy.deepcopy(base)
+            for k in ("block_item", "base", "variants_todo"):
+                sp.pop(k, None)
+            name = "%s_%s" % (fam, shape)
+            sp.update({"name": name, "display": pretty(name).replace("Wall", "Decorative Wall") if shape == "wall" else pretty(name),
+                       "kind": "part", "shape": shape, "orient": orient, "boxes": boxes, "opaque": False, "extra": True,
+                       "bw": rec, "random_ticks": False})
+            REC_OF[name] = by_name[rec]
+            TEX_OF[name] = ALIAS.get(rec) or fam
+            extras.append(sp)
+    kept = [sp for sp in out if sp["bw"] not in replaced]
+    names = [sp["name"] for sp in kept + extras]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    if dup:
+        raise SystemExit("duplicate block names after expanding variants: %s" % dup)
+    return kept + extras
+
+
 def build_blocks(bj, ij, lang, step_info):
     by_name = {b["name"]: b for b in bj["blocks"]}
     item_snake = {snake(x["name"]) for x in ij["items"]}
@@ -407,6 +497,7 @@ def build_blocks(bj, ij, lang, step_info):
         if snake(it) == snake(bl):
             own_item_for[bl] = snake(it)
     out, skipped, merged = [], [], []
+    by_rec = {}
     item_exact = {x["name"] for x in ij["items"]}
     for rec in bj["blocks"]:
         n = rec["name"]
@@ -470,7 +561,9 @@ def build_blocks(bj, ij, lang, step_info):
             if subs:
                 spec["variants_todo"] = subs
         out.append(spec)
-    reg_of = {sp["bw"]: sp["name"] for sp in out}
+        by_rec[n] = spec
+    out = expand_block_variants(out, by_rec, by_name)
+    reg_of = {sp["bw"]: sp["name"] for sp in out if sp["bw"]}
     reg_of.update({e["bw"]: e["id"] for e in EXTERNAL_REPORT["blocks"]})
     for sp in out:
         if sp.get("base") and sp["base"].get("btcf"):
@@ -508,8 +601,12 @@ TOOL_MATERIAL = {"WOOD": "wood", "STONE": "stone", "IRON": "iron", "EMERALD": "d
                  "SOULFORGED_STEEL": "soulforged_steel"}
 
 
+ITEM_TEX_OF = {}
+
+
 def build_items(ij, bj, lang, block_name_map, block_item_of):
     out = []
+    src_specs = {}
     for x in ij["items"]:
         n = x["name"]
         if n in EXTERNAL_ITEMS or block_item_of.get(n) in EXTERNAL_BLOCKS:
@@ -583,6 +680,17 @@ def build_items(ij, bj, lang, block_name_map, block_item_of):
         spec["kind"] = kind
         spec["todo"] = sorted(set(x["dynamic_overrides"]))[:0]
         out.append(spec)
+        src_specs[n] = spec
+    for name, texbase, src in GV.item_variants():
+        sp = copy.deepcopy(src_specs[src])
+        sp.update({"name": name, "display": pretty(name), "extra": True})
+        ITEM_TEX_OF[name] = texbase
+        out.append(sp)
+    out = [sp for sp in out if sp["bw"] not in GV.ITEM_REPLACED or sp.get("extra")]
+    names = [sp["name"] for sp in out]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    if dup:
+        raise SystemExit("duplicate item names after expanding variants: %s" % dup)
     return out
 
 
@@ -743,11 +851,13 @@ def main():
     unresolved = []
     ms = os.path.join(ASSETS, "models", "block")
     for spec in blocks:
-        rec = by_name[spec["bw"]]
         n = spec["name"]
-        faces = block_faces(rec, tex, by_name)
+        rec = REC_OF.get(n) or by_name[spec["bw"]]
+        faces = faces_for(TEX_OF[n], tex) if n in TEX_OF else block_faces(rec, tex, by_name)
+        if n in TEX_OF and not faces:
+            faces = block_faces(rec, tex, by_name)
         if not faces:
-            unresolved.append(spec["bw"])
+            unresolved.append(spec["bw"] or n)
             ph = "btcf:block/placeholder"
             faces = {"side": ph, "top": ph, "bottom": ph, "front": None}
         spec["texture_resolved"] = faces["side"]
@@ -838,6 +948,30 @@ def main():
             wj(os.path.join(ms, n + ".json"), {"parent": "minecraft:block/cross", "textures": {"cross": faces["side"]}})
             wj(bs, {"variants": {"": {"model": "btcf:block/" + n}}})
             item_generated = faces["side"]
+        elif k == "part":
+            els = []
+            for b in spec["boxes"]:
+                els.append({"from": b[:3], "to": b[3:], "faces": {
+                    "down": {"texture": "#bottom"}, "up": {"texture": "#top"}, "north": {"texture": "#side"},
+                    "south": {"texture": "#side"}, "west": {"texture": "#side"}, "east": {"texture": "#side"}}})
+            wj(os.path.join(ms, n + ".json"), {"textures": {"particle": faces["side"], "side": faces["side"], "top": faces["top"],
+                                                            "bottom": faces["bottom"]}, "elements": els})
+            m = {"model": "btcf:block/" + n}
+            yrot = {"north": 0, "east": 90, "south": 180, "west": 270}
+            if spec["orient"] == "dir6":
+                st = {"down": {}, "south": {"x": 90}, "west": {"x": 90, "y": 90}, "north": {"x": 90, "y": 180},
+                      "east": {"x": 90, "y": 270}, "up": {"x": 180}}
+                wj(bs, {"variants": {"facing=" + d: {**m, **r} for d, r in st.items()}})
+            elif spec["orient"] == "quad8":
+                v8 = {}
+                for d, y in yrot.items():
+                    v8["facing=%s,half=bottom" % d] = {**m, **({"y": y} if y else {})}
+                    v8["facing=%s,half=top" % d] = {**m, "x": 180, **({"y": y} if y else {})}
+                wj(bs, {"variants": v8})
+            elif spec["orient"] == "horiz4":
+                wj(bs, {"variants": {"facing=" + d: {**m, **({"y": y} if y else {})} for d, y in yrot.items()}})
+            else:
+                wj(bs, {"variants": {"": m}})
         else:
             raise SystemExit("unknown kind " + k)
         im = {"parent": item_parent} if not item_generated else {"parent": "minecraft:item/generated", "textures": {"layer0": item_generated}}
@@ -877,7 +1011,9 @@ def main():
     for spec in items:
         x = ibt[spec["bw"]]
         en["item.btcf.%s" % spec["name"]] = spec["display"]
-        t = tex_name_for_item(x, tex, lang)
+        t = ITEM_TEX_OF.get(spec["name"]) or tex_name_for_item(x, tex, lang)
+        if t and not t.startswith("minecraft:") and t not in tex.items:
+            t = None
         if not t:
             unresolved_items.append(spec["bw"])
             continue

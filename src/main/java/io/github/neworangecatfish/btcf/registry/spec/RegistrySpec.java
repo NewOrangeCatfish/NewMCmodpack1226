@@ -135,6 +135,14 @@ public final class RegistrySpec {
         public BaseRef base;
         @SerializedName("block_item") public String blockItem;
         @SerializedName("variants_todo") public List<String> variantsTodo;
+        /** Variant blocks that replace a combined metadata record (siding, corner and so on); see tools/gen_variants.py. */
+        public boolean extra;
+        /** For kind "part": siding, corner, moulding, bench, wall, column, pedestal or table. */
+        public String shape;
+        /** For kind "part": dir6 (six directions), quad8 (four facings and top or bottom), horiz4 or none. */
+        public String orient;
+        /** For kind "part": boxes in pixels (x0, y0, z0, x1, y1, z1) in the default pose. */
+        public double[][] boxes;
     }
 
     public static final class EffectSpec {

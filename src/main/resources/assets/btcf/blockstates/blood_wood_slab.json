@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "btcf:block/blood_wood_slab"
+  },
+  "type=top": {
+   "model": "btcf:block/blood_wood_slab_top"
+  },
+  "type=double": {
+   "model": "btcf:block/blood_wood_slab_double"
+  }
+ }
+}

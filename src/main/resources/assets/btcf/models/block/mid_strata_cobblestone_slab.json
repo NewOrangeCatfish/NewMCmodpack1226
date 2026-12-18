@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "btcf:block/cobblestone_strata_2",
+  "top": "btcf:block/cobblestone_strata_2",
+  "side": "btcf:block/cobblestone_strata_2"
+ }
+}

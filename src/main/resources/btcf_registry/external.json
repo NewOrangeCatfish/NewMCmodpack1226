@@ -188,6 +188,11 @@
    "bw": "gearBox",
    "id": "gear_box",
    "owner": "power"
+  },
+  {
+   "bw": null,
+   "id": "deep_strata_stone",
+   "owner": "worldgen"
   }
  ],
  "items": [

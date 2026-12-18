@@ -3,7 +3,7 @@
  "category": "misc",
  "ingredients": [
   {
-   "item": "btcf:rope_block"
+   "item": "btcf:rope"
   }
  ],
  "result": {
@@ -17,10 +17,6 @@
   {
    "type": "forge:item_exists",
    "item": "btcf:rope"
-  },
-  {
-   "type": "forge:item_exists",
-   "item": "btcf:rope_block"
   }
  ]
 }

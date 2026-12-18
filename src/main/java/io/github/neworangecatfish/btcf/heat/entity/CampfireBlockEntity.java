@@ -52,7 +52,7 @@ public class CampfireBlockEntity extends BlockEntity {
     /** Right click: lighter lights it, fuel feeds it, a cookable item is put on it, an empty hand takes it back. */
     public boolean interact(Player player, InteractionHand hand) {
         ItemStack in = player.getItemInHand(hand);
-        if (in.is(Items.FLINT_AND_STEEL) || in.is(Items.FIRE_CHARGE)) {
+        if ((in.is(Items.FLINT_AND_STEEL) || in.is(Items.FIRE_CHARGE)) && !fire.lit()) {
             ignite();
             if (in.is(Items.FLINT_AND_STEEL)) in.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand)); else in.shrink(1);
             return true;
@@ -126,7 +126,9 @@ public class CampfireBlockEntity extends BlockEntity {
     public void tickOnce(ServerLevel sl, BlockPos pos) {
         int before = fire.level();
         if (fire.lit() && sl.isRainingAt(pos.above()) && sl.random.nextDouble() < RAIN_CHANCE) {
-            fire.extinguish();
+            fire.extinguish(false); // rain: no smouldering (BTW extinguishFire(false))
+            cookTicks = 0;
+            burnTicks = 0;
             sl.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 1.0F);
         }
         fire.tick();
@@ -136,32 +138,30 @@ public class CampfireBlockEntity extends BlockEntity {
         if (sl.getGameTime() % 40 == 0) setChanged();
     }
 
+    /** Cooking and burning run side by side (BTW): cook at medium+, burn any non-burned item at large. */
     private void tickCooking(ServerLevel sl) {
-        if (held.isEmpty() || !fire.canCook()) {
-            if (cookTicks > 0) cookTicks = 0;
-            if (burnTicks > 0) burnTicks = 0;
+        if (held.isEmpty() || !fire.lit()) {
+            cookTicks = 0;
+            burnTicks = 0;
             return;
+        }
+        if (fire.level() >= 2) {
+            if (HeatRecipes.findCampfire(sl, held).isPresent()) {
+                if (++cookTicks >= CampfireState.COOK_TICKS) {
+                    held = HeatRecipes.findCampfire(sl, held).get();
+                    cookTicks = 0;
+                }
+            } else {
+                cookTicks = 0;
+            }
         }
         if (fire.level() == 3) {
             Item burned = burnedMeat();
-            if (burned != null && held.getItem() != burned && held.getItem().isEdible()) {
-                if (++burnTicks >= CampfireState.FOOD_BURN_TICKS) {
-                    held = new ItemStack(burned, held.getCount());
-                    burnTicks = 0;
-                    cookTicks = 0;
-                }
-                return;
-            }
-        }
-        Optional<ItemStack> result = HeatRecipes.findCampfire(sl, held);
-        if (result.isPresent()) {
-            if (++cookTicks >= CampfireState.COOK_TICKS) {
-                held = result.get();
-                cookTicks = 0;
+            if (burned != null && held.getItem() != burned && ++burnTicks >= CampfireState.FOOD_BURN_TICKS) {
+                held = new ItemStack(burned, held.getCount());
                 burnTicks = 0;
+                cookTicks = 0;
             }
-        } else {
-            cookTicks = 0;
         }
     }
 
