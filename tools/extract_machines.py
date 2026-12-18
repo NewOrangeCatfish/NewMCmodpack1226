@@ -527,7 +527,7 @@ def build():
     add(id="axle", kind="block_machine", source=["btw.block.blocks.AxleBlock", "btw.block.blocks.AxlePowerSourceBlock"],
         tick_rate=const(axb, "AXLE_TICK_RATE"),
         power_level_bits=2,
-        power_level_values="0 = off, 1 and 2 = powered, 3 = overpowered (breaks things); metadata bits 0 and 1 hold it, bits 2 and up hold the axis. (read: setPowerLevelInMetadata masks with 3; overpower values 3 inferred from the ladder used by windmills)",
+        power_level_values="Level 0 to 3 in metadata bits 0 and 1 (bits 2 and up hold the axis); read: setPowerLevelInMetadata masks with 3. Level 3 is simply the axle next to a source (a source offers 4, each axle passes on one less); it does NOT mean overpowered. Overpower is a separate storm event of the wind mills, see the wind_mill entry. Level and propagation rules: docs/power-rules.md on the E9 branch (PR 10).",
         axle_width=const(axb, "AXLE_WIDTH"),
         block_hardness=lit(axb, r"method_442\(([\d.]+)F\)"),
         note="Power source axle is the block a wind mill or water wheel sits in the middle of. Network rules in E9.",
@@ -578,7 +578,7 @@ def build():
         updates_to_overpower=const(wm, "UPDATES_TO_OVERPOWER"),
         needed_free_area_half_extent=lit(wm, r"iHeightOffset = -(\d+);"),
         needed_free_area_note="13 by 13 square (offsets -6 to 6), every block except the centre must be air-like (isAirBlock check) (read)",
-        rule="Outside the nether and the end it turns when it can see the sky; in rain or thunder (precipitating at its position) it is overpowered: it spins 2.0 per tick and after 30 full updates (30 * 20 ticks = 600 ticks) it overpowers the connected axles. In the nether it turns slowly (-0.07) and in the end it does not turn. Blades colours stored in 4 values; dye or dung right-click changes the next blade colour, 0 to 15 dye metadata and 12 for dung.",
+        rule="Outside the nether and the end it turns when it can see the sky; in rain or thunder (precipitating at its position) it is overpowered: it spins 2.0 per tick and after 30 full updates (30 * 20 ticks = 600 ticks) it overpowers: on each update it breaks the first machine at each end of its axle line (a gear box only if it is on; hand crank and vessel ignore it; plain axles in between do not stop it; per docs/power-rules.md on PR 10, the code here only shows the timer and the call into the axle overpower method). In the nether it turns slowly (-0.07) and in the end it does not turn. Blades colours stored in 4 values; dye or dung right-click changes the next blade colour, 0 to 15 dye metadata and 12 for dung.",
         dimension_note="field_4791 is the dimension id: -1 nether, 1 end (inferred from use)",
         overpower_ticks_inferred=const(wm, "UPDATES_TO_OVERPOWER") * const(wm, "TICKS_PER_FULL_UPDATE"),
         tag="read")

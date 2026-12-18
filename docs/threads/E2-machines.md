@@ -26,7 +26,7 @@ The 14 crafting managers are listed in `_completeness.crafting_managers`; their 
 
 ## Gaps (not in the file, and why)
 
-1. Power network rules (axle length, power levels, what overpowers, gear box direction rules) are only touched where they set a machine number. E9 owns them. Axle power level uses 2 bits (0 to 3); that 3 means overpowered is (inferred). (read, inferred)
+1. Power network rules (axle length, power levels, what overpowers, gear box direction rules) are only touched where they set a machine number. E9 owns them. Axle power level uses 2 bits (0 to 3). Level 3 is the axle next to a source, not overpower; overpower is the wind mill storm event (600 ticks, then breaks the machines at the ends of the axle line). Corrected after the E9 findings in `docs/power-rules.md` (PR 10). (read)
 2. Moving platform, anchor and pulley: only anchor speed 0.05 per tick and the 20-tick rope step. Platform size limits, what blocks a platform and carried-block rules were not read. (unknown)
 3. Cement flow and drying steps run in `CementBlock`, only the stored numbers are here. (unknown)
 4. Infernal enchanting rules (which enchantment on which item, scroll types, per-item cost multiplier) are in the container and item code, not here. Only the cost ladder, bookshelf range and block strength are. E4 or a follow-up.
