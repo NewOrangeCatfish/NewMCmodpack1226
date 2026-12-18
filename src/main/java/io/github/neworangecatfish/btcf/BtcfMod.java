@@ -2,6 +2,8 @@ package io.github.neworangecatfish.btcf;
 
 import com.mojang.logging.LogUtils;
 import io.github.neworangecatfish.btcf.config.BtcfConfig;
+import io.github.neworangecatfish.btcf.difficulty.DifficultyRecipeConditions;
+import io.github.neworangecatfish.btcf.net.BtcfNetwork;
 import io.github.neworangecatfish.btcf.heat.HeatRegistry;
 import io.github.neworangecatfish.btcf.mob.BtcfMobs;
 import io.github.neworangecatfish.btcf.power.PowerRegistry;
@@ -19,6 +21,8 @@ public class BtcfMod {
 
     public BtcfMod() {
         BtcfConfig.register(ModLoadingContext.get());
+        BtcfNetwork.register();
+        DifficultyRecipeConditions.registerAll();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         BtcfRegistries.register(bus); // BTW blocks and items from the spec (registry package)
         PowerRegistry.register(bus);
