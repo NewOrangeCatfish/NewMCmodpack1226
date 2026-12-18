@@ -1,7 +1,9 @@
 {
   "textures": {
-    "all": "minecraft:block/oak_planks",
-    "particle": "#all"
+    "side": "btcf:block/bellows_compressed",
+    "front": "btcf:block/bellows_front_compressed",
+    "top": "btcf:block/bellows_top",
+    "particle": "btcf:block/bellows_compressed"
   },
   "elements": [
     {
@@ -16,64 +18,28 @@
         16
       ],
       "faces": {
+        "up": {
+          "texture": "#top"
+        },
         "down": {
-          "texture": "#all",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
+          "texture": "#top",
           "cullface": "down"
         },
-        "up": {
-          "texture": "#all",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
         "north": {
-          "texture": "#all",
-          "uv": [
-            0,
-            0,
-            16,
-            11
-          ],
+          "texture": "#front",
           "cullface": "north"
         },
         "south": {
-          "texture": "#all",
-          "uv": [
-            0,
-            0,
-            16,
-            11
-          ],
+          "texture": "#side",
           "cullface": "south"
         },
-        "west": {
-          "texture": "#all",
-          "uv": [
-            0,
-            0,
-            16,
-            11
-          ],
-          "cullface": "west"
-        },
         "east": {
-          "texture": "#all",
-          "uv": [
-            0,
-            0,
-            16,
-            11
-          ],
+          "texture": "#side",
           "cullface": "east"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
         }
       }
     }

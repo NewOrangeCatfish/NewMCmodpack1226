@@ -4,7 +4,7 @@
       "model": "btcf:block/hibachi"
     },
     "lit=true": {
-      "model": "btcf:block/hibachi_lit"
+      "model": "btcf:block/hibachi"
     }
   }
 }

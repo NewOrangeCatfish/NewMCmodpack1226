@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/orientable",
   "textures": {
-    "top": "minecraft:block/spruce_planks",
-    "side": "minecraft:block/oak_planks",
-    "front": "minecraft:block/barrel_top"
+    "top": "btcf:block/bellows_top",
+    "side": "btcf:block/bellows",
+    "front": "btcf:block/bellows_front"
   }
 }

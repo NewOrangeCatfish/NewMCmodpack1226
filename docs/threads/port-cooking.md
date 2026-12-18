@@ -4,7 +4,7 @@ Branch `claude/project-thread-bs0vfj`, from `dev`. Evidence tags: (ran) measured
 
 ## Result
 
-The heat and cooking machines exist as native 1.20.1 Forge code (blocks, block entities, menus, screens, block states, models, loot, tags, language file). The merged branch (with `dev` at `892312f`, power and worldgen ports) has 41 JUnit tests and 47 GameTests passing; 26 GameTests and 15 JUnit tests are new from this thread. (ran, details below)
+The heat and cooking machines exist as native 1.20.1 Forge code (blocks, block entities, menus, screens, block states, models, loot, tags, language file). Round 1 is on `dev` (PR 17 and 22). Round 2 (this branch) is described below. The thread added 15 JUnit tests and about 30 GameTests. (ran, details below)
 
 All code is under `io.github.neworangecatfish.btcf.heat`. Numbers come from `data/machines.json`; each class says which entry.
 
@@ -14,12 +14,12 @@ All code is under `io.github.neworangecatfish.btcf.heat`. Numbers come from `dat
 | Bellows | `block/BellowsBlock` | contracts and blows on power, stokes fire along 3 blocks front and sides but only over a lit hibachi, stops at the first solid block, pushes item entities | `bellowsStokesFireOverHibachiOnly`, `bellowsStopsAtSolidBlock` |
 | Stoked fire | `block/StokedFireBlock` | counter 0 to 2, 42 plus up to 9 ticks per step, back to plain fire at 3, vanishes without a lit hibachi, turns loose brick above into kiln | `stokedFireCountsThenRevertsToFire`, `stokedFireVanishesWithoutHibachi`, `stokedFireTurnsLooseBrickIntoKiln` |
 | Kiln and loose brick | `block/KilnBlock` | 16 steps in the COOK property, step wait 160 down to 40 from the stoked ring times recipe multiplier, needs 3 wall blocks, reverts to loose brick without stoked fire | `kilnCooksBlockInSixteenSteps`, `kilnStepTimeFollowsStokedRing`, `kilnWithoutFireRevertsToLooseBrick`, `kilnNeedsThreeWalls` |
-| Cauldron | `entity/CauldronBlockEntity` | 27 slots, progress 4350 at fire factor 5 to 29, recipes, cooks one uncooked food, foul food with dung, stoked recipes, explosion | `cauldronHeatFollowsFireAndRing`, `cauldronRecipeCompletes`, `cauldronCooksOneFoodItem`, `stokedCauldronRecipeNeedsStokedFire`, `cauldronWithExplosivesExplodesOnStokedFire`, `vesselNoFireNoProgress` |
+| Cauldron | `entity/CauldronBlockEntity` | 9 slots (3x3 screen), progress 4350 at fire factor 5 to 29, recipes, cooks one uncooked food, foul food with dung, stoked recipes, explosion | `cauldronHeatFollowsFireAndRing`, `cauldronRecipeCompletes`, `cauldronCooksOneFoodItem`, `stokedCauldronRecipeNeedsStokedFire`, `cauldronWithExplosivesExplodesOnStokedFire`, `vesselNoFireNoProgress` |
 | Crucible | `entity/CrucibleBlockEntity` | stoked recipes, destroys one item of a tagged stack, explosion | `stokedCrucibleRecipeAndIncineration` |
 | Campfire | `block/CampfireBlock`, `entity/CampfireBlockEntity` | levels 0 to 3, fuel x16, warm-up 200, large burns 2 per tick, holds one item (4800 ticks), rain and fire spread chances | `campfireWarmsUpThenCooksFood`, `campfireSmallFireDoesNotCook`, `campfireHeatsCauldronOnlyAtMediumOrLarge` |
 | Brick oven | `block/OvenBlock`, `entity/OvenBlockEntity` | fuel reserve up to 14200 that does not burn until lit by hand, burn x2 x4, cook `400 << shift` x4, menu and screen | `ovenCooksAtQuadrupleTime`, `ovenFuelReserveDoesNotBurnUntilLit` |
 | Furnace change | `HeatEvents` | burn time x2 for all furnace types | `furnaceFuelBurnsTwiceAsLong` |
-| Soulforge | `block/SoulforgeBlock`, `menu/SoulforgeMenu` | 4x4 grid menu, result slot, shaped recipes anywhere in the grid, grid returned on close | `soulforgeGridCraftsShapedRecipe` |
+| Soulforge | `block/SoulforgeBlock`, `entity/SoulforgeBlockEntity`, `menu/SoulforgeMenu` | facing, 10/16 thick, mould mask block entity, 4x4 grid menu, result slot, shaped recipes anywhere in the grid, grid returned on close | `soulforgeGridCraftsShapedRecipe` |
 
 Pure logic with JUnit (`HeatMathTest`, 15 tests): fire factor, cook ticks, explosion power, kiln times, oven and furnace times, oven fuel intake, vessel progress and the stoked cooldown rule, campfire levels, smoulder, fuel cap.
 
@@ -31,14 +31,20 @@ Pure logic with JUnit (`HeatMathTest`, 15 tests): fire factor, cook ticks, explo
 4. **Items by id, looked up at run time, absent means skip:** `btcf:hellfire_dust`, `btcf:blasting_oil` (explosion power), `btcf:foul_food` (dung rule), `btcf:burned_meat` (large campfire burns food). The item thread should register these ids or change the strings in `VesselBlockEntity`, `CauldronBlockEntity`, `CampfireBlockEntity`.
 5. **Tags (data, `data/btcf/tags`).** Items: `vessel_keeps`, `incinerated_in_crucible`, `dung`, `never_foul`, `oven_shift_2`, `oven_shift_3`. Blocks: `loose_kiln_bricks`, `kiln_walls`. Entries are optional (`required: false`), so missing ids do not break loading. The item thread should fill them (bricks, unfired bricks, ore chunks, dung).
 
+## Round 2 (textures, furnace time, vessel slots, soulforge entity)
+
+- **Vanilla furnace cook time, no mixin.** `FurnaceCookTime` runs after every recipe load (reload listener plus server start) and sets every `minecraft`-namespace smelting recipe that is still at the vanilla 200 to 400 (`400 << 0`), by reflection on the one int field of `AbstractCookingRecipe`. Recipes of this mod already carry `400 << shift` from the recipe generator. A mixin would need refmap and AP setup that the project does not have; this needed none. GameTest `vanillaFurnaceRecipesTake400Ticks` checks that no vanilla smelting recipe stays at 200. The oven now takes the time from the recipe (times 4), so the `oven_shift_*` tags were removed. (ran)
+- **BTW CE textures.** `tools/gen_heat_assets.py` (needs `work/`) copies the machine block textures and the two GUI textures unchanged into `assets/btcf/textures`, and writes models and block states: hibachi, bellows (normal and compressed), cauldron and crucible, loose brick, kiln with 7 cook overlays, oven (lit and unlit front), campfire (4 levels with flame, spit, supports), soulforge, stoked fire (animated). Credited in `CREDITS.md`. A script check confirmed that every block state, model parent and `btcf:` texture reference resolves (ran). No client ever rendered them, so proportions and look are unverified. (unknown)
+- **Vessel GUI is 3x3, not 27 slots.** Read in `CookingVesselContainer`: BTW shows only 3x3 slots at (62, 43), stores outputs in the same slots (`addItemStackToInventoryInSlotRange(0, 8)`) and throws what does not fit out above the vessel. `data/machines.json` ("output_slots 9 to 26", 27 slots) is therefore misleading: the array is 27 long but only 0 to 8 are ever used. The port has 9 slots, outputs merge into them, overflow is dropped above the vessel, and the screen uses BTW's texture, layout and fire icon. (read, ran: `vesselOverflowIsThrownOutAbove`)
+- **The "anvil" block entity is the soulforge's.** `AnvilTileEntity` ("fcAnvil") is created by `SoulforgeBlock`. Its 16 bits mean "this cell of the 4x4 grid held a mould item": opening the soulforge puts a mould item in each set cell and clears the mask, breaking the block drops one mould per set bit. In BTW CE 3.1.1 nothing sets a bit any more, so this is a legacy path for old worlds. Ported as `SoulforgeBlockEntity` (mask, save/load, eject, restore on open; the mould item is looked up as `btcf:mould` and skipped while it is not registered). The separate `AnvilBlock` (plain anvil with a workbench screen) is not ported. The soulforge is now directional and 10/16 thick like BTW, and the screen uses BTW's texture and slot positions. (read, ran: `soulforgeKeepsMouldMask`)
+
 ## Not done, and why
 
-- **Cook time of vanilla furnaces (`400 << shift`).** 1.20.1 has no event for it; it needs a mixin or a changed recipe time. The brick oven has it built in. (read: `data/machines.json` `furnace_vanilla_changes`; the mixin setup is not in the project yet.)
-- **Textures.** Models point at vanilla textures (loaded at run time, nothing copied into the repo) as placeholders. BTW CE textures were not extracted because `work/` is not present in this workspace; `CREDITS.md` register unchanged. Menu and block models were never loaded by a client, so look and feel is unverified. (unknown)
-- **Rendering of held items** (campfire item, vessel contents) and any block entity renderer.
-- **Anvil block entity** (`AnvilTileEntity`, 16-bit mould mask, 4x4): purpose of the mask is unclear from the data, not ported. (unknown)
-- Stoked fire's "tries to burn neighbours" chance, loose oven block (the `looseOven` variant), unfired crucible and pottery, unfired brick sun baking (`unfired_brick` entry), cement, finite torch.
-- Recipes themselves, JEI display, advancements.
+- Visual and GUI check in a client (models, textures, screens). Rows stay `needs-playtest`.
+- Oven fuel level overlay (`oven_fuel_overlay_0..8`) and the held-item or contents rendering of campfire and vessels.
+- The plain `AnvilBlock`, the loose oven variant, unfired crucible and pottery, unfired brick sun baking, cement, finite torch.
+- A powered vessel breaking the axle on its opposite side (read in `data/power.json`).
+- Stoked fire's "tries to burn neighbours" chance.
 
 ## Evidence (ran)
 
