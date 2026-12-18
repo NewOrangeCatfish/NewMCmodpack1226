@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 13,
+ "inputs": [
+  {
+   "item": "btcf:ender_spectacles"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:gold_nugget",
+   "count": 11
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

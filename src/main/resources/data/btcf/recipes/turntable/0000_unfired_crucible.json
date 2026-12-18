@@ -1,0 +1,20 @@
+{
+ "type": "btcf:turntable",
+ "order": 0,
+ "input": {
+  "blocks": [
+   "btcf:unfired_clay"
+  ]
+ },
+ "output_block": "btcf:unfired_crucible",
+ "rotations": 8,
+ "ejected_items": [
+  {
+   "item": "minecraft:clay_ball"
+  }
+ ],
+ "btcf": {
+  "source": "TurntableRecipeList.addRecipes",
+  "effect": "custom"
+ }
+}

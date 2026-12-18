@@ -1,0 +1,18 @@
+{
+ "type": "btcf:saw",
+ "order": 43,
+ "input": {
+  "blocks": [
+   "btcf:bone_block"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:bone",
+   "count": 5
+  }
+ ],
+ "btcf": {
+  "source": "SawRecipeList.addRecipes"
+ }
+}

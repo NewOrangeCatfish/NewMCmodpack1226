@@ -1,6 +1,6 @@
 {
- "parent": "minecraft:block/cube_all",
- "textures": {
-  "all": "btcf:block/loose_brick"
- }
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "minecraft:block/bricks"
+  }
 }

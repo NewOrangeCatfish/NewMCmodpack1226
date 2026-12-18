@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 33,
+ "inputs": [
+  {
+   "item": "btcf:nether_brick",
+   "count": 8
+  }
+ ],
+ "output_block": "btcf:loose_nether_brick",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

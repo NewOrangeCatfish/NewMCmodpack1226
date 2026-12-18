@@ -1,7 +1,52 @@
 {
  "variants": {
-  "": {
+  "axis=y,level=0": {
    "model": "btcf:block/axle"
+  },
+  "axis=y,level=1": {
+   "model": "btcf:block/axle_powered"
+  },
+  "axis=y,level=2": {
+   "model": "btcf:block/axle_powered"
+  },
+  "axis=y,level=3": {
+   "model": "btcf:block/axle_powered"
+  },
+  "axis=z,level=0": {
+   "model": "btcf:block/axle",
+   "x": 90
+  },
+  "axis=z,level=1": {
+   "model": "btcf:block/axle_powered",
+   "x": 90
+  },
+  "axis=z,level=2": {
+   "model": "btcf:block/axle_powered",
+   "x": 90
+  },
+  "axis=z,level=3": {
+   "model": "btcf:block/axle_powered",
+   "x": 90
+  },
+  "axis=x,level=0": {
+   "model": "btcf:block/axle",
+   "x": 90,
+   "y": 90
+  },
+  "axis=x,level=1": {
+   "model": "btcf:block/axle_powered",
+   "x": 90,
+   "y": 90
+  },
+  "axis=x,level=2": {
+   "model": "btcf:block/axle_powered",
+   "x": 90,
+   "y": 90
+  },
+  "axis=x,level=3": {
+   "model": "btcf:block/axle_powered",
+   "x": 90,
+   "y": 90
   }
  }
 }

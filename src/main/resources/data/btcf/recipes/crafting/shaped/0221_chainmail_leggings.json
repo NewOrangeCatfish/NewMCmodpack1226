@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "# #",
+  "# #"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:mail"
+  }
+ },
+ "result": {
+  "item": "minecraft:chainmail_leggings"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mail"
+  }
+ ]
+}

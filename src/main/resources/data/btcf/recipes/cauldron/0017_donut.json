@@ -1,0 +1,21 @@
+{
+ "type": "btcf:cauldron",
+ "order": 17,
+ "inputs": [
+  {
+   "item": "btcf:flour"
+  },
+  {
+   "item": "minecraft:sugar"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:donut",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

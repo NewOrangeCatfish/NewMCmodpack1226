@@ -1,0 +1,20 @@
+{
+ "type": "btcf:soulforge",
+ "order": 32,
+ "shaped": true,
+ "pattern": [
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:nether_brick_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:nether_brick_corner",
+  "count": 8
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ }
+}

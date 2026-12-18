@@ -1,0 +1,22 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 51,
+ "inputs": [
+  {
+   "item": "minecraft:water_bucket"
+  },
+  {
+   "item": "btcf:flour",
+   "count": 2
+  }
+ ],
+ "output_block": "btcf:uncooked_bread_block",
+ "secondary_outputs": [
+  {
+   "item": "minecraft:bucket"
+  }
+ ],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

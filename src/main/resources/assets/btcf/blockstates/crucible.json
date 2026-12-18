@@ -1,7 +1,16 @@
 {
- "variants": {
-  "": {
-   "model": "btcf:block/crucible"
+  "variants": {
+    "facing=north": {
+      "model": "btcf:block/crucible"
+    },
+    "facing=east": {
+      "model": "btcf:block/crucible"
+    },
+    "facing=south": {
+      "model": "btcf:block/crucible"
+    },
+    "facing=west": {
+      "model": "btcf:block/crucible"
+    }
   }
- }
 }

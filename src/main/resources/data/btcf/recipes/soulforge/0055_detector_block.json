@@ -1,0 +1,31 @@
+{
+ "type": "btcf:soulforge",
+ "order": 55,
+ "shaped": true,
+ "pattern": [
+  "####",
+  "XTTX",
+  "#YY#",
+  "#YY#"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:stone_brick_items"
+  },
+  "X": {
+   "item": "btcf:redstone_eye"
+  },
+  "Y": {
+   "item": "minecraft:redstone"
+  },
+  "T": {
+   "item": "minecraft:redstone_torch"
+  }
+ },
+ "result": {
+  "item": "btcf:detector_block"
+ },
+ "btcf": {
+  "source": "SoulforgeRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:hard_boiled_egg"
+  },
+  {
+   "item": "minecraft:cooked_porkchop"
+  }
+ ],
+ "result": {
+  "item": "btcf:ham_and_eggs",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:ham_and_eggs"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:hard_boiled_egg"
+  }
+ ]
+}

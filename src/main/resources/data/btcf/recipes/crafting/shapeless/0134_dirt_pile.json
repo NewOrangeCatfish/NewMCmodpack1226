@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:dirt_slab"
+  }
+ ],
+ "result": {
+  "item": "btcf:dirt_pile",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addDirtRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:dirt_pile"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:dirt_slab"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
- "variants": {
-  "": {
-   "model": "btcf:block/soulforge"
+  "variants": {
+    "": {
+      "model": "btcf:block/soulforge"
+    }
   }
- }
 }

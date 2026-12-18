@@ -1,0 +1,41 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "#X#",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:wooden_mouldings"
+  },
+  "X": {
+   "item": "btcf:glue"
+  }
+ },
+ "result": {
+  "item": "btcf:barrel",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:barrel"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:glue"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_mouldings"
+   }
+  }
+ ]
+}

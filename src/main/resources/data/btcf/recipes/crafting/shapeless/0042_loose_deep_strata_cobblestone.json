@@ -1,0 +1,46 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:deep_strata_stone_piece"
+  },
+  {
+   "item": "btcf:deep_strata_stone_piece"
+  },
+  {
+   "item": "btcf:deep_strata_stone_piece"
+  },
+  {
+   "item": "btcf:deep_strata_stone_piece"
+  },
+  {
+   "item": "btcf:deep_strata_stone_piece"
+  },
+  {
+   "item": "btcf:deep_strata_stone_piece"
+  },
+  {
+   "item": "btcf:deep_strata_stone_piece"
+  },
+  {
+   "item": "btcf:deep_strata_stone_piece"
+  }
+ ],
+ "result": {
+  "item": "btcf:loose_deep_strata_cobblestone"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deep_strata_stone_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_deep_strata_cobblestone"
+  }
+ ]
+}

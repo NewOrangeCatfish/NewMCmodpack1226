@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:quartz_corner"
+  },
+  {
+   "item": "btcf:quartz_corner"
+  }
+ ],
+ "result": {
+  "item": "btcf:quartz_moulding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:quartz_corner"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:quartz_moulding"
+  }
+ ]
+}

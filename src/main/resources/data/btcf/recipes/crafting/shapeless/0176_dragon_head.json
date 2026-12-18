@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:soul_urn"
+  },
+  {
+   "item": "btcf:soul_flux"
+  },
+  {
+   "item": "minecraft:wither_skeleton_skull"
+  }
+ ],
+ "result": {
+  "item": "minecraft:dragon_head"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:soul_flux"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:soul_urn"
+  }
+ ]
+}

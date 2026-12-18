@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 109,
+ "inputs": [
+  {
+   "item": "btcf:soap"
+  },
+  {
+   "item": "btcf:chopping_block_dirty",
+   "count": 4
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:chopping_block",
+   "count": 4
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "btcf:kiln",
+ "order": 21,
+ "input": {
+  "blocks": [
+   "minecraft:end_stone"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:ender_slag"
+  },
+  {
+   "item": "btcf:white_stone",
+   "count": 8
+  }
+ ],
+ "cook_time_multiplier": 8,
+ "btcf": {
+  "source": "KilnRecipeList.addRecipes"
+ }
+}

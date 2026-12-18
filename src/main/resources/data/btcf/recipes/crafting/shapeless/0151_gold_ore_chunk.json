@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:gold_ore_chunk_storage"
+  }
+ ],
+ "result": {
+  "item": "btcf:gold_ore_chunk",
+  "count": 9
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addOreRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gold_ore_chunk"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gold_ore_chunk_storage"
+  }
+ ]
+}

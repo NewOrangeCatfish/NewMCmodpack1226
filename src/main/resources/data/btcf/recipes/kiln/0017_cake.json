@@ -1,0 +1,18 @@
+{
+ "type": "btcf:kiln",
+ "order": 17,
+ "input": {
+  "blocks": [
+   "btcf:uncooked_cake_block"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:cake"
+  }
+ ],
+ "cook_time_multiplier": 1,
+ "btcf": {
+  "source": "KilnRecipeList.addRecipes"
+ }
+}

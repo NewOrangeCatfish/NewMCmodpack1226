@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 85,
+ "inputs": [
+  {
+   "item": "minecraft:diamond_boots"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:diamond_ingot",
+   "count": 4
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

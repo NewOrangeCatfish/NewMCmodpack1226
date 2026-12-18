@@ -1,0 +1,22 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 47,
+ "inputs": [
+  {
+   "item": "minecraft:detector_rail",
+   "count": 3
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:iron_nugget",
+   "count": 2
+  },
+  {
+   "item": "minecraft:gold_nugget"
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

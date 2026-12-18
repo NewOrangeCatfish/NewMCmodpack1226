@@ -1,0 +1,17 @@
+{
+ "type": "btcf:loom",
+ "order": 18,
+ "inputs": [
+  {
+   "item": "btcf:purple_wool_piece"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:purple_knit_wool"
+  }
+ ],
+ "btcf": {
+  "source": "LoomRecipeList.addRecipes"
+ }
+}

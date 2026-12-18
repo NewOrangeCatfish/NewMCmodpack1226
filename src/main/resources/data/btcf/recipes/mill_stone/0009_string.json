@@ -1,0 +1,56 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 9,
+ "inputs": [
+  {
+   "item": "btcf:companion_cube"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:red_dye"
+  },
+  {
+   "item": "minecraft:red_dye"
+  },
+  {
+   "item": "minecraft:red_dye"
+  },
+  {
+   "item": "btcf:raw_wolf_chop"
+  }
+ ],
+ "btcf": {
+  "source": "MillstoneRecipeList.addRecipes"
+ }
+}

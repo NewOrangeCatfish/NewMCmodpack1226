@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:oak_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:blood_wood_slab"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:blood_wood_slab"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:oak_moulding"
+  }
+ ]
+}

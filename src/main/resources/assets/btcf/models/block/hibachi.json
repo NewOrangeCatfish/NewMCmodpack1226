@@ -1,8 +1,7 @@
 {
- "parent": "minecraft:block/cube_bottom_top",
- "textures": {
-  "side": "btcf:block/hibachi",
-  "top": "btcf:block/hibachi_top",
-  "bottom": "btcf:block/hibachi_bottom"
- }
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "minecraft:block/blast_furnace_top",
+    "side": "minecraft:block/blast_furnace_side"
+  }
 }

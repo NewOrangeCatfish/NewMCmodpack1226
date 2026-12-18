@@ -1,30 +1,9 @@
 {
- "replace": false,
- "values": [
-  "btcf:axle",
-  "btcf:axle_power_source",
-  "btcf:bellows",
-  "btcf:birch_wood_moulding_and_decorative",
-  "btcf:birch_wood_siding_and_corner",
-  "btcf:blood_wood_moulding_and_decorative",
-  "btcf:blood_wood_siding_and_corner",
-  "btcf:blood_wood_stairs",
-  "btcf:gear_box",
-  "btcf:hopper",
-  "btcf:jungle_wood_moulding_and_decorative",
-  "btcf:jungle_wood_siding_and_corner",
-  "btcf:loom",
-  "btcf:mossy_white_cobble",
-  "btcf:oak_wood_moulding_and_decorative",
-  "btcf:oak_wood_siding_and_corner",
-  "btcf:pulley",
-  "btcf:redstone_clutch",
-  "btcf:rough_white_stone",
-  "btcf:saw",
-  "btcf:screw_pump",
-  "btcf:slats_pane",
-  "btcf:spruce_wood_moulding_and_decorative",
-  "btcf:spruce_wood_siding_and_corner",
-  "btcf:white_stone_block"
- ]
+  "replace": false,
+  "values": [
+    "btcf:deep_strata_gold_ore",
+    "btcf:deep_strata_redstone_ore",
+    "btcf:deep_strata_diamond_ore",
+    "btcf:deep_strata_emerald_ore"
+  ]
 }

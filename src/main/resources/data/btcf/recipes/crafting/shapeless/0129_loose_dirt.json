@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:packed_earth"
+  }
+ ],
+ "result": {
+  "item": "btcf:loose_dirt",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addDirtRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_dirt"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:packed_earth"
+  }
+ ]
+}

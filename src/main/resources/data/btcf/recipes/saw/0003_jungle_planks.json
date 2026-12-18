@@ -1,0 +1,28 @@
+{
+ "type": "btcf:saw",
+ "order": 3,
+ "input": {
+  "blocks": [
+   "minecraft:jungle_log"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:jungle_planks",
+   "count": 4
+  },
+  {
+   "item": "btcf:saw_dust",
+   "count": 2
+  },
+  {
+   "item": "btcf:jungle_bark"
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "SawRecipeList.addRecipes"
+ }
+}

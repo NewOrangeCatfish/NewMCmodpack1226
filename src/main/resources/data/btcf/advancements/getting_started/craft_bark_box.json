@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:getting_started/find_string",
+  "display": {
+    "icon": {
+      "item": "minecraft:oak_log"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.craft_bark_box.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.craft_bark_box.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "tags": [
+          "btcf:bark_boxes"
+        ],
+        "requires": [
+          "btcf:getting_started/find_string"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#S#",
+  "###",
+  "#S#"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:stick"
+  },
+  "S": {
+   "tag": "forge:string"
+  }
+ },
+ "result": {
+  "item": "btcf:ladder",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addEarlyGameRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:ladder"
+  }
+ ]
+}

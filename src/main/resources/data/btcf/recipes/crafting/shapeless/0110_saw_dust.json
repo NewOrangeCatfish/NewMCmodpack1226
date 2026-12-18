@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:knitting_needles"
+  }
+ ],
+ "result": {
+  "item": "btcf:saw_dust",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSawDustRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:knitting_needles"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:saw_dust"
+  }
+ ]
+}

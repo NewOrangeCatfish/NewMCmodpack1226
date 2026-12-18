@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "M",
+  "M",
+  "M"
+ ],
+ "key": {
+  "M": {
+   "item": "btcf:oak_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:blood_wood_moulding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:blood_wood_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:oak_moulding"
+  }
+ ]
+}

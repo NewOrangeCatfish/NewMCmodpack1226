@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:dirt_pile"
+  },
+  {
+   "item": "btcf:dirt_pile"
+  },
+  {
+   "item": "btcf:dirt_pile"
+  },
+  {
+   "item": "btcf:dirt_pile"
+  }
+ ],
+ "result": {
+  "item": "btcf:loose_dirt_slab"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addDirtRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:dirt_pile"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_dirt_slab"
+  }
+ ]
+}

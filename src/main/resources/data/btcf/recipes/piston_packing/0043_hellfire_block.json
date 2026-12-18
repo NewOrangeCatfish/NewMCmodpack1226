@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 43,
+ "inputs": [
+  {
+   "item": "btcf:concentrated_hellfire",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:hellfire_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

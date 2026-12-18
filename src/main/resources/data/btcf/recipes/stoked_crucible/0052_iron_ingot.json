@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 52,
+ "inputs": [
+  {
+   "item": "minecraft:iron_block"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 9
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

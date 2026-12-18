@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:nether_sludge"
+  }
+ },
+ "result": {
+  "item": "btcf:nether_sludge_block"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nether_sludge"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nether_sludge_block"
+  }
+ ]
+}

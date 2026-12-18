@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:nether_brick_siding"
+  },
+  {
+   "item": "btcf:nether_brick_siding"
+  }
+ ],
+ "result": {
+  "item": "minecraft:nether_bricks"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nether_brick_siding"
+  }
+ ]
+}

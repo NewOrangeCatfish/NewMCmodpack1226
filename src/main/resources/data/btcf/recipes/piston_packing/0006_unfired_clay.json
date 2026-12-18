@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 6,
+ "inputs": [
+  {
+   "item": "minecraft:clay_ball",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:unfired_clay",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

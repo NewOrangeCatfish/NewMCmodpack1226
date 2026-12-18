@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:bread"
+  },
+  {
+   "item": "minecraft:bread"
+  },
+  {
+   "item": "btcf:cooked_kebab"
+  }
+ ],
+ "result": {
+  "item": "btcf:tasty_sandwich",
+  "count": 3
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:cooked_kebab"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:tasty_sandwich"
+  }
+ ]
+}

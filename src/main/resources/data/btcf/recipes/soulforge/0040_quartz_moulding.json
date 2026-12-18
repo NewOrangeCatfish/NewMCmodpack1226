@@ -1,0 +1,20 @@
+{
+ "type": "btcf:soulforge",
+ "order": 40,
+ "shaped": true,
+ "pattern": [
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:quartz_siding"
+  }
+ },
+ "result": {
+  "item": "btcf:quartz_moulding",
+  "count": 8
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ }
+}

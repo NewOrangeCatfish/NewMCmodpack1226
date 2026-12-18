@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:jungle_bark"
+  },
+  {
+   "item": "btcf:jungle_bark"
+  },
+  {
+   "item": "btcf:jungle_bark"
+  },
+  {
+   "tag": "forge:string"
+  }
+ ],
+ "result": {
+  "item": "btcf:jungle_bark_box"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addEarlyGameRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:jungle_bark"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:jungle_bark_box"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "type": "btcf:cauldron",
+ "order": 101,
+ "inputs": [
+  {
+   "item": "minecraft:cactus"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:green_dye"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

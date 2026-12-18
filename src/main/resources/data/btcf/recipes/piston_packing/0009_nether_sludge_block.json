@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 9,
+ "inputs": [
+  {
+   "item": "btcf:nether_sludge",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:nether_sludge_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

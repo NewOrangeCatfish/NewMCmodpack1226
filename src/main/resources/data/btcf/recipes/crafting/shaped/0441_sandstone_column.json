@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "M",
+  "M",
+  "M"
+ ],
+ "key": {
+  "M": {
+   "item": "btcf:sandstone_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:sandstone_column"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sandstone_column"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sandstone_moulding"
+  }
+ ]
+}

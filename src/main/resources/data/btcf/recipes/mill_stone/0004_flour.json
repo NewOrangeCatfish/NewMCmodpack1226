@@ -1,0 +1,17 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 4,
+ "inputs": [
+  {
+   "item": "btcf:wheat"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:flour"
+  }
+ ],
+ "btcf": {
+  "source": "MillstoneRecipeList.addRecipes"
+ }
+}

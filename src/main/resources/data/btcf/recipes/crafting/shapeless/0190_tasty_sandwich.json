@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:bread"
+  },
+  {
+   "item": "btcf:ham_and_eggs"
+  }
+ ],
+ "result": {
+  "item": "btcf:tasty_sandwich",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:ham_and_eggs"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:tasty_sandwich"
+  }
+ ]
+}

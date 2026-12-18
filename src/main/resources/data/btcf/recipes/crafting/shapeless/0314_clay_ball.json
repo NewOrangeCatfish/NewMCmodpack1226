@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:unfired_vase"
+  }
+ ],
+ "result": {
+  "item": "minecraft:clay_ball",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:unfired_vase"
+  }
+ ]
+}

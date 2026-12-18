@@ -1,7 +1,10 @@
 {
- "variants": {
-  "": {
-   "model": "btcf:block/hibachi"
+  "variants": {
+    "lit=false": {
+      "model": "btcf:block/hibachi"
+    },
+    "lit=true": {
+      "model": "btcf:block/hibachi_lit"
+    }
   }
- }
 }

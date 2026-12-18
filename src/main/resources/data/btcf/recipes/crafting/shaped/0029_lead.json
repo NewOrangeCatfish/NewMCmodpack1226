@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " FF",
+  " FF",
+  "R  "
+ ],
+ "key": {
+  "F": {
+   "item": "btcf:hemp_fibers"
+  },
+  "R": {
+   "item": "btcf:rope"
+  }
+ },
+ "result": {
+  "item": "minecraft:lead",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addToolRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:hemp_fibers"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:rope"
+  }
+ ]
+}

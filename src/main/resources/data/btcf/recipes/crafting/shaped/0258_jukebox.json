@@ -1,0 +1,50 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#H#",
+  "#X#",
+  "#B#"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:wooden_sidings"
+  },
+  "H": {
+   "item": "btcf:hopper"
+  },
+  "X": {
+   "item": "btcf:diamond_ingot"
+  },
+  "B": {
+   "item": "btcf:belt"
+  }
+ },
+ "result": {
+  "item": "minecraft:jukebox"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:belt"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:diamond_ingot"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:hopper"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_sidings"
+   }
+  }
+ ]
+}

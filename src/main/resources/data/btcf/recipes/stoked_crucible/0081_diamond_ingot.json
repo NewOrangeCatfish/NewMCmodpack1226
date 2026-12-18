@@ -1,0 +1,17 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 81,
+ "inputs": [
+  {
+   "item": "minecraft:diamond_shovel"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:diamond_ingot"
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

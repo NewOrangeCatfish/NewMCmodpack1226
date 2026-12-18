@@ -1,0 +1,22 @@
+{
+ "type": "btcf:soulforge",
+ "order": 63,
+ "shaped": true,
+ "pattern": [
+  "####",
+  " #  ",
+  " #  ",
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:gold_ingot"
+  }
+ },
+ "result": {
+  "item": "btcf:dormand_soulforge"
+ },
+ "btcf": {
+  "source": "SoulforgeRecipeList.addRecipes"
+ }
+}

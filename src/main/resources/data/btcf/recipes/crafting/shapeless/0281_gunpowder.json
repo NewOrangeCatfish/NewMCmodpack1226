@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:nitre"
+  },
+  {
+   "item": "btcf:brimstone"
+  },
+  {
+   "item": "btcf:coal_dust"
+  }
+ ],
+ "result": {
+  "item": "minecraft:gunpowder"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:brimstone"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:coal_dust"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nitre"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "type": "btcf:soulforge",
+ "order": 0,
+ "shaped": true,
+ "pattern": [
+  "####",
+  "#  #",
+  "#  #",
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:stone_bricks"
+  }
+ },
+ "result": {
+  "item": "minecraft:chiseled_stone_bricks",
+  "count": 12
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ }
+}

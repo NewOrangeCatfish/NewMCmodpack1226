@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:iron_ore"
+  }
+ ],
+ "result": {
+  "item": "btcf:iron_ore_chunk"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addOreRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:iron_ore_chunk"
+  }
+ ]
+}

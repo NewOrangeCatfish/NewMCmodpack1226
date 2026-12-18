@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "X ",
+  " X"
+ ],
+ "key": {
+  "X": {
+   "item": "btcf:diamond_ingot"
+  }
+ },
+ "result": {
+  "item": "btcf:diamond_shears"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addEarlyGameRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:diamond_ingot"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:diamond_shears"
+  }
+ ]
+}

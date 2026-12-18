@@ -1,8 +1,107 @@
 {
- "parent": "minecraft:block/cube_bottom_top",
  "textures": {
   "side": "btcf:block/hand_crank",
   "top": "btcf:block/hand_crank_top",
-  "bottom": "btcf:block/hand_crank_bottom"
- }
+  "bottom": "btcf:block/hand_crank_bottom",
+  "shaft": "btcf:block/hand_crank_shaft",
+  "particle": "btcf:block/hand_crank"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    4
+   ],
+   "to": [
+    12,
+    3,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "down": {
+     "texture": "#bottom"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    3,
+    7
+   ],
+   "to": [
+    9,
+    9,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#shaft"
+    },
+    "south": {
+     "texture": "#shaft"
+    },
+    "east": {
+     "texture": "#shaft"
+    },
+    "west": {
+     "texture": "#shaft"
+    },
+    "up": {
+     "texture": "#shaft"
+    },
+    "down": {
+     "texture": "#shaft"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    7,
+    9
+   ],
+   "to": [
+    9,
+    9,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#shaft"
+    },
+    "south": {
+     "texture": "#shaft"
+    },
+    "east": {
+     "texture": "#shaft"
+    },
+    "west": {
+     "texture": "#shaft"
+    },
+    "up": {
+     "texture": "#shaft"
+    },
+    "down": {
+     "texture": "#shaft"
+    }
+   }
+  }
+ ]
 }

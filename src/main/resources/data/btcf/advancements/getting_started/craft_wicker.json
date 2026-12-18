@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:getting_started/find_reeds",
+  "display": {
+    "icon": {
+      "item": "minecraft:bamboo"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.craft_wicker.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.craft_wicker.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:wicker_weaving"
+        ],
+        "requires": [
+          "btcf:getting_started/find_reeds"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

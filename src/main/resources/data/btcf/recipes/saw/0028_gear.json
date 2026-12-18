@@ -1,0 +1,21 @@
+{
+ "type": "btcf:saw",
+ "order": 28,
+ "input": {
+  "blocks": [
+   "btcf:blood_wood_corner"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:gear",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "SawRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 23,
+ "inputs": [
+  {
+   "item": "btcf:gold_ore_chunk",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:gold_ore_chunk_storage",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

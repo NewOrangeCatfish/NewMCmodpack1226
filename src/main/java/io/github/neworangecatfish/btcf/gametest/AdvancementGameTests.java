@@ -1,0 +1,112 @@
+package io.github.neworangecatfish.btcf.gametest;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi;
+import io.github.neworangecatfish.btcf.advancement.AdvancementHooks;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.UUID;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+/** Advancement tests run by `./gradlew runGameTestServer` (headless, no EULA). */
+@GameTestHolder(BtcfInfo.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class AdvancementGameTests {
+
+    /**
+     * A real ServerPlayer with a connection on an in-memory netty channel. Forge's FakePlayer cannot be used here
+     * (its advancements never award, ran) and GameTestHelper.makeMockServerPlayerInLevel has no channel (ran, NPE).
+     */
+    private static ServerPlayer newPlayer(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        Connection conn = new Connection(PacketFlow.SERVERBOUND);
+        new EmbeddedChannel(conn);
+        ServerPlayer p = new ServerPlayer(server, helper.getLevel(), new GameProfile(UUID.randomUUID(), "btcf-test"));
+        new ServerGamePacketListenerImpl(server, conn, p);
+        return p;
+    }
+
+    private static boolean done(ServerPlayer p, MinecraftServer server, String id) {
+        Advancement a = server.getAdvancements().getAdvancement(new ResourceLocation(id));
+        return a != null && p.getAdvancements().getOrStartProgress(a).isDone();
+    }
+
+    private static void award(ServerPlayer p, MinecraftServer server, String id) {
+        Advancement a = server.getAdvancements().getAdvancement(new ResourceLocation(id));
+        for (String c : java.util.stream.StreamSupport.stream(
+                p.getAdvancements().getOrStartProgress(a).getRemainingCriteria().spliterator(), false)
+                .collect(java.util.stream.Collectors.toList())) {
+            p.getAdvancements().award(a, c);
+        }
+    }
+
+    /** Every advancement file in the jar must have been accepted by the server (a bad file is skipped with a log line). */
+    @GameTest(template = "empty")
+    public static void allAdvancementsLoad(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        Set<ResourceLocation> expected = new HashSet<>();
+        server.getResourceManager().listResources("advancements", rl -> rl.getNamespace().equals(BtcfInfo.MOD_ID) && rl.getPath().endsWith(".json"))
+                .keySet().forEach(rl -> expected.add(new ResourceLocation(rl.getNamespace(),
+                        rl.getPath().substring("advancements/".length(), rl.getPath().length() - ".json".length()))));
+        helper.assertTrue(expected.size() == 155, "155 advancement files found, got " + expected.size());
+        Set<String> missing = new HashSet<>();
+        for (ResourceLocation id : expected) {
+            if (server.getAdvancements().getAdvancement(id) == null) {
+                missing.add(id.toString());
+            }
+        }
+        helper.assertTrue(missing.isEmpty(), "advancements rejected by the server: " + missing);
+        helper.succeed();
+    }
+
+    /** btcf:item_obtained: a stack in the inventory completes a no-prerequisite achievement (Sugar Rush). */
+    @GameTest(template = "empty")
+    public static void itemObtainedAwardsAdvancement(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer p = newPlayer(helper);
+        String id = "btcf:getting_started/find_reeds";
+        helper.assertFalse(done(p, server, id), "not done at the start");
+        p.getInventory().setItem(0, new ItemStack(Items.SUGAR_CANE));
+        AdvancementHooks.scanInventory(p);
+        helper.assertTrue(done(p, server, id), "find_reeds done after an inventory scan");
+        p.getInventory().setItem(0, ItemStack.EMPTY);
+        helper.succeed();
+    }
+
+    /** btcf:event with facts and the prerequisite rule: level-5 butcher trade needs the first butcher trade first. */
+    @GameTest(template = "empty")
+    public static void eventFactsAndPrerequisites(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer p = newPlayer(helper);
+        String first = "btcf:automation/traded_with_butcher";
+        String max = "btcf:automation/max_level_butcher";
+        Map<String, String> lvl5 = BtcfAdvancementApi.facts("profession", "btcf:butcher", "level", "5");
+        BtcfAdvancementApi.fire(p, "villager_trade", lvl5);
+        helper.assertFalse(done(p, server, max), "max level must wait for its prerequisites");
+        // satisfy the prerequisite chain by hand, then fire a trade of the wrong profession, then the right one
+        award(p, server, first);
+        helper.assertTrue(done(p, server, first), "prerequisite awarded");
+        BtcfAdvancementApi.fire(p, "villager_trade", BtcfAdvancementApi.facts("profession", "btcf:farmer", "level", "5"));
+        helper.assertFalse(done(p, server, max), "wrong profession does not count");
+        BtcfAdvancementApi.fire(p, "villager_trade", BtcfAdvancementApi.facts("profession", "btcf:butcher", "level", "3"));
+        helper.assertFalse(done(p, server, max), "level 3 does not count");
+        BtcfAdvancementApi.fire(p, "villager_trade", lvl5);
+        helper.assertTrue(done(p, server, max), "max_level_butcher done after a level 5 butcher trade");
+        helper.succeed();
+    }
+}

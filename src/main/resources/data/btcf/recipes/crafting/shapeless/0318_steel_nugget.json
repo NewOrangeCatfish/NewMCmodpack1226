@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:soulforged_steel_ingot"
+  }
+ ],
+ "result": {
+  "item": "btcf:steel_nugget",
+  "count": 9
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:soulforged_steel_ingot"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:steel_nugget"
+  }
+ ]
+}

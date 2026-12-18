@@ -1,0 +1,20 @@
+{
+ "type": "btcf:soulforge",
+ "order": 38,
+ "shaped": true,
+ "pattern": [
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:sandstone_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:sandstone_corner",
+  "count": 8
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ }
+}

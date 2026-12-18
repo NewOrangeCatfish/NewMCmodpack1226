@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "forge:dyes/gray"
+  },
+  {
+   "item": "btcf:black_wool_piece"
+  }
+ ],
+ "result": {
+  "item": "btcf:light_gray_wool_piece"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addDyeRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:black_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:light_gray_wool_piece"
+  }
+ ]
+}

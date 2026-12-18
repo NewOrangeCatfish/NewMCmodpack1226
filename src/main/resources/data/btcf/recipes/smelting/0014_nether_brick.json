@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "btcf:unfired_nether_brick"
+ },
+ "result": "btcf:nether_brick",
+ "experience": 0.0,
+ "cookingtime": 1600,
+ "btcf": {
+  "source": "SmeltingRecipeList.addSmeltingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:unfired_nether_brick"
+  }
+ ]
+}
