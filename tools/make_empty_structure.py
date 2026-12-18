@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes src/main/resources/data/nbtw/structures/empty.nbt: a 3x3x3 all-air GameTest template.
+"""Writes src/main/resources/data/btcf/structures/empty.nbt: a 3x3x3 all-air GameTest template.
 
 Run: python3 tools/make_empty_structure.py
 Own work, no Mojang data. Minimal gzip NBT writer, standard library only.
@@ -24,7 +24,7 @@ entities = tag(9, "entities", list_of(0, []))
 data = tag(3, "DataVersion", i32(3465))  # 1.20.1
 root = bytes([10]) + s("") + compound(size, palette, blocks, entities, data)
 
-out = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/data/nbtw/structures/empty.nbt"
+out = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/data/btcf/structures/empty.nbt"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_bytes(gzip.compress(root, mtime=0))
 print("wrote", out, out.stat().st_size, "bytes")

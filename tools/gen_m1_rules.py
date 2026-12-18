@@ -2,13 +2,13 @@
 """Writes the M1 rule tables (our own format) from data/player-systems.json (E7 branch).
 
 Usage: python3 -I tools/gen_m1_rules.py <path to player-systems.json> [out dir]
-Output: difficulty_modes.json, status_effects.json under src/main/resources/data/nbtw/rules/.
+Output: difficulty_modes.json, status_effects.json under src/main/resources/data/btcf/rules/.
 Facts only (numbers and names); no BTW code is copied. Source: BTW CE 3.1.1 (CC BY 4.0).
 """
 import json, sys, os
 
 src = sys.argv[1]
-out = sys.argv[2] if len(sys.argv) > 2 else "src/main/resources/data/nbtw/rules"
+out = sys.argv[2] if len(sys.argv) > 2 else "src/main/resources/data/btcf/rules"
 d = json.load(open(src))
 os.makedirs(out, exist_ok=True)
 
