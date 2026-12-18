@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "btcf:block/purple_wool_slab"
+  },
+  "type=top": {
+   "model": "btcf:block/purple_wool_slab_top"
+  },
+  "type=double": {
+   "model": "btcf:block/purple_wool_slab_double"
+  }
+ }
+}

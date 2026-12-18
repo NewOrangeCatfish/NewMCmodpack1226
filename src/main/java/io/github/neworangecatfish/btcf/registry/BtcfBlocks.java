@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.registry;
 
 import io.github.neworangecatfish.btcf.block.MachineBlock;
+import io.github.neworangecatfish.btcf.block.PartBlock;
 import io.github.neworangecatfish.btcf.block.UnlitTorchBlock;
 import io.github.neworangecatfish.btcf.block.UnlitWallTorchBlock;
 import io.github.neworangecatfish.btcf.registry.spec.RegistrySpec;
@@ -104,6 +105,7 @@ public final class BtcfBlocks {
         Function<BlockBehaviour.Properties, Block> o = OVERRIDES.get(s.name);
         if (o != null) return o.apply(p);
         return switch (s.kind) {
+            case "part" -> PartBlock.create(s.orient, p, s.boxes);
             case "slab" -> new SlabBlock(p);
             case "stairs" -> new StairBlock(baseState(s), p);
             case "wall" -> new WallBlock(p);

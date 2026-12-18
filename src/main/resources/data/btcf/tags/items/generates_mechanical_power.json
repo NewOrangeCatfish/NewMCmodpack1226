@@ -1,11 +1,11 @@
 {
  "values": [
   {
-   "id": "btcf:wind_mill",
+   "id": "btcf:windmill",
    "required": false
   },
   {
-   "id": "btcf:vertical_wind_mill",
+   "id": "btcf:vertical_windmill",
    "required": false
   },
   {

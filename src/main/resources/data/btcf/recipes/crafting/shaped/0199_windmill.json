@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " # ",
+  "# #",
+  " # "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:sail"
+  }
+ },
+ "result": {
+  "item": "btcf:windmill"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sail"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:windmill"
+  }
+ ]
+}

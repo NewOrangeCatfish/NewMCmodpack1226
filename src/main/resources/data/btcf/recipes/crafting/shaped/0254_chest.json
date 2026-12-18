@@ -15,16 +15,12 @@
   }
  },
  "result": {
-  "item": "btcf:chest"
+  "item": "minecraft:chest"
  },
  "btcf": {
   "source": "CraftingRecipeList.addAlternateVanillaRecipes"
  },
  "conditions": [
-  {
-   "type": "forge:item_exists",
-   "item": "btcf:chest"
-  },
   {
    "type": "forge:not",
    "value": {

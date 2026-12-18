@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "btcf:block/brick_wall"
+  },
+  "facing=east": {
+   "model": "btcf:block/brick_wall",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "btcf:block/brick_wall",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "btcf:block/brick_wall",
+   "y": 270
+  }
+ }
+}

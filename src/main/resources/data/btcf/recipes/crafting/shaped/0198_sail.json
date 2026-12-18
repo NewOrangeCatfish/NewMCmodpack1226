@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###",
+  "XXX"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:fabric"
+  },
+  "X": {
+   "tag": "btcf:high_efficiency_wood_mouldings"
+  }
+ },
+ "result": {
+  "item": "btcf:sail"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:fabric"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sail"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:high_efficiency_wood_mouldings"
+   }
+  }
+ ]
+}

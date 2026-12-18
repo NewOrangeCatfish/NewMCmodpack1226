@@ -351,7 +351,7 @@
     "btcf:loom/0002_wicker_pane_block",
     "btcf:loom/0003_fabric",
     "btcf:loom/0004_rope",
-    "btcf:loom/0005_rope_block",
+    "btcf:loom/0005_rope",
     "btcf:loom/0006_padding",
     "btcf:loom/0007_vine_trap",
     "btcf:loom/0008_white_knit_wool",
@@ -550,7 +550,7 @@
     "btcf:piston_packing/0042_ender_block",
     "btcf:piston_packing/0043_hellfire_block",
     "btcf:piston_packing/0044_padding_block",
-    "btcf:piston_packing/0045_rope_block",
+    "btcf:piston_packing/0045_rope",
     "btcf:piston_packing/0046_dung_earth",
     "btcf:piston_packing/0047_soap_block",
     "btcf:piston_packing/0048_hay_block",
@@ -692,8 +692,8 @@
     "btcf:crafting/shaped/0014_wooden_club",
     "btcf:crafting/shaped/0015_bone_club",
     "btcf:crafting/shaped/0016_fire_plough",
-    "btcf:crafting/shaped/0017_unlit_campfire",
-    "btcf:crafting/shaped/0018_idle_loose_oven",
+    "btcf:crafting/shaped/0017_campfire",
+    "btcf:crafting/shaped/0018_oven",
     "btcf:crafting/shaped/0019_ladder",
     "btcf:crafting/shaped/0020_stone_hoe",
     "btcf:crafting/shaped/0021_stone_pickaxe",
@@ -873,8 +873,8 @@
     "btcf:crafting/shaped/0195_rope",
     "btcf:crafting/shaped/0196_anchor",
     "btcf:crafting/shaped/0197_water_wheel",
-    "btcf:crafting/shaped/0198_wind_mill_blade",
-    "btcf:crafting/shaped/0199_wind_mill",
+    "btcf:crafting/shaped/0198_sail",
+    "btcf:crafting/shaped/0199_windmill",
     "btcf:crafting/shaped/0200_fabric",
     "btcf:crafting/shaped/0201_belt",
     "btcf:crafting/shaped/0202_wooden_blade",
@@ -893,7 +893,7 @@
     "btcf:crafting/shaped/0215_ocular_of_ender",
     "btcf:crafting/shaped/0216_ender_spectacles",
     "btcf:crafting/shaped/0217_stake",
-    "btcf:crafting/shaped/0218_vertical_wind_mill",
+    "btcf:crafting/shaped/0218_vertical_windmill",
     "btcf:crafting/shaped/0219_chainmail_helmet",
     "btcf:crafting/shaped/0220_chainmail_chestplate",
     "btcf:crafting/shaped/0221_chainmail_leggings",
@@ -1249,16 +1249,16 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0017_unlit_campfire": {
+    "btcf:crafting/shaped/0017_campfire": {
      "items": [
-      "btcf:unlit_campfire"
+      "btcf:campfire"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0018_idle_loose_oven": {
+    "btcf:crafting/shaped/0018_oven": {
      "items": [
-      "btcf:idle_loose_oven",
-      "btcf:loose_brick_slab"
+      "btcf:loose_brick_slab",
+      "btcf:oven"
      ],
      "tags": []
     },
@@ -2594,19 +2594,19 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0198_wind_mill_blade": {
+    "btcf:crafting/shaped/0198_sail": {
      "items": [
       "btcf:fabric",
-      "btcf:wind_mill_blade"
+      "btcf:sail"
      ],
      "tags": [
       "btcf:high_efficiency_wood_mouldings"
      ]
     },
-    "btcf:crafting/shaped/0199_wind_mill": {
+    "btcf:crafting/shaped/0199_windmill": {
      "items": [
-      "btcf:wind_mill",
-      "btcf:wind_mill_blade"
+      "btcf:sail",
+      "btcf:windmill"
      ],
      "tags": []
     },
@@ -2770,10 +2770,10 @@
       "btcf:wooden_mouldings"
      ]
     },
-    "btcf:crafting/shaped/0218_vertical_wind_mill": {
+    "btcf:crafting/shaped/0218_vertical_windmill": {
      "items": [
-      "btcf:vertical_wind_mill",
-      "btcf:wind_mill_blade"
+      "btcf:sail",
+      "btcf:vertical_windmill"
      ],
      "tags": []
     },
@@ -3009,17 +3009,13 @@
      ]
     },
     "btcf:crafting/shaped/0254_chest": {
-     "items": [
-      "btcf:chest"
-     ],
+     "items": [],
      "tags": [
       "btcf:wooden_sidings"
      ]
     },
     "btcf:crafting/shaped/0255_chest_minecart": {
-     "items": [
-      "btcf:chest"
-     ],
+     "items": [],
      "tags": []
     },
     "btcf:crafting/shaped/0256_redstone_lamp": {
@@ -4594,8 +4590,8 @@
     "btcf:crafting/shapeless/0175_planter_soul_sand",
     "btcf:crafting/shapeless/0176_dragon_head",
     "btcf:crafting/shapeless/0177_diamond_ingot",
-    "btcf:crafting/shapeless/0178_wind_mill_blade",
-    "btcf:crafting/shapeless/0179_wind_mill_blade",
+    "btcf:crafting/shapeless/0178_sail",
+    "btcf:crafting/shapeless/0179_sail",
     "btcf:crafting/shapeless/0180_dung",
     "btcf:crafting/shapeless/0181_concentrated_hellfire",
     "btcf:crafting/shapeless/0182_padding",
@@ -6027,17 +6023,17 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shapeless/0178_wind_mill_blade": {
+    "btcf:crafting/shapeless/0178_sail": {
      "items": [
-      "btcf:wind_mill",
-      "btcf:wind_mill_blade"
+      "btcf:sail",
+      "btcf:windmill"
      ],
      "tags": []
     },
-    "btcf:crafting/shapeless/0179_wind_mill_blade": {
+    "btcf:crafting/shapeless/0179_sail": {
      "items": [
-      "btcf:vertical_wind_mill",
-      "btcf:wind_mill_blade"
+      "btcf:sail",
+      "btcf:vertical_windmill"
      ],
      "tags": []
     },
@@ -6071,8 +6067,7 @@
     },
     "btcf:crafting/shapeless/0184_rope": {
      "items": [
-      "btcf:rope",
-      "btcf:rope_block"
+      "btcf:rope"
      ],
      "tags": []
     },
@@ -6925,9 +6920,7 @@
      "tags": []
     },
     "btcf:crafting/shapeless/0285_string": {
-     "items": [
-      "btcf:web"
-     ],
+     "items": [],
      "tags": []
     },
     "btcf:crafting/shapeless/0286_web_untangling": {
@@ -8432,6 +8425,7 @@
   "btcf:brown_wool_slab": 6,
   "btcf:buddy_block": 1,
   "btcf:burned_meat": 1,
+  "btcf:campfire": 1,
   "btcf:candle": 19,
   "btcf:canvas": 1,
   "btcf:carrot": 9,
@@ -8440,7 +8434,6 @@
   "btcf:cauldron": 4,
   "btcf:cement_bucket": 2,
   "btcf:charcoal_block": 3,
-  "btcf:chest": 3,
   "btcf:chicken_feed": 3,
   "btcf:chicken_soup": 3,
   "btcf:chocolate": 5,
@@ -8583,8 +8576,6 @@
   "btcf:hemp_seeds": 1,
   "btcf:hibachi": 1,
   "btcf:hopper": 4,
-  "btcf:idle_loose_oven": 2,
-  "btcf:idle_oven": 1,
   "btcf:infernal_enchanter": 1,
   "btcf:infinite_burning_torch": 3,
   "btcf:infinite_unlit_torch": 4,
@@ -8748,6 +8739,7 @@
   "btcf:orange_vase": 2,
   "btcf:orange_wool_piece": 6,
   "btcf:orange_wool_slab": 6,
+  "btcf:oven": 3,
   "btcf:packed_earth": 5,
   "btcf:padded_boots": 2,
   "btcf:padded_chest": 3,
@@ -8807,11 +8799,11 @@
   "btcf:redstone_clutch": 3,
   "btcf:redstone_eye": 4,
   "btcf:redstone_latch": 13,
-  "btcf:rope": 12,
-  "btcf:rope_block": 3,
+  "btcf:rope": 15,
   "btcf:rotten_arrow": 2,
   "btcf:rotten_flesh_block": 6,
   "btcf:rotten_flesh_slab": 5,
+  "btcf:sail": 5,
   "btcf:sand_pile": 16,
   "btcf:sand_slab": 6,
   "btcf:sandstone_bench": 1,
@@ -8920,13 +8912,11 @@
   "btcf:unfired_planter": 5,
   "btcf:unfired_urn": 5,
   "btcf:unfired_vase": 5,
-  "btcf:unlit_campfire": 1,
   "btcf:urn": 1,
   "btcf:vase": 17,
-  "btcf:vertical_wind_mill": 3,
+  "btcf:vertical_windmill": 3,
   "btcf:vine_trap": 1,
   "btcf:water_wheel": 2,
-  "btcf:web": 1,
   "btcf:web_untangling": 1,
   "btcf:wheat": 8,
   "btcf:wheat_seeds": 4,
@@ -8971,8 +8961,7 @@
   "btcf:wicker_pane_block": 14,
   "btcf:wicker_slab": 10,
   "btcf:wicker_weaving": 1,
-  "btcf:wind_mill": 3,
-  "btcf:wind_mill_blade": 5,
+  "btcf:windmill": 3,
   "btcf:witch_wart": 1,
   "btcf:wolf_dinner": 3,
   "btcf:wooden_blade": 2,

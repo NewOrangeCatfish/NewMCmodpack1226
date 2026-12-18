@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 45,
+ "inputs": [
+  {
+   "item": "btcf:rope",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:rope",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}
