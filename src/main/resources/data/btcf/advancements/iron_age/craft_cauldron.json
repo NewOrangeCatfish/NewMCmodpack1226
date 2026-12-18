@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/iron_age",
   "display": {
     "icon": {
-      "item": "minecraft:cauldron"
+      "item": "btcf:cauldron"
     },
     "title": {
       "translate": "advancements.btcf.iron_age.craft_cauldron.title"
