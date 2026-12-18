@@ -61,8 +61,22 @@ Owner plans to message authors; do that before any of their code goes in. No pub
 - Size of BTW CE source in lines of code (unknown). First job after the owner's go: measure it, split it into features, estimate.
 - Exact Forge and Fabric Loader/API versions to pin (Forge 47.4.x is read from the MooMods doc, not checked online).
 
-## Decision 3: placeholder mod id and package (thread A, 2026-12-18)
+## Decision 3: mod id and package (thread A, 2026-12-18; changed by the owner 2026-12-19)
 
-- Mod id: `nbtw` ("new Better Than Wolves"). **Placeholder, owner may rename.** (inferred)
-- Base package: `io.github.neworangecatfish.nbtw`. Group id in `gradle.properties` matches it.
-- To rename: change `mod_id`, `mod_name`, `mod_group_id` in `gradle.properties`, `NbtwInfo.MOD_ID`, the package and folder names, and `src/main/resources/data/nbtw/` (the JUnit test `modsTomlDeclaresSameModId` fails if the code constant and `mods.toml` disagree). (read)
+- Superseded: the placeholder `nbtw` is gone. Mod id is now **`btcf`**, name **Better Than Catfish** (owner, 2026-12-19: "call it better than catfish ... BTCF, so it's not confused with Bitcoin"). See Decision 4. (read)
+- Base package: `io.github.neworangecatfish.btcf`. Group id in `gradle.properties` matches it. Classes are `BtcfMod`, `BtcfInfo`. Data folder `src/main/resources/data/btcf/`. (ran: renamed on `dev`)
+- If it ever changes again: `mod_id`, `mod_name`, `mod_group_id` in `gradle.properties`, `BtcfInfo.MOD_ID`, the package and folder names, `src/main/resources/data/btcf/` (the JUnit test `modsTomlDeclaresSameModId` fails if the code constant and `mods.toml` disagree). (read)
+
+## Decision 4: owner answers of 2026-12-19 (overnight run)
+
+Recorded from the owner's chat answers (2026-12-19 00:21 local), the coordinator picked the details marked (inferred).
+
+1. **Merging.** Allowed in this repo, as often as needed, "just record all the changes". Used: integration branch `dev`, created from `main`. Draft PRs are retargeted to `dev` and merged there. Merging into `main` is not confirmed, so nothing goes to `main`. Every merge is listed in `docs/STATE.md`. (read, inferred for the `dev` name)
+2. **Mod id and name.** `btcf`, "Better Than Catfish" (Decision 3). (read)
+3. **Licence.** The owner said "we have every permission, just go crazy"; the coordinator picked **MIT for our own code and data** (`LICENSE`, `mod_license=MIT`). Reused BTW CE assets stay CC BY 4.0 and are registered in `CREDITS.md`. (inferred)
+4. **Art, textures, sounds.** Reuse BTW CE art, textures, sounds and similar assets, with credit. Credit goes in `CREDITS.md`, the mod metadata, README and in-game credits. Minecraft and Mojang assets are still never committed. (read)
+5. **JEI.** Optional dependency, yes. In `build.gradle`: `compileOnly` through the renamer (not on the dev runtime classpath: JEI 15.75 needs the extra mod `mezz_config` and the headless GameTest run failed with it, ran; put the JEI and mezz_config jars into `run/mods` by hand to see JEI in a dev client), from the Modrinth maven (JEI 15.75.0.244 for 1.20.1 Forge, version id `8v3RFqan`), because `maven.blamejared.com` is not reachable from the cloud workspace. `mods.toml` does not require JEI. Mod code must not load JEI classes outside one plugin class. (read, ran for the host check)
+6. **Strata.** Keep vanilla deepslate. Stone strata are three layers: stone on top, vanilla deepslate in the middle, then a custom third strata block (the BTW deepest layer). This replaces the open question "surface rule or post-pass": the port thread picks the method, the layers are fixed. (read)
+7. **Parallel threads.** Up to 10 at once, hard maximum 15. (read)
+8. **Approvals.** Anything that would need an approval overnight is skipped and done another way that needs none. (read)
+

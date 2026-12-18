@@ -58,7 +58,7 @@ jobs:
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
-          name: nbtw-jar
+          name: btcf-jar
           path: |
             build/libs/*.jar
             !build/libs/*-unobfuscated.jar

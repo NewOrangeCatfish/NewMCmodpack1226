@@ -1,6 +1,6 @@
-package io.github.neworangecatfish.nbtw.gametest;
+package io.github.neworangecatfish.btcf.gametest;
 
-import io.github.neworangecatfish.nbtw.NbtwInfo;
+import io.github.neworangecatfish.btcf.BtcfInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -10,13 +10,13 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /** Headless tests run by `./gradlew runGameTestServer`. They need no EULA. */
-@GameTestHolder(NbtwInfo.MOD_ID)
+@GameTestHolder(BtcfInfo.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class SkeletonGameTests {
 
     @GameTest(template = "empty")
     public static void modIsLoaded(GameTestHelper helper) {
-        helper.assertTrue(ModList.get().isLoaded(NbtwInfo.MOD_ID), "mod " + NbtwInfo.MOD_ID + " is loaded");
+        helper.assertTrue(ModList.get().isLoaded(BtcfInfo.MOD_ID), "mod " + BtcfInfo.MOD_ID + " is loaded");
         helper.succeed();
     }
 
