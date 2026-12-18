@@ -6,10 +6,10 @@ Current state only. Last updated 2026-12-19, 00:15 local (day 1, after wave 2 re
 
 - Owner decisions (all confirmed in chat): Minecraft 1.20.1 on Forge first, Fabric and other versions later; new code written from the ideas, BTW CE 3.1.1 (CC BY 4.0) is the specification (decision 2); the feature list in `docs/FEATURES.md` is correct as written, everything is in scope. Standing order from the owner (2026-12-18): run waves without asking, review PRs, keep going until told to stop, ask only about irreversible decisions.
 - Run mode: a Claude Code Project (coordinator chat plus cloud threads), configured by the owner: environment with Limited network, allowed domains, setup script, project instructions, project memory. Owner is on the Max 5x plan. Each thread writes `docs/threads/<id>.md` on its own branch; this file is updated by one fold-in thread.
-- Nothing is merged. All work sits in draft PRs 1 to 7 (below). No public action taken. Nothing outside this repo was touched.
+- Nothing is merged. All work sits in draft PRs 1 to 7, 9 and 10 (below); PR 8 is this fold-in. No public action taken. Nothing outside this repo was touched.
 - Not started: any BTW feature in mod code (only the empty skeleton exists), any feature row flipped to `done`. All `docs/features/*.tsv` rows are still `todo`: no feature has a headless test yet.
 
-## Wave 1 and 2 results (all draft PRs, none merged)
+## Wave 1 to 3 results (all draft PRs, none merged)
 
 | PR | Thread | Branch | Delivers | Review verdict |
 | --- | --- | --- | --- | --- |
@@ -20,6 +20,10 @@ Current state only. Last updated 2026-12-19, 00:15 local (day 1, after wave 2 re
 | 5 | E2 machines | `claude/project-thread-zz6rg2` | `data/machines.json` (40 entries), extractor with completeness checks | ok. Numbers tied to source by named constants or regex. Gaps: power network rules (E9), moving platform limits, cement flow, infernal enchanting rules, hopper filter lists |
 | 6 | E5 mobs and trades | `claude/project-thread-q9c6t3` | `data/mobs.json` (31 records, 82 registry ids, 40 spawn rows), `data/trades.json` (145 entries, 86 variants) | ok. Counts match. Gaps: AI behaviour numbers, default drop counts of unpatched mobs, trade sound and world-event effects |
 | 7 | E6 worldgen | `claude/project-thread-nked4b` | `data/worldgen.json` (ores, 23 biomes, terrain, strata, Nether, End, structures, loot), dump tool, 109 witness checks | ok. Vanilla equality of terrain and carvers is inferred only; two vanilla spawn caps are from memory (inferred) |
+| 9 | E7 player systems | `claude/project-thread-47jsmn` | `data/player-systems.json` (17 status effects in 4 ladders, hunger, gloom, 57 difficulty parameters and 5 modes, 5 commands, 13 beacon effects, hardcore spawn, 14 config options), extractor, `tools/check_player_systems.py` | ok. I ran the checker without `work/`: `CHECK OK: 158 checks passed` (ran). Death drops are partial; brightness table behind the gloom test, sleep rules and difficulty chooser not read |
+| 10 | E9 power | `claude/project-thread-njjhe2` | `data/power.json`, `docs/power-rules.md`, extractor, `tools/check_power.py`. Findings: no power budget, a source feeds at most 3 axles in a line, no belts transmit power | ok. Checker ran without `work/` and passed (ran). Platform edge cases, vanilla redstone timing in the patch and hand crank on-time (arithmetic, 48 ticks) not verified |
+
+Correction: PR 10 (E9) shows PR 5's `data/machines.json` is wrong where it says axle level 3 means overpowered. Level 3 is simply the axle next to a source (levels 0 to 3, source offers 4). Overpower is an event: a wind mill in a thunderstorm with rain waits 600 ticks and then breaks the first power machine at each end of its axle line. Port threads must use `data/power.json` for power rules; the machines.json axle and wind mill text (lines about `power_level_values`) is superseded and PR 5 should be amended. (read)
 
 Review method: file lists and binary check per PR (only PR 2 has binaries: the wrapper jar and a 1-structure `empty.nbt` made by `tools/make_empty_structure.py`), search of the added docs and data for copied code (no code bodies found; achievement icons and unlock tests are short expression fragments kept as data (ran)), record counts in the JSON compared with each report (all match), scope check (every PR touches only its own files, PR 2 plus PR 1 are the only ones to touch shared build or script files). Not done: field-by-field value checks, running any extractor (needs `work/`, not present here). (ran, read)
 
@@ -29,10 +33,9 @@ Cross-branch note: the E5 report points to `docs/vanilla-changes/mobs.md` on the
 
 ## Running or not started
 
-- E7 player systems (hunger, health, fat, gloom, difficulty, hardcore spawn, commands): running, no PR yet. (per coordinator)
-- E9 power network rules (`data/power.json`, `docs/power-rules.md`): running, no PR yet. Picks up the power gaps from E2.
+- M1 core rules (hardcore spawn, hunger/health/fat/gloom ladders, difficulty modes, commands): running, stacked on PR 2, reads `data/player-systems.json` (PR 9). (per coordinator)
 - E0 follow-up: the remap renamed classes only; 8 class, 57 field and 178 method ids stay intermediary. Not blocking, since readers use the Yarn mapping as a lookup.
-- Open follow-ups from the reports: tag member extraction (`BTWTags`), E8 second pass, AI behaviour numbers, infernal enchanting rules, hopper and bellows tag lists, moving platform rules, mapping of BTW 1.6.4 ids to 1.20.1 registry names (decision for `docs/DECISIONS.md`), strata approach for worldgen (decision needed: surface-rule on y, or post-generation pass).
+- Open follow-ups from the reports: tag member extraction (`BTWTags`), E8 second pass, AI behaviour numbers, infernal enchanting rules, hopper and bellows tag lists, moving platform rules, E7 leftovers (death drops, brightness table, sleep), food values and armor weight belong to E4 data, mapping of BTW 1.6.4 ids to 1.20.1 registry names (decision for `docs/DECISIONS.md`), strata approach for worldgen (decision needed: surface-rule on y, or post-generation pass).
 
 ## Environments
 
@@ -55,7 +58,7 @@ Hosts reachable from the chat workspace (ran): maven.fabricmc.net, maven.minecra
 - Names and counts from BTW CE 3.1.1: 513 block names, 230 item names, 154 lang achievement keys (150 registered, 148 distinct), 118 system strings, 14 crafting systems, 734 own classes (`docs/features/*.tsv`). (ran)
 - Extracted data on draft branches (see the PR table): recipes 1,631 rows, 300 blocks, 206 items, 150 achievements, 40 machine entries, 31 mob records and 145 trades, world generation, and prose for 647 patched vanilla classes. (ran)
 - Extraction pipeline: 734 `btw` classes plus 176 `api` classes decompile in about 15 s on 4 cores with no errors; the two patch files (6.2 MB, 6.0 MB) are gzip JSON bytecode patches, not text diffs (`docs/DATA_EXTRACTION.md`). The Yarn 1.6.4 mapping works as a name lookup for all 647 patched classes. (ran)
-- Still missing: player systems (E7), power network (E9), tag members, 1.20.1 id mapping.
+- Player systems (17 effects, 57 difficulty parameters, 5 modes) and the power network rules are now in data too (PR 9, PR 10). Still missing: tag members, 1.20.1 id mapping.
 
 ## Open items
 
@@ -68,6 +71,6 @@ Hosts reachable from the chat workspace (ran): maven.fabricmc.net, maven.minecra
 
 ## Next
 
-- Wait for E7 and E9 to land PRs, then M1 (core rules) needs PR 2 plus E7. Merging is the owner's call; threads build on branches until then.
-- Port milestones in order from `docs/FEATURES.md`, each starting from its data files: M1 core rules (E7), M2 Getting Started (blocks, items, recipes), M3 Iron Age, M4 Automation (machines, power), M5 End Game, M6 Extras, villagers, mobs, worldgen and the long tail, M7 polish.
-- Fold the reports of E7 and E9 into this file when they land.
+- Finish M1 (running), then M2 onward. Merging is the owner's call; port threads build on branches (M1 stacks on PR 2) until then.
+- Port milestones in order from `docs/FEATURES.md`, each starting from its data files: M1 core rules (E7, running), M2 Getting Started (blocks, items, recipes), M3 Iron Age, M4 Automation (machines, power), M5 End Game, M6 Extras, villagers, mobs, worldgen and the long tail, M7 polish.
+- Fold the M1 report into this file when it lands. Amend PR 5 for the axle level correction.
