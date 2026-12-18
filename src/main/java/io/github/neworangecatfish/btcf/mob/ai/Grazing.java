@@ -1,0 +1,52 @@
+package io.github.neworangecatfish.btcf.mob.ai;
+
+import io.github.neworangecatfish.btcf.mob.AnimalSpecies;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * What an animal can graze on, from BTW CE: grass (turns to dirt), flowers (any animal), gourds (pumpkins, melons: pigs only) and
+ * mycelium (mooshrooms only). BTW's dense and sparse grass stages have no 1.20.1 block, so grass goes straight to dirt.
+ */
+public final class Grazing {
+    private Grazing() {}
+
+    /** The block an animal standing at {@code feet} would eat, or null. */
+    public static BlockPos target(Animal animal, AnimalSpecies species, BlockPos feet) {
+        Level level = animal.level();
+        BlockState at = level.getBlockState(feet);
+        if (at.is(BlockTags.FLOWERS) || (species == AnimalSpecies.PIG && isGourd(at))) {
+            return feet;
+        }
+        BlockPos below = feet.below();
+        BlockState b = level.getBlockState(below);
+        if (b.is(Blocks.GRASS_BLOCK)) {
+            return below;
+        }
+        if (b.is(Blocks.MYCELIUM) && animal instanceof net.minecraft.world.entity.animal.MushroomCow) {
+            return below;
+        }
+        return null;
+    }
+
+    public static boolean isGourd(BlockState s) {
+        return s.is(Blocks.PUMPKIN) || s.is(Blocks.MELON) || s.is(Blocks.CARVED_PUMPKIN) || s.is(Blocks.JACK_O_LANTERN);
+    }
+
+    /** Eats the block: grass and mycelium become dirt, flowers and gourds are removed. */
+    public static void consume(Animal animal, BlockPos pos) {
+        Level level = animal.level();
+        BlockState s = level.getBlockState(pos);
+        level.levelEvent(2001, pos, Block.getId(s));
+        if (s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.MYCELIUM)) {
+            level.setBlock(pos, Blocks.DIRT.defaultBlockState(), 2);
+        } else {
+            level.removeBlock(pos, false);
+        }
+    }
+}
