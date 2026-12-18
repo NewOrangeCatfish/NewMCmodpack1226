@@ -330,7 +330,7 @@ public class M1GameTests {
         MinecraftServer s = h.getLevel().getServer();
         var disp = s.getCommands().getDispatcher();
         h.assertTrue(disp.execute("loc", source(h)) == 1, "/loc runs");
-        h.assertTrue(!BtcfConfig.ENABLE_LOCAL_CHAT.get(), "local chat is off by default");
+        h.assertTrue(!BtcfConfig.enableLocalChat(), "local chat is off by default");
         boolean refused = false;
         try {
             disp.execute("g hello", source(h));

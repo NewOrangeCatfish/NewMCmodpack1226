@@ -1,6 +1,5 @@
 package io.github.neworangecatfish.btcf.difficulty;
 
-import io.github.neworangecatfish.btcf.config.BtcfConfig;
 import io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode;
 import io.github.neworangecatfish.btcf.core.difficulty.DifficultyModes;
 import net.minecraft.nbt.CompoundTag;
@@ -13,7 +12,7 @@ public class DifficultyData extends SavedData {
     private String modeId;
 
     public DifficultyData() {
-        this.modeId = DifficultyModes.get().byIdOrDefault(BtcfConfig.DEFAULT_DIFFICULTY.get()).id();
+        this.modeId = DifficultyModes.get().defaultMode().id();
     }
 
     public static DifficultyData load(CompoundTag tag) {

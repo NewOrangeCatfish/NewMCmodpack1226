@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:extras/possess_entity",
+  "display": {
+    "icon": {
+      "item": "minecraft:leather"
+    },
+    "title": {
+      "translate": "advancements.btcf.extras.possess_cow.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.extras.possess_cow.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "possession",
+        "facts": {
+          "entity": "minecraft:cow"
+        },
+        "requires": [
+          "btcf:extras/possess_entity"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "btcf:deep_strata_gold_ore",
+    "btcf:deep_strata_redstone_ore",
+    "btcf:deep_strata_diamond_ore",
+    "btcf:deep_strata_emerald_ore"
+  ]
+}

@@ -59,7 +59,7 @@ public final class HardcoreSpawn {
             return;
         }
         d.spawnInitDone = true;
-        if (BtcfConfig.INITIAL_SPAWN_IS_HARDCORE.get() && p.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)) == 0) {
+        if (BtcfConfig.initialSpawnIsHardcore() && p.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)) == 0) {
             assign(p, p.serverLevel().getSeaLevel(), new Random());
         }
     }
@@ -121,7 +121,7 @@ public final class HardcoreSpawn {
 
         // 2. near other players who were cast out recently
         if (mode.getBool(DifficultyMode.CAN_PLAYERS_SPAWN_TOGETHER)
-                && (!prog.netherReached || BtcfConfig.ALWAYS_SPAWN_TOGETHER.get())) {
+                && (!prog.netherReached || BtcfConfig.alwaysSpawnTogether())) {
             BtcfPlayerData best = null;
             List<BtcfPlayerData> recent = new ArrayList<>();
             for (ServerPlayer o : server.getPlayerList().getPlayers()) {
@@ -138,7 +138,7 @@ public final class HardcoreSpawn {
                 final BtcfPlayerData anchor = best;
                 long sharing = recent.stream().filter(od -> Math.hypot(od.spawnX - anchor.spawnX, od.spawnZ - anchor.spawnZ)
                         <= HardcoreSpawnMath.RAPID_RESPAWN_RADIUS).count();
-                if (sharing < BtcfConfig.MAX_PLAYERS_PER_HC_SPAWN.get()) {
+                if (sharing < BtcfConfig.maxPlayersPerHardcoreSpawnLocation()) {
                     for (int i = 0; i < HardcoreSpawnMath.ATTEMPTS; i++) {
                         double[] o = HardcoreSpawnMath.pointInRing(0, HardcoreSpawnMath.RAPID_RESPAWN_RADIUS, rng.nextDouble(), rng.nextDouble());
                         BlockPos pos = surface(level, (int) Math.floor(anchor.spawnX + o[0]), (int) Math.floor(anchor.spawnZ + o[1]), minSurfaceY);
@@ -158,7 +158,7 @@ public final class HardcoreSpawn {
         double progress = HardcoreSpawnMath.progressMultiplier(prog.netherReached, prog.witherSummoned, prog.endReached,
                 mode.getBool(DifficultyMode.SHOULD_HC_RADIUS_INCREASE));
         boolean large = isLargeBiomes(level);
-        boolean largeCfg = BtcfConfig.INCREASE_LARGE_BIOME_HCS.get();
+        boolean largeCfg = BtcfConfig.increaseLargeBiomeHcs();
         double rMin = HardcoreSpawnMath.innerRadius(progress, large, largeCfg);
         double rMax = HardcoreSpawnMath.outerRadius(progress, large, largeCfg);
         BlockPos blacklisted = null;

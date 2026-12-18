@@ -1,0 +1,38 @@
+{
+  "parent": "btcf:getting_started/craft_iron_chisel",
+  "display": {
+    "icon": {
+      "item": "minecraft:stripped_oak_log"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.make_work_stump.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.make_work_stump.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "block_converted",
+        "facts": {
+          "block": "btcf:work_stump",
+          "finished": "true"
+        },
+        "requires": [
+          "btcf:getting_started/craft_iron_chisel"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

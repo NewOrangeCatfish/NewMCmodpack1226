@@ -1,0 +1,42 @@
+{
+  "parent": "btcf:getting_started/craft_bone_club",
+  "display": {
+    "icon": {
+      "item": "minecraft:skeleton_skull"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.killed_skeleton_with_club.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.killed_skeleton_with_club.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "entity_killed",
+        "facts": {
+          "entity": "minecraft:skeleton"
+        },
+        "item": {
+          "items": [
+            "btcf:bone_club"
+          ]
+        },
+        "requires": [
+          "btcf:getting_started/craft_bone_club"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

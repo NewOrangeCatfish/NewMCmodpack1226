@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/craft_diamond_pickaxe",
+  "display": {
+    "icon": {
+      "item": "minecraft:obsidian"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.find_obsidian.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.find_obsidian.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "minecraft:obsidian"
+        ],
+        "requires": [
+          "btcf:iron_age/craft_diamond_pickaxe"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

@@ -55,7 +55,7 @@ public final class BtcfCommands {
 
         for (String name : new String[] {"global", "g"}) {
             d.register(Commands.literal(name)
-                    .requires(s -> BtcfConfig.ENABLE_LOCAL_CHAT.get())
+                    .requires(s -> BtcfConfig.enableLocalChat())
                     .then(Commands.argument("message", StringArgumentType.greedyString()).executes(ctx -> {
                         var src = ctx.getSource();
                         var who = src.getDisplayName();
@@ -125,13 +125,13 @@ public final class BtcfCommands {
 
     @SubscribeEvent
     public static void chat(ServerChatEvent e) {
-        if (!BtcfConfig.ENABLE_LOCAL_CHAT.get()) {
+        if (!BtcfConfig.enableLocalChat()) {
             return;
         }
         e.setCanceled(true);
         ServerPlayer sender = e.getPlayer();
         Component line = Component.translatable("chat.type.text", sender.getDisplayName(), e.getRawText());
-        for (ServerPlayer p : localRecipients(sender, sender.getServer().getPlayerList().getPlayers(), BtcfConfig.LOCAL_CHAT_RANGE.get())) {
+        for (ServerPlayer p : localRecipients(sender, sender.getServer().getPlayerList().getPlayers(), BtcfConfig.localChatRange())) {
             p.sendSystemMessage(line);
         }
         sender.getServer().sendSystemMessage(line);

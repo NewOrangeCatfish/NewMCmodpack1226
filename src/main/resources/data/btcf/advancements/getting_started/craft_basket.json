@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:getting_started/craft_wicker",
+  "display": {
+    "icon": {
+      "item": "minecraft:bamboo"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.craft_basket.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.craft_basket.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:wicker_basket"
+        ],
+        "requires": [
+          "btcf:getting_started/craft_wicker",
+          "btcf:getting_started/grind_hemp_fibers"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

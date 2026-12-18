@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:automation/craft_soul_urn_root",
+  "display": {
+    "icon": {
+      "item": "minecraft:piston"
+    },
+    "title": {
+      "translate": "advancements.btcf.automation.craft_piston.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.automation.craft_piston.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "minecraft:piston"
+        ],
+        "requires": [
+          "btcf:automation/craft_soul_urn_root"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

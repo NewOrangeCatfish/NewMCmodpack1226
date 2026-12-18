@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:iron_age/craft_hopper",
+  "display": {
+    "icon": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.make_hellfire_dust.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.make_hellfire_dust.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:hellfire_dust"
+        ],
+        "requires": [
+          "btcf:iron_age/craft_hopper",
+          "btcf:iron_age/enter_nether"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:extras/possess_entity",
+  "display": {
+    "icon": {
+      "item": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancements.btcf.extras.possess_entity_with_death.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.extras.possess_entity_with_death.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "possession",
+        "facts": {
+          "source": "btcf:death"
+        },
+        "requires": [
+          "btcf:extras/possess_entity"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

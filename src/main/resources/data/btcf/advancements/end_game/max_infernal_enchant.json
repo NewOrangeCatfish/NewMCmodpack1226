@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:end_game/use_infernal_enchanter",
+  "display": {
+    "icon": {
+      "item": "minecraft:iron_axe"
+    },
+    "title": {
+      "translate": "advancements.btcf.end_game.max_infernal_enchant.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.end_game.max_infernal_enchant.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "infernal_enchant",
+        "facts": {
+          "max_power": "true"
+        },
+        "requires": [
+          "btcf:end_game/use_infernal_enchanter"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

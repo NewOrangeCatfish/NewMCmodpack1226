@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:getting_started/craft_oven",
+  "display": {
+    "icon": {
+      "item": "minecraft:iron_nugget"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.smelt_iron.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.smelt_iron.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:iron_nugget"
+        ],
+        "requires": [
+          "btcf:getting_started/craft_oven",
+          "btcf:getting_started/mine_iron_ore"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

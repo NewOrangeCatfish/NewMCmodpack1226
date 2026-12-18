@@ -1,40 +1,120 @@
 package io.github.neworangecatfish.btcf.config;
 
+import java.util.function.Supplier;
 import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
 
-/** Common config. Keys follow BTW CE's option names where one exists (E7 data "config_options"). */
+/**
+ * Forge configuration for the 14 BTW CE options listed in data/player-systems.json (`config_options`).
+ * BTW groups them as general / client / server. Mapping to Forge config types:
+ * <ul>
+ *   <li>{@code general.*} goes to {@code btcf-common.toml} (COMMON: loaded before the world, readable anywhere).</li>
+ *   <li>{@code client.*} goes to {@code btcf-client.toml} (CLIENT).</li>
+ *   <li>{@code server.*} goes to the world's {@code serverconfig/btcf-server.toml} (SERVER: per world, synced to clients).
+ *       It only exists once a server is running; the getters answer with the default before that.</li>
+ * </ul>
+ * Option names and defaults are BTW's (CC BY 4.0 data). Value ranges for the two ints are inferred, not read from BTW.
+ * The 57 difficulty parameters are NOT here: they belong to the core rules (M1).
+ */
 public final class BtcfConfig {
-    public static final ForgeConfigSpec SPEC;
-    public static final ForgeConfigSpec.ConfigValue<String> DEFAULT_DIFFICULTY;
-    public static final ForgeConfigSpec.BooleanValue INCREASE_LARGE_BIOME_HCS;
-    public static final ForgeConfigSpec.BooleanValue INITIAL_SPAWN_IS_HARDCORE;
-    public static final ForgeConfigSpec.BooleanValue ALWAYS_SPAWN_TOGETHER;
-    public static final ForgeConfigSpec.IntValue MAX_PLAYERS_PER_HC_SPAWN;
-    public static final ForgeConfigSpec.BooleanValue ENABLE_LOCAL_CHAT;
-    public static final ForgeConfigSpec.IntValue LOCAL_CHAT_RANGE;
+    public static final ForgeConfigSpec COMMON_SPEC;
+    public static final ForgeConfigSpec CLIENT_SPEC;
+    public static final ForgeConfigSpec SERVER_SPEC;
+
+    // general
+    private static final ForgeConfigSpec.BooleanValue HARDCORE_BUOY;
+    private static final ForgeConfigSpec.BooleanValue DISABLE_END_TEXT;
+    private static final ForgeConfigSpec.BooleanValue DISABLE_GEAR_BOX_POWER_DRAIN;
+    private static final ForgeConfigSpec.BooleanValue INCREASE_GHAST_SPAWNS;
+    private static final ForgeConfigSpec.BooleanValue INCREASE_LARGE_BIOME_HCS;
+    private static final ForgeConfigSpec.BooleanValue ENABLE_SNOW_REWORK;
+    // client
+    private static final ForgeConfigSpec.BooleanValue USE_HARDCORE_HEARTS_IN_SURVIVAL;
+    private static final ForgeConfigSpec.IntValue NAUSEA_STRENGTH;
+    // server
+    private static final ForgeConfigSpec.IntValue ENABLE_HARDCORE_PLAYER_NAMES;
+    private static final ForgeConfigSpec.BooleanValue INITIAL_SPAWN_IS_HARDCORE;
+    private static final ForgeConfigSpec.BooleanValue ALWAYS_SPAWN_TOGETHER;
+    private static final ForgeConfigSpec.IntValue MAX_PLAYERS_PER_HARDCORE_SPAWN_LOCATION;
+    private static final ForgeConfigSpec.BooleanValue ENABLE_LOCAL_CHAT;
+    private static final ForgeConfigSpec.IntValue LOCAL_CHAT_RANGE;
 
     static {
-        ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
-        b.push("general");
-        DEFAULT_DIFFICULTY = b.comment("Difficulty mode id for newly created worlds (btw:standard, btw:relaxed, btw:hostile, btw:classic, btw:hostile_locked).")
-                .define("default-difficulty", "btw:standard");
-        INCREASE_LARGE_BIOME_HCS = b.comment("Multiply the hardcore spawn radius by 4 in large-biomes worlds.")
+        ForgeConfigSpec.Builder c = new ForgeConfigSpec.Builder();
+        c.push("general");
+        HARDCORE_BUOY = c.comment("Hardcore buoy: players float in water without swimming (BTW general.hardcore-buoy).")
+                .define("hardcore-buoy", true);
+        DISABLE_END_TEXT = c.comment("Skip the vanilla End poem and credits (BTW general.disable-end-text).")
+                .define("disable-end-text", true);
+        DISABLE_GEAR_BOX_POWER_DRAIN = c.comment("Gear boxes do not drain mechanical power (BTW general.disable-gear-box-power-drain).")
+                .define("disable-gear-box-power-drain", false);
+        INCREASE_GHAST_SPAWNS = c.comment("More ghasts spawn in the Nether (BTW general.increase-ghast-spawns).")
+                .define("increase-ghast-spawns", false);
+        INCREASE_LARGE_BIOME_HCS = c.comment("Hardcore spawn radius is multiplied by 4 on large-biome worlds (BTW general.increase-large-biome-HCS).")
                 .define("increase-large-biome-HCS", true);
-        b.pop();
-        b.push("server");
-        INITIAL_SPAWN_IS_HARDCORE = b.comment("Give a new player a hardcore spawn on first join.")
+        ENABLE_SNOW_REWORK = c.comment("Snow rework: snow layers pile and melt differently (BTW general.enable-snow-rework).")
+                .define("enable-snow-rework", false);
+        c.pop();
+        COMMON_SPEC = c.build();
+
+        ForgeConfigSpec.Builder cl = new ForgeConfigSpec.Builder();
+        cl.push("client");
+        USE_HARDCORE_HEARTS_IN_SURVIVAL = cl.comment("Draw hardcore hearts in survival mode (BTW client.use-hardcore-hearts-in-survival).")
+                .define("use-hardcore-hearts-in-survival", true);
+        NAUSEA_STRENGTH = cl.comment("Strength of the nausea screen wobble, 0 = off (BTW client.nausea-strength; range 0 to 10 inferred).")
+                .defineInRange("nausea-strength", 3, 0, 10);
+        cl.pop();
+        CLIENT_SPEC = cl.build();
+
+        ForgeConfigSpec.Builder s = new ForgeConfigSpec.Builder();
+        s.push("server");
+        ENABLE_HARDCORE_PLAYER_NAMES = s.comment("Hardcore player names mode (BTW server.enable-hardcore-player-names; 0 to 2 inferred).")
+                .defineInRange("enable-hardcore-player-names", 2, 0, 2);
+        INITIAL_SPAWN_IS_HARDCORE = s.comment("The first spawn of a player already uses hardcore spawn rules (BTW server.initial-spawn-is-hardcore).")
                 .define("initial-spawn-is-hardcore", false);
-        ALWAYS_SPAWN_TOGETHER = b.comment("Players respawn near each other even after the Nether was reached.")
+        ALWAYS_SPAWN_TOGETHER = s.comment("Players respawn near each other even after the Nether was reached (BTW server.always-spawn-together).")
                 .define("always-spawn-together", false);
-        MAX_PLAYERS_PER_HC_SPAWN = b.comment("Most players that share one hardcore spawn location.")
+        MAX_PLAYERS_PER_HARDCORE_SPAWN_LOCATION = s.comment("Most players that share one hardcore spawn location (BTW server.max-players-per-hardcore-spawn-location).")
                 .defineInRange("max-players-per-hardcore-spawn-location", 4, 1, 1000);
-        ENABLE_LOCAL_CHAT = b.comment("Normal chat only reaches players in range; /g and /global reach everyone.")
+        ENABLE_LOCAL_CHAT = s.comment("Chat is local by default, /global sends to everyone (BTW server.enable-local-chat).")
                 .define("enable-local-chat", false);
-        LOCAL_CHAT_RANGE = b.comment("Local chat range in blocks.")
-                .defineInRange("local-chat-range", 128, 1, 30000000);
-        b.pop();
-        SPEC = b.build();
+        LOCAL_CHAT_RANGE = s.comment("Local chat range in blocks (BTW server.local-chat-range).")
+                .defineInRange("local-chat-range", 128, 1, 30_000_000);
+        s.pop();
+        SERVER_SPEC = s.build();
     }
 
     private BtcfConfig() {}
+
+    /** Call once from the mod constructor: {@code BtcfConfig.register(ModLoadingContext.get())}. */
+    public static void register(ModLoadingContext ctx) {
+        ctx.registerConfig(ModConfig.Type.COMMON, COMMON_SPEC);
+        ctx.registerConfig(ModConfig.Type.CLIENT, CLIENT_SPEC);
+        ctx.registerConfig(ModConfig.Type.SERVER, SERVER_SPEC);
+    }
+
+    /** Value of a config entry, or the default while the file is not loaded yet (SERVER specs load with the world). */
+    private static <T> T read(ForgeConfigSpec.ConfigValue<T> v, Supplier<T> fallback) {
+        try {
+            return v.get();
+        } catch (IllegalStateException notLoaded) {
+            return fallback.get();
+        }
+    }
+
+    public static boolean hardcoreBuoy() { return read(HARDCORE_BUOY, () -> true); }
+    public static boolean disableEndText() { return read(DISABLE_END_TEXT, () -> true); }
+    public static boolean disableGearBoxPowerDrain() { return read(DISABLE_GEAR_BOX_POWER_DRAIN, () -> false); }
+    public static boolean increaseGhastSpawns() { return read(INCREASE_GHAST_SPAWNS, () -> false); }
+    public static boolean increaseLargeBiomeHcs() { return read(INCREASE_LARGE_BIOME_HCS, () -> true); }
+    public static boolean enableSnowRework() { return read(ENABLE_SNOW_REWORK, () -> false); }
+    public static boolean useHardcoreHeartsInSurvival() { return read(USE_HARDCORE_HEARTS_IN_SURVIVAL, () -> true); }
+    public static int nauseaStrength() { return read(NAUSEA_STRENGTH, () -> 3); }
+    public static int enableHardcorePlayerNames() { return read(ENABLE_HARDCORE_PLAYER_NAMES, () -> 2); }
+    public static boolean initialSpawnIsHardcore() { return read(INITIAL_SPAWN_IS_HARDCORE, () -> false); }
+    public static boolean alwaysSpawnTogether() { return read(ALWAYS_SPAWN_TOGETHER, () -> false); }
+    public static int maxPlayersPerHardcoreSpawnLocation() { return read(MAX_PLAYERS_PER_HARDCORE_SPAWN_LOCATION, () -> 4); }
+    public static boolean enableLocalChat() { return read(ENABLE_LOCAL_CHAT, () -> false); }
+    public static int localChatRange() { return read(LOCAL_CHAT_RANGE, () -> 128); }
 }

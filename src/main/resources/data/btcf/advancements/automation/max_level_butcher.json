@@ -1,0 +1,40 @@
+{
+  "parent": "btcf:automation/traded_with_butcher",
+  "display": {
+    "icon": {
+      "item": "minecraft:stone_bricks"
+    },
+    "title": {
+      "translate": "advancements.btcf.automation.max_level_butcher.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.automation.max_level_butcher.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "villager_trade",
+        "facts": {
+          "profession": "btcf:butcher",
+          "level": {
+            "min": 5
+          }
+        },
+        "requires": [
+          "btcf:automation/traded_with_butcher"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

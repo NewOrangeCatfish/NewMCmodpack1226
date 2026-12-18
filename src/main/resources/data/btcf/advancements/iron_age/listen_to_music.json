@@ -1,0 +1,34 @@
+{
+  "parent": "btcf:iron_age/craft_diamond_ingot",
+  "display": {
+    "icon": {
+      "item": "minecraft:jukebox"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.listen_to_music.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.listen_to_music.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "listen_to_music",
+        "requires": [
+          "btcf:iron_age/craft_diamond_ingot"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}
