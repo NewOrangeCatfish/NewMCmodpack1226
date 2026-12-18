@@ -1,0 +1,65 @@
+name: build
+
+# Builds the mod, runs JUnit and the Forge GameTest server headless, uploads the jar as a workflow
+# artifact. No release, no publish, no secrets. Jars are never committed.
+on:
+  pull_request:
+  push:
+    branches: ['claude/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      # ForgeGradle 7 needs JDK 8 and JDK 25 for its own tools; the mod itself targets Java 17.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            25
+            17
+          cache: gradle
+
+      - name: Build and run JUnit tests
+        env:
+          GRADLE_OPTS: -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_25_X64 -Dorg.gradle.java.installations.auto-download=false
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          ./gradlew build --no-daemon
+
+      - name: Run GameTests headless (fails on 0 tests)
+        env:
+          GRADLE_OPTS: -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_25_X64 -Dorg.gradle.java.installations.auto-download=false
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          tools/run_gametests.sh
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            build/reports/tests
+            build/test-results
+            build/gametest.log
+          if-no-files-found: warn
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: nbtw-jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-unobfuscated.jar
+          if-no-files-found: error
