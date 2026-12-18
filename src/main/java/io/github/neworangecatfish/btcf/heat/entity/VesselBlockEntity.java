@@ -10,7 +10,8 @@ import io.github.neworangecatfish.btcf.heat.logic.VesselCookState;
 import io.github.neworangecatfish.btcf.heat.logic.VesselCookState.FireUnder;
 import io.github.neworangecatfish.btcf.heat.menu.VesselMenu;
 import io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes;
-import io.github.neworangecatfish.btcf.heat.recipe.VesselRecipe;
+import io.github.neworangecatfish.btcf.heat.recipe.VesselMatch;
+import io.github.neworangecatfish.btcf.recipe.BulkSystem;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -165,8 +166,8 @@ public abstract class VesselBlockEntity extends RandomizableContainerBlockEntity
         return items;
     }
 
-    protected Optional<VesselRecipe> findRecipe(List<VesselRecipe> list) {
-        return HeatRecipes.findVessel(list, items);
+    protected Optional<VesselMatch> findRecipe(BulkSystem system) {
+        return level == null ? Optional.empty() : HeatRecipes.findVessel(level, system, items);
     }
 
     /** True when all outputs fit in slots 9..26 (simulated on a copy). */

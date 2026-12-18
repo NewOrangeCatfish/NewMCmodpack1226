@@ -3,7 +3,8 @@ package io.github.neworangecatfish.btcf.heat.entity;
 import io.github.neworangecatfish.btcf.heat.HeatRegistry;
 import io.github.neworangecatfish.btcf.heat.HeatTags;
 import io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes;
-import io.github.neworangecatfish.btcf.heat.recipe.VesselRecipe;
+import io.github.neworangecatfish.btcf.heat.recipe.VesselMatch;
+import io.github.neworangecatfish.btcf.recipe.BulkSystem;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -33,10 +34,10 @@ public class CrucibleBlockEntity extends VesselBlockEntity {
     @Override
     protected boolean canCook(ServerLevel level, boolean stoked) {
         if (!stoked) {
-            Optional<VesselRecipe> r = findRecipe(HeatRecipes.CRUCIBLE);
+            Optional<VesselMatch> r = findRecipe(BulkSystem.CRUCIBLE);
             return r.isPresent() && outputsFit(r.get().outputs());
         }
-        Optional<VesselRecipe> r = findRecipe(HeatRecipes.STOKED_CRUCIBLE);
+        Optional<VesselMatch> r = findRecipe(BulkSystem.STOKED_CRUCIBLE);
         if (r.isPresent()) return outputsFit(r.get().outputs());
         return hasExplosives() || incinerableSlot() >= 0;
     }
@@ -44,13 +45,13 @@ public class CrucibleBlockEntity extends VesselBlockEntity {
     @Override
     protected void completeCook(ServerLevel level, BlockPos pos, boolean stoked) {
         if (!stoked) {
-            findRecipe(HeatRecipes.CRUCIBLE).ifPresent(r -> {
+            findRecipe(BulkSystem.CRUCIBLE).ifPresent(r -> {
                 if (outputsFit(r.outputs()) && r.consume(items)) insertOutputs(r.outputs());
             });
             setChanged();
             return;
         }
-        Optional<VesselRecipe> r = findRecipe(HeatRecipes.STOKED_CRUCIBLE);
+        Optional<VesselMatch> r = findRecipe(BulkSystem.STOKED_CRUCIBLE);
         if (r.isPresent()) {
             if (outputsFit(r.get().outputs()) && r.get().consume(items)) insertOutputs(r.get().outputs());
         } else if (hasExplosives()) {

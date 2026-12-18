@@ -1,7 +1,6 @@
 package io.github.neworangecatfish.btcf.heat.menu;
 
 import io.github.neworangecatfish.btcf.heat.HeatRegistry;
-import io.github.neworangecatfish.btcf.heat.recipe.GridRecipe;
 import io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes;
 import java.util.Optional;
 import net.minecraft.world.entity.player.Inventory;
@@ -44,8 +43,8 @@ public class SoulforgeMenu extends AbstractContainerMenu {
     @Override
     public void slotsChanged(net.minecraft.world.Container c) {
         if (c == grid) {
-            Optional<GridRecipe> r = HeatRecipes.findSoulforge(grid.getItems(), W, H);
-            result.setItem(0, r.map(g -> g.result().copy()).orElse(ItemStack.EMPTY));
+            Optional<ItemStack> r = HeatRecipes.findSoulforge(player.level(), grid.getItems(), W, H);
+            result.setItem(0, r.map(ItemStack::copy).orElse(ItemStack.EMPTY));
             broadcastChanges();
         }
     }
