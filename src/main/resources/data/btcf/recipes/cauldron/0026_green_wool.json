@@ -3,7 +3,7 @@
  "order": 26,
  "inputs": [
   {
-   "tag": "forge:dyes/green"
+   "tag": "btcf:dyes/green"
   },
   {
    "item": "minecraft:white_wool",

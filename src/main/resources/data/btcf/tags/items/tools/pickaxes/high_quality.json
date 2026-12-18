@@ -1,0 +1,11 @@
+{
+ "values": [
+  "minecraft:iron_pickaxe",
+  "minecraft:golden_pickaxe",
+  "minecraft:diamond_pickaxe",
+  {
+   "id": "btcf:steel_pickaxe",
+   "required": false
+  }
+ ]
+}

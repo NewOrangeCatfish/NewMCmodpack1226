@@ -14,7 +14,7 @@
    "item": "minecraft:redstone"
   },
   "#": {
-   "tag": "btcf:stone_pressure_plates"
+   "tag": "btcf:pressure_plates/stone"
   }
  },
  "result": {
@@ -33,7 +33,7 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:stone_pressure_plates"
+    "tag": "btcf:pressure_plates/stone"
    }
   }
  ]

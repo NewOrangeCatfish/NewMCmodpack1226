@@ -11,7 +11,7 @@
   ],
   "key": {
    "#": {
-    "tag": "minecraft:coals"
+    "tag": "btcf:coals/normal"
    },
    "X": {
     "item": "minecraft:stick"
@@ -32,6 +32,13 @@
   {
    "type": "forge:item_exists",
    "item": "btcf:finite_unlit_torch"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:coals/normal"
+   }
   }
  ]
 }

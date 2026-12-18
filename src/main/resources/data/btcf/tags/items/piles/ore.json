@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "btcf:coal_dust",
+   "required": false
+  },
+  {
+   "id": "btcf:iron_ore_pile",
+   "required": false
+  },
+  {
+   "id": "btcf:gold_ore_pile",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "btcf:raw_mushroom_omelet",
+   "required": false
+  },
+  {
+   "id": "btcf:raw_scrambled_eggs",
+   "required": false
+  },
+  {
+   "id": "btcf:raw_kebab",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#btcf:arrows/low_quality",
+   "required": false
+  },
+  {
+   "id": "#btcf:arrows/high_quality",
+   "required": false
+  }
+ ]
+}

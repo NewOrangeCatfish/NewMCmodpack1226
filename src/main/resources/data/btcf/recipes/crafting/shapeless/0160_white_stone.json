@@ -3,7 +3,7 @@
  "category": "misc",
  "ingredients": [
   {
-   "tag": "btcf:chisels"
+   "tag": "btcf:tools/chisels"
   },
   {
    "item": "btcf:white_stone_brick"
@@ -29,7 +29,7 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:chisels"
+    "tag": "btcf:tools/chisels"
    }
   }
  ]

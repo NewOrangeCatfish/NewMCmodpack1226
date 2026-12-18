@@ -1,0 +1,24 @@
+{
+ "values": [
+  {
+   "id": "btcf:pork_dinner",
+   "required": false
+  },
+  {
+   "id": "btcf:steak_dinner",
+   "required": false
+  },
+  {
+   "id": "btcf:wolf_dinner",
+   "required": false
+  },
+  {
+   "id": "btcf:cooked_kebab",
+   "required": false
+  },
+  {
+   "id": "btcf:chicken_soup",
+   "required": false
+  }
+ ]
+}

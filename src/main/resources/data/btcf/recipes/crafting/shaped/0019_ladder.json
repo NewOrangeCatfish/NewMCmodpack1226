@@ -11,7 +11,7 @@
    "item": "minecraft:stick"
   },
   "S": {
-   "tag": "forge:string"
+   "tag": "btcf:strings"
   }
  },
  "result": {
@@ -25,6 +25,13 @@
   {
    "type": "forge:item_exists",
    "item": "btcf:ladder"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:strings"
+   }
   }
  ]
 }

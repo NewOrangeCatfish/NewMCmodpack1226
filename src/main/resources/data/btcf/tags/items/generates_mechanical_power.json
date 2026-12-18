@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "btcf:wind_mill",
+   "required": false
+  },
+  {
+   "id": "btcf:vertical_wind_mill",
+   "required": false
+  },
+  {
+   "id": "btcf:water_wheel",
+   "required": false
+  },
+  {
+   "id": "btcf:hand_crank",
+   "required": false
+  }
+ ]
+}

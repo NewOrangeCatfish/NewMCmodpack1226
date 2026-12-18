@@ -1,0 +1,9 @@
+{
+ "values": [
+  {
+   "id": "#btcf:terracotta/colored",
+   "required": false
+  },
+  "minecraft:terracotta"
+ ]
+}

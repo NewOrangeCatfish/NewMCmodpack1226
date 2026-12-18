@@ -1,0 +1,64 @@
+{
+ "values": [
+  {
+   "id": "btcf:orange_vase",
+   "required": false
+  },
+  {
+   "id": "btcf:magenta_vase",
+   "required": false
+  },
+  {
+   "id": "btcf:light_blue_vase",
+   "required": false
+  },
+  {
+   "id": "btcf:yellow_vase",
+   "required": false
+  },
+  {
+   "id": "btcf:lime_vase",
+   "required": false
+  },
+  {
+   "id": "btcf:pink_vase",
+   "required": false
+  },
+  {
+   "id": "btcf:gray_vase",
+   "required": false
+  },
+  {
+   "id": "btcf:light_gray_vase",
+   "required": false
+  },
+  {
+   "id": "btcf:cyan_vase",
+   "required": false
+  },
+  {
+   "id": "btcf:purple_vase",
+   "required": false
+  },
+  {
+   "id": "btcf:blue_vase",
+   "required": false
+  },
+  {
+   "id": "btcf:brown_vase",
+   "required": false
+  },
+  {
+   "id": "btcf:green_vase",
+   "required": false
+  },
+  {
+   "id": "btcf:red_vase",
+   "required": false
+  },
+  {
+   "id": "btcf:black_vase",
+   "required": false
+  }
+ ]
+}

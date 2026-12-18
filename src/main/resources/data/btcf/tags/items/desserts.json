@@ -1,0 +1,14 @@
+{
+ "values": [
+  "minecraft:cookie",
+  {
+   "id": "btcf:donut",
+   "required": false
+  },
+  "minecraft:pumpkin_pie",
+  {
+   "id": "btcf:chocolate",
+   "required": false
+  }
+ ]
+}

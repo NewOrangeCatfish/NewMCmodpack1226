@@ -1,0 +1,13 @@
+{
+ "values": [
+  "minecraft:fishing_rod",
+  {
+   "id": "btcf:baited_fishing_rod",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/edible_fishing_rods",
+   "required": false
+  }
+ ]
+}

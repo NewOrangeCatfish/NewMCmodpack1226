@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "btcf:iron_chisel",
+   "required": false
+  },
+  {
+   "id": "btcf:diamond_chisel",
+   "required": false
+  }
+ ]
+}

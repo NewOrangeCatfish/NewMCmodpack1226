@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "btcf:brown_mushroom",
+   "required": false
+  },
+  {
+   "id": "btcf:red_mushroom",
+   "required": false
+  }
+ ]
+}

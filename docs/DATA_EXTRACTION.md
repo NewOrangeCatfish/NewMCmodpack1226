@@ -34,6 +34,7 @@ The name lists in `docs/features/` say what exists. They do not hold recipes, co
 | E7 | player, difficulty, hardcore spawn, status classes | `data/player-systems.json` | Hunger, health, fat and gloom ladders, damage, difficulty modes, commands, beacons |
 | E8 | both `.patch` files | `docs/vanilla-changes/<area>.md` | One file per area (hunger, mining, crafting, mobs, world ...). Own words, no Mojang code |
 | E9 | power classes | `data/power.json`, `docs/power-rules.md` | Sources, transmission, consumers, what blocks or breaks a network |
+| tags | BTWTags members | `data/tags.json` (`tools/extract_tags.py`, needs `work/src`) | 276 item tags with their members; the recipe generator writes them as `btcf:` tags |
 | E10 | `BTWAchievements` and unlock hooks | `data/achievements.json` | Tab, prerequisites, unlock condition per achievement; settles the tab-count mismatch in `docs/FEATURES.md` |
 
 A port thread for a system (milestones M1 to M7 in `docs/FEATURES.md`) starts only after the matching extraction data is merged or at least on a branch it can read.

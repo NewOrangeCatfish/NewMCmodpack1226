@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "btcf:raw_mystery_meat",
+   "required": false
+  },
+  {
+   "id": "btcf:cooked_mystery_meat",
+   "required": false
+  }
+ ]
+}

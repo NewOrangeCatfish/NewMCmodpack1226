@@ -3,7 +3,7 @@
  "order": 111,
  "inputs": [
   {
-   "tag": "btcf:cooked_potatoes"
+   "tag": "btcf:potatoes/cooked"
   },
   {
    "item": "btcf:cooked_carrot"
@@ -16,7 +16,7 @@
    "item": "btcf:flour"
   },
   {
-   "tag": "btcf:hearty_meats"
+   "tag": "btcf:meats/hearty"
   },
   {
    "item": "minecraft:bowl",

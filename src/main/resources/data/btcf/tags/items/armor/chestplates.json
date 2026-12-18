@@ -1,0 +1,29 @@
+{
+ "values": [
+  "minecraft:leather_chestplate",
+  "minecraft:chainmail_chestplate",
+  "minecraft:iron_chestplate",
+  "minecraft:golden_chestplate",
+  "minecraft:diamond_chestplate",
+  {
+   "id": "btcf:wool_chest",
+   "required": false
+  },
+  {
+   "id": "btcf:padded_chest",
+   "required": false
+  },
+  {
+   "id": "btcf:tanned_leather_chest",
+   "required": false
+  },
+  {
+   "id": "btcf:gimp_chest",
+   "required": false
+  },
+  {
+   "id": "btcf:plate_breastplate",
+   "required": false
+  }
+ ]
+}

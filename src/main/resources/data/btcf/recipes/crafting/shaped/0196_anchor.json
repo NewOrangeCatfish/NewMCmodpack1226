@@ -10,7 +10,7 @@
    "item": "btcf:iron_nugget"
   },
   "#": {
-   "tag": "btcf:stone_brick_items"
+   "tag": "btcf:bricks/stone"
   }
  },
  "result": {
@@ -32,7 +32,7 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:stone_brick_items"
+    "tag": "btcf:bricks/stone"
    }
   }
  ]
