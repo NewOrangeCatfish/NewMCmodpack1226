@@ -51,8 +51,11 @@ public final class BtcfBlocks {
 
     public static Block get(String name) {
         RegistryObject<Block> o = BLOCKS.get(name);
-        if (o == null) throw new IllegalArgumentException("no btcf block " + name);
-        return o.get();
+        if (o != null) return o.get();
+        // blocks owned by other threads (power, heat, worldgen) live in the same namespace
+        Block ext = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("btcf", name));
+        if (ext == null || ext == Blocks.AIR) throw new IllegalArgumentException("no btcf block " + name);
+        return ext;
     }
 
     public static RegistryObject<Block> object(String name) {

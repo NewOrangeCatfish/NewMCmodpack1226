@@ -1,9 +1,28 @@
 {
-  "replace": false,
-  "values": [
-    "btcf:deep_strata_gold_ore",
-    "btcf:deep_strata_redstone_ore",
-    "btcf:deep_strata_diamond_ore",
-    "btcf:deep_strata_emerald_ore"
-  ]
+ "replace": false,
+ "values": [
+  "btcf:birch_wood_moulding_and_decorative",
+  "btcf:birch_wood_siding_and_corner",
+  "btcf:blood_wood_moulding_and_decorative",
+  "btcf:blood_wood_siding_and_corner",
+  "btcf:blood_wood_stairs",
+  "btcf:deep_strata_diamond_ore",
+  "btcf:deep_strata_emerald_ore",
+  "btcf:deep_strata_gold_ore",
+  "btcf:deep_strata_redstone_ore",
+  "btcf:hopper",
+  "btcf:jungle_wood_moulding_and_decorative",
+  "btcf:jungle_wood_siding_and_corner",
+  "btcf:loom",
+  "btcf:mossy_white_cobble",
+  "btcf:oak_wood_moulding_and_decorative",
+  "btcf:oak_wood_siding_and_corner",
+  "btcf:rough_white_stone",
+  "btcf:saw",
+  "btcf:screw_pump",
+  "btcf:slats_pane",
+  "btcf:spruce_wood_moulding_and_decorative",
+  "btcf:spruce_wood_siding_and_corner",
+  "btcf:white_stone_block"
+ ]
 }

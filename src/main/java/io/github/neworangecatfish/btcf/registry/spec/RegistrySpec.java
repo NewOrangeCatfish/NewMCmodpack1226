@@ -19,6 +19,7 @@ public final class RegistrySpec {
     private static BlocksFile blocks;
     private static ItemsFile items;
     private static SoundsFile sounds;
+    private static ExternalFile external;
 
     private RegistrySpec() {}
 
@@ -30,6 +31,12 @@ public final class RegistrySpec {
     public static synchronized ItemsFile items() {
         if (items == null) items = read("/btcf_registry/items.json", ItemsFile.class);
         return items;
+    }
+
+    /** Blocks and items other threads register themselves (power, heat, ...); this registry skips them. */
+    public static synchronized ExternalFile external() {
+        if (external == null) external = read("/btcf_registry/external.json", ExternalFile.class);
+        return external;
     }
 
     public static synchronized SoundsFile sounds() {
@@ -53,6 +60,17 @@ public final class RegistrySpec {
         public List<Skipped> skipped = new ArrayList<>();
         @SerializedName("merged_double_slabs")
         public List<Merged> merged = new ArrayList<>();
+    }
+
+    public static final class ExternalFile {
+        public List<External> blocks = new ArrayList<>();
+        public List<External> items = new ArrayList<>();
+    }
+
+    public static final class External {
+        public String bw;
+        public String id;
+        public String owner;
     }
 
     public static final class Skipped {

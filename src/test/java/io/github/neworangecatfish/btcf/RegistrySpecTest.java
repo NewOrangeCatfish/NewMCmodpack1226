@@ -35,9 +35,15 @@ class RegistrySpecTest {
         int data = json(ROOT.resolve("data/blocks.json")).getAsJsonArray("blocks").size();
         var f = RegistrySpec.blocks();
         assertEquals(300, data, "data/blocks.json record count");
-        assertEquals(data, f.blocks.size() + f.skipped.size() + f.merged.size(),
-                "every BTW block record is registered, skipped (vanilla override) or merged (double slab)");
+        Set<String> records = new HashSet<>();
+        f.blocks.stream().filter(b -> b.bw != null).forEach(b -> records.add(b.bw));
+        f.skipped.forEach(x -> records.add(x.bw));
+        f.merged.forEach(x -> records.add(x.bw));
+        RegistrySpec.external().blocks.forEach(x -> records.add(x.bw));
+        assertEquals(data, records.size(),
+                "every BTW block record is registered, skipped (vanilla override), merged (double slab) or owned by another thread");
         assertEquals(f.count, f.blocks.size());
+        assertEquals(25, RegistrySpec.external().blocks.size());
         assertEquals(4, f.skipped.size());
         assertEquals(5, f.merged.size());
     }
@@ -46,7 +52,10 @@ class RegistrySpecTest {
     void itemCountMatchesExtractedData() throws IOException {
         int data = json(ROOT.resolve("data/items.json")).getAsJsonArray("items").size();
         assertEquals(206, data, "data/items.json record count");
-        assertEquals(data, RegistrySpec.items().items.size());
+        Set<String> records = new HashSet<>();
+        RegistrySpec.items().items.stream().filter(i -> i.bw != null).forEach(i -> records.add(i.bw));
+        RegistrySpec.external().items.forEach(x -> records.add(x.bw));
+        assertEquals(data, records.size(), "every BTW item record is registered or owned by another thread");
     }
 
     @Test
@@ -159,7 +168,8 @@ class RegistrySpecTest {
         var chowder = RegistrySpec.items().items.stream().filter(i -> i.name.equals("chowder")).findFirst().orElseThrow();
         assertEquals(4, chowder.food.nutrition);
         assertEquals(0.25f, chowder.food.saturation);
-        var kiln = RegistrySpec.blocks().blocks.stream().filter(b -> b.name.equals("kiln")).findFirst().orElseThrow();
-        assertEquals("machine", kiln.kind);
+        var mill = RegistrySpec.blocks().blocks.stream().filter(b -> b.name.equals("millstone")).findFirst().orElseThrow();
+        assertEquals("machine", mill.kind);
+        assertTrue(RegistrySpec.external().blocks.stream().anyMatch(b -> b.id.equals("kiln")), "kiln belongs to the heat thread");
     }
 }

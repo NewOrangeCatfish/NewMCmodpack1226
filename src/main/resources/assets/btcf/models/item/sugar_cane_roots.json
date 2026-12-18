@@ -1,6 +1,3 @@
 {
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "btcf:block/sugar_cane_roots"
- }
+ "parent": "btcf:item/sugar_cane_roots_block"
 }

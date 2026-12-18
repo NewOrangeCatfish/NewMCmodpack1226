@@ -25,9 +25,21 @@ DATA = os.path.join(RES, "data", "btcf")
 SPEC_DIR = os.path.join(RES, "btcf_registry")
 
 
+# every file this generator writes (repo-relative); used to delete stale files without touching other threads' files
+WRITTEN = set()
+
+
+def cp(src, dst):
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    shutil.copyfile(src, dst)
+    WRITTEN.add(os.path.relpath(dst, ROOT).replace(os.sep, "/"))
+
+
 def snake(n):
+    # same rule as tools/recipes/idmap.py so recipe ids and registry ids agree
     n = re.sub(r"\[(\d+)\]", r"_\1", n)
-    n = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", n)
+    n = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", n)
+    n = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", n)
     return n.lower()
 
 
@@ -49,6 +61,24 @@ VANILLA_OVERRIDE = {
 # 1.6.4 double-slab ids. A 1.20.1 SlabBlock has a double state, so these fold into the single slab record.
 MERGED = {"whiteStoneDoubleSlab": "whiteStoneSlab", "cobblestoneDoubleSlab": "cobblestoneSlab",
           "stoneBrickDoubleSlab": "stoneBrickSlab", "stoneDoubleSlab": "stoneSlab", "woolSlabTop": "woolSlab"}
+
+# Blocks and items that other threads register in their own packages (power, heat, worldgen). They are listed in the spec
+# under "external" and nothing is generated or registered for them here. Value = owning package.
+EXTERNAL_BLOCKS = {
+    "axle": "power", "axlePowerSource": "power", "gearBox": "power", "redstoneClutch": "power", "handCrank": "power",
+    "pulley": "power", "anchor": "power", "platform": "power", "ropeBlock": "power",
+    "hibachi": "heat", "bellows": "heat", "stokedFire": "heat", "looseBrick": "heat", "kiln": "heat",
+    "cauldron": "heat", "crucible": "heat", "soulforge": "heat",
+    "unlitCampfire": "heat", "smallCampfire": "heat", "mediumCampfire": "heat", "largeCampfire": "heat",
+    "idleOven": "heat", "burningOven": "heat", "idleLooseOven": "heat", "burningLooseOven": "heat",
+}
+# external block registry ids that differ from snake(BTW name)
+EXTERNAL_REG = {"axlePowerSource": "powered_axle", "ropeBlock": "rope", "unlitCampfire": "campfire", "smallCampfire": "campfire",
+                "mediumCampfire": "campfire", "largeCampfire": "campfire", "idleOven": "oven", "burningOven": "oven",
+                "idleLooseOven": "oven", "burningLooseOven": "oven"}
+EXTERNAL_ITEMS = {"gear": "power", "waterWheel": "power", "windMill": "power", "verticalWindMill": "power",
+                  "windMillBlade": "power", "rope": "power", "hempFibers": "power", "sawDust": "power"}
+EXTERNAL_ITEM_REG = {"windMill": "windmill", "verticalWindMill": "vertical_windmill", "windMillBlade": "sail"}
 
 MACHINE = {
     "VesselBlock", "KilnBlock", "HopperBlock", "SawBlock", "MillstoneBlock", "TurntableBlock", "PulleyBlock",
@@ -261,7 +291,9 @@ def write_png(path, rgb):
         return c + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
     png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + \
         chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "wb").write(png)
+    WRITTEN.add(os.path.relpath(path, ROOT).replace(os.sep, "/"))
 
 
 # --------------------------------------------------------------------------- spec
@@ -358,6 +390,9 @@ def base_of(n, by_name):
     return None
 
 
+EXTERNAL_REPORT = {"blocks": [], "items": []}
+
+
 def build_blocks(bj, ij, lang, step_info):
     by_name = {b["name"]: b for b in bj["blocks"]}
     item_snake = {snake(x["name"]) for x in ij["items"]}
@@ -367,8 +402,12 @@ def build_blocks(bj, ij, lang, step_info):
         if snake(it) == snake(bl):
             own_item_for[bl] = snake(it)
     out, skipped, merged = [], [], []
+    item_exact = {x["name"] for x in ij["items"]}
     for rec in bj["blocks"]:
         n = rec["name"]
+        if n in EXTERNAL_BLOCKS:
+            EXTERNAL_REPORT["blocks"].append({"bw": n, "id": EXTERNAL_REG.get(n, snake(n)), "owner": EXTERNAL_BLOCKS[n]})
+            continue
         if n in VANILLA_OVERRIDE:
             skipped.append({"bw": n, "reason": VANILLA_OVERRIDE[n]})
             continue
@@ -379,7 +418,8 @@ def build_blocks(bj, ij, lang, step_info):
         reg = snake(n)
         if n.startswith("coloredCandle["):
             reg = snake(pr["texture"].split(":")[-1])
-        if reg in item_snake and n not in own_item_for:
+        # same rule as tools/recipes/idmap.py: a block that shares its BTW name with an item gets "_block"
+        if n in item_exact or (reg in item_snake and n not in own_item_for):
             reg += "_block"
         kind = block_kind(rec)
         hard = pr.get("hardness", rec.get("properties_inferred", {}).get("hardness", 1.0))
@@ -426,6 +466,7 @@ def build_blocks(bj, ij, lang, step_info):
                 spec["variants_todo"] = subs
         out.append(spec)
     reg_of = {sp["bw"]: sp["name"] for sp in out}
+    reg_of.update({e["bw"]: e["id"] for e in EXTERNAL_REPORT["blocks"]})
     for sp in out:
         if sp.get("base") and sp["base"].get("btcf"):
             sp["base"]["btcf"] = reg_of[sp["base"]["btcf"]]
@@ -466,6 +507,9 @@ def build_items(ij, bj, lang, block_name_map, block_item_of):
     out = []
     for x in ij["items"]:
         n = x["name"]
+        if n in EXTERNAL_ITEMS or block_item_of.get(n) in EXTERNAL_BLOCKS:
+            EXTERNAL_REPORT["items"].append({"bw": n, "id": EXTERNAL_ITEM_REG.get(n, snake(n)), "owner": EXTERNAL_ITEMS.get(n, "block")})
+            continue
         reg = snake(n)
         pr = x["properties"]
         chain = set(x["class_chain"]) | {x["class"]}
@@ -588,11 +632,38 @@ def mit_exceptions():
 
 # --------------------------------------------------------------------------- json helpers
 
+def merge_tag(path, vals, mine_names):
+    """Write a tag file, keeping entries other threads added and replacing only our own btcf: entries."""
+    old = []
+    if os.path.exists(path):
+        old = json.load(open(path, encoding="utf8")).get("values", [])
+    keep = [v for v in old if not (isinstance(v, str) and v.startswith("btcf:") and v[5:] in mine_names)]
+    if not vals and not keep and not os.path.exists(path):
+        return
+    wj(path, {"replace": False, "values": sorted(set(keep) | set(vals), key=lambda v: v if isinstance(v, str) else v.get("id", ""))})
+
+
+GENERATED_LIST = os.path.join(SPEC_DIR, "generated_files.txt")
+
+
+def previous_state():
+    names = set()
+    for f, key in (("blocks.json", "blocks"), ("items.json", "items")):
+        p = os.path.join(SPEC_DIR, f)
+        if os.path.exists(p):
+            names |= {x["name"] for x in json.load(open(p))[key]}
+    files = set()
+    if os.path.exists(GENERATED_LIST):
+        files = {l.strip() for l in open(GENERATED_LIST) if l.strip()}
+    return {"names": names, "files": files}
+
+
 def wj(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf8", newline="\n") as f:
         json.dump(obj, f, indent=1, sort_keys=False)
         f.write("\n")
+    WRITTEN.add(os.path.relpath(path, ROOT).replace(os.sep, "/"))
 
 
 ROT_Y = {"north": 0, "east": 90, "south": 180, "west": 270}
@@ -655,11 +726,10 @@ def main():
 
     tex = Tex()
     by_name = {b["name"]: b for b in bj["blocks"]}
-    shutil.rmtree(ASSETS, ignore_errors=True)
-    shutil.rmtree(os.path.join(DATA, "loot_tables"), ignore_errors=True)
-    shutil.rmtree(os.path.join(DATA, "tags"), ignore_errors=True)
-    shutil.rmtree(os.path.join(RES, "data", "minecraft", "tags"), ignore_errors=True)
-    os.makedirs(os.path.join(ASSETS, "textures", "block"), exist_ok=True)
+    prev = previous_state()
+    mine_names = (prev["names"] - {e["id"] for e in EXTERNAL_REPORT["blocks"]} - {e["id"] for e in EXTERNAL_REPORT["items"]}) \
+        | {b["name"] for b in blocks} | {i["name"] for i in items}
+    mine_names |= {n + "_wall" for n in mine_names}
     write_png(os.path.join(ASSETS, "textures", "block", "placeholder.png"), (200, 60, 200))
 
     en = {}
@@ -767,15 +837,16 @@ def main():
             raise SystemExit("unknown kind " + k)
         im = {"parent": item_parent} if not item_generated else {"parent": "minecraft:item/generated", "textures": {"layer0": item_generated}}
         wj(os.path.join(ASSETS, "models", "item", n + ".json"), im)
+        drop_item = spec.get("block_item", n)
         lt = {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "entries": [
-            {"type": "minecraft:item", "name": "btcf:" + n}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]}
+            {"type": "minecraft:item", "name": "btcf:" + drop_item}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]}
         if k == "slab":
             lt["pools"][0]["entries"][0]["functions"] = [{"function": "minecraft:set_count", "count": 2, "add": False,
                 "conditions": [{"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {"type": "double"}}]}]
         wj(os.path.join(DATA, "loot_tables", "blocks", n + ".json"), lt)
         if k == "torch":
             wj(os.path.join(DATA, "loot_tables", "blocks", n + "_wall.json"),
-               {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": "btcf:" + n}],
+               {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": "btcf:" + drop_item}],
                 "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
         if spec["tool"]:
             tags[spec["tool"]].append("btcf:" + n)
@@ -788,14 +859,12 @@ def main():
             if key:
                 needs.setdefault(key, []).append("btcf:" + n)
     for tname, vals in tags.items():
-        if not vals:
-            continue
         path = (os.path.join(RES, "data", "minecraft", "tags", "blocks", "mineable", tname + ".json") if tname != "chisel"
                 else os.path.join(DATA, "tags", "blocks", "mineable", "chisel.json"))
-        wj(path, {"replace": False, "values": sorted(vals)})
+        merge_tag(path, vals, mine_names)
     for key, vals in needs.items():
         ns, nm = key.split(":")
-        wj(os.path.join(RES, "data", ns, "tags", "blocks", nm + ".json"), {"replace": False, "values": sorted(vals)})
+        merge_tag(os.path.join(RES, "data", ns, "tags", "blocks", nm + ".json"), vals, mine_names)
 
     # ---- items
     unresolved_items = []
@@ -814,7 +883,10 @@ def main():
             tex.copy_items.add(t)
             layer = "btcf:item/" + t
         if spec["kind"] == "block_item":
-            continue  # the model is the block's own model, written with the block
+            # the model is the block's own item model, written with the block
+            if spec.get("block") and spec["block"] != spec["name"]:
+                wj(os.path.join(ASSETS, "models", "item", spec["name"] + ".json"), {"parent": "btcf:item/" + spec["block"]})
+            continue
         handheld = spec["kind"] == "tool" or "Club" in "".join(x["class_chain"]) or spec["bw"] == "battleaxe"
         wj(os.path.join(ASSETS, "models", "item", spec["name"] + ".json"),
            {"parent": "minecraft:item/handheld" if handheld else "minecraft:item/generated", "textures": {"layer0": layer}})
@@ -824,7 +896,12 @@ def main():
             "combat": "BTCF Combat", "materials": "BTCF Materials"}
     for k, v in TABN.items():
         en["itemGroup.btcf." + k] = v
-    wj(os.path.join(ASSETS, "lang", "en_us.json"), dict(sorted(en.items())))
+    lp = os.path.join(ASSETS, "lang", "en_us.json")
+    old = json.load(open(lp, encoding="utf8")) if os.path.exists(lp) else {}
+    keep = {k: v for k, v in old.items() if not (k.split(".")[0] in ("block", "item") and k.startswith(("block.btcf.", "item.btcf."))
+                                                and k.split(".", 2)[2] in mine_names) and not k.startswith("itemGroup.btcf.")}
+    keep.update(en)
+    wj(lp, dict(sorted(keep.items())))
 
     # ---- sounds
     sdirs = sorted({b["sound"]["btcf"] for b in blocks if "btcf" in b["sound"]})
@@ -839,8 +916,7 @@ def main():
             cnt[kind] = len(fs)
             for f in fs:
                 dst = os.path.join(ASSETS, "sounds", "block", d, f)
-                os.makedirs(os.path.dirname(dst), exist_ok=True)
-                shutil.copyfile(os.path.join(sbase, d, f), dst)
+                cp(os.path.join(sbase, d, f), dst)
                 reg_rows.append(("assets/btcf/sounds/block/%s/%s" % (d, f), "CC BY 4.0", "assets/btw/sound/block/%s/%s" % (d, f)))
         for kind in ("break", "step", "place"):
             src = kind if cnt[kind] else "break"
@@ -855,8 +931,7 @@ def main():
         if "overlay" in f:
             continue
         dst = os.path.join(ASSETS, "textures", "models", "armor", f)
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copyfile(os.path.join(arm, f), dst)
+        cp(os.path.join(arm, f), dst)
         reg_rows.append(("assets/btcf/textures/models/armor/" + f, lic.get(("models/armor", f), "CC BY 4.0"), "assets/btw/textures/models/armor/" + f))
 
     # ---- textures
@@ -866,8 +941,7 @@ def main():
                 src = os.path.join(JAR, "assets", "btw", "textures", sub, t + ext)
                 if os.path.exists(src):
                     dst = os.path.join(ASSETS, "textures", dstsub, t + ext)
-                    os.makedirs(os.path.dirname(dst), exist_ok=True)
-                    shutil.copyfile(src, dst)
+                    cp(src, dst)
                     reg_rows.append(("assets/btcf/textures/%s/%s%s" % (dstsub, t, ext),
                                      lic.get((sub, t + ".png"), "CC BY 4.0"), "assets/btw/textures/%s/%s%s" % (sub, t, ext)))
     with open(os.path.join(ROOT, "docs", "assets-register.tsv"), "w", encoding="utf8", newline="\n") as f:
@@ -882,6 +956,20 @@ def main():
                                                "count": len(blocks), "blocks": blocks})
     wj(os.path.join(SPEC_DIR, "items.json"), {**meta, "count": len(items), "items": items})
     wj(os.path.join(SPEC_DIR, "sounds.json"), {**meta, "dirs": sound_spec})
+    wj(os.path.join(SPEC_DIR, "external.json"), {**meta, "note": "registered by other threads; this generator skips them",
+                                                 "blocks": EXTERNAL_REPORT["blocks"], "items": EXTERNAL_REPORT["items"]})
+    # delete files an earlier run wrote that this run did not (never touches files other threads wrote)
+    gen = os.path.relpath(GENERATED_LIST, ROOT).replace(os.sep, "/")
+    WRITTEN.add(gen)
+    stale = sorted(f for f in prev["files"] if f not in WRITTEN and os.path.exists(os.path.join(ROOT, f)))
+    for f in stale:
+        os.remove(os.path.join(ROOT, f))
+    skip_prefix = ("src/main/resources/data/minecraft/tags/", "src/main/resources/data/btcf/tags/", "src/main/resources/assets/btcf/lang/")
+    with open(GENERATED_LIST, "w", newline="\n") as f:
+        for w in sorted(WRITTEN):
+            if not w.startswith(skip_prefix):
+                f.write(w + "\n")
+    print("removed stale files:", len(stale))
     print("blocks", len(blocks), "skipped", len(skipped), "merged", len(merged), "items", len(items))
     print("unresolved block textures (placeholder):", unresolved)
     print("unresolved item textures:", unresolved_items)

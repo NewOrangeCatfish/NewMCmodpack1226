@@ -2,7 +2,7 @@
  "generated_by": "tools/gen_registry.py",
  "source": "data/blocks.json, data/items.json",
  "evidence": "(read) generated from our extracted data",
- "count": 206,
+ "count": 201,
  "items": [
   {
    "name": "cement_bucket",
@@ -89,16 +89,6 @@
    "texture": "hemp"
   },
   {
-   "name": "gear",
-   "bw": "gear",
-   "id16": 228,
-   "display": "Gear",
-   "tab": "materials",
-   "kind": "item",
-   "todo": [],
-   "texture": "gear"
-  },
-  {
    "name": "flour",
    "bw": "flour",
    "id16": 229,
@@ -174,39 +164,6 @@
    "kind": "item",
    "todo": [],
    "texture": "dung"
-  },
-  {
-   "name": "water_wheel",
-   "bw": "waterWheel",
-   "id16": 236,
-   "display": "Water Wheel",
-   "tab": "mechanical",
-   "stack": 1,
-   "kind": "item",
-   "todo": [],
-   "texture": "water_wheel"
-  },
-  {
-   "name": "wind_mill_blade",
-   "bw": "windMillBlade",
-   "id16": 237,
-   "display": "Sail",
-   "tab": "materials",
-   "stack": 1,
-   "kind": "item",
-   "todo": [],
-   "texture": "sail"
-  },
-  {
-   "name": "wind_mill",
-   "bw": "windMill",
-   "id16": 238,
-   "display": "Windmill",
-   "tab": "mechanical",
-   "stack": 1,
-   "kind": "item",
-   "todo": [],
-   "texture": "windmill"
   },
   {
    "name": "fabric",
@@ -1054,7 +1011,7 @@
    "id16": 22235,
    "display": "Stake",
    "tab": "tools",
-   "block": "stake",
+   "block": "stake_block",
    "kind": "block_item",
    "todo": [],
    "texture": "stake"
@@ -1108,17 +1065,6 @@
    "kind": "item",
    "todo": [],
    "texture": "blasting_oil"
-  },
-  {
-   "name": "vertical_wind_mill",
-   "bw": "verticalWindMill",
-   "id16": 22241,
-   "display": "Vertical Windmill",
-   "tab": "mechanical",
-   "stack": 1,
-   "kind": "item",
-   "todo": [],
-   "texture": "vertical_windmill"
   },
   {
    "name": "boiled_potato",
@@ -2711,7 +2657,7 @@
    "display": "Sugar Cane Roots",
    "tab": "materials",
    "burn": 25,
-   "block": "sugar_cane_roots",
+   "block": "sugar_cane_roots_block",
    "kind": "block_item",
    "todo": [],
    "texture": "sugar_cane_roots"

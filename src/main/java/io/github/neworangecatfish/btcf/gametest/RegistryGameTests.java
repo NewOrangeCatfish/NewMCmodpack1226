@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
@@ -45,15 +46,24 @@ public class RegistryGameTests {
     @GameTest(template = "empty")
     public static void registrationCounts(GameTestHelper helper) {
         var blocks = RegistrySpec.blocks().blocks;
-        long torches = blocks.stream().filter(b -> b.kind.equals("torch")).count();
-        long autoItems = blocks.stream().filter(b -> b.blockItem == null).count();
-        helper.assertTrue(count(ForgeRegistries.BLOCKS.getKeys()) == blocks.size() + torches,
-                "btcf blocks: " + count(ForgeRegistries.BLOCKS.getKeys()) + " expected " + (blocks.size() + torches));
-        long expItems = autoItems + RegistrySpec.items().items.size();
-        helper.assertTrue(count(ForgeRegistries.ITEMS.getKeys()) == expItems,
-                "btcf items: " + count(ForgeRegistries.ITEMS.getKeys()) + " expected " + expItems);
+        List<String> missing = new ArrayList<>();
+        for (var b : blocks) {
+            if (!ForgeRegistries.BLOCKS.containsKey(new ResourceLocation(BtcfInfo.MOD_ID, b.name))) missing.add("block " + b.name);
+            if (b.kind.equals("torch") && !ForgeRegistries.BLOCKS.containsKey(new ResourceLocation(BtcfInfo.MOD_ID, b.name + "_wall"))) missing.add("block " + b.name + "_wall");
+            if (b.blockItem == null && !ForgeRegistries.ITEMS.containsKey(new ResourceLocation(BtcfInfo.MOD_ID, b.name))) missing.add("item " + b.name);
+        }
+        for (var i : RegistrySpec.items().items) {
+            if (!ForgeRegistries.ITEMS.containsKey(new ResourceLocation(BtcfInfo.MOD_ID, i.name))) missing.add("item " + i.name);
+        }
+        helper.assertTrue(missing.isEmpty(), "not registered: " + missing);
+        // other threads' blocks live in the same namespace, so the namespace holds at least ours
+        helper.assertTrue(count(ForgeRegistries.BLOCKS.getKeys()) >= blocks.size(), "btcf block count");
+        // blocks owned by other threads must not be in our spec (a duplicate id would crash the game)
+        for (var e : RegistrySpec.external().blocks) {
+            helper.assertTrue(blocks.stream().noneMatch(b -> b.name.equals(e.id)), "external block also in spec: " + e.id);
+        }
         helper.assertTrue(count(ForgeRegistries.SOUND_EVENTS.getKeys()) == BtcfSounds.eventCount(), "sound events");
-        helper.assertTrue(count(BuiltInRegistries.CREATIVE_MODE_TAB.keySet()) == BtcfCreativeTabs.TABS.size(), "creative tabs");
+        helper.assertTrue(count(BuiltInRegistries.CREATIVE_MODE_TAB.keySet()) >= BtcfCreativeTabs.TABS.size(), "creative tabs");
         helper.succeed();
     }
 
