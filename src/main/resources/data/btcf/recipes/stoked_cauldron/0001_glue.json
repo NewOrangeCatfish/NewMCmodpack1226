@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 1,
+ "inputs": [
+  {
+   "tag": "btcf:cut_leathers",
+   "count": 2
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:glue"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

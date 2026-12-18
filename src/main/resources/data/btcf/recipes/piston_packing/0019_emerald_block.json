@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 19,
+ "inputs": [
+  {
+   "item": "minecraft:emerald",
+   "count": 9
+  }
+ ],
+ "output_block": "minecraft:emerald_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 24,
+ "inputs": [
+  {
+   "item": "btcf:iron_ore_chunk",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:iron_ore_chunk_storage",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

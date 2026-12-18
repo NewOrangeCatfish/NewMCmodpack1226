@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "X"
+ ],
+ "key": {
+  "X": {
+   "item": "btcf:diamond_ingot"
+  }
+ },
+ "result": {
+  "item": "btcf:diamond_chisel"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addEarlyGameRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:diamond_chisel"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:diamond_ingot"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SS",
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:wicker_pane"
+  },
+  "S": {
+   "item": "btcf:hemp_fibers"
+  }
+ },
+ "result": {
+  "item": "btcf:wicker_basket"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWickerRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:hemp_fibers"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wicker_basket"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wicker_pane"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:fried_egg"
+  },
+  {
+   "item": "minecraft:milk_bucket"
+  }
+ ],
+ "result": {
+  "item": "btcf:raw_scrambled_eggs",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:fried_egg"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:raw_scrambled_eggs"
+  }
+ ]
+}

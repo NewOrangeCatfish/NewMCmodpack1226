@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:mid_strata_stone_brick"
+  }
+ },
+ "result": {
+  "item": "btcf:mid_strata_stone_brick_stairs",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addStairRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mid_strata_stone_brick"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mid_strata_stone_brick_stairs"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:iron_nugget"
+  }
+ },
+ "result": {
+  "item": "minecraft:iron_ingot"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:iron_nugget"
+  }
+ ]
+}

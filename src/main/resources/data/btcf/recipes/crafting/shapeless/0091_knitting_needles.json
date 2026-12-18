@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:pointy_stick"
+  },
+  {
+   "item": "btcf:pointy_stick"
+  }
+ ],
+ "result": {
+  "item": "btcf:knitting_needles"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoolAndKnittingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:knitting_needles"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:pointy_stick"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "type": "btcf:cauldron",
+ "order": 8,
+ "inputs": [
+  {
+   "item": "btcf:hellfire_dust",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:concentrated_hellfire"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "btcf:chisels"
+  },
+  {
+   "item": "btcf:mid_strata_stone_brick_piece"
+  }
+ ],
+ "result": {
+  "item": "btcf:mid_strata_stone_piece",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneBrickRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mid_strata_stone_brick_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mid_strata_stone_piece"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:chisels"
+   }
+  }
+ ]
+}

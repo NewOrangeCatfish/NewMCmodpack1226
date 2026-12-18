@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "# ",
+  " X"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:fishing_rod"
+  },
+  "X": {
+   "item": "btcf:carrot"
+  }
+ },
+ "result": {
+  "item": "minecraft:carrot_on_a_stick"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWickerRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:carrot"
+  }
+ ]
+}

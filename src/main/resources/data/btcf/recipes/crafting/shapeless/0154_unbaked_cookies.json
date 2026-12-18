@@ -1,0 +1,41 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:chocolate"
+  },
+  {
+   "item": "btcf:flour"
+  },
+  {
+   "item": "btcf:flour"
+  },
+  {
+   "item": "btcf:flour"
+  },
+  {
+   "item": "btcf:flour"
+  }
+ ],
+ "result": {
+  "item": "btcf:unbaked_cookies"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addPastryRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:chocolate"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:flour"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:unbaked_cookies"
+  }
+ ]
+}

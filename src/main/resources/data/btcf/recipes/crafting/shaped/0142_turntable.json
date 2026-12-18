@@ -1,0 +1,53 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "ZXZ",
+  "ZYZ"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:wooden_sidings"
+  },
+  "X": {
+   "item": "minecraft:clock"
+  },
+  "Y": {
+   "item": "btcf:gear"
+  },
+  "Z": {
+   "tag": "btcf:stone_brick_items"
+  }
+ },
+ "result": {
+  "item": "btcf:turntable"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addMechanicalRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gear"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:turntable"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:stone_brick_items"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_sidings"
+   }
+  }
+ ]
+}

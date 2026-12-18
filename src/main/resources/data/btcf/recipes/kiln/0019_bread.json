@@ -1,0 +1,18 @@
+{
+ "type": "btcf:kiln",
+ "order": 19,
+ "input": {
+  "blocks": [
+   "btcf:uncooked_bread_block"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:bread"
+  }
+ ],
+ "cook_time_multiplier": 1,
+ "btcf": {
+  "source": "KilnRecipeList.addRecipes"
+ }
+}

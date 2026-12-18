@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:quartz_block"
+  },
+  "S": {
+   "item": "btcf:quartz_siding"
+  }
+ },
+ "result": {
+  "item": "btcf:quartz_pedestal",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType",
+  "notes": [
+   "slot count 8 ignored"
+  ]
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:quartz_pedestal"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:quartz_siding"
+  }
+ ]
+}

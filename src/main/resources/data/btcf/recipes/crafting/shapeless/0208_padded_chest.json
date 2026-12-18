@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:padding"
+  },
+  {
+   "item": "btcf:padding"
+  },
+  {
+   "item": "btcf:padding"
+  },
+  {
+   "item": "btcf:padding"
+  }
+ ],
+ "result": {
+  "item": "btcf:padded_chest"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:padded_chest"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:padding"
+  }
+ ]
+}

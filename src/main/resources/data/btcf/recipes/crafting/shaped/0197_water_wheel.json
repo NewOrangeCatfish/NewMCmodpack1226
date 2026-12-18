@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "# #",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:wooden_blade"
+  }
+ },
+ "result": {
+  "item": "btcf:water_wheel"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:water_wheel"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wooden_blade"
+  }
+ ]
+}

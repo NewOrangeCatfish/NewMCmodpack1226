@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:water_bucket"
+  },
+  {
+   "item": "btcf:flour"
+  },
+  {
+   "item": "btcf:flour"
+  }
+ ],
+ "result": {
+  "item": "btcf:bread_dough"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addPastryRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:bread_dough"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:flour"
+  }
+ ]
+}

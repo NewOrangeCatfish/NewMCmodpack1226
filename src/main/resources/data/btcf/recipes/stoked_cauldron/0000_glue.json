@@ -1,0 +1,17 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 0,
+ "inputs": [
+  {
+   "tag": "btcf:whole_leathers"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:glue"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

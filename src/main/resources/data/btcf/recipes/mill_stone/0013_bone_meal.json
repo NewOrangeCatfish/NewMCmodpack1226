@@ -1,0 +1,18 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 13,
+ "inputs": [
+  {
+   "item": "minecraft:skeleton_skull"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:bone_meal",
+   "count": 6
+  }
+ ],
+ "btcf": {
+  "source": "MillstoneRecipeList.addRecipes"
+ }
+}

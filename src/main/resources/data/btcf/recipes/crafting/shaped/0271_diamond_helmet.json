@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "XXX",
+  "XYX"
+ ],
+ "key": {
+  "X": {
+   "item": "btcf:diamond_ingot"
+  },
+  "Y": {
+   "item": "btcf:diamond_armor_plate"
+  }
+ },
+ "result": {
+  "item": "minecraft:diamond_helmet"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:diamond_armor_plate"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:diamond_ingot"
+  }
+ ]
+}

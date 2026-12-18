@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "mmm",
+  "mlm",
+  "mmm"
+ ],
+ "key": {
+  "m": {
+   "tag": "btcf:high_efficiency_sticks"
+  },
+  "l": {
+   "item": "btcf:cut_leather"
+  }
+ },
+ "result": {
+  "item": "minecraft:item_frame"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:cut_leather"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:high_efficiency_sticks"
+   }
+  }
+ ]
+}

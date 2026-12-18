@@ -1,0 +1,26 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 110,
+ "inputs": [
+  {
+   "item": "minecraft:iron_ingot"
+  },
+  {
+   "item": "btcf:coal_dust"
+  },
+  {
+   "item": "btcf:soul_urn"
+  },
+  {
+   "item": "btcf:soul_flux"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:soulforged_steel_ingot"
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

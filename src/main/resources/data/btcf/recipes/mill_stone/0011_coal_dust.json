@@ -1,0 +1,18 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 11,
+ "inputs": [
+  {
+   "tag": "minecraft:coals"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:coal_dust",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "MillstoneRecipeList.addRecipes"
+ }
+}

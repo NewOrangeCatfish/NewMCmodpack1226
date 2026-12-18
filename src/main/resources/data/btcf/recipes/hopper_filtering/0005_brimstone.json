@@ -1,0 +1,19 @@
+{
+ "type": "btcf:hopper_filtering",
+ "order": 5,
+ "input": {
+  "item": "minecraft:glowstone"
+ },
+ "filter": {
+  "blocks": [
+   "minecraft:soul_sand"
+  ]
+ },
+ "filtered_output": {
+  "item": "btcf:brimstone"
+ },
+ "soul_recipe": true,
+ "btcf": {
+  "source": "HopperRecipeList.addRecipes"
+ }
+}

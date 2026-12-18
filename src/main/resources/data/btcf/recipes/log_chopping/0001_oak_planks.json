@@ -1,0 +1,39 @@
+{
+ "type": "btcf:log_chopping",
+ "order": 1,
+ "input": {
+  "item": "minecraft:oak_log"
+ },
+ "result": {
+  "item": "minecraft:oak_planks",
+  "count": 2
+ },
+ "secondary_outputs": [
+  {
+   "item": "btcf:oak_bark"
+  },
+  {
+   "item": "btcf:saw_dust",
+   "count": 2
+  }
+ ],
+ "result_low_quality": {
+  "item": "minecraft:stick",
+  "count": 2
+ },
+ "secondary_outputs_low_quality": [
+  {
+   "item": "btcf:oak_bark"
+  },
+  {
+   "item": "btcf:saw_dust",
+   "count": 4
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_until_achievement": "CRAFT_SAW"
+  },
+  "source": "CraftingRecipeList.addLogChoppingRecipes"
+ }
+}

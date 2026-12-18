@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 20,
+ "inputs": [
+  {
+   "item": "btcf:diamond_ingot",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:diamond_ingot_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

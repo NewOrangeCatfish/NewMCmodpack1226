@@ -1,0 +1,21 @@
+{
+ "type": "btcf:soulforge",
+ "order": 60,
+ "shaped": true,
+ "pattern": [
+  "#  #",
+  "#  #",
+  "####"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:stone_brick_items"
+  }
+ },
+ "result": {
+  "item": "btcf:chopping_block"
+ },
+ "btcf": {
+  "source": "SoulforgeRecipeList.addRecipes"
+ }
+}

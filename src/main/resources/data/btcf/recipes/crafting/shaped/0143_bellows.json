@@ -1,0 +1,57 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "XXX",
+  "YZY"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:wooden_sidings"
+  },
+  "X": {
+   "tag": "btcf:tanned_leathers"
+  },
+  "Y": {
+   "item": "btcf:gear"
+  },
+  "Z": {
+   "item": "btcf:belt"
+  }
+ },
+ "result": {
+  "item": "btcf:bellows"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addMechanicalRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:bellows"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:belt"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gear"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:tanned_leathers"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_sidings"
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:wooden_mouldings"
+  }
+ },
+ "result": {
+  "item": "btcf:slats_pane"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addPaneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:slats_pane"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_mouldings"
+   }
+  }
+ ]
+}

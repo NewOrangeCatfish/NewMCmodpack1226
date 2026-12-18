@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "X",
+  "#",
+  "#"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:low_quality_tool_handles"
+  },
+  "X": {
+   "item": "btcf:diamond_ingot"
+  }
+ },
+ "result": {
+  "item": "minecraft:diamond_shovel"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:diamond_ingot"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:low_quality_tool_handles"
+   }
+  }
+ ]
+}

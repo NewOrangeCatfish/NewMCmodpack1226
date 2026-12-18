@@ -1,0 +1,27 @@
+{
+ "type": "btcf:cauldron",
+ "order": 114,
+ "inputs": [
+  {
+   "item": "minecraft:cocoa_beans"
+  },
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:milk_bucket"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:chocolate",
+   "count": 2
+  },
+  {
+   "item": "minecraft:bucket"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

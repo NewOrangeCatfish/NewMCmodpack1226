@@ -1,0 +1,20 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 37,
+ "inputs": [
+  {
+   "item": "btcf:potash"
+  },
+  {
+   "item": "btcf:tallow"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:soap"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

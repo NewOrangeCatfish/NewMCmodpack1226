@@ -1,0 +1,36 @@
+{
+ "type": "btcf:cauldron",
+ "order": 95,
+ "inputs": [
+  {
+   "item": "minecraft:mycelium"
+  },
+  {
+   "item": "btcf:brown_mushroom"
+  },
+  {
+   "item": "btcf:red_mushroom"
+  },
+  {
+   "item": "btcf:soul_urn",
+   "count": 8
+  },
+  {
+   "item": "btcf:dung"
+  },
+  {
+   "item": "minecraft:nether_wart"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:loose_dirt"
+  },
+  {
+   "item": "btcf:nether_groth_spores"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

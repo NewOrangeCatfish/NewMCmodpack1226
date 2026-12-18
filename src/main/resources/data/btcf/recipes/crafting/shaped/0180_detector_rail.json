@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "X X",
+  "X#X",
+  "XRX"
+ ],
+ "key": {
+  "X": {
+   "item": "btcf:iron_nugget"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "#": {
+   "tag": "btcf:stone_pressure_plates"
+  }
+ },
+ "result": {
+  "item": "minecraft:detector_rail",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:iron_nugget"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:stone_pressure_plates"
+   }
+  }
+ ]
+}

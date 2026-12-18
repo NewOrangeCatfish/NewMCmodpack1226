@@ -1,0 +1,18 @@
+{
+ "type": "btcf:saw",
+ "order": 32,
+ "input": {
+  "blocks": [
+   "minecraft:birch_slab"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:birch_moulding",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "SawRecipeList.addRecipes"
+ }
+}

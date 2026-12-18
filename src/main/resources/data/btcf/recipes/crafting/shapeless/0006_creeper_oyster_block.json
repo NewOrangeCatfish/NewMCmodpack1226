@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:creeper_oyster_slab"
+  },
+  {
+   "item": "btcf:creeper_oyster_slab"
+  }
+ ],
+ "result": {
+  "item": "btcf:creeper_oyster_block"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addClusteredRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:creeper_oyster_block"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:creeper_oyster_slab"
+  }
+ ]
+}

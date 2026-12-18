@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 32,
+ "inputs": [
+  {
+   "item": "minecraft:brick",
+   "count": 8
+  }
+ ],
+ "output_block": "btcf:loose_brick",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

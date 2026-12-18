@@ -1,0 +1,20 @@
+{
+ "type": "btcf:soulforge",
+ "order": 11,
+ "shaped": true,
+ "pattern": [
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:mid_strata_stone_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:mid_strata_stone_corner",
+  "count": 8
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ }
+}

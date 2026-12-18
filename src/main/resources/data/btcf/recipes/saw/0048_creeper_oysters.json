@@ -1,0 +1,18 @@
+{
+ "type": "btcf:saw",
+ "order": 48,
+ "input": {
+  "blocks": [
+   "btcf:creeper_oyster_slab"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:creeper_oysters",
+   "count": 4
+  }
+ ],
+ "btcf": {
+  "source": "SawRecipeList.addRecipes"
+ }
+}

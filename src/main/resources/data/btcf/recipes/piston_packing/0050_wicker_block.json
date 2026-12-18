@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 50,
+ "inputs": [
+  {
+   "item": "btcf:wicker_pane_block",
+   "count": 4
+  }
+ ],
+ "output_block": "btcf:wicker_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

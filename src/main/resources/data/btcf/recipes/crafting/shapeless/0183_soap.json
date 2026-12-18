@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:soap_block"
+  }
+ ],
+ "result": {
+  "item": "btcf:soap",
+  "count": 9
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:soap"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:soap_block"
+  }
+ ]
+}

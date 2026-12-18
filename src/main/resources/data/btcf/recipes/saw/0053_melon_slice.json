@@ -1,0 +1,18 @@
+{
+ "type": "btcf:saw",
+ "order": 53,
+ "input": {
+  "blocks": [
+   "minecraft:melon"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:melon_slice",
+   "count": 5
+  }
+ ],
+ "btcf": {
+  "source": "SawRecipeList.addRecipes"
+ }
+}

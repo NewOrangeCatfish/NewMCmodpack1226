@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 3,
+ "inputs": [
+  {
+   "item": "minecraft:leather_chestplate"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:glue",
+   "count": 4
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

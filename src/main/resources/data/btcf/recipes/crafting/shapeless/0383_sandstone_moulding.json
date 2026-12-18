@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:sandstone_corner"
+  },
+  {
+   "item": "btcf:sandstone_corner"
+  }
+ ],
+ "result": {
+  "item": "btcf:sandstone_moulding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sandstone_corner"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sandstone_moulding"
+  }
+ ]
+}

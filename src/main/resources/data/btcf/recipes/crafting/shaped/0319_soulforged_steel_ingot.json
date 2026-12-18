@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:steel_nugget"
+  }
+ },
+ "result": {
+  "item": "btcf:soulforged_steel_ingot"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:soulforged_steel_ingot"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:steel_nugget"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "type": "btcf:saw",
+ "order": 35,
+ "input": {
+  "blocks": [
+   "minecraft:oak_stairs"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:oak_siding"
+  },
+  {
+   "item": "btcf:oak_moulding"
+  }
+ ],
+ "btcf": {
+  "source": "SawRecipeList.addRecipes"
+ }
+}

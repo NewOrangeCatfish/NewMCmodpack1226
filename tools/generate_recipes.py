@@ -1,0 +1,526 @@
+#!/usr/bin/env python3
+"""Turns data/recipes/*.json (BTW CE 3.1.1 recipe rows, extracted by tools/extract_recipes.py) into 1.20.1 data pack JSON.
+
+Output (all deterministic, committed):
+  src/main/resources/data/btcf/recipes/<system>/<order>_<slug>.json   one file per recipe
+  src/main/resources/data/minecraft/recipes/<id>.json                 vanilla recipes BTW removes, switched off with forge:false
+  src/main/resources/data/btcf/recipe_manifest.json                   counts, skipped rows, referenced ids (read by the tests)
+
+Run from the repo root:  python3 -I tools/generate_recipes.py        (write)
+                         python3 -I tools/generate_recipes.py --check (fail if the committed output is out of date)
+Id mapping lives in tools/recipes/idmap.py. Names only, no BTW or Mojang code, no assets.
+"""
+import json
+import os
+import re
+import shutil
+import sys
+from collections import OrderedDict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(HERE, "recipes"))
+import idmap  # noqa: E402
+
+DATA = os.path.join(ROOT, "data", "recipes")
+OUT = os.path.join(ROOT, "src", "main", "resources", "data")
+ANY = idmap.ANY
+
+# system file -> (output folder, recipe type)
+BULK = {"cauldron": "btcf:cauldron", "stoked-cauldron": "btcf:stoked_cauldron", "crucible": "btcf:crucible",
+        "stoked-crucible": "btcf:stoked_crucible", "millstone": "btcf:mill_stone", "loom": "btcf:loom"}
+FOLDER = {"cauldron": "cauldron", "stoked-cauldron": "stoked_cauldron", "crucible": "crucible",
+          "stoked-crucible": "stoked_crucible", "millstone": "mill_stone", "loom": "loom", "kiln": "kiln",
+          "saw": "saw", "turntable": "turntable", "piston-packing": "piston_packing",
+          "hopper-filtering": "hopper_filtering", "soulforge": "soulforge", "log-chopping": "log_chopping",
+          "shaped-crafting": "crafting/shaped", "shapeless-crafting": "crafting/shapeless",
+          "smelting": "smelting", "campfire": "campfire"}
+TYPE = {"kiln": "btcf:kiln", "saw": "btcf:saw", "turntable": "btcf:turntable", "piston-packing": "btcf:piston_packing",
+        "hopper-filtering": "btcf:hopper_filtering", "soulforge": "btcf:soulforge", "log-chopping": "btcf:log_chopping",
+        "shaped-crafting": "minecraft:crafting_shaped", "shapeless-crafting": "minecraft:crafting_shapeless",
+        "smelting": "minecraft:smelting", "campfire": "minecraft:campfire_cooking"}
+TYPE.update(BULK)
+FURNACE_BASE_COOK = 400      # BTW furnace: 400 << shift (read, data/machines.json furnace_vanilla_changes)
+CAMPFIRE_COOK = 4800         # BTW campfire cook_ticks (read, data/machines.json campfire)
+SKIP_SOURCES = {"addLegacyConversionRecipes": "legacy world-format conversion, hidden in recipe viewers, meaningless in a new world format"}
+
+
+def jload(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f, object_pairs_hook=OrderedDict)
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9_]+", "_", s.lower()).strip("_")[:48] or "recipe"
+
+
+class Gen:
+    def __init__(self):
+        blocks = [b["name"] for b in jload(os.path.join(ROOT, "data", "blocks.json"))["blocks"]]
+        items = [i["name"] for i in jload(os.path.join(ROOT, "data", "items.json"))["items"]]
+        self.ids = idmap.IdMap(blocks, items)
+        self.files = OrderedDict()      # relative path under OUT -> json
+        self.manifest_systems = OrderedDict()
+        self.deferred = []              # rows that need code, not data
+        self.notes = []
+        with open(os.path.join(HERE, "recipes", "vanilla_recipe_ids_1_20_1.txt"), encoding="utf-8") as f:
+            self.vanilla_ids = set(x.strip() for x in f if x.strip())
+
+    # ---------- ref helpers
+    def ref(self, r):
+        return self.ids.resolve(r)
+
+    def ing_json(self, ref):
+        """vanilla Ingredient json"""
+        if "tag" in ref:
+            return {"tag": ref["tag"]}
+        if "any" in ref:
+            return [{"item": i} for i in ref["any"]]
+        if "nbt" in ref:
+            return {"type": "forge:nbt", "item": ref["id"], "nbt": ref["nbt"]}
+        return {"item": ref["id"]}
+
+    def stack_json(self, r):
+        ref = self.ref(r)
+        if "tag" in ref:   # a tag cannot be an output: take the first member later; flag
+            self.notes.append(f"tag used as output: {ref['tag']}")
+            return {"tag": ref["tag"], "count": r.get("count", 1)}
+        out = {"item": ref["id"]}
+        c = r.get("count", 1)
+        if c != 1:
+            out["count"] = c
+        if "nbt" in ref:
+            out["nbt"] = ref["nbt"]
+        return out
+
+    def custom_ing(self, r):
+        """ingredient for btcf custom recipe types"""
+        ref = self.ref(r)
+        out = OrderedDict()
+        if "tag" in ref:
+            out["tag"] = ref["tag"]
+        elif "any" in ref:
+            out["any"] = ref["any"]
+        else:
+            out["item"] = ref["id"]
+            if "nbt" in ref:
+                out["nbt"] = ref["nbt"]
+        c = r.get("count", 1)
+        if c != 1:
+            out["count"] = c
+        return out
+
+    def custom_stack(self, r):
+        return self.stack_json(r)
+
+    def block_ref(self, block, metas, tagmeta=True):
+        """BlockRef json {"blocks":[...], "tags":[...]} for a block + list of metas"""
+        ids, tags = [], []
+        seen_meta = set()
+        for m in metas:
+            key = ("tag" if False else m)
+            ref = self.ids.resolve({"block": block, "meta": m})
+            if "tag" in ref:
+                if ref["tag"] not in tags:
+                    tags.append(ref["tag"])
+            elif "any" in ref:
+                for i in ref["any"]:
+                    if i not in ids:
+                        ids.append(i)
+            elif ref["id"] not in ids:
+                ids.append(ref["id"])
+        out = OrderedDict()
+        if ids:
+            out["blocks"] = ids
+        if tags:
+            out["tags"] = tags
+        return out
+
+    # ---------- needs (conditions) for vanilla-typed recipes
+    def needs(self, jsonobj):
+        items, tags = set(), set()
+
+        def walk(o):
+            if isinstance(o, dict):
+                if "item" in o and isinstance(o["item"], str) and o["item"].startswith("btcf:"):
+                    items.add(o["item"])
+                if "tag" in o and isinstance(o["tag"], str) and o["tag"].startswith("btcf:"):
+                    tags.add(o["tag"])
+                for k, v in o.items():
+                    if k != "btcf":
+                        walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+        walk(jsonobj)
+        return sorted(items), sorted(tags)
+
+    def conditions(self, items, tags):
+        c = []
+        for i in items:
+            c.append({"type": "forge:item_exists", "item": i})
+        for t in tags:
+            c.append({"type": "forge:not", "value": {"type": "forge:tag_empty", "tag": t}})
+        return c
+
+    def meta(self, row):
+        m = OrderedDict()
+        for k in ("unlock", "condition", "hidden_in_recipe_viewer", "custom_class"):
+            if k in row:
+                m[k] = row[k]
+        m["source"] = row["source"].split("btw.crafting.recipe.")[-1]
+        return m
+
+    # ---------- emit
+    def emit(self, system, order, row, body, needs_from=None):
+        hint = ""
+        for key in ("result", "filtered_output", "output_block", "output", "hopper_output"):
+            v = body.get(key)
+            if isinstance(v, str) and v:
+                hint = v
+            elif isinstance(v, dict) and v:
+                hint = v.get("item", v.get("tag", ""))
+            if hint:
+                break
+        if not hint:
+            for key in ("outputs", "ejected_items", "secondary_outputs"):
+                v = body.get(key)
+                if v:
+                    hint = v[0].get("item", v[0].get("tag", ""))
+                    break
+        if not hint:
+            hint = "recipe"
+        name = f"{order:04d}_{slug(hint.split(':')[-1])}"
+        rel = f"btcf/recipes/{FOLDER[system]}/{name}.json"
+        body = OrderedDict(body)
+        if TYPE[system].startswith("minecraft:"):
+            items, tags = self.needs(body)
+            conds = self.conditions(items, tags)
+            if conds:
+                body["conditions"] = conds
+            self.manifest_systems[system]["needs"][f"btcf:{FOLDER[system]}/{name}"] = {"items": items, "tags": tags}
+        self.files[rel] = body
+        self.manifest_systems[system]["ids"].append(f"btcf:{FOLDER[system]}/{name}")
+
+    # ---------- systems
+    def run(self):
+        for system in FOLDER:
+            data = jload(os.path.join(DATA, system + ".json"))
+            self.manifest_systems[system] = OrderedDict(
+                type=TYPE[system], source_rows=data["row_count"], generated=0, skipped=OrderedDict(),
+                ids=[], needs=OrderedDict())
+            getattr(self, "sys_" + system.replace("-", "_"))(system, data["rows"])
+            ms = self.manifest_systems[system]
+            ms["generated"] = len(ms["ids"])
+        self.removed_vanilla(jload(os.path.join(DATA, "removed-vanilla.json"))["rows"])
+        self.custom_deferred(jload(os.path.join(DATA, "custom-crafting.json")))
+
+    def skip(self, system, reason, n=1):
+        sk = self.manifest_systems[system]["skipped"]
+        sk[reason] = sk.get(reason, 0) + n
+
+    # bulk
+    def sys_bulk(self, system, rows):
+        for n, row in enumerate(rows):
+            body = OrderedDict(type=TYPE[system], order=n)
+            body["inputs"] = [self.custom_ing(i) for i in row["inputs"]]
+            body["outputs"] = [self.custom_stack(o) for o in row["outputs"]]
+            m = self.meta(row)
+            body["btcf"] = m
+            self.emit(system, n, row, body)
+
+    sys_cauldron = sys_stoked_cauldron = sys_crucible = sys_stoked_crucible = sys_loom = sys_bulk
+
+    def sys_millstone(self, system, rows):
+        self.sys_bulk(system, rows)
+
+    def sys_kiln(self, system, rows):
+        for n, row in enumerate(rows):
+            body = OrderedDict(type="btcf:kiln", order=n,
+                               input=self.block_ref(row["input_block"], row["metas"]),
+                               outputs=[self.custom_stack(o) for o in row["outputs"]],
+                               cook_time_multiplier=row.get("cook_time_multiplier", 1), btcf=self.meta(row))
+            self.emit(system, n, row, body)
+
+    def sys_saw(self, system, rows):
+        for n, row in enumerate(rows):
+            body = OrderedDict(type="btcf:saw", order=n,
+                               input=self.block_ref(row["input_block"], row["metas"]),
+                               outputs=[self.custom_stack(o) for o in row["outputs"]], btcf=self.meta(row))
+            self.emit(system, n, row, body)
+
+    def sys_turntable(self, system, rows):
+        for n, row in enumerate(rows):
+            body = OrderedDict(type="btcf:turntable", order=n,
+                               input=self.block_ref(row["input_block"], row["metas"]))
+            if row.get("output_block"):
+                ob = self.ids.resolve({"block": row["output_block"], "meta": row.get("output_meta", 0)})
+                body["output_block"] = ob.get("id")
+            body["rotations"] = row["rotations"]
+            body["ejected_items"] = [self.custom_stack(o) for o in row.get("ejected_items", [])]
+            body["btcf"] = self.meta(row)
+            if row.get("effect"):
+                body["btcf"]["effect"] = row["effect"]
+            self.emit(system, n, row, body)
+
+    def sys_piston_packing(self, system, rows):
+        for n, row in enumerate(rows):
+            ob = self.ids.resolve({"block": row["output"]["block"], "meta": row["output"].get("meta", 0)})
+            body = OrderedDict(type="btcf:piston_packing", order=n,
+                               inputs=[self.custom_ing(i) for i in row["inputs"]],
+                               output_block=ob.get("id"),
+                               secondary_outputs=[self.custom_stack(o) for o in row.get("secondary_outputs", [])],
+                               btcf=self.meta(row))
+            self.emit(system, n, row, body)
+
+    def sys_hopper_filtering(self, system, rows):
+        for n, row in enumerate(rows):
+            f = row["filter"]
+            body = OrderedDict(type="btcf:hopper_filtering", order=n, input=self.custom_ing(row["input"]),
+                               filter=self.block_ref(f["block"], [f.get("meta", 0)]))
+            if row.get("hopper_output"):
+                body["hopper_output"] = self.custom_stack(row["hopper_output"])
+            if row.get("filtered_output"):
+                body["filtered_output"] = self.custom_stack(row["filtered_output"])
+            body["soul_recipe"] = bool(row.get("soul_recipe", False))
+            body["btcf"] = self.meta(row)
+            self.emit(system, n, row, body)
+
+    def grid_body(self, row, typ):
+        body = OrderedDict(type=typ)
+        if row["shape"] == "shaped":
+            body["pattern"] = row["pattern"]
+            body["key"] = OrderedDict((k, v) for k, v in ((k, row["key"][k]) for k in row["key"]))
+        else:
+            body["inputs"] = row["inputs"]
+        return body
+
+    def sys_soulforge(self, system, rows):
+        for n, row in enumerate(rows):
+            body = OrderedDict(type="btcf:soulforge", order=n)
+            if row["shape"] == "shaped":
+                body["shaped"] = True
+                body["pattern"] = row["pattern"]
+                body["key"] = OrderedDict((k, self.custom_ing(v)) for k, v in row["key"].items())
+            else:
+                body["shaped"] = False
+                body["ingredients"] = [self.custom_ing(v) for v in row["inputs"]]
+            body["result"] = self.custom_stack(row["output"])
+            body["btcf"] = self.meta(row)
+            self.emit(system, n, row, body)
+
+    def sys_log_chopping(self, system, rows):
+        for n, row in enumerate(rows):
+            body = OrderedDict(type="btcf:log_chopping", order=n, input=self.custom_ing(row["input"]),
+                               result=self.custom_stack(row["output"]),
+                               secondary_outputs=[self.custom_stack(o) for o in row.get("secondary_outputs", [])])
+            if "output_low_quality" in row:
+                body["result_low_quality"] = self.custom_stack(row["output_low_quality"])
+                body["secondary_outputs_low_quality"] = [self.custom_stack(o) for o in row.get("secondary_outputs_low_quality", [])]
+            body["btcf"] = self.meta(row)
+            self.emit(system, n, row, body)
+
+    # vanilla-typed grids
+    def key_ingredient(self, v, notes):
+        ref = self.ref(v)
+        if v.get("count", 1) > 1:
+            notes.append(f"slot count {v['count']} ignored")
+        return self.ing_json(ref)
+
+    def grid(self, system, rows, shaped):
+        for n, row in enumerate(rows):
+            src = row["source"].split(".")[-1]
+            if src in SKIP_SOURCES:
+                self.skip(system, SKIP_SOURCES[src])
+                continue
+            notes = []
+            body = OrderedDict(type=TYPE[system], category="misc")
+            if shaped:
+                body["pattern"] = row["pattern"]
+                body["key"] = OrderedDict((k, self.key_ingredient(v, notes)) for k, v in row["key"].items())
+            else:
+                ing = []
+                for v in row["inputs"]:
+                    ing += [self.key_ingredient(v, notes)] * 1
+                body["ingredients"] = ing
+            body["result"] = self.stack_json(row["output"])
+            m = self.meta(row)
+            if notes:
+                m["notes"] = notes
+            body["btcf"] = m
+            if row.get("condition"):
+                # conditional rows: wrap as btcf:conditional
+                inner = OrderedDict(body)
+                inner.pop("btcf")
+                wrapped = OrderedDict(type="btcf:conditional", condition=row["condition"]["difficulty_parameter"],
+                                      must_be=row["condition"]["must_be"], recipe=inner, btcf=m)
+                self.manifest_systems[system]["wrapped"] = self.manifest_systems[system].get("wrapped", 0) + 1
+                self.emit_conditional(system, n, row, wrapped)
+                continue
+            if row.get("custom_class"):
+                self.deferred.append({"system": system, "class": row["custom_class"], "output": row["output"],
+                                      "emitted_as": "plain shaped recipe, result is the first variant"})
+            self.emit(system, n, row, body)
+
+    def emit_conditional(self, system, order, row, wrapped):
+        hint = wrapped["recipe"]["result"].get("item", "x")
+        name = f"{order:04d}_{slug(hint.split(':')[-1])}"
+        rel = f"btcf/recipes/{FOLDER[system]}/{name}.json"
+        items, tags = self.needs(wrapped["recipe"])
+        conds = self.conditions(items, tags)
+        if conds:
+            wrapped["conditions"] = conds
+        self.manifest_systems[system]["needs"][f"btcf:{FOLDER[system]}/{name}"] = {"items": items, "tags": tags}
+        self.files[rel] = wrapped
+        self.manifest_systems[system]["ids"].append(f"btcf:{FOLDER[system]}/{name}")
+
+    def sys_shaped_crafting(self, system, rows):
+        self.grid(system, rows, True)
+
+    def sys_shapeless_crafting(self, system, rows):
+        self.grid(system, rows, False)
+
+    def cooking(self, system, rows, time_fn):
+        for n, row in enumerate(rows):
+            ing = self.ref(row["inputs"][0])
+            out = row["outputs"][0]
+            body = OrderedDict(type=TYPE[system], category="food" if system == "campfire" else "misc",
+                               ingredient=self.ing_json(ing))
+            res = self.stack_json(out)
+            body["result"] = res["item"] if list(res.keys()) == ["item"] else res
+            body["experience"] = row.get("xp", 0.0)
+            body["cookingtime"] = time_fn(row)
+            body["btcf"] = self.meta(row)
+            self.emit(system, n, row, body)
+
+    def sys_smelting(self, system, rows):
+        self.cooking(system, rows, lambda r: FURNACE_BASE_COOK << (r.get("extra_int") or 0))
+
+    def sys_campfire(self, system, rows):
+        self.cooking(system, rows, lambda r: CAMPFIRE_COOK)
+
+    # ---------- removed vanilla recipes
+    REMOVE_IDS = {
+        "red_bed": [c + "_bed" for c in idmap.WOOL],
+        "bone_meal": ["bone_meal"], "yellow_dye": ["yellow_dye_from_dandelion"],
+        "red_dye": ["red_dye_from_poppy"], "sugar": ["sugar_from_sugar_cane"],
+        "white_wool": ["white_wool_from_string"], "map": ["map"],
+    }
+    SMELT_REMOVE = {
+        "block:iron_ore": ["iron_ingot_from_smelting_iron_ore", "iron_ingot_from_blasting_iron_ore",
+                           "iron_ingot_from_smelting_deepslate_iron_ore", "iron_ingot_from_blasting_deepslate_iron_ore"],
+        "block:gold_ore": ["gold_ingot_from_smelting_gold_ore", "gold_ingot_from_blasting_gold_ore",
+                           "gold_ingot_from_smelting_deepslate_gold_ore", "gold_ingot_from_blasting_deepslate_gold_ore"],
+        "block:diamond_ore": ["diamond_from_smelting_diamond_ore", "diamond_from_blasting_diamond_ore",
+                              "diamond_from_smelting_deepslate_diamond_ore", "diamond_from_blasting_deepslate_diamond_ore"],
+        "block:emerald_ore": ["emerald_from_smelting_emerald_ore", "emerald_from_blasting_emerald_ore",
+                              "emerald_from_smelting_deepslate_emerald_ore", "emerald_from_blasting_deepslate_emerald_ore"],
+        "block:coal_ore": ["coal_from_smelting_coal_ore", "coal_from_blasting_coal_ore",
+                           "coal_from_smelting_deepslate_coal_ore", "coal_from_blasting_deepslate_coal_ore"],
+        "block:redstone_ore": ["redstone_from_smelting_redstone_ore", "redstone_from_blasting_redstone_ore",
+                               "redstone_from_smelting_deepslate_redstone_ore", "redstone_from_blasting_deepslate_redstone_ore"],
+        "block:lapis_ore": ["lapis_lazuli_from_smelting_lapis_ore", "lapis_lazuli_from_blasting_lapis_ore",
+                            "lapis_lazuli_from_smelting_deepslate_lapis_ore", "lapis_lazuli_from_blasting_deepslate_lapis_ore"],
+        "block:nether_quartz_ore": ["quartz", "quartz_from_blasting"],
+        "block:sand_block": ["glass"], "block:stone_bricks": ["stone"], "item:clay": ["brick"],
+        "block:log": ["charcoal"], "block:netherrack": ["nether_brick"], "block:clay": ["terracotta"],
+        "block:glass_block": [],
+    }
+
+    def removed_vanilla(self, rows):
+        ids = []
+        unknown = []
+        for row in rows:
+            if row["kind"] == "smelting":
+                key = ("block:" + row["block"][8:]) if "block" in row else ("item:" + row["item"][8:])
+                cand = self.SMELT_REMOVE.get(key)
+                if cand is None:
+                    unknown.append(key)
+                    continue
+            else:
+                out = self.ids.resolve(row["output"])
+                if "id" not in out or not out["id"].startswith("minecraft:"):
+                    unknown.append(json.dumps(row["output"]))
+                    continue
+                p = out["id"][len("minecraft:"):]
+                cand = self.REMOVE_IDS.get(p, [p])
+            for c in cand:
+                if c not in ids:
+                    ids.append(c)
+        present = [i for i in ids if i in self.vanilla_ids]
+        absent = [i for i in ids if i not in self.vanilla_ids]
+        for i in present:
+            self.files[f"minecraft/recipes/{i}.json"] = OrderedDict(conditions=[{"type": "forge:false"}])
+        self.removed = OrderedDict(source_rows=len(rows), disabled_recipe_ids=present, candidate_ids_not_in_vanilla=absent,
+                                   unknown_rows=unknown)
+
+    def custom_deferred(self, data):
+        for c in data["classes"]:
+            self.deferred.append({"class": c["class"], "kind": c["kind"], "behaviour": c["behaviour"]})
+
+    # ---------- manifest
+    def manifest(self):
+        m = OrderedDict()
+        m["generated_by"] = "tools/generate_recipes.py"
+        m["note"] = "Do not edit. Counts and ids of the generated recipe files; read by tests."
+        m["systems"] = self.manifest_systems
+        m["removed_vanilla"] = self.removed
+        m["deferred_custom_classes"] = self.deferred
+        m["unresolved_ids"] = OrderedDict(sorted(self.ids.unresolved.items()))
+        m["notes"] = sorted(set(self.notes))
+        used = OrderedDict(sorted(self.ids.used.items()))
+        m["btcf_ids_referenced"] = used
+        m["btcf_tags_referenced"] = OrderedDict(sorted(self.ids.tags_used.items()))
+        m["totals"] = OrderedDict(
+            recipe_files=sum(1 for p in self.files if p.startswith("btcf/recipes/")),
+            vanilla_overrides=sum(1 for p in self.files if p.startswith("minecraft/recipes/")),
+            source_rows=sum(s["source_rows"] for s in self.manifest_systems.values()) + self.removed["source_rows"],
+            skipped_rows=sum(sum(s["skipped"].values()) for s in self.manifest_systems.values()))
+        return m
+
+
+def dumps(o):
+    return json.dumps(o, indent=1, ensure_ascii=False) + "\n"
+
+
+def main():
+    check = "--check" in sys.argv
+    g = Gen()
+    g.run()
+    g.files["btcf/recipe_manifest.json"] = g.manifest()
+    rendered = {rel: dumps(js) for rel, js in g.files.items()}
+    managed = [os.path.join(OUT, "btcf", "recipes"), os.path.join(OUT, "minecraft", "recipes")]
+    if check:
+        existing = {}
+        for base in managed:
+            for dp, _, fn in os.walk(base):
+                for f in fn:
+                    p = os.path.join(dp, f)
+                    existing[os.path.relpath(p, OUT).replace(os.sep, "/")] = open(p, encoding="utf-8").read()
+        mp = os.path.join(OUT, "btcf", "recipe_manifest.json")
+        if os.path.exists(mp):
+            existing["btcf/recipe_manifest.json"] = open(mp, encoding="utf-8").read()
+        bad = [p for p in set(rendered) | set(existing) if rendered.get(p) != existing.get(p)]
+        if bad:
+            print("OUT OF DATE:", len(bad), "files, e.g.", sorted(bad)[:5])
+            sys.exit(1)
+        print("generated recipes are up to date:", len(rendered), "files")
+        return
+    for base in managed:
+        shutil.rmtree(base, ignore_errors=True)
+    for rel, text in rendered.items():
+        p = os.path.join(OUT, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+    t = g.manifest()["totals"]
+    print("wrote", len(rendered), "files;", dict(t))
+    print("unresolved ids:", len(g.ids.unresolved), "(sum", sum(g.ids.unresolved.values()), "refs)")
+    print("vanilla recipes switched off:", len(g.removed["disabled_recipe_ids"]),
+          "| candidates not in vanilla:", g.removed["candidate_ids_not_in_vanilla"], "| unknown rows:", g.removed["unknown_rows"])
+    for s, v in g.manifest_systems.items():
+        print(f"  {s:20s} rows {v['source_rows']:5d} -> files {v['generated']:5d}  skipped {sum(v['skipped'].values())}")
+
+
+if __name__ == "__main__":
+    main()

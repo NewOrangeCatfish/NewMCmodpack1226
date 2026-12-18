@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ggg",
+  " r "
+ ],
+ "key": {
+  "g": {
+   "item": "minecraft:gold_nugget"
+  },
+  "r": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "btcf:redstone_latch"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:redstone_latch"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "type": "btcf:hopper_filtering",
+ "order": 3,
+ "input": {
+  "item": "btcf:ground_netherrack"
+ },
+ "filter": {
+  "blocks": [
+   "minecraft:soul_sand"
+  ]
+ },
+ "filtered_output": {
+  "item": "btcf:hellfire_dust"
+ },
+ "soul_recipe": true,
+ "btcf": {
+  "source": "HopperRecipeList.addRecipes"
+ }
+}

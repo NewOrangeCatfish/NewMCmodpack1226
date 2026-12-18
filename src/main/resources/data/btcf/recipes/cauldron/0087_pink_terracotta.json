@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 87,
+ "inputs": [
+  {
+   "tag": "forge:dyes/pink"
+  },
+  {
+   "item": "minecraft:terracotta",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:pink_terracotta",
+   "count": 8
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

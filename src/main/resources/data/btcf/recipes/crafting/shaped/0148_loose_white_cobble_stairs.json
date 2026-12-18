@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:loose_white_cobble"
+  }
+ },
+ "result": {
+  "item": "btcf:loose_white_cobble_stairs",
+  "count": 8
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWhiteStoneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_white_cobble"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_white_cobble_stairs"
+  }
+ ]
+}

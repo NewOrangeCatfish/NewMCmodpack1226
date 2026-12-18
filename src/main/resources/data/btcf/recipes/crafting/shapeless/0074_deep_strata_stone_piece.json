@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:diamond_chisel"
+  },
+  {
+   "item": "btcf:deep_strata_stone_brick_piece"
+  }
+ ],
+ "result": {
+  "item": "btcf:deep_strata_stone_piece",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneBrickRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deep_strata_stone_brick_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deep_strata_stone_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:diamond_chisel"
+  }
+ ]
+}

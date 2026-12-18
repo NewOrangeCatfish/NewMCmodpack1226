@@ -1,0 +1,19 @@
+{
+ "type": "btcf:hopper_filtering",
+ "order": 4,
+ "input": {
+  "item": "btcf:soul_dust"
+ },
+ "filter": {
+  "blocks": [
+   "minecraft:soul_sand"
+  ]
+ },
+ "filtered_output": {
+  "item": "btcf:saw_dust"
+ },
+ "soul_recipe": true,
+ "btcf": {
+  "source": "HopperRecipeList.addRecipes"
+ }
+}

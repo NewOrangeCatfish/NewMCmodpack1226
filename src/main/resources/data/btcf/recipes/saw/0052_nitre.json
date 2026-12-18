@@ -1,0 +1,18 @@
+{
+ "type": "btcf:saw",
+ "order": 52,
+ "input": {
+  "blocks": [
+   "btcf:nitre_slab"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:nitre",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "SawRecipeList.addRecipes"
+ }
+}

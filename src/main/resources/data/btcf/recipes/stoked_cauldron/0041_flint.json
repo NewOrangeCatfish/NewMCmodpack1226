@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 41,
+ "inputs": [
+  {
+   "item": "btcf:rotten_arrow",
+   "count": 2
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:flint"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

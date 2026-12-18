@@ -21,3 +21,7 @@ eula.txt
 
 # The Gradle wrapper jar is the one jar we do commit (needed for ./gradlew).
 !gradle/wrapper/gradle-wrapper.jar
+
+# Python bytecode
+__pycache__/
+*.pyc

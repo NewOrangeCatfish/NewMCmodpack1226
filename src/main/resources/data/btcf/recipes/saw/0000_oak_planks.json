@@ -1,0 +1,28 @@
+{
+ "type": "btcf:saw",
+ "order": 0,
+ "input": {
+  "blocks": [
+   "minecraft:oak_log"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:oak_planks",
+   "count": 4
+  },
+  {
+   "item": "btcf:saw_dust",
+   "count": 2
+  },
+  {
+   "item": "btcf:oak_bark"
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "SawRecipeList.addRecipes"
+ }
+}
