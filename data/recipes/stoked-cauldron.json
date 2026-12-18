@@ -1,0 +1,725 @@
+{
+ "system": "stoked_cauldron",
+ "description": "Cauldron recipes that need a stoked fire.",
+ "semantics": [
+  "Same matching rules as cauldron (read)."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.CauldronRecipeList"
+ ],
+ "row_count": 44,
+ "distinct_call_sites": 44,
+ "rows": [
+  {
+   "inputs": [
+    {
+     "tag": "wholeLeathers"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "cutLeathers",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:leather_helmet",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:leather_chestplate",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:leather_leggings",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:leather_boots",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:saddle",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:gimpHelmet",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:gimpChest",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:gimpLeggings",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:gimpBoots",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:breedingHarness",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "books",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:tannedLeatherHelmet",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:tannedLeatherChest",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:tannedLeatherLeggings",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:tannedLeatherBoots",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:glue",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:cooked_porkchop",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tallow",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:porkchop",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tallow",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:cookedWolfChop",
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tallow",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawWolfChop",
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tallow",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:steak",
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tallow",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:meat",
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tallow",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:cookedMutton",
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tallow",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawMutton",
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tallow",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawCheval",
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tallow",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:cookedCheval",
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tallow",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawMysteryMeat",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tallow",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:cookedMysteryMeat",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tallow",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "logs",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:potash",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "planks",
+     "count": 6
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:potash",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "woodenSidings",
+     "count": 12
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:potash",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "woodenMouldings",
+     "count": 24
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:potash",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "woodenCorners",
+     "count": 48
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:potash",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "sawdusts",
+     "count": 16
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:potash",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "barks",
+     "count": 64
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:potash",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:straw",
+     "count": 16
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:potash",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:potash",
+     "count": 1
+    },
+    {
+     "item": "btw:tallow",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soap",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:bow",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:string",
+     "count": 2
+    },
+    {
+     "item": "vanilla:stick",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:compositeBow",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:stick",
+     "count": 2
+    },
+    {
+     "item": "vanilla:string",
+     "count": 1
+    },
+    {
+     "item": "vanilla:bone",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:arrow",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:flint",
+     "count": 1
+    },
+    {
+     "item": "vanilla:stick",
+     "count": 1
+    },
+    {
+     "item": "vanilla:feather",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rottenArrow",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:flint",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:rotten_flesh",
+     "count": 4
+    },
+    {
+     "item": "vanilla:dyes",
+     "count": 4,
+     "meta": 15
+    },
+    {
+     "item": "vanilla:sugar",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:kibble",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:enderSlag",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:brimstone",
+     "count": 1
+    },
+    {
+     "item": "btw:soulFlux",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  }
+ ]
+}

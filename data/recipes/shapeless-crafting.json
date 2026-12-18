@@ -1,0 +1,8020 @@
+{
+ "system": "shapeless_crafting",
+ "description": "Shapeless recipes for the crafting grid.",
+ "semantics": [
+  "inputs is an unordered list; a tag entry accepts any member of the tag (read).",
+  "secondary_output_indicator marks extra items the recipe hands back, shown in recipe viewers (read: RecipeManager)."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.CraftingRecipeList"
+ ],
+ "row_count": 420,
+ "distinct_call_sites": 253,
+ "rows": [
+  {
+   "output": {
+    "block": "btw:rottenFleshBlock",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:rottenFleshSlab",
+     "count": 1
+    },
+    {
+     "block": "btw:rottenFleshSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addClusteredRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:rotten_flesh",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:rottenFleshBlock",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addClusteredRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:rotten_flesh",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:rottenFleshSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addClusteredRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:aestheticOpaque",
+    "count": 1,
+    "meta": 15
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:boneSlab",
+     "count": 1
+    },
+    {
+     "block": "btw:boneSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addClusteredRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:bone",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:aestheticOpaque",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addClusteredRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:bone",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:boneSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addClusteredRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:creeperOysterBlock",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:creeperOysterSlab",
+     "count": 1
+    },
+    {
+     "block": "btw:creeperOysterSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addClusteredRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:creeperOysters",
+    "count": 16
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:creeperOysterBlock",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addClusteredRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:creeperOysters",
+    "count": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:creeperOysterSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addClusteredRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:spiderEyeBlock",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:spiderEyeSlab",
+     "count": 1
+    },
+    {
+     "block": "btw:spiderEyeSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addClusteredRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:spider_eye",
+    "count": 16
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:spiderEyeBlock",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addClusteredRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:spider_eye",
+    "count": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:spiderEyeSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addClusteredRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:nitreBlock",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:nitreSlab",
+     "count": 1
+    },
+    {
+     "block": "btw:nitreSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addClusteredRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:nitre",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:nitreBlock",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addClusteredRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:nitre",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:nitreSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addClusteredRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:pointyStick",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:stick",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addEarlyGameRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:sharpStone",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "looseRocks"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addEarlyGameRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:bowDrill",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:stick",
+     "count": 1
+    },
+    {
+     "item": "vanilla:stick",
+     "count": 1
+    },
+    {
+     "tag": "strings"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addEarlyGameRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:string",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:bow",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addEarlyGameRecipes",
+   "secondary_output_indicator": [
+    {
+     "item": "vanilla:stick",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": {
+    "item": "vanilla:coal",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:coalDust",
+     "count": 1
+    },
+    {
+     "item": "btw:coalDust",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addEarlyGameRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:clay",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:clayPile",
+     "count": 1
+    },
+    {
+     "item": "btw:clayPile",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addEarlyGameRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:oakBarkBox",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "tag": "strings"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addEarlyGameRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:spruceBarkBox",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "tag": "strings"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addEarlyGameRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:birchBarkBox",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "tag": "strings"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addEarlyGameRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:jungleBarkBox",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 3
+    },
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 3
+    },
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 3
+    },
+    {
+     "tag": "strings"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addEarlyGameRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:sawDust",
+    "count": 3,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "barkBoxes"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addEarlyGameRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:arrow",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:feather",
+     "count": 1
+    },
+    {
+     "item": "vanilla:stick",
+     "count": 1
+    },
+    {
+     "tag": "strings"
+    },
+    {
+     "item": "vanilla:flint",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addEarlyGameRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:melon_seeds",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:mashedMelon",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addEarlyGameRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:stone_axe",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "lowQualityToolHandles"
+    },
+    {
+     "tag": "looseRocks"
+    },
+    {
+     "tag": "looseRocks"
+    },
+    {
+     "tag": "strings"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addStoneToolRecipes",
+   "condition": {
+    "difficulty_parameter": "CanMakeEasyStoneTools",
+    "must_be": false
+   }
+  },
+  {
+   "output": {
+    "item": "vanilla:stone_shovel",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "lowQualityToolHandles"
+    },
+    {
+     "tag": "looseRocks"
+    },
+    {
+     "tag": "strings"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addStoneToolRecipes",
+   "condition": {
+    "difficulty_parameter": "CanMakeEasyStoneTools",
+    "must_be": false
+   }
+  },
+  {
+   "output": {
+    "item": "vanilla:stone_axe",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "lowQualityToolHandles"
+    },
+    {
+     "tag": "looseRocks"
+    },
+    {
+     "tag": "looseRocks"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addStoneToolRecipes",
+   "condition": {
+    "difficulty_parameter": "CanMakeEasyStoneTools",
+    "must_be": true
+   }
+  },
+  {
+   "output": {
+    "item": "vanilla:stone_shovel",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "lowQualityToolHandles"
+    },
+    {
+     "tag": "looseRocks"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addStoneToolRecipes",
+   "condition": {
+    "difficulty_parameter": "CanMakeEasyStoneTools",
+    "must_be": true
+   }
+  },
+  {
+   "output": {
+    "block": "btw:looseCobblestone",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseCobblestoneSlab",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stone",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseCobblestone",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stone",
+    "count": 4,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseCobblestoneSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stone",
+    "count": 6,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseCobblestoneStairs",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseCobblestone",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseCobblestoneSlab",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stone",
+    "count": 8,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseCobblestone",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stone",
+    "count": 4,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseCobblestoneSlab",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stone",
+    "count": 6,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseCobbledDeepslateStairs",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseCobblestone",
+    "count": 1,
+    "meta": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseCobblestoneSlab",
+    "count": 1,
+    "meta": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:stone",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stone",
+    "count": 8,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseCobblestone",
+     "count": 1,
+     "meta": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stone",
+    "count": 4,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseCobblestoneSlab",
+     "count": 1,
+     "meta": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stone",
+    "count": 6,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseCobbledBlackstoneStairs",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:unfiredCrudeBrick",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:clay",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:clay",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:unfiredCrudeBrick",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:clay",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:unfiredBrick",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseBrickRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseBrick",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:brick",
+     "count": 1
+    },
+    {
+     "item": "vanilla:brick",
+     "count": 1
+    },
+    {
+     "item": "vanilla:brick",
+     "count": 1
+    },
+    {
+     "item": "vanilla:brick",
+     "count": 1
+    },
+    {
+     "item": "vanilla:brick",
+     "count": 1
+    },
+    {
+     "item": "vanilla:brick",
+     "count": 1
+    },
+    {
+     "item": "vanilla:brick",
+     "count": 1
+    },
+    {
+     "item": "vanilla:brick",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseBrickRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseBrickSlab",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:brick",
+     "count": 1
+    },
+    {
+     "item": "vanilla:brick",
+     "count": 1
+    },
+    {
+     "item": "vanilla:brick",
+     "count": 1
+    },
+    {
+     "item": "vanilla:brick",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:brick",
+    "count": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseBrick",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:brick",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseBrickSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:brick",
+    "count": 6
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseBrickStairs",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseBrickRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseStoneBrick",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseStoneBrickSlab",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stoneBrick",
+    "count": 4,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseStoneBrick",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stoneBrick",
+    "count": 2,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseStoneBrickSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stoneBrick",
+    "count": 3,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseStoneBrickStairs",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stone",
+    "count": 2,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "chisels"
+    },
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stoneBrick",
+    "count": 4,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "chisels"
+    },
+    {
+     "block": "vanilla:stone_block",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes",
+   "secondary_output_indicator": [
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": {
+    "block": "btw:looseStoneBrick",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseStoneBrickSlab",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stoneBrick",
+    "count": 4,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseStoneBrick",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stoneBrick",
+    "count": 2,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseStoneBrickSlab",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stoneBrick",
+    "count": 3,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseDeepslateBrickStairs",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stone",
+    "count": 2,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "chisels"
+    },
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stoneBrick",
+    "count": 4,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "chisels"
+    },
+    {
+     "block": "vanilla:stone_block",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes",
+   "secondary_output_indicator": [
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": {
+    "block": "btw:looseStoneBrick",
+    "count": 1,
+    "meta": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseStoneBrickSlab",
+    "count": 1,
+    "meta": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stoneBrick",
+    "count": 4,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseStoneBrick",
+     "count": 1,
+     "meta": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stoneBrick",
+    "count": 2,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseStoneBrickSlab",
+     "count": 1,
+     "meta": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stoneBrick",
+    "count": 3,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseBlackstoneBrickStairs",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stone",
+    "count": 2,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:diamondChisel",
+     "count": 1,
+     "meta": 32767
+    },
+    {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stoneBrick",
+    "count": 4,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:diamondChisel",
+     "count": 1,
+     "meta": 32767
+    },
+    {
+     "block": "vanilla:stone_block",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseStoneBrickRecipes",
+   "secondary_output_indicator": [
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": {
+    "item": "btw:unfiredNetherBrick",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:netherSludge",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseNetherBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:netherSludge",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:unfiredNetherBrick",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseNetherBrickRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseNetherBrick",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:netherBrick",
+     "count": 1
+    },
+    {
+     "item": "btw:netherBrick",
+     "count": 1
+    },
+    {
+     "item": "btw:netherBrick",
+     "count": 1
+    },
+    {
+     "item": "btw:netherBrick",
+     "count": 1
+    },
+    {
+     "item": "btw:netherBrick",
+     "count": 1
+    },
+    {
+     "item": "btw:netherBrick",
+     "count": 1
+    },
+    {
+     "item": "btw:netherBrick",
+     "count": 1
+    },
+    {
+     "item": "btw:netherBrick",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseNetherBrickRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseNetherBrickSlab",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:netherBrick",
+     "count": 1
+    },
+    {
+     "item": "btw:netherBrick",
+     "count": 1
+    },
+    {
+     "item": "btw:netherBrick",
+     "count": 1
+    },
+    {
+     "item": "btw:netherBrick",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseNetherBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:netherBrick",
+    "count": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseNetherBrick",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseNetherBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:netherBrick",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseNetherBrickSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseNetherBrickRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:netherBrick",
+    "count": 6
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseNetherBrickStairs",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLooseNetherBrickRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:infiniteBurningTorch",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:torch",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTorchRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:wickerPane",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:gratePane",
+     "count": 1
+    },
+    {
+     "item": "btw:wickerPane",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWickerRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:wickerPane",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:wickerBlock",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWickerRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:wickerPane",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:wickerSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWickerRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:wickerBlock",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:wickerSlab",
+     "count": 1
+    },
+    {
+     "block": "btw:wickerSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWickerRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:wickerBlock",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:aestheticOpaque",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWickerRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:wickerSlab",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:aestheticNonOpaque",
+     "count": 1,
+     "meta": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWickerRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:wickerPane",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:legacyWickerPane",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWickerRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:knittingNeedles",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:pointyStick",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:pointyStick",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 3
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 4
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 5
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 5
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 6
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 6
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 7
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 7
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 7
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 8
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 9
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 9
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 10
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 10
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 10
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 11
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 11
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 11
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 12
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 12
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 13
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 13
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 13
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 14
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 14
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 14
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1,
+    "meta": 15
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 15
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoolAndKnittingRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:sawDust",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:firePlough",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSawDustRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:sawDust",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:bowDrill",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSawDustRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:sawDust",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:knittingNeedles",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSawDustRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:sawDust",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:knitting",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSawDustRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:curedMeat",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "rawMeats"
+    },
+    {
+     "item": "btw:nitre",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addMeatCuringRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:gratePane",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:legacyGrate",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addPaneRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:slatsPane",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:legacySlats",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addPaneRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseSnowSlab",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:snowball",
+     "count": 1
+    },
+    {
+     "item": "vanilla:snowball",
+     "count": 1
+    },
+    {
+     "item": "vanilla:snowball",
+     "count": 1
+    },
+    {
+     "item": "vanilla:snowball",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSnowRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:snowball",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseSnowSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSnowRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:snowball",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:solidSnowSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSnowRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseSnow",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:snowball",
+     "count": 1
+    },
+    {
+     "item": "vanilla:snowball",
+     "count": 1
+    },
+    {
+     "item": "vanilla:snowball",
+     "count": 1
+    },
+    {
+     "item": "vanilla:snowball",
+     "count": 1
+    },
+    {
+     "item": "vanilla:snowball",
+     "count": 1
+    },
+    {
+     "item": "vanilla:snowball",
+     "count": 1
+    },
+    {
+     "item": "vanilla:snowball",
+     "count": 1
+    },
+    {
+     "item": "vanilla:snowball",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSnowRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseSnow",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseSnowSlab",
+     "count": 1
+    },
+    {
+     "block": "btw:looseSnowSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSnowRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:snowball",
+    "count": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseSnow",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSnowRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:snowball",
+    "count": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:solidSnow",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSnowRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:chickenFeed",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:dyes",
+     "count": 1,
+     "meta": 15
+    },
+    {
+     "tag": "seeds"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addChickenFeedRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:fishing_rod",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "lowQualityToolHandles"
+    },
+    {
+     "tag": "fineStrings"
+    },
+    {
+     "tag": "fineStrings"
+    },
+    {
+     "tag": "fishingHooks"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addFishingRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:boneCarving",
+    "count": 1,
+    "meta": 599
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:bone",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addFishingRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseDirtSlab",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:dirtPile",
+     "count": 1
+    },
+    {
+     "item": "btw:dirtPile",
+     "count": 1
+    },
+    {
+     "item": "btw:dirtPile",
+     "count": 1
+    },
+    {
+     "item": "btw:dirtPile",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDirtRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseDirt",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:dirtPile",
+     "count": 1
+    },
+    {
+     "item": "btw:dirtPile",
+     "count": 1
+    },
+    {
+     "item": "btw:dirtPile",
+     "count": 1
+    },
+    {
+     "item": "btw:dirtPile",
+     "count": 1
+    },
+    {
+     "item": "btw:dirtPile",
+     "count": 1
+    },
+    {
+     "item": "btw:dirtPile",
+     "count": 1
+    },
+    {
+     "item": "btw:dirtPile",
+     "count": 1
+    },
+    {
+     "item": "btw:dirtPile",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDirtRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseDirt",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseDirtSlab",
+     "count": 1
+    },
+    {
+     "block": "btw:looseDirtSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDirtRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:dirt",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:dirtSlab",
+     "count": 1
+    },
+    {
+     "block": "btw:dirtSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDirtRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseDirt",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:aestheticEarth",
+     "count": 1,
+     "meta": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDirtRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:aestheticEarth",
+    "count": 1,
+    "meta": 6
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:dirtSlab",
+     "count": 1,
+     "meta": 3
+    },
+    {
+     "block": "btw:dirtSlab",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDirtRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseDirt",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:dirtSlab",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDirtRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:dirtPile",
+    "count": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:dirt",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDirtRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:dirtPile",
+    "count": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseDirt",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDirtRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:dirtPile",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:dirtSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDirtRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:dirtPile",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseDirtSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDirtRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:sandAndGravelSlab",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    },
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    },
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    },
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addGravelRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:gravel_block",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    },
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    },
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    },
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    },
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    },
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    },
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    },
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addGravelRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:gravelPile",
+    "count": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:gravel_block",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addGravelRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:gravelPile",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:sandAndGravelSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addGravelRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:gravel_block",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:sandAndGravelSlab",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:sandAndGravelSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addGravelRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:sandAndGravelSlab",
+    "count": 1,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:sandPile",
+     "count": 1
+    },
+    {
+     "item": "btw:sandPile",
+     "count": 1
+    },
+    {
+     "item": "btw:sandPile",
+     "count": 1
+    },
+    {
+     "item": "btw:sandPile",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSandRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:sand_block",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:sandPile",
+     "count": 1
+    },
+    {
+     "item": "btw:sandPile",
+     "count": 1
+    },
+    {
+     "item": "btw:sandPile",
+     "count": 1
+    },
+    {
+     "item": "btw:sandPile",
+     "count": 1
+    },
+    {
+     "item": "btw:sandPile",
+     "count": 1
+    },
+    {
+     "item": "btw:sandPile",
+     "count": 1
+    },
+    {
+     "item": "btw:sandPile",
+     "count": 1
+    },
+    {
+     "item": "btw:sandPile",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSandRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:sandPile",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:sandAndGravelSlab",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSandRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:sandPile",
+    "count": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sand_block",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSandRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:sand_block",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:sandAndGravelSlab",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:sandAndGravelSlab",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSandRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:ironOreChunk",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:ironOrePile",
+     "count": 1
+    },
+    {
+     "item": "btw:ironOrePile",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addOreRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:ironOreChunk",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:iron_ore",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addOreRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:ironOreChunk",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:ironOreChunkStorage",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addOreRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:goldOreChunk",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:goldOrePile",
+     "count": 1
+    },
+    {
+     "item": "btw:goldOrePile",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addOreRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:goldOreChunk",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:gold_ore",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addOreRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:goldOreChunk",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:goldOreChunkStorage",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addOreRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:breadDough",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:potion",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:flour",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addPastryRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:breadDough",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:water_bucket",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addPastryRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:unbakedCookies",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:chocolate",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addPastryRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:unbakedPumpkinPie",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:sugar",
+     "count": 1
+    },
+    {
+     "block": "btw:freshPumpkin",
+     "count": 1
+    },
+    {
+     "item": "btw:rawEgg",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addPastryRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:unbakedCake",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:sugar",
+     "count": 1
+    },
+    {
+     "item": "vanilla:sugar",
+     "count": 1
+    },
+    {
+     "item": "vanilla:sugar",
+     "count": 1
+    },
+    {
+     "item": "vanilla:milk_bucket",
+     "count": 1
+    },
+    {
+     "item": "vanilla:milk_bucket",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 1
+    },
+    {
+     "item": "btw:rawEgg",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addPastryRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:whiteStone",
+    "count": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseWhiteCobble",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWhiteStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:whiteStone",
+    "count": 6
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseWhiteCobbleStairs",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWhiteStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:whiteStone",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseWhiteCobbleSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWhiteStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:whiteStone",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "chisels"
+    },
+    {
+     "item": "btw:whiteStoneBrick",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWhiteStoneRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:looseWhiteCobble",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:whiteStone",
+     "count": 1
+    },
+    {
+     "item": "btw:whiteStone",
+     "count": 1
+    },
+    {
+     "item": "btw:whiteStone",
+     "count": 1
+    },
+    {
+     "item": "btw:whiteStone",
+     "count": 1
+    },
+    {
+     "item": "btw:whiteStone",
+     "count": 1
+    },
+    {
+     "item": "btw:whiteStone",
+     "count": 1
+    },
+    {
+     "item": "btw:whiteStone",
+     "count": 1
+    },
+    {
+     "item": "btw:whiteStone",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWhiteStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:whiteStoneBrick",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseWhiteStoneBrick",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWhiteStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:whiteStoneBrick",
+    "count": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseWhiteStoneBrickStairs",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWhiteStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:whiteStoneBrick",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:looseWhiteStoneBrickSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWhiteStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:whiteStoneBrick",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "chisels"
+    },
+    {
+     "block": "btw:whiteStone",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWhiteStoneRecipes",
+   "secondary_output_indicator": [
+    {
+     "item": "btw:gravelPile",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": {
+    "block": "btw:looseWhiteStoneBrick",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:whiteStoneBrick",
+     "count": 1
+    },
+    {
+     "item": "btw:whiteStoneBrick",
+     "count": 1
+    },
+    {
+     "item": "btw:whiteStoneBrick",
+     "count": 1
+    },
+    {
+     "item": "btw:whiteStoneBrick",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWhiteStoneRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:whiteStoneBrick",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:whiteStoneBrickSlab",
+     "count": 1
+    },
+    {
+     "block": "btw:whiteStoneBrickSlab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWhiteStoneRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:coal",
+    "count": 9,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:charcoalBlock"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addBlockRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:nethercoal",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:nethercoalBlock"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addBlockRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:soulforge",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:nether_star",
+     "count": 1
+    },
+    {
+     "item": "btw:soulFlux",
+     "count": 1
+    },
+    {
+     "block": "btw:dormandSoulforge",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addBlockRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:cauldron",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:cauldron"
+    },
+    {
+     "item": "vanilla:water_bucket"
+    },
+    {
+     "item": "vanilla:bone"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addBlockRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:planterWithSoil",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:planter",
+     "count": 1
+    },
+    {
+     "block": "btw:looseDirt",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addBlockRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:planterWithSoil",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:planter",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addBlockRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:planterWithSoil",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:planter",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addBlockRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:planter",
+    "count": 1,
+    "meta": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:planter",
+     "count": 1
+    },
+    {
+     "block": "vanilla:soulsand",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addBlockRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:skull",
+    "count": 1,
+    "meta": 5
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:soulUrn",
+     "count": 1
+    },
+    {
+     "item": "btw:soulFlux",
+     "count": 1
+    },
+    {
+     "item": "vanilla:skull",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addBlockRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:diamondIngot",
+    "count": 9,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:diamondIngot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addBlockRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:windMillBlade",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:windMill",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes",
+   "secondary_output_indicator": [
+    {
+     "item": "btw:windMillBlade",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "output": {
+    "item": "btw:windMillBlade",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:verticalWindMill",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes",
+   "secondary_output_indicator": [
+    {
+     "item": "btw:windMillBlade",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "output": {
+    "item": "btw:dung",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:aestheticEarth",
+     "count": 1,
+     "meta": 7
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:concentratedHellfire",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:aestheticOpaque",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:padding",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:aestheticOpaque",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:soap",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:aestheticOpaque",
+     "count": 1,
+     "meta": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:rope",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:aestheticOpaque",
+     "count": 1,
+     "meta": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:flint",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:aestheticOpaque",
+     "count": 1,
+     "meta": 7
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:ender_pearl",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:aestheticOpaque",
+     "count": 1,
+     "meta": 14
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:broadheadArrow",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:feather",
+     "count": 1
+    },
+    {
+     "item": "vanilla:stick",
+     "count": 1
+    },
+    {
+     "tag": "strings"
+    },
+    {
+     "item": "btw:broadheadArrowHead",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 4,
+    "meta": 16
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:legacyCandle",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tastySandwich",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:bread",
+     "count": 1
+    },
+    {
+     "tag": "cookedMeats"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tastySandwich",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:bread",
+     "count": 1
+    },
+    {
+     "item": "btw:hamAndEggs",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tastySandwich",
+    "count": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:bread",
+     "count": 1
+    },
+    {
+     "item": "vanilla:bread",
+     "count": 1
+    },
+    {
+     "item": "btw:cookedKebab",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:steakAndPotatoes",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "cookedPotatoes"
+    },
+    {
+     "item": "vanilla:steak",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:steakAndPotatoes",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "cookedPotatoes"
+    },
+    {
+     "item": "btw:cookedCheval",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:hamAndEggs",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:hardBoiledEgg",
+     "count": 1
+    },
+    {
+     "item": "vanilla:cooked_porkchop",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:hamAndEggs",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:friedEgg",
+     "count": 1
+    },
+    {
+     "item": "vanilla:cooked_porkchop",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:steakDinner",
+    "count": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "cookedPotatoes"
+    },
+    {
+     "item": "btw:cookedCarrot",
+     "count": 1
+    },
+    {
+     "item": "vanilla:steak",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:steakDinner",
+    "count": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "cookedPotatoes"
+    },
+    {
+     "item": "btw:cookedCarrot",
+     "count": 1
+    },
+    {
+     "item": "btw:cookedCheval",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:porkDinner",
+    "count": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "cookedPotatoes"
+    },
+    {
+     "item": "btw:cookedCarrot",
+     "count": 1
+    },
+    {
+     "item": "vanilla:cooked_porkchop",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wolfDinner",
+    "count": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "cookedPotatoes"
+    },
+    {
+     "item": "btw:cookedCarrot",
+     "count": 1
+    },
+    {
+     "item": "btw:cookedWolfChop",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:rawKebab",
+    "count": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:brownMushroom",
+     "count": 1
+    },
+    {
+     "item": "btw:carrot",
+     "count": 1
+    },
+    {
+     "item": "btw:rawMutton",
+     "count": 1
+    },
+    {
+     "item": "vanilla:stick",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:rawKebab",
+    "count": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:brownMushroom",
+     "count": 1
+    },
+    {
+     "item": "btw:carrot",
+     "count": 1
+    },
+    {
+     "item": "btw:cookedMutton",
+     "count": 1
+    },
+    {
+     "item": "vanilla:stick",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:carvedPumpkin",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:freshPumpkin",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes",
+   "secondary_output_indicator": [
+    {
+     "item": "vanilla:pumpkin_seeds",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "output": {
+    "item": "btw:rawMushroomOmelet",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:brownMushroom",
+     "count": 1
+    },
+    {
+     "item": "btw:brownMushroom",
+     "count": 1
+    },
+    {
+     "item": "btw:brownMushroom",
+     "count": 1
+    },
+    {
+     "item": "btw:rawEgg",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:rawScrambledEggs",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:rawEgg",
+     "count": 1
+    },
+    {
+     "item": "vanilla:milk_bucket",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:rawScrambledEggs",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:hardBoiledEgg",
+     "count": 1
+    },
+    {
+     "item": "vanilla:milk_bucket",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:rawScrambledEggs",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:friedEgg",
+     "count": 1
+    },
+    {
+     "item": "vanilla:milk_bucket",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:paddedHelmet",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:padding"
+    },
+    {
+     "item": "btw:padding"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:paddedChest",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:padding"
+    },
+    {
+     "item": "btw:padding"
+    },
+    {
+     "item": "btw:padding"
+    },
+    {
+     "item": "btw:padding"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:paddedLeggings",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:padding"
+    },
+    {
+     "item": "btw:padding"
+    },
+    {
+     "item": "btw:padding"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:diamondIngot",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:iron_ingot",
+     "count": 1
+    },
+    {
+     "item": "vanilla:diamond",
+     "count": 1
+    },
+    {
+     "item": "btw:creeperOysters",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:cutLeather",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "shears"
+    },
+    {
+     "item": "vanilla:leather",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:cutTannedLeather",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "shears"
+    },
+    {
+     "item": "btw:tannedLeather",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:cutScouredLeather",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "shears"
+    },
+    {
+     "item": "btw:scouredLeather",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:leatherStrap",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "shears"
+    },
+    {
+     "item": "btw:cutTannedLeather",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:milkChocolateBucket",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:milk_bucket",
+     "count": 1
+    },
+    {
+     "item": "vanilla:dyes",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:stumpRemover",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:creeperOysters",
+     "count": 1
+    },
+    {
+     "item": "btw:redMushroom",
+     "count": 1
+    },
+    {
+     "item": "vanilla:rotten_flesh",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:corpseEye",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:soulUrn",
+     "count": 1
+    },
+    {
+     "item": "vanilla:ender_pearl",
+     "count": 1
+    },
+    {
+     "item": "btw:rawMysteryMeat",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:name_tag",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "rawLeathers"
+    },
+    {
+     "item": "btw:rope",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addItemRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wool",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[0]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:vase",
+    "count": 1,
+    "meta": 15
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[0]"
+    },
+    {
+     "item": "btw:vase",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:woolSlab",
+    "count": 1,
+    "meta": 15
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[0]"
+    },
+    {
+     "item": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wool",
+    "count": 1,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[1]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:vase",
+    "count": 1,
+    "meta": 14
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[1]"
+    },
+    {
+     "item": "btw:vase",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:woolSlab",
+    "count": 1,
+    "meta": 14
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[1]"
+    },
+    {
+     "item": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wool",
+    "count": 1,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[2]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:vase",
+    "count": 1,
+    "meta": 13
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[2]"
+    },
+    {
+     "item": "btw:vase",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:woolSlab",
+    "count": 1,
+    "meta": 13
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[2]"
+    },
+    {
+     "item": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wool",
+    "count": 1,
+    "meta": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[3]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:vase",
+    "count": 1,
+    "meta": 12
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[3]"
+    },
+    {
+     "item": "btw:vase",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:woolSlab",
+    "count": 1,
+    "meta": 12
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[3]"
+    },
+    {
+     "item": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wool",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[4]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:vase",
+    "count": 1,
+    "meta": 11
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[4]"
+    },
+    {
+     "item": "btw:vase",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:woolSlab",
+    "count": 1,
+    "meta": 11
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[4]"
+    },
+    {
+     "item": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wool",
+    "count": 1,
+    "meta": 5
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[5]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:vase",
+    "count": 1,
+    "meta": 10
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[5]"
+    },
+    {
+     "item": "btw:vase",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:woolSlab",
+    "count": 1,
+    "meta": 10
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[5]"
+    },
+    {
+     "item": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wool",
+    "count": 1,
+    "meta": 6
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[6]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:vase",
+    "count": 1,
+    "meta": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[6]"
+    },
+    {
+     "item": "btw:vase",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:woolSlab",
+    "count": 1,
+    "meta": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[6]"
+    },
+    {
+     "item": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wool",
+    "count": 1,
+    "meta": 7
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[7]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:vase",
+    "count": 1,
+    "meta": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[7]"
+    },
+    {
+     "item": "btw:vase",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:woolSlab",
+    "count": 1,
+    "meta": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[7]"
+    },
+    {
+     "item": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wool",
+    "count": 1,
+    "meta": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[8]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:vase",
+    "count": 1,
+    "meta": 7
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[8]"
+    },
+    {
+     "item": "btw:vase",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:woolSlab",
+    "count": 1,
+    "meta": 7
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[8]"
+    },
+    {
+     "item": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wool",
+    "count": 1,
+    "meta": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[9]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:vase",
+    "count": 1,
+    "meta": 6
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[9]"
+    },
+    {
+     "item": "btw:vase",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:woolSlab",
+    "count": 1,
+    "meta": 6
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[9]"
+    },
+    {
+     "item": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wool",
+    "count": 1,
+    "meta": 10
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[10]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:vase",
+    "count": 1,
+    "meta": 5
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[10]"
+    },
+    {
+     "item": "btw:vase",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:woolSlab",
+    "count": 1,
+    "meta": 5
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[10]"
+    },
+    {
+     "item": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wool",
+    "count": 1,
+    "meta": 11
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[11]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:vase",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[11]"
+    },
+    {
+     "item": "btw:vase",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:woolSlab",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[11]"
+    },
+    {
+     "item": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wool",
+    "count": 1,
+    "meta": 12
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[12]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:vase",
+    "count": 1,
+    "meta": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[12]"
+    },
+    {
+     "item": "btw:vase",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:woolSlab",
+    "count": 1,
+    "meta": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[12]"
+    },
+    {
+     "item": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wool",
+    "count": 1,
+    "meta": 13
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[13]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:vase",
+    "count": 1,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[13]"
+    },
+    {
+     "item": "btw:vase",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:woolSlab",
+    "count": 1,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[13]"
+    },
+    {
+     "item": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wool",
+    "count": 1,
+    "meta": 14
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[14]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:vase",
+    "count": 1,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[14]"
+    },
+    {
+     "item": "btw:vase",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:woolSlab",
+    "count": 1,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[14]"
+    },
+    {
+     "item": "btw:woolSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[0]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[1]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[2]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[3]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[4]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 5
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[5]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 6
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[6]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 7
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[7]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[8]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[9]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 10
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[10]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 11
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[11]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 12
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[12]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 13
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[13]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 14
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[14]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:candle",
+    "count": 1,
+    "meta": 15
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[15]"
+    },
+    {
+     "item": "btw:candle",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addDyeRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:stick",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "woodenMouldings"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:gunpowder",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:nitre",
+     "count": 1
+    },
+    {
+     "item": "btw:brimstone",
+     "count": 1
+    },
+    {
+     "item": "btw:coalDust",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:flint_and_steel",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 1
+    },
+    {
+     "item": "vanilla:flint",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:clay",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:unfiredClay",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:netherSludge",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:netherSludge",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:string",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:web",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:webUntangling",
+    "count": 1,
+    "meta": 599
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tangledWeb",
+     "count": 1
+    },
+    {
+     "item": "btw:sharpStone",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:string",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tangledWeb",
+     "count": 1
+    },
+    {
+     "tag": "shears"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:sinewExtractingBeef",
+    "count": 1,
+    "meta": 600
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:steak",
+     "count": 1
+    },
+    {
+     "item": "vanilla:steak",
+     "count": 1
+    },
+    {
+     "item": "btw:sharpStone",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:sinewExtractingWolf",
+    "count": 1,
+    "meta": 600
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:cookedWolfChop",
+     "count": 1
+    },
+    {
+     "item": "btw:cookedWolfChop",
+     "count": 1
+    },
+    {
+     "item": "btw:sharpStone",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:book",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:paper"
+    },
+    {
+     "item": "vanilla:paper"
+    },
+    {
+     "item": "vanilla:paper"
+    },
+    {
+     "tag": "rawLeathers"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:writable_book",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:paper"
+    },
+    {
+     "item": "vanilla:paper"
+    },
+    {
+     "item": "vanilla:paper"
+    },
+    {
+     "tag": "rawLeathers"
+    },
+    {
+     "item": "vanilla:dyes",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "vanilla:feather"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:jackOLantern",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:carvedPumpkin",
+     "count": 1
+    },
+    {
+     "tag": "candles"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:stick",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "planks"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:bedroll",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "tag": "knitWools"
+    },
+    {
+     "tag": "knitWools"
+    },
+    {
+     "tag": "strings"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:hempFibers",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:fabric",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:hempFibers",
+    "count": 6
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:rope",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_bricks",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:stone_slab",
+     "count": 1,
+     "meta": 3
+    },
+    {
+     "block": "vanilla:stone_slab",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:bricks",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:stone_slab",
+     "count": 1,
+     "meta": 4
+    },
+    {
+     "block": "vanilla:stone_slab",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_brick",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:stone_slab",
+     "count": 1,
+     "meta": 5
+    },
+    {
+     "block": "vanilla:stone_slab",
+     "count": 1,
+     "meta": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:nether_bricks",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:stone_slab",
+     "count": 1,
+     "meta": 6
+    },
+    {
+     "block": "vanilla:stone_slab",
+     "count": 1,
+     "meta": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_bricks",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:cobblestoneSlab",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:cobblestoneSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_brick",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:stoneBrickSlab",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:stoneBrickSlab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_bricks",
+    "count": 1,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:cobblestoneSlab",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:cobblestoneSlab",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_brick",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:stoneBrickSlab",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:stoneBrickSlab",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_bricks",
+    "count": 1,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:cobblestoneSlab",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "block": "btw:cobblestoneSlab",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_brick",
+    "count": 1,
+    "meta": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:stoneBrickSlab",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "block": "btw:stoneBrickSlab",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:planks",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:wooden_slab",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "vanilla:wooden_slab",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:planks",
+    "count": 1,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:wooden_slab",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "vanilla:wooden_slab",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:planks",
+    "count": 1,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:wooden_slab",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "block": "vanilla:wooden_slab",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:planks",
+    "count": 1,
+    "meta": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:wooden_slab",
+     "count": 1,
+     "meta": 3
+    },
+    {
+     "block": "vanilla:wooden_slab",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:planks",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:wooden_slab",
+     "count": 1,
+     "meta": 4
+    },
+    {
+     "block": "vanilla:wooden_slab",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:clay",
+    "count": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:unfiredPottery",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:clay",
+    "count": 6
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:unfiredPottery",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:clay",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:unfiredPottery",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:clay",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:unfiredPottery",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:clay",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:unfiredPottery",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:ironNugget",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:iron_ingot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:steelNugget",
+    "count": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:soulSandPile",
+    "count": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:soulsand",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:soulsand",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:soulSandPile",
+     "count": 1
+    },
+    {
+     "item": "btw:soulSandPile",
+     "count": 1
+    },
+    {
+     "item": "btw:soulSandPile",
+     "count": 1
+    },
+    {
+     "item": "btw:soulSandPile",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "item": "vanilla:book",
+    "count": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:bookshelf",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:wheatSeeds",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:wheat",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes",
+   "secondary_output_indicator": [
+    {
+     "item": "btw:straw",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": {
+    "item": "btw:wheatSeeds",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:wheat_seeds",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 5
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 6
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 7
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 7
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 9
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 10
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 9
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 11
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 10
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 12
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 11
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 13
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 14
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 13
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 15
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 14
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 16
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 17
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 18
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 17
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 19
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 18
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 20
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 19
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 21
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 20
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 22
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 21
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 23
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 22
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 24
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 23
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 24
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addTuningForkRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:woodSidingDecorativeStubID",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:wooden_fence",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoodSubBlockRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:planks",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:woodSidingStubID",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:woodSidingStubID",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoodSubBlockRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:woodMouldingStubID",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:woodCornerStubID",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:woodCornerStubID",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoodSubBlockRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:planks",
+    "count": 1,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:woodSidingStubID",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:woodSidingStubID",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoodSubBlockRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:woodMouldingStubID",
+    "count": 1,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:woodCornerStubID",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:woodCornerStubID",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoodSubBlockRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:planks",
+    "count": 1,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:woodSidingStubID",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:woodSidingStubID",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoodSubBlockRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:woodMouldingStubID",
+    "count": 1,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:woodCornerStubID",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:woodCornerStubID",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoodSubBlockRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:planks",
+    "count": 1,
+    "meta": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:woodSidingStubID",
+     "count": 1,
+     "meta": 3
+    },
+    {
+     "item": "btw:woodSidingStubID",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoodSubBlockRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:woodMouldingStubID",
+    "count": 1,
+    "meta": 3
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:woodCornerStubID",
+     "count": 1,
+     "meta": 3
+    },
+    {
+     "item": "btw:woodCornerStubID",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoodSubBlockRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:planks",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:woodSidingStubID",
+     "count": 1,
+     "meta": 4
+    },
+    {
+     "item": "btw:woodSidingStubID",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoodSubBlockRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:woodMouldingStubID",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "btw:woodCornerStubID",
+     "count": 1,
+     "meta": 4
+    },
+    {
+     "item": "btw:woodCornerStubID",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoodSubBlockRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:carvedPumpkin",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:pumpkin",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoodSubBlockRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:jackOLantern",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:jack_o_lantern",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addWoodSubBlockRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_block",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:stoneSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:stoneSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:stoneMouldingAndDecorative",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:stoneSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:stoneSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_block",
+    "count": 1,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:midStrataStoneSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:midStrataStoneSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:midStrataStoneMouldingAndDecorative",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:midStrataStoneSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:midStrataStoneSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_block",
+    "count": 1,
+    "meta": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:deepStrataStoneSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:deepStrataStoneSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:deepStrataStoneMouldingAndDecorative",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:deepStrataStoneSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:deepStrataStoneSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_brick",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:stoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:stoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:stoneBrickMouldingAndDecorative",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:stoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:stoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_brick",
+    "count": 1,
+    "meta": 4
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:midStrataStoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:midStrataStoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:midStrataStoneBrickMouldingAndDecorative",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:midStrataStoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:midStrataStoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_brick",
+    "count": 1,
+    "meta": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:deepStrataStoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:deepStrataStoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:deepStrataStoneBrickMouldingAndDecorative",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:deepStrataStoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:deepStrataStoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:whiteStone",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:whiteStoneSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:whiteStoneSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:whiteStoneMouldingAndDecorative",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:whiteStoneSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:whiteStoneSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:whiteStoneBrick",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:whiteStoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:whiteStoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:whiteStoneBrickMouldingAndDecorative",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:whiteStoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:whiteStoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "vanilla:nether_bricks",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:netherBrickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:netherBrickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:netherBrickMouldingAndDecorative",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:netherBrickSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:netherBrickSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "vanilla:bricks",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:brickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:brickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:brickMouldingAndDecorative",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:brickSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:brickSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "vanilla:sandstone",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:sandstoneSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:sandstoneSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:sandstoneMouldingAndDecorative",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:sandstoneSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:sandstoneSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "vanilla:quartz_block",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:quartzSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "block": "btw:quartzSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:quartzMouldingAndDecorative",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:quartzSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "block": "btw:quartzSidingAndCorner",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "item": "btw:woodMouldingDecorativeStubID",
+    "count": 1,
+    "meta": 8
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:aestheticNonOpaque",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:stoneMouldingAndDecorative",
+    "count": 1,
+    "meta": 13
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:aestheticNonOpaque",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:stoneMouldingAndDecorative",
+    "count": 1,
+    "meta": 12
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:aestheticNonOpaque",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "item": "btw:woodMouldingStubID",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:oakWoodMouldingAndDecorative",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:stoneSidingAndCorner",
+    "count": 1,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:legacyStoneAndOakCorner",
+     "count": 1,
+     "meta": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "item": "btw:woodCornerStubID",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:legacyStoneAndOakCorner",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:stoneSidingAndCorner",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:legacyStoneAndOakSiding",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "item": "btw:woodSidingStubID",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:legacyStoneAndOakSiding",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:aestheticEarth",
+    "count": 1,
+    "meta": 7
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:aestheticOpaque",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "item": "btw:brownMushroom",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:brown_mushroom",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "item": "btw:redMushroom",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:red_mushroom",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:workbench",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:crafting_table",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:chest",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:chest",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:web",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:cobweb",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:ladder",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:ladder_block",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:solidSnow",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:snow_block",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "item": "btw:carrot",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:carrots",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:grassSlab",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "btw:dirtSlab",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:oakSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:spruceSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:birchSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:jungleSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:oakSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:spruceSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:birchSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:jungleSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 7
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:oakSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:spruceSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 9
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:birchSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 10
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:jungleSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 11
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:oakSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:spruceSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 13
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:birchSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 14
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  },
+  {
+   "output": {
+    "block": "btw:jungleSapling",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:sapling",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLegacyConversionRecipes",
+   "hidden_in_recipe_viewer": true
+  }
+ ]
+}

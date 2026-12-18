@@ -1,0 +1,980 @@
+{
+  "_about": "Machine numbers and rules of BTW CE 3.1.1 (CC BY 4.0). Our own words; BTW class names in `source`. Regenerate: bash tools/extract_machines.sh. Block hardness and other block stats are in data/blocks.json; recipes are E1; mechanical power network rules are E9.",
+  "_version": "BTW CE 3.1.1",
+  "_units": "ticks (20 per second) unless named otherwise; distances in blocks",
+  "_tags": "tag 'read' = every number was looked up in the decompiled source by a named constant or a pattern; fields named *_inferred or in `derived` are our arithmetic or reasoning.",
+  "_completeness": {
+    "block_entities_registered_in_BTWBlocks": 21,
+    "block_entities_in_output": 21,
+    "registered_but_missing_in_output": [],
+    "in_output_but_not_registered": [],
+    "tile_entity_files": 23,
+    "abstract_tile_entity_files": [
+      "BasketTileEntity",
+      "CookingVesselTileEntity"
+    ],
+    "concrete_files_not_registered": [],
+    "mechanical_block_implementers": [
+      "BellowsBlock",
+      "GearBoxBlock",
+      "HandCrankBlock",
+      "HopperBlock",
+      "LoomBlock",
+      "MillstoneBlock",
+      "PulleyBlock",
+      "SawBlock",
+      "ScrewPumpBlock",
+      "TurntableBlock",
+      "VesselBlock"
+    ],
+    "mechanical_implementers_missing_in_output": [],
+    "power_source_entities": [
+      "VerticalWindMillEntity",
+      "WaterWheelEntity",
+      "WindMillEntity"
+    ],
+    "power_sources_missing": [],
+    "crafting_managers": [
+      "BulkCraftingManager",
+      "CampfireCraftingManager",
+      "CauldronCraftingManager",
+      "CauldronStokedCraftingManager",
+      "CrucibleCraftingManager",
+      "CrucibleStokedCraftingManager",
+      "HopperFilteringCraftingManager",
+      "KilnCraftingManager",
+      "LoomCraftingManager",
+      "MillStoneCraftingManager",
+      "PistonPackingCraftingManager",
+      "SawCraftingManager",
+      "SoulforgeCraftingManager",
+      "TurntableCraftingManager"
+    ]
+  },
+  "_completeness_ok": true,
+  "machines": [
+    {
+      "id": "cauldron",
+      "kind": "block_entity",
+      "tile_entity": "fcCauldron",
+      "source": [
+        "btw.block.tileentity.CauldronTileEntity",
+        "btw.block.tileentity.CookingVesselTileEntity",
+        "btw.block.blocks.CauldronBlock"
+      ],
+      "common_with": "cooking_vessel",
+      "cook_time_ticks": {
+        "ticks_min_with_full_ring": "ceil(4350 / 29)",
+        "ticks_min_value": 150,
+        "ticks_with_no_ring_value": 870,
+        "tag": "inferred",
+        "derived": "cook_progress_needed / fire factor, rounded up. Progress adds the current fire factor each tick."
+      },
+      "extra_rules": [
+        "Normal fire mode: runs recipes of the cauldron crafting manager (E1 owns them), or cooks ONE uncooked food item into its cooked form (smelting result), or, if dung is inside and any non-foul food is inside, turns every non-foul food stack into foul food.",
+        "Foul-food exception list: brown mushroom and red mushroom are never tainted; only items that are food items count.",
+        "Stoked fire mode: runs the stoked cauldron recipes, or explodes if it holds an explosive (hellfire dust, TNT, gunpowder, blasting oil).",
+        "The scan for uncooked food and for non-foul food covers slots 0 to 26."
+      ],
+      "block_hardness_resistance_note": "see data/blocks.json (cauldron: hardness 3.5, resistance 10, read in CauldronBlock)",
+      "tag": "read"
+    },
+    {
+      "id": "crucible",
+      "kind": "block_entity",
+      "tile_entity": "Crucible",
+      "source": [
+        "btw.block.tileentity.CrucibleTileEntity",
+        "btw.block.tileentity.CookingVesselTileEntity",
+        "btw.block.blocks.CrucibleBlock"
+      ],
+      "common_with": "cooking_vessel",
+      "cook_time_ticks": {
+        "ticks_min_with_full_ring": "ceil(4350 / 29)",
+        "ticks_min_value": 150,
+        "ticks_with_no_ring_value": 870,
+        "tag": "inferred",
+        "derived": "cook_progress_needed / fire factor, rounded up. Progress adds the current fire factor each tick."
+      },
+      "extra_rules": [
+        "Normal fire mode: runs the crucible crafting manager recipes only (no food cooking).",
+        "Stoked fire mode: runs stoked crucible recipes; or destroys ONE item of the first stack whose item is flagged 'incinerated in crucible'; or explodes if it holds an explosive.",
+        "Cook is valid in stoked mode when any of: explosives present, a stoked recipe matches, or an incinerable stack exists."
+      ],
+      "block_hardness_resistance_note": "crucible: hardness 0.6, resistance 3.0 (read in CrucibleBlock)",
+      "tag": "read"
+    },
+    {
+      "id": "cooking_vessel_common",
+      "kind": "shared_rules",
+      "source": [
+        "btw.block.tileentity.CookingVesselTileEntity"
+      ],
+      "fields": {
+        "inventory_slots": 27,
+        "input_slots": [
+          0,
+          8
+        ],
+        "output_slots": [
+          9,
+          26
+        ],
+        "stack_limit": 64,
+        "cook_progress_needed": 4350,
+        "fire_factor_base": 5,
+        "fire_factor_per_adjacent_heat_block": 3,
+        "fire_factor_adjacent_positions": "8 blocks in the ring at the level below the vessel, excluding the block directly below",
+        "fire_factor_range": [
+          5,
+          29
+        ],
+        "fire_under_types": {
+          "0": "none, cook progress reset to 0 every tick",
+          "1": "normal fire: campfire(medium/large) or plain fire block directly below; ring counts the same fire kinds",
+          "2": "stoked fire directly below; ring counts stoked fire blocks only"
+        },
+        "stoked_cooldown_ticks": 20,
+        "stoked_cooldown_rule": "While stoked fire is below, progress runs and the cooldown is held at 20. When the fire goes back to normal fire, progress is paused (not advanced) for 20 ticks and reset to 0 when the cooldown ends. If the cooldown had already run out when stoked fire arrives, progress is reset to 0 first.",
+        "tilt_eject_stack_size": 8,
+        "tilt_rule": "When the vessel receives mechanical power it is tipped: progress is reset and each tick it ejects up to 8 items from the first occupied stack that is not a (fired) brick item toward the tilt facing, into the world when the target is air, replaceable or not solid. Bricks stay in because the kiln and brick uses need them to stay put (inferred reason).",
+        "max_player_interaction_distance_sq": 64.0,
+        "explosion": {
+          "trigger": "Stoked fire cook completes while the vessel holds any hellfire dust, TNT, gunpowder or blasting oil",
+          "power_per_hellfire_dust_stack_of_64": 10.0,
+          "power_formula": "10 * count / 64 for each of hellfire dust, gunpowder, blasting oil; TNT: if power < 4 set 4, then add 1 per TNT; clamp to [2, 10]",
+          "min_power": 2,
+          "max_power": 10,
+          "tnt_min_power_floor": 4,
+          "clears_inventory_and_removes_block": true,
+          "makes_fire": true
+        }
+      },
+      "tag": "read"
+    },
+    {
+      "id": "millstone",
+      "kind": "block_entity",
+      "tile_entity": "MillStone",
+      "source": [
+        "btw.block.tileentity.MillstoneTileEntity",
+        "btw.block.blocks.MillstoneBlock"
+      ],
+      "grind_time_ticks": 200,
+      "input_slots": 1,
+      "stack_limit": 1,
+      "needs_mechanical_power": true,
+      "contents_states": {
+        "0": "nothing",
+        "1": "normal grinding",
+        "2": "netherrack",
+        "3": "companion cube",
+        "4": "jammed (item has no recipe)"
+      },
+      "block_tick_rate": 10,
+      "progress_rule": "Counter goes up by 1 per tick while a valid input is inside and the block is mechanically on. Output appears when the counter reaches the grind time; counter resets when input is removed or has no recipe.",
+      "output_rule": "Output stacks are thrown out of the sides (random of 4 horizontal facings) with a small random velocity and a 10-tick pickup delay; the input is consumed whole (the single item).",
+      "netherrack_nausea": {
+        "interval_ticks": 40,
+        "effect_duration_ticks": 120,
+        "effect_level_index": 0,
+        "range_blocks_each_axis": 10.0,
+        "skips_creative_players": true,
+        "note": "Effect id is nausea (intermediary class_860.field_3174, inferred from name)."
+      },
+      "companion_cube_rule": "Grinding a whole companion cube (damage 0) plays a world event (id 2242) and a wolf whine when placed; grinding type 3.",
+      "interaction_distance_sq": 64.0,
+      "legacy": "Old saves held 3 input slots; they are migrated one item at a time into the single slot.",
+      "tag": "read"
+    },
+    {
+      "id": "hopper",
+      "kind": "block_entity",
+      "tile_entity": "Hopper",
+      "source": [
+        "btw.block.tileentity.HopperTileEntity",
+        "btw.block.blocks.HopperBlock"
+      ],
+      "inventory_slots": 19,
+      "slot_roles": {
+        "input": [
+          0,
+          8
+        ],
+        "output_and_storage": [
+          0,
+          17
+        ],
+        "filter": 18,
+        "note": "Filter slot is the last slot (index 18). Items can be taken from slots 0 to 17; the filter item decides which filter tag applies."
+      },
+      "stack_limit": 64,
+      "eject": {
+        "ticks_between_ejects": 3,
+        "max_items_per_eject": 8,
+        "needs_mechanical_power_on": true,
+        "picks": "a random occupied slot between 0 and 17",
+        "targets": "the block below: world (drops as item), minecart with hopper below, or an inventory block: chest/trapped chest -> add to chest; cauldron, crucible -> slots 0 to 8 only; other hopper -> slots 0 to 8 only and only when that hopper has no filter item; other inventories -> all slots",
+        "blocked_when": "target accepts nothing; the blocked flag clears when inventory changes"
+      },
+      "block_tick_rate": 10,
+      "xp_handling": {
+        "xp_capacity": 100,
+        "xp_eject_unit": 20,
+        "xp_drop_delay_ticks": 10,
+        "xp_drop_delay_random_extra": 3,
+        "rule": "Hopper with a (soul-sand) filter swallows xp orbs up to capacity; when powered it ejects orbs of 20 xp at the delay; it can feed xp into another hopper below (that hopper's xp room) or into an arcane vessel below if the vessel is not powered (vessel cap 1000).",
+        "filter_item_needed": "soul sand block (class_197.field_442, intermediary; inferred soul sand from name and use with souls)"
+      },
+      "soul_handling": {
+        "overload_soul_count": 8,
+        "chance_of_checking_for_possession_1_in": 8,
+        "possession_count_on_overload": 4,
+        "possession_search_radius": 16,
+        "rule": "Souls are gained when a loose item with a hopper soul recipe (hellfire dust, saw dust, brimstone: 3 recipes in HopperRecipeList, E1 owns them) is converted by a soul-sand-filtered hopper; every converted item adds one soul. Contained souls are spent when powered: for each soul a 1-in-8 roll tries to possess creatures near the hopper (1 creature, radius 16, hopper-filter-aware). At 8 or more souls the hopper breaks and possesses 4 creatures around it, unless a (soul-urn mould) block below it turns the souls into one soul urn."
+      },
+      "comparator_output": "Redstone comparator value looks at slots 0 to 7 only (stack fill ratio average, +1 if any stack).",
+      "tag": "read"
+    },
+    {
+      "id": "block_dispenser",
+      "kind": "block_entity",
+      "tile_entity": "BlockDispenser",
+      "source": [
+        "btw.block.tileentity.dispenser.BlockDispenserTileEntity",
+        "btw.block.blocks.BlockDispenserBlock"
+      ],
+      "inventory_slots": 16,
+      "stack_limit": 64,
+      "block_tick_rate": 4,
+      "rule": "Dispenses ONE item per trigger from the next occupied slot (cycles). Special dispense behaviours exist for broadhead arrows, dynamite, mortar application, rotted arrows and soul urns.",
+      "tag": "read"
+    },
+    {
+      "id": "pulley",
+      "kind": "block_entity",
+      "tile_entity": "Pulley",
+      "source": [
+        "btw.block.tileentity.PulleyTileEntity",
+        "btw.block.blocks.PulleyBlock",
+        "btw.block.blocks.AnchorBlock",
+        "btw.block.blocks.RopeBlock"
+      ],
+      "inventory_slots": 4,
+      "stack_limit": 64,
+      "rope_update_interval_ticks": 20,
+      "block_tick_rate": 10,
+      "rule": "Every 20 ticks, if no anchor entity is attached and redstone is off: mechanical power on = take a rope block from the column under the pulley back into the inventory (raise); power off and rope in inventory = place a rope block below (lower). Redstone power freezes it. Rope items are the only items it uses.",
+      "anchor_entity_speed_blocks_per_tick": 0.05,
+      "anchor_base_height": 0.375,
+      "platform_size_limit": "(unknown) not read; platform and anchor entity files not fully read",
+      "tag": "read"
+    },
+    {
+      "id": "turntable",
+      "kind": "block_entity",
+      "tile_entity": "Turntable",
+      "source": [
+        "btw.block.tileentity.TurntableTileEntity",
+        "btw.block.blocks.TurntableBlock"
+      ],
+      "ticks_to_rotate_by_index": [
+        10,
+        20,
+        40,
+        80,
+        200,
+        600,
+        1200,
+        2400,
+        6000,
+        12000,
+        24000
+      ],
+      "switch_settings": 4,
+      "switch_setting_to_ticks": [
+        {
+          "setting": 0,
+          "ticks": 10
+        },
+        {
+          "setting": 1,
+          "ticks": 20
+        },
+        {
+          "setting": 2,
+          "ticks": 40
+        },
+        {
+          "setting": 3,
+          "ticks": 80
+        }
+      ],
+      "switch_setting_note": "Right-click cycles the switch 0 to 3 (4 settings). Only indices 0 to 3 of the 11-entry table are reachable from the block; the longer entries are unused by the switch in 3.1.1. (read; inferred reachability)",
+      "rotate_height": 2,
+      "loaded_area_check_radius": 9,
+      "block_tick_rate": 10,
+      "rule": "Only runs when mechanically powered and the area within 9 blocks each axis is loaded. Each rotation moves up to 2 blocks above it that can rotate; blocks stacked above rotate while each block says it transmits rotation vertically; blocks attached to the sides of a block that transmits rotation horizontally swing around it. Redstone power reverses the direction. A crafting rotation counter is advanced for turntable recipes (E1).",
+      "client_effect": "Plays a quiet click each rotation interval (client side).",
+      "tag": "read"
+    },
+    {
+      "id": "loom",
+      "kind": "block_entity",
+      "tile_entity": "fcLoom",
+      "source": [
+        "btw.block.tileentity.LoomTileEntity",
+        "btw.block.blocks.LoomBlock"
+      ],
+      "process_time_ticks": 200,
+      "max_connected_looms": 17,
+      "max_connected_note": "Controller plus up to 16 attached looms in a row (the loop adds up to 16 after the controller). (read; inferred count)",
+      "inventory_slots_per_loom": 1,
+      "block_tick_rate": 10,
+      "rule": "A row of powered looms (same facing, each mechanically powered) forms one machine; the first one (controller) runs the loom crafting recipe over the items in all looms. A sound plays every 25 ticks. At 200 ticks one item is taken from each loom and the result is ejected from a random loom in the row toward its front.",
+      "tag": "read"
+    },
+    {
+      "id": "brick_oven",
+      "kind": "block_entity",
+      "tile_entity": "fcFurnaceBrick",
+      "source": [
+        "btw.block.tileentity.OvenTileEntity",
+        "btw.block.blocks.OvenBlock"
+      ],
+      "extends_vanilla_furnace": true,
+      "cook_time_multiplier": 4,
+      "fuel_burn_time_multiplier": 4,
+      "max_stored_fuel_burn_time": 14200,
+      "visual_fuel_level_increment": 1600,
+      "visual_sputter_fuel_level": 400,
+      "chance_of_fire_spread_per_tick": 0.01,
+      "fire_spread_target": "the block in front of the oven",
+      "rule": "Fuel is loaded into an 'unlit' reserve (up to the max stored burn time) and does not burn until the oven is lit by hand; once lit it burns the reserve. Fuel items taken: floor(room / burn time per item) items, and 1 item if room is smaller than one item but the visual fuel level is 2 or less. Cook time is the BTW furnace cook time times 4.",
+      "derived": {
+        "cook_time_formula": "400 << shift per item, times 4 (shift from SmeltingRecipeList: 0 default, 2 for unfired bricks, 3 for ore chunks)",
+        "cook_time_examples_ticks": {
+          "shift_0": 1600,
+          "shift_2": 6400,
+          "shift_3": 12800
+        },
+        "burn_time_formula": "item burn time * 2 (BTW furnace) * 4 (oven)",
+        "tag": "inferred"
+      },
+      "comparator_output": "15 when it has a cook item or an item in the input slot, else 0.",
+      "tag": "read"
+    },
+    {
+      "id": "furnace_vanilla_changes",
+      "kind": "shared_rules",
+      "source": [
+        "net.minecraft furnace tile entity (class_221) in output-server-release.patch"
+      ],
+      "fields": {
+        "burn_time_multiplier": 2,
+        "cook_time_base_ticks": 400,
+        "cook_time_rule": "400 shifted left by a per-recipe shift number (vanilla used a flat 200)",
+        "recipe_shifts_found": {
+          "unfired_nether_brick": 2,
+          "unfired_crude_brick": 2,
+          "iron_ore_chunk": 3,
+          "gold_ore_chunk": 3,
+          "all_other_recipes": "0 (inferred: the 3-argument smelting call is used and no shift is passed)"
+        },
+        "evidence": "javap of patched methods method_519 (burn time times 2) and getCookTimeForCurrentItem (400 << shift); SmeltingRecipeList add calls. Recipes themselves are E1.",
+        "tag": "read"
+      }
+    },
+    {
+      "id": "campfire",
+      "kind": "block_entity",
+      "tile_entity": "fcCampfire",
+      "source": [
+        "btw.block.tileentity.CampfireTileEntity",
+        "btw.block.blocks.CampfireBlock"
+      ],
+      "burn_time_multiplier_for_fuel": 8,
+      "fuel_add_rule": "burn countdown += fuel burn time * 8 * 2, capped at the max",
+      "max_burn_time": 6000,
+      "initial_burn_time_when_lit": 3200,
+      "warmup_ticks": 200,
+      "revert_to_small_below_burn_time": 400,
+      "blaze_above_burn_time": 4800,
+      "blaze_burnout_below_burn_time": 2400,
+      "smoulder_ticks": 6000,
+      "cook_ticks": 4800,
+      "food_burn_ticks": 1200,
+      "chance_of_fire_spread_per_tick": 0.05,
+      "chance_of_rain_extinguish_per_tick": 0.01,
+      "fire_levels": {
+        "1": "small: warmup under 200 ticks since lit, or less than 400 burn time left; cannot cook",
+        "2": "medium: normal; cooks at level 2 and above; also spreads fire at 5% per tick",
+        "3": "large (blaze): burn time above 4800 (stays large until it falls to 2400); burns down twice as fast; cooks and also burns food"
+      },
+      "rule": "Burn countdown goes down 1 per tick (2 at large). When it reaches 0 the fire is put out into a smouldering state for 6000 ticks (can be relit with new fuel). While lit at level 2 or 3 the held item cooks in 4800 ticks if it has a campfire recipe (recipes in SmeltingRecipeList, E1). At level 3 a held item that is not already burned meat turns to burned meat after 1200 ticks. Rain puts out the fire (1% per tick while rain falls on it).",
+      "tag": "read"
+    },
+    {
+      "id": "unfired_brick",
+      "kind": "block_entity",
+      "tile_entity": "fcUnfiredBrick",
+      "source": [
+        "btw.block.tileentity.UnfiredBrickTileEntity",
+        "btw.block.blocks.UnfiredBrickBlock"
+      ],
+      "cook_ticks": 11900,
+      "rain_decay_per_tick": 10,
+      "cook_stages": 8,
+      "needs_full_daylight": 15,
+      "rule": "Sun-bakes only at natural light 15 (open sky, daytime) and with no ground cover on top. Progress +1 per tick while baking; in rain, progress falls by 10 per tick. Visible stages 0 to 7 (8 stages). When done it becomes a fired crude brick via the block.",
+      "tag": "read"
+    },
+    {
+      "id": "cement",
+      "kind": "block_entity",
+      "tile_entity": "Cement",
+      "source": [
+        "btw.block.tileentity.CementTileEntity",
+        "btw.block.blocks.CementBlock"
+      ],
+      "ticks_to_dry": 12,
+      "ticks_to_partially_dry": 8,
+      "max_spread_distance": 16,
+      "default_dry_time_if_unsaved": 12,
+      "default_spread_dist_if_unsaved": 16,
+      "rule": "The block entity only stores dry time and spread distance; the drying and flowing steps run in CementBlock (not read in detail). (unknown: block tick delays of the flow)",
+      "tag": "read"
+    },
+    {
+      "id": "finite_torch",
+      "kind": "block_entity",
+      "tile_entity": "fcTorchFinite",
+      "source": [
+        "btw.block.tileentity.FiniteTorchTileEntity",
+        "btw.block.blocks.FiniteBurningTorchBlock"
+      ],
+      "max_burn_time": 24000,
+      "sputter_time": 600,
+      "chance_of_fire_spread_per_tick": 0.01,
+      "chance_of_rain_extinguish_per_tick": 0.01,
+      "rule": "Countdown of 1 per tick. Under 600 left the torch sputters (visual state). At 0, or by rain, it goes out into a burned-out unlit torch (only if a block within 32 can be reached for the world event; else it just sits at 0). 1% per tick it tries to spread fire to the block above.",
+      "tag": "read"
+    },
+    {
+      "id": "hamper",
+      "kind": "block_entity",
+      "tile_entity": "fcHamper",
+      "source": [
+        "btw.block.tileentity.HamperTileEntity",
+        "btw.block.tileentity.BasketTileEntity"
+      ],
+      "inventory_slots": 9,
+      "stack_limit": 64,
+      "full_update_interval_ticks": 200,
+      "lid_open_rate": 0.1,
+      "lid_close_rate": 0.2,
+      "keep_open_range": 8.0,
+      "tag": "read"
+    },
+    {
+      "id": "wicker_basket",
+      "kind": "block_entity",
+      "tile_entity": "fcBasket",
+      "source": [
+        "btw.block.tileentity.WickerBasketTileEntity"
+      ],
+      "max_storage_stacks": 4,
+      "tag": "read"
+    },
+    {
+      "id": "bark_box",
+      "kind": "block_entity",
+      "tile_entity": "fcBarkBox",
+      "source": [
+        "btw.block.tileentity.BarkBoxTileEntity"
+      ],
+      "storage": "one stack (storageStack field), fill level shown by stack size over the item's max stack size (read)",
+      "rule": "Basket-type storage that holds one stack and shows it.",
+      "tag": "read"
+    },
+    {
+      "id": "vase",
+      "kind": "block_entity",
+      "tile_entity": "Vase",
+      "source": [
+        "btw.block.tileentity.VaseTileEntity"
+      ],
+      "inventory_slots": 1,
+      "stack_limit": 1,
+      "tag": "read"
+    },
+    {
+      "id": "placed_tool",
+      "kind": "block_entity",
+      "tile_entity": "fcToolPlaced",
+      "source": [
+        "btw.block.tileentity.PlacedToolTileEntity"
+      ],
+      "rule": "Stores one placed tool item for display and return on break.",
+      "tag": "read"
+    },
+    {
+      "id": "anvil",
+      "kind": "block_entity",
+      "tile_entity": "fcAnvil",
+      "source": [
+        "btw.block.tileentity.AnvilTileEntity",
+        "btw.block.blocks.AnvilBlock"
+      ],
+      "mould_slots": 16,
+      "mould_grid": [
+        4,
+        4
+      ],
+      "mould_storage": "16-bit field, one bit per slot of the 4 by 4 grid; ejecting drops one mould item per set bit",
+      "block_hardness": 50.0,
+      "block_resistance": 10.0,
+      "note": "The soulforged-steel anvil is a crafting surface; soulforge recipe list is E1.",
+      "tag": "read"
+    },
+    {
+      "id": "arcane_vessel",
+      "kind": "block_entity",
+      "tile_entity": "fcArcaneVessel",
+      "source": [
+        "btw.block.tileentity.ArcaneVesselTileEntity",
+        "btw.block.blocks.ArcaneVesselBlock",
+        "btw.block.blocks.VesselBlock"
+      ],
+      "max_contained_xp": 1000,
+      "temple_xp_range": [
+        200,
+        255
+      ],
+      "temple_xp_note": "Random 200 to 255 in temple chests (nextInt(56) + 200); the constant MAX_TEMPLE_EXPERIENCE is 256 (exclusive).",
+      "max_visual_level": 10,
+      "xp_eject_unit": 20,
+      "two_xp_kinds": "regular xp and dragon xp are stored separately; dragon xp spills first",
+      "block_hardness": 3.5,
+      "block_resistance": 10.0,
+      "rule": "Swallows xp orbs (cap 1000 total). When mechanically powered it tips and spills orbs of up to 20 xp toward its tilt facing. On break it drops all stored xp as 20-xp orbs.",
+      "tag": "read"
+    },
+    {
+      "id": "infernal_enchanter",
+      "kind": "block_entity",
+      "tile_entity": "fcInfernalEnchanter",
+      "source": [
+        "btw.block.tileentity.InfernalEnchanterTileEntity",
+        "btw.block.blocks.InfernalEnchanterBlock",
+        "btw.inventory.container.InfernalEnchanterContainer"
+      ],
+      "block_hardness": 100.0,
+      "block_explosion_resistance": 2000.0,
+      "bookshelf_check_distance": {
+        "horizontal": 8,
+        "vertical_up": 8,
+        "vertical_down": 8
+      },
+      "max_enchantment_power_level": 5,
+      "enchant_cost_ladder_by_max_power": {
+        "1": [
+          30
+        ],
+        "2": [
+          15,
+          30
+        ],
+        "3": [
+          10,
+          20,
+          30
+        ],
+        "4": [
+          8,
+          15,
+          23,
+          30
+        ],
+        "5": [
+          6,
+          12,
+          18,
+          24,
+          30
+        ]
+      },
+      "enchant_cost_ladder_rule": "For max power level n the costs rise in n steps to 30 levels; a per-item multiplier then adds (multiplier - 1) * 30 to each rung (lines ~201 on). Item cost multiplier and base cost come from the item's infernal limits (items.json).",
+      "interaction_distance": 8.0,
+      "max_time_between_candle_flame_updates": 10,
+      "candle_effect_range": 4.5,
+      "slots": {
+        "scroll": 1,
+        "item": 1
+      },
+      "note": "The block entity only draws four candle flames when a player is within 4.5 blocks; the enchanting rules are in the container and item enchantment classes. Enchantment ids, scroll types and infernal enchantment list belong to E4.",
+      "tag": "read"
+    },
+    {
+      "id": "kiln",
+      "kind": "block_machine",
+      "source": [
+        "btw.block.blocks.KilnBlock",
+        "btw.crafting.recipe.KilnRecipeList",
+        "btw.crafting.manager.KilnCraftingManager"
+      ],
+      "base_tick_rate_range": [
+        40,
+        160
+      ],
+      "base_tick_rate_formula": "120 * (8 - n) / 8 + 40 where n = stoked fire blocks in the 8-ring one level below the kiln (0 to 8)",
+      "tick_rate_at_n": {
+        "0": 160,
+        "8": 40
+      },
+      "cook_steps": 16,
+      "cook_step_rule": "Cook counter lives in block metadata (0 to 15). One scheduled update per step; at counter 15 the block above is cooked. Each wait is base tick rate * cook-time multiplier of the block above.",
+      "cook_time_multiplier_constants": {
+        "clay_class": 4,
+        "ore_class": 8,
+        "default_when_not_given": 1
+      },
+      "total_ticks_formula": "16 * base tick rate * multiplier",
+      "total_ticks_examples": {
+        "multiplier_4_best_fire": 2560,
+        "multiplier_4_no_ring": 10240,
+        "multiplier_8_best_fire": 5120,
+        "multiplier_8_no_ring": 20480,
+        "tag": "inferred"
+      },
+      "kilnable_input_multiplier_counts": {
+        "4": 9,
+        "8": 9,
+        "1_default": 4,
+        "total": 22
+      },
+      "integrity_rule": "Needs at least 3 loose-brick or kiln blocks among the 5 faces of the block being cooked (not counting the face toward the kiln). Needs stoked fire directly below the kiln block, otherwise the kiln reverts to a loose brick block.",
+      "fire_requirement": "stoked fire directly below the kiln block (created by a bellows over a hibachi fire)",
+      "block_hardness": 2.0,
+      "block_resistance": 10.0,
+      "tag": "read"
+    },
+    {
+      "id": "hibachi",
+      "kind": "block_machine",
+      "source": [
+        "btw.block.blocks.HibachiBlock"
+      ],
+      "tick_rate": 4,
+      "block_hardness": 3.5,
+      "rule": "Lights a fire block on top when it gets a redstone signal (itself or the block above); puts it out when the signal ends. Lit state is bit 4 of metadata. Fire above it burns forever (no fuel). It extinguishes other fire above it only when it is not lit. A bellows blowing over fire above a lit hibachi turns the fire into stoked fire.",
+      "tag": "read"
+    },
+    {
+      "id": "stoked_fire",
+      "kind": "block_machine",
+      "source": [
+        "btw.block.blocks.StokedFireBlock"
+      ],
+      "tick_rate": 42,
+      "light_value": 1.0,
+      "fire_properties": [
+        60,
+        0
+      ],
+      "reverts_to_normal_fire_at_metadata": 3,
+      "random_extra_delay": 10,
+      "tries_to_destroy_neighbours_with_fire_chance": [
+        300,
+        250
+      ],
+      "rule": "Created by a bellows. Each update (about 42 ticks plus up to 9) it adds 1 to a counter in metadata; at 3 it turns back into plain fire. Needs a lit hibachi below it if there is one, else it vanishes. Turns a loose brick block above it into a kiln block. Tries to burn adjacent blocks (chance numbers 300 for sides, 250 for above and below, read).",
+      "tag": "read"
+    },
+    {
+      "id": "bellows",
+      "kind": "block_machine",
+      "source": [
+        "btw.block.blocks.BellowsBlock"
+      ],
+      "tick_rate": 35,
+      "contracted_height": 0.6875,
+      "blow_item_strength": 0.2,
+      "blow_range_blocks": 3,
+      "fire_stoke_reach": 3,
+      "fire_stoke_rule": "On each blow, along 3 blocks in front it stokes plain or stoked fire in the line and on both sides, but ONLY when a hibachi sits directly below that fire block. Stoked fire already there has its counter reset to 0. Stops at the first solid, non-fire block.",
+      "item_blow_distance_levels": {
+        "short": 1,
+        "medium": 2,
+        "long": 3,
+        "note": "which items belong to which level: tags Filtering.shortBlowDistance and similar (see E1 or tag data)"
+      },
+      "needs_mechanical_power": true,
+      "blow_rule": "Mechanical power turns on: contracts and blows (stokes fires, pushes light items). Power off: lifts colliding entities.",
+      "tag": "read"
+    },
+    {
+      "id": "saw",
+      "kind": "block_machine",
+      "source": [
+        "btw.block.blocks.SawBlock",
+        "btw.crafting.manager.SawCraftingManager"
+      ],
+      "power_change_tick_rate": 10,
+      "saw_tick_base": 20,
+      "saw_tick_random_extra": 4,
+      "saw_tick_range": [
+        20,
+        23
+      ],
+      "entity_damage": 4,
+      "chopping_block_damage_multiplier": 3,
+      "blade": {
+        "length": 0.625,
+        "width": 0.015625,
+        "height": 0.25,
+        "base_height": 0.75
+      },
+      "needs_mechanical_power": true,
+      "block_hardness": 2.0,
+      "harvest_tool_level": 2,
+      "rule": "Powered, it saws the block in front (facing) every 20 to 23 ticks: breaks it by the block's own saw rule, or turns it into the recipe output (saw recipes are E1). Some blocks break the saw instead. Living entities touching the blade take 4 damage (12 on a chopping block). Power state flips take 10 ticks.",
+      "saw_damage_source": "saw (named damage source); chopping-block variant when the block in front is the chopping block aesthetic block (metadata 12 or 13)",
+      "tag": "read"
+    },
+    {
+      "id": "hand_crank",
+      "kind": "block_machine",
+      "source": [
+        "btw.block.blocks.HandCrankBlock"
+      ],
+      "tick_rate": 3,
+      "delay_before_reset": 15,
+      "hunger_threshold_food_level_above": 18,
+      "exhaustion_per_use": 1.0,
+      "block_hardness": 0.5,
+      "rule": "A player with food level above 18 can crank it (costs 1.0 exhaustion times the hunger-intensive-action multiplier). It then sits in a powered state for several steps (states 1 to 6 of metadata, each step 3+state ticks, last about 15 ticks) before resetting. If it would overpower the network it breaks.",
+      "tag": "read"
+    },
+    {
+      "id": "gear_box",
+      "kind": "block_machine",
+      "source": [
+        "btw.block.blocks.GearBoxBlock",
+        "btw.block.blocks.RedstoneClutchBlock"
+      ],
+      "tick_rate": 10,
+      "turn_on_tick_rate": 10,
+      "turn_off_tick_rate": 9,
+      "rule": "A gear box takes power from an axle on one side and passes it out of the other sides through axles. Redstone clutch variant is a gear box that is turned off by a redstone signal. See E9 for the network rules.",
+      "tag": "read"
+    },
+    {
+      "id": "axle",
+      "kind": "block_machine",
+      "source": [
+        "btw.block.blocks.AxleBlock",
+        "btw.block.blocks.AxlePowerSourceBlock"
+      ],
+      "tick_rate": 1,
+      "power_level_bits": 2,
+      "power_level_values": "Level 0 to 3 in metadata bits 0 and 1 (bits 2 and up hold the axis); read: setPowerLevelInMetadata masks with 3. Level 3 is simply the axle next to a source (a source offers 4, each axle passes on one less); it does NOT mean overpowered. Overpower is a separate storm event of the wind mills, see the wind_mill entry. Level and propagation rules: docs/power-rules.md on the E9 branch (PR 10).",
+      "axle_width": 0.25,
+      "block_hardness": 2.0,
+      "note": "Power source axle is the block a wind mill or water wheel sits in the middle of. Network rules in E9.",
+      "tag": "read"
+    },
+    {
+      "id": "screw_pump",
+      "kind": "block_machine",
+      "source": [
+        "btw.block.blocks.ScrewPumpBlock"
+      ],
+      "tick_rate": 20,
+      "start_source_check_distance": 128,
+      "neighbour_change_source_check_distance": 4,
+      "random_source_check_distance_table": [
+        {
+          "roll_values": [
+            0,
+            0
+          ],
+          "chance_in_32": 1,
+          "blocks": 512
+        },
+        {
+          "roll_values": [
+            1,
+            2
+          ],
+          "chance_in_32": 2,
+          "blocks": 256
+        },
+        {
+          "roll_values": [
+            3,
+            6
+          ],
+          "chance_in_32": 4,
+          "blocks": 128
+        },
+        {
+          "roll_values": [
+            7,
+            14
+          ],
+          "chance_in_32": 8,
+          "blocks": 64
+        },
+        {
+          "roll_values": [
+            15,
+            31
+          ],
+          "chance_in_32": 17,
+          "blocks": 32
+        }
+      ],
+      "random_roll": 32,
+      "water_levels": 8,
+      "rule": "Powered, it pumps water upward: it puts water of height 7 into the block above if there is no water and a source is found within the check distance (jammed otherwise); if water is already there it lowers the height by 1 (when height is 2 to 7). Source checks use a random longer search 1 in 32 times so big lakes still work.",
+      "tag": "read"
+    },
+    {
+      "id": "lens",
+      "kind": "block_machine",
+      "source": [
+        "btw.block.blocks.LensBlock",
+        "btw.block.blocks.DetectorLogicBlock",
+        "btw.block.blocks.GlowingDetectorLogicBlock"
+      ],
+      "max_range": 128,
+      "tick_rate": 1,
+      "min_trigger_light_value": 12.0,
+      "lit_if_source_light_at_least": 8,
+      "beam_source_light_above": 12.0,
+      "rule": "Reads the light level of the block behind it (>= 8 turns it on) and projects a beam of detector-logic blocks up to 128 blocks in front.",
+      "tag": "read"
+    },
+    {
+      "id": "detector",
+      "kind": "block_machine",
+      "source": [
+        "btw.block.blocks.DetectorBlock"
+      ],
+      "tick_rate": 4,
+      "tag": "read"
+    },
+    {
+      "id": "buddy_block",
+      "kind": "block_machine",
+      "source": [
+        "btw.block.blocks.BuddyBlock"
+      ],
+      "tick_rate": 5,
+      "tag": "read"
+    },
+    {
+      "id": "soulforge",
+      "kind": "block_machine",
+      "source": [
+        "btw.block.blocks.SoulforgeBlock",
+        "btw.inventory.container.SoulforgeContainer",
+        "btw.crafting.manager.SoulforgeCraftingManager"
+      ],
+      "crafting_grid": [
+        4,
+        4
+      ],
+      "crafting_grid_slots": 16,
+      "block_hardness": 3.5,
+      "note": "No block entity: the grid exists only while the container is open; items in it are returned on close (read from container class; (inferred) from vanilla workbench pattern). Dormant soulforge is the unlit form.",
+      "tag": "read"
+    },
+    {
+      "id": "wind_mill",
+      "kind": "power_source_entity",
+      "source": [
+        "btw.entity.mechanical.source.WindMillEntity"
+      ],
+      "size_blocks": {
+        "width": 12.8,
+        "height": 12.8,
+        "depth": 0.8
+      },
+      "max_damage": 160,
+      "rotation_per_tick": {
+        "normal": -0.12,
+        "storm": -2.0,
+        "nether": -0.07
+      },
+      "full_update_every_ticks": 20,
+      "updates_to_overpower": 30,
+      "needed_free_area_half_extent": 6,
+      "needed_free_area_note": "13 by 13 square (offsets -6 to 6), every block except the centre must be air-like (isAirBlock check) (read)",
+      "rule": "Outside the nether and the end it turns when it can see the sky; in rain or thunder (precipitating at its position) it is overpowered: it spins 2.0 per tick and after 30 full updates (30 * 20 ticks = 600 ticks) it overpowers: on each update it breaks the first machine at each end of its axle line (a gear box only if it is on; hand crank and vessel ignore it; plain axles in between do not stop it; per docs/power-rules.md on PR 10, the code here only shows the timer and the call into the axle overpower method). In the nether it turns slowly (-0.07) and in the end it does not turn. Blades colours stored in 4 values; dye or dung right-click changes the next blade colour, 0 to 15 dye metadata and 12 for dung.",
+      "dimension_note": "field_4791 is the dimension id: -1 nether, 1 end (inferred from use)",
+      "overpower_ticks_inferred": 600,
+      "tag": "read"
+    },
+    {
+      "id": "vertical_wind_mill",
+      "kind": "power_source_entity",
+      "source": [
+        "btw.entity.mechanical.source.VerticalWindMillEntity"
+      ],
+      "size_blocks": {
+        "width": 8.8,
+        "height": 6.8
+      },
+      "max_damage": 160,
+      "rotation_per_tick": {
+        "normal": -0.12,
+        "storm": -2.0,
+        "nether": -0.07
+      },
+      "full_update_every_ticks": 20,
+      "updates_to_overpower": 30,
+      "needed_free_area": {
+        "x": 4,
+        "z": 4,
+        "y": 3,
+        "note": "9 by 7 by 9 box around the centre column (offsets -4..4 horizontally, -3..3 vertically), all free except the centre column (read)"
+      },
+      "axle_column_length": 7,
+      "axle_column_note": "A vertical axle column of 7 blocks (centre -3 to +3) must be vertical axles, and it only provides power if none of them is already powered by something else (read)",
+      "rule": "Same speeds as the wind mill. Needs sky visibility and has 8 blade colours.",
+      "tag": "read"
+    },
+    {
+      "id": "water_wheel",
+      "kind": "power_source_entity",
+      "source": [
+        "btw.entity.mechanical.source.WaterWheelEntity"
+      ],
+      "size_blocks": {
+        "width": 4.8,
+        "height": 4.8,
+        "depth": 0.8
+      },
+      "max_damage": 160,
+      "rotation_per_tick": 0.25,
+      "full_update_every_ticks": 20,
+      "needed_free_area_note": "5 by 5 around the centre (offsets -2 to 2) must be valid blocks for a water wheel to occupy (air or water) (read: isValidBlockForWaterWheelToOccupy; details unread)",
+      "rule": "Turns by water flow: flowing water 2 blocks below the centre with flow along the wheel plane above 0.33 in magnitude sets +-0.25; water at the two side positions (distance 2 along the wheel plane at centre height) each adds -0.25 or +0.25; result is clamped to +-0.25. Never overpowered.",
+      "tag": "read"
+    },
+    {
+      "id": "moving_platform",
+      "kind": "entity_machine",
+      "source": [
+        "btw.entity.mechanical.platform.MovingPlatformEntity",
+        "btw.entity.mechanical.platform.MovingAnchorEntity",
+        "btw.entity.mechanical.platform.BlockLiftedByPlatformEntity"
+      ],
+      "anchor_speed_blocks_per_tick": 0.05,
+      "note": "Platform block and rope/pulley/anchor interplay. Size limits, carried-block rules and what blocks a platform are (unknown), not read in this pass.",
+      "tag": "read"
+    }
+  ]
+}

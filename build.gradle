@@ -66,15 +66,23 @@ repositories {
     minecraft.mavenizer(it)
     maven fg.forgeMaven
     maven fg.minecraftLibsMaven
-    // Needed for JEI
-    // maven { url = 'https://maven.blamejared.com/' }
+    // JEI (optional dependency) comes from the Modrinth maven (maven.blamejared.com is not reachable from the cloud workspace).
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
 }
 
 dependencies {
     // Minecraft/Forge itself
     implementation minecraft.dependency("net.minecraftforge:forge:$minecraft_version-$forge_version")
-    // A 3rd party mod, which needs to be deobfuscated from SRG names to the mappings we're using
-    // implementation renamer.dependency('mezz.jei:jei-1.20.1-forge:15.20.0.129')
+    // JEI is an OPTIONAL dependency (owner decision, docs/DECISIONS.md). compileOnly: the built jar never bundles it and
+    // mods.toml does not require it. No mod code may touch JEI classes outside one optional plugin class.
+    // The Modrinth jar is SRG-named, so it goes through the renamer. 8v3RFqan = JEI 15.75.0.244 for 1.20.1 Forge.
+    // Only ONE renamer.dependency call: a second call makes a second rename task that compileJava does not depend on.
+    // Not on the dev runtime classpath: JEI 15.75 needs a second mod (mezz_config) and the headless GameTest run failed
+    // without it (ran). To see JEI in a dev client, put the JEI and mezz_config jars into run/mods by hand.
+    compileOnly renamer.dependency('maven.modrinth:jei:8v3RFqan')
     // annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
 
     // Plain JUnit tests for pure logic (no Minecraft classes, so no game bootstrap needed).

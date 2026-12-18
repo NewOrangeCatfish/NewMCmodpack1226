@@ -18,7 +18,7 @@ Goal: re-make Better Than Wolves (BTW) natively for Minecraft 1.20.1 Forge as ne
 - Decision 2: write new code from the ideas. BTW CE (CC BY 4.0) is the specification and may be read. Translate only small self-contained pure-logic pieces, with credit.
 
 ## Toolchain (verified in the cloud workspace)
-- Forge 1.20.1-47.4.29, ForgeGradle 7, Gradle 9.8.2, Java 17 toolchain. ForgeGradle also needs a JDK 8 installed (setup script does it; `api.foojay.io` is blocked).
+- Forge 1.20.1-47.4.29, ForgeGradle 7, Gradle 9.8.2, Java 17 toolchain. ForgeGradle also needs a JDK 8 and a JDK 25 installed (ForgeGradle 7.0.42 runs its Mavenizer tool on 25; setup script does it; `api.foojay.io` is blocked).
 - Build: `JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 PATH=/usr/lib/jvm/java-17-openjdk-amd64/bin:$PATH ./gradlew build --no-daemon` (about 6 minutes on 2 cores).
 - Data extraction: `tools/decompile_btw.sh` (see `docs/DATA_EXTRACTION.md`).
 

@@ -1,0 +1,1860 @@
+{
+ "system": "stoked_crucible",
+ "description": "Crucible recipes that need a stoked fire (melting tools, armour, glass, ingots).",
+ "semantics": [
+  "Same matching rules as cauldron (read)."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.CrucibleRecipeList"
+ ],
+ "row_count": 116,
+ "distinct_call_sites": 116,
+ "rows": [
+  {
+   "inputs": [
+    {
+     "item": "vanilla:gold_pickaxe",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_ingot",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:gold_axe",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:gold_sword",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:gold_hoe",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:gold_shovel",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:gold_helmet",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 30
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:gold_chestplate",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 48
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:gold_leggings",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 42
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:gold_boots",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 24
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:clock",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:powered_rail",
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 1
+    },
+    {
+     "item": "btw:ironNugget",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:gold_block",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_ingot",
+     "count": 9
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:ocularOfEnder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:enderSpectacles",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 11
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:goldenDung",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:redstoneLatch",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:redstoneClutch",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:noteblock",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:dormandSoulforge",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 60
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:lightningRod",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:gold_horse_armor",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_ingot",
+     "count": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:stone_pressure_plate",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:wooden_pressure_plate",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:hopper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:mail",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:bucket",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:lava_bucket",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:water_bucket",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:milk_bucket",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:cementBucket",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:iron_pickaxe",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:iron_ingot",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:iron_axe",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:iron_sword",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:iron_hoe",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:iron_shovel",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:iron_helmet",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 30
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:iron_chestplate",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 48
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:iron_leggings",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 42
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:iron_boots",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 24
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:chain_helmet",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 13
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:chain_chestplate",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 21
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:chain_leggings",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 19
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:chain_boots",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 11
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:compass",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:iron_door",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:iron_ingot",
+     "count": 4
+    },
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:map",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:shears",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:detector_rail",
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 2
+    },
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:woodenDetectorRail",
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 2
+    },
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:steelDetectorRail",
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 2
+    },
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 1
+    },
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:pulley",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 12
+    },
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:saw",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:iron_ingot",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:iron_block",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:iron_ingot",
+     "count": 9
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:minecart",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 30
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:minecart_chest",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 36
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:minecart_furnace",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 30
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:rail_block",
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:iron_bars",
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 18
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:cauldron",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 42
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:cauldron",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 42
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:screw",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 20
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:screwPump",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 20
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:gimpHelmet",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:gimpChest",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:gimpLeggings",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:gimpBoots",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:anvil_block",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 42
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:tripwire_hook",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:ironChisel",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:metalFragment",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:pistonShovel",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 36
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:ironSpike",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:iron_horse_armor",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:iron_ingot",
+     "count": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:chest",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:diamondArmorPlate",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:diamondIngot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:diamondChisel",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:diamondIngot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:diamondShears",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:diamondIngot",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:diamond_pickaxe",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:diamondIngot",
+     "count": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:diamond_axe",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:diamondIngot",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:diamond_sword",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:diamondIngot",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:diamond_hoe",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:diamondIngot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:diamond_shovel",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:diamondIngot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:diamond_helmet",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:diamondIngot",
+     "count": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:diamond_chestplate",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:diamondIngot",
+     "count": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:diamond_leggings",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:diamondIngot",
+     "count": 7
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:diamond_boots",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:diamondIngot",
+     "count": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:diamond_horse_armor",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:diamondIngot",
+     "count": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:diamondIngot",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:diamondIngot",
+     "count": 9
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:battleaxe",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:steelAxe",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:steelPickaxe",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:mattock",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:steelSword",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:steelHoe",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:steelShovel",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:steelArmorPlate",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:plateHelmet",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 10
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:plateBreastplate",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 14
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:plateLeggings",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:plateBoots",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:broadheadArrowHead",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:steelNugget",
+     "count": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:broadheadArrow",
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:steelNugget",
+     "count": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:aestheticOpaque",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:soulforgedSteelBlock",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 16
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:tuningFork",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:steelPressurePlate",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 2
+    },
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:aestheticNonOpaque",
+     "count": 1,
+     "meta": 12
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:steelNugget",
+     "count": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 9
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_ingot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 9
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:iron_ingot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:steelNugget",
+     "count": 9
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:iron_ingot",
+     "count": 1
+    },
+    {
+     "item": "btw:coalDust",
+     "count": 1
+    },
+    {
+     "item": "btw:soulUrn",
+     "count": 1
+    },
+    {
+     "item": "btw:soulFlux",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:emerald",
+     "count": 1
+    },
+    {
+     "item": "btw:soulSandPile",
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:emeraldPile",
+     "count": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:diamond",
+     "count": 1
+    },
+    {
+     "item": "btw:soulSandPile",
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:diamondPile",
+     "count": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:nether_quartz",
+     "count": 1
+    },
+    {
+     "block": "vanilla:sand_block",
+     "count": 16
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:glass_block",
+     "count": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:glass_pane",
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:glass_block",
+     "count": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:glass_bottle",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:glass_pane",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CrucibleRecipeList.addRecipes"
+  }
+ ]
+}

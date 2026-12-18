@@ -1,0 +1,1354 @@
+{
+ "system": "soulforge",
+ "description": "Soulforge recipes: a 4x4 grid.",
+ "semantics": [
+  "pattern rows can be up to 4 characters, up to 4 rows (read: SoulforgeRecipeList patterns)."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.CraftingRecipeList",
+  "btw.crafting.recipe.SoulforgeRecipeList"
+ ],
+ "row_count": 66,
+ "distinct_call_sites": 29,
+ "rows": [
+  {
+   "output": {
+    "block": "vanilla:stone_brick",
+    "count": 12,
+    "meta": 3
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####",
+    "#  #",
+    "#  #",
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_brick",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_brick",
+    "count": 3,
+    "meta": 3
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####",
+    "#  #",
+    "#  #",
+    "####"
+   ],
+   "key": {
+    "#": {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_brick",
+    "count": 12,
+    "meta": 7
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####",
+    "#  #",
+    "#  #",
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_brick",
+     "count": 1,
+     "meta": 4
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_brick",
+    "count": 3,
+    "meta": 7
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####",
+    "#  #",
+    "#  #",
+    "####"
+   ],
+   "key": {
+    "#": {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 1
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_brick",
+    "count": 12,
+    "meta": 11
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####",
+    "#  #",
+    "#  #",
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_brick",
+     "count": 1,
+     "meta": 8
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:stone_brick",
+    "count": 3,
+    "meta": 11
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####",
+    "#  #",
+    "#  #",
+    "####"
+   ],
+   "key": {
+    "#": {
+     "item": "btw:stoneBrick",
+     "count": 1,
+     "meta": 2
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addAlternateVanillaRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:stoneSidingAndCorner",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_block",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:stoneMouldingAndDecorative",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:stoneSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:stoneSidingAndCorner",
+    "count": 8,
+    "meta": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:stoneMouldingAndDecorative",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:midStrataStoneSidingAndCorner",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_block",
+     "count": 1,
+     "meta": 1
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:midStrataStoneMouldingAndDecorative",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:midStrataStoneSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:midStrataStoneSidingAndCorner",
+    "count": 8,
+    "meta": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:midStrataStoneMouldingAndDecorative",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:deepStrataStoneSidingAndCorner",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_block",
+     "count": 1,
+     "meta": 2
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:deepStrataStoneMouldingAndDecorative",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:deepStrataStoneSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:deepStrataStoneSidingAndCorner",
+    "count": 8,
+    "meta": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:deepStrataStoneMouldingAndDecorative",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:stoneBrickSidingAndCorner",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_brick",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:stoneBrickMouldingAndDecorative",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:stoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:stoneBrickSidingAndCorner",
+    "count": 8,
+    "meta": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:stoneBrickMouldingAndDecorative",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:midStrataStoneBrickSidingAndCorner",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_brick",
+     "count": 1,
+     "meta": 4
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:midStrataStoneBrickMouldingAndDecorative",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:midStrataStoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:midStrataStoneBrickSidingAndCorner",
+    "count": 8,
+    "meta": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:midStrataStoneBrickMouldingAndDecorative",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:deepStrataStoneBrickSidingAndCorner",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_brick",
+     "count": 1,
+     "meta": 8
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:deepStrataStoneBrickMouldingAndDecorative",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:deepStrataStoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:deepStrataStoneBrickSidingAndCorner",
+    "count": 8,
+    "meta": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:deepStrataStoneBrickMouldingAndDecorative",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:whiteStoneSidingAndCorner",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:whiteStone",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:whiteStoneMouldingAndDecorative",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:whiteStoneSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:whiteStoneSidingAndCorner",
+    "count": 8,
+    "meta": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:whiteStoneMouldingAndDecorative",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:whiteStoneBrickSidingAndCorner",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:whiteStoneBrick",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:whiteStoneBrickMouldingAndDecorative",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:whiteStoneBrickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:whiteStoneBrickSidingAndCorner",
+    "count": 8,
+    "meta": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:whiteStoneBrickMouldingAndDecorative",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:netherBrickSidingAndCorner",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:nether_bricks",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:netherBrickMouldingAndDecorative",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:netherBrickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:netherBrickSidingAndCorner",
+    "count": 8,
+    "meta": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:netherBrickMouldingAndDecorative",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:brickSidingAndCorner",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:bricks",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:brickMouldingAndDecorative",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:brickSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:brickSidingAndCorner",
+    "count": 8,
+    "meta": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:brickMouldingAndDecorative",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:sandstoneSidingAndCorner",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:sandstone",
+     "count": 1,
+     "meta": 32767
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:sandstoneMouldingAndDecorative",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:sandstoneSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:sandstoneSidingAndCorner",
+    "count": 8,
+    "meta": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:sandstoneMouldingAndDecorative",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:quartzSidingAndCorner",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:quartz_block",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:quartzMouldingAndDecorative",
+    "count": 8,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:quartzSidingAndCorner",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "block": "btw:quartzSidingAndCorner",
+    "count": 8,
+    "meta": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:quartzMouldingAndDecorative",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addSubBlockRecipesOfType"
+  },
+  {
+   "output": {
+    "item": "btw:steelSword",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#",
+    "#",
+    "#",
+    "X"
+   ],
+   "key": {
+    "#": {
+     "item": "btw:soulforgedSteelIngot"
+    },
+    "X": {
+     "tag": "highQualityToolHandles"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:steelShovel",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#",
+    "X",
+    "X",
+    "X"
+   ],
+   "key": {
+    "#": {
+     "item": "btw:soulforgedSteelIngot"
+    },
+    "X": {
+     "tag": "highQualityToolHandles"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:steelPickaxe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    " X ",
+    " X ",
+    " X "
+   ],
+   "key": {
+    "#": {
+     "item": "btw:soulforgedSteelIngot"
+    },
+    "X": {
+     "tag": "highQualityToolHandles"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:mattock",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    " ###",
+    "# X ",
+    "  X ",
+    "  X "
+   ],
+   "key": {
+    "#": {
+     "item": "btw:soulforgedSteelIngot"
+    },
+    "X": {
+     "tag": "highQualityToolHandles"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:steelHoe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##",
+    " X",
+    " X",
+    " X"
+   ],
+   "key": {
+    "#": {
+     "item": "btw:soulforgedSteelIngot"
+    },
+    "X": {
+     "tag": "highQualityToolHandles"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:battleaxe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "#X#",
+    " X ",
+    " X "
+   ],
+   "key": {
+    "#": {
+     "item": "btw:soulforgedSteelIngot"
+    },
+    "X": {
+     "tag": "highQualityToolHandles"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:steelAxe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "# ",
+    "#X",
+    " X",
+    " X"
+   ],
+   "key": {
+    "#": {
+     "item": "btw:soulforgedSteelIngot"
+    },
+    "X": {
+     "tag": "highQualityToolHandles"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:plateHelmet",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####",
+    "#  #",
+    "#  #",
+    " XX "
+   ],
+   "key": {
+    "#": {
+     "item": "btw:soulforgedSteelIngot"
+    },
+    "X": {
+     "item": "btw:steelArmorPlate"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:plateBreastplate",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X  X",
+    "####",
+    "####",
+    "####"
+   ],
+   "key": {
+    "#": {
+     "item": "btw:soulforgedSteelIngot"
+    },
+    "X": {
+     "item": "btw:steelArmorPlate"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:plateLeggings",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####",
+    "X##X",
+    "X  X",
+    "X  X"
+   ],
+   "key": {
+    "#": {
+     "item": "btw:soulforgedSteelIngot"
+    },
+    "X": {
+     "item": "btw:steelArmorPlate"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:plateBoots",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    " ## ",
+    " ## ",
+    "#XX#"
+   ],
+   "key": {
+    "#": {
+     "item": "btw:soulforgedSteelIngot"
+    },
+    "X": {
+     "item": "btw:steelArmorPlate"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:broadheadArrowHead",
+    "count": 2
+   },
+   "shape": "shaped",
+   "pattern": [
+    " # ",
+    " # ",
+    "###",
+    " # "
+   ],
+   "key": {
+    "#": {
+     "item": "btw:steelNugget"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:steelPressurePlate",
+    "count": 2
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####",
+    " rr "
+   ],
+   "key": {
+    "#": {
+     "item": "btw:soulforgedSteelIngot"
+    },
+    "r": {
+     "item": "btw:redstoneLatch"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:detectorBlock",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####",
+    "XTTX",
+    "#YY#",
+    "#YY#"
+   ],
+   "key": {
+    "#": {
+     "tag": "stoneBrickItems"
+    },
+    "X": {
+     "item": "btw:redstoneEye"
+    },
+    "Y": {
+     "item": "vanilla:redstone"
+    },
+    "T": {
+     "block": "vanilla:lit_redstone_torch"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:blockDispenser",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####",
+    "#ZZ#",
+    "YTTY",
+    "YXXY"
+   ],
+   "key": {
+    "#": {
+     "tag": "mossyCobblestones"
+    },
+    "X": {
+     "item": "vanilla:redstone"
+    },
+    "Y": {
+     "tag": "stoneBrickItems"
+    },
+    "Z": {
+     "item": "btw:soulUrn"
+    },
+    "T": {
+     "block": "vanilla:lit_redstone_torch"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:buddyBlock",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##X#",
+    "XYY#",
+    "#YYX",
+    "#X##"
+   ],
+   "key": {
+    "#": {
+     "tag": "stoneBrickItems"
+    },
+    "X": {
+     "item": "btw:redstoneEye"
+    },
+    "Y": {
+     "block": "vanilla:lit_redstone_torch"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:tuningFork",
+    "count": 6
+   },
+   "shape": "shaped",
+   "pattern": [
+    "# #",
+    "# #",
+    " # ",
+    " # "
+   ],
+   "key": {
+    "#": {
+     "item": "btw:soulforgedSteelIngot"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:canvas",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "MMMM",
+    "MFFM",
+    "MFFM",
+    "MMMM"
+   ],
+   "key": {
+    "F": {
+     "item": "btw:fabric"
+    },
+    "M": {
+     "tag": "woodenMouldings"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:aestheticOpaque",
+    "count": 1,
+    "meta": 13
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#  #",
+    "#  #",
+    "####"
+   ],
+   "key": {
+    "#": {
+     "tag": "stoneBrickItems"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:mail",
+    "count": 2
+   },
+   "shape": "shaped",
+   "pattern": [
+    "# # ",
+    " # #",
+    "# # ",
+    " # #"
+   ],
+   "key": {
+    "#": {
+     "item": "btw:ironNugget"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "item": "btw:mail",
+    "count": 2
+   },
+   "shape": "shaped",
+   "pattern": [
+    " # #",
+    "# # ",
+    " # #",
+    "# # "
+   ],
+   "key": {
+    "#": {
+     "item": "btw:ironNugget"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:dormandSoulforge",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####",
+    " #  ",
+    " #  ",
+    "####"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:gold_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:whiteStoneBrick",
+    "count": 12,
+    "meta": 3
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####",
+    "#  #",
+    "#  #",
+    "####"
+   ],
+   "key": {
+    "#": {
+     "block": "btw:whiteStoneBrick",
+     "count": 1
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  },
+  {
+   "output": {
+    "block": "btw:whiteStoneBrick",
+    "count": 3,
+    "meta": 3
+   },
+   "shape": "shaped",
+   "pattern": [
+    "####",
+    "#  #",
+    "#  #",
+    "####"
+   ],
+   "key": {
+    "#": {
+     "item": "btw:whiteStoneBrick",
+     "count": 1
+    }
+   },
+   "source": "btw.crafting.recipe.SoulforgeRecipeList.addRecipes"
+  }
+ ]
+}

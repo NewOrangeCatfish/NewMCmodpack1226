@@ -1,0 +1,114 @@
+{
+ "system": "hopper_filtering",
+ "description": "Hopper filter recipes: item passing through a filter block.",
+ "semantics": [
+  "input is the item dropped in, filter is the filter block in the hopper, hopper_output stays in the hopper, filtered_output falls through (read: HopperFilterRecipe).",
+  "soul_recipe rows use soul sand as the filter and have no hopper_output (read: HopperFilteringCraftingManager.addSoulRecipe).",
+  "Stack sizes above 1 are reset to 1 by the manager with a warning (read)."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.HopperRecipeList"
+ ],
+ "row_count": 6,
+ "distinct_call_sites": 6,
+ "rows": [
+  {
+   "input": {
+    "block": "vanilla:gravel_block",
+    "count": 1
+   },
+   "filter": {
+    "block": "btw:wickerPane",
+    "count": 1
+   },
+   "hopper_output": {
+    "block": "vanilla:sand_block",
+    "count": 1
+   },
+   "filtered_output": {
+    "item": "vanilla:flint",
+    "count": 1
+   },
+   "source": "btw.crafting.recipe.HopperRecipeList.addRecipes"
+  },
+  {
+   "input": {
+    "item": "btw:wheat",
+    "count": 1
+   },
+   "filter": {
+    "block": "btw:wickerPane",
+    "count": 1
+   },
+   "hopper_output": {
+    "item": "btw:wheatSeeds",
+    "count": 2
+   },
+   "filtered_output": {
+    "item": "btw:straw",
+    "count": 1
+   },
+   "source": "btw.crafting.recipe.HopperRecipeList.addRecipes"
+  },
+  {
+   "input": {
+    "item": "btw:mashedMelon",
+    "count": 1
+   },
+   "filter": {
+    "block": "btw:wickerPane",
+    "count": 1
+   },
+   "hopper_output": {
+    "item": "vanilla:melon_seeds",
+    "count": 2
+   },
+   "source": "btw.crafting.recipe.HopperRecipeList.addRecipes"
+  },
+  {
+   "input": {
+    "item": "btw:groundNetherrack",
+    "count": 1
+   },
+   "filter": {
+    "block": "vanilla:soulsand"
+   },
+   "filtered_output": {
+    "item": "btw:hellfireDust",
+    "count": 1
+   },
+   "soul_recipe": true,
+   "source": "btw.crafting.recipe.HopperRecipeList.addRecipes"
+  },
+  {
+   "input": {
+    "item": "btw:soulDust",
+    "count": 1
+   },
+   "filter": {
+    "block": "vanilla:soulsand"
+   },
+   "filtered_output": {
+    "item": "btw:sawDust",
+    "count": 1
+   },
+   "soul_recipe": true,
+   "source": "btw.crafting.recipe.HopperRecipeList.addRecipes"
+  },
+  {
+   "input": {
+    "item": "vanilla:glowstone",
+    "count": 1
+   },
+   "filter": {
+    "block": "vanilla:soulsand"
+   },
+   "filtered_output": {
+    "item": "btw:brimstone",
+    "count": 1
+   },
+   "soul_recipe": true,
+   "source": "btw.crafting.recipe.HopperRecipeList.addRecipes"
+  }
+ ]
+}

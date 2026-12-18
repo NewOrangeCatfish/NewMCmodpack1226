@@ -2,8 +2,9 @@ package io.github.neworangecatfish.btcf;
 
 /**
  * Pure constants, no Minecraft classes, so plain JUnit tests can use it.
- * The mod id is a placeholder (docs/DECISIONS.md). To rename: change {@link #MOD_ID}, {@code mod_id}
- * in gradle.properties, the data folder names under src/main/resources, and the base package.
+ * The mod id is {@code btcf} (Better Than Catfish), owner decision recorded in docs/DECISIONS.md.
+ * If it ever changes: {@link #MOD_ID}, {@code mod_id} in gradle.properties, the data folder names under
+ * src/main/resources, and the base package must all change together.
  */
 public final class BtcfInfo {
     public static final String MOD_ID = "btcf";
