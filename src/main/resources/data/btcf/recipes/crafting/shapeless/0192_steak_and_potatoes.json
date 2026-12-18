@@ -3,7 +3,7 @@
  "category": "misc",
  "ingredients": [
   {
-   "tag": "btcf:cooked_potatoes"
+   "tag": "btcf:potatoes/cooked"
   },
   {
    "item": "minecraft:cooked_beef"
@@ -25,7 +25,7 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:cooked_potatoes"
+    "tag": "btcf:potatoes/cooked"
    }
   }
  ]

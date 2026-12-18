@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "btcf:block/nether_groth",
+  "top": "btcf:block/nether_groth_top",
+  "bottom": "btcf:block/nether_groth_bottom"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "btcf:block/thatch"
+  },
+  "axis=z": {
+   "model": "btcf:block/thatch",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "btcf:block/thatch",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

@@ -8,7 +8,7 @@
  ],
  "key": {
   "#": {
-   "tag": "btcf:stone_brick_items"
+   "tag": "btcf:bricks/stone"
   },
   "X": {
    "item": "minecraft:stick"
@@ -28,7 +28,7 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:stone_brick_items"
+    "tag": "btcf:bricks/stone"
    }
   }
  ]

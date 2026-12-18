@@ -3,7 +3,7 @@
  "order": 1,
  "inputs": [
   {
-   "tag": "btcf:cut_leathers",
+   "tag": "btcf:leathers/cut",
    "count": 2
   }
  ],

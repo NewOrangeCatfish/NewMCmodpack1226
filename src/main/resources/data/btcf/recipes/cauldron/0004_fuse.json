@@ -6,7 +6,7 @@
    "item": "minecraft:gunpowder"
   },
   {
-   "tag": "forge:string"
+   "tag": "btcf:strings"
   }
  ],
  "outputs": [

@@ -587,10 +587,10 @@
    "ids": [
     "btcf:soulforge/0000_chiseled_stone_bricks",
     "btcf:soulforge/0001_chiseled_stone_bricks",
-    "btcf:soulforge/0002_chiseled_stone_bricks",
-    "btcf:soulforge/0003_chiseled_stone_bricks",
-    "btcf:soulforge/0004_chiseled_stone_bricks",
-    "btcf:soulforge/0005_chiseled_stone_bricks",
+    "btcf:soulforge/0002_mid_strata_chiseled_stone_bricks",
+    "btcf:soulforge/0003_mid_strata_chiseled_stone_bricks",
+    "btcf:soulforge/0004_deep_strata_chiseled_stone_bricks",
+    "btcf:soulforge/0005_deep_strata_chiseled_stone_bricks",
     "btcf:soulforge/0006_stone_siding",
     "btcf:soulforge/0007_stone_moulding",
     "btcf:soulforge/0008_stone_corner",
@@ -649,8 +649,8 @@
     "btcf:soulforge/0061_mail",
     "btcf:soulforge/0062_mail",
     "btcf:soulforge/0063_dormand_soulforge",
-    "btcf:soulforge/0064_white_stone_brick",
-    "btcf:soulforge/0065_white_stone_brick"
+    "btcf:soulforge/0064_white_stone_brick_chiseled",
+    "btcf:soulforge/0065_white_stone_brick_chiseled"
    ],
    "needs": {}
   },
@@ -1038,98 +1038,98 @@
     "btcf:crafting/shaped/0360_stone_column",
     "btcf:crafting/shaped/0361_stone_pedestal",
     "btcf:crafting/shaped/0362_stone_table",
-    "btcf:crafting/shaped/0363_stone_siding",
-    "btcf:crafting/shaped/0364_stone_siding",
-    "btcf:crafting/shaped/0365_stone_siding",
+    "btcf:crafting/shaped/0363_stone_bench",
+    "btcf:crafting/shaped/0364_stone_wall",
+    "btcf:crafting/shaped/0365_stone_wall",
     "btcf:crafting/shaped/0366_stone_siding",
     "btcf:crafting/shaped/0367_stone_slab",
     "btcf:crafting/shaped/0368_mid_strata_stone_column",
     "btcf:crafting/shaped/0369_mid_strata_stone_pedestal",
     "btcf:crafting/shaped/0370_mid_strata_stone_table",
-    "btcf:crafting/shaped/0371_mid_strata_stone_siding",
-    "btcf:crafting/shaped/0372_mid_strata_stone_siding",
-    "btcf:crafting/shaped/0373_mid_strata_stone_siding",
+    "btcf:crafting/shaped/0371_mid_strata_stone_bench",
+    "btcf:crafting/shaped/0372_mid_strata_stone_wall",
+    "btcf:crafting/shaped/0373_mid_strata_stone_wall",
     "btcf:crafting/shaped/0374_mid_strata_stone_siding",
     "btcf:crafting/shaped/0375_mid_strata_stone_slab",
     "btcf:crafting/shaped/0376_deep_strata_stone_column",
     "btcf:crafting/shaped/0377_deep_strata_stone_pedestal",
     "btcf:crafting/shaped/0378_deep_strata_stone_table",
-    "btcf:crafting/shaped/0379_deep_strata_stone_siding",
-    "btcf:crafting/shaped/0380_deep_strata_stone_siding",
-    "btcf:crafting/shaped/0381_deep_strata_stone_siding",
+    "btcf:crafting/shaped/0379_deep_strata_stone_bench",
+    "btcf:crafting/shaped/0380_deep_strata_stone_wall",
+    "btcf:crafting/shaped/0381_deep_strata_stone_wall",
     "btcf:crafting/shaped/0382_deep_strata_stone_siding",
     "btcf:crafting/shaped/0383_deep_strata_stone_slab",
     "btcf:crafting/shaped/0384_stone_brick_column",
     "btcf:crafting/shaped/0385_stone_brick_pedestal",
     "btcf:crafting/shaped/0386_stone_brick_table",
-    "btcf:crafting/shaped/0387_stone_brick_siding",
-    "btcf:crafting/shaped/0388_stone_brick_siding",
-    "btcf:crafting/shaped/0389_stone_brick_siding",
+    "btcf:crafting/shaped/0387_stone_brick_bench",
+    "btcf:crafting/shaped/0388_stone_brick_wall",
+    "btcf:crafting/shaped/0389_stone_brick_wall",
     "btcf:crafting/shaped/0390_stone_brick_siding",
     "btcf:crafting/shaped/0391_stone_brick_slab",
     "btcf:crafting/shaped/0392_mid_strata_stone_brick_column",
     "btcf:crafting/shaped/0393_mid_strata_stone_brick_pedestal",
     "btcf:crafting/shaped/0394_mid_strata_stone_brick_table",
-    "btcf:crafting/shaped/0395_mid_strata_stone_brick_siding",
-    "btcf:crafting/shaped/0396_mid_strata_stone_brick_siding",
-    "btcf:crafting/shaped/0397_mid_strata_stone_brick_siding",
+    "btcf:crafting/shaped/0395_mid_strata_stone_brick_bench",
+    "btcf:crafting/shaped/0396_mid_strata_stone_brick_wall",
+    "btcf:crafting/shaped/0397_mid_strata_stone_brick_wall",
     "btcf:crafting/shaped/0398_mid_strata_stone_brick_siding",
     "btcf:crafting/shaped/0399_mid_strata_stone_brick_slab",
     "btcf:crafting/shaped/0400_deep_strata_stone_brick_column",
     "btcf:crafting/shaped/0401_deep_strata_stone_brick_pedestal",
     "btcf:crafting/shaped/0402_deep_strata_stone_brick_table",
-    "btcf:crafting/shaped/0403_deep_strata_stone_brick_siding",
-    "btcf:crafting/shaped/0404_deep_strata_stone_brick_siding",
-    "btcf:crafting/shaped/0405_deep_strata_stone_brick_siding",
+    "btcf:crafting/shaped/0403_deep_strata_stone_brick_bench",
+    "btcf:crafting/shaped/0404_deep_strata_stone_brick_wall",
+    "btcf:crafting/shaped/0405_deep_strata_stone_brick_wall",
     "btcf:crafting/shaped/0406_deep_strata_stone_brick_siding",
     "btcf:crafting/shaped/0407_deep_strata_stone_brick_slab",
     "btcf:crafting/shaped/0408_white_stone_column",
     "btcf:crafting/shaped/0409_white_stone_pedestal",
     "btcf:crafting/shaped/0410_white_stone_table",
-    "btcf:crafting/shaped/0411_white_stone_siding",
-    "btcf:crafting/shaped/0412_white_stone_siding",
-    "btcf:crafting/shaped/0413_white_stone_siding",
+    "btcf:crafting/shaped/0411_white_stone_bench",
+    "btcf:crafting/shaped/0412_white_stone_wall",
+    "btcf:crafting/shaped/0413_white_stone_wall",
     "btcf:crafting/shaped/0414_white_stone_siding",
     "btcf:crafting/shaped/0415_white_stone_slab",
     "btcf:crafting/shaped/0416_white_stone_brick_column",
     "btcf:crafting/shaped/0417_white_stone_brick_pedestal",
     "btcf:crafting/shaped/0418_white_stone_brick_table",
-    "btcf:crafting/shaped/0419_white_stone_brick_siding",
-    "btcf:crafting/shaped/0420_white_stone_brick_siding",
-    "btcf:crafting/shaped/0421_white_stone_brick_siding",
+    "btcf:crafting/shaped/0419_white_stone_brick_bench",
+    "btcf:crafting/shaped/0420_white_stone_brick_wall",
+    "btcf:crafting/shaped/0421_white_stone_brick_wall",
     "btcf:crafting/shaped/0422_white_stone_brick_siding",
     "btcf:crafting/shaped/0423_white_stone_brick_slab",
     "btcf:crafting/shaped/0424_nether_brick_column",
     "btcf:crafting/shaped/0425_nether_brick_pedestal",
     "btcf:crafting/shaped/0426_nether_brick_table",
-    "btcf:crafting/shaped/0427_nether_brick_siding",
-    "btcf:crafting/shaped/0428_nether_brick_siding",
-    "btcf:crafting/shaped/0429_nether_brick_siding",
+    "btcf:crafting/shaped/0427_nether_brick_bench",
+    "btcf:crafting/shaped/0428_nether_brick_wall",
+    "btcf:crafting/shaped/0429_nether_brick_wall",
     "btcf:crafting/shaped/0430_nether_brick_siding",
     "btcf:crafting/shaped/0431_nether_brick_slab",
     "btcf:crafting/shaped/0432_nether_brick_fence",
     "btcf:crafting/shaped/0433_brick_column",
     "btcf:crafting/shaped/0434_brick_pedestal",
     "btcf:crafting/shaped/0435_brick_table",
-    "btcf:crafting/shaped/0436_brick_siding",
-    "btcf:crafting/shaped/0437_brick_siding",
-    "btcf:crafting/shaped/0438_brick_siding",
+    "btcf:crafting/shaped/0436_brick_bench",
+    "btcf:crafting/shaped/0437_brick_wall",
+    "btcf:crafting/shaped/0438_brick_wall",
     "btcf:crafting/shaped/0439_brick_siding",
     "btcf:crafting/shaped/0440_brick_slab",
     "btcf:crafting/shaped/0441_sandstone_column",
     "btcf:crafting/shaped/0442_sandstone_pedestal",
     "btcf:crafting/shaped/0443_sandstone_table",
-    "btcf:crafting/shaped/0444_sandstone_siding",
-    "btcf:crafting/shaped/0445_sandstone_siding",
-    "btcf:crafting/shaped/0446_sandstone_siding",
+    "btcf:crafting/shaped/0444_sandstone_bench",
+    "btcf:crafting/shaped/0445_sandstone_wall",
+    "btcf:crafting/shaped/0446_sandstone_wall",
     "btcf:crafting/shaped/0447_sandstone_siding",
     "btcf:crafting/shaped/0448_sandstone_slab",
     "btcf:crafting/shaped/0449_quartz_column",
     "btcf:crafting/shaped/0450_quartz_pedestal",
     "btcf:crafting/shaped/0451_quartz_table",
-    "btcf:crafting/shaped/0452_quartz_siding",
-    "btcf:crafting/shaped/0453_quartz_siding",
-    "btcf:crafting/shaped/0454_quartz_siding",
+    "btcf:crafting/shaped/0452_quartz_bench",
+    "btcf:crafting/shaped/0453_quartz_wall",
+    "btcf:crafting/shaped/0454_quartz_wall",
     "btcf:crafting/shaped/0455_quartz_siding",
     "btcf:crafting/shaped/0456_quartz_slab"
    ],
@@ -1266,40 +1266,44 @@
      "items": [
       "btcf:ladder"
      ],
-     "tags": []
+     "tags": [
+      "btcf:strings"
+     ]
     },
     "btcf:crafting/shaped/0020_stone_hoe": {
      "items": [],
      "tags": [
       "btcf:loose_rocks",
-      "btcf:low_quality_tool_handles"
+      "btcf:strings",
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0021_stone_pickaxe": {
      "items": [],
      "tags": [
       "btcf:loose_rocks",
-      "btcf:low_quality_tool_handles"
+      "btcf:strings",
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0022_stone_hoe": {
      "items": [],
      "tags": [
       "btcf:loose_rocks",
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0023_stone_pickaxe": {
      "items": [],
      "tags": [
       "btcf:loose_rocks",
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0024_iron_hoe": {
      "items": [],
      "tags": [
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0025_diamond_hoe": {
@@ -1307,13 +1311,13 @@
       "btcf:diamond_ingot"
      ],
      "tags": [
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0026_golden_hoe": {
      "items": [],
      "tags": [
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0027_diamond_armor_plate": {
@@ -1360,7 +1364,7 @@
       "btcf:rope"
      ],
      "tags": [
-      "btcf:raw_leathers"
+      "btcf:leathers/raw"
      ]
     },
     "btcf:crafting/shaped/0034_loose_cobblestone_stairs": {
@@ -1730,13 +1734,17 @@
      "items": [
       "btcf:finite_unlit_torch"
      ],
-     "tags": []
+     "tags": [
+      "btcf:coals/normal"
+     ]
     },
     "btcf:crafting/shaped/0087_infinite_unlit_torch": {
      "items": [
       "btcf:infinite_unlit_torch"
      ],
-     "tags": []
+     "tags": [
+      "btcf:coals/normal"
+     ]
     },
     "btcf:crafting/shaped/0088_wicker_weaving": {
      "items": [
@@ -1758,7 +1766,9 @@
       "btcf:rope",
       "btcf:wicker_pane"
      ],
-     "tags": []
+     "tags": [
+      "btcf:planks"
+     ]
     },
     "btcf:crafting/shaped/0091_wicker_block": {
      "items": [
@@ -1813,12 +1823,14 @@
     },
     "btcf:crafting/shaped/0101_mid_strata_cobblestone_stairs": {
      "items": [
+      "btcf:mid_strata_cobblestone",
       "btcf:mid_strata_cobblestone_stairs"
      ],
      "tags": []
     },
     "btcf:crafting/shaped/0102_deep_strata_cobblestone_stairs": {
      "items": [
+      "btcf:deep_strata_cobblestone",
       "btcf:deep_strata_cobblestone_stairs"
      ],
      "tags": []
@@ -1841,57 +1853,127 @@
     },
     "btcf:crafting/shaped/0107_mid_strata_stone_brick_stairs": {
      "items": [
-      "btcf:mid_strata_stone_brick",
-      "btcf:mid_strata_stone_brick_stairs"
+      "btcf:mid_strata_stone_brick_stairs",
+      "btcf:mid_strata_stone_bricks"
      ],
      "tags": []
     },
     "btcf:crafting/shaped/0108_deep_strata_stone_brick_stairs": {
      "items": [
-      "btcf:deep_strata_stone_brick",
-      "btcf:deep_strata_stone_brick_stairs"
+      "btcf:deep_strata_stone_brick_stairs",
+      "btcf:deep_strata_stone_bricks"
      ],
      "tags": []
     },
     "btcf:crafting/shaped/0109_wool_helmet": {
      "items": [
-      "btcf:wool_helmet"
+      "btcf:black_knit_wool",
+      "btcf:blue_knit_wool",
+      "btcf:brown_knit_wool",
+      "btcf:cyan_knit_wool",
+      "btcf:gray_knit_wool",
+      "btcf:green_knit_wool",
+      "btcf:light_blue_knit_wool",
+      "btcf:light_gray_knit_wool",
+      "btcf:lime_knit_wool",
+      "btcf:magenta_knit_wool",
+      "btcf:orange_knit_wool",
+      "btcf:pink_knit_wool",
+      "btcf:purple_knit_wool",
+      "btcf:red_knit_wool",
+      "btcf:white_knit_wool",
+      "btcf:wool_helmet",
+      "btcf:yellow_knit_wool"
      ],
-     "tags": [
-      "btcf:wool_knits"
-     ]
+     "tags": []
     },
     "btcf:crafting/shaped/0110_wool_chest": {
      "items": [
-      "btcf:wool_chest"
+      "btcf:black_knit_wool",
+      "btcf:blue_knit_wool",
+      "btcf:brown_knit_wool",
+      "btcf:cyan_knit_wool",
+      "btcf:gray_knit_wool",
+      "btcf:green_knit_wool",
+      "btcf:light_blue_knit_wool",
+      "btcf:light_gray_knit_wool",
+      "btcf:lime_knit_wool",
+      "btcf:magenta_knit_wool",
+      "btcf:orange_knit_wool",
+      "btcf:pink_knit_wool",
+      "btcf:purple_knit_wool",
+      "btcf:red_knit_wool",
+      "btcf:white_knit_wool",
+      "btcf:wool_chest",
+      "btcf:yellow_knit_wool"
      ],
-     "tags": [
-      "btcf:wool_knits"
-     ]
+     "tags": []
     },
     "btcf:crafting/shaped/0111_wool_leggings": {
      "items": [
-      "btcf:wool_leggings"
+      "btcf:black_knit_wool",
+      "btcf:blue_knit_wool",
+      "btcf:brown_knit_wool",
+      "btcf:cyan_knit_wool",
+      "btcf:gray_knit_wool",
+      "btcf:green_knit_wool",
+      "btcf:light_blue_knit_wool",
+      "btcf:light_gray_knit_wool",
+      "btcf:lime_knit_wool",
+      "btcf:magenta_knit_wool",
+      "btcf:orange_knit_wool",
+      "btcf:pink_knit_wool",
+      "btcf:purple_knit_wool",
+      "btcf:red_knit_wool",
+      "btcf:white_knit_wool",
+      "btcf:wool_leggings",
+      "btcf:yellow_knit_wool"
      ],
-     "tags": [
-      "btcf:wool_knits"
-     ]
+     "tags": []
     },
     "btcf:crafting/shaped/0112_wool_leggings": {
      "items": [
-      "btcf:wool_leggings"
+      "btcf:black_knit_wool",
+      "btcf:blue_knit_wool",
+      "btcf:brown_knit_wool",
+      "btcf:cyan_knit_wool",
+      "btcf:gray_knit_wool",
+      "btcf:green_knit_wool",
+      "btcf:light_blue_knit_wool",
+      "btcf:light_gray_knit_wool",
+      "btcf:lime_knit_wool",
+      "btcf:magenta_knit_wool",
+      "btcf:orange_knit_wool",
+      "btcf:pink_knit_wool",
+      "btcf:purple_knit_wool",
+      "btcf:red_knit_wool",
+      "btcf:white_knit_wool",
+      "btcf:wool_leggings",
+      "btcf:yellow_knit_wool"
      ],
-     "tags": [
-      "btcf:wool_knits"
-     ]
+     "tags": []
     },
     "btcf:crafting/shaped/0113_white_wool": {
      "items": [
-      "btcf:wicker_block"
+      "btcf:black_wool_piece",
+      "btcf:blue_wool_piece",
+      "btcf:brown_wool_piece",
+      "btcf:cyan_wool_piece",
+      "btcf:gray_wool_piece",
+      "btcf:green_wool_piece",
+      "btcf:light_blue_wool_piece",
+      "btcf:light_gray_wool_piece",
+      "btcf:lime_wool_piece",
+      "btcf:magenta_wool_piece",
+      "btcf:orange_wool_piece",
+      "btcf:pink_wool_piece",
+      "btcf:purple_wool_piece",
+      "btcf:red_wool_piece",
+      "btcf:white_wool_piece",
+      "btcf:wicker_block",
+      "btcf:yellow_wool_piece"
      ],
-     "tags": [
-      "btcf:wools"
-     ]
+     "tags": []
     },
     "btcf:crafting/shaped/0114_white_wool_slab": {
      "items": [
@@ -1993,7 +2075,9 @@
      "items": [
       "btcf:grate_pane"
      ],
-     "tags": []
+     "tags": [
+      "btcf:strings"
+     ]
     },
     "btcf:crafting/shaped/0131_slats_pane": {
      "items": [
@@ -2070,7 +2154,7 @@
       "btcf:hand_crank"
      ],
      "tags": [
-      "btcf:stone_brick_items"
+      "btcf:bricks/stone"
      ]
     },
     "btcf:crafting/shaped/0141_millstone": {
@@ -2079,7 +2163,7 @@
       "btcf:millstone"
      ],
      "tags": [
-      "btcf:stone_brick_items"
+      "btcf:bricks/stone"
      ]
     },
     "btcf:crafting/shaped/0142_turntable": {
@@ -2088,7 +2172,7 @@
       "btcf:turntable"
      ],
      "tags": [
-      "btcf:stone_brick_items",
+      "btcf:bricks/stone",
       "btcf:wooden_sidings"
      ]
     },
@@ -2099,7 +2183,7 @@
       "btcf:gear"
      ],
      "tags": [
-      "btcf:tanned_leathers",
+      "btcf:leathers/tanned",
       "btcf:wooden_sidings"
      ]
     },
@@ -2300,7 +2384,7 @@
       "btcf:hibachi"
      ],
      "tags": [
-      "btcf:stone_brick_items"
+      "btcf:bricks/stone"
      ]
     },
     "btcf:crafting/shaped/0172_hopper": {
@@ -2309,8 +2393,8 @@
       "btcf:hopper"
      ],
      "tags": [
+      "btcf:pressure_plates/wooden",
       "btcf:wooden_corners",
-      "btcf:wooden_pressure_plates",
       "btcf:wooden_sidings"
      ]
     },
@@ -2368,7 +2452,7 @@
       "btcf:wooden_detector_rail"
      ],
      "tags": [
-      "btcf:wooden_pressure_plates"
+      "btcf:pressure_plates/wooden"
      ]
     },
     "btcf:crafting/shaped/0180_detector_rail": {
@@ -2376,7 +2460,7 @@
       "btcf:iron_nugget"
      ],
      "tags": [
-      "btcf:stone_pressure_plates"
+      "btcf:pressure_plates/stone"
      ]
     },
     "btcf:crafting/shaped/0181_steel_detector_rail": {
@@ -2385,7 +2469,7 @@
       "btcf:steel_detector_rail"
      ],
      "tags": [
-      "btcf:metal_pressure_plates"
+      "btcf:pressure_plates/metal"
      ]
     },
     "btcf:crafting/shaped/0182_screw_pump": {
@@ -2483,7 +2567,9 @@
      "items": [
       "btcf:gear"
      ],
-     "tags": []
+     "tags": [
+      "btcf:logs"
+     ]
     },
     "btcf:crafting/shaped/0195_rope": {
      "items": [
@@ -2498,7 +2584,7 @@
       "btcf:iron_nugget"
      ],
      "tags": [
-      "btcf:stone_brick_items"
+      "btcf:bricks/stone"
      ]
     },
     "btcf:crafting/shaped/0197_water_wheel": {
@@ -2560,7 +2646,7 @@
     "btcf:crafting/shaped/0204_bow": {
      "items": [],
      "tags": [
-      "btcf:fine_strings"
+      "btcf:strings/fine"
      ]
     },
     "btcf:crafting/shaped/0205_composite_bow": {
@@ -2569,7 +2655,7 @@
       "btcf:glue"
      ],
      "tags": [
-      "btcf:fine_strings",
+      "btcf:strings/fine",
       "btcf:wooden_mouldings"
      ]
     },
@@ -2578,7 +2664,7 @@
       "btcf:gimp_helmet"
      ],
      "tags": [
-      "btcf:tanned_leathers"
+      "btcf:leathers/tanned"
      ]
     },
     "btcf:crafting/shaped/0207_gimp_chest": {
@@ -2586,7 +2672,7 @@
       "btcf:gimp_chest"
      ],
      "tags": [
-      "btcf:tanned_leathers"
+      "btcf:leathers/tanned"
      ]
     },
     "btcf:crafting/shaped/0208_gimp_leggings": {
@@ -2594,7 +2680,7 @@
       "btcf:gimp_leggings"
      ],
      "tags": [
-      "btcf:tanned_leathers"
+      "btcf:leathers/tanned"
      ]
     },
     "btcf:crafting/shaped/0209_gimp_boots": {
@@ -2602,17 +2688,31 @@
       "btcf:gimp_boots"
      ],
      "tags": [
-      "btcf:tanned_leathers"
+      "btcf:leathers/tanned"
      ]
     },
     "btcf:crafting/shaped/0210_padding": {
      "items": [
+      "btcf:black_wool_piece",
+      "btcf:blue_wool_piece",
+      "btcf:brown_wool_piece",
+      "btcf:cyan_wool_piece",
       "btcf:fabric",
-      "btcf:padding"
+      "btcf:gray_wool_piece",
+      "btcf:green_wool_piece",
+      "btcf:light_blue_wool_piece",
+      "btcf:light_gray_wool_piece",
+      "btcf:lime_wool_piece",
+      "btcf:magenta_wool_piece",
+      "btcf:orange_wool_piece",
+      "btcf:padding",
+      "btcf:pink_wool_piece",
+      "btcf:purple_wool_piece",
+      "btcf:red_wool_piece",
+      "btcf:white_wool_piece",
+      "btcf:yellow_wool_piece"
      ],
-     "tags": [
-      "btcf:wools"
-     ]
+     "tags": []
     },
     "btcf:crafting/shaped/0211_dynamite": {
      "items": [
@@ -2630,7 +2730,7 @@
       "btcf:leather_strap"
      ],
      "tags": [
-      "btcf:tanned_leathers"
+      "btcf:leathers/tanned"
      ]
     },
     "btcf:crafting/shaped/0213_candle": {
@@ -2706,7 +2806,7 @@
       "btcf:tanned_leather_helmet"
      ],
      "tags": [
-      "btcf:tanned_leathers"
+      "btcf:leathers/tanned"
      ]
     },
     "btcf:crafting/shaped/0224_tanned_leather_chest": {
@@ -2714,7 +2814,7 @@
       "btcf:tanned_leather_chest"
      ],
      "tags": [
-      "btcf:tanned_leathers"
+      "btcf:leathers/tanned"
      ]
     },
     "btcf:crafting/shaped/0225_tanned_leather_leggings": {
@@ -2722,7 +2822,7 @@
       "btcf:tanned_leather_leggings"
      ],
      "tags": [
-      "btcf:tanned_leathers"
+      "btcf:leathers/tanned"
      ]
     },
     "btcf:crafting/shaped/0226_tanned_leather_boots": {
@@ -2730,7 +2830,7 @@
       "btcf:tanned_leather_boots"
      ],
      "tags": [
-      "btcf:tanned_leathers"
+      "btcf:leathers/tanned"
      ]
     },
     "btcf:crafting/shaped/0227_golden_dung": {
@@ -2757,7 +2857,7 @@
       "btcf:redstone_eye"
      ],
      "tags": [
-      "btcf:stone_brick_items"
+      "btcf:bricks/stone"
      ]
     },
     "btcf:crafting/shaped/0231_wheat": {
@@ -2775,7 +2875,9 @@
     },
     "btcf:crafting/shaped/0233_oak_fence_gate": {
      "items": [],
-     "tags": []
+     "tags": [
+      "btcf:planks"
+     ]
     },
     "btcf:crafting/shaped/0234_piston": {
      "items": [
@@ -2783,7 +2885,7 @@
       "btcf:soul_urn"
      ],
      "tags": [
-      "btcf:stone_brick_items",
+      "btcf:bricks/stone",
       "btcf:wooden_sidings"
      ]
     },
@@ -2884,7 +2986,9 @@
     },
     "btcf:crafting/shaped/0250_oak_trapdoor": {
      "items": [],
-     "tags": []
+     "tags": [
+      "btcf:planks"
+     ]
     },
     "btcf:crafting/shaped/0251_oak_trapdoor": {
      "items": [],
@@ -2921,7 +3025,7 @@
     "btcf:crafting/shaped/0256_redstone_lamp": {
      "items": [],
      "tags": [
-      "btcf:stone_brick_items"
+      "btcf:bricks/stone"
      ]
     },
     "btcf:crafting/shaped/0257_infernal_enchanter": {
@@ -2986,25 +3090,25 @@
     "btcf:crafting/shaped/0266_leather_helmet": {
      "items": [],
      "tags": [
-      "btcf:raw_leathers"
+      "btcf:leathers/raw"
      ]
     },
     "btcf:crafting/shaped/0267_leather_chestplate": {
      "items": [],
      "tags": [
-      "btcf:raw_leathers"
+      "btcf:leathers/raw"
      ]
     },
     "btcf:crafting/shaped/0268_leather_leggings": {
      "items": [],
      "tags": [
-      "btcf:raw_leathers"
+      "btcf:leathers/raw"
      ]
     },
     "btcf:crafting/shaped/0269_leather_boots": {
      "items": [],
      "tags": [
-      "btcf:raw_leathers"
+      "btcf:leathers/raw"
      ]
     },
     "btcf:crafting/shaped/0270_item_frame": {
@@ -3047,7 +3151,7 @@
       "btcf:diamond_ingot"
      ],
      "tags": [
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0276_diamond_pickaxe": {
@@ -3055,7 +3159,7 @@
       "btcf:diamond_ingot"
      ],
      "tags": [
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0277_diamond_shovel": {
@@ -3063,13 +3167,13 @@
       "btcf:diamond_ingot"
      ],
      "tags": [
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0278_lever": {
      "items": [],
      "tags": [
-      "btcf:stone_brick_items"
+      "btcf:bricks/stone"
      ]
     },
     "btcf:crafting/shaped/0279_stone_button": {
@@ -3111,7 +3215,7 @@
       "btcf:redstone_latch"
      ],
      "tags": [
-      "btcf:stone_brick_items"
+      "btcf:bricks/stone"
      ]
     },
     "btcf:crafting/shaped/0285_unfired_clay": {
@@ -3130,13 +3234,13 @@
     "btcf:crafting/shaped/0287_iron_axe": {
      "items": [],
      "tags": [
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0288_golden_axe": {
      "items": [],
      "tags": [
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0289_diamond_axe": {
@@ -3144,7 +3248,7 @@
       "btcf:diamond_ingot"
      ],
      "tags": [
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0290_red_bed": {
@@ -3158,37 +3262,37 @@
     "btcf:crafting/shaped/0291_iron_pickaxe": {
      "items": [],
      "tags": [
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0292_iron_shovel": {
      "items": [],
      "tags": [
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0293_iron_sword": {
      "items": [],
      "tags": [
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0294_golden_pickaxe": {
      "items": [],
      "tags": [
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0295_golden_shovel": {
      "items": [],
      "tags": [
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0296_golden_sword": {
      "items": [],
      "tags": [
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shaped/0297_map": {
@@ -3247,12 +3351,14 @@
     },
     "btcf:crafting/shaped/0308_mid_strata_cobblestone_slab": {
      "items": [
+      "btcf:mid_strata_cobblestone",
       "btcf:mid_strata_cobblestone_slab"
      ],
      "tags": []
     },
     "btcf:crafting/shaped/0309_mid_strata_cobblestone_wall": {
      "items": [
+      "btcf:mid_strata_cobblestone",
       "btcf:mid_strata_cobblestone_wall"
      ],
      "tags": []
@@ -3273,19 +3379,21 @@
     },
     "btcf:crafting/shaped/0312_mid_strata_stone_brick_slab": {
      "items": [
-      "btcf:mid_strata_stone_brick",
-      "btcf:mid_strata_stone_brick_slab"
+      "btcf:mid_strata_stone_brick_slab",
+      "btcf:mid_strata_stone_bricks"
      ],
      "tags": []
     },
     "btcf:crafting/shaped/0313_deep_strata_cobblestone_slab": {
      "items": [
+      "btcf:deep_strata_cobblestone",
       "btcf:deep_strata_cobblestone_slab"
      ],
      "tags": []
     },
     "btcf:crafting/shaped/0314_deep_strata_cobblestone_wall": {
      "items": [
+      "btcf:deep_strata_cobblestone",
       "btcf:deep_strata_cobblestone_wall"
      ],
      "tags": []
@@ -3306,8 +3414,8 @@
     },
     "btcf:crafting/shaped/0317_deep_strata_stone_brick_slab": {
      "items": [
-      "btcf:deep_strata_stone_brick",
-      "btcf:deep_strata_stone_brick_slab"
+      "btcf:deep_strata_stone_brick_slab",
+      "btcf:deep_strata_stone_bricks"
      ],
      "tags": []
     },
@@ -3621,23 +3729,24 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0363_stone_siding": {
+    "btcf:crafting/shaped/0363_stone_bench": {
      "items": [
+      "btcf:stone_bench",
       "btcf:stone_moulding",
       "btcf:stone_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0364_stone_siding": {
+    "btcf:crafting/shaped/0364_stone_wall": {
      "items": [
-      "btcf:stone_siding"
+      "btcf:stone_wall"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0365_stone_siding": {
+    "btcf:crafting/shaped/0365_stone_wall": {
      "items": [
       "btcf:stone_moulding",
-      "btcf:stone_siding"
+      "btcf:stone_wall"
      ],
      "tags": []
     },
@@ -3678,24 +3787,25 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0371_mid_strata_stone_siding": {
+    "btcf:crafting/shaped/0371_mid_strata_stone_bench": {
      "items": [
+      "btcf:mid_strata_stone_bench",
       "btcf:mid_strata_stone_moulding",
       "btcf:mid_strata_stone_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0372_mid_strata_stone_siding": {
+    "btcf:crafting/shaped/0372_mid_strata_stone_wall": {
      "items": [
       "btcf:mid_strata_stone",
-      "btcf:mid_strata_stone_siding"
+      "btcf:mid_strata_stone_wall"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0373_mid_strata_stone_siding": {
+    "btcf:crafting/shaped/0373_mid_strata_stone_wall": {
      "items": [
       "btcf:mid_strata_stone_moulding",
-      "btcf:mid_strata_stone_siding"
+      "btcf:mid_strata_stone_wall"
      ],
      "tags": []
     },
@@ -3736,24 +3846,25 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0379_deep_strata_stone_siding": {
+    "btcf:crafting/shaped/0379_deep_strata_stone_bench": {
      "items": [
+      "btcf:deep_strata_stone_bench",
       "btcf:deep_strata_stone_moulding",
       "btcf:deep_strata_stone_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0380_deep_strata_stone_siding": {
+    "btcf:crafting/shaped/0380_deep_strata_stone_wall": {
      "items": [
       "btcf:deep_strata_stone",
-      "btcf:deep_strata_stone_siding"
+      "btcf:deep_strata_stone_wall"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0381_deep_strata_stone_siding": {
+    "btcf:crafting/shaped/0381_deep_strata_stone_wall": {
      "items": [
       "btcf:deep_strata_stone_moulding",
-      "btcf:deep_strata_stone_siding"
+      "btcf:deep_strata_stone_wall"
      ],
      "tags": []
     },
@@ -3793,23 +3904,24 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0387_stone_brick_siding": {
+    "btcf:crafting/shaped/0387_stone_brick_bench": {
      "items": [
+      "btcf:stone_brick_bench",
       "btcf:stone_brick_moulding",
       "btcf:stone_brick_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0388_stone_brick_siding": {
+    "btcf:crafting/shaped/0388_stone_brick_wall": {
      "items": [
-      "btcf:stone_brick_siding"
+      "btcf:stone_brick_wall"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0389_stone_brick_siding": {
+    "btcf:crafting/shaped/0389_stone_brick_wall": {
      "items": [
       "btcf:stone_brick_moulding",
-      "btcf:stone_brick_siding"
+      "btcf:stone_brick_wall"
      ],
      "tags": []
     },
@@ -3836,9 +3948,9 @@
     },
     "btcf:crafting/shaped/0393_mid_strata_stone_brick_pedestal": {
      "items": [
-      "btcf:mid_strata_stone_brick",
       "btcf:mid_strata_stone_brick_pedestal",
-      "btcf:mid_strata_stone_brick_siding"
+      "btcf:mid_strata_stone_brick_siding",
+      "btcf:mid_strata_stone_bricks"
      ],
      "tags": []
     },
@@ -3850,24 +3962,25 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0395_mid_strata_stone_brick_siding": {
+    "btcf:crafting/shaped/0395_mid_strata_stone_brick_bench": {
      "items": [
+      "btcf:mid_strata_stone_brick_bench",
       "btcf:mid_strata_stone_brick_moulding",
       "btcf:mid_strata_stone_brick_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0396_mid_strata_stone_brick_siding": {
+    "btcf:crafting/shaped/0396_mid_strata_stone_brick_wall": {
      "items": [
-      "btcf:mid_strata_stone_brick",
-      "btcf:mid_strata_stone_brick_siding"
+      "btcf:mid_strata_stone_brick_wall",
+      "btcf:mid_strata_stone_bricks"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0397_mid_strata_stone_brick_siding": {
+    "btcf:crafting/shaped/0397_mid_strata_stone_brick_wall": {
      "items": [
       "btcf:mid_strata_stone_brick_moulding",
-      "btcf:mid_strata_stone_brick_siding"
+      "btcf:mid_strata_stone_brick_wall"
      ],
      "tags": []
     },
@@ -3894,9 +4007,9 @@
     },
     "btcf:crafting/shaped/0401_deep_strata_stone_brick_pedestal": {
      "items": [
-      "btcf:deep_strata_stone_brick",
       "btcf:deep_strata_stone_brick_pedestal",
-      "btcf:deep_strata_stone_brick_siding"
+      "btcf:deep_strata_stone_brick_siding",
+      "btcf:deep_strata_stone_bricks"
      ],
      "tags": []
     },
@@ -3908,24 +4021,25 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0403_deep_strata_stone_brick_siding": {
+    "btcf:crafting/shaped/0403_deep_strata_stone_brick_bench": {
      "items": [
+      "btcf:deep_strata_stone_brick_bench",
       "btcf:deep_strata_stone_brick_moulding",
       "btcf:deep_strata_stone_brick_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0404_deep_strata_stone_brick_siding": {
+    "btcf:crafting/shaped/0404_deep_strata_stone_brick_wall": {
      "items": [
-      "btcf:deep_strata_stone_brick",
-      "btcf:deep_strata_stone_brick_siding"
+      "btcf:deep_strata_stone_brick_wall",
+      "btcf:deep_strata_stone_bricks"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0405_deep_strata_stone_brick_siding": {
+    "btcf:crafting/shaped/0405_deep_strata_stone_brick_wall": {
      "items": [
       "btcf:deep_strata_stone_brick_moulding",
-      "btcf:deep_strata_stone_brick_siding"
+      "btcf:deep_strata_stone_brick_wall"
      ],
      "tags": []
     },
@@ -3966,24 +4080,25 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0411_white_stone_siding": {
+    "btcf:crafting/shaped/0411_white_stone_bench": {
      "items": [
+      "btcf:white_stone_bench",
       "btcf:white_stone_moulding",
       "btcf:white_stone_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0412_white_stone_siding": {
+    "btcf:crafting/shaped/0412_white_stone_wall": {
      "items": [
       "btcf:white_stone_block",
-      "btcf:white_stone_siding"
+      "btcf:white_stone_wall"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0413_white_stone_siding": {
+    "btcf:crafting/shaped/0413_white_stone_wall": {
      "items": [
       "btcf:white_stone_moulding",
-      "btcf:white_stone_siding"
+      "btcf:white_stone_wall"
      ],
      "tags": []
     },
@@ -4024,24 +4139,25 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0419_white_stone_brick_siding": {
+    "btcf:crafting/shaped/0419_white_stone_brick_bench": {
      "items": [
+      "btcf:white_stone_brick_bench",
       "btcf:white_stone_brick_moulding",
       "btcf:white_stone_brick_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0420_white_stone_brick_siding": {
+    "btcf:crafting/shaped/0420_white_stone_brick_wall": {
      "items": [
       "btcf:white_stone_brick_block",
-      "btcf:white_stone_brick_siding"
+      "btcf:white_stone_brick_wall"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0421_white_stone_brick_siding": {
+    "btcf:crafting/shaped/0421_white_stone_brick_wall": {
      "items": [
       "btcf:white_stone_brick_moulding",
-      "btcf:white_stone_brick_siding"
+      "btcf:white_stone_brick_wall"
      ],
      "tags": []
     },
@@ -4081,23 +4197,24 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0427_nether_brick_siding": {
+    "btcf:crafting/shaped/0427_nether_brick_bench": {
      "items": [
+      "btcf:nether_brick_bench",
       "btcf:nether_brick_moulding",
       "btcf:nether_brick_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0428_nether_brick_siding": {
+    "btcf:crafting/shaped/0428_nether_brick_wall": {
      "items": [
-      "btcf:nether_brick_siding"
+      "btcf:nether_brick_wall"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0429_nether_brick_siding": {
+    "btcf:crafting/shaped/0429_nether_brick_wall": {
      "items": [
       "btcf:nether_brick_moulding",
-      "btcf:nether_brick_siding"
+      "btcf:nether_brick_wall"
      ],
      "tags": []
     },
@@ -4142,23 +4259,24 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0436_brick_siding": {
+    "btcf:crafting/shaped/0436_brick_bench": {
      "items": [
+      "btcf:brick_bench",
       "btcf:brick_moulding",
       "btcf:brick_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0437_brick_siding": {
+    "btcf:crafting/shaped/0437_brick_wall": {
      "items": [
-      "btcf:brick_siding"
+      "btcf:brick_wall"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0438_brick_siding": {
+    "btcf:crafting/shaped/0438_brick_wall": {
      "items": [
       "btcf:brick_moulding",
-      "btcf:brick_siding"
+      "btcf:brick_wall"
      ],
      "tags": []
     },
@@ -4197,23 +4315,24 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0444_sandstone_siding": {
+    "btcf:crafting/shaped/0444_sandstone_bench": {
      "items": [
+      "btcf:sandstone_bench",
       "btcf:sandstone_moulding",
       "btcf:sandstone_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0445_sandstone_siding": {
+    "btcf:crafting/shaped/0445_sandstone_wall": {
      "items": [
-      "btcf:sandstone_siding"
+      "btcf:sandstone_wall"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0446_sandstone_siding": {
+    "btcf:crafting/shaped/0446_sandstone_wall": {
      "items": [
       "btcf:sandstone_moulding",
-      "btcf:sandstone_siding"
+      "btcf:sandstone_wall"
      ],
      "tags": []
     },
@@ -4252,23 +4371,24 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0452_quartz_siding": {
+    "btcf:crafting/shaped/0452_quartz_bench": {
      "items": [
+      "btcf:quartz_bench",
       "btcf:quartz_moulding",
       "btcf:quartz_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0453_quartz_siding": {
+    "btcf:crafting/shaped/0453_quartz_wall": {
      "items": [
-      "btcf:quartz_siding"
+      "btcf:quartz_wall"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0454_quartz_siding": {
+    "btcf:crafting/shaped/0454_quartz_wall": {
      "items": [
       "btcf:quartz_moulding",
-      "btcf:quartz_siding"
+      "btcf:quartz_wall"
      ],
      "tags": []
     },
@@ -4599,10 +4719,10 @@
     "btcf:crafting/shapeless/0300_nether_bricks",
     "btcf:crafting/shapeless/0301_cobblestone",
     "btcf:crafting/shapeless/0302_stone_bricks",
-    "btcf:crafting/shapeless/0303_cobblestone",
-    "btcf:crafting/shapeless/0304_mid_strata_stone_brick",
-    "btcf:crafting/shapeless/0305_cobblestone",
-    "btcf:crafting/shapeless/0306_deep_strata_stone_brick",
+    "btcf:crafting/shapeless/0303_mid_strata_cobblestone",
+    "btcf:crafting/shapeless/0304_mid_strata_stone_bricks",
+    "btcf:crafting/shapeless/0305_deep_strata_cobblestone",
+    "btcf:crafting/shapeless/0306_deep_strata_stone_bricks",
     "btcf:crafting/shapeless/0307_oak_planks",
     "btcf:crafting/shapeless/0308_spruce_planks",
     "btcf:crafting/shapeless/0309_birch_planks",
@@ -4666,9 +4786,9 @@
     "btcf:crafting/shapeless/0367_deep_strata_stone_moulding",
     "btcf:crafting/shapeless/0368_stone_bricks",
     "btcf:crafting/shapeless/0369_stone_brick_moulding",
-    "btcf:crafting/shapeless/0370_mid_strata_stone_brick",
+    "btcf:crafting/shapeless/0370_mid_strata_stone_bricks",
     "btcf:crafting/shapeless/0371_mid_strata_stone_brick_moulding",
-    "btcf:crafting/shapeless/0372_deep_strata_stone_brick",
+    "btcf:crafting/shapeless/0372_deep_strata_stone_bricks",
     "btcf:crafting/shapeless/0373_deep_strata_stone_brick_moulding",
     "btcf:crafting/shapeless/0374_white_stone_block",
     "btcf:crafting/shapeless/0375_white_stone_moulding",
@@ -4801,7 +4921,9 @@
      "items": [
       "btcf:bow_drill"
      ],
-     "tags": []
+     "tags": [
+      "btcf:strings"
+     ]
     },
     "btcf:crafting/shapeless/0018_string": {
      "items": [],
@@ -4824,28 +4946,36 @@
       "btcf:oak_bark",
       "btcf:oak_bark_box"
      ],
-     "tags": []
+     "tags": [
+      "btcf:strings"
+     ]
     },
     "btcf:crafting/shapeless/0022_spruce_bark_box": {
      "items": [
       "btcf:spruce_bark",
       "btcf:spruce_bark_box"
      ],
-     "tags": []
+     "tags": [
+      "btcf:strings"
+     ]
     },
     "btcf:crafting/shapeless/0023_birch_bark_box": {
      "items": [
       "btcf:birch_bark",
       "btcf:birch_bark_box"
      ],
-     "tags": []
+     "tags": [
+      "btcf:strings"
+     ]
     },
     "btcf:crafting/shapeless/0024_jungle_bark_box": {
      "items": [
       "btcf:jungle_bark",
       "btcf:jungle_bark_box"
      ],
-     "tags": []
+     "tags": [
+      "btcf:strings"
+     ]
     },
     "btcf:crafting/shapeless/0025_saw_dust": {
      "items": [
@@ -4857,7 +4987,9 @@
     },
     "btcf:crafting/shapeless/0026_arrow": {
      "items": [],
-     "tags": []
+     "tags": [
+      "btcf:strings"
+     ]
     },
     "btcf:crafting/shapeless/0027_melon_seeds": {
      "items": [
@@ -4869,28 +5001,30 @@
      "items": [],
      "tags": [
       "btcf:loose_rocks",
-      "btcf:low_quality_tool_handles"
+      "btcf:strings",
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shapeless/0029_stone_shovel": {
      "items": [],
      "tags": [
       "btcf:loose_rocks",
-      "btcf:low_quality_tool_handles"
+      "btcf:strings",
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shapeless/0030_stone_axe": {
      "items": [],
      "tags": [
       "btcf:loose_rocks",
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shapeless/0031_stone_shovel": {
      "items": [],
      "tags": [
       "btcf:loose_rocks",
-      "btcf:low_quality_tool_handles"
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shapeless/0032_loose_cobblestone": {
@@ -5087,7 +5221,7 @@
       "btcf:stone_piece"
      ],
      "tags": [
-      "btcf:chisels"
+      "btcf:tools/chisels"
      ]
     },
     "btcf:crafting/shapeless/0061_stone_brick_piece": {
@@ -5095,7 +5229,7 @@
       "btcf:stone_brick_piece"
      ],
      "tags": [
-      "btcf:chisels"
+      "btcf:tools/chisels"
      ]
     },
     "btcf:crafting/shapeless/0062_loose_mid_strata_stone_brick": {
@@ -5139,7 +5273,7 @@
       "btcf:mid_strata_stone_piece"
      ],
      "tags": [
-      "btcf:chisels"
+      "btcf:tools/chisels"
      ]
     },
     "btcf:crafting/shapeless/0068_mid_strata_stone_brick_piece": {
@@ -5148,7 +5282,7 @@
       "btcf:mid_strata_stone_brick_piece"
      ],
      "tags": [
-      "btcf:chisels"
+      "btcf:tools/chisels"
      ]
     },
     "btcf:crafting/shapeless/0069_loose_deep_strata_stone_brick": {
@@ -5442,7 +5576,7 @@
       "btcf:nitre"
      ],
      "tags": [
-      "btcf:raw_meats"
+      "btcf:meats/raw"
      ]
     },
     "btcf:crafting/shapeless/0113_grate_pane": {
@@ -5506,14 +5640,16 @@
      "items": [
       "btcf:chicken_feed"
      ],
-     "tags": []
+     "tags": [
+      "btcf:seeds"
+     ]
     },
     "btcf:crafting/shapeless/0123_fishing_rod": {
      "items": [],
      "tags": [
-      "btcf:fine_strings",
       "btcf:fishing_hooks",
-      "btcf:low_quality_tool_handles"
+      "btcf:strings/fine",
+      "btcf:tool_handles/low_quality"
      ]
     },
     "btcf:crafting/shapeless/0124_bone_carving": {
@@ -5767,7 +5903,7 @@
       "btcf:white_stone_brick"
      ],
      "tags": [
-      "btcf:chisels"
+      "btcf:tools/chisels"
      ]
     },
     "btcf:crafting/shapeless/0161_loose_white_cobble": {
@@ -5804,7 +5940,7 @@
       "btcf:white_stone_brick"
      ],
      "tags": [
-      "btcf:chisels"
+      "btcf:tools/chisels"
      ]
     },
     "btcf:crafting/shapeless/0166_loose_white_stone_brick": {
@@ -5957,7 +6093,9 @@
       "btcf:broadhead_arrow",
       "btcf:broadhead_arrow_head"
      ],
-     "tags": []
+     "tags": [
+      "btcf:strings"
+     ]
     },
     "btcf:crafting/shapeless/0188_candle": {
      "items": [
@@ -5971,7 +6109,7 @@
       "btcf:tasty_sandwich"
      ],
      "tags": [
-      "btcf:cooked_meats"
+      "btcf:meats/cooked"
      ]
     },
     "btcf:crafting/shapeless/0190_tasty_sandwich": {
@@ -5993,7 +6131,7 @@
       "btcf:steak_and_potatoes"
      ],
      "tags": [
-      "btcf:cooked_potatoes"
+      "btcf:potatoes/cooked"
      ]
     },
     "btcf:crafting/shapeless/0193_steak_and_potatoes": {
@@ -6002,7 +6140,7 @@
       "btcf:steak_and_potatoes"
      ],
      "tags": [
-      "btcf:cooked_potatoes"
+      "btcf:potatoes/cooked"
      ]
     },
     "btcf:crafting/shapeless/0194_ham_and_eggs": {
@@ -6025,7 +6163,7 @@
       "btcf:steak_dinner"
      ],
      "tags": [
-      "btcf:cooked_potatoes"
+      "btcf:potatoes/cooked"
      ]
     },
     "btcf:crafting/shapeless/0197_steak_dinner": {
@@ -6035,7 +6173,7 @@
       "btcf:steak_dinner"
      ],
      "tags": [
-      "btcf:cooked_potatoes"
+      "btcf:potatoes/cooked"
      ]
     },
     "btcf:crafting/shapeless/0198_pork_dinner": {
@@ -6044,7 +6182,7 @@
       "btcf:pork_dinner"
      ],
      "tags": [
-      "btcf:cooked_potatoes"
+      "btcf:potatoes/cooked"
      ]
     },
     "btcf:crafting/shapeless/0199_wolf_dinner": {
@@ -6054,7 +6192,7 @@
       "btcf:wolf_dinner"
      ],
      "tags": [
-      "btcf:cooked_potatoes"
+      "btcf:potatoes/cooked"
      ]
     },
     "btcf:crafting/shapeless/0200_raw_kebab": {
@@ -6143,28 +6281,36 @@
      "items": [
       "btcf:cut_leather"
      ],
-     "tags": []
+     "tags": [
+      "btcf:tools/shears"
+     ]
     },
     "btcf:crafting/shapeless/0212_cut_tanned_leather": {
      "items": [
       "btcf:cut_tanned_leather",
       "btcf:tanned_leather"
      ],
-     "tags": []
+     "tags": [
+      "btcf:tools/shears"
+     ]
     },
     "btcf:crafting/shapeless/0213_cut_scoured_leather": {
      "items": [
       "btcf:cut_scoured_leather",
       "btcf:scoured_leather"
      ],
-     "tags": []
+     "tags": [
+      "btcf:tools/shears"
+     ]
     },
     "btcf:crafting/shapeless/0214_leather_strap": {
      "items": [
       "btcf:cut_tanned_leather",
       "btcf:leather_strap"
      ],
-     "tags": []
+     "tags": [
+      "btcf:tools/shears"
+     ]
     },
     "btcf:crafting/shapeless/0215_milk_chocolate_bucket": {
      "items": [
@@ -6193,7 +6339,7 @@
       "btcf:rope"
      ],
      "tags": [
-      "btcf:raw_leathers"
+      "btcf:leathers/raw"
      ]
     },
     "btcf:crafting/shapeless/0219_white_wool_piece": {
@@ -6201,427 +6347,549 @@
       "btcf:black_wool_piece",
       "btcf:white_wool_piece"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/black"
+     ]
     },
     "btcf:crafting/shapeless/0220_black_vase": {
      "items": [
       "btcf:black_vase",
       "btcf:vase"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/black"
+     ]
     },
     "btcf:crafting/shapeless/0221_black_wool_slab": {
      "items": [
       "btcf:black_wool_slab",
       "btcf:white_wool_slab"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/black"
+     ]
     },
     "btcf:crafting/shapeless/0222_orange_wool_piece": {
      "items": [
       "btcf:black_wool_piece",
       "btcf:orange_wool_piece"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/red"
+     ]
     },
     "btcf:crafting/shapeless/0223_red_vase": {
      "items": [
       "btcf:red_vase",
       "btcf:vase"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/red"
+     ]
     },
     "btcf:crafting/shapeless/0224_red_wool_slab": {
      "items": [
       "btcf:red_wool_slab",
       "btcf:white_wool_slab"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/red"
+     ]
     },
     "btcf:crafting/shapeless/0225_magenta_wool_piece": {
      "items": [
       "btcf:black_wool_piece",
       "btcf:magenta_wool_piece"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/green"
+     ]
     },
     "btcf:crafting/shapeless/0226_green_vase": {
      "items": [
       "btcf:green_vase",
       "btcf:vase"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/green"
+     ]
     },
     "btcf:crafting/shapeless/0227_green_wool_slab": {
      "items": [
       "btcf:green_wool_slab",
       "btcf:white_wool_slab"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/green"
+     ]
     },
     "btcf:crafting/shapeless/0228_light_blue_wool_piece": {
      "items": [
       "btcf:black_wool_piece",
       "btcf:light_blue_wool_piece"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/brown"
+     ]
     },
     "btcf:crafting/shapeless/0229_brown_vase": {
      "items": [
       "btcf:brown_vase",
       "btcf:vase"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/brown"
+     ]
     },
     "btcf:crafting/shapeless/0230_brown_wool_slab": {
      "items": [
       "btcf:brown_wool_slab",
       "btcf:white_wool_slab"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/brown"
+     ]
     },
     "btcf:crafting/shapeless/0231_yellow_wool_piece": {
      "items": [
       "btcf:black_wool_piece",
       "btcf:yellow_wool_piece"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/blue"
+     ]
     },
     "btcf:crafting/shapeless/0232_blue_vase": {
      "items": [
       "btcf:blue_vase",
       "btcf:vase"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/blue"
+     ]
     },
     "btcf:crafting/shapeless/0233_blue_wool_slab": {
      "items": [
       "btcf:blue_wool_slab",
       "btcf:white_wool_slab"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/blue"
+     ]
     },
     "btcf:crafting/shapeless/0234_lime_wool_piece": {
      "items": [
       "btcf:black_wool_piece",
       "btcf:lime_wool_piece"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/purple"
+     ]
     },
     "btcf:crafting/shapeless/0235_purple_vase": {
      "items": [
       "btcf:purple_vase",
       "btcf:vase"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/purple"
+     ]
     },
     "btcf:crafting/shapeless/0236_purple_wool_slab": {
      "items": [
       "btcf:purple_wool_slab",
       "btcf:white_wool_slab"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/purple"
+     ]
     },
     "btcf:crafting/shapeless/0237_pink_wool_piece": {
      "items": [
       "btcf:black_wool_piece",
       "btcf:pink_wool_piece"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/cyan"
+     ]
     },
     "btcf:crafting/shapeless/0238_cyan_vase": {
      "items": [
       "btcf:cyan_vase",
       "btcf:vase"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/cyan"
+     ]
     },
     "btcf:crafting/shapeless/0239_cyan_wool_slab": {
      "items": [
       "btcf:cyan_wool_slab",
       "btcf:white_wool_slab"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/cyan"
+     ]
     },
     "btcf:crafting/shapeless/0240_gray_wool_piece": {
      "items": [
       "btcf:black_wool_piece",
       "btcf:gray_wool_piece"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/light_gray"
+     ]
     },
     "btcf:crafting/shapeless/0241_light_gray_vase": {
      "items": [
       "btcf:light_gray_vase",
       "btcf:vase"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/light_gray"
+     ]
     },
     "btcf:crafting/shapeless/0242_light_gray_wool_slab": {
      "items": [
       "btcf:light_gray_wool_slab",
       "btcf:white_wool_slab"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/light_gray"
+     ]
     },
     "btcf:crafting/shapeless/0243_light_gray_wool_piece": {
      "items": [
       "btcf:black_wool_piece",
       "btcf:light_gray_wool_piece"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/gray"
+     ]
     },
     "btcf:crafting/shapeless/0244_gray_vase": {
      "items": [
       "btcf:gray_vase",
       "btcf:vase"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/gray"
+     ]
     },
     "btcf:crafting/shapeless/0245_gray_wool_slab": {
      "items": [
       "btcf:gray_wool_slab",
       "btcf:white_wool_slab"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/gray"
+     ]
     },
     "btcf:crafting/shapeless/0246_cyan_wool_piece": {
      "items": [
       "btcf:black_wool_piece",
       "btcf:cyan_wool_piece"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/pink"
+     ]
     },
     "btcf:crafting/shapeless/0247_pink_vase": {
      "items": [
       "btcf:pink_vase",
       "btcf:vase"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/pink"
+     ]
     },
     "btcf:crafting/shapeless/0248_pink_wool_slab": {
      "items": [
       "btcf:pink_wool_slab",
       "btcf:white_wool_slab"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/pink"
+     ]
     },
     "btcf:crafting/shapeless/0249_purple_wool_piece": {
      "items": [
       "btcf:black_wool_piece",
       "btcf:purple_wool_piece"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/lime"
+     ]
     },
     "btcf:crafting/shapeless/0250_lime_vase": {
      "items": [
       "btcf:lime_vase",
       "btcf:vase"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/lime"
+     ]
     },
     "btcf:crafting/shapeless/0251_lime_wool_slab": {
      "items": [
       "btcf:lime_wool_slab",
       "btcf:white_wool_slab"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/lime"
+     ]
     },
     "btcf:crafting/shapeless/0252_blue_wool_piece": {
      "items": [
       "btcf:black_wool_piece",
       "btcf:blue_wool_piece"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/yellow"
+     ]
     },
     "btcf:crafting/shapeless/0253_yellow_vase": {
      "items": [
       "btcf:vase",
       "btcf:yellow_vase"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/yellow"
+     ]
     },
     "btcf:crafting/shapeless/0254_yellow_wool_slab": {
      "items": [
       "btcf:white_wool_slab",
       "btcf:yellow_wool_slab"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/yellow"
+     ]
     },
     "btcf:crafting/shapeless/0255_brown_wool_piece": {
      "items": [
       "btcf:black_wool_piece",
       "btcf:brown_wool_piece"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/light_blue"
+     ]
     },
     "btcf:crafting/shapeless/0256_light_blue_vase": {
      "items": [
       "btcf:light_blue_vase",
       "btcf:vase"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/light_blue"
+     ]
     },
     "btcf:crafting/shapeless/0257_light_blue_wool_slab": {
      "items": [
       "btcf:light_blue_wool_slab",
       "btcf:white_wool_slab"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/light_blue"
+     ]
     },
     "btcf:crafting/shapeless/0258_green_wool_piece": {
      "items": [
       "btcf:black_wool_piece",
       "btcf:green_wool_piece"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/magenta"
+     ]
     },
     "btcf:crafting/shapeless/0259_magenta_vase": {
      "items": [
       "btcf:magenta_vase",
       "btcf:vase"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/magenta"
+     ]
     },
     "btcf:crafting/shapeless/0260_magenta_wool_slab": {
      "items": [
       "btcf:magenta_wool_slab",
       "btcf:white_wool_slab"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/magenta"
+     ]
     },
     "btcf:crafting/shapeless/0261_red_wool_piece": {
      "items": [
       "btcf:black_wool_piece",
       "btcf:red_wool_piece"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/orange"
+     ]
     },
     "btcf:crafting/shapeless/0262_orange_vase": {
      "items": [
       "btcf:orange_vase",
       "btcf:vase"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/orange"
+     ]
     },
     "btcf:crafting/shapeless/0263_orange_wool_slab": {
      "items": [
       "btcf:orange_wool_slab",
       "btcf:white_wool_slab"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/orange"
+     ]
     },
     "btcf:crafting/shapeless/0264_white_candle": {
      "items": [
       "btcf:candle",
       "btcf:white_candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/black"
+     ]
     },
     "btcf:crafting/shapeless/0265_orange_candle": {
      "items": [
       "btcf:candle",
       "btcf:orange_candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/red"
+     ]
     },
     "btcf:crafting/shapeless/0266_magenta_candle": {
      "items": [
       "btcf:candle",
       "btcf:magenta_candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/green"
+     ]
     },
     "btcf:crafting/shapeless/0267_light_blue_candle": {
      "items": [
       "btcf:candle",
       "btcf:light_blue_candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/brown"
+     ]
     },
     "btcf:crafting/shapeless/0268_yellow_candle": {
      "items": [
       "btcf:candle",
       "btcf:yellow_candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/blue"
+     ]
     },
     "btcf:crafting/shapeless/0269_lime_candle": {
      "items": [
       "btcf:candle",
       "btcf:lime_candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/purple"
+     ]
     },
     "btcf:crafting/shapeless/0270_pink_candle": {
      "items": [
       "btcf:candle",
       "btcf:pink_candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/cyan"
+     ]
     },
     "btcf:crafting/shapeless/0271_gray_candle": {
      "items": [
       "btcf:candle",
       "btcf:gray_candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/light_gray"
+     ]
     },
     "btcf:crafting/shapeless/0272_light_gray_candle": {
      "items": [
       "btcf:candle",
       "btcf:light_gray_candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/gray"
+     ]
     },
     "btcf:crafting/shapeless/0273_cyan_candle": {
      "items": [
       "btcf:candle",
       "btcf:cyan_candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/pink"
+     ]
     },
     "btcf:crafting/shapeless/0274_purple_candle": {
      "items": [
       "btcf:candle",
       "btcf:purple_candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/lime"
+     ]
     },
     "btcf:crafting/shapeless/0275_blue_candle": {
      "items": [
       "btcf:blue_candle",
       "btcf:candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/yellow"
+     ]
     },
     "btcf:crafting/shapeless/0276_brown_candle": {
      "items": [
       "btcf:brown_candle",
       "btcf:candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/light_blue"
+     ]
     },
     "btcf:crafting/shapeless/0277_green_candle": {
      "items": [
       "btcf:candle",
       "btcf:green_candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/magenta"
+     ]
     },
     "btcf:crafting/shapeless/0278_red_candle": {
      "items": [
       "btcf:candle",
       "btcf:red_candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/orange"
+     ]
     },
     "btcf:crafting/shapeless/0279_black_candle": {
      "items": [
       "btcf:black_candle",
       "btcf:candle"
      ],
-     "tags": []
+     "tags": [
+      "btcf:dyes/white"
+     ]
     },
     "btcf:crafting/shapeless/0280_stick": {
      "items": [],
@@ -6674,7 +6942,9 @@
      "items": [
       "btcf:tangled_web"
      ],
-     "tags": []
+     "tags": [
+      "btcf:tools/shears"
+     ]
     },
     "btcf:crafting/shapeless/0288_sinew_extracting_beef": {
      "items": [
@@ -6694,13 +6964,13 @@
     "btcf:crafting/shapeless/0290_book": {
      "items": [],
      "tags": [
-      "btcf:raw_leathers"
+      "btcf:leathers/raw"
      ]
     },
     "btcf:crafting/shapeless/0291_writable_book": {
      "items": [],
      "tags": [
-      "btcf:raw_leathers"
+      "btcf:leathers/raw"
      ]
     },
     "btcf:crafting/shapeless/0292_jack_o_lantern": {
@@ -6714,14 +6984,17 @@
     },
     "btcf:crafting/shapeless/0293_stick": {
      "items": [],
-     "tags": []
+     "tags": [
+      "btcf:planks"
+     ]
     },
     "btcf:crafting/shapeless/0294_bedroll": {
      "items": [
       "btcf:bedroll"
      ],
      "tags": [
-      "btcf:knit_wools"
+      "btcf:knit_wools",
+      "btcf:strings"
      ]
     },
     "btcf:crafting/shapeless/0295_hemp_fibers": {
@@ -6766,29 +7039,31 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shapeless/0303_cobblestone": {
+    "btcf:crafting/shapeless/0303_mid_strata_cobblestone": {
      "items": [
+      "btcf:mid_strata_cobblestone",
       "btcf:mid_strata_cobblestone_slab"
      ],
      "tags": []
     },
-    "btcf:crafting/shapeless/0304_mid_strata_stone_brick": {
+    "btcf:crafting/shapeless/0304_mid_strata_stone_bricks": {
      "items": [
-      "btcf:mid_strata_stone_brick",
-      "btcf:mid_strata_stone_brick_slab"
+      "btcf:mid_strata_stone_brick_slab",
+      "btcf:mid_strata_stone_bricks"
      ],
      "tags": []
     },
-    "btcf:crafting/shapeless/0305_cobblestone": {
+    "btcf:crafting/shapeless/0305_deep_strata_cobblestone": {
      "items": [
+      "btcf:deep_strata_cobblestone",
       "btcf:deep_strata_cobblestone_slab"
      ],
      "tags": []
     },
-    "btcf:crafting/shapeless/0306_deep_strata_stone_brick": {
+    "btcf:crafting/shapeless/0306_deep_strata_stone_bricks": {
      "items": [
-      "btcf:deep_strata_stone_brick",
-      "btcf:deep_strata_stone_brick_slab"
+      "btcf:deep_strata_stone_brick_slab",
+      "btcf:deep_strata_stone_bricks"
      ],
      "tags": []
     },
@@ -7175,10 +7450,10 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shapeless/0370_mid_strata_stone_brick": {
+    "btcf:crafting/shapeless/0370_mid_strata_stone_bricks": {
      "items": [
-      "btcf:mid_strata_stone_brick",
-      "btcf:mid_strata_stone_brick_siding"
+      "btcf:mid_strata_stone_brick_siding",
+      "btcf:mid_strata_stone_bricks"
      ],
      "tags": []
     },
@@ -7189,10 +7464,10 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shapeless/0372_deep_strata_stone_brick": {
+    "btcf:crafting/shapeless/0372_deep_strata_stone_bricks": {
      "items": [
-      "btcf:deep_strata_stone_brick",
-      "btcf:deep_strata_stone_brick_siding"
+      "btcf:deep_strata_stone_brick_siding",
+      "btcf:deep_strata_stone_bricks"
      ],
      "tags": []
     },
@@ -7486,6 +7761,35 @@
      "tags": []
     }
    }
+  },
+  "custom-crafting": {
+   "type": "btcf:custom_crafting",
+   "source_rows": 2,
+   "generated": 2,
+   "skipped": {},
+   "ids": [
+    "btcf:crafting/custom/fishing_rod_baiting",
+    "btcf:crafting/custom/knitting"
+   ],
+   "needs": {
+    "btcf:crafting/custom/fishing_rod_baiting": {
+     "items": [
+      "btcf:baited_fishing_rod"
+     ],
+     "tags": [
+      "btcf:fishing_bait"
+     ]
+    },
+    "btcf:crafting/custom/knitting": {
+     "items": [
+      "btcf:knitting",
+      "btcf:knitting_needles"
+     ],
+     "tags": [
+      "btcf:wools"
+     ]
+    }
+   }
   }
  },
  "removed_vanilla": {
@@ -7702,51 +8006,36 @@
   ],
   "unknown_rows": []
  },
- "deferred_custom_classes": [
+ "custom_classes": [
   {
    "system": "shaped-crafting",
    "class": "WoolArmorRecipe",
-   "output": {
-    "item": "btw:woolHelmet",
-    "count": 1
-   },
-   "emitted_as": "plain shaped recipe, result is the first variant"
+   "type": "btcf:wool_shaped",
+   "colour_mode": "armor"
   },
   {
    "system": "shaped-crafting",
    "class": "WoolArmorRecipe",
-   "output": {
-    "item": "btw:woolChest",
-    "count": 1
-   },
-   "emitted_as": "plain shaped recipe, result is the first variant"
+   "type": "btcf:wool_shaped",
+   "colour_mode": "armor"
   },
   {
    "system": "shaped-crafting",
    "class": "WoolArmorRecipe",
-   "output": {
-    "item": "btw:woolLeggings",
-    "count": 1
-   },
-   "emitted_as": "plain shaped recipe, result is the first variant"
+   "type": "btcf:wool_shaped",
+   "colour_mode": "armor"
   },
   {
    "system": "shaped-crafting",
    "class": "WoolArmorRecipe",
-   "output": {
-    "item": "btw:woolLeggings",
-    "count": 1
-   },
-   "emitted_as": "plain shaped recipe, result is the first variant"
+   "type": "btcf:wool_shaped",
+   "colour_mode": "armor"
   },
   {
    "system": "shaped-crafting",
    "class": "WoolBlockRecipe",
-   "output": {
-    "block": "vanilla:wool",
-    "count": 1
-   },
-   "emitted_as": "plain shaped recipe, result is the first variant"
+   "type": "btcf:wool_shaped",
+   "colour_mode": "block"
   },
   {
    "class": "FishingRodBaitingRecipe",
@@ -7779,235 +8068,548 @@
    "behaviour": "One axe plus exactly one matching input in the grid. Output and secondary outputs come from the row; the low-quality variant applies when the axe material level is 1 or below."
   }
  ],
+ "tags": {
+  "count": 276,
+  "ids": [
+   "btcf:dyes/black",
+   "btcf:dyes/red",
+   "btcf:dyes/green",
+   "btcf:dyes/brown",
+   "btcf:dyes/blue",
+   "btcf:dyes/purple",
+   "btcf:dyes/cyan",
+   "btcf:dyes/light_gray",
+   "btcf:dyes/gray",
+   "btcf:dyes/pink",
+   "btcf:dyes/lime",
+   "btcf:dyes/yellow",
+   "btcf:dyes/light_blue",
+   "btcf:dyes/magenta",
+   "btcf:dyes/orange",
+   "btcf:dyes/white",
+   "btcf:wools/colored",
+   "btcf:wools",
+   "btcf:knit_wools/colored",
+   "btcf:knit_wools",
+   "btcf:wool_blocks/colored",
+   "btcf:wool_blocks",
+   "btcf:wool_slabs/colored",
+   "btcf:wool_slabs",
+   "btcf:carpets/colored",
+   "btcf:carpets",
+   "btcf:dyes",
+   "btcf:ores/coal",
+   "btcf:ores/iron",
+   "btcf:ores/lapis",
+   "btcf:ores/redstone",
+   "btcf:ores/gold",
+   "btcf:ores/diamond",
+   "btcf:ores/emerald",
+   "btcf:stone_ores",
+   "btcf:ores/quartz",
+   "btcf:netherrack_ores",
+   "btcf:ores/clay",
+   "btcf:ores",
+   "btcf:ores/raw",
+   "btcf:piles/ore",
+   "btcf:coals/normal",
+   "btcf:coals",
+   "btcf:ingots/metal",
+   "btcf:ingots",
+   "btcf:nuggets",
+   "btcf:gems",
+   "btcf:storage_blocks/ore/raw",
+   "btcf:storage_blocks/ore/coals",
+   "btcf:storage_blocks/ore",
+   "btcf:logs",
+   "btcf:planks",
+   "btcf:wooden_slabs",
+   "btcf:wooden_sidings",
+   "btcf:wooden_mouldings",
+   "btcf:wooden_corners",
+   "btcf:high_efficiency_wood_sidings",
+   "btcf:high_efficiency_wood_mouldings",
+   "btcf:high_efficiency_sticks",
+   "btcf:ladders",
+   "btcf:trapdoors",
+   "btcf:barks/low_tannin",
+   "btcf:barks/medium_tannin",
+   "btcf:barks/high_tannin",
+   "btcf:barks/very_high_tannin",
+   "btcf:barks",
+   "btcf:sawdusts",
+   "btcf:stones",
+   "btcf:stone_slabs",
+   "btcf:stone_stairs",
+   "btcf:stone_sidings",
+   "btcf:stone_mouldings",
+   "btcf:stone_corners",
+   "btcf:stone_benches",
+   "btcf:stone_walls",
+   "btcf:stone_columns",
+   "btcf:stone_pedestals",
+   "btcf:stone_tables",
+   "btcf:cobblestones",
+   "btcf:cobblestone_slabs",
+   "btcf:cobblestone_stairs",
+   "btcf:cobblestone_walls",
+   "btcf:mossy_cobblestones",
+   "btcf:mossy_cobblestone_walls",
+   "btcf:loose_cobblestones",
+   "btcf:loose_cobblestone_slabs",
+   "btcf:loose_cobblestone_stairs",
+   "btcf:stone_brick_blocks",
+   "btcf:stone_brick_slabs",
+   "btcf:stone_brick_stairs",
+   "btcf:loose_stone_bricks",
+   "btcf:loose_stone_brick_slabs",
+   "btcf:loose_stone_brick_stairs",
+   "btcf:loose_bricks",
+   "btcf:brick_blocks",
+   "btcf:loose_nether_bricks",
+   "btcf:nether_brick_blocks",
+   "btcf:mortarable_blocks",
+   "btcf:blocks_with_mortar",
+   "btcf:mortar",
+   "btcf:loose_rocks",
+   "btcf:bricks/stone",
+   "btcf:bricks/clay",
+   "btcf:bricks/nether",
+   "btcf:bricks",
+   "btcf:sandstone_blocks",
+   "btcf:quartz_blocks",
+   "btcf:terracotta/colored",
+   "btcf:terracotta",
+   "btcf:dirts",
+   "btcf:dirt_slabs",
+   "btcf:grass_blocks",
+   "btcf:grass_slabs",
+   "btcf:mycelium_blocks",
+   "btcf:mycelium_slabs",
+   "btcf:sands",
+   "btcf:sand_slabs",
+   "btcf:gravels",
+   "btcf:gravel_slabs",
+   "btcf:piles/dirt",
+   "btcf:piles/sand",
+   "btcf:piles/gravel",
+   "btcf:piles/soul_sand",
+   "btcf:piles/soil",
+   "btcf:blights",
+   "btcf:leaves",
+   "btcf:saplings/small",
+   "btcf:saplings/mature",
+   "btcf:saplings",
+   "btcf:seeds",
+   "btcf:flowers",
+   "btcf:grasses",
+   "btcf:crops",
+   "btcf:strings/fine",
+   "btcf:strings",
+   "btcf:leathers/raw",
+   "btcf:leathers/scoured",
+   "btcf:leathers/tanned",
+   "btcf:leathers/whole",
+   "btcf:leathers/cut",
+   "btcf:leathers",
+   "btcf:books",
+   "btcf:soul_items",
+   "btcf:piles",
+   "btcf:powders",
+   "btcf:storage_blocks",
+   "btcf:meats/raw",
+   "btcf:meats/cooked",
+   "btcf:meats",
+   "btcf:meats/hearty",
+   "btcf:eggs/cooked",
+   "btcf:eggs/raw",
+   "btcf:eggs/whole",
+   "btcf:eggs",
+   "btcf:carrots",
+   "btcf:potatoes",
+   "btcf:potatoes/cooked",
+   "btcf:vegetables/raw",
+   "btcf:vegetables/cooked",
+   "btcf:vegetables",
+   "btcf:mushrooms",
+   "btcf:fruits",
+   "btcf:breads",
+   "btcf:desserts",
+   "btcf:meals/raw",
+   "btcf:meals/small",
+   "btcf:meals/normal",
+   "btcf:meals/hearty",
+   "btcf:meals",
+   "btcf:questionable_foods",
+   "btcf:drinkable_bucket",
+   "btcf:foods",
+   "btcf:wolf_foods/low_quality",
+   "btcf:wolf_foods/high_quality",
+   "btcf:wolf_foods",
+   "btcf:wolf_breeding_foods",
+   "btcf:wolf_angering_foods",
+   "btcf:wolf_transforming_foods",
+   "btcf:chicken_foods",
+   "btcf:chicken_breeding_foods",
+   "btcf:pig_foods/low_quality",
+   "btcf:pig_foods/high_quality",
+   "btcf:pig_foods",
+   "btcf:pig_breeding_foods",
+   "btcf:herbivore_foods/low_quality",
+   "btcf:herbivore_foods/high_quality",
+   "btcf:herbivore_foods",
+   "btcf:sheep_breeding_foods",
+   "btcf:cow_breeding_foods",
+   "btcf:horse_breeding_foods",
+   "btcf:tools/shears",
+   "btcf:tools/chisels",
+   "btcf:tools/axes/low_quality",
+   "btcf:tools/axes/high_quality",
+   "btcf:tools/axes",
+   "btcf:tools/pickaxes/low_quality",
+   "btcf:tools/pickaxes/high_quality",
+   "btcf:tools/pickaxes",
+   "btcf:tools/shovels/low_quality",
+   "btcf:tools/shovels/high_quality",
+   "btcf:tools/shovels",
+   "btcf:tools/hoes/low_quality",
+   "btcf:tools/hoes/high_quality",
+   "btcf:tools/hoes",
+   "btcf:tools/weapons/melee/swords",
+   "btcf:tools/weapons/melee/clubs",
+   "btcf:tools/weapons/melee",
+   "btcf:tools/weapons/bows",
+   "btcf:tools/weapons",
+   "btcf:tools/firestarters/low_quality",
+   "btcf:tools/firestarters/high_quality",
+   "btcf:tools/firestarters",
+   "btcf:tools/edible_fishing_rods",
+   "btcf:tools/fishing_rods",
+   "btcf:tools/sfs_tools",
+   "btcf:tools",
+   "btcf:fishing_hooks",
+   "btcf:fishing_bait",
+   "btcf:arrows/low_quality",
+   "btcf:arrows/high_quality",
+   "btcf:arrows",
+   "btcf:tool_handles/low_quality",
+   "btcf:tool_handles/high_quality",
+   "btcf:tool_handles",
+   "btcf:armor/helmets",
+   "btcf:armor/chestplates",
+   "btcf:armor/leggings",
+   "btcf:armor/boots",
+   "btcf:armor/wool",
+   "btcf:armor/padded",
+   "btcf:armor/leather",
+   "btcf:armor/tanned_leather",
+   "btcf:armor/gimp",
+   "btcf:armor/chain",
+   "btcf:armor/iron",
+   "btcf:armor/gold",
+   "btcf:armor/diamond",
+   "btcf:armor/steel",
+   "btcf:armor",
+   "btcf:armor/light",
+   "btcf:armor/heavy",
+   "btcf:armor/hybrid",
+   "btcf:armor/ultra_heavy",
+   "btcf:armor_plates",
+   "btcf:arcane_scrolls",
+   "btcf:potions",
+   "btcf:candles",
+   "btcf:metal_bars",
+   "btcf:vases/colored",
+   "btcf:vases",
+   "btcf:bark_boxes",
+   "btcf:torches/finite",
+   "btcf:torches/infinite",
+   "btcf:torches/unlit",
+   "btcf:torches/lit",
+   "btcf:torches/coal",
+   "btcf:torches",
+   "btcf:unfired_pottery",
+   "btcf:planters",
+   "btcf:chopping_blocks",
+   "btcf:buttons/wooden",
+   "btcf:buttons/stone",
+   "btcf:buttons",
+   "btcf:pressure_plates/wooden",
+   "btcf:pressure_plates/stone",
+   "btcf:pressure_plates/metal",
+   "btcf:pressure_plates",
+   "btcf:rails/detector/wooden",
+   "btcf:rails/detector/stone",
+   "btcf:rails/detector/metal",
+   "btcf:rails/detector",
+   "btcf:rails",
+   "btcf:requires_mechanical_power",
+   "btcf:transmits_mechanical_power",
+   "btcf:generates_mechanical_power",
+   "btcf:soulforged_items"
+  ]
+ },
  "unresolved_ids": {},
  "notes": [],
  "btcf_ids_referenced": {
   "btcf:anchor": 1,
-  "btcf:axle": 2,
+  "btcf:arcane_scroll": 22,
+  "btcf:axle": 3,
+  "btcf:baited_fishing_rod": 2,
   "btcf:barrel": 2,
-  "btcf:battleaxe": 2,
+  "btcf:bat_wing": 2,
+  "btcf:battleaxe": 5,
   "btcf:bedroll": 1,
-  "btcf:bellows": 1,
+  "btcf:bellows": 2,
   "btcf:belt": 5,
-  "btcf:birch_bark": 6,
-  "btcf:birch_bark_box": 1,
+  "btcf:birch_bark": 7,
+  "btcf:birch_bark_box": 2,
   "btcf:birch_bench": 2,
   "btcf:birch_column": 1,
-  "btcf:birch_corner": 12,
-  "btcf:birch_moulding": 24,
+  "btcf:birch_corner": 13,
+  "btcf:birch_moulding": 25,
   "btcf:birch_pedestal": 1,
-  "btcf:birch_sapling": 1,
+  "btcf:birch_sapling": 3,
   "btcf:birch_siding": 16,
-  "btcf:black_candle": 1,
-  "btcf:black_knit_wool": 4,
-  "btcf:black_vase": 1,
-  "btcf:black_wool_piece": 32,
-  "btcf:black_wool_slab": 5,
+  "btcf:birch_wall": 1,
+  "btcf:black_candle": 2,
+  "btcf:black_knit_wool": 9,
+  "btcf:black_vase": 2,
+  "btcf:black_wool_piece": 35,
+  "btcf:black_wool_slab": 6,
   "btcf:blasting_oil": 2,
+  "btcf:blight_level_0": 1,
+  "btcf:blight_level_1": 1,
+  "btcf:blight_level_2": 1,
+  "btcf:blight_level_3": 1,
+  "btcf:blight_roots_level_2": 1,
+  "btcf:blight_roots_level_3": 1,
   "btcf:block_dispenser": 1,
-  "btcf:blood_wood_bark": 3,
+  "btcf:blood_wood_bark": 4,
   "btcf:blood_wood_bench": 2,
   "btcf:blood_wood_column": 1,
   "btcf:blood_wood_corner": 8,
-  "btcf:blood_wood_log": 3,
+  "btcf:blood_wood_leaves": 1,
+  "btcf:blood_wood_log": 4,
   "btcf:blood_wood_moulding": 13,
   "btcf:blood_wood_pedestal": 1,
-  "btcf:blood_wood_planks": 9,
-  "btcf:blood_wood_sapling": 1,
-  "btcf:blood_wood_siding": 8,
-  "btcf:blood_wood_slab": 6,
+  "btcf:blood_wood_planks": 10,
+  "btcf:blood_wood_sapling": 2,
+  "btcf:blood_wood_siding": 7,
+  "btcf:blood_wood_slab": 7,
   "btcf:blood_wood_stairs": 3,
-  "btcf:blue_candle": 1,
-  "btcf:blue_knit_wool": 3,
-  "btcf:blue_vase": 1,
-  "btcf:blue_wool_piece": 3,
-  "btcf:blue_wool_slab": 5,
-  "btcf:boiled_potato": 2,
-  "btcf:bone_block": 5,
+  "btcf:blood_wood_wall": 1,
+  "btcf:blue_candle": 2,
+  "btcf:blue_knit_wool": 8,
+  "btcf:blue_vase": 2,
+  "btcf:blue_wool_piece": 6,
+  "btcf:blue_wool_slab": 6,
+  "btcf:boiled_potato": 5,
+  "btcf:bone_block": 6,
   "btcf:bone_carving": 1,
-  "btcf:bone_club": 1,
+  "btcf:bone_club": 2,
+  "btcf:bone_fish_hook": 1,
   "btcf:bone_slab": 5,
-  "btcf:bow_drill": 2,
+  "btcf:bow_drill": 3,
   "btcf:bread_dough": 3,
   "btcf:breeding_harness": 2,
+  "btcf:brick_bench": 1,
   "btcf:brick_column": 1,
   "btcf:brick_corner": 3,
   "btcf:brick_moulding": 10,
   "btcf:brick_pedestal": 1,
-  "btcf:brick_siding": 11,
+  "btcf:brick_siding": 8,
   "btcf:brick_table": 1,
-  "btcf:brimstone": 4,
-  "btcf:broadhead_arrow": 2,
+  "btcf:brick_wall": 2,
+  "btcf:brimstone": 5,
+  "btcf:broadhead_arrow": 3,
   "btcf:broadhead_arrow_head": 3,
-  "btcf:brown_candle": 1,
-  "btcf:brown_knit_wool": 3,
-  "btcf:brown_mushroom": 8,
-  "btcf:brown_vase": 1,
-  "btcf:brown_wool_piece": 3,
-  "btcf:brown_wool_slab": 5,
+  "btcf:brown_candle": 2,
+  "btcf:brown_knit_wool": 8,
+  "btcf:brown_mushroom": 9,
+  "btcf:brown_vase": 2,
+  "btcf:brown_wool_piece": 6,
+  "btcf:brown_wool_slab": 6,
   "btcf:buddy_block": 1,
-  "btcf:candle": 18,
+  "btcf:burned_meat": 1,
+  "btcf:candle": 19,
   "btcf:canvas": 1,
-  "btcf:carrot": 6,
+  "btcf:carrot": 9,
+  "btcf:carrot_seeds": 1,
   "btcf:carved_pumpkin": 3,
-  "btcf:cauldron": 3,
+  "btcf:cauldron": 4,
   "btcf:cement_bucket": 2,
-  "btcf:charcoal_block": 2,
+  "btcf:charcoal_block": 3,
   "btcf:chest": 3,
-  "btcf:chicken_feed": 2,
-  "btcf:chicken_soup": 1,
-  "btcf:chocolate": 3,
-  "btcf:chopping_block": 2,
-  "btcf:chopping_block_dirty": 1,
-  "btcf:chowder": 1,
-  "btcf:clay_pile": 2,
-  "btcf:coal_dust": 7,
-  "btcf:cobblestone_slab": 3,
-  "btcf:cocoa_beans": 1,
+  "btcf:chicken_feed": 3,
+  "btcf:chicken_soup": 3,
+  "btcf:chocolate": 5,
+  "btcf:chopping_block": 3,
+  "btcf:chopping_block_dirty": 2,
+  "btcf:chowder": 2,
+  "btcf:clay_pile": 3,
+  "btcf:coal_dust": 8,
+  "btcf:cobblestone_slab": 4,
+  "btcf:cocoa_beans": 2,
   "btcf:companion_cube": 1,
   "btcf:companion_slab": 1,
-  "btcf:composite_bow": 2,
-  "btcf:concentrated_hellfire": 4,
-  "btcf:cooked_carrot": 8,
-  "btcf:cooked_cheval": 5,
-  "btcf:cooked_kebab": 2,
-  "btcf:cooked_liver": 2,
-  "btcf:cooked_mushroom_omelet": 1,
-  "btcf:cooked_mutton": 4,
-  "btcf:cooked_mystery_meat": 3,
-  "btcf:cooked_scrambled_eggs": 1,
-  "btcf:cooked_wolf_chop": 6,
+  "btcf:composite_bow": 3,
+  "btcf:concentrated_hellfire": 5,
+  "btcf:cooked_carrot": 10,
+  "btcf:cooked_cheval": 8,
+  "btcf:cooked_kebab": 4,
+  "btcf:cooked_liver": 4,
+  "btcf:cooked_mushroom_omelet": 2,
+  "btcf:cooked_mutton": 6,
+  "btcf:cooked_mystery_meat": 6,
+  "btcf:cooked_scrambled_eggs": 2,
+  "btcf:cooked_wolf_chop": 8,
   "btcf:corpse_eye": 1,
-  "btcf:creeper_oyster_block": 5,
+  "btcf:creeper_oyster_block": 6,
   "btcf:creeper_oyster_slab": 5,
-  "btcf:creeper_oysters": 7,
-  "btcf:crucible": 1,
-  "btcf:cured_meat": 1,
-  "btcf:cut_leather": 3,
-  "btcf:cut_scoured_leather": 6,
-  "btcf:cut_tanned_leather": 6,
-  "btcf:cyan_candle": 1,
-  "btcf:cyan_knit_wool": 3,
-  "btcf:cyan_vase": 1,
-  "btcf:cyan_wool_piece": 3,
-  "btcf:cyan_wool_slab": 5,
-  "btcf:deep_strata_cobblestone_slab": 3,
-  "btcf:deep_strata_cobblestone_stairs": 1,
-  "btcf:deep_strata_cobblestone_wall": 1,
-  "btcf:deep_strata_mossy_cobblestone": 1,
-  "btcf:deep_strata_mossy_cobblestone_wall": 1,
-  "btcf:deep_strata_stone": 7,
-  "btcf:deep_strata_stone_brick": 8,
+  "btcf:creeper_oysters": 9,
+  "btcf:crucible": 2,
+  "btcf:cured_meat": 2,
+  "btcf:cut_leather": 5,
+  "btcf:cut_scoured_leather": 8,
+  "btcf:cut_tanned_leather": 8,
+  "btcf:cyan_candle": 2,
+  "btcf:cyan_knit_wool": 8,
+  "btcf:cyan_vase": 2,
+  "btcf:cyan_wool_piece": 6,
+  "btcf:cyan_wool_slab": 6,
+  "btcf:deep_strata_chiseled_stone_bricks": 3,
+  "btcf:deep_strata_cobblestone": 5,
+  "btcf:deep_strata_cobblestone_slab": 4,
+  "btcf:deep_strata_cobblestone_stairs": 2,
+  "btcf:deep_strata_cobblestone_wall": 2,
+  "btcf:deep_strata_cracked_stone_bricks": 1,
+  "btcf:deep_strata_mossy_cobblestone": 2,
+  "btcf:deep_strata_mossy_cobblestone_wall": 2,
+  "btcf:deep_strata_mossy_stone_bricks": 1,
+  "btcf:deep_strata_stone": 8,
+  "btcf:deep_strata_stone_bench": 2,
+  "btcf:deep_strata_stone_brick_bench": 1,
   "btcf:deep_strata_stone_brick_column": 1,
   "btcf:deep_strata_stone_brick_corner": 3,
   "btcf:deep_strata_stone_brick_moulding": 10,
   "btcf:deep_strata_stone_brick_pedestal": 1,
-  "btcf:deep_strata_stone_brick_piece": 15,
-  "btcf:deep_strata_stone_brick_siding": 11,
-  "btcf:deep_strata_stone_brick_slab": 4,
-  "btcf:deep_strata_stone_brick_stairs": 2,
+  "btcf:deep_strata_stone_brick_piece": 16,
+  "btcf:deep_strata_stone_brick_siding": 8,
+  "btcf:deep_strata_stone_brick_slab": 5,
+  "btcf:deep_strata_stone_brick_stairs": 3,
   "btcf:deep_strata_stone_brick_table": 1,
-  "btcf:deep_strata_stone_column": 1,
-  "btcf:deep_strata_stone_corner": 3,
-  "btcf:deep_strata_stone_moulding": 9,
-  "btcf:deep_strata_stone_pedestal": 1,
-  "btcf:deep_strata_stone_piece": 18,
-  "btcf:deep_strata_stone_siding": 11,
-  "btcf:deep_strata_stone_slab": 2,
-  "btcf:deep_strata_stone_stairs": 1,
-  "btcf:deep_strata_stone_table": 1,
+  "btcf:deep_strata_stone_brick_wall": 2,
+  "btcf:deep_strata_stone_bricks": 9,
+  "btcf:deep_strata_stone_column": 2,
+  "btcf:deep_strata_stone_corner": 4,
+  "btcf:deep_strata_stone_moulding": 10,
+  "btcf:deep_strata_stone_pedestal": 2,
+  "btcf:deep_strata_stone_piece": 19,
+  "btcf:deep_strata_stone_siding": 9,
+  "btcf:deep_strata_stone_slab": 3,
+  "btcf:deep_strata_stone_stairs": 2,
+  "btcf:deep_strata_stone_table": 2,
+  "btcf:deep_strata_stone_wall": 3,
   "btcf:detector_block": 1,
-  "btcf:diamond_armor_plate": 5,
-  "btcf:diamond_chisel": 4,
-  "btcf:diamond_ingot": 31,
-  "btcf:diamond_ingot_block": 3,
-  "btcf:diamond_pile": 1,
-  "btcf:diamond_shears": 2,
-  "btcf:dirt_pile": 17,
-  "btcf:dirt_slab": 4,
+  "btcf:diamond_armor_plate": 6,
+  "btcf:diamond_chisel": 5,
+  "btcf:diamond_ingot": 32,
+  "btcf:diamond_ingot_block": 4,
+  "btcf:diamond_pile": 2,
+  "btcf:diamond_shears": 3,
+  "btcf:dirt_pile": 18,
+  "btcf:dirt_slab": 5,
   "btcf:dirt_slab_packed": 4,
-  "btcf:donut": 1,
+  "btcf:donut": 2,
   "btcf:dormand_soulforge": 3,
-  "btcf:dung": 12,
-  "btcf:dung_earth": 2,
+  "btcf:dragon_vessel": 1,
+  "btcf:dung": 13,
+  "btcf:dung_earth": 3,
   "btcf:dynamite": 2,
   "btcf:element": 2,
-  "btcf:emerald_pile": 1,
+  "btcf:emerald_pile": 2,
   "btcf:ender_block": 2,
   "btcf:ender_slag": 2,
   "btcf:ender_spectacles": 2,
   "btcf:fabric": 7,
   "btcf:filament": 2,
-  "btcf:finite_unlit_torch": 1,
-  "btcf:fire_plough": 2,
-  "btcf:flint_block": 2,
-  "btcf:flour": 23,
-  "btcf:fresh_pumpkin": 4,
-  "btcf:fried_egg": 3,
+  "btcf:finite_burning_torch": 2,
+  "btcf:finite_unlit_torch": 3,
+  "btcf:fire_plough": 3,
+  "btcf:flint_block": 3,
+  "btcf:flour": 24,
+  "btcf:foul_food": 1,
+  "btcf:fresh_pumpkin": 5,
+  "btcf:fried_egg": 4,
   "btcf:fuse": 3,
   "btcf:gear": 17,
-  "btcf:gear_box": 1,
-  "btcf:gimp_boots": 3,
-  "btcf:gimp_chest": 3,
-  "btcf:gimp_helmet": 3,
-  "btcf:gimp_leggings": 3,
+  "btcf:gear_box": 2,
+  "btcf:gimp_boots": 5,
+  "btcf:gimp_chest": 5,
+  "btcf:gimp_helmet": 5,
+  "btcf:gimp_leggings": 5,
   "btcf:glue": 22,
-  "btcf:gold_ore_chunk": 6,
+  "btcf:gold_ore_chunk": 7,
   "btcf:gold_ore_chunk_block": 1,
-  "btcf:gold_ore_chunk_storage": 4,
-  "btcf:gold_ore_pile": 2,
+  "btcf:gold_ore_chunk_storage": 5,
+  "btcf:gold_ore_pile": 3,
   "btcf:golden_dung": 2,
+  "btcf:grass_slab": 1,
   "btcf:grate_pane": 4,
-  "btcf:gravel_pile": 15,
-  "btcf:gravel_slab": 5,
-  "btcf:gray_candle": 1,
-  "btcf:gray_knit_wool": 3,
-  "btcf:gray_vase": 1,
-  "btcf:gray_wool_piece": 3,
-  "btcf:gray_wool_slab": 5,
-  "btcf:green_candle": 1,
-  "btcf:green_knit_wool": 3,
-  "btcf:green_vase": 1,
-  "btcf:green_wool_piece": 3,
-  "btcf:green_wool_slab": 5,
-  "btcf:ground_netherrack": 2,
-  "btcf:haft": 1,
-  "btcf:ham_and_eggs": 3,
+  "btcf:gravel_pile": 16,
+  "btcf:gravel_slab": 6,
+  "btcf:gray_candle": 2,
+  "btcf:gray_knit_wool": 8,
+  "btcf:gray_vase": 2,
+  "btcf:gray_wool_piece": 6,
+  "btcf:gray_wool_slab": 6,
+  "btcf:green_candle": 2,
+  "btcf:green_knit_wool": 8,
+  "btcf:green_vase": 2,
+  "btcf:green_wool_piece": 6,
+  "btcf:green_wool_slab": 6,
+  "btcf:ground_netherrack": 4,
+  "btcf:haft": 2,
+  "btcf:ham_and_eggs": 5,
   "btcf:hamper": 1,
-  "btcf:hand_crank": 1,
-  "btcf:hard_boiled_egg": 3,
-  "btcf:hearty_stew": 1,
-  "btcf:hellfire_block": 2,
-  "btcf:hellfire_dust": 5,
-  "btcf:hemp": 1,
-  "btcf:hemp_fibers": 10,
+  "btcf:hand_crank": 2,
+  "btcf:hard_boiled_egg": 4,
+  "btcf:hearty_stew": 3,
+  "btcf:hellfire_block": 3,
+  "btcf:hellfire_dust": 6,
+  "btcf:hemp": 2,
+  "btcf:hemp_fibers": 11,
+  "btcf:hemp_seeds": 1,
   "btcf:hibachi": 1,
-  "btcf:hopper": 3,
-  "btcf:idle_loose_oven": 1,
+  "btcf:hopper": 4,
+  "btcf:idle_loose_oven": 2,
+  "btcf:idle_oven": 1,
   "btcf:infernal_enchanter": 1,
-  "btcf:infinite_burning_torch": 1,
-  "btcf:infinite_unlit_torch": 2,
-  "btcf:iron_chisel": 2,
-  "btcf:iron_nugget": 66,
-  "btcf:iron_ore_chunk": 6,
+  "btcf:infinite_burning_torch": 3,
+  "btcf:infinite_unlit_torch": 4,
+  "btcf:iron_chisel": 3,
+  "btcf:iron_nugget": 68,
+  "btcf:iron_ore_chunk": 7,
   "btcf:iron_ore_chunk_block": 1,
-  "btcf:iron_ore_chunk_storage": 4,
-  "btcf:iron_ore_pile": 2,
+  "btcf:iron_ore_chunk_storage": 5,
+  "btcf:iron_ore_pile": 3,
   "btcf:iron_spike": 2,
   "btcf:jack_o_lantern": 2,
-  "btcf:jungle_bark": 6,
-  "btcf:jungle_bark_box": 1,
+  "btcf:jungle_bark": 7,
+  "btcf:jungle_bark_box": 2,
   "btcf:jungle_bench": 2,
   "btcf:jungle_column": 1,
-  "btcf:jungle_corner": 12,
-  "btcf:jungle_moulding": 24,
+  "btcf:jungle_corner": 13,
+  "btcf:jungle_moulding": 25,
   "btcf:jungle_pedestal": 1,
-  "btcf:jungle_sapling": 1,
+  "btcf:jungle_sapling": 3,
   "btcf:jungle_siding": 16,
-  "btcf:kibble": 1,
-  "btcf:knitting": 1,
-  "btcf:knitting_needles": 2,
-  "btcf:ladder": 1,
+  "btcf:jungle_wall": 1,
+  "btcf:kibble": 4,
+  "btcf:knitting": 2,
+  "btcf:knitting_needles": 3,
+  "btcf:ladder": 2,
   "btcf:leather_strap": 7,
   "btcf:legacy_candle": 1,
   "btcf:legacy_grate": 1,
@@ -8015,268 +8617,291 @@
   "btcf:legacy_wicker_pane": 1,
   "btcf:lens": 2,
   "btcf:light_block_off": 1,
-  "btcf:light_blue_candle": 1,
-  "btcf:light_blue_knit_wool": 3,
-  "btcf:light_blue_vase": 1,
-  "btcf:light_blue_wool_piece": 3,
-  "btcf:light_blue_wool_slab": 5,
-  "btcf:light_gray_candle": 1,
-  "btcf:light_gray_knit_wool": 3,
-  "btcf:light_gray_vase": 1,
-  "btcf:light_gray_wool_piece": 3,
-  "btcf:light_gray_wool_slab": 5,
+  "btcf:light_blue_candle": 2,
+  "btcf:light_blue_knit_wool": 8,
+  "btcf:light_blue_vase": 2,
+  "btcf:light_blue_wool_piece": 6,
+  "btcf:light_blue_wool_slab": 6,
+  "btcf:light_gray_candle": 2,
+  "btcf:light_gray_knit_wool": 8,
+  "btcf:light_gray_vase": 2,
+  "btcf:light_gray_wool_piece": 6,
+  "btcf:light_gray_wool_slab": 6,
   "btcf:lightning_rod": 3,
-  "btcf:lime_candle": 1,
-  "btcf:lime_knit_wool": 3,
-  "btcf:lime_vase": 1,
-  "btcf:lime_wool_piece": 3,
-  "btcf:lime_wool_slab": 5,
-  "btcf:loom": 1,
-  "btcf:loose_blackstone_brick_stairs": 6,
-  "btcf:loose_brick": 7,
-  "btcf:loose_brick_slab": 6,
-  "btcf:loose_brick_stairs": 5,
-  "btcf:loose_cobbled_blackstone_stairs": 5,
-  "btcf:loose_cobbled_deepslate_stairs": 5,
-  "btcf:loose_cobblestone": 7,
-  "btcf:loose_cobblestone_slab": 5,
-  "btcf:loose_cobblestone_stairs": 5,
-  "btcf:loose_deep_strata_cobblestone": 7,
-  "btcf:loose_deep_strata_cobblestone_slab": 5,
-  "btcf:loose_deep_strata_stone_brick": 7,
-  "btcf:loose_deep_strata_stone_brick_slab": 5,
-  "btcf:loose_deepslate_brick_stairs": 6,
+  "btcf:lime_candle": 2,
+  "btcf:lime_knit_wool": 8,
+  "btcf:lime_vase": 2,
+  "btcf:lime_wool_piece": 6,
+  "btcf:lime_wool_slab": 6,
+  "btcf:loom": 2,
+  "btcf:loose_blackstone_brick_stairs": 7,
+  "btcf:loose_brick": 8,
+  "btcf:loose_brick_slab": 7,
+  "btcf:loose_brick_stairs": 6,
+  "btcf:loose_cobbled_blackstone_stairs": 6,
+  "btcf:loose_cobbled_deepslate_stairs": 6,
+  "btcf:loose_cobblestone": 8,
+  "btcf:loose_cobblestone_slab": 6,
+  "btcf:loose_cobblestone_stairs": 6,
+  "btcf:loose_deep_strata_cobblestone": 8,
+  "btcf:loose_deep_strata_cobblestone_slab": 6,
+  "btcf:loose_deep_strata_stone_brick": 8,
+  "btcf:loose_deep_strata_stone_brick_slab": 6,
+  "btcf:loose_deepslate_brick_stairs": 7,
   "btcf:loose_dirt": 9,
   "btcf:loose_dirt_slab": 5,
-  "btcf:loose_mid_strata_cobblestone": 7,
-  "btcf:loose_mid_strata_cobblestone_slab": 5,
-  "btcf:loose_mid_strata_stone_brick": 7,
-  "btcf:loose_mid_strata_stone_brick_slab": 5,
-  "btcf:loose_nether_brick": 7,
-  "btcf:loose_nether_brick_slab": 5,
-  "btcf:loose_nether_brick_stairs": 5,
+  "btcf:loose_mid_strata_cobblestone": 8,
+  "btcf:loose_mid_strata_cobblestone_slab": 6,
+  "btcf:loose_mid_strata_stone_brick": 8,
+  "btcf:loose_mid_strata_stone_brick_slab": 6,
+  "btcf:loose_nether_brick": 8,
+  "btcf:loose_nether_brick_slab": 6,
+  "btcf:loose_nether_brick_stairs": 6,
   "btcf:loose_snow": 3,
   "btcf:loose_snow_slab": 4,
-  "btcf:loose_stone_brick": 7,
-  "btcf:loose_stone_brick_slab": 5,
-  "btcf:loose_stone_brick_stairs": 6,
-  "btcf:loose_white_cobble": 7,
-  "btcf:loose_white_cobble_slab": 5,
-  "btcf:loose_white_cobble_stairs": 5,
-  "btcf:loose_white_stone_brick": 7,
-  "btcf:loose_white_stone_brick_slab": 5,
-  "btcf:loose_white_stone_brick_stairs": 6,
-  "btcf:magenta_candle": 1,
-  "btcf:magenta_knit_wool": 3,
-  "btcf:magenta_vase": 1,
-  "btcf:magenta_wool_piece": 3,
-  "btcf:magenta_wool_slab": 5,
+  "btcf:loose_stone_brick": 8,
+  "btcf:loose_stone_brick_slab": 6,
+  "btcf:loose_stone_brick_stairs": 7,
+  "btcf:loose_white_cobble": 8,
+  "btcf:loose_white_cobble_slab": 6,
+  "btcf:loose_white_cobble_stairs": 6,
+  "btcf:loose_white_stone_brick": 8,
+  "btcf:loose_white_stone_brick_slab": 6,
+  "btcf:loose_white_stone_brick_stairs": 7,
+  "btcf:magenta_candle": 2,
+  "btcf:magenta_knit_wool": 8,
+  "btcf:magenta_vase": 2,
+  "btcf:magenta_wool_piece": 6,
+  "btcf:magenta_wool_slab": 6,
   "btcf:mail": 7,
-  "btcf:mashed_melon": 3,
-  "btcf:mattock": 2,
+  "btcf:mashed_melon": 4,
+  "btcf:mattock": 3,
   "btcf:metal_fragment": 1,
-  "btcf:mid_strata_cobblestone_slab": 3,
-  "btcf:mid_strata_cobblestone_stairs": 1,
-  "btcf:mid_strata_cobblestone_wall": 1,
-  "btcf:mid_strata_mossy_cobblestone": 1,
-  "btcf:mid_strata_mossy_cobblestone_wall": 1,
-  "btcf:mid_strata_stone": 7,
-  "btcf:mid_strata_stone_brick": 8,
+  "btcf:mid_strata_chiseled_stone_bricks": 3,
+  "btcf:mid_strata_cobblestone": 5,
+  "btcf:mid_strata_cobblestone_slab": 4,
+  "btcf:mid_strata_cobblestone_stairs": 2,
+  "btcf:mid_strata_cobblestone_wall": 2,
+  "btcf:mid_strata_cracked_stone_bricks": 1,
+  "btcf:mid_strata_mossy_cobblestone": 2,
+  "btcf:mid_strata_mossy_cobblestone_wall": 2,
+  "btcf:mid_strata_mossy_stone_bricks": 1,
+  "btcf:mid_strata_stone": 8,
+  "btcf:mid_strata_stone_bench": 2,
+  "btcf:mid_strata_stone_brick_bench": 1,
   "btcf:mid_strata_stone_brick_column": 1,
   "btcf:mid_strata_stone_brick_corner": 3,
   "btcf:mid_strata_stone_brick_moulding": 10,
   "btcf:mid_strata_stone_brick_pedestal": 1,
-  "btcf:mid_strata_stone_brick_piece": 15,
-  "btcf:mid_strata_stone_brick_siding": 11,
-  "btcf:mid_strata_stone_brick_slab": 4,
-  "btcf:mid_strata_stone_brick_stairs": 2,
+  "btcf:mid_strata_stone_brick_piece": 16,
+  "btcf:mid_strata_stone_brick_siding": 8,
+  "btcf:mid_strata_stone_brick_slab": 5,
+  "btcf:mid_strata_stone_brick_stairs": 3,
   "btcf:mid_strata_stone_brick_table": 1,
-  "btcf:mid_strata_stone_column": 1,
-  "btcf:mid_strata_stone_corner": 3,
-  "btcf:mid_strata_stone_moulding": 9,
-  "btcf:mid_strata_stone_pedestal": 1,
-  "btcf:mid_strata_stone_piece": 18,
-  "btcf:mid_strata_stone_siding": 11,
-  "btcf:mid_strata_stone_slab": 2,
-  "btcf:mid_strata_stone_stairs": 1,
-  "btcf:mid_strata_stone_table": 1,
-  "btcf:milk_chocolate_bucket": 1,
-  "btcf:millstone": 1,
+  "btcf:mid_strata_stone_brick_wall": 2,
+  "btcf:mid_strata_stone_bricks": 9,
+  "btcf:mid_strata_stone_column": 2,
+  "btcf:mid_strata_stone_corner": 4,
+  "btcf:mid_strata_stone_moulding": 10,
+  "btcf:mid_strata_stone_pedestal": 2,
+  "btcf:mid_strata_stone_piece": 19,
+  "btcf:mid_strata_stone_siding": 9,
+  "btcf:mid_strata_stone_slab": 3,
+  "btcf:mid_strata_stone_stairs": 2,
+  "btcf:mid_strata_stone_table": 2,
+  "btcf:mid_strata_stone_wall": 3,
+  "btcf:milk_chocolate_bucket": 2,
+  "btcf:millstone": 2,
   "btcf:mining_charge": 1,
-  "btcf:mossy_white_cobble": 1,
-  "btcf:nether_brick": 19,
+  "btcf:mossy_white_cobble": 2,
+  "btcf:mycelium_slab": 1,
+  "btcf:nether_brick": 20,
+  "btcf:nether_brick_bench": 1,
   "btcf:nether_brick_column": 1,
   "btcf:nether_brick_corner": 3,
   "btcf:nether_brick_moulding": 11,
   "btcf:nether_brick_pedestal": 1,
-  "btcf:nether_brick_siding": 11,
+  "btcf:nether_brick_siding": 8,
   "btcf:nether_brick_table": 1,
+  "btcf:nether_brick_wall": 2,
   "btcf:nether_groth_spores": 1,
-  "btcf:nether_sludge": 6,
-  "btcf:nether_sludge_block": 5,
-  "btcf:nethercoal": 4,
-  "btcf:nethercoal_block": 2,
-  "btcf:nitre": 9,
-  "btcf:nitre_block": 5,
+  "btcf:nether_sludge": 7,
+  "btcf:nether_sludge_block": 6,
+  "btcf:nethercoal": 5,
+  "btcf:nethercoal_block": 3,
+  "btcf:nitre": 10,
+  "btcf:nitre_block": 6,
   "btcf:nitre_slab": 5,
-  "btcf:oak_bark": 6,
-  "btcf:oak_bark_box": 1,
+  "btcf:oak_bark": 7,
+  "btcf:oak_bark_box": 2,
   "btcf:oak_bench": 3,
   "btcf:oak_column": 1,
-  "btcf:oak_corner": 16,
-  "btcf:oak_moulding": 35,
+  "btcf:oak_corner": 18,
+  "btcf:oak_moulding": 37,
   "btcf:oak_pedestal": 1,
-  "btcf:oak_sapling": 1,
-  "btcf:oak_siding": 24,
+  "btcf:oak_sapling": 3,
+  "btcf:oak_siding": 25,
+  "btcf:oak_wall": 1,
   "btcf:ocular_of_ender": 3,
-  "btcf:orange_candle": 1,
-  "btcf:orange_knit_wool": 3,
-  "btcf:orange_vase": 1,
-  "btcf:orange_wool_piece": 3,
-  "btcf:orange_wool_slab": 5,
+  "btcf:orange_candle": 2,
+  "btcf:orange_knit_wool": 8,
+  "btcf:orange_vase": 2,
+  "btcf:orange_wool_piece": 6,
+  "btcf:orange_wool_slab": 6,
   "btcf:packed_earth": 5,
-  "btcf:padded_chest": 1,
-  "btcf:padded_helmet": 1,
-  "btcf:padded_leggings": 1,
+  "btcf:padded_boots": 2,
+  "btcf:padded_chest": 3,
+  "btcf:padded_helmet": 3,
+  "btcf:padded_leggings": 3,
   "btcf:padding": 16,
-  "btcf:padding_block": 2,
-  "btcf:pink_candle": 1,
-  "btcf:pink_knit_wool": 3,
-  "btcf:pink_vase": 1,
-  "btcf:pink_wool_piece": 3,
-  "btcf:pink_wool_slab": 5,
+  "btcf:padding_block": 3,
+  "btcf:pink_candle": 2,
+  "btcf:pink_knit_wool": 8,
+  "btcf:pink_vase": 2,
+  "btcf:pink_wool_piece": 6,
+  "btcf:pink_wool_slab": 6,
   "btcf:piston_shovel": 2,
   "btcf:placed_unfired_crude_brick": 1,
-  "btcf:planter": 3,
+  "btcf:planter": 4,
   "btcf:planter_soil": 1,
   "btcf:planter_soil_fertilized": 1,
-  "btcf:planter_soul_sand": 1,
-  "btcf:planter_with_soil": 3,
-  "btcf:plate_boots": 2,
-  "btcf:plate_breastplate": 2,
-  "btcf:plate_helmet": 2,
-  "btcf:plate_leggings": 2,
+  "btcf:planter_soul_sand": 2,
+  "btcf:planter_with_soil": 4,
+  "btcf:plate_boots": 4,
+  "btcf:plate_breastplate": 4,
+  "btcf:plate_helmet": 4,
+  "btcf:plate_leggings": 4,
   "btcf:platform": 1,
   "btcf:pointy_stick": 3,
-  "btcf:pork_dinner": 1,
-  "btcf:potash": 15,
-  "btcf:pulley": 2,
-  "btcf:purple_candle": 1,
-  "btcf:purple_knit_wool": 3,
-  "btcf:purple_vase": 1,
-  "btcf:purple_wool_piece": 3,
-  "btcf:purple_wool_slab": 5,
+  "btcf:pork_dinner": 3,
+  "btcf:potash": 16,
+  "btcf:pulley": 3,
+  "btcf:purple_candle": 2,
+  "btcf:purple_knit_wool": 8,
+  "btcf:purple_vase": 2,
+  "btcf:purple_wool_piece": 6,
+  "btcf:purple_wool_slab": 6,
+  "btcf:quartz_bench": 1,
   "btcf:quartz_column": 1,
   "btcf:quartz_corner": 3,
   "btcf:quartz_moulding": 10,
   "btcf:quartz_pedestal": 1,
-  "btcf:quartz_siding": 11,
+  "btcf:quartz_siding": 8,
   "btcf:quartz_table": 1,
-  "btcf:raw_cheval": 3,
-  "btcf:raw_egg": 8,
-  "btcf:raw_kebab": 3,
-  "btcf:raw_liver": 2,
-  "btcf:raw_mushroom_omelet": 2,
-  "btcf:raw_mutton": 4,
-  "btcf:raw_mystery_meat": 4,
-  "btcf:raw_scrambled_eggs": 4,
-  "btcf:raw_wolf_chop": 5,
-  "btcf:red_candle": 1,
-  "btcf:red_knit_wool": 3,
-  "btcf:red_mushroom": 2,
-  "btcf:red_vase": 1,
-  "btcf:red_wool_piece": 3,
-  "btcf:red_wool_slab": 5,
-  "btcf:redstone_clutch": 2,
+  "btcf:quartz_wall": 2,
+  "btcf:raw_cheval": 5,
+  "btcf:raw_egg": 9,
+  "btcf:raw_kebab": 5,
+  "btcf:raw_liver": 4,
+  "btcf:raw_mushroom_omelet": 3,
+  "btcf:raw_mutton": 6,
+  "btcf:raw_mystery_meat": 6,
+  "btcf:raw_scrambled_eggs": 5,
+  "btcf:raw_wolf_chop": 7,
+  "btcf:red_candle": 2,
+  "btcf:red_knit_wool": 8,
+  "btcf:red_mushroom": 4,
+  "btcf:red_vase": 2,
+  "btcf:red_wool_piece": 6,
+  "btcf:red_wool_slab": 6,
+  "btcf:redstone_clutch": 3,
   "btcf:redstone_eye": 4,
   "btcf:redstone_latch": 13,
   "btcf:rope": 12,
   "btcf:rope_block": 3,
-  "btcf:rotten_arrow": 1,
-  "btcf:rotten_flesh_block": 5,
+  "btcf:rotten_arrow": 2,
+  "btcf:rotten_flesh_block": 6,
   "btcf:rotten_flesh_slab": 5,
-  "btcf:sand_pile": 15,
-  "btcf:sand_slab": 5,
+  "btcf:sand_pile": 16,
+  "btcf:sand_slab": 6,
+  "btcf:sandstone_bench": 1,
   "btcf:sandstone_column": 1,
   "btcf:sandstone_corner": 3,
   "btcf:sandstone_moulding": 10,
   "btcf:sandstone_pedestal": 1,
-  "btcf:sandstone_siding": 11,
+  "btcf:sandstone_siding": 8,
   "btcf:sandstone_table": 1,
-  "btcf:saw": 2,
-  "btcf:saw_dust": 19,
-  "btcf:scoured_leather": 6,
+  "btcf:sandstone_wall": 2,
+  "btcf:saw": 3,
+  "btcf:saw_dust": 20,
+  "btcf:scoured_leather": 8,
   "btcf:screw": 3,
-  "btcf:screw_pump": 2,
+  "btcf:screw_pump": 3,
   "btcf:sharp_stone": 4,
+  "btcf:sinew": 1,
   "btcf:sinew_extracting_beef": 1,
   "btcf:sinew_extracting_wolf": 1,
   "btcf:slats_pane": 3,
   "btcf:soap": 6,
-  "btcf:soap_block": 2,
+  "btcf:soap_block": 3,
   "btcf:solid_snow": 2,
   "btcf:solid_snow_slab": 1,
-  "btcf:soul_dust": 4,
-  "btcf:soul_flux": 4,
-  "btcf:soul_sand_pile": 8,
+  "btcf:soul_dust": 6,
+  "btcf:soul_flux": 5,
+  "btcf:soul_sand_pile": 9,
   "btcf:soul_urn": 9,
   "btcf:soulforge": 1,
-  "btcf:soulforged_steel_block": 2,
-  "btcf:soulforged_steel_ingot": 37,
-  "btcf:spider_eye_block": 5,
+  "btcf:soulforged_steel_block": 4,
+  "btcf:soulforged_steel_ingot": 39,
+  "btcf:spider_eye_block": 6,
   "btcf:spider_eye_slab": 5,
-  "btcf:spruce_bark": 6,
-  "btcf:spruce_bark_box": 1,
+  "btcf:spruce_bark": 7,
+  "btcf:spruce_bark_box": 2,
   "btcf:spruce_bench": 2,
   "btcf:spruce_column": 1,
-  "btcf:spruce_corner": 12,
-  "btcf:spruce_moulding": 24,
+  "btcf:spruce_corner": 13,
+  "btcf:spruce_moulding": 25,
   "btcf:spruce_pedestal": 1,
-  "btcf:spruce_sapling": 1,
+  "btcf:spruce_sapling": 3,
   "btcf:spruce_siding": 16,
+  "btcf:spruce_wall": 1,
   "btcf:stake": 1,
-  "btcf:steak_and_potatoes": 2,
-  "btcf:steak_dinner": 2,
-  "btcf:steel_armor_plate": 6,
-  "btcf:steel_axe": 2,
+  "btcf:steak_and_potatoes": 4,
+  "btcf:steak_dinner": 4,
+  "btcf:steel_armor_plate": 8,
+  "btcf:steel_axe": 4,
   "btcf:steel_block": 1,
-  "btcf:steel_detector_rail": 2,
-  "btcf:steel_hoe": 2,
-  "btcf:steel_nugget": 7,
-  "btcf:steel_pickaxe": 2,
-  "btcf:steel_pressure_plate": 2,
-  "btcf:steel_shovel": 2,
-  "btcf:steel_sword": 2,
+  "btcf:steel_detector_rail": 3,
+  "btcf:steel_hoe": 4,
+  "btcf:steel_nugget": 9,
+  "btcf:steel_pickaxe": 4,
+  "btcf:steel_pressure_plate": 3,
+  "btcf:steel_shovel": 4,
+  "btcf:steel_sword": 4,
+  "btcf:stone_bench": 2,
+  "btcf:stone_brick_bench": 1,
   "btcf:stone_brick_column": 1,
   "btcf:stone_brick_corner": 3,
   "btcf:stone_brick_moulding": 10,
   "btcf:stone_brick_pedestal": 1,
-  "btcf:stone_brick_piece": 15,
-  "btcf:stone_brick_siding": 11,
-  "btcf:stone_brick_slab": 4,
+  "btcf:stone_brick_piece": 16,
+  "btcf:stone_brick_siding": 8,
+  "btcf:stone_brick_slab": 5,
   "btcf:stone_brick_table": 1,
-  "btcf:stone_column": 1,
-  "btcf:stone_corner": 3,
-  "btcf:stone_moulding": 9,
-  "btcf:stone_pedestal": 1,
-  "btcf:stone_piece": 18,
-  "btcf:stone_siding": 11,
-  "btcf:stone_slab": 2,
-  "btcf:stone_stairs": 1,
-  "btcf:stone_table": 1,
-  "btcf:straw": 4,
+  "btcf:stone_brick_wall": 2,
+  "btcf:stone_column": 2,
+  "btcf:stone_corner": 4,
+  "btcf:stone_moulding": 10,
+  "btcf:stone_pedestal": 2,
+  "btcf:stone_piece": 19,
+  "btcf:stone_siding": 9,
+  "btcf:stone_slab": 3,
+  "btcf:stone_stairs": 2,
+  "btcf:stone_table": 2,
+  "btcf:stone_wall": 3,
+  "btcf:straw": 5,
   "btcf:stump_remover": 1,
   "btcf:tallow": 15,
   "btcf:tangled_web": 2,
-  "btcf:tanned_leather": 5,
-  "btcf:tanned_leather_boots": 2,
-  "btcf:tanned_leather_chest": 2,
-  "btcf:tanned_leather_helmet": 2,
-  "btcf:tanned_leather_leggings": 2,
-  "btcf:tasty_sandwich": 3,
-  "btcf:thatch": 2,
+  "btcf:tanned_leather": 7,
+  "btcf:tanned_leather_boots": 4,
+  "btcf:tanned_leather_chest": 4,
+  "btcf:tanned_leather_helmet": 4,
+  "btcf:tanned_leather_leggings": 4,
+  "btcf:tasty_sandwich": 5,
+  "btcf:thatch": 3,
   "btcf:tuning_fork": 52,
-  "btcf:turntable": 1,
+  "btcf:turntable": 2,
   "btcf:unbaked_cake": 2,
   "btcf:unbaked_cookies": 2,
   "btcf:unbaked_pumpkin_pie": 2,
@@ -8285,121 +8910,160 @@
   "btcf:uncooked_cookies_block": 3,
   "btcf:uncooked_pumpkin_pie_block": 2,
   "btcf:unfired_brick": 2,
-  "btcf:unfired_clay": 7,
-  "btcf:unfired_crucible": 4,
+  "btcf:unfired_clay": 8,
+  "btcf:unfired_crucible": 5,
   "btcf:unfired_crude_brick": 4,
   "btcf:unfired_crude_brick_placed": 5,
   "btcf:unfired_mould": 1,
   "btcf:unfired_nether_brick": 4,
   "btcf:unfired_nether_brick_placed": 2,
-  "btcf:unfired_planter": 4,
-  "btcf:unfired_urn": 4,
-  "btcf:unfired_vase": 4,
+  "btcf:unfired_planter": 5,
+  "btcf:unfired_urn": 5,
+  "btcf:unfired_vase": 5,
   "btcf:unlit_campfire": 1,
   "btcf:urn": 1,
-  "btcf:vase": 16,
-  "btcf:vertical_wind_mill": 2,
+  "btcf:vase": 17,
+  "btcf:vertical_wind_mill": 3,
   "btcf:vine_trap": 1,
-  "btcf:water_wheel": 1,
+  "btcf:water_wheel": 2,
   "btcf:web": 1,
   "btcf:web_untangling": 1,
-  "btcf:wheat": 5,
-  "btcf:wheat_seeds": 3,
-  "btcf:white_candle": 2,
-  "btcf:white_cobble_stairs": 1,
-  "btcf:white_cobblestone": 5,
-  "btcf:white_cobblestone_slab": 2,
-  "btcf:white_cobblestone_wall": 2,
-  "btcf:white_knit_wool": 3,
-  "btcf:white_stone": 16,
-  "btcf:white_stone_block": 7,
-  "btcf:white_stone_brick": 16,
-  "btcf:white_stone_brick_block": 8,
+  "btcf:wheat": 8,
+  "btcf:wheat_seeds": 4,
+  "btcf:white_candle": 3,
+  "btcf:white_cobble_stairs": 2,
+  "btcf:white_cobblestone": 6,
+  "btcf:white_cobblestone_slab": 3,
+  "btcf:white_cobblestone_wall": 4,
+  "btcf:white_knit_wool": 8,
+  "btcf:white_stone": 17,
+  "btcf:white_stone_bench": 2,
+  "btcf:white_stone_block": 8,
+  "btcf:white_stone_brick": 15,
+  "btcf:white_stone_brick_bench": 1,
+  "btcf:white_stone_brick_block": 9,
+  "btcf:white_stone_brick_chiseled": 3,
   "btcf:white_stone_brick_column": 1,
   "btcf:white_stone_brick_corner": 3,
+  "btcf:white_stone_brick_cracked": 1,
+  "btcf:white_stone_brick_mossy": 1,
   "btcf:white_stone_brick_moulding": 10,
   "btcf:white_stone_brick_pedestal": 1,
-  "btcf:white_stone_brick_siding": 11,
-  "btcf:white_stone_brick_slab": 4,
-  "btcf:white_stone_brick_stairs": 2,
+  "btcf:white_stone_brick_siding": 8,
+  "btcf:white_stone_brick_slab": 5,
+  "btcf:white_stone_brick_stairs": 3,
   "btcf:white_stone_brick_table": 1,
-  "btcf:white_stone_column": 1,
-  "btcf:white_stone_corner": 3,
-  "btcf:white_stone_moulding": 10,
-  "btcf:white_stone_pedestal": 1,
-  "btcf:white_stone_siding": 11,
-  "btcf:white_stone_slab": 2,
-  "btcf:white_stone_stairs": 3,
-  "btcf:white_stone_table": 1,
-  "btcf:white_wool_piece": 3,
-  "btcf:white_wool_slab": 34,
+  "btcf:white_stone_brick_wall": 2,
+  "btcf:white_stone_column": 2,
+  "btcf:white_stone_corner": 4,
+  "btcf:white_stone_moulding": 11,
+  "btcf:white_stone_pedestal": 2,
+  "btcf:white_stone_siding": 9,
+  "btcf:white_stone_slab": 3,
+  "btcf:white_stone_stairs": 4,
+  "btcf:white_stone_table": 2,
+  "btcf:white_stone_wall": 3,
+  "btcf:white_wool_piece": 6,
+  "btcf:white_wool_slab": 35,
   "btcf:wicker_basket": 1,
   "btcf:wicker_block": 11,
   "btcf:wicker_pane": 5,
   "btcf:wicker_pane_block": 14,
   "btcf:wicker_slab": 10,
   "btcf:wicker_weaving": 1,
-  "btcf:wind_mill": 2,
+  "btcf:wind_mill": 3,
   "btcf:wind_mill_blade": 5,
-  "btcf:wolf_dinner": 1,
+  "btcf:witch_wart": 1,
+  "btcf:wolf_dinner": 3,
   "btcf:wooden_blade": 2,
-  "btcf:wooden_club": 1,
-  "btcf:wooden_detector_rail": 2,
-  "btcf:wool_chest": 1,
-  "btcf:wool_helmet": 1,
-  "btcf:wool_leggings": 2,
-  "btcf:yellow_candle": 1,
-  "btcf:yellow_knit_wool": 3,
-  "btcf:yellow_vase": 1,
-  "btcf:yellow_wool_piece": 3,
-  "btcf:yellow_wool_slab": 5
+  "btcf:wooden_club": 2,
+  "btcf:wooden_detector_rail": 3,
+  "btcf:wool_boots": 2,
+  "btcf:wool_chest": 3,
+  "btcf:wool_helmet": 3,
+  "btcf:wool_leggings": 4,
+  "btcf:yellow_candle": 2,
+  "btcf:yellow_knit_wool": 8,
+  "btcf:yellow_vase": 2,
+  "btcf:yellow_wool_piece": 6,
+  "btcf:yellow_wool_slab": 6
  },
  "btcf_tags_referenced": {
   "btcf:bark_boxes": 1,
   "btcf:barks": 1,
+  "btcf:barks/high_tannin": 2,
+  "btcf:barks/low_tannin": 2,
+  "btcf:barks/medium_tannin": 2,
+  "btcf:barks/very_high_tannin": 2,
+  "btcf:books": 1,
+  "btcf:bricks/stone": 14,
   "btcf:candles": 1,
-  "btcf:chisels": 6,
-  "btcf:colored_knit_wools": 1,
-  "btcf:colored_wool_blocks": 1,
-  "btcf:colored_wool_slab_blocks": 1,
-  "btcf:cooked_meats": 1,
-  "btcf:cooked_potatoes": 8,
-  "btcf:cut_leathers": 1,
-  "btcf:fine_strings": 4,
+  "btcf:carpets/colored": 1,
+  "btcf:coals/normal": 2,
+  "btcf:dyes/black": 9,
+  "btcf:dyes/blue": 9,
+  "btcf:dyes/brown": 9,
+  "btcf:dyes/cyan": 9,
+  "btcf:dyes/gray": 9,
+  "btcf:dyes/green": 9,
+  "btcf:dyes/light_blue": 9,
+  "btcf:dyes/light_gray": 9,
+  "btcf:dyes/lime": 9,
+  "btcf:dyes/magenta": 9,
+  "btcf:dyes/orange": 9,
+  "btcf:dyes/pink": 9,
+  "btcf:dyes/purple": 9,
+  "btcf:dyes/red": 9,
+  "btcf:dyes/white": 2,
+  "btcf:dyes/yellow": 9,
+  "btcf:fishing_bait": 1,
   "btcf:fishing_hooks": 1,
-  "btcf:hearty_meats": 1,
+  "btcf:gravels": 1,
   "btcf:high_efficiency_sticks": 1,
   "btcf:high_efficiency_wood_mouldings": 3,
   "btcf:high_efficiency_wood_sidings": 7,
-  "btcf:high_quality_tool_handles": 7,
-  "btcf:high_tannin_barks": 2,
   "btcf:knit_wools": 2,
+  "btcf:knit_wools/colored": 1,
+  "btcf:leathers/cut": 1,
+  "btcf:leathers/raw": 8,
+  "btcf:leathers/tanned": 10,
+  "btcf:leathers/whole": 1,
+  "btcf:logs": 2,
   "btcf:loose_rocks": 11,
-  "btcf:low_quality_tool_handles": 24,
-  "btcf:low_tannin_barks": 2,
-  "btcf:medium_tannin_barks": 2,
-  "btcf:metal_pressure_plates": 1,
+  "btcf:meats/cooked": 1,
+  "btcf:meats/hearty": 1,
+  "btcf:meats/raw": 1,
   "btcf:mossy_cobblestones": 1,
-  "btcf:raw_leathers": 8,
-  "btcf:raw_meats": 1,
+  "btcf:planks": 5,
+  "btcf:potatoes/cooked": 8,
+  "btcf:pressure_plates/metal": 1,
+  "btcf:pressure_plates/stone": 1,
+  "btcf:pressure_plates/wooden": 2,
+  "btcf:sands": 1,
   "btcf:sawdusts": 2,
-  "btcf:stone_brick_items": 14,
+  "btcf:seeds": 2,
   "btcf:stone_corners": 1,
-  "btcf:stone_pressure_plates": 1,
   "btcf:stone_sidings": 1,
-  "btcf:tanned_leathers": 10,
-  "btcf:very_high_tannin_barks": 2,
-  "btcf:whole_leathers": 1,
+  "btcf:strings": 17,
+  "btcf:strings/fine": 4,
+  "btcf:terracotta/colored": 1,
+  "btcf:tool_handles/high_quality": 7,
+  "btcf:tool_handles/low_quality": 24,
+  "btcf:tools/chisels": 6,
+  "btcf:tools/shears": 5,
   "btcf:wooden_corners": 3,
   "btcf:wooden_mouldings": 10,
-  "btcf:wooden_pressure_plates": 2,
   "btcf:wooden_sidings": 17,
-  "btcf:wools": 1
+  "btcf:wool_blocks/colored": 1,
+  "btcf:wool_slabs/colored": 1,
+  "btcf:wools": 2,
+  "btcf:wools/colored": 1
  },
  "totals": {
-  "recipe_files": 1421,
+  "recipe_files": 1423,
+  "tag_files": 276,
   "vanilla_overrides": 202,
-  "source_rows": 1629,
+  "source_rows": 1631,
   "skipped_rows": 34
  }
 }

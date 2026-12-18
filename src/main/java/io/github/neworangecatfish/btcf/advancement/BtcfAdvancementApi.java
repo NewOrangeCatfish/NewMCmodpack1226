@@ -41,6 +41,18 @@ public final class BtcfAdvancementApi {
         BtcfTriggers.EVENT.trigger(player, event, facts, stack);
     }
 
+    /**
+     * Fires an event for every player within `radius` blocks of a block-driven event (a bellows, a piston, a machine)
+     * that has no single acting player. BTW credits the players who are around.
+     */
+    public static void fireNear(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos, double radius,
+            String event, Map<String, String> facts) {
+        double r2 = radius * radius;
+        for (ServerPlayer p : level.getPlayers(pl -> pl.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= r2)) {
+            fire(p, event, facts);
+        }
+    }
+
     /** Reports that this stack is in the player's inventory (used by the inventory scan; also fine to call on crafting). */
     public static void itemObtained(ServerPlayer player, ItemStack stack) {
         if (!stack.isEmpty()) {

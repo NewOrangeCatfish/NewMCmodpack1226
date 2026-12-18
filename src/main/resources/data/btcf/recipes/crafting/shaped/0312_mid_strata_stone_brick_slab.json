@@ -6,7 +6,7 @@
  ],
  "key": {
   "#": {
-   "item": "btcf:mid_strata_stone_brick"
+   "item": "btcf:mid_strata_stone_bricks"
   }
  },
  "result": {
@@ -19,11 +19,11 @@
  "conditions": [
   {
    "type": "forge:item_exists",
-   "item": "btcf:mid_strata_stone_brick"
+   "item": "btcf:mid_strata_stone_brick_slab"
   },
   {
    "type": "forge:item_exists",
-   "item": "btcf:mid_strata_stone_brick_slab"
+   "item": "btcf:mid_strata_stone_bricks"
   }
  ]
 }

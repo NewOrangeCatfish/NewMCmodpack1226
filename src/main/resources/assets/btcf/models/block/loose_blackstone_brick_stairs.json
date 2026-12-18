@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/stairs",
+ "textures": {
+  "bottom": "btcf:block/loose_stone_brick_strata_3",
+  "top": "btcf:block/loose_stone_brick_strata_3",
+  "side": "btcf:block/loose_stone_brick_strata_3"
+ }
+}

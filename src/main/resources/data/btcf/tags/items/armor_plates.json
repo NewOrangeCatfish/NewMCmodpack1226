@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "btcf:diamond_armor_plate",
+   "required": false
+  },
+  {
+   "id": "btcf:steel_armor_plate",
+   "required": false
+  }
+ ]
+}

@@ -3,7 +3,7 @@
  "category": "misc",
  "ingredients": [
   {
-   "tag": "forge:dyes/yellow"
+   "tag": "btcf:dyes/yellow"
   },
   {
    "item": "btcf:vase"
@@ -23,6 +23,13 @@
   {
    "type": "forge:item_exists",
    "item": "btcf:yellow_vase"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:dyes/yellow"
+   }
   }
  ]
 }

@@ -1,0 +1,17 @@
+{
+ "values": [
+  "minecraft:mossy_cobblestone",
+  {
+   "id": "btcf:mid_strata_mossy_cobblestone",
+   "required": false
+  },
+  {
+   "id": "btcf:deep_strata_mossy_cobblestone",
+   "required": false
+  },
+  {
+   "id": "btcf:mossy_white_cobble",
+   "required": false
+  }
+ ]
+}

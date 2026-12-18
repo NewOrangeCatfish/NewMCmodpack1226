@@ -9,7 +9,7 @@
    "item": "minecraft:redstone"
   },
   {
-   "tag": "forge:string"
+   "tag": "btcf:strings"
   }
  ],
  "outputs": [

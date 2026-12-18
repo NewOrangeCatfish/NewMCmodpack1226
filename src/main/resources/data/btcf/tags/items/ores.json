@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "#btcf:stone_ores",
+   "required": false
+  },
+  {
+   "id": "#btcf:netherrack_ores",
+   "required": false
+  },
+  {
+   "id": "#btcf:ores/clay",
+   "required": false
+  }
+ ]
+}

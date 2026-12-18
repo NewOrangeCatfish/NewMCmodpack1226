@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/outer_stairs",
+ "textures": {
+  "bottom": "btcf:block/white_stone_brick",
+  "top": "btcf:block/white_stone_brick",
+  "side": "btcf:block/white_stone_brick"
+ }
+}

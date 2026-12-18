@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#btcf:torches/finite",
+   "required": false
+  },
+  {
+   "id": "#btcf:torches/infinite",
+   "required": false
+  }
+ ]
+}

@@ -3,7 +3,7 @@
  "category": "misc",
  "ingredients": [
   {
-   "tag": "forge:shears"
+   "tag": "btcf:tools/shears"
   },
   {
    "item": "btcf:tanned_leather"
@@ -24,6 +24,13 @@
   {
    "type": "forge:item_exists",
    "item": "btcf:tanned_leather"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:tools/shears"
+   }
   }
  ]
 }

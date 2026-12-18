@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "btcf:unfired_crucible",
+   "required": false
+  },
+  {
+   "id": "btcf:unfired_planter",
+   "required": false
+  },
+  {
+   "id": "btcf:unfired_vase",
+   "required": false
+  },
+  {
+   "id": "btcf:unfired_urn",
+   "required": false
+  }
+ ]
+}

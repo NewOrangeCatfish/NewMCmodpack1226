@@ -1,0 +1,32 @@
+{
+ "values": [
+  {
+   "id": "#btcf:ores/coal",
+   "required": false
+  },
+  {
+   "id": "#btcf:ores/iron",
+   "required": false
+  },
+  {
+   "id": "#btcf:ores/lapis",
+   "required": false
+  },
+  {
+   "id": "#btcf:ores/redstone",
+   "required": false
+  },
+  {
+   "id": "#btcf:ores/gold",
+   "required": false
+  },
+  {
+   "id": "#btcf:ores/diamond",
+   "required": false
+  },
+  {
+   "id": "#btcf:ores/emerald",
+   "required": false
+  }
+ ]
+}

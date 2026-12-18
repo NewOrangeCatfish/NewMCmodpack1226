@@ -191,7 +191,9 @@ EVENT_NAMES = {
     "BeaconEvent": "beacon",
 }
 # Events this mod already fires (Forge event hooks in AdvancementHooks.java). Everything else is a hook for a feature thread.
-HOOKED = {"item_obtained", "equip_armor", "entity_killed", "player_death", "dimension_travel"}
+HOOKED = {"item_obtained", "equip_armor", "entity_killed", "player_death", "dimension_travel",
+          "item_eaten", "ender_dragon_killed", "cure_villager", "summon_wither", "entity_interacted",
+          "villager_trade", "stoke_fire"}
 
 def snake(s):
     s = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", s)
@@ -334,7 +336,7 @@ def event_doc(d, events):
              "| Event | Meaning | Facts used | Item condition | Used by | Fired by |", "|---|---|---|---|---|---|"]
     for name in sorted(events):
         e = events[name]
-        fired = "**done (AdvancementHooks)**" if name in HOOKED else "**needs a hook** from the feature thread"
+        fired = "**done (AdvancementHooks or VanillaEventHooks)**" if name in HOOKED else "**needs a hook** from the feature thread"
         lines.append("| `%s` | %s | %s | %s | %d: %s | %s |" % (
             name, meaning.get(name, "(see data/achievements.json)"),
             ", ".join("`%s`" % f for f in sorted(e["facts"])) or "-", "yes" if e["item"] else "-",
@@ -348,9 +350,12 @@ OWNED_PREFIX = "advancements.btcf."
 def merged_lang(mine):
     """The lang file is shared with other feature threads: keep every key that is not ours, replace ours."""
     old = json.loads(LANG.read_text()) if LANG.exists() else {}
-    merged = {k: v for k, v in old.items() if not k.startswith(OWNED_PREFIX)}
-    merged.update(dict(sorted(mine.items())))
-    return json.dumps(merged, indent=2, ensure_ascii=False) + "\n"
+    # keep every foreign key where it is, update our keys in place, append new keys of ours at the end:
+    # a stable order means fewer merge conflicts between threads that all edit this file
+    merged = {k: v for k, v in old.items() if not k.startswith(OWNED_PREFIX) or k in mine}
+    for k, v in sorted(mine.items()):
+        merged[k] = v
+    return json.dumps(merged, indent=1, ensure_ascii=False) + "\n"
 
 def files():
     d, adv, lang, events = build()
@@ -359,6 +364,8 @@ def files():
         f[ADV_DIR / (k + ".json")] = json.dumps(v, indent=2) + "\n"
     f[LANG] = merged_lang(lang)
     for name, members in TAG_MEMBERS.items():
+        if not members:
+            continue  # empty here means "not ours": tools/extract_tags.py (BTWTags members) writes those tag files
         f[TAG_DIR / (name + ".json")] = json.dumps({"replace": False, "values": members}, indent=2) + "\n"
     f[EVENT_DOC] = event_doc(d, events)
     return f

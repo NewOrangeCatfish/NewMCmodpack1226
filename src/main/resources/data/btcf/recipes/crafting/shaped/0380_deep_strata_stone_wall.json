@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:deep_strata_stone"
+  }
+ },
+ "result": {
+  "item": "btcf:deep_strata_stone_wall",
+  "count": 6
+ },
+ "btcf": {
+  "unlock": {
+   "default_until_achievement": "CRAFT_SAW"
+  },
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deep_strata_stone"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deep_strata_stone_wall"
+  }
+ ]
+}

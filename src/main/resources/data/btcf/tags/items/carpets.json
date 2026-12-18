@@ -1,0 +1,9 @@
+{
+ "values": [
+  {
+   "id": "#btcf:carpets/colored",
+   "required": false
+  },
+  "minecraft:white_carpet"
+ ]
+}

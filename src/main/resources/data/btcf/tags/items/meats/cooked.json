@@ -1,0 +1,28 @@
+{
+ "values": [
+  "minecraft:cooked_beef",
+  "minecraft:cooked_chicken",
+  "minecraft:cooked_cod",
+  "minecraft:cooked_porkchop",
+  {
+   "id": "btcf:cooked_mutton",
+   "required": false
+  },
+  {
+   "id": "btcf:cooked_cheval",
+   "required": false
+  },
+  {
+   "id": "btcf:cooked_liver",
+   "required": false
+  },
+  {
+   "id": "btcf:cooked_wolf_chop",
+   "required": false
+  },
+  {
+   "id": "btcf:cooked_mystery_meat",
+   "required": false
+  }
+ ]
+}

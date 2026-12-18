@@ -1,0 +1,61 @@
+{
+ "values": [
+  {
+   "id": "#btcf:storage_blocks/ore",
+   "required": false
+  },
+  "minecraft:hay_block",
+  {
+   "id": "btcf:unfired_clay",
+   "required": false
+  },
+  {
+   "id": "btcf:nether_sludge_block",
+   "required": false
+  },
+  {
+   "id": "btcf:thatch",
+   "required": false
+  },
+  {
+   "id": "btcf:rotten_flesh_block",
+   "required": false
+  },
+  {
+   "id": "btcf:creeper_oyster_block",
+   "required": false
+  },
+  {
+   "id": "btcf:spider_eye_block",
+   "required": false
+  },
+  {
+   "id": "btcf:nitre_block",
+   "required": false
+  },
+  {
+   "id": "btcf:hellfire_block",
+   "required": false
+  },
+  {
+   "id": "btcf:bone_block",
+   "required": false
+  },
+  {
+   "id": "btcf:soap_block",
+   "required": false
+  },
+  {
+   "id": "btcf:flint_block",
+   "required": false
+  },
+  {
+   "id": "btcf:padding_block",
+   "required": false
+  },
+  {
+   "id": "btcf:dung_earth",
+   "required": false
+  }
+ ]
+}

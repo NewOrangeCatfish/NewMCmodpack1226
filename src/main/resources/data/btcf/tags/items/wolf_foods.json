@@ -1,0 +1,46 @@
+{
+ "values": [
+  {
+   "id": "#btcf:wolf_foods/low_quality",
+   "required": false
+  },
+  {
+   "id": "#btcf:wolf_foods/high_quality",
+   "required": false
+  },
+  {
+   "id": "btcf:kibble",
+   "required": false
+  },
+  "minecraft:beef",
+  "minecraft:chicken",
+  "minecraft:porkchop",
+  {
+   "id": "btcf:raw_mutton",
+   "required": false
+  },
+  {
+   "id": "btcf:raw_cheval",
+   "required": false
+  },
+  {
+   "id": "btcf:raw_liver",
+   "required": false
+  },
+  "minecraft:cooked_beef",
+  "minecraft:cooked_chicken",
+  "minecraft:cooked_porkchop",
+  {
+   "id": "btcf:cooked_mutton",
+   "required": false
+  },
+  {
+   "id": "btcf:cooked_cheval",
+   "required": false
+  },
+  {
+   "id": "btcf:cooked_liver",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "btcf:block/dragon_vessel",
+  "top": "btcf:block/dragon_vessel_top",
+  "bottom": "btcf:block/dragon_vessel_bottom"
+ }
+}

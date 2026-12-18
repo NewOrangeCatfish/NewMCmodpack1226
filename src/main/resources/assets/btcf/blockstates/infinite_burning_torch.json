@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "": {
+   "model": "btcf:block/infinite_burning_torch"
+  }
+ }
+}

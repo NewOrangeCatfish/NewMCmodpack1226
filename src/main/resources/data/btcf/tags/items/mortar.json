@@ -1,0 +1,10 @@
+{
+ "values": [
+  "minecraft:clay_ball",
+  "minecraft:slime_ball",
+  {
+   "id": "btcf:nether_sludge",
+   "required": false
+  }
+ ]
+}

@@ -8,7 +8,7 @@
  ],
  "key": {
   "#": {
-   "tag": "btcf:tanned_leathers"
+   "tag": "btcf:leathers/tanned"
   },
   "I": {
    "item": "minecraft:iron_ingot"
@@ -29,7 +29,7 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:tanned_leathers"
+    "tag": "btcf:leathers/tanned"
    }
   }
  ]

@@ -1,0 +1,27 @@
+{
+ "values": [
+  {
+   "id": "btcf:red_mushroom",
+   "required": false
+  },
+  {
+   "id": "btcf:foul_food",
+   "required": false
+  },
+  {
+   "id": "btcf:bat_wing",
+   "required": false
+  },
+  "minecraft:spider_eye",
+  {
+   "id": "btcf:creeper_oysters",
+   "required": false
+  },
+  {
+   "id": "btcf:kibble",
+   "required": false
+  },
+  "minecraft:rotten_flesh",
+  "minecraft:poisonous_potato"
+ ]
+}
