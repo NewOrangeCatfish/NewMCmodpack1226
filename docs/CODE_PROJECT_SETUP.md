@@ -37,6 +37,8 @@ plugins.gradle.org
 repo.maven.apache.org
 cdn.modrinth.com
 api.modrinth.com
+repo.legacyfabric.net
+maven.legacyfabric.net
 ```
 
 Environment variables:
@@ -64,14 +66,14 @@ EOF
 Repo: NewOrangeCatfish/NewMCmodpack1218 only. Never touch any other repo or folder.
 Read first: docs/STATE.md, docs/DECISIONS.md, docs/FEATURES.md, docs/features/*.tsv. Update docs/STATE.md at the end of every thread.
 Goal: Better Than Wolves re-made natively for Minecraft 1.20.1 Forge (Forge 47.4.x, Java 17). New code written from the ideas; BTW CE (CC BY 4.0) is the specification and may be read. No compatibility bridge or shim. Fabric comes later.
-Order: first thread = repo skeleton (CLAUDE.md, docs/LICENSES.md with BTW CE credit, .gitignore, Forge 1.20.1 project, placeholder mod id recorded in docs/DECISIONS.md). Then milestones M0 to M7 in docs/FEATURES.md.
+Order: run the first wave listed in docs/STATE.md (up to 4 threads). Data extraction (docs/DATA_EXTRACTION.md) comes before porting each system. Then milestones M0 to M7 in docs/FEATURES.md.
 Git: branch per thread from the base branch, open DRAFT pull requests, never merge, never push to main, never force-push, never delete branches.
 No public actions: no releases, no uploads to Modrinth or CurseForge, never make the repo public.
 Never commit Minecraft or BTW jars, textures, sounds, or decompiled Mojang code. Names, counts and our own code only.
 A feature row flips to done only when a headless test or server boot passed. A test run that ran 0 tests counts as failed. Features that need a human playtest stay `needs-playtest`.
 Do not accept the Minecraft EULA; if a test needs it, stop and ask in the thread.
 Secrets: none in chat or repo.
-Run at most 2 threads at a time. Start without asking me; ask only for decisions that cannot be undone.
+Run up to 4 threads at once. Each thread owns different files; no two threads edit the same file. Start without asking me; ask only for decisions that cannot be undone.
 If ForgeGradle cannot find Java 8, put org.gradle.java.installations.paths in the repo's gradle.properties.
 Report with evidence tags: (ran), (read), (inferred), (unknown).
 ```
