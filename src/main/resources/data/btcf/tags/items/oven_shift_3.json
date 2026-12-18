@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "btcf:iron_ore_chunk",
+      "required": false
+    },
+    {
+      "id": "btcf:gold_ore_chunk",
+      "required": false
+    }
+  ]
+}

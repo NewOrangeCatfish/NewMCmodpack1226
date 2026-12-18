@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "counter=0": [
+      {
+        "model": "minecraft:block/fire_floor0"
+      },
+      {
+        "model": "minecraft:block/fire_floor1"
+      }
+    ],
+    "counter=1": [
+      {
+        "model": "minecraft:block/fire_floor0"
+      },
+      {
+        "model": "minecraft:block/fire_floor1"
+      }
+    ],
+    "counter=2": [
+      {
+        "model": "minecraft:block/fire_floor0"
+      },
+      {
+        "model": "minecraft:block/fire_floor1"
+      }
+    ]
+  }
+}

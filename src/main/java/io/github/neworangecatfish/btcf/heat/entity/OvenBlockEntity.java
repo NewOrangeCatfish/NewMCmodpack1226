@@ -1,0 +1,184 @@
+package io.github.neworangecatfish.btcf.heat.entity;
+
+import io.github.neworangecatfish.btcf.heat.HeatRegistry;
+import io.github.neworangecatfish.btcf.heat.HeatTags;
+import io.github.neworangecatfish.btcf.heat.block.OvenBlock;
+import io.github.neworangecatfish.btcf.heat.logic.HeatMath;
+import io.github.neworangecatfish.btcf.heat.menu.OvenMenu;
+import io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.ForgeHooks;
+
+/**
+ * Brick oven: a furnace that keeps a fuel reserve (up to 14200 ticks) that does not burn until the oven is lit by
+ * hand, burns fuel at 2 x 4 times the vanilla value and cooks at 400 << shift times 4 ticks per item.
+ * Slots: 0 input, 1 fuel, 2 output. (data/machines.json "brick_oven")
+ */
+public class OvenBlockEntity extends BaseContainerBlockEntity {
+    public static final int INPUT = 0, FUEL = 1, OUTPUT = 2;
+    public static final double SPREAD_CHANCE = 0.01;
+
+    private NonNullList<ItemStack> items = NonNullList.withSize(3, ItemStack.EMPTY);
+    private int fuel;
+    private boolean lit;
+    private int progress;
+    private int total;
+
+    private final ContainerData data = new ContainerData() {
+        @Override public int get(int i) {
+            return switch (i) { case 0 -> fuel; case 1 -> lit ? 1 : 0; case 2 -> progress; case 3 -> total; default -> 0; };
+        }
+        @Override public void set(int i, int v) {
+            switch (i) { case 0 -> fuel = v; case 1 -> lit = v != 0; case 2 -> progress = v; case 3 -> total = v; default -> { } }
+        }
+        @Override public int getCount() { return 4; }
+    };
+
+    public OvenBlockEntity(BlockPos pos, BlockState state) {
+        super(HeatRegistry.OVEN_BE.get(), pos, state);
+    }
+
+    public int fuel() { return fuel; }
+    public boolean lit() { return lit; }
+    public int progress() { return progress; }
+    public int total() { return total; }
+    public void setFuel(int f) { fuel = f; }
+
+    /** Light the oven by hand. Needs fuel in the reserve. */
+    public boolean ignite() {
+        if (fuel <= 0) return false;
+        lit = true;
+        updateLitState();
+        return true;
+    }
+
+    private void updateLitState() {
+        if (level == null) return;
+        BlockState st = getBlockState();
+        if (st.getBlock() instanceof OvenBlock && st.getValue(OvenBlock.LIT) != lit) level.setBlock(worldPosition, st.setValue(OvenBlock.LIT, lit), 3);
+        setChanged();
+    }
+
+    // ---- container ----
+    @Override public int getContainerSize() { return 3; }
+    @Override public boolean isEmpty() { return items.stream().allMatch(ItemStack::isEmpty); }
+    @Override public ItemStack getItem(int i) { return items.get(i); }
+    @Override public ItemStack removeItem(int i, int n) { ItemStack r = ContainerHelper.removeItem(items, i, n); if (!r.isEmpty()) setChanged(); return r; }
+    @Override public ItemStack removeItemNoUpdate(int i) { return ContainerHelper.takeItem(items, i); }
+    @Override public void setItem(int i, ItemStack s) { items.set(i, s); if (s.getCount() > getMaxStackSize()) s.setCount(getMaxStackSize()); setChanged(); }
+    @Override public void clearContent() { items.clear(); }
+    @Override public boolean stillValid(net.minecraft.world.entity.player.Player p) { return Container_stillValid(p); }
+    private boolean Container_stillValid(net.minecraft.world.entity.player.Player p) {
+        return level != null && level.getBlockEntity(worldPosition) == this
+                && p.distanceToSqr(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5) <= 64.0;
+    }
+    @Override protected Component getDefaultName() { return Component.translatable("container.btcf.oven"); }
+    @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return new OvenMenu(id, inv, this, data); }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        ContainerHelper.saveAllItems(tag, items);
+        tag.putInt("Fuel", fuel);
+        tag.putBoolean("Lit", lit);
+        tag.putInt("Progress", progress);
+        tag.putInt("Total", total);
+    }
+
+    @Override
+    public void load(CompoundTag tag) {
+        super.load(tag);
+        items = NonNullList.withSize(3, ItemStack.EMPTY);
+        ContainerHelper.loadAllItems(tag, items);
+        fuel = tag.getInt("Fuel");
+        lit = tag.getBoolean("Lit");
+        progress = tag.getInt("Progress");
+        total = tag.getInt("Total");
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, OvenBlockEntity be) {
+        if (level instanceof ServerLevel sl) be.tickOnce(sl, pos);
+    }
+
+    /** One tick; public for GameTests. */
+    public void tickOnce(ServerLevel sl, BlockPos pos) {
+        // 1. load fuel from the fuel slot into the reserve (not burning yet)
+        ItemStack fuelStack = items.get(FUEL);
+        if (!fuelStack.isEmpty()) {
+            int vanilla = ForgeHooks.getBurnTime(fuelStack, null);
+            int per = HeatMath.ovenBurnTime(vanilla);
+            int take = HeatMath.ovenFuelItemsToTake(fuel, per, fuelStack.getCount());
+            if (take > 0 && per > 0) {
+                fuel = Math.min(HeatMath.OVEN_MAX_FUEL, fuel + per * take);
+                fuelStack.shrink(take);
+                setChanged();
+            }
+        }
+        // 2. burn the reserve while lit
+        if (lit) {
+            if (fuel > 0) fuel--;
+            if (fuel <= 0) { fuel = 0; lit = false; updateLitState(); }
+            else if (sl.random.nextDouble() < SPREAD_CHANCE) trySpread(sl, pos);
+        }
+        // 3. cook
+        ItemStack in = items.get(INPUT);
+        Optional<ItemStack> result = in.isEmpty() ? Optional.empty() : HeatRecipes.findSmelting(sl, in);
+        if (result.isPresent() && canOutput(result.get())) {
+            total = HeatMath.ovenCookTime(HeatTags.ovenShift(in));
+            if (lit) {
+                if (++progress >= total) {
+                    progress = 0;
+                    ItemStack out = items.get(OUTPUT);
+                    if (out.isEmpty()) items.set(OUTPUT, result.get().copy()); else out.grow(result.get().getCount());
+                    in.shrink(1);
+                    setChanged();
+                }
+            } else if (progress > 0) {
+                progress = Math.max(0, progress - 2);
+            }
+        } else {
+            progress = 0;
+        }
+    }
+
+    private boolean canOutput(ItemStack result) {
+        ItemStack out = items.get(OUTPUT);
+        if (out.isEmpty()) return true;
+        return ItemStack.isSameItemSameTags(out, result) && out.getCount() + result.getCount() <= out.getMaxStackSize();
+    }
+
+    /** Inferred from "chance of fire spread 1% per tick, target: the block in front": ignite a flammable block there. */
+    private void trySpread(ServerLevel sl, BlockPos pos) {
+        BlockState st = getBlockState();
+        if (!(st.getBlock() instanceof OvenBlock)) return;
+        Direction front = st.getValue(OvenBlock.FACING);
+        BlockPos target = pos.relative(front);
+        if (sl.isEmptyBlock(target)) {
+            for (Direction n : Direction.values()) {
+                BlockPos np = target.relative(n);
+                if (np.equals(pos)) continue;
+                if (sl.getBlockState(np).isFlammable(sl, np, n.getOpposite())) {
+                    sl.setBlock(target, Blocks.FIRE.defaultBlockState(), 3);
+                    return;
+                }
+            }
+        }
+    }
+
+    public ContainerData dataAccess() { return data; }
+}
