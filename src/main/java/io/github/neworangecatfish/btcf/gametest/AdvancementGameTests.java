@@ -123,4 +123,23 @@ public class AdvancementGameTests {
         helper.assertTrue(done(p, server, id), "killed_dragon done after the dragon-killed hook");
         helper.succeed();
     }
+
+    /** The villager trade hook: a real BtcfVillager trade fires villager_trade with its profession and level. */
+    @GameTest(template = "empty")
+    public static void villagerTradeFiresHook(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer p = newPlayer(helper);
+        var v = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.villager.BtcfVillagers.VILLAGER.get(),
+                new net.minecraft.core.BlockPos(1, 2, 1));
+        v.setVillagerData(v.getVillagerData()
+                .setProfession(io.github.neworangecatfish.btcf.villager.BtcfVillagers.PROFESSION.get("butcher").get()).setLevel(1));
+        String id = "btcf:automation/traded_with_butcher";
+        helper.assertFalse(done(p, server, id), "not done at the start");
+        v.setTradingPlayer(p);
+        award(p, server, "btcf:automation/cure_villager"); // prerequisite chain
+        v.notifyTrade(new net.minecraft.world.item.trading.MerchantOffer(
+                new ItemStack(Items.EMERALD), new ItemStack(Items.BREAD), 4, 1, 0.0F));
+        helper.assertTrue(done(p, server, id), "traded_with_butcher done after a trade with a butcher");
+        helper.succeed();
+    }
 }
