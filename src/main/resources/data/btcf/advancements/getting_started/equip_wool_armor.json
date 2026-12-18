@@ -1,0 +1,39 @@
+{
+  "parent": "btcf:getting_started/craft_wool_knit",
+  "display": {
+    "icon": {
+      "item": "minecraft:leather_chestplate"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.equip_wool_armor.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.equip_wool_armor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "equip_armor",
+        "item": {
+          "tags": [
+            "btcf:wool_armor"
+          ]
+        },
+        "requires": [
+          "btcf:getting_started/craft_wool_knit"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

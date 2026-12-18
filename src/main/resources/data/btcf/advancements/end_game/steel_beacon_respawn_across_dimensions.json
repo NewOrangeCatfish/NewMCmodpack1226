@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:end_game/max_steel_beacon",
+  "display": {
+    "icon": {
+      "item": "minecraft:rotten_flesh"
+    },
+    "title": {
+      "translate": "advancements.btcf.end_game.steel_beacon_respawn_across_dimensions.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.end_game.steel_beacon_respawn_across_dimensions.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "steel_beacon_respawn",
+        "facts": {
+          "cross_dimension": "true"
+        },
+        "requires": [
+          "btcf:end_game/max_steel_beacon"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

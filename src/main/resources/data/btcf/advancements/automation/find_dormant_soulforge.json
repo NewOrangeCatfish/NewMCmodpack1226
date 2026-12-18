@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:automation/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:anvil"
+    },
+    "title": {
+      "translate": "advancements.btcf.automation.find_dormant_soulforge.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.automation.find_dormant_soulforge.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:dormand_soulforge"
+        ],
+        "requires": [
+          "btcf:iron_age/enter_nether"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "parent": "btcf:automation/traded_with_priest",
+  "display": {
+    "icon": {
+      "item": "minecraft:enchanting_table"
+    },
+    "title": {
+      "translate": "advancements.btcf.automation.max_level_priest.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.automation.max_level_priest.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "villager_trade",
+        "facts": {
+          "profession": "btcf:priest",
+          "level": {
+            "min": 5
+          }
+        },
+        "requires": [
+          "btcf:automation/traded_with_priest"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

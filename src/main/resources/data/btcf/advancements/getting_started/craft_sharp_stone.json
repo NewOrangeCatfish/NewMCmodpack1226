@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:getting_started/craft_pointy_stick",
+  "display": {
+    "icon": {
+      "item": "minecraft:flint"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.craft_sharp_stone.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.craft_sharp_stone.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:sharp_stone"
+        ],
+        "requires": [
+          "btcf:getting_started/craft_pointy_stick"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

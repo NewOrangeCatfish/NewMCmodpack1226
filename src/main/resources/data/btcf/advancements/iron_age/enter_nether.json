@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:iron_age/find_obsidian",
+  "display": {
+    "icon": {
+      "item": "minecraft:netherrack"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.enter_nether.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.enter_nether.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "dimension_travel",
+        "facts": {
+          "dimension": "minecraft:the_nether"
+        },
+        "requires": [
+          "btcf:iron_age/find_obsidian"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

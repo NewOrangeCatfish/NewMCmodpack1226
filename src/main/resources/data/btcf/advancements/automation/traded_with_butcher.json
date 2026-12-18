@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:automation/cure_villager",
+  "display": {
+    "icon": {
+      "item": "minecraft:cauldron"
+    },
+    "title": {
+      "translate": "advancements.btcf.automation.traded_with_butcher.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.automation.traded_with_butcher.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "villager_trade",
+        "facts": {
+          "profession": "btcf:butcher"
+        },
+        "requires": [
+          "btcf:automation/cure_villager"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

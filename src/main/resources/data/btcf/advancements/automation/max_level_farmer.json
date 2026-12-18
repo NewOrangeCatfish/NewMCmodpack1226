@@ -1,0 +1,40 @@
+{
+  "parent": "btcf:automation/traded_with_farmer",
+  "display": {
+    "icon": {
+      "item": "minecraft:flower_pot"
+    },
+    "title": {
+      "translate": "advancements.btcf.automation.max_level_farmer.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.automation.max_level_farmer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "villager_trade",
+        "facts": {
+          "profession": "btcf:farmer",
+          "level": {
+            "min": 5
+          }
+        },
+        "requires": [
+          "btcf:automation/traded_with_farmer"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

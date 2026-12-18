@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:getting_started/harvest_hemp",
+  "display": {
+    "icon": {
+      "item": "minecraft:string"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.grind_hemp_fibers.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.grind_hemp_fibers.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:hemp_fibers"
+        ],
+        "requires": [
+          "btcf:getting_started/harvest_hemp",
+          "btcf:getting_started/craft_millstone"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}
