@@ -1,0 +1,297 @@
+{
+  "_about": "Hand-written notes merged into data/mobs.json by tools/extract_mobs_data.py. Own words. Each note ends with an evidence tag. Mob keys are the Yarn class names.",
+  "systems": {
+    "animal_hunger": {
+      "applies_to": [
+        "ChickenEntity",
+        "CowEntity",
+        "PigEntity",
+        "SheepEntity",
+        "HorseBaseEntity",
+        "WolfEntity",
+        "OcelotEntity",
+        "MooshroomEntity"
+      ],
+      "rules": [
+        "Animals carry a hunger level (0 fully fed, 1 famished, 2 or more starving) and a hunger countdown. The countdown drops 1 per tick, or 2 per tick when the animal is a baby. When it reaches 0 the level goes up by one and the countdown resets. (read: AnimalEntity.updateHungerState)",
+        "One food period is 24000 ticks (FULL_HUNGER_COUNT). Eating adds food value to the countdown; once the countdown passes 25500 and the level is above 0, the level drops by one and 24000 is subtracted. (read: AnimalEntity.addToHungerCount, LEVEL_UP_HUNGER_COUNT)",
+        "Food value of an item = the item's herbivore food value x the species multiplier (2 for the base class). (read: getItemFoodValue, getFoodValueMultiplier)",
+        "A hungry-enough animal (not fully fed, or countdown at or below 24000) eats loose food items near it. (read: isHungryEnoughToEatLooseFood)",
+        "Healing: while not starving-too-hungry to heal, the animal regains 1 health every 24000 ticks (healing countdown). (read: updateHealing, MAX_HEALING_COUNT)",
+        "Starving animals move slower (starving and famished speed modifiers with fixed UUIDs). If the difficulty parameter ShouldAnimalsStarveToDeath is on and the countdown hits 0 while already starving, the animal takes starvation damage 1.0. (read)",
+        "Animals graze (eat grass or other blocks) to refill hunger; grazing takes 40 ticks by default and species override the block rules. (read: getGrazeDuration; per-species block rules not decoded) (unknown for details)",
+        "Drops scale with hunger: famished animals drop half the usual count, starving animals drop no meat or hides. Animals riding a squid head ('head-crabbed') drop no meat. (read: dropLoot of pig, cow, chicken, sheep, horse)"
+      ]
+    },
+    "cooked_meat_rule": "Burning animals drop cooked meat when the difficulty parameter ShouldBurningAnimalsDropCookedMeat is on, otherwise 'burnedMeat'. Applies to pig, cow, chicken, sheep, wolf, villager, horse. (read)",
+    "arcane_scroll_drops": "Every mob with a scroll_drop entry has a 1 in N chance per kill of dropping an arcane scroll of one fixed enchantment, N and the enchantment are listed per mob (read: checkForScrollDrop). Chance per kill (not per tick) is (inferred) from the call site name; the call site was not traced.",
+    "head_drops": "Creeper, skeleton (normal and wither), zombie have a dropHead method that drops a mob head (skull item, meta 4 creeper, 0 skeleton, 1 wither skeleton, 2 zombie). Zombie pigmen override it to drop nothing. When it is called is decided in LivingEntity.checkForHeadDrop (recently-on-chopping-block rule, see docs/vanilla-changes/mobs.md); not traced here. (read for item and meta; unknown for the trigger)",
+    "attribute_defaults": "When BTW does not set a value, these vanilla 1.6.4 defaults apply: max health 20, movement speed 0.7, knockback resistance 0, attack damage 2, follow range 32 (MobEntity sets 16 in BTW). Also BTW adds three attributes to every living entity: armor, armorWeight, hungerCost. (inferred for the defaults, read for BTW's registrations)",
+    "difficulty_parameters": "BTW reads many tunables through getDifficultyParameter(<Name>.class); the parameter names each mob uses are listed under difficulty_params. Their values per difficulty belong to E7 (data/player-systems.json). (read for names, unknown for values)"
+  },
+  "mobs": {
+    "CreeperEntity": {
+      "drops_rules": [
+        "Creeper oysters x1 if not neutered, with chance 1/3, or if a looting roll rand(1+looting) is above 0. (read)",
+        "Default drop item is nitre (not gunpowder) via the default drop path. (read: getDropItemId; count rule of the default path was not read, (inferred) vanilla-style)",
+        "Head drop: creeper head (skull meta 4). Scroll drop 1/1000 blast protection. (read)"
+      ],
+      "behaviour": [
+        "Speed 0.25, follow range 16 times the difficulty parameter CreeperFollowDistanceMultiplier. (read)",
+        "Goal list: swim, ignite, flee from ocelots (6 blocks, speeds 1.0/1.2), melee attack, own wander behaviour, look at player, look idle. Targets: nearest player (reach not required), revenge. A third target goal (nearest player, no sight needed) is added only when the difficulty parameter CanCreepersBreachWalls is on. (read)",
+        "Has a 'neutered' state (data watcher 25), patience counter starting at 100, fuse time 30 and explosion radius 3 (fields set in the constructor). (read)"
+      ]
+    },
+    "SkeletonEntity": {
+      "drops_rules": [
+        "Bones: rand(3+looting) each kill. (read)",
+        "Rotten arrows: rand(3+looting), only for the normal variant, only outside the Nether (dimension id not -1), only while holding a bow. (read)",
+        "Head drop: skeleton skull (meta 0) or wither skull (meta 1) by variant. Scroll drop 1/1000 infinity. (read)"
+      ],
+      "behaviour": [
+        "Two variants through a component (normal 0, wither 1). Separate melee and ranged behaviours, arrows use BTW's rotten arrow, 'AreSkeletonsPyromaniacs' parameter. (read)",
+        "Speed 0.25. Size 0.72 x 2.34 (wither variant size). (read)"
+      ]
+    },
+    "SpiderEntity": {
+      "drops_rules": [
+        "Default drop (string) happens only if the spider still has its web (hasWeb). (read)",
+        "Spider eye: chance when rand(8) - 2*looting <= 0, only if dropsSpiderEyes (jungle and cave variants return false). (read)",
+        "Scroll drop 1/1000 bane of arthropods. (read)"
+      ],
+      "behaviour": [
+        "Max health 16, speed 0.8. Spawns webs on a timer (spitWeb, timeToNextWeb) and counts down each tick; jockey mounting check each tick. Light affects aggressiveness unless overridden. (read)",
+        "Goal list was not changed by BTW's patch (no constructor stub), so it is vanilla's. (read: no <init> entry in the patch for this class) (unknown for vanilla content)"
+      ]
+    },
+    "ZombieEntity": {
+      "drops_rules": [
+        "Default drop item: raw mystery meat if the zombie is a villager zombie (predicate method_4561), otherwise rotten flesh. (read)",
+        "Head drop: zombie head (skull meta 2). Scroll drop 1/1000 smite. (read)"
+      ],
+      "behaviour": [
+        "Speed 0.23, attack damage 3, BTW armor 2, follow range 16 times the difficulty parameter ZombieFollowDistanceMultiplier. (read)",
+        "Can break barricade blocks (ZombieBreakBarricadeBehavior), eat loose food (checkForLooseFood), and a villager zombie can be cured (attemptToStartCure). (read)"
+      ]
+    },
+    "ZombiePigmanEntity": {
+      "drops_rules": [
+        "Rotten flesh rand(2+looting). Gold nuggets rand(2+looting) with 10% chance, always when in the Nether. (read)",
+        "No head drop. Scroll drop 1/1000 fire protection. (read)"
+      ],
+      "behaviour": [
+        "Speed 0.5, attack damage 5; inherits zombie armor 2 and follow range expression. Anger from ghast fireballs depends on ShouldGhastFireballsAngerPigmen. (read)"
+      ]
+    },
+    "SlimeEntity": {
+      "drops_rules": [
+        "Slimeball only from size 1 slimes (returns nothing otherwise). Scroll drop 1/1000 protection. (read)"
+      ],
+      "behaviour": [
+        "Spawns only in slime chunks and on certain blocks (canSpawnOnBlockInSlimeChunk). Size 0.6 x 0.4 per size step. (read)"
+      ]
+    },
+    "GhastEntity": {
+      "drops_rules": [
+        "Ghast tears rand(2)+rand(1+looting); fire charges rand(3)+rand(1+looting). Scroll drop 1/500 punch. (read)"
+      ],
+      "behaviour": [
+        "Max health 20. Size 4 x 4. Has fireball range and spawn-count rules (see vanilla-changes). (read)"
+      ]
+    },
+    "EndermanEntity": {
+      "drops_rules": [
+        "Ender pearl rand(2+looting), plus the carried block. Scroll drop 1/1000 silk touch. (read)"
+      ],
+      "behaviour": [
+        "Max health 40, speed 0.3, attack damage 7, size 0.6 x 2.9. Biome spawn weight 1 (group 1 to 4) in default biomes, and the End biome spawns them with weight 10 (group 4). (read)"
+      ]
+    },
+    "SilverfishEntity": {
+      "drops_rules": [
+        "No drops (default drop id 0, rare drop disabled). Scroll drop 1/250 efficiency. (read)"
+      ],
+      "behaviour": [
+        "Max health 8, speed 0.6, attack damage 1, size 0.3 x 0.7. (read)"
+      ]
+    },
+    "BlazeEntity": {
+      "drops_rules": [
+        "Blaze rod via the default path, always as if killed by a player. Scroll drop 1/500 flame. (read)"
+      ],
+      "behaviour": [
+        "Attack damage 6, speed 0.7. Nether fortress spawn weight 10, group 2 to 3. (read)"
+      ]
+    },
+    "MagmaCubeEntity": {
+      "drops_rules": [
+        "Magma cream only from size above 1: count rand(4)-2, plus rand(looting+1) if looting; negative counts drop nothing. Scroll drop 1/250 fire aspect. (read)"
+      ],
+      "behaviour": [
+        "Speed 0.5. Nether fortress spawn weight 3, group 4. (read)"
+      ]
+    },
+    "EnderDragonEntity": {
+      "drops_rules": [
+        "No drop methods changed by BTW. (read)"
+      ],
+      "behaviour": [
+        "Max health 200, size 16 x 8. Gets a grace period when switching dimensions. (read)"
+      ]
+    },
+    "WitherEntity": {
+      "drops_rules": [
+        "Always drops 1 nether star (the vanilla dropLoot is replaced). (read)"
+      ],
+      "behaviour": [
+        "Max health 300, speed 0.6, follow range 40, BTW armor 4, size 0.9 x 4. Summoned through a BTW urn, marks a world progress flag. Has 5 goals and 2 target goals listed. (read)"
+      ]
+    },
+    "BatEntity": {
+      "drops_rules": [
+        "Bat wing x1, x2 if rand(4) - looting <= 0; no rare drop. Scroll drop 1/250 feather falling. (read)"
+      ],
+      "behaviour": [
+        "Max health 6, size 0.5 x 0.9. Spawns in the ambient flying list: weight 10, group 8. (read)"
+      ]
+    },
+    "WitchEntity": {
+      "drops_rules": [
+        "1 to 3 rolls; each roll picks one of witch wart, glass bottle, stick and drops rand(3) + rand(looting+1) of it. Scroll drop 1/1000 aqua affinity. (read)"
+      ],
+      "behaviour": [
+        "Max health 26, speed 0.25. Spawns only through WitchSpawnBehavior during world generation: needs a solid or log (not leaves) block, the block above free of that, and a non-ice-like block below; also spawns in swamps (weight 1). (read)"
+      ]
+    },
+    "PigEntity": {
+      "drops_rules": [
+        "Porkchop (raw, or cooked/burned if burning, see cooked_meat_rule) x (rand(2)+1+rand(1+looting)), halved if famished, none if starving or squid-crabbed. Saddle x1 if saddled. (read)"
+      ],
+      "behaviour": [
+        "Max health 10, speed 0.25, size 0.9 x 0.9. Grazes rough vegetation and disrupts earth when grazing. (read)"
+      ]
+    },
+    "SheepEntity": {
+      "drops_rules": [
+        "Wool x1 in the sheep's colour only if not sheared and fully fed. Mutton (raw, cooked or burned) x (rand(2)+1+rand(1+looting)), halved if famished, none if starving or squid-crabbed. (read)"
+      ],
+      "behaviour": [
+        "Max health 8, speed 0.23, size 0.9 x 1.3. Wool grows back through accumulation; wolf-bomb event (checkForWolfBomb). (read)"
+      ]
+    },
+    "CowEntity": {
+      "drops_rules": [
+        "Beef (raw, cooked or burned) x (rand(3)+1+rand(1+looting)), halved if famished, none if starving or squid-crabbed. Default drop id is 0, so no leather from the default path; the loop that was meant for leather is not present in this method. (read)"
+      ],
+      "behaviour": [
+        "Max health 15, speed 0.2, size 0.9 x 1.3. Milk accumulates and can be squirted; can birth a mutant; becomes a mooshroom on mycelium. (read)"
+      ]
+    },
+    "ChickenEntity": {
+      "drops_rules": [
+        "Feathers x (rand(3)+rand(1+looting)+1), halved if famished, only if not starving. Chicken meat x1 (raw, cooked or burned) only if fully fed and not squid-crabbed. (read)"
+      ],
+      "behaviour": [
+        "Max health 4, speed 0.25, size 0.3 x 0.7. Lays eggs on a timer (timeToLayEgg); can explode (see vanilla-changes). (read)"
+      ]
+    },
+    "HorseBaseEntity": {
+      "drops_rules": [
+        "Leather x (rand(3)+rand(1+looting)+1), halved if famished; horse meat (raw cheval, cooked cheval or burned) x (rand(3)+1+rand(1+looting)), halved if famished, none if starving or squid-crabbed. Default drop by horse type: type 4 bone, type 3 rotten flesh (1 in 4 nothing), otherwise leather. (read)"
+      ],
+      "behaviour": [
+        "Max health 20, speed 0.225, size 1.4 x 1.6. Biome spawns: extreme hills and ice biomes weight 5, group 2 to 6. (read)"
+      ]
+    },
+    "OcelotEntity": {
+      "drops_rules": [
+        "No loot method (empty); default drop item is leather. (read)"
+      ],
+      "behaviour": [
+        "Max health 10, speed 0.3, follow range 14, attack damage 3. Jungle spawn weight 2, group 1. (read)"
+      ]
+    },
+    "WolfEntity": {
+      "drops_rules": [
+        "Server side only: raw wolf chop if not burning; if burning, cooked wolf chop or burned meat (dropped directly). (read)"
+      ],
+      "behaviour": [
+        "Speed 0.45, max health 20, attack damage 4. Eats loose food, howls, possession, hunger speed modifiers. 14 goals and 9 target goals listed. (read)",
+        "Infection: a wolf that eats rotten flesh starts an infection countdown of 12000 + rand(12000) ticks (saved as 'fcInfection'); at 0 it transforms into a dire wolf at the same place, with a world event (id 2257). (read: onRottenFleshEaten, transformToDire)"
+      ]
+    },
+    "IronGolemEntity": {
+      "drops_rules": [
+        "0 to 2 red flowers and 3 to 5 iron ingots. (read)"
+      ],
+      "behaviour": [
+        "Max health 100, speed 0.25, size 1.4 x 2.9. (read)"
+      ]
+    },
+    "SnowGolemEntity": {
+      "drops_rules": [
+        "0 to 15 snowballs. (read)"
+      ],
+      "behaviour": [
+        "Max health 4, speed 0.2, size 0.4 x 1.8. (read)"
+      ]
+    },
+    "MooshroomEntity": {
+      "drops_rules": [
+        "No drop method of its own in the patch: inherits the cow's. (read)"
+      ],
+      "behaviour": [
+        "Spawns only in mushroom island biomes: passive list cleared, mooshroom weight 8, group 4 to 8, water list cleared. Spreads mycelium. (read)"
+      ]
+    },
+    "VillagerEntity": {
+      "drops_rules": [
+        "Raw mystery meat (cooked or burned if burning) x (rand(3)+1+rand(1+looting)); none if squid-crabbed. (read)"
+      ],
+      "behaviour": [
+        "Speed 0.5, size 0.6 x 1.8. Five professions (see data/trades.json) with BTW classes FarmerVillagerEntity and so on, entity ids 600 to 604 (vanilla id 120 removed). Eggs colours are per profession. 17 goals listed. Priest gets a particle effect and a different texture at trade level 5 and special level-up sound. Farmers carry a 'dirty peasant' flag (data watcher 26) cleared by buying soap. (read)"
+      ]
+    },
+    "GiantEntity": {
+      "drops_rules": [],
+      "behaviour": [
+        "Only one method changed (1 stub), nothing else read. (read)"
+      ]
+    },
+    "DireWolfEntity": {
+      "drops_rules": [
+        "Rotten flesh via the default path (server side only), plus raw liver x1 always. (read)"
+      ],
+      "behaviour": [
+        "BTW mob, entity name fcDireWolf, id 238, egg colours 1841177 and 6770483. Extends the pathing mob base (not the wolf). Max health 40, speed 0.45, attack damage 6, follow range 32; size 0.9 x 1.2; melee strength 6; always hostile (AI enabled); only walks at 0.45 when aggressive and 0.3 when passive (constants). (read)",
+        "Targets: players within 32, villagers, chickens, cows, pigs, sheep within 16 (no sight needed). Shade seeking and sun restriction behaviours, howls (howling countdown 80 ticks), breaks barricades, eats loose rotten flesh or similar food. It is in no biome spawn list; it appears when an infected wolf transforms (see WolfEntity). (read)",
+        "Light level preference: prefers dark places (spawn weighting returns 0.5 minus light). (read)"
+      ]
+    },
+    "JungleSpiderEntity": {
+      "drops_rules": [
+        "Inherits spider drops, no spider eyes; fermented spider eye 1 in 16 reduced by 2 per looting level. (read)"
+      ],
+      "behaviour": [
+        "BTW mob, fcJungleSpider id 240, egg colours 1847581 and 1775889, extends the spider. Max health 10, size 0.7 x 0.5. Bite adds poison by world difficulty: 1 s on easy (and peaceful), 3 s on normal, 7 s on hard, plus hunger for 30 s times JungleSpiderFoodPoisoningDurationMultiplier. (read)",
+        "Spawns on leaf blocks only, only above sea level minus 5, never near a jungle-spider repellent beacon effect, neutral if the difficulty parameter AreJungleSpidersNeutral is on, not affected by light, immune to fall damage, does not make jockeys. Jungle biome spawn weight 2, group 1. (read)"
+      ]
+    },
+    "BTWCaveSpiderEntity": {
+      "drops_rules": [
+        "Inherits spider drops without spider eyes. (read)"
+      ],
+      "behaviour": [
+        "Replaces the vanilla cave spider (registry name CaveSpider, id 59). Max health 12, size 0.7 x 0.5, bite poison 140 ticks, not affected by light, no spider eyes, no jockeys. (read)"
+      ]
+    },
+    "BTWSquidEntity": {
+      "drops_rules": [
+        "Ink sacs x (1 + rand(3+looting)), dye meta 0; mysterious gland x1 when rand(8) - looting <= 0. Default drop id is 0. Scroll drop 1/250 respiration. (read)"
+      ],
+      "behaviour": [
+        "Replaces the vanilla squid (registry name Squid, id 94). Max health 20, size 0.95 x 0.95. About 1000 lines: possession, head-crab (riding on animal heads) and steering behaviour not decoded in this pass. Biome water-list spawn weight 10, group 4. (read for the numbers; unknown for the behaviour details)"
+      ]
+    }
+  }
+}
