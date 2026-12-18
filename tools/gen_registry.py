@@ -961,7 +961,12 @@ def main():
     # delete files an earlier run wrote that this run did not (never touches files other threads wrote)
     gen = os.path.relpath(GENERATED_LIST, ROOT).replace(os.sep, "/")
     WRITTEN.add(gen)
-    stale = sorted(f for f in prev["files"] if f not in WRITTEN and os.path.exists(os.path.join(ROOT, f)))
+    ext_ids = {e["id"] for e in EXTERNAL_REPORT["blocks"] + EXTERNAL_REPORT["items"]}
+
+    def foreign(f):  # a file named after an id another thread owns is theirs, never delete it
+        stem = os.path.basename(f).split(".")[0]
+        return any(stem == i or stem.startswith(i + "_") for i in ext_ids)
+    stale = sorted(f for f in prev["files"] if f not in WRITTEN and os.path.exists(os.path.join(ROOT, f)) and not foreign(f))
     for f in stale:
         os.remove(os.path.join(ROOT, f))
     skip_prefix = ("src/main/resources/data/minecraft/tags/", "src/main/resources/data/btcf/tags/", "src/main/resources/assets/btcf/lang/")

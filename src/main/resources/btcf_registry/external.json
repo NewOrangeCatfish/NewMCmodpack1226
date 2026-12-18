@@ -51,7 +51,7 @@
   },
   {
    "bw": "ropeBlock",
-   "id": "rope_block",
+   "id": "rope",
    "owner": "power"
   },
   {
@@ -137,6 +137,16 @@
    "owner": "power"
   },
   {
+   "bw": "hempFibers",
+   "id": "hemp_fibers",
+   "owner": "power"
+  },
+  {
+   "bw": "rope",
+   "id": "rope",
+   "owner": "power"
+  },
+  {
    "bw": "waterWheel",
    "id": "water_wheel",
    "owner": "power"
@@ -149,6 +159,11 @@
   {
    "bw": "windMill",
    "id": "windmill",
+   "owner": "power"
+  },
+  {
+   "bw": "sawDust",
+   "id": "saw_dust",
    "owner": "power"
   },
   {

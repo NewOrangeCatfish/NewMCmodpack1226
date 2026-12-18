@@ -31,15 +31,15 @@ public final class PowerBreaks {
     /** An overloaded axle breaks into 4 hemp fibres and 2 saw dust, always (power.json axle.break_drops_each). */
     public static void breakAxle(Level level, BlockPos pos) {
         level.destroyBlock(pos, false);
-        drop(level, pos, modItem("hemp_fibers"), 4);
-        drop(level, pos, modItem("saw_dust"), 2);
+        drop(level, pos, PowerRegistry.HEMP_FIBERS.get(), 4);
+        drop(level, pos, PowerRegistry.SAW_DUST.get(), 2);
     }
 
     /** A broken gear box or clutch: 2 sticks, 3 saw dust, 2 gears (clutch also 2 gold nuggets). */
     public static void breakGearBox(Level level, BlockPos pos, boolean clutch) {
         level.destroyBlock(pos, false);
         drop(level, pos, Items.STICK, 2);
-        drop(level, pos, modItem("saw_dust"), 3);
+        drop(level, pos, PowerRegistry.SAW_DUST.get(), 3);
         drop(level, pos, PowerRegistry.GEAR.get(), 2);
         if (clutch) drop(level, pos, Items.GOLD_NUGGET, 2);
     }

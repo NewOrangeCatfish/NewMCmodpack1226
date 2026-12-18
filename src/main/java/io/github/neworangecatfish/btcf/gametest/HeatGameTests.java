@@ -481,4 +481,23 @@ public class HeatGameTests {
         h.assertTrue(be.getItem(0).getCount() == 12, "powered vessel spills 8 items per tick (left " + be.getItem(0).getCount() + ")");
         h.succeed();
     }
+
+    @GameTest(template = "arena")
+    public static void cauldronRunsDatapackRecipe(GameTestHelper h) {
+        // data/btcf/recipes/cauldron/0089_yellow_terracotta.json (from the recipe-type port): dye + 8 terracotta
+        BlockPos vessel = new BlockPos(3, 3, 3);
+        h.setBlock(vessel, HeatRegistry.CAULDRON.get());
+        plainFire(h, 3, 3);
+        CauldronBlockEntity be = (CauldronBlockEntity) h.getBlockEntity(vessel);
+        be.setItem(0, new ItemStack(Items.YELLOW_DYE, 1));
+        be.setItem(1, new ItemStack(Items.TERRACOTTA, 8));
+        tickVessel(h, vessel, HeatMath.vesselCookTicks(5));
+        boolean made = false;
+        for (int i = VesselBlockEntity.OUTPUT_FIRST; i < VesselBlockEntity.SLOTS; i++) {
+            if (be.getItem(i).is(Items.YELLOW_TERRACOTTA) && be.getItem(i).getCount() == 8) made = true;
+        }
+        h.assertTrue(made, "the datapack cauldron recipe made 8 yellow terracotta");
+        h.assertTrue(be.getItem(0).isEmpty() && be.getItem(1).isEmpty(), "inputs consumed");
+        h.succeed();
+    }
 }

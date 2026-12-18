@@ -14,9 +14,15 @@ public final class PowerClient {
     private PowerClient() {}
 
     @SubscribeEvent
+    public static void onClientSetup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) {
+        e.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(PowerRegistry.PULLEY_MENU.get(), PulleyScreen::new));
+    }
+
+    @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(PowerRegistry.WINDMILL_ENTITY.get(), c -> new MillRenderer(c, MillRenderer.Style.WIND));
         e.registerEntityRenderer(PowerRegistry.VERTICAL_WINDMILL_ENTITY.get(), c -> new MillRenderer(c, MillRenderer.Style.VERTICAL_WIND));
         e.registerEntityRenderer(PowerRegistry.WATER_WHEEL_ENTITY.get(), c -> new MillRenderer(c, MillRenderer.Style.WATER));
+        e.registerEntityRenderer(PowerRegistry.MOVING_PLATFORM_ENTITY.get(), MovingPlatformRenderer::new);
     }
 }

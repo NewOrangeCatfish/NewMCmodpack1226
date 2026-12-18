@@ -808,7 +808,6 @@ src/main/resources/assets/btcf/models/item/hearty_stew.json
 src/main/resources/assets/btcf/models/item/hellfire_dust.json
 src/main/resources/assets/btcf/models/item/hemp.json
 src/main/resources/assets/btcf/models/item/hemp_crop.json
-src/main/resources/assets/btcf/models/item/hemp_fibers.json
 src/main/resources/assets/btcf/models/item/hemp_roots.json
 src/main/resources/assets/btcf/models/item/hemp_seeds.json
 src/main/resources/assets/btcf/models/item/hopper.json
@@ -988,7 +987,6 @@ src/main/resources/assets/btcf/models/item/red_mushroom.json
 src/main/resources/assets/btcf/models/item/red_mushroom_cap.json
 src/main/resources/assets/btcf/models/item/redstone_eye.json
 src/main/resources/assets/btcf/models/item/redstone_latch.json
-src/main/resources/assets/btcf/models/item/rope.json
 src/main/resources/assets/btcf/models/item/rotten_arrow.json
 src/main/resources/assets/btcf/models/item/rotten_flesh_block.json
 src/main/resources/assets/btcf/models/item/rotten_flesh_slab.json
@@ -998,7 +996,6 @@ src/main/resources/assets/btcf/models/item/sand_pile.json
 src/main/resources/assets/btcf/models/item/sandstone_moulding_and_decorative.json
 src/main/resources/assets/btcf/models/item/sandstone_siding_and_corner.json
 src/main/resources/assets/btcf/models/item/saw.json
-src/main/resources/assets/btcf/models/item/saw_dust.json
 src/main/resources/assets/btcf/models/item/scoured_leather.json
 src/main/resources/assets/btcf/models/item/screw.json
 src/main/resources/assets/btcf/models/item/screw_pump.json
@@ -1592,7 +1589,6 @@ src/main/resources/assets/btcf/textures/item/ham_and_eggs.png
 src/main/resources/assets/btcf/textures/item/hearty_stew.png
 src/main/resources/assets/btcf/textures/item/hellfire_dust.png
 src/main/resources/assets/btcf/textures/item/hemp.png
-src/main/resources/assets/btcf/textures/item/hemp_fibers.png
 src/main/resources/assets/btcf/textures/item/hemp_seeds.png
 src/main/resources/assets/btcf/textures/item/iron_chisel.png
 src/main/resources/assets/btcf/textures/item/iron_nugget.png
@@ -1645,10 +1641,8 @@ src/main/resources/assets/btcf/textures/item/refined_hoe.png
 src/main/resources/assets/btcf/textures/item/refined_pickaxe.png
 src/main/resources/assets/btcf/textures/item/refined_shovel.png
 src/main/resources/assets/btcf/textures/item/refined_sword.png
-src/main/resources/assets/btcf/textures/item/rope.png
 src/main/resources/assets/btcf/textures/item/rotten_arrow.png
 src/main/resources/assets/btcf/textures/item/sand_pile.png
-src/main/resources/assets/btcf/textures/item/sawdust.png
 src/main/resources/assets/btcf/textures/item/scoured_leather.png
 src/main/resources/assets/btcf/textures/item/screw.png
 src/main/resources/assets/btcf/textures/item/sharp_stone.png

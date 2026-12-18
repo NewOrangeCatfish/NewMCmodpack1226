@@ -4,7 +4,6 @@ import io.github.neworangecatfish.btcf.heat.HeatRegistry;
 import io.github.neworangecatfish.btcf.heat.HeatTags;
 import io.github.neworangecatfish.btcf.heat.logic.HeatMath;
 import io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes;
-import io.github.neworangecatfish.btcf.heat.recipe.KilnRecipe;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -88,7 +87,7 @@ public class KilnBlock extends Block {
             return;
         }
         BlockPos cookedPos = pos.above();
-        Optional<KilnRecipe> recipe = HeatRecipes.findKiln(level.getBlockState(cookedPos));
+        Optional<HeatRecipes.KilnMatch> recipe = HeatRecipes.findKiln(level, level.getBlockState(cookedPos));
         int cook = state.getValue(COOK);
         if (recipe.isEmpty()) {
             if (cook != 0) level.setBlock(pos, state.setValue(COOK, 0), 3);
@@ -108,9 +107,9 @@ public class KilnBlock extends Block {
         level.scheduleTick(pos, this, stepTicks(level, pos, recipe.get().multiplier()));
     }
 
-    private static void finish(ServerLevel level, BlockPos pos, BlockPos cookedPos, KilnRecipe recipe) {
+    private static void finish(ServerLevel level, BlockPos pos, BlockPos cookedPos, HeatRecipes.KilnMatch recipe) {
         level.removeBlock(cookedPos, false);
-        for (ItemStack out : recipe.copyOutputs()) {
+        for (ItemStack out : recipe.outputs()) {
             ItemEntity e = new ItemEntity(level, cookedPos.getX() + 0.5, cookedPos.getY() + 0.5, cookedPos.getZ() + 0.5, out);
             level.addFreshEntity(e);
         }

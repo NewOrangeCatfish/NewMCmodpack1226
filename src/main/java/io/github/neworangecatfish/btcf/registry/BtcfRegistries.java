@@ -6,7 +6,13 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.sounds.SoundEvent;
+import com.mojang.logging.LogUtils;
+import io.github.neworangecatfish.btcf.registry.spec.RegistrySpec;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import org.slf4j.Logger;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -25,6 +31,8 @@ public final class BtcfRegistries {
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, BtcfInfo.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, BtcfInfo.MOD_ID);
 
+    private static final Logger LOGGER = LogUtils.getLogger();
+
     private BtcfRegistries() {}
 
     /** Called once from the mod constructor. Loads the spec-driven registrars first so they fill the registers. */
@@ -37,5 +45,15 @@ public final class BtcfRegistries {
         ITEMS.register(bus);
         SOUND_EVENTS.register(bus);
         CREATIVE_TABS.register(bus);
+        bus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
+            BtcfTiers.registerSorting();
+            LOGGER.info("{} blocks got BTW fire chances", BtcfFlammability.apply());
+        }));
+        MinecraftForge.EVENT_BUS.addListener((FurnaceFuelBurnTimeEvent e) -> {
+            int t = BtcfItems.burnTime(e.getItemStack().getItem());
+            if (t >= 0) e.setBurnTime(t);
+        });
+        LOGGER.info("{} registry: {} blocks, {} items from the BTW spec", BtcfInfo.MOD_ID,
+                RegistrySpec.blocks().blocks.size(), RegistrySpec.items().items.size());
     }
 }

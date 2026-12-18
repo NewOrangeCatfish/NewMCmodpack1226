@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/stoke_fire",
   "display": {
     "icon": {
-      "item": "minecraft:cauldron"
+      "item": "btcf:crucible"
     },
     "title": {
       "translate": "advancements.btcf.iron_age.craft_crucible.title"

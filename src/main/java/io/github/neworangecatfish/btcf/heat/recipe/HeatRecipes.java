@@ -1,5 +1,7 @@
 package io.github.neworangecatfish.btcf.heat.recipe;
 
+import io.github.neworangecatfish.btcf.recipe.BtcfRecipes;
+import io.github.neworangecatfish.btcf.recipe.BulkSystem;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -30,19 +32,36 @@ public final class HeatRecipes {
         CAULDRON.clear(); STOKED_CAULDRON.clear(); CRUCIBLE.clear(); STOKED_CRUCIBLE.clear(); KILN.clear(); SOULFORGE.clear();
     }
 
-    public static Optional<VesselRecipe> findVessel(List<VesselRecipe> list, List<ItemStack> contents) {
-        for (VesselRecipe r : list) if (r.matches(contents)) return Optional.of(r);
-        return Optional.empty();
+    public static List<VesselRecipe> local(BulkSystem system) {
+        return switch (system) {
+            case CAULDRON -> CAULDRON;
+            case STOKED_CAULDRON -> STOKED_CAULDRON;
+            case CRUCIBLE -> CRUCIBLE;
+            case STOKED_CRUCIBLE -> STOKED_CRUCIBLE;
+            default -> List.of();
+        };
     }
 
-    public static Optional<KilnRecipe> findKiln(BlockState state) {
-        for (KilnRecipe r : KILN) if (r.input().test(state)) return Optional.of(r);
-        return Optional.empty();
+    public static Optional<VesselMatch> findVessel(Level level, BulkSystem system, List<ItemStack> contents) {
+        for (VesselRecipe r : local(system)) if (r.matches(contents)) return Optional.of(r);
+        return BtcfRecipes.findBulk(level, system, contents).map(r -> new VesselMatch() {
+            @Override public List<ItemStack> outputs() { return r.outputs(); }
+            @Override public boolean consume(List<ItemStack> c) { return r.consume(c); }
+        });
     }
 
-    public static Optional<GridRecipe> findSoulforge(List<ItemStack> grid, int w, int h) {
-        for (GridRecipe r : SOULFORGE) if (r.matches(grid, w, h)) return Optional.of(r);
-        return Optional.empty();
+    /** Kiln match: cook time multiplier and the items the block turns into. */
+    public record KilnMatch(int multiplier, List<ItemStack> outputs) {}
+
+    public static Optional<KilnMatch> findKiln(Level level, BlockState state) {
+        for (KilnRecipe r : KILN) if (r.input().test(state)) return Optional.of(new KilnMatch(r.multiplier(), r.copyOutputs()));
+        return BtcfRecipes.findKiln(level, state).map(r -> new KilnMatch(r.cookTimeMultiplier(), r.outputs()));
+    }
+
+    /** Result of a soulforge grid (16 cells, row by row), or empty. */
+    public static Optional<ItemStack> findSoulforge(Level level, List<ItemStack> grid, int w, int h) {
+        for (GridRecipe r : SOULFORGE) if (r.matches(grid, w, h)) return Optional.of(r.result().copy());
+        return BtcfRecipes.findSoulforge(level, grid).flatMap(r -> r.outputs().stream().findFirst());
     }
 
     /** Cooked result of a campfire: vanilla campfire cooking recipes (BTW's own 9 rows come with the recipe types). */

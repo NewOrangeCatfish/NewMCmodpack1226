@@ -2,7 +2,7 @@
  "generated_by": "tools/gen_registry.py",
  "source": "data/blocks.json, data/items.json",
  "evidence": "(read) generated from our extracted data",
- "count": 201,
+ "count": 198,
  "items": [
   {
    "name": "cement_bucket",
@@ -99,16 +99,6 @@
    "texture": "flour"
   },
   {
-   "name": "hemp_fibers",
-   "bw": "hempFibers",
-   "id16": 230,
-   "display": "Hemp Fibers",
-   "tab": "materials",
-   "kind": "item",
-   "todo": [],
-   "texture": "hemp_fibers"
-  },
-  {
    "name": "scoured_leather",
    "bw": "scouredLeather",
    "id16": 231,
@@ -134,16 +124,6 @@
    "kind": "food",
    "todo": [],
    "texture": "donut"
-  },
-  {
-   "name": "rope",
-   "bw": "rope",
-   "id16": 233,
-   "display": "Rope",
-   "tab": "transport",
-   "kind": "item",
-   "todo": [],
-   "texture": "rope"
   },
   {
    "name": "legacy_slats",
@@ -643,17 +623,6 @@
    "kind": "item",
    "todo": [],
    "texture": "soap"
-  },
-  {
-   "name": "saw_dust",
-   "bw": "sawDust",
-   "id16": 276,
-   "display": "Saw Dust",
-   "tab": "materials",
-   "burn": 25,
-   "kind": "item",
-   "todo": [],
-   "texture": "sawdust"
   },
   {
    "name": "gimp_helmet",
