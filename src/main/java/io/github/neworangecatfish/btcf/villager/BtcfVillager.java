@@ -134,6 +134,13 @@ public class BtcfVillager extends Villager {
 
     @Override
     protected void rewardTradeXp(MerchantOffer offer) {
+        if (getTradingPlayer() instanceof net.minecraft.server.level.ServerPlayer trader) {
+            // achievement hook (docs/advancement-events.md): profession id and the villager's level when the trade happened
+            var profession = net.minecraftforge.registries.ForgeRegistries.VILLAGER_PROFESSIONS.getKey(getVillagerData().getProfession());
+            io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.fire(trader, "villager_trade",
+                    io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.facts(
+                            "profession", String.valueOf(profession), "level", String.valueOf(getVillagerData().getLevel())));
+        }
         TradeData.Profession data = tradeData();
         int idx = getOffers().indexOf(offer);
         TradeData.Trade leaf = null;

@@ -192,7 +192,8 @@ EVENT_NAMES = {
 }
 # Events this mod already fires (Forge event hooks in AdvancementHooks.java). Everything else is a hook for a feature thread.
 HOOKED = {"item_obtained", "equip_armor", "entity_killed", "player_death", "dimension_travel",
-          "item_eaten", "ender_dragon_killed", "cure_villager", "summon_wither", "entity_interacted"}
+          "item_eaten", "ender_dragon_killed", "cure_villager", "summon_wither", "entity_interacted",
+          "villager_trade"}
 
 def snake(s):
     s = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", s)
