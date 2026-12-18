@@ -127,10 +127,11 @@ public class MobGameTests {
         HungerCap cap = AnimalEvents.cap(cow).orElse(null);
         helper.assertTrue(cap != null, "cow has the hunger capability");
         cap.hunger.load(0, 3, AnimalHunger.HEALING_PERIOD);
+        cap.initialized = true;
         helper.runAfterDelay(6, () -> {
             helper.assertTrue(cap.hunger.level() == 1, "cow became famished, level " + cap.hunger.level());
             double speed = cow.getAttributeValue(Attributes.MOVEMENT_SPEED);
-            helper.assertTrue(speed < 0.2 * 0.95, "famished cow is slower, speed " + speed);
+            helper.assertTrue(speed < 0.2 * 0.8, "famished cow is slower, speed " + speed);
             helper.succeed();
         });
     }
@@ -140,6 +141,7 @@ public class MobGameTests {
         Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, POS);
         HungerCap cap = AnimalEvents.cap(cow).orElseThrow();
         cap.hunger.load(1, 20000, AnimalHunger.HEALING_PERIOD);
+        cap.initialized = true;
         helper.spawnItem(Items.WHEAT, 0.5F, 1.0F, 0.5F);
         helper.succeedWhen(() -> helper.assertTrue(cap.hunger.level() == 0, "cow ate the wheat, level " + cap.hunger.level()));
     }
@@ -149,6 +151,7 @@ public class MobGameTests {
         Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, POS);
         HungerCap cap = AnimalEvents.cap(cow).orElseThrow();
         cap.hunger.load(2, 2, AnimalHunger.HEALING_PERIOD);
+        cap.initialized = true;
         float before = cow.getHealth();
         helper.runAfterDelay(5, () -> {
             helper.assertTrue(cow.getHealth() < before, "starving cow lost health: " + before + " -> " + cow.getHealth());
@@ -173,6 +176,7 @@ public class MobGameTests {
     public static void starvingCowDropsNoMeat(GameTestHelper helper) {
         Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, POS);
         AnimalEvents.cap(cow).orElseThrow().hunger.load(2, 20000, AnimalHunger.HEALING_PERIOD);
+        AnimalEvents.cap(cow).orElseThrow().initialized = true;
         cow.kill();
         helper.runAfterDelay(2, () -> {
             helper.assertItemEntityNotPresent(Items.BEEF, POS, 3.0);
@@ -208,6 +212,8 @@ public class MobGameTests {
     public static void wolfThatEatsRottenFleshBecomesADireWolf(GameTestHelper helper) {
         Wolf wolf = helper.spawnWithNoFreeWill(EntityType.WOLF, POS);
         HungerCap cap = AnimalEvents.cap(wolf).orElseThrow();
+        cap.hunger.load(2, 20000, AnimalHunger.HEALING_PERIOD); // a wolf only picks rotten flesh off the ground when starving
+        cap.initialized = true;
         helper.spawnItem(Items.ROTTEN_FLESH, 0.5F, 1.0F, 0.5F);
         // the wolf eats the loose rotten flesh: infection countdown 12000 to 23999 ticks
         helper.runAfterDelay(30, () -> {
