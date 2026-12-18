@@ -1,0 +1,12 @@
+{
+  "entity.btcf.dire_wolf": "Dire Wolf",
+  "entity.btcf.jungle_spider": "Jungle Spider",
+  "entity.btcf.villager": "Villager",
+  "entity.btcf.villager.btcf.farmer": "Farmer",
+  "entity.btcf.villager.btcf.librarian": "Librarian",
+  "entity.btcf.villager.btcf.priest": "Priest",
+  "entity.btcf.villager.btcf.blacksmith": "Blacksmith",
+  "entity.btcf.villager.btcf.butcher": "Butcher",
+  "item.btcf.dire_wolf_spawn_egg": "Dire Wolf Spawn Egg",
+  "item.btcf.jungle_spider_spawn_egg": "Jungle Spider Spawn Egg"
+}

@@ -1,15 +1,21 @@
 package io.github.neworangecatfish.btcf;
 
 import com.mojang.logging.LogUtils;
+import io.github.neworangecatfish.btcf.mob.BtcfMobs;
+import io.github.neworangecatfish.btcf.villager.BtcfVillagers;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
-/** Mod entry point. Milestone M0: an empty skeleton. No BTW feature lives here yet. */
+/** Mod entry point. Registers the mob and villager port; other ports add their own registers here. */
 @Mod(BtcfInfo.MOD_ID)
 public class BtcfMod {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     public BtcfMod() {
-        LOGGER.info("{} skeleton loaded", BtcfInfo.MOD_ID);
+        var bus = FMLJavaModLoadingContext.get().getModEventBus();
+        BtcfMobs.register(bus);
+        BtcfVillagers.register(bus);
+        LOGGER.info("{} loaded", BtcfInfo.MOD_ID);
     }
 }
