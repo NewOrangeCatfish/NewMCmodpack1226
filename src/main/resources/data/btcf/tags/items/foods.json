@@ -1,0 +1,44 @@
+{
+ "values": [
+  {
+   "id": "#btcf:meats",
+   "required": false
+  },
+  {
+   "id": "#btcf:eggs",
+   "required": false
+  },
+  {
+   "id": "#btcf:breads",
+   "required": false
+  },
+  {
+   "id": "#btcf:fruits",
+   "required": false
+  },
+  {
+   "id": "#btcf:vegetables",
+   "required": false
+  },
+  {
+   "id": "#btcf:mushrooms",
+   "required": false
+  },
+  {
+   "id": "#btcf:desserts",
+   "required": false
+  },
+  {
+   "id": "#btcf:meals",
+   "required": false
+  },
+  {
+   "id": "#btcf:questionable_foods",
+   "required": false
+  },
+  {
+   "id": "#btcf:drinkable_bucket",
+   "required": false
+  }
+ ]
+}

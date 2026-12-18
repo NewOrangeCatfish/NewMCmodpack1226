@@ -9,7 +9,7 @@
    "item": "minecraft:stick"
   },
   {
-   "tag": "forge:string"
+   "tag": "btcf:strings"
   },
   {
    "item": "minecraft:flint"
@@ -21,5 +21,14 @@
  },
  "btcf": {
   "source": "CraftingRecipeList.addEarlyGameRecipes"
- }
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:strings"
+   }
+  }
+ ]
 }

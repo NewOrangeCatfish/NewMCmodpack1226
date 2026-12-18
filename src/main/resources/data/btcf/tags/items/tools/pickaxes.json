@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#btcf:tools/pickaxes/low_quality",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/pickaxes/high_quality",
+   "required": false
+  }
+ ]
+}

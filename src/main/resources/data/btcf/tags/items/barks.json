@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "#btcf:barks/low_tannin",
+   "required": false
+  },
+  {
+   "id": "#btcf:barks/medium_tannin",
+   "required": false
+  },
+  {
+   "id": "#btcf:barks/high_tannin",
+   "required": false
+  },
+  {
+   "id": "#btcf:barks/very_high_tannin",
+   "required": false
+  }
+ ]
+}

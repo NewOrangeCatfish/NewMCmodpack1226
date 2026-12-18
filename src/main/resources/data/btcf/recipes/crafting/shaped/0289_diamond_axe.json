@@ -8,7 +8,7 @@
  ],
  "key": {
   "#": {
-   "tag": "btcf:low_quality_tool_handles"
+   "tag": "btcf:tool_handles/low_quality"
   },
   "X": {
    "item": "btcf:diamond_ingot"
@@ -29,7 +29,7 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:low_quality_tool_handles"
+    "tag": "btcf:tool_handles/low_quality"
    }
   }
  ]

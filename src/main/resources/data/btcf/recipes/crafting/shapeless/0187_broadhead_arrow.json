@@ -9,7 +9,7 @@
    "item": "minecraft:stick"
   },
   {
-   "tag": "forge:string"
+   "tag": "btcf:strings"
   },
   {
    "item": "btcf:broadhead_arrow_head"
@@ -30,6 +30,13 @@
   {
    "type": "forge:item_exists",
    "item": "btcf:broadhead_arrow_head"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:strings"
+   }
   }
  ]
 }

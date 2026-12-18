@@ -8,7 +8,7 @@
  ],
  "key": {
   "#": {
-   "tag": "btcf:raw_leathers"
+   "tag": "btcf:leathers/raw"
   }
  },
  "result": {
@@ -22,7 +22,7 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:raw_leathers"
+    "tag": "btcf:leathers/raw"
    }
   }
  ]

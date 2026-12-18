@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:string",
+  {
+   "id": "btcf:sinew",
+   "required": false
+  }
+ ]
+}

@@ -6,7 +6,7 @@
    "item": "minecraft:bone_meal"
   },
   {
-   "tag": "forge:seeds"
+   "tag": "btcf:seeds"
   }
  ],
  "result": {
@@ -19,6 +19,13 @@
   {
    "type": "forge:item_exists",
    "item": "btcf:chicken_feed"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:seeds"
+   }
   }
  ]
 }

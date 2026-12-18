@@ -1,0 +1,13 @@
+{
+ "values": [
+  "minecraft:baked_potato",
+  {
+   "id": "btcf:boiled_potato",
+   "required": false
+  },
+  {
+   "id": "btcf:cooked_carrot",
+   "required": false
+  }
+ ]
+}

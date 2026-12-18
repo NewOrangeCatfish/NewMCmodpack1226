@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "btcf:padded_boots",
+   "required": false
+  },
+  {
+   "id": "btcf:padded_leggings",
+   "required": false
+  },
+  {
+   "id": "btcf:padded_chest",
+   "required": false
+  },
+  {
+   "id": "btcf:padded_helmet",
+   "required": false
+  }
+ ]
+}

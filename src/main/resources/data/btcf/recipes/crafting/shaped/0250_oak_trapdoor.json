@@ -10,7 +10,7 @@
    "item": "minecraft:stick"
   },
   "W": {
-   "tag": "minecraft:planks"
+   "tag": "btcf:planks"
   }
  },
  "result": {
@@ -21,5 +21,14 @@
    "default_until_achievement": "CRAFT_SAW"
   },
   "source": "CraftingRecipeList.addAlternateVanillaRecipes"
- }
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:planks"
+   }
+  }
+ ]
 }

@@ -9,7 +9,7 @@
    "tag": "btcf:knit_wools"
   },
   {
-   "tag": "forge:string"
+   "tag": "btcf:strings"
   }
  ],
  "result": {
@@ -28,6 +28,13 @@
    "value": {
     "type": "forge:tag_empty",
     "tag": "btcf:knit_wools"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:strings"
    }
   }
  ]

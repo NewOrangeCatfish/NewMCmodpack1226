@@ -1,0 +1,29 @@
+{
+ "values": [
+  "minecraft:leather_leggings",
+  "minecraft:chainmail_leggings",
+  "minecraft:iron_leggings",
+  "minecraft:golden_leggings",
+  "minecraft:diamond_leggings",
+  {
+   "id": "btcf:wool_leggings",
+   "required": false
+  },
+  {
+   "id": "btcf:padded_leggings",
+   "required": false
+  },
+  {
+   "id": "btcf:tanned_leather_leggings",
+   "required": false
+  },
+  {
+   "id": "btcf:gimp_leggings",
+   "required": false
+  },
+  {
+   "id": "btcf:plate_leggings",
+   "required": false
+  }
+ ]
+}

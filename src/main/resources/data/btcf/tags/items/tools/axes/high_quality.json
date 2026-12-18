@@ -1,0 +1,14 @@
+{
+ "values": [
+  "minecraft:iron_axe",
+  "minecraft:diamond_axe",
+  {
+   "id": "btcf:steel_axe",
+   "required": false
+  },
+  {
+   "id": "btcf:battleaxe",
+   "required": false
+  }
+ ]
+}

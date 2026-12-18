@@ -1,0 +1,33 @@
+{
+ "type": "btcf:knitting",
+ "needles": {
+  "item": "btcf:knitting_needles"
+ },
+ "wool": {
+  "tag": "btcf:wools"
+ },
+ "result": {
+  "item": "btcf:knitting"
+ },
+ "damage": 599,
+ "btcf": {
+  "source": "CraftingRecipeList.addCustomRecipeClasses"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:knitting"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:knitting_needles"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wools"
+   }
+  }
+ ]
+}

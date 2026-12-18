@@ -1,0 +1,28 @@
+{
+ "type": "btcf:fishing_rod_baiting",
+ "rod": {
+  "item": "minecraft:fishing_rod"
+ },
+ "bait": {
+  "tag": "btcf:fishing_bait"
+ },
+ "result": {
+  "item": "btcf:baited_fishing_rod"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addCustomRecipeClasses"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:baited_fishing_rod"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:fishing_bait"
+   }
+  }
+ ]
+}

@@ -6,7 +6,7 @@
    "item": "btcf:potash"
   },
   {
-   "tag": "minecraft:wool",
+   "tag": "btcf:wools/colored",
    "count": 32
   }
  ],

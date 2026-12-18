@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:stone_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:stone_wall",
+  "count": 2
+ },
+ "btcf": {
+  "unlock": {
+   "default_until_achievement": "CRAFT_SAW"
+  },
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_wall"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:bow",
+  {
+   "id": "btcf:composite_bow",
+   "required": false
+  }
+ ]
+}

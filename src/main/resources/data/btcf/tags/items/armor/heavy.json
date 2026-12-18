@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "#btcf:armor/iron",
+   "required": false
+  },
+  {
+   "id": "#btcf:armor/gold",
+   "required": false
+  },
+  {
+   "id": "#btcf:armor/diamond",
+   "required": false
+  }
+ ]
+}

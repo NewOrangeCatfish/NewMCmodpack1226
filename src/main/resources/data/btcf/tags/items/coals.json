@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#btcf:coals/normal",
+   "required": false
+  },
+  {
+   "id": "btcf:nethercoal",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "#btcf:tools/weapons/melee/clubs",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/weapons/melee/swords",
+   "required": false
+  },
+  {
+   "id": "btcf:battleaxe",
+   "required": false
+  }
+ ]
+}

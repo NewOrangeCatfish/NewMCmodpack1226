@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "btcf:loose_nether_brick",
+   "required": false
+  },
+  {
+   "id": "btcf:loose_nether_brick_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:loose_nether_brick_stairs",
+   "required": false
+  }
+ ]
+}
