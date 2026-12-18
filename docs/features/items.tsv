@@ -5,7 +5,7 @@ todo	BTW Items	item.fcItemWolfChopCooked.name	Cooked Wolfchop	farming-food
 todo	BTW Items	item.fcItemNethercoal.name	Nethercoal	nether-end-magic
 todo	BTW Items	item.fcItemSeedsHemp.name	Hemp Seeds	farming-food
 todo	BTW Items	item.fcItemHemp.name	Hemp	farming-food
-todo	BTW Items	item.fcItemGear.name	Gear	mechanical-power
+needs-playtest	BTW Items	item.fcItemGear.name	Gear	mechanical-power
 todo	BTW Items	item.fcItemFlour.name	Flour	farming-food
 todo	BTW Items	item.fcItemFibersHemp.name	Hemp Fibers	farming-food
 todo	BTW Items	item.fcItemLeatherScoured.name	Scoured Leather	materials-metals
@@ -13,9 +13,9 @@ todo	BTW Items	item.fcItemDonut.name	Donut	other
 todo	BTW Items	item.fcItemRope.name	Rope	materials-metals
 todo	BTW Items	item.fcItemSlats.name	Old Slats	other
 todo	BTW Items	item.fcItemDung.name	Dung	other
-todo	BTW Items	item.fcItemWaterWheel.name	Water Wheel	mechanical-power
-todo	BTW Items	item.fcItemBladeWindMill.name	Sail	mechanical-power
-todo	BTW Items	item.fcItemWindMill.name	Windmill	mechanical-power
+needs-playtest	BTW Items	item.fcItemWaterWheel.name	Water Wheel	mechanical-power
+needs-playtest	BTW Items	item.fcItemBladeWindMill.name	Sail	mechanical-power
+needs-playtest	BTW Items	item.fcItemWindMill.name	Windmill	mechanical-power
 todo	BTW Items	item.fcItempFabric.name	Fabric	materials-metals
 todo	BTW Items	item.fcItemGrate.name	Old Grate	other
 todo	BTW Items	item.btw:grate.name	Old Grate	other
@@ -85,7 +85,7 @@ todo	BTW Items	item.fcItemNitre.name	Nitre	materials-metals
 todo	BTW Items	item.fcItemElement.name	Element	other
 todo	BTW Items	item.fcItemFuse.name	Fuse	other
 todo	BTW Items	item.fcItemBlastingOil.name	Blasting Oil	other
-todo	BTW Items	item.fcItemWindMillVertical.name	Vertical Windmill	mechanical-power
+needs-playtest	BTW Items	item.fcItemWindMillVertical.name	Vertical Windmill	mechanical-power
 todo	BTW Items	item.fcItemPotatoBoiled.name	Boiled Potato	farming-food
 todo	BTW Items	item.fcItemMuttonRaw.name	Raw Mutton	farming-food
 todo	BTW Items	item.fcItemMuttonCooked.name	Cooked Mutton	farming-food

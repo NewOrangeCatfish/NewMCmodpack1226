@@ -13,7 +13,7 @@ Date: 2026-12-18. Branch `claude/project-thread-uja04z`, from `dev`. Tags: (ran)
 
 ## Evidence
 
-- `./gradlew build --no-daemon`: BUILD SUCCESSFUL, 17 JUnit tests passed, 0 failed (ran). After merging `dev` (worldgen PR 12) into the branch: 29 JUnit tests passed and `tools/run_gametests.sh` printed "All 11 required tests passed" (ran).
+- `./gradlew build --no-daemon`: BUILD SUCCESSFUL, 17 JUnit tests passed, 0 failed (ran). After merging `dev` (worldgen PR 12 and power PR 14) into the branch: 39 JUnit tests passed and `tools/run_gametests.sh` printed "All 24 required tests passed" (ran).
 - `tools/run_gametests.sh`: "All 5 required tests passed" (2 old + 3 new) (ran). The 3 new: all 155 advancement files are accepted by the running server (counts loaded advancements, so a bad file would show), a stack in the inventory completes `find_reeds` through the trigger, and `max_level_butcher` waits for its prerequisite and ignores the wrong profession and level.
 - Server pack: built, unzipped, `install-forge.sh` ran and installed Forge 1.20.1-47.4.29 from maven.minecraftforge.net; `start.sh` stopped at the EULA check with `eula=false` written by Forge. Nothing accepted the EULA. A real dedicated-server boot with our mod is **not** tested (needs the EULA, owner decision). (ran)
 

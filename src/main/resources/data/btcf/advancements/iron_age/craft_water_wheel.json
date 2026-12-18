@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/stoke_fire",
   "display": {
     "icon": {
-      "item": "minecraft:oak_planks"
+      "item": "btcf:water_wheel"
     },
     "title": {
       "translate": "advancements.btcf.iron_age.craft_water_wheel.title"
