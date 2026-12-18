@@ -1,0 +1,842 @@
+{
+ "_about": "Mechanical power network rules of BTW CE 3.1.1 (CC BY 4.0), written in our own words with numbers looked up in the decompiled source by tools/extract_power.py. Static reading only; nothing was run in Minecraft.",
+ "_version": 1,
+ "_units": "ticks (20 per second) unless named; rotation in degrees per tick; sizes in blocks. Facings: 0 down, 1 up, 2 north (-z), 3 south (+z), 4 west (-x), 5 east (+x) (the facing numbers are read; the compass names are inferred from the vanilla facing order). Axle axis: 0 = up/down, 1 = north/south, 2 = west/east.",
+ "_tags": "read = looked up in the source by a pattern; ran = computed by the script; inferred = our reasoning, formula in `derived`; unknown = not checked",
+ "_completeness": [
+  {
+   "check": "MechanicalBlock implementers (src + api)",
+   "ok": true,
+   "detail": "found 11: ['BellowsBlock', 'GearBoxBlock', 'HandCrankBlock', 'HopperBlock', 'LoomBlock', 'MillstoneBlock', 'PulleyBlock', 'SawBlock', 'ScrewPumpBlock', 'TurntableBlock', 'VesselBlock']"
+  },
+  {
+   "check": "overpower() definitions each have a parsed effect",
+   "ok": true,
+   "detail": "12 definitions (9 consumers + gear box + hand crank + axle walker)"
+  },
+  {
+   "check": "overpower() call sites all described",
+   "ok": true,
+   "detail": "[('src/block/blocks/AxleBlock.java', 1), ('src/entity/mechanical/source/VerticalWindMillEntity.java', 1), ('src/entity/mechanical/source/WindMillEntity.java', 1)]"
+  },
+  {
+   "check": "every MechPowerUtils function described",
+   "ok": true,
+   "detail": "10 functions"
+  },
+  {
+   "check": "classes under entity/mechanical covered",
+   "ok": true,
+   "detail": "['BlockLiftedByPlatformEntity', 'MechanicalPowerSourceEntity', 'MechanicalPowerSourceEntityHorizontal', 'MovingAnchorEntity', 'MovingPlatformEntity', 'VerticalWindMillEntity', 'WaterWheelEntity', 'WindMillEntity']"
+  },
+  {
+   "check": "no unread file touches the power API",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "chain simulator agrees with claimed limit",
+   "ok": true,
+   "detail": "{1: [3], 2: [3, 2], 3: [3, 2, 1], 4: [3, 2, 1, None], 5: [3, 2, 1, None], 6: [3, 2, 1, None]}"
+  },
+  {
+   "check": "all consumer input rules evaluated",
+   "ok": true,
+   "detail": "9"
+  }
+ ],
+ "_completeness_ok": true,
+ "model": {
+  "summary": "A power network is a set of straight axle lines. Power is not a number you add up: each axle holds a level 0 to 3, a source gives 4 to the axle next to it, each axle passes on one level less, and an axle that would end up at level 0 from a neighbour of level 1 breaks. A gear box turns a powered axle into a fresh source of 4 again. Machines take power only from a powered axle that points straight at them, or (some of them) from a hand crank. There is no power budget, no torque and no speed: a machine is on or off.",
+  "has_power_budget": false,
+  "has_belts": false,
+  "belts_note": "BTW CE has a belt item for crafting (gear and belt recipes) but no belt power transmission: the only transmitters are axle, gear box and redstone clutch (tag transmits_mechanical_power lists exactly those three).",
+  "tag": "read"
+ },
+ "levels": {
+  "axle_level_range": [
+   0,
+   3
+  ],
+  "axle_level_bits_mask": 3,
+  "axis_bits_shift": 2,
+  "source_axle_block_level": 4,
+  "source_axle_provides_to_neighbour_in_line": 4,
+  "gear_box_on_provides_to_axles": 4,
+  "decrement_per_axle": 1,
+  "axle_breaks_when_strongest_neighbour_level_is": 1,
+  "axle_breaks_when_this_many_neighbours_are_stronger_than_it": 2,
+  "rule_in_words": [
+   "A plain axle looks at its two neighbours along its own axis. A neighbour's offered power is: its level if it is an axle pointing the same way, 4 if it is a source axle or an 'on' gear box that does not use that face as its input, 0 otherwise.",
+   "If the strongest offer is greater than the axle's own level, the axle takes the offer minus 1, unless the offer is exactly 1, in which case the axle breaks instead (it would end up at level 0 next to a live neighbour).",
+   "If both neighbours offer more than the axle's own level, the axle breaks (two power flows meeting).",
+   "If the strongest offer is not greater than the axle's own level, the level goes to 0 (an axle never holds power on its own; it must be re-offered). The axle's own scheduled update first sets the level to 0 and then re-reads the neighbours, so a source that goes away drains the line within a few updates."
+  ],
+  "tag": "read"
+ },
+ "chain_limits": {
+  "max_powered_axles_in_line_from_one_source": 3,
+  "levels_along_line_from_a_source": [
+   3,
+   2,
+   1
+  ],
+  "fourth_axle": "breaks as soon as it is placed or a neighbour changes (simulated: [3, 2, 1, None])",
+  "extending_a_line": "put a gear box in the line: its input side takes any powered axle (level 1 is enough) and it offers 4 to axles on its other 5 sides, so a new run of 3 axles can follow. There is no limit on the number of gear boxes.",
+  "no_distance_limit_other_than_that": true,
+  "tag": "ran (simulator applies the read constants) ; the 'fourth axle breaks' consequence is (inferred) from the same rule",
+  "derived": "level after n axles = source offer - n, so axles at levels 3, 2, 1 survive; the fourth sees an offer of 1 and breaks."
+ },
+ "axle": {
+  "ids": [
+   "axle",
+   "axle_power_source"
+  ],
+  "source": [
+   "btw.block.blocks.AxleBlock",
+   "btw.block.blocks.AxlePowerSourceBlock",
+   "btw.api.block.util.MechPowerUtils"
+  ],
+  "hardness": 2.0,
+  "harvest_tool_level": 2,
+  "axes_effective": true,
+  "width": 0.25,
+  "tick_rate": 1,
+  "update_timing": "scheduled for the next tick when placed (rate 1); also re-checked straight away whenever a neighbour changes, and when a player rotates it (level reset to 0, then re-read).",
+  "break_drops_each": {
+   "hemp_fibers": 4,
+   "saw_dust": 2
+  },
+  "break_rule": "a powered or overloaded axle breaks into its drops (all of them, not by chance) with a break effect; it does not need a player",
+  "power_source_axle": "the block a windmill or water wheel turns around. It is a plain axle in all but the level, which is fixed at 4. It converts back to a plain axle when its mill is gone or stops. Its own validate step does nothing.",
+  "orientation": "placed along the face clicked; a wrench-like toggle cycles the axis 0 -> 1 -> 2",
+  "power_flows_both_ways": "yes, along the axis from either end",
+  "client_visual": "an axle looks powered if a source axle or an on gear box is within 3 blocks in line (display only)",
+  "tag": "read"
+ },
+ "gear_box": {
+  "ids": [
+   "gear_box",
+   "redstone_clutch"
+  ],
+  "source": [
+   "btw.block.blocks.GearBoxBlock",
+   "btw.block.blocks.RedstoneClutchBlock"
+  ],
+  "tick_rate": 10,
+  "turn_on_delay": 10,
+  "turn_off_delay": 9,
+  "turn_off_delay_is_shorter_by": 1,
+  "power_drain_config": "turn_off_delay is 9 unless the config option general.disable-gear-box-power-drain is set (default off), then it is the same 10 as turn on.",
+  "input_face": "the face it points to (its own facing). It is on when an axle there points at it with level above 0.",
+  "output": "when on it offers level 4 to an axle on each of its other 5 faces (only axles pointing at it take it)",
+  "facing": "metadata bits 0 to 2 hold the facing, bit 3 holds the on state",
+  "player_rotation": "right click with an empty hand cycles the facing, but only while no axle is powering it. Turning it switches it off and breaks powered axles on its horizontal sides when turned by a turntable.",
+  "overpower_effect": "breakGearBox (only if the gear box is on)",
+  "break_drops_each": {
+   "stick": 2,
+   "saw_dust": 3,
+   "gear": 2
+  },
+  "clutch": {
+   "rule": "A redstone clutch is a gear box that is forced off while redstone power reaches the block or the block above it.",
+   "redstone_inputs": [
+    "the clutch block itself",
+    "the block directly above it"
+   ],
+   "extra_drop": {
+    "gold_nugget": 2,
+    "name_note": "class_1069.field_4331 is GOLD_NUGGET in Yarn 1.6.4 (read from the mapping)"
+   },
+   "tag": "read"
+  },
+  "tag": "read"
+ },
+ "hand_crank": {
+  "id": "hand_crank",
+  "source": [
+   "btw.block.blocks.HandCrankBlock"
+  ],
+  "kind": "manual source",
+  "tick_rate": 3,
+  "reset_delay_constant": 15,
+  "on_for_ticks": 48,
+  "on_for_ticks_derived": "click schedules the first update after 3 ticks; stage s (1 to 5) schedules the next one after 3 + s; stage 6 after 15; stage 7 resets. Sum = 48 ticks. (inferred from method body; random ticks can only add updates, never shorten the on time)",
+  "needs_food_level_above": 18,
+  "exhaustion_per_use": 1.0,
+  "exhaustion_scaled_by": "difficulty parameter HungerIntensiveActionCostMultiplier",
+  "can_power": "machines directly next to it on the 5 non-top sides that accept a hand crank (bellows, hopper, millstone, pulley, vessels). Not axles: a hand crank cannot feed an axle, a gear box, a saw, a loom, a screw pump or a turntable.",
+  "overpower_rule": "if more than 1 machines that can take mechanical power touch the crank (any side except the top), clicking it breaks the crank instead of turning it",
+  "overpower_drops": {
+   "stick": 1,
+   "gear": 1,
+   "stone": 12,
+   "stone_chance_each": 0.75
+  },
+  "placement": "needs a block under it with a large flat top",
+  "tag": "read"
+ },
+ "sources": [
+  {
+   "id": "wind_mill",
+   "machine_id": "wind_mill",
+   "source": [
+    "btw.entity.mechanical.source.WindMillEntity",
+    "btw.item.items.WindMillItem"
+   ],
+   "kind": "entity",
+   "orientation": "disk faces along a horizontal axle (axis 1 or 2); placed by using the item on a plain axle",
+   "size": {
+    "width": 12.8,
+    "height": 12.8,
+    "depth": 0.8
+   },
+   "free_area": "the whole 13x13 square in the plane of the disk, one block thick, centred on the axle, must be air except the axle block itself (6 blocks each way)",
+   "rotation_deg_per_tick": {
+    "normal": -0.12,
+    "thunderstorm_with_rain_on_it": -2.0,
+    "nether": "0 for new mills, -0.07 for mills flagged legacy (loaded from old saves)",
+    "end": 0
+   },
+   "gives_power_when": "the rotation speed is above 0.01 in either direction and the area is clear",
+   "needs_sky": "no block above the centre block (open to the sky above the axle); otherwise it is stopped but not destroyed",
+   "overpower": {
+    "trigger": "thunderstorm and rain at the centre column",
+    "grace_full_updates": 30,
+    "grace_ticks": 600,
+    "then": "every full update it calls overpower along its axle in both directions"
+   },
+   "full_update_ticks": 20,
+   "durability": {
+    "max_damage": 160,
+    "damage_per_hit_multiplier": 5.0,
+    "decay": "damage drops by 1 every tick",
+    "creative_player_kills_at_once": true
+   },
+   "dies_when": "area check or axle check fails at a full update (it drops the item). Lightning that strikes it, when fire ticks are on and the difficulty allows lightning fires, removes it without a drop.",
+   "attracts_lightning": true,
+   "dyeable": "four blades coloured with dye or dung, one per right click, in turn",
+   "tag": "read"
+  },
+  {
+   "id": "vertical_wind_mill",
+   "machine_id": "vertical_wind_mill",
+   "source": [
+    "btw.entity.mechanical.source.VerticalWindMillEntity",
+    "btw.item.items.VerticalWindMillItem"
+   ],
+   "kind": "entity",
+   "orientation": "turns around a vertical column of 7 axles",
+   "size": {
+    "width": 8.8,
+    "height": 6.8
+   },
+   "free_area": "a box 9 wide (x), 7 high, 9 deep (z) around the centre must be air except the axle column through the middle",
+   "placement": "use the item on an axle with axis 0; it needs 7 plain axles in a column (the clicked one and 6 more) and is centred 3 blocks up when the player looks level or upward, 3 blocks down when looking downward (pitch sign inferred)",
+   "rotation_deg_per_tick": {
+    "normal": -0.12,
+    "thunderstorm_with_rain_on_it": -2.0,
+    "nether": -0.07,
+    "end": 0
+   },
+   "needs_sky": "any of the 9x9 columns around the centre, at the centre height, is open to the sky",
+   "rain_check": "rain falls on any of the 9x9 columns",
+   "power_output": "all 7 axles of the column become source axles (level 4); the two outer ones are the ends where a line or gear box connects",
+   "overpower": {
+    "trigger": "thunderstorm and rain",
+    "grace_full_updates": 30,
+    "grace_ticks": 600,
+    "then": "calls overpower on the axle at the centre; it walks the vertical line in both directions"
+   },
+   "full_update_ticks": 20,
+   "durability": {
+    "max_damage": 160
+   },
+   "dies_when": "area check or column check fails (it drops the item); also if an axle of the column is missing or not vertical; or if a column axle already carries power while the mill is off",
+   "tag": "read"
+  },
+  {
+   "id": "water_wheel",
+   "machine_id": "water_wheel",
+   "source": [
+    "btw.entity.mechanical.source.WaterWheelEntity",
+    "btw.item.items.WaterWheelItem"
+   ],
+   "kind": "entity",
+   "orientation": "horizontal axle (axis 1 or 2)",
+   "size": {
+    "width": 4.8,
+    "height": 4.8,
+    "depth": 0.8
+   },
+   "free_area": "the 5x5 square in the plane of the disk, one block thick, must be air or water (flowing or still) except the axle",
+   "rotation_deg_per_tick": {
+    "magnitude": 0.25,
+    "direction": "set by water: the water block 2 below the centre pushes it by the sign of its flow along the disk (threshold 0.33); a water block 2 to each side along the disk adds or subtracts 0.25; the sum is clamped to +/- 0.25"
+   },
+   "no_overpower": true,
+   "works_in_every_dimension": true,
+   "needs_sky": false,
+   "full_update_ticks": 20,
+   "durability": {
+    "max_damage": 160
+   },
+   "tag": "read"
+  }
+ ],
+ "source_entity_common": {
+  "source": [
+   "btw.api.entity.mechanical.MechanicalPowerSourceEntity",
+   "btw.api.entity.mechanical.MechanicalPowerSourceEntityHorizontal"
+  ],
+  "full_update": "every N ticks (see each source) on the server only: check the free area and the connected axles, recompute the rotation speed; if any check fails the mill drops its item and goes away",
+  "provides_power_when_speed_above": 0.01,
+  "rotation_speed_units": "stored x100.0 for sync",
+  "on_off_change": "the centre plain axle is swapped for a source axle (and back), keeping its axis",
+  "on_removal": "if it was giving power, the centre source axle becomes a plain axle again and, on each side along the axis, the first gear box found within 4 blocks of axle that takes its power from the mill is turned off at once (so power does not linger)",
+  "tracked_range_blocks": 160,
+  "pushed_by": "does not move when pushed; any push destroys it (drops the item)",
+  "crushed_by_platform": "a moving platform or anchor that overlaps a mill destroys it with drop",
+  "spider_web_note": "a thrown web that hits a mill is placed beside it; a block in the free area then fails the area check, so the mill goes (inferred)",
+  "tag": "read"
+ },
+ "consumers": [
+  {
+   "id": "bellows",
+   "machine_ids": "bellows",
+   "source": "btw.block.blocks.BellowsBlock",
+   "tick_rate": 35,
+   "input": {
+    "depends_on_own_facing": true,
+    "accepts_axle_from_by_own_facing": {
+     "down": [
+      "north",
+      "south",
+      "west",
+      "east"
+     ],
+     "up": [
+      "down",
+      "north",
+      "south",
+      "west",
+      "east"
+     ],
+     "north": [
+      "down",
+      "south",
+      "west",
+      "east"
+     ],
+     "south": [
+      "down",
+      "north",
+      "west",
+      "east"
+     ],
+     "west": [
+      "down",
+      "north",
+      "south",
+      "east"
+     ],
+     "east": [
+      "down",
+      "north",
+      "south",
+      "west"
+     ]
+    },
+    "expr_checked": true
+   },
+   "overpower_effect": "breakBellows",
+   "accepts_hand_crank": true,
+   "redstone_also_matters": false,
+   "breaks_axles_when_rotated_by_turntable": true,
+   "can_output_power": false,
+   "tag": "read",
+   "extra": "Accepts hand crank. Axle from any side except its own facing and the top."
+  },
+  {
+   "id": "hopper",
+   "machine_ids": "hopper",
+   "source": "btw.block.blocks.HopperBlock",
+   "tick_rate": 10,
+   "input": {
+    "depends_on_own_facing": false,
+    "accepts_axle_from": [
+     "north",
+     "south",
+     "west",
+     "east"
+    ],
+    "expr_checked": true
+   },
+   "overpower_effect": "breakHopper",
+   "accepts_hand_crank": true,
+   "redstone_also_matters": false,
+   "breaks_axles_when_rotated_by_turntable": false,
+   "can_output_power": false,
+   "tag": "read",
+   "extra": "Accepts hand crank. Horizontal sides only."
+  },
+  {
+   "id": "loom",
+   "machine_ids": "loom",
+   "source": "btw.block.blocks.LoomBlock",
+   "tick_rate": 10,
+   "input": {
+    "depends_on_own_facing": true,
+    "accepts_axle_from_by_own_facing": {
+     "down": [
+      "down",
+      "north",
+      "south",
+      "west",
+      "east"
+     ],
+     "up": [
+      "north",
+      "south",
+      "west",
+      "east"
+     ],
+     "north": [
+      "down",
+      "north",
+      "west",
+      "east"
+     ],
+     "south": [
+      "down",
+      "south",
+      "west",
+      "east"
+     ],
+     "west": [
+      "down",
+      "north",
+      "south",
+      "west"
+     ],
+     "east": [
+      "down",
+      "north",
+      "south",
+      "east"
+     ]
+    },
+    "expr_checked": true
+   },
+   "overpower_effect": "breakLoom",
+   "accepts_hand_crank": false,
+   "redstone_also_matters": false,
+   "breaks_axles_when_rotated_by_turntable": false,
+   "can_output_power": false,
+   "tag": "read",
+   "extra": "Mechanical power only, no hand crank. The top and the face opposite its own facing take no axle."
+  },
+  {
+   "id": "millstone",
+   "machine_ids": "millstone",
+   "source": "btw.block.blocks.MillstoneBlock",
+   "tick_rate": 10,
+   "input": {
+    "depends_on_own_facing": false,
+    "accepts_axle_from": [
+     "down",
+     "up"
+    ],
+    "expr_checked": true
+   },
+   "overpower_effect": "breakMillStone",
+   "accepts_hand_crank": true,
+   "redstone_also_matters": false,
+   "breaks_axles_when_rotated_by_turntable": false,
+   "can_output_power": false,
+   "tag": "read",
+   "extra": "Accepts hand crank. Axle must be above or below."
+  },
+  {
+   "id": "pulley",
+   "machine_ids": "pulley",
+   "source": "btw.block.blocks.PulleyBlock",
+   "tick_rate": 10,
+   "input": {
+    "depends_on_own_facing": false,
+    "accepts_axle_from": [
+     "north",
+     "south",
+     "west",
+     "east"
+    ],
+    "expr_checked": true
+   },
+   "overpower_effect": "breakPulley",
+   "accepts_hand_crank": true,
+   "redstone_also_matters": true,
+   "breaks_axles_when_rotated_by_turntable": false,
+   "can_output_power": false,
+   "tag": "read",
+   "extra": "Redstone on the pulley (the block itself or the block above) freezes it: the rope neither lowers nor raises. Mechanical power makes it raise; no power and no redstone makes it lower if it holds rope."
+  },
+  {
+   "id": "saw",
+   "machine_ids": "saw",
+   "source": "btw.block.blocks.SawBlock",
+   "tick_rate": 10,
+   "input": {
+    "depends_on_own_facing": true,
+    "accepts_axle_from_by_own_facing": {
+     "down": [
+      "up",
+      "north",
+      "south",
+      "west",
+      "east"
+     ],
+     "up": [
+      "down",
+      "north",
+      "south",
+      "west",
+      "east"
+     ],
+     "north": [
+      "down",
+      "up",
+      "south",
+      "west",
+      "east"
+     ],
+     "south": [
+      "down",
+      "up",
+      "north",
+      "west",
+      "east"
+     ],
+     "west": [
+      "down",
+      "up",
+      "north",
+      "south",
+      "east"
+     ],
+     "east": [
+      "down",
+      "up",
+      "north",
+      "south",
+      "west"
+     ]
+    },
+    "expr_checked": true
+   },
+   "overpower_effect": "breakSaw",
+   "accepts_hand_crank": false,
+   "redstone_also_matters": false,
+   "breaks_axles_when_rotated_by_turntable": true,
+   "can_output_power": false,
+   "tag": "read",
+   "extra": "Mechanical power only, no hand crank. Facing matters: the face the saw blade looks out of takes no axle."
+  },
+  {
+   "id": "screw_pump",
+   "machine_ids": "screw_pump",
+   "source": "btw.block.blocks.ScrewPumpBlock",
+   "tick_rate": 20,
+   "input": {
+    "depends_on_own_facing": false,
+    "accepts_axle_from": [
+     "down"
+    ],
+    "expr_checked": true
+   },
+   "overpower_effect": "breakScrewPump",
+   "accepts_hand_crank": false,
+   "redstone_also_matters": false,
+   "breaks_axles_when_rotated_by_turntable": false,
+   "can_output_power": false,
+   "tag": "read",
+   "extra": "Mechanical power only, no hand crank; axle must be under it, pointing up."
+  },
+  {
+   "id": "turntable",
+   "machine_ids": "turntable",
+   "source": "btw.block.blocks.TurntableBlock",
+   "tick_rate": 10,
+   "input": {
+    "depends_on_own_facing": false,
+    "accepts_axle_from": [
+     "down"
+    ],
+    "expr_checked": true
+   },
+   "overpower_effect": "breakTurntable",
+   "accepts_hand_crank": false,
+   "redstone_also_matters": true,
+   "breaks_axles_when_rotated_by_turntable": false,
+   "can_output_power": false,
+   "tag": "read",
+   "extra": "Redstone on the turntable is a separate on-state from mechanical power, used for the switch setting. Mechanical power only counts from below (an axle under it, pointing up)."
+  },
+  {
+   "id": "vessel",
+   "machine_ids": "cauldron, crucible, arcane_vessel (VesselBlock is their shared base)",
+   "source": "btw.block.blocks.VesselBlock",
+   "tick_rate": 1,
+   "input": {
+    "depends_on_own_facing": false,
+    "accepts_axle_from": [
+     "north",
+     "south",
+     "west",
+     "east"
+    ],
+    "expr_checked": true
+   },
+   "overpower_effect": "nothing (a vessel ignores overpower)",
+   "accepts_hand_crank": true,
+   "redstone_also_matters": false,
+   "breaks_axles_when_rotated_by_turntable": false,
+   "can_output_power": false,
+   "tag": "read",
+   "extra": "A vessel does not run; powering it from a horizontal side tips it away from that side so it empties. While it is powered from one side it breaks the axle on the opposite side and any other horizontal axle that points at it, and any hand crank on those other sides. Hand cranks count here per side."
+  }
+ ],
+ "consumer_common": {
+  "rule": "A machine is on when an axle that points at it, on a side it accepts, has level above 0 (or, for some, a hand crank beside it is on). On/off is the only state; there is no speed.",
+  "axle_must_point_at_machine": true,
+  "update": "each machine re-reads its power on its own scheduled tick (rate in the table) and whenever a neighbour changes; some also on random ticks as a safety net",
+  "tag": "read"
+ },
+ "overpower": {
+  "what": "A source calls overpower on its centre axle every full update after its grace period. The axle walks both ways along its own axis over axles of the same axis until the first non-axle block. If that block is a power machine that accepts axle power from that side, its overpower() runs.",
+  "call_sites": [
+   {
+    "file": "src/block/blocks/AxleBlock.java",
+    "count": 1
+   },
+   {
+    "file": "src/entity/mechanical/source/VerticalWindMillEntity.java",
+    "count": 1
+   },
+   {
+    "file": "src/entity/mechanical/source/WindMillEntity.java",
+    "count": 1
+   }
+  ],
+  "effects": {
+   "bellows": "breakBellows",
+   "hopper": "breakHopper",
+   "loom": "breakLoom",
+   "millstone": "breakMillStone",
+   "pulley": "breakPulley",
+   "saw": "breakSaw",
+   "screw_pump": "breakScrewPump",
+   "turntable": "breakTurntable",
+   "vessel": "nothing (a vessel ignores overpower)",
+   "gear_box_and_clutch": "breakGearBox (only if the gear box is on)",
+   "hand_crank": "nothing (crank has its own limit, see hand_crank.overpower_rule)"
+  },
+  "ordinary_axles_in_the_way": "do not stop the walk, so an overpowered mill breaks the first machine at each end of the line, however many axles are between them (at most 3 plus the source because longer lines cannot exist)",
+  "gear_box_stops_walk": "yes: a gear box that is on is broken; an off gear box is left alone, and the walk does not go past it",
+  "tag": "read"
+ },
+ "what_breaks": [
+  {
+   "what": "axle",
+   "when": "a fourth axle in a row from a source (offer of 1); two stronger neighbours; power change that leaves it with a stale level it cannot fix",
+   "source": "AxleBlock.validatePowerLevel",
+   "tag": "read"
+  },
+  {
+   "what": "powered axles pointing at a machine",
+   "when": "the machine is rotated on a turntable (bellows, saw, gear box); a vessel that is powered from one side breaks the axle opposite and horizontal axles pointing at it from other sides",
+   "source": "MechPowerUtils.destroyHorizontallyAttachedAxles, VesselBlock",
+   "tag": "read"
+  },
+  {
+   "what": "machine",
+   "when": "overpower from a thunderstorm mill",
+   "source": "see overpower",
+   "tag": "read"
+  },
+  {
+   "what": "hand crank",
+   "when": "used while more than 1 power machines touch it",
+   "source": "HandCrankBlock.checkForOverpower",
+   "tag": "read"
+  },
+  {
+   "what": "mill",
+   "when": "free area blocked, axle replaced or turned, or a platform or anchor touches it",
+   "source": "source entities",
+   "tag": "read"
+  }
+ ],
+ "update_timing": {
+  "axle_ticks": 1,
+  "gear_box_turn_on": 10,
+  "gear_box_turn_off": 9,
+  "hand_crank_tick": 3,
+  "hand_crank_on_total": 48,
+  "mill_full_update": 20,
+  "overpower_grace_ticks": 600,
+  "consumer_tick_rates": {
+   "bellows": 35,
+   "hopper": 10,
+   "loom": 10,
+   "millstone": 10,
+   "pulley": 10,
+   "saw": 10,
+   "screw_pump": 20,
+   "turntable": 10,
+   "vessel": 1
+  },
+  "propagation_note": "axle level changes pass on at once through neighbour updates (no delay per block); gear boxes add 10 ticks to switch on and 9 to switch off, which makes a chain of gear boxes switch off faster than on (inferred from the two constants)",
+  "tag": "read (constants), inferred (propagation note)"
+ },
+ "mechanical_util_functions": [
+  {
+   "name": "isBlockPoweredByAxleToSide",
+   "meaning": "true if the block on that side is an axle that points at us and has a power level above 0",
+   "used_by": [
+    "GearBoxBlock",
+    "ScrewPumpBlock",
+    "TurntableBlock",
+    "VesselBlock"
+   ]
+  },
+  {
+   "name": "isBlockIDAxle",
+   "meaning": "true for the plain axle and the power source axle block",
+   "used_by": [
+    "MechanicalPowerSourceEntityHorizontal",
+    "VerticalWindMillEntity"
+   ]
+  },
+  {
+   "name": "doesBlockHaveFacingAxleToSide",
+   "meaning": "true if the block on that side is an axle pointing at us, powered or not",
+   "used_by": [
+    "GearBoxBlock",
+    "LoomBlock",
+    "VesselBlock"
+   ]
+  },
+  {
+   "name": "doesBlockHaveAnyFacingAxles",
+   "meaning": "same, any of the 6 sides (unused in BTW CE)",
+   "used_by": []
+  },
+  {
+   "name": "isBlockPoweredByHandCrank",
+   "meaning": "true if a hand crank is on any side except the bottom and is switched on",
+   "used_by": [
+    "BellowsBlock",
+    "HopperBlock",
+    "MillstoneBlock",
+    "PulleyBlock"
+   ]
+  },
+  {
+   "name": "isBlockPoweredByHandCrankToSide",
+   "meaning": "same for one side",
+   "used_by": [
+    "VesselBlock"
+   ]
+  },
+  {
+   "name": "isBlockPoweredByAxle",
+   "meaning": "true if any side that the machine accepts an axle on has a powered axle pointing at it",
+   "used_by": [
+    "BellowsBlock",
+    "GearBoxBlock",
+    "HopperBlock",
+    "LoomBlock",
+    "MillstoneBlock",
+    "PulleyBlock",
+    "SawBlock",
+    "VesselBlock"
+   ]
+  },
+  {
+   "name": "destroyHorizontallyAttachedAxles",
+   "meaning": "breaks every powered axle on the 4 horizontal sides that points at us (used when a machine is turned)",
+   "used_by": [
+    "BellowsBlock",
+    "GearBoxBlock",
+    "SawBlock"
+   ]
+  },
+  {
+   "name": "destroyAttachedAxles",
+   "meaning": "breaks powered axles on the sides the machine accepts power on (all sides for a gear box) (unused in BTW CE)",
+   "used_by": []
+  },
+  {
+   "name": "isPoweredGearBox",
+   "meaning": "true if the block is a gear box or clutch that is on",
+   "used_by": [
+    "AxleBlock",
+    "VerticalWindMillEntity",
+    "WindMillEntity"
+   ]
+  }
+ ],
+ "platform_system": {
+  "source": [
+   "btw.block.tileentity.PulleyTileEntity",
+   "btw.block.blocks.AnchorBlock",
+   "btw.block.blocks.PlatformBlock",
+   "btw.entity.mechanical.platform.MovingAnchorEntity",
+   "btw.entity.mechanical.platform.MovingPlatformEntity",
+   "btw.entity.mechanical.platform.BlockLiftedByPlatformEntity"
+  ],
+  "numbers": {
+   "anchor_speed_blocks_per_tick": 0.05,
+   "rope_step_ticks": 20,
+   "platform_search_half_span": 2,
+   "platform_array_size": 5,
+   "pulley_slots": 4,
+   "pulley_player_distance_squared": 64.0,
+   "anchor_chunk_check_range": 35,
+   "anchor_entity_size": [
+    0.98,
+    1.98
+   ],
+   "platform_entity_size": [
+    0.98,
+    0.98
+   ],
+   "crush_damage": 1.0,
+   "rope_needed_to_descend": 2
+  },
+  "rules": [
+   "The pulley raises when it is mechanically powered and has no redstone; it lowers when it has no power, no redstone and holds rope. Redstone freezes it.",
+   "Every 20 ticks the pulley adds or removes one rope block under it (if no anchor is moving).",
+   "An anchor block that faces up and hangs under the rope turns into a moving anchor entity when the pulley changes state; platform blocks under it that are linked to it also turn into moving platform entities.",
+   "A platform block belongs to an anchor if a path of platform blocks (6-neighbour) links it to a platform directly under the anchor, staying inside a 5x5x5 box around that platform; each platform follows its nearest anchor point.",
+   "Anchor speed is 0.05 blocks per tick (1.0 blocks per second); platforms copy the anchor's vertical movement.",
+   "Lowering needs rope: 2 rope when starting below the pulley (fewer if the anchor already hangs on rope); no rope in the pulley stops the anchor.",
+   "Moving down or up, the anchor and the platforms stop and turn back into blocks when they meet a block with a solid material, except cobweb and BTW's web; other blocks (replaceable or soft) are broken and dropped.",
+   "A block resting on a platform (a rail that is not a slope, or redstone wire) rides along as a lifted-block entity; other blocks do not.",
+   "Entities in the way are pushed; a power source entity (mill) in the way is destroyed with its drop; crushing hurts with damage 1.0.",
+   "The anchor only moves while the area within 35 blocks horizontally is loaded."
+  ],
+  "not_extracted": [
+   "exact condition for a platform that cannot find an anchor mid-flight (it converts back into a block at once)",
+   "rope block item rules (E1/E3 own them)"
+  ],
+  "tag": "read, with the not_extracted list marked (unknown)"
+ },
+ "ports_note": {
+  "design_hint": "for the 1.20.1 port a network can be an event-driven graph of axle block entities or simple block states with neighbour-update propagation; the rules above are state machines on integer levels, no energy API is needed",
+  "tag": "inferred"
+ },
+ "corrections_to_earlier_data": [
+  "data/machines.json (E2) says axle power level 3 means overpowered. That is wrong: the axle level is 0 to 3 and means distance from a source (3 next to a source, 1 last); there is no overpowered level. Overpower is an event, not a state (see overpower)."
+ ]
+}
