@@ -353,5 +353,8 @@
  "block.btcf.platform": "Platform",
  "block.btcf.pulley": "Pulley",
  "entity.btcf.moving_platform": "Moving Platform",
- "message.btcf.pulley.rope": "Rope in the pulley: %s"
+ "message.btcf.pulley.rope": "Rope in the pulley: %s",
+ "item.btcf.rope": "Rope",
+ "item.btcf.hemp_fibers": "Hemp Fibers",
+ "item.btcf.saw_dust": "Saw Dust"
 }

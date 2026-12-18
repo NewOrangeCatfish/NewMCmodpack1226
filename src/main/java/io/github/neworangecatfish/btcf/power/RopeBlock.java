@@ -47,7 +47,6 @@ public class RopeBlock extends Block {
 
     @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-        var item = PowerBreaks.modItem("rope");
-        return item == net.minecraft.world.item.Items.AIR ? List.of() : List.of(new ItemStack(item));
+        return List.of(new ItemStack(PowerRegistry.ROPE_ITEM.get()));
     }
 }

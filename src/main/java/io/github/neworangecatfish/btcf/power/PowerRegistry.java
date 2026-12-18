@@ -3,7 +3,9 @@ package io.github.neworangecatfish.btcf.power;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
+import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -53,6 +55,10 @@ public final class PowerRegistry {
     public static final RegistryObject<Item> PULLEY_ITEM = ITEMS.register("pulley", () -> new BlockItem(PULLEY.get(), new Item.Properties()));
     public static final RegistryObject<Item> ANCHOR_ITEM = ITEMS.register("anchor", () -> new BlockItem(ANCHOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> PLATFORM_ITEM = ITEMS.register("platform", () -> new BlockItem(PLATFORM.get(), new Item.Properties()));
+    // Items the power rules need. If the items thread registers the same ids, keep one registration (delete these three lines).
+    public static final RegistryObject<Item> ROPE_ITEM = ITEMS.register("rope", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> HEMP_FIBERS = ITEMS.register("hemp_fibers", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SAW_DUST = ITEMS.register("saw_dust", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> GEAR = ITEMS.register("gear", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> SAIL = ITEMS.register("sail", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> WINDMILL = ITEMS.register("windmill", () -> new MillItem(new Item.Properties().stacksTo(1), MillItem.Kind.WIND));
@@ -78,6 +84,10 @@ public final class PowerRegistry {
     public static final RegistryObject<BlockEntityType<PulleyBlockEntity>> PULLEY_ENTITY_TYPE = BLOCK_ENTITIES.register("pulley",
             () -> BlockEntityType.Builder.of(PulleyBlockEntity::new, PULLEY.get()).build(null));
 
+    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, BtcfInfo.MOD_ID);
+    public static final RegistryObject<MenuType<PulleyMenu>> PULLEY_MENU = MENUS.register("pulley",
+            () -> IForgeMenuType.create((id, inv, buf) -> new PulleyMenu(id, inv, buf.readBlockPos())));
+
     private PowerRegistry() {}
 
     public static void register(IEventBus modBus) {
@@ -85,6 +95,7 @@ public final class PowerRegistry {
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        MENUS.register(modBus);
         modBus.addListener(PowerRegistry::onCreativeTab);
     }
 
@@ -101,6 +112,9 @@ public final class PowerRegistry {
         } else if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             e.accept(GEAR);
             e.accept(SAIL);
+            e.accept(ROPE_ITEM);
+            e.accept(HEMP_FIBERS);
+            e.accept(SAW_DUST);
         } else if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             e.accept(WINDMILL);
             e.accept(VERTICAL_WINDMILL);
