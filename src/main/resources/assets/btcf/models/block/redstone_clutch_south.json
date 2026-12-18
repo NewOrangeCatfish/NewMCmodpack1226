@@ -1,0 +1,12 @@
+{
+ "parent": "minecraft:block/cube",
+ "textures": {
+  "down": "btcf:block/redstone_clutch_output",
+  "up": "btcf:block/redstone_clutch_output",
+  "north": "btcf:block/redstone_clutch_output",
+  "south": "btcf:block/redstone_clutch_input",
+  "west": "btcf:block/redstone_clutch_output",
+  "east": "btcf:block/redstone_clutch_output",
+  "particle": "btcf:block/redstone_clutch"
+ }
+}

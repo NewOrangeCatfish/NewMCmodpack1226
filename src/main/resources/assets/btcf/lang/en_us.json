@@ -1,0 +1,19 @@
+{
+ "block.btcf.axle": "Axle",
+ "block.btcf.powered_axle": "Powered Axle",
+ "block.btcf.gear_box": "Gear Box",
+ "block.btcf.redstone_clutch": "Redstone Clutch",
+ "block.btcf.hand_crank": "Hand Crank",
+ "block.btcf.mechanical_indicator": "Mechanical Indicator",
+ "item.btcf.gear": "Gear",
+ "item.btcf.sail": "Sail",
+ "item.btcf.windmill": "Windmill",
+ "item.btcf.vertical_windmill": "Vertical Windmill",
+ "item.btcf.water_wheel": "Water Wheel",
+ "entity.btcf.windmill": "Windmill",
+ "entity.btcf.vertical_windmill": "Vertical Windmill",
+ "entity.btcf.water_wheel": "Water Wheel",
+ "message.btcf.mill.not_enough_room": "Not enough free room around the axle",
+ "message.btcf.mill.needs_vertical_axle": "Needs a column of 7 vertical axles",
+ "message.btcf.mill.already_there": "There is already a mill here"
+}
