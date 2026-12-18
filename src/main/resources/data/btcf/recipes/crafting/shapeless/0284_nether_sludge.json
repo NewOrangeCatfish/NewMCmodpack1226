@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:nether_sludge_block"
+  }
+ ],
+ "result": {
+  "item": "btcf:nether_sludge",
+  "count": 9
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nether_sludge"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nether_sludge_block"
+  }
+ ]
+}

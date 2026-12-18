@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 90,
+ "inputs": [
+  {
+   "item": "btcf:steel_pickaxe"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:soulforged_steel_ingot",
+   "count": 3
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:clay_ball"
+  }
+ },
+ "result": {
+  "item": "btcf:unfired_clay"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:unfired_clay"
+  }
+ ]
+}

@@ -1,0 +1,294 @@
+package io.github.neworangecatfish.btcf.mob;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.Chicken;
+import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.animal.Ocelot;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.animal.Sheep;
+import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * Game-bus handlers of the mob port: animal hunger (hand feeding, eating loose food, grazing, starvation, healing, slow speed,
+ * drops that scale with hunger), wolf infection into dire wolves, and the BTW drop rules.
+ */
+@Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+public final class AnimalEvents {
+    private AnimalEvents() {}
+
+    private static final UUID FAMISHED_UUID = UUID.fromString("5d0f1b3e-4f7a-4c0e-9a55-2b1c0d6e7a01");
+    private static final UUID STARVING_UUID = UUID.fromString("5d0f1b3e-4f7a-4c0e-9a55-2b1c0d6e7a02");
+    public static final int INFECTION_MIN_TICKS = 12000; // + rand(12000), read from data/mobs.json (WolfEntity)
+
+    /** Species that carry the BTW hunger system (data/mobs.json systems.animal_hunger.applies_to). */
+    public static boolean hasHunger(Entity e) {
+        return e instanceof Cow || e instanceof Pig || e instanceof Sheep || e instanceof Chicken
+                || e instanceof AbstractHorse || e instanceof Wolf || e instanceof Ocelot;
+    }
+
+    public static Optional<HungerCap> cap(Entity e) {
+        return e.getCapability(HungerCap.CAPABILITY).resolve();
+    }
+
+    @SubscribeEvent
+    public static void attach(AttachCapabilitiesEvent<Entity> event) {
+        if (hasHunger(event.getObject())) {
+            event.addCapability(HungerCap.ID, new HungerCap.Provider());
+        }
+    }
+
+    @SubscribeEvent
+    public static void reloadListeners(AddReloadListenerEvent event) {
+        event.addListener(MobDropManager.INSTANCE);
+    }
+
+    /**
+     * Vanilla sets a wild wolf's max health to 8 (tamed 20) when it is created, which overrides the attribute table. BTW wolves have
+     * 20 health, wild or tamed (data/mobs.json, WolfEntity), so it is set again when the wolf joins a level.
+     */
+    @SubscribeEvent
+    public static void wolfHealth(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Wolf wolf)) {
+            return;
+        }
+        AttributeInstance max = wolf.getAttribute(Attributes.MAX_HEALTH);
+        if (max != null && max.getBaseValue() != 20.0D) {
+            boolean wasFull = wolf.getHealth() >= wolf.getMaxHealth();
+            max.setBaseValue(20.0D);
+            if (wasFull) {
+                wolf.setHealth(20.0F);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ per tick
+
+    @SubscribeEvent
+    public static void tick(LivingEvent.LivingTickEvent event) {
+        LivingEntity e = event.getEntity();
+        if (e.level().isClientSide() || !(e instanceof Animal animal) || !hasHunger(e)) {
+            return;
+        }
+        HungerCap c = cap(e).orElse(null);
+        if (c == null) {
+            return;
+        }
+        AnimalHunger h = c.hunger;
+        AnimalHunger.Event ev = h.tick(animal.isBaby());
+        if (ev == AnimalHunger.Event.STARVE_DAMAGE && MobRules.animalsStarveToDeath()) {
+            animal.hurt(animal.damageSources().starve(), 1.0F);
+        }
+        if (h.tickHealing(animal.getHealth() < animal.getMaxHealth())) {
+            animal.heal(1.0F);
+        }
+        if (c.appliedLevel != h.level()) {
+            applySpeed(animal, h.level());
+            c.appliedLevel = h.level();
+        }
+        if (animal.tickCount % 10 == 0) {
+            if (h.level() > 0 || animal instanceof Wolf) {
+                eatLooseFood(animal, c);
+            }
+            if (animal.tickCount % 20 == 0 && h.level() > 0) {
+                graze(animal, c);
+            }
+        }
+        if (animal instanceof Wolf wolf && c.infection >= 0 && --c.infection < 0) {
+            transformToDire(wolf);
+        }
+    }
+
+    private static void applySpeed(Animal animal, int level) {
+        AttributeInstance speed = animal.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed == null) {
+            return;
+        }
+        speed.removeModifier(FAMISHED_UUID);
+        speed.removeModifier(STARVING_UUID);
+        if (level == 1) {
+            speed.addPermanentModifier(new AttributeModifier(FAMISHED_UUID, "btcf famished", AnimalHunger.speedPenalty(1), AttributeModifier.Operation.MULTIPLY_TOTAL));
+        } else if (level >= 2) {
+            speed.addPermanentModifier(new AttributeModifier(STARVING_UUID, "btcf starving", AnimalHunger.speedPenalty(2), AttributeModifier.Operation.MULTIPLY_TOTAL));
+        }
+    }
+
+    public static int foodValue(Animal animal) {
+        return AnimalHunger.BASE_FOOD_VALUE * AnimalHunger.DEFAULT_FOOD_MULTIPLIER;
+    }
+
+    private static void eatLooseFood(Animal animal, HungerCap c) {
+        List<ItemEntity> items = animal.level().getEntitiesOfClass(ItemEntity.class, animal.getBoundingBox().inflate(1.0D, 0.5D, 1.0D),
+                ie -> ie.isAlive() && animal.isFood(ie.getItem()));
+        if (items.isEmpty()) {
+            return;
+        }
+        ItemEntity ie = items.get(0);
+        eat(animal, c, ie.getItem());
+        ie.getItem().shrink(1);
+        if (ie.getItem().isEmpty()) {
+            ie.discard();
+        }
+    }
+
+    private static void eat(Animal animal, HungerCap c, ItemStack food) {
+        c.hunger.addFood(foodValue(animal));
+        animal.playSound(SoundEvents.GENERIC_EAT, 1.0F, 1.0F);
+        if (animal instanceof Wolf && food.is(Items.ROTTEN_FLESH) && c.infection < 0) {
+            c.infection = INFECTION_MIN_TICKS + animal.getRandom().nextInt(12000);
+        }
+    }
+
+    /** Cows, sheep and horses eat the grass under them when hungry (turning it to dirt). Pig and chicken grazing rules are not decoded yet. */
+    private static void graze(Animal animal, HungerCap c) {
+        if (!(animal instanceof Cow || animal instanceof Sheep || animal instanceof AbstractHorse) || animal.getRandom().nextInt(10) != 0) {
+            return;
+        }
+        BlockPos below = animal.blockPosition().below();
+        if (animal.level().getBlockState(below).is(Blocks.GRASS_BLOCK)) {
+            animal.level().levelEvent(2001, below, net.minecraft.world.level.block.Block.getId(Blocks.GRASS_BLOCK.defaultBlockState()));
+            animal.level().setBlock(below, Blocks.DIRT.defaultBlockState(), 2);
+            c.hunger.addFood(foodValue(animal));
+        }
+    }
+
+    private static void transformToDire(Wolf wolf) {
+        if (!(wolf.level() instanceof ServerLevel level) || !wolf.isAlive()) {
+            return;
+        }
+        DireWolf dire = BtcfMobs.DIRE_WOLF.get().create(level);
+        if (dire == null) {
+            return;
+        }
+        dire.moveTo(wolf.getX(), wolf.getY(), wolf.getZ(), wolf.getYRot(), wolf.getXRot());
+        wolf.discard();
+        level.addFreshEntity(dire);
+        level.playSound(null, dire.blockPosition(), SoundEvents.WOLF_GROWL, SoundSource.HOSTILE, 1.0F, 0.6F);
+    }
+
+    // ------------------------------------------------------------------ hand feeding
+
+    @SubscribeEvent
+    public static void interact(PlayerInteractEvent.EntityInteract event) {
+        Entity target = event.getTarget();
+        if (event.getLevel().isClientSide() || !(target instanceof Animal animal) || !hasHunger(target) || event.getHand() != InteractionHand.MAIN_HAND) {
+            return;
+        }
+        ItemStack stack = event.getItemStack();
+        HungerCap c = cap(target).orElse(null);
+        if (c == null || stack.isEmpty() || !animal.isFood(stack) || animal.isBaby()) {
+            return;
+        }
+        boolean rotten = animal instanceof Wolf && stack.is(Items.ROTTEN_FLESH);
+        // A hungry animal eats the food (hunger first, then breeding). Wolves also take rotten flesh at any hunger: that infects them.
+        if (c.hunger.level() > 0 || rotten) {
+            eat(animal, c, stack);
+            if (!event.getEntity().getAbilities().instabuild) {
+                stack.shrink(1);
+            }
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
+        }
+    }
+
+    // ------------------------------------------------------------------ drops
+
+    @SubscribeEvent
+    public static void drops(LivingDropsEvent event) {
+        LivingEntity e = event.getEntity();
+        if (e.level().isClientSide()) {
+            return;
+        }
+        ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
+        MobDropManager.Rule rule = key == null ? null : MobDropManager.INSTANCE.rule(key);
+        if (rule == null || (e instanceof AgeableMob m && m.isBaby())) {
+            return;
+        }
+        event.getDrops().removeIf(ie -> rule.removeVanilla().contains(ForgeRegistries.ITEMS.getKey(ie.getItem().getItem())));
+        int hunger = cap(e).map(c -> c.hunger.level()).orElse(0);
+        for (ItemStack s : roll(rule, e.getRandom()::nextInt, event.getLootingLevel(), hunger, e.isOnFire(),
+                event.getSource().getEntity() instanceof Player)) {
+            ItemEntity ie = new ItemEntity(e.level(), e.getX(), e.getY(), e.getZ(), s);
+            ie.setDefaultPickUpDelay();
+            event.getDrops().add(ie);
+        }
+    }
+
+    /** Rolls one rule. Entries whose item is not registered (BTW items not ported yet) are skipped. */
+    public static List<ItemStack> roll(MobDropManager.Rule rule, java.util.function.IntUnaryOperator rng, int looting, int hungerLevel,
+                                       boolean burning, boolean playerKill) {
+        java.util.ArrayList<ItemStack> out = new java.util.ArrayList<>();
+        for (MobDropManager.Entry d : rule.drops()) {
+            if (d.playerKillOnly() && !playerKill) {
+                continue;
+            }
+            if (d.chanceBound() > 0 && !DropRoll.chance(d.chanceBound(), d.chanceMult(), looting, rng)
+                    && !(d.orLootingRoll() && looting > 0 && rng.applyAsInt(1 + looting) > 0)) {
+                continue;
+            }
+            int count = AnimalHunger.scaleDrop(d.hunger(), DropRoll.count(d.base(), d.dice(), looting, rng), hungerLevel);
+            if (count <= 0) {
+                continue;
+            }
+            String id = d.item();
+            if (burning && d.burned() != null) {
+                id = MobRules.burningAnimalsDropCookedMeat() && d.cooked() != null ? d.cooked() : d.burned();
+            }
+            Item item = itemOrNull(id);
+            if (item != null) {
+                out.add(new ItemStack(item, Math.min(count, item.getMaxStackSize())));
+            }
+        }
+        if (rule.scrollOneIn() > 0 && playerKill && rng.applyAsInt(rule.scrollOneIn()) == 0) {
+            Item scroll = itemOrNull("btcf:arcane_scroll");
+            if (scroll != null) {
+                ItemStack s = new ItemStack(scroll);
+                s.getOrCreateTag().putString("BtcfEnchantment", rule.scrollEnchantment());
+                out.add(s);
+            }
+        }
+        return out;
+    }
+
+    private static Item itemOrNull(String id) {
+        ResourceLocation rl = ResourceLocation.tryParse(id);
+        return rl != null && ForgeRegistries.ITEMS.containsKey(rl) ? ForgeRegistries.ITEMS.getValue(rl) : null;
+    }
+
+    public static Capability<HungerCap> capability() { return HungerCap.CAPABILITY; }
+}

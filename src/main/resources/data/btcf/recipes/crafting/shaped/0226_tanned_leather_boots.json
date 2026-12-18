@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "# #",
+  "# #"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:tanned_leathers"
+  }
+ },
+ "result": {
+  "item": "btcf:tanned_leather_boots"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:tanned_leather_boots"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:tanned_leathers"
+   }
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "type": "btcf:cauldron",
+ "order": 2,
+ "inputs": [
+  {
+   "item": "minecraft:glowstone"
+  },
+  {
+   "item": "minecraft:redstone"
+  },
+  {
+   "tag": "forge:string"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:filament"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 17,
+ "inputs": [
+  {
+   "item": "minecraft:netherrack"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:ground_netherrack"
+  }
+ ],
+ "btcf": {
+  "source": "MillstoneRecipeList.addRecipes"
+ }
+}

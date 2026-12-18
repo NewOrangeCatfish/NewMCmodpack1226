@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 56,
+ "inputs": [
+  {
+   "tag": "forge:dyes/pink"
+  },
+  {
+   "item": "minecraft:white_carpet",
+   "count": 12
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:pink_carpet",
+   "count": 12
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

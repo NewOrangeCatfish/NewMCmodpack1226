@@ -28,6 +28,9 @@ jobs:
             17
           cache: gradle
 
+      - name: Generated recipe data is up to date
+        run: python3 -I tools/generate_recipes.py --check
+
       - name: Build and run JUnit tests
         env:
           GRADLE_OPTS: -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_25_X64 -Dorg.gradle.java.installations.auto-download=false

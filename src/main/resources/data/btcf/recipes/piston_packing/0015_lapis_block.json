@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 15,
+ "inputs": [
+  {
+   "item": "minecraft:lapis_lazuli",
+   "count": 9
+  }
+ ],
+ "output_block": "minecraft:lapis_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

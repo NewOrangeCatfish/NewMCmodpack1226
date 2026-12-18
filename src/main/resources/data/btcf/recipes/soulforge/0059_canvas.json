@@ -1,0 +1,25 @@
+{
+ "type": "btcf:soulforge",
+ "order": 59,
+ "shaped": true,
+ "pattern": [
+  "MMMM",
+  "MFFM",
+  "MFFM",
+  "MMMM"
+ ],
+ "key": {
+  "F": {
+   "item": "btcf:fabric"
+  },
+  "M": {
+   "tag": "btcf:wooden_mouldings"
+  }
+ },
+ "result": {
+  "item": "btcf:canvas"
+ },
+ "btcf": {
+  "source": "SoulforgeRecipeList.addRecipes"
+ }
+}

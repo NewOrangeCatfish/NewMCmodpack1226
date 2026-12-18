@@ -1,0 +1,37 @@
+{
+ "type": "btcf:conditional",
+ "condition": "CanCraftTorchesFromCoal",
+ "must_be": true,
+ "recipe": {
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+   "#",
+   "X"
+  ],
+  "key": {
+   "#": {
+    "tag": "minecraft:coals"
+   },
+   "X": {
+    "item": "minecraft:stick"
+   }
+  },
+  "result": {
+   "item": "btcf:infinite_unlit_torch"
+  }
+ },
+ "btcf": {
+  "condition": {
+   "difficulty_parameter": "CanCraftTorchesFromCoal",
+   "must_be": true
+  },
+  "source": "CraftingRecipeList.addTorchRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:infinite_unlit_torch"
+  }
+ ]
+}

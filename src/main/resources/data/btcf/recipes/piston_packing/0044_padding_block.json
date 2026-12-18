@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 44,
+ "inputs": [
+  {
+   "item": "btcf:padding",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:padding_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

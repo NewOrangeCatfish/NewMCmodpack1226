@@ -37,7 +37,10 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
-/** M1 core rules, headless. One survival test player per test; every test sets the difficulty mode it needs. */
+/**
+ * M1 core rules, headless. All tests run in their own batches, apart from the default batch: the power
+ * tests there depend on timing and failed when 25 extra tests ran in the same batch.
+ * One survival test player per test; every test sets the difficulty mode it needs. */
 @GameTestHolder(BtcfInfo.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class M1GameTests {
@@ -90,7 +93,7 @@ public class M1GameTests {
 
     // ---- food data ----
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void foodDataIsReplaced(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         h.assertTrue(p.getFoodData() instanceof BtcfFoodData, "food data is BtcfFoodData");
@@ -100,7 +103,7 @@ public class M1GameTests {
         finish(h, p);
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void eatingUsesThreePointsPerShank(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         BtcfPlayerData d = BtcfPlayerData.get(p);
@@ -113,7 +116,7 @@ public class M1GameTests {
         finish(h, p);
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void exhaustionCostsFoodPoint(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         BtcfPlayerData d = BtcfPlayerData.get(p);
@@ -126,7 +129,7 @@ public class M1GameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void regenHealsOnceAfter400Ticks(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         BtcfPlayerData d = BtcfPlayerData.get(p);
@@ -138,7 +141,7 @@ public class M1GameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void noRegenAtTwentyFourFood(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         BtcfPlayerData d = BtcfPlayerData.get(p);
@@ -150,7 +153,7 @@ public class M1GameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", batch = "m1", timeoutTicks = 200)
     public static void starvationHurtsAndStarvingLadderApplies(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         BtcfPlayerData d = BtcfPlayerData.get(p);
@@ -167,7 +170,7 @@ public class M1GameTests {
 
     // ---- status ladders applied to a player ----
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void famishedBlocksJumpAndSprintAndSlowsPlayer(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         BtcfPlayerData d = BtcfPlayerData.get(p);
@@ -187,7 +190,7 @@ public class M1GameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void healthLadderFollowsHealth(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         BtcfPlayerData d = BtcfPlayerData.get(p);
@@ -203,7 +206,7 @@ public class M1GameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void fatLadderFollowsSaturation(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         BtcfPlayerData d = BtcfPlayerData.get(p);
@@ -227,7 +230,7 @@ public class M1GameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void creativeHasNoLadders(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         p.setGameMode(GameType.CREATIVE);
@@ -241,7 +244,7 @@ public class M1GameTests {
 
     // ---- gloom ----
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void gloomDamageBypassesArmor(GameTestHelper h) {
         var src = PlayerRules.gloomSource(h.getLevel());
         h.assertTrue(src.is(DamageTypeTags.BYPASSES_ARMOR), "gloom bypasses armor");
@@ -249,18 +252,17 @@ public class M1GameTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 300)
+    @GameTest(template = "empty", batch = "m1", timeoutTicks = 300)
     public static void darknessRaisesGloomAndLightResetsIt(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         BtcfPlayerData d = BtcfPlayerData.get(p);
-        // a closed stone box around the player's cell (1, 1..2, 1)
-        for (int x = -1; x <= 3; x++) {
-            for (int y = -1; y <= 4; y++) {
-                for (int z = -1; z <= 3; z++) {
-                    boolean inside = x == 1 && z == 1 && (y == 1 || y == 2);
-                    h.setBlock(new BlockPos(x, y, z), inside ? Blocks.AIR : Blocks.STONE);
-                }
-            }
+        // close the 9 faces around the two cells the player occupies, all inside the 3x3x3 test area
+        // (a bigger box would overwrite the neighbouring tests)
+        BlockPos[] walls = {new BlockPos(0, 1, 1), new BlockPos(2, 1, 1), new BlockPos(1, 1, 0), new BlockPos(1, 1, 2),
+                new BlockPos(1, 0, 1), new BlockPos(0, 2, 1), new BlockPos(2, 2, 1), new BlockPos(1, 2, 0),
+                new BlockPos(1, 2, 2), new BlockPos(1, 3, 1)};
+        for (BlockPos w : walls) {
+            h.setBlock(w, Blocks.STONE);
         }
         h.succeedWhen(() -> {
             p.doTick();
@@ -272,7 +274,7 @@ public class M1GameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void gloomResetsInLight(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         BtcfPlayerData d = BtcfPlayerData.get(p);
@@ -325,7 +327,7 @@ public class M1GameTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void locCommandWorksAndGlobalIsGatedByConfig(GameTestHelper h) throws CommandSyntaxException {
         MinecraftServer s = h.getLevel().getServer();
         var disp = s.getCommands().getDispatcher();
@@ -341,7 +343,7 @@ public class M1GameTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void localChatReachesOnlyNearbyPlayers(GameTestHelper h) {
         ServerPlayer a = survivalPlayer(h);
         ServerPlayer b = survivalPlayer(h);
@@ -355,7 +357,7 @@ public class M1GameTests {
 
     // ---- persistence ----
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void playerDataRoundTrips(GameTestHelper h) {
         BtcfPlayerData a = new BtcfPlayerData();
         a.hungerInitialized = true;
@@ -377,7 +379,7 @@ public class M1GameTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void vanillaSaveTagsStayReadable(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         BtcfPlayerData d = BtcfPlayerData.get(p);
@@ -390,7 +392,7 @@ public class M1GameTests {
 
     // ---- hardcore spawn ----
 
-    @GameTest(template = "empty", timeoutTicks = 600)
+    @GameTest(template = "empty", batch = "m1", timeoutTicks = 600)
     public static void hardcoreSpawnPlacesPlayerInTheRingThenSoftRespawns(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         BtcfPlayerData d = BtcfPlayerData.get(p);
@@ -425,7 +427,7 @@ public class M1GameTests {
         finish(h, p);
     }
 
-    @GameTest(template = "empty", timeoutTicks = 600)
+    @GameTest(template = "empty", batch = "m1", timeoutTicks = 600)
     public static void secondPlayerSpawnsNearTheFirst(GameTestHelper h) {
         ServerPlayer a = survivalPlayer(h);
         ServerPlayer b = survivalPlayer(h);
@@ -437,11 +439,24 @@ public class M1GameTests {
         finish(h, a, b);
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "m1")
     public static void difficultyTableMatchesDocumentedModes(GameTestHelper h) {
         DifficultyMode c = DifficultyModes.get().byId("btw:classic");
         h.assertTrue(c.getInt(DifficultyMode.STATUS_EFFECT_GAP) == 10, "classic gap 10");
         h.assertTrue(DifficultyModes.get().all().size() == 5, "five modes");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "modes_recipes")
+    public static void recipeConditionsFollowTheDifficultyMode(GameTestHelper h) {
+        var lvl = h.getLevel();
+        setMode(h, "btw:standard");
+        h.assertTrue(!io.github.neworangecatfish.btcf.recipe.RecipeConditions.value("CanMakeEasyStoneTools", lvl), "standard: no easy stone tools");
+        h.assertTrue(!io.github.neworangecatfish.btcf.recipe.RecipeConditions.value("CanCraftTorchesFromCoal", lvl), "standard: no coal torches");
+        setMode(h, "btw:classic");
+        h.assertTrue(io.github.neworangecatfish.btcf.recipe.RecipeConditions.value("CanMakeEasyStoneTools", lvl), "classic: easy stone tools");
+        h.assertTrue(io.github.neworangecatfish.btcf.recipe.RecipeConditions.value("CanCraftTorchesFromCoal", lvl), "classic: coal torches");
+        setMode(h, "btw:standard");
         h.succeed();
     }
 }

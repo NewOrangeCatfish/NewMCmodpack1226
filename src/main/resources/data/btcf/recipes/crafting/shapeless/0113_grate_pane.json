@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:legacy_grate"
+  }
+ ],
+ "result": {
+  "item": "btcf:grate_pane"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addPaneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:grate_pane"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:legacy_grate"
+  }
+ ]
+}

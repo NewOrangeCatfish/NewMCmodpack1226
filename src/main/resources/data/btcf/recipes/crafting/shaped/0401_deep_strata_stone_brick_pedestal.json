@@ -1,0 +1,41 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:deep_strata_stone_brick"
+  },
+  "S": {
+   "item": "btcf:deep_strata_stone_brick_siding"
+  }
+ },
+ "result": {
+  "item": "btcf:deep_strata_stone_brick_pedestal",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType",
+  "notes": [
+   "slot count 8 ignored"
+  ]
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deep_strata_stone_brick"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deep_strata_stone_brick_pedestal"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deep_strata_stone_brick_siding"
+  }
+ ]
+}

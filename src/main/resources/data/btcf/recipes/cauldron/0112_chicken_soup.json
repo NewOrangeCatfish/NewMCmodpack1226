@@ -1,0 +1,31 @@
+{
+ "type": "btcf:cauldron",
+ "order": 112,
+ "inputs": [
+  {
+   "tag": "btcf:cooked_potatoes"
+  },
+  {
+   "item": "btcf:cooked_carrot"
+  },
+  {
+   "item": "minecraft:cooked_chicken"
+  },
+  {
+   "item": "btcf:fresh_pumpkin"
+  },
+  {
+   "item": "minecraft:bowl",
+   "count": 4
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:chicken_soup",
+   "count": 4
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

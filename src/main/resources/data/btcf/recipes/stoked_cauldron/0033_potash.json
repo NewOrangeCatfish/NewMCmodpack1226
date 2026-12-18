@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 33,
+ "inputs": [
+  {
+   "tag": "btcf:wooden_corners",
+   "count": 48
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:potash"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

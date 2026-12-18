@@ -1,0 +1,46 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:white_stone"
+  },
+  {
+   "item": "btcf:white_stone"
+  },
+  {
+   "item": "btcf:white_stone"
+  },
+  {
+   "item": "btcf:white_stone"
+  },
+  {
+   "item": "btcf:white_stone"
+  },
+  {
+   "item": "btcf:white_stone"
+  },
+  {
+   "item": "btcf:white_stone"
+  },
+  {
+   "item": "btcf:white_stone"
+  }
+ ],
+ "result": {
+  "item": "btcf:loose_white_cobble"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWhiteStoneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_white_cobble"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone"
+  }
+ ]
+}

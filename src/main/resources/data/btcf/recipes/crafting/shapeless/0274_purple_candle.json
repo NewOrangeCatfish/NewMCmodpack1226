@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "forge:dyes/lime"
+  },
+  {
+   "item": "btcf:candle"
+  }
+ ],
+ "result": {
+  "item": "btcf:purple_candle"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addDyeRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:candle"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:purple_candle"
+  }
+ ]
+}

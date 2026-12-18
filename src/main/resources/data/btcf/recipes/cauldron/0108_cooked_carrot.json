@@ -1,0 +1,17 @@
+{
+ "type": "btcf:cauldron",
+ "order": 108,
+ "inputs": [
+  {
+   "item": "btcf:carrot"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:cooked_carrot"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "XX"
+ ],
+ "key": {
+  "X": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "btcf:fire_plough"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addEarlyGameRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:fire_plough"
+  }
+ ]
+}

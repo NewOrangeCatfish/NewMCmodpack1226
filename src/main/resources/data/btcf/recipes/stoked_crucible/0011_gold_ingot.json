@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 11,
+ "inputs": [
+  {
+   "item": "minecraft:gold_block"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:gold_ingot",
+   "count": 9
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

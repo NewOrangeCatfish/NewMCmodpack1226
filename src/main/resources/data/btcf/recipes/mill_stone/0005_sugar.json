@@ -1,0 +1,17 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 5,
+ "inputs": [
+  {
+   "item": "minecraft:sugar_cane"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:sugar"
+  }
+ ],
+ "btcf": {
+  "source": "MillstoneRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "btcf:saw",
+ "order": 6,
+ "input": {
+  "blocks": [
+   "btcf:oak_siding"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:oak_moulding",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "SawRecipeList.addRecipes"
+ }
+}

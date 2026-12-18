@@ -9,6 +9,13 @@
     "btcf:deep_strata_redstone_ore",
     "btcf:deep_strata_lapis_ore",
     "btcf:deep_strata_diamond_ore",
-    "btcf:deep_strata_emerald_ore"
+    "btcf:deep_strata_emerald_ore",
+    "btcf:hibachi",
+    "btcf:loose_brick",
+    "btcf:kiln",
+    "btcf:cauldron",
+    "btcf:oven",
+    "btcf:soulforge",
+    "btcf:crucible"
   ]
 }

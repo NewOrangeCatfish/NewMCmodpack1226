@@ -1,0 +1,17 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 104,
+ "inputs": [
+  {
+   "item": "btcf:tuning_fork"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:soulforged_steel_ingot"
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

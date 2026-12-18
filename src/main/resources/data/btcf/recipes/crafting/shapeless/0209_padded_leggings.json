@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:padding"
+  },
+  {
+   "item": "btcf:padding"
+  },
+  {
+   "item": "btcf:padding"
+  }
+ ],
+ "result": {
+  "item": "btcf:padded_leggings"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:padded_leggings"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:padding"
+  }
+ ]
+}

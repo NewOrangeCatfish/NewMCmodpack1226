@@ -1,0 +1,26 @@
+{
+ "type": "btcf:cauldron",
+ "order": 102,
+ "inputs": [
+  {
+   "tag": "forge:sand"
+  },
+  {
+   "tag": "forge:gravel"
+  },
+  {
+   "item": "minecraft:bucket"
+  },
+  {
+   "item": "btcf:soul_urn"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:cement_bucket"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

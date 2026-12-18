@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:stone"
+  },
+  "S": {
+   "item": "btcf:stone_siding"
+  }
+ },
+ "result": {
+  "item": "btcf:stone_pedestal",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType",
+  "notes": [
+   "slot count 8 ignored"
+  ]
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_pedestal"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_siding"
+  }
+ ]
+}

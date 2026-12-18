@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:planter_soil"
+  }
+ ],
+ "result": {
+  "item": "btcf:planter_with_soil"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:planter_soil"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:planter_with_soil"
+  }
+ ]
+}

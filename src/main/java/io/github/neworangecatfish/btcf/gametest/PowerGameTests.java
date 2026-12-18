@@ -323,4 +323,122 @@ public class PowerGameTests {
         }
         h.succeed();
     }
+
+    // ---- pulley, anchor, platform ----------------------------------------------------------------------------------
+
+    private static void buildHangingPlatform(GameTestHelper h, BlockPos pulley, int ropeBlocks, int anchorY) {
+        h.setBlock(pulley, PowerRegistry.PULLEY.get());
+        for (int i = 1; i <= ropeBlocks; i++) h.setBlock(pulley.below(i), PowerRegistry.ROPE.get());
+        BlockPos anchor = new BlockPos(pulley.getX(), anchorY, pulley.getZ());
+        h.setBlock(anchor, PowerRegistry.ANCHOR.get());
+        h.setBlock(anchor.below(), PowerRegistry.PLATFORM.get());
+        h.setBlock(anchor.below().east(), PowerRegistry.PLATFORM.get());
+        h.setBlock(anchor.below().west(), PowerRegistry.PLATFORM.get());
+    }
+
+    /** Mechanical power raises the anchor and its platforms one block per 20 ticks; it stops under the pulley and the rope goes back into it. */
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void pulleyRaisesPlatformWithPower(GameTestHelper h) {
+        BlockPos pulley = new BlockPos(3, 8, 3);
+        buildHangingPlatform(h, pulley, 2, 5);
+        h.setBlock(pulley.west(), sourceAxle(Direction.Axis.X));
+        h.runAfterDelay(120, () -> {
+            h.assertBlockPresent(PowerRegistry.ANCHOR.get(), new BlockPos(3, 7, 3));
+            h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(3, 6, 3));
+            h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(4, 6, 3));
+            h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(2, 6, 3));
+            h.assertBlockPresent(Blocks.AIR, new BlockPos(3, 5, 3));
+            h.assertBlockNotPresent(PowerRegistry.ROPE.get(), new BlockPos(3, 6, 3));
+            var be = (io.github.neworangecatfish.btcf.power.PulleyBlockEntity) h.getBlockEntity(pulley);
+            h.assertTrue(be.getRope() == 2, "the 2 rope blocks went back into the pulley, it holds " + be.getRope());
+            h.assertTrue(h.getLevel().getEntitiesOfClass(io.github.neworangecatfish.btcf.power.MovingPlatformEntity.class,
+                    new net.minecraft.world.phys.AABB(h.absolutePos(pulley)).inflate(20)).isEmpty(), "no moving platform is left");
+            h.succeed();
+        });
+    }
+
+    /** No power, no redstone, rope in the pulley: the platform goes down until it meets a solid block, rope follows. */
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void pulleyLowersPlatformAndStopsOnSolid(GameTestHelper h) {
+        BlockPos pulley = new BlockPos(3, 4, 3);
+        h.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        h.setBlock(new BlockPos(4, 0, 3), Blocks.STONE);
+        h.setBlock(new BlockPos(2, 0, 3), Blocks.STONE);
+        buildHangingPlatform(h, pulley, 0, 3);
+        ((io.github.neworangecatfish.btcf.power.PulleyBlockEntity) h.getBlockEntity(pulley)).addRope(5);
+        h.runAfterDelay(100, () -> {
+            h.assertBlockPresent(PowerRegistry.ANCHOR.get(), new BlockPos(3, 2, 3));
+            h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(3, 1, 3));
+            h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(4, 1, 3));
+            h.assertBlockPresent(PowerRegistry.ROPE.get(), new BlockPos(3, 3, 3));
+            var be = (io.github.neworangecatfish.btcf.power.PulleyBlockEntity) h.getBlockEntity(pulley);
+            h.assertTrue(be.getRope() == 4, "one rope was used, the pulley holds " + be.getRope());
+            h.succeed();
+        });
+    }
+
+    /** Redstone on the pulley freezes it, with or without power. */
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void redstoneFreezesPulley(GameTestHelper h) {
+        BlockPos pulley = new BlockPos(3, 8, 3);
+        buildHangingPlatform(h, pulley, 2, 5);
+        h.setBlock(pulley.west(), sourceAxle(Direction.Axis.X));
+        h.setBlock(pulley.east(), Blocks.REDSTONE_BLOCK);
+        h.runAfterDelay(80, () -> {
+            h.assertBlockPresent(PowerRegistry.ANCHOR.get(), new BlockPos(3, 5, 3));
+            h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(3, 4, 3));
+            h.succeed();
+        });
+    }
+
+    /** Dye colours the four wind mill blades, one per click, in turn; it wraps after four. */
+    @GameTest(template = ARENA, timeoutTicks = 100)
+    public static void dyeColoursWindMillBladesInTurn(GameTestHelper h) {
+        BlockPos c = new BlockPos(8, 7, 8);
+        h.setBlock(c, axle(Direction.Axis.X));
+        spawnMill(h, PowerRegistry.WINDMILL_ENTITY.get(), c, Direction.Axis.X);
+        io.github.neworangecatfish.btcf.power.WindMillEntity m = (io.github.neworangecatfish.btcf.power.WindMillEntity) findMill(h, c);
+        Player player = h.makeMockPlayer();
+        net.minecraft.world.item.Item[] dyes = {net.minecraft.world.item.Items.RED_DYE, net.minecraft.world.item.Items.BLUE_DYE,
+                net.minecraft.world.item.Items.LIME_DYE, net.minecraft.world.item.Items.YELLOW_DYE, net.minecraft.world.item.Items.PINK_DYE};
+        for (net.minecraft.world.item.Item d : dyes) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(d, 3));
+            m.interact(player, InteractionHand.MAIN_HAND);
+            h.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).getCount() == 2, "one dye is used per click");
+        }
+        h.assertTrue(m.getBladeColor(0) == net.minecraft.world.item.DyeColor.PINK.getId(), "blade 0 was dyed again after the wrap, is " + m.getBladeColor(0));
+        h.assertTrue(m.getBladeColor(1) == net.minecraft.world.item.DyeColor.BLUE.getId(), "blade 1 is blue");
+        h.assertTrue(m.getBladeColor(2) == net.minecraft.world.item.DyeColor.LIME.getId(), "blade 2 is lime");
+        h.assertTrue(m.getBladeColor(3) == net.minecraft.world.item.DyeColor.YELLOW.getId(), "blade 3 is yellow");
+        h.succeed();
+    }
+
+    /** A platform that rises into a block crushes what stands on it (damage 1.0 per hit). */
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void risingPlatformCrushesAnimalAgainstCeiling(GameTestHelper h) {
+        BlockPos pulley = new BlockPos(3, 8, 3);
+        buildHangingPlatform(h, pulley, 2, 5);
+        h.setBlock(new BlockPos(4, 6, 3), Blocks.STONE);
+        var pig = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.PIG, new BlockPos(4, 5, 3));
+        h.setBlock(pulley.west(), sourceAxle(Direction.Axis.X));
+        h.runAfterDelay(80, () -> {
+            h.assertTrue(pig.getHealth() < pig.getMaxHealth() || !pig.isAlive(), "the pig was crushed, health " + pig.getHealth());
+            h.succeed();
+        });
+    }
+
+    /** The pulley keeps rope in 4 slots that accept rope only. */
+    @GameTest(template = ARENA, timeoutTicks = 50)
+    public static void pulleyHoldsRopeInFourSlotsOnly(GameTestHelper h) {
+        BlockPos pulley = new BlockPos(3, 3, 3);
+        h.setBlock(pulley, PowerRegistry.PULLEY.get());
+        var be = (io.github.neworangecatfish.btcf.power.PulleyBlockEntity) h.getBlockEntity(pulley);
+        h.assertTrue(be.getItems().getSlots() == 4, "4 slots");
+        h.assertTrue(be.addRope(300) == 256, "takes at most 256 rope, took more or less");
+        h.assertTrue(be.getRope() == 256, "holds 256");
+        h.assertTrue(!be.getItems().isItemValid(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STICK)), "sticks are refused");
+        h.assertTrue(be.takeRope(10) && be.getRope() == 246, "takes 10 out");
+        h.assertTrue(!be.takeRope(1000), "cannot take more than it holds");
+        h.succeed();
+    }
 }

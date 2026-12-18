@@ -2,14 +2,18 @@ package io.github.neworangecatfish.btcf;
 
 import com.mojang.logging.LogUtils;
 import io.github.neworangecatfish.btcf.config.BtcfConfig;
+import io.github.neworangecatfish.btcf.difficulty.DifficultyRecipeConditions;
 import io.github.neworangecatfish.btcf.net.BtcfNetwork;
+import io.github.neworangecatfish.btcf.heat.HeatRegistry;
+import io.github.neworangecatfish.btcf.mob.BtcfMobs;
+import io.github.neworangecatfish.btcf.power.PowerRegistry;
+import io.github.neworangecatfish.btcf.villager.BtcfVillagers;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import io.github.neworangecatfish.btcf.power.PowerRegistry;
 import org.slf4j.Logger;
 
-/** Mod entry point. Milestone M0: an empty skeleton. No BTW feature lives here yet. */
+/** Mod entry point. Registries: {@code power.PowerRegistry}, {@code heat.HeatRegistry}, {@code mob.BtcfMobs}, {@code villager.BtcfVillagers}. */
 @Mod(BtcfInfo.MOD_ID)
 public class BtcfMod {
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -17,7 +21,12 @@ public class BtcfMod {
     public BtcfMod() {
         BtcfConfig.register(ModLoadingContext.get());
         BtcfNetwork.register();
-        PowerRegistry.register(FMLJavaModLoadingContext.get().getModEventBus());
-        LOGGER.info("{} skeleton loaded", BtcfInfo.MOD_ID);
+        DifficultyRecipeConditions.registerAll();
+        var bus = FMLJavaModLoadingContext.get().getModEventBus();
+        PowerRegistry.register(bus);
+        HeatRegistry.register(bus);
+        BtcfMobs.register(bus);
+        BtcfVillagers.register(bus);
+        LOGGER.info("{} loaded", BtcfInfo.MOD_ID);
     }
 }

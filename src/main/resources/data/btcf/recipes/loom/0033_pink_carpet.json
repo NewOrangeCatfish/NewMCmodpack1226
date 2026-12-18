@@ -1,0 +1,20 @@
+{
+ "type": "btcf:loom",
+ "order": 33,
+ "inputs": [
+  {
+   "item": "btcf:cyan_knit_wool"
+  },
+  {
+   "item": "btcf:cyan_knit_wool"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:pink_carpet"
+  }
+ ],
+ "btcf": {
+  "source": "LoomRecipeList.addRecipes"
+ }
+}

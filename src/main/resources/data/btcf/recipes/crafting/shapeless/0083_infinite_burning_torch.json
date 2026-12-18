@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:torch"
+  }
+ ],
+ "result": {
+  "item": "btcf:infinite_burning_torch"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addTorchRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:infinite_burning_torch"
+  }
+ ]
+}

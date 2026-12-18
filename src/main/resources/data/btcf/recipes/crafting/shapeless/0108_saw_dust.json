@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:fire_plough"
+  }
+ ],
+ "result": {
+  "item": "btcf:saw_dust",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSawDustRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:fire_plough"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:saw_dust"
+  }
+ ]
+}

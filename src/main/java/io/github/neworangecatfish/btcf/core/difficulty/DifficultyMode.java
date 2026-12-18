@@ -53,6 +53,12 @@ public final class DifficultyMode {
         return ((Number) raw(name)).floatValue();
     }
 
+    /** Names of all boolean parameters, sorted. */
+    public java.util.List<String> booleanParamNames() {
+        return params.entrySet().stream().filter(e -> e.getValue() instanceof Boolean)
+                .map(Map.Entry::getKey).sorted().toList();
+    }
+
     public int paramCount() {
         return params.size();
     }

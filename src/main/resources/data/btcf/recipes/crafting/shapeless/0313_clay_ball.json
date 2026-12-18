@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:unfired_planter"
+  }
+ ],
+ "result": {
+  "item": "minecraft:clay_ball",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:unfired_planter"
+  }
+ ]
+}

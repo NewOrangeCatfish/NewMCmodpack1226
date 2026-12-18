@@ -1,0 +1,21 @@
+{
+ "type": "btcf:saw",
+ "order": 11,
+ "input": {
+  "blocks": [
+   "btcf:spruce_siding"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:spruce_moulding",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "SawRecipeList.addRecipes"
+ }
+}

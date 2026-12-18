@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 25,
+ "inputs": [
+  {
+   "item": "minecraft:sand",
+   "count": 2
+  }
+ ],
+ "output_block": "minecraft:sandstone",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

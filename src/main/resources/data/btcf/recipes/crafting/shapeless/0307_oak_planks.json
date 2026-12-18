@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:oak_slab"
+  },
+  {
+   "item": "minecraft:oak_slab"
+  }
+ ],
+ "result": {
+  "item": "minecraft:oak_planks"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ }
+}

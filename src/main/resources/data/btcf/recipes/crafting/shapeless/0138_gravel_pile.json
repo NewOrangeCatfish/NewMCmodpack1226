@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:gravel"
+  }
+ ],
+ "result": {
+  "item": "btcf:gravel_pile",
+  "count": 8
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addGravelRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gravel_pile"
+  }
+ ]
+}

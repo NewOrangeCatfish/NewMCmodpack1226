@@ -1,0 +1,28 @@
+{
+ "type": "btcf:saw",
+ "order": 1,
+ "input": {
+  "blocks": [
+   "minecraft:spruce_log"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:spruce_planks",
+   "count": 4
+  },
+  {
+   "item": "btcf:saw_dust",
+   "count": 2
+  },
+  {
+   "item": "btcf:spruce_bark"
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "SawRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "X",
+  "X",
+  "#"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:low_quality_tool_handles"
+  },
+  "X": {
+   "item": "minecraft:gold_ingot"
+  }
+ },
+ "result": {
+  "item": "minecraft:golden_sword"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:low_quality_tool_handles"
+   }
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "type": "btcf:soulforge",
+ "order": 5,
+ "shaped": true,
+ "pattern": [
+  "####",
+  "#  #",
+  "#  #",
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:deep_strata_stone_brick_piece"
+  }
+ },
+ "result": {
+  "item": "minecraft:chiseled_stone_bricks",
+  "count": 3
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ }
+}

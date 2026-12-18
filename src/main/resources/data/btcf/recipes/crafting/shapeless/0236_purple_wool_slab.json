@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "forge:dyes/purple"
+  },
+  {
+   "item": "btcf:white_wool_slab"
+  }
+ ],
+ "result": {
+  "item": "btcf:purple_wool_slab"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addDyeRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:purple_wool_slab"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_wool_slab"
+  }
+ ]
+}

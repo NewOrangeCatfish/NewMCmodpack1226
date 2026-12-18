@@ -1,0 +1,17 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 2,
+ "inputs": [
+  {
+   "item": "btcf:cocoa_beans"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:cocoa_beans"
+  }
+ ],
+ "btcf": {
+  "source": "MillstoneRecipeList.addRecipes"
+ }
+}

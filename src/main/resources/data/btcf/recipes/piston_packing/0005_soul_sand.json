@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 5,
+ "inputs": [
+  {
+   "item": "btcf:soul_sand_pile",
+   "count": 4
+  }
+ ],
+ "output_block": "minecraft:soul_sand",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

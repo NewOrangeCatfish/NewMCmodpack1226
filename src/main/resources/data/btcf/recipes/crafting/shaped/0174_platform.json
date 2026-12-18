@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#X#",
+  " # ",
+  "#X#"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:high_efficiency_wood_mouldings"
+  },
+  "X": {
+   "item": "btcf:wicker_pane_block"
+  }
+ },
+ "result": {
+  "item": "btcf:platform"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:platform"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wicker_pane_block"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:high_efficiency_wood_mouldings"
+   }
+  }
+ ]
+}

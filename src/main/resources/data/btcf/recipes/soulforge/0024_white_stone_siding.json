@@ -1,0 +1,20 @@
+{
+ "type": "btcf:soulforge",
+ "order": 24,
+ "shaped": true,
+ "pattern": [
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:white_stone_block"
+  }
+ },
+ "result": {
+  "item": "btcf:white_stone_siding",
+  "count": 8
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ }
+}
