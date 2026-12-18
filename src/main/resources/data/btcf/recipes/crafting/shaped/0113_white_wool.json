@@ -1,5 +1,5 @@
 {
- "type": "minecraft:crafting_shaped",
+ "type": "btcf:wool_shaped",
  "category": "misc",
  "pattern": [
   " # ",
@@ -68,6 +68,7 @@
   "custom_class": "WoolBlockRecipe",
   "source": "CraftingRecipeList.addWoolAndKnittingRecipes"
  },
+ "colour_mode": "block",
  "conditions": [
   {
    "type": "forge:item_exists",

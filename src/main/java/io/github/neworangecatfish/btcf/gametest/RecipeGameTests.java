@@ -59,7 +59,7 @@ public class RecipeGameTests {
         for (Map.Entry<String, JsonElement> e : manifest().getAsJsonObject("systems").entrySet()) {
             JsonObject s = e.getValue().getAsJsonObject();
             String type = s.get("type").getAsString();
-            if (!type.startsWith("btcf:")) {
+            if (!type.startsWith("btcf:") || type.equals("btcf:custom_crafting")) {
                 continue;
             }
             RecipeType<?> rt = BtcfRecipeTypes.all().get(new ResourceLocation(type));
@@ -84,7 +84,8 @@ public class RecipeGameTests {
         int skipped = 0;
         for (Map.Entry<String, JsonElement> e : manifest().getAsJsonObject("systems").entrySet()) {
             JsonObject s = e.getValue().getAsJsonObject();
-            if (s.get("type").getAsString().startsWith("btcf:")) {
+            String stype = s.get("type").getAsString();
+            if (stype.startsWith("btcf:") && !stype.equals("btcf:custom_crafting")) {
                 continue;
             }
             JsonObject needs = s.getAsJsonObject("needs");
@@ -108,7 +109,7 @@ public class RecipeGameTests {
                 }
             }
         }
-        helper.assertTrue(loaded + skipped > 800, "checked " + (loaded + skipped));
+        helper.assertTrue(loaded + skipped > 870, "checked " + (loaded + skipped));
         helper.assertTrue(loaded >= 30, "only " + loaded + " vanilla-typed recipes loaded (vanilla-only ones must load)");
         helper.succeed();
     }
@@ -286,6 +287,130 @@ public class RecipeGameTests {
         }
         helper.assertTrue(BuiltInRegistries.RECIPE_SERIALIZER.containsKey(new ResourceLocation(BtcfInfo.MOD_ID, "conditional")), "conditional serializer");
         helper.assertTrue(BtcfRecipeTypes.all().size() == 13, "13 recipe types, got " + BtcfRecipeTypes.all().size());
+        helper.succeed();
+    }
+
+
+    // ---- grid recipes with code: knitting, baiting, wool colours (synthetic JSON over vanilla items)
+
+    private static net.minecraft.world.inventory.TransientCraftingContainer grid(ItemStack... stacks) {
+        var g = new net.minecraft.world.inventory.TransientCraftingContainer(new net.minecraft.world.inventory.AbstractContainerMenu(null, 0) {
+            @Override
+            public ItemStack quickMoveStack(net.minecraft.world.entity.player.Player p, int i) {
+                return ItemStack.EMPTY;
+            }
+
+            @Override
+            public boolean stillValid(net.minecraft.world.entity.player.Player p) {
+                return true;
+            }
+        }, 3, 3);
+        for (int i = 0; i < stacks.length; i++) {
+            g.setItem(i, stacks[i]);
+        }
+        return g;
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static Recipe<?> roundTrip(Recipe<?> r) {
+        RecipeSerializer ser = r.getSerializer();
+        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+        ser.toNetwork(buf, r);
+        return (Recipe<?>) ser.fromNetwork(r.getId(), buf);
+    }
+
+    private static int colorOf(ItemStack s) {
+        return s.getTagElement("display").getInt("color");
+    }
+
+    @GameTest(template = "empty")
+    public static void knittingMakesAColouredKnittingItem(GameTestHelper helper) {
+        JsonObject json = JsonParser.parseString("""
+                {"type":"btcf:knitting","needles":{"item":"minecraft:shears"},
+                 "wool":{"any":["minecraft:red_wool","minecraft:blue_wool","minecraft:white_wool"]},
+                 "result":{"item":"minecraft:leather_helmet"},"damage":20}""").getAsJsonObject();
+        var r = BtcfRecipeSerializers.KNITTING.fromJson(new ResourceLocation(BtcfInfo.MOD_ID, "test/knitting"), json);
+        var level = helper.getLevel();
+        ItemStack needles = new ItemStack(Items.SHEARS);
+        var ok = grid(needles, new ItemStack(Items.RED_WOOL), new ItemStack(Items.BLUE_WOOL));
+        helper.assertTrue(r.matches(ok, level), "needles + 2 wool must match");
+        ItemStack out = r.assemble(ok, level.registryAccess());
+        helper.assertTrue(out.is(Items.LEATHER_HELMET) && out.getDamageValue() == 20, "result " + out);
+        // red + blue average to the purple blend point: the closest wool colour is purple
+        helper.assertTrue(colorOf(out) == io.github.neworangecatfish.btcf.recipe.logic.WoolColors.RGB[5], "colour " + colorOf(out));
+        helper.assertTrue(!r.matches(grid(needles, new ItemStack(Items.RED_WOOL)), level), "one wool is not enough");
+        helper.assertTrue(!r.matches(grid(needles, new ItemStack(Items.RED_WOOL), new ItemStack(Items.RED_WOOL),
+                new ItemStack(Items.BLUE_WOOL)), level), "three wool is too many");
+        helper.assertTrue(!r.matches(grid(needles, new ItemStack(Items.RED_WOOL), new ItemStack(Items.BLUE_WOOL),
+                new ItemStack(Items.STICK)), level), "an extra item blocks it");
+        helper.assertTrue(!r.matches(grid(new ItemStack(Items.RED_WOOL), new ItemStack(Items.BLUE_WOOL)), level), "needles are required");
+        helper.assertTrue(roundTrip(r) instanceof io.github.neworangecatfish.btcf.recipe.KnittingRecipe, "network round trip");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void baitingKeepsTheRodsDamage(GameTestHelper helper) {
+        JsonObject json = JsonParser.parseString("""
+                {"type":"btcf:fishing_rod_baiting","rod":{"item":"minecraft:fishing_rod"},
+                 "bait":{"any":["minecraft:rotten_flesh","minecraft:spider_eye"]},
+                 "result":{"item":"minecraft:carrot_on_a_stick"}}""").getAsJsonObject();
+        var r = BtcfRecipeSerializers.FISHING_ROD_BAITING.fromJson(new ResourceLocation(BtcfInfo.MOD_ID, "test/baiting"), json);
+        var level = helper.getLevel();
+        ItemStack rod = new ItemStack(Items.FISHING_ROD);
+        rod.setDamageValue(10);
+        var ok = grid(rod, new ItemStack(Items.SPIDER_EYE));
+        helper.assertTrue(r.matches(ok, level), "rod + bait must match");
+        ItemStack out = r.assemble(ok, level.registryAccess());
+        helper.assertTrue(out.is(Items.CARROT_ON_A_STICK) && out.getCount() == 1 && out.getDamageValue() == 10, "result " + out);
+        helper.assertTrue(!r.matches(grid(rod, new ItemStack(Items.SPIDER_EYE), new ItemStack(Items.ROTTEN_FLESH)), level), "one bait only");
+        helper.assertTrue(!r.matches(grid(rod, new ItemStack(Items.SPIDER_EYE), new ItemStack(Items.STICK)), level), "nothing else");
+        helper.assertTrue(!r.matches(grid(rod), level), "no bait");
+        helper.assertTrue(!r.matches(grid(rod, rod.copy(), new ItemStack(Items.SPIDER_EYE)), level), "two rods");
+        helper.assertTrue(roundTrip(r) instanceof io.github.neworangecatfish.btcf.recipe.FishingRodBaitingRecipe, "network round trip");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void woolShapedRecipesTakeTheGridColour(GameTestHelper helper) {
+        var level = helper.getLevel();
+        String key = """
+                "key":{"#":[{"item":"minecraft:red_wool"},{"item":"minecraft:blue_wool"}]}""";
+        JsonObject armor = JsonParser.parseString("""
+                {"type":"btcf:wool_shaped","colour_mode":"armor","category":"misc","pattern":["##"],""" + key + """
+                 ,"result":{"item":"minecraft:leather_helmet"}}""").getAsJsonObject();
+        var a = BtcfRecipeSerializers.WOOL_SHAPED.fromJson(new ResourceLocation(BtcfInfo.MOD_ID, "test/wool_armor"), armor);
+        var g = grid(new ItemStack(Items.RED_WOOL), new ItemStack(Items.BLUE_WOOL));
+        helper.assertTrue(a.matches(g, level), "shape matches");
+        ItemStack helmet = a.assemble(g, level.registryAccess());
+        int expected = io.github.neworangecatfish.btcf.recipe.logic.WoolColors.average(new int[]{1, 4});
+        helper.assertTrue(helmet.is(Items.LEATHER_HELMET) && colorOf(helmet) == expected, "armor colour " + colorOf(helmet));
+        helper.assertTrue(!a.matches(grid(new ItemStack(Items.RED_WOOL), new ItemStack(Items.STICK)), level), "shape needs wool");
+
+        JsonObject block = JsonParser.parseString("""
+                {"type":"btcf:wool_shaped","colour_mode":"block","category":"misc","pattern":["##"],""" + key + """
+                 ,"result":{"item":"minecraft:white_wool"}}""").getAsJsonObject();
+        var b = BtcfRecipeSerializers.WOOL_SHAPED.fromJson(new ResourceLocation(BtcfInfo.MOD_ID, "test/wool_block"), block);
+        helper.assertTrue(b.assemble(g, level.registryAccess()).is(Items.PURPLE_WOOL), "red + blue gives purple wool");
+        var two = grid(new ItemStack(Items.RED_WOOL), new ItemStack(Items.RED_WOOL));
+        helper.assertTrue(b.assemble(two, level.registryAccess()).is(Items.RED_WOOL), "red + red gives red wool");
+        helper.assertTrue(roundTrip(b) instanceof io.github.neworangecatfish.btcf.recipe.WoolShapedRecipe, "network round trip");
+        helper.succeed();
+    }
+
+    /** The generated item tags are in the registry and mix vanilla members with optional btcf ones. */
+    @GameTest(template = "empty")
+    public static void generatedTagsLoad(GameTestHelper helper) {
+        var bait = BuiltInRegistries.ITEM.getTag(TagKey.create(Registries.ITEM, new ResourceLocation(BtcfInfo.MOD_ID, "fishing_bait")));
+        helper.assertTrue(bait.isPresent(), "tag btcf:fishing_bait missing");
+        helper.assertTrue(bait.get().stream().anyMatch(h -> h.value() == Items.SPIDER_EYE)
+                && bait.get().stream().anyMatch(h -> h.value() == Items.ROTTEN_FLESH), "vanilla members of the bait tag");
+        int n = 0;
+        for (JsonElement id : manifest().getAsJsonObject("tags").getAsJsonArray("ids")) {
+            helper.assertTrue(BuiltInRegistries.ITEM.getTag(TagKey.create(Registries.ITEM, new ResourceLocation(id.getAsString()))).isPresent(),
+                    "tag missing: " + id);
+            n++;
+        }
+        helper.assertTrue(n == 276, "checked " + n + " tags");
         helper.succeed();
     }
 }

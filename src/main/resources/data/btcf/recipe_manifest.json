@@ -7761,6 +7761,35 @@
      "tags": []
     }
    }
+  },
+  "custom-crafting": {
+   "type": "btcf:custom_crafting",
+   "source_rows": 2,
+   "generated": 2,
+   "skipped": {},
+   "ids": [
+    "btcf:crafting/custom/fishing_rod_baiting",
+    "btcf:crafting/custom/knitting"
+   ],
+   "needs": {
+    "btcf:crafting/custom/fishing_rod_baiting": {
+     "items": [
+      "btcf:baited_fishing_rod"
+     ],
+     "tags": [
+      "btcf:fishing_bait"
+     ]
+    },
+    "btcf:crafting/custom/knitting": {
+     "items": [
+      "btcf:knitting",
+      "btcf:knitting_needles"
+     ],
+     "tags": [
+      "btcf:wools"
+     ]
+    }
+   }
   }
  },
  "removed_vanilla": {
@@ -7977,51 +8006,36 @@
   ],
   "unknown_rows": []
  },
- "deferred_custom_classes": [
+ "custom_classes": [
   {
    "system": "shaped-crafting",
    "class": "WoolArmorRecipe",
-   "output": {
-    "item": "btw:woolHelmet",
-    "count": 1
-   },
-   "emitted_as": "plain shaped recipe, result is the first variant"
+   "type": "btcf:wool_shaped",
+   "colour_mode": "armor"
   },
   {
    "system": "shaped-crafting",
    "class": "WoolArmorRecipe",
-   "output": {
-    "item": "btw:woolChest",
-    "count": 1
-   },
-   "emitted_as": "plain shaped recipe, result is the first variant"
+   "type": "btcf:wool_shaped",
+   "colour_mode": "armor"
   },
   {
    "system": "shaped-crafting",
    "class": "WoolArmorRecipe",
-   "output": {
-    "item": "btw:woolLeggings",
-    "count": 1
-   },
-   "emitted_as": "plain shaped recipe, result is the first variant"
+   "type": "btcf:wool_shaped",
+   "colour_mode": "armor"
   },
   {
    "system": "shaped-crafting",
    "class": "WoolArmorRecipe",
-   "output": {
-    "item": "btw:woolLeggings",
-    "count": 1
-   },
-   "emitted_as": "plain shaped recipe, result is the first variant"
+   "type": "btcf:wool_shaped",
+   "colour_mode": "armor"
   },
   {
    "system": "shaped-crafting",
    "class": "WoolBlockRecipe",
-   "output": {
-    "block": "vanilla:wool",
-    "count": 1
-   },
-   "emitted_as": "plain shaped recipe, result is the first variant"
+   "type": "btcf:wool_shaped",
+   "colour_mode": "block"
   },
   {
    "class": "FishingRodBaitingRecipe",
@@ -8341,7 +8355,7 @@
   "btcf:anchor": 1,
   "btcf:arcane_scroll": 22,
   "btcf:axle": 3,
-  "btcf:baited_fishing_rod": 1,
+  "btcf:baited_fishing_rod": 2,
   "btcf:barrel": 2,
   "btcf:bat_wing": 2,
   "btcf:battleaxe": 5,
@@ -8593,8 +8607,8 @@
   "btcf:jungle_siding": 16,
   "btcf:jungle_wall": 1,
   "btcf:kibble": 4,
-  "btcf:knitting": 1,
-  "btcf:knitting_needles": 2,
+  "btcf:knitting": 2,
+  "btcf:knitting_needles": 3,
   "btcf:ladder": 2,
   "btcf:leather_strap": 7,
   "btcf:legacy_candle": 1,
@@ -9002,6 +9016,7 @@
   "btcf:dyes/red": 9,
   "btcf:dyes/white": 2,
   "btcf:dyes/yellow": 9,
+  "btcf:fishing_bait": 1,
   "btcf:fishing_hooks": 1,
   "btcf:gravels": 1,
   "btcf:high_efficiency_sticks": 1,
@@ -9041,14 +9056,14 @@
   "btcf:wooden_sidings": 17,
   "btcf:wool_blocks/colored": 1,
   "btcf:wool_slabs/colored": 1,
-  "btcf:wools": 1,
+  "btcf:wools": 2,
   "btcf:wools/colored": 1
  },
  "totals": {
-  "recipe_files": 1421,
+  "recipe_files": 1423,
   "tag_files": 276,
   "vanilla_overrides": 202,
-  "source_rows": 1629,
+  "source_rows": 1631,
   "skipped_rows": 34
  }
 }

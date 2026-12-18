@@ -34,3 +34,4 @@ Minecraft code, jars, textures and sounds belong to Mojang/Microsoft and are nev
 ## Other
 - JEI (Just Enough Items) is an optional dependency, not bundled.
 - Code and data written for this repo are MIT licensed, see `LICENSE`.
+- `recipe/logic/WoolColors.java`: colour table and nearest-colour search translated from BTW CE `WoolItem` (CC BY 4.0).

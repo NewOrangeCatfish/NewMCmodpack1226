@@ -20,9 +20,9 @@ Branch `claude/port-recipes` (from `dev`). Tags: (ran) measured, (read) read fro
 
 ## Needs a human or another thread (not done)
 
-1. **Tag contents**: 40 `btcf:*` item tags are used but empty (`BTWTags` members not extracted). Recipes needing them stay off. (unknown size of the extraction)
+1. ~~Tag contents~~ done in the follow-up (see below).
 2. **Id conventions are mine** (`docs/recipes.md`). Wood and stone sub-block shapes, aesthetic block names, colour names, strata names and the `_block` suffix for 11 item/block name clashes must be reconciled with what the blocks/items thread registers. One edit in `idmap.py` plus a regenerate fixes it. Several mappings are (inferred): wood stub damage decoding, `decorative` names (column, pedestal, table), the `bench` name.
-3. **Custom recipe classes with code**: `KnittingRecipe`, `FishingRodBaitingRecipe` (listed in the manifest, no recipe emitted), `WoolArmorRecipe` and `WoolBlockRecipe` (4+1 shaped rows emitted as plain shaped recipes with a fixed colour; the colour averaging is not implemented).
+3. ~~Custom recipe classes with code~~ done in the follow-up (see below).
 4. **Slot counts above 1** in a shaped key (nine wheat to hay) are not representable in a vanilla shaped recipe; the count is ignored and noted in `btcf.notes`. Check with `grep -rl '"notes"' src/main/resources/data/btcf/recipes`.
 5. **Damage-value items** (`boneCarving`, `wickerWeaving`, `webUntangling`, sinew extracting, knitting): the 599/299/600 metas are dropped; whoever implements those items decides how progress is stored. (inferred)
 6. **Potion**: a vanilla `potion` meta 0 is a water bottle (NBT `minecraft:water`) in the ingredient JSON.
@@ -34,3 +34,14 @@ Branch `claude/port-recipes` (from `dev`). Tags: (ran) measured, (read) read fro
 
 - Machine threads call `BtcfRecipes.*`; blocks/items threads read `btcf_ids_referenced` in the manifest.
 - Write the tag files, then re-run `GameTests` to see more recipes load.
+
+
+## Follow-up (second PR into `dev`): tags and the custom recipe classes
+
+(ran) after merging `dev` at `d66c38b`: `./gradlew build` 99 JUnit tests passed; `tools/run_gametests.sh` "All 91 required tests passed"; `generate_recipes.py --check` up to date.
+
+- **Tags**: `tools/extract_tags.py` reads `BTWTags` (read) into `data/tags.json`: 276 tags (260 fields plus 16 coloured dye tags), 1,019 entries, 0 warnings. The generator writes 276 `data/btcf/tags/items/*.json`. Recipes now name 635 btcf ids and 69 btcf tags (was 571 and 40) because ANY-meta rows now use real tags or id lists. Only BTW's own four empty tags are empty. The generator first deleted other threads' hand-written tag files in that folder (caught by their GameTest `stokedCrucibleRecipeAndIncineration`); it now owns only the files in its previous manifest and stops on a clash.
+- **Knitting, FishingRodBaiting, wool colours**: `btcf:knitting`, `btcf:fishing_rod_baiting`, `btcf:wool_shaped` (4 wool armour rows and the wool block row), plus `recipe/logic/WoolColors`. The two directly registered classes are emitted to `data/btcf/recipes/crafting/custom/`; manifest system `custom-crafting`, 18 systems now, 1,423 recipe files. Unregistered items keep them off through conditions, like the other grid recipes.
+- Tests: `WoolColorsTest` (6, pure logic), tag checks and class checks in `GeneratedRecipesTest`, and 5 GameTests that load synthetic recipes over vanilla items and run `matches` and `assemble`: knitting (colour and damage, wrong counts), baiting (damage kept, extras refused), wool armour and wool block (average colour, purple from red plus blue), network round trips, and the generated tags in the real registry.
+- Colour storage is `display.color`; the armour and knitting items (blocks/items thread) must read it. BTW stores the wool colour in its own item field. (inferred decision)
+- **Not done**: reconciling `idmap.py` with the ids the blocks/items thread registers. At merge time `dev` has no general block or item registry (only heat, power, mob and worldgen ones), so there is nothing to reconcile against yet. Whoever lands the registry edits `idmap.py` and regenerates; the manifest `btcf_ids_referenced` is the list to compare.
