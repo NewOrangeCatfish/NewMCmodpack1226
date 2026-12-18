@@ -45,7 +45,7 @@ class GeneratedRecipesTest {
     @Test
     void everySourceRowIsGeneratedOrSkippedWithAReason() throws IOException {
         JsonObject systems = manifest().getAsJsonObject("systems");
-        assertEquals(17, systems.size(), "number of systems");
+        assertEquals(18, systems.size(), "number of systems");
         int generatedTotal = 0;
         for (Map.Entry<String, JsonElement> e : systems.entrySet()) {
             JsonObject s = e.getValue().getAsJsonObject();
@@ -84,8 +84,18 @@ class GeneratedRecipesTest {
                 JsonObject r = resource(pathOf(id));
                 String actualType = r.get("type").getAsString();
                 boolean wrapped = actualType.equals("btcf:conditional");
-                assertEquals(wrapped ? "btcf:conditional" : type, actualType, id);
-                if (type.startsWith("btcf:")) {
+                boolean woolShaped = actualType.equals("btcf:wool_shaped") && type.equals("minecraft:crafting_shaped");
+                if (type.equals("btcf:custom_crafting")) {
+                    checkCustomGrid(id, r);
+                    checkIds(id, r);
+                    checked++;
+                    continue;
+                }
+                assertEquals(wrapped ? "btcf:conditional" : woolShaped ? "btcf:wool_shaped" : type, actualType, id);
+                if (woolShaped) {
+                    assertTrue(Set.of("armor", "block").contains(r.get("colour_mode").getAsString()), id);
+                    checkVanillaGrid(id, r);
+                } else if (type.startsWith("btcf:")) {
                     assertTrue(orders.add(r.get("order").getAsInt()), id + ": duplicate order");
                     checkCustom(type, id, r);
                 } else if (wrapped) {
@@ -105,7 +115,8 @@ class GeneratedRecipesTest {
 
     private static void checkVanillaGrid(String id, JsonObject r) {
         assertTrue(r.has("result"), id);
-        if (r.get("type").getAsString().equals("minecraft:crafting_shaped")) {
+        String t = r.get("type").getAsString();
+        if (t.equals("minecraft:crafting_shaped") || t.equals("btcf:wool_shaped")) {
             JsonArray pattern = r.getAsJsonArray("pattern");
             assertTrue(pattern.size() >= 1 && pattern.size() <= 3, id + " pattern height");
             Set<Character> used = new HashSet<>();
@@ -126,6 +137,18 @@ class GeneratedRecipesTest {
             int n = r.getAsJsonArray("ingredients").size();
             assertTrue(n >= 1 && n <= 9, id + " ingredients");
         }
+    }
+
+    private static void checkCustomGrid(String id, JsonObject r) {
+        switch (r.get("type").getAsString()) {
+            case "btcf:knitting" -> {
+                assertTrue(r.has("needles") && r.has("wool") && r.has("result"), id);
+                assertEquals(599, r.get("damage").getAsInt(), id);
+            }
+            case "btcf:fishing_rod_baiting" -> assertTrue(r.has("rod") && r.has("bait") && r.has("result"), id);
+            default -> throw new AssertionError(id + ": unknown custom crafting type " + r.get("type"));
+        }
+        assertTrue(r.has("conditions"), id + " must wait for its items");
     }
 
     private static void checkCustom(String type, String id, JsonObject r) {
@@ -220,11 +243,67 @@ class GeneratedRecipesTest {
     }
 
     @Test
-    void deferredCustomClassesAreListed() throws IOException {
-        JsonArray d = manifest().getAsJsonArray("deferred_custom_classes");
+    void customClassesAreAllImplemented() throws IOException {
+        JsonArray d = manifest().getAsJsonArray("custom_classes");
         assertTrue(d.size() >= 5, "custom recipe classes must be listed, not dropped silently");
         List<String> names = new java.util.ArrayList<>();
         d.forEach(x -> names.add(x.getAsJsonObject().get("class").getAsString()));
         assertTrue(names.contains("KnittingRecipe") && names.contains("FishingRodBaitingRecipe"));
+        // the five shaped rows with a result class are emitted as btcf:wool_shaped, not as plain shaped recipes
+        long woolShaped = d.asList().stream().filter(x -> x.getAsJsonObject().has("colour_mode")).count();
+        assertEquals(5, woolShaped);
+        JsonObject systems = manifest().getAsJsonObject("systems");
+        int found = 0;
+        for (JsonElement id : systems.getAsJsonObject("shaped-crafting").getAsJsonArray("ids")) {
+            if (resource(pathOf(id.getAsString())).get("type").getAsString().equals("btcf:wool_shaped")) {
+                found++;
+            }
+        }
+        assertEquals(5, found);
+        assertEquals(2, systems.getAsJsonObject("custom-crafting").getAsJsonArray("ids").size());
+    }
+
+    private static final Set<String> EMPTY_IN_BTW = Set.of("btcf:wolf_foods/low_quality", "btcf:pig_foods/low_quality",
+            "btcf:pig_foods/high_quality", "btcf:herbivore_foods/high_quality");
+
+    @Test
+    void tagFilesMatchTheTagDataAndParse() throws IOException {
+        JsonObject tags = manifest().getAsJsonObject("tags");
+        JsonArray ids = tags.getAsJsonArray("ids");
+        assertEquals(tags.get("count").getAsInt(), ids.size());
+        assertEquals(276, ids.size(), "BTWTags: 260 fields plus 16 coloured dyes");
+        // data/tags.json is what tools/extract_tags.py read from BTWTags
+        JsonObject data;
+        try (Reader r = Files.newBufferedReader(Path.of("data", "tags.json"), StandardCharsets.UTF_8)) {
+            data = JsonParser.parseReader(r).getAsJsonObject();
+        }
+        assertEquals(ids.size(), data.getAsJsonArray("tags").size());
+        Set<String> have = new HashSet<>();
+        int members = 0;
+        for (JsonElement idEl : ids) {
+            String id = idEl.getAsString();
+            have.add(id);
+            JsonObject t = resource("/data/btcf/tags/items/" + id.substring("btcf:".length()) + ".json");
+            JsonArray values = t.getAsJsonArray("values");
+            if (values.isEmpty()) {
+                // empty in BTW's own source (read from BTWTags): the mob thread may fill them
+                assertTrue(EMPTY_IN_BTW.contains(id), id + " has no members");
+            }
+            for (JsonElement v : values) {
+                String ref = v.isJsonObject() ? v.getAsJsonObject().get("id").getAsString() : v.getAsString();
+                check(id, ref.startsWith("#") ? ref.substring(1) : ref);
+                if (v.isJsonObject()) {
+                    assertFalse(v.getAsJsonObject().get("required").getAsBoolean(), id + ": btcf entries must be optional");
+                } else {
+                    assertFalse(ref.startsWith("btcf:"), id + ": btcf entry without required=false");
+                }
+                members++;
+            }
+        }
+        assertTrue(members > 900, "members " + members);
+        // every tag a recipe names has a file
+        for (String used : manifest().getAsJsonObject("btcf_tags_referenced").keySet()) {
+            assertTrue(have.contains(used), "recipe names tag without file: " + used);
+        }
     }
 }

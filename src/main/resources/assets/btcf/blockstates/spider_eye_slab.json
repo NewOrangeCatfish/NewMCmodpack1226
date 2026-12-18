@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "btcf:block/spider_eye_slab"
+  },
+  "type=top": {
+   "model": "btcf:block/spider_eye_slab_top"
+  },
+  "type=double": {
+   "model": "btcf:block/spider_eye_slab_double"
+  }
+ }
+}

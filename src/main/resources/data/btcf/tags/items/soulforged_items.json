@@ -1,0 +1,28 @@
+{
+ "values": [
+  {
+   "id": "#btcf:armor/steel",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/sfs_tools",
+   "required": false
+  },
+  {
+   "id": "btcf:steel_armor_plate",
+   "required": false
+  },
+  {
+   "id": "btcf:steel_nugget",
+   "required": false
+  },
+  {
+   "id": "btcf:soulforged_steel_ingot",
+   "required": false
+  },
+  {
+   "id": "btcf:soulforged_steel_block",
+   "required": false
+  }
+ ]
+}

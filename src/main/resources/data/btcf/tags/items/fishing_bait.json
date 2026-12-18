@@ -1,0 +1,18 @@
+{
+ "values": [
+  {
+   "id": "btcf:creeper_oysters",
+   "required": false
+  },
+  {
+   "id": "btcf:bat_wing",
+   "required": false
+  },
+  {
+   "id": "btcf:witch_wart",
+   "required": false
+  },
+  "minecraft:spider_eye",
+  "minecraft:rotten_flesh"
+ ]
+}

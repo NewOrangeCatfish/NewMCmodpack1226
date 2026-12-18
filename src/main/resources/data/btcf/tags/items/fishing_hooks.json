@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "btcf:bone_fish_hook",
+   "required": false
+  },
+  {
+   "id": "btcf:iron_nugget",
+   "required": false
+  }
+ ]
+}

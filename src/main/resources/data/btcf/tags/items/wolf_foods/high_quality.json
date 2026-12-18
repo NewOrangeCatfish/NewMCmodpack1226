@@ -1,0 +1,40 @@
+{
+ "values": [
+  {
+   "id": "btcf:tasty_sandwich",
+   "required": false
+  },
+  {
+   "id": "btcf:steak_and_potatoes",
+   "required": false
+  },
+  {
+   "id": "btcf:ham_and_eggs",
+   "required": false
+  },
+  {
+   "id": "btcf:pork_dinner",
+   "required": false
+  },
+  {
+   "id": "btcf:steak_dinner",
+   "required": false
+  },
+  {
+   "id": "btcf:cooked_kebab",
+   "required": false
+  },
+  {
+   "id": "btcf:chicken_soup",
+   "required": false
+  },
+  {
+   "id": "btcf:raw_kebab",
+   "required": false
+  },
+  {
+   "id": "btcf:hearty_stew",
+   "required": false
+  }
+ ]
+}

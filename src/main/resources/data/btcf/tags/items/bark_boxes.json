@@ -1,4 +1,20 @@
 {
-  "replace": false,
-  "values": []
+ "values": [
+  {
+   "id": "btcf:oak_bark_box",
+   "required": false
+  },
+  {
+   "id": "btcf:spruce_bark_box",
+   "required": false
+  },
+  {
+   "id": "btcf:birch_bark_box",
+   "required": false
+  },
+  {
+   "id": "btcf:jungle_bark_box",
+   "required": false
+  }
+ ]
 }

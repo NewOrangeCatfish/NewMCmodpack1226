@@ -1,0 +1,17 @@
+{
+ "values": [
+  "minecraft:stone",
+  {
+   "id": "btcf:mid_strata_stone",
+   "required": false
+  },
+  {
+   "id": "btcf:deep_strata_stone",
+   "required": false
+  },
+  {
+   "id": "btcf:white_stone_block",
+   "required": false
+  }
+ ]
+}

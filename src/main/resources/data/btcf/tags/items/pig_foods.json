@@ -1,0 +1,25 @@
+{
+ "values": [
+  {
+   "id": "#btcf:pig_foods/low_quality",
+   "required": false
+  },
+  {
+   "id": "#btcf:pig_foods/high_quality",
+   "required": false
+  },
+  {
+   "id": "#btcf:vegetables",
+   "required": false
+  },
+  {
+   "id": "btcf:kibble",
+   "required": false
+  },
+  {
+   "id": "btcf:wheat",
+   "required": false
+  },
+  "minecraft:carrot_on_a_stick"
+ ]
+}

@@ -3,7 +3,7 @@
  "order": 36,
  "inputs": [
   {
-   "tag": "forge:dyes/blue"
+   "tag": "btcf:dyes/blue"
   },
   {
    "item": "minecraft:white_carpet",

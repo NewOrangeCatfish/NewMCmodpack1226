@@ -8,7 +8,7 @@
  ],
  "key": {
   "#": {
-   "item": "btcf:deep_strata_stone_brick"
+   "item": "btcf:deep_strata_stone_bricks"
   },
   "S": {
    "item": "btcf:deep_strata_stone_brick_siding"
@@ -27,15 +27,15 @@
  "conditions": [
   {
    "type": "forge:item_exists",
-   "item": "btcf:deep_strata_stone_brick"
-  },
-  {
-   "type": "forge:item_exists",
    "item": "btcf:deep_strata_stone_brick_pedestal"
   },
   {
    "type": "forge:item_exists",
    "item": "btcf:deep_strata_stone_brick_siding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deep_strata_stone_bricks"
   }
  ]
 }

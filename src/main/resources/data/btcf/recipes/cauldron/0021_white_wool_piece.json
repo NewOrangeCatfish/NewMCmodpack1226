@@ -3,7 +3,7 @@
  "order": 21,
  "inputs": [
   {
-   "tag": "forge:dyes/black"
+   "tag": "btcf:dyes/black"
   },
   {
    "item": "btcf:black_wool_piece",

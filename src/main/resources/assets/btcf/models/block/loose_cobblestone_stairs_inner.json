@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/inner_stairs",
+ "textures": {
+  "bottom": "btcf:block/loose_cobblestone",
+  "top": "btcf:block/loose_cobblestone",
+  "side": "btcf:block/loose_cobblestone"
+ }
+}

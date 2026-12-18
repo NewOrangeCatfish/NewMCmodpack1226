@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:mid_strata_cobblestone_slab"
+  },
+  {
+   "item": "btcf:mid_strata_cobblestone_slab"
+  }
+ ],
+ "result": {
+  "item": "btcf:mid_strata_cobblestone"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mid_strata_cobblestone"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mid_strata_cobblestone_slab"
+  }
+ ]
+}

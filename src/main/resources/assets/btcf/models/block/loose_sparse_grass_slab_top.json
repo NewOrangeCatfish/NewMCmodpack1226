@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab_top",
+ "textures": {
+  "bottom": "btcf:block/loose_grass_slab",
+  "top": "btcf:block/loose_grass_slab",
+  "side": "btcf:block/loose_grass_slab"
+ }
+}

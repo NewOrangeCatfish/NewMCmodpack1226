@@ -1,0 +1,29 @@
+{
+ "values": [
+  "minecraft:leather_boots",
+  "minecraft:chainmail_boots",
+  "minecraft:iron_boots",
+  "minecraft:golden_boots",
+  "minecraft:diamond_boots",
+  {
+   "id": "btcf:wool_boots",
+   "required": false
+  },
+  {
+   "id": "btcf:padded_boots",
+   "required": false
+  },
+  {
+   "id": "btcf:tanned_leather_boots",
+   "required": false
+  },
+  {
+   "id": "btcf:gimp_boots",
+   "required": false
+  },
+  {
+   "id": "btcf:plate_boots",
+   "required": false
+  }
+ ]
+}

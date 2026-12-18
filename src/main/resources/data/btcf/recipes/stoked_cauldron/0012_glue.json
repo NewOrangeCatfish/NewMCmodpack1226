@@ -3,7 +3,7 @@
  "order": 12,
  "inputs": [
   {
-   "tag": "forge:books",
+   "tag": "btcf:books",
    "count": 2
   }
  ],

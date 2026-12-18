@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "btcf:block/hamper",
+  "top": "btcf:block/hamper_top",
+  "bottom": "btcf:block/hamper_bottom"
+ }
+}

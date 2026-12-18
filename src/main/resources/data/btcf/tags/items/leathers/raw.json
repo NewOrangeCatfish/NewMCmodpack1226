@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:leather",
+  {
+   "id": "btcf:cut_leather",
+   "required": false
+  }
+ ]
+}

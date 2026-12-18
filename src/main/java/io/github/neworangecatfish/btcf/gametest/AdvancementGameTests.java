@@ -123,4 +123,44 @@ public class AdvancementGameTests {
         helper.assertTrue(done(p, server, id), "killed_dragon done after the dragon-killed hook");
         helper.succeed();
     }
+
+    /** The villager trade hook: a real BtcfVillager trade fires villager_trade with its profession and level. */
+    @GameTest(template = "empty")
+    public static void villagerTradeFiresHook(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer p = newPlayer(helper);
+        var v = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.villager.BtcfVillagers.VILLAGER.get(),
+                new net.minecraft.core.BlockPos(1, 2, 1));
+        v.setVillagerData(v.getVillagerData()
+                .setProfession(io.github.neworangecatfish.btcf.villager.BtcfVillagers.PROFESSION.get("butcher").get()).setLevel(1));
+        String id = "btcf:automation/traded_with_butcher";
+        helper.assertFalse(done(p, server, id), "not done at the start");
+        v.setTradingPlayer(p);
+        award(p, server, "btcf:automation/cure_villager"); // prerequisite chain
+        v.notifyTrade(new net.minecraft.world.item.trading.MerchantOffer(
+                new ItemStack(Items.EMERALD), new ItemStack(Items.BREAD), 4, 1, 0.0F));
+        helper.assertTrue(done(p, server, id), "traded_with_butcher done after a trade with a butcher");
+        helper.succeed();
+    }
+
+    /** stoke_fire: a bellows blowing on fire over a lit hibachi credits the players near the fire. */
+    @GameTest(template = "empty")
+    public static void bellowsStokeFiresHook(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer p = newPlayer(helper);
+        net.minecraft.server.level.ServerLevel level = helper.getLevel();
+        net.minecraft.core.BlockPos fire = helper.absolutePos(new net.minecraft.core.BlockPos(2, 3, 2));
+        p.setPos(fire.getX() + 2, fire.getY(), fire.getZ());
+        level.addNewPlayer(p);
+        level.setBlock(fire.below(), io.github.neworangecatfish.btcf.heat.HeatRegistry.HIBACHI.get().defaultBlockState()
+                .setValue(io.github.neworangecatfish.btcf.heat.block.HibachiBlock.LIT, true), 3);
+        level.setBlock(fire, net.minecraft.world.level.block.Blocks.FIRE.defaultBlockState(), 3);
+        award(p, server, "btcf:iron_age/craft_bellows");
+        award(p, server, "btcf:iron_age/craft_hibachi");
+        boolean stoked = io.github.neworangecatfish.btcf.heat.block.BellowsBlock.stoke(level, fire);
+        level.removePlayerImmediately(p, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+        helper.assertTrue(stoked, "fire over a lit hibachi becomes stoked fire");
+        helper.assertTrue(done(p, server, "btcf:iron_age/stoke_fire"), "stoke_fire achievement done for the nearby player");
+        helper.succeed();
+    }
 }

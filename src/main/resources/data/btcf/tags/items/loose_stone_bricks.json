@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "btcf:loose_stone_brick",
+   "required": false
+  },
+  {
+   "id": "btcf:loose_mid_strata_stone_brick",
+   "required": false
+  },
+  {
+   "id": "btcf:loose_deep_strata_stone_brick",
+   "required": false
+  },
+  {
+   "id": "btcf:loose_white_stone_brick",
+   "required": false
+  }
+ ]
+}

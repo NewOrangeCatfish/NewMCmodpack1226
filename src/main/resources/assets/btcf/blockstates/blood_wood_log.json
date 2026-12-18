@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "btcf:block/blood_wood_log"
+  },
+  "axis=z": {
+   "model": "btcf:block/blood_wood_log",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "btcf:block/blood_wood_log",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

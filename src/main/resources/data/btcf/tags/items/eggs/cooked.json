@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "btcf:hard_boiled_egg",
+   "required": false
+  },
+  {
+   "id": "btcf:fried_egg",
+   "required": false
+  }
+ ]
+}

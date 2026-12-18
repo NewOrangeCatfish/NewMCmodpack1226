@@ -7,13 +7,13 @@
   "category": "misc",
   "ingredients": [
    {
-    "tag": "btcf:low_quality_tool_handles"
+    "tag": "btcf:tool_handles/low_quality"
    },
    {
     "tag": "btcf:loose_rocks"
    },
    {
-    "tag": "forge:string"
+    "tag": "btcf:strings"
    }
   ],
   "result": {
@@ -39,7 +39,14 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:low_quality_tool_handles"
+    "tag": "btcf:strings"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:tool_handles/low_quality"
    }
   }
  ]

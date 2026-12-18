@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "btcf:white_wool_slab",
+   "required": false
+  },
+  {
+   "id": "#btcf:wool_slabs/colored",
+   "required": false
+  }
+ ]
+}

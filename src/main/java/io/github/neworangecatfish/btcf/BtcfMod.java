@@ -2,24 +2,30 @@ package io.github.neworangecatfish.btcf;
 
 import com.mojang.logging.LogUtils;
 import io.github.neworangecatfish.btcf.config.BtcfConfig;
+import io.github.neworangecatfish.btcf.difficulty.DifficultyRecipeConditions;
+import io.github.neworangecatfish.btcf.net.BtcfNetwork;
 import io.github.neworangecatfish.btcf.heat.HeatRegistry;
 import io.github.neworangecatfish.btcf.machine.MachineRegistry;
 import io.github.neworangecatfish.btcf.mob.BtcfMobs;
 import io.github.neworangecatfish.btcf.power.PowerRegistry;
+import io.github.neworangecatfish.btcf.registry.BtcfRegistries;
 import io.github.neworangecatfish.btcf.villager.BtcfVillagers;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
-/** Mod entry point. Registries: {@code power.PowerRegistry}, {@code heat.HeatRegistry}, {@code mob.BtcfMobs}, {@code villager.BtcfVillagers}. */
+/** Mod entry point. Registries: {@code registry.BtcfRegistries}, {@code power.PowerRegistry}, {@code heat.HeatRegistry}, {@code mob.BtcfMobs}, {@code villager.BtcfVillagers}. */
 @Mod(BtcfInfo.MOD_ID)
 public class BtcfMod {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     public BtcfMod() {
         BtcfConfig.register(ModLoadingContext.get());
+        BtcfNetwork.register();
+        DifficultyRecipeConditions.registerAll();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
+        BtcfRegistries.register(bus); // BTW blocks and items from the spec (registry package)
         PowerRegistry.register(bus);
         HeatRegistry.register(bus);
         BtcfMobs.register(bus);

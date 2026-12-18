@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "#btcf:rails/detector/wooden",
+   "required": false
+  },
+  {
+   "id": "#btcf:rails/detector/stone",
+   "required": false
+  },
+  {
+   "id": "#btcf:rails/detector/metal",
+   "required": false
+  }
+ ]
+}

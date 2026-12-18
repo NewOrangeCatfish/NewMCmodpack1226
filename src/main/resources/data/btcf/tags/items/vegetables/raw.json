@@ -1,0 +1,9 @@
+{
+ "values": [
+  {
+   "id": "btcf:carrot",
+   "required": false
+  },
+  "minecraft:potato"
+ ]
+}

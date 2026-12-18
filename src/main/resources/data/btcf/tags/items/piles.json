@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "#btcf:piles/ore",
+   "required": false
+  },
+  {
+   "id": "#btcf:piles/soil",
+   "required": false
+  },
+  {
+   "id": "btcf:clay_pile",
+   "required": false
+  }
+ ]
+}

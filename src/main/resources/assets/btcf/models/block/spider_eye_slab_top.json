@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab_top",
+ "textures": {
+  "bottom": "btcf:block/spider_eye_block",
+  "top": "btcf:block/spider_eye_block",
+  "side": "btcf:block/spider_eye_block"
+ }
+}

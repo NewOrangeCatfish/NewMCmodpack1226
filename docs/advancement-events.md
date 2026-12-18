@@ -35,11 +35,11 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 | `sheep_dive_bomb` | A sheep dive-bombs. Hook in BTW: SheepEntity. | - | - | 1: sheep_dive_bomb | **needs a hook** from the feature thread |
 | `squid_transforms_into_ghast` | A squid turns into a ghast. Hook in BTW: BTWSquidEntity (BTW). | - | - | 1: squid_transforms_into_ghast | **needs a hook** from the feature thread |
 | `steel_beacon_respawn` | The player respawns at a steel beacon. Hook in BTW: PlayerManager. | `cross_dimension` | - | 1: steel_beacon_respawn_across_dimensions | **needs a hook** from the feature thread |
-| `stoke_fire` | Fire is stoked into a stoked fire block. Hook in BTW: StokedFireBlock (BTW). | - | - | 1: stoke_fire | **needs a hook** from the feature thread |
+| `stoke_fire` | Fire is stoked into a stoked fire block. Hook in BTW: StokedFireBlock (BTW). | - | - | 1: stoke_fire | **done (AdvancementHooks or VanillaEventHooks)** |
 | `summon_wither` | A wither is built. Hook in BTW: UrnEntity (BTW). | - | - | 1: summon_wither | **done (AdvancementHooks or VanillaEventHooks)** |
 | `tool_placed` | The player stores a tool in a block (ctrl right click, BTW's place-tool). Replaces BTW's ItemUsedEvent test. | - | - | 1: place_tool | **needs a hook** from the feature thread |
 | `toss_the_milk` | The player throws milk at a villager. Hook in BTW: VillagerEntity. | - | - | 1: toss_the_milk | **needs a hook** from the feature thread |
 | `use_locator_pile` | The player uses a locator pile item (stack recorded). Hook in BTW: LocatorPileItem (BTW). | - | yes | 2: use_emerald_pile, use_diamond_pile | **needs a hook** from the feature thread |
-| `villager_trade` | The player trades with a villager (BTW EntityInteractedEvent with a villager); `profession` and trade `level`. | `level`, `profession` | - | 10: traded_with_butcher, max_level_butcher, traded_with_priest, max_level_priest, ... | **needs a hook** from the feature thread |
+| `villager_trade` | The player trades with a villager (BTW EntityInteractedEvent with a villager); `profession` and trade `level`. | `level`, `profession` | - | 10: traded_with_butcher, max_level_butcher, traded_with_priest, max_level_priest, ... | **done (AdvancementHooks or VanillaEventHooks)** |
 
-Totals: 37 event names (item_obtained included), 27 need a hook still.
+Totals: 37 event names (item_obtained included), 25 need a hook still.

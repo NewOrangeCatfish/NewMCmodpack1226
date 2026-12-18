@@ -8,7 +8,7 @@
  ],
  "key": {
   "S": {
-   "tag": "btcf:fine_strings"
+   "tag": "btcf:strings/fine"
   },
   "T": {
    "item": "minecraft:stick"
@@ -25,7 +25,7 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:fine_strings"
+    "tag": "btcf:strings/fine"
    }
   }
  ]

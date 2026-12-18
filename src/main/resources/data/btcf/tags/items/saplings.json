@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#btcf:saplings/small",
+   "required": false
+  },
+  {
+   "id": "#btcf:saplings/mature",
+   "required": false
+  }
+ ]
+}
