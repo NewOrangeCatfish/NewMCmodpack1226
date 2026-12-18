@@ -1,0 +1,17 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 18,
+ "inputs": [
+  {
+   "item": "minecraft:porkchop"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:tallow"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

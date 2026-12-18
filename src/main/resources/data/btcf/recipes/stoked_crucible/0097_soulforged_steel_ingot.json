@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 97,
+ "inputs": [
+  {
+   "item": "btcf:plate_breastplate"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:soulforged_steel_ingot",
+   "count": 14
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

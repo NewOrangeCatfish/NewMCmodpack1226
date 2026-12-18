@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  " X ",
+  " X "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:quartz_siding"
+  },
+  "X": {
+   "item": "btcf:quartz_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:quartz_table",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:quartz_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:quartz_siding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:quartz_table"
+  }
+ ]
+}

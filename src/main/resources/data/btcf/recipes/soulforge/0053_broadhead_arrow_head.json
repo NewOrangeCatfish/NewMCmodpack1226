@@ -1,0 +1,23 @@
+{
+ "type": "btcf:soulforge",
+ "order": 53,
+ "shaped": true,
+ "pattern": [
+  " # ",
+  " # ",
+  "###",
+  " # "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:steel_nugget"
+  }
+ },
+ "result": {
+  "item": "btcf:broadhead_arrow_head",
+  "count": 2
+ },
+ "btcf": {
+  "source": "SoulforgeRecipeList.addRecipes"
+ }
+}

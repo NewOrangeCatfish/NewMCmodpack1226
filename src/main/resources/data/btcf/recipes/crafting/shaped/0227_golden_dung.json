@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ggg",
+  "gDg",
+  "ggg"
+ ],
+ "key": {
+  "D": {
+   "item": "btcf:dung"
+  },
+  "g": {
+   "item": "minecraft:gold_nugget"
+  }
+ },
+ "result": {
+  "item": "btcf:golden_dung"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:dung"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:golden_dung"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 0,
+ "inputs": [
+  {
+   "item": "minecraft:poppy"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:red_dye",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "MillstoneRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "type": "btcf:loom",
+ "order": 6,
+ "inputs": [
+  {
+   "item": "btcf:fabric"
+  },
+  {
+   "tag": "btcf:wools"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:padding"
+  }
+ ],
+ "btcf": {
+  "source": "LoomRecipeList.addRecipes"
+ }
+}

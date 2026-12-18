@@ -1,0 +1,19 @@
+{
+ "type": "btcf:kiln",
+ "order": 20,
+ "input": {
+  "blocks": [
+   "btcf:uncooked_cookies_block"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:cookie",
+   "count": 8
+  }
+ ],
+ "cook_time_multiplier": 1,
+ "btcf": {
+  "source": "KilnRecipeList.addRecipes"
+ }
+}

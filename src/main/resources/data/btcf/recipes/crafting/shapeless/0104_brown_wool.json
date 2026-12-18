@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:brown_wool_slab"
+  },
+  {
+   "item": "btcf:brown_wool_slab"
+  }
+ ],
+ "result": {
+  "item": "minecraft:brown_wool"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoolAndKnittingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:brown_wool_slab"
+  }
+ ]
+}

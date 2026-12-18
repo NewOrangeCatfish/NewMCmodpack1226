@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:rotten_flesh_block"
+  }
+ ],
+ "result": {
+  "item": "minecraft:rotten_flesh",
+  "count": 9
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addClusteredRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:rotten_flesh_block"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 15,
+ "inputs": [
+  {
+   "item": "minecraft:zombie_head"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:rotten_flesh",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "MillstoneRecipeList.addRecipes"
+ }
+}

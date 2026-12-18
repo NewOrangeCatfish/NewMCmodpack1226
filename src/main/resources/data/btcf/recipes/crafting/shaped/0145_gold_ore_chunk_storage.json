@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:gold_ore_chunk"
+  }
+ },
+ "result": {
+  "item": "btcf:gold_ore_chunk_storage"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addOreRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gold_ore_chunk"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gold_ore_chunk_storage"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "type": "btcf:loom",
+ "order": 3,
+ "inputs": [
+  {
+   "item": "btcf:hemp_fibers",
+   "count": 9
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:fabric"
+  }
+ ],
+ "btcf": {
+  "source": "LoomRecipeList.addRecipes"
+ }
+}

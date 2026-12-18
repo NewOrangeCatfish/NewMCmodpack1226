@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#",
+  "#"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:mid_strata_stone_brick_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:mid_strata_stone_brick_siding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mid_strata_stone_brick_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mid_strata_stone_brick_siding"
+  }
+ ]
+}

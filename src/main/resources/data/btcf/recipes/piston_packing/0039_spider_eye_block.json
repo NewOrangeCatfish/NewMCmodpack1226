@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 39,
+ "inputs": [
+  {
+   "item": "minecraft:spider_eye",
+   "count": 16
+  }
+ ],
+ "output_block": "btcf:spider_eye_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "forge:dyes/yellow"
+  },
+  {
+   "item": "btcf:vase"
+  }
+ ],
+ "result": {
+  "item": "btcf:yellow_vase"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addDyeRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:vase"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:yellow_vase"
+  }
+ ]
+}

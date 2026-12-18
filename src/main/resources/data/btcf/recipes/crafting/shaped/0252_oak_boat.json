@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "# #",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:high_efficiency_wood_sidings"
+  }
+ },
+ "result": {
+  "item": "minecraft:oak_boat"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:high_efficiency_wood_sidings"
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:creeper_oysters"
+  },
+  {
+   "item": "btcf:red_mushroom"
+  },
+  {
+   "item": "minecraft:rotten_flesh"
+  }
+ ],
+ "result": {
+  "item": "btcf:stump_remover",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:creeper_oysters"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:red_mushroom"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stump_remover"
+  }
+ ]
+}

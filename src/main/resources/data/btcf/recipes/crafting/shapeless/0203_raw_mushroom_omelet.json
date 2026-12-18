@@ -1,0 +1,39 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:brown_mushroom"
+  },
+  {
+   "item": "btcf:brown_mushroom"
+  },
+  {
+   "item": "btcf:brown_mushroom"
+  },
+  {
+   "item": "btcf:raw_egg"
+  }
+ ],
+ "result": {
+  "item": "btcf:raw_mushroom_omelet",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:brown_mushroom"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:raw_egg"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:raw_mushroom_omelet"
+  }
+ ]
+}

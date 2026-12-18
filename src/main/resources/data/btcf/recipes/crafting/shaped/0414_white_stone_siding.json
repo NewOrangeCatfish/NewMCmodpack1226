@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#",
+  "#"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:white_stone_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:white_stone_siding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_siding"
+  }
+ ]
+}

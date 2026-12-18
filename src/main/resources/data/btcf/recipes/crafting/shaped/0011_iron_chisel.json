@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "XX",
+  "XX"
+ ],
+ "key": {
+  "X": {
+   "item": "btcf:iron_nugget"
+  }
+ },
+ "result": {
+  "item": "btcf:iron_chisel"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addEarlyGameRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:iron_chisel"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:iron_nugget"
+  }
+ ]
+}

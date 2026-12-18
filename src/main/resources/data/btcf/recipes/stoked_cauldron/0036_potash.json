@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 36,
+ "inputs": [
+  {
+   "item": "btcf:straw",
+   "count": 16
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:potash"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

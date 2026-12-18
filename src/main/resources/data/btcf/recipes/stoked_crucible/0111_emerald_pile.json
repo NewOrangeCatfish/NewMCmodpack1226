@@ -1,0 +1,22 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 111,
+ "inputs": [
+  {
+   "item": "minecraft:emerald"
+  },
+  {
+   "item": "btcf:soul_sand_pile",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:emerald_pile",
+   "count": 8
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

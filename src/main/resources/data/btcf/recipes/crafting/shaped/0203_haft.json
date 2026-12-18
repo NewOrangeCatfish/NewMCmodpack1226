@@ -1,0 +1,47 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "Y",
+  "X",
+  "#"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:wooden_mouldings"
+  },
+  "X": {
+   "item": "btcf:glue"
+  },
+  "Y": {
+   "item": "btcf:leather_strap"
+  }
+ },
+ "result": {
+  "item": "btcf:haft"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:glue"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:haft"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:leather_strap"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_mouldings"
+   }
+  }
+ ]
+}

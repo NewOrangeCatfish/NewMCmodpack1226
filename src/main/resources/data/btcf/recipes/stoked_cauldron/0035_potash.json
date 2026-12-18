@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 35,
+ "inputs": [
+  {
+   "tag": "btcf:barks",
+   "count": 64
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:potash"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

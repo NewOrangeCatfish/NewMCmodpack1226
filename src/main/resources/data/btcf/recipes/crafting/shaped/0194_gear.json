@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " X ",
+  "X#X",
+  " X "
+ ],
+ "key": {
+  "#": {
+   "tag": "minecraft:logs"
+  },
+  "X": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "btcf:gear",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gear"
+  }
+ ]
+}

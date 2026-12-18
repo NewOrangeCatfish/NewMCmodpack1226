@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:stone_piece"
+  },
+  {
+   "item": "btcf:stone_piece"
+  },
+  {
+   "item": "btcf:stone_piece"
+  },
+  {
+   "item": "btcf:stone_piece"
+  }
+ ],
+ "result": {
+  "item": "btcf:loose_cobblestone_slab"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_cobblestone_slab"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_piece"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#",
+  "X"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:nethercoal"
+  },
+  "X": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "btcf:infinite_unlit_torch"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addTorchRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:infinite_unlit_torch"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nethercoal"
+  }
+ ]
+}

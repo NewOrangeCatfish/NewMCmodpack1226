@@ -1,0 +1,20 @@
+{
+ "type": "btcf:saw",
+ "order": 38,
+ "input": {
+  "blocks": [
+   "minecraft:jungle_stairs"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:jungle_siding"
+  },
+  {
+   "item": "btcf:jungle_moulding"
+  }
+ ],
+ "btcf": {
+  "source": "SawRecipeList.addRecipes"
+ }
+}

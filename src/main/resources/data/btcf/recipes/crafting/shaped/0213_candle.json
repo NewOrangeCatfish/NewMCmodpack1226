@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "H",
+  "T"
+ ],
+ "key": {
+  "H": {
+   "item": "btcf:hemp_fibers"
+  },
+  "T": {
+   "item": "btcf:tallow"
+  }
+ },
+ "result": {
+  "item": "btcf:candle",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:candle"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:hemp_fibers"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:tallow"
+  }
+ ]
+}

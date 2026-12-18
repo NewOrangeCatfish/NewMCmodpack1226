@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 41,
+ "inputs": [
+  {
+   "item": "minecraft:rotten_flesh",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:rotten_flesh_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

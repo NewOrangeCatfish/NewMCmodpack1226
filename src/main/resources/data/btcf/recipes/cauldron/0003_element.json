@@ -1,0 +1,23 @@
+{
+ "type": "btcf:cauldron",
+ "order": 3,
+ "inputs": [
+  {
+   "item": "minecraft:blaze_powder"
+  },
+  {
+   "item": "minecraft:redstone"
+  },
+  {
+   "tag": "forge:string"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:element"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

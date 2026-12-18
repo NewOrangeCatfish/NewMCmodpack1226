@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#S#",
+  "#X#",
+  "#S#"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:paper"
+  },
+  "X": {
+   "item": "minecraft:compass"
+  },
+  "S": {
+   "item": "btcf:soul_urn"
+  }
+ },
+ "result": {
+  "item": "minecraft:map"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:soul_urn"
+  }
+ ]
+}

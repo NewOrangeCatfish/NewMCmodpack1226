@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "# #"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:raw_leathers"
+  }
+ },
+ "result": {
+  "item": "minecraft:leather_helmet"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:raw_leathers"
+   }
+  }
+ ]
+}

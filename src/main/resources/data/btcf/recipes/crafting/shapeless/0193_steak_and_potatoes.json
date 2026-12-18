@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "btcf:cooked_potatoes"
+  },
+  {
+   "item": "btcf:cooked_cheval"
+  }
+ ],
+ "result": {
+  "item": "btcf:steak_and_potatoes",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:cooked_cheval"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:steak_and_potatoes"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:cooked_potatoes"
+   }
+  }
+ ]
+}

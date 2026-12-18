@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:thatch"
+  }
+ },
+ "result": {
+  "item": "btcf:straw",
+  "count": 9
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:straw"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:thatch"
+  }
+ ]
+}

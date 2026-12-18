@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:dirt"
+  }
+ },
+ "result": {
+  "item": "btcf:dirt_slab",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addDirtRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:dirt_slab"
+  }
+ ]
+}

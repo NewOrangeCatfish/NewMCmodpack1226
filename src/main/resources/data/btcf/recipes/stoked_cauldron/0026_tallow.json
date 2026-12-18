@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 26,
+ "inputs": [
+  {
+   "item": "btcf:cooked_cheval",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:tallow"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

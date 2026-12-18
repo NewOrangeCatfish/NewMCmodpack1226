@@ -1,0 +1,29 @@
+{
+ "type": "btcf:cauldron",
+ "order": 113,
+ "inputs": [
+  {
+   "item": "btcf:brown_mushroom",
+   "count": 3
+  },
+  {
+   "item": "minecraft:milk_bucket"
+  },
+  {
+   "item": "minecraft:bowl",
+   "count": 2
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:mushroom_stew",
+   "count": 2
+  },
+  {
+   "item": "minecraft:bucket"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

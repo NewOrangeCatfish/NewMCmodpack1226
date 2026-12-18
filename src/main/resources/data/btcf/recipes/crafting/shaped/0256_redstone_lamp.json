@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#X#",
+  "III"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:redstone_torch"
+  },
+  "X": {
+   "item": "minecraft:clock"
+  },
+  "I": {
+   "tag": "btcf:stone_brick_items"
+  }
+ },
+ "result": {
+  "item": "minecraft:redstone_lamp"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:stone_brick_items"
+   }
+  }
+ ]
+}

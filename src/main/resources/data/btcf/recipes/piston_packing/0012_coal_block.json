@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 12,
+ "inputs": [
+  {
+   "item": "minecraft:coal",
+   "count": 9
+  }
+ ],
+ "output_block": "minecraft:coal_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

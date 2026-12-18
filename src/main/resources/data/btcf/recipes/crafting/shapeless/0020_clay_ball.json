@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:clay_pile"
+  },
+  {
+   "item": "btcf:clay_pile"
+  }
+ ],
+ "result": {
+  "item": "minecraft:clay_ball"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addEarlyGameRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:clay_pile"
+  }
+ ]
+}

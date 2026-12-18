@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 28,
+ "inputs": [
+  {
+   "item": "btcf:mid_strata_stone_piece",
+   "count": 8
+  }
+ ],
+ "output_block": "btcf:loose_mid_strata_cobblestone",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

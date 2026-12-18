@@ -1,0 +1,43 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CBC",
+  "SES",
+  "SSS"
+ ],
+ "key": {
+  "S": {
+   "item": "btcf:soulforged_steel_ingot"
+  },
+  "C": {
+   "item": "btcf:white_candle"
+  },
+  "E": {
+   "item": "minecraft:enchanting_table"
+  },
+  "B": {
+   "item": "minecraft:bone"
+  }
+ },
+ "result": {
+  "item": "btcf:infernal_enchanter"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:infernal_enchanter"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:soulforged_steel_ingot"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_candle"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "#X#",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:paper"
+  },
+  "X": {
+   "item": "minecraft:map"
+  }
+ },
+ "result": {
+  "item": "minecraft:map"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ }
+}

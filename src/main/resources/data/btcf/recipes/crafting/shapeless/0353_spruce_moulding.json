@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:spruce_corner"
+  },
+  {
+   "item": "btcf:spruce_corner"
+  }
+ ],
+ "result": {
+  "item": "btcf:spruce_moulding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:spruce_corner"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:spruce_moulding"
+  }
+ ]
+}

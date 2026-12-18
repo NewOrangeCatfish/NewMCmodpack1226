@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "btcf:block/cauldron"
+    },
+    "facing=east": {
+      "model": "btcf:block/cauldron"
+    },
+    "facing=south": {
+      "model": "btcf:block/cauldron"
+    },
+    "facing=west": {
+      "model": "btcf:block/cauldron"
+    }
+  }
+}

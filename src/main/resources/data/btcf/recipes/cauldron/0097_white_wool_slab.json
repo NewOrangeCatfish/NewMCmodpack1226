@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 97,
+ "inputs": [
+  {
+   "item": "btcf:potash"
+  },
+  {
+   "tag": "btcf:colored_wool_slab_blocks",
+   "count": 16
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:white_wool_slab",
+   "count": 16
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

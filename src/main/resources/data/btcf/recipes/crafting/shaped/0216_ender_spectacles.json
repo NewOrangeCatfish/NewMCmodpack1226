@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "OSO"
+ ],
+ "key": {
+  "S": {
+   "item": "btcf:leather_strap"
+  },
+  "O": {
+   "item": "btcf:ocular_of_ender"
+  }
+ },
+ "result": {
+  "item": "btcf:ender_spectacles"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:ender_spectacles"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:leather_strap"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:ocular_of_ender"
+  }
+ ]
+}

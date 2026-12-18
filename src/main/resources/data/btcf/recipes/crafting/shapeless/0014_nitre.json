@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:nitre_slab"
+  }
+ ],
+ "result": {
+  "item": "btcf:nitre",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addClusteredRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nitre"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nitre_slab"
+  }
+ ]
+}

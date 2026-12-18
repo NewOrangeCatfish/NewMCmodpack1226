@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:feather"
+  },
+  {
+   "item": "minecraft:stick"
+  },
+  {
+   "tag": "forge:string"
+  },
+  {
+   "item": "btcf:broadhead_arrow_head"
+  }
+ ],
+ "result": {
+  "item": "btcf:broadhead_arrow",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:broadhead_arrow"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:broadhead_arrow_head"
+  }
+ ]
+}

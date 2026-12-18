@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 21,
+ "inputs": [
+  {
+   "item": "btcf:soulforged_steel_ingot",
+   "count": 16
+  }
+ ],
+ "output_block": "btcf:soulforged_steel_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

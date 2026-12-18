@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 41,
+ "inputs": [
+  {
+   "tag": "forge:dyes/purple"
+  },
+  {
+   "item": "btcf:black_wool_piece",
+   "count": 32
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:lime_wool_piece",
+   "count": 32
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

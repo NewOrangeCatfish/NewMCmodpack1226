@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:mashed_melon"
+  }
+ ],
+ "result": {
+  "item": "minecraft:melon_seeds",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addEarlyGameRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mashed_melon"
+  }
+ ]
+}

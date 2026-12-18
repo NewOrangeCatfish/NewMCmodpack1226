@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " # ",
+  "#W#",
+  " # "
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:wools"
+  },
+  "W": {
+   "item": "btcf:wicker_block"
+  }
+ },
+ "result": {
+  "item": "minecraft:white_wool"
+ },
+ "btcf": {
+  "custom_class": "WoolBlockRecipe",
+  "source": "CraftingRecipeList.addWoolAndKnittingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wicker_block"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wools"
+   }
+  }
+ ]
+}

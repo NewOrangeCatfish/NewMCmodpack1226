@@ -1,0 +1,17 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 74,
+ "inputs": [
+  {
+   "item": "btcf:diamond_armor_plate"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:diamond_ingot"
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

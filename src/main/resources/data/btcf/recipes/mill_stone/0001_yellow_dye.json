@@ -1,0 +1,18 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 1,
+ "inputs": [
+  {
+   "item": "minecraft:dandelion"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:yellow_dye",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "MillstoneRecipeList.addRecipes"
+ }
+}

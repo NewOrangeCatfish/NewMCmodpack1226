@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:jungle_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:jungle_bench",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:jungle_bench"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:jungle_moulding"
+  }
+ ]
+}

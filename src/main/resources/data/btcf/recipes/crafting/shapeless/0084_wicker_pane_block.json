@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:grate_pane"
+  },
+  {
+   "item": "btcf:wicker_pane"
+  }
+ ],
+ "result": {
+  "item": "btcf:wicker_pane_block"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWickerRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:grate_pane"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wicker_pane"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wicker_pane_block"
+  }
+ ]
+}

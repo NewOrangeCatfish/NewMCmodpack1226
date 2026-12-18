@@ -1,0 +1,23 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 52,
+ "inputs": [
+  {
+   "item": "minecraft:potion",
+   "nbt": "{Potion:\"minecraft:water\"}"
+  },
+  {
+   "item": "btcf:flour",
+   "count": 2
+  }
+ ],
+ "output_block": "btcf:uncooked_bread_block",
+ "secondary_outputs": [
+  {
+   "item": "minecraft:glass_bottle"
+  }
+ ],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

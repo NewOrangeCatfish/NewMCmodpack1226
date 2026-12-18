@@ -1,0 +1,46 @@
+{
+ "type": "btcf:conditional",
+ "condition": "CanMakeEasyStoneTools",
+ "must_be": false,
+ "recipe": {
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+   {
+    "tag": "btcf:low_quality_tool_handles"
+   },
+   {
+    "tag": "btcf:loose_rocks"
+   },
+   {
+    "tag": "forge:string"
+   }
+  ],
+  "result": {
+   "item": "minecraft:stone_shovel"
+  }
+ },
+ "btcf": {
+  "condition": {
+   "difficulty_parameter": "CanMakeEasyStoneTools",
+   "must_be": false
+  },
+  "source": "CraftingRecipeList.addStoneToolRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:loose_rocks"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:low_quality_tool_handles"
+   }
+  }
+ ]
+}

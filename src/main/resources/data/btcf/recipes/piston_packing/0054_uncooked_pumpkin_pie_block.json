@@ -1,0 +1,24 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 54,
+ "inputs": [
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "btcf:fresh_pumpkin"
+  },
+  {
+   "item": "btcf:raw_egg"
+  },
+  {
+   "item": "btcf:flour",
+   "count": 3
+  }
+ ],
+ "output_block": "btcf:uncooked_pumpkin_pie_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "type": "btcf:hopper_filtering",
+ "order": 2,
+ "input": {
+  "item": "btcf:mashed_melon"
+ },
+ "filter": {
+  "blocks": [
+   "btcf:wicker_pane_block"
+  ]
+ },
+ "hopper_output": {
+  "item": "minecraft:melon_seeds",
+  "count": 2
+ },
+ "soul_recipe": false,
+ "btcf": {
+  "source": "HopperRecipeList.addRecipes"
+ }
+}
