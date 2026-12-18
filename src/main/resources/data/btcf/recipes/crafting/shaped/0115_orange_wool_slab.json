@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:orange_wool"
+  }
+ },
+ "result": {
+  "item": "btcf:orange_wool_slab",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoolAndKnittingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:orange_wool_slab"
+  }
+ ]
+}

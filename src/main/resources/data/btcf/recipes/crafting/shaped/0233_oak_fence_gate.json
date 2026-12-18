@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#W#",
+  "#W#"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:stick"
+  },
+  "W": {
+   "tag": "minecraft:planks"
+  }
+ },
+ "result": {
+  "item": "minecraft:oak_fence_gate"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ }
+}

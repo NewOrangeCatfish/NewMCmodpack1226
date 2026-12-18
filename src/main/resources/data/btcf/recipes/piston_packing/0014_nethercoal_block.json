@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 14,
+ "inputs": [
+  {
+   "item": "btcf:nethercoal",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:nethercoal_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

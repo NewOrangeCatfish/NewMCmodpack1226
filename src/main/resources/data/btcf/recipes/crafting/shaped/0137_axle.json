@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#X#"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:high_efficiency_wood_mouldings"
+  },
+  "X": {
+   "item": "btcf:rope"
+  }
+ },
+ "result": {
+  "item": "btcf:axle"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addMechanicalRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:axle"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:rope"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:high_efficiency_wood_mouldings"
+   }
+  }
+ ]
+}

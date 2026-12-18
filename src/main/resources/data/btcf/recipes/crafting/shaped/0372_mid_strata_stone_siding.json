@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:mid_strata_stone"
+  }
+ },
+ "result": {
+  "item": "btcf:mid_strata_stone_siding",
+  "count": 6
+ },
+ "btcf": {
+  "unlock": {
+   "default_until_achievement": "CRAFT_SAW"
+  },
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mid_strata_stone"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mid_strata_stone_siding"
+  }
+ ]
+}

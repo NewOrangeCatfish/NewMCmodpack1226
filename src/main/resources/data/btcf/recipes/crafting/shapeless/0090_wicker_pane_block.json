@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:legacy_wicker_pane"
+  }
+ ],
+ "result": {
+  "item": "btcf:wicker_pane_block"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWickerRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:legacy_wicker_pane"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wicker_pane_block"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 12,
+ "inputs": [
+  {
+   "tag": "forge:books",
+   "count": 2
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:glue"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

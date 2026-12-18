@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "XXX"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:padding"
+  },
+  "X": {
+   "tag": "btcf:wooden_sidings"
+  }
+ },
+ "result": {
+  "item": "minecraft:red_bed"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:padding"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_sidings"
+   }
+  }
+ ]
+}

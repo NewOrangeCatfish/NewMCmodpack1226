@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:jungle_corner"
+  },
+  {
+   "item": "btcf:jungle_corner"
+  }
+ ],
+ "result": {
+  "item": "btcf:jungle_moulding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:jungle_corner"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:jungle_moulding"
+  }
+ ]
+}

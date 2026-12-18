@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:dung_earth"
+  }
+ ],
+ "result": {
+  "item": "btcf:dung",
+  "count": 9
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:dung"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:dung_earth"
+  }
+ ]
+}

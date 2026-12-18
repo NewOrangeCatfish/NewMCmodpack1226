@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:bone_slab"
+  },
+  {
+   "item": "btcf:bone_slab"
+  }
+ ],
+ "result": {
+  "item": "btcf:bone_block"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addClusteredRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:bone_block"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:bone_slab"
+  }
+ ]
+}

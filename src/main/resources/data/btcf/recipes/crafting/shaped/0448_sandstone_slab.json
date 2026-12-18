@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:sandstone_moulding"
+  }
+ },
+ "result": {
+  "item": "minecraft:sandstone_slab"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sandstone_moulding"
+  }
+ ]
+}

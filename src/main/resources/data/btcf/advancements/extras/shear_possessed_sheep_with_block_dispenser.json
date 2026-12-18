@@ -1,0 +1,39 @@
+{
+  "parent": "btcf:extras/possess_sheep",
+  "display": {
+    "icon": {
+      "item": "minecraft:dispenser"
+    },
+    "title": {
+      "translate": "advancements.btcf.extras.shear_possessed_sheep_with_block_dispenser.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.extras.shear_possessed_sheep_with_block_dispenser.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "entity_eaten_by_block_dispenser",
+        "facts": {
+          "entity": "minecraft:sheep",
+          "fully_possessed": "true",
+          "airborne": "true"
+        },
+        "requires": [
+          "btcf:extras/possess_sheep"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

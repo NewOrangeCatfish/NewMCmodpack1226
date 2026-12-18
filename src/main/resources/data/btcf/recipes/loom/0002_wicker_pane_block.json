@@ -1,0 +1,22 @@
+{
+ "type": "btcf:loom",
+ "order": 2,
+ "inputs": [
+  {
+   "item": "minecraft:stick",
+   "count": 4
+  },
+  {
+   "item": "minecraft:sugar_cane",
+   "count": 4
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:wicker_pane_block"
+  }
+ ],
+ "btcf": {
+  "source": "LoomRecipeList.addRecipes"
+ }
+}

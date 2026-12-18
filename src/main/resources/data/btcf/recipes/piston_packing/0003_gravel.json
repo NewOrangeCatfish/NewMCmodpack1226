@@ -1,0 +1,18 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 3,
+ "inputs": [
+  {
+   "item": "btcf:gravel_pile",
+   "count": 8
+  }
+ ],
+ "output_block": "minecraft:gravel",
+ "secondary_outputs": [],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_PISTON"
+  },
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

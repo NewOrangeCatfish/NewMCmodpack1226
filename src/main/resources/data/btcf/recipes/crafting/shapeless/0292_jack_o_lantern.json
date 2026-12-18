@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:carved_pumpkin"
+  },
+  {
+   "tag": "btcf:candles"
+  }
+ ],
+ "result": {
+  "item": "btcf:jack_o_lantern"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:carved_pumpkin"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:jack_o_lantern"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:candles"
+   }
+  }
+ ]
+}

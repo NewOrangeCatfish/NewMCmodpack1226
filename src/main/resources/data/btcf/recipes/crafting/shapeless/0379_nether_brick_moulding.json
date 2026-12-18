@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:nether_brick_corner"
+  },
+  {
+   "item": "btcf:nether_brick_corner"
+  }
+ ],
+ "result": {
+  "item": "btcf:nether_brick_moulding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nether_brick_corner"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nether_brick_moulding"
+  }
+ ]
+}

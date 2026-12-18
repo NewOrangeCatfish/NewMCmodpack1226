@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:yellow_wool"
+  }
+ },
+ "result": {
+  "item": "btcf:yellow_wool_slab",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoolAndKnittingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:yellow_wool_slab"
+  }
+ ]
+}

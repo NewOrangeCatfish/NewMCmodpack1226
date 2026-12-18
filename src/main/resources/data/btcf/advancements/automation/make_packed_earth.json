@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:automation/craft_piston",
+  "display": {
+    "icon": {
+      "item": "minecraft:dirt"
+    },
+    "title": {
+      "translate": "advancements.btcf.automation.make_packed_earth.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.automation.make_packed_earth.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "piston_pack",
+        "facts": {
+          "block": "btcf:packed_earth"
+        },
+        "requires": [
+          "btcf:automation/craft_piston"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

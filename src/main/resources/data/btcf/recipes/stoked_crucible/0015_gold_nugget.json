@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 15,
+ "inputs": [
+  {
+   "item": "btcf:redstone_latch"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:gold_nugget",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

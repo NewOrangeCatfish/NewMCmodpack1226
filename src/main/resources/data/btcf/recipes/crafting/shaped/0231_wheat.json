@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:hay_block"
+  }
+ },
+ "result": {
+  "item": "btcf:wheat",
+  "count": 9
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wheat"
+  }
+ ]
+}

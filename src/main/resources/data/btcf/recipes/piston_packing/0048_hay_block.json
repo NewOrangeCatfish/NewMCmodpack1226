@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 48,
+ "inputs": [
+  {
+   "item": "btcf:wheat",
+   "count": 9
+  }
+ ],
+ "output_block": "minecraft:hay_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

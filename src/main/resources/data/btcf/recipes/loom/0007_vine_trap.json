@@ -1,0 +1,18 @@
+{
+ "type": "btcf:loom",
+ "order": 7,
+ "inputs": [
+  {
+   "item": "minecraft:vine",
+   "count": 3
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:vine_trap"
+  }
+ ],
+ "btcf": {
+  "source": "LoomRecipeList.addRecipes"
+ }
+}

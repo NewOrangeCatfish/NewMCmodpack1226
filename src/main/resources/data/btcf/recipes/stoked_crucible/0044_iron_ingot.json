@@ -1,0 +1,22 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 44,
+ "inputs": [
+  {
+   "item": "minecraft:iron_door"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 4
+  },
+  {
+   "item": "minecraft:gold_nugget",
+   "count": 4
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 6,
+ "inputs": [
+  {
+   "item": "btcf:potash"
+  },
+  {
+   "item": "btcf:hellfire_dust",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:nether_sludge",
+   "count": 8
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

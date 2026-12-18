@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:wicker_block"
+  }
+ },
+ "result": {
+  "item": "btcf:wicker_slab",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWickerRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wicker_block"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wicker_slab"
+  }
+ ]
+}

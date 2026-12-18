@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:mid_strata_stone_siding"
+  },
+  {
+   "item": "btcf:mid_strata_stone_siding"
+  }
+ ],
+ "result": {
+  "item": "btcf:mid_strata_stone"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mid_strata_stone"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mid_strata_stone_siding"
+  }
+ ]
+}

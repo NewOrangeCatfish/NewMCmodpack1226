@@ -1,0 +1,18 @@
+{
+ "type": "btcf:kiln",
+ "order": 3,
+ "input": {
+  "blocks": [
+   "btcf:iron_ore_chunk_block"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:iron_nugget"
+  }
+ ],
+ "cook_time_multiplier": 8,
+ "btcf": {
+  "source": "KilnRecipeList.addRecipes"
+ }
+}

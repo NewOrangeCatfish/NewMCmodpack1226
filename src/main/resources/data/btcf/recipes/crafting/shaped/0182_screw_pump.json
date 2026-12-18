@@ -1,0 +1,61 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "XGX",
+  "WSW",
+  "WgW"
+ ],
+ "key": {
+  "W": {
+   "tag": "btcf:wooden_sidings"
+  },
+  "g": {
+   "item": "btcf:gear"
+  },
+  "S": {
+   "item": "btcf:screw"
+  },
+  "G": {
+   "item": "btcf:grate_pane"
+  },
+  "X": {
+   "item": "btcf:glue"
+  }
+ },
+ "result": {
+  "item": "btcf:screw_pump"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gear"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:glue"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:grate_pane"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:screw"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:screw_pump"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_sidings"
+   }
+  }
+ ]
+}

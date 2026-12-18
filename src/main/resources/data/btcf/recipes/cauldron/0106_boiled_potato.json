@@ -1,0 +1,17 @@
+{
+ "type": "btcf:cauldron",
+ "order": 106,
+ "inputs": [
+  {
+   "item": "minecraft:potato"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:boiled_potato"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

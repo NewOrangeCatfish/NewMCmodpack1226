@@ -1,0 +1,39 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "#X#",
+  "#R#"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:stone_brick_items"
+  },
+  "X": {
+   "item": "minecraft:bow"
+  },
+  "R": {
+   "item": "btcf:redstone_latch"
+  }
+ },
+ "result": {
+  "item": "minecraft:dispenser"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:redstone_latch"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:stone_brick_items"
+   }
+  }
+ ]
+}

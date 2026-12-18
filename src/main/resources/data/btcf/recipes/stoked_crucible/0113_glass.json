@@ -1,0 +1,22 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 113,
+ "inputs": [
+  {
+   "item": "minecraft:quartz"
+  },
+  {
+   "item": "minecraft:sand",
+   "count": 16
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:glass",
+   "count": 8
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

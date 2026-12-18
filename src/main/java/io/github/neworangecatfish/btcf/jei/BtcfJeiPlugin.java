@@ -1,0 +1,198 @@
+package io.github.neworangecatfish.btcf.jei;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.recipe.BtcfRecipe;
+import io.github.neworangecatfish.btcf.recipe.BtcfRecipeTypes;
+import io.github.neworangecatfish.btcf.recipe.BtcfRecipes;
+import io.github.neworangecatfish.btcf.recipe.BulkRecipe;
+import io.github.neworangecatfish.btcf.recipe.BulkSystem;
+import io.github.neworangecatfish.btcf.recipe.HopperFilteringRecipe;
+import io.github.neworangecatfish.btcf.recipe.ItemRef;
+import io.github.neworangecatfish.btcf.recipe.KilnRecipe;
+import io.github.neworangecatfish.btcf.recipe.LogChoppingRecipe;
+import io.github.neworangecatfish.btcf.recipe.PistonPackingRecipe;
+import io.github.neworangecatfish.btcf.recipe.SawRecipe;
+import io.github.neworangecatfish.btcf.recipe.SoulforgeRecipe;
+import io.github.neworangecatfish.btcf.recipe.TurntableRecipe;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+import mezz.jei.api.IModPlugin;
+import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.category.IRecipeCategory;
+import mezz.jei.api.registration.IRecipeCategoryRegistration;
+import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
+
+/**
+ * Shows all btcf recipe types in JEI. JEI is an OPTIONAL dependency (compileOnly): only JEI loads this class, so the mod
+ * runs without JEI. Nothing else in the mod may reference mezz.jei.
+ */
+@JeiPlugin
+public class BtcfJeiPlugin implements IModPlugin {
+    private static final int SLOT = 18;
+    private final List<Cat<?>> cats = new ArrayList<>();
+
+    @Override
+    public ResourceLocation getPluginUid() {
+        return new ResourceLocation(BtcfInfo.MOD_ID, "recipes");
+    }
+
+    /** What a recipe looks like: input slots (each a list of alternatives), output stacks, input grid width. */
+    record View(List<List<ItemStack>> inputs, List<ItemStack> outputs, int inputCols) {
+    }
+
+    private static List<ItemStack> alt(ItemRef r) {
+        return r.displayStacks();
+    }
+
+    private <T extends BtcfRecipe> void add(IGuiHelper gui, String path, String title, ItemLike icon, Class<T> cls,
+                                            net.minecraft.world.item.crafting.RecipeType<T> type, Function<T, View> view) {
+        cats.add(new Cat<>(gui, RecipeType.create(BtcfInfo.MOD_ID, path, cls), title, icon, type, view));
+    }
+
+    @Override
+    public void registerCategories(IRecipeCategoryRegistration reg) {
+        IGuiHelper gui = reg.getJeiHelpers().getGuiHelper();
+        cats.clear();
+        addBulk(gui, BulkSystem.CAULDRON, "Cauldron", Items.CAULDRON);
+        addBulk(gui, BulkSystem.STOKED_CAULDRON, "Stoked Cauldron", Items.CAULDRON);
+        addBulk(gui, BulkSystem.CRUCIBLE, "Crucible", Items.CAULDRON);
+        addBulk(gui, BulkSystem.STOKED_CRUCIBLE, "Stoked Crucible", Items.CAULDRON);
+        addBulk(gui, BulkSystem.MILL_STONE, "Mill Stone", Items.GRINDSTONE);
+        addBulk(gui, BulkSystem.LOOM, "Loom", Items.LOOM);
+        add(gui, "kiln", "Kiln", Items.BRICKS, KilnRecipe.class, BtcfRecipeTypes.KILN,
+                r -> new View(List.of(r.input().displayStacks()), r.outputs(), 1));
+        add(gui, "saw", "Saw", Items.STONECUTTER, SawRecipe.class, BtcfRecipeTypes.SAW,
+                r -> new View(List.of(r.input().displayStacks()), r.outputs(), 1));
+        add(gui, "turntable", "Turntable", Items.JUKEBOX, TurntableRecipe.class, BtcfRecipeTypes.TURNTABLE,
+                r -> new View(List.of(r.input().displayStacks()), r.outputs(), 1));
+        add(gui, "piston_packing", "Piston Packing", Items.PISTON, PistonPackingRecipe.class, BtcfRecipeTypes.PISTON_PACKING,
+                r -> new View(r.inputs().stream().map(BtcfJeiPlugin::alt).toList(), r.outputs(), 3));
+        add(gui, "hopper_filtering", "Hopper Filtering", Items.HOPPER, HopperFilteringRecipe.class, BtcfRecipeTypes.HOPPER_FILTERING,
+                r -> new View(List.of(alt(r.input()), r.filter().displayStacks()), r.outputs(), 2));
+        add(gui, "soulforge", "Soulforge", Items.ANVIL, SoulforgeRecipe.class, BtcfRecipeTypes.SOULFORGE, BtcfJeiPlugin::soulforgeView);
+        add(gui, "log_chopping", "Log Chopping", Items.IRON_AXE, LogChoppingRecipe.class, BtcfRecipeTypes.LOG_CHOPPING,
+                r -> new View(List.of(alt(r.input())), r.outputs(), 1));
+        reg.addRecipeCategories(cats.toArray(new IRecipeCategory<?>[0]));
+    }
+
+    private void addBulk(IGuiHelper gui, BulkSystem s, String title, ItemLike icon) {
+        add(gui, s.path(), title, icon, BulkRecipe.class, BtcfRecipeTypes.BULK.get(s),
+                r -> new View(r.inputs().stream().map(BtcfJeiPlugin::alt).toList(), r.outputs(), 3));
+    }
+
+    private static View soulforgeView(SoulforgeRecipe r) {
+        List<List<ItemStack>> in = new ArrayList<>();
+        if (r.isShaped()) {
+            for (int y = 0; y < SoulforgeRecipe.SIZE; y++) {
+                for (int x = 0; x < SoulforgeRecipe.SIZE; x++) {
+                    String row = y < r.pattern().size() ? r.pattern().get(y) : "";
+                    char c = x < row.length() ? row.charAt(x) : ' ';
+                    ItemRef ref = r.key().get(c);
+                    in.add(c == ' ' || ref == null ? List.of() : alt(ref));
+                }
+            }
+        } else {
+            r.ingredients().forEach(i -> in.add(alt(i)));
+        }
+        return new View(in, r.outputs(), SoulforgeRecipe.SIZE);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    @Override
+    public void registerRecipes(IRecipeRegistration reg) {
+        var level = Minecraft.getInstance().level;
+        if (level == null) {
+            return;
+        }
+        for (Cat c : cats) {
+            List<BtcfRecipe> list = (List) BtcfRecipes.ordered(level, c.type);
+            reg.addRecipes(c.jeiType, list);
+        }
+    }
+
+    /** One generic category: inputs on the left in a grid, an arrow, outputs on the right. */
+    private static final class Cat<T extends BtcfRecipe> implements IRecipeCategory<T> {
+        private final IGuiHelper gui;
+        private final RecipeType<T> jeiType;
+        private final Component title;
+        private final IDrawable icon;
+        private final net.minecraft.world.item.crafting.RecipeType<T> type;
+        private final Function<T, View> view;
+
+        Cat(IGuiHelper gui, RecipeType<T> jeiType, String title, ItemLike icon, net.minecraft.world.item.crafting.RecipeType<T> type,
+            Function<T, View> view) {
+            this.gui = gui;
+            this.jeiType = jeiType;
+            this.title = Component.literal(title);
+            this.icon = gui.createDrawableItemLike(icon);
+            this.type = type;
+            this.view = view;
+        }
+
+        @Override
+        public RecipeType<T> getRecipeType() {
+            return jeiType;
+        }
+
+        @Override
+        public Component getTitle() {
+            return title;
+        }
+
+        @Override
+        public int getWidth() {
+            return 4 * SLOT + 30 + 3 * SLOT;
+        }
+
+        @Override
+        public int getHeight() {
+            return 4 * SLOT + 4;
+        }
+
+        @Override
+        public IDrawable getIcon() {
+            return icon;
+        }
+
+        @Override
+        public void setRecipe(IRecipeLayoutBuilder b, T recipe, IFocusGroup focuses) {
+            View v = view.apply(recipe);
+            int cols = Math.max(1, v.inputCols());
+            for (int i = 0; i < v.inputs().size(); i++) {
+                List<ItemStack> alts = v.inputs().get(i);
+                var slot = b.addSlot(RecipeIngredientRole.INPUT, (i % cols) * SLOT, (i / cols) * SLOT);
+                if (!alts.isEmpty()) {
+                    slot.addItemStacks(alts);
+                }
+            }
+            int ox = 4 * SLOT + 30;
+            for (int i = 0; i < v.outputs().size(); i++) {
+                b.addSlot(RecipeIngredientRole.OUTPUT, ox + (i % 3) * SLOT, (i / 3) * SLOT).addItemStack(v.outputs().get(i));
+            }
+        }
+
+        @Override
+        public void draw(T recipe, mezz.jei.api.gui.ingredient.IRecipeSlotsView slots, net.minecraft.client.gui.GuiGraphics g, double mx,
+                         double my) {
+            gui.getRecipeArrow().draw(g, 4 * SLOT + 4, SLOT / 2);
+        }
+
+        @Override
+        public ResourceLocation getRegistryName(T recipe) {
+            return recipe.getId();
+        }
+    }
+}

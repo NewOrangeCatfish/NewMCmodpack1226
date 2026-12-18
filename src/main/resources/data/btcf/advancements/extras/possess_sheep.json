@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:extras/possess_entity",
+  "display": {
+    "icon": {
+      "item": "minecraft:white_wool"
+    },
+    "title": {
+      "translate": "advancements.btcf.extras.possess_sheep.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.extras.possess_sheep.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "possession",
+        "facts": {
+          "entity": "minecraft:sheep"
+        },
+        "requires": [
+          "btcf:extras/possess_entity"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

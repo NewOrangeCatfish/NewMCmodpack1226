@@ -1,0 +1,39 @@
+{
+  "parent": "btcf:iron_age/craft_diamond_ingot",
+  "display": {
+    "icon": {
+      "item": "minecraft:diamond_chestplate"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.equip_diamond_armor.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.equip_diamond_armor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "equip_armor",
+        "item": {
+          "tags": [
+            "btcf:diamond_armor"
+          ]
+        },
+        "requires": [
+          "btcf:iron_age/craft_diamond_ingot"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

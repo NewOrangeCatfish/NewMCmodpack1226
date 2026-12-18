@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:bricks"
+  },
+  "S": {
+   "item": "btcf:brick_siding"
+  }
+ },
+ "result": {
+  "item": "btcf:brick_pedestal",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType",
+  "notes": [
+   "slot count 8 ignored"
+  ]
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:brick_pedestal"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:brick_siding"
+  }
+ ]
+}

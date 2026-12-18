@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 88,
+ "inputs": [
+  {
+   "tag": "forge:dyes/lime"
+  },
+  {
+   "item": "minecraft:terracotta",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:lime_terracotta",
+   "count": 8
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

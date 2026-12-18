@@ -1,0 +1,368 @@
+"""Id mapping for the recipe generator (tools/generate_recipes.py).
+
+Maps BTW CE 3.1.1 recipe names (1.6.4 era, with numeric metadata) to Minecraft 1.20.1 / btcf ids.
+Everything here is a CONVENTION of the recipe thread, not a decision of the blocks/items threads. Whoever registers
+a block or item under another id edits this file (or the OVERRIDES table) and re-runs the generator.
+
+Result of a lookup is a Ref: dict with exactly one of
+  {"id": "ns:path"}           one registry item (a block item has the block's id)
+  {"any": ["ns:a", "ns:b"]}   any of several items
+  {"tag": "ns:path"}          an item tag
+and optionally "nbt" (SNBT string) and "unresolved": true when no rule matched and a placeholder id was made.
+"""
+import re
+
+ANY = 32767
+
+# 1.6.4 colour order of wool, carpet, stained clay (meta -> colour)
+WOOL = ["white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
+        "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"]
+# 1.6.4 dye metadata -> colour (0 ink sac ... 15 bone meal)
+DYE = ["black", "red", "green", "brown", "blue", "purple", "cyan", "light_gray",
+       "gray", "pink", "lime", "yellow", "light_blue", "magenta", "orange", "white"]
+DYE_ITEM = {"black": "minecraft:ink_sac", "brown": "minecraft:cocoa_beans", "blue": "minecraft:lapis_lazuli",
+            "white": "minecraft:bone_meal"}
+WOOD = ["oak", "spruce", "birch", "jungle", "blood_wood"]  # BTW wood types 0..4 (4 = blood wood)
+
+# Yarn 1.6.4 name -> 1.20.1 id, same for item and block use. Kind-specific entries: "item:name" / "block:name".
+V = {
+    "activator_rail": "activator_rail", "anvil_block": "anvil", "arrow": "arrow", "baked_potato": "baked_potato",
+    "bed": "red_bed", "birch_stairs": "birch_stairs", "blaze_powder": "blaze_powder", "blaze_rod": "blaze_rod",
+    "boat": "oak_boat", "bone": "bone", "book": "book", "bookshelf": "bookshelf", "bow": "bow", "bowl": "bowl",
+    "bread": "bread", "brewing_stand": "brewing_stand", "brick": "brick", "brick_stairs": "brick_stairs",
+    "bricks": "bricks", "brown_mushroom": "brown_mushroom", "bucket": "bucket", "cactus": "cactus", "cake": "cake",
+    "carrot_on_a_stick": "carrot_on_a_stick", "carrots": "carrot", "cauldron": "cauldron",
+    "chain_boots": "chainmail_boots", "chain_chestplate": "chainmail_chestplate",
+    "chain_helmet": "chainmail_helmet", "chain_leggings": "chainmail_leggings", "chest": "chest",
+    "chicken": "chicken", "chicken_cooked": "cooked_chicken", "item:clay": "clay_ball", "block:clay": "clay",
+    "clock": "clock", "coal_block": "coal_block", "coal_ore": "coal_ore", "cobweb": "cobweb",
+    "comparator": "comparator", "compass": "compass", "cooked_porkchop": "cooked_porkchop", "cookie": "cookie",
+    "crafting_table": "crafting_table", "daylight_detector": "daylight_detector", "detector_rail": "detector_rail",
+    "diamond": "diamond", "diamond_axe": "diamond_axe", "diamond_block": "diamond_block",
+    "diamond_boots": "diamond_boots", "diamond_chestplate": "diamond_chestplate",
+    "diamond_helmet": "diamond_helmet", "diamond_hoe": "diamond_hoe", "diamond_horse_armor": "diamond_horse_armor",
+    "diamond_leggings": "diamond_leggings", "diamond_ore": "diamond_ore", "diamond_pickaxe": "diamond_pickaxe",
+    "diamond_shovel": "diamond_shovel", "diamond_sword": "diamond_sword", "dirt": "dirt",
+    "dispenser": "dispenser", "dropper": "dropper", "egg": "egg", "emerald": "emerald",
+    "emerald_block": "emerald_block", "emerald_ore": "emerald_ore", "enchanted_book": "enchanted_book",
+    "enchanting_table": "enchanting_table", "end_stone": "end_stone", "ender_pearl": "ender_pearl",
+    "eye_of_ender": "ender_eye", "feather": "feather", "fence_gate": "oak_fence_gate",
+    "fermented_spider_eye": "fermented_spider_eye", "fish": "cod", "fish_cooked": "cooked_cod",
+    "fishing_rod": "fishing_rod", "flint": "flint", "flint_and_steel": "flint_and_steel", "furnace": "furnace",
+    "glass_block": "glass", "glass_bottle": "glass_bottle", "glass_pane": "glass_pane", "glowstone": "glowstone",
+    "gold_axe": "golden_axe", "gold_block": "gold_block", "gold_boots": "golden_boots",
+    "gold_chestplate": "golden_chestplate", "gold_helmet": "golden_helmet", "gold_hoe": "golden_hoe",
+    "gold_horse_armor": "golden_horse_armor", "gold_ingot": "gold_ingot", "gold_leggings": "golden_leggings",
+    "gold_nugget": "gold_nugget", "gold_ore": "gold_ore", "gold_pickaxe": "golden_pickaxe",
+    "gold_shovel": "golden_shovel", "gold_sword": "golden_sword", "golden_carrot": "golden_carrot",
+    "gravel_block": "gravel", "gunpowder": "gunpowder", "hardened_clay": "terracotta", "hay": "hay_block",
+    "heavy_weighted_pressure_plate": "heavy_weighted_pressure_plate", "hopper": "hopper",
+    "iron_axe": "iron_axe", "iron_bars": "iron_bars", "iron_block": "iron_block", "iron_boots": "iron_boots",
+    "iron_chestplate": "iron_chestplate", "iron_door": "iron_door", "iron_helmet": "iron_helmet",
+    "iron_hoe": "iron_hoe", "iron_horse_armor": "iron_horse_armor", "iron_ingot": "iron_ingot",
+    "iron_leggings": "iron_leggings", "iron_ore": "iron_ore", "iron_pickaxe": "iron_pickaxe",
+    "iron_shovel": "iron_shovel", "iron_sword": "iron_sword", "item_frame": "item_frame",
+    "jack_o_lantern": "jack_o_lantern", "jukebox": "jukebox", "jungle_stairs": "jungle_stairs",
+    "ladder_block": "ladder", "lapis_block": "lapis_block", "lapis_ore": "lapis_ore",
+    "lava_bucket": "lava_bucket", "lead": "lead", "leather": "leather", "leather_boots": "leather_boots",
+    "leather_chestplate": "leather_chestplate", "leather_helmet": "leather_helmet",
+    "leather_leggings": "leather_leggings", "lever": "lever",
+    "light_weighted_pressure_plate": "light_weighted_pressure_plate", "lit_redstone_torch": "redstone_torch",
+    "map": "filled_map", "meat": "beef", "item:melon": "melon_slice", "block:melon": "melon",
+    "melon_seeds": "melon_seeds", "milk_bucket": "milk_bucket", "minecart": "minecart",
+    "minecart_chest": "chest_minecart", "minecart_furnace": "furnace_minecart",
+    "minecart_hopper": "hopper_minecart", "minecarttnt": "tnt_minecart", "mossy_cobblestone": "mossy_cobblestone",
+    "mushroom_stew": "mushroom_stew", "mycelium": "mycelium", "name_tag": "name_tag",
+    "nether_brick_fence": "nether_brick_fence", "nether_brick_stairs": "nether_brick_stairs",
+    "item:nether_bricks": "nether_brick", "block:nether_bricks": "nether_bricks", "nether_quartz": "quartz",
+    "nether_quartz_ore": "nether_quartz_ore", "nether_star": "nether_star", "nether_wart": "nether_wart",
+    "netherrack": "netherrack", "noteblock": "note_block", "obsidian": "obsidian", "paper": "paper",
+    "piston": "piston", "porkchop": "porkchop", "potato": "potato", "pumpkin": "pumpkin",
+    "pumpkin_pie": "pumpkin_pie", "pumpkin_seeds": "pumpkin_seeds", "quartz_block": "quartz_block",
+    "quartz_stairs": "quartz_stairs", "rail_block": "rail", "red_mushroom": "red_mushroom",
+    "redstone": "redstone", "redstone_block": "redstone_block", "redstone_lamp": "redstone_lamp",
+    "redstone_ore": "redstone_ore", "rotten_flesh": "rotten_flesh", "saddle": "saddle", "sand_block": "sand",
+    "sandstone": "sandstone", "sandstone_stairs": "sandstone_stairs", "shears": "shears", "sign": "oak_sign",
+    "slimeball": "slime_ball", "snow_block": "snow_block", "snow_layer": "snow", "snowball": "snowball",
+    "soulsand": "soul_sand", "spider_eye": "spider_eye", "spruce_stairs": "spruce_stairs",
+    "steak": "cooked_beef", "stick": "stick", "sticky_piston": "sticky_piston", "stone_axe": "stone_axe",
+    "stone_brick_stairs": "stone_brick_stairs", "stone_bricks": "cobblestone",  # Yarn 1.6.4 misnames: this is cobblestone
+    "stone_button": "stone_button", "stone_hoe": "stone_hoe", "stone_pickaxe": "stone_pickaxe",
+    "stone_pressure_plate": "stone_pressure_plate", "stone_shovel": "stone_shovel", "stone_stairs": "cobblestone_stairs",
+    "stone_sword": "stone_sword", "string": "string", "sugar": "sugar", "sugarcane": "sugar_cane", "tnt": "tnt",
+    "torch": "torch", "trapdoor": "oak_trapdoor", "trapped_chest": "trapped_chest",
+    "tripwire_hook": "tripwire_hook", "vine": "vine", "water_bucket": "water_bucket", "wheat": "wheat",
+    "wheat_seeds": "wheat_seeds", "wood_axe": "wooden_axe", "wood_hoe": "wooden_hoe",
+    "wood_pickaxe": "wooden_pickaxe", "wood_shovel": "wooden_shovel", "wood_sword": "wooden_sword",
+    "wooden_button": "oak_button", "wooden_door": "oak_door", "wooden_fence": "oak_fence",
+    "wooden_pressure_plate": "oak_pressure_plate", "wooden_stairs": "oak_stairs", "writable_book": "writable_book",
+    "yellow_flower": "dandelion", "empty_map": "map", "powered_rail": "powered_rail", "fire": "fire", "lit_redstone_torch_": "redstone_torch",
+}
+
+# name -> {meta: id or "#tag"}; ANY key = any metadata. Keys use the same kind prefixes as V.
+VM = {
+    "coal": {0: "coal", 1: "charcoal", ANY: "#minecraft:coals"},
+    "log": {0: "oak_log", 1: "spruce_log", 2: "birch_log", 3: "jungle_log", ANY: "#minecraft:logs"},
+    "planks": {0: "oak_planks", 1: "spruce_planks", 2: "birch_planks", 3: "jungle_planks",
+               4: "btcf:blood_wood_planks", ANY: "#minecraft:planks"},
+    "wooden_slab": {0: "oak_slab", 1: "spruce_slab", 2: "birch_slab", 3: "jungle_slab", 4: "btcf:blood_wood_slab",
+                    ANY: "#minecraft:wooden_slabs"},
+    "sapling": {0: "oak_sapling", 1: "spruce_sapling", 2: "birch_sapling", 3: "jungle_sapling",
+                ANY: "#minecraft:saplings"},
+    "red_flower": {0: "poppy", 1: "blue_orchid", 2: "allium", 3: "azure_bluet", 4: "red_tulip", 5: "orange_tulip",
+                   6: "white_tulip", 7: "pink_tulip", 8: "oxeye_daisy", ANY: "#minecraft:small_flowers"},
+    "skull": {0: "skeleton_skull", 1: "wither_skeleton_skull", 2: "zombie_head", 3: "player_head",
+              4: "creeper_head", 5: "dragon_head"},
+    "stone_block": {0: "stone", 1: "btcf:mid_strata_stone", 2: "btcf:deep_strata_stone", ANY: "stone"},
+    "stone_brick": {0: "stone_bricks", 1: "mossy_stone_bricks", 2: "cracked_stone_bricks", 3: "chiseled_stone_bricks",
+                    4: "btcf:mid_strata_stone_brick", 8: "btcf:deep_strata_stone_brick",
+                    7: "chiseled_stone_bricks", 11: "chiseled_stone_bricks"},
+    "mossy_cobblestone": {0: "mossy_cobblestone", 1: "btcf:mid_strata_mossy_cobblestone",
+                          2: "btcf:deep_strata_mossy_cobblestone"},
+    "cobblestone_wall": {0: "cobblestone_wall", 1: "mossy_cobblestone_wall",
+                         4: "btcf:mid_strata_cobblestone_wall", 5: "btcf:mid_strata_mossy_cobblestone_wall",
+                         8: "btcf:deep_strata_cobblestone_wall", 9: "btcf:deep_strata_mossy_cobblestone_wall"},
+    "stone_slab": {0: "stone_slab", 1: "sandstone_slab", 3: "cobblestone_slab", 4: "brick_slab",
+                   5: "stone_brick_slab", 6: "nether_brick_slab", 7: "quartz_slab"},
+    "sandstone": {0: "sandstone", ANY: "sandstone"},
+}
+
+BTW_ITEMS_DAMAGE_PROGRESS = {  # items whose meta is a progress/damage value, not a variant (meta dropped)
+    "boneCarving", "sinewExtractingBeef", "sinewExtractingWolf", "wickerWeaving", "webUntangling", "knitting",
+}
+
+# Explicit BTW overrides: "name" or "name#meta" -> id (already namespaced) or "#tag"
+OVERRIDES = {
+    "aestheticOpaque#0": "btcf:wicker_block", "aestheticOpaque#1": "btcf:dung_block",
+    "aestheticOpaque#2": "btcf:steel_block", "aestheticOpaque#3": "btcf:hellfire_block",
+    "aestheticOpaque#4": "btcf:padding_block", "aestheticOpaque#5": "btcf:soap_block",
+    "aestheticOpaque#6": "btcf:rope_block", "aestheticOpaque#7": "btcf:flint_block",
+    "aestheticOpaque#8": "btcf:netherrack_with_growth", "aestheticOpaque#9": "btcf:white_stone",
+    "aestheticOpaque#10": "btcf:white_cobblestone", "aestheticOpaque#11": "btcf:barrel",
+    "aestheticOpaque#12": "btcf:chopping_block_dirty", "aestheticOpaque#13": "btcf:chopping_block",
+    "aestheticOpaque#14": "btcf:ender_block", "aestheticOpaque#15": "btcf:bone_block",
+    "aestheticEarth#0": "btcf:blight_level_0", "aestheticEarth#1": "btcf:blight_level_1",
+    "aestheticEarth#2": "btcf:blight_level_2", "aestheticEarth#3": "btcf:blight_roots_level_2",
+    "aestheticEarth#4": "btcf:blight_level_3", "aestheticEarth#5": "btcf:blight_roots_level_3",
+    "aestheticEarth#6": "btcf:packed_earth", "aestheticEarth#7": "btcf:dung_earth",
+    "aestheticVegetation#0": "btcf:vine_trap", "aestheticVegetation#1": "btcf:vine_trap",
+    "aestheticVegetation#2": "btcf:blood_wood_sapling", "aestheticVegetation#3": "btcf:blood_leaves",
+    "aestheticNonOpaque#0": "btcf:urn", "aestheticNonOpaque#1": "btcf:stone_column",
+    "aestheticNonOpaque#2": "btcf:stone_pedestal", "aestheticNonOpaque#3": "btcf:stone_pedestal",
+    "aestheticNonOpaque#4": "btcf:stone_table", "aestheticNonOpaque#5": "btcf:wicker_slab",
+    "aestheticNonOpaque#6": "btcf:grate", "aestheticNonOpaque#7": "btcf:wicker_block_thin",
+    "aestheticNonOpaque#8": "btcf:slats", "aestheticNonOpaque#9": "btcf:wicker_slab",
+    "aestheticNonOpaque#10": "btcf:white_cobblestone_slab", "aestheticNonOpaque#11": "btcf:white_cobblestone_slab",
+    "aestheticNonOpaque#12": "btcf:lightning_rod",
+    "unfiredPottery#0": "btcf:unfired_crucible", "unfiredPottery#1": "btcf:unfired_planter",
+    "unfiredPottery#2": "btcf:unfired_vase", "unfiredPottery#3": "btcf:unfired_urn",
+    "unfiredPottery#4": "btcf:unfired_mould", "unfiredPottery#5": "btcf:unfired_crude_brick_placed",
+    "unfiredPottery#6": "btcf:unfired_crude_brick_placed", "unfiredPottery#7": "btcf:unfired_nether_brick_placed",
+    "unfiredPottery#8": "btcf:unfired_nether_brick_placed", "unfiredPottery#9": "btcf:uncooked_cake_block",
+    "unfiredPottery#10": "btcf:uncooked_cookies_block", "unfiredPottery#11": "btcf:uncooked_cookies_block",
+    "unfiredPottery#12": "btcf:uncooked_pumpkin_pie_block", "unfiredPottery#13": "btcf:uncooked_bread_block",
+    "unfiredPottery#14": "btcf:uncooked_bread_block",
+    "planter#0": "btcf:planter", "planter#1": "btcf:planter_soil", "planter#2": "btcf:planter_soil_fertilized",
+    "planter#8": "btcf:planter_soul_sand",
+    "companionCube#1": "btcf:companion_slab", "whiteStoneStairs#8": "btcf:white_stone_stairs",
+    "whiteStoneBrick#3": "btcf:white_stone_brick", "whiteCobbleWall#1": "btcf:white_cobblestone_wall",
+    "whiteCobbleWall#0": "btcf:white_cobblestone_wall",
+    "dirtSlab#1": "btcf:grass_slab", "dirtSlab#3": "btcf:dirt_slab_packed",
+    "sandAndGravelSlab#0": "btcf:sand_slab", "sandAndGravelSlab#1": "btcf:gravel_slab",
+    "legacyStoneAndOakCorner#0": "btcf:legacy_oak_corner", "legacyStoneAndOakCorner#8": "btcf:legacy_stone_corner",
+    "legacyStoneAndOakSiding#0": "btcf:legacy_stone_siding", "legacyStoneAndOakSiding#1": "btcf:legacy_oak_siding",
+    "bark#5": "btcf:bark",
+}
+
+# Families with a strata meta: block name -> id by strata meta (0 stone, 1 mid, 2 deep)
+STRATA_FAMILY = {
+    "stoneSlab": "{s}stone_slab", "cobblestoneSlab": "{s}cobblestone_slab", "stoneBrickSlab": "{s}stone_brick_slab",
+    "stone": "{s}stone_piece", "stoneBrick": "{s}stone_brick_piece",
+}
+STRATA_PREFIX = {0: "", 1: "mid_strata_", 2: "deep_strata_"}
+LOOSE_STRATA = {"looseCobblestone", "looseCobblestoneSlab", "looseStoneBrick", "looseStoneBrickSlab"}
+COLORED = {"wool": "{c}_wool_piece", "woolKnit": "{c}_knit_wool", "woolSlab": "{c}_wool_slab",
+           "candle": "{c}_candle"}
+
+
+def snake(name):
+    s = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name)
+    s = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", s)
+    return s.lower()
+
+
+def ns(path):
+    return path if ":" in path else "minecraft:" + path
+
+
+class IdMap:
+    def __init__(self, block_names, item_names):
+        self.blocks = set(block_names)
+        self.items = set(item_names)
+        self.unresolved = {}   # key -> count
+        self.notes = {}        # key -> note about a rule that guessed
+        self.used = {}         # btcf id -> count of references
+        self.tags_used = {}    # btcf item tag -> count of references
+
+    # ---- helpers
+    def _ref(self, value, nbt=None):
+        if isinstance(value, dict):
+            return value
+        if value.startswith("#"):
+            return {"tag": value[1:]}
+        value = ns(value)
+        if value.startswith("btcf:"):
+            self.used[value] = self.used.get(value, 0) + 1
+        r = {"id": value}
+        if nbt:
+            r["nbt"] = nbt
+        return r
+
+    def _unresolved(self, key, path):
+        self.unresolved[key] = self.unresolved.get(key, 0) + 1
+        return self._ref("btcf:" + path)
+
+    # ---- vanilla
+    def vanilla(self, kind, name, meta):
+        mkey = f"{kind}:{name}"
+        if meta is None:
+            meta = 0   # a 1.6.4 stack written without damage has damage 0
+        if name == "potion":
+            return self._ref("potion", nbt='{Potion:"minecraft:water"}')
+        if name == "dyes":
+            if meta in (ANY, None):
+                return {"tag": "forge:dyes"}
+            c = DYE[meta]
+            return self._ref(DYE_ITEM.get(c, f"{c}_dye"))
+        if name == "wool":
+            if meta in (ANY, None):
+                return {"tag": "minecraft:wool"}
+            return self._ref(f"{WOOL[meta]}_wool")
+        if name == "carpet":
+            if meta in (ANY, None):
+                return {"tag": "minecraft:wool_carpets"}
+            return self._ref(f"{WOOL[meta]}_carpet")
+        if name == "tainted_hardened_clay":
+            if meta in (ANY, None):
+                return {"tag": "minecraft:terracotta"}
+            return self._ref(f"{WOOL[meta]}_terracotta")
+        if name in VM:
+            table = VM[name]
+            m = 0 if meta is None else meta
+            if name == "log" and m not in (ANY,):
+                m &= 3
+            if name == "wooden_slab" and m not in (ANY,):
+                m &= 7   # bit 3 = upper half
+            if m in table:
+                return self._ref(table[m])
+            if ANY in table and m == ANY:
+                return self._ref(table[ANY])
+            return self._unresolved(f"vanilla:{name}#{m}", f"unmapped_{name}_m{m}")
+        if mkey in V:
+            return self._ref(V[mkey])
+        if name in V:
+            return self._ref(V[name])
+        return self._unresolved(f"vanilla:{name}", f"unmapped_{name}")
+
+    # ---- btw
+    def btw(self, kind, name, meta):
+        m = 0 if meta is None else meta
+        in_b, in_i = name in self.blocks, name in self.items
+        suffix = ""
+        if in_b and in_i and kind == "block":
+            suffix = "_block"
+        if name in BTW_ITEMS_DAMAGE_PROGRESS:
+            return self._ref("btcf:" + snake(name))
+        # explicit overrides
+        k = f"{name}#{m}"
+        if k in OVERRIDES:
+            return self._ref(OVERRIDES[k])
+        if name in OVERRIDES:
+            return self._ref(OVERRIDES[name])
+        # colour families
+        if name in COLORED:
+            if m == ANY:
+                return {"tag": "btcf:" + snake(name) + "s"}
+            if name == "candle" and m == 16:
+                return self._ref("btcf:candle")
+            if 0 <= m <= 15:
+                return self._ref("btcf:" + COLORED[name].format(c=WOOL[m]))
+        if name == "vase":
+            if m == 0:
+                return self._ref("btcf:vase")
+            if 1 <= m <= 15:
+                return self._ref(f"btcf:{WOOL[m]}_vase")
+        if name == "tuningFork":
+            return self._ref("btcf:tuning_fork", nbt=None if m == ANY else f"{{Note:{m}}}")
+        if name == "bark":
+            if m == ANY:
+                return {"tag": "btcf:barks"}
+            if 0 <= m < len(WOOD):
+                return self._ref(f"btcf:{WOOD[m]}_bark")
+        if name in STRATA_FAMILY:
+            if m == ANY:
+                return {"tag": "btcf:" + snake(name) + "s"}
+            if m in STRATA_PREFIX:
+                return self._ref("btcf:" + STRATA_FAMILY[name].format(s=STRATA_PREFIX[m]))
+        if name in LOOSE_STRATA:
+            s = {0: 0, 4: 1, 8: 2}.get(m)
+            if s is not None:
+                base = snake(name)  # loose_cobblestone
+                return self._ref("btcf:" + base.replace("loose_", "loose_" + STRATA_PREFIX[s], 1))
+        # wood families: <wood>WoodSidingAndCorner, <wood>WoodMouldingAndDecorative
+        mt = re.fullmatch(r"(oak|spruce|birch|jungle|bloodWood)Wood(SidingAndCorner|MouldingAndDecorative)", name)
+        mt2 = re.fullmatch(r"(.+?)(SidingAndCorner|MouldingAndDecorative)", name)
+        if mt2 and name != "legacyStoneAndOakSiding":
+            base = snake(mt.group(1) if mt else mt2.group(1))
+            fam = mt2.group(2)
+            if m == ANY:
+                return {"tag": f"btcf:{base}_{'sidings' if fam.startswith('Siding') else 'mouldings'}"}
+            if fam == "SidingAndCorner":
+                return self._ref(f"btcf:{base}_{'corner' if m & 1 else 'siding'}")
+            deco = {12: "column", 13: "pedestal", 14: "pedestal", 15: "table"}
+            return self._ref(f"btcf:{base}_{deco[m] if m in deco else 'moulding'}")
+        # wood stub items: damage = type&3 | type>>2<<4 | sub<<2
+        ms = re.fullmatch(r"wood(Siding|Moulding|Corner)(Decorative)?Stub(ID)?", name)
+        if ms:
+            typ = (m & 3) | ((m >> 4) << 2)
+            sub = (m >> 2) & 3
+            if typ < len(WOOD):
+                shape = {"Siding": "siding", "Moulding": "moulding", "Corner": "corner"}[ms.group(1)]
+                if ms.group(2) and sub:
+                    shape = {"Siding": "bench", "Moulding": ["moulding", "column", "pedestal", "table"][sub]}.get(
+                        ms.group(1), shape)
+                return self._ref(f"btcf:{WOOD[typ]}_{shape}")
+        # default: snake case of the BTW name; meta must be 0 / none / any
+        base = "btcf:" + snake(name) + suffix
+        if m in (0, ANY):
+            return self._ref(base)
+        # metas the rules above did not cover: placeholder, listed in the manifest
+        return self._unresolved(f"btw:{name}#{m}", snake(name) + f"_m{m}")
+
+    def resolve(self, ref, kind=None):
+        """ref: dict from the recipe data with 'item' or 'block' or 'tag' (+ 'meta'). Returns a Ref."""
+        if "tag" in ref:
+            return {"tag": self.tag(ref["tag"])}
+        key = "block" if "block" in ref else "item"
+        full = ref[key]
+        meta = ref.get("meta")
+        ns_, name = full.split(":", 1)
+        if ns_ == "vanilla":
+            return self.vanilla(key, name, meta)
+        return self.btw(key, name, meta)
+
+    TAG_OVERRIDES = {"planks": "minecraft:planks", "logs": "minecraft:logs", "sands": "forge:sand",
+                     "gravels": "forge:gravel", "seeds": "forge:seeds", "strings": "forge:string",
+                     "coloredWools": "minecraft:wool", "coloredCarpets": "minecraft:wool_carpets",
+                     "coloredTerracotta": "minecraft:terracotta", "shears": "forge:shears",
+                     "normalCoals": "minecraft:coals", "books": "forge:books"}
+
+    def tag(self, name):
+        m = re.fullmatch(r"BTWTags\.coloredDyes\[(\d+)\]", name)
+        if m:
+            return "forge:dyes/" + DYE[int(m.group(1))]
+        if name in self.TAG_OVERRIDES:
+            return self.TAG_OVERRIDES[name]
+        t = "btcf:" + snake(name)
+        self.tags_used[t] = self.tags_used.get(t, 0) + 1
+        return t

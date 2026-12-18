@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 8,
+ "inputs": [
+  {
+   "item": "btcf:gimp_chest"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:glue",
+   "count": 3
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

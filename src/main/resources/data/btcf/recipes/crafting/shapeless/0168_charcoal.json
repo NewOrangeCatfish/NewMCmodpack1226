@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:charcoal_block"
+  }
+ ],
+ "result": {
+  "item": "minecraft:charcoal",
+  "count": 9
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:charcoal_block"
+  }
+ ]
+}

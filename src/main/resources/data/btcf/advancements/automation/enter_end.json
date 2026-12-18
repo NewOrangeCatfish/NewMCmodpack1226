@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:automation/convert_eyes_of_ender",
+  "display": {
+    "icon": {
+      "item": "minecraft:end_stone"
+    },
+    "title": {
+      "translate": "advancements.btcf.automation.enter_end.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.automation.enter_end.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "dimension_travel",
+        "facts": {
+          "dimension": "minecraft:the_end"
+        },
+        "requires": [
+          "btcf:automation/convert_eyes_of_ender"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:legacy_candle"
+  }
+ ],
+ "result": {
+  "item": "btcf:candle",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:candle"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:legacy_candle"
+  }
+ ]
+}

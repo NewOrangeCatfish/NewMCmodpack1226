@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 100,
+ "inputs": [
+  {
+   "item": "btcf:broadhead_arrow_head"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:steel_nugget",
+   "count": 3
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "EE"
+ ],
+ "key": {
+  "E": {
+   "item": "btcf:packed_earth"
+  }
+ },
+ "result": {
+  "item": "btcf:dirt_slab_packed",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addDirtRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:dirt_slab_packed"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:packed_earth"
+  }
+ ]
+}

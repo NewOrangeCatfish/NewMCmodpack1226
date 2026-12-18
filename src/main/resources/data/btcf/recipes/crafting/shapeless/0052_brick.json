@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:loose_brick"
+  }
+ ],
+ "result": {
+  "item": "minecraft:brick",
+  "count": 8
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseBrickRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_brick"
+  }
+ ]
+}

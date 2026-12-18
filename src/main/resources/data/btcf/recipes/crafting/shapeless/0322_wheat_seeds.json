@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:wheat"
+  }
+ ],
+ "result": {
+  "item": "btcf:wheat_seeds",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wheat"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wheat_seeds"
+  }
+ ]
+}

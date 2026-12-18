@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:white_stone_brick"
+  }
+ },
+ "result": {
+  "item": "btcf:loose_white_stone_brick_slab"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWhiteStoneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_white_stone_brick_slab"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_brick"
+  }
+ ]
+}

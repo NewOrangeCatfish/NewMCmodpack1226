@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/enter_nether",
+  "display": {
+    "icon": {
+      "item": "minecraft:blaze_rod"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.find_blaze_rod.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.find_blaze_rod.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "minecraft:blaze_rod"
+        ],
+        "requires": [
+          "btcf:iron_age/enter_nether"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

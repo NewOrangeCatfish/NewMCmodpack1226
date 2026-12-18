@@ -1,0 +1,18 @@
+{
+ "type": "btcf:kiln",
+ "order": 11,
+ "input": {
+  "blocks": [
+   "btcf:unfired_planter"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:planter"
+  }
+ ],
+ "cook_time_multiplier": 4,
+ "btcf": {
+  "source": "KilnRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "type": "btcf:conditional",
+ "condition": "CanMakeEasyStoneTools",
+ "must_be": false,
+ "recipe": {
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+   "XXX",
+   "S# ",
+   " # "
+  ],
+  "key": {
+   "#": {
+    "tag": "btcf:low_quality_tool_handles"
+   },
+   "X": {
+    "tag": "btcf:loose_rocks"
+   },
+   "S": {
+    "tag": "forge:string"
+   }
+  },
+  "result": {
+   "item": "minecraft:stone_pickaxe"
+  }
+ },
+ "btcf": {
+  "condition": {
+   "difficulty_parameter": "CanMakeEasyStoneTools",
+   "must_be": false
+  },
+  "source": "CraftingRecipeList.addStoneToolRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:loose_rocks"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:low_quality_tool_handles"
+   }
+  }
+ ]
+}

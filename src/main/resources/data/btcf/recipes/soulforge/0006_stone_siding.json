@@ -1,0 +1,20 @@
+{
+ "type": "btcf:soulforge",
+ "order": 6,
+ "shaped": true,
+ "pattern": [
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:stone"
+  }
+ },
+ "result": {
+  "item": "btcf:stone_siding",
+  "count": 8
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ }
+}

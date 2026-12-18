@@ -1,0 +1,43 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#X#",
+  " Y "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:leather_strap"
+  },
+  "X": {
+   "item": "btcf:soulforged_steel_ingot"
+  },
+  "Y": {
+   "item": "btcf:padding"
+  }
+ },
+ "result": {
+  "item": "btcf:steel_armor_plate"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addToolRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:leather_strap"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:padding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:soulforged_steel_ingot"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:steel_armor_plate"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "type": "btcf:soulforge",
+ "order": 54,
+ "shaped": true,
+ "pattern": [
+  "####",
+  " rr "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:soulforged_steel_ingot"
+  },
+  "r": {
+   "item": "btcf:redstone_latch"
+  }
+ },
+ "result": {
+  "item": "btcf:steel_pressure_plate",
+  "count": 2
+ },
+ "btcf": {
+  "source": "SoulforgeRecipeList.addRecipes"
+ }
+}

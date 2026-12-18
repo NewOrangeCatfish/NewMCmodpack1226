@@ -1,0 +1,21 @@
+{
+ "type": "btcf:cauldron",
+ "order": 5,
+ "inputs": [
+  {
+   "item": "btcf:hellfire_dust"
+  },
+  {
+   "item": "btcf:tallow"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:blasting_oil",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

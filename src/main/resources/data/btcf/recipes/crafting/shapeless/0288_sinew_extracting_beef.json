@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:cooked_beef"
+  },
+  {
+   "item": "minecraft:cooked_beef"
+  },
+  {
+   "item": "btcf:sharp_stone"
+  }
+ ],
+ "result": {
+  "item": "btcf:sinew_extracting_beef"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sharp_stone"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sinew_extracting_beef"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 43,
+ "inputs": [
+  {
+   "item": "btcf:ender_slag"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:brimstone"
+  },
+  {
+   "item": "btcf:soul_flux"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

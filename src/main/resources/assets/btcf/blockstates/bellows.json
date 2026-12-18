@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "contracted=false,facing=north": {
+      "model": "btcf:block/bellows",
+      "y": 0
+    },
+    "contracted=true,facing=north": {
+      "model": "btcf:block/bellows_contracted",
+      "y": 0
+    },
+    "contracted=false,facing=east": {
+      "model": "btcf:block/bellows",
+      "y": 90
+    },
+    "contracted=true,facing=east": {
+      "model": "btcf:block/bellows_contracted",
+      "y": 90
+    },
+    "contracted=false,facing=south": {
+      "model": "btcf:block/bellows",
+      "y": 180
+    },
+    "contracted=true,facing=south": {
+      "model": "btcf:block/bellows_contracted",
+      "y": 180
+    },
+    "contracted=false,facing=west": {
+      "model": "btcf:block/bellows",
+      "y": 270
+    },
+    "contracted=true,facing=west": {
+      "model": "btcf:block/bellows_contracted",
+      "y": 270
+    }
+  }
+}

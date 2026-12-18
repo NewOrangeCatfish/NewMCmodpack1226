@@ -1,0 +1,22 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 112,
+ "inputs": [
+  {
+   "item": "minecraft:diamond"
+  },
+  {
+   "item": "btcf:soul_sand_pile",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:diamond_pile",
+   "count": 8
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

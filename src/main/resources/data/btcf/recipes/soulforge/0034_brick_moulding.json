@@ -1,0 +1,20 @@
+{
+ "type": "btcf:soulforge",
+ "order": 34,
+ "shaped": true,
+ "pattern": [
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:brick_siding"
+  }
+ },
+ "result": {
+  "item": "btcf:brick_moulding",
+  "count": 8
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ }
+}

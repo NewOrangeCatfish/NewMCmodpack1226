@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:spruce_bark"
+  },
+  {
+   "item": "btcf:spruce_bark"
+  },
+  {
+   "item": "btcf:spruce_bark"
+  },
+  {
+   "tag": "forge:string"
+  }
+ ],
+ "result": {
+  "item": "btcf:spruce_bark_box"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addEarlyGameRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:spruce_bark"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:spruce_bark_box"
+  }
+ ]
+}

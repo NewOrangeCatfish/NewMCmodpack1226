@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 22,
+ "inputs": [
+  {
+   "item": "minecraft:redstone",
+   "count": 9
+  }
+ ],
+ "output_block": "minecraft:redstone_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

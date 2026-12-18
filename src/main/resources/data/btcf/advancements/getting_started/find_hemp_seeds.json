@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:getting_started/craft_stone_hoe",
+  "display": {
+    "icon": {
+      "item": "minecraft:wheat_seeds"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.find_hemp_seeds.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.find_hemp_seeds.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:hemp_seeds"
+        ],
+        "requires": [
+          "btcf:getting_started/craft_stone_hoe"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

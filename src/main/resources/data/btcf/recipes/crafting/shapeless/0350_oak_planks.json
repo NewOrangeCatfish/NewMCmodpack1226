@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:oak_siding"
+  },
+  {
+   "item": "btcf:oak_siding"
+  }
+ ],
+ "result": {
+  "item": "minecraft:oak_planks"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:oak_siding"
+  }
+ ]
+}

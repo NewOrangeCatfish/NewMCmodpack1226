@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:mid_strata_stone_brick_slab"
+  },
+  {
+   "item": "btcf:mid_strata_stone_brick_slab"
+  }
+ ],
+ "result": {
+  "item": "btcf:mid_strata_stone_brick"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mid_strata_stone_brick"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mid_strata_stone_brick_slab"
+  }
+ ]
+}

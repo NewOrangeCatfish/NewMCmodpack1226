@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "GGG",
+  " R "
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:lapis_lazuli"
+  },
+  "G": {
+   "item": "minecraft:gold_nugget"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "btcf:redstone_eye",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:redstone_eye"
+  }
+ ]
+}

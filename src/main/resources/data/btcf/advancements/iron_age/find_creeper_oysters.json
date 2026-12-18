@@ -1,0 +1,33 @@
+{
+  "parent": "btcf:iron_age/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:slime_ball"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.find_creeper_oysters.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.find_creeper_oysters.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:creeper_oysters"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}
