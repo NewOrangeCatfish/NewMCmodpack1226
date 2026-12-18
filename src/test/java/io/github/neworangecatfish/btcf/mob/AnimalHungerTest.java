@@ -20,9 +20,10 @@ class AnimalHungerTest {
     void babiesGetHungryTwiceAsFast() {
         AnimalHunger h = new AnimalHunger();
         for (int i = 0; i < AnimalHunger.FULL_HUNGER_COUNT / 2 - 1; i++) {
-            h.tick(true);
+            assertEquals(AnimalHunger.Event.NONE, h.tick(true));
         }
-        assertEquals(AnimalHunger.Event.LEVEL_UP, h.tick(true));
+        assertEquals(AnimalHunger.Event.STARVE_DAMAGE_BABY, h.tick(true)); // countdown hit 0 after 12000 ticks
+        assertEquals(0, h.level()); // babies take damage instead of going down a level
     }
 
     @Test

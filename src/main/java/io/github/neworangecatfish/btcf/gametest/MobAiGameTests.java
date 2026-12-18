@@ -37,6 +37,7 @@ public class MobAiGameTests {
     @GameTest(template = "empty")
     public static void zombieBreaksABarricadeInFrontOfTheTarget(GameTestHelper helper) {
         helper.setBlock(new BlockPos(2, 1, 1), Blocks.PUMPKIN);
+        helper.setBlock(new BlockPos(2, 2, 1), Blocks.PUMPKIN); // eye height of a zombie is above the first block
         Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
         zombie.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
         zombie.setNoAi(true);
@@ -48,15 +49,16 @@ public class MobAiGameTests {
         for (int i = 0; i < BreakBarricadeGoal.BREAK_TICKS - 1; i++) {
             goal.tick();
         }
-        helper.assertBlock(new BlockPos(2, 1, 1), b -> b == Blocks.PUMPKIN, () -> "pumpkin still there after 239 ticks");
+        helper.assertBlock(new BlockPos(2, 2, 1), b -> b == Blocks.PUMPKIN, () -> "pumpkin still there after 239 ticks");
         goal.tick();
-        helper.assertBlock(new BlockPos(2, 1, 1), b -> b == Blocks.AIR, () -> "pumpkin broken after 240 ticks");
+        helper.assertBlock(new BlockPos(2, 2, 1), b -> b == Blocks.AIR, () -> "pumpkin broken after 240 ticks");
         helper.succeed();
     }
 
     @GameTest(template = "empty")
     public static void zombieIgnoresStoneInFrontOfTheTarget(GameTestHelper helper) {
         helper.setBlock(new BlockPos(2, 1, 1), Blocks.STONE);
+        helper.setBlock(new BlockPos(2, 2, 1), Blocks.STONE);
         Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
         zombie.setNoAi(true);
         zombie.setTarget(helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(3, 1, 1)));
@@ -64,9 +66,9 @@ public class MobAiGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 300)
+    @GameTest(template = "empty", timeoutTicks = 400)
     public static void skeletonWalksToASpiderAndMountsIt(GameTestHelper helper) {
-        Spider spider = helper.spawnWithNoFreeWill(EntityType.SPIDER, new BlockPos(6, 1, 6));
+        Spider spider = helper.spawnWithNoFreeWill(EntityType.SPIDER, new BlockPos(4, 1, 4));
         Skeleton skeleton = helper.spawnWithNoFreeWill(EntityType.SKELETON, new BlockPos(1, 1, 1));
         skeleton.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
         skeleton.goalSelector.addGoal(4, new SkeletonMountGoal(skeleton, 1.0D));

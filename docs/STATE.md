@@ -62,6 +62,11 @@ Done on the branch (ran, after merging `dev` at `26ceb2e`): `./gradlew build` 57
 
 Merged into `dev` as PR 19 (merge commit `3f08cb5`, 2026-12-18 23:3x UTC) after `dev` was merged into the branch and `./gradlew build` (92 JUnit tests) and `tools/run_gametests.sh` (86 GameTests, 18 of them new here) passed (ran). Done on the branch: dire wolf, jungle spider (jungle biome modifier, leaf spawn rule), wolf to dire wolf infection, 38 attribute values on 23 vanilla mobs, 33 data-driven drop rules, animal hunger (hand and loose feeding, grazing, starvation, slowdown, hunger scaled drops), BTW villager (5 professions, 145 trades, levels 1 to 5, level-up trades, mandatory trades, 8-offer cap), vanilla villagers replaced on join. Trades with BTW items (103 of 213 concrete offers) and drops with BTW items stay inactive until the items port registers ids named `btcf:<snake_case BTW name>`. Not done: most AI behaviours, head drops, BTW textures, spawn weights of vanilla mobs (worldgen port). Needs a playtest of rendering and behaviour. Rows in `docs/features/classes.tsv`: `wip` and `ported-differently`, none `done`. Details: `docs/threads/port-mobs.md`.
 
+
+## Mobs part 2 (thread `port-mobs`, branch `claude/mobs-part2`)
+
+Hunger numbers replaced with the ones read from BTW's source (speed -25/-50 percent, starve damage 5 adult / 1 baby per tick for babies, food values 6400/1600 times species multiplier, graze gain 200 x multiplier, wolf eating rules). New: zombie and dire wolf barricade breaking (`btcf:zombie_barricades`), skeleton mounts spiders, dire wolf howl and shade seeking, graze goals, head drops, arcane scrolls on any death, BTW CE textures for dire wolf, jungle spider and four villager professions (CREDITS.md). Not done: squid possession, witch (spawn rule only, worldgen), zombie secondary attack, wolf howl and hunger-targeting behaviours, hunger skins, sounds. Needs a playtest. Details and test evidence: `docs/threads/port-mobs-2.md`.
+
 ## Running or not started
 
 - M1 core rules (hardcore spawn, hunger/health/fat/gloom ladders, difficulty modes, commands): running, reads `data/player-systems.json`. Its branch was stacked on PR 2, so rebase or merge it onto `dev` (the package is now `btcf`). (per coordinator)
