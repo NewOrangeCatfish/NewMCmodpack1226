@@ -17,9 +17,9 @@ todo	BTW Blocks	tile.fcBlockLightBlock.name	Light Block	other
 todo	BTW Blocks	tile.fcBlockHibachi.name	Hibachi	other
 todo	BTW Blocks	tile.fcBlockHopper.name	Hopper	machines-processing
 todo	BTW Blocks	tile.fcBlockSaw.name	Saw	machines-processing
-todo	BTW Blocks	tile.fcBlockPlatform.name	Platform	machines-processing
+done	BTW Blocks	tile.fcBlockPlatform.name	Platform	machines-processing
 todo	BTW Blocks	tile.fcBlockCement.name	Cement	materials-metals
-todo	BTW Blocks	tile.fcBlockPulley.name	Pulley	mechanical-power
+done	BTW Blocks	tile.fcBlockPulley.name	Pulley	mechanical-power
 todo	BTW Blocks	tile.fcBlockWoodOakMoulding.name	Old Moulding	building-aesthetic
 todo	BTW Blocks	tile.fcBlockWoodOakMoulding.moulding.name	Old Moulding	building-aesthetic
 todo	BTW Blocks	tile.fcBlockCorner.name	Old Corner	building-aesthetic
@@ -31,8 +31,8 @@ todo	BTW Blocks	tile.fcBlockLens.name	Lens	machines-processing
 todo	BTW Blocks	tile.fcBlockHemp.name	Hemp Crop	farming-food
 done	BTW Blocks	tile.fcBlockHandCrank.name	Hand Crank	mechanical-power
 todo	BTW Blocks	tile.fcBlockMillStone.name	Millstone	machines-processing
-todo	BTW Blocks	tile.fcBlockAnchor.name	Anchor	machines-processing
-todo	BTW Blocks	tile.fcBlockRope.name	Rope	materials-metals
+done	BTW Blocks	tile.fcBlockAnchor.name	Anchor	machines-processing
+done	BTW Blocks	tile.fcBlockRope.name	Rope	materials-metals
 todo	BTW Blocks	tile.fcBlockOmniSlab.name	Old Siding	building-aesthetic
 done	BTW Blocks	tile.fcBlockAxle.name	Axle	mechanical-power
 done	BTW Blocks	tile.fcBlockAxlePowerSource.name	Powered Axle	mechanical-power

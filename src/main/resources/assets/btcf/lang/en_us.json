@@ -16,5 +16,11 @@
  "entity.btcf.water_wheel": "Water Wheel",
  "message.btcf.mill.not_enough_room": "Not enough free room around the axle",
  "message.btcf.mill.needs_vertical_axle": "Needs a column of 7 vertical axles",
- "message.btcf.mill.already_there": "There is already a mill here"
+ "message.btcf.mill.already_there": "There is already a mill here",
+ "block.btcf.rope": "Rope",
+ "block.btcf.anchor": "Anchor",
+ "block.btcf.platform": "Platform",
+ "block.btcf.pulley": "Pulley",
+ "entity.btcf.moving_platform": "Moving Platform",
+ "message.btcf.pulley.rope": "Rope in the pulley: %s"
 }
