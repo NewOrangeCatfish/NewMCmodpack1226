@@ -1,0 +1,56 @@
+{
+ "values": [
+  "minecraft:stone_bricks",
+  "minecraft:mossy_stone_bricks",
+  "minecraft:cracked_stone_bricks",
+  "minecraft:chiseled_stone_bricks",
+  {
+   "id": "btcf:mid_strata_stone_bricks",
+   "required": false
+  },
+  {
+   "id": "btcf:mid_strata_mossy_stone_bricks",
+   "required": false
+  },
+  {
+   "id": "btcf:mid_strata_cracked_stone_bricks",
+   "required": false
+  },
+  {
+   "id": "btcf:mid_strata_chiseled_stone_bricks",
+   "required": false
+  },
+  {
+   "id": "btcf:deep_strata_stone_bricks",
+   "required": false
+  },
+  {
+   "id": "btcf:deep_strata_mossy_stone_bricks",
+   "required": false
+  },
+  {
+   "id": "btcf:deep_strata_cracked_stone_bricks",
+   "required": false
+  },
+  {
+   "id": "btcf:deep_strata_chiseled_stone_bricks",
+   "required": false
+  },
+  {
+   "id": "btcf:white_stone_brick_block",
+   "required": false
+  },
+  {
+   "id": "btcf:white_stone_brick_mossy",
+   "required": false
+  },
+  {
+   "id": "btcf:white_stone_brick_cracked",
+   "required": false
+  },
+  {
+   "id": "btcf:white_stone_brick_chiseled",
+   "required": false
+  }
+ ]
+}

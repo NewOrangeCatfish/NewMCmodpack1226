@@ -1,0 +1,9 @@
+{
+ "values": [
+  {
+   "id": "#btcf:torches/coal",
+   "required": false
+  },
+  "minecraft:redstone_torch"
+ ]
+}

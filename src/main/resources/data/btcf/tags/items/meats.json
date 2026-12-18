@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "#btcf:meats/raw",
+   "required": false
+  },
+  {
+   "id": "#btcf:meats/cooked",
+   "required": false
+  },
+  {
+   "id": "btcf:cured_meat",
+   "required": false
+  },
+  {
+   "id": "btcf:burned_meat",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "values": [
+  {
+   "id": "btcf:blight_level_0",
+   "required": false
+  },
+  {
+   "id": "btcf:blight_level_1",
+   "required": false
+  },
+  {
+   "id": "btcf:blight_level_2",
+   "required": false
+  },
+  {
+   "id": "btcf:blight_roots_level_2",
+   "required": false
+  },
+  {
+   "id": "btcf:blight_level_3",
+   "required": false
+  },
+  {
+   "id": "btcf:blight_roots_level_3",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "values": [
+  {
+   "id": "#btcf:wooden_mouldings",
+   "required": false
+  },
+  "minecraft:stick"
+ ]
+}

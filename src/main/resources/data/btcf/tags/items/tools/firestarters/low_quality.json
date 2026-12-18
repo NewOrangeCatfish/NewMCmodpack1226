@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "btcf:fire_plough",
+   "required": false
+  },
+  {
+   "id": "btcf:bow_drill",
+   "required": false
+  }
+ ]
+}

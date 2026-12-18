@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#btcf:tool_handles/low_quality",
+   "required": false
+  },
+  {
+   "id": "#btcf:tool_handles/high_quality",
+   "required": false
+  }
+ ]
+}

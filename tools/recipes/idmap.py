@@ -83,7 +83,7 @@ V = {
     "redstone": "redstone", "redstone_block": "redstone_block", "redstone_lamp": "redstone_lamp",
     "redstone_ore": "redstone_ore", "rotten_flesh": "rotten_flesh", "saddle": "saddle", "sand_block": "sand",
     "sandstone": "sandstone", "sandstone_stairs": "sandstone_stairs", "shears": "shears", "sign": "oak_sign",
-    "slimeball": "slime_ball", "snow_block": "snow_block", "snow_layer": "snow", "snowball": "snowball",
+    "slimeball": "slime_ball", "splash_potion": "splash_potion", "snow_block": "snow_block", "snow_layer": "snow", "snowball": "snowball",
     "soulsand": "soul_sand", "spider_eye": "spider_eye", "spruce_stairs": "spruce_stairs",
     "steak": "cooked_beef", "stick": "stick", "sticky_piston": "sticky_piston", "stone_axe": "stone_axe",
     "stone_brick_stairs": "stone_brick_stairs", "stone_bricks": "cobblestone",  # Yarn 1.6.4 misnames: this is cobblestone
@@ -96,7 +96,8 @@ V = {
     "wood_pickaxe": "wooden_pickaxe", "wood_shovel": "wooden_shovel", "wood_sword": "wooden_sword",
     "wooden_button": "oak_button", "wooden_door": "oak_door", "wooden_fence": "oak_fence",
     "wooden_pressure_plate": "oak_pressure_plate", "wooden_stairs": "oak_stairs", "writable_book": "writable_book",
-    "yellow_flower": "dandelion", "empty_map": "map", "powered_rail": "powered_rail", "fire": "fire", "lit_redstone_torch_": "redstone_torch",
+    "yellow_flower": "dandelion", "apple": "apple", "fireball": "fire_charge", "golden_apple": "golden_apple",
+    "grass_block": "grass_block", "poisonous_potato": "poisonous_potato", "written_book": "written_book", "empty_map": "map", "powered_rail": "powered_rail", "fire": "fire", "lit_redstone_torch_": "redstone_torch",
 }
 
 # name -> {meta: id or "#tag"}; ANY key = any metadata. Keys use the same kind prefixes as V.
@@ -114,9 +115,10 @@ VM = {
     "skull": {0: "skeleton_skull", 1: "wither_skeleton_skull", 2: "zombie_head", 3: "player_head",
               4: "creeper_head", 5: "dragon_head"},
     "stone_block": {0: "stone", 1: "btcf:mid_strata_stone", 2: "btcf:deep_strata_stone", ANY: "stone"},
-    "stone_brick": {0: "stone_bricks", 1: "mossy_stone_bricks", 2: "cracked_stone_bricks", 3: "chiseled_stone_bricks",
-                    4: "btcf:mid_strata_stone_brick", 8: "btcf:deep_strata_stone_brick",
-                    7: "chiseled_stone_bricks", 11: "chiseled_stone_bricks"},
+    "stone_bricks": {0: "cobblestone", 1: "btcf:mid_strata_cobblestone", 2: "btcf:deep_strata_cobblestone",
+                     ANY: "cobblestone"},
+    "leaves": {0: "oak_leaves", 1: "spruce_leaves", 2: "birch_leaves", 3: "jungle_leaves", ANY: "#minecraft:leaves"},
+    "tallgrass": {0: "dead_bush", 1: "grass", 2: "fern"},
     "mossy_cobblestone": {0: "mossy_cobblestone", 1: "btcf:mid_strata_mossy_cobblestone",
                           2: "btcf:deep_strata_mossy_cobblestone"},
     "cobblestone_wall": {0: "cobblestone_wall", 1: "mossy_cobblestone_wall",
@@ -124,7 +126,7 @@ VM = {
                          8: "btcf:deep_strata_cobblestone_wall", 9: "btcf:deep_strata_mossy_cobblestone_wall"},
     "stone_slab": {0: "stone_slab", 1: "sandstone_slab", 3: "cobblestone_slab", 4: "brick_slab",
                    5: "stone_brick_slab", 6: "nether_brick_slab", 7: "quartz_slab"},
-    "sandstone": {0: "sandstone", ANY: "sandstone"},
+    "sandstone": {0: "sandstone", 1: "chiseled_sandstone", 2: "cut_sandstone", ANY: "sandstone"},
 }
 
 BTW_ITEMS_DAMAGE_PROGRESS = {  # items whose meta is a progress/damage value, not a variant (meta dropped)
@@ -165,7 +167,8 @@ OVERRIDES = {
     "planter#0": "btcf:planter", "planter#1": "btcf:planter_soil", "planter#2": "btcf:planter_soil_fertilized",
     "planter#8": "btcf:planter_soul_sand",
     "companionCube#1": "btcf:companion_slab", "whiteStoneStairs#8": "btcf:white_stone_stairs",
-    "whiteStoneBrick#3": "btcf:white_stone_brick", "whiteCobbleWall#1": "btcf:white_cobblestone_wall",
+    "whiteStoneBrick#1": "btcf:white_stone_brick_mossy", "whiteStoneBrick#2": "btcf:white_stone_brick_cracked",
+    "whiteStoneBrick#3": "btcf:white_stone_brick_chiseled", "whiteCobbleWall#1": "btcf:white_cobblestone_wall",
     "whiteCobbleWall#0": "btcf:white_cobblestone_wall",
     "dirtSlab#1": "btcf:grass_slab", "dirtSlab#3": "btcf:dirt_slab_packed",
     "sandAndGravelSlab#0": "btcf:sand_slab", "sandAndGravelSlab#1": "btcf:gravel_slab",
@@ -222,6 +225,12 @@ class IdMap:
         self.unresolved[key] = self.unresolved.get(key, 0) + 1
         return self._ref("btcf:" + path)
 
+    def _any(self, ids):
+        ids = [i if ":" in i else "btcf:" + i for i in ids]
+        for i in ids:
+            self.used[i] = self.used.get(i, 0) + 1
+        return {"any": ids}
+
     # ---- vanilla
     def vanilla(self, kind, name, meta):
         mkey = f"{kind}:{name}"
@@ -246,6 +255,15 @@ class IdMap:
             if meta in (ANY, None):
                 return {"tag": "minecraft:terracotta"}
             return self._ref(f"{WOOL[meta]}_terracotta")
+        if name == "stone_brick" and meta != ANY:
+            variants = ["stone_bricks", "mossy_stone_bricks", "cracked_stone_bricks", "chiseled_stone_bricks"]
+            strata = meta >> 2
+            if strata > 2:
+                return self._unresolved(f"vanilla:{name}#{meta}", f"unmapped_{name}_m{meta}")
+            v = variants[meta & 3]
+            return self._ref(v if strata == 0 else f"btcf:{STRATA_PREFIX[strata]}{v}")
+        if name == "stone_brick":
+            return self._any([f"{STRATA_PREFIX[st]}stone_bricks" if st else "minecraft:stone_bricks" for st in range(3)])
         if name in VM:
             table = VM[name]
             m = 0 if meta is None else meta
@@ -282,11 +300,15 @@ class IdMap:
         # colour families
         if name in COLORED:
             if m == ANY:
-                return {"tag": "btcf:" + snake(name) + "s"}
+                return self._any([COLORED[name].format(c=c) for c in WOOL])
             if name == "candle" and m == 16:
                 return self._ref("btcf:candle")
             if 0 <= m <= 15:
                 return self._ref("btcf:" + COLORED[name].format(c=WOOL[m]))
+        if name == "arcaneScroll":
+            return self._ref("btcf:arcane_scroll", nbt=None if m == ANY else f"{{Scroll:{m}}}")
+        if re.fullmatch(r"(oak|spruce|birch|jungle)Sapling", name):
+            return self._ref("btcf:" + snake(name))   # meta is the growth stage
         if name == "vase":
             if m == 0:
                 return self._ref("btcf:vase")
@@ -296,12 +318,12 @@ class IdMap:
             return self._ref("btcf:tuning_fork", nbt=None if m == ANY else f"{{Note:{m}}}")
         if name == "bark":
             if m == ANY:
-                return {"tag": "btcf:barks"}
+                return self._any([f"{w}_bark" for w in WOOD])
             if 0 <= m < len(WOOD):
                 return self._ref(f"btcf:{WOOD[m]}_bark")
         if name in STRATA_FAMILY:
             if m == ANY:
-                return {"tag": "btcf:" + snake(name) + "s"}
+                return self._any([STRATA_FAMILY[name].format(s=p) for p in STRATA_PREFIX.values()])
             if m in STRATA_PREFIX:
                 return self._ref("btcf:" + STRATA_FAMILY[name].format(s=STRATA_PREFIX[m]))
         if name in LOOSE_STRATA:
@@ -316,8 +338,12 @@ class IdMap:
             base = snake(mt.group(1) if mt else mt2.group(1))
             fam = mt2.group(2)
             if m == ANY:
-                return {"tag": f"btcf:{base}_{'sidings' if fam.startswith('Siding') else 'mouldings'}"}
+                shapes = ["siding", "corner", "bench", "wall"] if fam == "SidingAndCorner" else [
+                    "moulding", "column", "pedestal", "table"]
+                return self._any([f"{base}_{x}" for x in shapes])
             if fam == "SidingAndCorner":
+                if m in (12, 14):
+                    return self._ref(f"btcf:{base}_{'bench' if m == 12 else 'wall'}")
                 return self._ref(f"btcf:{base}_{'corner' if m & 1 else 'siding'}")
             deco = {12: "column", 13: "pedestal", 14: "pedestal", 15: "table"}
             return self._ref(f"btcf:{base}_{deco[m] if m in deco else 'moulding'}")
@@ -329,8 +355,8 @@ class IdMap:
             if typ < len(WOOD):
                 shape = {"Siding": "siding", "Moulding": "moulding", "Corner": "corner"}[ms.group(1)]
                 if ms.group(2) and sub:
-                    shape = {"Siding": "bench", "Moulding": ["moulding", "column", "pedestal", "table"][sub]}.get(
-                        ms.group(1), shape)
+                    shape = {"Siding": ["siding", "bench", "wall", "wall"][sub],
+                             "Moulding": ["moulding", "column", "pedestal", "table"][sub]}.get(ms.group(1), shape)
                 return self._ref(f"btcf:{WOOD[typ]}_{shape}")
         # default: snake case of the BTW name; meta must be 0 / none / any
         base = "btcf:" + snake(name) + suffix
@@ -351,18 +377,25 @@ class IdMap:
             return self.vanilla(key, name, meta)
         return self.btw(key, name, meta)
 
-    TAG_OVERRIDES = {"planks": "minecraft:planks", "logs": "minecraft:logs", "sands": "forge:sand",
-                     "gravels": "forge:gravel", "seeds": "forge:seeds", "strings": "forge:string",
-                     "coloredWools": "minecraft:wool", "coloredCarpets": "minecraft:wool_carpets",
-                     "coloredTerracotta": "minecraft:terracotta", "shears": "forge:shears",
-                     "normalCoals": "minecraft:coals", "books": "forge:books"}
+    _TAGS = None
+
+    @classmethod
+    def tag_ids(cls):
+        """BTWTags field name -> btcf item tag id, from data/tags.json (tools/extract_tags.py)"""
+        if cls._TAGS is None:
+            import json
+            import os
+            path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "tags.json")
+            with open(path, encoding="utf-8") as f:
+                cls._TAGS = {t["field"]: "btcf:" + t["id"] for t in json.load(f)["tags"]}
+        return cls._TAGS
 
     def tag(self, name):
-        m = re.fullmatch(r"BTWTags\.coloredDyes\[(\d+)\]", name)
-        if m:
-            return "forge:dyes/" + DYE[int(m.group(1))]
-        if name in self.TAG_OVERRIDES:
-            return self.TAG_OVERRIDES[name]
-        t = "btcf:" + snake(name)
+        m = re.fullmatch(r"BTWTags\.(\w+\[\d+\])", name)
+        key = m.group(1) if m else name
+        t = self.tag_ids().get(key)
+        if t is None:
+            self.unresolved["tag:" + name] = self.unresolved.get("tag:" + name, 0) + 1
+            t = "btcf:unmapped_" + snake(name)
         self.tags_used[t] = self.tags_used.get(t, 0) + 1
         return t

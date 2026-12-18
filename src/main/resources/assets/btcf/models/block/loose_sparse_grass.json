@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "btcf:block/sparse_loose_grass"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "values": [
+  {
+   "id": "btcf:orange_wool_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:magenta_wool_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:light_blue_wool_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:yellow_wool_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:lime_wool_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:pink_wool_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:gray_wool_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:light_gray_wool_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:cyan_wool_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:purple_wool_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:blue_wool_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:brown_wool_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:green_wool_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:red_wool_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:black_wool_slab",
+   "required": false
+  }
+ ]
+}

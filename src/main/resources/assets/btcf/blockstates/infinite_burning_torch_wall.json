@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "btcf:block/infinite_burning_torch_wall"
+  },
+  "facing=south": {
+   "model": "btcf:block/infinite_burning_torch_wall",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "btcf:block/infinite_burning_torch_wall",
+   "y": 180
+  },
+  "facing=north": {
+   "model": "btcf:block/infinite_burning_torch_wall",
+   "y": 270
+  }
+ }
+}

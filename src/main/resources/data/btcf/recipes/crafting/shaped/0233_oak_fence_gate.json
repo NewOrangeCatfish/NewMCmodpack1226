@@ -10,7 +10,7 @@
    "item": "minecraft:stick"
   },
   "W": {
-   "tag": "minecraft:planks"
+   "tag": "btcf:planks"
   }
  },
  "result": {
@@ -18,5 +18,14 @@
  },
  "btcf": {
   "source": "CraftingRecipeList.addAlternateVanillaRecipes"
- }
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:planks"
+   }
+  }
+ ]
 }

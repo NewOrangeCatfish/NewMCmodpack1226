@@ -2,7 +2,7 @@
   "parent": "btcf:getting_started/harvest_hemp",
   "display": {
     "icon": {
-      "item": "minecraft:string"
+      "item": "btcf:hemp_fibers"
     },
     "title": {
       "translate": "advancements.btcf.getting_started.grind_hemp_fibers.title"

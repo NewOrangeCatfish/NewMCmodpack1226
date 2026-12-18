@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "#btcf:pressure_plates/wooden",
+   "required": false
+  },
+  {
+   "id": "#btcf:pressure_plates/stone",
+   "required": false
+  },
+  {
+   "id": "#btcf:pressure_plates/metal",
+   "required": false
+  }
+ ]
+}

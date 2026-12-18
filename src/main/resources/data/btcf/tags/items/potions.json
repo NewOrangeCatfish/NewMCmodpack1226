@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:potion",
+  "minecraft:splash_potion"
+ ],
+ "btcf": {
+  "note": "runtime list of vanilla potions in BTW (getSubItems); written as the two potion items"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#btcf:tools/shovels/low_quality",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/shovels/high_quality",
+   "required": false
+  }
+ ]
+}

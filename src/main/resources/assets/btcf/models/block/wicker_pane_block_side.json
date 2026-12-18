@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_glass_pane_side",
+ "textures": {
+  "pane": "btcf:block/wicker",
+  "edge": "btcf:block/wicker"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "values": [
+  {
+   "id": "#btcf:cobblestones",
+   "required": false
+  },
+  {
+   "id": "#btcf:cobblestone_slabs",
+   "required": false
+  },
+  {
+   "id": "#btcf:cobblestone_stairs",
+   "required": false
+  },
+  {
+   "id": "#btcf:stone_brick_blocks",
+   "required": false
+  },
+  {
+   "id": "#btcf:stone_brick_slabs",
+   "required": false
+  },
+  {
+   "id": "#btcf:stone_brick_stairs",
+   "required": false
+  },
+  {
+   "id": "#btcf:brick_blocks",
+   "required": false
+  },
+  {
+   "id": "#btcf:nether_brick_blocks",
+   "required": false
+  },
+  {
+   "id": "btcf:idle_oven",
+   "required": false
+  }
+ ]
+}

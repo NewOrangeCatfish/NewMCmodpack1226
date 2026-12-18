@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "btcf:concentrated_hellfire",
+   "required": false
+  },
+  {
+   "id": "#btcf:ingots/metal",
+   "required": false
+  }
+ ]
+}

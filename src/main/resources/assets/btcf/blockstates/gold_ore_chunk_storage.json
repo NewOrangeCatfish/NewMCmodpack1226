@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "": {
+   "model": "btcf:block/gold_ore_chunk_storage"
+  }
+ }
+}

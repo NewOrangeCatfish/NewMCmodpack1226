@@ -11,7 +11,7 @@
    "tag": "btcf:wooden_sidings"
   },
   "X": {
-   "tag": "btcf:tanned_leathers"
+   "tag": "btcf:leathers/tanned"
   },
   "Y": {
    "item": "btcf:gear"
@@ -43,7 +43,7 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:tanned_leathers"
+    "tag": "btcf:leathers/tanned"
    }
   },
   {

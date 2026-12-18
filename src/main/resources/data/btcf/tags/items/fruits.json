@@ -1,0 +1,15 @@
+{
+ "values": [
+  "minecraft:melon_slice",
+  {
+   "id": "btcf:mashed_melon",
+   "required": false
+  },
+  "minecraft:apple",
+  "minecraft:golden_apple",
+  {
+   "id": "btcf:cocoa_beans",
+   "required": false
+  }
+ ]
+}

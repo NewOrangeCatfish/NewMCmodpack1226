@@ -1,0 +1,10 @@
+{
+ "values": [
+  {
+   "id": "#btcf:rails/detector",
+   "required": false
+  },
+  "minecraft:rail",
+  "minecraft:powered_rail"
+ ]
+}

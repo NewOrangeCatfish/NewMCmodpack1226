@@ -1,0 +1,18 @@
+{
+ "values": [
+  {
+   "id": "btcf:wheat_seeds",
+   "required": false
+  },
+  {
+   "id": "btcf:carrot_seeds",
+   "required": false
+  },
+  {
+   "id": "btcf:hemp_seeds",
+   "required": false
+  },
+  "minecraft:melon_seeds",
+  "minecraft:pumpkin_seeds"
+ ]
+}

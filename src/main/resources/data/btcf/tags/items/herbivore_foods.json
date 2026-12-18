@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "#btcf:herbivore_foods/low_quality",
+   "required": false
+  },
+  {
+   "id": "#btcf:herbivore_foods/high_quality",
+   "required": false
+  },
+  {
+   "id": "btcf:wheat",
+   "required": false
+  }
+ ]
+}

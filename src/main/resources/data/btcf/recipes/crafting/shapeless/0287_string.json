@@ -6,7 +6,7 @@
    "item": "btcf:tangled_web"
   },
   {
-   "tag": "forge:shears"
+   "tag": "btcf:tools/shears"
   }
  ],
  "result": {
@@ -20,6 +20,13 @@
   {
    "type": "forge:item_exists",
    "item": "btcf:tangled_web"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:tools/shears"
+   }
   }
  ]
 }

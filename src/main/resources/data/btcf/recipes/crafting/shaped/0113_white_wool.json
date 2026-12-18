@@ -1,5 +1,5 @@
 {
- "type": "minecraft:crafting_shaped",
+ "type": "btcf:wool_shaped",
  "category": "misc",
  "pattern": [
   " # ",
@@ -7,9 +7,56 @@
   " # "
  ],
  "key": {
-  "#": {
-   "tag": "btcf:wools"
-  },
+  "#": [
+   {
+    "item": "btcf:white_wool_piece"
+   },
+   {
+    "item": "btcf:orange_wool_piece"
+   },
+   {
+    "item": "btcf:magenta_wool_piece"
+   },
+   {
+    "item": "btcf:light_blue_wool_piece"
+   },
+   {
+    "item": "btcf:yellow_wool_piece"
+   },
+   {
+    "item": "btcf:lime_wool_piece"
+   },
+   {
+    "item": "btcf:pink_wool_piece"
+   },
+   {
+    "item": "btcf:gray_wool_piece"
+   },
+   {
+    "item": "btcf:light_gray_wool_piece"
+   },
+   {
+    "item": "btcf:cyan_wool_piece"
+   },
+   {
+    "item": "btcf:purple_wool_piece"
+   },
+   {
+    "item": "btcf:blue_wool_piece"
+   },
+   {
+    "item": "btcf:brown_wool_piece"
+   },
+   {
+    "item": "btcf:green_wool_piece"
+   },
+   {
+    "item": "btcf:red_wool_piece"
+   },
+   {
+    "item": "btcf:black_wool_piece"
+   }
+  ],
   "W": {
    "item": "btcf:wicker_block"
   }
@@ -21,17 +68,75 @@
   "custom_class": "WoolBlockRecipe",
   "source": "CraftingRecipeList.addWoolAndKnittingRecipes"
  },
+ "colour_mode": "block",
  "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:black_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:blue_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:brown_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:cyan_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gray_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:green_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:light_blue_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:light_gray_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:lime_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:magenta_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:orange_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:pink_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:purple_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:red_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_wool_piece"
+  },
   {
    "type": "forge:item_exists",
    "item": "btcf:wicker_block"
   },
   {
-   "type": "forge:not",
-   "value": {
-    "type": "forge:tag_empty",
-    "tag": "btcf:wools"
-   }
+   "type": "forge:item_exists",
+   "item": "btcf:yellow_wool_piece"
   }
  ]
 }

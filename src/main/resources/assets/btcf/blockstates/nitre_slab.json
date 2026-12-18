@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "btcf:block/nitre_slab"
+  },
+  "type=top": {
+   "model": "btcf:block/nitre_slab_top"
+  },
+  "type=double": {
+   "model": "btcf:block/nitre_slab_double"
+  }
+ }
+}

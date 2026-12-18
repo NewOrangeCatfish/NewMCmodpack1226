@@ -3,7 +3,7 @@
  "category": "misc",
  "ingredients": [
   {
-   "tag": "forge:dyes/blue"
+   "tag": "btcf:dyes/blue"
   },
   {
    "item": "btcf:black_wool_piece"
@@ -23,6 +23,13 @@
   {
    "type": "forge:item_exists",
    "item": "btcf:yellow_wool_piece"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:dyes/blue"
+   }
   }
  ]
 }
