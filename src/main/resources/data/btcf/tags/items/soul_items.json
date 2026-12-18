@@ -1,0 +1,13 @@
+{
+ "values": [
+  "minecraft:glowstone",
+  {
+   "id": "btcf:ground_netherrack",
+   "required": false
+  },
+  {
+   "id": "btcf:soul_dust",
+   "required": false
+  }
+ ]
+}

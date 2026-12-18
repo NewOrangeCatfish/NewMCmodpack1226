@@ -12,13 +12,13 @@
   ],
   "key": {
    "#": {
-    "tag": "btcf:low_quality_tool_handles"
+    "tag": "btcf:tool_handles/low_quality"
    },
    "X": {
     "tag": "btcf:loose_rocks"
    },
    "S": {
-    "tag": "forge:string"
+    "tag": "btcf:strings"
    }
   },
   "result": {
@@ -44,7 +44,14 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:low_quality_tool_handles"
+    "tag": "btcf:strings"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:tool_handles/low_quality"
    }
   }
  ]

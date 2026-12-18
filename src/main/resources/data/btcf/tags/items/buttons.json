@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#btcf:buttons/wooden",
+   "required": false
+  },
+  {
+   "id": "#btcf:buttons/stone",
+   "required": false
+  }
+ ]
+}

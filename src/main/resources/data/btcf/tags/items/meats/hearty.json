@@ -1,0 +1,13 @@
+{
+ "values": [
+  "minecraft:cooked_beef",
+  {
+   "id": "btcf:cooked_cheval",
+   "required": false
+  },
+  {
+   "id": "btcf:cooked_mystery_meat",
+   "required": false
+  }
+ ]
+}

@@ -14,7 +14,7 @@
    "item": "btcf:gear"
   },
   "Y": {
-   "tag": "btcf:wooden_pressure_plates"
+   "tag": "btcf:pressure_plates/wooden"
   },
   "Z": {
    "tag": "btcf:wooden_corners"
@@ -39,14 +39,14 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:wooden_corners"
+    "tag": "btcf:pressure_plates/wooden"
    }
   },
   {
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:wooden_pressure_plates"
+    "tag": "btcf:wooden_corners"
    }
   },
   {

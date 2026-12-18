@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "#btcf:piles/dirt",
+   "required": false
+  },
+  {
+   "id": "#btcf:piles/sand",
+   "required": false
+  },
+  {
+   "id": "#btcf:piles/gravel",
+   "required": false
+  },
+  {
+   "id": "#btcf:piles/soul_sand",
+   "required": false
+  }
+ ]
+}

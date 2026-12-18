@@ -3,13 +3,13 @@
  "category": "misc",
  "ingredients": [
   {
-   "tag": "btcf:low_quality_tool_handles"
+   "tag": "btcf:tool_handles/low_quality"
   },
   {
-   "tag": "btcf:fine_strings"
+   "tag": "btcf:strings/fine"
   },
   {
-   "tag": "btcf:fine_strings"
+   "tag": "btcf:strings/fine"
   },
   {
    "tag": "btcf:fishing_hooks"
@@ -26,13 +26,6 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:fine_strings"
-   }
-  },
-  {
-   "type": "forge:not",
-   "value": {
-    "type": "forge:tag_empty",
     "tag": "btcf:fishing_hooks"
    }
   },
@@ -40,7 +33,14 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:low_quality_tool_handles"
+    "tag": "btcf:strings/fine"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:tool_handles/low_quality"
    }
   }
  ]

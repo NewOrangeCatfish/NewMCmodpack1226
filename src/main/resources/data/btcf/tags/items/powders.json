@@ -1,0 +1,72 @@
+{
+ "values": [
+  {
+   "id": "#btcf:sawdusts",
+   "required": false
+  },
+  {
+   "id": "#btcf:piles",
+   "required": false
+  },
+  {
+   "id": "#btcf:sands",
+   "required": false
+  },
+  "minecraft:blaze_powder",
+  {
+   "id": "btcf:brimstone",
+   "required": false
+  },
+  {
+   "id": "btcf:emerald_pile",
+   "required": false
+  },
+  {
+   "id": "btcf:diamond_pile",
+   "required": false
+  },
+  {
+   "id": "btcf:flour",
+   "required": false
+  },
+  "minecraft:glowstone",
+  {
+   "id": "btcf:ground_netherrack",
+   "required": false
+  },
+  "minecraft:gunpowder",
+  {
+   "id": "btcf:hellfire_dust",
+   "required": false
+  },
+  "minecraft:nether_wart",
+  {
+   "id": "btcf:nitre",
+   "required": false
+  },
+  {
+   "id": "btcf:potash",
+   "required": false
+  },
+  "minecraft:redstone",
+  {
+   "id": "btcf:soul_flux",
+   "required": false
+  },
+  "minecraft:sugar",
+  "minecraft:red_dye",
+  "minecraft:green_dye",
+  "minecraft:cocoa_beans",
+  "minecraft:purple_dye",
+  "minecraft:cyan_dye",
+  "minecraft:light_gray_dye",
+  "minecraft:gray_dye",
+  "minecraft:pink_dye",
+  "minecraft:lime_dye",
+  "minecraft:yellow_dye",
+  "minecraft:light_blue_dye",
+  "minecraft:magenta_dye",
+  "minecraft:orange_dye",
+  "minecraft:bone_meal"
+ ]
+}

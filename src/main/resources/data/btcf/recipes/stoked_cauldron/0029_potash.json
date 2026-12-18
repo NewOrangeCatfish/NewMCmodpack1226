@@ -3,7 +3,7 @@
  "order": 29,
  "inputs": [
   {
-   "tag": "minecraft:logs"
+   "tag": "btcf:logs"
   }
  ],
  "outputs": [

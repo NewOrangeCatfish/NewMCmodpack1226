@@ -3,7 +3,7 @@
  "order": 39,
  "inputs": [
   {
-   "tag": "forge:dyes/purple"
+   "tag": "btcf:dyes/purple"
   },
   {
    "item": "btcf:white_wool_slab",

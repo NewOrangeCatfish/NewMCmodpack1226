@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "btcf:oak_sapling",
+   "required": false
+  },
+  {
+   "id": "btcf:spruce_sapling",
+   "required": false
+  },
+  {
+   "id": "btcf:birch_sapling",
+   "required": false
+  },
+  {
+   "id": "btcf:jungle_sapling",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "#btcf:bricks/clay",
+   "required": false
+  },
+  {
+   "id": "#btcf:bricks/nether",
+   "required": false
+  },
+  {
+   "id": "#btcf:bricks/stone",
+   "required": false
+  }
+ ]
+}

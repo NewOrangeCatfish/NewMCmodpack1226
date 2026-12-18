@@ -17,7 +17,7 @@
    "item": "btcf:glue"
   },
   "Z": {
-   "tag": "btcf:fine_strings"
+   "tag": "btcf:strings/fine"
   }
  },
  "result": {
@@ -39,7 +39,7 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:fine_strings"
+    "tag": "btcf:strings/fine"
    }
   },
   {

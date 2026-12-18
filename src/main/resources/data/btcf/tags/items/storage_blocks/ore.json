@@ -1,0 +1,26 @@
+{
+ "values": [
+  {
+   "id": "#btcf:storage_blocks/ore/coals",
+   "required": false
+  },
+  {
+   "id": "#btcf:storage_blocks/ore/raw",
+   "required": false
+  },
+  "minecraft:diamond_block",
+  "minecraft:iron_block",
+  "minecraft:gold_block",
+  "minecraft:redstone_block",
+  "minecraft:emerald_block",
+  "minecraft:lapis_block",
+  {
+   "id": "btcf:soulforged_steel_block",
+   "required": false
+  },
+  {
+   "id": "btcf:diamond_ingot_block",
+   "required": false
+  }
+ ]
+}

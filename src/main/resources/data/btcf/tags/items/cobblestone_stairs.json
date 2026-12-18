@@ -1,0 +1,17 @@
+{
+ "values": [
+  "minecraft:cobblestone_stairs",
+  {
+   "id": "btcf:mid_strata_cobblestone_stairs",
+   "required": false
+  },
+  {
+   "id": "btcf:deep_strata_cobblestone_stairs",
+   "required": false
+  },
+  {
+   "id": "btcf:white_cobble_stairs",
+   "required": false
+  }
+ ]
+}

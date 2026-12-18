@@ -1,0 +1,48 @@
+{
+ "values": [
+  {
+   "id": "btcf:bellows",
+   "required": false
+  },
+  {
+   "id": "btcf:hopper",
+   "required": false
+  },
+  {
+   "id": "btcf:millstone",
+   "required": false
+  },
+  {
+   "id": "btcf:pulley",
+   "required": false
+  },
+  {
+   "id": "btcf:saw",
+   "required": false
+  },
+  {
+   "id": "btcf:turntable",
+   "required": false
+  },
+  {
+   "id": "btcf:dragon_vessel",
+   "required": false
+  },
+  {
+   "id": "btcf:cauldron",
+   "required": false
+  },
+  {
+   "id": "btcf:crucible",
+   "required": false
+  },
+  {
+   "id": "btcf:screw_pump",
+   "required": false
+  },
+  {
+   "id": "btcf:loom",
+   "required": false
+  }
+ ]
+}

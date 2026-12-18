@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "btcf:chopping_block",
+   "required": false
+  },
+  {
+   "id": "btcf:chopping_block_dirty",
+   "required": false
+  }
+ ]
+}

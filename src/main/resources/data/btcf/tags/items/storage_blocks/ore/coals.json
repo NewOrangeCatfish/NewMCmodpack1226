@@ -1,0 +1,13 @@
+{
+ "values": [
+  "minecraft:coal_block",
+  {
+   "id": "btcf:charcoal_block",
+   "required": false
+  },
+  {
+   "id": "btcf:nethercoal_block",
+   "required": false
+  }
+ ]
+}

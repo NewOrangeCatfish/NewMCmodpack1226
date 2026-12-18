@@ -1,0 +1,44 @@
+{
+ "values": [
+  {
+   "id": "#btcf:armor/wool",
+   "required": false
+  },
+  {
+   "id": "#btcf:armor/leather",
+   "required": false
+  },
+  {
+   "id": "#btcf:armor/tanned_leather",
+   "required": false
+  },
+  {
+   "id": "#btcf:armor/gimp",
+   "required": false
+  },
+  {
+   "id": "#btcf:armor/padded",
+   "required": false
+  },
+  {
+   "id": "#btcf:armor/iron",
+   "required": false
+  },
+  {
+   "id": "#btcf:armor/chain",
+   "required": false
+  },
+  {
+   "id": "#btcf:armor/gold",
+   "required": false
+  },
+  {
+   "id": "#btcf:armor/diamond",
+   "required": false
+  },
+  {
+   "id": "#btcf:armor/steel",
+   "required": false
+  }
+ ]
+}

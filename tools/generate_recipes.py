@@ -212,6 +212,9 @@ class Gen:
             getattr(self, "sys_" + system.replace("-", "_"))(system, data["rows"])
             ms = self.manifest_systems[system]
             ms["generated"] = len(ms["ids"])
+        recipe_tags = dict(self.ids.tags_used)
+        self.gen_tags(jload(os.path.join(ROOT, "data", "tags.json")))
+        self.ids.tags_used = recipe_tags
         self.removed_vanilla(jload(os.path.join(DATA, "removed-vanilla.json"))["rows"])
         self.custom_deferred(jload(os.path.join(DATA, "custom-crafting.json")))
 
@@ -399,6 +402,41 @@ class Gen:
     def sys_campfire(self, system, rows):
         self.cooking(system, rows, lambda r: CAMPFIRE_COOK)
 
+    # ---------- item tags (members of BTWTags)
+    def gen_tags(self, data):
+        self.tag_files = []
+        for t in data["tags"]:
+            values, seen = [], set()
+
+            def add(v):
+                key = v if isinstance(v, str) else v["id"]
+                if key not in seen:
+                    seen.add(key)
+                    values.append(v)
+
+            for e in t["entries"]:
+                if "tag" in e:
+                    ref = {"tag": self.ids.tag(e["tag"] if "[" in e["tag"] else e["tag"])}
+                    ref = {"tag": self.ids.tag_ids().get(e["tag"]) or self.ids.tag(e["tag"])}
+                else:
+                    ref = self.ids.resolve(e)
+                members = []
+                if "tag" in ref:
+                    members.append("#" + ref["tag"])
+                elif "any" in ref:
+                    members += ref["any"]
+                else:
+                    members.append(ref["id"])
+                for m in members:
+                    # our own ids and tags may not exist yet: optional entries
+                    add({"id": m, "required": False} if "btcf:" in m else m)
+            rel = f"btcf/tags/items/{t['id']}.json"
+            body = OrderedDict(values=values)
+            if t.get("note"):
+                body["btcf"] = {"note": t["note"]}
+            self.files[rel] = body
+            self.tag_files.append("btcf:" + t["id"])
+
     # ---------- removed vanilla recipes
     REMOVE_IDS = {
         "red_bed": [c + "_bed" for c in idmap.WOOL],
@@ -466,6 +504,7 @@ class Gen:
         m["systems"] = self.manifest_systems
         m["removed_vanilla"] = self.removed
         m["deferred_custom_classes"] = self.deferred
+        m["tags"] = OrderedDict(count=len(self.tag_files), ids=self.tag_files)
         m["unresolved_ids"] = OrderedDict(sorted(self.ids.unresolved.items()))
         m["notes"] = sorted(set(self.notes))
         used = OrderedDict(sorted(self.ids.used.items()))
@@ -473,6 +512,7 @@ class Gen:
         m["btcf_tags_referenced"] = OrderedDict(sorted(self.ids.tags_used.items()))
         m["totals"] = OrderedDict(
             recipe_files=sum(1 for p in self.files if p.startswith("btcf/recipes/")),
+            tag_files=len(self.tag_files),
             vanilla_overrides=sum(1 for p in self.files if p.startswith("minecraft/recipes/")),
             source_rows=sum(s["source_rows"] for s in self.manifest_systems.values()) + self.removed["source_rows"],
             skipped_rows=sum(sum(s["skipped"].values()) for s in self.manifest_systems.values()))
@@ -489,7 +529,8 @@ def main():
     g.run()
     g.files["btcf/recipe_manifest.json"] = g.manifest()
     rendered = {rel: dumps(js) for rel, js in g.files.items()}
-    managed = [os.path.join(OUT, "btcf", "recipes"), os.path.join(OUT, "minecraft", "recipes")]
+    managed = [os.path.join(OUT, "btcf", "recipes"), os.path.join(OUT, "minecraft", "recipes"),
+               os.path.join(OUT, "btcf", "tags", "items")]
     if check:
         existing = {}
         for base in managed:

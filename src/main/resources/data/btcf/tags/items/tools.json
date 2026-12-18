@@ -1,0 +1,40 @@
+{
+ "values": [
+  {
+   "id": "#btcf:tools/axes",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/chisels",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/firestarters",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/fishing_rods",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/hoes",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/pickaxes",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/shears",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/shovels",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/weapons",
+   "required": false
+  }
+ ]
+}
