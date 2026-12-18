@@ -1,0 +1,26 @@
+{
+ "system": "bulk_crafting",
+ "description": "Shared engine behind cauldron, stoked cauldron, crucible, stoked crucible, mill stone and loom. It has no recipes of its own; each user keeps its rows in its own file.",
+ "systems_and_row_counts": {
+  "cauldron": 115,
+  "stoked_cauldron": 44,
+  "crucible": 0,
+  "stoked_crucible": 116,
+  "millstone": 19,
+  "loom": 40
+ },
+ "semantics": [
+  "A recipe is a list of input stacks or tag entries and a list of output stacks (read: btw.crafting.recipe.types.BulkRecipe).",
+  "A stack input is satisfied when the container holds at least count items of that id with the given meta; meta 32767 means any (read: BulkRecipe.doesInventoryContainIngredients).",
+  "A tag input is satisfied when at least one member item of the tag is present in the stated count; only one member is consumed (read: BulkRecipe).",
+  "Every row here has the metadata-exclusive flag off, because the add methods always pass false (read: BulkCraftingManager.addRecipe).",
+  "Recipes are tried in the order they were added and the first match wins (read: BulkCraftingManager.getCraftingResult); row order in the files is that order.",
+  "The loom splits a stack of count n into n single inputs before matching (read: LoomCraftingManager.createRecipe)."
+ ],
+ "source_classes": [
+  "btw.crafting.manager.BulkCraftingManager",
+  "btw.crafting.recipe.types.BulkRecipe",
+  "btw.crafting.manager.LoomCraftingManager"
+ ],
+ "evidence": "read"
+}

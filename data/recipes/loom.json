@@ -1,0 +1,770 @@
+{
+ "system": "loom",
+ "description": "Loom recipes.",
+ "semantics": [
+  "Each input stack count is expanded into that many single-item inputs (read: LoomCraftingManager.createRecipe); counts here are the original counts."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.LoomRecipeList"
+ ],
+ "row_count": 40,
+ "distinct_call_sites": 10,
+ "rows": [
+  {
+   "inputs": [
+    {
+     "item": "vanilla:sugarcane",
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wickerPane",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:stick",
+     "count": 4
+    },
+    {
+     "item": "btw:wickerPane",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:wickerPane",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:stick",
+     "count": 4
+    },
+    {
+     "item": "vanilla:sugarcane",
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:wickerPane",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:hempFibers",
+     "count": 9
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:fabric",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:hempFibers",
+     "count": 6
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:rope",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rope",
+     "count": 9
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:ropeBlock",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:fabric",
+     "count": 1
+    },
+    {
+     "tag": "wools"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:padding",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:vine",
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:aestheticVegetation",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 6
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 7
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 7
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 9
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 9
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 10
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 11
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 11
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 12
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 13
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 13
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 14
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 14
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wool",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 14
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 13
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 3
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 4
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 11
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 5
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 5
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 10
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 6
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 6
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 9
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 7
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 7
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 8
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 8
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 7
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 9
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 9
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 10
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 10
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 11
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 11
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 12
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 12
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 13
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 13
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 14
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 14
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 15
+    },
+    {
+     "item": "btw:woolKnit",
+     "count": 1,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.LoomRecipeList.addRecipes"
+  }
+ ]
+}

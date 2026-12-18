@@ -1,0 +1,173 @@
+{
+ "generated_by": "tools/extract_recipes.py",
+ "per_class": {
+  "CauldronRecipeList": {
+   "call_sites_in_text": 87,
+   "call_sites_executed": 87,
+   "recipes_and_removals_produced": 158,
+   "regex_expected_with_loops_and_helpers": 158,
+   "explained_if_else_difference": 0,
+   "counts_agree": true
+  },
+  "CraftingRecipeList": {
+   "call_sites_in_text": 694,
+   "call_sites_executed": 694,
+   "recipes_and_removals_produced": 1087,
+   "regex_expected_with_loops_and_helpers": 1097,
+   "explained_if_else_difference": -10,
+   "counts_agree": true
+  },
+  "CrucibleRecipeList": {
+   "call_sites_in_text": 116,
+   "call_sites_executed": 116,
+   "recipes_and_removals_produced": 116,
+   "regex_expected_with_loops_and_helpers": 116,
+   "explained_if_else_difference": 0,
+   "counts_agree": true
+  },
+  "HopperRecipeList": {
+   "call_sites_in_text": 6,
+   "call_sites_executed": 6,
+   "recipes_and_removals_produced": 6,
+   "regex_expected_with_loops_and_helpers": 6,
+   "explained_if_else_difference": 0,
+   "counts_agree": true
+  },
+  "KilnRecipeList": {
+   "call_sites_in_text": 22,
+   "call_sites_executed": 22,
+   "recipes_and_removals_produced": 22,
+   "regex_expected_with_loops_and_helpers": 22,
+   "explained_if_else_difference": 0,
+   "counts_agree": true
+  },
+  "LoomRecipeList": {
+   "call_sites_in_text": 10,
+   "call_sites_executed": 10,
+   "recipes_and_removals_produced": 40,
+   "regex_expected_with_loops_and_helpers": 40,
+   "explained_if_else_difference": 0,
+   "counts_agree": true
+  },
+  "MillstoneRecipeList": {
+   "call_sites_in_text": 19,
+   "call_sites_executed": 19,
+   "recipes_and_removals_produced": 19,
+   "regex_expected_with_loops_and_helpers": 19,
+   "explained_if_else_difference": 0,
+   "counts_agree": true
+  },
+  "PistonPackingRecipeList": {
+   "call_sites_in_text": 52,
+   "call_sites_executed": 52,
+   "recipes_and_removals_produced": 56,
+   "regex_expected_with_loops_and_helpers": 56,
+   "explained_if_else_difference": 0,
+   "counts_agree": true
+  },
+  "SawRecipeList": {
+   "call_sites_in_text": 35,
+   "call_sites_executed": 35,
+   "recipes_and_removals_produced": 55,
+   "regex_expected_with_loops_and_helpers": 55,
+   "explained_if_else_difference": 0,
+   "counts_agree": true
+  },
+  "SmeltingRecipeList": {
+   "call_sites_in_text": 42,
+   "call_sites_executed": 42,
+   "recipes_and_removals_produced": 42,
+   "regex_expected_with_loops_and_helpers": 42,
+   "explained_if_else_difference": 0,
+   "counts_agree": true
+  },
+  "SoulforgeRecipeList": {
+   "call_sites_in_text": 24,
+   "call_sites_executed": 24,
+   "recipes_and_removals_produced": 24,
+   "regex_expected_with_loops_and_helpers": 24,
+   "explained_if_else_difference": 0,
+   "counts_agree": true
+  },
+  "TurntableRecipeList": {
+   "call_sites_in_text": 6,
+   "call_sites_executed": 6,
+   "recipes_and_removals_produced": 6,
+   "regex_expected_with_loops_and_helpers": 6,
+   "explained_if_else_difference": 0,
+   "counts_agree": true
+  }
+ },
+ "loops_expanded": {
+  "CauldronRecipeList.addRecipes": [
+   15,
+   16
+  ],
+  "CraftingRecipeList.addAlternateVanillaRecipes": [
+   3
+  ],
+  "CraftingRecipeList.addConversionRecipes": [
+   3,
+   5
+  ],
+  "CraftingRecipeList.addDyeRecipes": [
+   15,
+   16
+  ],
+  "CraftingRecipeList.addLegacyConversionRecipes": [
+   4
+  ],
+  "CraftingRecipeList.addLogChoppingRecipes": [
+   4
+  ],
+  "CraftingRecipeList.addLooseStoneBrickRecipes": [
+   3
+  ],
+  "CraftingRecipeList.addLooseStoneRecipes": [
+   3
+  ],
+  "CraftingRecipeList.addTuningForkRecipes": [
+   24
+  ],
+  "CraftingRecipeList.addWoodSubBlockRecipes": [
+   5
+  ],
+  "CraftingRecipeList.addWoolAndKnittingRecipes": [
+   16
+  ],
+  "CraftingRecipeList.removeVanillaRecipes": [
+   16
+  ],
+  "LoomRecipeList.addRecipes": [
+   16,
+   16
+  ],
+  "PistonPackingRecipeList.addRecipes": [
+   3,
+   3
+  ]
+ },
+ "interpreter_errors": [],
+ "interpreter_warnings": {},
+ "files": {
+  "shaped-crafting": 457,
+  "shapeless-crafting": 420,
+  "smelting": 18,
+  "campfire": 9,
+  "cauldron": 115,
+  "stoked-cauldron": 44,
+  "crucible": 0,
+  "stoked-crucible": 116,
+  "millstone": 19,
+  "loom": 40,
+  "hopper-filtering": 6,
+  "kiln": 22,
+  "piston-packing": 56,
+  "saw": 55,
+  "soulforge": 66,
+  "turntable": 6,
+  "log-chopping": 6,
+  "custom-crafting": 2,
+  "removed-vanilla": 174
+ }
+}

@@ -1,0 +1,333 @@
+{
+ "system": "kiln",
+ "description": "Kiln recipes: a placed block is cooked into item outputs.",
+ "semantics": [
+  "metas lists the block metadata values that match; [32767] means any (read: KilnRecipe).",
+  "cook_time_multiplier multiplies the base kiln cook time; default 1 (read: RecipeManager overloads). The base time is data for E2."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.KilnRecipeList"
+ ],
+ "row_count": 22,
+ "distinct_call_sites": 22,
+ "rows": [
+  {
+   "input_block": "btw:goldOreChunk",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 8,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:goldOreChunkStorage",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_ingot",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 8,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:gold_ore",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 8,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:ironOreChunk",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 8,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:ironOreChunkStorage",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:iron_ingot",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 8,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:iron_ore",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 8,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:bloodWoodLog",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:coal",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "cook_time_multiplier": 8,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:log",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:coal",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "cook_time_multiplier": 8,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:placedUnfiredCrudeBrick",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:brick",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 4,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:unfiredPottery",
+   "metas": [
+    5,
+    6
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:brick",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 4,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:unfiredPottery",
+   "metas": [
+    0
+   ],
+   "outputs": [
+    {
+     "block": "btw:crucible",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 4,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:unfiredPottery",
+   "metas": [
+    1
+   ],
+   "outputs": [
+    {
+     "block": "btw:planter",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 4,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:unfiredPottery",
+   "metas": [
+    2
+   ],
+   "outputs": [
+    {
+     "block": "btw:vase",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 4,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:unfiredPottery",
+   "metas": [
+    3
+   ],
+   "outputs": [
+    {
+     "item": "btw:urn",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 4,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:unfiredPottery",
+   "metas": [
+    7,
+    8
+   ],
+   "outputs": [
+    {
+     "item": "btw:netherBrick",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 4,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:unfiredClay",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 4,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:netherSludge",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 4,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:unfiredPottery",
+   "metas": [
+    9
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:cake",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 1,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:unfiredPottery",
+   "metas": [
+    12
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:pumpkin_pie",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 1,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:unfiredPottery",
+   "metas": [
+    13,
+    14
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:bread",
+     "count": 1
+    }
+   ],
+   "cook_time_multiplier": 1,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:unfiredPottery",
+   "metas": [
+    10,
+    11
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:cookie",
+     "count": 8
+    }
+   ],
+   "cook_time_multiplier": 1,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:end_stone",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "btw:enderSlag",
+     "count": 1
+    },
+    {
+     "item": "btw:whiteStone",
+     "count": 8
+    }
+   ],
+   "cook_time_multiplier": 8,
+   "source": "btw.crafting.recipe.KilnRecipeList.addRecipes"
+  }
+ ]
+}

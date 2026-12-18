@@ -1,0 +1,11 @@
+{
+ "system": "crucible",
+ "description": "Crucible recipes (unstoked fire). BTW defines none: every crucible recipe is stoked.",
+ "semantics": [
+  "Zero calls to addCrucibleRecipe exist in the recipe lists (ran: grep)."
+ ],
+ "source_classes": [],
+ "row_count": 0,
+ "distinct_call_sites": 0,
+ "rows": []
+}

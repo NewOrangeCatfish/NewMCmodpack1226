@@ -1,0 +1,2396 @@
+{
+ "system": "cauldron",
+ "description": "Cauldron recipes (unstoked fire).",
+ "semantics": [
+  "All inputs are consumed together; stack counts are required counts (read: BulkRecipe).",
+  "A tag input with a count needs that many of any one member item (read: BulkRecipe.doesInventoryContainIngredients).",
+  "No call adds a plain crucible recipe: crucible.json is empty by design."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.CauldronRecipeList",
+  "btw.crafting.recipe.CraftingRecipeList"
+ ],
+ "row_count": 115,
+ "distinct_call_sites": 44,
+ "rows": [
+  {
+   "inputs": [
+    {
+     "item": "vanilla:dyes",
+     "count": 1,
+     "meta": 15
+    },
+    {
+     "tag": "seeds"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:chickenFeed",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.addChickenFeedRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:brimstone",
+     "count": 1
+    },
+    {
+     "item": "btw:nitre",
+     "count": 1
+    },
+    {
+     "item": "btw:coalDust",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gunpowder",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:glowstone",
+     "count": 1
+    },
+    {
+     "item": "vanilla:redstone",
+     "count": 1
+    },
+    {
+     "tag": "strings"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:filament",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:blaze_powder",
+     "count": 1
+    },
+    {
+     "item": "vanilla:redstone",
+     "count": 1
+    },
+    {
+     "tag": "strings"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:element",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:gunpowder",
+     "count": 1
+    },
+    {
+     "tag": "strings"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:fuse",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:hellfireDust",
+     "count": 1
+    },
+    {
+     "item": "btw:tallow",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:blastingOil",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:potash",
+     "count": 1
+    },
+    {
+     "item": "btw:hellfireDust",
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:netherSludge",
+     "count": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:hellfireDust",
+     "count": 1
+    },
+    {
+     "item": "btw:coalDust",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:nethercoal",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:hellfireDust",
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:concentratedHellfire",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:dung",
+     "count": 1
+    },
+    {
+     "item": "btw:scouredLeather",
+     "count": 1
+    },
+    {
+     "tag": "lowTanninBarks",
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tannedLeather",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:dung",
+     "count": 1
+    },
+    {
+     "item": "btw:scouredLeather",
+     "count": 1
+    },
+    {
+     "tag": "mediumTanninBarks",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tannedLeather",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:dung",
+     "count": 1
+    },
+    {
+     "item": "btw:scouredLeather",
+     "count": 1
+    },
+    {
+     "tag": "highTanninBarks",
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tannedLeather",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:dung",
+     "count": 1
+    },
+    {
+     "item": "btw:scouredLeather",
+     "count": 1
+    },
+    {
+     "tag": "veryHighTanninBarks",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:tannedLeather",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:dung",
+     "count": 1
+    },
+    {
+     "item": "btw:cutScouredLeather",
+     "count": 2
+    },
+    {
+     "tag": "lowTanninBarks",
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cutTannedLeather",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:dung",
+     "count": 1
+    },
+    {
+     "item": "btw:cutScouredLeather",
+     "count": 2
+    },
+    {
+     "tag": "mediumTanninBarks",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cutTannedLeather",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:dung",
+     "count": 1
+    },
+    {
+     "item": "btw:cutScouredLeather",
+     "count": 2
+    },
+    {
+     "tag": "highTanninBarks",
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cutTannedLeather",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:dung",
+     "count": 1
+    },
+    {
+     "item": "btw:cutScouredLeather",
+     "count": 2
+    },
+    {
+     "tag": "veryHighTanninBarks",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cutTannedLeather",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:flour",
+     "count": 1
+    },
+    {
+     "item": "vanilla:sugar",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:donut",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[0]"
+    },
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[0]"
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[0]"
+    },
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[0]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[1]"
+    },
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 14
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[1]"
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 14
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[1]"
+    },
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 14
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[1]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[2]"
+    },
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 13
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[2]"
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 13
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[2]"
+    },
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 13
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[2]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[3]"
+    },
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[3]"
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[3]"
+    },
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[3]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[4]"
+    },
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 11
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[4]"
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 11
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[4]"
+    },
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 11
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[4]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[5]"
+    },
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 10
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[5]"
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 10
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[5]"
+    },
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 10
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[5]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[6]"
+    },
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 9
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[6]"
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 9
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[6]"
+    },
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 9
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[6]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[7]"
+    },
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[7]"
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[7]"
+    },
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[7]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 7
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[8]"
+    },
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 7
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[8]"
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 7
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[8]"
+    },
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 7
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[8]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[9]"
+    },
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[9]"
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[9]"
+    },
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[9]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 9
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[10]"
+    },
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[10]"
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[10]"
+    },
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[10]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 10
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[11]"
+    },
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[11]"
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[11]"
+    },
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[11]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 11
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[12]"
+    },
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[12]"
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[12]"
+    },
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[12]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[13]"
+    },
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[13]"
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[13]"
+    },
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[13]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 13
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[14]"
+    },
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[14]"
+    },
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[14]"
+    },
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[14]"
+    },
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 14
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[0]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[1]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 14
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[2]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 13
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[3]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 12
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[4]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 11
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[5]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 10
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[6]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 9
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[7]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[8]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 7
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[9]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 6
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[10]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[11]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[12]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[13]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[14]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "BTWTags.coloredDyes[15]"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:oakSapling",
+     "count": 1
+    },
+    {
+     "block": "btw:spruceSapling",
+     "count": 1
+    },
+    {
+     "block": "btw:birchSapling",
+     "count": 1
+    },
+    {
+     "block": "btw:jungleSapling",
+     "count": 1
+    },
+    {
+     "item": "btw:soulUrn",
+     "count": 8
+    },
+    {
+     "item": "vanilla:nether_wart",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:aestheticVegetation",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:mycelium",
+     "count": 1
+    },
+    {
+     "item": "btw:brownMushroom",
+     "count": 1
+    },
+    {
+     "item": "btw:redMushroom",
+     "count": 1
+    },
+    {
+     "item": "btw:soulUrn",
+     "count": 8
+    },
+    {
+     "item": "btw:dung",
+     "count": 1
+    },
+    {
+     "item": "vanilla:nether_wart",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:looseDirt",
+     "count": 1
+    },
+    {
+     "item": "btw:netherGrothSpores",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:potash",
+     "count": 1
+    },
+    {
+     "tag": "coloredWoolBlocks",
+     "count": 8
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:wool",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:potash",
+     "count": 1
+    },
+    {
+     "tag": "coloredWoolSlabBlocks",
+     "count": 16
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:woolSlab",
+     "count": 16,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:potash",
+     "count": 1
+    },
+    {
+     "tag": "coloredCarpets",
+     "count": 12
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:carpet",
+     "count": 12,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:potash",
+     "count": 1
+    },
+    {
+     "tag": "coloredKnitWools",
+     "count": 16
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:woolKnit",
+     "count": 16,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:potash",
+     "count": 1
+    },
+    {
+     "tag": "coloredWools",
+     "count": 32
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:wool",
+     "count": 32,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:cactus",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:dyes",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "sands"
+    },
+    {
+     "tag": "gravels"
+    },
+    {
+     "item": "vanilla:bucket",
+     "count": 1
+    },
+    {
+     "item": "btw:soulUrn",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cementBucket",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawEgg",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:hardBoiledEgg",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:soap",
+     "count": 1
+    },
+    {
+     "block": "vanilla:sticky_piston",
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:piston",
+     "count": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:soap",
+     "count": 1
+    },
+    {
+     "tag": "coloredTerracotta",
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:hardened_clay",
+     "count": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:potato",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:boiledPotato",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:baked_potato",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:boiledPotato",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:carrot",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cookedCarrot",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:soap",
+     "count": 1
+    },
+    {
+     "block": "btw:aestheticOpaque",
+     "count": 4,
+     "meta": 12
+    }
+   ],
+   "outputs": [
+    {
+     "block": "btw:aestheticOpaque",
+     "count": 4,
+     "meta": 13
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:milk_bucket",
+     "count": 1
+    },
+    {
+     "item": "vanilla:fish_cooked",
+     "count": 1
+    },
+    {
+     "item": "vanilla:bowl",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:chowder",
+     "count": 2
+    },
+    {
+     "item": "vanilla:bucket",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "cookedPotatoes"
+    },
+    {
+     "item": "btw:cookedCarrot",
+     "count": 1
+    },
+    {
+     "item": "btw:brownMushroom",
+     "count": 3
+    },
+    {
+     "item": "btw:flour",
+     "count": 1
+    },
+    {
+     "tag": "heartyMeats"
+    },
+    {
+     "item": "vanilla:bowl",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:heartyStew",
+     "count": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "tag": "cookedPotatoes"
+    },
+    {
+     "item": "btw:cookedCarrot",
+     "count": 1
+    },
+    {
+     "item": "vanilla:chicken_cooked",
+     "count": 1
+    },
+    {
+     "block": "btw:freshPumpkin",
+     "count": 1
+    },
+    {
+     "item": "vanilla:bowl",
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:chickenSoup",
+     "count": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:brownMushroom",
+     "count": 3
+    },
+    {
+     "item": "vanilla:milk_bucket",
+     "count": 1
+    },
+    {
+     "item": "vanilla:bowl",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:mushroom_stew",
+     "count": 2
+    },
+    {
+     "item": "vanilla:bucket",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:dyes",
+     "count": 1,
+     "meta": 3
+    },
+    {
+     "item": "vanilla:sugar",
+     "count": 1
+    },
+    {
+     "item": "vanilla:milk_bucket",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:chocolate",
+     "count": 2
+    },
+    {
+     "item": "vanilla:bucket",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.CauldronRecipeList.addRecipes"
+  }
+ ]
+}

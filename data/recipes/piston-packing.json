@@ -1,0 +1,852 @@
+{
+ "system": "piston_packing",
+ "description": "Piston packing: items packed into a block.",
+ "semantics": [
+  "output.block with output.meta is the packed block; secondary_outputs are items returned (for example a bucket) (read: PistonPackingRecipe).",
+  "visual_output is only what recipe viewers show (read)."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.PistonPackingRecipeList"
+ ],
+ "row_count": 56,
+ "distinct_call_sites": 52,
+ "rows": [
+  {
+   "inputs": [
+    {
+     "block": "btw:looseDirt",
+     "count": 2
+    }
+   ],
+   "output": {
+    "block": "btw:aestheticEarth",
+    "meta": 6
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:dirt",
+     "count": 2
+    }
+   ],
+   "output": {
+    "block": "btw:aestheticEarth",
+    "meta": 6
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:dirtPile",
+     "count": 8
+    }
+   ],
+   "output": {
+    "block": "vanilla:dirt",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes",
+   "unlock": {
+    "default_after_achievement": "CRAFT_PISTON"
+   }
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:gravelPile",
+     "count": 8
+    }
+   ],
+   "output": {
+    "block": "vanilla:gravel_block",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes",
+   "unlock": {
+    "default_after_achievement": "CRAFT_PISTON"
+   }
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:sandPile",
+     "count": 8
+    }
+   ],
+   "output": {
+    "block": "vanilla:sand_block",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes",
+   "unlock": {
+    "default_after_achievement": "CRAFT_PISTON"
+   }
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:soulSandPile",
+     "count": 4
+    }
+   ],
+   "output": {
+    "block": "vanilla:soulsand",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:clay",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:unfiredClay",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:unfiredCrudeBrick",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:unfiredClay",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:unfiredBrick",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:unfiredClay",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:netherSludge",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:netherSludge",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:unfiredNetherBrick",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:netherSludge",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:snowball",
+     "count": 8
+    }
+   ],
+   "output": {
+    "block": "btw:solidSnow",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:coal",
+     "count": 9,
+     "meta": 0
+    }
+   ],
+   "output": {
+    "block": "vanilla:coal_block",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:coal",
+     "count": 9,
+     "meta": 1
+    }
+   ],
+   "output": {
+    "block": "btw:charcoalBlock",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:nethercoal",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:nethercoalBlock",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:dyes",
+     "count": 9,
+     "meta": 4
+    }
+   ],
+   "output": {
+    "block": "vanilla:lapis_block",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:iron_ingot",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "vanilla:iron_block",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:gold_ingot",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "vanilla:gold_block",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:diamond",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "vanilla:diamond_block",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:emerald",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "vanilla:emerald_block",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:diamondIngot",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:diamondIngot",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "count": 16
+    }
+   ],
+   "output": {
+    "block": "btw:soulforgedSteelBlock",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:redstone",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "vanilla:redstone_block",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:goldOreChunk",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:goldOreChunkStorage",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:ironOreChunk",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:ironOreChunkStorage",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:sand_block",
+     "count": 2
+    }
+   ],
+   "output": {
+    "block": "vanilla:sandstone",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:flint",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:aestheticOpaque",
+    "meta": 7
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes",
+   "unlock": {
+    "default_after_achievement": "CRAFT_PISTON"
+   }
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:stone",
+     "count": 8,
+     "meta": 0
+    }
+   ],
+   "output": {
+    "block": "btw:looseCobblestone",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:stone",
+     "count": 8,
+     "meta": 1
+    }
+   ],
+   "output": {
+    "block": "btw:looseCobblestone",
+    "meta": 4
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:stone",
+     "count": 8,
+     "meta": 2
+    }
+   ],
+   "output": {
+    "block": "btw:looseCobblestone",
+    "meta": 8
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:whiteStone",
+     "count": 8
+    }
+   ],
+   "output": {
+    "block": "btw:looseWhiteCobble",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:whiteStoneBrick",
+     "count": 4
+    }
+   ],
+   "output": {
+    "block": "btw:looseWhiteStoneBrick",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:brick",
+     "count": 8
+    }
+   ],
+   "output": {
+    "block": "btw:looseBrick",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:netherBrick",
+     "count": 8
+    }
+   ],
+   "output": {
+    "block": "btw:looseNetherBrick",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:stoneBrick",
+     "count": 4,
+     "meta": 0
+    }
+   ],
+   "output": {
+    "block": "btw:looseStoneBrick",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:stoneBrick",
+     "count": 4,
+     "meta": 1
+    }
+   ],
+   "output": {
+    "block": "btw:looseStoneBrick",
+    "meta": 4
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:stoneBrick",
+     "count": 4,
+     "meta": 2
+    }
+   ],
+   "output": {
+    "block": "btw:looseStoneBrick",
+    "meta": 8
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:bone",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:aestheticOpaque",
+    "meta": 15
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:creeperOysters",
+     "count": 16
+    }
+   ],
+   "output": {
+    "block": "btw:creeperOysterBlock",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:spider_eye",
+     "count": 16
+    }
+   ],
+   "output": {
+    "block": "btw:spiderEyeBlock",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:nitre",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:nitreBlock",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:rotten_flesh",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:rottenFleshBlock",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:ender_pearl",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:aestheticOpaque",
+    "meta": 14
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes",
+   "unlock": {
+    "default_after_achievement": "CRAFT_PISTON"
+   }
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:concentratedHellfire",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:aestheticOpaque",
+    "meta": 3
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:padding",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:aestheticOpaque",
+    "meta": 4
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rope",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:aestheticOpaque",
+    "meta": 6
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:dung",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:aestheticEarth",
+    "meta": 7
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes",
+   "unlock": {
+    "default_after_achievement": "CRAFT_PISTON"
+   }
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:soap",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:aestheticOpaque",
+    "meta": 5
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes",
+   "unlock": {
+    "default_after_achievement": "CRAFT_PISTON"
+   }
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wheat",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "vanilla:hay",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:straw",
+     "count": 9
+    }
+   ],
+   "output": {
+    "block": "btw:thatch",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:wickerPane",
+     "count": 4
+    }
+   ],
+   "output": {
+    "block": "btw:wickerBlock",
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:water_bucket",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 2
+    }
+   ],
+   "output": {
+    "block": "btw:unfiredPottery",
+    "meta": 13
+   },
+   "secondary_outputs": [
+    {
+     "item": "vanilla:bucket",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes",
+   "visual_output": {
+    "item": "btw:breadDough",
+    "count": 1
+   }
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:potion",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:flour",
+     "count": 2
+    }
+   ],
+   "output": {
+    "block": "btw:unfiredPottery",
+    "meta": 13
+   },
+   "secondary_outputs": [
+    {
+     "item": "vanilla:glass_bottle",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes",
+   "visual_output": {
+    "item": "btw:breadDough",
+    "count": 1
+   }
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:chocolate",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 4
+    }
+   ],
+   "output": {
+    "block": "btw:unfiredPottery",
+    "meta": 10
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes",
+   "visual_output": {
+    "item": "btw:unbakedCookies",
+    "count": 1
+   }
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:sugar",
+     "count": 1
+    },
+    {
+     "block": "btw:freshPumpkin",
+     "count": 1
+    },
+    {
+     "item": "btw:rawEgg",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 3
+    }
+   ],
+   "output": {
+    "block": "btw:unfiredPottery",
+    "meta": 12
+   },
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes",
+   "visual_output": {
+    "item": "btw:unbakedPumpkinPie",
+    "count": 1
+   }
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:sugar",
+     "count": 3
+    },
+    {
+     "item": "vanilla:milk_bucket",
+     "count": 1
+    },
+    {
+     "item": "vanilla:milk_bucket",
+     "count": 1
+    },
+    {
+     "item": "btw:flour",
+     "count": 3
+    },
+    {
+     "item": "btw:rawEgg",
+     "count": 1
+    }
+   ],
+   "output": {
+    "block": "btw:unfiredPottery",
+    "meta": 9
+   },
+   "secondary_outputs": [
+    {
+     "item": "vanilla:bucket",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.PistonPackingRecipeList.addRecipes",
+   "visual_output": {
+    "item": "btw:unbakedCake",
+    "count": 1
+   }
+  }
+ ]
+}
