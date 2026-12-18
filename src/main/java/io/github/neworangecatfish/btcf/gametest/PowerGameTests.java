@@ -323,4 +323,71 @@ public class PowerGameTests {
         }
         h.succeed();
     }
+
+    // ---- pulley, anchor, platform ----------------------------------------------------------------------------------
+
+    private static void buildHangingPlatform(GameTestHelper h, BlockPos pulley, int ropeBlocks, int anchorY) {
+        h.setBlock(pulley, PowerRegistry.PULLEY.get());
+        for (int i = 1; i <= ropeBlocks; i++) h.setBlock(pulley.below(i), PowerRegistry.ROPE.get());
+        BlockPos anchor = new BlockPos(pulley.getX(), anchorY, pulley.getZ());
+        h.setBlock(anchor, PowerRegistry.ANCHOR.get());
+        h.setBlock(anchor.below(), PowerRegistry.PLATFORM.get());
+        h.setBlock(anchor.below().east(), PowerRegistry.PLATFORM.get());
+        h.setBlock(anchor.below().west(), PowerRegistry.PLATFORM.get());
+    }
+
+    /** Mechanical power raises the anchor and its platforms one block per 20 ticks; it stops under the pulley and the rope goes back into it. */
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void pulleyRaisesPlatformWithPower(GameTestHelper h) {
+        BlockPos pulley = new BlockPos(3, 8, 3);
+        buildHangingPlatform(h, pulley, 2, 5);
+        h.setBlock(pulley.west(), sourceAxle(Direction.Axis.X));
+        h.runAfterDelay(120, () -> {
+            h.assertBlockPresent(PowerRegistry.ANCHOR.get(), new BlockPos(3, 7, 3));
+            h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(3, 6, 3));
+            h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(4, 6, 3));
+            h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(2, 6, 3));
+            h.assertBlockPresent(Blocks.AIR, new BlockPos(3, 5, 3));
+            h.assertBlockNotPresent(PowerRegistry.ROPE.get(), new BlockPos(3, 6, 3));
+            var be = (io.github.neworangecatfish.btcf.power.PulleyBlockEntity) h.getBlockEntity(pulley);
+            h.assertTrue(be.getRope() == 2, "the 2 rope blocks went back into the pulley, it holds " + be.getRope());
+            h.assertTrue(h.getLevel().getEntitiesOfClass(io.github.neworangecatfish.btcf.power.MovingPlatformEntity.class,
+                    new net.minecraft.world.phys.AABB(h.absolutePos(pulley)).inflate(20)).isEmpty(), "no moving platform is left");
+            h.succeed();
+        });
+    }
+
+    /** No power, no redstone, rope in the pulley: the platform goes down until it meets a solid block, rope follows. */
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void pulleyLowersPlatformAndStopsOnSolid(GameTestHelper h) {
+        BlockPos pulley = new BlockPos(3, 4, 3);
+        h.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        h.setBlock(new BlockPos(4, 0, 3), Blocks.STONE);
+        h.setBlock(new BlockPos(2, 0, 3), Blocks.STONE);
+        buildHangingPlatform(h, pulley, 0, 3);
+        ((io.github.neworangecatfish.btcf.power.PulleyBlockEntity) h.getBlockEntity(pulley)).addRope(5);
+        h.runAfterDelay(100, () -> {
+            h.assertBlockPresent(PowerRegistry.ANCHOR.get(), new BlockPos(3, 2, 3));
+            h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(3, 1, 3));
+            h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(4, 1, 3));
+            h.assertBlockPresent(PowerRegistry.ROPE.get(), new BlockPos(3, 3, 3));
+            var be = (io.github.neworangecatfish.btcf.power.PulleyBlockEntity) h.getBlockEntity(pulley);
+            h.assertTrue(be.getRope() == 4, "one rope was used, the pulley holds " + be.getRope());
+            h.succeed();
+        });
+    }
+
+    /** Redstone on the pulley freezes it, with or without power. */
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void redstoneFreezesPulley(GameTestHelper h) {
+        BlockPos pulley = new BlockPos(3, 8, 3);
+        buildHangingPlatform(h, pulley, 2, 5);
+        h.setBlock(pulley.west(), sourceAxle(Direction.Axis.X));
+        h.setBlock(pulley.east(), Blocks.REDSTONE_BLOCK);
+        h.runAfterDelay(80, () -> {
+            h.assertBlockPresent(PowerRegistry.ANCHOR.get(), new BlockPos(3, 5, 3));
+            h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(3, 4, 3));
+            h.succeed();
+        });
+    }
 }
