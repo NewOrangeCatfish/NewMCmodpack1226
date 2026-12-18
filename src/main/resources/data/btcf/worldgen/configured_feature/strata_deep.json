@@ -1,8 +1,86 @@
 {
   "type": "btcf:strata",
   "config": {
-    "state": { "Name": "btcf:deep_strata_stone" },
-    "replaceable": "#minecraft:base_stone_overworld",
+    "rules": [
+      {
+        "from": [
+          "minecraft:coal_ore",
+          "minecraft:deepslate_coal_ore"
+        ],
+        "to": {
+          "Name": "btcf:deep_strata_coal_ore"
+        }
+      },
+      {
+        "from": [
+          "minecraft:copper_ore",
+          "minecraft:deepslate_copper_ore"
+        ],
+        "to": {
+          "Name": "btcf:deep_strata_copper_ore"
+        }
+      },
+      {
+        "from": [
+          "minecraft:iron_ore",
+          "minecraft:deepslate_iron_ore"
+        ],
+        "to": {
+          "Name": "btcf:deep_strata_iron_ore"
+        }
+      },
+      {
+        "from": [
+          "minecraft:gold_ore",
+          "minecraft:deepslate_gold_ore"
+        ],
+        "to": {
+          "Name": "btcf:deep_strata_gold_ore"
+        }
+      },
+      {
+        "from": [
+          "minecraft:redstone_ore",
+          "minecraft:deepslate_redstone_ore"
+        ],
+        "to": {
+          "Name": "btcf:deep_strata_redstone_ore"
+        }
+      },
+      {
+        "from": [
+          "minecraft:lapis_ore",
+          "minecraft:deepslate_lapis_ore"
+        ],
+        "to": {
+          "Name": "btcf:deep_strata_lapis_ore"
+        }
+      },
+      {
+        "from": [
+          "minecraft:diamond_ore",
+          "minecraft:deepslate_diamond_ore"
+        ],
+        "to": {
+          "Name": "btcf:deep_strata_diamond_ore"
+        }
+      },
+      {
+        "from": [
+          "minecraft:emerald_ore",
+          "minecraft:deepslate_emerald_ore"
+        ],
+        "to": {
+          "Name": "btcf:deep_strata_emerald_ore"
+        }
+      },
+      {
+        "from": "#minecraft:base_stone_overworld",
+        "to": {
+          "Name": "btcf:deep_strata_stone"
+        }
+      }
+    ],
     "top_y": -40,
     "top_random": 2
   }
