@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/stoke_fire",
+  "display": {
+    "icon": {
+      "item": "minecraft:tnt"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.craft_dynamite.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.craft_dynamite.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:dynamite"
+        ],
+        "requires": [
+          "btcf:iron_age/stoke_fire"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

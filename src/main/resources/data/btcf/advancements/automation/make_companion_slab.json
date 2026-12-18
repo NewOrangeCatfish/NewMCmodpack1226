@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:automation/make_companion_cube",
+  "display": {
+    "icon": {
+      "item": "minecraft:stone_slab"
+    },
+    "title": {
+      "translate": "advancements.btcf.automation.make_companion_slab.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.automation.make_companion_slab.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:companion_slab"
+        ],
+        "requires": [
+          "btcf:automation/make_companion_cube"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

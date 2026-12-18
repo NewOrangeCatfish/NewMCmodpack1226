@@ -1,0 +1,40 @@
+{
+  "parent": "btcf:end_game/craft_steel",
+  "display": {
+    "icon": {
+      "item": "minecraft:red_bed"
+    },
+    "title": {
+      "translate": "advancements.btcf.end_game.max_steel_beacon.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.end_game.max_steel_beacon.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "beacon",
+        "facts": {
+          "effect": "btcf:spawn_anchor",
+          "level": {
+            "min": 4
+          }
+        },
+        "requires": [
+          "btcf:end_game/craft_steel"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

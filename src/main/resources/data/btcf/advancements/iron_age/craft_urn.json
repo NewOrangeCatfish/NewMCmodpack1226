@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:iron_age/stoke_fire",
+  "display": {
+    "icon": {
+      "item": "minecraft:glass_bottle"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.craft_urn.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.craft_urn.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:urn"
+        ],
+        "requires": [
+          "btcf:iron_age/stoke_fire",
+          "btcf:iron_age/spin_pottery"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

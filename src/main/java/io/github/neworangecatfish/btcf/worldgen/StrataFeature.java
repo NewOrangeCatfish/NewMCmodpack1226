@@ -1,9 +1,8 @@
 package io.github.neworangecatfish.btcf.worldgen;
 
+import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderSet;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
@@ -12,7 +11,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
  * Post-decoration strata pass for one chunk (BTW CE does the same: after a chunk is decorated, plain stone below a
  * per-column line becomes the strata variant). It is a normal placed feature, added to every overworld biome by a
  * Forge biome modifier in the last decoration step, so no vanilla file is replaced and other mods' ores, caves and
- * structures are untouched. It only swaps blocks of the {@code replaceable} set, so ores, air, water and bedrock stay.
+ * structures are untouched. It swaps base stone for the third strata block and vanilla ores for the matching deep strata ore; air, water and bedrock stay.
  */
 public class StrataFeature extends Feature<StrataConfig> {
     public StrataFeature() {
@@ -31,24 +30,31 @@ public class StrataFeature extends Feature<StrataConfig> {
         for (int dx = 0; dx < 16; dx++) {
             for (int dz = 0; dz < 16; dz++) {
                 int roll = cfg.topRandom() > 1 ? ctx.random().nextInt(cfg.topRandom()) : 0;
-                changed += fillColumn(level, x0 + dx, z0 + dz, minY, cfg.topY() + roll, cfg.replaceable(), cfg.state());
+                changed += fillColumn(level, x0 + dx, z0 + dz, minY, cfg.topY() + roll, cfg.rules());
             }
         }
         return changed > 0;
     }
 
-    /** Replaces every block of {@code replaceable} in the column from {@code minY} to {@code topY} (both inclusive). Returns the count. */
-    public static int fillColumn(WorldGenLevel level, int x, int z, int minY, int topY, HolderSet<Block> replaceable,
-            BlockState state) {
+    /**
+     * Applies the rules to the column from {@code minY} to {@code topY} (both inclusive); the first rule whose set
+     * contains the block wins, and a block that already is the target block is left alone. Returns the count.
+     */
+    public static int fillColumn(WorldGenLevel level, int x, int z, int minY, int topY, List<StrataConfig.Rule> rules) {
         int changed = 0;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int top = Math.min(topY, level.getMaxBuildHeight() - 1);
         for (int y = minY; y <= top; y++) {
             pos.set(x, y, z);
             BlockState old = level.getBlockState(pos);
-            if (old != state && old.is(replaceable)) {
-                level.setBlock(pos, state, 2);
-                changed++;
+            for (StrataConfig.Rule rule : rules) {
+                if (old.is(rule.from())) {
+                    if (old.getBlock() != rule.to().getBlock()) {
+                        level.setBlock(pos, rule.to(), 2);
+                        changed++;
+                    }
+                    break;
+                }
             }
         }
         return changed;
