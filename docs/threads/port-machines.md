@@ -4,7 +4,7 @@ Branch `claude/project-thread-jpacrm`, from `dev`, PR into `dev`. Evidence tags:
 
 ## Result
 
-Nine mechanically powered machine blocks exist as native 1.20.1 Forge code, plus piston packing. After merging `dev` at `9085656` (power, recipes, heat, mobs, blocks and art): `./gradlew build` 162 JUnit tests passed, 0 failed; `tools/run_gametests.sh` "All 187 required tests passed" (55 of them are new, in `MachineGameTests`; 4 new JUnit tests in `MachineResourcesTest`). (ran)
+Nine mechanically powered machine blocks exist as native 1.20.1 Forge code, plus piston packing. After merging `dev` at `7bedf73` (power, recipes, heat, mobs, blocks and art): `./gradlew build` 169 JUnit tests passed, 0 failed; `tools/run_gametests.sh` "All 195 required tests passed" (55 of them are new, in `MachineGameTests`; 4 new JUnit tests in `MachineResourcesTest`). (ran)
 
 All code is under `io.github.neworangecatfish.btcf.machine`. Numbers come from `data/machines.json` and `data/blocks.json`; behaviour was read from the BTW CE 3.1.1 source (decompiled into `work/`, not committed) (read).
 
