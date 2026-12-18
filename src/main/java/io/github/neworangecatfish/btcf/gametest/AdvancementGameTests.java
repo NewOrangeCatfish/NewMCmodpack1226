@@ -109,4 +109,18 @@ public class AdvancementGameTests {
         helper.assertTrue(done(p, server, max), "max_level_butcher done after a level 5 butcher trade");
         helper.succeed();
     }
+
+    /** Vanilla hook: the dragon death event path awards Killed the Dragon once its prerequisite is held. */
+    @GameTest(template = "empty")
+    public static void dragonKilledAwards(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer p = newPlayer(helper);
+        String id = "btcf:end_game/killed_dragon";
+        io.github.neworangecatfish.btcf.advancement.VanillaEventHooks.dragonKilled(p);
+        helper.assertFalse(done(p, server, id), "needs the End root first");
+        award(p, server, "btcf:end_game/enter_end_root");
+        io.github.neworangecatfish.btcf.advancement.VanillaEventHooks.dragonKilled(p);
+        helper.assertTrue(done(p, server, id), "killed_dragon done after the dragon-killed hook");
+        helper.succeed();
+    }
 }

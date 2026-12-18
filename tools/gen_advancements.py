@@ -191,7 +191,8 @@ EVENT_NAMES = {
     "BeaconEvent": "beacon",
 }
 # Events this mod already fires (Forge event hooks in AdvancementHooks.java). Everything else is a hook for a feature thread.
-HOOKED = {"item_obtained", "equip_armor", "entity_killed", "player_death", "dimension_travel"}
+HOOKED = {"item_obtained", "equip_armor", "entity_killed", "player_death", "dimension_travel",
+          "item_eaten", "ender_dragon_killed", "cure_villager", "summon_wither", "entity_interacted"}
 
 def snake(s):
     s = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", s)
@@ -334,7 +335,7 @@ def event_doc(d, events):
              "| Event | Meaning | Facts used | Item condition | Used by | Fired by |", "|---|---|---|---|---|---|"]
     for name in sorted(events):
         e = events[name]
-        fired = "**done (AdvancementHooks)**" if name in HOOKED else "**needs a hook** from the feature thread"
+        fired = "**done (AdvancementHooks or VanillaEventHooks)**" if name in HOOKED else "**needs a hook** from the feature thread"
         lines.append("| `%s` | %s | %s | %s | %d: %s | %s |" % (
             name, meaning.get(name, "(see data/achievements.json)"),
             ", ".join("`%s`" % f for f in sorted(e["facts"])) or "-", "yes" if e["item"] else "-",
@@ -349,7 +350,8 @@ def merged_lang(mine):
     """The lang file is shared with other feature threads: keep every key that is not ours, replace ours."""
     old = json.loads(LANG.read_text()) if LANG.exists() else {}
     merged = {k: v for k, v in old.items() if not k.startswith(OWNED_PREFIX)}
-    merged.update(dict(sorted(mine.items())))
+    merged.update(mine)
+    merged = dict(sorted(merged.items()))  # one stable order for the whole shared file, so parallel branches conflict less
     return json.dumps(merged, indent=2, ensure_ascii=False) + "\n"
 
 def files():
