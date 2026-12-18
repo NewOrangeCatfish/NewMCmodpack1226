@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:wooden_doors",
+    "minecraft:snow",
+    "minecraft:farmland",
+    "minecraft:pumpkin",
+    "minecraft:carved_pumpkin",
+    "minecraft:jack_o_lantern",
+    "minecraft:melon",
+    "minecraft:cobblestone_stairs",
+    "minecraft:cobblestone_slab",
+    {"id": "btcf:loose_dirt", "required": false},
+    {"id": "btcf:loose_dirt_slab", "required": false},
+    {"id": "btcf:loose_cobblestone", "required": false},
+    {"id": "btcf:loose_cobblestone_stairs", "required": false},
+    {"id": "btcf:loose_cobblestone_slab", "required": false},
+    {"id": "btcf:rotten_flesh_block", "required": false},
+    {"id": "btcf:nitre_block", "required": false},
+    {"id": "btcf:creeper_oysters", "required": false},
+    {"id": "btcf:spider_eye_block", "required": false}
+  ]
+}
