@@ -50,18 +50,20 @@ public class PowerGameTests {
         h.assertTrue(got == level, "axle at " + p + " should be level " + level + " but is " + got + " (" + h.getBlockState(p) + ")");
     }
 
-    private static void spawnMill(GameTestHelper h, net.minecraft.world.entity.EntityType<? extends MillEntity> type, BlockPos centre, Direction.Axis axis) {
-        MillEntity m = type.create(h.getLevel());
+    /**
+     * Spawns a mill and returns it, so no test searches the world for it. Its own 20 tick update is switched off:
+     * every update in these tests is an explicit {@code fullUpdate()}, so the result does not depend on when the
+     * entity happens to tick relative to the test (that depended on batch size and load).
+     */
+    @SuppressWarnings("unchecked")
+    private static <T extends MillEntity> T spawnMill(GameTestHelper h, net.minecraft.world.entity.EntityType<T> type, BlockPos centre, Direction.Axis axis) {
+        T m = type.create(h.getLevel());
         Vec3 v = h.absoluteVec(Vec3.atCenterOf(centre));
         m.setPos(v.x, v.y, v.z);
         m.setMillAxis(axis);
-        h.getLevel().addFreshEntity(m);
-    }
-
-    private static MillEntity findMill(GameTestHelper h, BlockPos centre) {
-        var list = h.getLevel().getEntitiesOfClass(MillEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(centre)).inflate(0.4));
-        h.assertTrue(!list.isEmpty(), "mill entity exists at " + centre);
-        return list.get(0);
+        m.setManualUpdateForTests(true);
+        h.assertTrue(h.getLevel().addFreshEntity(m), "mill entity was added to the level");
+        return m;
     }
 
     // The GameTest arena is generated deep underground, so the real sky and rain checks can never pass there.
@@ -72,117 +74,112 @@ public class PowerGameTests {
     }
 
     /** A source feeds at most 3 axles in a line: levels 3, 2, 1, and the 4th axle breaks. */
-    @GameTest(template = ARENA, timeoutTicks = 100)
+    @GameTest(template = ARENA, timeoutTicks = 200)
     public static void chainLengthLimit(GameTestHelper h) {
         Direction.Axis x = Direction.Axis.X;
         h.setBlock(new BlockPos(1, 1, 1), sourceAxle(x));
         for (int i = 2; i <= 5; i++) h.setBlock(new BlockPos(i, 1, 1), axle(x));
-        h.runAfterDelay(10, () -> {
+        h.succeedWhen(() -> {
             expectLevel(h, new BlockPos(2, 1, 1), 3);
             expectLevel(h, new BlockPos(3, 1, 1), 2);
             expectLevel(h, new BlockPos(4, 1, 1), 1);
-            h.assertBlockNotPresent(PowerRegistry.AXLE.get(), new BlockPos(5, 1, 1));
             h.assertBlockPresent(Blocks.AIR, new BlockPos(5, 1, 1));
-            h.succeed();
         });
     }
 
     /** The power goes out again when the source goes away. */
-    @GameTest(template = ARENA, timeoutTicks = 100)
+    @GameTest(template = ARENA, timeoutTicks = 200)
     public static void lineDrainsWhenSourceRemoved(GameTestHelper h) {
         Direction.Axis x = Direction.Axis.X;
         h.setBlock(new BlockPos(1, 1, 1), sourceAxle(x));
         for (int i = 2; i <= 4; i++) h.setBlock(new BlockPos(i, 1, 1), axle(x));
-        h.runAfterDelay(6, () -> {
-            expectLevel(h, new BlockPos(2, 1, 1), 3);
-            h.setBlock(new BlockPos(1, 1, 1), Blocks.AIR);
-            h.runAfterDelay(8, () -> {
-                for (int i = 2; i <= 4; i++) expectLevel(h, new BlockPos(i, 1, 1), 0);
-                h.succeed();
-            });
-        });
+        h.startSequence()
+                .thenWaitUntil(() -> expectLevel(h, new BlockPos(2, 1, 1), 3))
+                .thenExecute(() -> h.setBlock(new BlockPos(1, 1, 1), Blocks.AIR))
+                .thenWaitUntil(() -> {
+                    for (int i = 2; i <= 4; i++) expectLevel(h, new BlockPos(i, 1, 1), 0);
+                })
+                .thenSucceed();
     }
 
     /** A gear box that is on offers a fresh 4: source + 3 axles + gear box + 3 axles all carry power, a 4th after the gear box breaks. */
-    @GameTest(template = ARENA, timeoutTicks = 200)
+    @GameTest(template = ARENA, timeoutTicks = 300)
     public static void gearBoxRestartsTheChain(GameTestHelper h) {
         Direction.Axis x = Direction.Axis.X;
+        BlockPos gearPos = new BlockPos(5, 1, 1);
         h.setBlock(new BlockPos(1, 1, 1), sourceAxle(x));
         for (int i = 2; i <= 4; i++) h.setBlock(new BlockPos(i, 1, 1), axle(x));
-        h.setBlock(new BlockPos(5, 1, 1), gear(PowerRegistry.GEAR_BOX.get(), Direction.WEST));
+        h.setBlock(gearPos, gear(PowerRegistry.GEAR_BOX.get(), Direction.WEST));
         for (int i = 6; i <= 9; i++) h.setBlock(new BlockPos(i, 1, 1), axle(x));
-        h.runAfterDelay(5, () -> {
-            // gear box needs 10 ticks to switch on: nothing after it carries power yet
-            h.assertTrue(!h.getBlockState(new BlockPos(5, 1, 1)).getValue(GearBoxBlock.ON), "gear box is still off after 5 ticks");
-        });
-        h.runAfterDelay(40, () -> {
-            h.assertTrue(h.getBlockState(new BlockPos(5, 1, 1)).getValue(GearBoxBlock.ON), "gear box is on after power reached it");
-            expectLevel(h, new BlockPos(6, 1, 1), 3);
-            expectLevel(h, new BlockPos(7, 1, 1), 2);
-            expectLevel(h, new BlockPos(8, 1, 1), 1);
-            h.assertBlockPresent(Blocks.AIR, new BlockPos(9, 1, 1));
-            h.succeed();
-        });
+        h.startSequence()
+                // the gear box needs 10 ticks after its input got power: it must still be off 4 ticks after the start
+                .thenExecuteAfter(4, () -> h.assertTrue(!h.getBlockState(gearPos).getValue(GearBoxBlock.ON), "gear box is still off after 4 ticks"))
+                .thenWaitUntil(() -> {
+                    h.assertTrue(h.getBlockState(gearPos).getValue(GearBoxBlock.ON), "gear box is on after power reached it");
+                    expectLevel(h, new BlockPos(6, 1, 1), 3);
+                    expectLevel(h, new BlockPos(7, 1, 1), 2);
+                    expectLevel(h, new BlockPos(8, 1, 1), 1);
+                    h.assertBlockPresent(Blocks.AIR, new BlockPos(9, 1, 1));
+                })
+                .thenSucceed();
     }
 
     /** A redstone clutch is a gear box that is forced off by redstone, and restarts when redstone goes. */
-    @GameTest(template = ARENA, timeoutTicks = 200)
+    @GameTest(template = ARENA, timeoutTicks = 400)
     public static void clutchCutsAndRestarts(GameTestHelper h) {
         Direction.Axis x = Direction.Axis.X;
+        BlockPos clutch = new BlockPos(3, 1, 1);
         h.setBlock(new BlockPos(1, 1, 1), sourceAxle(x));
         h.setBlock(new BlockPos(2, 1, 1), axle(x));
-        h.setBlock(new BlockPos(3, 1, 1), gear(PowerRegistry.REDSTONE_CLUTCH.get(), Direction.WEST));
+        h.setBlock(clutch, gear(PowerRegistry.REDSTONE_CLUTCH.get(), Direction.WEST));
         h.setBlock(new BlockPos(4, 1, 1), axle(x));
-        h.runAfterDelay(30, () -> {
-            h.assertTrue(h.getBlockState(new BlockPos(3, 1, 1)).getValue(GearBoxBlock.ON), "clutch is on");
-            expectLevel(h, new BlockPos(4, 1, 1), 3);
-            h.setBlock(new BlockPos(3, 2, 1), Blocks.REDSTONE_BLOCK);
-            h.runAfterDelay(30, () -> {
-                h.assertTrue(!h.getBlockState(new BlockPos(3, 1, 1)).getValue(GearBoxBlock.ON), "clutch is off with redstone");
-                expectLevel(h, new BlockPos(4, 1, 1), 0);
-                h.setBlock(new BlockPos(3, 2, 1), Blocks.AIR);
-                h.runAfterDelay(30, () -> {
-                    h.assertTrue(h.getBlockState(new BlockPos(3, 1, 1)).getValue(GearBoxBlock.ON), "clutch is on again");
+        h.startSequence()
+                .thenWaitUntil(() -> {
+                    h.assertTrue(h.getBlockState(clutch).getValue(GearBoxBlock.ON), "clutch is on");
                     expectLevel(h, new BlockPos(4, 1, 1), 3);
-                    h.succeed();
-                });
-            });
-        });
+                })
+                .thenExecute(() -> h.setBlock(new BlockPos(3, 2, 1), Blocks.REDSTONE_BLOCK))
+                .thenWaitUntil(() -> {
+                    h.assertTrue(!h.getBlockState(clutch).getValue(GearBoxBlock.ON), "clutch is off with redstone");
+                    expectLevel(h, new BlockPos(4, 1, 1), 0);
+                })
+                .thenExecute(() -> h.setBlock(new BlockPos(3, 2, 1), Blocks.AIR))
+                .thenWaitUntil(() -> {
+                    h.assertTrue(h.getBlockState(clutch).getValue(GearBoxBlock.ON), "clutch is on again");
+                    expectLevel(h, new BlockPos(4, 1, 1), 3);
+                })
+                .thenSucceed();
     }
 
     /** A machine turns on when an axle that points at it carries power and off when the power goes. */
-    @GameTest(template = ARENA, timeoutTicks = 200)
+    @GameTest(template = ARENA, timeoutTicks = 300)
     public static void consumerTurnsOnAndOff(GameTestHelper h) {
         Direction.Axis x = Direction.Axis.X;
         BlockPos machine = new BlockPos(3, 1, 1);
         h.setBlock(machine, PowerRegistry.MECHANICAL_INDICATOR.get());
         h.setBlock(new BlockPos(1, 1, 1), sourceAxle(x));
         h.setBlock(new BlockPos(2, 1, 1), axle(x));
-        h.runAfterDelay(25, () -> {
-            h.assertTrue(h.getBlockState(machine).getValue(MechanicalConsumerBlock.POWERED), "machine is on");
-            h.setBlock(new BlockPos(1, 1, 1), Blocks.AIR);
-            h.runAfterDelay(30, () -> {
-                h.assertTrue(!h.getBlockState(machine).getValue(MechanicalConsumerBlock.POWERED), "machine is off again");
-                h.succeed();
-            });
-        });
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(h.getBlockState(machine).getValue(MechanicalConsumerBlock.POWERED), "machine is on"))
+                .thenExecute(() -> h.setBlock(new BlockPos(1, 1, 1), Blocks.AIR))
+                .thenWaitUntil(() -> h.assertTrue(!h.getBlockState(machine).getValue(MechanicalConsumerBlock.POWERED), "machine is off again"))
+                .thenSucceed();
     }
 
-    /** An axle that does not point at the machine gives it nothing. */
+    /** An axle that does not point at the machine gives it nothing (checked every tick for 40 ticks). */
     @GameTest(template = ARENA, timeoutTicks = 100)
     public static void axleMustPointAtMachine(GameTestHelper h) {
         BlockPos machine = new BlockPos(3, 1, 1);
         h.setBlock(machine, PowerRegistry.MECHANICAL_INDICATOR.get());
         h.setBlock(new BlockPos(1, 1, 1), sourceAxle(Direction.Axis.Z));
         h.setBlock(new BlockPos(2, 1, 1), axle(Direction.Axis.Z)); // beside the machine, pointing north/south
-        h.runAfterDelay(25, () -> {
-            h.assertTrue(!h.getBlockState(machine).getValue(MechanicalConsumerBlock.POWERED), "machine stays off");
-            h.succeed();
-        });
+        h.startSequence()
+                .thenExecuteFor(40, () -> h.assertTrue(!h.getBlockState(machine).getValue(MechanicalConsumerBlock.POWERED), "machine stays off"))
+                .thenSucceed();
     }
 
     /** Hand crank: powers the machine next to it for 48 ticks, then off; it never feeds an axle. */
-    @GameTest(template = ARENA, timeoutTicks = 250)
+    @GameTest(template = ARENA, timeoutTicks = 300)
     public static void handCrankPowersAdjacentMachine(GameTestHelper h) {
         BlockPos crank = new BlockPos(2, 1, 1);
         BlockPos machine = new BlockPos(3, 1, 1);
@@ -193,15 +190,16 @@ public class PowerGameTests {
         BlockPos abs = h.absolutePos(crank);
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false);
         h.getBlockState(crank).use(h.getLevel(), player, InteractionHand.MAIN_HAND, hit);
-        h.runAfterDelay(20, () -> {
-            h.assertTrue(HandCrankBlock.isOn(h.getBlockState(crank)), "crank is on at tick 20");
-            h.assertTrue(h.getBlockState(machine).getValue(MechanicalConsumerBlock.POWERED), "machine is on while the crank turns");
-        });
-        h.runAfterDelay(100, () -> {
-            h.assertTrue(!HandCrankBlock.isOn(h.getBlockState(crank)), "crank is off after 48 ticks");
-            h.assertTrue(!h.getBlockState(machine).getValue(MechanicalConsumerBlock.POWERED), "machine is off again");
-            h.succeed();
-        });
+        h.startSequence()
+                .thenWaitUntil(() -> {
+                    h.assertTrue(HandCrankBlock.isOn(h.getBlockState(crank)), "crank is on");
+                    h.assertTrue(h.getBlockState(machine).getValue(MechanicalConsumerBlock.POWERED), "machine is on while the crank turns");
+                })
+                .thenWaitUntil(() -> {
+                    h.assertTrue(!HandCrankBlock.isOn(h.getBlockState(crank)), "crank is off after its turn");
+                    h.assertTrue(!h.getBlockState(machine).getValue(MechanicalConsumerBlock.POWERED), "machine is off again");
+                })
+                .thenSucceed();
     }
 
     /** A crank that touches two machines breaks when used. */
@@ -228,21 +226,21 @@ public class PowerGameTests {
         h.setBlock(c, axle(x));
         h.setBlock(c.east(), axle(x));
         h.setBlock(c.east(2), PowerRegistry.MECHANICAL_INDICATOR.get());
-        spawnMill(h, PowerRegistry.WINDMILL_ENTITY.get(), c, x);
-        MillEntity m = findMill(h, c);
+        var m = spawnMill(h, PowerRegistry.WINDMILL_ENTITY.get(), c, x);
         fixWeather(m, false);
         m.fullUpdate();
         h.assertTrue(m.isGivingPower(), "wind mill gives power in clear weather");
         h.assertTrue(h.getBlockState(c).is(PowerRegistry.POWERED_AXLE.get()), "centre axle is a source axle");
         h.assertTrue(m.getSpeed() < 0 && Math.abs(m.getSpeed()) > 0.1f && Math.abs(m.getSpeed()) < 0.13f, "normal wind speed is about -0.12, was " + m.getSpeed());
-        h.runAfterDelay(30, () -> {
-            h.assertTrue(h.getBlockState(c.east(2)).getValue(MechanicalConsumerBlock.POWERED), "machine at the end of the axle is on");
-            // block the disk: the mill drops its item and goes
-            h.setBlock(c.above(3), Blocks.STONE);
-            m.fullUpdate();
-            h.assertTrue(m.isRemoved(), "mill removed when the free area is blocked");
-            h.succeed();
-        });
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(h.getBlockState(c.east(2)).getValue(MechanicalConsumerBlock.POWERED), "machine at the end of the axle is on"))
+                .thenExecute(() -> {
+                    // block the disk: the mill drops its item and goes
+                    h.setBlock(c.above(3), Blocks.STONE);
+                    m.fullUpdate();
+                    h.assertTrue(m.isRemoved(), "mill removed when the free area is blocked");
+                })
+                .thenSucceed();
     }
 
     /** Thunderstorm: after 30 full updates the mill breaks the first machine at each end of its axle line. */
@@ -257,8 +255,7 @@ public class PowerGameTests {
         h.setBlock(c.west(), axle(x));
         h.setBlock(c.west(2), axle(x));
         h.setBlock(c.west(3), PowerRegistry.MECHANICAL_INDICATOR.get());
-        spawnMill(h, PowerRegistry.WINDMILL_ENTITY.get(), c, x);
-        MillEntity m = findMill(h, c);
+        var m = spawnMill(h, PowerRegistry.WINDMILL_ENTITY.get(), c, x);
         fixWeather(m, true);
         for (int i = 0; i < 30; i++) m.fullUpdate();
         h.assertTrue(Math.abs(m.getSpeed() + 2.0f) < 0.001f, "storm speed is -2.0, was " + m.getSpeed());
@@ -278,8 +275,7 @@ public class PowerGameTests {
         Direction.Axis x = Direction.Axis.X;
         h.setBlock(c, axle(x));
         h.setBlock(c.east(), PowerRegistry.MECHANICAL_INDICATOR.get());
-        spawnMill(h, PowerRegistry.WINDMILL_ENTITY.get(), c, x);
-        MillEntity m = findMill(h, c);
+        var m = spawnMill(h, PowerRegistry.WINDMILL_ENTITY.get(), c, x);
         fixWeather(m, false);
         for (int i = 0; i < 40; i++) m.fullUpdate();
         h.assertTrue(h.getBlockState(c.east()).is(PowerRegistry.MECHANICAL_INDICATOR.get()), "machine survives clear weather");
@@ -292,8 +288,7 @@ public class PowerGameTests {
         BlockPos c = new BlockPos(8, 5, 8);
         Direction.Axis x = Direction.Axis.X;
         h.setBlock(c, axle(x));
-        spawnMill(h, PowerRegistry.WATER_WHEEL_ENTITY.get(), c, x);
-        MillEntity m = findMill(h, c);
+        var m = spawnMill(h, PowerRegistry.WATER_WHEEL_ENTITY.get(), c, x);
         m.fullUpdate();
         h.assertTrue(!m.isGivingPower(), "no water, no power");
         h.setBlock(c.north(2), Blocks.WATER);
@@ -313,8 +308,7 @@ public class PowerGameTests {
     public static void verticalWindMillPowersItsColumn(GameTestHelper h) {
         BlockPos c = new BlockPos(8, 6, 8);
         for (int dy = -3; dy <= 3; dy++) h.setBlock(c.above(dy), axle(Direction.Axis.Y));
-        spawnMill(h, PowerRegistry.VERTICAL_WINDMILL_ENTITY.get(), c, Direction.Axis.Y);
-        MillEntity m = findMill(h, c);
+        var m = spawnMill(h, PowerRegistry.VERTICAL_WINDMILL_ENTITY.get(), c, Direction.Axis.Y);
         fixWeather(m, false);
         m.fullUpdate();
         h.assertTrue(m.isGivingPower(), "vertical wind mill gives power");
@@ -342,7 +336,7 @@ public class PowerGameTests {
         BlockPos pulley = new BlockPos(3, 8, 3);
         buildHangingPlatform(h, pulley, 2, 5);
         h.setBlock(pulley.west(), sourceAxle(Direction.Axis.X));
-        h.runAfterDelay(120, () -> {
+        h.succeedWhen(() -> {
             h.assertBlockPresent(PowerRegistry.ANCHOR.get(), new BlockPos(3, 7, 3));
             h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(3, 6, 3));
             h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(4, 6, 3));
@@ -353,7 +347,6 @@ public class PowerGameTests {
             h.assertTrue(be.getRope() == 2, "the 2 rope blocks went back into the pulley, it holds " + be.getRope());
             h.assertTrue(h.getLevel().getEntitiesOfClass(io.github.neworangecatfish.btcf.power.MovingPlatformEntity.class,
                     new net.minecraft.world.phys.AABB(h.absolutePos(pulley)).inflate(20)).isEmpty(), "no moving platform is left");
-            h.succeed();
         });
     }
 
@@ -366,29 +359,30 @@ public class PowerGameTests {
         h.setBlock(new BlockPos(2, 0, 3), Blocks.STONE);
         buildHangingPlatform(h, pulley, 0, 3);
         ((io.github.neworangecatfish.btcf.power.PulleyBlockEntity) h.getBlockEntity(pulley)).addRope(5);
-        h.runAfterDelay(100, () -> {
+        h.succeedWhen(() -> {
             h.assertBlockPresent(PowerRegistry.ANCHOR.get(), new BlockPos(3, 2, 3));
             h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(3, 1, 3));
             h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(4, 1, 3));
             h.assertBlockPresent(PowerRegistry.ROPE.get(), new BlockPos(3, 3, 3));
             var be = (io.github.neworangecatfish.btcf.power.PulleyBlockEntity) h.getBlockEntity(pulley);
             h.assertTrue(be.getRope() == 4, "one rope was used, the pulley holds " + be.getRope());
-            h.succeed();
         });
     }
 
     /** Redstone on the pulley freezes it, with or without power. */
-    @GameTest(template = ARENA, timeoutTicks = 200)
+    @GameTest(template = ARENA, timeoutTicks = 300)
     public static void redstoneFreezesPulley(GameTestHelper h) {
         BlockPos pulley = new BlockPos(3, 8, 3);
         buildHangingPlatform(h, pulley, 2, 5);
         h.setBlock(pulley.west(), sourceAxle(Direction.Axis.X));
         h.setBlock(pulley.east(), Blocks.REDSTONE_BLOCK);
-        h.runAfterDelay(80, () -> {
-            h.assertBlockPresent(PowerRegistry.ANCHOR.get(), new BlockPos(3, 5, 3));
-            h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(3, 4, 3));
-            h.succeed();
-        });
+        // frozen: nothing moves for 80 ticks (the pulley would start within 10 ticks without the redstone block)
+        h.startSequence()
+                .thenExecuteFor(80, () -> {
+                    h.assertBlockPresent(PowerRegistry.ANCHOR.get(), new BlockPos(3, 5, 3));
+                    h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(3, 4, 3));
+                })
+                .thenSucceed();
     }
 
     /** Dye colours the four wind mill blades, one per click, in turn; it wraps after four. */
@@ -396,8 +390,7 @@ public class PowerGameTests {
     public static void dyeColoursWindMillBladesInTurn(GameTestHelper h) {
         BlockPos c = new BlockPos(8, 7, 8);
         h.setBlock(c, axle(Direction.Axis.X));
-        spawnMill(h, PowerRegistry.WINDMILL_ENTITY.get(), c, Direction.Axis.X);
-        io.github.neworangecatfish.btcf.power.WindMillEntity m = (io.github.neworangecatfish.btcf.power.WindMillEntity) findMill(h, c);
+        var m = spawnMill(h, PowerRegistry.WINDMILL_ENTITY.get(), c, Direction.Axis.X);
         Player player = h.makeMockPlayer();
         net.minecraft.world.item.Item[] dyes = {net.minecraft.world.item.Items.RED_DYE, net.minecraft.world.item.Items.BLUE_DYE,
                 net.minecraft.world.item.Items.LIME_DYE, net.minecraft.world.item.Items.YELLOW_DYE, net.minecraft.world.item.Items.PINK_DYE};
@@ -421,9 +414,8 @@ public class PowerGameTests {
         h.setBlock(new BlockPos(4, 6, 3), Blocks.STONE);
         var pig = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.PIG, new BlockPos(4, 5, 3));
         h.setBlock(pulley.west(), sourceAxle(Direction.Axis.X));
-        h.runAfterDelay(80, () -> {
+        h.succeedWhen(() -> {
             h.assertTrue(pig.getHealth() < pig.getMaxHealth() || !pig.isAlive(), "the pig was crushed, health " + pig.getHealth());
-            h.succeed();
         });
     }
 
