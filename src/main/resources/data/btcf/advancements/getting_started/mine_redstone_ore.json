@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:getting_started/craft_iron_chisel",
+  "display": {
+    "icon": {
+      "item": "minecraft:redstone"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.mine_redstone_ore.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.mine_redstone_ore.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "minecraft:redstone"
+        ],
+        "requires": [
+          "btcf:getting_started/craft_iron_chisel"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

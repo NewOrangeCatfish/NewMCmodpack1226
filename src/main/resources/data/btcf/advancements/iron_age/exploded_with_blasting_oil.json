@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:iron_age/stoke_fire",
+  "display": {
+    "icon": {
+      "item": "minecraft:fire_charge"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.exploded_with_blasting_oil.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.exploded_with_blasting_oil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "player_death",
+        "facts": {
+          "source": "btcf:blasting_oil"
+        },
+        "requires": [
+          "btcf:iron_age/stoke_fire"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

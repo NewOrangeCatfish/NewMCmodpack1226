@@ -1,0 +1,34 @@
+{
+  "parent": "btcf:automation/make_companion_cube",
+  "display": {
+    "icon": {
+      "item": "minecraft:gray_wool"
+    },
+    "title": {
+      "translate": "advancements.btcf.automation.poke_companion.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.automation.poke_companion.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "poke_companion",
+        "requires": [
+          "btcf:automation/make_companion_cube"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

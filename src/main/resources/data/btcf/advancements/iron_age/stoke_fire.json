@@ -1,0 +1,35 @@
+{
+  "parent": "btcf:iron_age/craft_bellows",
+  "display": {
+    "icon": {
+      "item": "minecraft:flint_and_steel"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.stoke_fire.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.stoke_fire.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "stoke_fire",
+        "requires": [
+          "btcf:iron_age/craft_bellows",
+          "btcf:iron_age/craft_hibachi"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}
