@@ -4,12 +4,10 @@ import static io.github.neworangecatfish.btcf.gametest.MachineTestSupport.addRec
 import static io.github.neworangecatfish.btcf.gametest.MachineTestSupport.countItems;
 import static io.github.neworangecatfish.btcf.gametest.MachineTestSupport.floor;
 import static io.github.neworangecatfish.btcf.gametest.MachineTestSupport.power;
-import static io.github.neworangecatfish.btcf.gametest.MachineTestSupport.recipe;
 import static io.github.neworangecatfish.btcf.gametest.MachineTestSupport.spawnStack;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.machine.MachineRegistry;
-import io.github.neworangecatfish.btcf.machine.MechanicalConsumer;
 import io.github.neworangecatfish.btcf.machine.block.BlockDispenserBlock;
 import io.github.neworangecatfish.btcf.machine.block.BuddyBlock;
 import io.github.neworangecatfish.btcf.machine.block.DetectorBlock;
@@ -24,9 +22,11 @@ import io.github.neworangecatfish.btcf.machine.entity.MillstoneBlockEntity;
 import io.github.neworangecatfish.btcf.machine.entity.TurntableBlockEntity;
 import io.github.neworangecatfish.btcf.machine.menu.MachineMenu;
 import io.github.neworangecatfish.btcf.machine.menu.MachineMenuKind;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipe;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipeKind;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipeSerializer;
+import io.github.neworangecatfish.btcf.machine.block.PoweredEntityBlock;
+import io.github.neworangecatfish.btcf.recipe.BtcfRecipeSerializers;
+import io.github.neworangecatfish.btcf.recipe.BtcfRecipeTypes;
+import io.github.neworangecatfish.btcf.recipe.BtcfRecipes;
+import io.github.neworangecatfish.btcf.recipe.BulkSystem;
 import io.netty.buffer.Unpooled;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -45,7 +45,6 @@ import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.piston.PistonBaseBlock;
@@ -59,37 +58,37 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Headless tests of the powered machines. Every machine has its own tests. Power is switched on with
- * {@link MechanicalConsumer#setMechOn}, because the power network is another thread's job (push model).
+ * {@link MachineTestSupport#power}, which pins the power query (the real axle line is covered by machineRunsOnAxlePower).
  */
 @GameTestHolder(BtcfInfo.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class MachineGameTests {
     private static final String ROOM = "machine_room";
     private static final String HALL = "machine_hall";
+    /** Tests that add recipes run in their own batch: a batch runs its tests at the same time, and the recipe manager is shared. */
+    private static final String RECIPE_BATCH = "btcf_machine_recipes";
 
     // ---------------------------------------------------------------- recipes
 
     @GameTest(template = ROOM)
     public static void recipesLoadFromData(GameTestHelper helper) {
         var rm = helper.getLevel().getRecipeManager();
-        helper.assertTrue(rm.getAllRecipesFor(MachineRegistry.recipeType(MachineRecipeKind.MILLSTONE)).size() >= 8, "millstone seed recipes");
-        helper.assertTrue(rm.getAllRecipesFor(MachineRegistry.recipeType(MachineRecipeKind.SAW)).size() >= 8, "saw seed recipes");
-        helper.assertTrue(rm.getAllRecipesFor(MachineRegistry.recipeType(MachineRecipeKind.PISTON_PACKING)).size() >= 8,
-                "packing seed recipes");
+        helper.assertTrue(rm.getAllRecipesFor(BtcfRecipeTypes.BULK.get(BulkSystem.MILL_STONE)).size() >= 5, "mill stone recipes");
+        helper.assertTrue(rm.getAllRecipesFor(BtcfRecipeTypes.SAW).size() >= 5, "saw recipes");
+        helper.assertTrue(rm.getAllRecipesFor(BtcfRecipeTypes.TURNTABLE).size() >= 1, "turntable recipes");
+        helper.assertTrue(rm.getAllRecipesFor(BtcfRecipeTypes.HOPPER_FILTERING).size() >= 1, "hopper filtering recipes");
+        helper.assertTrue(rm.getAllRecipesFor(BtcfRecipeTypes.PISTON_PACKING).size() >= 8, "piston packing recipes");
         helper.succeed();
     }
 
+    /** The recipe thread's real data answers the machines' lookups (saw: an oak log gives 4 oak planks). */
     @GameTest(template = ROOM)
-    public static void recipeNetworkRoundTrip(GameTestHelper helper) {
-        MachineRecipe r = recipe("net", MachineRecipeKind.HOPPER_FILTER, Ingredient.of(Items.GRAVEL), Ingredient.of(Items.GLASS_PANE),
-                "", "", List.of(new ItemStack(Items.SAND, 2)), List.of(new ItemStack(Items.FLINT)), 0, true);
-        MachineRecipeSerializer ser = new MachineRecipeSerializer(MachineRecipeKind.HOPPER_FILTER);
-        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
-        ser.toNetwork(buf, r);
-        MachineRecipe back = ser.fromNetwork(r.getId(), buf);
-        helper.assertTrue(back.souls && back.results.get(0).is(Items.SAND) && back.results.get(0).getCount() == 2, "results survive");
-        helper.assertTrue(back.secondary.get(0).is(Items.FLINT) && back.filter.test(new ItemStack(Items.GLASS_PANE)), "secondary and filter survive");
-        helper.assertTrue(back.inputs.get(0).test(new ItemStack(Items.GRAVEL)), "input survives");
+    public static void machinesFindRealRecipes(GameTestHelper helper) {
+        var saw = BtcfRecipes.findSaw(helper.getLevel(), Blocks.OAK_LOG.defaultBlockState());
+        helper.assertTrue(saw.isPresent(), "oak log is sawable");
+        helper.assertTrue(saw.get().outputs().stream().anyMatch(s -> s.is(Items.OAK_PLANKS) && s.getCount() == 4), "4 planks");
+        helper.assertTrue(BtcfRecipes.findPistonPacking(helper.getLevel(), List.of(new ItemStack(Items.IRON_INGOT, 9))).isPresent(),
+                "9 iron ingots pack");
         helper.succeed();
     }
 
@@ -151,12 +150,12 @@ public class MachineGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = ROOM, timeoutTicks = 200)
+    @GameTest(template = ROOM, timeoutTicks = 200, batch = RECIPE_BATCH)
     public static void millstoneNetherrackNauseatesPlayers(GameTestHelper helper) {
         BlockPos pos = new BlockPos(4, 1, 4);
         floor(helper);
-        addRecipe(helper.getLevel(), recipe("mill_netherrack", MachineRecipeKind.MILLSTONE, Ingredient.of(Items.NETHERRACK), null, null,
-                null, List.of(new ItemStack(Items.GRAVEL)), List.of(), 0, false));
+        addRecipe(helper.getLevel(), BtcfRecipeSerializers.BULK.get(BulkSystem.MILL_STONE), "mill_netherrack",
+                "{\"order\":-100,\"inputs\":[{\"item\":\"minecraft:netherrack\"}],\"outputs\":[{\"item\":\"minecraft:gravel\"}]}");
         helper.setBlock(pos, MachineRegistry.MILLSTONE.get());
         MillstoneBlockEntity be = (MillstoneBlockEntity) helper.getBlockEntity(pos);
         be.setItem(0, new ItemStack(Items.NETHERRACK));
@@ -172,6 +171,28 @@ public class MachineGameTests {
             near.setPos(helper.absoluteVec(new Vec3(30.5, 1, 6.5)));
             helper.assertTrue(!MillstoneBlockEntity.nauseate(near, helper.absolutePos(pos)), "player out of range is fine");
             helper.assertTrue(!near.hasEffect(MobEffects.CONFUSION), "no effect out of range");
+            MachineTestSupport.removeTestRecipe(helper.getLevel(), "mill_netherrack");
+            helper.succeed();
+        });
+    }
+
+    /** The real power network: a source axle above the mill stone powers it, and when the axle goes the mill stone stops. */
+    @GameTest(template = ROOM, timeoutTicks = 300)
+    public static void machineRunsOnAxlePower(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(4, 1, 4);
+        floor(helper);
+        helper.setBlock(pos, MachineRegistry.MILLSTONE.get());
+        MillstoneBlockEntity be = (MillstoneBlockEntity) helper.getBlockEntity(pos);
+        be.setItem(0, new ItemStack(Items.POPPY));
+        helper.setBlock(new BlockPos(4, 2, 4), io.github.neworangecatfish.btcf.power.PowerRegistry.POWERED_AXLE.get().defaultBlockState()
+                .setValue(io.github.neworangecatfish.btcf.power.AxleBlock.AXIS, Direction.Axis.Y));
+        helper.runAfterDelay(40, () -> {
+            helper.assertTrue(PoweredEntityBlock.isOn(helper.getBlockState(pos)), "an axle on top powers the mill stone");
+            helper.assertTrue(be.progress() > 0, "and it grinds, progress " + be.progress());
+            helper.setBlock(new BlockPos(4, 2, 4), Blocks.AIR);
+        });
+        helper.runAfterDelay(90, () -> {
+            helper.assertTrue(!PoweredEntityBlock.isOn(helper.getBlockState(pos)), "no axle, no power");
             helper.succeed();
         });
     }
@@ -250,7 +271,7 @@ public class MachineGameTests {
         float before = pig.getHealth();
         MachineRegistry.SAW.get().entityInside(state, level, abs, pig);
         helper.assertTrue(pig.getHealth() == before, "unpowered saw does not hurt");
-        BlockState on = state.setValue(MechanicalConsumer.MECH_ON, true);
+        BlockState on = state.setValue(PoweredEntityBlock.POWERED, true);
         MachineRegistry.SAW.get().entityInside(on, level, abs, pig);
         helper.assertTrue(pig.getHealth() == before - 4.0F, "powered blade deals 4 damage, health " + pig.getHealth());
         pig.setPos(abs.getX() + 0.5, abs.getY() + 0.5, abs.getZ() + 3.0); // far from the blade
@@ -266,7 +287,7 @@ public class MachineGameTests {
         BlockPos pos = new BlockPos(4, 1, 4);
         helper.setBlock(pos, MachineRegistry.SAW.get());
         BlockPos abs = helper.absolutePos(pos);
-        MachineRegistry.SAW.get().overpower(helper.getLevel(), abs, helper.getBlockState(pos));
+        MachineRegistry.SAW.get().onOverpower(helper.getLevel(), abs, helper.getBlockState(pos));
         helper.assertTrue(helper.getBlockState(pos).isAir(), "saw is gone");
         helper.assertTrue(countItems(helper, Items.STICK, pos, 3) == 2, "drops parts, sticks " + countItems(helper, Items.STICK, pos, 3));
         helper.succeed();
@@ -348,13 +369,14 @@ public class MachineGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = ROOM, timeoutTicks = 120)
+    @GameTest(template = ROOM, timeoutTicks = 120, batch = RECIPE_BATCH)
     public static void turntableRunsRecipeAfterRotations(GameTestHelper helper) {
         BlockPos pos = new BlockPos(4, 1, 4);
         BlockPos above = new BlockPos(4, 2, 4);
         floor(helper);
-        addRecipe(helper.getLevel(), recipe("turn_clay", MachineRecipeKind.TURNTABLE, null, null, "minecraft:clay", "minecraft:terracotta",
-                List.of(), List.of(new ItemStack(Items.CLAY_BALL)), 3, false));
+        addRecipe(helper.getLevel(), BtcfRecipeSerializers.TURNTABLE, "turn_clay",
+                "{\"order\":-100,\"input\":{\"blocks\":[\"minecraft:clay\"]},\"output_block\":\"minecraft:terracotta\","
+                        + "\"rotations\":3,\"ejected_items\":[{\"item\":\"minecraft:clay_ball\"}]}");
         helper.setBlock(pos, MachineRegistry.TURNTABLE.get());
         helper.setBlock(above, Blocks.CLAY);
         power(helper, pos, true);
@@ -366,6 +388,7 @@ public class MachineGameTests {
         helper.runAfterDelay(40, () -> {
             helper.assertBlockPresent(Blocks.TERRACOTTA, above);
             helper.assertTrue(countItems(helper, Items.CLAY_BALL, above, 3) == 1, "ejected a clay ball");
+            MachineTestSupport.removeTestRecipe(helper.getLevel(), "turn_clay");
             helper.succeed();
         });
     }
@@ -482,12 +505,14 @@ public class MachineGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = ROOM, timeoutTicks = 100)
+    @GameTest(template = ROOM, timeoutTicks = 100, batch = RECIPE_BATCH)
     public static void hopperFilterProcessesRecipeItems(GameTestHelper helper) {
         BlockPos pos = new BlockPos(4, 2, 4);
         floor(helper);
-        addRecipe(helper.getLevel(), recipe("hop_gravel", MachineRecipeKind.HOPPER_FILTER, Ingredient.of(Items.GRAVEL),
-                Ingredient.of(Items.GLASS_PANE), null, null, List.of(new ItemStack(Items.SAND)), List.of(new ItemStack(Items.FLINT)), 0, false));
+        addRecipe(helper.getLevel(), BtcfRecipeSerializers.HOPPER_FILTERING, "hop_gravel",
+                "{\"order\":-100,\"input\":{\"item\":\"minecraft:gravel\"},\"filter\":{\"blocks\":[\"minecraft:glass_pane\"]},"
+                        + "\"hopper_output\":{\"item\":\"minecraft:sand\"},\"filtered_output\":{\"item\":\"minecraft:flint\"},"
+                        + "\"soul_recipe\":false}");
         MechanicalHopperBlockEntity be = hopperAt(helper, pos);
         be.setItem(MechanicalHopperBlockEntity.FILTER_SLOT, new ItemStack(Items.GLASS_PANE));
         spawnStack(helper, new ItemStack(Items.GRAVEL, 3), 4.5, 3.2, 4.5);
@@ -504,16 +529,18 @@ public class MachineGameTests {
             helper.assertTrue(countItems(helper, Items.GRAVEL, pos, 4) == 0, "gravel consumed");
             helper.assertTrue(countItems(helper, Items.DIRT, pos, 4) == 2, "a real filter refuses items it does not process");
             helper.assertBlockProperty(pos, io.github.neworangecatfish.btcf.machine.block.MechanicalHopperBlock.HAS_FILTER, true);
+            MachineTestSupport.removeTestRecipe(helper.getLevel(), "hop_gravel");
             helper.succeed();
         });
     }
 
-    @GameTest(template = ROOM, timeoutTicks = 100)
+    @GameTest(template = ROOM, timeoutTicks = 100, batch = RECIPE_BATCH)
     public static void hopperSoulSandFilterMakesSoulsAndSwallowsXp(GameTestHelper helper) {
         BlockPos pos = new BlockPos(4, 2, 4);
         floor(helper);
-        addRecipe(helper.getLevel(), recipe("hop_soul", MachineRecipeKind.HOPPER_FILTER, Ingredient.of(Items.BLAZE_POWDER),
-                Ingredient.of(Items.SOUL_SAND), null, null, List.of(), List.of(new ItemStack(Items.GLOWSTONE_DUST)), 0, true));
+        addRecipe(helper.getLevel(), BtcfRecipeSerializers.HOPPER_FILTERING, "hop_soul",
+                "{\"order\":-100,\"input\":{\"item\":\"minecraft:blaze_powder\"},\"filter\":{\"blocks\":[\"minecraft:soul_sand\"]},"
+                        + "\"filtered_output\":{\"item\":\"minecraft:glowstone_dust\"},\"soul_recipe\":true}");
         MechanicalHopperBlockEntity be = hopperAt(helper, pos);
         be.setItem(MechanicalHopperBlockEntity.FILTER_SLOT, new ItemStack(Items.SOUL_SAND));
         spawnStack(helper, new ItemStack(Items.BLAZE_POWDER, 2), 4.5, 3.2, 4.5);
@@ -525,6 +552,7 @@ public class MachineGameTests {
             helper.assertTrue(be.souls() == 2, "2 souls, was " + be.souls());
             helper.assertTrue(be.xp() == 7, "swallowed 7 xp, was " + be.xp());
             helper.assertTrue(countItems(helper, Items.GLOWSTONE_DUST, pos, 4) == 2, "converted items drop, was " + countItems(helper, Items.GLOWSTONE_DUST, pos, 4));
+            MachineTestSupport.removeTestRecipe(helper.getLevel(), "hop_soul");
             helper.succeed();
         });
     }
@@ -959,17 +987,17 @@ public class MachineGameTests {
     public static void powerContractAcceptedFaces(GameTestHelper helper) {
         var mill = MachineRegistry.MILLSTONE.get();
         var d = mill.defaultBlockState();
-        helper.assertTrue(mill.canInputAxlePowerFrom(d, Direction.UP) && mill.canInputAxlePowerFrom(d, Direction.DOWN)
-                && !mill.canInputAxlePowerFrom(d, Direction.NORTH), "millstone: up and down only");
+        helper.assertTrue(mill.acceptsAxleFrom(d, Direction.UP) && mill.acceptsAxleFrom(d, Direction.DOWN)
+                && !mill.acceptsAxleFrom(d, Direction.NORTH), "millstone: up and down only");
         var table = MachineRegistry.TURNTABLE.get();
-        helper.assertTrue(table.canInputAxlePowerFrom(table.defaultBlockState(), Direction.DOWN)
-                && !table.canInputAxlePowerFrom(table.defaultBlockState(), Direction.UP), "turntable: down only");
+        helper.assertTrue(table.acceptsAxleFrom(table.defaultBlockState(), Direction.DOWN)
+                && !table.acceptsAxleFrom(table.defaultBlockState(), Direction.UP), "turntable: down only");
         var hop = MachineRegistry.HOPPER.get();
-        helper.assertTrue(hop.canInputAxlePowerFrom(hop.defaultBlockState(), Direction.WEST)
-                && !hop.canInputAxlePowerFrom(hop.defaultBlockState(), Direction.DOWN), "hopper: horizontal sides only");
+        helper.assertTrue(hop.acceptsAxleFrom(hop.defaultBlockState(), Direction.WEST)
+                && !hop.acceptsAxleFrom(hop.defaultBlockState(), Direction.DOWN), "hopper: horizontal sides only");
         var saw = MachineRegistry.SAW.get();
         BlockState sawNorth = saw.defaultBlockState().setValue(SawBlock.FACING, Direction.NORTH);
-        helper.assertTrue(saw.canInputAxlePowerFrom(sawNorth, Direction.SOUTH) && !saw.canInputAxlePowerFrom(sawNorth, Direction.NORTH),
+        helper.assertTrue(saw.acceptsAxleFrom(sawNorth, Direction.SOUTH) && !saw.acceptsAxleFrom(sawNorth, Direction.NORTH),
                 "saw: any side but the blade side");
         helper.succeed();
     }

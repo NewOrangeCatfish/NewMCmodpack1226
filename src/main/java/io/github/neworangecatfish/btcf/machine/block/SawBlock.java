@@ -1,9 +1,10 @@
 package io.github.neworangecatfish.btcf.machine.block;
 
 import io.github.neworangecatfish.btcf.machine.MachineTags;
-import io.github.neworangecatfish.btcf.machine.MechanicalConsumer;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipe;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipes;
+import io.github.neworangecatfish.btcf.heat.MechPower;
+import io.github.neworangecatfish.btcf.power.MechanicalConsumerBlock;
+import io.github.neworangecatfish.btcf.recipe.BtcfRecipes;
+import io.github.neworangecatfish.btcf.recipe.SawRecipe;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,7 +37,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Saw: while it gets mechanical power (from any side but its blade side) it saws the block in front of the blade every
  * 20 to 23 ticks, and hurts living things that touch the blade (4 damage). Numbers from BTW CE (data/machines.json).
  */
-public class SawBlock extends Block implements MechanicalConsumer {
+public class SawBlock extends MechanicalConsumerBlock {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final int SAW_TICKS_BASE = 20;
     public static final int SAW_TICKS_RANDOM = 4;
@@ -44,12 +45,13 @@ public class SawBlock extends Block implements MechanicalConsumer {
 
     public SawBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(MECH_ON, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(POWERED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, MECH_ON);
+        super.createBlockStateDefinition(builder);
+        builder.add(FACING);
     }
 
     @Override
@@ -58,7 +60,7 @@ public class SawBlock extends Block implements MechanicalConsumer {
     }
 
     @Override
-    public boolean canInputAxlePowerFrom(BlockState state, Direction face) {
+    public boolean acceptsAxleFrom(BlockState state, Direction face) {
         return face != state.getValue(FACING);
     }
 
@@ -95,7 +97,7 @@ public class SawBlock extends Block implements MechanicalConsumer {
     @SuppressWarnings("deprecation")
     @Override
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (level.isClientSide || !MechanicalConsumer.isMechOn(state) || !(entity instanceof LivingEntity living)) {
+        if (level.isClientSide || !state.getValue(POWERED) || !(entity instanceof LivingEntity living)) {
             return;
         }
         if (living.getBoundingBox().intersects(bladeBox(pos, state.getValue(FACING)))) {
@@ -106,24 +108,12 @@ public class SawBlock extends Block implements MechanicalConsumer {
     }
 
     @Override
-    public void onMechChanged(Level level, BlockPos pos, BlockState newState) {
-        scheduleIfNeeded(level, pos, newState);
-    }
-
-    @SuppressWarnings("deprecation")
-    @Override
-    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
-        scheduleIfNeeded(level, pos, state);
-    }
-
-    @SuppressWarnings("deprecation")
-    @Override
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
+    protected void onPoweredChanged(ServerLevel level, BlockPos pos, BlockState state, boolean powered) {
         scheduleIfNeeded(level, pos, state);
     }
 
     private void scheduleIfNeeded(Level level, BlockPos pos, BlockState state) {
-        if (level.isClientSide || !MechanicalConsumer.isMechOn(state) || level.getBlockTicks().hasScheduledTick(pos, this)) {
+        if (level.isClientSide || !state.getValue(POWERED) || level.getBlockTicks().hasScheduledTick(pos, this)) {
             return;
         }
         if (isSawable(level, pos.relative(state.getValue(FACING)))) {
@@ -134,19 +124,50 @@ public class SawBlock extends Block implements MechanicalConsumer {
     private static boolean isSawable(Level level, BlockPos target) {
         BlockState ts = level.getBlockState(target);
         return !ts.isAir() && (ts.is(MachineTags.BREAKS_SAW) || ts.is(MachineTags.SAW_DROPS_AS_ITEM)
-                || MachineRecipes.saw(level, ts).isPresent());
+                || BtcfRecipes.findSaw(level, ts).isPresent());
     }
 
     @SuppressWarnings("deprecation")
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!MechanicalConsumer.isMechOn(state)) {
+        // Only the saw cycle is scheduled. The power is re-read in onPlace and neighborChanged, so that the first cut
+        // comes exactly one saw interval after the power arrives.
+        if (!state.getValue(POWERED)) {
             return;
         }
         sawBlockToFront(level, pos, state);
         if (level.getBlockState(pos).is(this)) {
+            scheduleIfNeeded(level, pos, level.getBlockState(pos));
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
+        if (level instanceof ServerLevel sl && !refreshPower(sl, pos)) {
             scheduleIfNeeded(level, pos, state);
         }
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moving) {
+        if (level instanceof ServerLevel sl && !refreshPower(sl, pos)) {
+            scheduleIfNeeded(level, pos, state);
+        }
+    }
+
+    /** Re-reads the power. Returns true if it changed. */
+    public boolean refreshPower(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        boolean powered = MechPower.isPowered(level, pos);
+        if (!state.is(this) || powered == state.getValue(POWERED)) {
+            return false;
+        }
+        BlockState next = state.setValue(POWERED, powered);
+        level.setBlock(pos, next, 3);
+        onPoweredChanged(level, pos, next, powered);
+        return true;
     }
 
     /** One sawing step. Public for tests. */
@@ -160,10 +181,10 @@ public class SawBlock extends Block implements MechanicalConsumer {
             breakSaw(level, pos);
             return;
         }
-        Optional<MachineRecipe> recipe = MachineRecipes.saw(level, ts);
+        Optional<SawRecipe> recipe = BtcfRecipes.findSaw(level, ts);
         if (recipe.isPresent()) {
             level.setBlock(target, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
-            for (ItemStack out : recipe.get().results) {
+            for (ItemStack out : recipe.get().outputs()) {
                 spawn(level, target, out.copy());
             }
             level.playSound(null, target, SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.BLOCKS, 0.8F, 1.6F);
@@ -190,7 +211,7 @@ public class SawBlock extends Block implements MechanicalConsumer {
     }
 
     @Override
-    public void overpower(Level level, BlockPos pos, BlockState state) {
+    public void onOverpower(Level level, BlockPos pos, BlockState state) {
         breakSaw(level, pos);
     }
 }

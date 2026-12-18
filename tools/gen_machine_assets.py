@@ -1,5 +1,5 @@
 #!/usr/bin/env python3 -I
-"""Generates the resource files of the powered machines (blockstates, models, loot tables, tags, lang, seed recipes) and
+"""Generates the resource files of the powered machines (blockstates, models, loot tables, tags, lang) and
 copies the BTW CE textures they use (CC BY 4.0, registered in CREDITS.md). Run from the repo root after
 tools/decompile_btw.sh (needs work/jar for the textures). Output is committed, the build does not need work/.
 
@@ -107,14 +107,14 @@ for state, suffix in (("false", ""), ("true", "_powered")):
         "bottom": tex("millstone_bottom" + suffix),
         "side": tex("millstone" + suffix), "particle": tex("millstone")}})
 write(os.path.join(ASSETS, "blockstates/millstone.json"), {"variants": {
-    "mech_on=false": {"model": "btcf:block/millstone"}, "mech_on=true": {"model": "btcf:block/millstone_powered"}}})
+    "powered=false": {"model": "btcf:block/millstone"}, "powered=true": {"model": "btcf:block/millstone_powered"}}})
 item_model("millstone")
 
 # ---- turntable ----
 model("turntable", {"parent": "minecraft:block/cube_bottom_top", "textures": {
     "top": tex("turntable_top"), "bottom": tex("turntable_bottom"), "side": tex("turntable"), "particle": tex("turntable")}})
 write(os.path.join(ASSETS, "blockstates/turntable.json"), {"variants": {
-    "mech_on=%s,setting=%d" % (on, s): {"model": "btcf:block/turntable"} for on in ("false", "true") for s in range(4)}})
+    "powered=%s,setting=%d" % (on, s): {"model": "btcf:block/turntable"} for on in ("false", "true") for s in range(4)}})
 item_model("turntable")
 
 # ---- saw: base on the back three quarters, thin blade on the front quarter (blade side = facing) ----
@@ -127,7 +127,7 @@ for suffix, blade in (("", "saw_blade"), ("_powered", "saw_blade_powered")):
             "west": {"texture": "#side"}, "up": {"texture": "#side"}, "down": {"texture": "#side"}}},
         {"from": [3, 7.9, 0], "to": [13, 8.1, 4], "faces": {
             "up": {"texture": "#blade", "uv": [3, 0, 13, 4]}, "down": {"texture": "#blade", "uv": [3, 0, 13, 4]}}}]})
-facing_states("saw", {"mech_on=false": "", "mech_on=true": "_powered"})
+facing_states("saw", {"powered=false": "", "powered=true": "_powered"})
 item_model("saw")
 
 # ---- hopper ----
@@ -144,7 +144,7 @@ model("hopper", {"textures": {"side": tex("hopper"), "top": tex("hopper_top"), "
         "north": {"texture": "#nozzle"}, "south": {"texture": "#nozzle"}, "east": {"texture": "#nozzle"},
         "west": {"texture": "#nozzle"}, "down": {"texture": "#nozzle"}}}]})
 write(os.path.join(ASSETS, "blockstates/hopper.json"), {"variants": {
-    "has_filter=%s,mech_on=%s" % (f, o): {"model": "btcf:block/hopper"} for f in ("false", "true") for o in ("false", "true")}})
+    "has_filter=%s,powered=%s" % (f, o): {"model": "btcf:block/hopper"} for f in ("false", "true") for o in ("false", "true")}})
 item_model("hopper")
 
 # ---- block dispenser, detector, buddy, lens (front texture on the facing side) ----
@@ -198,7 +198,13 @@ lang.update({
     "message.btcf.turntable_setting": "Turntable: %s ticks per turn",
     "death.attack.btcf.saw": "%1$s was cut by a saw", "death.attack.btcf.saw.player": "%1$s was cut by a saw whilst fighting %2$s",
 })
-write(os.path.join(ASSETS, "lang/en_us.json"), lang)
+lang_path = os.path.join(ASSETS, "lang/en_us.json")
+if os.path.exists(lang_path):  # shared file: merge, never overwrite other threads' keys
+    with open(lang_path) as fh:
+        merged = json.load(fh)
+    merged.update(lang)
+    lang = dict(sorted(merged.items()))
+write(lang_path, lang)
 
 # ---- loot tables (drop self) ----
 for n in names:
@@ -217,39 +223,10 @@ tag("tags/blocks/buddy_ignores", ["btcf:buddy_block", "minecraft:redstone_wire",
 tag("tags/blocks/turntable_ignores", ["btcf:detector_logic"])
 pick = ["btcf:millstone", "btcf:turntable", "btcf:block_dispenser", "btcf:detector_block", "btcf:lens", "btcf:buddy_block"]
 axe = ["btcf:saw", "btcf:hopper"]
-write(os.path.join(ROOT, "src/main/resources/data/minecraft/tags/blocks/mineable/pickaxe.json"), {"replace": False, "values": pick})
-write(os.path.join(ROOT, "src/main/resources/data/minecraft/tags/blocks/mineable/axe.json"), {"replace": False, "values": axe})
+for name, values in (("pickaxe", pick), ("axe", axe)):  # shared tags: add our ids, keep the others
+    path = os.path.join(ROOT, "src/main/resources/data/minecraft/tags/blocks/mineable/%s.json" % name)
+    old = json.load(open(path))["values"] if os.path.exists(path) else []
+    write(path, {"replace": False, "values": old + [v for v in values if v not in old]})
 write(os.path.join(DATA, "damage_type/saw.json"), {"message_id": "btcf.saw", "scaling": "when_caused_by_living_non_player", "exhaustion": 0.1})
-
-# ---- seed recipes: only rows whose items all exist in vanilla 1.20.1 ----
-def recipe(path, obj):
-    write(os.path.join(DATA, "recipes", path + ".json"), obj)
-
-
-def item(i, c=1):
-    return {"item": i, "count": c} if c != 1 else {"item": i}
-
-
-mill = [
-    ("poppy_to_red_dye", "minecraft:poppy", "minecraft:red_dye", 2),
-    ("dandelion_to_yellow_dye", "minecraft:dandelion", "minecraft:yellow_dye", 2),
-    ("sugar_cane_to_sugar", "minecraft:sugar_cane", "minecraft:sugar", 1),
-    ("bone_to_bone_meal", "minecraft:bone", "minecraft:bone_meal", 3),
-    ("skeleton_skull_to_bone_meal", "minecraft:skeleton_skull", "minecraft:bone_meal", 6),
-    ("wither_skull_to_bone_meal", "minecraft:wither_skeleton_skull", "minecraft:bone_meal", 6),
-    ("zombie_head_to_rotten_flesh", "minecraft:zombie_head", "minecraft:rotten_flesh", 2),
-    ("blaze_rod_to_blaze_powder", "minecraft:blaze_rod", "minecraft:blaze_powder", 2),
-]
-for n, i, o, c in mill:
-    recipe("millstone/" + n, {"type": "btcf:millstone", "input": {"item": i}, "results": [item(o, c)]})
-for wood in ("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry"):
-    recipe("saw/%s_log_to_planks" % wood, {"type": "btcf:saw", "block": "#minecraft:%s_logs" % wood,
-                                            "results": [item("minecraft:%s_planks" % wood, 4)]})
-pack = [("coal", "minecraft:coal", 9, "minecraft:coal_block"), ("lapis", "minecraft:lapis_lazuli", 9, "minecraft:lapis_block"),
-        ("iron", "minecraft:iron_ingot", 9, "minecraft:iron_block"), ("gold", "minecraft:gold_ingot", 9, "minecraft:gold_block"),
-        ("diamond", "minecraft:diamond", 9, "minecraft:diamond_block"), ("emerald", "minecraft:emerald", 9, "minecraft:emerald_block"),
-        ("redstone", "minecraft:redstone", 9, "minecraft:redstone_block"), ("sand", "minecraft:sand", 2, "minecraft:sandstone")]
-for n, i, c, out in pack:
-    recipe("piston_packing/" + n, {"type": "btcf:piston_packing", "inputs": [{"ingredient": {"item": i}, "count": c}], "output_block": out})
 
 print("generated; textures copied:", len(copied))

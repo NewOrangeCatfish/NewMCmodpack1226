@@ -6,38 +6,38 @@ todo	BTW Blocks	tile.fcBlockWoolSlab.name	Wool Slab	materials-metals
 todo	BTW Blocks	tile.fcBlockGroth.name	Nether Groth	nether-end-magic
 todo	BTW Blocks	tile.fcBlockInfernalEnchanter.name	Infernal Enchanter	nether-end-magic
 todo	BTW Blocks	tile.fcBlockSoulforgedSteel.name	Block of Soulforged Steel	nether-end-magic
-todo	BTW Blocks	tile.fcBlockDetectorLogicGlowing.name	Glowing Detector Logic	machines-processing
+done	BTW Blocks	tile.fcBlockDetectorLogicGlowing.name	Glowing Detector Logic	machines-processing
 todo	BTW Blocks	tile.fcBlockBloodWoodLeaves.name	Blood Leaves	nether-end-magic
 todo	BTW Blocks	tile.fcBlockBloodWood.name	Blood Wood	nether-end-magic
 todo	BTW Blocks	tile.fcBlockMiningCharge.name	Mining Charge	tools-weapons-armor
-todo	BTW Blocks	tile.fcBlockBuddyBlock.name	Buddy Block	machines-processing
+done	BTW Blocks	tile.fcBlockBuddyBlock.name	Buddy Block	machines-processing
 needs-playtest	BTW Blocks	tile.fcBlockKiln.name	Kiln	machines-processing
 needs-playtest	BTW Blocks	tile.fcBlockAnvil.name	Soulforge	nether-end-magic
-todo	BTW Blocks	tile.fcBlockLightBlock.name	Light Block	other
+done	BTW Blocks	tile.fcBlockLightBlock.name	Light Block	other
 needs-playtest	BTW Blocks	tile.fcBlockHibachi.name	Hibachi	other
-todo	BTW Blocks	tile.fcBlockHopper.name	Hopper	machines-processing
-todo	BTW Blocks	tile.fcBlockSaw.name	Saw	machines-processing
+needs-playtest	BTW Blocks	tile.fcBlockHopper.name	Hopper	machines-processing
+needs-playtest	BTW Blocks	tile.fcBlockSaw.name	Saw	machines-processing
 done	BTW Blocks	tile.fcBlockPlatform.name	Platform	machines-processing
 todo	BTW Blocks	tile.fcBlockCement.name	Cement	materials-metals
 done	BTW Blocks	tile.fcBlockPulley.name	Pulley	mechanical-power
 todo	BTW Blocks	tile.fcBlockWoodOakMoulding.name	Old Moulding	building-aesthetic
 todo	BTW Blocks	tile.fcBlockWoodOakMoulding.moulding.name	Old Moulding	building-aesthetic
 todo	BTW Blocks	tile.fcBlockCorner.name	Old Corner	building-aesthetic
-todo	BTW Blocks	tile.fcBlockBlockDispenser.name	Block Dispenser	machines-processing
+needs-playtest	BTW Blocks	tile.fcBlockBlockDispenser.name	Block Dispenser	machines-processing
 needs-playtest	BTW Blocks	tile.fcBlockCauldron.name	Cauldron	machines-processing
-todo	BTW Blocks	tile.fcBlockDetectorBlock.name	Detector Block	machines-processing
-todo	BTW Blocks	tile.fcBlockDetectorLogic.name	Detector Logic	machines-processing
-todo	BTW Blocks	tile.fcBlockLens.name	Lens	machines-processing
+done	BTW Blocks	tile.fcBlockDetectorBlock.name	Detector Block	machines-processing
+done	BTW Blocks	tile.fcBlockDetectorLogic.name	Detector Logic	machines-processing
+needs-playtest	BTW Blocks	tile.fcBlockLens.name	Lens	machines-processing
 todo	BTW Blocks	tile.fcBlockHemp.name	Hemp Crop	farming-food
 done	BTW Blocks	tile.fcBlockHandCrank.name	Hand Crank	mechanical-power
-todo	BTW Blocks	tile.fcBlockMillStone.name	Millstone	machines-processing
+needs-playtest	BTW Blocks	tile.fcBlockMillStone.name	Millstone	machines-processing
 done	BTW Blocks	tile.fcBlockAnchor.name	Anchor	machines-processing
 done	BTW Blocks	tile.fcBlockRope.name	Rope	materials-metals
 todo	BTW Blocks	tile.fcBlockOmniSlab.name	Old Siding	building-aesthetic
 done	BTW Blocks	tile.fcBlockAxle.name	Axle	mechanical-power
 done	BTW Blocks	tile.fcBlockAxlePowerSource.name	Powered Axle	mechanical-power
 done	BTW Blocks	tile.fcBlockGearBox.name	Gear Box	mechanical-power
-todo	BTW Blocks	tile.fcBlockTurntable.name	Turntable	machines-processing
+needs-playtest	BTW Blocks	tile.fcBlockTurntable.name	Turntable	machines-processing
 needs-playtest	BTW Blocks	tile.fcBlockBellows.name	Bellows	machines-processing
 todo	BTW Blocks	tile.fcBlockStokedFire.name	Stoked Fire	machines-processing
 todo	BTW Blocks	tile.fcBlockUnfiredPottery.name	Unfired Pottery	other

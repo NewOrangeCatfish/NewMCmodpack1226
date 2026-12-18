@@ -17,9 +17,6 @@ import io.github.neworangecatfish.btcf.machine.entity.MillstoneBlockEntity;
 import io.github.neworangecatfish.btcf.machine.entity.TurntableBlockEntity;
 import io.github.neworangecatfish.btcf.machine.menu.MachineMenu;
 import io.github.neworangecatfish.btcf.machine.menu.MachineMenuKind;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipe;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipeKind;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipeSerializer;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -29,8 +26,6 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -57,9 +52,6 @@ public final class MachineRegistry {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, BtcfInfo.MOD_ID);
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, BtcfInfo.MOD_ID);
-    public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, BtcfInfo.MOD_ID);
-    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
-            DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, BtcfInfo.MOD_ID);
 
     private static BlockBehaviour.Properties stone(float hardness) {
         return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(hardness).sound(SoundType.STONE);
@@ -106,36 +98,16 @@ public final class MachineRegistry {
                     () -> BlockEntityType.Builder.of(BlockDispenserBlockEntity::new, BLOCK_DISPENSER.get()).build(null));
 
     private static final Map<MachineMenuKind, RegistryObject<MenuType<MachineMenu>>> MENU_TYPES = new EnumMap<>(MachineMenuKind.class);
-    private static final Map<MachineRecipeKind, RegistryObject<RecipeType<MachineRecipe>>> TYPES = new EnumMap<>(MachineRecipeKind.class);
-    private static final Map<MachineRecipeKind, RegistryObject<RecipeSerializer<MachineRecipe>>> SERIALIZERS =
-            new EnumMap<>(MachineRecipeKind.class);
 
     static {
         for (MachineMenuKind kind : MachineMenuKind.values()) {
             MENU_TYPES.put(kind, MENUS.register(kind.id, () -> IForgeMenuType.create(
                     (id, inv, buf) -> new MachineMenu(menuType(kind), id, inv, kind))));
         }
-        for (MachineRecipeKind kind : MachineRecipeKind.values()) {
-            TYPES.put(kind, RECIPE_TYPES.register(kind.id, () -> new RecipeType<MachineRecipe>() {
-                @Override
-                public String toString() {
-                    return BtcfInfo.MOD_ID + ":" + kind.id;
-                }
-            }));
-            SERIALIZERS.put(kind, RECIPE_SERIALIZERS.register(kind.id, () -> new MachineRecipeSerializer(kind)));
-        }
     }
 
     public static MenuType<MachineMenu> menuType(MachineMenuKind kind) {
         return MENU_TYPES.get(kind).get();
-    }
-
-    public static RecipeType<MachineRecipe> recipeType(MachineRecipeKind kind) {
-        return TYPES.get(kind).get();
-    }
-
-    public static RecipeSerializer<MachineRecipe> serializer(MachineRecipeKind kind) {
-        return SERIALIZERS.get(kind).get();
     }
 
     public static ResourceLocation id(String path) {
@@ -148,8 +120,6 @@ public final class MachineRegistry {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
-        RECIPE_TYPES.register(modBus);
-        RECIPE_SERIALIZERS.register(modBus);
         modBus.addListener(MachineRegistry::fillTabs);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(PistonPacking::onPistonPost);
     }

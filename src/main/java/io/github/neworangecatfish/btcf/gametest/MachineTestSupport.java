@@ -1,8 +1,11 @@
 package io.github.neworangecatfish.btcf.gametest;
 
-import io.github.neworangecatfish.btcf.machine.MechanicalConsumer;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipe;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipeKind;
+import com.google.gson.JsonParser;
+import io.github.neworangecatfish.btcf.heat.MechPower;
+import io.github.neworangecatfish.btcf.machine.block.PoweredEntityBlock;
+import io.github.neworangecatfish.btcf.recipe.BtcfRecipe;
+import io.github.neworangecatfish.btcf.recipe.BtcfSerializer;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -12,7 +15,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.Blocks;
@@ -38,32 +40,51 @@ final class MachineTestSupport {
     static void clean(GameTestHelper helper) {
         BlockPos a = helper.absolutePos(new BlockPos(0, 0, 0));
         AABB room = new AABB(a.getX(), a.getY(), a.getZ(), a.getX() + 9, a.getY() + 9, a.getZ() + 9);
+        for (BlockPos p : BlockPos.betweenClosed(a, a.offset(8, 8, 8))) {
+            MechPower.force(helper.getLevel(), p, null); // drop power pins of earlier tests (the pins are static)
+        }
         for (net.minecraft.world.entity.Entity e : helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, room,
                 x -> !(x instanceof net.minecraft.world.entity.player.Player))) {
             e.discard();
         }
     }
 
+    /**
+     * Switches a machine on or off the way the power network would: the answer of the power query is pinned for this
+     * position (the same hook the heat tests use), then the machine re-reads it now. The real axle line is tested
+     * once in {@code machineRunsOnAxlePower}.
+     */
     static void power(GameTestHelper helper, BlockPos rel, boolean on) {
-        MechanicalConsumer.setMechOn(helper.getLevel(), helper.absolutePos(rel), on);
+        BlockPos abs = helper.absolutePos(rel);
+        ServerLevel level = helper.getLevel();
+        MechPower.force(level, abs, on);
+        var block = level.getBlockState(abs).getBlock();
+        if (block instanceof PoweredEntityBlock b) {
+            b.refreshPower(level, abs);
+        } else if (block instanceof io.github.neworangecatfish.btcf.machine.block.SawBlock saw) {
+            saw.refreshPower(level, abs);
+        }
     }
 
-    /** Adds a test recipe to the server's recipe manager (ids are unique per test, so no clash). */
-    static void addRecipe(ServerLevel level, MachineRecipe recipe) {
+    /** Takes a test recipe out again: the recipe manager is shared with the other threads' tests, which count recipes. */
+    static void removeTestRecipe(ServerLevel level, String name) {
         RecipeManager manager = level.getRecipeManager();
         List<Recipe<?>> all = new ArrayList<>(manager.getRecipes());
-        all.removeIf(r -> r.getId().equals(recipe.getId()));
-        all.add(recipe);
-        manager.replaceRecipes(all);
+        if (all.removeIf(r -> r.getId().equals(new ResourceLocation("btcf", "test/machine_" + name)))) {
+            manager.replaceRecipes(all);
+        }
     }
 
-    static MachineRecipe recipe(String name, MachineRecipeKind kind, Ingredient input, Ingredient filter, String block,
-            String outputBlock, List<ItemStack> results, List<ItemStack> secondary, int rotations, boolean souls) {
-        List<Ingredient> inputs = input == null ? List.of() : List.of(input);
-        List<Integer> counts = input == null ? List.of() : List.of(1);
-        return new MachineRecipe(new ResourceLocation("btcf", "test/" + name), kind, inputs, counts,
-                filter == null ? Ingredient.EMPTY : filter, block == null ? "" : block, outputBlock == null ? "" : outputBlock,
-                results, secondary, rotations, souls);
+    /** Adds a test recipe (btcf JSON, "order" -100 so it wins the first-match lookup) to the server's recipe manager. */
+    @SuppressWarnings("unchecked")
+    static <T extends BtcfRecipe> void addRecipe(ServerLevel level, RecipeSerializer<T> serializer, String name, String json) {
+        ResourceLocation id = new ResourceLocation("btcf", "test/machine_" + name);
+        T recipe = ((BtcfSerializer<T>) serializer).fromJson(id, JsonParser.parseString(json).getAsJsonObject());
+        RecipeManager manager = level.getRecipeManager();
+        List<Recipe<?>> all = new ArrayList<>(manager.getRecipes());
+        all.removeIf(r -> r.getId().equals(id));
+        all.add(recipe);
+        manager.replaceRecipes(all);
     }
 
     static int countItems(GameTestHelper helper, Item item, BlockPos rel, double radius) {

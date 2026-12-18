@@ -1,7 +1,10 @@
 package io.github.neworangecatfish.btcf.machine;
 
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipe;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipes;
+import io.github.neworangecatfish.btcf.recipe.BtcfRecipes;
+import io.github.neworangecatfish.btcf.recipe.BulkRecipe;
+import io.github.neworangecatfish.btcf.recipe.ItemKey;
+import io.github.neworangecatfish.btcf.recipe.PistonPackingRecipe;
+import io.github.neworangecatfish.btcf.recipe.logic.BulkMatching;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -19,7 +22,7 @@ import net.minecraftforge.event.level.PistonEvent;
 /**
  * Piston packing (BTW CE). When a piston extends, the cell right in front of its head (the pocket) is checked. If the pocket
  * is an empty cell closed on its other five sides by blocks that can contain packing, the loose items in it are pressed
- * into a block by the recipes of {@code data/recipes/piston-packing.json} (9 ingots become a block, 2 loose dirt become
+ * into a block by the recipes of {@code btcf:piston_packing} (recipe thread) (9 ingots become a block, 2 loose dirt become
  * packed earth, ...). Rules read from the patched piston block entity (attemptToPackItems, isLocationSuitableForPacking):
  * the pocket must be air, and each neighbour except the one on the piston side must contain packing toward the pocket.
  * "Can contain packing" is approximated by a sturdy face (inferred, BTW asks each block). The packed block appears in the
@@ -55,6 +58,34 @@ public final class PistonPacking {
         return true;
     }
 
+    /** Takes the recipe's inputs out of the loose items (shrinks the stacks, removes emptied entities). */
+    private static void consume(PistonPackingRecipe recipe, List<ItemEntity> items) {
+        List<ItemStack> stacks = items.stream().map(ItemEntity::getItem).toList();
+        List<BulkMatching.Pick<ItemKey>> picks = BulkMatching.assign(recipe.inputs(), BulkRecipe.tally(stacks));
+        if (picks == null) {
+            return;
+        }
+        for (BulkMatching.Pick<ItemKey> pick : picks) {
+            int left = pick.count();
+            for (ItemEntity entity : items) {
+                if (left == 0) {
+                    break;
+                }
+                ItemStack s = entity.getItem();
+                if (!s.isEmpty() && ItemKey.of(s).equals(pick.kind())) {
+                    int take = Math.min(left, s.getCount());
+                    s.shrink(take);
+                    left -= take;
+                }
+            }
+        }
+        for (ItemEntity entity : items) {
+            if (entity.getItem().isEmpty()) {
+                entity.discard();
+            }
+        }
+    }
+
     /** Packs the items in {@code pocket} if a recipe matches. Public for tests. */
     public static boolean tryPack(Level level, BlockPos pocket, Direction pushDirection) {
         if (!isSuitablePocket(level, pocket, pushDirection)) {
@@ -64,18 +95,19 @@ public final class PistonPacking {
         if (items.isEmpty()) {
             return false;
         }
-        Optional<MachineRecipe> found = MachineRecipes.packing(level, items);
+        List<ItemStack> stacks = items.stream().map(ItemEntity::getItem).toList();
+        Optional<PistonPackingRecipe> found = BtcfRecipes.findPistonPacking(level, stacks);
         if (found.isEmpty()) {
             return false;
         }
-        Block out = found.get().outputBlockOrNull();
-        if (out == null) {
-            return false;
+        Optional<Block> out = found.get().outputBlock();
+        if (out.isEmpty()) {
+            return false; // the result block is not registered
         }
-        MachineRecipes.consumeInputs(found.get(), items);
-        level.setBlock(pocket, out.defaultBlockState(), 3);
+        consume(found.get(), items);
+        level.setBlock(pocket, out.get().defaultBlockState(), 3);
         Vec3 c = Vec3.atCenterOf(pocket);
-        for (ItemStack extra : found.get().secondary) {
+        for (ItemStack extra : found.get().secondaryOutputs()) {
             ItemEntity e = new ItemEntity(level, c.x, c.y + 0.6, c.z, extra.copy());
             e.setPickUpDelay(10);
             level.addFreshEntity(e);

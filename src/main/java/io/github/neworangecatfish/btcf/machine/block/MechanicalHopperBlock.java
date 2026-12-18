@@ -1,7 +1,6 @@
 package io.github.neworangecatfish.btcf.machine.block;
 
 import io.github.neworangecatfish.btcf.machine.MachineRegistry;
-import io.github.neworangecatfish.btcf.machine.MechanicalConsumer;
 import io.github.neworangecatfish.btcf.machine.entity.MechanicalHopperBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,7 +31,7 @@ import net.minecraftforge.network.NetworkHooks;
  * BTW hopper: not a vanilla hopper. It needs mechanical power from a horizontal side to eject items downwards, takes
  * loose items from the top, and has a filter slot (wicker pane filters grain and gravel, soul sand filters souls and xp).
  */
-public class MechanicalHopperBlock extends BaseEntityBlock implements MechanicalConsumer {
+public class MechanicalHopperBlock extends PoweredEntityBlock {
     /** True while the filter slot holds an item (used by the model). */
     public static final BooleanProperty HAS_FILTER = BooleanProperty.create("has_filter");
     private static final VoxelShape SHAPE = Shapes.or(Block.box(0, 10, 0, 16, 16, 16), Block.box(4, 4, 4, 12, 10, 12),
@@ -40,16 +39,17 @@ public class MechanicalHopperBlock extends BaseEntityBlock implements Mechanical
 
     public MechanicalHopperBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(MECH_ON, false).setValue(HAS_FILTER, false));
+        registerDefaultState(stateDefinition.any().setValue(POWERED, false).setValue(HAS_FILTER, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(MECH_ON, HAS_FILTER);
+        super.createBlockStateDefinition(builder);
+        builder.add(HAS_FILTER);
     }
 
     @Override
-    public boolean canInputAxlePowerFrom(BlockState state, Direction face) {
+    public boolean acceptsAxleFrom(BlockState state, Direction face) {
         return face.getAxis().isHorizontal();
     }
 

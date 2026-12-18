@@ -2,10 +2,10 @@ package io.github.neworangecatfish.btcf.machine.entity;
 
 import io.github.neworangecatfish.btcf.machine.MachineRegistry;
 import io.github.neworangecatfish.btcf.machine.MachineTags;
-import io.github.neworangecatfish.btcf.machine.MechanicalConsumer;
+import io.github.neworangecatfish.btcf.machine.block.PoweredEntityBlock;
+import io.github.neworangecatfish.btcf.recipe.BtcfRecipes;
+import io.github.neworangecatfish.btcf.recipe.TurntableRecipe;
 import io.github.neworangecatfish.btcf.machine.block.TurntableBlock;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipe;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipes;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -57,7 +57,7 @@ public class TurntableBlockEntity extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, TurntableBlockEntity be) {
-        if (!MechanicalConsumer.isMechOn(state) || !level.isAreaLoaded(pos, LOADED_AREA_RADIUS)) {
+        if (!PoweredEntityBlock.isOn(state) || !level.isAreaLoaded(pos, LOADED_AREA_RADIUS)) {
             return;
         }
         be.tickCounter++;
@@ -90,23 +90,26 @@ public class TurntableBlockEntity extends BlockEntity {
     private void advanceRecipe(Level level, BlockPos pos) {
         BlockPos above = pos.above();
         BlockState s = level.getBlockState(above);
-        Optional<MachineRecipe> recipe = MachineRecipes.turntable(level, s);
+        Optional<TurntableRecipe> recipe = BtcfRecipes.findTurntable(level, s);
         if (recipe.isEmpty()) {
             craftTurns = 0;
             return;
         }
         craftTurns++;
-        if (craftTurns < recipe.get().rotations) {
+        if (craftTurns < recipe.get().rotations()) {
             return;
         }
         craftTurns = 0;
-        Block out = recipe.get().outputBlockOrNull();
-        if (out == null) {
-            return;
+        Optional<Block> out = recipe.get().outputBlock();
+        if (out.isPresent()) {
+            level.setBlock(above, out.get().defaultBlockState(), 3);
+        } else if (recipe.get().removesBlock()) {
+            level.removeBlock(above, false);
+        } else {
+            return; // result block is not registered
         }
-        level.setBlock(above, out.defaultBlockState(), 3);
         Vec3 c = Vec3.atCenterOf(above);
-        for (ItemStack extra : recipe.get().secondary) {
+        for (ItemStack extra : recipe.get().ejectedItems()) {
             ItemEntity e = new ItemEntity(level, c.x, c.y + 0.6, c.z, extra.copy());
             e.setPickUpDelay(10);
             level.addFreshEntity(e);

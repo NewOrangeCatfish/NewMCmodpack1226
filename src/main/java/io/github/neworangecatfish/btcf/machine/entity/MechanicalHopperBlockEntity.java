@@ -2,11 +2,11 @@ package io.github.neworangecatfish.btcf.machine.entity;
 
 import io.github.neworangecatfish.btcf.machine.HopperSouls;
 import io.github.neworangecatfish.btcf.machine.MachineRegistry;
-import io.github.neworangecatfish.btcf.machine.MechanicalConsumer;
+import io.github.neworangecatfish.btcf.machine.block.PoweredEntityBlock;
+import io.github.neworangecatfish.btcf.recipe.BtcfRecipes;
+import io.github.neworangecatfish.btcf.recipe.HopperFilteringRecipe;
 import io.github.neworangecatfish.btcf.machine.block.MechanicalHopperBlock;
 import io.github.neworangecatfish.btcf.machine.menu.MachineMenuKind;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipe;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipes;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -119,7 +119,7 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
         if (level.getGameTime() % 2 == 0) {
             be.collect(level, pos);
         }
-        if (!MechanicalConsumer.isMechOn(state)) {
+        if (!PoweredEntityBlock.isOn(state)) {
             return;
         }
         be.ejectCounter++;
@@ -129,6 +129,11 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
             be.spendSouls(level, pos);
         }
         be.ejectXp(level, pos);
+    }
+
+    /** The block a filter item stands for (the recipes name filters as blocks). */
+    private static BlockState filterState(ItemStack filter) {
+        return net.minecraft.world.level.block.Block.byItem(filter.getItem()).defaultBlockState();
     }
 
     // ---- intake ----
@@ -151,9 +156,11 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
 
     private void intake(Level level, ItemEntity entity) {
         ItemStack stack = entity.getItem();
-        Optional<MachineRecipe> found = MachineRecipes.hopperFilter(level, stack, filter());
+        ItemStack filter = filter();
+        Optional<HopperFilteringRecipe> found = filter.isEmpty() ? Optional.empty()
+                : BtcfRecipes.findHopperFiltering(level, stack, filterState(filter), hasSoulSandFilter());
         if (found.isEmpty()) {
-            if (MachineRecipes.isFilter(level, filter())) {
+            if (!filter.isEmpty()) {
                 return; // a real filter only lets through what it processes (inferred, BTW keeps tag lists per filter)
             }
             ItemStack rest = insertRange(stack.copy(), 0, INPUT_LAST);
@@ -166,24 +173,24 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
             }
             return;
         }
-        MachineRecipe r = found.get();
-        if (r.souls) {
-            // Soul sand rule: the item becomes its soul form (the secondary result) and every item adds a soul.
-            if (r.secondary.isEmpty()) {
+        HopperFilteringRecipe r = found.get();
+        if (r.isSoulRecipe()) {
+            // Soul sand rule: the item becomes its soul form (the filtered output) and every item adds a soul.
+            if (r.filteredOutput().isEmpty()) {
                 return;
             }
-            ItemStack out = r.secondary.get(0).copy();
-            out.setCount(stack.getCount() * Math.max(1, r.secondary.get(0).getCount()));
+            ItemStack out = r.filteredOutput();
+            out.setCount(stack.getCount() * Math.max(1, out.getCount()));
             drop(level, entity.position(), out);
             entity.discard();
             addSouls(level, getBlockPos(), stack.getCount());
             setChanged();
             return;
         }
-        if (r.results.isEmpty()) {
+        if (r.hopperOutput().isEmpty()) {
             return;
         }
-        ItemStack out = r.results.get(0);
+        ItemStack out = r.hopperOutput();
         int perInput = Math.max(1, out.getCount());
         int wanted = stack.getCount() * perInput;
         int room = roomFor(out, 0, INPUT_LAST);
@@ -199,7 +206,7 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
             left -= part.getCount();
             insertRange(part, 0, INPUT_LAST);
         }
-        for (ItemStack extra : r.secondary) {
+        for (ItemStack extra : r.filteredOutput().isEmpty() ? java.util.List.<ItemStack>of() : java.util.List.of(r.filteredOutput())) {
             ItemStack fall = extra.copy();
             fall.setCount(extra.getCount() * processed);
             drop(level, entity.position(), fall);

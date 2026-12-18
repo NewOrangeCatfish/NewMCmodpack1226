@@ -1,10 +1,11 @@
 package io.github.neworangecatfish.btcf.machine.entity;
 
 import io.github.neworangecatfish.btcf.machine.MachineRegistry;
-import io.github.neworangecatfish.btcf.machine.MechanicalConsumer;
+import io.github.neworangecatfish.btcf.machine.block.PoweredEntityBlock;
+import io.github.neworangecatfish.btcf.recipe.BtcfRecipes;
+import io.github.neworangecatfish.btcf.recipe.BulkRecipe;
+import io.github.neworangecatfish.btcf.recipe.BulkSystem;
 import io.github.neworangecatfish.btcf.machine.menu.MachineMenuKind;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipe;
-import io.github.neworangecatfish.btcf.machine.recipe.MachineRecipes;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,7 +36,7 @@ public class MillstoneBlockEntity extends MachineBlockEntity {
 
     private int progress;
     private Contents contents = Contents.EMPTY;
-    private MachineRecipe recipe;
+    private BulkRecipe recipe;
     private boolean dirty = true;
 
     public MillstoneBlockEntity(BlockPos pos, BlockState state) {
@@ -83,7 +84,7 @@ public class MillstoneBlockEntity extends MachineBlockEntity {
             contents = Contents.EMPTY;
             return;
         }
-        Optional<MachineRecipe> found = MachineRecipes.millstone(level, stack);
+        Optional<BulkRecipe> found = BtcfRecipes.findBulk(level, BulkSystem.MILL_STONE, java.util.List.of(stack));
         if (found.isEmpty()) {
             progress = 0;
             recipe = null;
@@ -98,7 +99,7 @@ public class MillstoneBlockEntity extends MachineBlockEntity {
         if (be.dirty) {
             be.validate(level);
         }
-        if (be.recipe == null || !MechanicalConsumer.isMechOn(state)) {
+        if (be.recipe == null || !PoweredEntityBlock.isOn(state)) {
             return;
         }
         be.progress++;
@@ -132,10 +133,10 @@ public class MillstoneBlockEntity extends MachineBlockEntity {
 
     private void grind(Level level, BlockPos pos) {
         progress = 0;
-        MachineRecipe r = recipe;
+        BulkRecipe r = recipe;
         setItem(0, ItemStack.EMPTY);
         if (r != null) {
-            for (ItemStack out : r.results) {
+            for (ItemStack out : r.outputs()) {
                 eject(level, pos, out.copy());
             }
         }

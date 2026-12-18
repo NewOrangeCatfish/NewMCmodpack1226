@@ -1,9 +1,9 @@
 {
   "variants": {
-    "mech_on=false": {
+    "powered=false": {
       "model": "btcf:block/millstone"
     },
-    "mech_on=true": {
+    "powered=true": {
       "model": "btcf:block/millstone_powered"
     }
   }

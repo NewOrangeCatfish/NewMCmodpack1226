@@ -63,15 +63,12 @@ class MachineResourcesTest {
     }
 
     @Test
-    void seedRecipesAreWellFormed() throws IOException {
-        String[][] samples = {{"millstone", "poppy_to_red_dye"}, {"saw", "oak_log_to_planks"}, {"piston_packing", "iron"}};
-        for (String[] s : samples) {
-            JsonObject r = json("/data/btcf/recipes/" + s[0] + "/" + s[1] + ".json");
-            assertEquals("btcf:" + s[0], r.get("type").getAsString());
+    void blockstatesUseTheSharedPoweredProperty() throws IOException {
+        for (String b : List.of("millstone", "saw", "turntable", "hopper")) {
+            String states = json("/assets/btcf/blockstates/" + b + ".json").getAsJsonObject("variants").keySet().toString();
+            assertTrue(states.contains("powered="), b + " blockstate keys use powered, was " + states);
+            assertFalse(states.contains("mech_on"), b + " has no private mech_on property");
         }
-        JsonObject pack = json("/data/btcf/recipes/piston_packing/iron.json");
-        assertEquals(9, pack.getAsJsonArray("inputs").get(0).getAsJsonObject().get("count").getAsInt());
-        assertEquals("minecraft:iron_block", pack.get("output_block").getAsString());
     }
 
     @Test

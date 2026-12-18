@@ -1,7 +1,6 @@
 package io.github.neworangecatfish.btcf.machine.block;
 
 import io.github.neworangecatfish.btcf.machine.MachineRegistry;
-import io.github.neworangecatfish.btcf.machine.MechanicalConsumer;
 import io.github.neworangecatfish.btcf.machine.entity.MillstoneBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,19 +22,19 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
 
 /** Mill stone: grinds one item at a time while it gets mechanical power from above or below. */
-public class MillstoneBlock extends BaseEntityBlock implements MechanicalConsumer {
+public class MillstoneBlock extends PoweredEntityBlock {
     public MillstoneBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(MECH_ON, false));
+        registerDefaultState(stateDefinition.any().setValue(POWERED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
-        builder.add(MECH_ON);
+        super.createBlockStateDefinition(builder);
     }
 
     @Override
-    public boolean canInputAxlePowerFrom(BlockState state, Direction face) {
+    public boolean acceptsAxleFrom(BlockState state, Direction face) {
         return face == Direction.UP || face == Direction.DOWN;
     }
 

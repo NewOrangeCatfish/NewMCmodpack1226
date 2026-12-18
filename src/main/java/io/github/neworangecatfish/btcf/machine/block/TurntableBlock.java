@@ -1,7 +1,6 @@
 package io.github.neworangecatfish.btcf.machine.block;
 
 import io.github.neworangecatfish.btcf.machine.MachineRegistry;
-import io.github.neworangecatfish.btcf.machine.MechanicalConsumer;
 import io.github.neworangecatfish.btcf.machine.entity.TurntableBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,22 +21,23 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /** Turntable: powered from below, it turns the blocks above it and runs turntable recipes. */
-public class TurntableBlock extends BaseEntityBlock implements MechanicalConsumer {
+public class TurntableBlock extends PoweredEntityBlock {
     /** Switch setting 0 to 3, see {@link TurntableBlockEntity#TICKS_BY_SETTING}. */
     public static final IntegerProperty SETTING = IntegerProperty.create("setting", 0, 3);
 
     public TurntableBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(MECH_ON, false).setValue(SETTING, 0));
+        registerDefaultState(stateDefinition.any().setValue(POWERED, false).setValue(SETTING, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(MECH_ON, SETTING);
+        super.createBlockStateDefinition(builder);
+        builder.add(SETTING);
     }
 
     @Override
-    public boolean canInputAxlePowerFrom(BlockState state, Direction face) {
+    public boolean acceptsAxleFrom(BlockState state, Direction face) {
         return face == Direction.DOWN;
     }
 
