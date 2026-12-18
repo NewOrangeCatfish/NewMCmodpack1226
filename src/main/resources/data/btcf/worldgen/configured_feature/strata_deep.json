@@ -1,0 +1,9 @@
+{
+  "type": "btcf:strata",
+  "config": {
+    "state": { "Name": "btcf:deep_strata_stone" },
+    "replaceable": "#minecraft:base_stone_overworld",
+    "top_y": -40,
+    "top_random": 2
+  }
+}

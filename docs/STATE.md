@@ -37,6 +37,10 @@ Cross-branch note: the E5 report points to `docs/vanilla-changes/mobs.md` on the
 
 Each PR was retargeted to base `dev` first, so GitHub shows it as merged. Order, merge commit: PR 2 `61674c6`, PR 1 `6b3d1d9`, PR 3 `885aff9`, PR 4 `97221a1`, PR 5 `e5b66f1`, PR 6 `79a9e12`, PR 7 `0bf5651`, PR 9 `52a0aa8`, PR 10 `4ca46aa`, PR 8 `6399e9d` (PR 8's STATE.md and docs won). PR 10 already carried the `machines.json` axle correction, so the PR 5 amendment is done on `dev`. **`dev` build check (ran, 2026-12-18 22:3x UTC, JDK 17, 4 cores): `./gradlew build --no-daemon` BUILD SUCCESSFUL, 4 JUnit tests passed (`BtcfInfoTest`), `tools/run_gametests.sh` printed "All 2 required tests passed" (2 GameTests under `btcf`).** JEI is `compileOnly` (see Decision 4); a first try with JEI on the runtime classpath failed the GameTest run because JEI 15.75 needs `mezz_config`. Then the rename commit on `dev` (nbtw to btcf, MIT, CREDITS.md, JEI optional, DECISIONS.md Decision 4) and this file.
 
+## Worldgen port (thread `port-worldgen`, branch `claude/project-thread-jv247z`)
+
+Done on the branch (ran: `./gradlew build` 16 JUnit tests, `tools/run_gametests.sh` 8 GameTests passed): third strata block `btcf:deep_strata_stone` below y -40 (post-pass placed feature, vanilla deepslate kept in the middle), exposed diamond vein (custom feature, y -54 to -51), deep brown mushroom patches, biome spawn rules (no passive animals in desert, beach, river; no sheep or cows in swamp and jungles; horses in hills and snow). Not done: fortress and swamp witch spawn weights, spawn caps, structure loot and block swaps, BTW surface features (need BTW blocks). Needs a playtest in a generated world. Details: `docs/threads/port-worldgen.md`. Feature rows stay `todo` (tsv rows are per BTW block).
+
 ## Running or not started
 
 - M1 core rules (hardcore spawn, hunger/health/fat/gloom ladders, difficulty modes, commands): running, reads `data/player-systems.json`. Its branch was stacked on PR 2, so rebase or merge it onto `dev` (the package is now `btcf`). (per coordinator)

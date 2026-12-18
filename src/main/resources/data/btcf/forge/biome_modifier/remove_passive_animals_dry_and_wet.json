@@ -1,0 +1,5 @@
+{
+  "type": "forge:remove_spawns",
+  "biomes": ["minecraft:desert", "minecraft:beach", "minecraft:snowy_beach", "minecraft:river", "minecraft:frozen_river"],
+  "entity_types": ["minecraft:sheep", "minecraft:pig", "minecraft:chicken", "minecraft:cow", "minecraft:horse", "minecraft:donkey", "minecraft:llama", "minecraft:wolf", "minecraft:fox", "minecraft:rabbit", "minecraft:camel", "minecraft:turtle", "minecraft:goat", "minecraft:panda", "minecraft:polar_bear"]
+}

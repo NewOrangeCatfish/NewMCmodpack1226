@@ -1,0 +1,5 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": ["minecraft:windswept_hills", "minecraft:windswept_forest", "minecraft:windswept_gravelly_hills", "minecraft:snowy_plains", "minecraft:snowy_slopes", "minecraft:frozen_peaks", "minecraft:jagged_peaks"],
+  "spawners": [{ "type": "minecraft:horse", "weight": 5, "minCount": 2, "maxCount": 6 }]
+}
