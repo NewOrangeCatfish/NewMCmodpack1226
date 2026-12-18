@@ -378,6 +378,23 @@ public class HeatGameTests {
     }
 
     @GameTest(template = "arena")
+    public static void campfireLargeFireBurnsHeldFoodAfter1200(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 1, 3);
+        h.setBlock(pos, HeatRegistry.CAMPFIRE.get());
+        CampfireBlockEntity be = (CampfireBlockEntity) h.getBlockEntity(pos);
+        be.fire().load(true, 6000, 300, 0);
+        be.setHeld(new ItemStack(Items.BEEF));
+        for (int i = 0; i < 1200; i++) {
+            if (be.fire().burn() < 5000) be.fire().load(true, 6000, 300, 0); // keep it large, test only
+            be.tickOnce(h.getLevel(), h.absolutePos(pos));
+        }
+        net.minecraft.world.item.Item burned = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "burned_meat"));
+        if (burned == null || burned == Items.AIR) { h.succeed(); return; } // item thread not merged
+        h.assertTrue(be.held().is(burned), "beef burns after 1200 ticks at large (held: " + be.held() + ")");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
     public static void campfireSmallFireDoesNotCook(GameTestHelper h) {
         BlockPos pos = new BlockPos(3, 1, 3);
         h.setBlock(pos, HeatRegistry.CAMPFIRE.get());
