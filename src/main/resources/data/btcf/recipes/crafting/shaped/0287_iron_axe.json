@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "X ",
+  "X#",
+  " #"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:low_quality_tool_handles"
+  },
+  "X": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "minecraft:iron_axe"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:low_quality_tool_handles"
+   }
+  }
+ ]
+}

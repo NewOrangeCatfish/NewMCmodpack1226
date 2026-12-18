@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 11,
+ "inputs": [
+  {
+   "item": "minecraft:snowball",
+   "count": 8
+  }
+ ],
+ "output_block": "btcf:solid_snow",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

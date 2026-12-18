@@ -1,0 +1,20 @@
+{
+ "type": "btcf:soulforge",
+ "order": 22,
+ "shaped": true,
+ "pattern": [
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:deep_strata_stone_brick_siding"
+  }
+ },
+ "result": {
+  "item": "btcf:deep_strata_stone_brick_moulding",
+  "count": 8
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ }
+}

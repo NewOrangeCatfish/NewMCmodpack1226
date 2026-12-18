@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 27,
+ "inputs": [
+  {
+   "item": "btcf:stone_piece",
+   "count": 8
+  }
+ ],
+ "output_block": "btcf:loose_cobblestone",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

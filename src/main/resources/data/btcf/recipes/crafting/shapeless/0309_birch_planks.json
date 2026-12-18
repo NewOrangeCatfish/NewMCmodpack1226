@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:birch_slab"
+  },
+  {
+   "item": "minecraft:birch_slab"
+  }
+ ],
+ "result": {
+  "item": "minecraft:birch_planks"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ }
+}

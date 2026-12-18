@@ -1,0 +1,47 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "btcf:low_quality_tool_handles"
+  },
+  {
+   "tag": "btcf:fine_strings"
+  },
+  {
+   "tag": "btcf:fine_strings"
+  },
+  {
+   "tag": "btcf:fishing_hooks"
+  }
+ ],
+ "result": {
+  "item": "minecraft:fishing_rod"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addFishingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:fine_strings"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:fishing_hooks"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:low_quality_tool_handles"
+   }
+  }
+ ]
+}

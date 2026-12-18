@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 72,
+ "inputs": [
+  {
+   "item": "minecraft:iron_horse_armor"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 4
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

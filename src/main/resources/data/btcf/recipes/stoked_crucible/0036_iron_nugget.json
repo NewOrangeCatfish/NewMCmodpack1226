@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 36,
+ "inputs": [
+  {
+   "item": "minecraft:iron_chestplate"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:iron_nugget",
+   "count": 48
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "YYY",
+  "XZX",
+  "#X#"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:high_efficiency_wood_sidings"
+  },
+  "X": {
+   "item": "btcf:gear"
+  },
+  "Y": {
+   "item": "minecraft:iron_ingot"
+  },
+  "Z": {
+   "item": "btcf:belt"
+  }
+ },
+ "result": {
+  "item": "btcf:saw"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:belt"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gear"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:saw"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:high_efficiency_wood_sidings"
+   }
+  }
+ ]
+}

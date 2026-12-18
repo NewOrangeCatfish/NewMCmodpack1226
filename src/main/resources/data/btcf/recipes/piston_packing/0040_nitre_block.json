@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 40,
+ "inputs": [
+  {
+   "item": "btcf:nitre",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:nitre_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

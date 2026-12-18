@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "X",
+  "#",
+  "r"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:stone_brick_items"
+  },
+  "X": {
+   "item": "minecraft:stick"
+  },
+  "r": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "minecraft:lever"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:stone_brick_items"
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:jungle_siding"
+  },
+  {
+   "item": "btcf:jungle_siding"
+  }
+ ],
+ "result": {
+  "item": "minecraft:jungle_planks"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:jungle_siding"
+  }
+ ]
+}

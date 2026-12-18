@@ -1,0 +1,21 @@
+{
+ "type": "btcf:turntable",
+ "order": 2,
+ "input": {
+  "blocks": [
+   "btcf:unfired_planter"
+  ]
+ },
+ "output_block": "btcf:unfired_vase",
+ "rotations": 8,
+ "ejected_items": [
+  {
+   "item": "minecraft:clay_ball",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "TurntableRecipeList.addRecipes",
+  "effect": "custom"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 24,
+ "inputs": [
+  {
+   "item": "btcf:raw_mutton",
+   "count": 4
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:tallow"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

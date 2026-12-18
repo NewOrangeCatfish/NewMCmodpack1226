@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:unfired_crude_brick"
+  }
+ ],
+ "result": {
+  "item": "minecraft:clay_ball"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseBrickRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:unfired_crude_brick"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "#X#",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:gold_nugget"
+  },
+  "X": {
+   "item": "btcf:carrot"
+  }
+ },
+ "result": {
+  "item": "minecraft:golden_carrot"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:carrot"
+  }
+ ]
+}

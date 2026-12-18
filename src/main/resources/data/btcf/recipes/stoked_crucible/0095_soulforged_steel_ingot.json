@@ -1,0 +1,17 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 95,
+ "inputs": [
+  {
+   "item": "btcf:steel_armor_plate"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:soulforged_steel_ingot"
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

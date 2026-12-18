@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 30,
+ "inputs": [
+  {
+   "item": "btcf:white_stone",
+   "count": 8
+  }
+ ],
+ "output_block": "btcf:loose_white_cobble",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "X",
+  "X"
+ ],
+ "key": {
+  "X": {
+   "item": "btcf:loose_deep_strata_cobblestone_slab"
+  }
+ },
+ "result": {
+  "item": "btcf:loose_deep_strata_cobblestone"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneRecipes",
+  "notes": [
+   "slot count 4 ignored"
+  ]
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_deep_strata_cobblestone"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_deep_strata_cobblestone_slab"
+  }
+ ]
+}

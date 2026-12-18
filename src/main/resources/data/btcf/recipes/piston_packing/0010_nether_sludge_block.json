@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 10,
+ "inputs": [
+  {
+   "item": "btcf:unfired_nether_brick",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:nether_sludge_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

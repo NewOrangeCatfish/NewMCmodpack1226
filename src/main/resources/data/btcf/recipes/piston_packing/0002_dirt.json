@@ -1,0 +1,18 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 2,
+ "inputs": [
+  {
+   "item": "btcf:dirt_pile",
+   "count": 8
+  }
+ ],
+ "output_block": "minecraft:dirt",
+ "secondary_outputs": [],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_PISTON"
+  },
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

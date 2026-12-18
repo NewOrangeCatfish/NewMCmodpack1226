@@ -1,0 +1,18 @@
+{
+ "type": "btcf:saw",
+ "order": 46,
+ "input": {
+  "blocks": [
+   "btcf:rotten_flesh_slab"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:rotten_flesh",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "SawRecipeList.addRecipes"
+ }
+}

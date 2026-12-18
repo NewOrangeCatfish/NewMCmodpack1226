@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "##r",
+  "## ",
+  "##r"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:iron_ingot"
+  },
+  "r": {
+   "item": "btcf:redstone_latch"
+  }
+ },
+ "result": {
+  "item": "minecraft:iron_door"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:redstone_latch"
+  }
+ ]
+}

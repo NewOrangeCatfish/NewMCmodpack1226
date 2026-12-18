@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " # ",
+  "#X#",
+  " Y "
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:glass_pane"
+  },
+  "X": {
+   "item": "btcf:filament"
+  },
+  "Y": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "btcf:light_block_off"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:filament"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:light_block_off"
+  }
+ ]
+}

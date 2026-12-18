@@ -1,0 +1,18 @@
+{
+ "type": "btcf:saw",
+ "order": 33,
+ "input": {
+  "blocks": [
+   "minecraft:jungle_slab"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:jungle_moulding",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "SawRecipeList.addRecipes"
+ }
+}

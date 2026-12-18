@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 14,
+ "inputs": [
+  {
+   "item": "btcf:tanned_leather_chest"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:glue",
+   "count": 4
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "btcf:saw",
+ "order": 5,
+ "input": {
+  "blocks": [
+   "minecraft:oak_planks"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:oak_siding",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "SawRecipeList.addRecipes"
+ }
+}

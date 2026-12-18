@@ -1,0 +1,23 @@
+{
+ "type": "btcf:soulforge",
+ "order": 65,
+ "shaped": true,
+ "pattern": [
+  "####",
+  "#  #",
+  "#  #",
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:white_stone_brick"
+  }
+ },
+ "result": {
+  "item": "btcf:white_stone_brick",
+  "count": 3
+ },
+ "btcf": {
+  "source": "SoulforgeRecipeList.addRecipes"
+ }
+}

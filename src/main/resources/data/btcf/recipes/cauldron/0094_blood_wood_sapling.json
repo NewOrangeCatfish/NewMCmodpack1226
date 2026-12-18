@@ -1,0 +1,33 @@
+{
+ "type": "btcf:cauldron",
+ "order": 94,
+ "inputs": [
+  {
+   "item": "btcf:oak_sapling"
+  },
+  {
+   "item": "btcf:spruce_sapling"
+  },
+  {
+   "item": "btcf:birch_sapling"
+  },
+  {
+   "item": "btcf:jungle_sapling"
+  },
+  {
+   "item": "btcf:soul_urn",
+   "count": 8
+  },
+  {
+   "item": "minecraft:nether_wart"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:blood_wood_sapling"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

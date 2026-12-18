@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:hemp_fibers"
+  }
+ },
+ "result": {
+  "item": "btcf:fabric"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:fabric"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:hemp_fibers"
+  }
+ ]
+}

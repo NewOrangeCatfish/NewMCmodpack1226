@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:loose_nether_brick_stairs"
+  }
+ ],
+ "result": {
+  "item": "btcf:nether_brick",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseNetherBrickRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_nether_brick_stairs"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nether_brick"
+  }
+ ]
+}

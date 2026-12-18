@@ -1,0 +1,18 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 53,
+ "inputs": [
+  {
+   "item": "btcf:chocolate"
+  },
+  {
+   "item": "btcf:flour",
+   "count": 4
+  }
+ ],
+ "output_block": "btcf:uncooked_cookies_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

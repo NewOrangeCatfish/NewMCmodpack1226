@@ -1,0 +1,18 @@
+{
+ "type": "btcf:kiln",
+ "order": 18,
+ "input": {
+  "blocks": [
+   "btcf:uncooked_pumpkin_pie_block"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:pumpkin_pie"
+  }
+ ],
+ "cook_time_multiplier": 1,
+ "btcf": {
+  "source": "KilnRecipeList.addRecipes"
+ }
+}

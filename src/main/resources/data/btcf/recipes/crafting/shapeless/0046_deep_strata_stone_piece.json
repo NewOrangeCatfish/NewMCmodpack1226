@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:loose_cobbled_blackstone_stairs"
+  }
+ ],
+ "result": {
+  "item": "btcf:deep_strata_stone_piece",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deep_strata_stone_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_cobbled_blackstone_stairs"
+  }
+ ]
+}

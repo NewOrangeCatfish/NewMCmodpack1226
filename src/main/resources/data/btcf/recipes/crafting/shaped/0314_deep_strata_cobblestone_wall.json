@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:cobblestone"
+  }
+ },
+ "result": {
+  "item": "btcf:deep_strata_cobblestone_wall",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deep_strata_cobblestone_wall"
+  }
+ ]
+}

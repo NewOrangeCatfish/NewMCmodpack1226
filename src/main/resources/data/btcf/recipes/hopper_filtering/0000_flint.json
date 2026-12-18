@@ -1,0 +1,22 @@
+{
+ "type": "btcf:hopper_filtering",
+ "order": 0,
+ "input": {
+  "item": "minecraft:gravel"
+ },
+ "filter": {
+  "blocks": [
+   "btcf:wicker_pane_block"
+  ]
+ },
+ "hopper_output": {
+  "item": "minecraft:sand"
+ },
+ "filtered_output": {
+  "item": "minecraft:flint"
+ },
+ "soul_recipe": false,
+ "btcf": {
+  "source": "HopperRecipeList.addRecipes"
+ }
+}

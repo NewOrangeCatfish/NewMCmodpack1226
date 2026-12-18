@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:wool_knits"
+  }
+ },
+ "result": {
+  "item": "btcf:wool_chest"
+ },
+ "btcf": {
+  "custom_class": "WoolArmorRecipe",
+  "source": "CraftingRecipeList.addWoolAndKnittingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wool_chest"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wool_knits"
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 18,
+ "inputs": [
+  {
+   "item": "minecraft:diamond",
+   "count": 9
+  }
+ ],
+ "output_block": "minecraft:diamond_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

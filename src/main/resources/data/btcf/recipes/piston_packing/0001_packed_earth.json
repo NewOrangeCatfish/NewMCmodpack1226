@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 1,
+ "inputs": [
+  {
+   "item": "minecraft:dirt",
+   "count": 2
+  }
+ ],
+ "output_block": "btcf:packed_earth",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 46,
+ "inputs": [
+  {
+   "item": "btcf:dung",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:dung_earth",
+ "secondary_outputs": [],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_PISTON"
+  },
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:quartz_siding"
+  },
+  {
+   "item": "btcf:quartz_siding"
+  }
+ ],
+ "result": {
+  "item": "minecraft:quartz_block"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:quartz_siding"
+  }
+ ]
+}

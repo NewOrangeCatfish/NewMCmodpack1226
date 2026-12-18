@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:loose_snow_slab"
+  }
+ ],
+ "result": {
+  "item": "minecraft:snowball",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSnowRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_snow_slab"
+  }
+ ]
+}

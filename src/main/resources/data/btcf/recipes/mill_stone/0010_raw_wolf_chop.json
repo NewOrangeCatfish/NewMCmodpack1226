@@ -1,0 +1,17 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 10,
+ "inputs": [
+  {
+   "item": "btcf:companion_slab"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:raw_wolf_chop"
+  }
+ ],
+ "btcf": {
+  "source": "MillstoneRecipeList.addRecipes"
+ }
+}
