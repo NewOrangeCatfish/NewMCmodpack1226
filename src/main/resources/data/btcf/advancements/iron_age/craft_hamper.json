@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/craft_planks",
+  "display": {
+    "icon": {
+      "item": "minecraft:barrel"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.craft_hamper.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.craft_hamper.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:hamper"
+        ],
+        "requires": [
+          "btcf:iron_age/craft_planks"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

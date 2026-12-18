@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:extras/possess_entity",
+  "display": {
+    "icon": {
+      "item": "minecraft:bone"
+    },
+    "title": {
+      "translate": "advancements.btcf.extras.possess_wolf.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.extras.possess_wolf.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "possession",
+        "facts": {
+          "entity": "minecraft:wolf"
+        },
+        "requires": [
+          "btcf:extras/possess_entity"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

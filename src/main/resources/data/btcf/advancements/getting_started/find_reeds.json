@@ -1,0 +1,33 @@
+{
+  "parent": "btcf:getting_started/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:sugar_cane"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.find_reeds.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.find_reeds.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "minecraft:sugar_cane"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

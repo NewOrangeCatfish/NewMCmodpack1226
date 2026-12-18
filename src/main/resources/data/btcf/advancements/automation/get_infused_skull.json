@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:automation/traded_with_priest",
+  "display": {
+    "icon": {
+      "item": "minecraft:dragon_head"
+    },
+    "title": {
+      "translate": "advancements.btcf.automation.get_infused_skull.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.automation.get_infused_skull.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:infused_skull"
+        ],
+        "requires": [
+          "btcf:automation/traded_with_priest",
+          "btcf:automation/get_runed_skull"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}
