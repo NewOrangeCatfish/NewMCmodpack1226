@@ -45,6 +45,7 @@ Not yet checked in a Claude Code on the web session; repeat there.
 
 1. Decision 2 CONFIRMED by owner 2026-12-18 (new code from the ideas, old code as the specification). Overnight schedule NOT wanted; owner is trying a Claude Code Project (coordinator plus cloud threads) instead.
 1b. Owner is reviewing the readable feature list (Claude doc "Better Than Wolves feature list (to confirm)"). Default is: port everything; he will name what to skip.
+1a. Owner confirmed the feature list as written (everything is in scope). Owner is on the Max 5x plan and allows heavy parallel use. Data extraction works (tools/decompile_btw.sh: 734 BTW classes, 84,058 lines, 24 s, ran).
 1c. TODO: build a list of ideas from BTWR, Better Than Ocelots and the Forge 1.20.1 port for the owner to review (study only, no code copied).
 2. Owner: Claude Code on the web needs the repo connected and the setup script (`tools/setup-cloud-env.sh`) in its environment, plus the Forge host allowed there too. Not verified. (unknown)
 3. Owner: decide overnight mode (see the chat reply). No scheduled task exists.
@@ -57,3 +58,10 @@ Not yet checked in a Claude Code on the web session; repeat there.
 - M0: turn the 1.20.1 MDK into the real project (mod id, package, CI); add a headless server boot test.
 - Decompile BTW's own classes into a scratch folder to extract recipes and numbers, then extend the tables.
 - Any agent wave: state count and models in one line first and wait for the owner's yes.
+
+## Suggested first wave (coordinator may change it)
+- Thread A: repo skeleton and M0 (Forge 1.20.1 project, placeholder mod id in DECISIONS.md).
+- Thread B: E0 then E1 (remap step, then all recipe systems).
+- Thread C: E3 and E4 (blocks and items numbers).
+- Thread D: E8 (vanilla patches in own words) and E10 (achievements).
+Then E2, E5, E6, E7, E9. Up to 4 threads at once, each owning different files.

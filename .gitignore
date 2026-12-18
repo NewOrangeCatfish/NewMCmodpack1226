@@ -1,0 +1,20 @@
+# Never commit Minecraft/BTW binaries, assets or decompiled code
+work/
+build/
+.gradle/
+run/
+run-data/
+out/
+*.jar
+*.class
+*.zip
+*.patch
+*.log
+eula.txt
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/

@@ -60,6 +60,7 @@ Limits of this inventory (important):
 
 | Milestone | Scope | Why here |
 |---|---|---|
+| M-1 | Data extraction E0 to E10 (`docs/DATA_EXTRACTION.md`): recipes, numbers, vanilla changes | Ports need the real numbers; runs in parallel with M0 |
 | M0 | Forge 1.20.1 project, mod id, CI, build on a 1.20.1 MDK | Nothing else can be tested without it |
 | M1 | Core rules: hardcore spawn, hunger/health/fat/gloom ladders, difficulty modes, commands | Everything later depends on these |
 | M2 | Getting Started tab (42): primitive tools, campfire, bedroll, clay, oven, wood and stone changes | First hours of play |
