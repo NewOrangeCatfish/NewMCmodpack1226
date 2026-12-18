@@ -3,7 +3,7 @@
  "order": 30,
  "inputs": [
   {
-   "tag": "minecraft:planks",
+   "tag": "btcf:planks",
    "count": 6
   }
  ],

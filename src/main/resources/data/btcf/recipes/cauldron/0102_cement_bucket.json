@@ -3,10 +3,10 @@
  "order": 102,
  "inputs": [
   {
-   "tag": "forge:sand"
+   "tag": "btcf:sands"
   },
   {
-   "tag": "forge:gravel"
+   "tag": "btcf:gravels"
   },
   {
    "item": "minecraft:bucket"

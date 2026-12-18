@@ -12,7 +12,7 @@
    "item": "btcf:oak_bark"
   },
   {
-   "tag": "forge:string"
+   "tag": "btcf:strings"
   }
  ],
  "result": {
@@ -29,6 +29,13 @@
   {
    "type": "forge:item_exists",
    "item": "btcf:oak_bark_box"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:strings"
+   }
   }
  ]
 }

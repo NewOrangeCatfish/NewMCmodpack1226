@@ -11,7 +11,7 @@
    "item": "btcf:redstone_eye"
   },
   "S": {
-   "tag": "btcf:stone_brick_items"
+   "tag": "btcf:bricks/stone"
   },
   "R": {
    "item": "minecraft:redstone_torch"
@@ -32,7 +32,7 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:stone_brick_items"
+    "tag": "btcf:bricks/stone"
    }
   }
  ]

@@ -1,0 +1,22 @@
+{
+ "values": [
+  {
+   "id": "btcf:wheat",
+   "required": false
+  },
+  {
+   "id": "btcf:carrot",
+   "required": false
+  },
+  "minecraft:potato",
+  {
+   "id": "btcf:hemp",
+   "required": false
+  },
+  "minecraft:melon",
+  {
+   "id": "btcf:fresh_pumpkin",
+   "required": false
+  }
+ ]
+}

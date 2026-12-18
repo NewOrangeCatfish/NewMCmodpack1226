@@ -3,7 +3,7 @@
  "order": 79,
  "inputs": [
   {
-   "tag": "forge:dyes/red"
+   "tag": "btcf:dyes/red"
   },
   {
    "item": "minecraft:terracotta",

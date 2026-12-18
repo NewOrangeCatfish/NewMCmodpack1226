@@ -3,7 +3,7 @@
  "category": "misc",
  "ingredients": [
   {
-   "tag": "btcf:raw_meats"
+   "tag": "btcf:meats/raw"
   },
   {
    "item": "btcf:nitre"
@@ -28,7 +28,7 @@
    "type": "forge:not",
    "value": {
     "type": "forge:tag_empty",
-    "tag": "btcf:raw_meats"
+    "tag": "btcf:meats/raw"
    }
   }
  ]

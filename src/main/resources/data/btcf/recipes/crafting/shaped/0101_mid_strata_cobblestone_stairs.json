@@ -8,7 +8,7 @@
  ],
  "key": {
   "#": {
-   "item": "minecraft:cobblestone"
+   "item": "btcf:mid_strata_cobblestone"
   }
  },
  "result": {
@@ -19,6 +19,10 @@
   "source": "CraftingRecipeList.addStairRecipes"
  },
  "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mid_strata_cobblestone"
+  },
   {
    "type": "forge:item_exists",
    "item": "btcf:mid_strata_cobblestone_stairs"

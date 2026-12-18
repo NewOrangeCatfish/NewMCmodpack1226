@@ -1,0 +1,13 @@
+{
+ "values": [
+  "minecraft:leather",
+  {
+   "id": "btcf:scoured_leather",
+   "required": false
+  },
+  {
+   "id": "btcf:tanned_leather",
+   "required": false
+  }
+ ]
+}

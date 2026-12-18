@@ -1,0 +1,29 @@
+{
+ "values": [
+  "minecraft:mushroom_stew",
+  {
+   "id": "btcf:chowder",
+   "required": false
+  },
+  {
+   "id": "btcf:cooked_mushroom_omelet",
+   "required": false
+  },
+  {
+   "id": "btcf:cooked_scrambled_eggs",
+   "required": false
+  },
+  {
+   "id": "btcf:tasty_sandwich",
+   "required": false
+  },
+  {
+   "id": "btcf:steak_and_potatoes",
+   "required": false
+  },
+  {
+   "id": "btcf:ham_and_eggs",
+   "required": false
+  }
+ ]
+}

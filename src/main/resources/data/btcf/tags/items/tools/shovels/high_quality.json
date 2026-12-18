@@ -1,0 +1,11 @@
+{
+ "values": [
+  "minecraft:iron_shovel",
+  "minecraft:golden_shovel",
+  "minecraft:diamond_shovel",
+  {
+   "id": "btcf:steel_shovel",
+   "required": false
+  }
+ ]
+}

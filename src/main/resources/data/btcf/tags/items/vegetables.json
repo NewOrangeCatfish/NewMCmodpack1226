@@ -1,0 +1,13 @@
+{
+ "values": [
+  {
+   "id": "#btcf:vegetables/raw",
+   "required": false
+  },
+  {
+   "id": "#btcf:vegetables/cooked",
+   "required": false
+  },
+  "minecraft:golden_carrot"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:white_wool",
+  {
+   "id": "#btcf:wool_blocks/colored",
+   "required": false
+  }
+ ]
+}

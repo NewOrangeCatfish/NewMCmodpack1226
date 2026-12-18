@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:arrow",
+  {
+   "id": "btcf:broadhead_arrow",
+   "required": false
+  }
+ ]
+}

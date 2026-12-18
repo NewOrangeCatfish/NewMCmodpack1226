@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "#btcf:eggs/cooked",
+   "required": false
+  },
+  {
+   "id": "#btcf:eggs/raw",
+   "required": false
+  },
+  {
+   "id": "#btcf:eggs/whole",
+   "required": false
+  }
+ ]
+}

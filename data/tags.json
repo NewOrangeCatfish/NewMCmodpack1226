@@ -1,0 +1,5590 @@
+{
+ "generated_by": "tools/extract_tags.py",
+ "source": "btw.item.BTWTags static block (BTW CE 3.1.1, CC BY 4.0)",
+ "evidence": "(read) static reading of the decompiled class, builder calls interpreted",
+ "semantics": [
+  "entry meta 32767 = any damage; a bare Item/Block argument is meta 0",
+  "{\"tag\": f} includes tag field f"
+ ],
+ "counts": {
+  "tag_fields": 260,
+  "tags": 276,
+  "entries": 1019
+ },
+ "fields_without_tag": [],
+ "warnings": [],
+ "tags": [
+  {
+   "field": "coloredDyes[0]",
+   "id": "dyes/black",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "coloredDyes[1]",
+   "id": "dyes/red",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 1
+    }
+   ]
+  },
+  {
+   "field": "coloredDyes[2]",
+   "id": "dyes/green",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 2
+    }
+   ]
+  },
+  {
+   "field": "coloredDyes[3]",
+   "id": "dyes/brown",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 3
+    },
+    {
+     "item": "btw:dung",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "coloredDyes[4]",
+   "id": "dyes/blue",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 4
+    }
+   ]
+  },
+  {
+   "field": "coloredDyes[5]",
+   "id": "dyes/purple",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 5
+    }
+   ]
+  },
+  {
+   "field": "coloredDyes[6]",
+   "id": "dyes/cyan",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 6
+    }
+   ]
+  },
+  {
+   "field": "coloredDyes[7]",
+   "id": "dyes/light_gray",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 7
+    }
+   ]
+  },
+  {
+   "field": "coloredDyes[8]",
+   "id": "dyes/gray",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 8
+    }
+   ]
+  },
+  {
+   "field": "coloredDyes[9]",
+   "id": "dyes/pink",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 9
+    }
+   ]
+  },
+  {
+   "field": "coloredDyes[10]",
+   "id": "dyes/lime",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 10
+    }
+   ]
+  },
+  {
+   "field": "coloredDyes[11]",
+   "id": "dyes/yellow",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 11
+    }
+   ]
+  },
+  {
+   "field": "coloredDyes[12]",
+   "id": "dyes/light_blue",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 12
+    }
+   ]
+  },
+  {
+   "field": "coloredDyes[13]",
+   "id": "dyes/magenta",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 13
+    }
+   ]
+  },
+  {
+   "field": "coloredDyes[14]",
+   "id": "dyes/orange",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 14
+    }
+   ]
+  },
+  {
+   "field": "coloredDyes[15]",
+   "id": "dyes/white",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 15
+    }
+   ]
+  },
+  {
+   "field": "coloredWools",
+   "id": "wools/colored",
+   "entries": [
+    {
+     "item": "btw:wool",
+     "meta": 0
+    },
+    {
+     "item": "btw:wool",
+     "meta": 1
+    },
+    {
+     "item": "btw:wool",
+     "meta": 2
+    },
+    {
+     "item": "btw:wool",
+     "meta": 3
+    },
+    {
+     "item": "btw:wool",
+     "meta": 4
+    },
+    {
+     "item": "btw:wool",
+     "meta": 5
+    },
+    {
+     "item": "btw:wool",
+     "meta": 6
+    },
+    {
+     "item": "btw:wool",
+     "meta": 7
+    },
+    {
+     "item": "btw:wool",
+     "meta": 8
+    },
+    {
+     "item": "btw:wool",
+     "meta": 9
+    },
+    {
+     "item": "btw:wool",
+     "meta": 10
+    },
+    {
+     "item": "btw:wool",
+     "meta": 11
+    },
+    {
+     "item": "btw:wool",
+     "meta": 12
+    },
+    {
+     "item": "btw:wool",
+     "meta": 13
+    },
+    {
+     "item": "btw:wool",
+     "meta": 14
+    }
+   ]
+  },
+  {
+   "field": "wools",
+   "id": "wools",
+   "entries": [
+    {
+     "item": "btw:wool",
+     "meta": 15
+    },
+    {
+     "tag": "coloredWools"
+    }
+   ]
+  },
+  {
+   "field": "coloredKnitWools",
+   "id": "knit_wools/colored",
+   "entries": [
+    {
+     "item": "btw:woolKnit",
+     "meta": 0
+    },
+    {
+     "item": "btw:woolKnit",
+     "meta": 1
+    },
+    {
+     "item": "btw:woolKnit",
+     "meta": 2
+    },
+    {
+     "item": "btw:woolKnit",
+     "meta": 3
+    },
+    {
+     "item": "btw:woolKnit",
+     "meta": 4
+    },
+    {
+     "item": "btw:woolKnit",
+     "meta": 5
+    },
+    {
+     "item": "btw:woolKnit",
+     "meta": 6
+    },
+    {
+     "item": "btw:woolKnit",
+     "meta": 7
+    },
+    {
+     "item": "btw:woolKnit",
+     "meta": 8
+    },
+    {
+     "item": "btw:woolKnit",
+     "meta": 9
+    },
+    {
+     "item": "btw:woolKnit",
+     "meta": 10
+    },
+    {
+     "item": "btw:woolKnit",
+     "meta": 11
+    },
+    {
+     "item": "btw:woolKnit",
+     "meta": 12
+    },
+    {
+     "item": "btw:woolKnit",
+     "meta": 13
+    },
+    {
+     "item": "btw:woolKnit",
+     "meta": 14
+    }
+   ]
+  },
+  {
+   "field": "knitWools",
+   "id": "knit_wools",
+   "entries": [
+    {
+     "item": "btw:woolKnit",
+     "meta": 15
+    },
+    {
+     "tag": "coloredKnitWools"
+    }
+   ]
+  },
+  {
+   "field": "coloredWoolBlocks",
+   "id": "wool_blocks/colored",
+   "entries": [
+    {
+     "block": "vanilla:wool",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:wool",
+     "meta": 2
+    },
+    {
+     "block": "vanilla:wool",
+     "meta": 3
+    },
+    {
+     "block": "vanilla:wool",
+     "meta": 4
+    },
+    {
+     "block": "vanilla:wool",
+     "meta": 5
+    },
+    {
+     "block": "vanilla:wool",
+     "meta": 6
+    },
+    {
+     "block": "vanilla:wool",
+     "meta": 7
+    },
+    {
+     "block": "vanilla:wool",
+     "meta": 8
+    },
+    {
+     "block": "vanilla:wool",
+     "meta": 9
+    },
+    {
+     "block": "vanilla:wool",
+     "meta": 10
+    },
+    {
+     "block": "vanilla:wool",
+     "meta": 11
+    },
+    {
+     "block": "vanilla:wool",
+     "meta": 12
+    },
+    {
+     "block": "vanilla:wool",
+     "meta": 13
+    },
+    {
+     "block": "vanilla:wool",
+     "meta": 14
+    },
+    {
+     "block": "vanilla:wool",
+     "meta": 15
+    }
+   ]
+  },
+  {
+   "field": "woolBlocks",
+   "id": "wool_blocks",
+   "entries": [
+    {
+     "block": "vanilla:wool",
+     "meta": 0
+    },
+    {
+     "tag": "coloredWoolBlocks"
+    }
+   ]
+  },
+  {
+   "field": "coloredWoolSlabBlocks",
+   "id": "wool_slabs/colored",
+   "entries": [
+    {
+     "block": "btw:woolSlab",
+     "meta": 1
+    },
+    {
+     "block": "btw:woolSlab",
+     "meta": 2
+    },
+    {
+     "block": "btw:woolSlab",
+     "meta": 3
+    },
+    {
+     "block": "btw:woolSlab",
+     "meta": 4
+    },
+    {
+     "block": "btw:woolSlab",
+     "meta": 5
+    },
+    {
+     "block": "btw:woolSlab",
+     "meta": 6
+    },
+    {
+     "block": "btw:woolSlab",
+     "meta": 7
+    },
+    {
+     "block": "btw:woolSlab",
+     "meta": 8
+    },
+    {
+     "block": "btw:woolSlab",
+     "meta": 9
+    },
+    {
+     "block": "btw:woolSlab",
+     "meta": 10
+    },
+    {
+     "block": "btw:woolSlab",
+     "meta": 11
+    },
+    {
+     "block": "btw:woolSlab",
+     "meta": 12
+    },
+    {
+     "block": "btw:woolSlab",
+     "meta": 13
+    },
+    {
+     "block": "btw:woolSlab",
+     "meta": 14
+    },
+    {
+     "block": "btw:woolSlab",
+     "meta": 15
+    }
+   ]
+  },
+  {
+   "field": "woolSlabBlocks",
+   "id": "wool_slabs",
+   "entries": [
+    {
+     "block": "btw:woolSlab",
+     "meta": 0
+    },
+    {
+     "tag": "coloredWoolSlabBlocks"
+    }
+   ]
+  },
+  {
+   "field": "coloredCarpets",
+   "id": "carpets/colored",
+   "entries": [
+    {
+     "block": "vanilla:carpet",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:carpet",
+     "meta": 2
+    },
+    {
+     "block": "vanilla:carpet",
+     "meta": 3
+    },
+    {
+     "block": "vanilla:carpet",
+     "meta": 4
+    },
+    {
+     "block": "vanilla:carpet",
+     "meta": 5
+    },
+    {
+     "block": "vanilla:carpet",
+     "meta": 6
+    },
+    {
+     "block": "vanilla:carpet",
+     "meta": 7
+    },
+    {
+     "block": "vanilla:carpet",
+     "meta": 8
+    },
+    {
+     "block": "vanilla:carpet",
+     "meta": 9
+    },
+    {
+     "block": "vanilla:carpet",
+     "meta": 10
+    },
+    {
+     "block": "vanilla:carpet",
+     "meta": 11
+    },
+    {
+     "block": "vanilla:carpet",
+     "meta": 12
+    },
+    {
+     "block": "vanilla:carpet",
+     "meta": 13
+    },
+    {
+     "block": "vanilla:carpet",
+     "meta": 14
+    },
+    {
+     "block": "vanilla:carpet",
+     "meta": 15
+    }
+   ]
+  },
+  {
+   "field": "carpets",
+   "id": "carpets",
+   "entries": [
+    {
+     "tag": "coloredCarpets"
+    },
+    {
+     "block": "vanilla:carpet",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "dyes",
+   "id": "dyes",
+   "entries": [
+    {
+     "item": "vanilla:dyes",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 1
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 2
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 3
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 4
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 5
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 6
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 7
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 8
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 9
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 10
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 11
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 12
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 13
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 14
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 15
+    }
+   ]
+  },
+  {
+   "field": "coalOres",
+   "id": "ores/coal",
+   "entries": [
+    {
+     "block": "vanilla:coal_ore",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:coal_ore",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:coal_ore",
+     "meta": 2
+    }
+   ]
+  },
+  {
+   "field": "ironOres",
+   "id": "ores/iron",
+   "entries": [
+    {
+     "block": "vanilla:iron_ore",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:iron_ore",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:iron_ore",
+     "meta": 2
+    }
+   ]
+  },
+  {
+   "field": "lapisOres",
+   "id": "ores/lapis",
+   "entries": [
+    {
+     "block": "vanilla:lapis_ore",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:lapis_ore",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:lapis_ore",
+     "meta": 2
+    }
+   ]
+  },
+  {
+   "field": "redstoneOres",
+   "id": "ores/redstone",
+   "entries": [
+    {
+     "block": "vanilla:redstone_ore",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:redstone_ore",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:redstone_ore",
+     "meta": 2
+    }
+   ]
+  },
+  {
+   "field": "goldOres",
+   "id": "ores/gold",
+   "entries": [
+    {
+     "block": "vanilla:gold_ore",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:gold_ore",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:gold_ore",
+     "meta": 2
+    }
+   ]
+  },
+  {
+   "field": "diamondOres",
+   "id": "ores/diamond",
+   "entries": [
+    {
+     "block": "vanilla:diamond_ore",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:diamond_ore",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:diamond_ore",
+     "meta": 2
+    }
+   ]
+  },
+  {
+   "field": "emeraldOres",
+   "id": "ores/emerald",
+   "entries": [
+    {
+     "block": "vanilla:emerald_ore",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:emerald_ore",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:emerald_ore",
+     "meta": 2
+    }
+   ]
+  },
+  {
+   "field": "stoneOres",
+   "id": "stone_ores",
+   "entries": [
+    {
+     "tag": "coalOres"
+    },
+    {
+     "tag": "ironOres"
+    },
+    {
+     "tag": "lapisOres"
+    },
+    {
+     "tag": "redstoneOres"
+    },
+    {
+     "tag": "goldOres"
+    },
+    {
+     "tag": "diamondOres"
+    },
+    {
+     "tag": "emeraldOres"
+    }
+   ]
+  },
+  {
+   "field": "quartzOres",
+   "id": "ores/quartz",
+   "entries": [
+    {
+     "block": "vanilla:nether_quartz_ore",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "netherrackOres",
+   "id": "netherrack_ores",
+   "entries": [
+    {
+     "tag": "quartzOres"
+    }
+   ]
+  },
+  {
+   "field": "clayOres",
+   "id": "ores/clay",
+   "entries": [
+    {
+     "block": "vanilla:clay",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "ores",
+   "id": "ores",
+   "entries": [
+    {
+     "tag": "stoneOres"
+    },
+    {
+     "tag": "netherrackOres"
+    },
+    {
+     "tag": "clayOres"
+    }
+   ]
+  },
+  {
+   "field": "rawOres",
+   "id": "ores/raw",
+   "entries": [
+    {
+     "item": "btw:ironOreChunk",
+     "meta": 0
+    },
+    {
+     "item": "btw:goldOreChunk",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "orePiles",
+   "id": "piles/ore",
+   "entries": [
+    {
+     "item": "btw:coalDust",
+     "meta": 0
+    },
+    {
+     "item": "btw:ironOrePile",
+     "meta": 0
+    },
+    {
+     "item": "btw:goldOrePile",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "normalCoals",
+   "id": "coals/normal",
+   "entries": [
+    {
+     "item": "vanilla:coal",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:coal",
+     "meta": 1
+    }
+   ]
+  },
+  {
+   "field": "coals",
+   "id": "coals",
+   "entries": [
+    {
+     "tag": "normalCoals"
+    },
+    {
+     "item": "btw:nethercoal",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "metalIngots",
+   "id": "ingots/metal",
+   "entries": [
+    {
+     "item": "vanilla:iron_ingot",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:gold_ingot",
+     "meta": 0
+    },
+    {
+     "item": "btw:diamondIngot",
+     "meta": 0
+    },
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "ingots",
+   "id": "ingots",
+   "entries": [
+    {
+     "item": "btw:concentratedHellfire",
+     "meta": 0
+    },
+    {
+     "tag": "metalIngots"
+    }
+   ]
+  },
+  {
+   "field": "nuggets",
+   "id": "nuggets",
+   "entries": [
+    {
+     "item": "vanilla:gold_nugget",
+     "meta": 0
+    },
+    {
+     "item": "btw:ironNugget",
+     "meta": 0
+    },
+    {
+     "item": "btw:steelNugget",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "gems",
+   "id": "gems",
+   "entries": [
+    {
+     "item": "vanilla:emerald",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:diamond",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:nether_quartz",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 4
+    }
+   ]
+  },
+  {
+   "field": "rawOreStorageBlocks",
+   "id": "storage_blocks/ore/raw",
+   "entries": [
+    {
+     "block": "btw:ironOreChunkStorage",
+     "meta": 0
+    },
+    {
+     "block": "btw:goldOreChunkStorage",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "coalStorageBlocks",
+   "id": "storage_blocks/ore/coals",
+   "entries": [
+    {
+     "block": "vanilla:coal_block",
+     "meta": 0
+    },
+    {
+     "block": "btw:charcoalBlock",
+     "meta": 0
+    },
+    {
+     "block": "btw:nethercoalBlock",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "oreStorageBlocks",
+   "id": "storage_blocks/ore",
+   "entries": [
+    {
+     "tag": "coalStorageBlocks"
+    },
+    {
+     "tag": "rawOreStorageBlocks"
+    },
+    {
+     "block": "vanilla:diamond_block",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:iron_block",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:gold_block",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:redstone_block",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:emerald_block",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:lapis_block",
+     "meta": 0
+    },
+    {
+     "block": "btw:soulforgedSteelBlock",
+     "meta": 0
+    },
+    {
+     "block": "btw:diamondIngot",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "logs",
+   "id": "logs",
+   "entries": [
+    {
+     "block": "vanilla:log",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:log",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:log",
+     "meta": 2
+    },
+    {
+     "block": "vanilla:log",
+     "meta": 3
+    },
+    {
+     "block": "btw:bloodWoodLog",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "planks",
+   "id": "planks",
+   "entries": [
+    {
+     "block": "vanilla:planks",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:planks",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:planks",
+     "meta": 2
+    },
+    {
+     "block": "vanilla:planks",
+     "meta": 3
+    },
+    {
+     "block": "vanilla:planks",
+     "meta": 4
+    }
+   ]
+  },
+  {
+   "field": "woodenSlabs",
+   "id": "wooden_slabs",
+   "entries": [
+    {
+     "block": "vanilla:wooden_slab",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:wooden_slab",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:wooden_slab",
+     "meta": 2
+    },
+    {
+     "block": "vanilla:wooden_slab",
+     "meta": 3
+    },
+    {
+     "block": "vanilla:wooden_slab",
+     "meta": 4
+    }
+   ]
+  },
+  {
+   "field": "woodenSidings",
+   "id": "wooden_sidings",
+   "entries": [
+    {
+     "item": "btw:woodSidingStubID",
+     "meta": 0
+    },
+    {
+     "item": "btw:woodSidingStubID",
+     "meta": 1
+    },
+    {
+     "item": "btw:woodSidingStubID",
+     "meta": 2
+    },
+    {
+     "item": "btw:woodSidingStubID",
+     "meta": 3
+    },
+    {
+     "item": "btw:woodSidingStubID",
+     "meta": 4
+    }
+   ]
+  },
+  {
+   "field": "woodenMouldings",
+   "id": "wooden_mouldings",
+   "entries": [
+    {
+     "item": "btw:woodMouldingStubID",
+     "meta": 0
+    },
+    {
+     "item": "btw:woodMouldingStubID",
+     "meta": 1
+    },
+    {
+     "item": "btw:woodMouldingStubID",
+     "meta": 2
+    },
+    {
+     "item": "btw:woodMouldingStubID",
+     "meta": 3
+    },
+    {
+     "item": "btw:woodMouldingStubID",
+     "meta": 4
+    }
+   ]
+  },
+  {
+   "field": "woodenCorners",
+   "id": "wooden_corners",
+   "entries": [
+    {
+     "item": "btw:woodCornerStubID",
+     "meta": 0
+    },
+    {
+     "item": "btw:woodCornerStubID",
+     "meta": 1
+    },
+    {
+     "item": "btw:woodCornerStubID",
+     "meta": 2
+    },
+    {
+     "item": "btw:woodCornerStubID",
+     "meta": 3
+    },
+    {
+     "item": "btw:woodCornerStubID",
+     "meta": 4
+    }
+   ]
+  },
+  {
+   "field": "highEfficiencyWoodSidings",
+   "id": "high_efficiency_wood_sidings",
+   "entries": [
+    {
+     "tag": "planks"
+    },
+    {
+     "tag": "woodenSidings"
+    }
+   ]
+  },
+  {
+   "field": "highEfficiencyWoodMouldings",
+   "id": "high_efficiency_wood_mouldings",
+   "entries": [
+    {
+     "tag": "planks"
+    },
+    {
+     "tag": "woodenMouldings"
+    }
+   ]
+  },
+  {
+   "field": "highEfficiencySticks",
+   "id": "high_efficiency_sticks",
+   "entries": [
+    {
+     "tag": "woodenMouldings"
+    },
+    {
+     "item": "vanilla:stick",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "ladders",
+   "id": "ladders",
+   "entries": [
+    {
+     "block": "btw:ladder",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "trapdoors",
+   "id": "trapdoors",
+   "entries": [
+    {
+     "block": "vanilla:trapdoor",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "lowTanninBarks",
+   "id": "barks/low_tannin",
+   "entries": [
+    {
+     "item": "btw:bark",
+     "meta": 2
+    },
+    {
+     "item": "btw:bark",
+     "meta": 4
+    }
+   ]
+  },
+  {
+   "field": "mediumTanninBarks",
+   "id": "barks/medium_tannin",
+   "entries": [
+    {
+     "item": "btw:bark",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "highTanninBarks",
+   "id": "barks/high_tannin",
+   "entries": [
+    {
+     "item": "btw:bark",
+     "meta": 1
+    }
+   ]
+  },
+  {
+   "field": "veryHighTanninBarks",
+   "id": "barks/very_high_tannin",
+   "entries": [
+    {
+     "item": "btw:bark",
+     "meta": 3
+    }
+   ]
+  },
+  {
+   "field": "barks",
+   "id": "barks",
+   "entries": [
+    {
+     "tag": "lowTanninBarks"
+    },
+    {
+     "tag": "mediumTanninBarks"
+    },
+    {
+     "tag": "highTanninBarks"
+    },
+    {
+     "tag": "veryHighTanninBarks"
+    }
+   ]
+  },
+  {
+   "field": "sawdusts",
+   "id": "sawdusts",
+   "entries": [
+    {
+     "item": "btw:sawDust",
+     "meta": 0
+    },
+    {
+     "item": "btw:soulDust",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "stones",
+   "id": "stones",
+   "entries": [
+    {
+     "block": "vanilla:stone_block",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:stone_block",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:stone_block",
+     "meta": 2
+    },
+    {
+     "block": "btw:whiteStone",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "stoneSlabs",
+   "id": "stone_slabs",
+   "entries": [
+    {
+     "block": "btw:stoneSlab",
+     "meta": 0
+    },
+    {
+     "block": "btw:stoneSlab",
+     "meta": 1
+    },
+    {
+     "block": "btw:stoneSlab",
+     "meta": 2
+    },
+    {
+     "block": "btw:whiteStoneSlab",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "stoneStairs",
+   "id": "stone_stairs",
+   "entries": [
+    {
+     "block": "btw:stoneStairs",
+     "meta": 0
+    },
+    {
+     "block": "btw:midStrataStoneStairs",
+     "meta": 0
+    },
+    {
+     "block": "btw:deepStrataStoneStairs",
+     "meta": 0
+    },
+    {
+     "block": "btw:whiteStoneStairs",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "stoneSidings",
+   "id": "stone_sidings",
+   "entries": [
+    {
+     "block": "btw:stoneSidingAndCorner",
+     "meta": 0
+    },
+    {
+     "block": "btw:midStrataStoneSidingAndCorner",
+     "meta": 0
+    },
+    {
+     "block": "btw:deepStrataStoneSidingAndCorner",
+     "meta": 0
+    },
+    {
+     "block": "btw:whiteStoneSidingAndCorner",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "stoneMouldings",
+   "id": "stone_mouldings",
+   "entries": [
+    {
+     "block": "btw:stoneMouldingAndDecorative",
+     "meta": 0
+    },
+    {
+     "block": "btw:midStrataStoneMouldingAndDecorative",
+     "meta": 0
+    },
+    {
+     "block": "btw:deepStrataStoneMouldingAndDecorative",
+     "meta": 0
+    },
+    {
+     "block": "btw:whiteStoneMouldingAndDecorative",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "stoneCorners",
+   "id": "stone_corners",
+   "entries": [
+    {
+     "block": "btw:stoneSidingAndCorner",
+     "meta": 1
+    },
+    {
+     "block": "btw:midStrataStoneSidingAndCorner",
+     "meta": 1
+    },
+    {
+     "block": "btw:deepStrataStoneSidingAndCorner",
+     "meta": 1
+    },
+    {
+     "block": "btw:whiteStoneSidingAndCorner",
+     "meta": 1
+    }
+   ]
+  },
+  {
+   "field": "stoneBenches",
+   "id": "stone_benches",
+   "entries": [
+    {
+     "block": "btw:stoneSidingAndCorner",
+     "meta": 12
+    },
+    {
+     "block": "btw:midStrataStoneSidingAndCorner",
+     "meta": 12
+    },
+    {
+     "block": "btw:deepStrataStoneSidingAndCorner",
+     "meta": 12
+    },
+    {
+     "block": "btw:whiteStoneSidingAndCorner",
+     "meta": 12
+    }
+   ]
+  },
+  {
+   "field": "stoneWalls",
+   "id": "stone_walls",
+   "entries": [
+    {
+     "block": "btw:stoneSidingAndCorner",
+     "meta": 14
+    },
+    {
+     "block": "btw:midStrataStoneSidingAndCorner",
+     "meta": 14
+    },
+    {
+     "block": "btw:deepStrataStoneSidingAndCorner",
+     "meta": 14
+    },
+    {
+     "block": "btw:whiteStoneSidingAndCorner",
+     "meta": 14
+    }
+   ]
+  },
+  {
+   "field": "stoneColumns",
+   "id": "stone_columns",
+   "entries": [
+    {
+     "block": "btw:stoneMouldingAndDecorative",
+     "meta": 12
+    },
+    {
+     "block": "btw:midStrataStoneMouldingAndDecorative",
+     "meta": 12
+    },
+    {
+     "block": "btw:deepStrataStoneMouldingAndDecorative",
+     "meta": 12
+    },
+    {
+     "block": "btw:whiteStoneMouldingAndDecorative",
+     "meta": 12
+    }
+   ]
+  },
+  {
+   "field": "stonePedestals",
+   "id": "stone_pedestals",
+   "entries": [
+    {
+     "block": "btw:stoneMouldingAndDecorative",
+     "meta": 13
+    },
+    {
+     "block": "btw:midStrataStoneMouldingAndDecorative",
+     "meta": 13
+    },
+    {
+     "block": "btw:deepStrataStoneMouldingAndDecorative",
+     "meta": 13
+    },
+    {
+     "block": "btw:whiteStoneMouldingAndDecorative",
+     "meta": 13
+    }
+   ]
+  },
+  {
+   "field": "stoneTables",
+   "id": "stone_tables",
+   "entries": [
+    {
+     "block": "btw:stoneMouldingAndDecorative",
+     "meta": 15
+    },
+    {
+     "block": "btw:midStrataStoneMouldingAndDecorative",
+     "meta": 15
+    },
+    {
+     "block": "btw:deepStrataStoneMouldingAndDecorative",
+     "meta": 15
+    },
+    {
+     "block": "btw:whiteStoneMouldingAndDecorative",
+     "meta": 15
+    }
+   ]
+  },
+  {
+   "field": "cobblestones",
+   "id": "cobblestones",
+   "entries": [
+    {
+     "block": "vanilla:stone_bricks",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:stone_bricks",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:stone_bricks",
+     "meta": 2
+    },
+    {
+     "block": "btw:aestheticOpaque",
+     "meta": 10
+    }
+   ]
+  },
+  {
+   "field": "cobblestoneSlabs",
+   "id": "cobblestone_slabs",
+   "entries": [
+    {
+     "block": "btw:cobblestoneSlab",
+     "meta": 0
+    },
+    {
+     "block": "btw:cobblestoneSlab",
+     "meta": 1
+    },
+    {
+     "block": "btw:cobblestoneSlab",
+     "meta": 2
+    },
+    {
+     "block": "btw:aestheticNonOpaque",
+     "meta": 10
+    }
+   ]
+  },
+  {
+   "field": "cobblestoneStairs",
+   "id": "cobblestone_stairs",
+   "entries": [
+    {
+     "block": "vanilla:stone_stairs",
+     "meta": 0
+    },
+    {
+     "block": "btw:midStrataCobblestoneStairs",
+     "meta": 0
+    },
+    {
+     "block": "btw:deepStrataCobblestoneStairs",
+     "meta": 0
+    },
+    {
+     "block": "btw:whiteCobbleStairs",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "cobblestoneWalls",
+   "id": "cobblestone_walls",
+   "entries": [
+    {
+     "block": "vanilla:cobblestone_wall",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:cobblestone_wall",
+     "meta": 4
+    },
+    {
+     "block": "vanilla:cobblestone_wall",
+     "meta": 8
+    },
+    {
+     "block": "btw:whiteCobbleWall",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "mossyCobblestones",
+   "id": "mossy_cobblestones",
+   "entries": [
+    {
+     "block": "vanilla:mossy_cobblestone",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:mossy_cobblestone",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:mossy_cobblestone",
+     "meta": 2
+    },
+    {
+     "block": "btw:mossyWhiteCobble",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "mossyCobblestoneWalls",
+   "id": "mossy_cobblestone_walls",
+   "entries": [
+    {
+     "block": "vanilla:cobblestone_wall",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:cobblestone_wall",
+     "meta": 5
+    },
+    {
+     "block": "vanilla:cobblestone_wall",
+     "meta": 9
+    },
+    {
+     "block": "btw:whiteCobbleWall",
+     "meta": 1
+    }
+   ]
+  },
+  {
+   "field": "looseCobblestones",
+   "id": "loose_cobblestones",
+   "entries": [
+    {
+     "block": "btw:looseCobblestone",
+     "meta": 0
+    },
+    {
+     "block": "btw:looseCobblestone",
+     "meta": 4
+    },
+    {
+     "block": "btw:looseCobblestone",
+     "meta": 8
+    },
+    {
+     "block": "btw:looseWhiteCobble",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "looseCobblestoneSlabs",
+   "id": "loose_cobblestone_slabs",
+   "entries": [
+    {
+     "block": "btw:looseCobblestoneSlab",
+     "meta": 0
+    },
+    {
+     "block": "btw:looseCobblestoneSlab",
+     "meta": 4
+    },
+    {
+     "block": "btw:looseCobblestoneSlab",
+     "meta": 8
+    },
+    {
+     "block": "btw:looseWhiteCobbleSlab",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "looseCobblestoneStairs",
+   "id": "loose_cobblestone_stairs",
+   "entries": [
+    {
+     "block": "btw:looseCobblestoneStairs",
+     "meta": 0
+    },
+    {
+     "block": "btw:looseCobbledDeepslateStairs",
+     "meta": 0
+    },
+    {
+     "block": "btw:looseCobbledBlackstoneStairs",
+     "meta": 0
+    },
+    {
+     "block": "btw:looseWhiteCobbleStairs",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "stoneBrickBlocks",
+   "id": "stone_brick_blocks",
+   "entries": [
+    {
+     "block": "vanilla:stone_brick",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:stone_brick",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:stone_brick",
+     "meta": 2
+    },
+    {
+     "block": "vanilla:stone_brick",
+     "meta": 3
+    },
+    {
+     "block": "vanilla:stone_brick",
+     "meta": 4
+    },
+    {
+     "block": "vanilla:stone_brick",
+     "meta": 5
+    },
+    {
+     "block": "vanilla:stone_brick",
+     "meta": 6
+    },
+    {
+     "block": "vanilla:stone_brick",
+     "meta": 7
+    },
+    {
+     "block": "vanilla:stone_brick",
+     "meta": 8
+    },
+    {
+     "block": "vanilla:stone_brick",
+     "meta": 9
+    },
+    {
+     "block": "vanilla:stone_brick",
+     "meta": 10
+    },
+    {
+     "block": "vanilla:stone_brick",
+     "meta": 11
+    },
+    {
+     "block": "btw:whiteStoneBrick",
+     "meta": 0
+    },
+    {
+     "block": "btw:whiteStoneBrick",
+     "meta": 1
+    },
+    {
+     "block": "btw:whiteStoneBrick",
+     "meta": 2
+    },
+    {
+     "block": "btw:whiteStoneBrick",
+     "meta": 3
+    }
+   ]
+  },
+  {
+   "field": "stoneBrickSlabs",
+   "id": "stone_brick_slabs",
+   "entries": [
+    {
+     "block": "btw:stoneBrickSlab",
+     "meta": 0
+    },
+    {
+     "block": "btw:stoneBrickSlab",
+     "meta": 1
+    },
+    {
+     "block": "btw:stoneBrickSlab",
+     "meta": 2
+    },
+    {
+     "block": "btw:whiteStoneBrickSlab",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "stoneBrickStairs",
+   "id": "stone_brick_stairs",
+   "entries": [
+    {
+     "block": "vanilla:stone_brick_stairs",
+     "meta": 0
+    },
+    {
+     "block": "btw:midStrataStoneBrickStairs",
+     "meta": 0
+    },
+    {
+     "block": "btw:deepStrataStoneBrickStairs",
+     "meta": 0
+    },
+    {
+     "block": "btw:whiteStoneBrickStairs",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "looseStoneBricks",
+   "id": "loose_stone_bricks",
+   "entries": [
+    {
+     "block": "btw:looseStoneBrick",
+     "meta": 0
+    },
+    {
+     "block": "btw:looseStoneBrick",
+     "meta": 4
+    },
+    {
+     "block": "btw:looseStoneBrick",
+     "meta": 8
+    },
+    {
+     "block": "btw:looseWhiteStoneBrick",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "looseStoneBrickSlabs",
+   "id": "loose_stone_brick_slabs",
+   "entries": [
+    {
+     "block": "btw:looseStoneBrickSlab",
+     "meta": 0
+    },
+    {
+     "block": "btw:looseStoneBrickSlab",
+     "meta": 4
+    },
+    {
+     "block": "btw:looseStoneBrickSlab",
+     "meta": 8
+    },
+    {
+     "block": "btw:looseWhiteStoneBrickSlab",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "looseStoneBrickStairs",
+   "id": "loose_stone_brick_stairs",
+   "entries": [
+    {
+     "block": "btw:looseStoneBrickStairs",
+     "meta": 0
+    },
+    {
+     "block": "btw:looseDeepslateBrickStairs",
+     "meta": 0
+    },
+    {
+     "block": "btw:looseBlackstoneBrickStairs",
+     "meta": 0
+    },
+    {
+     "block": "btw:looseWhiteStoneBrickStairs",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "looseBricks",
+   "id": "loose_bricks",
+   "entries": [
+    {
+     "block": "btw:looseBrick",
+     "meta": 0
+    },
+    {
+     "block": "btw:looseBrickSlab",
+     "meta": 0
+    },
+    {
+     "block": "btw:looseBrickStairs",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "bricksBlocks",
+   "id": "brick_blocks",
+   "entries": [
+    {
+     "block": "vanilla:bricks",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:brick_stairs",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:stone_slab",
+     "meta": 4
+    }
+   ]
+  },
+  {
+   "field": "looseNetherBricks",
+   "id": "loose_nether_bricks",
+   "entries": [
+    {
+     "block": "btw:looseNetherBrick",
+     "meta": 0
+    },
+    {
+     "block": "btw:looseNetherBrickSlab",
+     "meta": 0
+    },
+    {
+     "block": "btw:looseNetherBrickStairs",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "netherBricksBlocks",
+   "id": "nether_brick_blocks",
+   "entries": [
+    {
+     "block": "vanilla:nether_bricks",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:nether_brick_stairs",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:stone_slab",
+     "meta": 6
+    }
+   ]
+  },
+  {
+   "field": "mortarableBlocks",
+   "id": "mortarable_blocks",
+   "entries": [
+    {
+     "tag": "looseCobblestones"
+    },
+    {
+     "tag": "looseCobblestoneSlabs"
+    },
+    {
+     "tag": "looseCobblestoneStairs"
+    },
+    {
+     "tag": "looseStoneBricks"
+    },
+    {
+     "tag": "looseStoneBrickSlabs"
+    },
+    {
+     "tag": "looseStoneBrickStairs"
+    },
+    {
+     "tag": "looseBricks"
+    },
+    {
+     "tag": "looseNetherBricks"
+    },
+    {
+     "block": "btw:idleLooseOven",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "blocksWithMortar",
+   "id": "blocks_with_mortar",
+   "entries": [
+    {
+     "tag": "cobblestones"
+    },
+    {
+     "tag": "cobblestoneSlabs"
+    },
+    {
+     "tag": "cobblestoneStairs"
+    },
+    {
+     "tag": "stoneBrickBlocks"
+    },
+    {
+     "tag": "stoneBrickSlabs"
+    },
+    {
+     "tag": "stoneBrickStairs"
+    },
+    {
+     "tag": "bricksBlocks"
+    },
+    {
+     "tag": "netherBricksBlocks"
+    },
+    {
+     "block": "btw:idleOven",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "mortars",
+   "id": "mortar",
+   "entries": [
+    {
+     "item": "vanilla:clay",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:slimeball",
+     "meta": 0
+    },
+    {
+     "item": "btw:netherSludge",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "looseRocks",
+   "id": "loose_rocks",
+   "entries": [
+    {
+     "item": "btw:stone",
+     "meta": 0
+    },
+    {
+     "item": "btw:stone",
+     "meta": 1
+    },
+    {
+     "item": "btw:stone",
+     "meta": 2
+    },
+    {
+     "item": "btw:whiteStone",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "stoneBrickItems",
+   "id": "bricks/stone",
+   "entries": [
+    {
+     "item": "btw:stoneBrick",
+     "meta": 0
+    },
+    {
+     "item": "btw:stoneBrick",
+     "meta": 1
+    },
+    {
+     "item": "btw:stoneBrick",
+     "meta": 2
+    },
+    {
+     "item": "btw:whiteStoneBrick",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "clayBricks",
+   "id": "bricks/clay",
+   "entries": [
+    {
+     "item": "vanilla:brick",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "netherBricks",
+   "id": "bricks/nether",
+   "entries": [
+    {
+     "item": "btw:netherBrick",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "bricks",
+   "id": "bricks",
+   "entries": [
+    {
+     "tag": "clayBricks"
+    },
+    {
+     "tag": "netherBricks"
+    },
+    {
+     "tag": "stoneBrickItems"
+    }
+   ]
+  },
+  {
+   "field": "sandstoneBlocks",
+   "id": "sandstone_blocks",
+   "entries": [
+    {
+     "block": "vanilla:sandstone",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:sandstone",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:sandstone",
+     "meta": 2
+    }
+   ]
+  },
+  {
+   "field": "quartzBlocks",
+   "id": "quartz_blocks",
+   "entries": [
+    {
+     "block": "vanilla:quartz_block",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:quartz_block",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:quartz_block",
+     "meta": 2
+    }
+   ]
+  },
+  {
+   "field": "coloredTerracotta",
+   "id": "terracotta/colored",
+   "entries": [
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 2
+    },
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 3
+    },
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 4
+    },
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 5
+    },
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 6
+    },
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 7
+    },
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 8
+    },
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 9
+    },
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 10
+    },
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 11
+    },
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 12
+    },
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 13
+    },
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 14
+    },
+    {
+     "block": "vanilla:tainted_hardened_clay",
+     "meta": 15
+    }
+   ]
+  },
+  {
+   "field": "terracotta",
+   "id": "terracotta",
+   "entries": [
+    {
+     "tag": "coloredTerracotta"
+    },
+    {
+     "block": "vanilla:hardened_clay",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "dirts",
+   "id": "dirts",
+   "entries": [
+    {
+     "block": "vanilla:dirt",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "dirtSlabs",
+   "id": "dirt_slabs",
+   "entries": [
+    {
+     "block": "btw:dirtSlab",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "grassBlocks",
+   "id": "grass_blocks",
+   "entries": [
+    {
+     "block": "vanilla:grass_block",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "grassSlabs",
+   "id": "grass_slabs",
+   "entries": [
+    {
+     "block": "btw:grassSlab",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "myceliumBlocks",
+   "id": "mycelium_blocks",
+   "entries": [
+    {
+     "block": "vanilla:mycelium",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "myceliumSlabs",
+   "id": "mycelium_slabs",
+   "entries": [
+    {
+     "block": "btw:myceliumSlab",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "sands",
+   "id": "sands",
+   "entries": [
+    {
+     "block": "vanilla:sand_block",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "sandSlabs",
+   "id": "sand_slabs",
+   "entries": [
+    {
+     "block": "btw:sandAndGravelSlab",
+     "meta": 1
+    }
+   ]
+  },
+  {
+   "field": "gravels",
+   "id": "gravels",
+   "entries": [
+    {
+     "block": "vanilla:gravel_block",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "gravelSlabs",
+   "id": "gravel_slabs",
+   "entries": [
+    {
+     "block": "btw:sandAndGravelSlab",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "dirtPiles",
+   "id": "piles/dirt",
+   "entries": [
+    {
+     "item": "btw:dirtPile",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "sandPiles",
+   "id": "piles/sand",
+   "entries": [
+    {
+     "item": "btw:sandPile",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "gravelPiles",
+   "id": "piles/gravel",
+   "entries": [
+    {
+     "item": "btw:gravelPile",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "soulSandPiles",
+   "id": "piles/soul_sand",
+   "entries": [
+    {
+     "item": "btw:soulSandPile",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "soilPiles",
+   "id": "piles/soil",
+   "entries": [
+    {
+     "tag": "dirtPiles"
+    },
+    {
+     "tag": "sandPiles"
+    },
+    {
+     "tag": "gravelPiles"
+    },
+    {
+     "tag": "soulSandPiles"
+    }
+   ]
+  },
+  {
+   "field": "blights",
+   "id": "blights",
+   "entries": [
+    {
+     "block": "btw:aestheticEarth",
+     "meta": 0
+    },
+    {
+     "block": "btw:aestheticEarth",
+     "meta": 1
+    },
+    {
+     "block": "btw:aestheticEarth",
+     "meta": 2
+    },
+    {
+     "block": "btw:aestheticEarth",
+     "meta": 3
+    },
+    {
+     "block": "btw:aestheticEarth",
+     "meta": 4
+    },
+    {
+     "block": "btw:aestheticEarth",
+     "meta": 5
+    }
+   ]
+  },
+  {
+   "field": "leaves",
+   "id": "leaves",
+   "entries": [
+    {
+     "block": "vanilla:leaves",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:leaves",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:leaves",
+     "meta": 2
+    },
+    {
+     "block": "vanilla:leaves",
+     "meta": 3
+    },
+    {
+     "block": "btw:bloodWoodLeaves",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "smallSaplings",
+   "id": "saplings/small",
+   "entries": [
+    {
+     "block": "btw:oakSapling",
+     "meta": 0
+    },
+    {
+     "block": "btw:spruceSapling",
+     "meta": 0
+    },
+    {
+     "block": "btw:birchSapling",
+     "meta": 0
+    },
+    {
+     "block": "btw:jungleSapling",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "matureSaplings",
+   "id": "saplings/mature",
+   "entries": [
+    {
+     "block": "btw:oakSapling",
+     "meta": 7
+    },
+    {
+     "block": "btw:spruceSapling",
+     "meta": 7
+    },
+    {
+     "block": "btw:birchSapling",
+     "meta": 7
+    },
+    {
+     "block": "btw:jungleSapling",
+     "meta": 7
+    },
+    {
+     "block": "btw:aestheticVegetation",
+     "meta": 2
+    }
+   ]
+  },
+  {
+   "field": "saplings",
+   "id": "saplings",
+   "entries": [
+    {
+     "tag": "smallSaplings"
+    },
+    {
+     "tag": "matureSaplings"
+    }
+   ]
+  },
+  {
+   "field": "seeds",
+   "id": "seeds",
+   "entries": [
+    {
+     "item": "btw:wheatSeeds",
+     "meta": 0
+    },
+    {
+     "item": "btw:carrotSeeds",
+     "meta": 0
+    },
+    {
+     "item": "btw:hempSeeds",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:melon_seeds",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:pumpkin_seeds",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "flowers",
+   "id": "flowers",
+   "entries": [
+    {
+     "block": "vanilla:red_flower",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:yellow_flower",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "grasses",
+   "id": "grasses",
+   "entries": [
+    {
+     "block": "vanilla:tallgrass",
+     "meta": 1
+    },
+    {
+     "block": "vanilla:tallgrass",
+     "meta": 2
+    }
+   ]
+  },
+  {
+   "field": "crops",
+   "id": "crops",
+   "entries": [
+    {
+     "item": "btw:wheat",
+     "meta": 0
+    },
+    {
+     "item": "btw:carrot",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:potato",
+     "meta": 0
+    },
+    {
+     "item": "btw:hemp",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:melon",
+     "meta": 0
+    },
+    {
+     "block": "btw:freshPumpkin",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "fineStrings",
+   "id": "strings/fine",
+   "entries": [
+    {
+     "item": "vanilla:string",
+     "meta": 0
+    },
+    {
+     "item": "btw:sinew",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "strings",
+   "id": "strings",
+   "entries": [
+    {
+     "tag": "fineStrings"
+    },
+    {
+     "item": "btw:hempFibers",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "rawLeathers",
+   "id": "leathers/raw",
+   "entries": [
+    {
+     "item": "vanilla:leather",
+     "meta": 0
+    },
+    {
+     "item": "btw:cutLeather",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "scouredLeathers",
+   "id": "leathers/scoured",
+   "entries": [
+    {
+     "item": "btw:scouredLeather",
+     "meta": 0
+    },
+    {
+     "item": "btw:cutScouredLeather",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "tannedLeathers",
+   "id": "leathers/tanned",
+   "entries": [
+    {
+     "item": "btw:tannedLeather",
+     "meta": 0
+    },
+    {
+     "item": "btw:cutTannedLeather",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "wholeLeathers",
+   "id": "leathers/whole",
+   "entries": [
+    {
+     "item": "vanilla:leather",
+     "meta": 0
+    },
+    {
+     "item": "btw:scouredLeather",
+     "meta": 0
+    },
+    {
+     "item": "btw:tannedLeather",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "cutLeathers",
+   "id": "leathers/cut",
+   "entries": [
+    {
+     "item": "btw:cutLeather",
+     "meta": 0
+    },
+    {
+     "item": "btw:cutScouredLeather",
+     "meta": 0
+    },
+    {
+     "item": "btw:cutTannedLeather",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "leathers",
+   "id": "leathers",
+   "entries": [
+    {
+     "tag": "rawLeathers"
+    },
+    {
+     "tag": "scouredLeathers"
+    },
+    {
+     "tag": "tannedLeathers"
+    }
+   ]
+  },
+  {
+   "field": "books",
+   "id": "books",
+   "entries": [
+    {
+     "item": "vanilla:book",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:writable_book",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:written_book",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:enchanted_book",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "soulItems",
+   "id": "soul_items",
+   "entries": [
+    {
+     "item": "vanilla:glowstone",
+     "meta": 0
+    },
+    {
+     "item": "btw:groundNetherrack",
+     "meta": 0
+    },
+    {
+     "item": "btw:soulDust",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "piles",
+   "id": "piles",
+   "entries": [
+    {
+     "tag": "orePiles"
+    },
+    {
+     "tag": "soilPiles"
+    },
+    {
+     "item": "btw:clayPile",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "powders",
+   "id": "powders",
+   "entries": [
+    {
+     "tag": "sawdusts"
+    },
+    {
+     "tag": "piles"
+    },
+    {
+     "tag": "sands"
+    },
+    {
+     "item": "vanilla:blaze_powder",
+     "meta": 0
+    },
+    {
+     "item": "btw:brimstone",
+     "meta": 0
+    },
+    {
+     "item": "btw:emeraldPile",
+     "meta": 0
+    },
+    {
+     "item": "btw:diamondPile",
+     "meta": 0
+    },
+    {
+     "item": "btw:flour",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:glowstone",
+     "meta": 0
+    },
+    {
+     "item": "btw:groundNetherrack",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:gunpowder",
+     "meta": 0
+    },
+    {
+     "item": "btw:hellfireDust",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:nether_wart",
+     "meta": 0
+    },
+    {
+     "item": "btw:nitre",
+     "meta": 0
+    },
+    {
+     "item": "btw:potash",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:redstone",
+     "meta": 0
+    },
+    {
+     "item": "btw:soulFlux",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:sugar",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 1
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 2
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 3
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 5
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 6
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 7
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 8
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 9
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 10
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 11
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 12
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 13
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 14
+    },
+    {
+     "item": "vanilla:dyes",
+     "meta": 15
+    }
+   ]
+  },
+  {
+   "field": "storageBlocks",
+   "id": "storage_blocks",
+   "entries": [
+    {
+     "tag": "oreStorageBlocks"
+    },
+    {
+     "block": "vanilla:hay",
+     "meta": 0
+    },
+    {
+     "block": "btw:unfiredClay",
+     "meta": 0
+    },
+    {
+     "block": "btw:netherSludge",
+     "meta": 0
+    },
+    {
+     "block": "btw:thatch",
+     "meta": 0
+    },
+    {
+     "block": "btw:rottenFleshBlock",
+     "meta": 0
+    },
+    {
+     "block": "btw:creeperOysterBlock",
+     "meta": 0
+    },
+    {
+     "block": "btw:spiderEyeBlock",
+     "meta": 0
+    },
+    {
+     "block": "btw:nitreBlock",
+     "meta": 0
+    },
+    {
+     "block": "btw:aestheticOpaque",
+     "meta": 3
+    },
+    {
+     "block": "btw:aestheticOpaque",
+     "meta": 15
+    },
+    {
+     "block": "btw:aestheticOpaque",
+     "meta": 5
+    },
+    {
+     "block": "btw:aestheticOpaque",
+     "meta": 7
+    },
+    {
+     "block": "btw:aestheticOpaque",
+     "meta": 4
+    },
+    {
+     "block": "btw:aestheticEarth",
+     "meta": 7
+    }
+   ]
+  },
+  {
+   "field": "rawMeats",
+   "id": "meats/raw",
+   "entries": [
+    {
+     "item": "vanilla:meat",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:chicken",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:fish",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:porkchop",
+     "meta": 0
+    },
+    {
+     "item": "btw:rawMutton",
+     "meta": 0
+    },
+    {
+     "item": "btw:rawCheval",
+     "meta": 0
+    },
+    {
+     "item": "btw:rawLiver",
+     "meta": 0
+    },
+    {
+     "item": "btw:rawWolfChop",
+     "meta": 0
+    },
+    {
+     "item": "btw:rawMysteryMeat",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "cookedMeats",
+   "id": "meats/cooked",
+   "entries": [
+    {
+     "item": "vanilla:steak",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:chicken_cooked",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:fish_cooked",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:cooked_porkchop",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedMutton",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedCheval",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedLiver",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedWolfChop",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedMysteryMeat",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "meats",
+   "id": "meats",
+   "entries": [
+    {
+     "tag": "rawMeats"
+    },
+    {
+     "tag": "cookedMeats"
+    },
+    {
+     "item": "btw:curedMeat",
+     "meta": 0
+    },
+    {
+     "item": "btw:burnedMeat",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "heartyMeats",
+   "id": "meats/hearty",
+   "entries": [
+    {
+     "item": "vanilla:steak",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedCheval",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedMysteryMeat",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "cookedEggs",
+   "id": "eggs/cooked",
+   "entries": [
+    {
+     "item": "btw:hardBoiledEgg",
+     "meta": 0
+    },
+    {
+     "item": "btw:friedEgg",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "rawEggs",
+   "id": "eggs/raw",
+   "entries": [
+    {
+     "item": "btw:rawEgg",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "wholeEggs",
+   "id": "eggs/whole",
+   "entries": [
+    {
+     "item": "vanilla:egg",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "eggs",
+   "id": "eggs",
+   "entries": [
+    {
+     "tag": "cookedEggs"
+    },
+    {
+     "tag": "rawEggs"
+    },
+    {
+     "tag": "wholeEggs"
+    }
+   ]
+  },
+  {
+   "field": "carrots",
+   "id": "carrots",
+   "entries": [
+    {
+     "item": "btw:carrot",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedCarrot",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:golden_carrot",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "potatoes",
+   "id": "potatoes",
+   "entries": [
+    {
+     "item": "vanilla:potato",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:baked_potato",
+     "meta": 0
+    },
+    {
+     "item": "btw:boiledPotato",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "cookedPotatoes",
+   "id": "potatoes/cooked",
+   "entries": [
+    {
+     "item": "vanilla:baked_potato",
+     "meta": 0
+    },
+    {
+     "item": "btw:boiledPotato",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "rawVegetables",
+   "id": "vegetables/raw",
+   "entries": [
+    {
+     "item": "btw:carrot",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:potato",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "cookedVegetables",
+   "id": "vegetables/cooked",
+   "entries": [
+    {
+     "item": "vanilla:baked_potato",
+     "meta": 0
+    },
+    {
+     "item": "btw:boiledPotato",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedCarrot",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "vegetables",
+   "id": "vegetables",
+   "entries": [
+    {
+     "tag": "rawVegetables"
+    },
+    {
+     "tag": "cookedVegetables"
+    },
+    {
+     "item": "vanilla:golden_carrot",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "mushrooms",
+   "id": "mushrooms",
+   "entries": [
+    {
+     "item": "btw:brownMushroom",
+     "meta": 0
+    },
+    {
+     "item": "btw:redMushroom",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "fruits",
+   "id": "fruits",
+   "entries": [
+    {
+     "item": "vanilla:melon",
+     "meta": 0
+    },
+    {
+     "item": "btw:mashedMelon",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:apple",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:golden_apple",
+     "meta": 0
+    },
+    {
+     "item": "btw:cocoaBeans",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:golden_apple",
+     "meta": 1
+    }
+   ]
+  },
+  {
+   "field": "breads",
+   "id": "breads",
+   "entries": [
+    {
+     "item": "vanilla:bread",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "desserts",
+   "id": "desserts",
+   "entries": [
+    {
+     "item": "vanilla:cookie",
+     "meta": 0
+    },
+    {
+     "item": "btw:donut",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:pumpkin_pie",
+     "meta": 0
+    },
+    {
+     "item": "btw:chocolate",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "rawMeals",
+   "id": "meals/raw",
+   "entries": [
+    {
+     "item": "btw:rawMushroomOmelet",
+     "meta": 0
+    },
+    {
+     "item": "btw:rawScrambledEggs",
+     "meta": 0
+    },
+    {
+     "item": "btw:rawKebab",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "smallMeals",
+   "id": "meals/small",
+   "entries": [
+    {
+     "item": "vanilla:mushroom_stew",
+     "meta": 0
+    },
+    {
+     "item": "btw:chowder",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedMushroomOmelet",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedScrambledEggs",
+     "meta": 0
+    },
+    {
+     "item": "btw:tastySandwich",
+     "meta": 0
+    },
+    {
+     "item": "btw:steakAndPotatoes",
+     "meta": 0
+    },
+    {
+     "item": "btw:hamAndEggs",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "normalMeals",
+   "id": "meals/normal",
+   "entries": [
+    {
+     "item": "btw:porkDinner",
+     "meta": 0
+    },
+    {
+     "item": "btw:steakDinner",
+     "meta": 0
+    },
+    {
+     "item": "btw:wolfDinner",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedKebab",
+     "meta": 0
+    },
+    {
+     "item": "btw:chickenSoup",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "heartyMeals",
+   "id": "meals/hearty",
+   "entries": [
+    {
+     "item": "btw:heartyStew",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "meals",
+   "id": "meals",
+   "entries": [
+    {
+     "tag": "rawMeals"
+    },
+    {
+     "tag": "smallMeals"
+    },
+    {
+     "tag": "normalMeals"
+    },
+    {
+     "tag": "heartyMeals"
+    }
+   ]
+  },
+  {
+   "field": "questionableFoods",
+   "id": "questionable_foods",
+   "entries": [
+    {
+     "item": "btw:redMushroom",
+     "meta": 0
+    },
+    {
+     "item": "btw:foulFood",
+     "meta": 0
+    },
+    {
+     "item": "btw:batWing",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:spider_eye",
+     "meta": 0
+    },
+    {
+     "item": "btw:creeperOysters",
+     "meta": 0
+    },
+    {
+     "item": "btw:kibble",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:rotten_flesh",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:poisonous_potato",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "drinkableBuckets",
+   "id": "drinkable_bucket",
+   "entries": [
+    {
+     "item": "vanilla:milk_bucket",
+     "meta": 0
+    },
+    {
+     "item": "btw:milkChocolateBucket",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "foods",
+   "id": "foods",
+   "entries": [
+    {
+     "tag": "meats"
+    },
+    {
+     "tag": "eggs"
+    },
+    {
+     "tag": "breads"
+    },
+    {
+     "tag": "fruits"
+    },
+    {
+     "tag": "vegetables"
+    },
+    {
+     "tag": "mushrooms"
+    },
+    {
+     "tag": "desserts"
+    },
+    {
+     "tag": "meals"
+    },
+    {
+     "tag": "questionableFoods"
+    },
+    {
+     "tag": "drinkableBuckets"
+    }
+   ]
+  },
+  {
+   "field": "lowQualityWolfFoods",
+   "id": "wolf_foods/low_quality",
+   "entries": []
+  },
+  {
+   "field": "highQualityWolfFoods",
+   "id": "wolf_foods/high_quality",
+   "entries": [
+    {
+     "item": "btw:tastySandwich",
+     "meta": 0
+    },
+    {
+     "item": "btw:steakAndPotatoes",
+     "meta": 0
+    },
+    {
+     "item": "btw:hamAndEggs",
+     "meta": 0
+    },
+    {
+     "item": "btw:porkDinner",
+     "meta": 0
+    },
+    {
+     "item": "btw:steakDinner",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedKebab",
+     "meta": 0
+    },
+    {
+     "item": "btw:chickenSoup",
+     "meta": 0
+    },
+    {
+     "item": "btw:rawKebab",
+     "meta": 0
+    },
+    {
+     "item": "btw:heartyStew",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "wolfFoods",
+   "id": "wolf_foods",
+   "entries": [
+    {
+     "tag": "lowQualityWolfFoods"
+    },
+    {
+     "tag": "highQualityWolfFoods"
+    },
+    {
+     "item": "btw:kibble",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:meat",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:chicken",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:porkchop",
+     "meta": 0
+    },
+    {
+     "item": "btw:rawMutton",
+     "meta": 0
+    },
+    {
+     "item": "btw:rawCheval",
+     "meta": 0
+    },
+    {
+     "item": "btw:rawLiver",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:steak",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:chicken_cooked",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:cooked_porkchop",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedMutton",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedCheval",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedLiver",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "wolfBreedingFoods",
+   "id": "wolf_breeding_foods",
+   "entries": [
+    {
+     "item": "btw:rawMysteryMeat",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedMysteryMeat",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "wolfAngeringFoods",
+   "id": "wolf_angering_foods",
+   "entries": [
+    {
+     "item": "btw:rawWolfChop",
+     "meta": 0
+    },
+    {
+     "item": "btw:cookedWolfChop",
+     "meta": 0
+    },
+    {
+     "item": "btw:wolfDinner",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "wolfTransformingFoods",
+   "id": "wolf_transforming_foods",
+   "entries": [
+    {
+     "item": "vanilla:rotten_flesh",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "chickenFoods",
+   "id": "chicken_foods",
+   "entries": [
+    {
+     "tag": "seeds"
+    }
+   ]
+  },
+  {
+   "field": "chickenBreedingFoods",
+   "id": "chicken_breeding_foods",
+   "entries": [
+    {
+     "item": "btw:chickenFeed",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "lowQualityPigFoods",
+   "id": "pig_foods/low_quality",
+   "entries": []
+  },
+  {
+   "field": "highQualityPigFoods",
+   "id": "pig_foods/high_quality",
+   "entries": []
+  },
+  {
+   "field": "pigFoods",
+   "id": "pig_foods",
+   "entries": [
+    {
+     "tag": "lowQualityPigFoods"
+    },
+    {
+     "tag": "highQualityPigFoods"
+    },
+    {
+     "tag": "vegetables"
+    },
+    {
+     "item": "btw:kibble",
+     "meta": 0
+    },
+    {
+     "item": "btw:wheat",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:carrot_on_a_stick",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "pigBreedingFoods",
+   "id": "pig_breeding_foods",
+   "entries": [
+    {
+     "item": "btw:chocolate",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "lowQualityHerbivoreFoods",
+   "id": "herbivore_foods/low_quality",
+   "entries": [
+    {
+     "item": "btw:straw",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "highQualityHerbivoreFoods",
+   "id": "herbivore_foods/high_quality",
+   "entries": []
+  },
+  {
+   "field": "herbivoreFoods",
+   "id": "herbivore_foods",
+   "entries": [
+    {
+     "tag": "lowQualityHerbivoreFoods"
+    },
+    {
+     "tag": "highQualityHerbivoreFoods"
+    },
+    {
+     "item": "btw:wheat",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "sheepBreedingFoods",
+   "id": "sheep_breeding_foods",
+   "entries": [
+    {
+     "item": "vanilla:pumpkin_pie",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "cowBreedingFoods",
+   "id": "cow_breeding_foods",
+   "entries": [
+    {
+     "item": "vanilla:cake",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "horseBreedingFoods",
+   "id": "horse_breeding_foods",
+   "entries": [
+    {
+     "item": "vanilla:cake",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "shears",
+   "id": "tools/shears",
+   "entries": [
+    {
+     "item": "vanilla:shears",
+     "meta": 32767
+    },
+    {
+     "item": "btw:diamondShears",
+     "meta": 32767
+    }
+   ]
+  },
+  {
+   "field": "chisels",
+   "id": "tools/chisels",
+   "entries": [
+    {
+     "item": "btw:ironChisel",
+     "meta": 32767
+    },
+    {
+     "item": "btw:diamondChisel",
+     "meta": 32767
+    }
+   ]
+  },
+  {
+   "field": "lowQualityAxes",
+   "id": "tools/axes/low_quality",
+   "entries": [
+    {
+     "item": "vanilla:stone_axe",
+     "meta": 32767
+    },
+    {
+     "item": "vanilla:gold_axe",
+     "meta": 32767
+    }
+   ]
+  },
+  {
+   "field": "highQualityAxes",
+   "id": "tools/axes/high_quality",
+   "entries": [
+    {
+     "item": "vanilla:iron_axe",
+     "meta": 32767
+    },
+    {
+     "item": "vanilla:diamond_axe",
+     "meta": 32767
+    },
+    {
+     "item": "btw:steelAxe",
+     "meta": 32767
+    },
+    {
+     "item": "btw:battleaxe",
+     "meta": 32767
+    }
+   ]
+  },
+  {
+   "field": "axes",
+   "id": "tools/axes",
+   "entries": [
+    {
+     "tag": "lowQualityAxes"
+    },
+    {
+     "tag": "highQualityAxes"
+    }
+   ]
+  },
+  {
+   "field": "lowQualityPickaxes",
+   "id": "tools/pickaxes/low_quality",
+   "entries": [
+    {
+     "item": "vanilla:stone_pickaxe",
+     "meta": 32767
+    }
+   ]
+  },
+  {
+   "field": "highQualityPickaxes",
+   "id": "tools/pickaxes/high_quality",
+   "entries": [
+    {
+     "item": "vanilla:iron_pickaxe",
+     "meta": 32767
+    },
+    {
+     "item": "vanilla:gold_pickaxe",
+     "meta": 32767
+    },
+    {
+     "item": "vanilla:diamond_pickaxe",
+     "meta": 32767
+    },
+    {
+     "item": "btw:steelPickaxe",
+     "meta": 32767
+    }
+   ]
+  },
+  {
+   "field": "pickaxes",
+   "id": "tools/pickaxes",
+   "entries": [
+    {
+     "tag": "lowQualityPickaxes"
+    },
+    {
+     "tag": "highQualityPickaxes"
+    }
+   ]
+  },
+  {
+   "field": "lowQualityShovels",
+   "id": "tools/shovels/low_quality",
+   "entries": [
+    {
+     "item": "vanilla:stone_shovel",
+     "meta": 32767
+    }
+   ]
+  },
+  {
+   "field": "highQualityShovels",
+   "id": "tools/shovels/high_quality",
+   "entries": [
+    {
+     "item": "vanilla:iron_shovel",
+     "meta": 32767
+    },
+    {
+     "item": "vanilla:gold_shovel",
+     "meta": 32767
+    },
+    {
+     "item": "vanilla:diamond_shovel",
+     "meta": 32767
+    },
+    {
+     "item": "btw:steelShovel",
+     "meta": 32767
+    }
+   ]
+  },
+  {
+   "field": "shovels",
+   "id": "tools/shovels",
+   "entries": [
+    {
+     "tag": "lowQualityShovels"
+    },
+    {
+     "tag": "highQualityShovels"
+    }
+   ]
+  },
+  {
+   "field": "lowQualityHoes",
+   "id": "tools/hoes/low_quality",
+   "entries": [
+    {
+     "item": "vanilla:stone_hoe",
+     "meta": 32767
+    }
+   ]
+  },
+  {
+   "field": "highQualityHoes",
+   "id": "tools/hoes/high_quality",
+   "entries": [
+    {
+     "item": "vanilla:iron_hoe",
+     "meta": 32767
+    },
+    {
+     "item": "vanilla:gold_hoe",
+     "meta": 32767
+    },
+    {
+     "item": "vanilla:diamond_hoe",
+     "meta": 32767
+    },
+    {
+     "item": "btw:steelHoe",
+     "meta": 32767
+    }
+   ]
+  },
+  {
+   "field": "hoes",
+   "id": "tools/hoes",
+   "entries": [
+    {
+     "tag": "lowQualityHoes"
+    },
+    {
+     "tag": "highQualityHoes"
+    }
+   ]
+  },
+  {
+   "field": "swords",
+   "id": "tools/weapons/melee/swords",
+   "entries": [
+    {
+     "item": "vanilla:iron_sword",
+     "meta": 32767
+    },
+    {
+     "item": "vanilla:gold_sword",
+     "meta": 32767
+    },
+    {
+     "item": "vanilla:diamond_sword",
+     "meta": 32767
+    },
+    {
+     "item": "btw:steelSword",
+     "meta": 32767
+    }
+   ]
+  },
+  {
+   "field": "clubs",
+   "id": "tools/weapons/melee/clubs",
+   "entries": [
+    {
+     "item": "btw:boneClub",
+     "meta": 32767
+    },
+    {
+     "item": "btw:woodenClub",
+     "meta": 32767
+    }
+   ]
+  },
+  {
+   "field": "meleeWeapons",
+   "id": "tools/weapons/melee",
+   "entries": [
+    {
+     "tag": "clubs"
+    },
+    {
+     "tag": "swords"
+    },
+    {
+     "item": "btw:battleaxe",
+     "meta": 32767
+    }
+   ]
+  },
+  {
+   "field": "bows",
+   "id": "tools/weapons/bows",
+   "entries": [
+    {
+     "item": "vanilla:bow",
+     "meta": 0
+    },
+    {
+     "item": "btw:compositeBow",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "weapons",
+   "id": "tools/weapons",
+   "entries": [
+    {
+     "tag": "bows"
+    },
+    {
+     "tag": "meleeWeapons"
+    }
+   ]
+  },
+  {
+   "field": "lowQualityFirestarters",
+   "id": "tools/firestarters/low_quality",
+   "entries": [
+    {
+     "item": "btw:firePlough",
+     "meta": 32767
+    },
+    {
+     "item": "btw:bowDrill",
+     "meta": 32767
+    }
+   ]
+  },
+  {
+   "field": "highQualityFirestarters",
+   "id": "tools/firestarters/high_quality",
+   "entries": [
+    {
+     "item": "vanilla:flint_and_steel",
+     "meta": 32767
+    }
+   ]
+  },
+  {
+   "field": "firestarters",
+   "id": "tools/firestarters",
+   "entries": [
+    {
+     "tag": "lowQualityFirestarters"
+    },
+    {
+     "tag": "highQualityFirestarters"
+    },
+    {
+     "item": "vanilla:fireball",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "edibleFishingRods",
+   "id": "tools/edible_fishing_rods",
+   "entries": [
+    {
+     "item": "vanilla:carrot_on_a_stick",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "fishingRods",
+   "id": "tools/fishing_rods",
+   "entries": [
+    {
+     "item": "vanilla:fishing_rod",
+     "meta": 0
+    },
+    {
+     "item": "btw:baitedFishingRod",
+     "meta": 0
+    },
+    {
+     "tag": "edibleFishingRods"
+    }
+   ]
+  },
+  {
+   "field": "sfsTools",
+   "id": "tools/sfs_tools",
+   "entries": [
+    {
+     "item": "btw:steelAxe",
+     "meta": 0
+    },
+    {
+     "item": "btw:steelHoe",
+     "meta": 0
+    },
+    {
+     "item": "btw:steelPickaxe",
+     "meta": 0
+    },
+    {
+     "item": "btw:steelShovel",
+     "meta": 0
+    },
+    {
+     "item": "btw:mattock",
+     "meta": 0
+    },
+    {
+     "item": "btw:battleaxe",
+     "meta": 0
+    },
+    {
+     "item": "btw:steelSword",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "tools",
+   "id": "tools",
+   "entries": [
+    {
+     "tag": "axes"
+    },
+    {
+     "tag": "chisels"
+    },
+    {
+     "tag": "firestarters"
+    },
+    {
+     "tag": "fishingRods"
+    },
+    {
+     "tag": "hoes"
+    },
+    {
+     "tag": "pickaxes"
+    },
+    {
+     "tag": "shears"
+    },
+    {
+     "tag": "shovels"
+    },
+    {
+     "tag": "weapons"
+    }
+   ]
+  },
+  {
+   "field": "fishingHooks",
+   "id": "fishing_hooks",
+   "entries": [
+    {
+     "item": "btw:boneFishHook",
+     "meta": 0
+    },
+    {
+     "item": "btw:ironNugget",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "fishingBait",
+   "id": "fishing_bait",
+   "entries": [
+    {
+     "item": "btw:creeperOysters",
+     "meta": 0
+    },
+    {
+     "item": "btw:batWing",
+     "meta": 0
+    },
+    {
+     "item": "btw:witchWart",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:spider_eye",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:rotten_flesh",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "lowQualityArrows",
+   "id": "arrows/low_quality",
+   "entries": [
+    {
+     "item": "btw:rottenArrow",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "highQualityArrows",
+   "id": "arrows/high_quality",
+   "entries": [
+    {
+     "item": "vanilla:arrow",
+     "meta": 0
+    },
+    {
+     "item": "btw:broadheadArrow",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "arrows",
+   "id": "arrows",
+   "entries": [
+    {
+     "tag": "lowQualityArrows"
+    },
+    {
+     "tag": "highQualityArrows"
+    }
+   ]
+  },
+  {
+   "field": "lowQualityToolHandles",
+   "id": "tool_handles/low_quality",
+   "entries": [
+    {
+     "item": "vanilla:stick",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "highQualityToolHandles",
+   "id": "tool_handles/high_quality",
+   "entries": [
+    {
+     "item": "btw:haft",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "toolHandles",
+   "id": "tool_handles",
+   "entries": [
+    {
+     "tag": "lowQualityToolHandles"
+    },
+    {
+     "tag": "highQualityToolHandles"
+    }
+   ]
+  },
+  {
+   "field": "helmets",
+   "id": "armor/helmets",
+   "entries": [
+    {
+     "item": "vanilla:leather_helmet",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:chain_helmet",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:iron_helmet",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:gold_helmet",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:diamond_helmet",
+     "meta": 0
+    },
+    {
+     "item": "btw:woolHelmet",
+     "meta": 0
+    },
+    {
+     "item": "btw:paddedHelmet",
+     "meta": 0
+    },
+    {
+     "item": "btw:tannedLeatherHelmet",
+     "meta": 0
+    },
+    {
+     "item": "btw:gimpHelmet",
+     "meta": 0
+    },
+    {
+     "item": "btw:plateHelmet",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "chestplates",
+   "id": "armor/chestplates",
+   "entries": [
+    {
+     "item": "vanilla:leather_chestplate",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:chain_chestplate",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:iron_chestplate",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:gold_chestplate",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:diamond_chestplate",
+     "meta": 0
+    },
+    {
+     "item": "btw:woolChest",
+     "meta": 0
+    },
+    {
+     "item": "btw:paddedChest",
+     "meta": 0
+    },
+    {
+     "item": "btw:tannedLeatherChest",
+     "meta": 0
+    },
+    {
+     "item": "btw:gimpChest",
+     "meta": 0
+    },
+    {
+     "item": "btw:plateBreastplate",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "leggings",
+   "id": "armor/leggings",
+   "entries": [
+    {
+     "item": "vanilla:leather_leggings",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:chain_leggings",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:iron_leggings",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:gold_leggings",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:diamond_leggings",
+     "meta": 0
+    },
+    {
+     "item": "btw:woolLeggings",
+     "meta": 0
+    },
+    {
+     "item": "btw:paddedLeggings",
+     "meta": 0
+    },
+    {
+     "item": "btw:tannedLeatherLeggings",
+     "meta": 0
+    },
+    {
+     "item": "btw:gimpLeggings",
+     "meta": 0
+    },
+    {
+     "item": "btw:plateLeggings",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "boots",
+   "id": "armor/boots",
+   "entries": [
+    {
+     "item": "vanilla:leather_boots",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:chain_boots",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:iron_boots",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:gold_boots",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:diamond_boots",
+     "meta": 0
+    },
+    {
+     "item": "btw:woolBoots",
+     "meta": 0
+    },
+    {
+     "item": "btw:paddedBoots",
+     "meta": 0
+    },
+    {
+     "item": "btw:tannedLeatherBoots",
+     "meta": 0
+    },
+    {
+     "item": "btw:gimpBoots",
+     "meta": 0
+    },
+    {
+     "item": "btw:plateBoots",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "woolArmor",
+   "id": "armor/wool",
+   "entries": [
+    {
+     "item": "btw:woolBoots",
+     "meta": 0
+    },
+    {
+     "item": "btw:woolLeggings",
+     "meta": 0
+    },
+    {
+     "item": "btw:woolChest",
+     "meta": 0
+    },
+    {
+     "item": "btw:woolHelmet",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "paddedArmor",
+   "id": "armor/padded",
+   "entries": [
+    {
+     "item": "btw:paddedBoots",
+     "meta": 0
+    },
+    {
+     "item": "btw:paddedLeggings",
+     "meta": 0
+    },
+    {
+     "item": "btw:paddedChest",
+     "meta": 0
+    },
+    {
+     "item": "btw:paddedHelmet",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "leatherArmor",
+   "id": "armor/leather",
+   "entries": [
+    {
+     "item": "vanilla:leather_boots",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:leather_leggings",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:leather_chestplate",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:leather_helmet",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "tannedLeatherArmor",
+   "id": "armor/tanned_leather",
+   "entries": [
+    {
+     "item": "btw:tannedLeatherBoots",
+     "meta": 0
+    },
+    {
+     "item": "btw:tannedLeatherLeggings",
+     "meta": 0
+    },
+    {
+     "item": "btw:tannedLeatherChest",
+     "meta": 0
+    },
+    {
+     "item": "btw:tannedLeatherHelmet",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "gimpSuit",
+   "id": "armor/gimp",
+   "entries": [
+    {
+     "item": "btw:gimpBoots",
+     "meta": 0
+    },
+    {
+     "item": "btw:gimpLeggings",
+     "meta": 0
+    },
+    {
+     "item": "btw:gimpChest",
+     "meta": 0
+    },
+    {
+     "item": "btw:gimpHelmet",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "chainArmor",
+   "id": "armor/chain",
+   "entries": [
+    {
+     "item": "vanilla:chain_boots",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:chain_leggings",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:chain_chestplate",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:chain_helmet",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "ironArmor",
+   "id": "armor/iron",
+   "entries": [
+    {
+     "item": "vanilla:iron_boots",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:iron_leggings",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:iron_chestplate",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:iron_helmet",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "goldArmor",
+   "id": "armor/gold",
+   "entries": [
+    {
+     "item": "vanilla:gold_boots",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:gold_leggings",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:gold_chestplate",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:gold_helmet",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "diamondArmor",
+   "id": "armor/diamond",
+   "entries": [
+    {
+     "item": "vanilla:diamond_boots",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:diamond_leggings",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:diamond_chestplate",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:diamond_helmet",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "steelArmor",
+   "id": "armor/steel",
+   "entries": [
+    {
+     "item": "btw:plateBoots",
+     "meta": 0
+    },
+    {
+     "item": "btw:plateLeggings",
+     "meta": 0
+    },
+    {
+     "item": "btw:plateBreastplate",
+     "meta": 0
+    },
+    {
+     "item": "btw:plateHelmet",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "armor",
+   "id": "armor",
+   "entries": [
+    {
+     "tag": "woolArmor"
+    },
+    {
+     "tag": "leatherArmor"
+    },
+    {
+     "tag": "tannedLeatherArmor"
+    },
+    {
+     "tag": "gimpSuit"
+    },
+    {
+     "tag": "paddedArmor"
+    },
+    {
+     "tag": "ironArmor"
+    },
+    {
+     "tag": "chainArmor"
+    },
+    {
+     "tag": "goldArmor"
+    },
+    {
+     "tag": "diamondArmor"
+    },
+    {
+     "tag": "steelArmor"
+    }
+   ]
+  },
+  {
+   "field": "lightArmor",
+   "id": "armor/light",
+   "entries": [
+    {
+     "tag": "woolArmor"
+    },
+    {
+     "tag": "paddedArmor"
+    },
+    {
+     "tag": "leatherArmor"
+    },
+    {
+     "tag": "tannedLeatherArmor"
+    },
+    {
+     "tag": "gimpSuit"
+    }
+   ]
+  },
+  {
+   "field": "heavyArmor",
+   "id": "armor/heavy",
+   "entries": [
+    {
+     "tag": "ironArmor"
+    },
+    {
+     "tag": "goldArmor"
+    },
+    {
+     "tag": "diamondArmor"
+    }
+   ]
+  },
+  {
+   "field": "hybridArmor",
+   "id": "armor/hybrid",
+   "entries": [
+    {
+     "tag": "chainArmor"
+    }
+   ]
+  },
+  {
+   "field": "ultraHeavyArmor",
+   "id": "armor/ultra_heavy",
+   "entries": [
+    {
+     "tag": "steelArmor"
+    }
+   ]
+  },
+  {
+   "field": "armorPlates",
+   "id": "armor_plates",
+   "entries": [
+    {
+     "item": "btw:diamondArmorPlate",
+     "meta": 0
+    },
+    {
+     "item": "btw:steelArmorPlate",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "arcaneScrolls",
+   "id": "arcane_scrolls",
+   "entries": [
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 0
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 1
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 2
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 3
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 4
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 5
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 6
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 7
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 16
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 17
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 18
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 19
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 20
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 21
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 32
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 33
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 34
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 35
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 48
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 49
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 50
+    },
+    {
+     "item": "btw:arcaneScroll",
+     "meta": 51
+    }
+   ]
+  },
+  {
+   "field": "potions",
+   "id": "potions",
+   "entries": [
+    {
+     "item": "vanilla:potion",
+     "meta": 0
+    },
+    {
+     "item": "vanilla:splash_potion",
+     "meta": 0
+    }
+   ],
+   "note": "runtime list of vanilla potions in BTW (getSubItems); written as the two potion items"
+  },
+  {
+   "field": "candles",
+   "id": "candles",
+   "entries": [
+    {
+     "item": "btw:candle",
+     "meta": 0
+    },
+    {
+     "item": "btw:candle",
+     "meta": 1
+    },
+    {
+     "item": "btw:candle",
+     "meta": 2
+    },
+    {
+     "item": "btw:candle",
+     "meta": 3
+    },
+    {
+     "item": "btw:candle",
+     "meta": 4
+    },
+    {
+     "item": "btw:candle",
+     "meta": 5
+    },
+    {
+     "item": "btw:candle",
+     "meta": 6
+    },
+    {
+     "item": "btw:candle",
+     "meta": 7
+    },
+    {
+     "item": "btw:candle",
+     "meta": 8
+    },
+    {
+     "item": "btw:candle",
+     "meta": 9
+    },
+    {
+     "item": "btw:candle",
+     "meta": 10
+    },
+    {
+     "item": "btw:candle",
+     "meta": 11
+    },
+    {
+     "item": "btw:candle",
+     "meta": 12
+    },
+    {
+     "item": "btw:candle",
+     "meta": 13
+    },
+    {
+     "item": "btw:candle",
+     "meta": 14
+    },
+    {
+     "item": "btw:candle",
+     "meta": 15
+    },
+    {
+     "item": "btw:candle",
+     "meta": 16
+    }
+   ]
+  },
+  {
+   "field": "metalBars",
+   "id": "metal_bars",
+   "entries": [
+    {
+     "block": "vanilla:iron_bars",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "coloredVases",
+   "id": "vases/colored",
+   "entries": [
+    {
+     "block": "btw:vase",
+     "meta": 1
+    },
+    {
+     "block": "btw:vase",
+     "meta": 2
+    },
+    {
+     "block": "btw:vase",
+     "meta": 3
+    },
+    {
+     "block": "btw:vase",
+     "meta": 4
+    },
+    {
+     "block": "btw:vase",
+     "meta": 5
+    },
+    {
+     "block": "btw:vase",
+     "meta": 6
+    },
+    {
+     "block": "btw:vase",
+     "meta": 7
+    },
+    {
+     "block": "btw:vase",
+     "meta": 8
+    },
+    {
+     "block": "btw:vase",
+     "meta": 9
+    },
+    {
+     "block": "btw:vase",
+     "meta": 10
+    },
+    {
+     "block": "btw:vase",
+     "meta": 11
+    },
+    {
+     "block": "btw:vase",
+     "meta": 12
+    },
+    {
+     "block": "btw:vase",
+     "meta": 13
+    },
+    {
+     "block": "btw:vase",
+     "meta": 14
+    },
+    {
+     "block": "btw:vase",
+     "meta": 15
+    }
+   ]
+  },
+  {
+   "field": "vases",
+   "id": "vases",
+   "entries": [
+    {
+     "tag": "coloredVases"
+    },
+    {
+     "block": "btw:vase",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "barkBoxes",
+   "id": "bark_boxes",
+   "entries": [
+    {
+     "block": "btw:oakBarkBox",
+     "meta": 0
+    },
+    {
+     "block": "btw:spruceBarkBox",
+     "meta": 0
+    },
+    {
+     "block": "btw:birchBarkBox",
+     "meta": 0
+    },
+    {
+     "block": "btw:jungleBarkBox",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "finiteTorches",
+   "id": "torches/finite",
+   "entries": [
+    {
+     "block": "btw:finiteUnlitTorch",
+     "meta": 0
+    },
+    {
+     "block": "btw:finiteBurningTorch",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "infiniteTorches",
+   "id": "torches/infinite",
+   "entries": [
+    {
+     "block": "btw:infiniteUnlitTorch",
+     "meta": 0
+    },
+    {
+     "block": "btw:infiniteBurningTorch",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "unlitTorches",
+   "id": "torches/unlit",
+   "entries": [
+    {
+     "block": "btw:finiteUnlitTorch",
+     "meta": 0
+    },
+    {
+     "block": "btw:infiniteUnlitTorch",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "litTorches",
+   "id": "torches/lit",
+   "entries": [
+    {
+     "block": "btw:finiteBurningTorch",
+     "meta": 0
+    },
+    {
+     "block": "btw:infiniteBurningTorch",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "coalTorches",
+   "id": "torches/coal",
+   "entries": [
+    {
+     "tag": "finiteTorches"
+    },
+    {
+     "tag": "infiniteTorches"
+    }
+   ]
+  },
+  {
+   "field": "torches",
+   "id": "torches",
+   "entries": [
+    {
+     "tag": "coalTorches"
+    },
+    {
+     "block": "vanilla:lit_redstone_torch",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "unfiredPottery",
+   "id": "unfired_pottery",
+   "entries": [
+    {
+     "block": "btw:unfiredPottery",
+     "meta": 0
+    },
+    {
+     "block": "btw:unfiredPottery",
+     "meta": 1
+    },
+    {
+     "block": "btw:unfiredPottery",
+     "meta": 2
+    },
+    {
+     "block": "btw:unfiredPottery",
+     "meta": 3
+    }
+   ]
+  },
+  {
+   "field": "planters",
+   "id": "planters",
+   "entries": [
+    {
+     "block": "btw:planter",
+     "meta": 0
+    },
+    {
+     "block": "btw:planter",
+     "meta": 8
+    },
+    {
+     "block": "btw:planterWithSoil",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "choppingBlocks",
+   "id": "chopping_blocks",
+   "entries": [
+    {
+     "block": "btw:aestheticOpaque",
+     "meta": 13
+    },
+    {
+     "block": "btw:aestheticOpaque",
+     "meta": 12
+    }
+   ]
+  },
+  {
+   "field": "woodenButtons",
+   "id": "buttons/wooden",
+   "entries": [
+    {
+     "block": "vanilla:wooden_button",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "stoneButtons",
+   "id": "buttons/stone",
+   "entries": [
+    {
+     "block": "vanilla:stone_button",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "buttons",
+   "id": "buttons",
+   "entries": [
+    {
+     "tag": "woodenButtons"
+    },
+    {
+     "tag": "stoneButtons"
+    }
+   ]
+  },
+  {
+   "field": "woodenPressurePlates",
+   "id": "pressure_plates/wooden",
+   "entries": [
+    {
+     "block": "vanilla:wooden_pressure_plate",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "stonePressurePlates",
+   "id": "pressure_plates/stone",
+   "entries": [
+    {
+     "block": "vanilla:stone_pressure_plate",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "metalPressurePlates",
+   "id": "pressure_plates/metal",
+   "entries": [
+    {
+     "block": "btw:steelPressurePlate",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "pressurePlates",
+   "id": "pressure_plates",
+   "entries": [
+    {
+     "tag": "woodenPressurePlates"
+    },
+    {
+     "tag": "stonePressurePlates"
+    },
+    {
+     "tag": "metalPressurePlates"
+    }
+   ]
+  },
+  {
+   "field": "woodenDetectorRails",
+   "id": "rails/detector/wooden",
+   "entries": [
+    {
+     "block": "btw:woodenDetectorRail",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "stoneDetectorRails",
+   "id": "rails/detector/stone",
+   "entries": [
+    {
+     "block": "vanilla:detector_rail",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "metalDetectorRails",
+   "id": "rails/detector/metal",
+   "entries": [
+    {
+     "block": "btw:steelDetectorRail",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "detectorRails",
+   "id": "rails/detector",
+   "entries": [
+    {
+     "tag": "woodenDetectorRails"
+    },
+    {
+     "tag": "stoneDetectorRails"
+    },
+    {
+     "tag": "metalDetectorRails"
+    }
+   ]
+  },
+  {
+   "field": "rails",
+   "id": "rails",
+   "entries": [
+    {
+     "tag": "detectorRails"
+    },
+    {
+     "block": "vanilla:rail_block",
+     "meta": 0
+    },
+    {
+     "block": "vanilla:powered_rail",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "requiresMechanicalPower",
+   "id": "requires_mechanical_power",
+   "entries": [
+    {
+     "block": "btw:bellows",
+     "meta": 0
+    },
+    {
+     "block": "btw:hopper",
+     "meta": 0
+    },
+    {
+     "block": "btw:millstone",
+     "meta": 0
+    },
+    {
+     "block": "btw:pulley",
+     "meta": 0
+    },
+    {
+     "block": "btw:saw",
+     "meta": 0
+    },
+    {
+     "block": "btw:turntable",
+     "meta": 0
+    },
+    {
+     "block": "btw:dragonVessel",
+     "meta": 0
+    },
+    {
+     "block": "btw:cauldron",
+     "meta": 0
+    },
+    {
+     "block": "btw:crucible",
+     "meta": 0
+    },
+    {
+     "block": "btw:screwPump",
+     "meta": 0
+    },
+    {
+     "block": "btw:loom",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "transmitsMechanicalPower",
+   "id": "transmits_mechanical_power",
+   "entries": [
+    {
+     "block": "btw:axle",
+     "meta": 0
+    },
+    {
+     "block": "btw:gearBox",
+     "meta": 0
+    },
+    {
+     "block": "btw:redstoneClutch",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "generatesMechanicalPower",
+   "id": "generates_mechanical_power",
+   "entries": [
+    {
+     "item": "btw:windMill",
+     "meta": 0
+    },
+    {
+     "item": "btw:verticalWindMill",
+     "meta": 0
+    },
+    {
+     "item": "btw:waterWheel",
+     "meta": 0
+    },
+    {
+     "block": "btw:handCrank",
+     "meta": 0
+    }
+   ]
+  },
+  {
+   "field": "soulforgedItems",
+   "id": "soulforged_items",
+   "entries": [
+    {
+     "tag": "steelArmor"
+    },
+    {
+     "tag": "sfsTools"
+    },
+    {
+     "item": "btw:steelArmorPlate",
+     "meta": 0
+    },
+    {
+     "item": "btw:steelNugget",
+     "meta": 0
+    },
+    {
+     "item": "btw:soulforgedSteelIngot",
+     "meta": 0
+    },
+    {
+     "block": "btw:soulforgedSteelBlock",
+     "meta": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,14 +1,61 @@
 {
- "type": "minecraft:crafting_shaped",
+ "type": "btcf:wool_shaped",
  "category": "misc",
  "pattern": [
   "# ",
   "##"
  ],
  "key": {
-  "#": {
-   "tag": "btcf:wool_knits"
-  }
+  "#": [
+   {
+    "item": "btcf:white_knit_wool"
+   },
+   {
+    "item": "btcf:orange_knit_wool"
+   },
+   {
+    "item": "btcf:magenta_knit_wool"
+   },
+   {
+    "item": "btcf:light_blue_knit_wool"
+   },
+   {
+    "item": "btcf:yellow_knit_wool"
+   },
+   {
+    "item": "btcf:lime_knit_wool"
+   },
+   {
+    "item": "btcf:pink_knit_wool"
+   },
+   {
+    "item": "btcf:gray_knit_wool"
+   },
+   {
+    "item": "btcf:light_gray_knit_wool"
+   },
+   {
+    "item": "btcf:cyan_knit_wool"
+   },
+   {
+    "item": "btcf:purple_knit_wool"
+   },
+   {
+    "item": "btcf:blue_knit_wool"
+   },
+   {
+    "item": "btcf:brown_knit_wool"
+   },
+   {
+    "item": "btcf:green_knit_wool"
+   },
+   {
+    "item": "btcf:red_knit_wool"
+   },
+   {
+    "item": "btcf:black_knit_wool"
+   }
+  ]
  },
  "result": {
   "item": "btcf:wool_leggings"
@@ -17,17 +64,75 @@
   "custom_class": "WoolArmorRecipe",
   "source": "CraftingRecipeList.addWoolAndKnittingRecipes"
  },
+ "colour_mode": "armor",
  "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:black_knit_wool"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:blue_knit_wool"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:brown_knit_wool"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:cyan_knit_wool"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gray_knit_wool"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:green_knit_wool"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:light_blue_knit_wool"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:light_gray_knit_wool"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:lime_knit_wool"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:magenta_knit_wool"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:orange_knit_wool"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:pink_knit_wool"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:purple_knit_wool"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:red_knit_wool"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_knit_wool"
+  },
   {
    "type": "forge:item_exists",
    "item": "btcf:wool_leggings"
   },
   {
-   "type": "forge:not",
-   "value": {
-    "type": "forge:tag_empty",
-    "tag": "btcf:wool_knits"
-   }
+   "type": "forge:item_exists",
+   "item": "btcf:yellow_knit_wool"
   }
  ]
 }

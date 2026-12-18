@@ -1,0 +1,14 @@
+{
+ "values": [
+  "minecraft:iron_ingot",
+  "minecraft:gold_ingot",
+  {
+   "id": "btcf:diamond_ingot",
+   "required": false
+  },
+  {
+   "id": "btcf:soulforged_steel_ingot",
+   "required": false
+  }
+ ]
+}
