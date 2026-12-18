@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "minecraft:block/campfire_off"
+    },
+    "level=1": {
+      "model": "minecraft:block/campfire"
+    },
+    "level=2": {
+      "model": "minecraft:block/campfire"
+    },
+    "level=3": {
+      "model": "minecraft:block/campfire"
+    }
+  }
+}

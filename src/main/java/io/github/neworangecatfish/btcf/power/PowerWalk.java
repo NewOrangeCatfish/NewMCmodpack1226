@@ -1,0 +1,84 @@
+package io.github.neworangecatfish.btcf.power;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+/** Walks along axle lines (overpower) and weather helpers for the mills. */
+public final class PowerWalk {
+    private static final int MAX_WALK = 64;
+
+    private PowerWalk() {}
+
+    /** First block beyond the axles that continue from {@code from} (an axle) in direction {@code dir}. */
+    public static BlockPos endOf(LevelAccessor level, BlockPos from, Direction dir) {
+        BlockPos p = from.relative(dir);
+        int n = 0;
+        while (n++ < MAX_WALK) {
+            BlockState s = level.getBlockState(p);
+            if (s.getBlock() instanceof AxleBlock && s.getValue(AxleBlock.AXIS) == dir.getAxis()) p = p.relative(dir);
+            else break;
+        }
+        return p;
+    }
+
+    /**
+     * Overpower: from the centre axle, walks both ways along its axis over axles and calls
+     * {@link MechanicalConsumer#onOverpower} on the first non-axle block at each end if it takes axle power from that side.
+     */
+    public static void overpowerAlong(ServerLevel level, BlockPos axle) {
+        BlockState st = level.getBlockState(axle);
+        if (!(st.getBlock() instanceof AxleBlock)) return;
+        Direction.Axis axis = st.getValue(AxleBlock.AXIS);
+        for (Direction.AxisDirection ad : Direction.AxisDirection.values()) {
+            Direction dir = Direction.fromAxisAndDirection(axis, ad);
+            BlockPos end = endOf(level, axle, dir);
+            BlockState es = level.getBlockState(end);
+            if (es.getBlock() instanceof MechanicalConsumer c && c.acceptsAxleFrom(es, dir.getOpposite())) {
+                c.onOverpower(level, end, es);
+            }
+        }
+    }
+
+    /** After a mill stops: turns off, at once, the gear boxes at both ends that lost their input. */
+    public static void recheckGearBoxesAlong(ServerLevel level, BlockPos axle) {
+        BlockState st = level.getBlockState(axle);
+        if (!(st.getBlock() instanceof AxleBlock)) return;
+        Direction.Axis axis = st.getValue(AxleBlock.AXIS);
+        for (Direction.AxisDirection ad : Direction.AxisDirection.values()) {
+            Direction dir = Direction.fromAxisAndDirection(axis, ad);
+            BlockPos end = endOf(level, axle, dir);
+            BlockState es = level.getBlockState(end);
+            if (es.getBlock() instanceof GearBoxBlock g) g.recheckNow(level, end, es);
+        }
+    }
+
+    /** 0 overworld (and anything else), 1 nether, 2 end. */
+    public static int dimensionKind(Level level) {
+        if (level.dimension() == Level.NETHER) return 1;
+        if (level.dimension() == Level.END) return 2;
+        return 0;
+    }
+
+    /** True when no block is above {@code pos} (the heightmap of the column is at most one above it). */
+    public static boolean openSky(Level level, BlockPos pos) {
+        return level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()) <= pos.getY() + 1;
+    }
+
+    /** A thunderstorm with rain falling on the column of {@code pos}. */
+    public static boolean stormRainOn(Level level, BlockPos pos) {
+        if (!level.isRaining() || !level.isThundering() || !openSky(level, pos)) return false;
+        return level.getBiome(pos).value().getPrecipitationAt(pos) == Biome.Precipitation.RAIN;
+    }
+
+    public static boolean isWater(LevelAccessor level, BlockPos pos) {
+        var f = level.getFluidState(pos);
+        return !f.isEmpty() && f.is(FluidTags.WATER);
+    }
+}

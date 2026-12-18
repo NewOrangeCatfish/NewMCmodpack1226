@@ -1,0 +1,17 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 67,
+ "inputs": [
+  {
+   "item": "minecraft:tripwire_hook"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:iron_nugget"
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

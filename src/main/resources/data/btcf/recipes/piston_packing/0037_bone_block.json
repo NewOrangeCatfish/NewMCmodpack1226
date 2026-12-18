@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 37,
+ "inputs": [
+  {
+   "item": "minecraft:bone",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:bone_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

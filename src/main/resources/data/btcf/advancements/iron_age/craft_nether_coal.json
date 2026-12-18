@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/make_hellfire_dust",
+  "display": {
+    "icon": {
+      "item": "minecraft:charcoal"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.craft_nether_coal.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.craft_nether_coal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nethercoal"
+        ],
+        "requires": [
+          "btcf:iron_age/make_hellfire_dust"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

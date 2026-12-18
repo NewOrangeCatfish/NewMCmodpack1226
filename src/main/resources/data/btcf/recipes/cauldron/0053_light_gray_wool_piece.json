@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 53,
+ "inputs": [
+  {
+   "tag": "forge:dyes/gray"
+  },
+  {
+   "item": "btcf:black_wool_piece",
+   "count": 32
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:light_gray_wool_piece",
+   "count": 32
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

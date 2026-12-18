@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 93,
+ "inputs": [
+  {
+   "tag": "forge:dyes/white"
+  },
+  {
+   "item": "minecraft:terracotta",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:white_terracotta",
+   "count": 8
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

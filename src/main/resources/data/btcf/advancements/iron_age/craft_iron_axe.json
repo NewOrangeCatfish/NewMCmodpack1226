@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/iron_age",
+  "display": {
+    "icon": {
+      "item": "minecraft:iron_axe"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.craft_iron_axe.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.craft_iron_axe.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "minecraft:iron_axe"
+        ],
+        "requires": [
+          "btcf:iron_age/iron_age"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

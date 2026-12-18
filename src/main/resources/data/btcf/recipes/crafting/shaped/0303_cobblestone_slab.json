@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:cobblestone"
+  }
+ },
+ "result": {
+  "item": "btcf:cobblestone_slab",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:cobblestone_slab"
+  }
+ ]
+}

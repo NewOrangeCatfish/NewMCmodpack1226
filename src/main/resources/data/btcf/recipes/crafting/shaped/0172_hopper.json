@@ -1,0 +1,60 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "# #",
+  "XYX",
+  " Z "
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:wooden_sidings"
+  },
+  "X": {
+   "item": "btcf:gear"
+  },
+  "Y": {
+   "tag": "btcf:wooden_pressure_plates"
+  },
+  "Z": {
+   "tag": "btcf:wooden_corners"
+  }
+ },
+ "result": {
+  "item": "btcf:hopper"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gear"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:hopper"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_corners"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_pressure_plates"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_sidings"
+   }
+  }
+ ]
+}

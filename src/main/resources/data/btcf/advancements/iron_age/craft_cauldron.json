@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/iron_age",
+  "display": {
+    "icon": {
+      "item": "btcf:cauldron"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.craft_cauldron.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.craft_cauldron.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:cauldron"
+        ],
+        "requires": [
+          "btcf:iron_age/iron_age"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

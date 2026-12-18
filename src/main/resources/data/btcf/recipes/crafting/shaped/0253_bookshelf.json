@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "XYX",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:high_efficiency_wood_sidings"
+  },
+  "X": {
+   "item": "minecraft:book"
+  },
+  "Y": {
+   "item": "minecraft:enchanted_book"
+  }
+ },
+ "result": {
+  "item": "minecraft:bookshelf"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:high_efficiency_wood_sidings"
+   }
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "C",
+  "W",
+  "C"
+ ],
+ "key": {
+  "C": {
+   "item": "btcf:fabric"
+  },
+  "W": {
+   "tag": "btcf:wools"
+  }
+ },
+ "result": {
+  "item": "btcf:padding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:fabric"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:padding"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wools"
+   }
+  }
+ ]
+}

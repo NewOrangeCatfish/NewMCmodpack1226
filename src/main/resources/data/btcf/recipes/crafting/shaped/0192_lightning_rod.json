@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "n",
+  "n",
+  "I"
+ ],
+ "key": {
+  "n": {
+   "item": "minecraft:gold_nugget"
+  },
+  "I": {
+   "item": "minecraft:gold_ingot"
+  }
+ },
+ "result": {
+  "item": "btcf:lightning_rod"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:lightning_rod"
+  }
+ ]
+}

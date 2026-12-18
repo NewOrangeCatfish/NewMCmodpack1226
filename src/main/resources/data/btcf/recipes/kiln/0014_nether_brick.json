@@ -1,0 +1,18 @@
+{
+ "type": "btcf:kiln",
+ "order": 14,
+ "input": {
+  "blocks": [
+   "btcf:unfired_nether_brick_placed"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:nether_brick"
+  }
+ ],
+ "cook_time_multiplier": 4,
+ "btcf": {
+  "source": "KilnRecipeList.addRecipes"
+ }
+}

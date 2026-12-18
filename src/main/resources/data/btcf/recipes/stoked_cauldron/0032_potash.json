@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 32,
+ "inputs": [
+  {
+   "tag": "btcf:wooden_mouldings",
+   "count": 24
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:potash"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

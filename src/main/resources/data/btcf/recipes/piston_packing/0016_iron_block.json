@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 16,
+ "inputs": [
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 9
+  }
+ ],
+ "output_block": "minecraft:iron_block",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

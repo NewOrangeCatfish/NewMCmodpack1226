@@ -1,0 +1,24 @@
+{
+ "type": "btcf:soulforge",
+ "order": 58,
+ "shaped": true,
+ "pattern": [
+  "# #",
+  "# #",
+  " # ",
+  " # "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:soulforged_steel_ingot"
+  }
+ },
+ "result": {
+  "item": "btcf:tuning_fork",
+  "count": 6,
+  "nbt": "{Note:0}"
+ },
+ "btcf": {
+  "source": "SoulforgeRecipeList.addRecipes"
+ }
+}

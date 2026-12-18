@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:end_game/killed_dragon",
+  "display": {
+    "icon": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "title": {
+      "translate": "advancements.btcf.end_game.craft_steel.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.end_game.craft_steel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:soulforged_steel_ingot"
+        ],
+        "requires": [
+          "btcf:end_game/killed_dragon"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

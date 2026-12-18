@@ -1,0 +1,42 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#",
+  "X"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:wooden_sidings"
+  },
+  "X": {
+   "tag": "btcf:wooden_mouldings"
+  }
+ },
+ "result": {
+  "item": "minecraft:oak_sign",
+  "count": 3
+ },
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_mouldings"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_sidings"
+   }
+  }
+ ]
+}

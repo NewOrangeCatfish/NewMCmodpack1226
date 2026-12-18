@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 98,
+ "inputs": [
+  {
+   "item": "btcf:potash"
+  },
+  {
+   "tag": "minecraft:wool_carpets",
+   "count": 12
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:white_carpet",
+   "count": 12
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

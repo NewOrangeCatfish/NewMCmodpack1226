@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "btcf:chisels"
+  },
+  {
+   "item": "btcf:white_stone_block"
+  }
+ ],
+ "result": {
+  "item": "btcf:white_stone_brick",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWhiteStoneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_block"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_brick"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:chisels"
+   }
+  }
+ ]
+}

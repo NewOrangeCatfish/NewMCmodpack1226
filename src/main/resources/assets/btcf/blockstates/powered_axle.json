@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "btcf:block/axle_powered"
+  },
+  "axis=z": {
+   "model": "btcf:block/axle_powered",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "btcf:block/axle_powered",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

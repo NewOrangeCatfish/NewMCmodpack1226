@@ -1,0 +1,18 @@
+{
+ "type": "btcf:saw",
+ "order": 31,
+ "input": {
+  "blocks": [
+   "minecraft:spruce_slab"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:spruce_moulding",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "SawRecipeList.addRecipes"
+ }
+}

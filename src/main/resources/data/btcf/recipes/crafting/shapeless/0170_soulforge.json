@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:nether_star"
+  },
+  {
+   "item": "btcf:soul_flux"
+  },
+  {
+   "item": "btcf:dormand_soulforge"
+  }
+ ],
+ "result": {
+  "item": "btcf:soulforge"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:dormand_soulforge"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:soul_flux"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:soulforge"
+  }
+ ]
+}

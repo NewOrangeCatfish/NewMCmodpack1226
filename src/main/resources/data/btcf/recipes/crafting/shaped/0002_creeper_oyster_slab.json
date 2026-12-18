@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:creeper_oyster_block"
+  }
+ },
+ "result": {
+  "item": "btcf:creeper_oyster_slab",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addClusteredRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:creeper_oyster_block"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:creeper_oyster_slab"
+  }
+ ]
+}

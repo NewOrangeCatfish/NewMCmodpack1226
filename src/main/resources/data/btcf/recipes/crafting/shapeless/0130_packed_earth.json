@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:dirt_slab_packed"
+  },
+  {
+   "item": "btcf:dirt_slab_packed"
+  }
+ ],
+ "result": {
+  "item": "btcf:packed_earth"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addDirtRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:dirt_slab_packed"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:packed_earth"
+  }
+ ]
+}

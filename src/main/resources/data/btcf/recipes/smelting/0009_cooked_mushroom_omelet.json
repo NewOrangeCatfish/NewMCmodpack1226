@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "btcf:raw_mushroom_omelet"
+ },
+ "result": "btcf:cooked_mushroom_omelet",
+ "experience": 0.0,
+ "cookingtime": 400,
+ "btcf": {
+  "source": "SmeltingRecipeList.addSmeltingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:raw_mushroom_omelet"
+  }
+ ]
+}

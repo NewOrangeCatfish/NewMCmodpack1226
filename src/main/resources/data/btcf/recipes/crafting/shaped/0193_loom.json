@@ -1,0 +1,54 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSW",
+  "SBG",
+  "WGW"
+ ],
+ "key": {
+  "W": {
+   "tag": "btcf:wooden_sidings"
+  },
+  "S": {
+   "item": "btcf:slats_pane"
+  },
+  "G": {
+   "item": "btcf:gear"
+  },
+  "B": {
+   "item": "btcf:belt"
+  }
+ },
+ "result": {
+  "item": "btcf:loom"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:belt"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gear"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loom"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:slats_pane"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_sidings"
+   }
+  }
+ ]
+}

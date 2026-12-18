@@ -1,0 +1,187 @@
+package io.github.neworangecatfish.btcf.heat.entity;
+
+import io.github.neworangecatfish.btcf.heat.HeatRegistry;
+import io.github.neworangecatfish.btcf.heat.block.CampfireBlock;
+import io.github.neworangecatfish.btcf.heat.logic.CampfireState;
+import io.github.neworangecatfish.btcf.heat.logic.HeatMath;
+import io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.ForgeHooks;
+import net.minecraftforge.registries.ForgeRegistries;
+
+/**
+ * Campfire logic (data/machines.json "campfire"): burn countdown, fuel x8 x2, large fire burns twice as fast, one
+ * held item that cooks in 4800 ticks at medium or large, burns after 1200 ticks at large, 5% fire spread per tick at
+ * medium and above, 1% rain extinguish per tick.
+ */
+public class CampfireBlockEntity extends BlockEntity {
+    public static final double SPREAD_CHANCE = 0.05;
+    public static final double RAIN_CHANCE = 0.01;
+
+    private final CampfireState fire = new CampfireState();
+    private ItemStack held = ItemStack.EMPTY;
+    private int cookTicks;
+    private int burnTicks;
+
+    public CampfireBlockEntity(BlockPos pos, BlockState state) {
+        super(HeatRegistry.CAMPFIRE_BE.get(), pos, state);
+    }
+
+    public CampfireState fire() { return fire; }
+    public ItemStack held() { return held; }
+    public int cookTicks() { return cookTicks; }
+
+    public void setHeld(ItemStack s) { held = s; cookTicks = 0; burnTicks = 0; setChanged(); }
+
+    /** Right click: lighter lights it, fuel feeds it, a cookable item is put on it, an empty hand takes it back. */
+    public boolean interact(Player player, InteractionHand hand) {
+        ItemStack in = player.getItemInHand(hand);
+        if (in.is(Items.FLINT_AND_STEEL) || in.is(Items.FIRE_CHARGE)) {
+            ignite();
+            if (in.is(Items.FLINT_AND_STEEL)) in.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand)); else in.shrink(1);
+            return true;
+        }
+        int vanilla = ForgeHooks.getBurnTime(in, null);
+        if (vanilla > 0) {
+            addFuel(vanilla);
+            in.shrink(1);
+            return true;
+        }
+        if (held.isEmpty() && !in.isEmpty() && level != null
+                && (HeatRecipes.findCampfire(level, in).isPresent() || in.getItem().isEdible())) {
+            setHeld(in.split(1));
+            return true;
+        }
+        if (!held.isEmpty() && in.isEmpty()) {
+            player.setItemInHand(hand, held);
+            setHeld(ItemStack.EMPTY);
+            return true;
+        }
+        return false;
+    }
+
+    public void ignite() {
+        fire.ignite();
+        refreshState();
+    }
+
+    /** @param vanillaBurn the vanilla burn time of one fuel item (not yet multiplied) */
+    public void addFuel(int vanillaBurn) {
+        fire.addFuel(HeatMath.campfireFuelAdd(vanillaBurn));
+        refreshState();
+    }
+
+    public void refreshState() {
+        if (level == null) return;
+        BlockState st = getBlockState();
+        if (st.getBlock() instanceof CampfireBlock && st.getValue(CampfireBlock.LEVEL) != fire.level()) {
+            level.setBlock(worldPosition, st.setValue(CampfireBlock.LEVEL, fire.level()), 3);
+        }
+        setChanged();
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        tag.putBoolean("Lit", fire.lit());
+        tag.putInt("Burn", fire.burn());
+        tag.putInt("SinceLit", fire.sinceLit());
+        tag.putInt("Smoulder", fire.smoulder());
+        tag.putInt("CookTicks", cookTicks);
+        tag.putInt("BurnTicks", burnTicks);
+        if (!held.isEmpty()) tag.put("Held", held.save(new CompoundTag()));
+    }
+
+    @Override
+    public void load(CompoundTag tag) {
+        super.load(tag);
+        fire.load(tag.getBoolean("Lit"), tag.getInt("Burn"), tag.getInt("SinceLit"), tag.getInt("Smoulder"));
+        cookTicks = tag.getInt("CookTicks");
+        burnTicks = tag.getInt("BurnTicks");
+        held = tag.contains("Held") ? ItemStack.of(tag.getCompound("Held")) : ItemStack.EMPTY;
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, CampfireBlockEntity be) {
+        if (!(level instanceof ServerLevel sl)) return;
+        be.tickOnce(sl, pos);
+    }
+
+    /** One tick of the whole campfire. Public so GameTests can run it. */
+    public void tickOnce(ServerLevel sl, BlockPos pos) {
+        int before = fire.level();
+        if (fire.lit() && sl.isRainingAt(pos.above()) && sl.random.nextDouble() < RAIN_CHANCE) {
+            fire.extinguish();
+            sl.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 1.0F);
+        }
+        fire.tick();
+        if (fire.level() >= 2 && sl.random.nextDouble() < SPREAD_CHANCE) trySpread(sl, pos);
+        tickCooking(sl);
+        if (fire.level() != before) refreshState();
+        if (sl.getGameTime() % 40 == 0) setChanged();
+    }
+
+    private void tickCooking(ServerLevel sl) {
+        if (held.isEmpty() || !fire.canCook()) {
+            if (cookTicks > 0) cookTicks = 0;
+            if (burnTicks > 0) burnTicks = 0;
+            return;
+        }
+        if (fire.level() == 3) {
+            Item burned = burnedMeat();
+            if (burned != null && held.getItem() != burned && held.getItem().isEdible()) {
+                if (++burnTicks >= CampfireState.FOOD_BURN_TICKS) {
+                    held = new ItemStack(burned, held.getCount());
+                    burnTicks = 0;
+                    cookTicks = 0;
+                }
+                return;
+            }
+        }
+        Optional<ItemStack> result = HeatRecipes.findCampfire(sl, held);
+        if (result.isPresent()) {
+            if (++cookTicks >= CampfireState.COOK_TICKS) {
+                held = result.get();
+                cookTicks = 0;
+                burnTicks = 0;
+            }
+        } else {
+            cookTicks = 0;
+        }
+    }
+
+    private static Item burnedMeat() {
+        Item i = ForgeRegistries.ITEMS.getValue(new ResourceLocation("btcf", "burned_meat"));
+        return (i == null || i == Items.AIR) ? null : i;
+    }
+
+    /** Medium and large fire may set a flammable neighbour alight (placing fire in an air block beside it). */
+    private void trySpread(ServerLevel sl, BlockPos pos) {
+        Direction d = Direction.getRandom(sl.random);
+        BlockPos target = pos.relative(d);
+        if (!sl.isEmptyBlock(target)) return;
+        for (Direction n : Direction.values()) {
+            BlockPos np = target.relative(n);
+            if (np.equals(pos)) continue;
+            if (sl.getBlockState(np).isFlammable(sl, np, n.getOpposite())) {
+                sl.setBlock(target, Blocks.FIRE.defaultBlockState(), 3);
+                return;
+            }
+        }
+    }
+}

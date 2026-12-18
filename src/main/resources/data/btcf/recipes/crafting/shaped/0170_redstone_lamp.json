@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "RRR",
+  "RGR",
+  "RXR"
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "X": {
+   "item": "btcf:redstone_latch"
+  },
+  "G": {
+   "item": "btcf:wicker_block"
+  }
+ },
+ "result": {
+  "item": "minecraft:redstone_lamp"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:redstone_latch"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wicker_block"
+  }
+ ]
+}

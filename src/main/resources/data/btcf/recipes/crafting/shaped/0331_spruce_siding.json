@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  " X "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:spruce_siding"
+  },
+  "X": {
+   "item": "btcf:spruce_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:spruce_siding",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:spruce_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:spruce_siding"
+  }
+ ]
+}

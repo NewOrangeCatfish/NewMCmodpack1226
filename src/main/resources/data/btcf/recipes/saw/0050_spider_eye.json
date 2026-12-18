@@ -1,0 +1,18 @@
+{
+ "type": "btcf:saw",
+ "order": 50,
+ "input": {
+  "blocks": [
+   "btcf:spider_eye_slab"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:spider_eye",
+   "count": 4
+  }
+ ],
+ "btcf": {
+  "source": "SawRecipeList.addRecipes"
+ }
+}

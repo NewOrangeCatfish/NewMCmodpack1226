@@ -1,0 +1,39 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "btcf:cooked_potatoes"
+  },
+  {
+   "item": "btcf:cooked_carrot"
+  },
+  {
+   "item": "minecraft:cooked_porkchop"
+  }
+ ],
+ "result": {
+  "item": "btcf:pork_dinner",
+  "count": 3
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:cooked_carrot"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:pork_dinner"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:cooked_potatoes"
+   }
+  }
+ ]
+}

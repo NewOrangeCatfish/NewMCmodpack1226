@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:vertical_wind_mill"
+  }
+ ],
+ "result": {
+  "item": "btcf:wind_mill_blade"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:vertical_wind_mill"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wind_mill_blade"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:diamond"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.find_diamonds.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.find_diamonds.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "minecraft:diamond"
+        ],
+        "requires": [
+          "btcf:getting_started/craft_iron_chisel"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

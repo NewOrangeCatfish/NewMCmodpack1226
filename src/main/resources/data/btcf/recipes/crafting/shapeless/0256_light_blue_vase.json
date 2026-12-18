@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "forge:dyes/light_blue"
+  },
+  {
+   "item": "btcf:vase"
+  }
+ ],
+ "result": {
+  "item": "btcf:light_blue_vase"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addDyeRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:light_blue_vase"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:vase"
+  }
+ ]
+}

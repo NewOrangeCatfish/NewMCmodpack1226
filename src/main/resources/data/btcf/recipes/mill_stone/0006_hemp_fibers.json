@@ -1,0 +1,18 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 6,
+ "inputs": [
+  {
+   "item": "btcf:hemp"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:hemp_fibers",
+   "count": 4
+  }
+ ],
+ "btcf": {
+  "source": "MillstoneRecipeList.addRecipes"
+ }
+}

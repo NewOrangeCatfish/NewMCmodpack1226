@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:getting_started/find_string",
+  "display": {
+    "icon": {
+      "item": "minecraft:stone_axe"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.craft_stone_axe.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.craft_stone_axe.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "minecraft:stone_axe"
+        ],
+        "requires": [
+          "btcf:getting_started/find_string"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

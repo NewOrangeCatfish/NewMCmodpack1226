@@ -1,0 +1,34 @@
+{
+  "parent": "btcf:automation/cure_villager",
+  "display": {
+    "icon": {
+      "item": "minecraft:milk_bucket"
+    },
+    "title": {
+      "translate": "advancements.btcf.automation.toss_the_milk.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.automation.toss_the_milk.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "toss_the_milk",
+        "requires": [
+          "btcf:automation/cure_villager"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

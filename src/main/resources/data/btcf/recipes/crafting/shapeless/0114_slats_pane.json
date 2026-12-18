@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:legacy_slats"
+  }
+ ],
+ "result": {
+  "item": "btcf:slats_pane"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addPaneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:legacy_slats"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:slats_pane"
+  }
+ ]
+}

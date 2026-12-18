@@ -1,0 +1,17 @@
+{
+ "type": "btcf:cauldron",
+ "order": 103,
+ "inputs": [
+  {
+   "item": "btcf:raw_egg"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:hard_boiled_egg"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

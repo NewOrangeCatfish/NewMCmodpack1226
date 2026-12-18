@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:loose_snow_slab"
+  },
+  {
+   "item": "btcf:loose_snow_slab"
+  }
+ ],
+ "result": {
+  "item": "btcf:loose_snow"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSnowRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_snow"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_snow_slab"
+  }
+ ]
+}

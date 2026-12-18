@@ -1,0 +1,17 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 7,
+ "inputs": [
+  {
+   "item": "minecraft:leather"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:scoured_leather"
+  }
+ ],
+ "btcf": {
+  "source": "MillstoneRecipeList.addRecipes"
+ }
+}

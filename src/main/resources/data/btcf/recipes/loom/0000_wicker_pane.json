@@ -1,0 +1,18 @@
+{
+ "type": "btcf:loom",
+ "order": 0,
+ "inputs": [
+  {
+   "item": "minecraft:sugar_cane",
+   "count": 4
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:wicker_pane"
+  }
+ ],
+ "btcf": {
+  "source": "LoomRecipeList.addRecipes"
+ }
+}

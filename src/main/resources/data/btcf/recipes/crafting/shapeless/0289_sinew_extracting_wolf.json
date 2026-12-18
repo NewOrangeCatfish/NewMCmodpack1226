@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:cooked_wolf_chop"
+  },
+  {
+   "item": "btcf:cooked_wolf_chop"
+  },
+  {
+   "item": "btcf:sharp_stone"
+  }
+ ],
+ "result": {
+  "item": "btcf:sinew_extracting_wolf"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:cooked_wolf_chop"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sharp_stone"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sinew_extracting_wolf"
+  }
+ ]
+}

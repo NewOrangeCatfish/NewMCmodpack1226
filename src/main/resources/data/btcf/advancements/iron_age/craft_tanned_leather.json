@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:iron_age/craft_cauldron",
+  "display": {
+    "icon": {
+      "item": "minecraft:leather"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.craft_tanned_leather.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.craft_tanned_leather.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:tanned_leather"
+        ],
+        "requires": [
+          "btcf:iron_age/craft_cauldron",
+          "btcf:iron_age/find_dung"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

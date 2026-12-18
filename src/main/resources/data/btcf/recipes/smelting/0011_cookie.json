@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "btcf:unbaked_cookies"
+ },
+ "result": {
+  "item": "minecraft:cookie",
+  "count": 8
+ },
+ "experience": 0.0,
+ "cookingtime": 400,
+ "btcf": {
+  "source": "SmeltingRecipeList.addSmeltingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:unbaked_cookies"
+  }
+ ]
+}

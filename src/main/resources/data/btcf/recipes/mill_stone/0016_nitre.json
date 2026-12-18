@@ -1,0 +1,18 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 16,
+ "inputs": [
+  {
+   "item": "minecraft:creeper_head"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:nitre",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "MillstoneRecipeList.addRecipes"
+ }
+}

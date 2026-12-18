@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "btcf:bellows",
+    "btcf:campfire",
     "btcf:saw",
     "btcf:hopper"
   ]

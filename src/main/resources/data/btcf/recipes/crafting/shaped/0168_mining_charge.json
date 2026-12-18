@@ -1,0 +1,41 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "XYX",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:dynamite"
+  },
+  "X": {
+   "item": "btcf:rope"
+  },
+  "Y": {
+   "item": "minecraft:slime_ball"
+  }
+ },
+ "result": {
+  "item": "btcf:mining_charge",
+  "count": 3
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:dynamite"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mining_charge"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:rope"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "type": "btcf:log_chopping",
+ "order": 5,
+ "input": {
+  "item": "btcf:blood_wood_log"
+ },
+ "result": {
+  "item": "btcf:blood_wood_planks",
+  "count": 2
+ },
+ "secondary_outputs": [
+  {
+   "item": "btcf:blood_wood_bark"
+  },
+  {
+   "item": "btcf:soul_dust",
+   "count": 2
+  }
+ ],
+ "result_low_quality": {
+  "item": "minecraft:stick",
+  "count": 2
+ },
+ "secondary_outputs_low_quality": [
+  {
+   "item": "btcf:blood_wood_bark"
+  },
+  {
+   "item": "btcf:saw_dust",
+   "count": 2
+  },
+  {
+   "item": "btcf:soul_dust",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_until_achievement": "CRAFT_SAW"
+  },
+  "source": "CraftingRecipeList.addLogChoppingRecipes"
+ }
+}

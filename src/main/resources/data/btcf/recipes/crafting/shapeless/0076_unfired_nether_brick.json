@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:nether_sludge"
+  }
+ ],
+ "result": {
+  "item": "btcf:unfired_nether_brick"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseNetherBrickRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nether_sludge"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:unfired_nether_brick"
+  }
+ ]
+}

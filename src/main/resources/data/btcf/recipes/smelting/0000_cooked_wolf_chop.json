@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "btcf:raw_wolf_chop"
+ },
+ "result": "btcf:cooked_wolf_chop",
+ "experience": 0.0,
+ "cookingtime": 400,
+ "btcf": {
+  "source": "SmeltingRecipeList.addSmeltingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:raw_wolf_chop"
+  }
+ ]
+}

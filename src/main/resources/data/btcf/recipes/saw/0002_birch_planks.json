@@ -1,0 +1,28 @@
+{
+ "type": "btcf:saw",
+ "order": 2,
+ "input": {
+  "blocks": [
+   "minecraft:birch_log"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:birch_planks",
+   "count": 4
+  },
+  {
+   "item": "btcf:saw_dust",
+   "count": 2
+  },
+  {
+   "item": "btcf:birch_bark"
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "SawRecipeList.addRecipes"
+ }
+}

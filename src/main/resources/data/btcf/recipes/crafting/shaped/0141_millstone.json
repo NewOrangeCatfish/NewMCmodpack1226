@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "YYY",
+  "YYY",
+  "YXY"
+ ],
+ "key": {
+  "X": {
+   "item": "btcf:gear"
+  },
+  "Y": {
+   "tag": "btcf:stone_brick_items"
+  }
+ },
+ "result": {
+  "item": "btcf:millstone"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addMechanicalRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gear"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:millstone"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:stone_brick_items"
+   }
+  }
+ ]
+}

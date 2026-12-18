@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:extras/possess_entity",
+  "display": {
+    "icon": {
+      "item": "minecraft:cooked_porkchop"
+    },
+    "title": {
+      "translate": "advancements.btcf.extras.possess_pig.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.extras.possess_pig.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "possession",
+        "facts": {
+          "entity": "minecraft:pig"
+        },
+        "requires": [
+          "btcf:extras/possess_entity"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

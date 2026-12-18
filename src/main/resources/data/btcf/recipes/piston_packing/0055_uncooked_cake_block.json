@@ -1,0 +1,33 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 55,
+ "inputs": [
+  {
+   "item": "minecraft:sugar",
+   "count": 3
+  },
+  {
+   "item": "minecraft:milk_bucket"
+  },
+  {
+   "item": "minecraft:milk_bucket"
+  },
+  {
+   "item": "btcf:flour",
+   "count": 3
+  },
+  {
+   "item": "btcf:raw_egg"
+  }
+ ],
+ "output_block": "btcf:uncooked_cake_block",
+ "secondary_outputs": [
+  {
+   "item": "minecraft:bucket",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}
