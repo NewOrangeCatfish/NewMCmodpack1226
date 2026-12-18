@@ -42,8 +42,9 @@ import net.minecraftforge.registries.ForgeRegistries;
  * explosions when a stoked cook completes with explosives inside.
  */
 public abstract class VesselBlockEntity extends RandomizableContainerBlockEntity {
-    public static final int SLOTS = 27;
-    public static final int OUTPUT_FIRST = 9;
+    /** BTW stores 27 slots but only the first 9 (3x3) are reachable and used; we keep exactly those. */
+    public static final int SLOTS = 9;
+    public static final int OUTPUT_FIRST = 0;
     public static final int TIP_EJECT = 8;
 
     protected NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
@@ -64,7 +65,14 @@ public abstract class VesselBlockEntity extends RandomizableContainerBlockEntity
     @Override public int getContainerSize() { return SLOTS; }
     @Override protected NonNullList<ItemStack> getItems() { return items; }
     @Override protected void setItems(NonNullList<ItemStack> list) { items = list; }
-    @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return new VesselMenu(id, inv, this); }
+    /** Synced to the screen: cook progress scaled to 0..1000. */
+    private final net.minecraft.world.inventory.ContainerData data = new net.minecraft.world.inventory.ContainerData() {
+        @Override public int get(int i) { return cook.progress() * 1000 / HeatMath.VESSEL_PROGRESS_NEEDED; }
+        @Override public void set(int i, int v) { }
+        @Override public int getCount() { return 1; }
+    };
+
+    @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return new VesselMenu(id, inv, this, data, isCrucible()); }
 
     @Override
     public boolean stillValid(Player player) {
@@ -170,16 +178,15 @@ public abstract class VesselBlockEntity extends RandomizableContainerBlockEntity
         return level == null ? Optional.empty() : HeatRecipes.findVessel(level, system, items);
     }
 
-    /** True when all outputs fit in slots 9..26 (simulated on a copy). */
-    protected boolean outputsFit(List<ItemStack> outputs) {
-        NonNullList<ItemStack> copy = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
-        for (int i = 0; i < SLOTS; i++) copy.set(i, items.get(i).copy());
-        for (ItemStack o : outputs) if (!insert(copy, o.copy())) return false;
-        return true;
-    }
-
+    /** Outputs go into the 9 slots; what does not fit is thrown out above the vessel (as BTW does). */
     protected void insertOutputs(List<ItemStack> outputs) {
-        for (ItemStack o : outputs) insert(items, o.copy());
+        for (ItemStack o : outputs) {
+            ItemStack rest = o.copy();
+            insert(items, rest);
+            if (!rest.isEmpty() && level != null) {
+                net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1.1, worldPosition.getZ() + 0.5, rest);
+            }
+        }
     }
 
     private static boolean insert(List<ItemStack> inv, ItemStack stack) {

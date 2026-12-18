@@ -76,7 +76,7 @@ public final class HeatRegistry {
                     .requiresCorrectToolForDrops()));
     public static final RegistryObject<Block> SOULFORGE = block("soulforge", () -> new SoulforgeBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5F, 6.0F).sound(SoundType.ANVIL)
-                    .requiresCorrectToolForDrops()));
+                    .requiresCorrectToolForDrops().noOcclusion()));
 
     public static final RegistryObject<BlockEntityType<CauldronBlockEntity>> CAULDRON_BE = BLOCK_ENTITIES.register("cauldron",
             () -> BlockEntityType.Builder.of(CauldronBlockEntity::new, CAULDRON.get()).build(null));
@@ -87,8 +87,14 @@ public final class HeatRegistry {
     public static final RegistryObject<BlockEntityType<OvenBlockEntity>> OVEN_BE = BLOCK_ENTITIES.register("oven",
             () -> BlockEntityType.Builder.of(OvenBlockEntity::new, OVEN.get()).build(null));
 
+    public static final RegistryObject<BlockEntityType<io.github.neworangecatfish.btcf.heat.entity.SoulforgeBlockEntity>> SOULFORGE_BE = BLOCK_ENTITIES.register("soulforge",
+            () -> BlockEntityType.Builder.of(io.github.neworangecatfish.btcf.heat.entity.SoulforgeBlockEntity::new, SOULFORGE.get()).build(null));
+
     public static final RegistryObject<MenuType<VesselMenu>> VESSEL_MENU = MENUS.register("vessel",
-            () -> IForgeMenuType.create((id, inv, buf) -> new VesselMenu(id, inv)));
+            () -> IForgeMenuType.create((id, inv, buf) -> {
+                buf.readBlockPos();
+                return new VesselMenu(id, inv, buf.readBoolean());
+            }));
     public static final RegistryObject<MenuType<OvenMenu>> OVEN_MENU = MENUS.register("oven",
             () -> IForgeMenuType.create((id, inv, buf) -> new OvenMenu(id, inv)));
     public static final RegistryObject<MenuType<SoulforgeMenu>> SOULFORGE_MENU = MENUS.register("soulforge",
