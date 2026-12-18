@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "btcf:block/blood_wood_log_top",
+  "side": "btcf:block/blood_wood_log_top"
+ }
+}

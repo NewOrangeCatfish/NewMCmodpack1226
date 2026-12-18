@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "btcf:block/screw_pump",
+  "top": "btcf:block/screw_pump_top",
+  "bottom": "btcf:block/screw_pump_bottom"
+ }
+}
