@@ -1,0 +1,10 @@
+{
+  "type": "btcf:saw",
+  "block": "#minecraft:acacia_logs",
+  "results": [
+    {
+      "item": "minecraft:acacia_planks",
+      "count": 4
+    }
+  ]
+}

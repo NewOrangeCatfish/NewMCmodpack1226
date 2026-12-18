@@ -1,0 +1,18 @@
+{
+  "block.btcf.millstone": "Millstone",
+  "block.btcf.saw": "Saw",
+  "block.btcf.turntable": "Turntable",
+  "block.btcf.hopper": "Hopper",
+  "block.btcf.block_dispenser": "Block Dispenser",
+  "block.btcf.detector_block": "Detector Block",
+  "block.btcf.detector_logic": "Detector Logic",
+  "block.btcf.lens": "Lens",
+  "block.btcf.buddy_block": "Buddy Block",
+  "block.btcf.light_block": "Light Block",
+  "container.btcf.millstone": "Millstone",
+  "container.btcf.hopper": "Hopper",
+  "container.btcf.block_dispenser": "Block Dispenser",
+  "message.btcf.turntable_setting": "Turntable: %s ticks per turn",
+  "death.attack.btcf.saw": "%1$s was cut by a saw",
+  "death.attack.btcf.saw.player": "%1$s was cut by a saw whilst fighting %2$s"
+}

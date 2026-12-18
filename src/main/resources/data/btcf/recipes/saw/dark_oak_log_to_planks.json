@@ -1,0 +1,10 @@
+{
+  "type": "btcf:saw",
+  "block": "#minecraft:dark_oak_logs",
+  "results": [
+    {
+      "item": "minecraft:dark_oak_planks",
+      "count": 4
+    }
+  ]
+}

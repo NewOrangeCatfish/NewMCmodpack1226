@@ -1,0 +1,79 @@
+package io.github.neworangecatfish.btcf.machine.block;
+
+import io.github.neworangecatfish.btcf.machine.MachineRegistry;
+import io.github.neworangecatfish.btcf.machine.MechanicalConsumer;
+import io.github.neworangecatfish.btcf.machine.entity.MillstoneBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.network.NetworkHooks;
+
+/** Mill stone: grinds one item at a time while it gets mechanical power from above or below. */
+public class MillstoneBlock extends BaseEntityBlock implements MechanicalConsumer {
+    public MillstoneBlock(Properties properties) {
+        super(properties);
+        registerDefaultState(stateDefinition.any().setValue(MECH_ON, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
+        builder.add(MECH_ON);
+    }
+
+    @Override
+    public boolean canInputAxlePowerFrom(BlockState state, Direction face) {
+        return face == Direction.UP || face == Direction.DOWN;
+    }
+
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new MillstoneBlockEntity(pos, state);
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide ? null : createTickerHelper(type, MachineRegistry.MILLSTONE_BE.get(), MillstoneBlockEntity::serverTick);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+        if (level.getBlockEntity(pos) instanceof MenuProvider provider && player instanceof ServerPlayer sp) {
+            NetworkHooks.openScreen(sp, provider, pos);
+        }
+        return InteractionResult.CONSUME;
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.is(newState.getBlock())) {
+            if (level.getBlockEntity(pos) instanceof MillstoneBlockEntity be) {
+                Containers.dropContents(level, pos, be);
+            }
+            super.onRemove(state, level, pos, newState, moved);
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "btcf:millstone",
+    "btcf:turntable",
+    "btcf:block_dispenser",
+    "btcf:detector_block",
+    "btcf:lens",
+    "btcf:buddy_block"
+  ]
+}

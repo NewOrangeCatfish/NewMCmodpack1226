@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=down,mech_on=false": {
+      "model": "btcf:block/saw",
+      "x": 90
+    },
+    "facing=down,mech_on=true": {
+      "model": "btcf:block/saw_powered",
+      "x": 90
+    },
+    "facing=up,mech_on=false": {
+      "model": "btcf:block/saw",
+      "x": 270
+    },
+    "facing=up,mech_on=true": {
+      "model": "btcf:block/saw_powered",
+      "x": 270
+    },
+    "facing=north,mech_on=false": {
+      "model": "btcf:block/saw"
+    },
+    "facing=north,mech_on=true": {
+      "model": "btcf:block/saw_powered"
+    },
+    "facing=south,mech_on=false": {
+      "model": "btcf:block/saw",
+      "y": 180
+    },
+    "facing=south,mech_on=true": {
+      "model": "btcf:block/saw_powered",
+      "y": 180
+    },
+    "facing=west,mech_on=false": {
+      "model": "btcf:block/saw",
+      "y": 270
+    },
+    "facing=west,mech_on=true": {
+      "model": "btcf:block/saw_powered",
+      "y": 270
+    },
+    "facing=east,mech_on=false": {
+      "model": "btcf:block/saw",
+      "y": 90
+    },
+    "facing=east,mech_on=true": {
+      "model": "btcf:block/saw_powered",
+      "y": 90
+    }
+  }
+}

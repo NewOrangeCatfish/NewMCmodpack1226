@@ -1,0 +1,10 @@
+{
+  "type": "btcf:saw",
+  "block": "#minecraft:jungle_logs",
+  "results": [
+    {
+      "item": "minecraft:jungle_planks",
+      "count": 4
+    }
+  ]
+}

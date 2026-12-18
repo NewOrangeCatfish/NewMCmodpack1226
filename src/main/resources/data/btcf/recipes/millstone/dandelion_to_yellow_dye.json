@@ -1,0 +1,12 @@
+{
+  "type": "btcf:millstone",
+  "input": {
+    "item": "minecraft:dandelion"
+  },
+  "results": [
+    {
+      "item": "minecraft:yellow_dye",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "btcf:saw",
+  "block": "#minecraft:mangrove_logs",
+  "results": [
+    {
+      "item": "minecraft:mangrove_planks",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "btcf:saw",
+  "block": "#minecraft:spruce_logs",
+  "results": [
+    {
+      "item": "minecraft:spruce_planks",
+      "count": 4
+    }
+  ]
+}

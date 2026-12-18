@@ -1,0 +1,12 @@
+{
+  "type": "btcf:millstone",
+  "input": {
+    "item": "minecraft:poppy"
+  },
+  "results": [
+    {
+      "item": "minecraft:red_dye",
+      "count": 2
+    }
+  ]
+}
