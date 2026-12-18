@@ -53,3 +53,6 @@ Pure logic with JUnit (`HeatMathTest`, 15 tests): fire factor, cook ticks, explo
 - Full `./gradlew build` on the merged branch: `BUILD SUCCESSFUL`, `JUnit: 41 tests, 41 passed`; `tools/run_gametests.sh`: `All 66 required tests passed` (27 new; includes `cauldronRunsDatapackRecipe`, which runs a recipe loaded from `data/btcf/recipes`). Merge with `dev` had conflicts only in `BtcfMod`, the language file and the pickaxe tag; all three kept both sides.
 - A `Tunnel failed, got: 403` line for `files.minecraftforge.net` in the GameTest log is harmless (update check). (ran)
 - Feature rows flipped to `needs-playtest` in `docs/features/blocks.tsv`: Kiln, Soulforge, Hibachi, Cauldron, Bellows, Crucible, Campfire, Brick Oven (headless tests passed, look and GUI need a person).
+
+## Campfire check against BTW source (round 2)
+(read) `CampfireTileEntity`: cooking (medium+, 4800) and burning (large only, 1200, any held item that is not burned meat) are separate counters. Large fire burning food is intended. Fixed here: independent counters, blaze hysteresis strictly above 2400, rain extinguish without smoulder, first light sets burn 3200. (ran) JUnit `campfireRainPutsOutWithoutSmouldering`, GameTest `campfireLargeFireBurnsHeldFoodAfter1200`.
