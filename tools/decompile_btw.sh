@@ -35,7 +35,21 @@ fi
 
 rm -rf "$W/jar" "$W/src"; mkdir -p "$W/jar" "$W/src"
 unzip -q -o "$JAR" -d "$W/jar"
-"$JAVA" -jar "$VF" -e="$W/jar" "$W/jar/btw" "$W/src" > "$W/decompile.log" 2>&1
+# Optional Yarn remap (REMAP=0 to skip). On failure we keep intermediary names and say so.
+SRCJAR="$W/jar"
+if [ "${REMAP:-1}" = 1 ]; then
+  if BTW_VER="$BTW_VER" "$ROOT/tools/remap_btw.sh"; then
+    rm -rf "$W/jar-named"; mkdir -p "$W/jar-named"
+    unzip -q -o "$W/btw-named.jar" -d "$W/jar-named"
+    SRCJAR="$W/jar-named"
+    echo "names: yarn (remapped)"
+  else
+    echo "names: intermediary (remap failed, see work/remap.log)"
+  fi
+else
+  echo "names: intermediary (REMAP=0)"
+fi
+"$JAVA" -jar "$VF" -e="$SRCJAR" "$SRCJAR/btw" "$W/src" > "$W/decompile.log" 2>&1
 echo "classes decompiled: $(find "$W/src" -name '*.java' | wc -l)"
 echo "lines: $(find "$W/src" -name '*.java' -print0 | xargs -0 cat | wc -l)"
 echo "vanilla patches (read only): $(ls "$W/jar"/output-*-release.patch)"
