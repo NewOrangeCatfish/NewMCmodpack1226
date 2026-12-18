@@ -364,6 +364,8 @@ def files():
         f[ADV_DIR / (k + ".json")] = json.dumps(v, indent=2) + "\n"
     f[LANG] = merged_lang(lang)
     for name, members in TAG_MEMBERS.items():
+        if not members:
+            continue  # empty here means "not ours": tools/extract_tags.py (BTWTags members) writes those tag files
         f[TAG_DIR / (name + ".json")] = json.dumps({"replace": False, "values": members}, indent=2) + "\n"
     f[EVENT_DOC] = event_doc(d, events)
     return f
