@@ -33,43 +33,43 @@ todo	Chat Messages	tile.beacon.unknown	Your respawn failed for an unknown reason
 todo	Chat Messages	tile.bed.sleepImpossible	You are too troubled to rest here
 todo	Chat Messages	tile.fcBlockHandCrank.playerExhausted	You're too exhausted for manual labor
 todo	Chat Messages	item.enchantedBook.languageUnfamiliar	The language of this text is unfamiliar to you
-todo	Chat Messages	message.death.newSpawn	You have been cast to the winds...
-todo	Chat Messages	message.death.newSpawnNearPlayers	You have been cast to the winds, but someone seems to be near...
-todo	Chat Messages	message.death.oldSpawn	This area feels familiar...
+done	Chat Messages	message.death.newSpawn	You have been cast to the winds...
+done	Chat Messages	message.death.newSpawnNearPlayers	You have been cast to the winds, but someone seems to be near...
+done	Chat Messages	message.death.oldSpawn	This area feels familiar...
 todo	Chat Messages	message.worldSpawn.failed	Could not create a valid world spawn. Create a new world with a different seed, or continue at your own risk.
 todo	Chat Messages	chat.type.local	[Local] <%s> %s
-todo	Chat Messages	chat.type.global	[Global] <%s> %s
+done	Chat Messages	chat.type.global	[Global] <%s> %s
 todo	Death Messages	death.attack.fcSaw	%1$s rests in pieces
 todo	Death Messages	death.attack.fcChoppingBlock	%1$s was put on the chopping block
 todo	Death Messages	death.attack.fcGroth	%1$s became one with the Groth
 todo	Death Messages	death.attack.fcGrothSpores	%1$s succumbed to the Groth menace
 todo	Death Messages	death.attack.fcMelon	%1$s was smothered in melons
 todo	Death Messages	death.attack.fcPumpkin	%1$s took wearing a pumpkin a bit too far
-todo	Death Messages	death.attack.fcGloom	%1$s was consumed by the darkness
+ported-differently	Death Messages	death.attack.fcGloom	%1$s was consumed by the darkness
 todo	Status effects	status.invalid	Invalid
-todo	Status effects	status.gloom.gloom	Gloom
-todo	Status effects	status.gloom.dread	Dread
-todo	Status effects	status.gloom.terror	Terror
-todo	Status effects	status.hunger.peckish	Peckish
-todo	Status effects	status.hunger.hungry	Hungry
-todo	Status effects	status.hunger.famished	Famished
-todo	Status effects	status.hunger.emaciated	Emaciated
-todo	Status effects	status.hunger.starving	Starving
-todo	Status effects	status.health.hurt	Hurt
-todo	Status effects	status.health.injured	Injured
-todo	Status effects	status.health.wounded	Wounded
-todo	Status effects	status.health.crippled	Crippled
-todo	Status effects	status.health.dying	Dying
-todo	Status effects	status.fat.plump	Plump
-todo	Status effects	status.fat.chubby	Chubby
-todo	Status effects	status.fat.fat	Fat
-todo	Status effects	status.fat.obese	Obese
+done	Status effects	status.gloom.gloom	Gloom
+done	Status effects	status.gloom.dread	Dread
+done	Status effects	status.gloom.terror	Terror
+done	Status effects	status.hunger.peckish	Peckish
+done	Status effects	status.hunger.hungry	Hungry
+done	Status effects	status.hunger.famished	Famished
+done	Status effects	status.hunger.emaciated	Emaciated
+done	Status effects	status.hunger.starving	Starving
+done	Status effects	status.health.hurt	Hurt
+done	Status effects	status.health.injured	Injured
+done	Status effects	status.health.wounded	Wounded
+done	Status effects	status.health.crippled	Crippled
+done	Status effects	status.health.dying	Dying
+done	Status effects	status.fat.plump	Plump
+done	Status effects	status.fat.chubby	Chubby
+done	Status effects	status.fat.fat	Fat
+done	Status effects	status.fat.obese	Obese
 todo	Commands	commands.difficulty.usage	/difficulty [new difficulty]
-todo	Commands	commands.difficulty.unknown	Unrecognized difficulty mode
-todo	Commands	commands.difficulty.current	Current difficulty mode is
-todo	Commands	commands.difficulty.set	Set difficulty mode to
+done	Commands	commands.difficulty.unknown	Unrecognized difficulty mode
+done	Commands	commands.difficulty.current	Current difficulty mode is
+done	Commands	commands.difficulty.set	Set difficulty mode to
 todo	Commands	commands.global.usage	/g or /global <your message ...>
-todo	Commands	command.serverLoc.current	Current Location
+done	Commands	command.serverLoc.current	Current Location
 todo	Commands	command.serverLoc.usage	/loc
 todo	Commands	command.time.currentWorldTime	Current Overworld Time
 todo	Commands	command.time.totalWorldTime	Total Overworld Time
@@ -93,20 +93,20 @@ todo	Menu strings	deathScreen.respawnNearby	Respawn Nearby
 todo	Menu strings	options.lock_difficulty	Lock World Difficulty
 todo	Menu strings	options.lock_difficulty.warning	Are you sure you want to lock the difficulty of this world? You will never be able to change it again.
 todo	Menu strings	options.borderlessFullscreen	Borderless Fullscreen
-todo	Menu strings	difficulty.btw.standard.name	Standard
+done	Menu strings	difficulty.btw.standard.name	Standard
 todo	Menu strings	difficulty.btw.standard.description	The standard experience.
 todo	Menu strings	difficulty.btw.standard.description2	Recommended for those looking
 todo	Menu strings	difficulty.btw.standard.description3	for a moderate challenge.
-todo	Menu strings	difficulty.btw.relaxed.name	Relaxed
+done	Menu strings	difficulty.btw.relaxed.name	Relaxed
 todo	Menu strings	difficulty.btw.relaxed.description	A more relaxed experience.
 todo	Menu strings	difficulty.btw.relaxed.description2	Recommended for those looking
 todo	Menu strings	difficulty.btw.relaxed.description3	for lower pressure survival.
-todo	Menu strings	difficulty.btw.hostile.name	Hostile
+done	Menu strings	difficulty.btw.hostile.name	Hostile
 todo	Menu strings	difficulty.btw.hostile.description	A much more difficult experience.
 todo	Menu strings	difficulty.btw.hostile.description2	Recommended for those looking
 todo	Menu strings	difficulty.btw.hostile.description3	for the greatest challenge.
-todo	Menu strings	difficulty.btw.hostile_restricted.name	Hostile
-todo	Menu strings	difficulty.btw.classic.name	Classic
+ported-differently	Menu strings	difficulty.btw.hostile_restricted.name	Hostile
+done	Menu strings	difficulty.btw.classic.name	Classic
 todo	Menu strings	difficulty.btw.classic.description	The old-school BTW experience.
 todo	Menu strings	difficulty.btw.classic.description2	Returns BTW to its tech roots.
 todo	Menu strings	difficulty.btw.classic.description3	Provides little survival challenge.
