@@ -1,0 +1,5 @@
+{
+  "type": "forge:remove_spawns",
+  "biomes": ["minecraft:swamp", "minecraft:jungle", "minecraft:sparse_jungle", "minecraft:bamboo_jungle"],
+  "entity_types": ["minecraft:sheep", "minecraft:cow"]
+}
