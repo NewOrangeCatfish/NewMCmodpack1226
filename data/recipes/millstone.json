@@ -1,0 +1,368 @@
+{
+ "system": "millstone",
+ "description": "Mill stone recipes (grinding).",
+ "semantics": [
+  "Same bulk matching rules as cauldron (read)."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.MillstoneRecipeList"
+ ],
+ "row_count": 19,
+ "distinct_call_sites": 19,
+ "rows": [
+  {
+   "inputs": [
+    {
+     "block": "vanilla:red_flower",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:dyes",
+     "count": 2,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:yellow_flower",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:dyes",
+     "count": 2,
+     "meta": 11
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:cocoaBeans",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:dyes",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:wheat",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:flour",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:wheat",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:flour",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:sugarcane",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:sugar",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:hemp",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:hempFibers",
+     "count": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:leather",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:scouredLeather",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:cutLeather",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cutScouredLeather",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:companionCube",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:string",
+     "count": 1
+    },
+    {
+     "item": "vanilla:string",
+     "count": 1
+    },
+    {
+     "item": "vanilla:string",
+     "count": 1
+    },
+    {
+     "item": "vanilla:string",
+     "count": 1
+    },
+    {
+     "item": "vanilla:string",
+     "count": 1
+    },
+    {
+     "item": "vanilla:string",
+     "count": 1
+    },
+    {
+     "item": "vanilla:string",
+     "count": 1
+    },
+    {
+     "item": "vanilla:string",
+     "count": 1
+    },
+    {
+     "item": "vanilla:string",
+     "count": 1
+    },
+    {
+     "item": "vanilla:string",
+     "count": 1
+    },
+    {
+     "item": "vanilla:dyes",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "vanilla:dyes",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "vanilla:dyes",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:rawWolfChop",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "btw:companionCube",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:rawWolfChop",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:coal",
+     "count": 1,
+     "meta": 32767
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:coalDust",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:bone",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:dyes",
+     "count": 3,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:skull",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:dyes",
+     "count": 6,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:skull",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:dyes",
+     "count": 6,
+     "meta": 15
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:skull",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:rotten_flesh",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:skull",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:nitre",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "block": "vanilla:netherrack",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:groundNetherrack",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:blaze_rod",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:blaze_powder",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.MillstoneRecipeList.addRecipes"
+  }
+ ]
+}

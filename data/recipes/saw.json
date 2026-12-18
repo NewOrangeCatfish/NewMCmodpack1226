@@ -1,0 +1,1082 @@
+{
+ "system": "saw",
+ "description": "Saw recipes: a placed block is cut into item outputs.",
+ "semantics": [
+  "metas lists matching block metadata values; [32767] means any (read: SawRecipe).",
+  "Rows from helper addSubBlockRecipesToSaw use meta lists computed in RecipeManager: siding = even metas except 12 and 14, moulding = 0 to 11, corner = odd metas except 12 and 14 (read: getIsCorner is meta&1, isDecorative is meta>=12)."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.SawRecipeList"
+ ],
+ "row_count": 55,
+ "distinct_call_sites": 35,
+ "rows": [
+  {
+   "input_block": "vanilla:log",
+   "metas": [
+    0,
+    4,
+    8,
+    12
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:planks",
+     "count": 4,
+     "meta": 0
+    },
+    {
+     "item": "btw:sawDust",
+     "count": 2
+    },
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   }
+  },
+  {
+   "input_block": "vanilla:log",
+   "metas": [
+    1,
+    5,
+    9,
+    13
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:planks",
+     "count": 4,
+     "meta": 1
+    },
+    {
+     "item": "btw:sawDust",
+     "count": 2
+    },
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   }
+  },
+  {
+   "input_block": "vanilla:log",
+   "metas": [
+    2,
+    6,
+    10,
+    14
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:planks",
+     "count": 4,
+     "meta": 2
+    },
+    {
+     "item": "btw:sawDust",
+     "count": 2
+    },
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   }
+  },
+  {
+   "input_block": "vanilla:log",
+   "metas": [
+    3,
+    7,
+    11,
+    15
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:planks",
+     "count": 4,
+     "meta": 3
+    },
+    {
+     "item": "btw:sawDust",
+     "count": 2
+    },
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   }
+  },
+  {
+   "input_block": "btw:bloodWoodLog",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:planks",
+     "count": 4,
+     "meta": 4
+    },
+    {
+     "item": "btw:soulDust",
+     "count": 2
+    },
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   }
+  },
+  {
+   "input_block": "vanilla:planks",
+   "metas": [
+    0
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodSidingStub",
+     "count": 2,
+     "meta": 0
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:oakWoodSidingAndCorner",
+   "metas": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodMouldingStub",
+     "count": 2,
+     "meta": 0
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:oakWoodMouldingAndDecorative",
+   "metas": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodCornerStub",
+     "count": 2,
+     "meta": 0
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:oakWoodSidingAndCorner",
+   "metas": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15
+   ],
+   "outputs": [
+    {
+     "item": "btw:gear",
+     "count": 2
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:oakWoodSidingAndCorner",
+   "metas": [
+    14
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodCornerStub",
+     "count": 2,
+     "meta": 0
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:planks",
+   "metas": [
+    1
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodSidingStub",
+     "count": 2,
+     "meta": 1
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:spruceWoodSidingAndCorner",
+   "metas": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodMouldingStub",
+     "count": 2,
+     "meta": 1
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:spruceWoodMouldingAndDecorative",
+   "metas": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodCornerStub",
+     "count": 2,
+     "meta": 1
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:spruceWoodSidingAndCorner",
+   "metas": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15
+   ],
+   "outputs": [
+    {
+     "item": "btw:gear",
+     "count": 2
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:spruceWoodSidingAndCorner",
+   "metas": [
+    14
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodCornerStub",
+     "count": 2,
+     "meta": 1
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:planks",
+   "metas": [
+    2
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodSidingStub",
+     "count": 2,
+     "meta": 2
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:birchWoodSidingAndCorner",
+   "metas": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodMouldingStub",
+     "count": 2,
+     "meta": 2
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:birchWoodMouldingAndDecorative",
+   "metas": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodCornerStub",
+     "count": 2,
+     "meta": 2
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:birchWoodSidingAndCorner",
+   "metas": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15
+   ],
+   "outputs": [
+    {
+     "item": "btw:gear",
+     "count": 2
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:birchWoodSidingAndCorner",
+   "metas": [
+    14
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodCornerStub",
+     "count": 2,
+     "meta": 2
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:planks",
+   "metas": [
+    3
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodSidingStub",
+     "count": 2,
+     "meta": 3
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:jungleWoodSidingAndCorner",
+   "metas": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodMouldingStub",
+     "count": 2,
+     "meta": 3
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:jungleWoodMouldingAndDecorative",
+   "metas": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodCornerStub",
+     "count": 2,
+     "meta": 3
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:jungleWoodSidingAndCorner",
+   "metas": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15
+   ],
+   "outputs": [
+    {
+     "item": "btw:gear",
+     "count": 2
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:jungleWoodSidingAndCorner",
+   "metas": [
+    14
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodCornerStub",
+     "count": 2,
+     "meta": 3
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:planks",
+   "metas": [
+    4
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodSidingStub",
+     "count": 2,
+     "meta": 4
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:bloodWoodSidingAndCorner",
+   "metas": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodMouldingStub",
+     "count": 2,
+     "meta": 4
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:bloodWoodMouldingAndDecorative",
+   "metas": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodCornerStub",
+     "count": 2,
+     "meta": 4
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:bloodWoodSidingAndCorner",
+   "metas": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15
+   ],
+   "outputs": [
+    {
+     "item": "btw:gear",
+     "count": 2
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:bloodWoodSidingAndCorner",
+   "metas": [
+    14
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodCornerStub",
+     "count": 2,
+     "meta": 4
+    }
+   ],
+   "helper": "addSubBlockRecipesToSaw",
+   "unlock": {
+    "default_after_achievement": "CRAFT_SAW"
+   },
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:wooden_slab",
+   "metas": [
+    0,
+    8
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodMouldingStubID",
+     "count": 2,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:wooden_slab",
+   "metas": [
+    1,
+    9
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodMouldingStubID",
+     "count": 2,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:wooden_slab",
+   "metas": [
+    2,
+    10
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodMouldingStubID",
+     "count": 2,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:wooden_slab",
+   "metas": [
+    3,
+    11
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodMouldingStubID",
+     "count": 2,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:wooden_slab",
+   "metas": [
+    4,
+    12
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodMouldingStubID",
+     "count": 2,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:wooden_stairs",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodSidingStubID",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:woodMouldingStubID",
+     "count": 1,
+     "meta": 0
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:spruce_stairs",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodSidingStubID",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:woodMouldingStubID",
+     "count": 1,
+     "meta": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:birch_stairs",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodSidingStubID",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:woodMouldingStubID",
+     "count": 1,
+     "meta": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:jungle_stairs",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodSidingStubID",
+     "count": 1,
+     "meta": 3
+    },
+    {
+     "item": "btw:woodMouldingStubID",
+     "count": 1,
+     "meta": 3
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:bloodWoodStairs",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "btw:woodSidingStubID",
+     "count": 1,
+     "meta": 4
+    },
+    {
+     "item": "btw:woodMouldingStubID",
+     "count": 1,
+     "meta": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:wickerBlock",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "block": "btw:wickerSlab",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:aestheticOpaque",
+   "metas": [
+    0
+   ],
+   "outputs": [
+    {
+     "block": "btw:wickerSlab",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:wickerSlab",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "block": "btw:wickerPane",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:aestheticOpaque",
+   "metas": [
+    15
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:bone",
+     "count": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:boneSlab",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:bone",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:rottenFleshBlock",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:rotten_flesh",
+     "count": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:rottenFleshSlab",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:rotten_flesh",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:creeperOysterBlock",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "btw:creeperOysters",
+     "count": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:creeperOysterSlab",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "btw:creeperOysters",
+     "count": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:spiderEyeBlock",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:spider_eye",
+     "count": 8
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:spiderEyeSlab",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:spider_eye",
+     "count": 4
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:nitreBlock",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "btw:nitre",
+     "count": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "btw:nitreSlab",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "btw:nitre",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:melon",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:melon",
+     "count": 5
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  },
+  {
+   "input_block": "vanilla:vine",
+   "metas": [
+    32767
+   ],
+   "outputs": [
+    {
+     "block": "vanilla:vine",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.SawRecipeList.addRecipes"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "system": "custom_crafting",
+ "description": "Recipe classes that run code instead of fixed rows.",
+ "semantics": [
+  "rows lists the classes registered directly into the crafting recipe list; classes lists every custom class the recipe lists use, with behaviour in our own words (read)."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.CraftingRecipeList"
+ ],
+ "row_count": 2,
+ "distinct_call_sites": 2,
+ "rows": [
+  {
+   "class": "FishingRodBaitingRecipe",
+   "source": "btw.crafting.recipe.CraftingRecipeList.addCustomRecipeClasses"
+  },
+  {
+   "class": "KnittingRecipe",
+   "source": "btw.crafting.recipe.CraftingRecipeList.addCustomRecipeClasses"
+  }
+ ],
+ "classes": [
+  {
+   "class": "FishingRodBaitingRecipe",
+   "kind": "shapeless-like, registered directly",
+   "behaviour": "One fishing rod plus exactly one item from the fishing-bait tag, nothing else in the grid, gives a copy of the rod turned into the baited fishing rod (count 1).",
+   "grid_size": 2,
+   "source": "btw.crafting.recipe.types.customcrafting.FishingRodBaitingRecipe",
+   "evidence": "read"
+  },
+  {
+   "class": "KnittingRecipe",
+   "kind": "shapeless-like, registered directly",
+   "behaviour": "Knitting needles plus exactly two wool items (any colours) give one knitting item with durability value 599; its colour is the wool colour closest to the average colour of the two wool items.",
+   "grid_size": 3,
+   "source": "btw.crafting.recipe.types.customcrafting.KnittingRecipe",
+   "evidence": "read"
+  },
+  {
+   "class": "WoolArmorRecipe",
+   "kind": "shaped result class (custom_class on shaped rows)",
+   "behaviour": "Normal shaped match. When the result is wool armour, its colour is set to the average colour of the wool in the grid.",
+   "source": "btw.crafting.recipe.types.customcrafting.WoolArmorRecipe",
+   "evidence": "read"
+  },
+  {
+   "class": "WoolBlockRecipe",
+   "kind": "shaped result class (custom_class on shaped rows)",
+   "behaviour": "Normal shaped match. The result wool block gets the dye colour index closest to the average colour of the wool in the grid, flipped with the dye-to-wool flip (15 minus index).",
+   "source": "btw.crafting.recipe.types.customcrafting.WoolBlockRecipe",
+   "evidence": "read for the flow; (inferred) for the flip being 15 minus index"
+  },
+  {
+   "class": "ConditionalRecipe",
+   "kind": "wrapper",
+   "behaviour": "Wraps another grid recipe and only lets it match while a predicate on the world is true. In the recipe lists the predicate is always a difficulty parameter (CanMakeEasyStoneTools, CanCraftTorchesFromCoal); rows carry it as condition.",
+   "source": "btw.crafting.recipe.types.customcrafting.ConditionalRecipe",
+   "evidence": "read"
+  },
+  {
+   "class": "LogChoppingRecipe",
+   "kind": "grid recipe, data in log-chopping.json",
+   "behaviour": "One axe plus exactly one matching input in the grid. Output and secondary outputs come from the row; the low-quality variant applies when the axe material level is 1 or below.",
+   "source": "btw.crafting.recipe.types.customcrafting.LogChoppingRecipe",
+   "evidence": "read"
+  }
+ ]
+}
