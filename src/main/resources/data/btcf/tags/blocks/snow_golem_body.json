@@ -1,0 +1,14 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:snow_block",
+  {
+   "id": "btcf:loose_snow",
+   "required": false
+  },
+  {
+   "id": "btcf:solid_snow",
+   "required": false
+  }
+ ]
+}
