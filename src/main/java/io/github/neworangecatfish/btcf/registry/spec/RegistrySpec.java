@@ -137,12 +137,22 @@ public final class RegistrySpec {
         @SerializedName("variants_todo") public List<String> variantsTodo;
         /** Variant blocks that replace a combined metadata record (siding, corner and so on); see tools/gen_variants.py. */
         public boolean extra;
+        /** Items dropped instead of the block when it is broken with the wrong tool (tools/gen_drops.py). */
+        @SerializedName("bad_break") public List<DropStack> badBreak;
+        /** Items dropped on any break instead of the block. */
+        @SerializedName("fixed_drops") public List<DropStack> fixedDrops;
+        @SerializedName("no_drops") public boolean noDrops;
         /** For kind "part": siding, corner, moulding, bench, wall, column, pedestal or table. */
         public String shape;
         /** For kind "part": dir6 (six directions), quad8 (four facings and top or bottom), horiz4 or none. */
         public String orient;
         /** For kind "part": boxes in pixels (x0, y0, z0, x1, y1, z1) in the default pose. */
         public double[][] boxes;
+    }
+
+    public static final class DropStack {
+        public String item;
+        public int count;
     }
 
     public static final class EffectSpec {
