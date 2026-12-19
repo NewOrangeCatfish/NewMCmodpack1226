@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/craft_saw",
   "display": {
     "icon": {
-      "item": "minecraft:repeater"
+      "item": "btcf:turntable"
     },
     "title": {
       "translate": "advancements.btcf.iron_age.craft_turntable.title"
