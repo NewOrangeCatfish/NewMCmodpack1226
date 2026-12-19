@@ -1,6 +1,3 @@
 {
- "parent": "minecraft:block/cross",
- "textures": {
-  "cross": "btcf:block/wheat_7"
- }
+ "parent": "btcf:block/wheat_crop_7"
 }

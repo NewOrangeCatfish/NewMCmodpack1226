@@ -1,7 +1,68 @@
 {
- "variants": {
-  "": {
-   "model": "btcf:block/wheat_crop"
+ "multipart": [
+  {
+   "when": {
+    "age": "0"
+   },
+   "apply": {
+    "model": "btcf:block/wheat_crop_0"
+   }
+  },
+  {
+   "when": {
+    "age": "1"
+   },
+   "apply": {
+    "model": "btcf:block/wheat_crop_1"
+   }
+  },
+  {
+   "when": {
+    "age": "2"
+   },
+   "apply": {
+    "model": "btcf:block/wheat_crop_2"
+   }
+  },
+  {
+   "when": {
+    "age": "3"
+   },
+   "apply": {
+    "model": "btcf:block/wheat_crop_3"
+   }
+  },
+  {
+   "when": {
+    "age": "4"
+   },
+   "apply": {
+    "model": "btcf:block/wheat_crop_4"
+   }
+  },
+  {
+   "when": {
+    "age": "5"
+   },
+   "apply": {
+    "model": "btcf:block/wheat_crop_5"
+   }
+  },
+  {
+   "when": {
+    "age": "6"
+   },
+   "apply": {
+    "model": "btcf:block/wheat_crop_6"
+   }
+  },
+  {
+   "when": {
+    "age": "7"
+   },
+   "apply": {
+    "model": "btcf:block/wheat_crop_7"
+   }
   }
- }
+ ]
 }

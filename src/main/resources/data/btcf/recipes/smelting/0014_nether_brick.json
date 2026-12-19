@@ -1,6 +1,6 @@
 {
  "type": "minecraft:smelting",
- "category": "misc",
+ "category": "blocks",
  "ingredient": {
   "item": "btcf:unfired_nether_brick"
  },

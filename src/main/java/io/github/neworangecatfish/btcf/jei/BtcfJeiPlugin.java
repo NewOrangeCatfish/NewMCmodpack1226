@@ -6,6 +6,10 @@ import io.github.neworangecatfish.btcf.recipe.BtcfRecipeTypes;
 import io.github.neworangecatfish.btcf.recipe.BtcfRecipes;
 import io.github.neworangecatfish.btcf.recipe.BulkRecipe;
 import io.github.neworangecatfish.btcf.recipe.BulkSystem;
+import io.github.neworangecatfish.btcf.recipe.ConditionalRecipe;
+import io.github.neworangecatfish.btcf.recipe.FishingRodBaitingRecipe;
+import io.github.neworangecatfish.btcf.recipe.KnittingRecipe;
+import io.github.neworangecatfish.btcf.recipe.WoolShapedRecipe;
 import io.github.neworangecatfish.btcf.recipe.HopperFilteringRecipe;
 import io.github.neworangecatfish.btcf.recipe.ItemRef;
 import io.github.neworangecatfish.btcf.recipe.KilnRecipe;
@@ -21,6 +25,12 @@ import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.ingredient.ICraftingGridHelper;
+import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
+import mezz.jei.api.registration.IVanillaCategoryExtensionRegistration;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
@@ -108,6 +118,46 @@ public class BtcfJeiPlugin implements IModPlugin {
             r.ingredients().forEach(i -> in.add(alt(i)));
         }
         return new View(in, r.outputs(), SoulforgeRecipe.SIZE);
+    }
+
+    /**
+     * The crafting-table recipes with code (knitting, baiting, wool colours, conditional wrappers) are CraftingRecipes that
+     * JEI cannot lay out by itself: some have no ingredient list, the wrappers hide a vanilla shaped recipe.
+     */
+    @Override
+    public void registerVanillaCategoryExtensions(IVanillaCategoryExtensionRegistration reg) {
+        var crafting = reg.getCraftingCategory();
+        crafting.addCategoryExtension(KnittingRecipe.class, r -> new GridView(r.getId(),
+                List.of(alt(r.needles()), alt(r.wool()), alt(r.wool())), 0, 0, r.getResultItem(net.minecraft.core.RegistryAccess.EMPTY)));
+        crafting.addCategoryExtension(FishingRodBaitingRecipe.class, r -> new GridView(r.getId(),
+                List.of(alt(r.rod()), alt(r.bait())), 0, 0, r.getResultItem(net.minecraft.core.RegistryAccess.EMPTY)));
+        crafting.addCategoryExtension(WoolShapedRecipe.class, r -> GridView.of(r.getId(), r.inner()));
+        crafting.addCategoryExtension(ConditionalRecipe.class, r -> GridView.of(r.getId(), r.inner()));
+    }
+
+    /** A crafting grid for JEI: width and height 0 means shapeless. */
+    private record GridView(ResourceLocation id, List<List<ItemStack>> inputs, int width, int height, ItemStack output)
+            implements ICraftingCategoryExtension {
+        static GridView of(ResourceLocation id, CraftingRecipe r) {
+            List<List<ItemStack>> in = new ArrayList<>();
+            for (Ingredient i : r.getIngredients()) {
+                in.add(List.of(i.getItems()));
+            }
+            boolean shaped = r instanceof ShapedRecipe;
+            return new GridView(id, in, shaped ? ((ShapedRecipe) r).getWidth() : 0, shaped ? ((ShapedRecipe) r).getHeight() : 0,
+                    r.getResultItem(net.minecraft.core.RegistryAccess.EMPTY));
+        }
+
+        @Override
+        public void setRecipe(IRecipeLayoutBuilder builder, ICraftingGridHelper helper, IFocusGroup focuses) {
+            helper.createAndSetInputs(builder, inputs, width, height);
+            helper.createAndSetOutputs(builder, List.of(output));
+        }
+
+        @Override
+        public ResourceLocation getRegistryName() {
+            return id;
+        }
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
