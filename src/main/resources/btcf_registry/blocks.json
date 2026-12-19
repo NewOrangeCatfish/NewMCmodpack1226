@@ -59,7 +59,7 @@
   "midStrataStoneBrickStairs",
   "midStrataStoneStairs"
  ],
- "count": 443,
+ "count": 445,
  "blocks": [
   {
    "name": "sand_and_gravel_slab",
@@ -87,6 +87,12 @@
    "base": null,
    "variants_todo": [
     "sand"
+   ],
+   "bad_break": [
+    {
+     "item": "gravel_pile",
+     "count": 3
+    }
    ],
    "texture_resolved": "minecraft:block/sand"
   },
@@ -6580,6 +6586,36 @@
    "texture_resolved": "btcf:block/uncooked_pastry"
   },
   {
+   "name": "urn_block",
+   "bw": null,
+   "id16": 216,
+   "kind": "full",
+   "hardness": 2.0,
+   "resistance": 2.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Urn Block",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "fixed_drops": [
+    {
+     "item": "urn",
+     "count": 1
+    }
+   ],
+   "texture_resolved": "btcf:block/urn"
+  },
+  {
    "name": "sparse_mycelium",
    "bw": null,
    "id16": 1039,
@@ -6832,6 +6868,12 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
+   "bad_break": [
+    {
+     "item": "sand_pile",
+     "count": 3
+    }
+   ],
    "texture_resolved": "minecraft:block/sand"
   },
   {
@@ -6856,6 +6898,12 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
+   "bad_break": [
+    {
+     "item": "gravel_pile",
+     "count": 3
+    }
+   ],
    "texture_resolved": "minecraft:block/gravel"
   },
   {
@@ -6907,6 +6955,30 @@
    "drops_todo": true,
    "extra": true,
    "texture_resolved": "btcf:block/white_cobble"
+  },
+  {
+   "name": "mossy_white_cobble_wall",
+   "bw": null,
+   "id16": 1210,
+   "kind": "wall",
+   "hardness": 2.0,
+   "resistance": 2.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mossy White Cobble Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/mossy_white_cobble"
   },
   {
    "name": "white_stone_brick_chiseled",

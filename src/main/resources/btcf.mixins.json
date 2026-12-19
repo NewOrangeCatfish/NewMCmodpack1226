@@ -30,7 +30,11 @@
     "ItemEntityMixin",
     "EyeOfEnderAccessor",
     "ItemAccessor",
-    "MushroomBlockMixin"
+    "MushroomBlockMixin",
+    "CreeperAccessor",
+    "MobXpAccessor",
+    "CreeperMixin",
+    "SwellGoalMixin"
   ],
   "client": [
     "WolfModelMixin",

@@ -322,10 +322,11 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
             return;
         }
         if (souls >= OVERLOAD_SOULS) {
-            souls = 0;
-            HopperSouls.possessOnExplosion(server, pos, POSSESSION_ON_OVERLOAD, POSSESSION_RADIUS);
-            server.destroyBlock(pos, true);
+            overloadOrFillUrn(server, pos);
             return;
+        }
+        if (urnBelow(level, pos)) {
+            return; // BTW: souls are only spent on creatures when no urn stands below (the urn is filling up)
         }
         int spent = 0;
         for (int i = 0; i < souls; i++) {
@@ -344,9 +345,28 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
     public void addSouls(Level level, BlockPos pos, int n) {
         souls += n;
         if (souls >= OVERLOAD_SOULS && level instanceof ServerLevel server) {
-            souls = 0;
-            HopperSouls.possessOnExplosion(server, pos, POSSESSION_ON_OVERLOAD, POSSESSION_RADIUS);
-            server.destroyBlock(pos, true);
+            overloadOrFillUrn(server, pos);
         }
+    }
+
+    private static boolean urnBelow(Level level, BlockPos pos) {
+        return level.getBlockState(pos.below()).is(io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("urn_block"));
+    }
+
+    /**
+     * 8 souls: a powered hopper with an urn below turns the urn into a soul urn item (BTW HopperTileEntity, the urn is
+     * consumed and the item is ejected where it stood); otherwise the hopper overloads and blows up with possessions.
+     */
+    private void overloadOrFillUrn(ServerLevel server, BlockPos pos) {
+        souls = 0;
+        if (PoweredEntityBlock.isOn(getBlockState()) && urnBelow(server, pos)) {
+            BlockPos urn = pos.below();
+            server.setBlock(urn, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+            drop(server, net.minecraft.world.phys.Vec3.atCenterOf(urn), new ItemStack(io.github.neworangecatfish.btcf.registry.BtcfItems.get("soul_urn")));
+            setChanged();
+            return;
+        }
+        HopperSouls.possessOnExplosion(server, pos, POSSESSION_ON_OVERLOAD, POSSESSION_RADIUS);
+        server.destroyBlock(pos, true);
     }
 }

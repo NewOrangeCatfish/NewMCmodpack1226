@@ -1,3 +1,6 @@
 {
- "parent": "btcf:item/aesthetic_non_opaque"
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "btcf:item/urn"
+ }
 }

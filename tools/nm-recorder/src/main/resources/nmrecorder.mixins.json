@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "btcf.nmrecorder.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "injectors": { "defaultRequire": 0 },
+  "mixins": ["HealMixin", "DamageMixin", "ServerTickMixin", "AchievementHandlerMixin", "AchievementEventMixin"]
+}
