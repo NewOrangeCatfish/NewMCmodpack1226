@@ -39,7 +39,7 @@ JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 PATH=/usr/lib/jvm/java-17-openjdk-a
 ls build/libs
 ```
 
-- Drop `build/libs/btcf-0.0.1.jar` into a Forge 1.20.1 (47.4.x) client's `mods` folder. JEI 15.x is optional, it adds a category per custom recipe type. Which of the two jars loads in the launcher is untested, try `btcf-0.0.1.jar` first. (unknown)
+- Easiest: build the one-click Windows pack with `tools/modpack/build_modpack_zip.sh` (see STATE.md, playtest pack). By hand: drop `build/libs/btcf-0.0.1.jar` into a Forge 1.20.1 (47.4.x) client's `mods` folder. JEI 15.x is optional, it adds a category per custom recipe type. Which of the two jars loads in the launcher is untested, try `btcf-0.0.1.jar` first. (unknown)
 - Dev client: `./gradlew runClient` (not run yet, unknown). The first launch makes you accept the Minecraft EULA yourself; automation never accepts it.
 - Headless: `tools/run_gametests.sh` (about 3 minutes). Server pack: `tools/build_server_pack.sh` (stops at the EULA).
 - Items and blocks are in the `BTCF ...` creative tabs. Everything also works with `/give @s btcf:<id>`.

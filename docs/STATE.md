@@ -152,6 +152,12 @@ Beacons (13 kinds, pyramid rules, magnetic points), respawn beacon (sets `Player
 
 Follow-up (End Game PR 2, ran): possession rewritten after the BTW source (tag `btcf:possessable`, levels 1 and 2, nether exposure, species behaviours for chicken, pig, villager, sheep, wolf, cow and horse births, squid through `SquidEvents.possess`), new block `btcf:blight` with spread rules, ender spectacles stop the enderman stare, true sight client particles, hopper seams (`Possession.attemptAroundBlock`, `ArcaneVesselBlockEntity.insertRegularXp`), 19 new GameTests (batch `endgame2`) and 2 JUnit tests: 202 JUnit pass, every End Game GameTest passes; `hungrywildwolfhuntsapig` (mobs part 3) fails on clean `dev` too. Rows in `docs/features/*.tsv` flipped. Details in `docs/threads/port-endgame.md`.
 
+## One-click playtest pack (thread `playtest-pack`, branch `claude/project-thread-h8vn32`)
+
+- `tools/modpack/build_modpack_zip.sh` builds `build/modpack/btcf-playtest-<version>.zip`: `Install-BetterThanCatfish.bat` (the one click), `install.ps1`, `README.txt`, `mods/btcf-<version>.jar`. No Minecraft, Forge or JEI file inside. The script finds Java (launcher runtime first, else downloads a portable Temurin 17), downloads and checksums the Forge 1.20.1-47.4.29 installer, runs `--installClient` into `%APPDATA%\.minecraft`, copies the jar into its own game folder `%APPDATA%\btcf-playtest`, downloads JEI 15.75 and mezz_config from Modrinth (sha512 checked, not fatal if it fails), and adds the launcher profile "Better Than Catfish (playtest)". It never accepts the EULA: the owner logs in and the launcher shows it. (read)
+- Tested on Linux with PowerShell 7 against the real Forge, Modrinth and Mojang hosts: Forge client installed, profile written next to an existing profile, rerun skips Forge, jar in the zip identical to `build/libs` (ran). Forge dedicated server found the production `btcf-0.0.1.jar` as a valid mod and loaded its mixin platform, then stopped at the EULA, so the production jar has NOT been booted past mod discovery (ran, unknown beyond that).
+- Not tested: Windows itself (PowerShell 5.1, the .bat, SmartScreen, the Microsoft Store launcher folder), the JEI plugin in a real client, a real client launch. (unknown)
+
 ## Running or not started
 
 - M1 core rules (hardcore spawn, hunger/health/fat/gloom ladders, difficulty modes, commands): running, reads `data/player-systems.json`. Its branch was stacked on PR 2, so rebase or merge it onto `dev` (the package is now `btcf`). (per coordinator)
