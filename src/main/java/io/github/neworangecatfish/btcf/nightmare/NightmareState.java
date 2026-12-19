@@ -16,6 +16,8 @@ public final class NightmareState {
     private static volatile NightmareStage stage = NightmareStage.PRE_HARDMODE;
     private static volatile boolean bloodMoon;
     private static volatile boolean eclipse;
+    private static volatile boolean hell;
+    private static volatile boolean night;
     private static volatile Boolean forcedEnabled;
     /** Tests switch the random skeleton to wither skeleton swap off so a spawned skeleton stays the entity they hold. */
     public static volatile boolean witherSwapEnabled = true;
@@ -59,6 +61,17 @@ public final class NightmareState {
         forcedUnkillable = unkillable;
     }
 
+    private static volatile Boolean forcedRegen;
+
+    public static boolean mobRegen() {
+        Boolean f = forcedRegen;
+        return f != null ? f : BtcfConfig.nightmareMobRegen();
+    }
+
+    public static void forceMobRegen(Boolean value) {
+        forcedRegen = value;
+    }
+
     private static volatile Boolean forcedPerfect;
     private static volatile Boolean forcedArmor;
     private static volatile Boolean forcedTotalEclipse;
@@ -76,6 +89,24 @@ public final class NightmareState {
     public static boolean totalEclipse() {
         Boolean f = forcedTotalEclipse;
         return f != null ? f : BtcfConfig.nightmareTotalEclipse();
+    }
+
+    private static volatile Boolean forcedStormy;
+    private static volatile Boolean forcedNoHit;
+
+    public static boolean darkStormyNight() {
+        Boolean f = forcedStormy;
+        return f != null ? f : BtcfConfig.nightmareDarkStormyNight();
+    }
+
+    public static boolean noHit() {
+        Boolean f = forcedNoHit;
+        return f != null ? f : BtcfConfig.nightmareNoHit();
+    }
+
+    public static void forceChallenges2(Boolean darkStormy, Boolean noHit) {
+        forcedStormy = darkStormy;
+        forcedNoHit = noHit;
     }
 
     public static void forceQol(Boolean perfect, Boolean armor, Boolean totalEclipse) {
@@ -100,6 +131,11 @@ public final class NightmareState {
         return eclipse;
     }
 
+    /** The Hell event: night of every 100th day. */
+    public static boolean hell() {
+        return hell;
+    }
+
     /** Stage from the milestones stored with the world. */
     public static NightmareStage stageOf(MinecraftServer server) {
         WorldProgressData w = WorldProgressData.get(server);
@@ -113,9 +149,23 @@ public final class NightmareState {
         boolean changed = next != stage;
         stage = next;
         long t = overworld.getDayTime();
+        boolean wasBlood = bloodMoon;
+        boolean wasEclipse = eclipse;
+        boolean wasNight = night;
         bloodMoon = NightmareRules.isBloodMoon(next, overworld.dimension() == Level.OVERWORLD, t, overworld.getMoonPhase(), BtcfConfig.nightmareBloodmare());
         eclipse = totalEclipse() ? NightmareRules.isTotalEclipse(t) : NightmareRules.isEclipse(next, t);
+        boolean wasHell = hell;
+        hell = NightmareRules.isHell(next, t);
+        if (hell && !wasHell) {
+            server.getPlayerList().broadcastSystemMessage(
+                    net.minecraft.network.chat.Component.literal("The air feels warmer... Hell will break loose tonight").withStyle(net.minecraft.ChatFormatting.DARK_RED), false);
+        }
+        if (hell && overworld.getLevelData().isRaining()) {
+            overworld.setWeatherParameters(12000, 0, false, false); // Hell clears the rain
+        }
+        night = NightmareRules.isNight(t);
         bloodMoonWeather(overworld);
+        NightmareAdvancements.fire(server, io.github.neworangecatfish.btcf.core.nightmare.AdvancementEvents.eventsFor(wasNight, night, wasBlood, bloodMoon, wasEclipse, eclipse, wasHell, hell, next.progress()));
         return changed;
     }
 
@@ -130,7 +180,12 @@ public final class NightmareState {
         forcedEnabled = value;
     }
 
+    public static void forceHell(boolean on) {
+        hell = on;
+    }
+
     public static void force(NightmareStage s, boolean blood, boolean eclipseOn) {
+        hell = false;
         stage = s;
         bloodMoon = blood;
         eclipse = eclipseOn;

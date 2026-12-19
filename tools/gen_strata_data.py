@@ -19,8 +19,8 @@ ORES = [
     ("gold", ["gold_ore", "deepslate_gold_ore"], "btcf:gold_ore_chunk", "tiered", "needs_iron_tool"),
     ("redstone", ["redstone_ore", "deepslate_redstone_ore"], "redstone", "redstone18", "needs_iron_tool"),
     ("lapis", ["lapis_ore", "deepslate_lapis_ore"], "lapis_lazuli", "lapis", "needs_stone_tool"),
-    ("diamond", ["diamond_ore", "deepslate_diamond_ore"], "diamond", "tiered", "needs_iron_tool"),
-    ("emerald", ["emerald_ore", "deepslate_emerald_ore"], "emerald", "tiered", "needs_iron_tool"),
+    ("diamond", ["diamond_ore", "deepslate_diamond_ore"], "diamond", "ore_drops", "needs_iron_tool"),
+    ("emerald", ["emerald_ore", "deepslate_emerald_ore"], "emerald", "ore_drops", "needs_iron_tool"),
 ]
 
 

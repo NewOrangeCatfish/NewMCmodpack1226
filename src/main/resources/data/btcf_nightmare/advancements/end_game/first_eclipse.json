@@ -1,0 +1,34 @@
+{
+  "parent": "btcf:end_game/killed_dragon",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_darksun_fragment"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.first_eclipse.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.first_eclipse.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_first_eclipse",
+        "requires": [
+          "btcf:end_game/killed_dragon"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

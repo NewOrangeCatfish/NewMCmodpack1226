@@ -1,0 +1,75 @@
+package io.github.neworangecatfish.btcf.endfight;
+
+import com.mojang.brigadier.CommandDispatcher;
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.config.BtcfConfig;
+import io.github.neworangecatfish.btcf.core.endfight.Element;
+import io.github.neworangecatfish.btcf.core.endfight.EndFightMachine;
+import io.github.neworangecatfish.btcf.core.endfight.EndFightPhase;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/** Operator tools for the Elemental Trial (docs/END_FIGHT.md): {@code /endfight status|skip|reset}. */
+@Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID)
+public final class EndFightCommand {
+    private EndFightCommand() {
+    }
+
+    @SubscribeEvent
+    public static void register(RegisterCommandsEvent e) {
+        register(e.getDispatcher());
+    }
+
+    public static void register(CommandDispatcher<CommandSourceStack> d) {
+        d.register(Commands.literal("endfight").requires(s -> s.hasPermission(2))
+                .then(Commands.literal("status").executes(ctx -> {
+                    EndFightMachine m = EndFightData.get(ctx.getSource().getServer()).machine();
+                    String s = "End fight: phase " + m.phase() + ", kills " + Element.count(m.killedMask()) + "/3"
+                            + ", trial " + (EndFightController.available() ? "on" : "off (config endfight.elemental-trial, or Ice and Fire missing)");
+                    ctx.getSource().sendSuccess(() -> Component.literal(s), false);
+                    return 1;
+                }))
+                .then(Commands.literal("skip").executes(ctx -> {
+                    var server = ctx.getSource().getServer();
+                    EndFightData data = EndFightData.get(server);
+                    removeTrialDragons(server.getLevel(Level.END), data);
+                    data.setMachine(EndFightMachine.restore(EndFightPhase.EMPEROR, Element.ALL, 0, 0));
+                    data.setDirty();
+                    ServerLevel end = server.getLevel(Level.END);
+                    if (end != null) {
+                        EndFightController.spawnExtraCrystals(end, BtcfConfig.endfightExtraCrystals());
+                    }
+                    ctx.getSource().sendSuccess(() -> Component.literal("Trial skipped: the Ender Dragon is released (it spawns within a few seconds while you are in the End)."), true);
+                    return 1;
+                }))
+                .then(Commands.literal("reset").executes(ctx -> {
+                    var server = ctx.getSource().getServer();
+                    EndFightData data = EndFightData.get(server);
+                    removeTrialDragons(server.getLevel(Level.END), data);
+                    data.setMachine(new EndFightMachine());
+                    data.setDirty();
+                    ctx.getSource().sendSuccess(() -> Component.literal("Trial reset: it starts again when a player is in the End."), true);
+                    return 1;
+                })));
+    }
+
+    private static void removeTrialDragons(ServerLevel end, EndFightData data) {
+        if (end != null) {
+            for (Entity e : end.getAllEntities()) {
+                if (EndFightController.elementOf(e) != null) {
+                    e.discard();
+                }
+            }
+        }
+        data.dragons().clear();
+        EndFightController.clearBars();
+        EndFightController.resetAttacks();
+    }
+}

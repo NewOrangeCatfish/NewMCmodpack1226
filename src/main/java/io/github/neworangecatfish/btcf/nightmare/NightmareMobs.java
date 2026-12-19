@@ -1,6 +1,8 @@
 package io.github.neworangecatfish.btcf.nightmare;
 
+import io.github.neworangecatfish.btcf.core.nightmare.EclipseRules;
 import io.github.neworangecatfish.btcf.core.nightmare.MobScaling;
+import io.github.neworangecatfish.btcf.core.nightmare.NightmareRules;
 import io.github.neworangecatfish.btcf.mixin.CreeperAccessor;
 import io.github.neworangecatfish.btcf.mixin.MobXpAccessor;
 import net.minecraft.server.level.ServerLevel;
@@ -37,6 +39,9 @@ public final class NightmareMobs {
         if (mob instanceof ZombifiedPiglin) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.pigmanHealth(p));
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.pigmanDamage(p));
+            if (NightmareState.hell()) {
+                set(mob, Attributes.MOVEMENT_SPEED, NightmareRules.hellPiglinSpeed(mob.getRandom().nextInt(100)));
+            }
         } else if (mob instanceof io.github.neworangecatfish.btcf.mob.ShadowZombie) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.shadowZombieHealth(p, bm));
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.shadowZombieDamage(p));
@@ -103,8 +108,58 @@ public final class NightmareMobs {
         } else {
             return false;
         }
+        if (NightmareState.eclipse() && mob.level().dimension() != Level.END) {
+            applyEclipse(mob);
+        }
         mob.setHealth(mob.getMaxHealth());
         return true;
+    }
+
+    public static final String ECLIPSED = "btcf_nm_eclipsed";
+
+    public static boolean isEclipsed(LivingEntity mob) {
+        return mob.getPersistentData().getBoolean(ECLIPSED);
+    }
+
+    private static void addBase(LivingEntity mob, Attribute attribute, double add) {
+        AttributeInstance inst = mob.getAttribute(attribute);
+        if (inst != null) {
+            inst.setBaseValue(inst.getBaseValue() + add);
+        }
+    }
+
+    /** Eclipse bonuses (numbers in {@link EclipseRules}); the mob keeps them after the eclipse. */
+    public static void applyEclipse(LivingEntity mob) {
+        boolean done = true;
+        if (mob instanceof ZombifiedPiglin) {
+            addBase(mob, Attributes.MAX_HEALTH, EclipseRules.PIGMAN_HEALTH);
+        } else if (mob instanceof Zombie) {
+            addBase(mob, Attributes.MAX_HEALTH, EclipseRules.ZOMBIE_HEALTH);
+            addBase(mob, Attributes.ARMOR, EclipseRules.zombieArmorBonus(mob.getRandom().nextInt(3)));
+        } else if (mob instanceof Skeleton || mob instanceof WitherSkeleton) {
+            addBase(mob, Attributes.MAX_HEALTH, EclipseRules.SKELETON_HEALTH);
+            addBase(mob, Attributes.ATTACK_DAMAGE, EclipseRules.SKELETON_DAMAGE);
+            set(mob, Attributes.FOLLOW_RANGE, EclipseRules.SKELETON_FOLLOW_RANGE);
+        } else if (mob instanceof Spider) {
+            addBase(mob, Attributes.MAX_HEALTH, EclipseRules.SPIDER_HEALTH);
+            addBase(mob, Attributes.ATTACK_DAMAGE, EclipseRules.SPIDER_DAMAGE);
+            scale(mob, Attributes.MOVEMENT_SPEED, EclipseRules.SPIDER_SPEED_FACTOR);
+        } else if (mob instanceof Creeper creeper) {
+            addBase(mob, Attributes.MAX_HEALTH, EclipseRules.CREEPER_HEALTH);
+            scale(mob, Attributes.MOVEMENT_SPEED, EclipseRules.CREEPER_SPEED_FACTOR);
+            if (mob.getRandom().nextInt(EclipseRules.CREEPER_CHARGE_ODDS) == 0) {
+                creeper.getEntityData().set(CreeperAccessor.btcf$dataIsPowered(), true);
+            }
+        } else if (mob instanceof net.minecraft.world.entity.monster.Witch) {
+            addBase(mob, Attributes.MAX_HEALTH, EclipseRules.WITCH_HEALTH);
+        } else if (mob instanceof EnderMan) {
+            scale(mob, Attributes.MOVEMENT_SPEED, EclipseRules.ENDERMAN_SPEED_FACTOR);
+        } else {
+            done = false;
+        }
+        if (done) {
+            mob.getPersistentData().putBoolean(ECLIPSED, true);
+        }
     }
 
     /**
@@ -148,7 +203,8 @@ public final class NightmareMobs {
 
     /** Blast radius of a creeper right now (the mixin on {@code Creeper.explodeCreeper} uses it): stage radius, doubled when charged. */
     public static float blastRadius(Creeper creeper) {
-        float radius = (float) MobScaling.creeperBlastRadius(NightmareState.stage().progress(), NightmareState.bloodMoon())
+        float radius = (float) (MobScaling.creeperBlastRadius(NightmareState.stage().progress(), NightmareState.bloodMoon())
+                + (isEclipsed(creeper) ? EclipseRules.CREEPER_BLAST_BONUS : 0.0F))
                 * (creeper.isPowered() ? 2.0F : 1.0F);
         NightmareState.lastCreeperBlast = radius;
         return radius;

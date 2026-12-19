@@ -1,0 +1,34 @@
+{
+  "parent": "btcf_nightmare:automation/mine_steel",
+  "display": {
+    "icon": {
+      "item": "minecraft:iron_block"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.automation.craft_steel_locker.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.automation.craft_steel_locker.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_craft_steel_locker",
+        "requires": [
+          "btcf_nightmare:automation/mine_steel"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

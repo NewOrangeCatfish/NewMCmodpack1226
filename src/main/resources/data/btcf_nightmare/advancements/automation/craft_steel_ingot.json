@@ -1,0 +1,36 @@
+{
+  "parent": "btcf_nightmare:automation/mine_steel",
+  "display": {
+    "icon": {
+      "item": "btcf:soulforged_steel_ingot"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.automation.craft_steel_ingot.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.automation.craft_steel_ingot.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:soulforged_steel_ingot"
+        ],
+        "requires": [
+          "btcf_nightmare:automation/mine_steel"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

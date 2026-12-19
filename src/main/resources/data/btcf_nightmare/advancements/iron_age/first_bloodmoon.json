@@ -1,0 +1,34 @@
+{
+  "parent": "btcf_nightmare:iron_age/hardmode",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_blood_orb"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.iron_age.first_bloodmoon.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.iron_age.first_bloodmoon.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_first_bloodmoon",
+        "requires": [
+          "btcf_nightmare:iron_age/hardmode"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

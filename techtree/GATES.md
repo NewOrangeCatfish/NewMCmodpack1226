@@ -217,18 +217,6 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T5 | Ice and Fire | `iceandfire:dragonsteel_lightning_sword` | disable | No separate tool lines: tools come from Tinkers' Construct. |
 | T5 | Ice and Fire | `iceandfire:ghost_sword` | disable | No separate tool lines: tools come from Tinkers' Construct. |
 | T5 | Ice and Fire | `iceandfire:hippogryph_sword` | disable | No separate tool lines: tools come from Tinkers' Construct. |
-| T5 | Ice and Fire | `iceandfire:myrmex_desert_axe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
-| T5 | Ice and Fire | `iceandfire:myrmex_desert_hoe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
-| T5 | Ice and Fire | `iceandfire:myrmex_desert_pickaxe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
-| T5 | Ice and Fire | `iceandfire:myrmex_desert_shovel` | disable | No separate tool lines: tools come from Tinkers' Construct. |
-| T5 | Ice and Fire | `iceandfire:myrmex_desert_sword` | disable | No separate tool lines: tools come from Tinkers' Construct. |
-| T5 | Ice and Fire | `iceandfire:myrmex_jungle_axe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
-| T5 | Ice and Fire | `iceandfire:myrmex_jungle_hoe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
-| T5 | Ice and Fire | `iceandfire:myrmex_jungle_pickaxe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
-| T5 | Ice and Fire | `iceandfire:myrmex_jungle_shovel` | disable | No separate tool lines: tools come from Tinkers' Construct. |
-| T5 | Ice and Fire | `iceandfire:myrmex_jungle_sword` | disable | No separate tool lines: tools come from Tinkers' Construct. |
-| T5 | Ice and Fire | `iceandfire:myrmex_sword_venom_desert` | disable | No separate tool lines: tools come from Tinkers' Construct. |
-| T5 | Ice and Fire | `iceandfire:myrmex_sword_venom_jungle` | disable | No separate tool lines: tools come from Tinkers' Construct. |
 | T5 | Ice and Fire | `iceandfire:silver_axe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
 | T5 | Ice and Fire | `iceandfire:silver_hoe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
 | T5 | Ice and Fire | `iceandfire:silver_pickaxe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
@@ -237,12 +225,8 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T5 | Ice and Fire | `iceandfire:summoning_crystal_fire` | replace | Calling a dragon needs dragon breath on top of the original parts. |
 | T5 | Ice and Fire | `iceandfire:summoning_crystal_ice` | replace | Calling a dragon needs dragon breath on top of the original parts. |
 | T5 | Ice and Fire | `iceandfire:summoning_crystal_lightning` | replace | Calling a dragon needs dragon breath on top of the original parts. |
-| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/fire_dragon_cave` | data | Generates only after the Ender Dragon has been killed (placement filter btcf:dragon_defeated). Dragon skeletons still generate. |
-| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/fire_dragon_roost` | data | Generates only after the Ender Dragon has been killed (placement filter btcf:dragon_defeated). Dragon skeletons still generate. |
-| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/ice_dragon_cave` | data | Generates only after the Ender Dragon has been killed (placement filter btcf:dragon_defeated). Dragon skeletons still generate. |
-| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/ice_dragon_roost` | data | Generates only after the Ender Dragon has been killed (placement filter btcf:dragon_defeated). Dragon skeletons still generate. |
-| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/lightning_dragon_cave` | data | Generates only after the Ender Dragon has been killed (placement filter btcf:dragon_defeated). Dragon skeletons still generate. |
-| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/lightning_dragon_roost` | data | Generates only after the Ender Dragon has been killed (placement filter btcf:dragon_defeated). Dragon skeletons still generate. |
+| T5 | Ice and Fire | `iceandfire:worldgen/structure_set/dragon_cave` | data | Dragon caves generate only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread). Dragon skeletons still generate. |
+| T5 | Ice and Fire | `iceandfire:worldgen/structure_set/dragon_roost` | data | Dragon roosts generate only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread). Dragon skeletons still generate. |
 | T5 | Mekanism | `mekanism:control_circuit/ultimate` | replace | Ultimate circuits (Meka suit, QIO, antimatter) need dragon breath. |
 | T5 | Mekanism | `mekanism:tier_installer/ultimate` | replace | Ultimate tier needs dragon breath. |
 

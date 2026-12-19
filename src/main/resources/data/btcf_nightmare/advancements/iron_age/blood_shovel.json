@@ -1,0 +1,36 @@
+{
+  "parent": "btcf_nightmare:iron_age/blood_ingot",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_blood_shovel"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.iron_age.blood_shovel.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.iron_age.blood_shovel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_blood_shovel"
+        ],
+        "requires": [
+          "btcf_nightmare:iron_age/blood_ingot"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

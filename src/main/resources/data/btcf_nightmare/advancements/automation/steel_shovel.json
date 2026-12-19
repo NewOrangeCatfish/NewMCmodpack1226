@@ -1,0 +1,36 @@
+{
+  "parent": "btcf_nightmare:automation/craft_steel_ingot",
+  "display": {
+    "icon": {
+      "item": "btcf:steel_shovel"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.automation.steel_shovel.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.automation.steel_shovel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:steel_shovel"
+        ],
+        "requires": [
+          "btcf_nightmare:automation/craft_steel_ingot"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

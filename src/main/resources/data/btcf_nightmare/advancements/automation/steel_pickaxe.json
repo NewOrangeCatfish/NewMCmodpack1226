@@ -1,0 +1,36 @@
+{
+  "parent": "btcf_nightmare:automation/craft_steel_ingot",
+  "display": {
+    "icon": {
+      "item": "btcf:steel_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.automation.steel_pickaxe.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.automation.steel_pickaxe.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:steel_pickaxe"
+        ],
+        "requires": [
+          "btcf_nightmare:automation/craft_steel_ingot"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

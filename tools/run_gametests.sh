@@ -7,7 +7,7 @@ mkdir -p build
 # A world left over from an earlier run changes weather, time and loaded entities and made 3 power tests fail (ran). Start clean.
 rm -rf run/world
 LOG=build/gametest.log
-./gradlew runGameTestServer --no-daemon 2>&1 | tee "$LOG"
+./gradlew runGameTestServer --no-daemon ${GRADLE_EXTRA:-} 2>&1 | tee "$LOG"
 STATUS=${PIPESTATUS[0]}
 if [ "$STATUS" -ne 0 ]; then echo "GameTest: FAILED (gradle exit $STATUS)"; exit "$STATUS"; fi
 N=$(grep -oE 'All [0-9]+ required tests passed' "$LOG" | grep -oE '[0-9]+' | tail -1)

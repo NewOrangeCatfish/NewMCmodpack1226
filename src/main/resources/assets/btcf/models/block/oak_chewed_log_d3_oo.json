@@ -1,8 +1,8 @@
 {
  "textures": {
-  "side": "btcf:block/oak_stump",
+  "side": "btcf:block/oak_chipped_log",
   "top": "btcf:block/oak_stump_top",
-  "particle": "btcf:block/oak_stump"
+  "particle": "btcf:block/oak_chipped_log"
  },
  "elements": [
   {

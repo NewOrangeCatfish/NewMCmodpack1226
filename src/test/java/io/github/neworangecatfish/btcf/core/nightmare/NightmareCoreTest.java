@@ -331,4 +331,68 @@ class NightmareCoreTest {
         assertTrue(NightmareRules.isTotalEclipse(6000L));
         assertFalse(NightmareRules.isTotalEclipse(18000L));
     }
+
+    @Test
+    void eclipseAndRegenFollowTheSource() {
+        assertEquals(4, EclipseRules.zombieArmorBonus(2));
+        assertEquals(120, EclipseRules.regenInterval(0));
+        assertEquals(90, EclipseRules.regenInterval(3));
+        assertTrue(EclipseRules.shouldRegen(100, 141, 2));
+        assertFalse(EclipseRules.shouldRegen(100, 140, 2));
+        assertFalse(EclipseRules.shouldRegen(101, 500, 2));
+        assertEquals(0.38 / 0.28, EclipseRules.CREEPER_SPEED_FACTOR, 1e-9);
+    }
+
+    @Test
+    void endGloomNeedsNightmareEndAndNoSpectacles() {
+        assertEquals(true, NightmareRules.endGloom(true, true, false));
+        assertEquals(false, NightmareRules.endGloom(true, true, true));
+        assertEquals(false, NightmareRules.endGloom(false, true, false));
+        assertEquals(false, NightmareRules.endGloom(true, false, false));
+    }
+
+    @Test
+    void dragonDeathShadowHealthIsTwentyPlusThreePerRoll() {
+        assertEquals(20.0, NightmareRules.dragonDeathShadowHealth(0), 1e-9);
+        assertEquals(47.0, NightmareRules.dragonDeathShadowHealth(9), 1e-9);
+        assertEquals(47.0, NightmareRules.dragonDeathShadowHealth(40), 1e-9);
+        assertEquals(20.0, NightmareRules.dragonDeathShadowHealth(-3), 1e-9);
+        assertEquals(200, NightmareRules.DRAGON_DEATH_BOX[0]);
+        assertEquals(150, NightmareRules.DRAGON_DEATH_BOX[1]);
+    }
+
+    @Test
+    void hellIsTheNightOfEveryHundredthDayFromHardmode() {
+        long night100 = 99L * 24000L + 14000L; // night of day 100
+        assertEquals(100, NightmareRules.dayCount(night100));
+        assertEquals(true, NightmareRules.isHell(NightmareStage.HARDMODE, night100));
+        assertEquals(false, NightmareRules.isHell(NightmareStage.PRE_HARDMODE, night100));
+        assertEquals(false, NightmareRules.isHell(NightmareStage.HARDMODE, 99L * 24000L + 6000L), "daytime is never Hell");
+        assertEquals(false, NightmareRules.isHell(NightmareStage.POST_DRAGON, 98L * 24000L + 14000L), "day 99 is not");
+        assertEquals(false, NightmareRules.isHell(NightmareStage.HARDMODE, 14000L), "day 1 is not");
+        assertEquals(0.22, NightmareRules.hellPiglinSpeed(0), 1e-9);
+        assertEquals(0.319, NightmareRules.hellPiglinSpeed(99), 1e-9);
+    }
+
+    @Test
+    void advancementEventsFireOnFlagFlips() {
+        // night ends: morning event; hardmode fires while stage >= 1
+        assertEquals(java.util.List.of("nm_morning_second_day"), AdvancementEvents.eventsFor(true, false, false, false, false, false, false, false, 0));
+        assertEquals(java.util.List.of("nm_hardmode"), AdvancementEvents.eventsFor(false, false, false, false, false, false, false, false, 1));
+        // a Blood Moon ends at stage 2: both Blood Moon events
+        assertEquals(java.util.List.of("nm_hardmode", "nm_morning_second_day", "nm_first_bloodmoon", "nm_wither_bloodmoon"),
+                AdvancementEvents.eventsFor(true, false, true, false, false, false, false, false, 2));
+        assertEquals(java.util.List.of("nm_hardmode", "nm_first_eclipse"), AdvancementEvents.eventsFor(false, false, false, false, true, false, false, false, 3));
+        assertEquals(java.util.List.of("nm_hardmode", "nm_survive_hell"), AdvancementEvents.eventsFor(false, false, false, false, false, false, true, false, 1));
+        assertEquals(java.util.List.of(), AdvancementEvents.eventsFor(false, true, false, true, false, true, false, true, 0));
+    }
+
+    @Test
+    void skyIsDryEarlyUnlessStormyOrCheats() {
+        assertEquals(false, NightmareRules.rainAllowed(false, false, 100000L));
+        assertEquals(true, NightmareRules.rainAllowed(true, false, 100000L));
+        assertEquals(true, NightmareRules.rainAllowed(false, true, 100000L));
+        assertEquals(true, NightmareRules.rainAllowed(false, false, 140000L));
+        assertEquals(1.0, NightmareRules.NO_HIT_MAX_HEALTH, 1e-9);
+    }
 }

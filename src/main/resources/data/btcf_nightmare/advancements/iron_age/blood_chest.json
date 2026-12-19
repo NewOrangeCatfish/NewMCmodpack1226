@@ -1,0 +1,34 @@
+{
+  "parent": "btcf:iron_age/craft_chest",
+  "display": {
+    "icon": {
+      "item": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.iron_age.blood_chest.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.iron_age.blood_chest.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_blood_chest",
+        "requires": [
+          "btcf:iron_age/craft_chest"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

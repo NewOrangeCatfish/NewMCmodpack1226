@@ -32,6 +32,9 @@ public final class BtcfConfig {
     // client
     private static final ForgeConfigSpec.BooleanValue USE_HARDCORE_HEARTS_IN_SURVIVAL;
     private static final ForgeConfigSpec.IntValue NAUSEA_STRENGTH;
+    private static final ForgeConfigSpec.BooleanValue SHOW_STATUS_WORDS;
+    private static final ForgeConfigSpec.BooleanValue SHOW_DATE_TIMER;
+    private static final ForgeConfigSpec.BooleanValue SHOW_REAL_TIMER;
     // server
     private static final ForgeConfigSpec.IntValue ENABLE_HARDCORE_PLAYER_NAMES;
     private static final ForgeConfigSpec.BooleanValue INITIAL_SPAWN_IS_HARDCORE;
@@ -43,9 +46,18 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_MORE_VARIANTS;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_EVOLVED_MOBS;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_UNKILLABLE_MOBS;
+    private static final ForgeConfigSpec.BooleanValue ENDFIGHT_ELEMENTAL_ENABLED;
+    private static final ForgeConfigSpec.DoubleValue ENDFIGHT_HEALTH_MULTIPLIER;
+    private static final ForgeConfigSpec.DoubleValue ENDFIGHT_PER_PLAYER_SCALE;
+    private static final ForgeConfigSpec.BooleanValue ENDFIGHT_KEEP_LOOT;
+    private static final ForgeConfigSpec.IntValue ENDFIGHT_EXTRA_CRYSTALS;
+    private static final ForgeConfigSpec.BooleanValue ENDFIGHT_EMPEROR_RULES;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_TOTAL_ECLIPSE;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_MOB_REGEN;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_PERFECT_START;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_EXTRA_ARMOR;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_DARK_STORMY_NIGHT;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_NO_HIT;
     private static final ForgeConfigSpec.BooleanValue ENABLE_LOCAL_CHAT;
     private static final ForgeConfigSpec.IntValue LOCAL_CHAT_RANGE;
 
@@ -73,6 +85,12 @@ public final class BtcfConfig {
                 .define("use-hardcore-hearts-in-survival", true);
         NAUSEA_STRENGTH = cl.comment("Strength of the nausea screen wobble, 0 = off, 3 = vanilla, 10 about 3.3 times (BTW client.nausea-strength; range and scale inferred).")
                 .defineInRange("nausea-strength", 3, 0, 10);
+        SHOW_STATUS_WORDS = cl.comment("Show the status words (Peckish, Hurt, Dread, Plump...) right above the hotbar like BTW.")
+                .define("show-status-words", true);
+        SHOW_DATE_TIMER = cl.comment("Show the day or night number and the game clock (and the Blood Moon countdown on a Nightmare Mode world) above the hotbar.")
+                .define("show-date-timer", true);
+        SHOW_REAL_TIMER = cl.comment("Also show the real time played (days:hours:minutes:seconds) under the date.")
+                .define("show-real-timer", false);
         cl.pop();
         CLIENT_SPEC = cl.build();
 
@@ -104,12 +122,32 @@ public final class BtcfConfig {
                 .define("evolved-mobs", false);
         NIGHTMARE_UNKILLABLE_MOBS = s.comment("Nightmare Mode challenge Unkillable Mobs: monsters cannot take melee damage from players.")
                 .define("unkillable-mobs", false);
+        NIGHTMARE_MOB_REGEN = s.comment("Nightmare Mode: monsters heal 1 health every 120 minus 10 per stage ticks after 140 ticks without a hit. The add-on has this rule but its side check keeps it from ever running on the server; switch off to match the original.")
+                .define("mob-regen", true);
         NIGHTMARE_TOTAL_ECLIPSE = s.comment("Nightmare Mode challenge Total Eclipse: every day is an eclipse.")
                 .define("total-eclipse", false);
         NIGHTMARE_PERFECT_START = s.comment("Nightmare Mode QoL Perfect Start: the world starts at day 2 and each new player gets a brick oven, a stone axe, a tangled web, 16 loose dirt slabs and 8 stone.")
                 .define("perfect-start", false);
         NIGHTMARE_EXTRA_ARMOR = s.comment("Nightmare Mode QoL Extra Armor: each new player gets leather boots and a wool jacket, britches and tuque.")
                 .define("extra-armor", false);
+        NIGHTMARE_DARK_STORMY_NIGHT = s.comment("Nightmare Mode challenge Dark Stormy Night: rain may fall in the first 140000 ticks. Off: Nightmare Mode keeps the sky dry until then (not on worlds with cheats on).")
+                .define("dark-stormy-night", false);
+        NIGHTMARE_NO_HIT = s.comment("Nightmare Mode challenge NoHit: every player has half a heart, so any hit kills.")
+                .define("no-hit", false);
+        s.pop();
+        s.push("endfight");
+        ENDFIGHT_ELEMENTAL_ENABLED = s.comment("Elemental Trial (docs/END_FIGHT.md): before the Ender Dragon, the fire, ice and lightning dragons of Ice and Fire must be killed. Needs Ice and Fire; without it the vanilla dragon spawns as usual. Off by default.")
+                .define("elemental-trial", false);
+        ENDFIGHT_HEALTH_MULTIPLIER = s.comment("Elemental Trial: health multiplier of each elemental dragon (Ice and Fire stage 5 has 500).")
+                .defineInRange("health-multiplier", 1.0, 0.1, 20.0);
+        ENDFIGHT_PER_PLAYER_SCALE = s.comment("Elemental Trial: extra health per additional player in the End, as a fraction of the base (0.5 = +50 percent each).")
+                .defineInRange("per-player-scale", 0.5, 0.0, 5.0);
+        ENDFIGHT_KEEP_LOOT = s.comment("Elemental Trial: elemental dragons keep Ice and Fire's own loot (scales, blood, heart, skull). Off: they drop nothing but experience.")
+                .define("keep-dragon-loot", false);
+        ENDFIGHT_EXTRA_CRYSTALS = s.comment("Elemental Trial: End crystals added at random places (x and z within 100 blocks, height 70 to 100) when the Ender Dragon is released, on top of the 10 on the pillars (Nightmare Mode has about 20 in total). 0 = none.")
+                .defineInRange("extra-crystals", 10, 0, 40);
+        ENDFIGHT_EMPEROR_RULES = s.comment("Nightmare-style Ender Dragon (docs/NIGHTMARE_DATA.md): a fireball every 25 ticks with a rider (wither skeleton, charged creeper, dire wolf, TNT, witch), hits above 20 count a sixth of the excess, and breaking an End crystal by hand or arrow strikes you with lightning. On whenever Nightmare Mode is on; this switch turns it on without Nightmare Mode.")
+                .define("emperor-rules", false);
         s.pop();
         SERVER_SPEC = s.build();
     }
@@ -140,6 +178,9 @@ public final class BtcfConfig {
     public static boolean enableSnowRework() { return read(ENABLE_SNOW_REWORK, () -> false); }
     public static boolean useHardcoreHeartsInSurvival() { return read(USE_HARDCORE_HEARTS_IN_SURVIVAL, () -> true); }
     public static int nauseaStrength() { return read(NAUSEA_STRENGTH, () -> 3); }
+    public static boolean showStatusWords() { return read(SHOW_STATUS_WORDS, () -> true); }
+    public static boolean showDateTimer() { return read(SHOW_DATE_TIMER, () -> true); }
+    public static boolean showRealTimer() { return read(SHOW_REAL_TIMER, () -> false); }
     public static int enableHardcorePlayerNames() { return read(ENABLE_HARDCORE_PLAYER_NAMES, () -> 2); }
     public static boolean initialSpawnIsHardcore() { return read(INITIAL_SPAWN_IS_HARDCORE, () -> false); }
     public static boolean alwaysSpawnTogether() { return read(ALWAYS_SPAWN_TOGETHER, () -> false); }
@@ -149,10 +190,19 @@ public final class BtcfConfig {
     public static boolean nightmareMoreVariants() { return read(NIGHTMARE_MORE_VARIANTS, () -> false); }
     public static boolean nightmareEvolvedMobs() { return read(NIGHTMARE_EVOLVED_MOBS, () -> false); }
     public static boolean nightmareUnkillableMobs() { return read(NIGHTMARE_UNKILLABLE_MOBS, () -> false); }
+    public static boolean nightmareMobRegen() { return read(NIGHTMARE_MOB_REGEN, () -> true); }
     public static boolean nightmareTotalEclipse() { return read(NIGHTMARE_TOTAL_ECLIPSE, () -> false); }
     public static boolean nightmarePerfectStart() { return read(NIGHTMARE_PERFECT_START, () -> false); }
+    public static boolean nightmareDarkStormyNight() { return read(NIGHTMARE_DARK_STORMY_NIGHT, () -> false); }
+    public static boolean nightmareNoHit() { return read(NIGHTMARE_NO_HIT, () -> false); }
     public static boolean nightmareExtraArmor() { return read(NIGHTMARE_EXTRA_ARMOR, () -> false); }
     public static boolean nightmareBloodmare() { return read(NIGHTMARE_BLOODMARE, () -> false); }
+    public static boolean endfightElementalTrial() { return read(ENDFIGHT_ELEMENTAL_ENABLED, () -> false); }
+    public static double endfightHealthMultiplier() { return read(ENDFIGHT_HEALTH_MULTIPLIER, () -> 1.0); }
+    public static double endfightPerPlayerScale() { return read(ENDFIGHT_PER_PLAYER_SCALE, () -> 0.5); }
+    public static boolean endfightKeepDragonLoot() { return read(ENDFIGHT_KEEP_LOOT, () -> false); }
+    public static boolean endfightEmperorRules() { return read(ENDFIGHT_EMPEROR_RULES, () -> false); }
+    public static int endfightExtraCrystals() { return read(ENDFIGHT_EXTRA_CRYSTALS, () -> 10); }
     public static boolean enableLocalChat() { return read(ENABLE_LOCAL_CHAT, () -> false); }
     public static int localChatRange() { return read(LOCAL_CHAT_RANGE, () -> 128); }
 }

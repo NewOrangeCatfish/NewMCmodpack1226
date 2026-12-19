@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:getting_started/grind_hemp_fibers",
+  "display": {
+    "icon": {
+      "item": "btcf:fabric"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.iron_age.craft_fabric.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.iron_age.craft_fabric.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:fabric"
+        ],
+        "requires": [
+          "btcf:getting_started/grind_hemp_fibers"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

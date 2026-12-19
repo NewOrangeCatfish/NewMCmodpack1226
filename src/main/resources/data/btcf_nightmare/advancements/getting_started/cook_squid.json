@@ -1,0 +1,35 @@
+{
+  "parent": "btcf:getting_started/craft_oven",
+  "display": {
+    "icon": {
+      "item": "minecraft:cooked_cod"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.getting_started.cook_squid.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.getting_started.cook_squid.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_cook_squid",
+        "requires": [
+          "btcf:getting_started/craft_oven",
+          "btcf_nightmare:getting_started/kill_squid"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

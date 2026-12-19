@@ -412,11 +412,38 @@ public class M1GameTests {
         p.teleportTo(h.getLevel(), center.getX(), 80, center.getZ(), 0f, 0f);
         d.foodAtDeath = 60;
         p.setHealth(20f);
-        HardcoreSpawn.Outcome o2 = HardcoreSpawn.assign(p, Integer.MIN_VALUE, new Random(1));
+        HardcoreSpawn.softRespawnEnabled = true;
+        HardcoreSpawn.Outcome o2;
+        try {
+            o2 = HardcoreSpawn.assign(p, Integer.MIN_VALUE, new Random(1));
+        } finally {
+            HardcoreSpawn.softRespawnEnabled = false;
+        }
         h.assertTrue(o2 == HardcoreSpawn.Outcome.SOFT, "soft respawn, got " + o2);
         h.assertTrue(Math.abs(p.getX() - x) < 1e-6 && Math.abs(p.getZ() - z) < 1e-6, "back at the same place");
         h.assertTrue(p.getHealth() == 10f, "health 10");
         h.assertTrue(d.hunger.food() == 54, "food 54, got " + d.hunger.food());
+        finish(h, p);
+    }
+
+    /** Owner playtest 1: two deaths in a row put the player at the exact same spot. Now every respawn is somewhere new. */
+    @GameTest(template = "empty", batch = "m1", timeoutTicks = 600)
+    public static void everyRespawnPicksANewPlace(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        BtcfPlayerData d = BtcfPlayerData.get(p);
+        d.lastAssignTime = 0;
+        d.hasSpawn = false;
+        HardcoreSpawn.assign(p, Integer.MIN_VALUE, new Random(42));
+        double x = p.getX(), z = p.getZ();
+        for (int i = 0; i < 3; i++) {
+            // died again a minute later: the old rule would have put the player back at (x, z)
+            HardcoreSpawn.Outcome o = HardcoreSpawn.assign(p, Integer.MIN_VALUE, new Random(42)); // same seed on purpose
+            h.assertTrue(o == HardcoreSpawn.Outcome.NEW, "a new place each time, got " + o);
+            double moved = Math.hypot(p.getX() - x, p.getZ() - z);
+            h.assertTrue(moved >= HardcoreSpawn.MIN_DISTANCE_FROM_PREVIOUS, "at least 128 blocks from the previous spawn, got " + moved);
+            x = p.getX();
+            z = p.getZ();
+        }
         finish(h, p);
     }
 

@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/iron_age",
+  "display": {
+    "icon": {
+      "item": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.iron_age.get_iron_sword.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.iron_age.get_iron_sword.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "minecraft:iron_sword"
+        ],
+        "requires": [
+          "btcf:iron_age/iron_age"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

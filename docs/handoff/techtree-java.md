@@ -24,5 +24,5 @@ Done on branch `claude/create-mekanism-java` (items 1 to 3 and the saw part of 2
 
 ## Owner answers that apply to both
 - Tinkers is the only tool line. Found tools still work and melt. Gold casts stay. Copper is not craftable but castable. Cactus is gone.
-- Ice and Fire dragon roosts and caves wait for the Ender Dragon (placement filter `btcf:dragon_defeated`, done).
+- Ice and Fire dragon roosts and caves wait for the Ender Dragon (structure placement type `btcf:dragon_defeated_spread` on the CE structure sets, done).
 - Anything with the real mods must be tested by the owner in the game; say so in the PR.

@@ -36,9 +36,11 @@
     "GhastAccessor",
     "MobXpAccessor",
     "AbstractSkeletonMixin",
+    "MobSunBurnMixin",
     "CreeperMixin",
     "SwellGoalMixin",
-    "NaturalSpawnerMixin"
+    "NaturalSpawnerMixin",
+    "EndDragonFightMixin"
   ],
   "client": [
     "WolfModelMixin",

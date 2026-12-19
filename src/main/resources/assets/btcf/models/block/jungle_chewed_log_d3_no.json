@@ -1,8 +1,8 @@
 {
  "textures": {
-  "side": "btcf:block/jungle_stump",
+  "side": "btcf:block/jungle_chipped_log",
   "top": "btcf:block/jungle_stump_top",
-  "particle": "btcf:block/jungle_stump"
+  "particle": "btcf:block/jungle_chipped_log"
  },
  "elements": [
   {
