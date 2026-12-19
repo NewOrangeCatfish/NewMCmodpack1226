@@ -59,6 +59,10 @@ public final class NightmareItems {
     public static final RegistryObject<Item> CHARRED_FLESH = ITEMS.register("nm_charred_flesh", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> DECAYED_FLESH = ITEMS.register("nm_decayed_flesh", () -> new Item(new Item.Properties()));
 
+    public static final RegistryObject<Item> BANDAGE = ITEMS.register("nm_bandage", () -> new BandageItem(new Item.Properties()));
+    public static final RegistryObject<Item> CRIMSON_BOTTLE = ITEMS.register("nm_crimson_bottle", () -> new CrimsonBottleItem(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> BLOOD_STAR = ITEMS.register("nm_star_of_the_blood_god", () -> new Item(new Item.Properties().fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)));
+
     /** Blood tools (Nightmare Mode: emerald class, 1200 uses; diamond-class speed and damage here). */
     public static final Tier BLOOD_TIER = new Tier() {
         @Override public int getUses() { return 1200; }
@@ -107,6 +111,10 @@ public final class NightmareItems {
             event.accept(BLOOD_CHESTPLATE);
             event.accept(BLOOD_LEGGINGS);
             event.accept(BLOOD_BOOTS);
+            event.accept(BANDAGE);
+        }
+        if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+            event.accept(CRIMSON_BOTTLE);
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(BLOOD_PICKAXE);
@@ -116,6 +124,7 @@ public final class NightmareItems {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(BLOOD_ORB);
             event.accept(BLOOD_INGOT);
+            event.accept(BLOOD_STAR);
             event.accept(DARKSUN_FRAGMENT);
             event.accept(MAGIC_FEATHER);
             event.accept(VOID_SACK);

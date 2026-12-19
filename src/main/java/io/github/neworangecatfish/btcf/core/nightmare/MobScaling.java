@@ -35,6 +35,11 @@ public final class MobScaling {
     /** Golden apples stack to 1 in Nightmare Mode (vanilla 64). */
     public static final int GOLDEN_APPLE_STACK = 1;
 
+    /** Stone Zombie health: 28 + 6 per stage (Blood Moon 32 + 8 per stage), 20 more in an eclipse. */
+    public static double stoneZombieHealth(int p, boolean bloodMoon, boolean eclipse) {
+        return (bloodMoon ? 32 + p * 8 : 28 + p * 6) + (eclipse ? 20 : 0);
+    }
+
     /** Shadow Zombie: health 26 + 5 per stage (Blood Moon 28 + 8 per stage), damage 4 + 2 per stage, speed 0.26 (0.29 on a Blood Moon). */
     public static double shadowZombieHealth(int p, boolean bloodMoon) {
         return bloodMoon ? 28 + p * 8 : 26 + p * 5;

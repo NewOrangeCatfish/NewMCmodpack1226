@@ -54,6 +54,38 @@ public final class NightmareRules {
         return !isNight(dayTime) && dayCount(dayTime) % 2 == 0;
     }
 
+    /** Start time of a new world: tick 18000, or day 2 (24000) with Perfect Start. */
+    public static long startTime(boolean perfectStart) {
+        return perfectStart ? 24000L : START_TIME;
+    }
+
+    /** Mob spawning stays off for 2100 ticks after the start (2400 with Bloodmare), then the game rule comes back on. */
+    public static long graceEnd(boolean perfectStart, boolean bloodmare) {
+        return startTime(perfectStart) + (bloodmare ? 2400 : 2100);
+    }
+
+    /** Total Eclipse: it is an eclipse whenever it is not night. */
+    public static boolean isTotalEclipse(long dayTime) {
+        return !isNight(dayTime);
+    }
+
+    /** The Crimson Bottle: when a Blood Moon is on, jump to the start of the next day; else to the next Blood Moon. */
+    public static long crimsonBottleTime(long currentTime, boolean bloodMoonNow) {
+        if (bloodMoonNow) {
+            return (currentTime + 24000L) / 24000L * 24000L;
+        }
+        return nextBloodMoonTime(currentTime);
+    }
+
+    /** Bandage numbers (Nightmare Mode): 140 ticks to apply, heals 1 (half a heart), Regeneration II for 40 ticks, 200 tick wait, stacks to 2. */
+    public static final int BANDAGE_USE_TICKS = 140;
+    public static final float BANDAGE_HEAL = 1.0F;
+    public static final int BANDAGE_REGEN_TICKS = 40;
+    public static final int BANDAGE_COOLDOWN_TICKS = 200;
+    public static final int BANDAGE_STACK = 2;
+    /** All online players must drink a Crimson Bottle within this many ticks of each other. */
+    public static final long BOTTLE_WINDOW_TICKS = 300L;
+
     /** Time of the next Blood Moon (18000 of the day), counting from {@code currentTime}. */
     public static long nextBloodMoonTime(long currentTime) {
         int currentDay = (int) Math.ceil(currentTime / 24000.0);

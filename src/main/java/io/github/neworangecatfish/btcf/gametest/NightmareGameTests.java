@@ -39,6 +39,7 @@ public class NightmareGameTests {
         NightmareState.skeletonVariantsEnabled = true;
         NightmareState.forceMoreVariants(null);
         NightmareState.forceChallenges(null, null);
+        NightmareState.forceQol(null, null, null);
         NightmareState.forceEnabled(null);
         NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
     }
@@ -735,6 +736,174 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = "nightmareExplosions")
+    public static void voidCreeperLeavesABlackHoleThatPullsAndBlasts(GameTestHelper helper) {
+        off();
+        io.github.neworangecatfish.btcf.mob.VoidCreeper vc = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.VOID_CREEPER.get(), new BlockPos(3, 2, 3));
+        vc.variantExplode();
+        helper.assertTrue(vc.isRemoved(), "the void creeper is gone");
+        java.util.List<io.github.neworangecatfish.btcf.mob.BlackHole> holes = helper.getLevel().getEntitiesOfClass(io.github.neworangecatfish.btcf.mob.BlackHole.class,
+                new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(3, 2, 3))).inflate(4));
+        helper.assertTrue(holes.size() == 1, "one black hole was left, found " + holes.size());
+        io.github.neworangecatfish.btcf.mob.BlackHole hole = holes.get(0);
+        helper.assertTrue(Math.abs(hole.radius() - 1.0) < 1e-6, "stage 0 radius is 1, was " + hole.radius());
+        net.minecraft.world.entity.animal.Cow cow = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(6, 2, 3));
+        double before = cow.distanceTo(hole);
+        hole.tick();
+        hole.tick();
+        helper.assertTrue(cow.distanceTo(hole) <= before && cow.getDeltaMovement().x < 0, "the cow was pulled towards the hole, motion x " + cow.getDeltaMovement().x);
+        float hp = cow.getHealth();
+        hole.setLife(1);
+        hole.tick();
+        helper.assertTrue(hole.isRemoved(), "the hole is gone after the blast");
+        helper.assertTrue(cow.isRemoved() || cow.getHealth() < hp, "the blast hurt the cow");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void creeperGhastSpawnsOnlyDuringAnEclipse(GameTestHelper helper) {
+        off();
+        NightmareState.forceEnabled(true);
+        net.minecraft.core.BlockPos pos = helper.absolutePos(new BlockPos(3, 3, 3));
+        var type = io.github.neworangecatfish.btcf.mob.BtcfMobs.CREEPER_GHAST.get();
+        var level = helper.getLevel();
+        boolean noEclipse = false;
+        for (int i = 0; i < 200; i++) {
+            noEclipse |= io.github.neworangecatfish.btcf.mob.CreeperGhast.checkSpawnRules(type, level, net.minecraft.world.entity.MobSpawnType.SPAWNER, pos, level.getRandom());
+        }
+        NightmareState.force(NightmareStage.POST_DRAGON, false, true);
+        boolean eclipse = false;
+        for (int i = 0; i < 200; i++) {
+            eclipse |= io.github.neworangecatfish.btcf.mob.CreeperGhast.checkSpawnRules(type, level, net.minecraft.world.entity.MobSpawnType.SPAWNER, pos, level.getRandom());
+        }
+        off();
+        helper.assertTrue(!noEclipse, "no creeper ghast spawns without an eclipse");
+        helper.assertTrue(eclipse, "a creeper ghast can spawn during an eclipse");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void witherCapsHitsRevivesOnceAndSummons(GameTestHelper helper) {
+        off();
+        NightmareState.forceEnabled(true);
+        net.minecraft.world.entity.boss.wither.WitherBoss w = helper.spawn(net.minecraft.world.entity.EntityType.WITHER, new BlockPos(3, 3, 3));
+        w.setNoAi(true);
+        w.setHealth(300.0F);
+        w.hurt(w.damageSources().generic(), 100.0F);
+        helper.assertTrue(w.getHealth() >= 275.0F, "a 100 damage hit is capped, health left " + w.getHealth());
+        helper.assertTrue(w.getHealth() < 300.0F, "the capped hit still hurts, health left " + w.getHealth());
+        w.setHealth(10.0F);
+        w.invulnerableTime = 0;
+        w.hurt(w.damageSources().generic(), 15.0F);
+        helper.assertTrue(w.getHealth() == 300.0F, "revived to 300, health " + w.getHealth());
+        helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.WitherEvents.revived(w), "revived flag set");
+        float hp = w.getHealth();
+        helper.assertTrue(!w.hurt(w.damageSources().explosion(null, null), 50.0F) && w.getHealth() == hp, "explosions do nothing");
+        io.github.neworangecatfish.btcf.nightmare.WitherEvents.spawnMinions(helper.getLevel(), w, false);
+        long skeletons = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.WitherSkeleton.class, w.getBoundingBox().inflate(14)).size();
+        off();
+        helper.assertTrue(skeletons >= 3, "three wither skeleton minions, found " + skeletons);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void spiderAndEndermanVariantsApplyTheirBites(GameTestHelper helper) {
+        off();
+        var cow = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(3, 2, 3));
+        var fire = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.FIRE_SPIDER.get(), new BlockPos(2, 2, 3));
+        helper.assertTrue(fire.doHurtTarget(cow) && cow.getRemainingFireTicks() > 0, "a fire spider bite sets fire");
+        helper.assertTrue(!fire.hurt(fire.damageSources().onFire(), 5.0F) && fire.getHealth() == fire.getMaxHealth(), "a fire spider takes no fire damage");
+        helper.assertTrue(Math.abs(fire.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) - 0.2625) < 1e-9, "fire spider speed");
+        cow.clearFire();
+        var widow = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.BLACK_WIDOW.get(), new BlockPos(4, 2, 3));
+        widow.doHurtTarget(cow);
+        var poison = cow.getEffect(net.minecraft.world.effect.MobEffects.POISON);
+        helper.assertTrue(poison != null && poison.getAmplifier() == 1 && poison.getDuration() == 70, "black widow poison II for 70 ticks");
+        var rad = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.RADIOACTIVE_ENDERMAN.get(), new BlockPos(3, 2, 4));
+        var cow2 = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(5, 2, 3));
+        rad.doHurtTarget(cow2);
+        var poison2 = cow2.getEffect(net.minecraft.world.effect.MobEffects.POISON);
+        helper.assertTrue(poison2 != null && poison2.getAmplifier() == 0 && poison2.getDuration() == 80, "radioactive enderman poison for 80 ticks");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void stoneZombieOnlyYieldsToPickaxes(GameTestHelper helper) {
+        off();
+        var zombie = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.STONE_ZOMBIE.get(), new BlockPos(3, 2, 3));
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        p.getAbilities().invulnerable = false;
+        p.getAbilities().instabuild = false;
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WOODEN_PICKAXE));
+        float hp = zombie.getHealth();
+        zombie.hurt(p.damageSources().playerAttack(p), 4.0F);
+        helper.assertTrue(zombie.getHealth() == hp, "a wooden pickaxe does nothing");
+        helper.assertTrue(p.getMainHandItem().getDamageValue() > 0, "and the pickaxe is damaged, damage " + p.getMainHandItem().getDamageValue());
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
+        zombie.invulnerableTime = 0;
+        zombie.hurt(p.damageSources().playerAttack(p), 4.0F);
+        helper.assertTrue(zombie.getHealth() < hp, "an iron pickaxe hurts it, health " + zombie.getHealth());
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void bandageHealsAndCrimsonBottleMovesTheClock(GameTestHelper helper) {
+        off();
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        p.getAbilities().instabuild = false;
+        p.getAbilities().invulnerable = false;
+        p.setHealth(10.0F);
+        net.minecraft.world.item.Item bandage = io.github.neworangecatfish.btcf.nightmare.NightmareItems.BANDAGE.get();
+        ItemStack stack = new ItemStack(bandage, 2);
+        helper.assertTrue(stack.getMaxStackSize() == 2, "bandages stack to 2");
+        bandage.finishUsingItem(stack, helper.getLevel(), p);
+        helper.assertTrue(p.getHealth() == 11.0F, "a bandage heals half a heart, health " + p.getHealth());
+        var regen = p.getEffect(net.minecraft.world.effect.MobEffects.REGENERATION);
+        helper.assertTrue(regen != null && regen.getAmplifier() == 1 && regen.getDuration() == 40, "regeneration II for 40 ticks");
+        helper.assertTrue(stack.getCount() == 1, "one bandage used");
+        helper.assertTrue(p.getCooldowns().isOnCooldown(bandage), "bandage cooldown started");
+        helper.assertTrue(bandage.use(helper.getLevel(), p, net.minecraft.world.InteractionHand.MAIN_HAND).getResult() == net.minecraft.world.InteractionResult.FAIL, "cannot use it again during the cooldown");
+        var server = helper.getLevel().getServer();
+        long old = server.overworld().getDayTime();
+        server.overworld().setDayTime(1000L);
+        boolean moved = io.github.neworangecatfish.btcf.nightmare.CrimsonBottleItem.drink(server, p.getUUID(), 100L);
+        long now = server.overworld().getDayTime();
+        server.overworld().setDayTime(old);
+        helper.assertTrue(moved, "the bottle moved the clock");
+        helper.assertTrue(now == io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.nextBloodMoonTime(1000L), "the clock jumped to the next Blood Moon, was " + now);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void startKitsGraceAndTotalEclipse(GameTestHelper helper) {
+        off();
+        NightmareState.forceEnabled(true);
+        NightmareState.forceQol(true, true, true);
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.NightmareEvents.giveStartKit(p), "the first call gives the kit");
+        helper.assertTrue(!io.github.neworangecatfish.btcf.nightmare.NightmareEvents.giveStartKit(p), "the kit is given only once");
+        var inv = p.getInventory();
+        helper.assertTrue(inv.contains(new ItemStack(net.minecraft.world.item.Items.STONE_AXE)), "perfect start gives a stone axe");
+        helper.assertTrue(inv.contains(new ItemStack(net.minecraft.world.item.Items.LEATHER_BOOTS)), "extra armor gives leather boots");
+        var server = helper.getLevel().getServer();
+        long old = server.overworld().getDayTime();
+        boolean rule = server.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING);
+        io.github.neworangecatfish.btcf.nightmare.NightmareEvents.graceActive = true;
+        server.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false, server);
+        server.overworld().setDayTime(24000L + 100L);
+        boolean tooEarly = io.github.neworangecatfish.btcf.nightmare.NightmareEvents.endGraceIfDue(server);
+        server.overworld().setDayTime(24000L + 2200L);
+        boolean due = io.github.neworangecatfish.btcf.nightmare.NightmareEvents.endGraceIfDue(server);
+        boolean spawning = server.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING);
+        server.overworld().setDayTime(old);
+        server.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(rule, server);
+        io.github.neworangecatfish.btcf.nightmare.NightmareEvents.graceActive = false;
+        off();
+        helper.assertTrue(!tooEarly, "grace not over at tick 100 of the night");
+        helper.assertTrue(due && spawning, "grace over after 2100 ticks, mob spawning back on");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void ghastScalesAndRages(GameTestHelper helper) {
         try {
@@ -796,8 +965,9 @@ public class NightmareGameTests {
         ItemStack chest = new ItemStack(io.github.neworangecatfish.btcf.nightmare.NightmareItems.BLOOD_CHESTPLATE.get());
         helper.assertTrue(chest.getMaxDamage() == 1200, "blood chestplate has 1200 durability, was " + chest.getMaxDamage());
         helper.assertTrue(((net.minecraft.world.item.ArmorItem) chest.getItem()).getDefense() == 4, "blood chestplate gives 4 defence");
-        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare/blood_sword")).isPresent(), "blood sword recipe loaded");
-        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare/blood_ingot")).isPresent(), "blood ingot recipe loaded");
+        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_sword")).isEmpty(), "blood tools have no vanilla-style recipe (owner: they join the Tinkers chain)");
+        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_chestplate")).isPresent(), "blood chestplate recipe loaded");
+        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_ingot")).isPresent(), "blood ingot recipe loaded");
         helper.succeed();
     }
 }

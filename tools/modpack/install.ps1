@@ -8,6 +8,8 @@ param(
     [string]$GameDir = "",        # playtest game folder (default %APPDATA%\btcf-playtest)
     [string]$JavaExe = "",        # force a java executable
     [switch]$NoJei,               # do not download JEI
+    [int]$WindowWidth = 1600,     # game window size written into the launcher profile (vanilla default is a small 854x480)
+    [int]$WindowHeight = 900,
     [switch]$NoPause,             # do not wait for Enter (tests)
     [string]$ForgeMavenBase = "https://maven.minecraftforge.net"
 )
@@ -165,6 +167,12 @@ try {
     if ($jars.Count -eq 0) { throw "No mod jar found in $(Join-Path $here 'mods'). Was the zip extracted completely?" }
     foreach ($j in $jars) { Copy-Item -Force $j.FullName $mods; Say "Mod installed: $($j.Name)" }
 
+    # 4b. Playtest defaults: Nightmare Mode on for NEW worlds (Forge copies defaultconfigs into each new world).
+    $defCfg = Join-Path $GameDir 'defaultconfigs'
+    New-Item -ItemType Directory -Force -Path $defCfg | Out-Null
+    $srcCfg = Join-Path (Join-Path $here 'defaultconfigs') 'btcf-server.toml'
+    if (Test-Path $srcCfg) { Copy-Item -Force $srcCfg $defCfg; Say 'Nightmare Mode is ON for new worlds (defaultconfigs\btcf-server.toml).' }
+
     # 5. JEI (optional, from Modrinth, hash checked). Failure is not fatal.
     if (-not $NoJei) {
         try {
@@ -215,6 +223,7 @@ try {
         lastUsed      = $now
         lastVersionId = $FORGE_ID
         name          = $PROFILE_NAME
+        resolution    = [ordered]@{ width = $WindowWidth; height = $WindowHeight }
         type          = 'custom'
     }
     $json.profiles | Add-Member -NotePropertyName $PROFILE_KEY -NotePropertyValue ([pscustomobject]$prof) -Force
