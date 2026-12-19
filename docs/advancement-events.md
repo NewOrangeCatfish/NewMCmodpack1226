@@ -28,7 +28,7 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 | `piston_pack` | A piston packs a block (packing recipe). Hook in BTW: PistonBlockEntity. | `block` | - | 1: make_packed_earth | **done (hooked in code)** |
 | `piston_shovel` | A piston shovels a block. Hook in BTW: PistonBlock. | - | - | 1: use_piston_shovel | **done (hooked in code)** |
 | `player_death` | The player dies. Hook in BTW: ServerPlayerEntity. | `source` | - | 1: exploded_with_blasting_oil | **done (hooked in code)** |
-| `poke_companion` | The player pokes a companion cube. Hook in BTW: CompanionCubeBlock (BTW). | - | - | 1: poke_companion | **needs a hook** from the feature thread |
+| `poke_companion` | The player pokes a companion cube. Hook in BTW: CompanionCubeBlock (BTW). | - | - | 1: poke_companion | **done (hooked in code)** |
 | `possession` | A mob becomes possessed by a soul, or a possessed mob is used. Hook in BTW: PathAwareEntity and WolfEntity. | `entity`, `source` | - | 10: possess_entity, possess_entity_with_death, possess_wolf, possess_squid_with_wolf, ... | **done (hooked in code)** |
 | `power_cake` | A cake is powered or eaten in the special way the achievement names. Hook in BTW: CakeBlock. | - | - | 1: power_the_cake | **done (hooked in code)** |
 | `redneck_fishing` | Fishing done the joke way the achievement names. Hook in BTW: BTW fishing code. | - | - | 1: redneck_fishing | **done (hooked in code)** |
@@ -42,4 +42,4 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 | `use_locator_pile` | The player uses a locator pile item (stack recorded). Hook in BTW: LocatorPileItem (BTW). | - | yes | 2: use_emerald_pile, use_diamond_pile | **done (hooked in code)** |
 | `villager_trade` | The player trades with a villager (BTW EntityInteractedEvent with a villager); `profession` and trade `level`. | `level`, `profession` | - | 10: traded_with_butcher, max_level_butcher, traded_with_priest, max_level_priest, ... | **done (hooked in code)** |
 
-Totals: 37 event names (item_obtained included), 3 need a hook still.
+Totals: 37 event names (item_obtained included), 2 need a hook still.

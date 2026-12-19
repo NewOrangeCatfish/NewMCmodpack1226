@@ -101,3 +101,10 @@ Branch `claude/port-recipes` (from `dev`). Tags: (ran) measured, (read) read fro
 - Audit: rows whose name starts with "Old", and classes in a `legacy` package, are `skip` (BTW keeps them to convert saves from before its 1.0 rewrite; a new mod has no old saves). Rule only applies to rows that were `missing`. The Infused Skull item row is `done` (endgame thread). (inferred)
 - Strings: mill placement messages are per mill kind with BTW's text, the saw death message is BTW's "rests in pieces", the dire wolf is "The Beast". Open string rows are mostly world-creation menu text, commands and Groth/melon/pumpkin death messages that need features we do not have.
 - Left for other owners: block step sounds (blocks), client GUI and packet classes (extras, M7).
+
+## Follow-up 10 (recipes thread, 2026-12-19): create-world difficulty, review doc
+
+- Create-world screen: a Difficulty button at the bottom left (`client/CreateWorldDifficulty`, `ScreenEvent.Init.Post` on `CreateWorldScreen`, hidden below 620 px width) cycles Standard, Relaxed, Hostile, Classic (the restricted `hostile_locked` mode is not offered). The tooltip shows BTW's three description lines. The pick goes to `core/difficulty/WorldCreationChoice` (expires after 5 minutes) and `DifficultyData.create()` reads it once for a brand-new world. (ran: JUnit `WorldCreationChoiceTest`, GameTest `pickedDifficultyBecomesTheNewWorldsMode`; unknown: the button in a real client)
+- `/difficulty` with an unknown mode now also prints `commands.difficulty.usage`. BTW's `/setworldspawn` takes the same arguments as vanilla's, so it stays vanilla (`ported-differently`); the two `command.time.*` strings are not used by BTW code (`skip`).
+- Not done: the Mode menu strings (Hardcore Survival or Survival classic, Creative lines), lock-difficulty screen and the Borderless Fullscreen option.
+- `docs/REVIEW.md` is the owner's morning review (what `dev` adds, totals, playtest checklist, known issues, how to build).
