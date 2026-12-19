@@ -92,16 +92,21 @@ public final class HungerModel {
     }
 
     /**
-     * Eats {@code points} food points with an item saturation value. Saturation gained is the points
-     * actually gained times the item saturation divided by 3, capped at 20.
+     * Eats {@code points} food points. Food is capped at 60. The part that does not fit (the excess)
+     * turns into saturation (fat): excess times the item's saturation value divided by 3, capped at 20.
+     * Read from BTW's {@code HungerManager.add} (port-food-death thread; the earlier M1 reading, "gained
+     * points times saturation", was wrong).
      */
     public void eat(int points, float itemSaturation) {
-        int gained = Math.min(points, MAX_FOOD - food);
-        if (gained <= 0) {
+        if (points <= 0) {
             return;
         }
-        food += gained;
-        saturation = Math.min(saturation + gained * itemSaturation / SATURATION_DIVISOR, MAX_SATURATION);
+        int before = food;
+        food = Math.min(points + food, MAX_FOOD);
+        int excess = points - (food - before);
+        if (excess > 0) {
+            saturation = Math.min(saturation + excess * itemSaturation / SATURATION_DIVISOR, MAX_SATURATION);
+        }
     }
 
     /** Vanilla-scale shanks for the HUD and the vanilla packets: food / 3 rounded up. */

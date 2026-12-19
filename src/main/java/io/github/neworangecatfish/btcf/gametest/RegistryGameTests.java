@@ -135,7 +135,10 @@ public class RegistryGameTests {
             }
             if (s.food != null) {
                 var f = it.getFoodProperties(st, null);
-                if (f == null || f.getNutrition() != s.food.nutrition || Math.abs(f.getSaturationModifier() - s.food.saturation) > 1e-4) bad.add(s.name + " food");
+                // The BTW food table (port-food-death) owns nutrition: foods of the "raw points" classes show 1 shank for 1 to 3 points.
+                var btw = io.github.neworangecatfish.btcf.core.food.FoodTable.get().food("btcf:" + s.name);
+                int wantNutrition = btw != null ? btw.vanillaNutrition() : s.food.nutrition;
+                if (f == null || f.getNutrition() != wantNutrition || Math.abs(f.getSaturationModifier() - s.food.saturation) > 1e-4) bad.add(s.name + " food");
             } else if (it.isEdible()) {
                 bad.add(s.name + " is edible but the spec has no food");
             }

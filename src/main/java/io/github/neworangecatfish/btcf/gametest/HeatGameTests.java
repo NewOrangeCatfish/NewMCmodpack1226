@@ -436,6 +436,49 @@ public class HeatGameTests {
     }
 
     @GameTest(template = "arena")
+    public static void looseOvenBecomesMortaredOvenAndKeepsContents(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 1, 3);
+        h.setBlock(pos.below(), net.minecraft.world.level.block.Blocks.STONE);
+        h.setBlock(pos, HeatRegistry.LOOSE_OVEN.get());
+        OvenBlockEntity be = (OvenBlockEntity) h.getBlockEntity(pos);
+        be.setItem(OvenBlockEntity.INPUT, new ItemStack(Items.BEEF, 3));
+        be.setFuel(777);
+        net.minecraft.world.level.block.state.BlockState st = h.getBlockState(pos);
+        h.assertTrue(!((io.github.neworangecatfish.btcf.heat.block.OvenBlock) st.getBlock()).isMortared(), "loose oven is not mortared");
+        h.assertTrue(((io.github.neworangecatfish.btcf.heat.block.OvenBlock) st.getBlock()).applyMortar(h.getLevel(), h.absolutePos(pos)), "mortar applies");
+        h.assertBlockPresent(HeatRegistry.OVEN.get(), pos);
+        OvenBlockEntity after = (OvenBlockEntity) h.getBlockEntity(pos);
+        h.assertTrue(after.getItem(OvenBlockEntity.INPUT).getCount() == 3 && after.fuel() == 777, "contents and fuel kept");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void mortarTurnsLooseBlocksIntoMortaredOnes(GameTestHelper h) {
+        h.assertTrue(new ItemStack(Items.CLAY_BALL).is(io.github.neworangecatfish.btcf.heat.MortarApplication.MORTARS)
+                && new ItemStack(Items.SLIME_BALL).is(io.github.neworangecatfish.btcf.heat.MortarApplication.MORTARS), "clay and slime balls are mortar");
+        var reg = net.minecraftforge.registries.ForgeRegistries.BLOCKS;
+        var loose = reg.getValue(new net.minecraft.resources.ResourceLocation("btcf", "loose_brick_stairs"));
+        h.assertTrue(loose != null && loose != net.minecraft.world.level.block.Blocks.AIR, "loose brick stairs exist");
+        BlockPos pos = new BlockPos(3, 1, 3);
+        h.setBlock(pos, loose.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, net.minecraft.core.Direction.EAST)
+                .setValue(net.minecraft.world.level.block.StairBlock.HALF, net.minecraft.world.level.block.state.properties.Half.TOP));
+        BlockPos abs = h.absolutePos(pos);
+        h.assertTrue(io.github.neworangecatfish.btcf.heat.MortarApplication.apply(h.getLevel(), abs), "mortar applies to loose brick stairs");
+        var now = h.getBlockState(pos);
+        h.assertTrue(now.is(net.minecraft.world.level.block.Blocks.BRICK_STAIRS)
+                && now.getValue(net.minecraft.world.level.block.StairBlock.FACING) == net.minecraft.core.Direction.EAST
+                && now.getValue(net.minecraft.world.level.block.StairBlock.HALF) == net.minecraft.world.level.block.state.properties.Half.TOP,
+                "became brick stairs with facing and half kept (got " + now + ")");
+        h.assertTrue(!io.github.neworangecatfish.btcf.heat.MortarApplication.apply(h.getLevel(), abs), "a mortared block takes no more mortar");
+        // loose oven goes through the same entry point
+        h.setBlock(pos, HeatRegistry.LOOSE_OVEN.get());
+        h.assertTrue(io.github.neworangecatfish.btcf.heat.MortarApplication.apply(h.getLevel(), abs), "mortar applies to the loose oven");
+        h.assertBlockPresent(HeatRegistry.OVEN.get(), pos);
+        h.assertTrue(io.github.neworangecatfish.btcf.heat.MortarApplication.map().size() >= 20, "most loose blocks have a mortared partner (" + io.github.neworangecatfish.btcf.heat.MortarApplication.map().size() + ")");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
     public static void ovenFuelReserveDoesNotBurnUntilLit(GameTestHelper h) {
         BlockPos pos = new BlockPos(3, 1, 3);
         h.setBlock(pos, HeatRegistry.OVEN.get());
@@ -549,6 +592,14 @@ public class HeatGameTests {
         long wrong = rm.getAllRecipesFor(RecipeType.SMELTING).stream()
                 .filter(r -> r.getId().getNamespace().equals("minecraft") && r.getCookingTime() == 200).count();
         h.assertTrue(wrong == 0, wrong + " vanilla smelting recipes are still at 200 ticks");
+        // BTW per-recipe shift: this mod's own recipes carry 400 << shift (2 for unfired bricks, 3 for ore chunks)
+        var brick = rm.getAllRecipesFor(RecipeType.SMELTING).stream()
+                .filter(r -> r.getId().getNamespace().equals("btcf") && r.getResultItem(h.getLevel().registryAccess()).is(Items.BRICK)).findFirst();
+        h.assertTrue(brick.isPresent() && brick.get().getCookingTime() == (400 << 2), "unfired brick smelts in 400 << 2 = 1600");
+        var nugget = rm.getAllRecipesFor(RecipeType.SMELTING).stream()
+                .filter(r -> r.getId().getNamespace().equals("btcf") && r.getIngredients().get(0).getItems().length > 0
+                        && net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(r.getIngredients().get(0).getItems()[0].getItem()).getPath().equals("iron_ore_chunk")).findFirst();
+        h.assertTrue(nugget.isPresent() && nugget.get().getCookingTime() == (400 << 3), "ore chunk smelts in 400 << 3 = 3200");
         h.succeed();
     }
 

@@ -31,6 +31,11 @@ SPEC_DIR = os.path.join(RES, "btcf_registry")
 WRITTEN = set()
 
 
+def DROPPED(name):
+    """Ids that are not registered because Decision 4 replaces them (mid strata = vanilla deepslate)."""
+    return "mid_strata" in name or "midstrata" in name
+
+
 def cp(src, dst):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     shutil.copyfile(src, dst)
@@ -77,7 +82,7 @@ EXTERNAL_BLOCKS = {
 # external block registry ids that differ from snake(BTW name)
 EXTERNAL_REG = {"axlePowerSource": "powered_axle", "ropeBlock": "rope", "unlitCampfire": "campfire", "smallCampfire": "campfire",
                 "mediumCampfire": "campfire", "largeCampfire": "campfire", "idleOven": "oven", "burningOven": "oven",
-                "idleLooseOven": "oven", "burningLooseOven": "oven"}
+                "idleLooseOven": "loose_oven", "burningLooseOven": "loose_oven"}
 # ids of variant blocks that other threads already register (worldgen: deep strata stone and the deep ores)
 VARIANT_EXTERNAL = {"deep_strata_stone": "worldgen"}
 EXTERNAL_ITEMS = {"gear": "power", "waterWheel": "power", "windMill": "power", "verticalWindMill": "power",
@@ -820,8 +825,12 @@ def main():
         if d and d.startswith("btw:"):
             step_info[ss["name"]] = {"dir": d[4:], "volume": ss["args"][1], "pitch": ss["args"][2]}
     blocks, skipped, merged, block_item_of = build_blocks(bj, ij, lang, step_info)
+    # Decision 4: the middle strata layer is vanilla deepslate, so BTW's mid-strata blocks and pieces are not registered
+    all_bw = {b["bw"] for b in blocks if b["bw"]}
+    blocks = [b for b in blocks if not DROPPED(b["name"])]
+    dropped_records = sorted(all_bw - {b["bw"] for b in blocks if b["bw"]})
     bmap = {b["bw"]: b["name"] for b in blocks}
-    items = build_items(ij, bj, lang, bmap, block_item_of)
+    items = [i for i in build_items(ij, bj, lang, bmap, block_item_of) if not DROPPED(i["name"])]
     if check:
         cb = json.load(open(os.path.join(SPEC_DIR, "blocks.json")))
         ci = json.load(open(os.path.join(SPEC_DIR, "items.json")))
@@ -1089,6 +1098,7 @@ def main():
     meta = {"generated_by": "tools/gen_registry.py", "source": "data/blocks.json, data/items.json",
             "evidence": "(read) generated from our extracted data"}
     wj(os.path.join(SPEC_DIR, "blocks.json"), {**meta, "skipped_vanilla_overrides": skipped, "merged_double_slabs": merged,
+                                               "dropped_records_decision_4": dropped_records,
                                                "count": len(blocks), "blocks": blocks})
     wj(os.path.join(SPEC_DIR, "items.json"), {**meta, "count": len(items), "items": items})
     wj(os.path.join(SPEC_DIR, "sounds.json"), {**meta, "dirs": sound_spec})

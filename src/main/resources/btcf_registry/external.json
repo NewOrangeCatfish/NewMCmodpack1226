@@ -106,12 +106,12 @@
   },
   {
    "bw": "idleLooseOven",
-   "id": "oven",
+   "id": "loose_oven",
    "owner": "heat"
   },
   {
    "bw": "burningLooseOven",
-   "id": "oven",
+   "id": "loose_oven",
    "owner": "heat"
   },
   {

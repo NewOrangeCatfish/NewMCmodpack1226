@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "XX",
+  "XX"
+ ],
+ "key": {
+  "X": {
+   "item": "btcf:loose_brick_slab"
+  }
+ },
+ "result": {
+  "item": "btcf:loose_oven"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addEarlyGameRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_brick_slab"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_oven"
+  }
+ ]
+}
