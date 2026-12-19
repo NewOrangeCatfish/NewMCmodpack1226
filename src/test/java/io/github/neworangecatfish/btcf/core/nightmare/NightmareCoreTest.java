@@ -145,4 +145,32 @@ class NightmareCoreTest {
         assertEquals(0.5, NightmareRules.pigmanAggroRange(4, false));
         assertEquals(30.0, NightmareRules.pigmanAggroRange(4, true));
     }
+
+    @Test
+    void lungeWitchAndSunSkeleton() {
+        assertTrue(NightmareRules.canLunge(25, true, false, true));
+        assertFalse(NightmareRules.canLunge(31, true, false, true), "out of range");
+        assertFalse(NightmareRules.canLunge(25, false, false, true), "in the air");
+        assertFalse(NightmareRules.canLunge(25, true, true, true), "holding an item");
+        assertFalse(NightmareRules.canLunge(25, true, false, false), "no path");
+        assertEquals(20, NightmareRules.lungeCooldown(0));
+        assertEquals(39, NightmareRules.lungeCooldown(19));
+        assertEquals(20.0, MobScaling.witchHealth(0, false));
+        assertEquals(32.0, MobScaling.witchHealth(3, false));
+        assertEquals(48.0, MobScaling.witchHealth(3, true));
+        assertEquals(18.0, MobScaling.sunSkeletonHealth(20, 0, 0));
+        assertEquals(12.0, MobScaling.sunSkeletonHealth(20, 0, 6));
+        assertEquals(20.0, MobScaling.sunSkeletonHealth(20, 3, 0), "capped at the maximum");
+        assertEquals(1.0, MobScaling.sunSkeletonHealth(3, 0, 6), "never below 1");
+    }
+
+    @Test
+    void endermanLadder() {
+        assertEquals(7.0, MobScaling.endermanDamage(0, false));
+        assertEquals(13.0, MobScaling.endermanDamage(3, false));
+        assertEquals(40, MobScaling.endermanHealth(0));
+        assertEquals(100, MobScaling.endermanHealth(3));
+        assertEquals(0.35, MobScaling.endermanSpeed(0, false), 1e-9);
+        assertEquals(0.42, MobScaling.endermanSpeed(2, true), 1e-9);
+    }
 }

@@ -79,4 +79,19 @@ public final class NightmareRules {
         }
         return 8.0 / (1 << Math.min(Math.max(goldPieces, 0), 4));
     }
+
+    /** Squared distance inside which a zombie lunges (30, about 5.4 blocks). */
+    public static final double LUNGE_RANGE_SQ = 30.0;
+
+    /**
+     * Zombie lunge: a hardmode zombie with an empty hand, a path and its feet on the ground jumps at a player within range.
+     * The cooldown between lunges is 20 to 39 ticks.
+     */
+    public static boolean canLunge(double distanceSq, boolean onGround, boolean holdingItem, boolean hasPath) {
+        return distanceSq <= LUNGE_RANGE_SQ && onGround && !holdingItem && hasPath;
+    }
+
+    public static int lungeCooldown(int draw0to19) {
+        return 20 + draw0to19;
+    }
 }

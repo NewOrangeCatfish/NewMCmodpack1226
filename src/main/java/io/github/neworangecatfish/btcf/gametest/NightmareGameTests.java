@@ -35,6 +35,7 @@ public class NightmareGameTests {
     private static final BlockPos POS = new BlockPos(0, 1, 0);
 
     private static void off() {
+        NightmareState.witherSwapEnabled = true;
         NightmareState.forceEnabled(null);
         NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
     }
@@ -56,6 +57,7 @@ public class NightmareGameTests {
     public static void zombieAndSkeletonScaleWithTheStage(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
+            NightmareState.witherSwapEnabled = false;
             NightmareState.force(NightmareStage.POST_WITHER, false, false);
             Mob z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
             near(helper, 32.0, z.getMaxHealth(), "zombie health post-wither");
@@ -373,6 +375,52 @@ public class NightmareGameTests {
             helper.succeed();
         } finally {
             level.setWeatherParameters(wasRaining ? 0 : 6000, wasRaining ? 6000 : 0, wasRaining, false);
+            off();
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void zombieLungesAndWitchScales(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.force(NightmareStage.POST_WITHER, false, false);
+            Player target = helper.makeMockPlayer();
+            net.minecraft.world.entity.monster.Zombie z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
+            target.setPos(z.getX() + 3.0, z.getY(), z.getZ());
+            z.setTarget(target);
+            io.github.neworangecatfish.btcf.nightmare.LungeGoal goal = new io.github.neworangecatfish.btcf.nightmare.LungeGoal(z);
+            goal.lunge();
+            near(helper, 0.34, z.getDeltaMovement().y, "lunge goes up");
+            near(helper, 0.2, z.getDeltaMovement().x, "lunge goes toward the target (+x)");
+            Mob witch = helper.spawnWithNoFreeWill(EntityType.WITCH, POS);
+            near(helper, 28.0, witch.getMaxHealth(), "witch health post-wither");
+            near(helper, 40.0, witch.getAttributeValue(Attributes.FOLLOW_RANGE), "witch follow range");
+            Mob ender = helper.spawnWithNoFreeWill(EntityType.ENDERMAN, POS);
+            near(helper, 80.0, ender.getMaxHealth(), "enderman health post-wither");
+            near(helper, 11.0, ender.getAttributeValue(Attributes.ATTACK_DAMAGE), "enderman damage post-wither");
+            helper.succeed();
+        } finally {
+            off();
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void sunKilledZombieBecomesASkeleton(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
+            net.minecraft.world.entity.monster.Zombie z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
+            z.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+            var sk = NightmareMobs.sunConvert(z, helper.getLevel(), 0);
+            helper.assertTrue(z.isRemoved(), "the zombie is gone");
+            helper.assertTrue(sk.getType() == EntityType.SKELETON, "pre-hardmode: a plain skeleton");
+            helper.assertTrue(sk.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE), "keeps the armour");
+            helper.assertTrue(sk.getHealth() >= 8 && sk.getHealth() <= sk.getMaxHealth(), "health between 8 and max, was " + sk.getHealth());
+            NightmareState.force(NightmareStage.HARDMODE, false, false);
+            net.minecraft.world.entity.monster.Zombie z2 = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
+            helper.assertTrue(NightmareMobs.sunConvert(z2, helper.getLevel(), 1).getType() == EntityType.WITHER_SKELETON, "hardmode: a wither skeleton");
+            helper.succeed();
+        } finally {
             off();
         }
     }
