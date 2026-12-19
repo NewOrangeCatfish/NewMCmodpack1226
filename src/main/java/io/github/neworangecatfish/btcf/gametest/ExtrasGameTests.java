@@ -174,4 +174,52 @@ public class ExtrasGameTests {
                 .thenExecute(() -> h.getLevel().removePlayerImmediately(p, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED))
                 .thenSucceed();
     }
+
+    @GameTest(template = "arena")
+    public static void candlesClusterLightAndDrop(GameTestHelper h) {
+        Player p = h.makeMockPlayer();
+        BlockPos rel = new BlockPos(3, 2, 3);
+        h.setBlock(rel.below(), Blocks.STONE);
+        io.github.neworangecatfish.btcf.extras.CandleBlock candle = (io.github.neworangecatfish.btcf.extras.CandleBlock) BtcfBlocks.get("red_candle");
+        h.setBlock(rel, candle.defaultBlockState());
+        var level = h.getLevel();
+        BlockPos abs = h.absolutePos(rel);
+        // placing the same candle on it adds one, up to four
+        for (int expect = 2; expect <= 4; expect++) {
+            ItemStack stack = new ItemStack(BtcfItems.get("red_candle"));
+            p.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            var result = stack.useOn(use(h, p, rel));
+            h.assertTrue(result.consumesAction(), "placing candle " + expect);
+            h.assertTrue(level.getBlockState(abs).getValue(io.github.neworangecatfish.btcf.extras.CandleBlock.COUNT) == expect, "count " + expect);
+        }
+        ItemStack fifth = new ItemStack(BtcfItems.get("red_candle"));
+        p.setItemInHand(InteractionHand.MAIN_HAND, fifth);
+        fifth.useOn(use(h, p, rel));
+        h.assertTrue(level.getBlockState(abs).getValue(io.github.neworangecatfish.btcf.extras.CandleBlock.COUNT) == 4, "four is the maximum");
+        // light: unlit gives none, lit gives 15 * count / 4
+        h.assertTrue(level.getBlockState(abs).getLightEmission() == 0, "unlit candle gives no light");
+        io.github.neworangecatfish.btcf.extras.CandleBlock.light(level, abs, level.getBlockState(abs));
+        h.assertTrue(level.getBlockState(abs).getLightEmission() == 15, "four lit candles give 15");
+        for (int count = 1; count <= 3; count++) {
+            net.minecraft.world.level.block.state.BlockState s = candle.defaultBlockState().setValue(io.github.neworangecatfish.btcf.extras.CandleBlock.COUNT, count)
+                    .setValue(io.github.neworangecatfish.btcf.extras.CandleBlock.LIT, true);
+            h.assertTrue(s.getLightEmission() == (int) (15 * count / 4.0F), "light for " + count + " is " + s.getLightEmission());
+        }
+        // an empty hand takes one out
+        p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        level.getBlockState(abs).use(level, p, InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(abs), Direction.UP, abs, false));
+        h.assertTrue(level.getBlockState(abs).getValue(io.github.neworangecatfish.btcf.extras.CandleBlock.COUNT) == 3, "one taken out");
+        h.assertTrue(p.getInventory().contains(new ItemStack(BtcfItems.get("red_candle"))), "and given to the player");
+        // breaking drops all that are left
+        var drops = level.getBlockState(abs).getDrops(new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.atCenterOf(abs))
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, ItemStack.EMPTY));
+        h.assertTrue(drops.size() == 1 && drops.get(0).getCount() == 3 && drops.get(0).is(BtcfItems.get("red_candle")), "drops 3 red candles, got " + drops);
+        // no ground, no candle
+        h.setBlock(rel.below(), Blocks.AIR);
+        h.runAfterDelay(2, () -> {
+            h.assertTrue(h.getBlockState(rel).isAir(), "the candle falls off without ground");
+            h.succeed();
+        });
+    }
 }

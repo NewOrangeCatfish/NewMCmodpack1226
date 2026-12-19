@@ -1191,6 +1191,30 @@ def main():
             wj(os.path.join(ms, n + ".json"), {"parent": "minecraft:block/cross", "textures": {"cross": "btcf:block/" + t}})
             wj(bs, {"variants": {"": {"model": "btcf:block/" + n}}})
             item_generated = "btcf:block/" + t
+        elif spec.get("bw") and (spec["bw"] == "plainCandle" or spec["bw"].startswith("coloredCandle[")):
+            # BTW CandleBlock: 1 to 4 candles in a cell (metadata bits 0-1) and a lit bit; the boxes are BTW's `models` table
+            # in sixteenths; the wick of a lit candle uses the *_lit texture. Shapes of the blocks are in extras/CandleBlock.
+            unlit = faces["side"].split(":")[-1].split("/")[-1]
+            for tname in (unlit, unlit + "_lit"):
+                if tname not in tex.blocks:
+                    raise SystemExit("candle %s: no BTW texture %s" % (n, tname))
+                tex.copy_blocks.add(tname)
+            boxes = [[[7, 0, 7, 9, 6, 9]],
+                     [[9, 0, 7, 11, 6, 9], [5, 0, 6, 7, 5, 8]],
+                     [[9, 0, 7, 11, 6, 9], [6, 0, 6, 8, 5, 8], [7, 0, 9, 9, 3, 11]],
+                     [[9, 0, 5, 11, 6, 7], [6, 0, 5, 8, 5, 7], [8, 0, 8, 10, 3, 10], [5, 0, 8, 7, 4, 10]]]
+            cv = {}
+            for cnt in range(1, 5):
+                for lit in (False, True):
+                    tn = unlit + ("_lit" if lit else "")
+                    els = [{"from": b[:3], "to": b[3:], "faces": {f: {"texture": "#t"} for f in ("down", "up", "north", "south", "west", "east")}}
+                           for b in boxes[cnt - 1]]
+                    mname = "%s_%d%s" % (n, cnt, "_lit" if lit else "")
+                    wj(os.path.join(ms, mname + ".json"), {"textures": {"t": "btcf:block/" + tn, "particle": "btcf:block/" + tn}, "elements": els})
+                    cv["count=%d,lit=%s" % (cnt, "true" if lit else "false")] = {"model": "btcf:block/" + mname}
+            wj(os.path.join(ms, n + ".json"), {"parent": "btcf:block/%s_1" % n})
+            wj(bs, {"variants": cv})
+            item_generated = "btcf:block/" + unlit
         elif k in ("plant", "small"):
             wj(os.path.join(ms, n + ".json"), {"parent": "minecraft:block/cross", "textures": {"cross": faces["side"]}})
             wj(bs, {"variants": {"": {"model": "btcf:block/" + n}}})

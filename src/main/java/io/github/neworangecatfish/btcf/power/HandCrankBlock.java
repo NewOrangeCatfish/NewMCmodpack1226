@@ -80,6 +80,7 @@ public class HandCrankBlock extends Block {
             }
             // BTW food scale is 0 to 60 (1.20.1 scale x 3): needs a food level above 18, creative players are exempt.
             if (!player.getAbilities().instabuild && player.getFoodData().getFoodLevel() * 3 <= PowerRules.CRANK_MIN_FOOD_BTW_SCALE) {
+                player.displayClientMessage(net.minecraft.network.chat.Component.translatable("block.btcf.hand_crank.playerExhausted"), false);
                 return InteractionResult.CONSUME;
             }
             player.causeFoodExhaustion(PowerRules.CRANK_EXHAUSTION);

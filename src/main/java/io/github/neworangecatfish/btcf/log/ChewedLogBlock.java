@@ -100,11 +100,4 @@ public class ChewedLogBlock extends Block {
     public int getFireSpreadSpeed(BlockState s, BlockGetter level, BlockPos pos, Direction face) {
         return 5;
     }
-
-    /** BTW {@code onDestroyedByFire}: a burnt stump keeps its damage and becomes a charred stump. */
-    @Override
-    public void onCaughtFire(BlockState s, Level level, BlockPos pos, @javax.annotation.Nullable Direction face,
-                             @javax.annotation.Nullable net.minecraft.world.entity.LivingEntity igniter) {
-        if (s.getValue(STUMP)) LogChewing.charr(level, pos, s.getValue(DAMAGE));
-    }
 }

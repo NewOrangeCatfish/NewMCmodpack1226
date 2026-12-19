@@ -148,7 +148,7 @@ public final class BtcfCommands {
         }
         e.setCanceled(true);
         ServerPlayer sender = e.getPlayer();
-        Component line = Component.translatable("chat.type.text", sender.getDisplayName(), e.getRawText());
+        Component line = Component.translatable("chat.type.local", sender.getDisplayName(), e.getRawText());
         for (ServerPlayer p : localRecipients(sender, sender.getServer().getPlayerList().getPlayers(), BtcfConfig.localChatRange())) {
             p.sendSystemMessage(line);
         }
