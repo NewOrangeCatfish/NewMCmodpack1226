@@ -127,12 +127,10 @@ class V2:
                      {"replace": False, "values": [{"id": "#minecraft:logs", "required": False}]})
         self.row("T0", mod, "tconstruct:tags/planklike", "tag", "Logs count as planks for the Tinkers' tables, so the part builder (2x2) and tinker station (3x3, needs the stump bench) exist before planks do.")
         # --- no wooden heads
-        o = self.original(T, "tinkering/materials/stats/wood.json")
-        if o is not None:
-            o = json.loads(json.dumps(o))
-            o["stats"].pop("tconstruct:head", None)
-            self.put(self.main, "data/tconstruct/tinkering/materials/stats/wood.json", o, True)
-            self.row("T0", mod, "tconstruct:tinkering/materials/stats/wood", "data", "Wood has no head stats: no wooden pickaxe, axe or shovel heads. Wood stays good for handles and bindings.")
+        # Tinkers MERGES stat files from all packs key by key (MaterialStatsManager.parse), so leaving the head out of a copy
+        # removes nothing (ran: a wood head shovel still had 60 durability). A null value removes the entry.
+        self.put(self.main, "data/tconstruct/tinkering/materials/stats/wood.json", {"stats": {"tconstruct:head": None}})
+        self.row("T0", mod, "tconstruct:tinkering/materials/stats/wood", "data", "Wood has no head stats: no wooden pickaxe, axe or shovel heads. Wood stays good for handles and bindings.")
         # --- copper and cactus cannot be crafted into parts
         for m in ("copper", "cactus"):
             o = self.original(T, f"tinkering/materials/definition/{m}.json")
@@ -204,14 +202,14 @@ class V2:
         """2x2 beginner tools in the inventory, flint or stone heads and stick handle and binding (no wood heads)."""
         mod = "tconstruct"
         heads = {"flint": ({"item": "minecraft:flint"}, "tconstruct:flint"), "stone": ({"item": "btcf:stone_piece"}, "tconstruct:rock#stone")}
-        shapes = {"pickaxe": ["XX", "SS"], "hand_axe": ["XS", "SS"]}
+        shapes = {"pickaxe": ["XX", "SS"], "hand_axe": ["XS", "SS"], "shovel": ["X", "S"]}
         for tool, pat in shapes.items():
             for hname, (ing, mat) in heads.items():
                 nbt = '{tic_materials:["%s","tconstruct:wood","tconstruct:wood"]}' % mat
                 self.recipe(self.main, f"btcf_techtree:tconstruct/beginner_{hname}_{tool}",
                             {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": pat,
                              "key": {"X": ing, "S": {"tag": "forge:rods/wooden"}},
-                             "result": {"item": f"tconstruct:{tool}", "nbt": nbt}},
+                             "result": {"item": f"{'btcf' if tool == 'shovel' else 'tconstruct'}:{tool}", "nbt": nbt}},  # the shovel is btcf's own Tinkers tool (btcf.tinkers)
                             mod, "T0", "add", f"Beginner {hname} {tool.replace('_', ' ')} in the 2x2 grid. Result carries its material list (untested in game).")
         # 3 gravel to a flint (BTW has no such recipe)
         self.recipe(self.tinkers, "btcf_techtree:gravel_to_flint",

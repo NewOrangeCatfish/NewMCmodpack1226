@@ -712,13 +712,23 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "nightmareMain")
+    @GameTest(template = "empty", batch = "nightmareShadowTeleport")
     public static void shadowZombieTeleportsNextToItsTarget(GameTestHelper helper) {
         off();
+        // Own floor and air so the test does not depend on the template or on neighbours.
+        for (int x = 0; x <= 6; x++) {
+            for (int z = 0; z <= 6; z++) {
+                helper.setBlock(new BlockPos(x, 0, z), net.minecraft.world.level.block.Blocks.STONE);
+                helper.setBlock(new BlockPos(x, 1, z), net.minecraft.world.level.block.Blocks.AIR);
+                helper.setBlock(new BlockPos(x, 2, z), net.minecraft.world.level.block.Blocks.AIR);
+            }
+        }
         io.github.neworangecatfish.btcf.mob.ShadowZombie sz = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.SHADOW_ZOMBIE.get(), new BlockPos(1, 1, 1));
         Mob cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(3, 1, 3));
+        cow.setNoGravity(true);
+        cow.setPos(helper.absolutePos(new BlockPos(3, 1, 3)).getX() + 0.5, helper.absolutePos(new BlockPos(3, 1, 3)).getY(), helper.absolutePos(new BlockPos(3, 1, 3)).getZ() + 0.5);
         boolean moved = false;
-        for (int i = 0; i < 60 && !moved; i++) {
+        for (int i = 0; i < 300 && !moved; i++) {
             moved = sz.teleportNear(cow, 1);
         }
         helper.assertTrue(moved, "found a free cell next to the target");

@@ -1,0 +1,82 @@
+package io.github.neworangecatfish.btcf.core.mea;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+
+class MeaRulesTest {
+    @Test
+    void levelFollowsTheMilestones() {
+        assertEquals(0, MeaRules.level(false, false, false));
+        assertEquals(1, MeaRules.level(true, false, false));
+        assertEquals(2, MeaRules.level(true, true, false));
+        assertEquals(3, MeaRules.level(true, true, true));
+        assertEquals(3, MeaRules.level(false, false, true));
+    }
+
+    @Test
+    void healthSteps() {
+        assertEquals(16, MeaRules.zombieHealth(0));
+        assertEquals(20, MeaRules.zombieHealth(1));
+        assertEquals(24, MeaRules.zombieHealth(2));
+        assertEquals(12, MeaRules.skeletonHealth(0));
+        assertEquals(16, MeaRules.skeletonHealth(1));
+        assertEquals(20, MeaRules.skeletonHealth(3));
+        assertEquals(24, MeaRules.witchHealth(0));
+        assertEquals(28, MeaRules.witchHealth(1));
+        assertEquals(16, MeaRules.spiderHealth(0));
+        assertEquals(20, MeaRules.creeperHealth(1));
+        assertEquals(24, MeaRules.blazeHealth(2));
+        assertEquals(10, MeaRules.ghastHealth(1));
+        assertEquals(16, MeaRules.ghastHealth(2));
+        assertEquals(12, MeaRules.silverfishHealth(1));
+        assertEquals(4, MeaRules.magmaCubeHealth(2, 0));
+        assertEquals(9, MeaRules.magmaCubeHealth(2, 2));
+    }
+
+    @Test
+    void creeperAndPigmanNumbers() {
+        assertEquals(25, MeaRules.creeperFuse(0));
+        assertEquals(20, MeaRules.creeperFuse(1));
+        assertFalse(MeaRules.creeperCharged(0, 0));
+        assertTrue(MeaRules.creeperCharged(1, 0));
+        assertEquals(2, MeaRules.shearsOdds(true));
+        assertEquals(8, MeaRules.shearsOdds(false));
+        assertEquals(6.0F, MeaRules.shearsBlast(true));
+        assertEquals(1.5, MeaRules.pigmanAngerRadius(1));
+        assertEquals(6.0, MeaRules.pigmanAngerRadius(2));
+    }
+
+    @Test
+    void toolReachAddsTwoBlocks() {
+        // width 0.6 + 0.6 = 1.2; 1.3 blocks away is out of reach bare handed, in reach with a tool
+        assertFalse(MeaRules.canReach(1.3 * 1.3, 0.6, 0.6, false));
+        assertTrue(MeaRules.canReach(1.3 * 1.3, 0.6, 0.6, true));
+        assertFalse(MeaRules.canReach(3.3 * 3.3, 0.6, 0.6, true));
+    }
+
+    @Test
+    void skeletonAndSpiderRolls() {
+        assertEquals(5, MeaRules.bowUsesBound(0));
+        assertEquals(15, MeaRules.bowUsesBound(2));
+        assertTrue(MeaRules.skeletonMelee(0));
+        assertFalse(MeaRules.skeletonMelee(3));
+        assertTrue(MeaRules.lowSkeletonIsWither(1, 20, 0));
+        assertFalse(MeaRules.lowSkeletonIsWither(0, 20, 0));
+        assertFalse(MeaRules.lowSkeletonIsWither(1, 40, 0));
+        assertEquals(-1, MeaRules.spiderEffect(0, 0));
+        assertEquals(2, MeaRules.spiderEffect(1, 2));
+        assertEquals(-1, MeaRules.spiderEffect(1, 3));
+        assertEquals(2, MeaRules.ghastExplosionPower(2));
+    }
+
+    @Test
+    void silverfishSplitsOnASurvivedHit() {
+        assertTrue(MeaRules.silverfishSplits(2, 8));
+        assertFalse(MeaRules.silverfishSplits(8, 8));
+        assertEquals(4.0F, MeaRules.silverfishHalfHealth(7));
+        assertEquals(3.0F, MeaRules.silverfishHalfHealth(5.5F));
+    }
+}
