@@ -51,3 +51,7 @@ Exception from the owner: hand-dug clay stays 1 clay + 4 dirt piles (already so 
 1. Numbers still needed from the BTW Discord or the NM author are listed in the thread report (eclipse mob modifiers, Day of Reckoning, the Twins and Bloodwither fights, achievement list).
 2. M.E.A. has no licence: either ask Pot_Tx for one, or rely on NM (MIT) for the same behaviours. NM already carries most of them.
 3. Fabric and the big new bosses (Twins, Bloodwither) are far off; propose T1 to T2 first, then playtest.
+
+## Recorder add-on (for the missing numbers)
+
+`tools/nm-recorder/` builds a small add-on the owner drops into their real BTW Nightmare install. It logs mob stats, eclipse and Blood Moon state, boss damage, achievement triggers and mob regen side to a JSON-lines file. See `tools/nm-recorder/README.md` and `docs/threads/nm-recorder.md`. Built, not yet run in a game (EULA).
