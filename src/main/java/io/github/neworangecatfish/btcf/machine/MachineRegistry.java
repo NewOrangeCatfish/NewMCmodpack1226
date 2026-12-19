@@ -1,6 +1,8 @@
 package io.github.neworangecatfish.btcf.machine;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.create.CreateCompat;
+import io.github.neworangecatfish.btcf.create.kinetic.CreateMachines;
 import io.github.neworangecatfish.btcf.machine.block.BlockDispenserBlock;
 import io.github.neworangecatfish.btcf.machine.block.BuddyBlock;
 import io.github.neworangecatfish.btcf.machine.block.DetectorBlock;
@@ -71,8 +73,8 @@ public final class MachineRegistry {
     // block dispenser 3.5, detector 3.5, lens 3.5, buddy 3.5, light block 0.4.
     public static final RegistryObject<MillstoneBlock> MILLSTONE = block("millstone", () -> new MillstoneBlock(stone(3.5F)));
     public static final RegistryObject<SawBlock> SAW = block("saw", () -> new SawBlock(wood(2.0F)));
-    public static final RegistryObject<TurntableBlock> TURNTABLE = block("turntable", () -> new TurntableBlock(stone(2.0F)));
-    public static final RegistryObject<MechanicalHopperBlock> HOPPER = block("hopper", () -> new MechanicalHopperBlock(wood(2.0F).noOcclusion()));
+    public static final RegistryObject<TurntableBlock> TURNTABLE = block("turntable", () -> CreateCompat.loaded() ? CreateMachines.turntable(stone(2.0F)) : new TurntableBlock(stone(2.0F)));
+    public static final RegistryObject<MechanicalHopperBlock> HOPPER = block("hopper", () -> CreateCompat.loaded() ? CreateMachines.hopper(wood(2.0F).noOcclusion()) : new MechanicalHopperBlock(wood(2.0F).noOcclusion()));
     public static final RegistryObject<BlockDispenserBlock> BLOCK_DISPENSER =
             block("block_dispenser", () -> new BlockDispenserBlock(stone(3.5F)));
     public static final RegistryObject<DetectorBlock> DETECTOR_BLOCK = block("detector_block", () -> new DetectorBlock(stone(3.5F)));
@@ -94,9 +96,9 @@ public final class MachineRegistry {
                     io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("finite_burning_torch"),
                     io.github.neworangecatfish.btcf.registry.BtcfBlocks.wallTorch("finite_burning_torch")).build(null));
     public static final RegistryObject<BlockEntityType<TurntableBlockEntity>> TURNTABLE_BE = BLOCK_ENTITIES.register("turntable",
-            () -> BlockEntityType.Builder.of(TurntableBlockEntity::new, TURNTABLE.get()).build(null));
+            () -> CreateCompat.loaded() ? CreateMachines.<TurntableBlockEntity>turntableType() : BlockEntityType.Builder.of(TurntableBlockEntity::new, TURNTABLE.get()).build(null));
     public static final RegistryObject<BlockEntityType<MechanicalHopperBlockEntity>> HOPPER_BE = BLOCK_ENTITIES.register("hopper",
-            () -> BlockEntityType.Builder.of(MechanicalHopperBlockEntity::new, HOPPER.get()).build(null));
+            () -> CreateCompat.loaded() ? CreateMachines.<MechanicalHopperBlockEntity>hopperType() : BlockEntityType.Builder.of(MechanicalHopperBlockEntity::new, HOPPER.get()).build(null));
     public static final RegistryObject<BlockEntityType<BlockDispenserBlockEntity>> BLOCK_DISPENSER_BE =
             BLOCK_ENTITIES.register("block_dispenser",
                     () -> BlockEntityType.Builder.of(BlockDispenserBlockEntity::new, BLOCK_DISPENSER.get()).build(null));
@@ -137,7 +139,9 @@ public final class MachineRegistry {
             event.accept(BLOCK_DISPENSER.get());
         } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(MILLSTONE.get());
-            event.accept(SAW.get());
+            if (!CreateCompat.loaded()) {
+                event.accept(SAW.get()); // with Create the Create saw replaces it (recipe off, hidden)
+            }
             event.accept(TURNTABLE.get());
             event.accept(HOPPER.get());
         }

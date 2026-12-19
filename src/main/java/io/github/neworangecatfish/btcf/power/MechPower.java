@@ -45,6 +45,7 @@ public final class MechPower {
 
     /** Axle or hand crank. The one call a machine normally needs. */
     public static boolean isPowered(LevelAccessor level, BlockPos pos, BlockState state) {
+        if (state.getBlock() instanceof ExternalPowered ext) return ext.isExternallyPowered(level, pos, state);
         return isPoweredByAxle(level, pos, state) || isPoweredByHandCrank(level, pos, state);
     }
 

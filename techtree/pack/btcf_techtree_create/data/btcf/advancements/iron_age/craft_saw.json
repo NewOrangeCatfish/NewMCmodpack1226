@@ -1,0 +1,37 @@
+{
+ "parent": "btcf:iron_age/craft_windmill",
+ "display": {
+  "icon": {
+   "item": "create:mechanical_saw"
+  },
+  "title": {
+   "translate": "advancements.btcf.iron_age.craft_saw.title"
+  },
+  "description": {
+   "translate": "advancements.btcf.iron_age.craft_saw.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "create:mechanical_saw"
+    ],
+    "requires": [
+     "btcf:iron_age/craft_windmill",
+     "btcf:iron_age/craft_tanned_leather"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}
