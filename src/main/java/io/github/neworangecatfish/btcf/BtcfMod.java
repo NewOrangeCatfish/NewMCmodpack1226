@@ -37,6 +37,7 @@ public class BtcfMod {
         io.github.neworangecatfish.btcf.item.ItemSetup.init(); // progressive crafting items (override hooks)
         io.github.neworangecatfish.btcf.locator.LocatorItems.init(); // emerald, diamond and soul sand piles
         io.github.neworangecatfish.btcf.item.PrimitiveItems.init(); // clubs, fire starters (item override hooks)
+        io.github.neworangecatfish.btcf.extras.ExtrasItems.init(); // stump remover, mould, tuning fork, candle
         io.github.neworangecatfish.btcf.flora.FloraSetup.init(); // saplings, flaming ladder
         io.github.neworangecatfish.btcf.brick.BrickRegistry.register(bus); // sun-baked bricks (placed crude and fired brick blocks)
         io.github.neworangecatfish.btcf.placedtool.PlacedToolRegistry.register(bus); // placed tool block, block entity, tool_placed event
