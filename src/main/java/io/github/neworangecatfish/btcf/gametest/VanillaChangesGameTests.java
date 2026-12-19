@@ -39,4 +39,20 @@ public class VanillaChangesGameTests {
         h.assertTrue(Items.IRON_CHESTPLATE instanceof net.minecraft.world.item.ArmorItem a && a.getDefense() == 6, "iron chestplate keeps 6 protection");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void vanillaFuelUsesBtwValuesDoubledInFurnaces(GameTestHelper h) {
+        var smelting = net.minecraft.world.item.crafting.RecipeType.SMELTING;
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_PLANKS), smelting) == 800, "oak planks 400 x 2, got " + net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_PLANKS), smelting) + " raw " + net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_PLANKS), null));
+        var shaft = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "shaft"));
+        if (shaft != null && shaft != Items.AIR) h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(shaft), smelting) == 100,
+                "btcf shaft 50 x 2 (got " + net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(shaft), smelting) + ")");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.SPRUCE_PLANKS), smelting) == 600, "spruce planks 300 x 2");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BIRCH_PLANKS), smelting) == 1000, "birch planks 500 x 2");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.JUNGLE_PLANKS), smelting) == 400, "jungle planks 200 x 2");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BLAZE_ROD), smelting) == 25600, "blaze rod 12800 x 2");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.COAL), smelting) == 3200, "coal stays 1600 x 2");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_PLANKS), null) == 400, "raw value (campfire, oven) is not doubled");
+        h.succeed();
+    }
 }
