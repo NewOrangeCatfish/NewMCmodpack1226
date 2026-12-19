@@ -12,8 +12,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * Behaviour of the vases and the placed tool block, the two arrow dispenser behaviours and the crafting sounds of three block
- * items (see docs/threads/gaps-m4.md). The blocks are registered from the spec; this class installs the override hooks and
+ * Behaviour of the vases, the two arrow dispenser behaviours and the crafting sounds of three block
+ * items (see docs/threads/gaps-m4.md); the placed tool is the blocks thread's (placedtool package). The blocks are registered from the spec; this class installs the override hooks and
  * the block entity types.
  */
 public final class PlacedRegistry {
@@ -31,9 +31,6 @@ public final class PlacedRegistry {
         for (int i = 0; i < blocks.length; i++) blocks[i] = BtcfBlocks.get(VASES[i]);
         return BlockEntityType.Builder.of(VaseBlockEntity::new, blocks).build(null);
     });
-
-    public static final RegistryObject<BlockEntityType<PlacedToolBlockEntity>> PLACED_TOOL_BE = BLOCK_ENTITIES.register("placed_tool",
-            () -> BlockEntityType.Builder.of(PlacedToolBlockEntity::new, BtcfBlocks.get("placed_tool")).build(null));
 
     public static void register(IEventBus bus) {
         // one literal call per block: tools/audit_features.py finds overridden blocks by the quoted name
@@ -53,7 +50,6 @@ public final class PlacedRegistry {
         BtcfBlocks.overrideFactory("green_vase", VaseBlock::new);
         BtcfBlocks.overrideFactory("red_vase", VaseBlock::new);
         BtcfBlocks.overrideFactory("black_vase", VaseBlock::new);
-        BtcfBlocks.overrideFactory("placed_tool", PlacedToolBlock::new);
         BLOCK_ENTITIES.register(bus);
         bus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(ArrowDispensers::register));
         MinecraftForge.EVENT_BUS.register(CraftedSounds.class);

@@ -527,7 +527,7 @@ PORTED_AS = {
     "btw.block.tileentity.dispenser.BroadheadArrowDispenserBehavior": ("ArrowDispensers", "machines"),
     "btw.block.tileentity.dispenser.RottedArrowDispenserBehavior": ("ArrowDispensers", "machines"),
     "btw.block.tileentity.dispenser.DynamiteDispenserBehavior": ("EndgameRegistry", "endgame"),
-    "btw.block.tileentity.PlacedToolTileEntity": ("PlacedToolBlockEntity", "machines"),
+    "btw.block.tileentity.PlacedToolTileEntity": ("PlacedToolBlockEntity", "blocks"),
     "btw.block.tileentity.VaseTileEntity": ("VaseBlockEntity", "machines"),
     "btw.item.blockitems.AnvilBlockItem": ("CraftedSounds", "machines", "ported-differently", "crafting sound only; the place sound is not done"),
     "btw.item.blockitems.MillstoneBlockItem": ("CraftedSounds", "machines"),

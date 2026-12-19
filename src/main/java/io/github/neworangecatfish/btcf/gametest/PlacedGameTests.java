@@ -3,9 +3,6 @@ package io.github.neworangecatfish.btcf.gametest;
 import com.mojang.authlib.GameProfile;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.item.ArrowItems;
-import io.github.neworangecatfish.btcf.placed.PlacedToolBlock;
-import io.github.neworangecatfish.btcf.placed.PlacedToolBlockEntity;
-import io.github.neworangecatfish.btcf.placed.PlacedTools;
 import io.github.neworangecatfish.btcf.placed.VaseBlock;
 import io.github.neworangecatfish.btcf.placed.VaseBlockEntity;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
@@ -32,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
-/** Vase, placed tool and the arrow dispensers (arena template, 7x7x7). */
+/** Vase and the arrow dispensers (arena template, 7x7x7). */
 @GameTestHolder(BtcfInfo.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class PlacedGameTests {
@@ -100,57 +97,6 @@ public class PlacedGameTests {
 
     private static java.util.List<ItemStack> Block_getDrops(GameTestHelper h, BlockState state, BlockPos abs, ItemStack tool) {
         return net.minecraft.world.level.block.Block.getDrops(state, h.getLevel(), abs, h.getLevel().getBlockEntity(abs), null, tool);
-    }
-
-    // ---------------------------------------------------------------- placed tool
-    private static Player sneaker(GameTestHelper h) {
-        Player p = h.makeMockPlayer();
-        p.setShiftKeyDown(true);
-        return p;
-    }
-
-    @GameTest(template = "arena")
-    public static void toolSticksIntoStoneAndComesBack(GameTestHelper h) {
-        h.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
-        Player p = sneaker(h);
-        ItemStack pick = new ItemStack(Items.IRON_PICKAXE);
-        p.setItemInHand(InteractionHand.MAIN_HAND, pick);
-        boolean ok = PlacedTools.place(h.getLevel(), p, pick, h.absolutePos(new BlockPos(3, 1, 3)), Direction.UP);
-        h.assertTrue(ok, "the pickaxe was placed");
-        h.assertTrue(p.getMainHandItem().isEmpty(), "it left the hand");
-        BlockState s = h.getBlockState(AT.below().above());
-        h.assertTrue(s.getBlock() instanceof PlacedToolBlock && s.getValue(PlacedToolBlock.ORIENT) == PlacedToolBlock.Orient.FLOOR, "standing on the stone");
-        h.assertTrue(((PlacedToolBlockEntity) h.getBlockEntity(new BlockPos(3, 2, 3))).tool().is(Items.IRON_PICKAXE), "the block holds the pickaxe");
-        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(h.absolutePos(new BlockPos(3, 2, 3))), Direction.UP, h.absolutePos(new BlockPos(3, 2, 3)), false);
-        s.use(h.getLevel(), p, InteractionHand.MAIN_HAND, hit);
-        h.assertTrue(h.getBlockState(new BlockPos(3, 2, 3)).isAir(), "the placed tool block is gone");
-        h.assertTrue(p.getInventory().contains(new ItemStack(Items.IRON_PICKAXE)), "the player got the pickaxe back");
-        h.succeed();
-    }
-
-    @GameTest(template = "arena")
-    public static void toolDoesNotStickInABlockItIsPoorAgainst(GameTestHelper h) {
-        h.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
-        Player p = sneaker(h);
-        ItemStack shovel = new ItemStack(Items.WOODEN_SHOVEL);
-        h.assertFalse(PlacedTools.place(h.getLevel(), p, shovel, h.absolutePos(new BlockPos(3, 1, 3)), Direction.UP), "a wooden shovel does not stick in stone");
-        h.assertTrue(h.getBlockState(new BlockPos(3, 2, 3)).isAir(), "nothing was placed");
-        h.succeed();
-    }
-
-    @GameTest(template = "arena")
-    public static void toolInAWallFallsWhenTheWallGoes(GameTestHelper h) {
-        h.setBlock(AT, Blocks.STONE);
-        Player p = sneaker(h);
-        ItemStack axe = new ItemStack(Items.IRON_PICKAXE);
-        h.assertTrue(PlacedTools.place(h.getLevel(), p, axe, h.absolutePos(AT), Direction.NORTH), "placed on the north face");
-        BlockState s = h.getBlockState(AT.north());
-        h.assertTrue(s.getBlock() instanceof PlacedToolBlock && s.getValue(PlacedToolBlock.ORIENT) == PlacedToolBlock.Orient.WALL
-                && s.getValue(PlacedToolBlock.FACING) == Direction.SOUTH, "stuck in the wall, facing it");
-        h.setBlock(AT, Blocks.AIR);
-        h.assertTrue(h.getBlockState(AT.north()).isAir(), "the placed tool block went with the wall");
-        h.assertTrue(itemsOf(h, Items.IRON_PICKAXE) == 1, "the pickaxe dropped");
-        h.succeed();
     }
 
     // ---------------------------------------------------------------- arrow dispensers
