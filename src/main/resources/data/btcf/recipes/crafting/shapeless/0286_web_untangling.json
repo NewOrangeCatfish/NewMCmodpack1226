@@ -10,7 +10,8 @@
   }
  ],
  "result": {
-  "item": "btcf:web_untangling"
+  "item": "btcf:web_untangling",
+  "nbt": "{Damage:599}"
  },
  "btcf": {
   "source": "CraftingRecipeList.addAlternateVanillaRecipes"

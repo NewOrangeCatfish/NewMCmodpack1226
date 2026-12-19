@@ -40,7 +40,7 @@ missing	Chat Messages	message.worldSpawn.failed	Could not create a valid world s
 missing	Chat Messages	chat.type.local	[Local] <%s> %s
 done	Chat Messages	chat.type.global	[Global] <%s> %s
 missing	Death Messages	death.attack.fcSaw	%1$s rests in pieces
-missing	Death Messages	death.attack.fcChoppingBlock	%1$s was put on the chopping block
+done	Death Messages	death.attack.fcChoppingBlock	%1$s was put on the chopping block
 missing	Death Messages	death.attack.fcGroth	%1$s became one with the Groth
 missing	Death Messages	death.attack.fcGrothSpores	%1$s succumbed to the Groth menace
 missing	Death Messages	death.attack.fcMelon	%1$s was smothered in melons
