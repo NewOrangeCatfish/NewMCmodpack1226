@@ -96,7 +96,8 @@ public final class BtcfBlocks {
         if (!s.opaque) p.noOcclusion();
         if (s.randomTicks) p.randomTicks();
         if ("plant".equals(s.kind) || "small".equals(s.kind) || "torch".equals(s.kind)) p.noCollission();
-        if (s.level != null) p.requiresCorrectToolForDrops();
+        // a block with wrong-tool component drops must reach its loot table whatever the tool, the table decides
+        if (s.level != null && s.badBreak == null && !s.noDrops) p.requiresCorrectToolForDrops();
         return p;
     }
 

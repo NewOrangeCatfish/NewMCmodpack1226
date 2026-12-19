@@ -78,7 +78,7 @@ public class RegistryGameTests {
             // StairBlock reports its base block's blast resistance, so stairs are skipped here
             if (!s.kind.equals("stairs") && Math.abs(b.getExplosionResistance() - s.resistance) > 1e-4 && s.hardness >= 0) bad.add(s.name + " resistance " + b.getExplosionResistance() + " vs " + s.resistance);
             if (st.getLightEmission() != s.light) bad.add(s.name + " light " + st.getLightEmission() + " vs " + s.light);
-            if (s.level != null && !st.requiresCorrectToolForDrops()) bad.add(s.name + " should need a tool");
+            if (s.level != null && s.badBreak == null && !s.noDrops && !st.requiresCorrectToolForDrops()) bad.add(s.name + " should need a tool");
         }
         helper.assertTrue(bad.isEmpty(), "block stat mismatches: " + bad.stream().limit(5).toList() + " (" + bad.size() + ")");
         helper.succeed();
@@ -191,5 +191,41 @@ public class RegistryGameTests {
         var c = column.getShape(level, BlockPos.ZERO).bounds();
         helper.assertTrue(Math.abs(c.getXsize() - 0.5) < 1e-6 && Math.abs(c.getYsize() - 1.0) < 1e-6, "column is 8 wide and full height: " + c);
         helper.succeed();
+    }
+
+    private static int dropCount(GameTestHelper helper, String block, ItemStack tool, String item) {
+        BlockState st = BtcfBlocks.get(block).defaultBlockState();
+        int n = 0;
+        for (ItemStack d : Block.getDrops(st, helper.getLevel(), helper.absolutePos(BlockPos.ZERO), null, null, tool)) {
+            var key = ForgeRegistries.ITEMS.getKey(d.getItem());
+            if (key != null && key.toString().equals(item)) n += d.getCount();
+        }
+        return n;
+    }
+
+    /** BTW drop rules: the wrong tool breaks a block into its components (data/blocks.json dropComponentItemsOnBadBreak). */
+    @GameTest(template = "empty")
+    public static void dropRules(GameTestHelper h) {
+        ItemStack hand = ItemStack.EMPTY;
+        ItemStack ironAxe = new ItemStack(net.minecraft.world.item.Items.IRON_AXE);
+        ItemStack stoneAxe = new ItemStack(net.minecraft.world.item.Items.STONE_AXE);
+        ItemStack shovel = new ItemStack(net.minecraft.world.item.Items.IRON_SHOVEL);
+        h.assertTrue(dropCount(h, "wicker_block", hand, "btcf:wicker_pane") == 3 && dropCount(h, "wicker_block", hand, "btcf:saw_dust") == 6,
+                "wicker block by hand drops 3 wicker panes and 6 saw dust, pane item " + ForgeRegistries.ITEMS.getValue(new ResourceLocation("btcf", "wicker_pane")) + " got " + Block.getDrops(BtcfBlocks.get("wicker_block").defaultBlockState(),
+                        h.getLevel(), h.absolutePos(BlockPos.ZERO), null, null, hand));
+        h.assertTrue(dropCount(h, "wicker_block", hand, "btcf:wicker_block") == 0, "wicker block by hand does not drop itself");
+        h.assertTrue(dropCount(h, "wicker_block", ironAxe, "btcf:wicker_block") == 1 && dropCount(h, "wicker_block", ironAxe, "btcf:saw_dust") == 0,
+                "wicker block with an axe drops itself");
+        h.assertTrue(dropCount(h, "hopper", stoneAxe, "btcf:hopper") == 0 && dropCount(h, "hopper", stoneAxe, "btcf:gear") == 1,
+                "hopper needs an iron axe, a stone axe breaks it into parts");
+        h.assertTrue(dropCount(h, "hopper", ironAxe, "btcf:hopper") == 1, "hopper with an iron axe drops itself");
+        h.assertTrue(dropCount(h, "farmland", hand, "btcf:dirt_pile") == 6 && dropCount(h, "farmland", shovel, "btcf:farmland") == 1,
+                "farmland: dirt piles by hand, itself with a shovel");
+        h.assertTrue(dropCount(h, "oak_siding", hand, "btcf:saw_dust") == 2 && dropCount(h, "oak_siding", ironAxe, "btcf:oak_siding") == 1,
+                "wood parts: saw dust by hand, themselves with an axe");
+        h.assertTrue(dropCount(h, "upper_strata_rough_stone", hand, "btcf:stone_piece") == 8, "rough stone breaks into 8 stone pieces");
+        h.assertTrue(dropCount(h, "infested_stone", ironAxe, "btcf:infested_stone") == 0, "infested stone drops nothing");
+        h.assertTrue(dropCount(h, "stone_brick_slab", hand, "btcf:loose_stone_brick_slab") == 1, "stone brick slab by hand drops a loose slab");
+        h.succeed();
     }
 }

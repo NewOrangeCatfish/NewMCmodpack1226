@@ -7,7 +7,14 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "btcf:rough_white_stone"
+     "name": "btcf:white_stone",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": 8,
+       "add": false
+      }
+     ]
     }
    ],
    "conditions": [
