@@ -292,7 +292,8 @@ public class AutomationGameTests {
         h.assertTrue(h.getBlockState(new BlockPos(3, 3, 2)).isAir() && h.getBlockState(new BlockPos(3, 3, 3)).isAir(), "both cobbles destroyed");
         h.assertTrue(itemsInArena(h, Items.GRAVEL) == 2, "two gravel, " + itemsInArena(h, Items.GRAVEL));
         h.assertTrue(itemsInArena(h, Items.COBBLESTONE) == 0, "no cobblestone items");
-        h.assertTrue(itemsInArena(h, Items.RAW_IRON) > 0, "the ore still drops its loot");
+        h.assertTrue(itemsInArena(h, BtcfItems.get("iron_ore_chunk")) > 0, "iron ore drops an ore chunk, not raw iron");
+        h.assertTrue(itemsInArena(h, Items.RAW_IRON) == 0, "no raw iron");
         h.succeed();
     }
 
