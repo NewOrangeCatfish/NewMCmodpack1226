@@ -57,6 +57,7 @@ public final class EndgameClient {
         e.enqueueWork(() -> {
             MenuScreens.register(EndgameRegistry.INFERNAL_MENU.get(), InfernalEnchanterScreen::new);
             EntityRenderers.register(EndgameRegistry.URN.get(), ThrownItemRenderer::new);
+            EntityRenderers.register(EndgameRegistry.DYNAMITE.get(), ThrownItemRenderer::new);
             BlockEntityRenderers.register(EndgameRegistry.BEACON_BE.get(), BeaconBeamRenderer::new);
         });
     }

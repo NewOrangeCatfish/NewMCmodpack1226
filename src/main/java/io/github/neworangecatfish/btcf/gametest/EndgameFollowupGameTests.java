@@ -19,6 +19,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -462,6 +463,89 @@ public class EndgameFollowupGameTests {
         for (Mob m : h.getLevel().getEntitiesOfClass(Mob.class, box)) if (Possession.level(m) == 1) taken++;
         h.assertTrue(taken == 1, "exactly one creature took the soul, was " + taken);
         for (Mob m : h.getLevel().getEntitiesOfClass(Mob.class, box)) m.discard();
+        h.succeed();
+    }
+
+    // ---------------------------------------------------------------- dynamite, steel axe, soul flux
+
+    @GameTest(template = "arena", batch = B)
+    public static void litDynamiteExplodesAfterTheFuseAndBreaksBlocks(GameTestHelper h) {
+        BlockPos c = new BlockPos(3, 2, 3);
+        var d = new io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity(h.getLevel(),
+                h.absolutePos(c).getX() + 0.5, h.absolutePos(c).getY() + 0.5, h.absolutePos(c).getZ() + 0.5);
+        d.setDeltaMovement(0, 0, 0);
+        d.light();
+        h.assertTrue(d.isLit() && d.fuse() == io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity.FUSE_TICKS, "lit with a 100 tick fuse");
+        h.getLevel().addFreshEntity(d);
+        for (int i = 0; i < 98; i++) d.tick();
+        h.assertTrue(d.isAlive() && d.fuse() == 2, "still burning, was " + d.fuse());
+        // gravity has settled it on the floor by now: put dirt around where it lies, then let it go off
+        BlockPos at = d.blockPosition();
+        BlockPos[] ring = {at.north(), at.south(), at.east(), at.west()};
+        for (BlockPos r : ring) h.getLevel().setBlockAndUpdate(r, Blocks.DIRT.defaultBlockState());
+        d.tick();
+        h.assertTrue(d.isAlive() && d.fuse() == 1, "1 tick left, was " + d.fuse());
+        d.tick();
+        h.assertTrue(!d.isAlive(), "gone after the fuse");
+        int broken = 0;
+        for (BlockPos r : ring) if (h.getLevel().getBlockState(r).isAir()) broken++;
+        h.assertTrue(broken >= 1, "the blast broke dirt next to it, broken " + broken);
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", batch = B)
+    public static void unlitDynamiteComingToRestTurnsBackIntoAnItem(GameTestHelper h) {
+        BlockPos at = new BlockPos(5, 1, 5);
+        var d = new io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity(h.getLevel(),
+                h.absolutePos(at).getX() + 0.5, h.absolutePos(at).getY() + 0.2, h.absolutePos(at).getZ() + 0.5);
+        d.setDeltaMovement(0, 0, 0);
+        h.getLevel().addFreshEntity(d);
+        for (int i = 0; i < 80 && d.isAlive(); i++) d.tick();
+        h.assertTrue(!d.isAlive(), "an unlit stick that stopped is picked off the floor as an item");
+        h.assertTrue(items(h, at, EndgameRegistry.dynamite()) >= 1, "a dynamite item lies there");
+        h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(at)).inflate(6)).forEach(Entity::discard);
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", batch = B)
+    public static void dynamiteLightsInFireAndThrowingTakesAFlintAndSteelDamage(GameTestHelper h) {
+        BlockPos fire = new BlockPos(3, 1, 3);
+        h.setBlock(fire.below(), Blocks.NETHERRACK);
+        h.setBlock(fire, Blocks.FIRE);
+        var d = new io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity(h.getLevel(),
+                h.absolutePos(fire).getX() + 0.5, h.absolutePos(fire).getY() + 0.5, h.absolutePos(fire).getZ() + 0.5);
+        d.setDeltaMovement(0, 0, 0);
+        h.getLevel().addFreshEntity(d);
+        d.tick();
+        h.assertTrue(d.isLit(), "a stick in a fire block lights");
+        d.discard();
+        ServerPlayer p = EndgameGameTests.newPlayer(h);
+        ItemStack fas = new ItemStack(Items.FLINT_AND_STEEL);
+        p.getInventory().setItem(5, fas);
+        ItemStack stick = new ItemStack(EndgameRegistry.dynamite(), 3);
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stick);
+        stick.getItem().use(h.getLevel(), p, net.minecraft.world.InteractionHand.MAIN_HAND);
+        h.assertTrue(fas.getDamageValue() == 1, "flint and steel lost 1 durability, was " + fas.getDamageValue());
+        h.assertTrue(stick.getCount() == 2, "one stick thrown");
+        var thrown = h.getLevel().getEntitiesOfClass(io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity.class, new AABB(p.blockPosition()).inflate(4));
+        h.assertTrue(thrown.size() == 1 && thrown.get(0).isLit(), "the thrown stick is lit");
+        thrown.forEach(Entity::discard);
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", batch = B)
+    public static void steelAxeBlocksWhenUsedAndSoulFluxGlows(GameTestHelper h) {
+        ItemStack axe = new ItemStack(BtcfItems.get("steel_axe"));
+        h.assertTrue(axe.getUseAnimation() == net.minecraft.world.item.UseAnim.BLOCK && axe.getUseDuration() == 72000, "steel axe is held up like a sword");
+        ServerPlayer p = EndgameGameTests.newPlayer(h);
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, axe);
+        axe.getItem().use(h.getLevel(), p, net.minecraft.world.InteractionHand.MAIN_HAND);
+        h.assertTrue(p.isUsingItem(), "using starts the block pose");
+        p.stopUsingItem();
+        p.setShiftKeyDown(true);
+        axe.getItem().use(h.getLevel(), p, net.minecraft.world.InteractionHand.MAIN_HAND);
+        h.assertTrue(!p.isUsingItem(), "sneaking skips it");
+        h.assertTrue(BtcfItems.get("soul_flux").isFoil(new ItemStack(BtcfItems.get("soul_flux"))), "soul flux glows");
         h.succeed();
     }
 }

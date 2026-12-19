@@ -75,6 +75,15 @@ public final class EndgameRegistry {
             () -> EntityType.Builder.<UrnEntity>of(UrnEntity::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10)
                     .build(BtcfInfo.MOD_ID + ":soul_urn"));
 
+    public static final RegistryObject<EntityType<io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity>> DYNAMITE = ENTITIES.register("dynamite",
+            () -> EntityType.Builder.<io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity>of(
+                    io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity::new, MobCategory.MISC)
+                    .sized(0.25F, 0.4F).fireImmune().clientTrackingRange(4).updateInterval(10).build(BtcfInfo.MOD_ID + ":dynamite"));
+
+    public static Item dynamite() {
+        return BtcfItems.get("dynamite");
+    }
+
     public static Item arcaneScroll() {
         return BtcfItems.get("arcane_scroll");
     }
@@ -92,6 +101,16 @@ public final class EndgameRegistry {
         BtcfBlocks.overrideFactory("dragon_vessel", ArcaneVesselBlock::new);
         BtcfItems.overrideFactory("soul_urn", SoulUrnItem::new);
         BtcfItems.overrideFactory("arcane_scroll", ArcaneScrollItem::new);
+        BtcfItems.overrideFactory("dynamite", io.github.neworangecatfish.btcf.endgame.explosive.DynamiteItem::new);
+        // BTW AxeItemSteel: tool damage 6 = 1 (hand) + 4 (steel tier) + 1.
+        BtcfItems.overrideFactory("steel_axe", p -> new SteelAxeItem(io.github.neworangecatfish.btcf.registry.BtcfTiers.SOULFORGED_STEEL, 1.0F, -3.0F, p));
+        // BTW SoulFluxItem: glows like an enchanted item.
+        BtcfItems.overrideFactory("soul_flux", p -> new Item(p) {
+            @Override
+            public boolean isFoil(net.minecraft.world.item.ItemStack stack) {
+                return true;
+            }
+        });
         BLOCKS.register(bus);
         ITEMS.register(bus);
         EFFECTS.register(bus);
@@ -106,6 +125,22 @@ public final class EndgameRegistry {
         e.enqueueWork(io.github.neworangecatfish.btcf.endgame.net.EndgameNetwork::register);
         // Dying with a working respawn beacon turns mystery meat into rotten flesh (BTW; hook from the food/death work).
         io.github.neworangecatfish.btcf.death.PlayerDeathDrops.boundBeacon = BeaconEvents::hasWorkingBeacon;
+        e.enqueueWork(() -> net.minecraft.world.level.block.DispenserBlock.registerBehavior(dynamite(),
+                new net.minecraft.core.dispenser.DefaultDispenseItemBehavior() {
+                    @Override
+                    protected net.minecraft.world.item.ItemStack execute(net.minecraft.core.BlockSource src, net.minecraft.world.item.ItemStack stack) {
+                        // BTW DynamiteDispenserBehavior: an unlit stick leaves the muzzle at speed 1.1, random factor 6 (sideways it rises 0.1).
+                        var level = src.getLevel();
+                        var dir = src.getBlockState().getValue(net.minecraft.world.level.block.DispenserBlock.FACING);
+                        var d = new io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity(level,
+                                src.x() + dir.getStepX() * 0.6, src.y() + dir.getStepY() * 0.6, src.z() + dir.getStepZ() * 0.6);
+                        double dy = dir.getAxis().isHorizontal() ? 0.1 : dir.getStepY();
+                        d.shootFromHeading(new net.minecraft.world.phys.Vec3(dir.getStepX(), dy, dir.getStepZ()), 1.1F, 6.0F, level.getRandom());
+                        level.addFreshEntity(d);
+                        stack.shrink(1);
+                        return stack;
+                    }
+                }));
         e.enqueueWork(() -> net.minecraft.world.level.block.DispenserBlock.registerBehavior(soulUrn(),
                 new net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior() {
                     @Override
