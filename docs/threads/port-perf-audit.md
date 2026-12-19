@@ -42,6 +42,10 @@ Scale: 1,000 animals cost about 0.9 ms per tick in handlers; 20 players about 0.
 - `getPersistentData()` on item entities and animals allocates an empty tag per entity once; minor memory only.
 - Not measured: chunk generation features, packets, client rendering, a real server with players (unknown).
 
+## Test interference found and fixed
+
+The first version of the all-blocks and random-tick sweeps let saplings grow into trees and plants spread outside their test template. After merging `dev`, two unrelated tests (`noMeatRightAfterHardcoreSpawn`, `wolfThatEatsRottenFleshBecomesADireWolf`) then failed together in 3 of 5 full runs (ran), and passed on clean `dev` (677 of 677) and with the sweeps switched off (681 of 681). The sweeps now clear the space around their test spot (`wipeAround`); after that 2 of 3 full runs were green and the third failed only on the lens flake below (ran). Cause of the two failures is inferred, not proven.
+
 ## Flaky test seen
 
-`lensBeamLightsDetectorAtADistance` (MachineGameTests, batch `btcf_machine_lens_distance`) failed in 2 of 5 full runs on this branch and passed in the other 3; it reads timing (beam 20 blocks, 30/100/160 tick checks). Not touched, the machines thread owns it.
+`lensBeamLightsDetectorAtADistance` (MachineGameTests, batch `btcf_machine_lens_distance`) failed in 4 of about 14 full runs on this branch and passed in the others (clean `dev`: 0 of 2); it reads timing (beam 20 blocks, 30/100/160 tick checks). Not touched, the machines thread owns it.

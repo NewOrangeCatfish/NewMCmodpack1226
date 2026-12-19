@@ -127,6 +127,22 @@ public class PerfGameTests {
         h.succeed();
     }
 
+
+    /**
+     * Random ticks make saplings grow into trees and plants spread, and the blocks land outside the test's own template,
+     * where a later test with a small template would meet them (two unrelated tests failed now and then, ran). Clear the
+     * space above and around the test spot and the entities in it when the test is done.
+     */
+    private static void wipeAround(GameTestHelper h, BlockPos rel) {
+        var level = h.getLevel();
+        BlockPos c = h.absolutePos(rel);
+        var box = new net.minecraft.world.phys.AABB(c).inflate(10.0, 0.0, 10.0).expandTowards(0, 22, 0);
+        for (BlockPos p : BlockPos.betweenClosed(c.offset(-10, 0, -10), c.offset(10, 22, 10))) {
+            if (!level.getBlockState(p).isAir()) level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16 | 32);
+        }
+        level.getEntitiesOfClass(Entity.class, box, e -> !(e instanceof net.minecraft.world.entity.player.Player)).forEach(Entity::discard);
+    }
+
     /** Idle and busy block entities: the cost of one server tick of each machine block entity that has a ticker. */
     @GameTest(batch = "perf", template = "arena", timeoutTicks = 600)
     public static void blockEntityTickerCost(GameTestHelper h) {
@@ -210,6 +226,7 @@ public class PerfGameTests {
             }
             h.setBlock(rel, net.minecraft.world.level.block.Blocks.AIR);
         }
+        wipeAround(h, rel);
         rows.sort((a, b) -> b.compareTo(a));
         System.out.println("[btcf-perf] random tick, " + measured + " btcf blocks, slowest first:");
         rows.stream().limit(25).forEach(r -> System.out.println("[btcf-perf]   " + r));
@@ -248,6 +265,7 @@ public class PerfGameTests {
                         e -> !(e instanceof net.minecraft.world.entity.player.Player)).forEach(Entity::discard);
             }
         }
+        wipeAround(h, rel);
         System.out.println("[btcf-perf] ticked " + n + " btcf blocks, " + crashed.size() + " threw");
         h.assertTrue(crashed.isEmpty(), "tick threw on: " + crashed);
         h.succeed();
