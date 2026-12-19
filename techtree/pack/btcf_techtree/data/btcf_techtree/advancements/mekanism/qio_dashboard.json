@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "parent": "btcf_techtree:mekanism/ultimate_control_circuit",
+ "display": {
+  "icon": {
+   "item": "mekanism:qio_dashboard"
+  },
+  "title": {
+   "text": "QIO"
+  },
+  "description": {
+   "text": "Craft a QIO dashboard."
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "mekanism:qio_dashboard"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

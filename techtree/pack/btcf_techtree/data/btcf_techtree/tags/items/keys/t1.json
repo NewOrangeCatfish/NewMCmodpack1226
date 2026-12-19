@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "btcf:gear",
+   "required": false
+  },
+  {
+   "id": "btcf:crucible",
+   "required": false
+  },
+  {
+   "id": "btcf:saw",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "btcf:stoked_crucible",
+ "order": 1000,
+ "inputs": [
+  {
+   "item": "tconstruct:nether_grout"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "tconstruct:scorched_brick"
+  }
+ ],
+ "btcf": {
+  "source": "techtree"
+ }
+}

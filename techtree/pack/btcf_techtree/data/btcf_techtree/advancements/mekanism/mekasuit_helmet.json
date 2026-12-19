@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "parent": "btcf_techtree:mekanism/ultimate_control_circuit",
+ "display": {
+  "icon": {
+   "item": "mekanism:mekasuit_helmet"
+  },
+  "title": {
+   "text": "MekaSuit"
+  },
+  "description": {
+   "text": "Craft a MekaSuit helmet."
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "mekanism:mekasuit_helmet"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

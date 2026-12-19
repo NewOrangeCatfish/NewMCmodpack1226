@@ -1,0 +1,42 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "parent": "btcf_techtree:create/electron_tube",
+ "display": {
+  "icon": {
+   "item": "create:precision_mechanism"
+  },
+  "title": {
+   "text": "Precision"
+  },
+  "description": {
+   "text": "Assemble a precision mechanism."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "create:precision_mechanism"
+    ],
+    "requires": [
+     "btcf:automation/killed_wither"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

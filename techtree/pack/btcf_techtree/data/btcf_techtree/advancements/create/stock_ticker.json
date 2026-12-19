@@ -1,0 +1,42 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "parent": "btcf_techtree:create/precision_mechanism",
+ "display": {
+  "icon": {
+   "item": "create:stock_ticker"
+  },
+  "title": {
+   "text": "Logistics"
+  },
+  "description": {
+   "text": "Craft a stock ticker. It needs an eye of ender."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "create:stock_ticker"
+    ],
+    "requires": [
+     "btcf:automation/enter_end"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

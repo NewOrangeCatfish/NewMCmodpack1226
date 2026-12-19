@@ -1,0 +1,32 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CE",
+  "A ",
+  "B "
+ ],
+ "key": {
+  "C": {
+   "tag": "forge:glass"
+  },
+  "E": {
+   "item": "minecraft:ender_eye"
+  },
+  "A": {
+   "item": "create:stock_link"
+  },
+  "B": {
+   "tag": "forge:ingots/gold"
+  }
+ },
+ "result": {
+  "item": "create:stock_ticker"
+ }
+}

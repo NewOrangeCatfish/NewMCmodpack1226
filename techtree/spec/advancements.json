@@ -1,0 +1,817 @@
+{
+ "comment": "Advancements. parent '@mod/name' = another entry here, 'btcf:...' = existing btcf advancement. requires = BTW prerequisite rule (btcf:item_obtained requires). item = the item that unlocks it.",
+ "advancements": [
+  {
+   "mod": "create",
+   "name": "andesite_alloy",
+   "parent": "btcf:iron_age/craft_windmill",
+   "item": "create:andesite_alloy",
+   "title": "Alloy Age",
+   "desc": "Craft andesite alloy. Every batch eats a BTW gear.",
+   "icon": "create:andesite_alloy",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "create",
+   "name": "shaft",
+   "parent": "@create/andesite_alloy",
+   "item": "create:shaft",
+   "title": "Spin It",
+   "desc": "Craft a Create shaft.",
+   "icon": "create:shaft",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "create",
+   "name": "cogwheel",
+   "parent": "@create/shaft",
+   "item": "create:cogwheel",
+   "title": "Cogs Everywhere",
+   "desc": "Craft a Create cogwheel.",
+   "icon": "create:cogwheel",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "create",
+   "name": "andesite_casing",
+   "parent": "@create/andesite_alloy",
+   "item": "create:andesite_casing",
+   "title": "Casing Up",
+   "desc": "Get an andesite casing.",
+   "icon": "create:andesite_casing",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "create",
+   "name": "water_wheel",
+   "parent": "@create/shaft",
+   "item": "create:water_wheel",
+   "title": "Second Wheel",
+   "desc": "Craft a Create water wheel next to your BTW one.",
+   "icon": "create:water_wheel",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "create",
+   "name": "mechanical_press",
+   "parent": "@create/andesite_casing",
+   "item": "create:mechanical_press",
+   "title": "Press On",
+   "desc": "Craft a mechanical press.",
+   "icon": "create:mechanical_press",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "create",
+   "name": "millstone",
+   "parent": "@create/andesite_casing",
+   "item": "create:millstone",
+   "title": "Two Mills",
+   "desc": "Craft the Create millstone.",
+   "icon": "create:millstone",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "create",
+   "name": "mechanical_mixer",
+   "parent": "@create/millstone",
+   "item": "create:mechanical_mixer",
+   "title": "Mix Master",
+   "desc": "Craft a mechanical mixer.",
+   "icon": "create:mechanical_mixer",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "create",
+   "name": "blaze_burner",
+   "parent": "btcf:iron_age/find_blaze_rod",
+   "item": "create:blaze_burner",
+   "title": "Burner",
+   "desc": "Get a blaze burner.",
+   "icon": "create:blaze_burner",
+   "frame": "goal",
+   "requires": [],
+   "era": "T2"
+  },
+  {
+   "mod": "create",
+   "name": "brass_ingot",
+   "parent": "@create/blaze_burner",
+   "item": "create:brass_ingot",
+   "title": "Golden Alloy",
+   "desc": "Make brass.",
+   "icon": "create:brass_ingot",
+   "frame": "task",
+   "requires": [],
+   "era": "T2"
+  },
+  {
+   "mod": "create",
+   "name": "brass_casing",
+   "parent": "@create/brass_ingot",
+   "item": "create:brass_casing",
+   "title": "Brass Casing",
+   "desc": "Get a brass casing.",
+   "icon": "create:brass_casing",
+   "frame": "task",
+   "requires": [],
+   "era": "T2"
+  },
+  {
+   "mod": "create",
+   "name": "electron_tube",
+   "parent": "@create/brass_casing",
+   "item": "create:electron_tube",
+   "title": "Tube Time",
+   "desc": "Craft an electron tube. It needs hellfire dust.",
+   "icon": "create:electron_tube",
+   "frame": "goal",
+   "requires": [],
+   "era": "T2"
+  },
+  {
+   "mod": "create",
+   "name": "steam_engine",
+   "parent": "@create/brass_casing",
+   "item": "create:steam_engine",
+   "title": "Steam Age",
+   "desc": "Craft a steam engine. It sits on a hibachi.",
+   "icon": "create:steam_engine",
+   "frame": "goal",
+   "requires": [],
+   "era": "T2"
+  },
+  {
+   "mod": "create",
+   "name": "precision_mechanism",
+   "parent": "@create/electron_tube",
+   "item": "create:precision_mechanism",
+   "title": "Precision",
+   "desc": "Assemble a precision mechanism.",
+   "icon": "create:precision_mechanism",
+   "frame": "goal",
+   "requires": [
+    "btcf:automation/killed_wither"
+   ],
+   "era": "T3"
+  },
+  {
+   "mod": "create",
+   "name": "stock_ticker",
+   "parent": "@create/precision_mechanism",
+   "item": "create:stock_ticker",
+   "title": "Logistics",
+   "desc": "Craft a stock ticker. It needs an eye of ender.",
+   "icon": "create:stock_ticker",
+   "frame": "goal",
+   "requires": [
+    "btcf:automation/enter_end"
+   ],
+   "era": "T4"
+  },
+  {
+   "mod": "create",
+   "name": "mechanical_arm",
+   "parent": "@create/precision_mechanism",
+   "item": "create:mechanical_arm",
+   "title": "Robot Arm",
+   "desc": "Craft a mechanical arm. It needs soulforged steel.",
+   "icon": "create:mechanical_arm",
+   "frame": "challenge",
+   "requires": [
+    "btcf:end_game/craft_steel"
+   ],
+   "era": "T5"
+  },
+  {
+   "mod": "create",
+   "name": "track",
+   "parent": "@create/steam_engine",
+   "item": "create:track",
+   "title": "Rails of Steel",
+   "desc": "Craft train track.",
+   "icon": "create:track",
+   "frame": "goal",
+   "requires": [
+    "btcf:automation/killed_wither"
+   ],
+   "era": "T3"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "pattern",
+   "parent": "btcf:iron_age/craft_planks",
+   "item": "tconstruct:pattern",
+   "title": "Blank Pattern",
+   "desc": "Craft a Tinkers pattern.",
+   "icon": "tconstruct:pattern",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "crafting_station",
+   "parent": "@tconstruct/pattern",
+   "item": "tconstruct:crafting_station",
+   "title": "Station",
+   "desc": "Craft a crafting station.",
+   "icon": "tconstruct:crafting_station",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "part_builder",
+   "parent": "@tconstruct/pattern",
+   "item": "tconstruct:part_builder",
+   "title": "Part Builder",
+   "desc": "Craft a part builder.",
+   "icon": "tconstruct:part_builder",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "tinker_station",
+   "parent": "@tconstruct/part_builder",
+   "item": "tconstruct:tinker_station",
+   "title": "Tinker Station",
+   "desc": "Craft a tinker station.",
+   "icon": "tconstruct:tinker_station",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "pickaxe",
+   "parent": "@tconstruct/tinker_station",
+   "item": "tconstruct:pickaxe",
+   "title": "Your Own Pick",
+   "desc": "Build a Tinkers pickaxe.",
+   "icon": "tconstruct:pickaxe",
+   "frame": "goal",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "grout",
+   "parent": "btcf:getting_started/dry_bricks",
+   "item": "tconstruct:grout",
+   "title": "Grout",
+   "desc": "Mix grout.",
+   "icon": "tconstruct:grout",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "seared_brick",
+   "parent": "@tconstruct/grout",
+   "item": "tconstruct:seared_brick",
+   "title": "Seared",
+   "desc": "Cook a seared brick in a stoked crucible.",
+   "icon": "tconstruct:seared_brick",
+   "frame": "goal",
+   "requires": [
+    "btcf:iron_age/craft_crucible"
+   ],
+   "era": "T1"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "seared_melter",
+   "parent": "@tconstruct/seared_brick",
+   "item": "tconstruct:seared_melter",
+   "title": "Melter",
+   "desc": "Craft a seared melter.",
+   "icon": "tconstruct:seared_melter",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "smeltery_controller",
+   "parent": "@tconstruct/seared_melter",
+   "item": "tconstruct:smeltery_controller",
+   "title": "Smeltery",
+   "desc": "Get a smeltery controller.",
+   "icon": "tconstruct:smeltery_controller",
+   "frame": "goal",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "tinkers_anvil",
+   "parent": "@tconstruct/smeltery_controller",
+   "item": "tconstruct:tinkers_anvil",
+   "title": "Anvil",
+   "desc": "Craft a Tinkers anvil.",
+   "icon": "tconstruct:tinkers_anvil",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "slimesteel_ingot",
+   "parent": "@tconstruct/smeltery_controller",
+   "item": "tconstruct:slimesteel_ingot",
+   "title": "Slime Metal",
+   "desc": "Cast a slimesteel ingot.",
+   "icon": "tconstruct:slimesteel_ingot",
+   "frame": "goal",
+   "requires": [],
+   "era": "T2"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "scorched_brick",
+   "parent": "btcf:iron_age/enter_nether",
+   "item": "tconstruct:scorched_brick",
+   "title": "Scorched",
+   "desc": "Cook a scorched brick in a stoked crucible.",
+   "icon": "tconstruct:scorched_brick",
+   "frame": "task",
+   "requires": [
+    "btcf:iron_age/enter_nether"
+   ],
+   "era": "T2"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "foundry_controller",
+   "parent": "@tconstruct/scorched_brick",
+   "item": "tconstruct:foundry_controller",
+   "title": "Foundry",
+   "desc": "Get a foundry controller.",
+   "icon": "tconstruct:foundry_controller",
+   "frame": "goal",
+   "requires": [],
+   "era": "T2"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "cobalt_ingot",
+   "parent": "@tconstruct/smeltery_controller",
+   "item": "tconstruct:cobalt_ingot",
+   "title": "Blue Metal",
+   "desc": "Cast a cobalt ingot.",
+   "icon": "tconstruct:cobalt_ingot",
+   "frame": "goal",
+   "requires": [
+    "btcf:iron_age/enter_nether"
+   ],
+   "era": "T2"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "manyullyn_ingot",
+   "parent": "@tconstruct/cobalt_ingot",
+   "item": "tconstruct:manyullyn_ingot",
+   "title": "Manyullyn",
+   "desc": "Alloy manyullyn.",
+   "icon": "tconstruct:manyullyn_ingot",
+   "frame": "goal",
+   "requires": [],
+   "era": "T2"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "hepatizon_ingot",
+   "parent": "@tconstruct/manyullyn_ingot",
+   "item": "tconstruct:hepatizon_ingot",
+   "title": "Hepatizon",
+   "desc": "Alloy hepatizon.",
+   "icon": "tconstruct:hepatizon_ingot",
+   "frame": "goal",
+   "requires": [
+    "btcf:automation/killed_wither"
+   ],
+   "era": "T3"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "steel_ingot",
+   "parent": "@tconstruct/smeltery_controller",
+   "item": "tconstruct:steel_ingot",
+   "title": "Two Steels",
+   "desc": "Melt soulforged steel and cast a Tinkers steel ingot.",
+   "icon": "tconstruct:steel_ingot",
+   "frame": "challenge",
+   "requires": [
+    "btcf:end_game/craft_steel"
+   ],
+   "era": "T5"
+  },
+  {
+   "mod": "tconstruct",
+   "name": "excavator",
+   "parent": "@tconstruct/manyullyn_ingot",
+   "item": "tconstruct:excavator",
+   "title": "Excavator",
+   "desc": "Build an excavator.",
+   "icon": "tconstruct:excavator",
+   "frame": "challenge",
+   "requires": [
+    "btcf:automation/killed_wither"
+   ],
+   "era": "T3"
+  },
+  {
+   "mod": "mekanism",
+   "name": "osmium_ingot",
+   "parent": "btcf:automation/killed_wither",
+   "item": "mekanism:ingot_osmium",
+   "title": "Osmium",
+   "desc": "Smelt an osmium ingot.",
+   "icon": "mekanism:ingot_osmium",
+   "frame": "task",
+   "requires": [
+    "btcf:automation/killed_wither"
+   ],
+   "era": "T3"
+  },
+  {
+   "mod": "mekanism",
+   "name": "metallurgic_infuser",
+   "parent": "@mekanism/osmium_ingot",
+   "item": "mekanism:metallurgic_infuser",
+   "title": "Infuser",
+   "desc": "Craft a metallurgic infuser. It needs a nether star.",
+   "icon": "mekanism:metallurgic_infuser",
+   "frame": "goal",
+   "requires": [],
+   "era": "T3"
+  },
+  {
+   "mod": "mekanism",
+   "name": "alloy_infused",
+   "parent": "@mekanism/metallurgic_infuser",
+   "item": "mekanism:alloy_infused",
+   "title": "Infused Alloy",
+   "desc": "Make an infused alloy.",
+   "icon": "mekanism:alloy_infused",
+   "frame": "task",
+   "requires": [],
+   "era": "T3"
+  },
+  {
+   "mod": "mekanism",
+   "name": "steel_ingot",
+   "parent": "@mekanism/metallurgic_infuser",
+   "item": "mekanism:ingot_steel",
+   "title": "Industrial Steel",
+   "desc": "Make Mekanism steel.",
+   "icon": "mekanism:ingot_steel",
+   "frame": "task",
+   "requires": [],
+   "era": "T3"
+  },
+  {
+   "mod": "mekanism",
+   "name": "steel_casing",
+   "parent": "@mekanism/steel_ingot",
+   "item": "mekanism:steel_casing",
+   "title": "Steel Casing",
+   "desc": "Craft a steel casing.",
+   "icon": "mekanism:steel_casing",
+   "frame": "task",
+   "requires": [],
+   "era": "T3"
+  },
+  {
+   "mod": "mekanism",
+   "name": "enrichment_chamber",
+   "parent": "@mekanism/steel_casing",
+   "item": "mekanism:enrichment_chamber",
+   "title": "Enrichment",
+   "desc": "Craft an enrichment chamber.",
+   "icon": "mekanism:enrichment_chamber",
+   "frame": "task",
+   "requires": [],
+   "era": "T3"
+  },
+  {
+   "mod": "mekanism",
+   "name": "crusher",
+   "parent": "@mekanism/steel_casing",
+   "item": "mekanism:crusher",
+   "title": "Crusher",
+   "desc": "Craft a crusher.",
+   "icon": "mekanism:crusher",
+   "frame": "task",
+   "requires": [],
+   "era": "T3"
+  },
+  {
+   "mod": "mekanism",
+   "name": "basic_energy_cube",
+   "parent": "@mekanism/steel_casing",
+   "item": "mekanism:basic_energy_cube",
+   "title": "Power Storage",
+   "desc": "Craft an energy cube.",
+   "icon": "mekanism:basic_energy_cube",
+   "frame": "task",
+   "requires": [],
+   "era": "T3"
+  },
+  {
+   "mod": "mekanism",
+   "name": "purification_chamber",
+   "parent": "@mekanism/enrichment_chamber",
+   "item": "mekanism:purification_chamber",
+   "title": "Purification",
+   "desc": "Craft a purification chamber.",
+   "icon": "mekanism:purification_chamber",
+   "frame": "goal",
+   "requires": [],
+   "era": "T3"
+  },
+  {
+   "mod": "mekanism",
+   "name": "jetpack",
+   "parent": "@mekanism/steel_casing",
+   "item": "mekanism:jetpack",
+   "title": "Jetpack",
+   "desc": "Craft a jetpack.",
+   "icon": "mekanism:jetpack",
+   "frame": "goal",
+   "requires": [],
+   "era": "T3"
+  },
+  {
+   "mod": "mekanism",
+   "name": "elite_tier_installer",
+   "parent": "@mekanism/purification_chamber",
+   "item": "mekanism:elite_tier_installer",
+   "title": "Elite",
+   "desc": "Craft an elite tier installer. It needs an eye of ender.",
+   "icon": "mekanism:elite_tier_installer",
+   "frame": "goal",
+   "requires": [
+    "btcf:automation/enter_end"
+   ],
+   "era": "T4"
+  },
+  {
+   "mod": "mekanism",
+   "name": "teleporter",
+   "parent": "@mekanism/elite_tier_installer",
+   "item": "mekanism:teleporter",
+   "title": "Teleporter",
+   "desc": "Craft a teleporter. The core needs an eye of ender.",
+   "icon": "mekanism:teleporter",
+   "frame": "goal",
+   "requires": [],
+   "era": "T4"
+  },
+  {
+   "mod": "mekanism",
+   "name": "digital_miner",
+   "parent": "@mekanism/teleporter",
+   "item": "mekanism:digital_miner",
+   "title": "Digital Miner",
+   "desc": "Craft a digital miner.",
+   "icon": "mekanism:digital_miner",
+   "frame": "goal",
+   "requires": [],
+   "era": "T4"
+  },
+  {
+   "mod": "mekanism",
+   "name": "atomic_disassembler",
+   "parent": "@mekanism/elite_tier_installer",
+   "item": "mekanism:atomic_disassembler",
+   "title": "Disassembler",
+   "desc": "Craft an atomic disassembler.",
+   "icon": "mekanism:atomic_disassembler",
+   "frame": "goal",
+   "requires": [],
+   "era": "T4"
+  },
+  {
+   "mod": "mekanism",
+   "name": "ultimate_control_circuit",
+   "parent": "@mekanism/atomic_disassembler",
+   "item": "mekanism:ultimate_control_circuit",
+   "title": "Ultimate Circuit",
+   "desc": "Craft an ultimate control circuit. It needs dragon breath.",
+   "icon": "mekanism:ultimate_control_circuit",
+   "frame": "challenge",
+   "requires": [
+    "btcf:end_game/killed_dragon"
+   ],
+   "era": "T5"
+  },
+  {
+   "mod": "mekanism",
+   "name": "mekasuit_helmet",
+   "parent": "@mekanism/ultimate_control_circuit",
+   "item": "mekanism:mekasuit_helmet",
+   "title": "MekaSuit",
+   "desc": "Craft a MekaSuit helmet.",
+   "icon": "mekanism:mekasuit_helmet",
+   "frame": "challenge",
+   "requires": [],
+   "era": "T5"
+  },
+  {
+   "mod": "mekanism",
+   "name": "qio_dashboard",
+   "parent": "@mekanism/ultimate_control_circuit",
+   "item": "mekanism:qio_dashboard",
+   "title": "QIO",
+   "desc": "Craft a QIO dashboard.",
+   "icon": "mekanism:qio_dashboard",
+   "frame": "challenge",
+   "requires": [],
+   "era": "T5"
+  },
+  {
+   "mod": "iceandfire",
+   "name": "bestiary",
+   "parent": "btcf:getting_started/find_bones",
+   "item": "iceandfire:bestiary",
+   "title": "Bestiary",
+   "desc": "Craft a bestiary from three manuscripts.",
+   "icon": "iceandfire:bestiary",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "iceandfire",
+   "name": "silver_ingot",
+   "parent": "@iceandfire/bestiary",
+   "item": "iceandfire:silver_ingot",
+   "title": "Silver",
+   "desc": "Smelt a silver ingot.",
+   "icon": "iceandfire:silver_ingot",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "iceandfire",
+   "name": "hippogryph_talon",
+   "parent": "@iceandfire/bestiary",
+   "item": "iceandfire:hippogryph_talon",
+   "title": "Talon",
+   "desc": "Get a hippogryph talon.",
+   "icon": "iceandfire:hippogryph_talon",
+   "frame": "task",
+   "requires": [],
+   "era": "T1"
+  },
+  {
+   "mod": "iceandfire",
+   "name": "troll_leather",
+   "parent": "@iceandfire/bestiary",
+   "item": "iceandfire:troll_leather_forest",
+   "title": "Troll Hide",
+   "desc": "Get troll leather.",
+   "icon": "iceandfire:troll_leather_forest",
+   "frame": "task",
+   "requires": [],
+   "era": "T2"
+  },
+  {
+   "mod": "iceandfire",
+   "name": "cyclops_eye",
+   "parent": "@iceandfire/bestiary",
+   "item": "iceandfire:cyclops_eye",
+   "title": "One Eye",
+   "desc": "Get a cyclops eye.",
+   "icon": "iceandfire:cyclops_eye",
+   "frame": "task",
+   "requires": [],
+   "era": "T2"
+  },
+  {
+   "mod": "iceandfire",
+   "name": "dragonbone",
+   "parent": "@iceandfire/bestiary",
+   "item": "iceandfire:dragonbone",
+   "title": "Dragon Bone",
+   "desc": "Get dragon bone from a dragon skeleton.",
+   "icon": "iceandfire:dragonbone",
+   "frame": "goal",
+   "requires": [
+    "btcf:iron_age/enter_nether"
+   ],
+   "era": "T2"
+  },
+  {
+   "mod": "iceandfire",
+   "name": "dragonbone_sword",
+   "parent": "@iceandfire/dragonbone",
+   "item": "iceandfire:dragonbone_sword",
+   "title": "Bone Blade",
+   "desc": "Craft a dragonbone sword. It needs wither skeleton bones.",
+   "icon": "iceandfire:dragonbone_sword",
+   "frame": "goal",
+   "requires": [],
+   "era": "T2"
+  },
+  {
+   "mod": "iceandfire",
+   "name": "fire_dragon_blood",
+   "parent": "@iceandfire/dragonbone",
+   "item": "iceandfire:fire_dragon_blood",
+   "title": "Fire Blood",
+   "desc": "Get fire dragon blood.",
+   "icon": "iceandfire:fire_dragon_blood",
+   "frame": "goal",
+   "requires": [
+    "btcf:automation/killed_wither"
+   ],
+   "era": "T3"
+  },
+  {
+   "mod": "iceandfire",
+   "name": "dragonforge_brick",
+   "parent": "@iceandfire/fire_dragon_blood",
+   "item": "iceandfire:dragonforge_fire_brick",
+   "title": "Dragonforge",
+   "desc": "Craft a dragonforge brick.",
+   "icon": "iceandfire:dragonforge_fire_brick",
+   "frame": "task",
+   "requires": [],
+   "era": "T3"
+  },
+  {
+   "mod": "iceandfire",
+   "name": "dragon_flute",
+   "parent": "@iceandfire/dragonbone",
+   "item": "iceandfire:dragon_flute",
+   "title": "Flute",
+   "desc": "Craft a dragon flute.",
+   "icon": "iceandfire:dragon_flute",
+   "frame": "task",
+   "requires": [],
+   "era": "T3"
+  },
+  {
+   "mod": "iceandfire",
+   "name": "dragonsteel_fire_ingot",
+   "parent": "@iceandfire/dragonforge_brick",
+   "item": "iceandfire:dragonsteel_fire_ingot",
+   "title": "Dragonsteel",
+   "desc": "Forge dragonsteel from soulforged steel and dragon blood.",
+   "icon": "iceandfire:dragonsteel_fire_ingot",
+   "frame": "challenge",
+   "requires": [
+    "btcf:end_game/killed_dragon"
+   ],
+   "era": "T5"
+  },
+  {
+   "mod": "iceandfire",
+   "name": "summoning_crystal",
+   "parent": "@iceandfire/dragonsteel_fire_ingot",
+   "item": "iceandfire:summoning_crystal_fire",
+   "title": "Call a Dragon",
+   "desc": "Craft a summoning crystal. It needs dragon breath.",
+   "icon": "iceandfire:summoning_crystal_fire",
+   "frame": "challenge",
+   "requires": [],
+   "era": "T5"
+  },
+  {
+   "mod": "iceandfire",
+   "name": "dragonsteel_chestplate",
+   "parent": "@iceandfire/dragonsteel_fire_ingot",
+   "item": "iceandfire:dragonsteel_fire_chestplate",
+   "title": "Dragon Mail",
+   "desc": "Craft a dragonsteel chestplate.",
+   "icon": "iceandfire:dragonsteel_fire_chestplate",
+   "frame": "challenge",
+   "requires": [],
+   "era": "T5"
+  }
+ ]
+}
