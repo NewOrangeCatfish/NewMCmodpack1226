@@ -1,6 +1,0 @@
-{
- "parent": "minecraft:block/cube_all",
- "textures": {
-  "all": "btcf:block/loose_cobblestone_strata_2"
- }
-}

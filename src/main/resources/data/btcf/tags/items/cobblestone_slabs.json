@@ -4,10 +4,7 @@
    "id": "btcf:cobblestone_slab",
    "required": false
   },
-  {
-   "id": "btcf:mid_strata_cobblestone_slab",
-   "required": false
-  },
+  "minecraft:cobbled_deepslate_slab",
   {
    "id": "btcf:deep_strata_cobblestone_slab",
    "required": false
