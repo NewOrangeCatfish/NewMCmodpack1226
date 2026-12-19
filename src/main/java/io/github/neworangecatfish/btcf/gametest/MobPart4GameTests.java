@@ -164,10 +164,10 @@ public class MobPart4GameTests {
         helper.assertTrue(!WitchSpawnRule.canSpawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(3, 1, 1))), "not over bedrock");
         helper.assertTrue(!WitchSpawnRule.canSpawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(5, 1, 1))), "not under a solid block");
         helper.assertTrue(!WitchSpawnRule.canSpawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(1, 0, 1))), "not inside stone");
-        helper.setBlock(new BlockPos(7, 0, 1), Blocks.OAK_LEAVES);
-        helper.assertTrue(WitchSpawnRule.canSpawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(7, 1, 1))), "over leaves is fine");
-        helper.setBlock(new BlockPos(7, 1, 1), Blocks.OAK_LEAVES);
-        helper.assertTrue(!WitchSpawnRule.canSpawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(7, 1, 1))), "not in leaves");
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.OAK_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true));
+        helper.assertTrue(WitchSpawnRule.canSpawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(3, 1, 3))), "over leaves is fine: below " + helper.getBlockState(new BlockPos(3, 0, 3)) + " at " + helper.getBlockState(new BlockPos(3, 1, 3)) + " above " + helper.getBlockState(new BlockPos(3, 2, 3)));
+        helper.setBlock(new BlockPos(3, 1, 3), Blocks.OAK_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true));
+        helper.assertTrue(!WitchSpawnRule.canSpawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(3, 1, 3))), "not in leaves");
         helper.succeed();
     }
 
