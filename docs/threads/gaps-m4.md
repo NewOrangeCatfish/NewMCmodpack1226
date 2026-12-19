@@ -124,6 +124,19 @@ M4 "missing" is now 0 (ran: `docs/GAPS.md` has no M4 missing section; it was 16 
 - M4 has no `missing` rows and the only `wip` rows the audit assigns to M4 are the two pumpkins, which the farm thread already ported (`farm/GourdBlock`, FarmGameTests);
   `PumpkinBlock` is now mapped to it. The carved pumpkin's facing is not done.
 
+### Round 5 (PR 137, 143, and the cobblestone PR)
+
+- **fcSaw death message and carved pumpkin facing** (PR 137): `death.attack.btcf.saw` reads "%1$s rests in pieces" (the audit contradiction is gone); the carved
+  pumpkin faces the player (`farm/CarvedPumpkinBlock`). (ran: 1 GameTest)
+- **Ore to rough stone** (PR 143): a pickaxe or chisel of enough level breaks ore into rough stone and ejects the drops (`automation/OreConversion`); the chisel gives
+  piles when the difficulty rule is on. (ran: 6 GameTests; chipping rough stone further is not ported)
+- **Cobblestone family** (this PR): cobblestone and cobbled deepslate drop the loose block of their strata (deep strata too); mossy cobblestone needs an iron pickaxe and
+  gives 6 stone pieces on a bad break (mid and deep strata too, piece id for mid strata inferred); nether quartz ore hardness 1.0 (read). Rules come from
+  `tools/gen_vanilla_block_rules.py` and `tools/gen_drops.py`. (ran: 3 GameTests in `CobblestoneGameTests`)
+- `toss_the_milk` already fires on dev (Extras), nothing to do.
+- Audit: `BasketBlock`, `CobblestoneBlock`, `MossyCobblestoneBlock`, `NetherQuartzOreBlock` mapped. The other M5/M6 `missing` class rows are client, model or id-table
+  classes with no behaviour of their own (buttons, plates, arrows and pillar are vanilla-equivalent); no more rows with real behaviour that no other thread owns were found. (read)
+
 ### Not done, and why
 
 - Advancement hooks `entity_eaten_by_block_dispenser` and `toss_the_milk`: BTW fires them from patched vanilla code that is not in the CE sources, so the trigger
