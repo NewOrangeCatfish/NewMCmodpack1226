@@ -1057,8 +1057,12 @@ src/main/resources/assets/btcf/models/block/sugar_cane.json
 src/main/resources/assets/btcf/models/block/sugar_cane_roots_block.json
 src/main/resources/assets/btcf/models/block/thatch.json
 src/main/resources/assets/btcf/models/block/uncooked_bread_block.json
+src/main/resources/assets/btcf/models/block/uncooked_bread_block_x.json
+src/main/resources/assets/btcf/models/block/uncooked_bread_block_z.json
 src/main/resources/assets/btcf/models/block/uncooked_cake_block.json
 src/main/resources/assets/btcf/models/block/uncooked_cookies_block.json
+src/main/resources/assets/btcf/models/block/uncooked_cookies_block_x.json
+src/main/resources/assets/btcf/models/block/uncooked_cookies_block_z.json
 src/main/resources/assets/btcf/models/block/uncooked_pumpkin_pie_block.json
 src/main/resources/assets/btcf/models/block/unfired_clay.json
 src/main/resources/assets/btcf/models/block/unfired_crucible.json

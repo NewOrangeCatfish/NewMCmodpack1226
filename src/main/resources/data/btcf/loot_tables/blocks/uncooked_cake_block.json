@@ -7,7 +7,14 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "btcf:uncooked_cake_block"
+     "name": "btcf:unbaked_cake",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": 1,
+       "add": false
+      }
+     ]
     }
    ],
    "conditions": [

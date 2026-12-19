@@ -6498,6 +6498,12 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
+   "fixed_drops": [
+    {
+     "item": "bread_dough",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/uncooked_pastry"
   },
   {
@@ -6524,6 +6530,12 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
+   "fixed_drops": [
+    {
+     "item": "unbaked_cake",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/uncooked_pastry"
   },
   {
@@ -6550,6 +6562,12 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
+   "fixed_drops": [
+    {
+     "item": "unbaked_cookies",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/uncooked_pastry"
   },
   {
@@ -6576,6 +6594,12 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
+   "fixed_drops": [
+    {
+     "item": "unbaked_pumpkin_pie",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/uncooked_pastry"
   },
   {
