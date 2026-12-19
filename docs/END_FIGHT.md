@@ -2,7 +2,7 @@
 
 Owner idea (2026-12-19): the End fight felt lackluster. New "stage 6": the player fights Ice and Fire's fire, ice and lightning dragons at the same time, with special attacks. When all three are dead, our adjusted BTW Ender Dragon spawns. Tags: (ran) measured, (read) read from a file or page, (inferred) reasoning, (unknown) not checked.
 
-This is a read-only investigation. No game code was changed. Sources: this repo on `dev` at `72aa6d30` (read), the Ice and Fire CE 1.2.7 Forge jar from Modrinth (read, class and member names and data files only, nothing copied, jar not kept), the public Modrinth and CurseForge pages (read), the MIT Nightmare Mode source in `work/nm-src` (read, owner approved on 2026-12-19, see `docs/NIGHTMARE.md`).
+Update 2026-12-19 18:50 UTC: owner answered the first four decisions (section 8) and asked for a real run with Ice and Fire. Section 10 has the measured results. Still no game code: the only code added is the optional spike test and the `-PwithIaf` run switch. Sources of section 1 to 9: this repo on `dev` at `72aa6d30` (read), the Ice and Fire CE 1.2.7 Forge jar from Modrinth (read, class and member names and data files only, nothing copied, jar not kept), the public Modrinth and CurseForge pages (read), the MIT Nightmare Mode source in `work/nm-src` (read, owner approved on 2026-12-19, see `docs/NIGHTMARE.md`).
 
 ## 1. Verdict
 
@@ -29,12 +29,12 @@ Our idea replaces the "second dragon" with three Ice and Fire dragons first. Dec
 - Two forks share mod id `iceandfire`: **Ice and Fire CE** (IAFEnvoy, Modrinth `VpmCsizY`, 1.20.1 Forge, LGPL-3.0, versions up to 1.2.7 of 2026-07-18, requires the libraries Uranus and Jupiter) and the original **Ice and Fire: Dragons** (Alexthe666, CurseForge 264231, LGPL-3.0, last 1.20.1 build 2.1.13 beta 5 of 2024-08-15). Which one the MooMods pack uses is (unknown).
 - Entity ids from the lang file: `iceandfire:fire_dragon`, `iceandfire:ice_dragon`, `iceandfire:lightning_dragon` (the original uses the same names (inferred)). All extend `EntityDragonBase` extends `TamableAnimal`. They are multipart entities with `IafDragonLogic`.
 - Stages 1 to 5 by age; stage 5 is 404 to 500 HP (wiki); stage 4 and 5 normally spawn only in caves.
-- NBT keys seen in the class (read): `Stage`, `AgeTicks`, `AgingDisabled`, `Variant` (colour), `Gender`, `HasHomePosition`, `HomeAreaX/Y/Z`, `Hunger`, `Sleeping`, `Command`, `TamedDragon`, `Flying`, `Hovering`. Public methods: `getDragonStage`, `getAgeInDays/setAgeInDays`, `growDragon`, `updateAttributes`, `isBreathingFire`, `setBreathingFire`, `setFlying`, `setVariant`, `setGender`, `homePos`, `hasHomePosition`.
+- NBT keys seen in the class (read): `Stage` (the saved value is not the stage: ran, it reads 0 after load; the stage comes from `AgeTicks`), `AgeTicks`, `AgingDisabled`, `Variant` (colour), `Gender`, `HasHomePosition`, `HomeAreaX/Y/Z`, `Hunger`, `Sleeping`, `Command`, `TamedDragon`, `Flying`, `Hovering`. Public methods: `getDragonStage`, `getAgeInDays/setAgeInDays`, `growDragon`, `updateAttributes`, `isBreathingFire`, `setBreathingFire`, `setFlying`, `setVariant`, `setGender`, `homePos`, `hasHomePosition`.
 - Built-in attacks: air `SCORCH_STREAM`, `HOVER_BLAST`, `TACKLE`; ground `BITE`, `SHAKE_PREY`, `TAIL_WHIP`, `WING_BLAST`, `FIRE`. The lightning dragon marks a lightning target (`setHasLightningTarget`, `setLightningTargetVec`). Per-element damage config: `attackDamageFire/Ice/Lightning`; global `maxHealth`, `griefing`, `canDespawn`, `sleep`, `explosiveBreath`, `dragonFlightSpeedMod`.
 - Data: entity tag `iceandfire:dragon_targets` **contains `minecraft:ender_dragon`, `minecraft:wither` and `minecraft:player`**: a wild dragon hunts the vanilla Ender Dragon, so the two must never coexist. Block tag `iceandfire:dragon_block_break_blacklist` (chests, beacon, spawner) can be extended from our data pack to protect arena blocks (tags merge). Damage types `iceandfire:dragon_fire`, `dragon_ice`, `dragon_lightning`.
 - Events: CE's API is its own event objects (`IafEvents.ON_DRAGON_FIRE_BLOCK`, `ON_DRAGON_DAMAGE_BLOCK`, `ON_GRIEF_BREAK_BLOCK`) on the Uranus bus, not the Forge bus. They need the CE classes at compile time, so **do not use them**. Forge events on the entities (`LivingDeathEvent`, `LivingHurtEvent`, `EntityJoinLevelEvent`, `MobSpawnEvent.FinalizeSpawn`, `LivingChangeTargetEvent`) work on any `LivingEntity`, so they are the integration surface.
 - Licence: LGPL-3.0 for both. We link nothing and bundle nothing; we only call into it by registry id and NBT, and the pack ships the jar as a separate mod, so the licence puts no duty on our MIT code (inferred, not legal advice). No Ice and Fire art or sounds are copied.
-- Not checked (unknown): that a dragon spawned by `EntityType.create` plus NBT behaves in the End void, that its death fires `LivingDeathEvent` once (the class has `DeathStage` and `ModelDead`, so it may linger as a corpse), that an attribute modifier survives `updateAttributes()`, that tags and NBT match the original fork.
+- Checked in section 10 (ran): spawn by registry id in the End, death event, attribute modifier. Still (unknown): AI movement and attacks against a player, that tags and NBT match the original fork.
 
 ## 5. Design
 
@@ -46,9 +46,10 @@ Vanilla's `EndDragonFight` (inferred from vanilla 1.20.1, Mojang code not read h
 End portal, egg, crystals and pillars stay vanilla, so the final dragon fight keeps the crystal-heal mechanic.
 
 ### 5.3 Spawn and drive the three dragons (`endfight/elemental/`)
-- Trigger: first tick a player is in the End with phase `NOT_STARTED` and the arena loaded. Spawn the types not yet dead, at three points on a ring (radius 55, y 85 to 105, 120 degrees apart), stage 5, `Stage` and `AgeTicks` from NBT, `AgingDisabled`, `setPersistenceRequired`, home position at the island centre, target the nearest player. Message "The elements are awake" and a title.
-- Health: base value is global in Ice and Fire, so apply a multiplicative attribute modifier per dragon (scaled by player count, default 1.0 for one player) and set health to max. Damage cap per hit like NM (`20 + (d - 20) / 6`) via `LivingHurtEvent`, config-gated.
+- Trigger: first tick a player is in the End with phase `NOT_STARTED` and the arena loaded. Spawn the types not yet dead, at three points on a ring (radius 55, y 85 to 105, 120 degrees apart), stage 5 by `AgeTicks` = 125 x 24000 (stage = age in days: 25, 50, 75, 100; ran: gives 500 max health), `AgingDisabled`, `setPersistenceRequired`, home position at the island centre, target the nearest player. Message "The elements are awake" and a title.
+- Health: base value is global in Ice and Fire (500 at stage 5, ran), so apply a multiplicative attribute modifier per dragon (ran: +50 percent gives 750 and is still there 100 ticks later) (scaled by player count, default 1.0 for one player) and set health to max. Damage cap per hit like NM (`20 + (d - 20) / 6`) via `LivingHurtEvent`, config-gated.
 - Immunities: each dragon is immune to its own element (Ice and Fire does this itself, read: `isInvulnerableTo` is overridden on the lightning dragon). Players need the matching counters: ice and lightning dragons are hurt by fire, fire dragon by frost or by steel and enchants. Document the matrix in the guide.
+- Keep them fighting: wild dragons stay idle next to a player (ran), so the controller sets the target itself every 20 ticks (ran: that wakes a sleeping lightning dragon and makes the fire dragon start breathing). Idle dragons sit or sleep because the End has no daytime (`isTimeToWake` is the overworld day for fire and ice, the night for lightning, read), so never leave one without a target.
 - Leash: dragons that leave a 160 block radius are pulled back; with no player in the End for 3000 ticks the living ones despawn and phase returns to `NOT_STARTED`. Kills persist, wounds do not.
 - Boss bar: one bar per dragon (three `ServerBossEvent` with the element colour), removed on death.
 - Griefing: data-pack additions to the block break blacklist (bedrock, end portal, obsidian pillars are optional); our own scripted attacks never break blocks.
@@ -93,7 +94,8 @@ No edits to `nightmare/` or `core/nightmare/` are needed. The only shared files 
 - Optional runtime check: add the CE jar plus Uranus and Jupiter as a `runtimeOnly` Modrinth dependency in a separate run configuration. (unknown) whether the headless GameTest server boots with it (JEI needed another library last time). Results of the real fight are `needs-playtest` either way.
 - Feature rows stay `needs-playtest` until the owner plays it.
 
-## 8. Open decisions (recommendation first)
+## 8. Decisions (owner answered 2026-12-19, see section 10 for what changed)
+Answered: 1 yes (drop Twins nm042, one adjusted dragon as the finale), 2 yes (stage is an End fight phase), 3 yes (skip the trial if Ice and Fire is missing), 4 yes (target CE 1.2.7; source may be read; done, section 10). Left open: 5 XP and loot, 6 multiplayer scaling, 7 anti-cheese. Original list:
 1. **Drop NM's "Twins" (nm042, two vanilla dragons) in favour of this fight?** Recommend yes: keep one adjusted vanilla dragon as the finale, drop the second one.
 2. **Stage naming.** Recommend: Elemental Trial as an End fight phase, `NightmareStage` unchanged (4 values keep NM's numbers). Alternative: add a real fifth world stage, which forces a new column in every mob table.
 3. **If Ice and Fire is missing:** recommend the trial is skipped and the vanilla dragon spawns as today (so the mod works alone). Alternative: ship three simple own flying mobs as stand-ins (large extra work).
@@ -108,3 +110,24 @@ No edits to `nightmare/` or `core/nightmare/` are needed. The only shared files 
 - The mixin target name in `EndDragonFight` is from memory of vanilla (inferred) and must be confirmed with the Mojang-named dev jar when PR 2 starts.
 - Dragon corpse and death-event behaviour could force tracking by `DeathStage` instead of `LivingDeathEvent`.
 - The Ice and Fire CE 1.2.x line moves fast (four releases in 2026); pin a tested version in `docs/DECISIONS.md` when PR 4 lands.
+
+## 10. Spike results with Ice and Fire CE running (ran, 2026-12-19)
+
+How to repeat: `GRADLE_EXTRA="-PwithIaf -PsrgMcp=$(find ~/.gradle/caches/minecraftforge -name srg-mcp.srg | head -1)" tools/run_gametests.sh`. `build.gradle` adds Ice and Fire CE 1.2.7, Uranus 2.2.6-bugfix.2, Jupiter 2.3.7, Cloth Config 11.1.165 and Architectury 9.2.14 as runtime-only renamed dependencies (Modrinth maven) and tells Mixin to remap their refmaps. Off by default; the normal build and tests never see it. What it took (ran): the plain jars crash on start because their mixins name SRG methods; Architectury (nested in Uranus) needs its own renamed copy; `mixin.env.remapRefMap` with ForgeGradle's `srg-mcp.srg` fixes the refmaps. A production-style Forge server was tried first and dropped: it only launches the dedicated server, which needs the Minecraft EULA, and there is no production GameTest launch target.
+
+Results of `IceAndFireSpikeGameTests` (new file, skips itself when `iceandfire` is not loaded):
+| Question | Result |
+|---|---|
+| Are the 3 types registered? | yes: `iceandfire:fire_dragon`, `ice_dragon`, `lightning_dragon` |
+| Spawn by `EntityType.create` plus NBT in `minecraft:the_end` at y 100? | yes, all three alive after 100 ticks |
+| Stage 5 and health? | `AgeTicks` = 3,000,000 gives max health 500 (config default); `Stage` NBT is not the control |
+| Does a multiplicative health modifier survive? | yes: 500 to 750 and still on after 100 ticks |
+| Death event? | `LivingDeathEvent` fired exactly once per dragon, at tick 0 of the death; `hurt(genericKill, MAX)` returned true and health 0 |
+| Does the dragon vanish on death? | no: after the kill two corpses were still in the world 900 ticks later (`alive` false, `removed` false), one was removed within 60 ticks (cause unknown). Track kills by the death event, never by removal |
+| Do wild dragons hunt a player on their own? | no: three stage 5 dragons 45 blocks from a mock player did nothing for 800 ticks (no target, no movement; the lightning dragon was asleep) |
+| Do they react to `setTarget`? | the lightning dragon woke at once and the fire dragon started breathing fire for about 400 ticks; none moved closer in 800 ticks (they started 45 blocks away at a mock player in the test level), so whether they fly and attack is (unknown) |
+The suite result of the runs: 664 of 664 passed in the run with the spawn and death tests. In the two runs with the hunt test, 1 and 2 unrelated tests failed (`lensbeamlightsdetectoratadistance`, `zombieandskeletonscalewiththestage`); the same tests passed in the run without the hunt test. Cause (unknown); the hunt dragons add CPU load and the suite has timing-sensitive tests (inferred). The spike is not in the normal run, so dev is not affected.
+
+Ice and Fire source (read, `IAFEnvoy/IceAndFire-CE`, branch `1.20.1`, version 1.3.3, which is newer than the 1.2.7 jar tested; cloned into the gitignored `work/iaf-src`, nothing copied): stage is days of age (25, 50, 75, 100, wild age clamps at 128); `updateAttributes` sets base values and only touches its own armor modifier UUID, so our modifier is safe; death runs `updatePostDeath` (model dead, death stages, removal after `ageInDays / 5` stages); targeting is `DragonAITarget` (players, checks size and line of sight) and `DragonAITargetNonTamed` (entity tag targets); `IafDragonLogic` makes a dragon go to its roost and sit when it is not "time to wake" and has no target.
+
+Not done and still (unknown): a dragon actually flying at and hurting a player in the End; whether the 1.3.3 source behaves like the 1.2.7 jar; the `EndDragonFight` mixin target name (needs the Mojang-named dev jar when PR 2 starts); the original Ice and Fire 2.1.13.
