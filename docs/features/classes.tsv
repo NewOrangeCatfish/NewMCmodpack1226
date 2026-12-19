@@ -614,8 +614,8 @@ wip	btw.item.items	ChiselItemIron	tools-weapons-armor
 wip	btw.item.items	ChiselItemStone	tools-weapons-armor
 wip	btw.item.items	ChiselItemWood	tools-weapons-armor
 missing	btw.item.items	ClayItem	materials-metals
-wip	btw.item.items	ClubItem	tools-weapons-armor
-wip	btw.item.items	ClubItemWood	tools-weapons-armor
+done	btw.item.items	ClubItem	tools-weapons-armor
+done	btw.item.items	ClubItemWood	tools-weapons-armor
 missing	btw.item.items	ClusterBlockItem	other
 wip	btw.item.items	CocoaBeanItem	farming-food
 wip	btw.item.items	CompositeBowItem	tools-weapons-armor

@@ -160,9 +160,9 @@ wip	pointyStick	net.minecraft.class_1069
 wip	stone	net.minecraft.class_1069
 wip	whiteStone	net.minecraft.class_1069
 wip	sharpStone	net.minecraft.class_1069
-wip	woodenClub	net.minecraft.class_1069
-wip	firePlough	net.minecraft.class_1069
-wip	bowDrill	net.minecraft.class_1069
+done	woodenClub	net.minecraft.class_1069
+done	firePlough	net.minecraft.class_1069
+done	bowDrill	net.minecraft.class_1069
 wip	ironOreChunk	net.minecraft.class_1069
 done	ironOrePile	net.minecraft.class_1069
 wip	ironChisel	net.minecraft.class_1069
@@ -173,7 +173,7 @@ wip	wickerPane	net.minecraft.class_1069
 wip	knittingNeedles	net.minecraft.class_1069
 wip	knitting	net.minecraft.class_1069
 wip	woolKnit	net.minecraft.class_1069
-wip	boneClub	net.minecraft.class_1069
+done	boneClub	net.minecraft.class_1069
 wip	curedMeat	net.minecraft.class_1069
 done	metalFragment	net.minecraft.class_1069
 done	clayPile	net.minecraft.class_1069

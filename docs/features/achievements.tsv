@@ -11,7 +11,7 @@ needs-playtest	Achievements	achievement.btw.bait_fishing_rod	Fishy Business	Inst
 done	Achievements	achievement.btw.find_shaft	You Got Shafted	Just keep punching that tree!
 done	Achievements	achievement.btw.craft_wooden_club	My First Weapon	Obtain a Wooden Club
 done	Achievements	achievement.btw.craft_fire_plough	Rub Them Hard, Rub Them Good	Obtain a Fire Plough for starting fires
-wip	Achievements	achievement.btw.craft_campfire	BBQ Time	Obtain a Campfire to cook meat
+done	Achievements	achievement.btw.craft_campfire	BBQ Time	Obtain a Campfire to cook meat
 done	Achievements	achievement.btw.craft_pointy_stick	Don't Poke Your Eyes Out!	Sharpen your Shaft
 skip	Achievements	achievement.btw.cook_meat	What's Cooking Doc?	Roast meat on a Campfire or Oven
 done	Achievements	achievement.btw.craft_knitting_needles	Granny Mode Unlocked	Use Pointy Sticks to make a pair of Knitting Needles
@@ -29,7 +29,7 @@ done	Achievements	achievement.btw.craft_bark_box	Thinking Inside the Box	Obtain 
 done	Achievements	achievement.btw.craft_stone_hoe	A Hoe Lot of Work	Craft a Stone Hoe to start your agricultural journey
 done	Achievements	achievement.btw.find_logs	No More Punching	Use an axe to chop down a tree
 done	Achievements	achievement.btw.dry_bricks	Sunbaked Clay Cookies	Shape clay into bricks and let them dry in the sun
-wip	Achievements	achievement.btw.craft_oven	Oven Fired	Construct a Brick Oven out of brick slabs
+done	Achievements	achievement.btw.craft_oven	Oven Fired	Construct a Brick Oven out of brick slabs
 done	Achievements	achievement.btw.mine_iron_ore	Chunked	Obtain a Chunk of Iron Ore
 done	Achievements	achievement.btw.smelt_iron	Is That All?	Smelt an Iron Chunk
 done	Achievements	achievement.btw.craft_iron_chisel	My First Iron Tool	Obtain an iron chisel
@@ -55,14 +55,14 @@ done	Iron Age Tab	achievement.btw.craft_gear	Gearing Up	Obtain a Gear
 done	Iron Age Tab	achievement.btw.craft_millstone	On the Grind	Obtain a Millstone
 done	Iron Age Tab	achievement.btw.craft_hand_crank	Cranky Business	Obtain a Hand Crank
 done	Iron Age Tab	achievement.btw.grind_hemp_fibers	High Fiber Content	Grind Hemp in a Millstone
-wip	Iron Age Tab	achievement.btw.craft_sail	Chasing the Wind	Obtain a Sail from Fabric
-wip	Iron Age Tab	achievement.btw.craft_windmill	You Spin My Head Right Round	Obtain a Windmill
+done	Iron Age Tab	achievement.btw.craft_sail	Chasing the Wind	Obtain a Sail from Fabric
+done	Iron Age Tab	achievement.btw.craft_windmill	You Spin My Head Right Round	Obtain a Windmill
 wip	Iron Age Tab	achievement.btw.boat_with_sail	The High Seas	Use a Sail to travel faster in a Boat
 done	Iron Age Tab	achievement.btw.craft_cauldron	Don't Mind the Bones in the Soup	Obtain a Cauldron
 done	Iron Age Tab	achievement.btw.find_dung	Gross!	Find a piece of Dung from a Wolf
 done	Iron Age Tab	achievement.btw.craft_tanned_leather	Getting That Summer Tan	Make a piece of Tanned Leather
 done	Iron Age Tab	achievement.btw.craft_saw	Master Carpenter	Obtain a Saw
-wip	Iron Age Tab	achievement.btw.craft_chest	Look At All That Space	Obtain a Chest
+done	Iron Age Tab	achievement.btw.craft_chest	Look At All That Space	Obtain a Chest
 done	Iron Age Tab	achievement.btw.find_creeper_oysters	Deez Nuts	Snip an Oyster off a Creeper
 done	Iron Age Tab	achievement.btw.find_diamonds	Diamonds!	Mine some Diamonds
 done	Iron Age Tab	achievement.btw.craft_diamond_ingot	Shiny!	Obtain a Diamond Ingot
