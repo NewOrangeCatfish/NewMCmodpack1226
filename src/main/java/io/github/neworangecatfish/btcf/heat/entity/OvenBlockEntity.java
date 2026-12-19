@@ -31,6 +31,12 @@ import net.minecraftforge.common.ForgeHooks;
  */
 public class OvenBlockEntity extends BaseContainerBlockEntity {
     public static final int INPUT = 0, FUEL = 1, OUTPUT = 2;
+
+    /** BTW {@code WickerPieceItem.getCanBeFedDirectlyIntoBrickOven} is false: the half-made wicker piece is no oven fuel. (read) */
+    public static boolean acceptsAsFuel(ItemStack s) {
+        net.minecraft.resources.ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.getItem());
+        return id == null || !(id.getNamespace().equals("btcf") && id.getPath().equals("wicker_pane"));
+    }
     public static final double SPREAD_CHANCE = 0.01;
 
     private NonNullList<ItemStack> items = NonNullList.withSize(3, ItemStack.EMPTY);

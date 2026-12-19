@@ -51,7 +51,7 @@ done	BTW Items	item.fcItemFilament.name	Filament	other
 done	BTW Items	item.fcItemRedstoneEye.name	Redstone Eye	building-aesthetic
 done	BTW Items	item.fcItemUrn.name	Urn	other
 needs-playtest	BTW Items	item.fcItemUrnSoul.name	Soul Urn	nether-end-magic
-wip	BTW Items	item.fcItemEggPoached.name	Poached Egg	farming-food
+done	BTW Items	item.fcItemEggPoached.name	Poached Egg	farming-food
 done	BTW Items	item.fcItemPotash.name	Potash	materials-metals
 wip	BTW Items	item.fcItemSoap.name	Soap	other
 needs-playtest	BTW Items	item.fcItemDustSaw.name	Saw Dust	machines-processing
@@ -106,8 +106,8 @@ done	BTW Items	item.fcItemMushroomRed.name	Mushroom	farming-food
 done	BTW Items	item.fcItemMushroomBrown.name	Mushroom	farming-food
 done	BTW Items	item.fcItemNuggetIron.name	Iron Nugget	materials-metals
 done	BTW Items	item.fcItemMail.name	Mail	other
-wip	BTW Items	item.fcItemMysteryMeatRaw.name	Raw Mystery Meat	farming-food
-wip	BTW Items	item.fcItemMysteryMeatCooked.name	Cooked Mystery Meat	farming-food
+done	BTW Items	item.fcItemMysteryMeatRaw.name	Raw Mystery Meat	farming-food
+done	BTW Items	item.fcItemMysteryMeatCooked.name	Cooked Mystery Meat	farming-food
 done	BTW Items	item.fcItemMushroomOmletRaw.name	Raw Mushroom Omelet	farming-food
 done	BTW Items	item.fcItemMushroomOmletCooked.name	Cooked Mushroom Omelet	farming-food
 done	BTW Items	item.fcItemEggScrambledRaw.name	Raw Scrambled Egg	farming-food
@@ -129,7 +129,7 @@ done	BTW Items	item.fcItemIngotDiamond.name	Diamond Ingot	materials-metals
 done	BTW Items	item.fcItemLeatherCut.name	Cut Leather	materials-metals
 done	BTW Items	item.fcItemLeatherTannedCut.name	Cut Tanned Leather	materials-metals
 done	BTW Items	item.fcItemLeatherScouredCut.name	Cut Scoured Leather	materials-metals
-wip	BTW Items	item.fcItemFishingRodBaited.name	Baited Fishing Rod	farming-food
+done	BTW Items	item.fcItemFishingRodBaited.name	Baited Fishing Rod	farming-food
 done	BTW Items	item.fcItemPileDirt.name	Pile of Dirt	building-aesthetic
 done	BTW Items	item.fcItemPileSand.name	Pile of Sand	building-aesthetic
 done	BTW Items	item.fcItemPileGravel.name	Pile of Gravel	other
@@ -168,12 +168,12 @@ done	BTW Items	item.fcItemPileIronOre.name	Pile of Iron Ore	materials-metals
 done	BTW Items	item.fcItemChiselIron.name	Iron Chisel	tools-weapons-armor
 done	BTW Items	item.fcItemChunkGoldOre.name	Chunk of Gold Ore	materials-metals
 done	BTW Items	item.fcItemPileGoldOre.name	Pile of Gold Ore	materials-metals
-wip	BTW Items	item.fcItemWickerPiece.name	Wicker	farming-food
+done	BTW Items	item.fcItemWickerPiece.name	Wicker	farming-food
 wip	BTW Items	item.fcItemKnittingNeedles.name	Knitting Needles	other
 done	BTW Items	item.fcItemKnitting.name	Knitting	other
 wip	BTW Items	item.fcItemWoolKnit.name	Wool Knit	materials-metals
 done	BTW Items	item.fcItemClubBone.name	Bone Club	tools-weapons-armor
-wip	BTW Items	item.fcItemMeatCured.name	Cured Meat	farming-food
+done	BTW Items	item.fcItemMeatCured.name	Cured Meat	farming-food
 done	BTW Items	item.fcItemMetalFragment.name	Metal Fragment	other
 done	BTW Items	item.fcItemPileClay.name	Pile of Clay	materials-metals
 done	BTW Items	item.fcItemMeatBurned.name	Burned Meat	farming-food
@@ -195,10 +195,10 @@ done	BTW Items	item.fcItemBrickNetherUnfired.name	Wet Nether Brick	nether-end-ma
 wip	BTW Items	item.fcItemChiselDiamond.name	Diamond Chisel	tools-weapons-armor
 done	BTW Items	item.fcItemShearsDiamond.name	Diamond Shears	tools-weapons-armor
 done	BTW Items	item.fcItemReedRoots.name	Sugar Cane Roots	farming-food
-wip	BTW Items	item.fcItemCarrot.name	Carrot	farming-food
+done	BTW Items	item.fcItemCarrot.name	Carrot	farming-food
 done	BTW Items	item.fcItemCarrotSeeds.name	Carrot Seeds	farming-food
 done	BTW Items	item.fcItemDiamondPlate.name	Diamond Armor Plate	tools-weapons-armor
-wip	BTW Items	item.fcItemMelonMashed.name	Mashed Melon	farming-food
+done	BTW Items	item.fcItemMelonMashed.name	Mashed Melon	farming-food
 done	BTW Items	item.fcItemBedroll.name	Bedroll	building-aesthetic
 done	BTW Items	item.fcItemCorpseEye.name	Corpse Eye	other
 done	BTW Items	item.fcItemTangledWeb.name	Tangled Web	other

@@ -19,6 +19,14 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class CraftedSounds {
     private CraftedSounds() {}
 
+    private static final java.util.Map<java.util.UUID, Long> FIZZ_TICK = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** True the first time a player crafts cured meat in a game tick (BTW plays the fizz when timesCraftedThisTick is 0). */
+    static boolean fizzDue(java.util.UUID player, long gameTime) {
+        Long last = FIZZ_TICK.put(player, gameTime);
+        return last == null || last != gameTime;
+    }
+
     @SubscribeEvent
     public static void onCrafted(PlayerEvent.ItemCraftedEvent e) {
         Player p = e.getEntity();
@@ -33,6 +41,11 @@ public final class CraftedSounds {
             p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_BREAK, SoundSource.PLAYERS, 0.5F, r.nextFloat() * 0.25F + 1.25F);
         } else if (out == ForgeRegistries.ITEMS.getValue(new ResourceLocation("btcf", "carved_pumpkin")) || out == Items.CARVED_PUMPKIN) {
             p.level().playSound(null, p.blockPosition(), SoundEvents.SLIME_ATTACK, SoundSource.PLAYERS, 0.5F, (r.nextFloat() - r.nextFloat()) * 0.1F + 0.7F);
+        } else if (out == ForgeRegistries.ITEMS.getValue(new ResourceLocation("btcf", "cured_meat"))) {
+            // BTW CuredFoodItem.onCraft: the fizz of curing, once per craft tick (shift-clicking a stack plays it once), volume 0.25, pitch 2.5 plus or minus 0.2
+            if (fizzDue(p.getUUID(), p.level().getGameTime())) {
+                p.level().playSound(null, p.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.25F, 2.5F + (r.nextFloat() - r.nextFloat()) * 0.2F);
+            }
         } else if (out == ForgeRegistries.ITEMS.getValue(new ResourceLocation("btcf", "unfired_nether_brick"))) {
             // BTW UnfiredNetherBrickItem.onCraft: slime attack, 0.25 volume, pitch 0.7 plus or minus 0.1
             p.level().playSound(null, p.blockPosition(), SoundEvents.SLIME_ATTACK, SoundSource.PLAYERS, 0.25F, (r.nextFloat() - r.nextFloat()) * 0.1F + 0.7F);

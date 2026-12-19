@@ -619,7 +619,7 @@ done	btw.item.items	ClubItemWood	tools-weapons-armor
 ported-differently	btw.item.items	ClusterBlockItem	other
 ported-differently	btw.item.items	CocoaBeanItem	farming-food
 done	btw.item.items	CompositeBowItem	tools-weapons-armor
-wip	btw.item.items	CookedMysteryMeatItem	farming-food
+ported-differently	btw.item.items	CookedMysteryMeatItem	farming-food
 done	btw.item.items	CookedWolfChopItem	farming-food
 done	btw.item.items	CorpseEyeItem	other
 wip	btw.item.items	CreeperOysterItem	mobs-world
@@ -637,8 +637,8 @@ ported-differently	btw.item.items	FlintItem	other
 done	btw.item.items	FoodItem	farming-food
 done	btw.item.items	FoulFoodItem	farming-food
 done	btw.item.items	GravelPileItem	other
-wip	btw.item.items	HardBoiledEggItem	farming-food
-wip	btw.item.items	HighResolutionFoodItem	farming-food
+ported-differently	btw.item.items	HardBoiledEggItem	farming-food
+ported-differently	btw.item.items	HighResolutionFoodItem	farming-food
 done	btw.item.items	HoeItemSteel	tools-weapons-armor
 done	btw.item.items	KnittingItem	other
 wip	btw.item.items	KnittingNeedlesItem	other
@@ -657,7 +657,7 @@ needs-playtest	btw.item.items	NetherStarItem	nether-end-magic
 ported-differently	btw.item.items	OreChunkItemGold	materials-metals
 ported-differently	btw.item.items	OreChunkItemIron	materials-metals
 done	btw.item.items	PickaxeItemSteel	tools-weapons-armor
-wip	btw.item.items	RawMysteryMeatItem	farming-food
+ported-differently	btw.item.items	RawMysteryMeatItem	farming-food
 done	btw.item.items	RawWolfChopItem	farming-food
 ported-differently	btw.item.items	RedstoneItem	building-aesthetic
 ported-differently	btw.item.items	RedstoneRepeaterItem	building-aesthetic
@@ -690,7 +690,7 @@ needs-playtest	btw.item.items	WaterWheelItem	mechanical-power
 done	btw.item.items	WebUntanglingItem	other
 wip	btw.item.items	WheatItem	farming-food
 needs-playtest	btw.item.items	WheatSeedsItem	farming-food
-wip	btw.item.items	WickerPieceItem	farming-food
+ported-differently	btw.item.items	WickerPieceItem	farming-food
 done	btw.item.items	WickerWeavingItem	other
 needs-playtest	btw.item.items	WindMillItem	mechanical-power
 wip	btw.item.items	WoolItem	materials-metals

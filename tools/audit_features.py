@@ -132,7 +132,14 @@ GENERIC_ITEM_CLASSES = {"StoneBrickItem", "WhiteStoneBrickItem", "class_1069", "
                         # plain materials: the BTW classes only set the name and texture (read)
                         "DirtPileItem", "SandPileItem", "GravelPileItem",
                         # bark: one item per wood with burn time 25 from the item spec; nether brick: a plain item; nether sludge: member of the mortar tag
-                        "BarkItem", "NetherBrickItem", "NetherSludgeItem"}
+                        "BarkItem", "NetherBrickItem", "NetherSludgeItem",
+                        # plain food classes: hunger, saturation, poisoning and wolf and zombie flags come from the food table (data/food.json);
+                        # the cured meat fizz is CraftedSounds; the wicker piece campfire and oven rules are CampfireBlockEntity.canBeFedDirectly
+                        # and OvenBlockEntity.acceptsAsFuel (GameTests campfireRefusesLogsAndHalfMadeWickerAsFuel, ovenFuelSlotRefusesWickerPieces)
+                        "HardBoiledEggItem", "RawMysteryMeatItem", "CookedMysteryMeatItem", "HighResolutionFoodItem", "CuredFoodItem",
+                        "WickerPieceItem",
+                        # the baited rod is a flagged vanilla rod: BaitedHooks, FishingRodBaitingRecipe, BaitedFishingGameTests
+                        "FishingRodItemBaited"}
 
 
 def display_variants(disp, section):
@@ -619,6 +626,12 @@ PORTED_AS = {
     "btw.block.blocks.BucketBlock": ("PlacedBucketBlock", "blocks", "ported-differently", "base class of the placed bucket blocks; one PlacedBucketBlock class serves all five contents (bucket thread)"),
     "btw.block.blocks.BucketBlockFull": ("PlacedBucketBlock", "blocks", "ported-differently", "base class of the full placed buckets; PlacedBucketBlock (bucket thread)"),
     "btw.block.blocks.BedBlockBase": ("BedrollBlock", "blocks", "ported-differently", "the vanilla BedBlock stays and the bedroll extends it (bedroll thread); BTW's blocksHealing flag is not ported"),
+    "btw.item.items.RawMysteryMeatItem": ("FoodRules", "food", "ported-differently", "hunger, saturation, wolf and zombie flags and the food poisoning effect come from the food table (data/food.json, item registry food block); no own class"),
+    "btw.item.items.CookedMysteryMeatItem": ("FoodRules", "food", "ported-differently", "hunger and saturation come from the food table (data/food.json, item registry food block); no own class"),
+    "btw.item.items.HardBoiledEggItem": ("FoodRules", "food", "ported-differently", "hunger and saturation come from the food table (data/food.json, item registry food block); no own class"),
+    "btw.item.items.HighResolutionFoodItem": ("FoodRules", "food", "ported-differently", "BTW hunger values on a finer scale: the food table stores them x3 (FoodRules); no own class"),
+    "btw.item.items.CuredFoodItem": ("FoodRules", "food", "ported-differently", "stack of 32 and food values from the registry; the fizz when crafting is CraftedSounds (once per tick per player)"),
+    "btw.item.items.WickerPieceItem": ("CampfireBlockEntity", "heat", "ported-differently", "furnace burn time from the fuel table; not fed by hand into a campfire (CampfireBlockEntity.canBeFedDirectly) or an oven fuel slot (OvenBlockEntity.acceptsAsFuel); incinerated in the crucible as an item of the crucible recipes"),
     "btw.item.items.FishingRodItemBaited": ("BaitedHooks", "fishing", "ported-differently", "a mixin on FishingHook plus event handlers; the rod itself is a FishingRodItem"),
     "btw.block.blocks.SnowCoverBlock": ("SnowRework", "blocks", "ported-differently", "vanilla snow layers with a mixin (SnowLayerBlockMixin): melts one layer at a time, piles up to 8 layers with the steepness limit; deep snow slows, shovel peels a layer (SnowEvents). Collision boxes on resting ground cover and fire spread are not ported"),
     "btw.block.blocks.GourdBlock": ("GourdBlock", "blocks"),
