@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#btcf:ladders",
+      "required": false
+    },
+    "minecraft:ladder"
+  ]
+}

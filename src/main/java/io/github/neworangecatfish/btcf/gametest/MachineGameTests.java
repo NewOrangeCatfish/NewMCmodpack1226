@@ -535,11 +535,11 @@ public class MachineGameTests {
         BlockPos pos = new BlockPos(4, 2, 4);
         floor(helper);
         addRecipe(helper.getLevel(), BtcfRecipeSerializers.HOPPER_FILTERING, "hop_gravel",
-                "{\"order\":-100,\"input\":{\"item\":\"minecraft:gravel\"},\"filter\":{\"blocks\":[\"minecraft:glass_pane\"]},"
+                "{\"order\":-100,\"input\":{\"item\":\"minecraft:gravel\"},\"filter\":{\"blocks\":[\"btcf:wicker_pane_block\"]},"
                         + "\"hopper_output\":{\"item\":\"minecraft:sand\"},\"filtered_output\":{\"item\":\"minecraft:flint\"},"
                         + "\"soul_recipe\":false}");
         MechanicalHopperBlockEntity be = hopperAt(helper, pos);
-        be.setItem(MechanicalHopperBlockEntity.FILTER_SLOT, new ItemStack(Items.GLASS_PANE));
+        be.setItem(MechanicalHopperBlockEntity.FILTER_SLOT, new ItemStack(io.github.neworangecatfish.btcf.registry.BtcfItems.get("wicker_pane_block")));
         spawnStack(helper, new ItemStack(Items.GRAVEL, 3), 4.5, 3.2, 4.5);
         spawnStack(helper, new ItemStack(Items.DIRT, 2), 4.3, 3.2, 4.3);
         helper.runAfterDelay(40, () -> {
@@ -552,7 +552,7 @@ public class MachineGameTests {
             helper.assertTrue(sand == 3, "3 gravel became 3 sand in the hopper, was " + sand);
             helper.assertTrue(countItems(helper, Items.FLINT, pos, 4) == 3, "3 flint fell out");
             helper.assertTrue(countItems(helper, Items.GRAVEL, pos, 4) == 0, "gravel consumed");
-            helper.assertTrue(countItems(helper, Items.DIRT, pos, 4) == 2, "a real filter refuses items it does not process");
+            helper.assertTrue(countItems(helper, Items.DIRT, pos, 4) == 2, "a wicker pane filter only lets powders through (BTW filtered_as_powder), dirt stays");
             helper.assertBlockProperty(pos, io.github.neworangecatfish.btcf.machine.block.MechanicalHopperBlock.HAS_FILTER, true);
             MachineTestSupport.removeTestRecipe(helper.getLevel(), "hop_gravel");
             helper.succeed();
@@ -564,11 +564,11 @@ public class MachineGameTests {
         BlockPos pos = new BlockPos(4, 2, 4);
         floor(helper);
         addRecipe(helper.getLevel(), BtcfRecipeSerializers.HOPPER_FILTERING, "hop_soul",
-                "{\"order\":-100,\"input\":{\"item\":\"minecraft:blaze_powder\"},\"filter\":{\"blocks\":[\"minecraft:soul_sand\"]},"
+                "{\"order\":-100,\"input\":{\"item\":\"btcf:soul_dust\"},\"filter\":{\"blocks\":[\"minecraft:soul_sand\"]},"
                         + "\"filtered_output\":{\"item\":\"minecraft:glowstone_dust\"},\"soul_recipe\":true}");
         MechanicalHopperBlockEntity be = hopperAt(helper, pos);
         be.setItem(MechanicalHopperBlockEntity.FILTER_SLOT, new ItemStack(Items.SOUL_SAND));
-        spawnStack(helper, new ItemStack(Items.BLAZE_POWDER, 2), 4.5, 3.2, 4.5);
+        spawnStack(helper, new ItemStack(io.github.neworangecatfish.btcf.registry.BtcfItems.get("soul_dust"), 2), 4.5, 3.2, 4.5);
         Vec3 abs = helper.absoluteVec(new Vec3(4.5, 3.2, 4.5));
         ExperienceOrb orb = new ExperienceOrb(helper.getLevel(), abs.x, abs.y, abs.z, 7);
         orb.setDeltaMovement(Vec3.ZERO);

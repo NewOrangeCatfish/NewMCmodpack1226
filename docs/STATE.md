@@ -95,6 +95,9 @@ Merged into `dev` as PR 69 after merging `dev` into the branch; `./gradlew build
 ## M7 client polish (thread `port-mobs`, branch `claude/m7-client-polish`)
 - Merged into `dev` as PR 89. Milk puddle block (`btcf:milk_fluid`) and piston squirt, BTW effect system (`fx/`), 92 BTW CE sounds, 4 BTW particles, dispenser screen with BTW art. 254 JUnit, 366 GameTests passed twice (ran). Visuals and sounds need a playtest (unknown). Report: `docs/threads/port-m7-client.md`.
 
+## M7 client polish part 2 (thread `port-mobs`, branch `claude/m7-client-2`, PRs 92 and 105 merged into `dev`)
+- Milk puddles follow BTW (no flowing fluid), all BTW effect ids have client code, candle flames, millstone grind effect, BTW art screens for hopper, millstone, hamper, anvil crafting grid and rename. 280 JUnit, 456 GameTests passed (ran). Looks and sounds need a playtest (unknown). Still open: workbench secondary output indicator, trading and lock screens. Report: `docs/threads/port-m7-client.md`.
+
 ## Blocks, items and art port (thread `port-blocks-items`, branch `claude/project-thread-9f98zp`)
 
 Merged into `dev`: PR 28 (merge commit `2f15406`, 2026-12-18 23:1x UTC) and PR 35 (merge commit `ab8d325`, 23:3x UTC), each after `dev` was merged into the branch and `./gradlew build` plus `tools/run_gametests.sh` passed (PR 28: 108 JUnit, 106 GameTests; PR 35: 171 JUnit, 142 GameTests) (ran). GitHub CI was still queued at merge time (unknown result).
@@ -200,3 +203,7 @@ Infused wall skull, ender chest antenna inventories, soul sand pile with a spawn
 
 Flint and steel 1 in 4, falling netherrack outside the Nether, sugar cane in the End and slowdown, nether bricks drop loose blocks, blood wood log no campfire fuel, soulforge craft sound, ender chest explosion drops. 426 of 426 GameTests (ran). No `missing` End Game rows left in GAPS; open: unfired nether brick item. Details in `docs/threads/port-endgame.md`.
 Round 6 (cooking thread): vanilla sword blocking, bow pull scaled by status effects, 5 durability for chiselling a stump, stump logs left by every grown tree (`TreeFeatureMixin`, `btcf:*_stump`), BTW-box models for chewed logs and spikes (`tools/gen_log_models.py`). (ran) 16 mixin classes verified in the jar, all 405 GameTests passed. Looks of the new models need a playtest (unknown).
+
+## Automation gaps (gaps-m4 thread, 2026-12-19)
+
+M4 missing classes 60 to 0 (PR 63, 68, 76, 77, 85, 95, 106 on dev): hamper, wicker basket, bark boxes, loom, screw pump, mining charge, piston shovel (`PistonEvent.Pre`), `piston_pack` and `piston_shovel` advancement hooks, vase, broadhead and rotten arrow dispensers, crafted sounds, hopper filter size classes (`HopperFilters`, `tools/gen_hopper_filters.py`). 456 GameTests and 276 JUnit passed on the last run (ran). Not seen in a client. Open: stake string, spike and lightning rod shapes, placed shaft, companion cube slab/saw, ore chunk drops from mining charges, advancement hooks owned by other threads. Details and (inferred) notes: `docs/threads/gaps-m4.md`.
