@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "btcf:item/nm_star_of_the_blood_god"
+  }
+}
