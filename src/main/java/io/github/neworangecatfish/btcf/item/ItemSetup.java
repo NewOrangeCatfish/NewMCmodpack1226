@@ -14,6 +14,8 @@ public final class ItemSetup {
         BtcfItems.overrideFactory("wicker_weaving", p -> new ProgressiveCraftingItem(p, ProgressiveCraftingItem.Kind.WICKER, "wicker_pane"));
         BtcfItems.overrideFactory("dung", DungItem::new);
         BtcfItems.overrideFactory("corpse_eye", CorpseEyeItem::new);
+        // BTW BoneItem: maxCount 16
+        ((io.github.neworangecatfish.btcf.mixin.ItemAccessor) net.minecraft.world.item.Items.BONE).btcf$setMaxStackSize(16);
         BtcfItems.overrideFactory("knitting", ProgressiveCraftingItem.Knitting::new);
     }
 }

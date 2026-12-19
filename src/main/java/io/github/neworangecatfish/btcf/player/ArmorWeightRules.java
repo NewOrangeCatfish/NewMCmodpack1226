@@ -13,7 +13,9 @@ public final class ArmorWeightRules {
     public static int weightOf(ItemStack stack) {
         if (stack.isEmpty()) return 0;
         var key = ForgeRegistries.ITEMS.getKey(stack.getItem());
-        return key != null && "btcf".equals(key.getNamespace()) ? ArmorWeight.weightOf(key.getPath()) : 0;
+        if (key == null) return 0;
+        if ("btcf".equals(key.getNamespace())) return ArmorWeight.weightOf(key.getPath());
+        return "minecraft".equals(key.getNamespace()) ? ArmorWeight.vanillaWeightOf(key.getPath()) : 0;
     }
 
     public static int totalWeight(Player p) {

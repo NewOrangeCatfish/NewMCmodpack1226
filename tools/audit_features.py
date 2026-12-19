@@ -357,7 +357,9 @@ def audit_blocks():
         owner = owner_for(disp, group, section)
         new, note, found = "missing", "", False
         cands = [b for v in display_variants(disp, section) for b in disp_blocks.get(norm(v), [])]
-        if disp.startswith("Old ") and not cands:
+        if tk == "fcBlockClay" and not cands:
+            new, note, found = "skip", "BTW CE has this lang entry but no block uses it (read: fcBlockClay appears only in en_US.lang)", True
+        elif disp.startswith("Old ") and not cands:
             new, note, found = "skip", LEGACY_NOTE, True
         elif disp in UMBRELLA:
             new, note, found = "ported-differently", "umbrella lang name of a metadata block; each part has its own row", True
@@ -513,6 +515,8 @@ def audit_registry_blocks():
         elif typ.endswith("class_63") or typ.endswith("class_143") or typ.endswith("class_197[]") or typ == "boolean[]":
             new, note = "ported-differently", "material, step sound or array: folded into the block spec (stats, sound, tool tier)"
             owner = "blocks"
+        elif field == "structureVoid":
+            new, note, owner = "ported-differently", "BTW uses it as an unbreakable marker block; vanilla bedrock stands in (see StructureVoidBlock)", "blocks"
         else:
             new, note, owner = "missing", "no BTW block record", "blocks"
         set_status("registry-blocks", r, 0, new, note, field, owner)
@@ -869,6 +873,30 @@ PORTED_AS = {
     "btw.client.texture.StokedFireTexture": ("BtcfInfo", "cooking", "ported-differently", 'animated .png.mcmeta textures (campfire_flame) replace the procedural fire texture; the stoked variant is not drawn differently yet'),
     "btw.item.items.FlintItem": ("BtcfInfo", "blocks", "ported-differently", "vanilla flint; BTW's class only sets the name and the creative tab"),
     "btw.item.ItemTemplate": ("BtcfInfo", "blocks", "skip", "BTW's copy-and-edit template for new item classes; no item uses it"),
+    "btw.item.items.ArmorItemChain": ("ArmorWeight", "vanilla-changes", "needs-playtest", "vanilla chain armor carries BTW's weights (ArmorWeight.VANILLA_WEIGHTS, read from the patched Item initializer: GameTests and JUnit); infernal limits are in InfernalLimits"),
+    "btw.item.items.ArmorItemIron": ("ArmorWeight", "vanilla-changes", "needs-playtest", "vanilla iron armor carries BTW's weights (ArmorWeight.VANILLA_WEIGHTS, read from the patched Item initializer: GameTests and JUnit); infernal limits are in InfernalLimits"),
+    "btw.item.items.ArmorItemGold": ("ArmorWeight", "vanilla-changes", "needs-playtest", "vanilla gold armor carries BTW's weights (ArmorWeight.VANILLA_WEIGHTS, read from the patched Item initializer: GameTests and JUnit); infernal limits are in InfernalLimits"),
+    "btw.item.items.ArmorItemDiamond": ("ArmorWeight", "vanilla-changes", "needs-playtest", "vanilla diamond armor carries BTW's weights (ArmorWeight.VANILLA_WEIGHTS, read from the patched Item initializer: GameTests and JUnit); infernal limits are in InfernalLimits"),
+    "btw.item.items.ArmorItemLeather": ("ArmorWeight", "vanilla-changes", "needs-playtest", 'vanilla leather armor has weight 0 (WORN_WEIGHT = 0); infernal limits (10, 2) are in InfernalLimits (GameTests)'),
+    "btw.item.items.BoneItem": ("ItemSetup", "vanilla-changes", "needs-playtest", 'bones stack to 16 (ItemSetup through ItemAccessor, GameTest bonesStackTo16); buoyancy is vanilla item behaviour; burning bones in a crucible is a recipe matter (not checked)'),
+    "btw.client.render.tileentity.CampfireRenderer": ("CampfireRenderer", "cooking", "needs-playtest", 'heat/client/CampfireRenderer draws the cooking item on the spit (block entity synced to clients; not seen in a client)'),
+    "btw.client.render.tileentity.OvenRenderer": ("OvenRenderer", "cooking", "needs-playtest", 'heat/client/OvenRenderer draws the item being cooked in the opening (block entity synced to clients; not seen in a client)'),
+    "btw.client.render.tileentity.BarkBoxRenderer": ("StorageRenderer", "storage", "needs-playtest", 'storage/client/StorageRenderer draws the stored stack above an open bark box (not seen in a client)'),
+    "btw.client.render.tileentity.WickerBasketRenderer": ("StorageRenderer", "storage", "needs-playtest", 'storage/client/StorageRenderer draws the four stacks above an open wicker basket (not seen in a client)'),
+    "btw.client.render.tileentity.BasketRenderer": ("StorageRenderer", "storage", "ported-differently", "the lid is a block state model (OPEN, HAS_CONTENTS) instead of an animated part: it snaps open and shut without BTW's lid ratio"),
+    "btw.client.render.entity.BlockLiftedByPlatformRenderer": ("MovingPlatformRenderer", "power", "needs-playtest", 'power/client/MovingPlatformRenderer draws every carried block, rails and wire on top included (not seen in a client)'),
+    "btw.client.render.entity.MovingAnchorRenderer": ("MovingPlatformRenderer", "power", "needs-playtest", 'power/client/MovingPlatformRenderer draws the anchor block with the platforms (not seen in a client)'),
+    "btw.entity.util.CanvasArt": ("CanvasRegistry", "blocks", "needs-playtest", "canvas/CanvasRegistry registers BTW's ten pictures and sizes as painting variants (GameTests)"),
+    "btw.item.blockitems.MiningChargeBlockItem": ("DispenserRules", "machines", "needs-playtest", 'machine/DispenserRules: a block dispenser primes a mining charge (GameTests)'),
+    "btw.item.items.ChiselItem": ("ChiselItem", "cooking", "needs-playtest", 'item/ChiselItem (GameTests)'),
+    "btw.item.items.ThrowableItem": ("SoulUrnItem", "extras", "ported-differently", 'abstract base of the soul urn and the egg: the urn is SoulUrnItem, the vanilla egg is thrown by vanilla'),
+    "btw.item.items.BandageItem": ("BtcfInfo", "other", "skip", "BTW CE defines this class but never creates an item of it (read: no 'new BandageItem' in the decompiled source)"),
+    "btw.item.items.DoorItem": ("BtcfInfo", "other", "skip", "BTW CE defines this class but never creates an item of it (read: no 'new DoorItem' in the decompiled source)"),
+    "btw.item.items.DoorItemWood": ("BtcfInfo", "other", "skip", "BTW CE defines this class but never creates an item of it (read: no 'new DoorItemWood' in the decompiled source)"),
+    "btw.item.items.StubItem": ("BtcfInfo", "other", "skip", "BTW CE defines this class but never creates an item of it (read: no 'new StubItem' in the decompiled source)"),
+    "btw.block.blocks.OreChunkStorageBlock": ("OreChunkRegistry", "materials-metals", "ported-differently", 'abstract base of the iron and gold ore chunk storage blocks, which are registered spec blocks with their own rows (iron_ore_chunk_storage, gold_ore_chunk_storage)'),
+    "btw.block.blocks.RedstoneOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla redstone ore (lights up when mined or touched, like BTW's glowing variant); the ore to rough stone conversion is OreConversion"),
+    "btw.block.blocks.PlantsBlock": ("BtcfSaplingBlock", "blocks", "ported-differently", 'abstract base for plants (no collision, not opaque): our plant blocks extend vanilla BushBlock'),
 }
 
 

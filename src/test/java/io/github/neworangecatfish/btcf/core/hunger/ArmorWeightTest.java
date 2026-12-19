@@ -20,6 +20,23 @@ class ArmorWeightTest {
         assertEquals(1.0, ArmorWeight.multiplier(), 0.0);
         assertEquals(1.0, ArmorWeight.multiplier(0, 0, 0, 0), 0.0);
         assertEquals(0, ArmorWeight.weightOf("iron_helmet"));
+        assertEquals(0, ArmorWeight.vanillaWeightOf("leather_helmet"));
+    }
+
+    @Test
+    void vanillaSetsHaveTheBtwWeights() {
+        int chain = 0, iron = 0, diamond = 0, gold = 0;
+        for (String piece : new String[] {"helmet", "chestplate", "leggings", "boots"}) {
+            chain += ArmorWeight.vanillaWeightOf("chainmail_" + piece);
+            iron += ArmorWeight.vanillaWeightOf("iron_" + piece);
+            diamond += ArmorWeight.vanillaWeightOf("diamond_" + piece);
+            gold += ArmorWeight.vanillaWeightOf("golden_" + piece);
+        }
+        assertEquals(10, chain);
+        assertEquals(24, iron);
+        assertEquals(25, diamond);
+        assertEquals(24, gold);
+        assertEquals(1.0 + 0.11 + 0.18 + 0.16 + 0.09, ArmorWeight.multiplier(5, 8, 7, 4), 1e-9);
     }
 
     @Test

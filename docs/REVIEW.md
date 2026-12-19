@@ -4,7 +4,7 @@ Short version for the owner. `main` is still `fe2bfb3` (untouched). `dev` is abo
 
 ## 1. Health on `dev` (ran, 2026-12-19)
 
-- `./gradlew build`: 315 JUnit tests passed. `tools/run_gametests.sh`: 640 GameTests passed. (ran)
+- `./gradlew build`: 317 JUnit tests passed. `tools/run_gametests.sh`: 645 GameTests passed. (ran)
 - Generators are current: `tools/gen_registry.py --check` (441 blocks, 236 items), `generate_recipes.py --check` (1,905 files), `gen_advancements.py --check` (160 files), `audit_features.py --check`. (ran)
 - GitHub Actions: the `build` job never starts a step (red on every PR and on `dev`). Cause is the account billing, not code. Local build plus tests gated every merge. Fix the billing and CI turns green again. (inferred)
 - Nobody has opened a real client yet. Everything below is tested headless only. (unknown: looks, sounds, feel)
@@ -26,9 +26,9 @@ Short version for the owner. `main` is still `fe2bfb3` (untouched). `dev` is abo
 
 ## 3. Audit totals (`docs/GAPS.md`)
 
-Over 2,447 feature rows: done 1,479, needs-playtest 312, wip 208, missing 31, ported-differently 358, skip 59. Missing rows are listed with a suggested owner in [GAPS.md](GAPS.md). `done` means a passing headless test, so none of it has been seen in a client. (ran)
+Over 2,447 feature rows: done 1,495, needs-playtest 327, wip 187, missing 5, ported-differently 369, skip 64. Missing rows are listed with a suggested owner in [GAPS.md](GAPS.md). `done` means a passing headless test, so none of it has been seen in a client. (ran)
 
-Biggest holes (read from GAPS.md): campfire, oven and basket tile renderers, fat player body model, BTW armor item classes (weights, infernal costs), bandage, bone stack size, door items, a few block classes. Everything else in the class table now has a counterpart or a reason (see the status notes).
+Left missing (5): the fat player body model and its armor model, the modern bat model, the arcane vessel XP texture, and the stone shovel pile rule. Everything else in the class table has a counterpart or a reason (see the status notes in GAPS.md).
 
 ## 4. How to build and run
 
@@ -56,15 +56,16 @@ Make a new world first: on the create-world screen there is a **Difficulty** but
 6. **Buckets and cement.** Sneak + right click with an empty or water bucket places it as a block. Cement bucket on a floor spreads and dries to stone, look at the lowered surface and the drying texture.
 7. **Farming.** Hoe dirt, plant wheat or carrots, wait for the daily growth, look for weeds, try a planter and bone meal.
 8. **Worldgen.** Dig down: stone, deepslate, then a third layer below y -40. Check ore looks and cave lighting. Mobs: no sheep or cows in swamps and jungles.
-9. **Armor and hunger.** Wear the plate armor (`/give @s btcf:plate_helmet` and friends): hover for the Hunger Cost and Armor Weight lines, hunger should drain twice as fast in the full suit, and you should sink in water (walk along the bottom) once the armor weighs more than 10. Die in a Standard world: the respawn button says "Respawn Randomly" (or "Respawn Nearby" within 10800 ticks of your last spawn assignment, a soft respawn). Right click an enchanted book: chat says the language is unfamiliar. Beds in the Nether say "You are too troubled to rest here" instead of exploding. Hunger effect shows as Food Poisoning. A hungry player at a hand crank gets a chat line.
-10. **Corpse eye and items.** `/give @s btcf:corpse_eye`, right click: a flying eye heads for where you last died, drops again after 80 ticks with more damage (10 throws). Blood wood sapling items planted by dropping them on soul sand, and dynamite-fished fish should float. **Mobs.** Cow milk puddle, squid tentacles at night, dire wolf ("The Beast"), jungle spider, villager trades.
+9. **Armor and hunger.** Vanilla chain, iron, diamond and gold armor now weigh too (iron set 24, so it costs 54 percent more hunger and, above weight 10, sinks you in water). Wear the plate armor (`/give @s btcf:plate_helmet` and friends): hover for the Hunger Cost and Armor Weight lines, hunger should drain twice as fast in the full suit, and you should sink in water (walk along the bottom) once the armor weighs more than 10. Die in a Standard world: the respawn button says "Respawn Randomly" (or "Respawn Nearby" within 10800 ticks of your last spawn assignment, a soft respawn). Right click an enchanted book: chat says the language is unfamiliar. Beds in the Nether say "You are too troubled to rest here" instead of exploding. Hunger effect shows as Food Poisoning. A hungry player at a hand crank gets a chat line.
+10. **Cooking and storage visuals.** Put food on a campfire spit and in an oven: the item should show on the spit and in the oven opening. Open a wicker basket or bark box: the stored items show above it. Bones stack to 16.
+10b. **Corpse eye and items.** `/give @s btcf:corpse_eye`, right click: a flying eye heads for where you last died, drops again after 80 ticks with more damage (10 throws). Blood wood sapling items planted by dropping them on soul sand, and dynamite-fished fish should float. **Mobs.** Cow milk puddle, squid tentacles at night, dire wolf ("The Beast"), jungle spider, villager trades.
 11. **End Game.** Soulforge 4x4 grid, a beacon pyramid, infernal enchanter, soul urn with a snow golem. The infused skull and wither build.
 12. **Screens.** Hopper, mill stone, hamper, anvil grid and dispenser screens use BTW art. Check slot layouts and that items can be moved.
 13. **Advancements.** Open the advancement screen: five BTW tabs.
 
 ## 6. Known issues and flaky tests
 
-- Flaky GameTests (they pass on a rerun): `skeletonwalkstoaspiderandmountsit`, `blockdispensercollectsitemsandblockswhenpowerdrops`, `lensbeamlightsdetectoratadistance`, `bricksbreakwithoutflooranddrop` (failed once on the first run, passed on rerun, no change), and the three power timing tests named in `docs/threads/port-cooking.md`. A test that spawns animals within 16 blocks of the mob squid test breaks it, so those tests run in their own batch (`fluids`, `items`, `endgame2`). (ran)
+- Flaky GameTests (they pass on a rerun): `skeletonwalkstoaspiderandmountsit`, `blockdispensercollectsitemsandblockswhenpowerdrops`, `lensbeamlightsdetectoratadistance`, `puddledriesupintwosteps` (the milk puddle drying test; rewritten to watch each tick and report the tick it vanished, so the next flake names its cause), `bricksbreakwithoutflooranddrop` (failed once on the first run, passed on rerun, no change), and the three power timing tests named in `docs/threads/port-cooking.md`. A test that spawns animals within 16 blocks of the mob squid test breaks it, so those tests run in their own batch (`fluids`, `items`, `endgame2`). (ran)
 - Vanilla water, milk and empty buckets are not taken over: sneak + right click places them, a plain click scoops and pours as in vanilla. (decision, `docs/threads/port-recipes.md`)
 - Legacy "Old ..." BTW blocks and legacy classes are marked `skip`: a new mod has no old saves. Flip a row in `docs/features/*.tsv` and re-run the audit if you want one built. (inferred)
 - Textures, sounds and particles reuse BTW CE assets with credit; a few particle sprites are vanilla stand-ins. (read)

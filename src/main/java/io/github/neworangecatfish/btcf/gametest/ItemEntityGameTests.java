@@ -103,4 +103,12 @@ public class ItemEntityGameTests {
             h.succeed();
         });
     }
+
+    /** BTW bones stack to 16. */
+    @GameTest(batch = "itementities", template = "power_arena")
+    public static void bonesStackTo16(GameTestHelper h) {
+        h.assertTrue(new ItemStack(net.minecraft.world.item.Items.BONE).getMaxStackSize() == 16, "bone stack size");
+        h.assertTrue(new ItemStack(net.minecraft.world.item.Items.STICK).getMaxStackSize() == 64, "other items unchanged");
+        h.succeed();
+    }
 }

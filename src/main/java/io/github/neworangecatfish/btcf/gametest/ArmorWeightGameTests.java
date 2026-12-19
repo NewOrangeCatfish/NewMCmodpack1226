@@ -89,4 +89,23 @@ public class ArmorWeightGameTests {
                 "a plain book is not");
         h.succeed();
     }
+
+    /** Vanilla iron armor has BTW weights (5, 8, 7, 4): the full set costs 55 percent more hunger and sinks the wearer. */
+    @GameTest(batch = "armorweight", template = "power_arena")
+    public static void ironArmorIsWeightedToo(GameTestHelper h) {
+        Player p = h.makeMockPlayer();
+        p.getAbilities().invulnerable = false;
+        p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(net.minecraft.world.item.Items.IRON_HELMET));
+        p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(net.minecraft.world.item.Items.IRON_CHESTPLATE));
+        p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(net.minecraft.world.item.Items.IRON_LEGGINGS));
+        p.setItemSlot(EquipmentSlot.FEET, new ItemStack(net.minecraft.world.item.Items.IRON_BOOTS));
+        h.assertTrue(ArmorWeightRules.totalWeight(p) == 24, "iron set weighs 24, got " + ArmorWeightRules.totalWeight(p));
+        p.getFoodData().setExhaustion(0f);
+        p.causeFoodExhaustion(1.0F);
+        float got = p.getFoodData().getExhaustionLevel();
+        h.assertTrue(Math.abs(got - 1.54F) < 1e-3, "iron set multiplies exhaustion by 1.54, got " + got);
+        p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(net.minecraft.world.item.Items.LEATHER_CHESTPLATE));
+        h.assertTrue(ArmorWeightRules.totalWeight(p) == 16, "leather has no weight");
+        h.succeed();
+    }
 }

@@ -47,7 +47,28 @@ public class CampfireBlockEntity extends BlockEntity {
     public ItemStack held() { return held; }
     public int cookTicks() { return cookTicks; }
 
-    public void setHeld(ItemStack s) { held = s; cookTicks = 0; burnTicks = 0; setChanged(); }
+    public void setHeld(ItemStack s) { held = s; cookTicks = 0; burnTicks = 0; setChanged(); syncHeld(); }
+
+    /** The stack last sent to clients (the renderer draws it on the spit). */
+    private ItemStack sentHeld = ItemStack.EMPTY;
+
+    private void syncHeld() {
+        if (level == null || level.isClientSide || ItemStack.matches(held, sentHeld)) return;
+        sentHeld = held.copy();
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+    }
+
+    @Override
+    public net.minecraft.nbt.CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        if (!held.isEmpty()) tag.put("Held", held.save(new CompoundTag()));
+        return tag;
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
 
     /** Right click: lighter lights it, fuel feeds it, a cookable item is put on it, an empty hand takes it back. */
     /**
@@ -150,6 +171,7 @@ public class CampfireBlockEntity extends BlockEntity {
         fire.tick();
         if (fire.level() >= 2 && sl.random.nextDouble() < SPREAD_CHANCE) trySpread(sl, pos);
         tickCooking(sl);
+        syncHeld();
         if (fire.level() != before) refreshState();
         if (sl.getGameTime() % 40 == 0) setChanged();
     }
