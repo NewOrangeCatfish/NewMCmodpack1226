@@ -22,6 +22,7 @@ public class SkeletonMountGoal extends Goal {
     private final double speed;
     private Spider spider;
     private int cooldown;
+    private int repath;
 
     public SkeletonMountGoal(Mob skeleton, double speed) {
         this.skeleton = skeleton;
@@ -38,7 +39,7 @@ public class SkeletonMountGoal extends Goal {
             cooldown--;
             return false;
         }
-        cooldown = 20;
+        cooldown = reducedTickDelay(20);
         AABB box = skeleton.getBoundingBox().inflate(RANGE, 4.0D, RANGE);
         List<Spider> spiders = skeleton.level().getEntitiesOfClass(Spider.class, box, s -> s.isAlive() && s.getPassengers().isEmpty());
         spider = spiders.stream().min(Comparator.comparingDouble(skeleton::distanceToSqr)).orElse(null);
@@ -51,12 +52,18 @@ public class SkeletonMountGoal extends Goal {
     }
 
     @Override
+    public boolean requiresUpdateEveryTick() {
+        return true;
+    }
+
+    @Override
     public void tick() {
         if (skeleton.distanceToSqr(spider) < MOUNT_DIST_SQ) {
             skeleton.startRiding(spider);
             return;
         }
-        if (skeleton.tickCount % 10 == 0) {
+        if (--repath <= 0) {
+            repath = 10;
             skeleton.getNavigation().moveTo(spider, speed);
         }
     }

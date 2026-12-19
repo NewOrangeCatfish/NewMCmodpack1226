@@ -79,6 +79,7 @@ public class MobAiGameTests {
         Skeleton skeleton = helper.spawnWithNoFreeWill(EntityType.SKELETON, new BlockPos(1, 1, 1));
         skeleton.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
         MobRules.setSkeletonsSeekSpiderMounts(true);
+        skeleton.targetSelector.removeAllGoals(g -> true); // mock players of other tests nearby would give it a target
         skeleton.goalSelector.addGoal(4, new SkeletonMountGoal(skeleton, 1.0D));
         helper.succeedWhen(() -> helper.assertTrue(skeleton.getVehicle() == spider, "skeleton rides the spider"));
     }

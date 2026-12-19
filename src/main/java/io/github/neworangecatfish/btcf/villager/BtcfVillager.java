@@ -272,6 +272,9 @@ public class BtcfVillager extends Villager {
         setVillagerXp(0);
         updateTrades();
         addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
+        if ("priest".equals(btcfProfessionName())) {
+            level().playSound(null, blockPosition(), io.github.neworangecatfish.btcf.mob.MobSounds.PRIEST_LEVEL, net.minecraft.sounds.SoundSource.NEUTRAL, 1.0F, 1.0F);
+        }
     }
 
     @Override

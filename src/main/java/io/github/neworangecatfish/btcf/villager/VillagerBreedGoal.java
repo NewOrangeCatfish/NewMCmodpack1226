@@ -41,6 +41,11 @@ public class VillagerBreedGoal extends Goal {
     }
 
     @Override
+    public boolean requiresUpdateEveryTick() {
+        return true;
+    }
+
+    @Override
     public void tick() {
         villager.getLookControl().setLookAt(mate, 10.0F, 30.0F);
         if (villager.distanceToSqr(mate) > 4.0) {

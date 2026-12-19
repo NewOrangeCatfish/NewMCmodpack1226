@@ -95,6 +95,11 @@ public class BreakBarricadeGoal extends Goal {
     }
 
     @Override
+    public boolean requiresUpdateEveryTick() {
+        return true;
+    }
+
+    @Override
     public void tick() {
         mob.getNavigation().stop();
         mob.getLookControl().setLookAt(Vec3.atCenterOf(pos));

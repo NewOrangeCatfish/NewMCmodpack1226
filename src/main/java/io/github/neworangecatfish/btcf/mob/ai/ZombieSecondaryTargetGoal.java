@@ -17,6 +17,7 @@ import net.minecraft.world.entity.npc.Villager;
 public class ZombieSecondaryTargetGoal extends NearestAttackableTargetGoal<LivingEntity> {
     public ZombieSecondaryTargetGoal(Zombie zombie) {
         super(zombie, LivingEntity.class, 10, false, false, e -> isValidSecondaryTarget(zombie, e));
+        targetConditions.ignoreLineOfSight(); // BTW: no line of sight needed
     }
 
     public static boolean isValidSecondaryTarget(Zombie zombie, LivingEntity e) {

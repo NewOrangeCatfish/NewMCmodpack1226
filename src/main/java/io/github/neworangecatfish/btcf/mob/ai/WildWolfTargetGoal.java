@@ -15,6 +15,7 @@ public class WildWolfTargetGoal<T extends LivingEntity> extends NearestAttackabl
         super(wolf, target, 10, false, false, e -> mood.test(wolf));
         this.wolf = wolf;
         this.mood = mood;
+        targetConditions.ignoreLineOfSight(); // BTW: no line of sight needed
     }
 
     @Override
