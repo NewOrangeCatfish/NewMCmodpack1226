@@ -641,4 +641,32 @@ public class NightmareGameTests {
         }
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void monstersGiveMoreXpWithTheStage(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.witherSwapEnabled = false;
+            NightmareState.force(NightmareStage.POST_WITHER, false, false);
+            Mob z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
+            int xp = ((io.github.neworangecatfish.btcf.mixin.MobXpAccessor) z).btcf$getXpReward();
+            helper.assertTrue(xp == 10, "zombie xp at stage 2 is 10, was " + xp);
+        } finally {
+            off();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void goldenApplesStackToOneAndBack(GameTestHelper helper) {
+        try {
+            NightmareEvents.setGoldenAppleStack(1);
+            helper.assertTrue(new ItemStack(Items.GOLDEN_APPLE).getMaxStackSize() == 1, "golden apple stacks to 1");
+            helper.assertTrue(new ItemStack(Items.ENCHANTED_GOLDEN_APPLE).getMaxStackSize() == 1, "enchanted golden apple stacks to 1");
+        } finally {
+            NightmareEvents.setGoldenAppleStack(64);
+        }
+        helper.assertTrue(new ItemStack(Items.GOLDEN_APPLE).getMaxStackSize() == 64, "golden apple stacks to 64 again");
+        helper.succeed();
+    }
 }

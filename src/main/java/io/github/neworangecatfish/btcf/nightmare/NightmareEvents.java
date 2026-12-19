@@ -29,6 +29,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraftforge.event.TickEvent;
+import io.github.neworangecatfish.btcf.core.nightmare.MobScaling;
 import io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -60,6 +61,20 @@ public final class NightmareEvents {
         }
         NightmareState.refresh(server);
         applyCap(NightmareState.stage());
+        setGoldenAppleStack(MobScaling.GOLDEN_APPLE_STACK);
+    }
+
+    /** Golden apples stack to 1 while a Nightmare world runs, 64 again when the server stops. */
+    @SubscribeEvent
+    public static void onServerStopped(net.minecraftforge.event.server.ServerStoppedEvent e) {
+        setGoldenAppleStack(64);
+    }
+
+    public static void setGoldenAppleStack(int size) {
+        io.github.neworangecatfish.btcf.mixin.ItemAccessor goldA = (io.github.neworangecatfish.btcf.mixin.ItemAccessor) net.minecraft.world.item.Items.GOLDEN_APPLE;
+        io.github.neworangecatfish.btcf.mixin.ItemAccessor enchA = (io.github.neworangecatfish.btcf.mixin.ItemAccessor) net.minecraft.world.item.Items.ENCHANTED_GOLDEN_APPLE;
+        goldA.btcf$setMaxStackSize(size);
+        enchA.btcf$setMaxStackSize(size);
     }
 
     /** A new Nightmare world starts at night. */

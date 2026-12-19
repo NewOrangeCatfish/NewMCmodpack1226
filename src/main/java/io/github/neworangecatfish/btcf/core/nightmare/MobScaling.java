@@ -27,6 +27,14 @@ public final class MobScaling {
         return 8.0F - p * 2.0F;
     }
 
+    /** Experience of a monster at stage {@code p}: base up to 10 times (p+1)/1.5, never less than the base. */
+    public static int stagedXp(int base, int p) {
+        return (int) Math.max(Math.min(base, 10) * (p + 1) / 1.5F, base);
+    }
+
+    /** Golden apples stack to 1 in Nightmare Mode (vanilla 64). */
+    public static final int GOLDEN_APPLE_STACK = 1;
+
     public static double zombieArmor(int p, boolean bloodMoon) {
         return 2.0 + p * (bloodMoon ? 1.5 : 1.0);
     }

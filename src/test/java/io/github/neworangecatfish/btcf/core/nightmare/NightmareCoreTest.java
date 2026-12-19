@@ -242,4 +242,13 @@ class NightmareCoreTest {
         assertEquals(45.0, NightmareRules.obsidianCreeperHealth(2, true), 1e-9);
         assertEquals(12.0, NightmareRules.obsidianCreeperArmor(3), 1e-9);
     }
+
+    @Test
+    void stagedXp() {
+        assertEquals(5, MobScaling.stagedXp(5, 0));
+        assertEquals(10, MobScaling.stagedXp(5, 2));
+        assertEquals(13, MobScaling.stagedXp(5, 3));
+        assertEquals(13, MobScaling.stagedXp(12, 1));
+        assertEquals(40, MobScaling.stagedXp(40, 0));
+    }
 }
