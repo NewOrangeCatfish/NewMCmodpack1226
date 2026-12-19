@@ -121,6 +121,10 @@ Finite torches (blocks thread, PR finite-torches): burning finite torch lasts 24
 
 Gourds (blocks thread, PR gourds): fresh and carved pumpkins burst into 4 seeds after long falls and fast arrows; melon not ported. (ran) 265 JUnit, 396 GameTests green; (unknown) no client playtest, falls tested through the landing hook.
 
+Snow rework (blocks thread, PR snow): snow piles to 7 layers, deep snow slows, shovel peels a layer, snowball drops by layers; no mixin. Steepness and layer-by-layer melting not ported. (ran) 274 JUnit, 413 GameTests green.
+
+Grass/mycelium spread onto loose dirt (blocks thread, PR grass-spread): SpreadingSnowyDirtBlockMixin + flora/GrassSpread + LooseSparseGrassBlock. (ran) 274 JUnit, 424 GameTests green, mixin applies at boot. Sparse mycelium not ported.
+
 ## Food values and death drops (thread `port-food-death`, branch `claude/project-thread-ncmpxo`)
 
 Merged into `dev` after merging `dev` into the branch: build with 183 JUnit tests and `tools/run_gametests.sh` "All 162 required tests passed" (14 new) (ran, on `dev` at `acda34d` merged in). Delivers: `data/food.json` (43 BTW foods, 25 vanilla foods BTW redefines, cake) and `data/death-drops.json` with `tools/extract_food.py` and `tools/gen_food_rules.py`; BTW food points on the 0 to 60 scale (hunger_healed x 3, except mushroom, cocoa, seed foods and high resolution foods), saturation only from the excess over 60 (this fixes the M1 reading, `HungerModel.eat`), `FoodProperties` of 68 items replaced at setup, food poisoning blocks eating, milk and cake, BTW cake (4 points, 6 slices), player death drops (mystery meat by fat level, head 1 in 40 or sure with the battleaxe). Hooks for later threads: `PlayerDeathDrops.boundBeacon`, `headCrabbedSquid`, damage type id `btcf:chopping_block`. Not done: ambient looting, per damage exhaustion, wolf and zombie food flags read by the mob side, client food preview. Rows in the feature tsv not flipped. Decision 5 in `docs/DECISIONS.md`, details in `docs/threads/port-food-death.md`.
@@ -189,3 +193,8 @@ Possessed wolf head spin and glowing eyes (client mixin + packet), nether portal
 ## End Game fourth follow-up (endgame thread, 2026-12-19)
 
 Infused wall skull, ender chest antenna inventories, soul sand pile with a spawn point list, netherrack hardness, nether star crafting sound. 380 of 380 GameTests (ran). GitHub CI does not start (account payments failed, not code). Open: end stone, nether brick, sugar cane classes, three block items, flint and steel, bark and nether brick items. Lesson: a test that summons a Wither in batch `endgame2` breaks two M1 hardcore spawn tests. Details in `docs/threads/port-endgame.md`. (ran)
+
+## End Game fifth follow-up (endgame thread, 2026-12-19)
+
+Flint and steel 1 in 4, falling netherrack outside the Nether, sugar cane in the End and slowdown, nether bricks drop loose blocks, blood wood log no campfire fuel, soulforge craft sound, ender chest explosion drops. 426 of 426 GameTests (ran). No `missing` End Game rows left in GAPS; open: unfired nether brick item. Details in `docs/threads/port-endgame.md`.
+Round 6 (cooking thread): vanilla sword blocking, bow pull scaled by status effects, 5 durability for chiselling a stump, stump logs left by every grown tree (`TreeFeatureMixin`, `btcf:*_stump`), BTW-box models for chewed logs and spikes (`tools/gen_log_models.py`). (ran) 16 mixin classes verified in the jar, all 405 GameTests passed. Looks of the new models need a playtest (unknown).

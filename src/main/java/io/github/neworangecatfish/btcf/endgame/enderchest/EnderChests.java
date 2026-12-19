@@ -63,8 +63,23 @@ public final class EnderChests {
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent e) {
         if (e.getLevel().isClientSide() || !e.getState().is(Blocks.ENDER_CHEST) || !(e.getLevel() instanceof Level level) || level.getServer() == null) return;
-        EnderStore store = EnderStore.get(level.getServer());
-        SimpleContainer own = store.remove(EnderStore.chestKey(level, e.getPos()));
-        if (own != null) Containers.dropContents(level, e.getPos(), own);
+        ejectOwn(level, e.getPos());
+    }
+
+    /** BTW onBlockRemoved: the chest's own (level 0) inventory spills when it is destroyed. Returns whether anything was stored. */
+    public static boolean ejectOwn(Level level, BlockPos pos) {
+        if (level.getServer() == null) return false;
+        SimpleContainer own = EnderStore.get(level.getServer()).remove(EnderStore.chestKey(level, pos));
+        if (own == null) return false;
+        Containers.dropContents(level, pos, own);
+        return true;
+    }
+
+    @SubscribeEvent
+    public static void onExplosion(net.minecraftforge.event.level.ExplosionEvent.Detonate e) {
+        if (e.getLevel().isClientSide) return;
+        for (BlockPos p : e.getAffectedBlocks()) {
+            if (e.getLevel().getBlockState(p).is(Blocks.ENDER_CHEST)) ejectOwn(e.getLevel(), p);
+        }
     }
 }
