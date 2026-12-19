@@ -32,3 +32,5 @@ Set up in the cooking thread (round 3). Evidence tags: (ran) measured, (read) re
 - Prefer a Forge event or a registry hook over a mixin when one exists.
 - Keep handlers `private static` when injecting into a constructor `HEAD`.
 - Read the BTW source as the spec, but write the mixin new (decision 2).
+- Round 8: `FireBlockMixin` (`FireBlock.tryCatchFire`, HEAD and RETURN, `remap = false` because the 6-parameter method is Forge-added): logs burn into smouldering logs. A mixin class missing from `btcf.mixins.json` is never applied and nothing warns: `SideSeparationTest.everyMixinClassIsListedInTheConfig` checks it.
+

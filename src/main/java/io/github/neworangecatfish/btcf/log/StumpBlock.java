@@ -38,12 +38,4 @@ public class StumpBlock extends Block {
     public int getFireSpreadSpeed(BlockState s, BlockGetter level, BlockPos pos, net.minecraft.core.Direction face) {
         return 5;
     }
-
-    /** (inferred) A stump log burnt by fire leaves a charred stump instead of vanishing. */
-    @Override
-    public void onCaughtFire(BlockState s, net.minecraft.world.level.Level level, BlockPos pos,
-                             @javax.annotation.Nullable net.minecraft.core.Direction face,
-                             @javax.annotation.Nullable net.minecraft.world.entity.LivingEntity igniter) {
-        LogChewing.charr(level, pos, 0);
-    }
 }
