@@ -49,7 +49,7 @@ public class IceAndFireSpikeGameTests {
         return net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("iceandfire", id));
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "iafSpike1")
     public static void iafDragonTypesAreRegistered(GameTestHelper helper) {
         if (!iafLoaded()) {
             helper.succeed();
@@ -64,7 +64,7 @@ public class IceAndFireSpikeGameTests {
     }
 
     /** Spawn one dragon of each kind in the End, stage 5, with a health modifier; kill it; log what happens. */
-    @GameTest(template = "empty", timeoutTicks = 1200)
+    @GameTest(template = "empty", batch = "iafSpike2", timeoutTicks = 1200)
     public static void iafDragonsSpawnInTheEndAndDie(GameTestHelper helper) {
         if (!iafLoaded()) {
             helper.succeed();
@@ -145,7 +145,7 @@ public class IceAndFireSpikeGameTests {
     }
 
     /** Do three stage 5 dragons hunt a player (test level, not the End: mock players cannot change dimension) with nothing else set up (no target set by us)? Logs every 40 ticks. */
-    @GameTest(template = "empty", timeoutTicks = 900)
+    @GameTest(template = "empty", batch = "iafSpike3", timeoutTicks = 900)
     public static void iafDragonsHuntAPlayer(GameTestHelper helper) {
         if (!iafLoaded()) {
             helper.succeed();
