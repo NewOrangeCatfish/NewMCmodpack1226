@@ -12,7 +12,7 @@ done	scouredLeather	net.minecraft.class_1069
 done	donut	net.minecraft.class_1069
 needs-playtest	rope	net.minecraft.class_1069
 wip	legacySlats	net.minecraft.class_1069
-wip	dung	net.minecraft.class_1069
+done	dung	net.minecraft.class_1069
 needs-playtest	waterWheel	net.minecraft.class_1069
 needs-playtest	windMillBlade	net.minecraft.class_1069
 needs-playtest	windMill	net.minecraft.class_1069
@@ -131,9 +131,9 @@ done	cutLeather	net.minecraft.class_1069
 done	cutTannedLeather	net.minecraft.class_1069
 done	cutScouredLeather	net.minecraft.class_1069
 wip	baitedFishingRod	net.minecraft.class_1069
-wip	dirtPile	net.minecraft.class_1069
-wip	sandPile	net.minecraft.class_1069
-wip	gravelPile	net.minecraft.class_1069
+done	dirtPile	net.minecraft.class_1069
+done	sandPile	net.minecraft.class_1069
+done	gravelPile	net.minecraft.class_1069
 done	batWing	net.minecraft.class_1069
 done	goldenDung	net.minecraft.class_1069
 wip	bark	net.minecraft.class_1069

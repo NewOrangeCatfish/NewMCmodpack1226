@@ -12,7 +12,7 @@ done	BTW Items	item.fcItemLeatherScoured.name	Scoured Leather	materials-metals
 done	BTW Items	item.fcItemDonut.name	Donut	other
 needs-playtest	BTW Items	item.fcItemRope.name	Rope	materials-metals
 wip	BTW Items	item.fcItemSlats.name	Old Slats	other
-wip	BTW Items	item.fcItemDung.name	Dung	other
+done	BTW Items	item.fcItemDung.name	Dung	other
 needs-playtest	BTW Items	item.fcItemWaterWheel.name	Water Wheel	mechanical-power
 needs-playtest	BTW Items	item.fcItemBladeWindMill.name	Sail	mechanical-power
 needs-playtest	BTW Items	item.fcItemWindMill.name	Windmill	mechanical-power
@@ -130,9 +130,9 @@ done	BTW Items	item.fcItemLeatherCut.name	Cut Leather	materials-metals
 done	BTW Items	item.fcItemLeatherTannedCut.name	Cut Tanned Leather	materials-metals
 done	BTW Items	item.fcItemLeatherScouredCut.name	Cut Scoured Leather	materials-metals
 wip	BTW Items	item.fcItemFishingRodBaited.name	Baited Fishing Rod	farming-food
-wip	BTW Items	item.fcItemPileDirt.name	Pile of Dirt	building-aesthetic
-wip	BTW Items	item.fcItemPileSand.name	Pile of Sand	building-aesthetic
-wip	BTW Items	item.fcItemPileGravel.name	Pile of Gravel	other
+done	BTW Items	item.fcItemPileDirt.name	Pile of Dirt	building-aesthetic
+done	BTW Items	item.fcItemPileSand.name	Pile of Sand	building-aesthetic
+done	BTW Items	item.fcItemPileGravel.name	Pile of Gravel	other
 done	BTW Items	item.fcItemBatWing.name	Bat Wing	mobs-world
 done	BTW Items	item.fcItemDungGolden.name	Golden Dung	materials-metals
 wip	BTW Items	item.fcItemPileSoulSand.name	Pile of Soul Sand	nether-end-magic
