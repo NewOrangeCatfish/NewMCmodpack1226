@@ -460,7 +460,9 @@ STRING_VANILLA_EQUIV = {"commands.setworldspawn.usage", "commands.setworldspawn.
                         "selectWorld.gameMode.survivalClassic.line3",
                         # BTW's Ctrl + right click "alternative use" is sneak + right click here (placed tools and buckets);
                         # the achievements key is vanilla's advancements key; vanilla has an armor attribute under the same name
-                        "key.special", "key.achievements", "attribute.name.generic.armor"}
+                        "key.special", "key.achievements", "attribute.name.generic.armor",
+                        # the End Game thread shows four more specific beacon respawn texts (block.btcf.beacon.respawn.*)
+                        "tile.beacon.invalid", "tile.beacon.unbound", "tile.beacon.unknown"}
 STRING_UNUSED = {"command.time.currentWorldTime", "command.time.totalWorldTime"}
 
 
@@ -475,7 +477,7 @@ def audit_strings():
             owner = "vanilla-changes"
         new, note = ("done", "") if present else ("missing", "string not in our lang file")
         if new == "missing" and key in STRING_VANILLA_EQUIV:
-            new, note = "ported-differently", "vanilla 1.20.1 has this command, name or menu entry under its own text (see STRING_VANILLA_EQUIV)"
+            new, note = "ported-differently", "ported under another key or by vanilla 1.20.1 itself (see STRING_VANILLA_EQUIV)"
         elif new == "missing" and key in STRING_UNUSED:
             new, note = "skip", "unused lang key in BTW (no reference in the decompiled source)"
         set_status("systems-strings", r, 0, new, note, "%s (%s)" % (text[:50], key), owner)
