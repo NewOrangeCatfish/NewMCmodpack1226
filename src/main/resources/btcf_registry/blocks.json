@@ -60,7 +60,7 @@
   "midStrataStoneBrickStairs",
   "midStrataStoneStairs"
  ],
- "count": 438,
+ "count": 436,
  "blocks": [
   {
    "name": "sand_and_gravel_slab",
@@ -3068,56 +3068,6 @@
    "flammable": null,
    "drops_todo": false,
    "texture_resolved": "btcf:block/lightning_rod"
-  },
-  {
-   "name": "iron_ore_chunk_block",
-   "bw": "ironOreChunk",
-   "id16": 1068,
-   "kind": "full",
-   "hardness": 0.0,
-   "resistance": 0.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "small_object",
-    "volume": 1.0,
-    "pitch": 0.8
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Chunk of Iron Ore",
-   "tab": null,
-   "hidden": true,
-   "flammable": null,
-   "drops_todo": false,
-   "texture_resolved": "btcf:block/iron_ore_chunk"
-  },
-  {
-   "name": "gold_ore_chunk_block",
-   "bw": "goldOreChunk",
-   "id16": 1069,
-   "kind": "full",
-   "hardness": 0.0,
-   "resistance": 0.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "small_object",
-    "volume": 1.0,
-    "pitch": 0.8
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Chunk of Gold Ore",
-   "tab": null,
-   "hidden": true,
-   "flammable": null,
-   "drops_todo": false,
-   "texture_resolved": "btcf:block/gold_ore_chunk"
   },
   {
    "name": "loose_stone_brick",
@@ -6498,6 +6448,12 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
+   "fixed_drops": [
+    {
+     "item": "bread_dough",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/uncooked_pastry"
   },
   {
@@ -6524,6 +6480,12 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
+   "fixed_drops": [
+    {
+     "item": "unbaked_cake",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/uncooked_pastry"
   },
   {
@@ -6550,6 +6512,12 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
+   "fixed_drops": [
+    {
+     "item": "unbaked_cookies",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/uncooked_pastry"
   },
   {
@@ -6576,6 +6544,12 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
+   "fixed_drops": [
+    {
+     "item": "unbaked_pumpkin_pie",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/uncooked_pastry"
   },
   {

@@ -67,7 +67,7 @@ for dp, _, fs in os.walk(os.path.join(ROOT, "src", "main", "java")):
 OVERRIDDEN = set(re.findall(r'overrideFactory\(\s*"([a-z0-9_]+)"', JAVA))
 # Items whose BTW class behaviour is ported: names given to BtcfItems.overrideFactory in these files (add a file here
 # when a thread ports item classes; the files must have GameTests).
-PORTED_ITEM_FILES = ["item/PrimitiveItems.java", "endgame/EndgameRegistry.java", "locator/LocatorItems.java", "bedroll/BedrollRegistry.java"]
+PORTED_ITEM_FILES = ["item/PrimitiveItems.java", "endgame/EndgameRegistry.java", "locator/LocatorItems.java", "bedroll/BedrollRegistry.java", "orechunk/OreChunkRegistry.java"]
 PORTED_ITEMS = set()
 for _f in PORTED_ITEM_FILES:
     with open(os.path.join(ROOT, "src", "main", "java", "io", "github", "neworangecatfish", "btcf", _f), encoding="utf-8") as _h:
@@ -539,6 +539,15 @@ CLASS_RULES = [
 # BTW tile entity and container classes whose counterpart exists under another name: BTW class -> (our class, owner).
 # Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
 PORTED_AS = {
+    "btw.block.blocks.OreChunkBlock": ("OreChunkBlock", "orechunk"),
+    "btw.block.blocks.OreChunkBlockIron": ("OreChunkBlock", "orechunk"),
+    "btw.block.blocks.OreChunkBlockGold": ("OreChunkBlock", "orechunk"),
+    "btw.item.items.OreChunkItemIron": ("OreChunkRegistry", "orechunk", "ported-differently", "a vanilla BlockItem set by an item override"),
+    "btw.item.items.OreChunkItemGold": ("OreChunkRegistry", "orechunk", "ported-differently", "a vanilla BlockItem set by an item override"),
+    "btw.item.items.CocoaBeanItem": ("PrimitiveItems", "cooking", "ported-differently", "a vanilla ItemNameBlockItem for the cocoa block; BTW's dispenser placement is not done"),
+    "btw.item.items.ChiselItemIron": ("ChiselItem", "blocks", "ported-differently", "one ChiselItem class with a harvest level; crafting use and sounds in CraftingExtras"),
+    "btw.item.items.ChiselItemDiamond": ("ChiselItem", "blocks", "ported-differently", "one ChiselItem class with a harvest level; crafting use and sounds in CraftingExtras"),
+    "btw.item.items.CuredFoodItem": ("CraftingExtras", "cooking", "ported-differently", "stack size 32 from the spec item; the craft sound in CraftingExtras"),
     "btw.block.blocks.BedrollBlock": ("BedrollBlock", "bedroll"),
     "btw.client.render.tileentity.PlacedToolRenderer": ("PlacedToolRenderer", "placedtool"),
     "btw.entity.LocatorPileEntity": ("PileFlight", "locator", "ported-differently", "no entity: the flight is simulated on the server (PileFlight) and drawn as particles by PileTracers"),
@@ -547,7 +556,7 @@ PORTED_AS = {
     "btw.block.tileentity.CementTileEntity": ("CementBlock", "cement", "ported-differently", "dry time and spread distance are block state properties (dist, dry) of CementBlock"),
     "btw.block.tileentity.FiniteTorchTileEntity": ("FiniteTorch", "torch", "ported-differently", "two scheduled ticks (sputter, burn out) replace the burn counter; see torch/FiniteTorch"),
     "btw.block.tileentity.UnfiredBrickTileEntity": ("CrudeBrickBlockEntity", "brick"),
-    "btw.block.blocks.UnfiredPotteryBlock": ("UnfiredPotteryBlock", "pottery", "ported-differently", "one block per subtype (crucible, planter, vase, urn, mould, wet brick, wet nether brick) with BTW box shapes and plain box models; the uncooked food subtypes are not ported here"),
+    "btw.block.blocks.UnfiredPotteryBlock": ("UnfiredPotteryBlock", "pottery", "ported-differently", "one block per subtype (crucible, planter, vase, urn, mould, wet brick, wet nether brick) (and the uncooked cake, cookies, pie and bread) with BTW box shapes and element models"),
     "btw.item.blockitems.UnfiredPotteryBlockItem": ("PotteryRegistry", "pottery", "ported-differently", "every subtype is its own block item; the wet brick items place their block"),
     "btw.item.items.UnfiredNetherBrickItem": ("PotteryRegistry", "pottery"),
     "btw.inventory.container.WorkbenchContainer": ("PlacedRegistry", "machines", "ported-differently", "vanilla CraftingMenu serves the crafting table and the work stump"),

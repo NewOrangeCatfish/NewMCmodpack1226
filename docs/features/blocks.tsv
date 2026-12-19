@@ -87,7 +87,7 @@ done	BTW Blocks	tile.fcBlockWheatCropTop.name	Wheat	farming-food
 done	BTW Blocks	tile.fcBlockReedRoots.name	Sugar Cane Roots	farming-food
 done	BTW Blocks	tile.fcBlockCarrots.name	Carrots	farming-food
 done	BTW Blocks	tile.fcBlockCarrotFlowers.name	Carrots	farming-food
-wip	BTW Blocks	tile.fcBlockShaft.name	Shaft	other
+done	BTW Blocks	tile.fcBlockShaft.name	Shaft	other
 wip	BTW Blocks	tile.fcBlockCandle_plain.name	Plain Candle	building-aesthetic
 wip	BTW Blocks	tile.fcBlockCandle_black.name	Black Candle	building-aesthetic
 wip	BTW Blocks	tile.fcBlockCandle_red.name	Red Candle	building-aesthetic

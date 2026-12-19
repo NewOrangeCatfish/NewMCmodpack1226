@@ -1203,5 +1203,9 @@
  "status.hunger.hungry": "Hungry",
  "status.hunger.peckish": "Peckish",
  "status.hunger.starving": "Starving",
- "status.invalid": "Invalid"
+ "status.invalid": "Invalid",
+ "commands.difficulty.locked": "Difficulty is now locked",
+ "commands.difficulty.is_locked": "The difficulty is locked and cannot be changed",
+ "options.lock_difficulty": "Lock difficulty?",
+ "options.lock_difficulty.warning": "This cannot be undone. The world's difficulty will stay as it is for good."
 }

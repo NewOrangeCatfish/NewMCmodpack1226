@@ -8,7 +8,9 @@ import io.github.neworangecatfish.btcf.gui.RenameMenu;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.network.protocol.game.ServerboundLockDifficultyPacket;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CraftingScreen;
 import net.minecraft.network.chat.Component;
@@ -49,6 +51,74 @@ public final class GuiClient {
             if (event.getNewScreen() instanceof CraftingScreen cs && cs.getTitle().getContents() instanceof TranslatableContents t
                     && GuiRegistry.ANVIL_TITLE_KEY.equals(t.getKey()) && Minecraft.getInstance().player != null) {
                 event.setNewScreen(new AnvilCraftingScreen(cs.getMenu(), Minecraft.getInstance().player.getInventory(), cs.getTitle()));
+            }
+            // BTW LockGui: the lock button's yes/no screen says "Lock difficulty?" with BTW's warning. Yes sends the vanilla lock packet.
+            if (event.getNewScreen() instanceof ConfirmScreen cs && cs.getTitle().getContents() instanceof TranslatableContents t
+                    && "difficulty.lock.title".equals(t.getKey())) {
+                Minecraft mc = Minecraft.getInstance();
+                net.minecraft.client.gui.screens.Screen parent = mc.screen;
+                event.setNewScreen(new ConfirmScreen(yes -> {
+                    if (yes && mc.getConnection() != null) {
+                        mc.getConnection().send(new ServerboundLockDifficultyPacket(true));
+                    }
+                    mc.setScreen(parent);
+                }, Component.translatable("options.lock_difficulty"), Component.translatable("options.lock_difficulty.warning")));
+            }
+        }
+    }
+
+    /**
+     * BTW CraftingGuiWorkbench.drawSecondaryOutputIndicator: a green "+" with a black outline 24 right and 5 below the result slot
+     * when the recipe in the grid hands extra items back. Drawn on every 3 by 3 crafting screen (table, work stump, anvil).
+     */
+    @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, value = Dist.CLIENT)
+    public static final class Indicator {
+        private static String lastKey = "";
+        private static boolean lastShow;
+
+        @SubscribeEvent
+        public static void render(ScreenEvent.Render.Post event) {
+            if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen) || !(screen.getMenu() instanceof CraftingMenu menu)
+                    || Minecraft.getInstance().level == null) {
+                return;
+            }
+            var key = new StringBuilder();
+            for (int i = 1; i <= 9; i++) {
+                key.append(menu.getSlot(i).getItem().getItem()).append(menu.getSlot(i).getItem().getCount()).append(',');
+            }
+            if (!key.toString().equals(lastKey)) {
+                lastKey = key.toString();
+                var grid = new net.minecraft.world.inventory.TransientCraftingContainer(new net.minecraft.world.inventory.AbstractContainerMenu(null, -1) {
+                    @Override
+                    public net.minecraft.world.item.ItemStack quickMoveStack(net.minecraft.world.entity.player.Player p, int i) {
+                        return net.minecraft.world.item.ItemStack.EMPTY;
+                    }
+
+                    @Override
+                    public boolean stillValid(net.minecraft.world.entity.player.Player p) {
+                        return true;
+                    }
+                }, 3, 3);
+                for (int i = 0; i < 9; i++) {
+                    grid.setItem(i, menu.getSlot(i + 1).getItem().copy());
+                }
+                lastShow = !menu.getSlot(0).getItem().isEmpty()
+                        && !io.github.neworangecatfish.btcf.recipe.SecondaryOutputs.forGrid(Minecraft.getInstance().level, grid).isEmpty();
+            }
+            if (lastShow) {
+                var g = event.getGuiGraphics();
+                var font = Minecraft.getInstance().font;
+                var slot = menu.getSlot(0);
+                int x = screen.getGuiLeft() + slot.x + 24;
+                int y = screen.getGuiTop() + slot.y + 5;
+                g.pose().pushPose();
+                g.pose().translate(0, 0, 300);
+                g.drawString(font, "+", x + 1, y, 0, false);
+                g.drawString(font, "+", x - 1, y, 0, false);
+                g.drawString(font, "+", x, y + 1, 0, false);
+                g.drawString(font, "+", x, y - 1, 0, false);
+                g.drawString(font, "+", x, y, 8453920, false);
+                g.pose().popPose();
             }
         }
     }
