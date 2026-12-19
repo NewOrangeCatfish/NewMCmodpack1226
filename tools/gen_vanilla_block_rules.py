@@ -48,6 +48,7 @@ rule(mc("trapped_chest"), hardness=1.5, level=2, drop="self", bad=[(bt("saw_dust
 rule(mc("bookshelf"), level=2, drop=mc("book") + "*3", bad=[(bt("saw_dust"), 2), (mc("book"), 3)])
 rule(mc("crafting_table"), drop="self", bad=[(bt("saw_dust"), 3), (mc("stick"), 1)])
 rule(mc("jukebox"), hardness=1.5)
+rule(mc("nether_bricks"), drop=bt("loose_nether_brick"))  # BTW NetherBrickBlock drops the loose block (it is mortared again with sludge); the wrong tool drops nothing (inferred)
 rule(mc("netherrack"), hardness=0.6)  # BTW NetherrackBlock setStrength(0.6), vanilla 0.4; its resistance 0.6667 x 0.6 = 0.4 equals vanilla
 rule(mc("furnace"), hardness=3.0)
 for q in ("quartz_block", "chiseled_quartz_block", "quartz_pillar"):

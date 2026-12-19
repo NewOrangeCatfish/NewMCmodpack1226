@@ -194,4 +194,7 @@ Possessed wolf head spin and glowing eyes (client mixin + packet), nether portal
 
 Infused wall skull, ender chest antenna inventories, soul sand pile with a spawn point list, netherrack hardness, nether star crafting sound. 380 of 380 GameTests (ran). GitHub CI does not start (account payments failed, not code). Open: end stone, nether brick, sugar cane classes, three block items, flint and steel, bark and nether brick items. Lesson: a test that summons a Wither in batch `endgame2` breaks two M1 hardcore spawn tests. Details in `docs/threads/port-endgame.md`. (ran)
 
+## End Game fifth follow-up (endgame thread, 2026-12-19)
+
+Flint and steel 1 in 4, falling netherrack outside the Nether, sugar cane in the End and slowdown, nether bricks drop loose blocks, blood wood log no campfire fuel, soulforge craft sound, ender chest explosion drops. 426 of 426 GameTests (ran). No `missing` End Game rows left in GAPS; open: unfired nether brick item. Details in `docs/threads/port-endgame.md`.
 Round 6 (cooking thread): vanilla sword blocking, bow pull scaled by status effects, 5 durability for chiselling a stump, stump logs left by every grown tree (`TreeFeatureMixin`, `btcf:*_stump`), BTW-box models for chewed logs and spikes (`tools/gen_log_models.py`). (ran) 16 mixin classes verified in the jar, all 405 GameTests passed. Looks of the new models need a playtest (unknown).

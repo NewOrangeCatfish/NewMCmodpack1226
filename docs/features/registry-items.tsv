@@ -63,8 +63,8 @@ wip	breedingHarness	net.minecraft.class_1069
 done	soulDust	net.minecraft.class_1069
 done	mattock	net.minecraft.class_1069
 needs-playtest	steelAxe	net.minecraft.class_1069
-wip	netherSludge	net.minecraft.class_1069
-wip	netherBrick	net.minecraft.class_1069
+done	netherSludge	net.minecraft.class_1069
+done	netherBrick	net.minecraft.class_1069
 done	tuningFork	net.minecraft.class_1069
 needs-playtest	arcaneScroll	net.minecraft.class_1069
 wip	legacyCandle	net.minecraft.class_1069
@@ -136,7 +136,7 @@ done	sandPile	net.minecraft.class_1069
 done	gravelPile	net.minecraft.class_1069
 done	batWing	net.minecraft.class_1069
 done	goldenDung	net.minecraft.class_1069
-wip	bark	net.minecraft.class_1069
+done	bark	net.minecraft.class_1069
 done	soulSandPile	net.minecraft.class_1069
 done	emeraldPile	net.minecraft.class_1069
 done	diamondPile	net.minecraft.class_1069
