@@ -28,7 +28,7 @@ needs-playtest	BTW Blocks	tile.fcBlockCauldron.name	Cauldron	machines-processing
 wip	BTW Blocks	tile.fcBlockDetectorBlock.name	Detector Block	machines-processing
 wip	BTW Blocks	tile.fcBlockDetectorLogic.name	Detector Logic	machines-processing
 wip	BTW Blocks	tile.fcBlockLens.name	Lens	machines-processing
-wip	BTW Blocks	tile.fcBlockHemp.name	Hemp Crop	farming-food
+done	BTW Blocks	tile.fcBlockHemp.name	Hemp Crop	farming-food
 done	BTW Blocks	tile.fcBlockHandCrank.name	Hand Crank	mechanical-power
 wip	BTW Blocks	tile.fcBlockMillStone.name	Millstone	machines-processing
 done	BTW Blocks	tile.fcBlockAnchor.name	Anchor	machines-processing
@@ -82,11 +82,11 @@ done	BTW Blocks	tile.fcBlockBucketMilk.name	Bucket of Milk	farming-food
 done	BTW Blocks	tile.fcBlockBucketMilkChocolate.name	Bucket of Chocolate Milk	farming-food
 done	BTW Blocks	tile.fcBlockMilk.name	Milk	farming-food
 done	BTW Blocks	tile.fcBlockMilkChocolate.name	Chocolate Milk	farming-food
-wip	BTW Blocks	tile.fcBlockWheatCrop.name	Wheat	farming-food
-wip	BTW Blocks	tile.fcBlockWheatCropTop.name	Wheat	farming-food
+done	BTW Blocks	tile.fcBlockWheatCrop.name	Wheat	farming-food
+done	BTW Blocks	tile.fcBlockWheatCropTop.name	Wheat	farming-food
 done	BTW Blocks	tile.fcBlockReedRoots.name	Sugar Cane Roots	farming-food
-wip	BTW Blocks	tile.fcBlockCarrots.name	Carrots	farming-food
-wip	BTW Blocks	tile.fcBlockCarrotFlowers.name	Carrots	farming-food
+done	BTW Blocks	tile.fcBlockCarrots.name	Carrots	farming-food
+done	BTW Blocks	tile.fcBlockCarrotFlowers.name	Carrots	farming-food
 wip	BTW Blocks	tile.fcBlockShaft.name	Shaft	other
 wip	BTW Blocks	tile.fcBlockCandle_plain.name	Plain Candle	building-aesthetic
 wip	BTW Blocks	tile.fcBlockCandle_black.name	Black Candle	building-aesthetic

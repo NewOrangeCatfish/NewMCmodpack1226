@@ -42,9 +42,9 @@ missing	btw.block.blocks	ButtonBlockStone	building-aesthetic
 missing	btw.block.blocks	ButtonBlockWood	building-aesthetic
 needs-playtest	btw.block.blocks	CampfireBlock	machines-processing
 wip	btw.block.blocks	CandleBlock	building-aesthetic
-wip	btw.block.blocks	CarrotBlock	farming-food
+done	btw.block.blocks	CarrotBlock	farming-food
 missing	btw.block.blocks	CarrotBlockBase	farming-food
-wip	btw.block.blocks	CarrotBlockFlowers	farming-food
+done	btw.block.blocks	CarrotBlockFlowers	farming-food
 wip	btw.block.blocks	CarvedPumpkinBlock	machines-processing
 needs-playtest	btw.block.blocks	CauldronBlock	machines-processing
 wip	btw.block.blocks	CementBlock	materials-metals
@@ -87,8 +87,8 @@ done	btw.block.blocks	GrassSlabBlock	building-aesthetic
 done	btw.block.blocks	GrateBlock	other
 wip	btw.block.blocks	HamperBlock	other
 needs-playtest	btw.block.blocks	HandCrankBlock	mechanical-power
-wip	btw.block.blocks	HempCropBlock	farming-food
-wip	btw.block.blocks	HempCropBlockRoots	farming-food
+done	btw.block.blocks	HempCropBlock	farming-food
+done	btw.block.blocks	HempCropBlockRoots	farming-food
 needs-playtest	btw.block.blocks	HibachiBlock	other
 wip	btw.block.blocks	HopperBlock	machines-processing
 done	btw.block.blocks	InfernalEnchanterBlock	nether-end-magic
@@ -237,8 +237,8 @@ missing	btw.block.blocks	WallBlock	building-aesthetic
 missing	btw.block.blocks	WaterBlockFlowing	other
 missing	btw.block.blocks	WaterBlockStationary	other
 done	btw.block.blocks	WeedsBlock	other
-wip	btw.block.blocks	WheatCropBlock	farming-food
-wip	btw.block.blocks	WheatCropTopBlock	farming-food
+done	btw.block.blocks	WheatCropBlock	farming-food
+done	btw.block.blocks	WheatCropTopBlock	farming-food
 wip	btw.block.blocks	WhiteCobbleWallBlock	building-aesthetic
 done	btw.block.blocks	WhiteStoneBlock	building-aesthetic
 wip	btw.block.blocks	WhiteStoneBrickBlock	building-aesthetic

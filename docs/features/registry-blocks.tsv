@@ -134,7 +134,7 @@ wip	companionCube	net.minecraft.class_197
 wip	detectorBlock	net.minecraft.class_197
 wip	detectorLogic	net.minecraft.class_197
 wip	lens	net.minecraft.class_197
-wip	hempCrop	net.minecraft.class_197
+done	hempCrop	net.minecraft.class_197
 needs-playtest	handCrank	net.minecraft.class_197
 wip	millstone	net.minecraft.class_197
 needs-playtest	anchor	net.minecraft.class_197
@@ -253,14 +253,14 @@ done	gratePane	btw.block.blocks.GrateBlock
 done	slatsPane	btw.block.blocks.SlatsBlock
 done	farmland	btw.block.blocks.FarmlandBlock
 done	fertilizedFarmland	btw.block.blocks.FarmlandBlockFertilized
-wip	wheatCrop	btw.block.blocks.WheatCropBlock
-wip	wheatCropTop	btw.block.blocks.WheatCropTopBlock
+done	wheatCrop	btw.block.blocks.WheatCropBlock
+done	wheatCropTop	btw.block.blocks.WheatCropTopBlock
 done	weeds	btw.block.blocks.WeedsBlock
 wip	planterWithSoil	btw.block.blocks.PlanterBlockSoil
 done	sugarCane	net.minecraft.class_197
 done	sugarCaneRoots	net.minecraft.class_197
-wip	carrotCrop	net.minecraft.class_197
-wip	floweringCarrotCrop	net.minecraft.class_197
+done	carrotCrop	net.minecraft.class_197
+done	floweringCarrotCrop	net.minecraft.class_197
 missing	structureVoid	net.minecraft.class_197
 wip	plainCandle	net.minecraft.class_197
 ported-differently	coloredCandle	net.minecraft.class_197[]
@@ -327,7 +327,7 @@ wip	oakBarkBox	btw.block.blocks.BarkBoxBlock
 wip	spruceBarkBox	btw.block.blocks.BarkBoxBlock
 wip	birchBarkBox	btw.block.blocks.BarkBoxBlock
 wip	jungleBarkBox	btw.block.blocks.BarkBoxBlock
-wip	hempRoots	btw.block.blocks.HempCropBlockRoots
+done	hempRoots	btw.block.blocks.HempCropBlockRoots
 wip	carvedPumpkin	net.minecraft.class_197
 wip	jackOLantern	net.minecraft.class_197
 ported-differently	potentialFluidSources	boolean[]
