@@ -72,7 +72,11 @@ public class MobAiGameTests {
         Skeleton skeleton = helper.spawnWithNoFreeWill(EntityType.SKELETON, new BlockPos(1, 1, 1));
         skeleton.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
         skeleton.goalSelector.addGoal(4, new SkeletonMountGoal(skeleton, 1.0D));
-        helper.succeedWhen(() -> helper.assertTrue(skeleton.getVehicle() == spider, "skeleton rides the spider"));
+        helper.succeedWhen(() -> helper.assertTrue(skeleton.getVehicle() == spider, "skeleton rides the spider (flaky about 1 run in 3; state: alive="
+                + skeleton.isAlive() + " target=" + skeleton.getTarget() + " dist=" + skeleton.distanceTo(spider)
+                + " spiderRider=" + spider.getPassengers() + " navDone=" + skeleton.getNavigation().isDone()
+                + " goals=" + skeleton.goalSelector.getAvailableGoals().size() + " running=" + skeleton.goalSelector.getRunningGoals().count()
+                + " noAi=" + skeleton.isNoAi() + " skelPos=" + skeleton.blockPosition() + " spiderPos=" + spider.blockPosition() + " time=" + helper.getLevel().getDayTime() + ")"));
     }
 
     @GameTest(template = "empty")
