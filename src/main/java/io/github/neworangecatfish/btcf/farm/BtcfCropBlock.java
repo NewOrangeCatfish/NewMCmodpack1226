@@ -27,6 +27,8 @@ public class BtcfCropBlock extends BushBlock {
 
     public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 7);
     public static final BooleanProperty GROWN_TODAY = BooleanProperty.create("grown_today");
+    /** The weed level of the farmland below, copied here so the model can show the weeds. */
+    public static final IntegerProperty WEEDS = IntegerProperty.create("weeds", 0, 7);
 
     private final Kind kind;
     private final int fullAge;
@@ -35,7 +37,7 @@ public class BtcfCropBlock extends BushBlock {
         super(properties.randomTicks().noCollission());
         this.kind = kind;
         this.fullAge = kind == Kind.WHEAT_TOP ? 3 : 7;
-        registerDefaultState(stateDefinition.any().setValue(AGE, 0).setValue(GROWN_TODAY, false));
+        registerDefaultState(stateDefinition.any().setValue(AGE, 0).setValue(GROWN_TODAY, false).setValue(WEEDS, 0));
     }
 
     public Kind kind() {
@@ -52,7 +54,7 @@ public class BtcfCropBlock extends BushBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(AGE, GROWN_TODAY);
+        builder.add(AGE, GROWN_TODAY, WEEDS);
     }
 
     @Override
@@ -76,6 +78,25 @@ public class BtcfCropBlock extends BushBlock {
         return mayPlaceOn(level.getBlockState(pos.below()), level, pos.below());
     }
 
+    @Override
+    public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext ctx) {
+        BlockState st = super.getStateForPlacement(ctx);
+        if (st == null) return null;
+        return st.setValue(WEEDS, BtcfFarmlandBlock.weedLevel(ctx.getLevel().getBlockState(ctx.getClickedPos().below())));
+    }
+
+    /** Using a plant with weeds around it pulls the weeds (BTW PlantsBlock.onBlockActivated). */
+    @Override
+    public net.minecraft.world.InteractionResult use(BlockState state, Level level, BlockPos pos,
+            net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
+            net.minecraft.world.phys.BlockHitResult hit) {
+        if (state.getValue(WEEDS) > 0) {
+            if (!level.isClientSide) BtcfFarmlandBlock.setWeeds(level, pos.below(), 0);
+            return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return net.minecraft.world.InteractionResult.PASS;
+    }
+
     private BlockPos soilPos(BlockPos pos) {
         return kind == Kind.WHEAT_TOP ? pos.below(2) : pos.below();
     }
@@ -87,6 +108,7 @@ public class BtcfCropBlock extends BushBlock {
             return;
         }
         BlockState soil = level.getBlockState(soilPos(pos));
+        if (BtcfFarmlandBlock.weedLevel(soil) > 0) return; // weeds stop the growth of crops
         boolean fertilized = CropSoil.isFertilized(soil);
         if (kind == Kind.HEMP_ROOTS && isFullyGrown(state)) {
             growHempTop(state, level, pos, random, soil);
@@ -113,6 +135,7 @@ public class BtcfCropBlock extends BushBlock {
         int next = age + 1;
         level.setBlock(pos, state.setValue(AGE, next)
                 .setValue(GROWN_TODAY, CropRules.setsGrownFlag(fertilized, next, kind == Kind.WHEAT_TOP)), 2);
+        if (next >= fullAge) CropSoil.onFullyGrown(level, soilPos(pos));
     }
 
     private void growHempTop(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, BlockState soil) {

@@ -47,3 +47,37 @@ Evidence tags: (ran) measured, (read) read from a file, (inferred), (unknown).
   wrong items, right click, axle sides and real axle power; pump fill, jam and drain, power side, foreign source), JUnit
   `WaterSourceTest` (7).
 - Audit: `PORTED_AS` knows `LoomTileEntity`.
+
+## PR 3: mining charge
+
+- `MiningChargeBlock`, `MiningChargeEntity`, `BlastShape`, entity type `btcf:mining_charge`, client `ChargeRenderer` (BTW CE
+  MiningChargeBlock, MiningChargeEntity, MiningChargeExplosion, read). The block is stuck to the block it was placed on (FACING =
+  the anchor side; half-cell shape); it lights from flint and steel, a redstone signal (checked on a 1 tick scheduled tick),
+  fire (Forge `onCaughtFire`) or an explosion (fuse 1); it comes off as an item when its anchor goes. The lit charge burns
+  80 ticks, stays glued to its anchor, falls when it goes, then breaks the blocks of `BlastShape`: nothing if its own cell is hard;
+  otherwise the soft blocks of the 3x3x3 cube around the anchor block (own cell if the anchor is hard), plus the one block
+  two cells past the cube centre if the cell between is not hard. Blocks go through `Level.destroyBlock(pos, true)` so their loot
+  tables decide the drops. Everything within 6 blocks takes `(d*d+d)/2*8*6+1` damage and is pushed away (d = (1 - distance / 6) times
+  the exposure), items take at most 3, coal, redstone, dyes, flint and raw metals none.
+- "Hard" is a blast resistance of at least 60 (BTW compares raw resistance / 5 with 20; our resistances are raw * 0.6). (inferred)
+- Not done: BTW's per block hook `dropItemsOnDestroyedByMiningCharge` (ores dropping ore chunks and not the vanilla drop), the
+  TNT style flash overlay on the lit charge, and the turntable/toggle-facing hooks of the block.
+- Tests (ran): 6 GameTests (blast cube and extra block, obsidian plate, anchor on obsidian, fuse of 3 ticks blows a wall, redstone
+  / flint / explosion light it, loses its anchor, hurts a cow), JUnit `BlastShapeTest` (5).
+
+## Audit mapping and what is left in M4
+
+- `PORTED_AS` in `tools/audit_features.py` now maps the BTW tile entity, container and dispenser classes that other threads ported under
+  other names (millstone, turntable, hopper, block dispenser, menus, soulforge, vessels, heat entities, mortar and urn dispensing).
+  M4 "missing" went from 60 to 16 classes (ran: GAPS.md header counts).
+- Still missing in M4 and not done here (each needs more than a small PR, or belongs to another thread):
+  - **Piston shovel** (`piston_shovel` block, `canBePistonShoveled` blocks, `piston_shovel` advancement): BTW patches the piston
+    block entity; it needs a hook into `PistonStructureResolver` (mixin) or a pre-extend event that eats the block in front of
+    the shovel. (inferred: an event-only version is possible, a mixin is cleaner.) Owner: powered machines thread, next to piston packing.
+  - **Advancement hooks** for Automation: `piston_pack` (PistonPacking has no player; BTW credits the nearest one),
+    `entity_eaten_by_block_dispenser`, `poke_companion`, `fertilize_nether_plant`, `toss_the_milk`, `boat_with_sail`. Each lives in
+    a file another thread owns; add `BtcfAdvancementApi.fire` there.
+  - **Cement** (liquid cement flow, drying, `CementTileEntity`), **placed tool**, **vase**, **unfired brick** and **finite torch** block
+    entities (pottery and Getting Started), the **work stump**, **stakes**, **placed shaft**, **companion cube** slab and saw rules,
+    **lightning rod** spike shape, `BroadheadArrow`, `RottedArrow` and `Dynamite` dispenser behaviours (the items are wip).
+  - `dropItemsOnDestroyedByMiningCharge` (ores).
