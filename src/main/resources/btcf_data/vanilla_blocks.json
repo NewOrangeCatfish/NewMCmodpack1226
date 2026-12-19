@@ -49,6 +49,12 @@
    "level": 2,
    "wrongToolDrops": true
   },
+  "minecraft:bricks": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
   "minecraft:cherry_pressure_plate": {
    "hardness": null,
    "resistance": null,
