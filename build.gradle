@@ -109,12 +109,10 @@ dependencies {
     // Not on the dev runtime classpath: JEI 15.75 needs a second mod (mezz_config) and the headless GameTest run failed
     // without it (ran). To see JEI in a dev client, put the JEI and mezz_config jars into run/mods by hand.
     compileOnly renamer.dependency('maven.modrinth:jei:8v3RFqan')
-<<<<<<< HEAD
     // Create 6.0.x for 1.20.1, compile only: btcf.create.* is the only code that touches it and loads only behind ModList.isLoaded.
     createRaw 'com.simibubi.create:create-1.20.1:6.0.6-205:all@jar'
     compileOnly fileTree(layout.buildDirectory.dir('createlibs')) { include '*.jar'; builtBy tasks.named('extractCreateLibs') }
     compileOnly renamer.dependency('com.simibubi.create:create-1.20.1:6.0.6-205:all')
-=======
     // Optional runtime test with Ice and Fire CE (docs/END_FIGHT.md): `GRADLE_EXTRA="-PwithIaf -PsrgMcp=<srg-mcp.srg>" tools/run_gametests.sh`.
     // Off by default, so the normal build and tests never see it. The jars are SRG-named (their mixins say m_129940_), so they go
     // through the renamer, and Mixin remaps their refmaps with the srg-mcp file (run config below).
@@ -127,7 +125,6 @@ dependencies {
         runtimeOnly renamer.dependency('maven.modrinth:cloth-config:XDxq18VI')
         runtimeOnly renamer.dependency('maven.modrinth:architectury-api:1MKTLiiG')
     }
->>>>>>> origin/dev
     // Mixin annotation processor: writes btcf.refmap.json (Mojang names to SRG names) so method-target mixins work in the built jar
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
