@@ -20,8 +20,8 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  * Pile of soul sand, BTW SoulSandPileItem. In the Nether it finds the nearest fortress within 128 chunks, fires
  * locate_fortress_with_pile and sends a trail that drifts 6 blocks towards it; if a fortress lies within 128 blocks
  * the trail reports locate_fortress_bounds_with_pile to players near it when it flies inside the fortress box.
- * Not ported: in the Overworld BTW points at the nearest hardcore spawn location (the spawn location list is not
- * ported), so there the trail only hovers. (read: BTW CE SoulSandPileItem and SoulSandEntity)
+ * In the Overworld it points at the nearest hardcore spawn location (`SpawnLocations`, filled when HardcoreSpawn assigns one);
+ * with none yet the trail only hovers. (read: BTW CE SoulSandPileItem and SoulSandEntity)
  */
 public class SoulSandPileItem extends Item {
     public static final int COOLDOWN = 120;
@@ -38,6 +38,15 @@ public class SoulSandPileItem extends Item {
         double tx = px, tz = pz;
         boolean found = false;
         BoundingBox bounds = null;
+        if (level.dimension() == Level.OVERWORLD) {
+            // BTW: the nearest hardcore spawn location of the world (list kept by the End Game thread, filled by HardcoreSpawn)
+            BlockPos spawn = io.github.neworangecatfish.btcf.endgame.pile.SpawnLocations.get(sl.getServer()).closest(px, pz);
+            if (spawn != null) {
+                found = true;
+                tx = spawn.getX();
+                tz = spawn.getZ();
+            }
+        }
         if (level.dimension() == Level.NETHER) {
             PileTargets targets = PileTargets.get();
             Optional<BlockPos> fortress = targets.fortress(sl, player.blockPosition());

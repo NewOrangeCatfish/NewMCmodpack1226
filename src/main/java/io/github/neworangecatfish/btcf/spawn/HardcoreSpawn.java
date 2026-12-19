@@ -208,6 +208,9 @@ public final class HardcoreSpawn {
         d.spawnX = pos.getX() + 0.5;
         d.spawnY = pos.getY();
         d.spawnZ = pos.getZ() + 0.5;
+        if (level.getServer() != null) {
+            io.github.neworangecatfish.btcf.endgame.pile.SpawnLocations.get(level.getServer()).addIfNew(pos); // soul sand piles point here
+        }
     }
 
     private static void move(ServerPlayer p, ServerLevel level, double x, double y, double z) {
