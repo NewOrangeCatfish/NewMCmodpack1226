@@ -69,7 +69,7 @@ done	BTW Items	item.fcItemBrickNether.name	Nether Brick	nether-end-magic
 done	BTW Items	item.fcItemTuningFork.name	Tuning Fork	other
 needs-playtest	BTW Items	item.fcItemScrollArcane.name	Arcane Scroll	nether-end-magic
 wip	BTW Items	item.fcItemCandle.name	Candle	building-aesthetic
-wip	BTW Items	item.fcItemSporesNetherGroth.name	Nether Groth Spores	nether-end-magic
+done	BTW Items	item.fcItemSporesNetherGroth.name	Nether Groth Spores	nether-end-magic
 done	BTW Items	item.fcItemMould.name	Mould	other
 wip	BTW Items	item.fcItemCanvas.name	Canvas	other
 done	BTW Items	item.fcItemKibble.name	Kibble	farming-food
