@@ -406,22 +406,97 @@ public class VanillaChangesGameTests {
         h.succeed();
     }
 
+    /** Calls FireBlock.tryCatchFire (private) with chance 1, so the block at pos is always eaten by fire. */
+    private static void burn(GameTestHelper h, net.minecraft.core.BlockPos rel) {
+        var fire = (net.minecraft.world.level.block.FireBlock) net.minecraft.world.level.block.Blocks.FIRE;
+        for (var m : net.minecraft.world.level.block.FireBlock.class.getDeclaredMethods()) {
+            var t = m.getParameterTypes();
+            if (t.length == 6 && t[0] == net.minecraft.world.level.Level.class && t[1] == net.minecraft.core.BlockPos.class
+                    && t[2] == int.class && t[4] == int.class && t[5] == net.minecraft.core.Direction.class && m.getReturnType() == void.class) {
+                try {
+                    m.setAccessible(true);
+                    m.invoke(fire, h.getLevel(), h.absolutePos(rel), 1, h.getLevel().getRandom(), 0, net.minecraft.core.Direction.UP);
+                    return;
+                } catch (ReflectiveOperationException e) {
+                    throw new IllegalStateException(e);
+                }
+            }
+        }
+        throw new IllegalStateException("FireBlock.tryCatchFire not found");
+    }
+
     @GameTest(template = "empty")
-    public static void burntStumpsBecomeCharredAndCharredStumpsWearOff(GameTestHelper h) {
+    public static void logsBurnIntoSmoulderingLogsAndStumpsKeepTheirFlag(GameTestHelper h) {
+        var smoulder = io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("smoldering_log");
+        var plain = new net.minecraft.core.BlockPos(1, 1, 1);
+        h.setBlock(plain, net.minecraft.world.level.block.Blocks.SPRUCE_LOG);
+        burn(h, plain);
+        var s = h.getBlockState(plain);
+        h.assertTrue(s.getBlock() == smoulder && !s.getValue(io.github.neworangecatfish.btcf.log.SmolderingLogBlock.STUMP), "a burnt log smoulders, got " + s);
+        var stumpPos = new net.minecraft.core.BlockPos(3, 1, 1);
+        h.setBlock(stumpPos, net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "oak_stump")));
+        burn(h, stumpPos);
+        s = h.getBlockState(stumpPos);
+        h.assertTrue(s.getBlock() == smoulder && s.getValue(io.github.neworangecatfish.btcf.log.SmolderingLogBlock.STUMP), "a burnt stump log smoulders as a stump, got " + s);
+        var chewedStump = new net.minecraft.core.BlockPos(5, 1, 1);
+        h.setBlock(chewedStump, io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("jungle_chewed_log").defaultBlockState()
+                .setValue(io.github.neworangecatfish.btcf.log.ChewedLogBlock.STUMP, true).setValue(io.github.neworangecatfish.btcf.log.ChewedLogBlock.DAMAGE, 2));
+        burn(h, chewedStump);
+        s = h.getBlockState(chewedStump);
+        h.assertTrue(s.getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("charred_stump")
+                && s.getValue(io.github.neworangecatfish.btcf.log.CharredStumpBlock.DAMAGE) == 2, "a burnt chewed stump is charred with the same damage, got " + s);
+        var chewedLog = new net.minecraft.core.BlockPos(1, 1, 3);
+        h.setBlock(chewedLog, io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("oak_chewed_log"));
+        burn(h, chewedLog);
+        h.assertTrue(h.getBlockState(chewedLog).getBlock() != smoulder && h.getBlockState(chewedLog).getBlock() != io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("charred_stump"), "an ordinary chewed log just burns");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void smolderingLogsBurnDownToCindersAndStumpsToCharredStumps(GameTestHelper h) {
         var rel = new net.minecraft.core.BlockPos(1, 1, 1);
-        var chewed = io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("jungle_chewed_log");
-        var state = chewed.defaultBlockState().setValue(io.github.neworangecatfish.btcf.log.ChewedLogBlock.STUMP, true)
-                .setValue(io.github.neworangecatfish.btcf.log.ChewedLogBlock.DAMAGE, 2);
-        h.setBlock(rel, state);
-        state.onCaughtFire(h.getLevel(), h.absolutePos(rel), net.minecraft.core.Direction.UP, null);
-        var charred = io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("charred_stump");
-        var s = h.getBlockState(rel);
-        h.assertTrue(s.getBlock() == charred && s.getValue(io.github.neworangecatfish.btcf.log.CharredStumpBlock.DAMAGE) == 2, "a burnt chewed stump is a charred stump of the same damage, got " + s);
-        // an ordinary chewed log is not charred
-        h.setBlock(rel.above(), chewed.defaultBlockState());
-        chewed.defaultBlockState().onCaughtFire(h.getLevel(), h.absolutePos(rel.above()), net.minecraft.core.Direction.UP, null);
-        h.assertTrue(h.getBlockState(rel.above()).getBlock() == chewed, "only stumps char");
-        // every break takes a step until damage 3, then the stump breaks away without drops
+        var smoulder = io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("smoldering_log");
+        var rand = net.minecraft.util.RandomSource.create(7);
+        h.setBlock(rel, smoulder);
+        var abs = h.absolutePos(rel);
+        smoulder.defaultBlockState().randomTick(h.getLevel(), abs, rand);
+        h.assertTrue(h.getBlockState(rel).getValue(io.github.neworangecatfish.btcf.log.SmolderingLogBlock.BURN) == 1, "with nothing flammable around it starts to burn (level 1)");
+        for (int i = 0; i < 400 && h.getBlockState(rel).getBlock() == smoulder; i++) h.getBlockState(rel).randomTick(h.getLevel(), abs, rand);
+        var cinders = io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("wood_cinders");
+        h.assertTrue(h.getBlockState(rel).getBlock() == cinders, "it ends as cinders, got " + h.getBlockState(rel));
+        // water next to it ends it at once, and a stump stays a stump
+        var wet = new net.minecraft.core.BlockPos(4, 1, 1);
+        h.setBlock(wet, smoulder.defaultBlockState().setValue(io.github.neworangecatfish.btcf.log.SmolderingLogBlock.STUMP, true));
+        h.setBlock(wet.north(), net.minecraft.world.level.block.Blocks.WATER);
+        h.getBlockState(wet).tick(h.getLevel(), h.absolutePos(wet), rand);
+        var c = h.getBlockState(wet);
+        h.assertTrue(c.getBlock() == cinders && c.getValue(io.github.neworangecatfish.btcf.log.WoodCindersBlock.STUMP), "water turns a smouldering stump into stump cinders, got " + c);
+        // a tool turns stump cinders into a charred stump, plain cinders just break
+        h.assertTrue(breakWith(h, wet, ItemStack.EMPTY), "stump cinders convert");
+        h.assertTrue(h.getBlockState(wet).getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("charred_stump"), "a charred stump, got " + h.getBlockState(wet));
+        h.assertTrue(!breakWith(h, rel, ItemStack.EMPTY), "plain cinders break normally");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void breakingASmolderingLogExplodesAndSmolderingStumpsCharr(GameTestHelper h) {
+        var smoulder = io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("smoldering_log");
+        var plain = new net.minecraft.core.BlockPos(3, 1, 3);
+        h.setBlock(plain, smoulder);
+        h.assertTrue(breakWith(h, plain, new ItemStack(Items.IRON_AXE)), "no tool harvests it: conversion handles the break");
+        h.assertTrue(h.getBlockState(plain).isAir(), "the smouldering log is gone (it exploded)");
+        var stump = new net.minecraft.core.BlockPos(3, 1, 5);
+        h.setBlock(stump, smoulder.defaultBlockState().setValue(io.github.neworangecatfish.btcf.log.SmolderingLogBlock.STUMP, true));
+        h.assertTrue(breakWith(h, stump, new ItemStack(Items.IRON_AXE)), "stump conversion");
+        h.assertTrue(h.getBlockState(stump).getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("charred_stump"), "a smouldering stump becomes a charred stump, got " + h.getBlockState(stump));
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void charredStumpsWearOffOneStepPerBreak(GameTestHelper h) {
+        var rel = new net.minecraft.core.BlockPos(1, 1, 1);
+        h.setBlock(rel, io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("charred_stump").defaultBlockState()
+                .setValue(io.github.neworangecatfish.btcf.log.CharredStumpBlock.DAMAGE, 2));
         h.assertTrue(breakWith(h, rel, ItemStack.EMPTY), "break 1 is a step");
         h.assertTrue(h.getBlockState(rel).getValue(io.github.neworangecatfish.btcf.log.CharredStumpBlock.DAMAGE) == 3, "damage 3");
         h.assertTrue(!breakWith(h, rel, new ItemStack(Items.IRON_PICKAXE)), "at damage 3 the break goes through");

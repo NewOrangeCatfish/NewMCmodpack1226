@@ -24,6 +24,7 @@
     "SpreadingSnowyDirtBlockMixin",
     "SnowLayerBlockMixin",
     "FallingBlockEntityMixin",
+    "FireBlockMixin",
     "LavaFluidMixin",
     "FishingHookMixin"
   ],
