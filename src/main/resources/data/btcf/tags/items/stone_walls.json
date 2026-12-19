@@ -4,10 +4,7 @@
    "id": "btcf:stone_wall",
    "required": false
   },
-  {
-   "id": "btcf:mid_strata_stone_wall",
-   "required": false
-  },
+  "minecraft:polished_deepslate_wall",
   {
    "id": "btcf:deep_strata_stone_wall",
    "required": false

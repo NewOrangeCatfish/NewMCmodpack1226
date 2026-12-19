@@ -8,7 +8,7 @@
  ],
  "key": {
   "#": {
-   "item": "btcf:loose_mid_strata_stone_brick"
+   "item": "btcf:loose_deepslate_brick"
   }
  },
  "result": {
@@ -21,11 +21,11 @@
  "conditions": [
   {
    "type": "forge:item_exists",
-   "item": "btcf:loose_deepslate_brick_stairs"
+   "item": "btcf:loose_deepslate_brick"
   },
   {
    "type": "forge:item_exists",
-   "item": "btcf:loose_mid_strata_stone_brick"
+   "item": "btcf:loose_deepslate_brick_stairs"
   }
  ]
 }

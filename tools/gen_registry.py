@@ -17,7 +17,10 @@ Minecraft textures are never copied: models point at minecraft:block/... names i
 """
 import copy, json, os, re, shutil, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen_drops as GD
 import gen_variants as GV  # noqa: E402  (our own module next to this script)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "recipes"))
+import idmap as RM  # noqa: E402  (names of the deepslate versions, shared with the recipe generator)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JAR = os.path.join(ROOT, "work", "jar")
@@ -29,6 +32,49 @@ SPEC_DIR = os.path.join(RES, "btcf_registry")
 
 # every file this generator writes (repo-relative); used to delete stale files without touching other threads' files
 WRITTEN = set()
+
+
+def DROPPED(name):
+    """Ids that are not registered because Decision 4 replaces them (mid strata = vanilla deepslate)."""
+    return "mid_strata" in name or "midstrata" in name
+
+
+# Texture keys of the deepslate versions that keep a BTW mid-strata block's shape: vanilla textures by reference.
+# Mossy and loose blocks have no vanilla texture, so they keep their BTW mid-strata one.
+def deepslate_tex(new):
+    if re.fullmatch(r"deepslate_(siding|corner|bench|moulding|column|pedestal|table)", new):
+        return "minecraft:polished_deepslate"
+    if re.fullmatch(r"deepslate_brick_(siding|corner|bench|moulding|column|pedestal|table)", new):
+        return "minecraft:deepslate_bricks"
+    return None
+
+
+def apply_decision_4(specs, tex_of, rec_of=None):
+    """Mid-strata blocks and items: renamed to their deepslate version where vanilla has none, dropped otherwise."""
+    out = []
+    for sp in specs:
+        old = sp["name"]
+        if not DROPPED(old):
+            out.append(sp)
+            continue
+        new = RM.deepslate_name(old)
+        if not new:
+            continue
+        sp["name"] = new
+        sp["display"] = pretty(new)
+        for d in (tex_of, rec_of):
+            if d is not None and old in d:
+                d[new] = d.pop(old)
+        t = deepslate_tex(new)
+        if t and tex_of is not None:
+            tex_of[new] = t
+        out.append(sp)
+    renamed = {sp["name"] for sp in out}
+    for sp in out:
+        b = sp.get("base")
+        if isinstance(b, dict) and b.get("btcf") and DROPPED(b["btcf"]):
+            b["btcf"] = RM.deepslate_name(b["btcf"]) or b["btcf"]
+    return out
 
 
 def cp(src, dst):
@@ -261,6 +307,41 @@ class Tex:
         return {"side": ref(side), "top": ref(top or side), "bottom": ref(bottom or top or side), "front": ref(front)}
 
 
+def item_ref(i):
+    return i if ":" in i else "btcf:" + i
+
+
+def stack_entries(stacks):
+    return [{"type": "minecraft:item", "name": item_ref(d["item"]),
+             "functions": [{"function": "minecraft:set_count", "count": d["count"], "add": False}]} for d in stacks]
+
+
+def loot_table(spec, n, drop_item, k):
+    """Loot table of a block. See tools/gen_drops.py for the rules."""
+    surv = [{"condition": "minecraft:survives_explosion"}]
+    if spec.get("no_drops"):
+        return {"type": "minecraft:block", "pools": []}
+    def pools_for(stacks, conds):
+        # one pool per stack: a pool picks a single entry, so several items need several pools
+        return [{"rolls": 1, "bonus_rolls": 0, "entries": [e], "conditions": conds} for e in stack_entries(stacks)]
+    if spec.get("fixed_drops"):
+        return {"type": "minecraft:block", "pools": pools_for(spec["fixed_drops"], surv)}
+    own = {"type": "minecraft:item", "name": "btcf:" + drop_item}
+    if k == "slab":
+        own["functions"] = [{"function": "minecraft:set_count", "count": 2, "add": False,
+            "conditions": [{"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {"type": "double"}}]}]
+    if spec.get("bad_break"):
+        pools = []
+        if spec["tool"]:
+            correct = {"condition": "btcf:correct_tool"}
+            pools.append({"rolls": 1, "bonus_rolls": 0, "entries": [own], "conditions": [correct] + surv})
+            pools += pools_for(spec["bad_break"], [{"condition": "minecraft:inverted", "term": correct}] + surv)
+        else:
+            pools += pools_for(spec["bad_break"], surv)
+        return {"type": "minecraft:block", "pools": pools}
+    return {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "entries": [own], "conditions": surv}]}
+
+
 def faces_for(t, tex):
     """Texture key from tools/gen_variants.py: a BTW texture base name, 'minecraft:x', or (side, top[, bottom])."""
     if isinstance(t, str):
@@ -481,6 +562,14 @@ def expand_block_variants(out, by_rec, by_name):
             TEX_OF[name] = ALIAS.get(rec) or fam
             extras.append(sp)
     kept = [sp for sp in out if sp["bw"] not in replaced]
+    for sp in kept + extras:
+        bb = GD.bad_break_for(sp["name"], sp)
+        if bb:
+            sp["bad_break"] = [{"item": i, "count": c} for i, c in bb]
+        if sp["name"] in GD.FIXED:
+            sp["fixed_drops"] = [{"item": i, "count": c} for i, c in GD.FIXED[sp["name"]]]
+        if sp["name"].startswith(GD.NOTHING_PREFIX):
+            sp["no_drops"] = True
     names = [sp["name"] for sp in kept + extras]
     dup = sorted({n for n in names if names.count(n) > 1})
     if dup:
@@ -825,8 +914,22 @@ def main():
         if d and d.startswith("btw:"):
             step_info[ss["name"]] = {"dir": d[4:], "volume": ss["args"][1], "pitch": ss["args"][2]}
     blocks, skipped, merged, block_item_of = build_blocks(bj, ij, lang, step_info)
+    # Decision 4: the middle strata layer is vanilla deepslate, so BTW's mid-strata blocks and pieces are not registered
+    all_bw = {b["bw"] for b in blocks if b["bw"]}
+    blocks = apply_decision_4(blocks, TEX_OF, REC_OF)
+    dropped_records = sorted(all_bw - {b["bw"] for b in blocks if b["bw"]})
     bmap = {b["bw"]: b["name"] for b in blocks}
-    items = build_items(ij, bj, lang, bmap, block_item_of)
+    items = apply_decision_4(build_items(ij, bj, lang, bmap, block_item_of), ITEM_TEX_OF)
+    known = {i["name"] for i in items} | {e["id"] for e in EXTERNAL_REPORT["items"]} | {b["name"] for b in blocks} \
+        | {e["id"] for e in EXTERNAL_REPORT["blocks"]}
+    for b in blocks:
+        for key in ("bad_break", "fixed_drops"):
+            for d in b.get(key, []):
+                if ":" not in d["item"] and d["item"] not in known:
+                    raise SystemExit("drop rule of %s names unknown item %s" % (b["name"], d["item"]))
+    for n in GD.BAD_BREAK:
+        if n not in {b["name"] for b in blocks} | {e["id"] for e in EXTERNAL_REPORT["blocks"]}:
+            raise SystemExit("bad-break rule for unknown block " + n)
     if check:
         cb = json.load(open(os.path.join(SPEC_DIR, "blocks.json")))
         ci = json.load(open(os.path.join(SPEC_DIR, "items.json")))
@@ -977,11 +1080,7 @@ def main():
         im = {"parent": item_parent} if not item_generated else {"parent": "minecraft:item/generated", "textures": {"layer0": item_generated}}
         wj(os.path.join(ASSETS, "models", "item", n + ".json"), im)
         drop_item = spec.get("block_item", n)
-        lt = {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "entries": [
-            {"type": "minecraft:item", "name": "btcf:" + drop_item}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]}
-        if k == "slab":
-            lt["pools"][0]["entries"][0]["functions"] = [{"function": "minecraft:set_count", "count": 2, "add": False,
-                "conditions": [{"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {"type": "double"}}]}]
+        lt = loot_table(spec, n, drop_item, k)
         wj(os.path.join(DATA, "loot_tables", "blocks", n + ".json"), lt)
         if k == "torch":
             wj(os.path.join(DATA, "loot_tables", "blocks", n + "_wall.json"),
@@ -1094,6 +1193,7 @@ def main():
     meta = {"generated_by": "tools/gen_registry.py", "source": "data/blocks.json, data/items.json",
             "evidence": "(read) generated from our extracted data"}
     wj(os.path.join(SPEC_DIR, "blocks.json"), {**meta, "skipped_vanilla_overrides": skipped, "merged_double_slabs": merged,
+                                               "dropped_records_decision_4": dropped_records,
                                                "count": len(blocks), "blocks": blocks})
     wj(os.path.join(SPEC_DIR, "items.json"), {**meta, "count": len(items), "items": items})
     wj(os.path.join(SPEC_DIR, "sounds.json"), {**meta, "dirs": sound_spec})

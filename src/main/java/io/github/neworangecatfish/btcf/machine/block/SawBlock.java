@@ -18,7 +18,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -201,12 +200,17 @@ public class SawBlock extends MechanicalConsumerBlock {
         level.addFreshEntity(e);
     }
 
-    /** The saw breaks and drops placeholder parts (the BTW parts, gear and strap, are not ported yet). */
+    /** BTW's saw parts (the same list as the loot table's wrong-tool pools): gear, 2 sticks, 3 saw dust, 2 iron ingots, 4 nuggets, 3 straps. */
+    private static final String[][] PARTS = {{"btcf:gear", "1"}, {"minecraft:stick", "2"}, {"btcf:saw_dust", "3"},
+            {"minecraft:iron_ingot", "2"}, {"minecraft:iron_nugget", "4"}, {"btcf:leather_strap", "3"}};
+
+    /** The saw breaks into its parts (overpower, or the saw cutting into a block that breaks it). */
     public void breakSaw(Level level, BlockPos pos) {
         level.removeBlock(pos, false);
-        Block.popResource(level, pos, new ItemStack(Items.STICK, 2));
-        Block.popResource(level, pos, new ItemStack(Items.IRON_NUGGET, 4));
-        Block.popResource(level, pos, new ItemStack(Items.LEATHER, 1));
+        for (String[] part : PARTS) {
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(new net.minecraft.resources.ResourceLocation(part[0]))
+                    .ifPresent(item -> Block.popResource(level, pos, new ItemStack(item, Integer.parseInt(part[1]))));
+        }
         level.playSound(null, pos, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 1.0F, 0.8F);
     }
 

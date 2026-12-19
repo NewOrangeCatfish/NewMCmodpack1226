@@ -3176,10 +3176,10 @@
    "texture": "stone"
   },
   {
-   "name": "mid_strata_stone_piece",
+   "name": "deepslate_piece",
    "bw": "stone",
    "id16": 22310,
-   "display": "Mid Strata Stone Piece",
+   "display": "Deepslate Piece",
    "tab": "materials",
    "kind": "item",
    "todo": [],
@@ -3209,10 +3209,10 @@
    "texture": "stone_brick"
   },
   {
-   "name": "mid_strata_stone_brick_piece",
+   "name": "deepslate_brick_piece",
    "bw": "stoneBrick",
    "id16": 22332,
-   "display": "Mid Strata Stone Brick Piece",
+   "display": "Deepslate Brick Piece",
    "tab": "materials",
    "kind": "item",
    "todo": [],

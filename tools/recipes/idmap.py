@@ -197,6 +197,59 @@ COLORED = {"wool": "{c}_wool_piece", "woolKnit": "{c}_knit_wool", "woolSlab": "{
            "candle": "{c}_candle"}
 
 
+# Decision 4: the middle strata layer is vanilla deepslate, so BTW's mid-strata blocks are not registered as such. Recipe
+# ids that named one are mapped to the nearest vanilla deepslate block; the rest (mossy, loose, pieces, siding, corner,
+# bench, moulding, column, pedestal, table) become btcf deepslate blocks (deepslate_name below, registered by gen_registry).
+MID_STRATA_TO_DEEPSLATE = {
+    "stone": "deepslate",
+    "cobblestone": "cobbled_deepslate", "cobblestone_slab": "cobbled_deepslate_slab",
+    "cobblestone_stairs": "cobbled_deepslate_stairs", "cobblestone_wall": "cobbled_deepslate_wall",
+    "stone_slab": "polished_deepslate_slab", "stone_stairs": "polished_deepslate_stairs",
+    "stone_wall": "polished_deepslate_wall",
+    "stone_bricks": "deepslate_bricks", "cracked_stone_bricks": "cracked_deepslate_bricks",
+    "chiseled_stone_bricks": "chiseled_deepslate", "stone_brick_slab": "deepslate_brick_slab",
+    "stone_brick_stairs": "deepslate_brick_stairs", "stone_brick_wall": "deepslate_brick_wall",
+}
+
+
+PART_SHAPES = "siding|corner|bench|moulding|column|pedestal|table"
+MID_STRATA_RENAME = {
+    "mid_strata_stone_piece": "deepslate_piece", "mid_strata_stone_brick_piece": "deepslate_brick_piece",
+    "mid_strata_mossy_cobblestone": "mossy_cobbled_deepslate",
+    "mid_strata_mossy_cobblestone_wall": "mossy_cobbled_deepslate_wall",
+    "mid_strata_mossy_stone_bricks": "mossy_deepslate_bricks",
+    "loose_mid_strata_cobblestone": "loose_cobbled_deepslate",
+    "loose_mid_strata_cobblestone_slab": "loose_cobbled_deepslate_slab",
+    "loose_mid_strata_stone_brick": "loose_deepslate_brick",
+    "loose_mid_strata_stone_brick_slab": "loose_deepslate_brick_slab",
+}
+
+
+def deepslate_name(name):
+    """btcf name (no namespace) of the deepslate version of a mid-strata block or item that vanilla has no block for,
+    or None. Registered by tools/gen_registry.py (the mid-strata names are renamed there), named by the recipes here."""
+    if name in MID_STRATA_RENAME:
+        return MID_STRATA_RENAME[name]
+    m = re.fullmatch(r"mid_strata_stone_(%s)" % PART_SHAPES, name)
+    if m:
+        return "deepslate_" + m.group(1)
+    m = re.fullmatch(r"mid_strata_stone_brick_(%s)" % PART_SHAPES, name)
+    if m:
+        return "deepslate_brick_" + m.group(1)
+    return None
+
+
+def is_mid_strata(i):
+    return "mid_strata_" in i
+
+
+def mid_to_deepslate(i):
+    """Vanilla deepslate id for a btcf mid-strata id, or None when there is none."""
+    if i.startswith("btcf:mid_strata_") and i[len("btcf:mid_strata_"):] in MID_STRATA_TO_DEEPSLATE:
+        return "minecraft:" + MID_STRATA_TO_DEEPSLATE[i[len("btcf:mid_strata_"):]]
+    return None
+
+
 def snake(name):
     s = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name)
     s = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", s)
@@ -223,12 +276,24 @@ class IdMap:
         if value.startswith("#"):
             return {"tag": value[1:]}
         value = ns(value)
-        if value.startswith("btcf:"):
+        value = self._deepslate(value)
+        if value.startswith("btcf:") and not is_mid_strata(value):
             self.used[value] = self.used.get(value, 0) + 1
         r = {"id": value}
         if nbt:
             r["nbt"] = nbt
         return r
+
+    @staticmethod
+    def _deepslate(value):
+        """A btcf mid-strata id becomes a vanilla deepslate id, or a btcf deepslate id, or stays (no mapping)."""
+        if is_mid_strata(value):
+            if mid_to_deepslate(value):
+                return mid_to_deepslate(value)
+            d = deepslate_name(value.split(":", 1)[-1])
+            if d:
+                return "btcf:" + d
+        return value
 
     def _unresolved(self, key, path):
         self.unresolved[key] = self.unresolved.get(key, 0) + 1
@@ -236,8 +301,17 @@ class IdMap:
 
     def _any(self, ids):
         ids = [i if ":" in i else "btcf:" + i for i in ids]
+        mapped = []
         for i in ids:
-            self.used[i] = self.used.get(i, 0) + 1
+            i = self._deepslate(i)
+            if is_mid_strata(i):
+                i = None   # no equivalent at all: left out of the alternatives
+            if i and i not in mapped:
+                mapped.append(i)
+        ids = mapped
+        for i in ids:
+            if i.startswith("btcf:"):
+                self.used[i] = self.used.get(i, 0) + 1
         return {"any": ids}
 
     # ---- vanilla

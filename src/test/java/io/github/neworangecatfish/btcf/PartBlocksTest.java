@@ -77,7 +77,7 @@ class PartBlocksTest {
             };
             assertEquals(want, variants, b.name + " variants for " + b.orient);
         }
-        assertEquals(17 * 8, parts, "17 materials, 8 shapes each");
+        assertEquals(15 * 8 + 2 * 7, parts, "15 materials with 8 shapes each, plus deepslate and deepslate brick with 7 (their wall is vanilla)");
         assertEquals(8, shapes.size());
     }
 
@@ -86,11 +86,18 @@ class PartBlocksTest {
         Set<String> names = new HashSet<>();
         RegistrySpec.blocks().blocks.forEach(b -> names.add(b.name));
         for (String w : new String[]{"oak", "spruce", "birch", "jungle", "blood_wood", "stone", "stone_brick", "brick", "nether_brick",
-                "sandstone", "quartz", "white_stone", "white_stone_brick", "mid_strata_stone", "mid_strata_stone_brick",
+                "sandstone", "quartz", "white_stone", "white_stone_brick",
                 "deep_strata_stone", "deep_strata_stone_brick"}) {
             for (String s : new String[]{"siding", "corner", "bench", "wall", "moulding", "column", "pedestal", "table"}) {
                 assertTrue(names.contains(w + "_" + s), w + "_" + s);
             }
+        }
+        // Decision 4: the middle layer is vanilla deepslate; its decorative wall is the vanilla polished deepslate wall
+        for (String w : new String[]{"deepslate", "deepslate_brick"}) {
+            for (String s : new String[]{"siding", "corner", "bench", "moulding", "column", "pedestal", "table"}) {
+                assertTrue(names.contains(w + "_" + s), w + "_" + s);
+            }
+            assertFalse(names.contains(w + "_wall"), w + "_wall");
         }
         assertTrue(Pattern.matches("[a-z_]+", "oak_wall"));
     }

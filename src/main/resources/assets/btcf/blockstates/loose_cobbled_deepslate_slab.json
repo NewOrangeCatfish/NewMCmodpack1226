@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "btcf:block/loose_cobbled_deepslate_slab"
+  },
+  "type=top": {
+   "model": "btcf:block/loose_cobbled_deepslate_slab_top"
+  },
+  "type=double": {
+   "model": "btcf:block/loose_cobbled_deepslate_slab_double"
+  }
+ }
+}

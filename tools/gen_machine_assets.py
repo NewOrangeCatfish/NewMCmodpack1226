@@ -26,6 +26,7 @@ def write(path, obj):
 
 
 copied = set()
+KEEP_LOOT = {"saw", "hopper"}
 
 
 def tex(name):
@@ -52,6 +53,8 @@ def item_model(name, parent=None):
 
 
 def loot_self(name):
+    if os.path.exists(os.path.join(DATA, "loot_tables/blocks", name + ".json")) and name in KEEP_LOOT:
+        return  # the blocks thread's generator writes the BTW drop rules (wrong tool drops the parts) for these
     write(os.path.join(DATA, "loot_tables/blocks", name + ".json"), {
         "type": "minecraft:block",
         "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,

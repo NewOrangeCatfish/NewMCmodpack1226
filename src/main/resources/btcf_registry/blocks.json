@@ -47,7 +47,20 @@
    "reason": "1.20.1 slab block has a double state"
   }
  ],
- "count": 462,
+ "dropped_records_decision_4": [
+  "infestedMidStrataChiseledStoneBrick",
+  "infestedMidStrataCobblestone",
+  "infestedMidStrataCrackedStoneBrick",
+  "infestedMidStrataMossyStoneBrick",
+  "infestedMidStrataStone",
+  "infestedMidStrataStoneBrick",
+  "midStrataCobblestoneStairs",
+  "midStrataPlacedStone",
+  "midStrataRoughStone",
+  "midStrataStoneBrickStairs",
+  "midStrataStoneStairs"
+ ],
+ "count": 440,
  "blocks": [
   {
    "name": "sand_and_gravel_slab",
@@ -282,6 +295,12 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "white_stone",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/mossy_white_cobble"
   },
   {
@@ -307,6 +326,16 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "white_stone",
+     "count": 5
+    },
+    {
+     "item": "gravel_pile",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/white_stone"
   },
   {
@@ -330,6 +359,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "fixed_drops": [
+    {
+     "item": "white_stone",
+     "count": 8
+    }
+   ],
    "texture_resolved": "btcf:block/rough_white_stone"
   },
   {
@@ -358,6 +393,12 @@
    "base": {
     "btcf": "white_stone_block"
    },
+   "bad_break": [
+    {
+     "item": "loose_white_cobble_slab",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/white_stone_slab_side"
   },
   {
@@ -549,6 +590,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/white_stone"
   },
   {
@@ -572,6 +614,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/white_cobble"
   },
   {
@@ -595,6 +638,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/white_stone_brick"
   },
   {
@@ -618,6 +662,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/white_stone_brick_cracked"
   },
   {
@@ -641,6 +686,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/white_stone_brick_mossy"
   },
   {
@@ -664,6 +710,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/white_stone_brick_chiseled"
   },
   {
@@ -773,6 +820,20 @@
     20
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "screw",
+     "count": 1
+    },
+    {
+     "item": "minecraft:stick",
+     "count": 4
+    },
+    {
+     "item": "saw_dust",
+     "count": 4
+    }
+   ],
    "texture_resolved": "btcf:block/screw_pump"
   },
   {
@@ -798,6 +859,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/farmland_fertilized_dry"
   },
   {
@@ -829,6 +896,12 @@
    "variants_todo": [
     "grass",
     "packed"
+   ],
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 3
+    }
    ],
    "texture_resolved": "minecraft:block/dirt"
   },
@@ -959,6 +1032,20 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 4
+    },
+    {
+     "item": "blood_wood_bark",
+     "count": 1
+    },
+    {
+     "item": "soul_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_log_top"
   },
   {
@@ -1503,6 +1590,12 @@
    ],
    "drops_todo": true,
    "base": null,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -1632,6 +1725,12 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/loose_dirt"
   },
   {
@@ -1660,6 +1759,12 @@
    "base": {
     "btcf": "loose_dirt"
    },
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 3
+    }
+   ],
    "texture_resolved": "btcf:block/loose_dirt"
   },
   {
@@ -1872,31 +1977,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/rough_stone"
-  },
-  {
-   "name": "mid_strata_rough_stone",
-   "bw": "midStrataRoughStone",
-   "id16": 1028,
-   "kind": "full",
-   "hardness": 3.0,
-   "resistance": 7.8,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "stone_strata_2",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": true,
-   "level": null,
-   "random_ticks": false,
-   "display": "Rough Stone",
-   "tab": null,
-   "hidden": true,
-   "flammable": null,
-   "drops_todo": true,
+   "fixed_drops": [
+    {
+     "item": "stone_piece",
+     "count": 8
+    }
+   ],
    "texture_resolved": "btcf:block/rough_stone"
   },
   {
@@ -1922,6 +2008,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "fixed_drops": [
+    {
+     "item": "deep_strata_stone_piece",
+     "count": 8
+    }
+   ],
    "texture_resolved": "btcf:block/rough_stone"
   },
   {
@@ -1948,31 +2040,6 @@
    "flammable": null,
    "drops_todo": true,
    "texture_resolved": "minecraft:block/stone"
-  },
-  {
-   "name": "mid_strata_placed_stone",
-   "bw": "midStrataPlacedStone",
-   "id16": 1175,
-   "kind": "full",
-   "hardness": 0.0,
-   "resistance": 0.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "stone",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Mid Strata Placed Stone",
-   "tab": null,
-   "hidden": true,
-   "flammable": null,
-   "drops_todo": true,
-   "texture_resolved": "btcf:block/stone_strata_2"
   },
   {
    "name": "deep_strata_placed_stone",
@@ -2048,6 +2115,12 @@
     5
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/oak_work_stump"
   },
   {
@@ -2074,6 +2147,16 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "hemp_fibers",
+     "count": 1
+    },
+    {
+     "item": "wicker_pane",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/wicker_basket"
   },
   {
@@ -2277,6 +2360,12 @@
    "flammable": null,
    "drops_todo": true,
    "base": null,
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 3
+    }
+   ],
    "texture_resolved": "btcf:block/mycelium_slab"
   },
   {
@@ -2643,6 +2732,20 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "hemp_fibers",
+     "count": 2
+    },
+    {
+     "item": "wicker_pane",
+     "count": 4
+    },
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/hamper"
   },
   {
@@ -2789,6 +2892,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "minecraft:bucket",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/bucket"
   },
   {
@@ -2812,6 +2921,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "minecraft:bucket",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/bucket_water"
   },
   {
@@ -2835,6 +2950,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "minecraft:bucket",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/cement"
   },
   {
@@ -2858,6 +2979,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "minecraft:bucket",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/milk"
   },
   {
@@ -2881,6 +3008,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "minecraft:bucket",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/chocolate_milk"
   },
   {
@@ -3320,6 +3453,12 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "iron_ore_chunk",
+     "count": 9
+    }
+   ],
    "texture_resolved": "btcf:block/iron_ore_block"
   },
   {
@@ -3345,6 +3484,12 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "gold_ore_chunk",
+     "count": 9
+    }
+   ],
    "texture_resolved": "btcf:block/gold_ore_block"
   },
   {
@@ -3371,6 +3516,16 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "wicker_pane",
+     "count": 3
+    },
+    {
+     "item": "saw_dust",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/wicker"
   },
   {
@@ -3398,6 +3553,16 @@
    ],
    "drops_todo": true,
    "base": null,
+   "bad_break": [
+    {
+     "item": "wicker_pane",
+     "count": 1
+    },
+    {
+     "item": "saw_dust",
+     "count": 3
+    }
+   ],
    "texture_resolved": "btcf:block/wicker"
   },
   {
@@ -3424,6 +3589,16 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "wicker_pane",
+     "count": 1
+    },
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/wicker"
   },
   {
@@ -3450,6 +3625,16 @@
     20
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "minecraft:stick",
+     "count": 2
+    },
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/grate"
   },
   {
@@ -3476,6 +3661,16 @@
     20
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "minecraft:stick",
+     "count": 2
+    },
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/slats"
   },
   {
@@ -3501,6 +3696,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 6
+    }
+   ],
    "texture_resolved": "minecraft:block/dirt"
   },
   {
@@ -3526,6 +3727,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/farmland_fertilized_dry"
   },
   {
@@ -3776,30 +3983,8 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "minecraft:block/stone"
-  },
-  {
-   "name": "infested_mid_strata_stone",
-   "bw": "infestedMidStrataStone",
-   "id16": 1115,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 1.5,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": true,
-   "level": null,
-   "random_ticks": true,
-   "display": "Infested Deepslate",
-   "tab": null,
-   "hidden": true,
-   "flammable": null,
-   "drops_todo": true,
-   "texture_resolved": "btcf:block/stone_strata_2"
   },
   {
    "name": "infested_deep_strata_stone",
@@ -3822,6 +4007,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/stone_strata_3"
   },
   {
@@ -3845,6 +4031,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "minecraft:block/cobblestone"
   },
   {
@@ -3870,6 +4057,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "minecraft:block/stone_bricks"
   },
   {
@@ -3895,6 +4083,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "minecraft:block/mossy_stone_bricks"
   },
   {
@@ -3920,6 +4109,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "minecraft:block/cracked_stone_bricks"
   },
   {
@@ -3945,6 +4135,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "minecraft:block/chiseled_stone_bricks"
   },
   {
@@ -3969,6 +4160,12 @@
    "flammable": null,
    "drops_todo": true,
    "base": null,
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 3
+    }
+   ],
    "texture_resolved": "btcf:block/grass_slab"
   },
   {
@@ -4044,6 +4241,20 @@
     20
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 3
+    },
+    {
+     "item": "minecraft:stick",
+     "count": 1
+    },
+    {
+     "item": "padding",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/white_wool"
   },
   {
@@ -4074,6 +4285,12 @@
     "blackstone",
     "deepslate",
     "stone"
+   ],
+   "bad_break": [
+    {
+     "item": "loose_cobblestone_slab",
+     "count": 1
+    }
    ],
    "texture_resolved": "minecraft:block/cobblestone"
   },
@@ -4108,6 +4325,12 @@
     "deepslate",
     "stone"
    ],
+   "bad_break": [
+    {
+     "item": "loose_stone_brick_slab",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/stone_bricks"
   },
   {
@@ -4140,35 +4363,13 @@
     "quartz",
     "stone"
    ],
+   "bad_break": [
+    {
+     "item": "loose_cobblestone_slab",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/stone"
-  },
-  {
-   "name": "mid_strata_cobblestone_stairs",
-   "bw": "midStrataCobblestoneStairs",
-   "id16": 1129,
-   "kind": "stairs",
-   "hardness": 2.0,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": false,
-   "sound": {
-    "btcf": "stone_brick",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Mid Strata Cobblestone Stairs",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": false,
-   "base": {
-    "minecraft": "cobblestone"
-   },
-   "texture_resolved": "btcf:block/cobblestone_strata_2"
   },
   {
    "name": "deep_strata_cobblestone_stairs",
@@ -4255,32 +4456,6 @@
    "texture_resolved": "btcf:block/loose_cobblestone_strata_3"
   },
   {
-   "name": "mid_strata_stone_brick_stairs",
-   "bw": "midStrataStoneBrickStairs",
-   "id16": 1133,
-   "kind": "stairs",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": false,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Mid Strata Stone Brick Stairs",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": false,
-   "base": {
-    "minecraft": "stone_bricks"
-   },
-   "texture_resolved": "btcf:block/stonebrick_strata_2"
-  },
-  {
    "name": "deep_strata_stone_brick_stairs",
    "bw": "deepStrataStoneBrickStairs",
    "id16": 1134,
@@ -4363,32 +4538,6 @@
    "texture_resolved": "btcf:block/loose_stone_brick_strata_3"
   },
   {
-   "name": "mid_strata_stone_stairs",
-   "bw": "midStrataStoneStairs",
-   "id16": 1137,
-   "kind": "stairs",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": false,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Deepslate Stairs",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": false,
-   "base": {
-    "minecraft": "stone"
-   },
-   "texture_resolved": "btcf:block/stone_strata_2"
-  },
-  {
    "name": "deep_strata_stone_stairs",
    "bw": "deepStrataStoneStairs",
    "id16": 1138,
@@ -4415,29 +4564,6 @@
    "texture_resolved": "btcf:block/stone_strata_3"
   },
   {
-   "name": "infested_mid_strata_cobblestone",
-   "bw": "infestedMidStrataCobblestone",
-   "id16": 1147,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 1.5,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": true,
-   "level": null,
-   "random_ticks": true,
-   "display": "Infested Cobbled Deepslate",
-   "tab": null,
-   "hidden": true,
-   "flammable": null,
-   "drops_todo": true,
-   "texture_resolved": "btcf:block/cobblestone_strata_2"
-  },
-  {
    "name": "infested_deepstrata_cobblestone",
    "bw": "infestedDeepstrataCobblestone",
    "id16": 1148,
@@ -4458,107 +4584,8 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/cobblestone_strata_3"
-  },
-  {
-   "name": "infested_mid_strata_stone_brick",
-   "bw": "infestedMidStrataStoneBrick",
-   "id16": 1149,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 1.5,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "stone_brick",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": true,
-   "level": null,
-   "random_ticks": true,
-   "display": "Infested Deepslate Bricks",
-   "tab": null,
-   "hidden": true,
-   "flammable": null,
-   "drops_todo": true,
-   "texture_resolved": "btcf:block/stonebrick_strata_2"
-  },
-  {
-   "name": "infested_mid_strata_mossy_stone_brick",
-   "bw": "infestedMidStrataMossyStoneBrick",
-   "id16": 1150,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 1.5,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "stone_brick",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": true,
-   "level": null,
-   "random_ticks": true,
-   "display": "Infested Mossy Deepslate Bricks",
-   "tab": null,
-   "hidden": true,
-   "flammable": null,
-   "drops_todo": true,
-   "texture_resolved": "btcf:block/stonebrick_mossy_strata_2"
-  },
-  {
-   "name": "infested_mid_strata_cracked_stone_brick",
-   "bw": "infestedMidStrataCrackedStoneBrick",
-   "id16": 1151,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 1.5,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "stone_brick",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": true,
-   "level": null,
-   "random_ticks": true,
-   "display": "Infested Cracked Deepslate Bricks",
-   "tab": null,
-   "hidden": true,
-   "flammable": null,
-   "drops_todo": true,
-   "texture_resolved": "btcf:block/stonebrick_cracked_strata_2"
-  },
-  {
-   "name": "infested_mid_strata_chiseled_stone_brick",
-   "bw": "infestedMidStrataChiseledStoneBrick",
-   "id16": 1152,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 1.5,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "stone_brick",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": true,
-   "level": null,
-   "random_ticks": true,
-   "display": "Infested Chiseled Deepslate Bricks",
-   "tab": null,
-   "hidden": true,
-   "flammable": null,
-   "drops_todo": true,
-   "texture_resolved": "btcf:block/stonebrick_carved_strata_2"
   },
   {
    "name": "infested_deep_strata_stone_brick",
@@ -4583,6 +4610,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/stonebrick_strata_3"
   },
   {
@@ -4608,6 +4636,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/stonebrick_mossy_strata_3"
   },
   {
@@ -4633,6 +4662,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/stonebrick_cracked_strata_3"
   },
   {
@@ -4658,6 +4688,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/stonebrick_carved_strata_3"
   },
   {
@@ -4851,6 +4882,16 @@
     20
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    },
+    {
+     "item": "gear",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/loom"
   },
   {
@@ -4874,6 +4915,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/sparse_loose_grass"
   },
   {
@@ -4900,6 +4947,12 @@
    "base": {
     "btcf": "loose_sparse_grass"
    },
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 3
+    }
+   ],
    "texture_resolved": "btcf:block/loose_grass_slab"
   },
   {
@@ -5030,6 +5083,12 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "oak_bark",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/hamper"
   },
   {
@@ -5056,6 +5115,12 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "spruce_bark",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/hamper"
   },
   {
@@ -5082,6 +5147,12 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "birch_bark",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/hamper"
   },
   {
@@ -5108,6 +5179,12 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "jungle_bark",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/hamper"
   },
   {
@@ -6807,7 +6884,7 @@
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
-   "name": "mid_strata_stone",
+   "name": "mossy_cobbled_deepslate",
    "bw": null,
    "id16": 1206,
    "kind": "full",
@@ -6824,59 +6901,7 @@
    "chisel": true,
    "level": 2,
    "random_ticks": false,
-   "display": "Mid Strata Stone",
-   "tab": "building",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "extra": true,
-   "texture_resolved": "btcf:block/stone_strata_2"
-  },
-  {
-   "name": "mid_strata_cobblestone",
-   "bw": null,
-   "id16": 1206,
-   "kind": "full",
-   "hardness": 4.0,
-   "resistance": 12.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "stone",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": true,
-   "level": 2,
-   "random_ticks": false,
-   "display": "Mid Strata Cobblestone",
-   "tab": "building",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "extra": true,
-   "texture_resolved": "btcf:block/cobblestone_strata_2"
-  },
-  {
-   "name": "mid_strata_mossy_cobblestone",
-   "bw": null,
-   "id16": 1206,
-   "kind": "full",
-   "hardness": 4.0,
-   "resistance": 12.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "stone",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": true,
-   "level": 2,
-   "random_ticks": false,
-   "display": "Mid Strata Mossy Cobblestone",
+   "display": "Mossy Cobbled Deepslate",
    "tab": "building",
    "hidden": false,
    "flammable": null,
@@ -6885,7 +6910,7 @@
    "texture_resolved": "btcf:block/cobblestone_mossy_strata_2"
   },
   {
-   "name": "mid_strata_stone_bricks",
+   "name": "mossy_deepslate_bricks",
    "bw": null,
    "id16": 1206,
    "kind": "full",
@@ -6902,59 +6927,7 @@
    "chisel": true,
    "level": 2,
    "random_ticks": false,
-   "display": "Mid Strata Stone Bricks",
-   "tab": "building",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_strata_2"
-  },
-  {
-   "name": "mid_strata_cracked_stone_bricks",
-   "bw": null,
-   "id16": 1206,
-   "kind": "full",
-   "hardness": 4.0,
-   "resistance": 12.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "stone",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": true,
-   "level": 2,
-   "random_ticks": false,
-   "display": "Mid Strata Cracked Stone Bricks",
-   "tab": "building",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_cracked_strata_2"
-  },
-  {
-   "name": "mid_strata_mossy_stone_bricks",
-   "bw": null,
-   "id16": 1206,
-   "kind": "full",
-   "hardness": 4.0,
-   "resistance": 12.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "stone",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": true,
-   "level": 2,
-   "random_ticks": false,
-   "display": "Mid Strata Mossy Stone Bricks",
+   "display": "Mossy Deepslate Bricks",
    "tab": "building",
    "hidden": false,
    "flammable": null,
@@ -6963,111 +6936,7 @@
    "texture_resolved": "btcf:block/stonebrick_mossy_strata_2"
   },
   {
-   "name": "mid_strata_chiseled_stone_bricks",
-   "bw": null,
-   "id16": 1206,
-   "kind": "full",
-   "hardness": 4.0,
-   "resistance": 12.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "stone",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": true,
-   "level": 2,
-   "random_ticks": false,
-   "display": "Mid Strata Chiseled Stone Bricks",
-   "tab": "building",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_carved_strata_2"
-  },
-  {
-   "name": "mid_strata_stone_slab",
-   "bw": null,
-   "id16": 1216,
-   "kind": "slab",
-   "hardness": 4.0,
-   "resistance": 12.0,
-   "light": 0,
-   "opaque": false,
-   "sound": {
-    "btcf": "stone",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Mid Strata Stone Slab",
-   "tab": "building",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "extra": true,
-   "texture_resolved": "btcf:block/stone_strata_2"
-  },
-  {
-   "name": "mid_strata_cobblestone_slab",
-   "bw": null,
-   "id16": 1216,
-   "kind": "slab",
-   "hardness": 4.0,
-   "resistance": 12.0,
-   "light": 0,
-   "opaque": false,
-   "sound": {
-    "btcf": "stone",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Mid Strata Cobblestone Slab",
-   "tab": "building",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "extra": true,
-   "texture_resolved": "btcf:block/cobblestone_strata_2"
-  },
-  {
-   "name": "mid_strata_stone_brick_slab",
-   "bw": null,
-   "id16": 1216,
-   "kind": "slab",
-   "hardness": 4.0,
-   "resistance": 12.0,
-   "light": 0,
-   "opaque": false,
-   "sound": {
-    "btcf": "stone",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Mid Strata Stone Brick Slab",
-   "tab": "building",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_strata_2"
-  },
-  {
-   "name": "mid_strata_cobblestone_wall",
+   "name": "mossy_cobbled_deepslate_wall",
    "bw": null,
    "id16": 1210,
    "kind": "wall",
@@ -7082,31 +6951,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Mid Strata Cobblestone Wall",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "extra": true,
-   "texture_resolved": "btcf:block/cobblestone_strata_2"
-  },
-  {
-   "name": "mid_strata_mossy_cobblestone_wall",
-   "bw": null,
-   "id16": 1210,
-   "kind": "wall",
-   "hardness": 2.0,
-   "resistance": 2.0,
-   "light": 0,
-   "opaque": false,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Mid Strata Mossy Cobblestone Wall",
+   "display": "Mossy Cobbled Deepslate Wall",
    "tab": "decoration",
    "hidden": false,
    "flammable": null,
@@ -7115,7 +6960,7 @@
    "texture_resolved": "btcf:block/cobblestone_mossy_strata_2"
   },
   {
-   "name": "loose_mid_strata_cobblestone",
+   "name": "loose_cobbled_deepslate",
    "bw": null,
    "id16": 1021,
    "kind": "falling",
@@ -7130,7 +6975,7 @@
    "chisel": true,
    "level": null,
    "random_ticks": true,
-   "display": "Loose Mid Strata Cobblestone",
+   "display": "Loose Cobbled Deepslate",
    "tab": "building",
    "hidden": false,
    "flammable": null,
@@ -7139,7 +6984,7 @@
    "texture_resolved": "btcf:block/loose_cobblestone_strata_2"
   },
   {
-   "name": "loose_mid_strata_cobblestone_slab",
+   "name": "loose_cobbled_deepslate_slab",
    "bw": null,
    "id16": 1022,
    "kind": "slab",
@@ -7154,7 +6999,7 @@
    "chisel": true,
    "level": null,
    "random_ticks": false,
-   "display": "Loose Mid Strata Cobblestone Slab",
+   "display": "Loose Cobbled Deepslate Slab",
    "tab": "building",
    "hidden": false,
    "flammable": null,
@@ -7163,7 +7008,7 @@
    "texture_resolved": "btcf:block/loose_cobblestone_strata_2"
   },
   {
-   "name": "loose_mid_strata_stone_brick",
+   "name": "loose_deepslate_brick",
    "bw": null,
    "id16": 1070,
    "kind": "falling",
@@ -7180,7 +7025,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": true,
-   "display": "Loose Mid Strata Stone Brick",
+   "display": "Loose Deepslate Brick",
    "tab": "building",
    "hidden": false,
    "flammable": null,
@@ -7189,7 +7034,7 @@
    "texture_resolved": "btcf:block/loose_stone_brick_strata_2"
   },
   {
-   "name": "loose_mid_strata_stone_brick_slab",
+   "name": "loose_deepslate_brick_slab",
    "bw": null,
    "id16": 1071,
    "kind": "slab",
@@ -7206,7 +7051,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Loose Mid Strata Stone Brick Slab",
+   "display": "Loose Deepslate Brick Slab",
    "tab": "building",
    "hidden": false,
    "flammable": null,
@@ -9063,6 +8908,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -9102,6 +8953,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -9157,6 +9014,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -9196,6 +9059,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -10723,6 +10592,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -10762,6 +10637,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -10817,6 +10698,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -10856,6 +10743,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -10895,6 +10788,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -10934,6 +10833,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -10989,6 +10894,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -11036,6 +10947,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -11075,6 +10992,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11114,6 +11037,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11169,6 +11098,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11208,6 +11143,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11247,6 +11188,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11286,6 +11233,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11341,6 +11294,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11388,6 +11347,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11427,6 +11392,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -11466,6 +11437,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -11521,6 +11498,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -11560,6 +11543,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -11599,6 +11588,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -11638,6 +11633,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -11693,6 +11694,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -11740,6 +11747,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -12275,6 +12288,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -12314,6 +12333,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -12369,6 +12394,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -12416,6 +12447,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -12455,6 +12492,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -12494,6 +12537,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -12549,6 +12598,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -12588,6 +12643,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -12627,6 +12688,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -12666,6 +12733,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -12721,6 +12794,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -12768,10 +12847,16 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
-   "name": "mid_strata_stone_brick_siding",
+   "name": "deepslate_brick_siding",
    "bw": "midStrataStoneBrickSidingAndCorner",
    "id16": 1139,
    "kind": "part",
@@ -12786,7 +12871,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Mid Strata Stone Brick Siding",
+   "display": "Deepslate Brick Siding",
    "tab": "decoration",
    "hidden": false,
    "flammable": null,
@@ -12804,10 +12889,10 @@
     ]
    ],
    "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_strata_2"
+   "texture_resolved": "minecraft:block/deepslate_bricks"
   },
   {
-   "name": "mid_strata_stone_brick_corner",
+   "name": "deepslate_brick_corner",
    "bw": "midStrataStoneBrickSidingAndCorner",
    "id16": 1139,
    "kind": "part",
@@ -12822,7 +12907,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Mid Strata Stone Brick Corner",
+   "display": "Deepslate Brick Corner",
    "tab": "decoration",
    "hidden": false,
    "flammable": null,
@@ -12840,10 +12925,10 @@
     ]
    ],
    "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_strata_2"
+   "texture_resolved": "minecraft:block/deepslate_bricks"
   },
   {
-   "name": "mid_strata_stone_brick_bench",
+   "name": "deepslate_brick_bench",
    "bw": "midStrataStoneBrickSidingAndCorner",
    "id16": 1139,
    "kind": "part",
@@ -12858,7 +12943,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Mid Strata Stone Brick Bench",
+   "display": "Deepslate Brick Bench",
    "tab": "decoration",
    "hidden": false,
    "flammable": null,
@@ -12892,46 +12977,10 @@
     ]
    ],
    "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_strata_2"
+   "texture_resolved": "minecraft:block/deepslate_bricks"
   },
   {
-   "name": "mid_strata_stone_brick_wall",
-   "bw": "midStrataStoneBrickSidingAndCorner",
-   "id16": 1139,
-   "kind": "part",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": false,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Mid Strata Stone Brick Decorative Wall",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "shape": "wall",
-   "orient": "horiz4",
-   "boxes": [
-    [
-     0,
-     0,
-     4,
-     16,
-     16,
-     12
-    ]
-   ],
-   "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_strata_2"
-  },
-  {
-   "name": "mid_strata_stone_brick_moulding",
+   "name": "deepslate_brick_moulding",
    "bw": "midStrataStoneBrickMouldingAndDecorative",
    "id16": 1140,
    "kind": "part",
@@ -12946,7 +12995,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Mid Strata Stone Brick Moulding",
+   "display": "Deepslate Brick Moulding",
    "tab": "decoration",
    "hidden": false,
    "flammable": null,
@@ -12964,10 +13013,10 @@
     ]
    ],
    "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_strata_2"
+   "texture_resolved": "minecraft:block/deepslate_bricks"
   },
   {
-   "name": "mid_strata_stone_brick_column",
+   "name": "deepslate_brick_column",
    "bw": "midStrataStoneBrickMouldingAndDecorative",
    "id16": 1140,
    "kind": "part",
@@ -12982,7 +13031,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Mid Strata Stone Brick Column",
+   "display": "Deepslate Brick Column",
    "tab": "decoration",
    "hidden": false,
    "flammable": null,
@@ -13000,10 +13049,10 @@
     ]
    ],
    "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_strata_2"
+   "texture_resolved": "minecraft:block/deepslate_bricks"
   },
   {
-   "name": "mid_strata_stone_brick_pedestal",
+   "name": "deepslate_brick_pedestal",
    "bw": "midStrataStoneBrickMouldingAndDecorative",
    "id16": 1140,
    "kind": "part",
@@ -13018,7 +13067,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Mid Strata Stone Brick Pedestal",
+   "display": "Deepslate Brick Pedestal",
    "tab": "decoration",
    "hidden": false,
    "flammable": null,
@@ -13052,10 +13101,10 @@
     ]
    ],
    "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_strata_2"
+   "texture_resolved": "minecraft:block/deepslate_bricks"
   },
   {
-   "name": "mid_strata_stone_brick_table",
+   "name": "deepslate_brick_table",
    "bw": "midStrataStoneBrickMouldingAndDecorative",
    "id16": 1140,
    "kind": "part",
@@ -13070,7 +13119,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Mid Strata Stone Brick Table",
+   "display": "Deepslate Brick Table",
    "tab": "decoration",
    "hidden": false,
    "flammable": null,
@@ -13096,7 +13145,7 @@
     ]
    ],
    "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_strata_2"
+   "texture_resolved": "minecraft:block/deepslate_bricks"
   },
   {
    "name": "deep_strata_stone_brick_siding",
@@ -13427,7 +13476,7 @@
    "texture_resolved": "btcf:block/stonebrick_strata_3"
   },
   {
-   "name": "mid_strata_stone_siding",
+   "name": "deepslate_siding",
    "bw": "midStrataStoneSidingAndCorner",
    "id16": 1141,
    "kind": "part",
@@ -13442,7 +13491,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Mid Strata Stone Siding",
+   "display": "Deepslate Siding",
    "tab": "decoration",
    "hidden": false,
    "flammable": null,
@@ -13460,10 +13509,10 @@
     ]
    ],
    "extra": true,
-   "texture_resolved": "btcf:block/stone_strata_2"
+   "texture_resolved": "minecraft:block/polished_deepslate"
   },
   {
-   "name": "mid_strata_stone_corner",
+   "name": "deepslate_corner",
    "bw": "midStrataStoneSidingAndCorner",
    "id16": 1141,
    "kind": "part",
@@ -13478,7 +13527,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Mid Strata Stone Corner",
+   "display": "Deepslate Corner",
    "tab": "decoration",
    "hidden": false,
    "flammable": null,
@@ -13496,10 +13545,10 @@
     ]
    ],
    "extra": true,
-   "texture_resolved": "btcf:block/stone_strata_2"
+   "texture_resolved": "minecraft:block/polished_deepslate"
   },
   {
-   "name": "mid_strata_stone_bench",
+   "name": "deepslate_bench",
    "bw": "midStrataStoneSidingAndCorner",
    "id16": 1141,
    "kind": "part",
@@ -13514,7 +13563,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Mid Strata Stone Bench",
+   "display": "Deepslate Bench",
    "tab": "decoration",
    "hidden": false,
    "flammable": null,
@@ -13548,46 +13597,10 @@
     ]
    ],
    "extra": true,
-   "texture_resolved": "btcf:block/stone_strata_2"
+   "texture_resolved": "minecraft:block/polished_deepslate"
   },
   {
-   "name": "mid_strata_stone_wall",
-   "bw": "midStrataStoneSidingAndCorner",
-   "id16": 1141,
-   "kind": "part",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": false,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Mid Strata Stone Decorative Wall",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "shape": "wall",
-   "orient": "horiz4",
-   "boxes": [
-    [
-     0,
-     0,
-     4,
-     16,
-     16,
-     12
-    ]
-   ],
-   "extra": true,
-   "texture_resolved": "btcf:block/stone_strata_2"
-  },
-  {
-   "name": "mid_strata_stone_moulding",
+   "name": "deepslate_moulding",
    "bw": "midStrataStoneMouldingAndDecorative",
    "id16": 1142,
    "kind": "part",
@@ -13602,7 +13615,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Mid Strata Stone Moulding",
+   "display": "Deepslate Moulding",
    "tab": "decoration",
    "hidden": false,
    "flammable": null,
@@ -13620,10 +13633,10 @@
     ]
    ],
    "extra": true,
-   "texture_resolved": "btcf:block/stone_strata_2"
+   "texture_resolved": "minecraft:block/polished_deepslate"
   },
   {
-   "name": "mid_strata_stone_column",
+   "name": "deepslate_column",
    "bw": "midStrataStoneMouldingAndDecorative",
    "id16": 1142,
    "kind": "part",
@@ -13638,7 +13651,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Mid Strata Stone Column",
+   "display": "Deepslate Column",
    "tab": "decoration",
    "hidden": false,
    "flammable": null,
@@ -13656,10 +13669,10 @@
     ]
    ],
    "extra": true,
-   "texture_resolved": "btcf:block/stone_strata_2"
+   "texture_resolved": "minecraft:block/polished_deepslate"
   },
   {
-   "name": "mid_strata_stone_pedestal",
+   "name": "deepslate_pedestal",
    "bw": "midStrataStoneMouldingAndDecorative",
    "id16": 1142,
    "kind": "part",
@@ -13674,7 +13687,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Mid Strata Stone Pedestal",
+   "display": "Deepslate Pedestal",
    "tab": "decoration",
    "hidden": false,
    "flammable": null,
@@ -13708,10 +13721,10 @@
     ]
    ],
    "extra": true,
-   "texture_resolved": "btcf:block/stone_strata_2"
+   "texture_resolved": "minecraft:block/polished_deepslate"
   },
   {
-   "name": "mid_strata_stone_table",
+   "name": "deepslate_table",
    "bw": "midStrataStoneMouldingAndDecorative",
    "id16": 1142,
    "kind": "part",
@@ -13726,7 +13739,7 @@
    "chisel": false,
    "level": null,
    "random_ticks": false,
-   "display": "Mid Strata Stone Table",
+   "display": "Deepslate Table",
    "tab": "decoration",
    "hidden": false,
    "flammable": null,
@@ -13752,7 +13765,7 @@
     ]
    ],
    "extra": true,
-   "texture_resolved": "btcf:block/stone_strata_2"
+   "texture_resolved": "minecraft:block/polished_deepslate"
   },
   {
    "name": "deep_strata_stone_siding",

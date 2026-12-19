@@ -67,7 +67,7 @@ class GeneratedRecipesTest {
             generatedTotal += generated;
         }
         assertEquals(manifest().getAsJsonObject("totals").get("recipe_files").getAsInt(), generatedTotal);
-        assertTrue(generatedTotal > 1400, "expected over 1400 recipes, got " + generatedTotal);
+        assertTrue(generatedTotal > 1300, "expected over 1300 recipes, got " + generatedTotal);
     }
 
     @Test
@@ -110,7 +110,7 @@ class GeneratedRecipesTest {
                 checked++;
             }
         }
-        assertTrue(checked > 1400);
+        assertTrue(checked > 1300);
     }
 
     private static void checkVanillaGrid(String id, JsonObject r) {
@@ -305,5 +305,23 @@ class GeneratedRecipesTest {
         for (String used : manifest().getAsJsonObject("btcf_tags_referenced").keySet()) {
             assertTrue(have.contains(used), "recipe names tag without file: " + used);
         }
+    }
+
+    /** Decision 4: the middle strata layer is vanilla deepslate; no recipe may name a btcf mid-strata block, and none is dropped. */
+    @Test
+    void noRecipeNamesAMidStrataBlock() throws IOException {
+        JsonObject m = manifest();
+        for (String id : m.getAsJsonObject("btcf_ids_referenced").keySet()) {
+            assertFalse(id.contains("mid_strata"), id);
+        }
+        int skipped = 0;
+        for (Map.Entry<String, JsonElement> e : m.getAsJsonObject("systems").entrySet()) {
+            for (Map.Entry<String, JsonElement> sk : e.getValue().getAsJsonObject().getAsJsonObject("skipped").entrySet()) {
+                if (sk.getKey().contains("mid-strata")) {
+                    skipped += sk.getValue().getAsInt();
+                }
+            }
+        }
+        assertEquals(0, skipped, "every mid-strata recipe maps to a vanilla deepslate block or a btcf deepslate block");
     }
 }

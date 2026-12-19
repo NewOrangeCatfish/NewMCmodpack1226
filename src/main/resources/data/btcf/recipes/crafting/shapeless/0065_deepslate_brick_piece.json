@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:loose_deepslate_brick_slab"
+  }
+ ],
+ "result": {
+  "item": "btcf:deepslate_brick_piece",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneBrickRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_brick_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_deepslate_brick_slab"
+  }
+ ]
+}
