@@ -548,4 +548,30 @@ public class EndgameFollowupGameTests {
         h.assertTrue(BtcfItems.get("soul_flux").isFoil(new ItemStack(BtcfItems.get("soul_flux"))), "soul flux glows");
         h.succeed();
     }
+
+    @GameTest(template = "arena", batch = B)
+    public static void infusedSkullIsMadeFromUrnFluxAndWitherSkullAndIsTheWitherHead(GameTestHelper h) {
+        var id = new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "infused_skull");
+        var recipe = h.getLevel().getRecipeManager().byKey(id);
+        h.assertTrue(recipe.isPresent(), "recipe btcf:infused_skull is loaded");
+        var r = recipe.get();
+        h.assertTrue(r.getResultItem(h.getLevel().registryAccess()).is(EndgameRegistry.INFUSED_SKULL_ITEM.get()), "it makes the infused skull");
+        var in = r.getIngredients();
+        h.assertTrue(in.size() == 3 && in.stream().anyMatch(g -> g.test(new ItemStack(EndgameRegistry.soulUrn())))
+                && in.stream().anyMatch(g -> g.test(new ItemStack(BtcfItems.get("soul_flux"))))
+                && in.stream().anyMatch(g -> g.test(new ItemStack(Items.WITHER_SKELETON_SKULL))), "soul urn, soul flux and a wither skeleton skull");
+        h.assertTrue(!in.stream().anyMatch(g -> g.test(new ItemStack(Items.SKELETON_SKULL))), "a plain skull does not do");
+        h.setBlock(new BlockPos(2, 1, 2), EndgameRegistry.INFUSED_SKULL.get());
+        h.assertBlock(new BlockPos(2, 1, 2), b -> b == EndgameRegistry.INFUSED_SKULL.get(), "placed");
+        h.assertTrue(EndgameRegistry.INFUSED_SKULL_ITEM.get().isFoil(new ItemStack(EndgameRegistry.INFUSED_SKULL_ITEM.get())), "glows");
+        // a plain wither skull row is no longer a wither head
+        BlockPos mid = new BlockPos(3, 4, 5);
+        for (int dz = -1; dz <= 1; dz++) {
+            h.setBlock(mid.offset(0, -1, dz), Blocks.BONE_BLOCK);
+            h.setBlock(mid.offset(0, 0, dz), Blocks.WITHER_SKELETON_SKULL);
+        }
+        h.setBlock(mid.offset(0, -2, 0), Blocks.BONE_BLOCK);
+        h.assertTrue(!io.github.neworangecatfish.btcf.endgame.soul.SoulStructures.attempt(h.getLevel(), h.absolutePos(mid.offset(0, -2, 0))), "plain wither skulls do not build a wither");
+        h.succeed();
+    }
 }

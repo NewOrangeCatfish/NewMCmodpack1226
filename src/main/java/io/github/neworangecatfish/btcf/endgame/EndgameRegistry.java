@@ -59,6 +59,16 @@ public final class EndgameRegistry {
     public static final RegistryObject<Block> BLIGHT = BLOCKS.register("blight", () -> new io.github.neworangecatfish.btcf.endgame.blight.BlightBlock(
             io.github.neworangecatfish.btcf.endgame.blight.BlightBlock.defaultProperties()));
 
+    /** BTW skull type 5. Bound to the wither build in {@link io.github.neworangecatfish.btcf.endgame.soul.SoulStructures}. */
+    public static final RegistryObject<Block> INFUSED_SKULL = BLOCKS.register("infused_skull", () -> new InfusedSkullBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.0F).sound(SoundType.BONE_BLOCK).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+    public static final RegistryObject<Item> INFUSED_SKULL_ITEM = ITEMS.register("infused_skull", () -> new BlockItem(INFUSED_SKULL.get(), new Item.Properties()) {
+        @Override
+        public boolean isFoil(net.minecraft.world.item.ItemStack stack) {
+            return true;
+        }
+    });
+
     public static final RegistryObject<MobEffect> FORTUNE = EFFECTS.register("fortune", () -> new BeaconPotionEffect(14270531));
     public static final RegistryObject<MobEffect> LOOTING = EFFECTS.register("looting", () -> new BeaconPotionEffect(9643043));
     public static final RegistryObject<MobEffect> TRUE_SIGHT = EFFECTS.register("true_sight", () -> new BeaconPotionEffect(14270531));
@@ -159,6 +169,7 @@ public final class EndgameRegistry {
         if (e.getTabKey().equals(materials)) {
             for (Enchantment en : ForgeRegistries.ENCHANTMENTS) e.accept(ArcaneScrollItem.of(arcaneScroll(), en));
             e.accept(BEACON_ITEM.get());
+            e.accept(INFUSED_SKULL_ITEM.get());
         }
     }
 }
