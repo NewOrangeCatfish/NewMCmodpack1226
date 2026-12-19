@@ -221,13 +221,22 @@ def tag(path, values):
     write(os.path.join(DATA, path + ".json"), {"replace": False, "values": values})
 
 
+OPT = lambda i: {"id": i, "required": False}
 tag("tags/blocks/saw_drops_as_item", ["#minecraft:leaves"])
 tag("tags/blocks/breaks_saw", [])
 tag("tags/blocks/saw_chopping_block_clean", ["btcf:chopping_block"])
 tag("tags/blocks/saw_chopping_block_dirty", ["btcf:chopping_block_dirty"])
-tag("tags/blocks/block_dispenser_collects", ["#minecraft:sand", "minecraft:gravel", "minecraft:dirt", "minecraft:coarse_dirt"])
+tag("tags/blocks/block_dispenser_keeps", ["minecraft:bedrock", OPT("btcf:cement"), OPT("btcf:placed_cement_bucket")])
+tag("tags/blocks/block_dispenser_destroys", [OPT("btcf:lava_pillow")])
+tag("tags/items/block_dispenser_throws", ["minecraft:egg", "minecraft:snowball", "minecraft:arrow", "minecraft:spectral_arrow",
+    "minecraft:tipped_arrow", "minecraft:splash_potion", "minecraft:lingering_potion", "minecraft:experience_bottle",
+    "minecraft:fire_charge", "minecraft:ender_pearl"]
+    + [OPT("btcf:" + i) for i in ("soul_urn", "dynamite", "broadhead_arrow", "rotten_arrow", "nether_sludge")])
 tag("tags/blocks/buddy_ignores", ["btcf:buddy_block", "minecraft:redstone_wire", "btcf:detector_logic"])
 tag("tags/blocks/turntable_ignores", ["btcf:detector_logic"])
+tag("tags/blocks/turntable_transmits_vertically", ["#minecraft:stairs", "btcf:saw", "btcf:lens", "btcf:light_block", "btcf:companion_cube"]
+    + [OPT(i) for i in ("btcf:platform", "btcf:soulforge", "btcf:unfired_clay", "btcf:nether_sludge_block")])
+tag("tags/blocks/turntable_swings_around", [])
 pick = ["btcf:light_block", "btcf:millstone", "btcf:turntable", "btcf:block_dispenser", "btcf:detector_block", "btcf:lens", "btcf:buddy_block"]
 axe = ["btcf:saw", "btcf:hopper"]
 for name, values in (("pickaxe", pick), ("axe", axe)):  # shared tags: add our ids, keep the others
