@@ -1,21 +1,22 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
-  "particle": "minecraft:block/sandstone",
-  "side": "minecraft:block/sandstone",
+  "particle": "btcf:block/sandstone_column",
+  "side": "btcf:block/sandstone_column",
   "top": "minecraft:block/sandstone",
   "bottom": "minecraft:block/sandstone"
  },
  "elements": [
   {
    "from": [
-    4,
+    3,
     0,
-    4
+    3
    ],
    "to": [
-    12,
+    13,
     16,
-    12
+    13
    ],
    "faces": {
     "down": {

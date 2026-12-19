@@ -1,4 +1,5 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
   "side": "btcf:block/axle",
   "end": "btcf:block/axle_end",

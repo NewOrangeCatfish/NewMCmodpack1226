@@ -1,6 +1,7 @@
 {
-  "textures": {
-    "particle": "btcf:block/detector_block_top"
-  },
-  "elements": []
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "btcf:block/detector_block_top"
+ },
+ "elements": []
 }

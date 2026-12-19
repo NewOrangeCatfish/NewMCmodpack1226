@@ -1,21 +1,22 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
-  "particle": "minecraft:block/jungle_planks",
-  "side": "minecraft:block/jungle_planks",
+  "particle": "btcf:block/jungle_column",
+  "side": "btcf:block/jungle_column",
   "top": "minecraft:block/jungle_planks",
   "bottom": "minecraft:block/jungle_planks"
  },
  "elements": [
   {
    "from": [
-    4,
+    3,
     0,
-    4
+    3
    ],
    "to": [
-    12,
+    13,
     16,
-    12
+    13
    ],
    "faces": {
     "down": {

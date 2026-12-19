@@ -40,12 +40,19 @@ The BTW machines keep their tested block entities (`TurntableBlockEntity`, `Mech
 7. Craft the saw advancement with `create:mechanical_saw`; the BTW saw recipe is gone and the saw is missing from the creative tab; the saw advancement children (chest, hopper, turntable) still unlock.
 8. Remove Create and load the same world: hoppers, turntables and pulleys come back as plain BTW machines with their contents.
 
+## Round 2 (owner answers 2026-12-20: replace BTW axles, hemp rope in gearboxes, drawn shafts)
+
+- **BTW axle network off with Create:** recipes `0137_axle`, `0138_gear_box`, `0139_redstone_clutch`, `0197_water_wheel`, `0199_windmill`, `0218_vertical_windmill` are switched off by the Create pack, and axle, gear box, clutch, hand crank, windmills and water wheel are hidden from the creative tabs (`PowerRegistry`). The blocks stay registered so old worlds load. Sail recipes stay (sails are boat parts). Advancements `craft_windmill` (Create windmill bearing) and `craft_water_wheel` (Create water wheel) watch the Create items, parents untouched. The farmer buys the Create water wheel.
+- **Hemp rope in Create gearboxes:** Create's `gearbox` (`" C ","CBC","RCR"`) and `vertical_gearbox` (`"C C","RBR","C C"`) now need two `btcf:rope` (R); B is the andesite casing, C a cogwheel. Create's own 1 to 1 conversion recipes (gearbox to vertical gearbox and back) are untouched, so the swap works.
+- **Create shafts power the other BTW machines** (bellows, vessel, loom, screw pump, arcane vessel, legacy mill stone and saw): `power.MechPower.shaftSource` is a hook (null without Create), `create.kinetic.CreateShafts` installs it. A running Create shaft that points at the machine (any `IRotate` with `hasShaftTowards`, speed 4 RPM or more, not overstressed) powers it. Create does not tell neighbours about speed changes, so such machines go on a watch list and are nudged every 10 ticks when the answer changes. These machines add no stress to the network.
+- **Drawn shafts:** hosted hopper, turntable and pulley draw a 4 pixel spinning Create shaft stub out of every shaft side (`HostShaftRenderer`, `HostShaftVisual`, model `btcf:block/shaft_stub` using Create's own shaft textures by name, nothing copied). Their BTW models are solid, so a shaft inside would never show; the stub sticks out of the face (it overlaps a neighbouring Create shaft, same texture).
+- (ran) `./gradlew build` green, 418 JUnit tests (4 new in `CreatePackTest`). New GameTest `extraShaftSourcePowersAConsumer` (fake shaft source turns an indicator on and off).
+- (unknown) With Create loaded: the Create recipe override of `create:gearbox`, the stub rendering, and the shaft source against a real Create shaft. Playtest: craft a gearbox (rope needed), put a stone crank next to a bellows or loom and click, look at the three machines for the stubs, check the old BTW axle items are gone from the creative tab.
+
 ## Not done, and choices to confirm
 
-- The three hosted machines show no rotating shaft of their own (the BTW models are kept). Add a half-shaft renderer if wanted.
 - No wrench rotation support for the hopper and pulley axis, no Create goggle stats for them beyond Create's default.
 - Hand crank sound is off for our cranks. Mineable tags for the new blocks are not added (they break by hand).
-- The BTW axle network still exists for bellows, vessels and the other BTW machines. Converting those is a separate decision.
+- The BTW machines on a Create shaft (bellows, loom and so on) run for free, no stress. If you want them to cost stress, they need the host treatment of the hopper.
 - The butcher bought a BTW saw for 2 emeralds (he buys, he does not sell). With Create he buys `create:mechanical_saw` instead (pack file `btcf_trades/butcher.json`). Placed BTW saws still work.
 - Mekanism: no Java needed beyond the dynamo (FE is Mekanism's native input). The blueprint gate, infuser recipe and advancements are the tech tree pack from before.
-- Tech tree work is not merged into `dev` without the owner's approval.

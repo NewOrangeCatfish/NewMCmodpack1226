@@ -1,21 +1,22 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
-  "particle": "minecraft:block/nether_bricks",
-  "side": "minecraft:block/nether_bricks",
+  "particle": "btcf:block/nether_brick_column",
+  "side": "btcf:block/nether_brick_column",
   "top": "minecraft:block/nether_bricks",
   "bottom": "minecraft:block/nether_bricks"
  },
  "elements": [
   {
    "from": [
-    4,
+    3,
     0,
-    4
+    3
    ],
    "to": [
-    12,
+    13,
     16,
-    12
+    13
    ],
    "faces": {
     "down": {

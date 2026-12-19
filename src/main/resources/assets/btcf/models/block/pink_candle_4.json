@@ -1,4 +1,5 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
   "t": "btcf:block/pink_candle",
   "particle": "btcf:block/pink_candle"

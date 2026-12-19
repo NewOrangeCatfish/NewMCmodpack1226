@@ -1,19 +1,7 @@
 {
  "variants": {
-  "facing=north": {
+  "": {
    "model": "btcf:block/jungle_bench"
-  },
-  "facing=east": {
-   "model": "btcf:block/jungle_bench",
-   "y": 90
-  },
-  "facing=south": {
-   "model": "btcf:block/jungle_bench",
-   "y": 180
-  },
-  "facing=west": {
-   "model": "btcf:block/jungle_bench",
-   "y": 270
   }
  }
 }

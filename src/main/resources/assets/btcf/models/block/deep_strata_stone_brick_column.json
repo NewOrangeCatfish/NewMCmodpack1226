@@ -1,21 +1,22 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
-  "particle": "btcf:block/stonebrick_strata_3",
-  "side": "btcf:block/stonebrick_strata_3",
+  "particle": "btcf:block/stonebrick_column_strata_3",
+  "side": "btcf:block/stonebrick_column_strata_3",
   "top": "btcf:block/stonebrick_strata_3",
   "bottom": "btcf:block/stonebrick_strata_3"
  },
  "elements": [
   {
    "from": [
-    4,
+    3,
     0,
-    4
+    3
    ],
    "to": [
-    12,
+    13,
     16,
-    12
+    13
    ],
    "faces": {
     "down": {
