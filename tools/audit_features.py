@@ -560,9 +560,6 @@ CLASS_RULES = [
 # BTW tile entity and container classes whose counterpart exists under another name: BTW class -> (our class, owner).
 # Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
 PORTED_AS = {
-    "btw.block.blocks.ButtonBlockStone": ("VanillaBlockRules", "blocks", "ported-differently", "vanilla stone button (the pickaxe is its effective tool in vanilla too)"),
-    "btw.block.blocks.ButtonBlockWood": ("VanillaBlockRules", "blocks", "ported-differently", "vanilla wooden button; BTW's buoyancy (it floats in water) is not ported"),
-    "btw.block.blocks.BrickBlock": ("VanillaBlockRules", "blocks", "ported-differently", "vanilla bricks with a loot table that drops the loose brick block (tools/gen_vanilla_block_rules.py); mortar is applied by the cooking thread's MortarApplication"),
     "btw.block.blocks.OvenBlock": ("OvenBlock", "cooking"),
     "btw.block.blocks.PotatoBlock": ("FarmSetup", "blocks", "ported-differently", "vanilla potato crop with BTW's drops (nothing until grown, 1 potato and 1 in 3 a second) as a loot table; daily growth is not applied to potatoes"),
     "btw.item.items.BucketItemMilk": ("FoodRules", "cooking", "ported-differently", "vanilla milk bucket; the BTW hunger points (6, 0.25) are added in FoodRules.drankMilk, chocolate milk (9) in ChocolateMilkBucketItem"),
