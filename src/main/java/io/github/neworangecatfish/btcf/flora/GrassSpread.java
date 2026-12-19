@@ -38,7 +38,7 @@ public final class GrassSpread {
         if (level.getBlockState(pos) != state) return;
         if (!canSpread(level, pos)) return;
         BlockPos target = pos.offset(random.nextInt(3) - 1, random.nextInt(5) - 3, random.nextInt(3) - 1);
-        spreadInto(level, target, grass ? BtcfBlocks.get("loose_sparse_grass").defaultBlockState() : Blocks.MYCELIUM.defaultBlockState());
+        spreadInto(level, target, grass ? BtcfBlocks.get("loose_sparse_grass").defaultBlockState() : BtcfBlocks.get("sparse_mycelium").defaultBlockState());
     }
 
     /** Turns loose dirt at the position into the given block when the block above lets it grow. */
@@ -61,5 +61,16 @@ public final class GrassSpread {
             }
             if (random.nextInt(12) == 0) level.setBlockAndUpdate(pos, Blocks.GRASS_BLOCK.defaultBlockState());
         }
+    }
+
+    /** Random tick of sparse mycelium: dies back to dirt in the dark, spreads onto loose dirt, and grows into mycelium (1 in 4). */
+    public static void tickSparseMycelium(ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!canSurvive(level, pos)) {
+            level.setBlockAndUpdate(pos, Blocks.DIRT.defaultBlockState());
+            return;
+        }
+        spreadInto(level, pos.offset(random.nextInt(3) - 1, random.nextInt(5) - 3, random.nextInt(3) - 1),
+                BtcfBlocks.get("sparse_mycelium").defaultBlockState());
+        if (random.nextInt(4) == 0) level.setBlockAndUpdate(pos, Blocks.MYCELIUM.defaultBlockState());
     }
 }

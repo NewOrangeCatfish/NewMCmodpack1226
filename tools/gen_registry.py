@@ -347,7 +347,7 @@ def loot_table(spec, n, drop_item, k):
     if n in GD.CROPS or n in GD.SINGLE_PLANTS:
         return crop_loot(n)
     drop_item = GD.DROP_ITEM_OVERRIDE.get(n, drop_item)
-    own = {"type": "minecraft:item", "name": "btcf:" + drop_item}
+    own = {"type": "minecraft:item", "name": drop_item if ":" in drop_item else "btcf:" + drop_item}
     if k == "slab":
         own["functions"] = [{"function": "minecraft:set_count", "count": 2, "add": False,
             "conditions": [{"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {"type": "double"}}]}]
@@ -1266,6 +1266,8 @@ def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import gen_log_models
     gen_log_models.main()
+    import gen_automation_models
+    gen_automation_models.main()
 
     # ---- sounds
     sdirs = sorted({b["sound"]["btcf"] for b in blocks if "btcf" in b["sound"]})

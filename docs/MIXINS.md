@@ -24,6 +24,8 @@ Set up in the cooking thread (round 3). Evidence tags: (ran) measured, (read) re
 - `EnchantmentHelperMixin`, `EnchantmentTableBlockMixin` (also rewrites the static `BOOKSHELF_OFFSETS` in `<clinit>`), `ItemMixin` (shears enchantability), `ProjectileWeaponItemMixin` (bow enchantability 0), `PlayerMixin` (`getProjectile`: hotbar only), `BowItemMixin` (`@ModifyConstant` 3.0 to 2.0 or 3.0): round 5. Round 6: `SwordBlockMixin` (`Item.use`, `getUseDuration`, `getUseAnimation` for swords), `TreeFeatureMixin` (`TreeFeature.place` RETURN: stump at the tree base).
 
 - `SpreadingSnowyDirtBlockMixin` (tail of `randomTick`): grass and mycelium spread onto btcf loose dirt (`flora/GrassSpread`).
+- `SnowLayerBlockMixin` (`randomTick` HEAD, cancellable): snow melts one layer at a time and piles up with a steepness limit (`snow/SnowRework`).
+- `FallingBlockEntityMixin` (`tick` HEAD): a falling block crushes small flowers in its way.
 
 ## Rules for new mixins
 - Constructor targets (`<init>`) need no refmap entry and work everywhere.

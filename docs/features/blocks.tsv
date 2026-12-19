@@ -151,7 +151,7 @@ done	BTW Blocks	tile.fcBlockCreeperOystersSlab.name	Oyster Slab	building-aesthet
 done	BTW Blocks	tile.fcBlockTorchNetherBurning.name	Burning Torch	nether-end-magic
 done	BTW Blocks	tile.fcBlockRedstoneClutch.name	Redstone Clutch	building-aesthetic
 done	BTW Blocks	tile.fcBlockSpikeIron.name	Iron Spike	materials-metals
-wip	BTW Blocks	tile.fcBlockLightningRod.name	Lightning Rod	other
+done	BTW Blocks	tile.fcBlockLightningRod.name	Lightning Rod	other
 done	BTW Blocks	tile.fcBlockToolPlaced.name	Placed Tool	other
 wip	BTW Blocks	tile.fcBlockStake.name	Stake	other
 wip	BTW Blocks	tile.fcBlockStoneBrickLoose.stone.name	Loose Stone Bricks	building-aesthetic

@@ -131,4 +131,47 @@ public class ExtrasGameTests {
         h.assertTrue(candle instanceof BlockItem bi && bi.getBlock() == BtcfBlocks.get("plain_candle"), "the candle item places the plain candle block");
         h.succeed();
     }
+
+    private static net.minecraft.server.level.ServerPlayer advancementPlayer(GameTestHelper h, BlockPos near) {
+        net.minecraft.server.MinecraftServer server = h.getLevel().getServer();
+        net.minecraft.network.Connection conn = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+        new io.netty.channel.embedded.EmbeddedChannel(conn);
+        net.minecraft.server.level.ServerPlayer p = new net.minecraft.server.level.ServerPlayer(server, h.getLevel(),
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "btcf-extras"));
+        new net.minecraft.server.network.ServerGamePacketListenerImpl(server, conn, p);
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        net.minecraft.world.phys.Vec3 v = net.minecraft.world.phys.Vec3.atBottomCenterOf(h.absolutePos(near));
+        p.setPos(v.x, v.y, v.z);
+        return p;
+    }
+
+    private static void award(net.minecraft.server.level.ServerPlayer p, net.minecraft.server.MinecraftServer s, String id) {
+        net.minecraft.advancements.Advancement a = s.getAdvancements().getAdvancement(new net.minecraft.resources.ResourceLocation(id));
+        if (a == null) return;
+        if (a.getParent() != null) award(p, s, a.getParent().getId().toString());
+        for (String c : com.google.common.collect.Lists.newArrayList(p.getAdvancements().getOrStartProgress(a).getRemainingCriteria())) p.getAdvancements().award(a, c);
+    }
+
+    /** Event squid_transforms_into_ghast is fired for a player near the squid when a possessed squid becomes a ghast. */
+    @GameTest(template = "arena", timeoutTicks = 200, batch = "extrasplayer")
+    public static void squidTurningIntoAGhastUnlocksItsAdvancement(GameTestHelper h) {
+        net.minecraft.server.MinecraftServer server = h.getLevel().getServer();
+        net.minecraft.server.level.ServerPlayer p = advancementPlayer(h, new BlockPos(1, 1, 1));
+        award(p, server, "btcf:extras/possess_squid_with_wolf");
+        net.minecraft.advancements.Advancement a = server.getAdvancements().getAdvancement(new net.minecraft.resources.ResourceLocation("btcf:extras/squid_transforms_into_ghast"));
+        h.assertTrue(a != null, "advancement exists");
+        h.assertTrue(!p.getAdvancements().getOrStartProgress(a).isDone(), "not yet");
+        net.minecraft.world.entity.animal.Squid squid = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.SQUID, new BlockPos(3, 3, 3));
+        h.assertTrue(io.github.neworangecatfish.btcf.mob.squid.SquidEvents.possess(squid), "possession works");
+        h.getLevel().addNewPlayer(p); // fireNear only credits players that are in the level; own batch so no mob targets it
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(io.github.neworangecatfish.btcf.mob.squid.SquidEvents.state(squid) != null, "state exists"))
+                .thenExecute(() -> io.github.neworangecatfish.btcf.mob.squid.SquidEvents.state(squid).ghastRoll = 0.1F)
+                .thenWaitUntil(() -> {
+                    h.assertTrue(!squid.isAlive(), "the squid is gone");
+                    h.assertTrue(p.getAdvancements().getOrStartProgress(a).isDone(), "the advancement is unlocked");
+                })
+                .thenExecute(() -> h.getLevel().removePlayerImmediately(p, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED))
+                .thenSucceed();
+    }
 }
