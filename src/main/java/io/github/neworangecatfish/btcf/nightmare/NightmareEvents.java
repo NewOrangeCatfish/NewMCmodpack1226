@@ -202,6 +202,19 @@ public final class NightmareEvents {
     }
 
     @SubscribeEvent
+    public static void onLivingTick(net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent e) {
+        if (!(e.getEntity() instanceof net.minecraft.world.entity.monster.ZombifiedPiglin piglin) || piglin.level().isClientSide
+                || (piglin.tickCount + piglin.getId()) % 20 != 0 || !NightmareState.enabled()) {
+            return;
+        }
+        boolean bm = NightmareState.bloodMoon();
+        net.minecraft.world.entity.player.Player nearest = piglin.level().getNearestPlayer(piglin, bm ? 30.0 : 8.0);
+        if (nearest != null) {
+            NightmareMobs.pigmanConsider(piglin, nearest, bm);
+        }
+    }
+
+    @SubscribeEvent
     public static void onDeath(LivingDeathEvent e) {
         if (e.getEntity() instanceof EnderDragon && !e.getEntity().level().isClientSide && e.getEntity().getServer() != null) {
             markDragonDefeated(e.getEntity().getServer());

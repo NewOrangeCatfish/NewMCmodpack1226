@@ -206,7 +206,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareExplosions")
     public static void creeperRulesExplosionDamageDrowningFireShears(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -232,7 +232,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareExplosions")
     public static void playerDeathStrikesLightningAndExplodesTheDrops(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -308,6 +308,71 @@ public class NightmareGameTests {
             helper.assertTrue(hidden >= 1 && hidden < 30, "post-dragon spiders: invisible about 1 in 17, was " + hidden + " of 120");
             helper.succeed();
         } finally {
+            off();
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void goldArmourShrinksPigmanAggro(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            Player player = helper.makeMockPlayer();
+            player.getAbilities().invulnerable = false;
+            net.minecraft.world.entity.monster.ZombifiedPiglin pig = helper.spawnWithNoFreeWill(EntityType.ZOMBIFIED_PIGLIN, POS);
+            player.setPos(pig.getX() + 6.0, pig.getY(), pig.getZ());
+            helper.assertTrue(NightmareMobs.pigmanConsider(pig, player, false), "6 blocks is inside the plain range of 8");
+            helper.assertTrue(pig.getTarget() == player, "target set");
+            pig.setTarget(null);
+            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(Items.GOLDEN_HELMET));
+            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(Items.GOLDEN_CHESTPLATE));
+            helper.assertTrue(NightmareMobs.goldArmorPieces(player) == 2, "two gold pieces");
+            helper.assertTrue(!NightmareMobs.pigmanConsider(pig, player, false), "two gold pieces: range 2, 6 blocks is ignored");
+            helper.assertTrue(NightmareMobs.pigmanConsider(pig, player, true), "Blood Moon: range 30 ignores gold");
+            helper.succeed();
+        } finally {
+            off();
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void gloomNightCountsOnlyBlockLight(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel().getServer().overworld();
+        long before = level.getDayTime();
+        try {
+            var mode = io.github.neworangecatfish.btcf.core.difficulty.DifficultyModes.get().defaultMode();
+            Player player = helper.makeMockPlayer();
+            player.getAbilities().invulnerable = false;
+            net.minecraft.world.phys.Vec3 open = helper.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 1.0, 2.5));
+            player.setPos(open.x, 240.0, open.z); // high above every test structure: no neighbour's light reaches it
+            level.setDayTime(18000);
+            NightmareState.forceEnabled(false);
+            helper.assertTrue(!io.github.neworangecatfish.btcf.player.PlayerRules.isInGloom(player, mode), "vanilla night in the open is not gloom");
+            NightmareState.forceEnabled(true);
+            NightmareState.force(NightmareStage.HARDMODE, false, false);
+            helper.assertTrue(!io.github.neworangecatfish.btcf.player.PlayerRules.isInGloom(player, mode), "hardmode night is not a gloom night");
+            NightmareState.force(NightmareStage.POST_WITHER, false, false);
+            helper.assertTrue(io.github.neworangecatfish.btcf.player.PlayerRules.isInGloom(player, mode), "post-wither night is a gloom night");
+            NightmareState.force(NightmareStage.POST_WITHER, true, false);
+            helper.assertTrue(!io.github.neworangecatfish.btcf.player.PlayerRules.isInGloom(player, mode), "not on a Blood Moon");
+            helper.succeed();
+        } finally {
+            level.setDayTime(before);
+            off();
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void bloodMoonBringsRain(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel().getServer().overworld();
+        boolean wasRaining = level.getLevelData().isRaining();
+        try {
+            level.setWeatherParameters(6000, 0, false, false);
+            NightmareState.force(NightmareStage.HARDMODE, true, false);
+            NightmareState.bloodMoonWeather(level);
+            helper.assertTrue(level.getLevelData().isRaining(), "a Blood Moon turns the weather to rain");
+            helper.succeed();
+        } finally {
+            level.setWeatherParameters(wasRaining ? 0 : 6000, wasRaining ? 6000 : 0, wasRaining, false);
             off();
         }
     }
