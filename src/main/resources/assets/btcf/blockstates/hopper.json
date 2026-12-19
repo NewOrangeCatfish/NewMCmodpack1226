@@ -1,7 +1,16 @@
 {
- "variants": {
-  "": {
-   "model": "btcf:block/hopper"
+  "variants": {
+    "has_filter=false,powered=false": {
+      "model": "btcf:block/hopper"
+    },
+    "has_filter=false,powered=true": {
+      "model": "btcf:block/hopper"
+    },
+    "has_filter=true,powered=false": {
+      "model": "btcf:block/hopper"
+    },
+    "has_filter=true,powered=true": {
+      "model": "btcf:block/hopper"
+    }
   }
- }
 }

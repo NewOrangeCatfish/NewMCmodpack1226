@@ -23,7 +23,7 @@ missing	btw.block.blocks	BedrockBlock	building-aesthetic
 done	btw.block.blocks	BedrollBlock	building-aesthetic
 needs-playtest	btw.block.blocks	BellowsBlock	machines-processing
 missing	btw.block.blocks	BlackStoneStairsBlock	building-aesthetic
-wip	btw.block.blocks	BlockDispenserBlock	machines-processing
+needs-playtest	btw.block.blocks	BlockDispenserBlock	machines-processing
 done	btw.block.blocks	BloodWoodLeavesBlock	nether-end-magic
 done	btw.block.blocks	BloodWoodLogBlock	nether-end-magic
 done	btw.block.blocks	BoneSlabBlock	materials-metals
@@ -36,7 +36,7 @@ done	btw.block.blocks	BucketBlockEmpty	tools-weapons-armor
 missing	btw.block.blocks	BucketBlockFull	tools-weapons-armor
 done	btw.block.blocks	BucketBlockMilk	farming-food
 done	btw.block.blocks	BucketBlockWater	tools-weapons-armor
-wip	btw.block.blocks	BuddyBlock	machines-processing
+needs-playtest	btw.block.blocks	BuddyBlock	machines-processing
 missing	btw.block.blocks	ButtonBlock	other
 missing	btw.block.blocks	ButtonBlockStone	building-aesthetic
 missing	btw.block.blocks	ButtonBlockWood	building-aesthetic
@@ -61,8 +61,8 @@ missing	btw.block.blocks	CookingVesselBlock	machines-processing
 done	btw.block.blocks	CreeperOysterBlock	mobs-world
 done	btw.block.blocks	CreeperOysterSlabBlock	building-aesthetic
 needs-playtest	btw.block.blocks	CrucibleBlock	machines-processing
-wip	btw.block.blocks	DetectorBlock	machines-processing
-wip	btw.block.blocks	DetectorLogicBlock	machines-processing
+needs-playtest	btw.block.blocks	DetectorBlock	machines-processing
+needs-playtest	btw.block.blocks	DetectorLogicBlock	machines-processing
 missing	btw.block.blocks	DiamondOreBlock	materials-metals
 wip	btw.block.blocks	DirtSlabBlock	building-aesthetic
 ported-differently	btw.block.blocks	DoorBlockWood	building-aesthetic
@@ -80,7 +80,7 @@ done	btw.block.blocks	FiniteUnlitTorchBlock	other
 done	btw.block.blocks	FiredBrickBlock	building-aesthetic
 missing	btw.block.blocks	FlowerBlock	other
 needs-playtest	btw.block.blocks	GearBoxBlock	mechanical-power
-wip	btw.block.blocks	GlowingDetectorLogicBlock	machines-processing
+needs-playtest	btw.block.blocks	GlowingDetectorLogicBlock	machines-processing
 missing	btw.block.blocks	GoldOreBlock	materials-metals
 missing	btw.block.blocks	GourdBlock	other
 done	btw.block.blocks	GrassSlabBlock	building-aesthetic
@@ -90,7 +90,7 @@ needs-playtest	btw.block.blocks	HandCrankBlock	mechanical-power
 done	btw.block.blocks	HempCropBlock	farming-food
 done	btw.block.blocks	HempCropBlockRoots	farming-food
 needs-playtest	btw.block.blocks	HibachiBlock	other
-wip	btw.block.blocks	HopperBlock	machines-processing
+needs-playtest	btw.block.blocks	HopperBlock	machines-processing
 needs-playtest	btw.block.blocks	InfernalEnchanterBlock	nether-end-magic
 done	btw.block.blocks	InfiniteBurningTorchBlock	other
 done	btw.block.blocks	InfiniteUnlitTorchBlock	other
@@ -107,7 +107,7 @@ missing	btw.block.blocks	LavaBlockFlowing	other
 missing	btw.block.blocks	LavaBlockStationary	other
 done	btw.block.blocks	LavaPillowBlock	other
 missing	btw.block.blocks	LavaReceiverBlock	other
-wip	btw.block.blocks	LensBlock	machines-processing
+needs-playtest	btw.block.blocks	LensBlock	machines-processing
 done	btw.block.blocks	LightBlock	other
 wip	btw.block.blocks	LightningRodBlock	other
 done	btw.block.blocks	LogSpikeBlock	building-aesthetic
@@ -141,7 +141,7 @@ done	btw.block.blocks	LooseWhiteStoneBrickStairsBlock	building-aesthetic
 missing	btw.block.blocks	MelonBlock	farming-food
 done	btw.block.blocks	MetalSpikeBlock	other
 done	btw.block.blocks	MilkBlock	farming-food
-wip	btw.block.blocks	MillstoneBlock	machines-processing
+needs-playtest	btw.block.blocks	MillstoneBlock	machines-processing
 wip	btw.block.blocks	MiningChargeBlock	tools-weapons-armor
 missing	btw.block.blocks	MossyCobblestoneBlock	building-aesthetic
 done	btw.block.blocks	MossyWhiteCobbleBlock	other
@@ -200,7 +200,7 @@ done	btw.block.blocks	SandstoneMouldingAndDecorativeBlock	building-aesthetic
 done	btw.block.blocks	SandstoneSidingAndCornerAndDecorativeBlock	building-aesthetic
 missing	btw.block.blocks	SandstoneStairsBlock	building-aesthetic
 wip	btw.block.blocks	SaplingBlock	farming-food
-wip	btw.block.blocks	SawBlock	machines-processing
+needs-playtest	btw.block.blocks	SawBlock	machines-processing
 done	btw.block.blocks	ScrewPumpBlock	mechanical-power
 missing	btw.block.blocks	SignBlockWall	building-aesthetic
 done	btw.block.blocks	SilverfishBlock	farming-food
@@ -227,7 +227,7 @@ done	btw.block.blocks	SugarCaneBlockRoots	nether-end-magic
 missing	btw.block.blocks	TorchBlockBase	other
 missing	btw.block.blocks	TorchBlockBurningBase	other
 missing	btw.block.blocks	TorchBlockUnlitBase	other
-wip	btw.block.blocks	TurntableBlock	machines-processing
+needs-playtest	btw.block.blocks	TurntableBlock	machines-processing
 done	btw.block.blocks	UnfiredBrickBlock	building-aesthetic
 done	btw.block.blocks	UnfiredClayBlock	materials-metals
 wip	btw.block.blocks	UnfiredPotteryBlock	other
@@ -614,8 +614,8 @@ wip	btw.item.items	ChiselItemIron	tools-weapons-armor
 wip	btw.item.items	ChiselItemStone	tools-weapons-armor
 wip	btw.item.items	ChiselItemWood	tools-weapons-armor
 missing	btw.item.items	ClayItem	materials-metals
-wip	btw.item.items	ClubItem	tools-weapons-armor
-wip	btw.item.items	ClubItemWood	tools-weapons-armor
+done	btw.item.items	ClubItem	tools-weapons-armor
+done	btw.item.items	ClubItemWood	tools-weapons-armor
 missing	btw.item.items	ClusterBlockItem	other
 wip	btw.item.items	CocoaBeanItem	farming-food
 wip	btw.item.items	CompositeBowItem	tools-weapons-armor
