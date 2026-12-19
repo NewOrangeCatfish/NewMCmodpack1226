@@ -151,7 +151,7 @@ wip	planter	net.minecraft.class_197
 done	vase	net.minecraft.class_197
 done	rottenFleshBlock	net.minecraft.class_197
 done	placedShaft	net.minecraft.class_197
-wip	dormandSoulforge	net.minecraft.class_197
+done	dormandSoulforge	net.minecraft.class_197
 done	stoneStairs	net.minecraft.class_197
 done	rottenFleshSlab	net.minecraft.class_197
 done	boneSlab	net.minecraft.class_197
@@ -159,10 +159,10 @@ wip	freshPumpkin	net.minecraft.class_197
 done	bloodWoodSidingAndCorner	net.minecraft.class_197
 done	bloodWoodMouldingAndDecorative	net.minecraft.class_197
 done	bloodWoodStairs	net.minecraft.class_197
-wip	oakChewedLog	btw.block.blocks.ChewedLogBlock
-wip	spruceChewedLog	btw.block.blocks.ChewedLogBlock
-wip	birchChewedLog	btw.block.blocks.ChewedLogBlock
-wip	jungleChewedLog	btw.block.blocks.ChewedLogBlock
+done	oakChewedLog	btw.block.blocks.ChewedLogBlock
+done	spruceChewedLog	btw.block.blocks.ChewedLogBlock
+done	birchChewedLog	btw.block.blocks.ChewedLogBlock
+done	jungleChewedLog	btw.block.blocks.ChewedLogBlock
 done	looseDirt	net.minecraft.class_197
 done	looseDirtSlab	net.minecraft.class_197
 needs-playtest	unlitCampfire	btw.block.blocks.CampfireBlock

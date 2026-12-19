@@ -49,7 +49,7 @@ ported-differently	btw.block.blocks	CarvedPumpkinBlock	machines-processing
 needs-playtest	btw.block.blocks	CauldronBlock	machines-processing
 done	btw.block.blocks	CementBlock	materials-metals
 done	btw.block.blocks	CharredStumpBlock	other
-wip	btw.block.blocks	ChewedLogBlock	building-aesthetic
+done	btw.block.blocks	ChewedLogBlock	building-aesthetic
 done	btw.block.blocks	ChocolateMilkBlock	farming-food
 done	btw.block.blocks	CoalBlock	materials-metals
 ported-differently	btw.block.blocks	CoalOreBlock	materials-metals
@@ -66,7 +66,7 @@ needs-playtest	btw.block.blocks	DetectorLogicBlock	machines-processing
 ported-differently	btw.block.blocks	DiamondOreBlock	materials-metals
 wip	btw.block.blocks	DirtSlabBlock	building-aesthetic
 ported-differently	btw.block.blocks	DoorBlockWood	building-aesthetic
-wip	btw.block.blocks	DormantSoulforgeBlock	nether-end-magic
+done	btw.block.blocks	DormantSoulforgeBlock	nether-end-magic
 ported-differently	btw.block.blocks	EmeraldOreBlock	materials-metals
 ported-differently	btw.block.blocks	EndStoneBlock	building-aesthetic
 needs-playtest	btw.block.blocks	EnderChestBlock	nether-end-magic

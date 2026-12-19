@@ -353,6 +353,11 @@ def loot_table(spec, n, drop_item, k):
         return [{"rolls": 1, "bonus_rolls": 0, "entries": [e], "conditions": conds} for e in stack_entries(stacks)]
     if spec.get("fixed_drops"):
         return {"type": "minecraft:block", "pools": pools_for(spec["fixed_drops"], surv)}
+    if n.endswith("_chewed_log") and n[:-len("_chewed_log")] in GD.WOOD_FAMILIES:
+        # (read) BTW ChewedLogBlock.dropComponentItemsOnBadBreak: one saw dust, a second one from a stump; nothing harvests it
+        stump = [{"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {"stump": "true"}}]
+        return {"type": "minecraft:block", "pools": pools_for([{"item": "saw_dust", "count": 1}], surv)
+                + pools_for([{"item": "saw_dust", "count": 1}], surv + stump)}
     if n in GD.CROPS or n in GD.SINGLE_PLANTS:
         return crop_loot(n)
     drop_item = GD.DROP_ITEM_OVERRIDE.get(n, drop_item)

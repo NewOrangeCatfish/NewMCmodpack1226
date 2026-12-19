@@ -108,7 +108,7 @@ UNFIRED_AXIS_ELEMENTS = {
 }
 
 NOTHING_PREFIX = "infested_"
-NOTHING = {"flaming_ladder", "milk_fluid", "chocolate_milk_fluid", "charred_stump", "nether_groth", "ash_cover_block"}  # BTW LadderBlockFlaming, the milk puddles, charred stumps, ash and Groth drop nothing
+NOTHING = {"flaming_ladder", "milk_fluid", "chocolate_milk_fluid", "charred_stump", "nether_groth", "ash_cover_block", "smoldering_log", "wood_cinders"}  # BTW LadderBlockFlaming, the milk puddles, charred stumps, smouldering logs, cinders, ash and Groth drop nothing
 
 
 def bad_break_for(name, spec):
