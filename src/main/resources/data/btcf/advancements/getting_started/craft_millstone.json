@@ -2,7 +2,7 @@
   "parent": "btcf:getting_started/craft_gear",
   "display": {
     "icon": {
-      "item": "minecraft:grindstone"
+      "item": "btcf:millstone"
     },
     "title": {
       "translate": "advancements.btcf.getting_started.craft_millstone.title"

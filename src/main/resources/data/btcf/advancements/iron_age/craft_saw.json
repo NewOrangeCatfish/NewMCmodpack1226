@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/craft_windmill",
   "display": {
     "icon": {
-      "item": "minecraft:iron_axe"
+      "item": "btcf:saw"
     },
     "title": {
       "translate": "advancements.btcf.iron_age.craft_saw.title"

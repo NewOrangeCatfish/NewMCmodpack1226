@@ -2,7 +2,7 @@
   "parent": "btcf:extras/possess_sheep",
   "display": {
     "icon": {
-      "item": "minecraft:dispenser"
+      "item": "btcf:block_dispenser"
     },
     "title": {
       "translate": "advancements.btcf.extras.shear_possessed_sheep_with_block_dispenser.title"
