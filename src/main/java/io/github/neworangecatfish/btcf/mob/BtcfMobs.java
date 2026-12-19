@@ -43,6 +43,13 @@ public final class BtcfMobs {
             () -> EntityType.Builder.of(ShadowZombie::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8).fireImmune().build("btcf:shadow_zombie"));
     public static final RegistryObject<EntityType<DungCreeper>> DUNG_CREEPER = ENTITIES.register("dung_creeper",
             () -> EntityType.Builder.of(DungCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(8).build("btcf:dung_creeper"));
+    public static final RegistryObject<EntityType<VoidCreeper>> VOID_CREEPER = ENTITIES.register("void_creeper",
+            () -> EntityType.Builder.of(VoidCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(8).build("btcf:void_creeper"));
+    public static final RegistryObject<EntityType<CreeperGhast>> CREEPER_GHAST = ENTITIES.register("creeper_ghast",
+            () -> EntityType.Builder.of(CreeperGhast::new, MobCategory.MONSTER).sized(4.0F, 4.0F).clientTrackingRange(10).fireImmune().build("btcf:creeper_ghast"));
+    public static final RegistryObject<EntityType<BlackHole>> BLACK_HOLE = ENTITIES.register("black_hole",
+            () -> EntityType.Builder.<BlackHole>of(BlackHole::new, MobCategory.MISC).sized(1.2F, 1.2F).fireImmune()
+                    .clientTrackingRange(10).updateInterval(3).build("btcf:black_hole"));
     public static final RegistryObject<EntityType<SpiderWebProjectile>> SPIDER_WEB = ENTITIES.register("spider_web",
             () -> EntityType.Builder.<SpiderWebProjectile>of(SpiderWebProjectile::new, MobCategory.MISC).sized(0.25F, 0.25F)
                     .clientTrackingRange(4).updateInterval(10).build("btcf:spider_web"));
@@ -81,6 +88,10 @@ public final class BtcfMobs {
     public static final RegistryObject<Item> SHADOW_ZOMBIE_EGG = EGGS.register("shadow_zombie_spawn_egg",
             () -> new ForgeSpawnEggItem(SHADOW_ZOMBIE, 0x101018, 0x6B3FA0, new Item.Properties()));
 
+    public static final RegistryObject<Item> VOID_CREEPER_EGG = EGGS.register("void_creeper_spawn_egg",
+            () -> new ForgeSpawnEggItem(VOID_CREEPER, 0x0B0B14, 0x5A2A8C, new Item.Properties()));
+    public static final RegistryObject<Item> CREEPER_GHAST_EGG = EGGS.register("creeper_ghast_spawn_egg",
+            () -> new ForgeSpawnEggItem(CREEPER_GHAST, 0x5E8C4A, 0x1B1B1B, new Item.Properties()));
     public static final RegistryObject<Item> DUNG_CREEPER_EGG = EGGS.register("dung_creeper_spawn_egg",
             () -> new ForgeSpawnEggItem(DUNG_CREEPER, 0x4A3520, 0x2A1C0E, new Item.Properties()));
 
@@ -99,6 +110,8 @@ public final class BtcfMobs {
             event.accept(BLOOD_ZOMBIE_EGG);
             event.accept(SHADOW_ZOMBIE_EGG);
             event.accept(DUNG_CREEPER_EGG);
+            event.accept(VOID_CREEPER_EGG);
+            event.accept(CREEPER_GHAST_EGG);
             event.accept(NITRO_CREEPER_EGG);
             event.accept(OBSIDIAN_CREEPER_EGG);
             event.accept(LIGHTNING_CREEPER_EGG);

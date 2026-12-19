@@ -735,6 +735,76 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = "nightmareExplosions")
+    public static void voidCreeperLeavesABlackHoleThatPullsAndBlasts(GameTestHelper helper) {
+        off();
+        io.github.neworangecatfish.btcf.mob.VoidCreeper vc = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.VOID_CREEPER.get(), new BlockPos(3, 2, 3));
+        vc.variantExplode();
+        helper.assertTrue(vc.isRemoved(), "the void creeper is gone");
+        java.util.List<io.github.neworangecatfish.btcf.mob.BlackHole> holes = helper.getLevel().getEntitiesOfClass(io.github.neworangecatfish.btcf.mob.BlackHole.class,
+                new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(3, 2, 3))).inflate(4));
+        helper.assertTrue(holes.size() == 1, "one black hole was left, found " + holes.size());
+        io.github.neworangecatfish.btcf.mob.BlackHole hole = holes.get(0);
+        helper.assertTrue(Math.abs(hole.radius() - 1.0) < 1e-6, "stage 0 radius is 1, was " + hole.radius());
+        net.minecraft.world.entity.animal.Cow cow = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(6, 2, 3));
+        double before = cow.distanceTo(hole);
+        hole.tick();
+        hole.tick();
+        helper.assertTrue(cow.distanceTo(hole) <= before && cow.getDeltaMovement().x < 0, "the cow was pulled towards the hole, motion x " + cow.getDeltaMovement().x);
+        float hp = cow.getHealth();
+        hole.setLife(1);
+        hole.tick();
+        helper.assertTrue(hole.isRemoved(), "the hole is gone after the blast");
+        helper.assertTrue(cow.isRemoved() || cow.getHealth() < hp, "the blast hurt the cow");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void creeperGhastSpawnsOnlyDuringAnEclipse(GameTestHelper helper) {
+        off();
+        NightmareState.forceEnabled(true);
+        net.minecraft.core.BlockPos pos = helper.absolutePos(new BlockPos(3, 3, 3));
+        var type = io.github.neworangecatfish.btcf.mob.BtcfMobs.CREEPER_GHAST.get();
+        var level = helper.getLevel();
+        boolean noEclipse = false;
+        for (int i = 0; i < 200; i++) {
+            noEclipse |= io.github.neworangecatfish.btcf.mob.CreeperGhast.checkSpawnRules(type, level, net.minecraft.world.entity.MobSpawnType.SPAWNER, pos, level.getRandom());
+        }
+        NightmareState.force(NightmareStage.POST_DRAGON, false, true);
+        boolean eclipse = false;
+        for (int i = 0; i < 200; i++) {
+            eclipse |= io.github.neworangecatfish.btcf.mob.CreeperGhast.checkSpawnRules(type, level, net.minecraft.world.entity.MobSpawnType.SPAWNER, pos, level.getRandom());
+        }
+        off();
+        helper.assertTrue(!noEclipse, "no creeper ghast spawns without an eclipse");
+        helper.assertTrue(eclipse, "a creeper ghast can spawn during an eclipse");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void witherCapsHitsRevivesOnceAndSummons(GameTestHelper helper) {
+        off();
+        NightmareState.forceEnabled(true);
+        net.minecraft.world.entity.boss.wither.WitherBoss w = helper.spawn(net.minecraft.world.entity.EntityType.WITHER, new BlockPos(3, 3, 3));
+        w.setNoAi(true);
+        w.setHealth(300.0F);
+        w.hurt(w.damageSources().generic(), 100.0F);
+        helper.assertTrue(w.getHealth() >= 275.0F, "a 100 damage hit is capped, health left " + w.getHealth());
+        helper.assertTrue(w.getHealth() < 300.0F, "the capped hit still hurts, health left " + w.getHealth());
+        w.setHealth(10.0F);
+        w.invulnerableTime = 0;
+        w.hurt(w.damageSources().generic(), 15.0F);
+        helper.assertTrue(w.getHealth() == 300.0F, "revived to 300, health " + w.getHealth());
+        helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.WitherEvents.revived(w), "revived flag set");
+        float hp = w.getHealth();
+        helper.assertTrue(!w.hurt(w.damageSources().explosion(null, null), 50.0F) && w.getHealth() == hp, "explosions do nothing");
+        io.github.neworangecatfish.btcf.nightmare.WitherEvents.spawnMinions(helper.getLevel(), w, false);
+        long skeletons = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.WitherSkeleton.class, w.getBoundingBox().inflate(14)).size();
+        off();
+        helper.assertTrue(skeletons >= 3, "three wither skeleton minions, found " + skeletons);
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void ghastScalesAndRages(GameTestHelper helper) {
         try {

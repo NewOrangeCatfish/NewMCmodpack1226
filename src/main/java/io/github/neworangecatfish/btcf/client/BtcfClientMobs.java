@@ -47,6 +47,8 @@ public final class BtcfClientMobs {
     private BtcfClientMobs() {}
 
     static final ResourceLocation JUNGLE_SPIDER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/jungle_spider/jungle_spider.png");
+    static final ResourceLocation VOID_CREEPER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/void_creeper/void_creeper.png");
+    static final ResourceLocation CREEPER_GHAST_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/creeper_ghast/creeper_ghast.png");
     static final ResourceLocation FIRE_CREEPER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/fire_creeper/fire_creeper.png");
     static final ResourceLocation SHADOW_ZOMBIE_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/shadow_zombie/shadow_zombie.png");
     public static final ModelLayerLocation DIRE_WOLF_LAYER = new ModelLayerLocation(new ResourceLocation(BtcfInfo.MOD_ID, "dire_wolf"), "main");
@@ -94,6 +96,19 @@ public final class BtcfClientMobs {
         event.registerEntityRenderer(BtcfMobs.LIGHTNING_CREEPER.get(), net.minecraft.client.renderer.entity.CreeperRenderer::new);
         event.registerEntityRenderer(BtcfMobs.GEL_CREEPER.get(), net.minecraft.client.renderer.entity.CreeperRenderer::new);
         event.registerEntityRenderer(BtcfMobs.DUNG_CREEPER.get(), net.minecraft.client.renderer.entity.CreeperRenderer::new);
+        event.registerEntityRenderer(BtcfMobs.VOID_CREEPER.get(), ctx -> new net.minecraft.client.renderer.entity.CreeperRenderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(net.minecraft.world.entity.monster.Creeper creeper) {
+                return VOID_CREEPER_TEXTURE;
+            }
+        });
+        event.registerEntityRenderer(BtcfMobs.CREEPER_GHAST.get(), ctx -> new net.minecraft.client.renderer.entity.GhastRenderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(net.minecraft.world.entity.monster.Ghast ghast) {
+                return CREEPER_GHAST_TEXTURE;
+            }
+        });
+        event.registerEntityRenderer(BtcfMobs.BLACK_HOLE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(BtcfVillagers.VILLAGER.get(), BtcfVillagerRenderer::new);
         event.registerEntityRenderer(BtcfMobs.SPIDER_WEB.get(), SpiderWebRenderer::new);
     }
