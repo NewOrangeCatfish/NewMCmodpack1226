@@ -1207,5 +1207,10 @@
  "commands.difficulty.locked": "Difficulty is now locked",
  "commands.difficulty.is_locked": "The difficulty is locked and cannot be changed",
  "options.lock_difficulty": "Lock difficulty?",
- "options.lock_difficulty.warning": "This cannot be undone. The world's difficulty will stay as it is for good."
+ "options.lock_difficulty.warning": "This cannot be undone. The world's difficulty will stay as it is for good.",
+ "block.btcf.infested_chiseled_deepslate": "Infested Chiseled Deepslate Bricks",
+ "block.btcf.infested_cobbled_deepslate": "Infested Cobbled Deepslate",
+ "block.btcf.infested_cracked_deepslate_bricks": "Infested Cracked Deepslate Bricks",
+ "block.btcf.infested_deepslate_bricks": "Infested Deepslate Bricks",
+ "block.btcf.infested_mossy_deepslate_bricks": "Infested Mossy Deepslate Bricks"
 }

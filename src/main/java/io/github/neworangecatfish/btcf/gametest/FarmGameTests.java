@@ -619,4 +619,45 @@ public class FarmGameTests {
         if (!grew) h.fail("sparse mycelium should grow into mycelium within 200 ticks (1 in 4 each)");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void melonWithNothingUnderItFalls(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 5, 2);
+        BlockPos floor = new BlockPos(2, 1, 2);
+        h.setBlock(floor, Blocks.STONE);
+        h.setBlock(at, Blocks.MELON);
+        io.github.neworangecatfish.btcf.farm.MelonFall.check(h.getLevel(), h.absolutePos(at));
+        h.runAfterDelay(40, () -> {
+            h.assertBlock(at, b -> b == Blocks.AIR, "the melon left its place");
+            // it landed on the floor (4 blocks fall: never bursts) and is a melon again
+            h.assertBlock(floor.above(), b -> b == Blocks.MELON, "the melon landed on the floor");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void infestedBlocksReleaseASilverfish(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, BtcfBlocks.get("infested_cobbled_deepslate"));
+        h.getLevel().destroyBlock(h.absolutePos(at), true);
+        // check at once: the silverfish is added in this tick (a peaceful world would remove it on its first tick)
+        long n = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Silverfish.class,
+                new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(3)).size();
+        if (n < 1) h.fail("no silverfish came out");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void everyInfestedBlockIsAnInfestedBlock(GameTestHelper h) {
+        int n = 0;
+        for (String name : io.github.neworangecatfish.btcf.infested.InfestedSetup.NAMES) {
+            if (!(BtcfBlocks.get(name) instanceof io.github.neworangecatfish.btcf.infested.BtcfInfestedBlock)) h.fail(name + " is not a BtcfInfestedBlock");
+            n++;
+        }
+        long spec = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKeys().stream()
+                .filter(k -> k.getNamespace().equals("btcf") && k.getPath().startsWith("infested_")).count();
+        if (spec != n) h.fail("registered infested blocks " + spec + " but hooked " + n);
+        h.succeed();
+    }
 }

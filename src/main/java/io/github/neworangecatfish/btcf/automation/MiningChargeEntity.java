@@ -19,7 +19,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -127,11 +129,21 @@ public class MiningChargeEntity extends Entity {
         });
     }
 
+    /** Blocks that give a gravel when a mining charge destroys them (tag `btcf:mining_charge_gravel`). */
+    public static final net.minecraft.tags.TagKey<Block> GRAVEL_INSTEAD = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.BLOCK, new net.minecraft.resources.ResourceLocation("btcf", "mining_charge_gravel"));
+
     public static void explode(ServerLevel level, Vec3 at, Direction facing) {
         damageEntities(level, at);
         for (BlockPos p : blocksFor(level, at, facing)) {
-            // drops come from the block's loot table, as if it were broken (BTW: dropItemsOnDestroyedByMiningCharge)
-            level.destroyBlock(p, true);
+            // drops come from the block's loot table, as if it were broken, except cobblestone, which BTW turns into gravel
+            // (dropItemsOnDestroyedByMiningCharge of CobblestoneBlock, LooseCobblestoneBlock and white cobble)
+            if (level.getBlockState(p).is(GRAVEL_INSTEAD)) {
+                level.destroyBlock(p, false);
+                Block.popResource(level, p, new ItemStack(Items.GRAVEL));
+            } else {
+                level.destroyBlock(p, true);
+            }
         }
         level.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 4.0F, 0.9F);
         level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 3, 0.8, 0.8, 0.8, 0.0);
