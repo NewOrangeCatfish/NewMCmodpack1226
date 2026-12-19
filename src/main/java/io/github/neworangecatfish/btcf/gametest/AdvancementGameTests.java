@@ -88,6 +88,24 @@ public class AdvancementGameTests {
         helper.succeed();
     }
 
+    /** Now With Glowing Eyes: an infused skull in the inventory completes it once both prerequisites are held. */
+    @GameTest(template = "empty")
+    public static void infusedSkullInTheInventoryAwardsAdvancement(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer p = newPlayer(helper);
+        String id = "btcf:automation/get_infused_skull";
+        net.minecraft.world.item.Item skull = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation("btcf", "infused_skull"));
+        p.getInventory().setItem(0, new ItemStack(skull));
+        AdvancementHooks.scanInventory(p);
+        helper.assertFalse(done(p, server, id), "the prerequisites are still missing");
+        award(p, server, "btcf:automation/traded_with_priest");
+        award(p, server, "btcf:automation/get_runed_skull");
+        AdvancementHooks.scanInventory(p);
+        helper.assertTrue(done(p, server, id), "get_infused_skull done with the skull and both prerequisites");
+        p.getInventory().setItem(0, ItemStack.EMPTY);
+        helper.succeed();
+    }
+
     /** btcf:event with facts and the prerequisite rule: level-5 butcher trade needs the first butcher trade first. */
     @GameTest(template = "empty")
     public static void eventFactsAndPrerequisites(GameTestHelper helper) {

@@ -343,6 +343,11 @@ def loot_table(spec, n, drop_item, k):
     surv = [{"condition": "minecraft:survives_explosion"}]
     if spec.get("no_drops"):
         return {"type": "minecraft:block", "pools": []}
+    if n in GD.PLACED_STONES:  # one piece per occupied corner
+        return {"type": "minecraft:block", "pools": [
+            {"rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": "btcf:" + GD.PLACED_STONES[n]}],
+             "conditions": surv + [{"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {c: "true"}}]}
+            for c in GD.PLACED_STONE_CORNERS]}
     def pools_for(stacks, conds):
         # one pool per stack: a pool picks a single entry, so several items need several pools
         return [{"rolls": 1, "bonus_rolls": 0, "entries": [e], "conditions": conds} for e in stack_entries(stacks)]
@@ -1062,6 +1067,21 @@ def main():
             wj(bs, {"variants": {"facing=up": m, "facing=down": {**m, "x": 180}, "facing=north": {**m, "x": 90},
                                  "facing=east": {**m, "x": 90, "y": 90}, "facing=south": {**m, "x": 90, "y": 180},
                                  "facing=west": {**m, "x": 90, "y": 270}}})
+        elif n in GD.PLACED_STONES:
+            # placed stone cluster (package cluster): 3 shape variants x 4 corners, multipart on the corner flags
+            def _stone_model(name, boxes):
+                wj(os.path.join(ms, name + ".json"), {"textures": {"all": faces["side"], "particle": faces["side"]},
+                   "elements": [{"from": [round(v * 16, 3) for v in b[:3]], "to": [round(v * 16, 3) for v in b[3:]], "faces": {
+                       d: {"texture": "#all"} for d in ("down", "up", "north", "south", "west", "east")}} for b in boxes]})
+            parts = []
+            for ci, corner in enumerate(GD.PLACED_STONE_CORNERS):
+                variants = []
+                for v, vm in enumerate(GD.PLACED_STONE_MODELS):
+                    _stone_model("%s_%s_%d" % (n, corner, v), [vm[ci]])
+                    variants.append({"model": "btcf:block/%s_%s_%d" % (n, corner, v)})
+                parts.append({"when": {corner: "true"}, "apply": variants})
+            wj(bs, {"multipart": parts})
+            _stone_model(n, [vm for vm in GD.PLACED_STONE_MODELS[0]])
         elif n in GD.UNFIRED_ELEMENTS or n in GD.UNFIRED_AXIS_ELEMENTS:
             # wet pottery and uncooked food (package pottery): element models, bricks and loaves also per axis
             def _model(name, boxes):

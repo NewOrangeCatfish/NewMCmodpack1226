@@ -184,10 +184,10 @@ wip	finiteBurningTorch	net.minecraft.class_197
 done	upperStrataRoughStone	net.minecraft.class_197
 ported-differently	midStrataRoughStone	net.minecraft.class_197
 done	deepStrataRoughStone	net.minecraft.class_197
-wip	upperStrataPlacedStone	net.minecraft.class_197
+done	upperStrataPlacedStone	net.minecraft.class_197
 ported-differently	midStrataPlacedStone	net.minecraft.class_197
-wip	deepStrataPlacedStone	net.minecraft.class_197
-wip	whiteStonePlacedStone	net.minecraft.class_197
+done	deepStrataPlacedStone	net.minecraft.class_197
+done	whiteStonePlacedStone	net.minecraft.class_197
 done	workStump	net.minecraft.class_197
 done	wickerBasket	btw.block.blocks.WickerBasketBlock
 done	oakLogSpike	btw.block.blocks.LogSpikeBlock
