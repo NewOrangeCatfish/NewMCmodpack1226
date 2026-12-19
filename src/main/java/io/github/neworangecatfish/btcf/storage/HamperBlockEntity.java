@@ -43,7 +43,7 @@ public class HamperBlockEntity extends RandomizableContainerBlockEntity implemen
 
         @Override
         protected boolean isOwnContainer(Player p) {
-            return p.containerMenu instanceof ChestMenu m && m.getContainer() == HamperBlockEntity.this;
+            return p.containerMenu instanceof io.github.neworangecatfish.btcf.gui.HamperMenu m && m.container() == HamperBlockEntity.this;
         }
     };
 
@@ -73,7 +73,7 @@ public class HamperBlockEntity extends RandomizableContainerBlockEntity implemen
 
     @Override
     protected AbstractContainerMenu createMenu(int id, Inventory inv) {
-        return new ChestMenu(MenuType.GENERIC_9x1, id, inv, this, 1);
+        return new io.github.neworangecatfish.btcf.gui.HamperMenu(id, inv, this);
     }
 
     @Override

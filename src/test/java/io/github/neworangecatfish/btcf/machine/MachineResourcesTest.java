@@ -76,17 +76,14 @@ class MachineResourcesTest {
         assertEquals(1, MachineMenuKind.MILLSTONE.size);
         assertEquals(19, MachineMenuKind.HOPPER.size);
         assertEquals(16, MachineMenuKind.BLOCK_DISPENSER.size);
-        assertEquals(3, MachineMenuKind.HOPPER.rows());
-        assertEquals(2, MachineMenuKind.BLOCK_DISPENSER.rows());
         assertEquals(1, MachineMenuKind.HOPPER.slotLimit.applyAsInt(18));
         assertEquals(64, MachineMenuKind.HOPPER.slotLimit.applyAsInt(0));
         assertEquals(1, MachineMenuKind.MILLSTONE.slotLimit.applyAsInt(0));
     }
 
     @Test
-    void dispenserUsesTheBtwFourByFourLayout() {
+    void machineScreensUseTheBtwLayouts() {
         MachineMenuKind k = MachineMenuKind.BLOCK_DISPENSER;
-        assertTrue(k.btwLayout());
         assertEquals(53, k.slotX(0));
         assertEquals(17, k.slotY(0));
         assertEquals(53 + 3 * 18, k.slotX(15));
@@ -94,9 +91,25 @@ class MachineResourcesTest {
         assertEquals(102, k.inventoryY());
         assertEquals(160, k.hotbarY());
         assertEquals(184, k.imageHeight());
-        assertNotNull(getClass().getResource("/assets/btcf/textures/gui/block_dispenser.png"));
-        assertFalse(MachineMenuKind.HOPPER.btwLayout());
-        assertEquals(8, MachineMenuKind.HOPPER.slotX(0));
-        assertEquals(103 + (MachineMenuKind.HOPPER.rows() - 4) * 18, MachineMenuKind.HOPPER.inventoryY());
+        MachineMenuKind h = MachineMenuKind.HOPPER;
+        assertEquals(10, h.displayedCount(), "slots 0 to 8 and the filter");
+        assertEquals(18, h.displayed()[9]);
+        assertEquals(9, h.filterMenuIndex());
+        assertEquals(62, h.slotX(0));
+        assertEquals(60, h.slotY(0));
+        assertEquals(62 + 2 * 18, h.slotX(8));
+        assertEquals(60 + 2 * 18, h.slotY(8));
+        assertEquals(80, h.slotX(9));
+        assertEquals(37, h.slotY(9));
+        assertEquals(129, h.inventoryY());
+        assertEquals(187, h.hotbarY());
+        assertEquals(211, h.imageHeight());
+        MachineMenuKind m = MachineMenuKind.MILLSTONE;
+        assertEquals(1, m.displayedCount());
+        assertEquals(80, m.slotX(0));
+        assertEquals(45, m.slotY(0));
+        for (MachineMenuKind kind : MachineMenuKind.values()) {
+            assertNotNull(getClass().getResource("/assets/btcf/textures/gui/" + kind.texture() + ".png"), kind.texture());
+        }
     }
 }

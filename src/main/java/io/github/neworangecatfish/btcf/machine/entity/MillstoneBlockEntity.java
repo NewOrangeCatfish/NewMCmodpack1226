@@ -103,6 +103,10 @@ public class MillstoneBlockEntity extends MachineBlockEntity {
             return;
         }
         be.progress++;
+        if (be.progress == 1) {
+            io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.MILLSTONE_GRIND, pos,
+                    be.contents == Contents.NETHERRACK ? 4 : 1);
+        }
         if (be.contents == Contents.NETHERRACK && level.getGameTime() % NAUSEA_INTERVAL == 0) {
             be.nauseate(level, pos);
         }

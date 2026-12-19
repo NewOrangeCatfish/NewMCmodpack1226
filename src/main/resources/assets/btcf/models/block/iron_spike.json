@@ -1,6 +1,3 @@
 {
- "parent": "minecraft:block/cube_all",
- "textures": {
-  "all": "btcf:block/iron_spike"
- }
+ "parent": "btcf:block/iron_spike_center"
 }
