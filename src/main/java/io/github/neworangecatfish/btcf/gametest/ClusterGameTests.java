@@ -55,7 +55,8 @@ public class ClusterGameTests {
     @GameTest(template = "arena", batch = BATCH)
     public static void piecesFillTheFourCornersOfACell(GameTestHelper h) {
         Player p = h.makeMockPlayer();
-        String[][] kinds = {{"stone_piece", "upper_strata_placed_stone"}, {"deep_strata_stone_piece", "deep_strata_placed_stone"}, {"white_stone", "white_stone_placed_stone"}};
+        String[][] kinds = {{"stone_piece", "upper_strata_placed_stone"}, {"deep_strata_stone_piece", "deep_strata_placed_stone"}, {"white_stone", "white_stone_placed_stone"},
+                {"deepslate_piece", "deepslate_placed_stone"}};
         for (int k = 0; k < kinds.length; k++) {
             BlockPos floor = new BlockPos(1 + 2 * k, 1, 3), cell = floor.above();
             h.setBlock(floor, Blocks.STONE);
@@ -111,6 +112,41 @@ public class ClusterGameTests {
         h.setBlock(floor, Blocks.AIR);
         h.assertBlock(cell, b -> b == Blocks.AIR, () -> "the cluster breaks when the floor goes");
         h.assertTrue(dropped(h, cell, BtcfItems.get("stone_piece")) == 1, "and drops its piece");
+        h.succeed();
+    }
+    @GameTest(template = "arena", batch = BATCH)
+    public static void aBlockDispenserTakesTheWholeCluster(GameTestHelper h) {
+        BlockPos floor = new BlockPos(3, 1, 3), cell = floor.above();
+        h.setBlock(floor, Blocks.STONE);
+        BlockState three = BtcfBlocks.get("deepslate_placed_stone").defaultBlockState()
+                .setValue(PlacedStoneBlock.SE, true).setValue(PlacedStoneBlock.NE, true);
+        h.setBlock(cell, three);
+        var got = io.github.neworangecatfish.btcf.machine.DispenserRules.retrieved(h.getLevel(), h.absolutePos(cell), three);
+        h.assertTrue(got != null && got.size() == 1 && got.get(0).is(BtcfItems.get("deepslate_piece")) && got.get(0).getCount() == 3,
+                "the dispenser gets all 3 pieces in one stack, got " + got);
+        h.succeed();
+    }
+
+    /** BTW convertBlock: a tool that cannot harvest the cluster takes one piece, a pickaxe breaks it whole. */
+    @GameTest(template = "arena", batch = BATCH)
+    public static void aHandTakesOnePieceAndAPickaxeBreaksTheCluster(GameTestHelper h) {
+        var p = EndgameGameTests.newPlayer(h);
+        BlockPos floor = new BlockPos(3, 1, 3), cell = floor.above();
+        h.setBlock(floor, Blocks.STONE);
+        BlockState three = BtcfBlocks.get("upper_strata_placed_stone").defaultBlockState()
+                .setValue(PlacedStoneBlock.SE, true).setValue(PlacedStoneBlock.NW, true);
+        h.setBlock(cell, three);
+        BlockPos abs = h.absolutePos(cell);
+        p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        var e = new net.minecraftforge.event.level.BlockEvent.BreakEvent(h.getLevel(), abs, h.getBlockState(cell), p);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(e);
+        h.assertTrue(e.isCanceled(), "the hand converts instead of breaking");
+        h.assertTrue(PlacedStoneBlock.count(h.getBlockState(cell)) == 2 && !h.getBlockState(cell).getValue(PlacedStoneBlock.NW), "one piece less, the nw corner (highest mask) went first");
+        h.assertTrue(dropped(h, cell, BtcfItems.get("stone_piece")) == 1, "one piece dropped");
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.WOODEN_PICKAXE));
+        var e2 = new net.minecraftforge.event.level.BlockEvent.BreakEvent(h.getLevel(), abs, h.getBlockState(cell), p);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(e2);
+        h.assertTrue(!e2.isCanceled(), "a pickaxe breaks the cluster the normal way");
         h.succeed();
     }
 }

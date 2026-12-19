@@ -55,12 +55,11 @@
   "infestedMidStrataStone",
   "infestedMidStrataStoneBrick",
   "midStrataCobblestoneStairs",
-  "midStrataPlacedStone",
   "midStrataRoughStone",
   "midStrataStoneBrickStairs",
   "midStrataStoneStairs"
  ],
- "count": 441,
+ "count": 442,
  "blocks": [
   {
    "name": "sand_and_gravel_slab",
@@ -1991,6 +1990,31 @@
    "flammable": null,
    "drops_todo": true,
    "texture_resolved": "minecraft:block/stone"
+  },
+  {
+   "name": "deepslate_placed_stone",
+   "bw": "midStrataPlacedStone",
+   "id16": 1175,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Placed Stone",
+   "tab": null,
+   "hidden": true,
+   "flammable": null,
+   "drops_todo": true,
+   "texture_resolved": "btcf:block/stone_strata_2"
   },
   {
    "name": "deep_strata_placed_stone",

@@ -20,6 +20,7 @@ public final class ClusterRegistry {
 
     public static void register() {
         stone("upper_strata_placed_stone", "stone_piece");
+        stone("deepslate_placed_stone", "deepslate_piece"); // BTW mid strata, Decision 4: deepslate
         stone("deep_strata_placed_stone", "deep_strata_stone_piece");
         stone("white_stone_placed_stone", "white_stone");
     }

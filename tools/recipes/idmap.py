@@ -214,6 +214,7 @@ MID_STRATA_TO_DEEPSLATE = {
 
 PART_SHAPES = "siding|corner|bench|moulding|column|pedestal|table"
 MID_STRATA_RENAME = {
+    "mid_strata_placed_stone": "deepslate_placed_stone",
     "mid_strata_stone_piece": "deepslate_piece", "mid_strata_stone_brick_piece": "deepslate_brick_piece",
     "mid_strata_mossy_cobblestone": "mossy_cobbled_deepslate",
     "mid_strata_mossy_cobblestone_wall": "mossy_cobbled_deepslate_wall",

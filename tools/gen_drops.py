@@ -166,8 +166,8 @@ HYDRATED = {
 
 
 # placed stone clusters (BTW PlacedStoneBlock): block -> piece item. Up to four pieces, one per corner of the cell.
-PLACED_STONES = {"upper_strata_placed_stone": "stone_piece", "deep_strata_placed_stone": "deep_strata_stone_piece",
-                 "white_stone_placed_stone": "white_stone"}
+PLACED_STONES = {"upper_strata_placed_stone": "stone_piece", "deepslate_placed_stone": "deepslate_piece",
+                 "deep_strata_placed_stone": "deep_strata_stone_piece", "white_stone_placed_stone": "white_stone"}
 # corner order = BTW mask bit 0..3: sw (x<.5, z>.5), se (x>.5, z>.5), ne (x>.5, z<.5), nw (x<.5, z<.5)
 PLACED_STONE_CORNERS = ["sw", "se", "ne", "nw"]
 # BTW PlacedStoneBlock.models: three variants chosen by position, one box per corner (fractions of a block)
