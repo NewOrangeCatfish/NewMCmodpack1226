@@ -122,7 +122,9 @@ for n, r in rec_i.items():
 SPECIAL_DROPS = {"dropComponentItemsOnBadBreak", "explode", "dropSeeds", "convertBlock", "getTorchStack"}
 GENERIC_ITEM_CLASSES = {"class_1069", "FoodItem", "PlaceAsBlockItem", "SoupItem", "SeedItem", "MushroomItem", "FoulFoodItem",
                         "RawWolfChopItem", "CookedWolfChopItem", "PickaxeItemSteel", "ShovelItemSteel", "HoeItemSteel",
-                        "SwordItemSteel", "BattleAxeItem"}
+                        "SwordItemSteel", "BattleAxeItem",
+                        # plain materials: the BTW classes only set the name and texture (read)
+                        "DirtPileItem", "SandPileItem", "GravelPileItem"}
 
 
 def display_variants(disp, section):

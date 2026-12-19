@@ -257,7 +257,7 @@ missing	btw.block.blocks	WoodSlabBlock	building-aesthetic
 done	btw.block.blocks	WoodStairsBlock	building-aesthetic
 missing	btw.block.blocks	WoolBlock	materials-metals
 done	btw.block.blocks	WoolSlabBlock	materials-metals
-wip	btw.block.blocks	WorkStumpBlock	other
+done	btw.block.blocks	WorkStumpBlock	other
 done	btw.block.blocks.legacy	LegacyCandleBlock	building-aesthetic
 done	btw.block.blocks.legacy	LegacyCornerBlock	building-aesthetic
 missing	btw.block.blocks.legacy	LegacyFarmlandBlockBase	farming-food
@@ -336,11 +336,11 @@ missing	btw.block.tileentity.dispenser	RottedArrowDispenserBehavior	machines-pro
 needs-playtest	btw.block.tileentity.dispenser	SoulUrnDispenserBehavior	nether-end-magic
 missing	btw.client	SoundMapping	other
 missing	btw.client.fx	BTWEffectManager	other
-missing	btw.client.fx.particles	CindersFX	other
-missing	btw.client.fx.particles	SmallFlameFX	other
-missing	btw.client.fx.particles	WhiteCloudFX	other
-missing	btw.client.fx.particles	WhiteSmokeFX	other
-missing	btw.client.gui	BlockDispenserGui	machines-processing
+needs-playtest	btw.client.fx.particles	CindersFX	other
+needs-playtest	btw.client.fx.particles	SmallFlameFX	other
+needs-playtest	btw.client.fx.particles	WhiteCloudFX	other
+needs-playtest	btw.client.fx.particles	WhiteSmokeFX	other
+needs-playtest	btw.client.gui	BlockDispenserGui	machines-processing
 missing	btw.client.gui	CookingVesselGui	machines-processing
 missing	btw.client.gui	CraftingGuiAnvil	machines-processing
 missing	btw.client.gui	CraftingGuiSoulforge	nether-end-magic
@@ -625,10 +625,10 @@ wip	btw.item.items	CorpseEyeItem	other
 wip	btw.item.items	CreeperOysterItem	mobs-world
 done	btw.item.items	CrudeUnfiredBrickItem	building-aesthetic
 wip	btw.item.items	CuredFoodItem	farming-food
-wip	btw.item.items	DirtPileItem	building-aesthetic
+done	btw.item.items	DirtPileItem	building-aesthetic
 missing	btw.item.items	DoorItem	building-aesthetic
 missing	btw.item.items	DoorItemWood	building-aesthetic
-wip	btw.item.items	DungItem	other
+done	btw.item.items	DungItem	other
 needs-playtest	btw.item.items	DynamiteItem	tools-weapons-armor
 missing	btw.item.items	EggItem	farming-food
 wip	btw.item.items	FishingRodItemBaited	farming-food
@@ -636,7 +636,7 @@ missing	btw.item.items	FlintAndSteelItem	materials-metals
 missing	btw.item.items	FlintItem	other
 done	btw.item.items	FoodItem	farming-food
 done	btw.item.items	FoulFoodItem	farming-food
-wip	btw.item.items	GravelPileItem	other
+done	btw.item.items	GravelPileItem	other
 wip	btw.item.items	HardBoiledEggItem	farming-food
 wip	btw.item.items	HighResolutionFoodItem	farming-food
 done	btw.item.items	HoeItemSteel	tools-weapons-armor
@@ -664,7 +664,7 @@ missing	btw.item.items	RedstoneRepeaterItem	building-aesthetic
 needs-playtest	btw.item.items	RopeItem	materials-metals
 needs-playtest	btw.item.items	RottenArrowItem	tools-weapons-armor
 missing	btw.item.items	RottenFleshItem	other
-wip	btw.item.items	SandPileItem	building-aesthetic
+done	btw.item.items	SandPileItem	building-aesthetic
 missing	btw.item.items	ShaftItem	other
 done	btw.item.items	ShearsItemDiamond	tools-weapons-armor
 done	btw.item.items	ShovelItemSteel	tools-weapons-armor

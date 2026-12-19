@@ -116,7 +116,7 @@ needs-playtest	BTW Blocks	tile.fcBlockFurnaceBrick.name	Brick Oven	machines-proc
 done	BTW Blocks	tile.fcBlockTorchFiniteIdle.name	Crude Torch	other
 wip	BTW Blocks	tile.fcBlockTorchFiniteBurning.name	Burning Crude Torch	other
 done	BTW Blocks	tile.fcBlockStoneRough.name	Rough Stone	building-aesthetic
-wip	BTW Blocks	tile.fcBlockWorkStump.name	Work Stump	other
+done	BTW Blocks	tile.fcBlockWorkStump.name	Work Stump	other
 done	BTW Blocks	tile.fcBlockBasketWicker.name	Wicker Basket	building-aesthetic
 done	BTW Blocks	tile.fcBlockLogSpike.name	Oak Log Spike	building-aesthetic
 done	BTW Blocks	tile.fcBlockLogSpikeSpruce.name	Spruce Log Spike	building-aesthetic
