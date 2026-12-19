@@ -282,6 +282,12 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "white_stone",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/mossy_white_cobble"
   },
   {
@@ -307,6 +313,16 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "white_stone",
+     "count": 5
+    },
+    {
+     "item": "gravel_pile",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/white_stone"
   },
   {
@@ -330,6 +346,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "fixed_drops": [
+    {
+     "item": "white_stone",
+     "count": 8
+    }
+   ],
    "texture_resolved": "btcf:block/rough_white_stone"
   },
   {
@@ -358,6 +380,12 @@
    "base": {
     "btcf": "white_stone_block"
    },
+   "bad_break": [
+    {
+     "item": "loose_white_cobble_slab",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/white_stone_slab_side"
   },
   {
@@ -549,6 +577,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/white_stone"
   },
   {
@@ -572,6 +601,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/white_cobble"
   },
   {
@@ -595,6 +625,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/white_stone_brick"
   },
   {
@@ -618,6 +649,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/white_stone_brick_cracked"
   },
   {
@@ -641,6 +673,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/white_stone_brick_mossy"
   },
   {
@@ -664,6 +697,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/white_stone_brick_chiseled"
   },
   {
@@ -773,6 +807,20 @@
     20
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "screw",
+     "count": 1
+    },
+    {
+     "item": "minecraft:stick",
+     "count": 4
+    },
+    {
+     "item": "saw_dust",
+     "count": 4
+    }
+   ],
    "texture_resolved": "btcf:block/screw_pump"
   },
   {
@@ -798,6 +846,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/farmland_fertilized_dry"
   },
   {
@@ -829,6 +883,12 @@
    "variants_todo": [
     "grass",
     "packed"
+   ],
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 3
+    }
    ],
    "texture_resolved": "minecraft:block/dirt"
   },
@@ -982,6 +1042,20 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 4
+    },
+    {
+     "item": "blood_wood_bark",
+     "count": 1
+    },
+    {
+     "item": "soul_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_log_top"
   },
   {
@@ -1135,6 +1209,20 @@
     20
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "minecraft:stick",
+     "count": 2
+    },
+    {
+     "item": "saw_dust",
+     "count": 2
+    },
+    {
+     "item": "gear",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/hopper"
   },
   {
@@ -1161,6 +1249,32 @@
     20
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "gear",
+     "count": 1
+    },
+    {
+     "item": "minecraft:stick",
+     "count": 2
+    },
+    {
+     "item": "saw_dust",
+     "count": 3
+    },
+    {
+     "item": "minecraft:iron_ingot",
+     "count": 2
+    },
+    {
+     "item": "iron_nugget",
+     "count": 4
+    },
+    {
+     "item": "leather_strap",
+     "count": 3
+    }
+   ],
    "texture_resolved": "btcf:block/saw"
   },
   {
@@ -1785,6 +1899,12 @@
    ],
    "drops_todo": true,
    "base": null,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -1914,6 +2034,12 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/loose_dirt"
   },
   {
@@ -1942,6 +2068,12 @@
    "base": {
     "btcf": "loose_dirt"
    },
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 3
+    }
+   ],
    "texture_resolved": "btcf:block/loose_dirt"
   },
   {
@@ -2154,6 +2286,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "fixed_drops": [
+    {
+     "item": "stone_piece",
+     "count": 8
+    }
+   ],
    "texture_resolved": "btcf:block/rough_stone"
   },
   {
@@ -2179,6 +2317,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "fixed_drops": [
+    {
+     "item": "mid_strata_stone_piece",
+     "count": 8
+    }
+   ],
    "texture_resolved": "btcf:block/rough_stone"
   },
   {
@@ -2204,6 +2348,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "fixed_drops": [
+    {
+     "item": "deep_strata_stone_piece",
+     "count": 8
+    }
+   ],
    "texture_resolved": "btcf:block/rough_stone"
   },
   {
@@ -2330,6 +2480,12 @@
     5
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/oak_work_stump"
   },
   {
@@ -2356,6 +2512,16 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "hemp_fibers",
+     "count": 1
+    },
+    {
+     "item": "wicker_pane",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/wicker_basket"
   },
   {
@@ -2559,6 +2725,12 @@
    "flammable": null,
    "drops_todo": true,
    "base": null,
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 3
+    }
+   ],
    "texture_resolved": "btcf:block/mycelium_slab"
   },
   {
@@ -2925,6 +3097,20 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "hemp_fibers",
+     "count": 2
+    },
+    {
+     "item": "wicker_pane",
+     "count": 4
+    },
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/hamper"
   },
   {
@@ -3071,6 +3257,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "minecraft:bucket",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/bucket"
   },
   {
@@ -3094,6 +3286,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "minecraft:bucket",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/bucket_water"
   },
   {
@@ -3117,6 +3315,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "minecraft:bucket",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/cement"
   },
   {
@@ -3140,6 +3344,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "minecraft:bucket",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/milk"
   },
   {
@@ -3163,6 +3373,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "minecraft:bucket",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/chocolate_milk"
   },
   {
@@ -3602,6 +3818,12 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "iron_ore_chunk",
+     "count": 9
+    }
+   ],
    "texture_resolved": "btcf:block/iron_ore_block"
   },
   {
@@ -3627,6 +3849,12 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "gold_ore_chunk",
+     "count": 9
+    }
+   ],
    "texture_resolved": "btcf:block/gold_ore_block"
   },
   {
@@ -3653,6 +3881,16 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "wicker_pane",
+     "count": 3
+    },
+    {
+     "item": "saw_dust",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/wicker"
   },
   {
@@ -3680,6 +3918,16 @@
    ],
    "drops_todo": true,
    "base": null,
+   "bad_break": [
+    {
+     "item": "wicker_pane",
+     "count": 1
+    },
+    {
+     "item": "saw_dust",
+     "count": 3
+    }
+   ],
    "texture_resolved": "btcf:block/wicker"
   },
   {
@@ -3706,6 +3954,16 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "wicker_pane",
+     "count": 1
+    },
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/wicker"
   },
   {
@@ -3732,6 +3990,16 @@
     20
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "minecraft:stick",
+     "count": 2
+    },
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/grate"
   },
   {
@@ -3758,6 +4026,16 @@
     20
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "minecraft:stick",
+     "count": 2
+    },
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/slats"
   },
   {
@@ -3783,6 +4061,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 6
+    }
+   ],
    "texture_resolved": "minecraft:block/dirt"
   },
   {
@@ -3808,6 +4092,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/farmland_fertilized_dry"
   },
   {
@@ -4058,6 +4348,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "minecraft:block/stone"
   },
   {
@@ -4081,6 +4372,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/stone_strata_2"
   },
   {
@@ -4104,6 +4396,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/stone_strata_3"
   },
   {
@@ -4127,6 +4420,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "minecraft:block/cobblestone"
   },
   {
@@ -4152,6 +4446,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "minecraft:block/stone_bricks"
   },
   {
@@ -4177,6 +4472,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "minecraft:block/mossy_stone_bricks"
   },
   {
@@ -4202,6 +4498,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "minecraft:block/cracked_stone_bricks"
   },
   {
@@ -4227,6 +4524,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "minecraft:block/chiseled_stone_bricks"
   },
   {
@@ -4251,6 +4549,12 @@
    "flammable": null,
    "drops_todo": true,
    "base": null,
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 3
+    }
+   ],
    "texture_resolved": "btcf:block/grass_slab"
   },
   {
@@ -4326,6 +4630,20 @@
     20
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 3
+    },
+    {
+     "item": "minecraft:stick",
+     "count": 1
+    },
+    {
+     "item": "padding",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/white_wool"
   },
   {
@@ -4356,6 +4674,12 @@
     "blackstone",
     "deepslate",
     "stone"
+   ],
+   "bad_break": [
+    {
+     "item": "loose_cobblestone_slab",
+     "count": 1
+    }
    ],
    "texture_resolved": "minecraft:block/cobblestone"
   },
@@ -4390,6 +4714,12 @@
     "deepslate",
     "stone"
    ],
+   "bad_break": [
+    {
+     "item": "loose_stone_brick_slab",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/stone_bricks"
   },
   {
@@ -4421,6 +4751,12 @@
     "deepslate",
     "quartz",
     "stone"
+   ],
+   "bad_break": [
+    {
+     "item": "loose_cobblestone_slab",
+     "count": 1
+    }
    ],
    "texture_resolved": "minecraft:block/stone"
   },
@@ -4717,6 +5053,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/cobblestone_strata_2"
   },
   {
@@ -4740,6 +5077,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/cobblestone_strata_3"
   },
   {
@@ -4765,6 +5103,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/stonebrick_strata_2"
   },
   {
@@ -4790,6 +5129,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/stonebrick_mossy_strata_2"
   },
   {
@@ -4815,6 +5155,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/stonebrick_cracked_strata_2"
   },
   {
@@ -4840,6 +5181,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/stonebrick_carved_strata_2"
   },
   {
@@ -4865,6 +5207,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/stonebrick_strata_3"
   },
   {
@@ -4890,6 +5233,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/stonebrick_mossy_strata_3"
   },
   {
@@ -4915,6 +5259,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/stonebrick_cracked_strata_3"
   },
   {
@@ -4940,6 +5285,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "no_drops": true,
    "texture_resolved": "btcf:block/stonebrick_carved_strata_3"
   },
   {
@@ -5133,6 +5479,16 @@
     20
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    },
+    {
+     "item": "gear",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/loom"
   },
   {
@@ -5156,6 +5512,12 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/sparse_loose_grass"
   },
   {
@@ -5182,6 +5544,12 @@
    "base": {
     "btcf": "loose_sparse_grass"
    },
+   "bad_break": [
+    {
+     "item": "dirt_pile",
+     "count": 3
+    }
+   ],
    "texture_resolved": "btcf:block/loose_grass_slab"
   },
   {
@@ -5312,6 +5680,12 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "oak_bark",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/hamper"
   },
   {
@@ -5338,6 +5712,12 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "spruce_bark",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/hamper"
   },
   {
@@ -5364,6 +5744,12 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "birch_bark",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/hamper"
   },
   {
@@ -5390,6 +5776,12 @@
     100
    ],
    "drops_todo": true,
+   "bad_break": [
+    {
+     "item": "jungle_bark",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/hamper"
   },
   {
@@ -9345,6 +9737,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -9384,6 +9782,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -9439,6 +9843,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -9478,6 +9888,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -11005,6 +11421,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -11044,6 +11466,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -11099,6 +11527,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -11138,6 +11572,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -11177,6 +11617,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -11216,6 +11662,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -11271,6 +11723,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -11318,6 +11776,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/spruce_planks"
   },
   {
@@ -11357,6 +11821,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11396,6 +11866,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11451,6 +11927,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11490,6 +11972,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11529,6 +12017,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11568,6 +12062,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11623,6 +12123,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11670,6 +12176,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/birch_planks"
   },
   {
@@ -11709,6 +12221,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -11748,6 +12266,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -11803,6 +12327,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -11842,6 +12372,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -11881,6 +12417,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -11920,6 +12462,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -11975,6 +12523,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -12022,6 +12576,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/jungle_planks"
   },
   {
@@ -12557,6 +13117,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -12596,6 +13162,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -12651,6 +13223,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -12698,6 +13276,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "minecraft:block/oak_planks"
   },
   {
@@ -12737,6 +13321,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -12776,6 +13366,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -12831,6 +13427,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -12870,6 +13472,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -12909,6 +13517,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -12948,6 +13562,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -13003,6 +13623,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 1
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
@@ -13050,6 +13676,12 @@
     ]
    ],
    "extra": true,
+   "bad_break": [
+    {
+     "item": "saw_dust",
+     "count": 2
+    }
+   ],
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
