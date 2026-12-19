@@ -2,7 +2,7 @@
   "parent": "btcf:end_game/craft_steel",
   "display": {
     "icon": {
-      "item": "minecraft:enchanting_table"
+      "item": "btcf:infernal_enchanter"
     },
     "title": {
       "translate": "advancements.btcf.end_game.craft_infernal_enchanter.title"
