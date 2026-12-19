@@ -45,8 +45,8 @@ class FxAssetFilesTest {
     @Test
     void milkPuddleAssetsExist() {
         for (String n : new String[] {"/assets/btcf/textures/block/milk.png", "/assets/btcf/textures/block/chocolate_milk.png",
-                "/assets/btcf/blockstates/milk_puddle.json", "/assets/btcf/blockstates/chocolate_milk_puddle.json",
-                "/assets/btcf/models/block/milk_puddle.json", "/assets/btcf/models/block/chocolate_milk_puddle.json"}) {
+                "/assets/btcf/blockstates/milk_fluid.json", "/assets/btcf/blockstates/chocolate_milk_fluid.json",
+                "/assets/btcf/models/block/milk_fluid.json", "/assets/btcf/models/block/chocolate_milk_fluid.json"}) {
             assertNotNull(getClass().getResource(n), n);
         }
     }
