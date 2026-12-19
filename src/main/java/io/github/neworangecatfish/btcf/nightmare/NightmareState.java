@@ -17,6 +17,8 @@ public final class NightmareState {
     private static volatile boolean bloodMoon;
     private static volatile boolean eclipse;
     private static volatile Boolean forcedEnabled;
+    /** Radius of the last creeper blast Nightmare Mode set (read by tests). */
+    public static volatile float lastCreeperBlast;
 
     private NightmareState() {}
 
