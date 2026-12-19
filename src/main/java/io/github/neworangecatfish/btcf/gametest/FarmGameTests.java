@@ -721,4 +721,34 @@ public class FarmGameTests {
             h.succeed();
         });
     }
+
+    @GameTest(template = "empty")
+    public static void everyLooseStoneFusesIntoAnExistingBlock(GameTestHelper h) {
+        for (var e : io.github.neworangecatfish.btcf.lava.LavaSetup.SOLIDIFIES_TO.entrySet()) {
+            var b = BtcfBlocks.get(e.getKey());
+            if (!(b instanceof io.github.neworangecatfish.btcf.lava.LavaReceiverBlock lr)) { h.fail(e.getKey() + " is not a LavaReceiverBlock"); return; }
+            var target = lr.solidBlock();
+            var want = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation(e.getValue()));
+            if (want == null || want == Blocks.AIR || target != want) h.fail(e.getKey() + " fuses into " + target + " but should into " + e.getValue());
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void lavaFillsLooseCobblestoneAndWaterHardensIt(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, BtcfBlocks.get("loose_cobblestone"));
+        h.setBlock(at.above(), Blocks.LAVA);
+        var level = h.getLevel();
+        var abs = h.absolutePos(at);
+        // run the scheduled work directly (no waiting for 20 ticks of lava)
+        var self = (io.github.neworangecatfish.btcf.lava.LavaReceiverBlock) BtcfBlocks.get("loose_cobblestone");
+        self.tick(level.getBlockState(abs), level, abs, level.random);
+        h.assertBlockState(at, s -> s.getValue(io.github.neworangecatfish.btcf.lava.LavaReceiverBlock.LAVA_CRACKS), () -> "lava ran into the cracks");
+        h.setBlock(at.above(), Blocks.WATER);
+        self.tick(level.getBlockState(abs), level, abs, level.random);
+        h.assertBlock(at, b -> b == Blocks.STONE, "water hardened the lava-filled block into stone");
+        h.succeed();
+    }
 }

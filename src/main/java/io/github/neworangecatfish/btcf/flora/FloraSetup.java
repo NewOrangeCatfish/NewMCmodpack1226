@@ -18,6 +18,7 @@ public final class FloraSetup {
         BtcfBlocks.overrideFactory("loose_sparse_grass", LooseSparseGrassBlock::new);
         BtcfBlocks.overrideFactory("sparse_mycelium", SparseMyceliumBlock::new);
         io.github.neworangecatfish.btcf.infested.InfestedSetup.init();
+        io.github.neworangecatfish.btcf.lava.LavaSetup.init();
         BtcfBlocks.overrideFactory("flaming_ladder", FlamingLadderBlock::new);
         BtcfBlocks.overrideFactory("infinite_burning_torch", io.github.neworangecatfish.btcf.torch.InfiniteTorchBlock.Standing::new);
         BtcfBlocks.overrideWallFactory("infinite_burning_torch", io.github.neworangecatfish.btcf.torch.InfiniteTorchBlock.Wall::new);
