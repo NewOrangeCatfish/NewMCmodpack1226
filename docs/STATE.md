@@ -250,6 +250,7 @@ Armor weight and string rows (recipes thread, 2026-12-19): plate armor weight mu
 
 Heavy armor swimming, exhaustion multiplier on jump and break, death-screen respawn labels (recipes thread, 2026-12-19): `WeightedSwimming`, `RespawnKind` sync packet, `DeathScreenLabels`; 315 JUnit and 589 GameTests green; the packet, button and water feel are not seen in a client.
 
+Last string rows (recipes thread, 2026-12-19): death-screen label rule corrected from BTW's patched `DeathScreen.init`, enchanted-book "language unfamiliar" chat line, spawn-failure strings classified. 314 JUnit and 593 GameTests green; button not seen in a client.
 ## Extras thread update 2 (2026-12-19)
 - Merged into dev: Groth + spores + soul fertilizing (PR 117), pumpkin death message + villagers eat loose milk (PR 131), candle clusters (PR 141), canvas (PR 148). Events now fired: anger_pigmen_with_plants, fertilize_nether_plant, toss_the_milk (power_cake was already hooked). Details: `docs/threads/port-extras.md`. (ran: 311 JUnit, 591 GameTests on the last merged dev)
 - Not done in the Extras area: bed (vanilla beds stay, recipes use them; BTW's bad-break drops of a bed not ported), the bedroll blocksHealing rule, candles on a soulforge, Blood Wood saplings, soap and screw pump (no BTW behaviour / other owner), boat_with_sail and redneck_fishing (Getting Started gaps thread), dispenser eating and poke_companion (machines thread). Nothing seen in a client.

@@ -2,22 +2,23 @@ package io.github.neworangecatfish.btcf.core.spawn;
 
 /**
  * Which label the death screen's respawn button gets (BTW lang: Respawn, Respawn Randomly, Respawn Nearby). Pure Java.
- * The server decides when a player dies and syncs the ordinal to that client.
+ * The rule is BTW's own (read from the patched DeathScreen.init): without hardcore spawn it says "Respawn"; with it, "Respawn
+ * Nearby" when the player's last spawn assignment is younger than the reassignment window (10800 ticks, and not 0),
+ * which is the soft respawn back to the old place, else "Respawn Randomly". The server decides when a player dies and
+ * syncs the ordinal to that client.
  */
 public enum RespawnKind {
     NORMAL, RANDOM, NEARBY;
 
     /**
      * @param hardcoreSpawnMode the difficulty mode casts players out to a random place
-     * @param explicitRespawnPoint the player has a bed or other respawn point, which wins
-     * @param softRespawn the last assignment is recent, so the player goes back to the same place
-     * @param togetherAvailable another recent spawn location can take the player
+     * @param softRespawn the player's last assignment is recent (see {@code HardcoreSpawnMath.isSoftRespawn})
      */
-    public static RespawnKind decide(boolean hardcoreSpawnMode, boolean explicitRespawnPoint, boolean softRespawn, boolean togetherAvailable) {
-        if (!hardcoreSpawnMode || explicitRespawnPoint || softRespawn) {
+    public static RespawnKind decide(boolean hardcoreSpawnMode, boolean softRespawn) {
+        if (!hardcoreSpawnMode) {
             return NORMAL;
         }
-        return togetherAvailable ? NEARBY : RANDOM;
+        return softRespawn ? NEARBY : RANDOM;
     }
 
     public static RespawnKind fromOrdinal(int i) {

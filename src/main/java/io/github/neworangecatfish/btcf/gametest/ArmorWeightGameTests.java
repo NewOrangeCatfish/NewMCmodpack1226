@@ -78,4 +78,15 @@ public class ArmorWeightGameTests {
         h.assertTrue(Math.abs(got - 0.30F) < 1e-4, "0.15 doubled, got " + got);
         h.succeed();
     }
+
+    /** An enchanted book says the language is unfamiliar; other items do not. */
+    @GameTest(batch = "armorweight", template = "power_arena")
+    public static void enchantedBookIsUnfamiliar(GameTestHelper h) {
+        Player p = h.makeMockPlayer();
+        h.assertTrue(io.github.neworangecatfish.btcf.item.EnchantedBookMessage.notify(p, new ItemStack(net.minecraft.world.item.Items.ENCHANTED_BOOK)),
+                "enchanted book is told");
+        h.assertTrue(!io.github.neworangecatfish.btcf.item.EnchantedBookMessage.notify(p, new ItemStack(net.minecraft.world.item.Items.BOOK)),
+                "a plain book is not");
+        h.succeed();
+    }
 }

@@ -462,7 +462,10 @@ STRING_VANILLA_EQUIV = {"commands.setworldspawn.usage", "commands.setworldspawn.
                         # the achievements key is vanilla's advancements key; vanilla has an armor attribute under the same name
                         "key.special", "key.achievements", "attribute.name.generic.armor",
                         # the End Game thread shows four more specific beacon respawn texts (block.btcf.beacon.respawn.*)
-                        "tile.beacon.invalid", "tile.beacon.unbound", "tile.beacon.unknown"}
+                        "tile.beacon.invalid", "tile.beacon.unbound", "tile.beacon.unknown",
+                        # BTW reports a failed overworld spawn search at login (read: patched PlayerManager.onPlayerConnect and
+                        # World.method_2140, "Unable to find spawn biome"); vanilla 1.20.1's spawn search always ends in a spawn
+                        "message.warning", "message.worldSpawn.failed"}
 STRING_UNUSED = {"command.time.currentWorldTime", "command.time.totalWorldTime"}
 
 

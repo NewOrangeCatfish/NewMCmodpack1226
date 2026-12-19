@@ -6,20 +6,15 @@ import org.junit.jupiter.api.Test;
 
 class RespawnKindTest {
     @Test
-    void classicModesAndBedsKeepThePlainLabel() {
-        assertEquals(RespawnKind.NORMAL, RespawnKind.decide(false, false, false, true));
-        assertEquals(RespawnKind.NORMAL, RespawnKind.decide(true, true, false, true));
+    void classicModesKeepThePlainLabel() {
+        assertEquals(RespawnKind.NORMAL, RespawnKind.decide(false, false));
+        assertEquals(RespawnKind.NORMAL, RespawnKind.decide(false, true));
     }
 
     @Test
-    void aSoftRespawnReturnsToTheOldPlaceSoTheLabelStaysPlain() {
-        assertEquals(RespawnKind.NORMAL, RespawnKind.decide(true, false, true, true));
-    }
-
-    @Test
-    void hardcoreSpawnIsRandomOrNearby() {
-        assertEquals(RespawnKind.RANDOM, RespawnKind.decide(true, false, false, false));
-        assertEquals(RespawnKind.NEARBY, RespawnKind.decide(true, false, false, true));
+    void hardcoreSpawnIsRandomUnlessTheLastAssignmentIsRecent() {
+        assertEquals(RespawnKind.RANDOM, RespawnKind.decide(true, false));
+        assertEquals(RespawnKind.NEARBY, RespawnKind.decide(true, true));
     }
 
     @Test

@@ -206,7 +206,7 @@ public final class HardcoreSpawn {
         return sharing < BtcfConfig.maxPlayersPerHardcoreSpawnLocation() ? anchor : null;
     }
 
-    /** What the death screen's respawn button should say for this player (BTW: Respawn, Respawn Randomly, Respawn Nearby). */
+    /** What the death screen's respawn button should say for this player (BTW DeathScreen.init: Respawn, Respawn Randomly, Respawn Nearby). */
     public static RespawnKind respawnKind(ServerPlayer p) {
         MinecraftServer server = p.getServer();
         BtcfPlayerData d = BtcfPlayerData.get(p);
@@ -214,12 +214,9 @@ public final class HardcoreSpawn {
             return RespawnKind.NORMAL;
         }
         DifficultyMode mode = DifficultyData.current(server);
-        ServerLevel level = p.serverLevel();
         long now = server.overworld().getGameTime();
-        boolean soft = d.hasSpawn && d.spawnDimension.equals(level.dimension().location().toString())
-                && HardcoreSpawnMath.isSoftRespawn(now, d.lastAssignTime);
-        boolean together = togetherAnchor(server, p, level, now, WorldProgressData.get(server), mode) != null;
-        return RespawnKind.decide(mode.getBool(DifficultyMode.SHOULD_PLAYERS_HARDCORE_SPAWN), p.getRespawnPosition() != null, soft, together);
+        return RespawnKind.decide(mode.getBool(DifficultyMode.SHOULD_PLAYERS_HARDCORE_SPAWN),
+                HardcoreSpawnMath.isSoftRespawn(now, d.lastAssignTime));
     }
 
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST, receiveCanceled = false)
