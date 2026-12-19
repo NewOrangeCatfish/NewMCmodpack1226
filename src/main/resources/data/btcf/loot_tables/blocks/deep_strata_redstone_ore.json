@@ -29,28 +29,29 @@
             },
             {
               "type": "minecraft:item",
+              "name": "minecraft:redstone",
               "functions": [
                 {
                   "function": "minecraft:set_count",
                   "count": {
                     "type": "minecraft:uniform",
-                    "min": 4.0,
-                    "max": 5.0
-                  }
+                    "min": 3.0,
+                    "max": 6.0
+                  },
+                  "add": false
                 },
                 {
                   "function": "minecraft:apply_bonus",
                   "enchantment": "minecraft:fortune",
                   "formula": "minecraft:uniform_bonus_count",
                   "parameters": {
-                    "bonusMultiplier": 1
+                    "bonusMultiplier": 4
                   }
                 },
                 {
                   "function": "minecraft:explosion_decay"
                 }
-              ],
-              "name": "minecraft:redstone"
+              ]
             }
           ]
         }

@@ -1,0 +1,32 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  {
+   "tag": "forge:gems/diamond",
+   "amount_needed": 3
+  },
+  {
+   "tag": "forge:ingots/iron",
+   "amount_needed": 3
+  },
+  {
+   "item": "btcf:creeper_oysters",
+   "amount_needed": 3
+  }
+ ],
+ "level": 1,
+ "result": "tconstruct:diamond",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": {
+  "tag": "tconstruct:modifiable/durability"
+ }
+}

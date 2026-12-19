@@ -1,0 +1,15 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:material",
+ "ingredient": {
+  "item": "btcf:stone_piece"
+ },
+ "material": "tconstruct:rock#stone",
+ "needed": 2,
+ "value": 1
+}

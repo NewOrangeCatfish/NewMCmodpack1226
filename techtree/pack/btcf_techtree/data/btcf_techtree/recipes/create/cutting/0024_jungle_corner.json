@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "btcf:jungle_wall"
+  }
+ ],
+ "results": [
+  {
+   "item": "btcf:jungle_corner",
+   "count": 2
+  }
+ ],
+ "processingTime": 50
+}

@@ -26,7 +26,7 @@
    "tag": "forge:dusts/redstone"
   },
   "N": {
-   "item": "minecraft:nether_star"
+   "item": "btcf:energy_core_blueprint"
   }
  },
  "result": {

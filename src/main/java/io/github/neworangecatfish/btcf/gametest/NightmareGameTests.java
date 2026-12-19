@@ -40,6 +40,7 @@ public class NightmareGameTests {
         NightmareState.forceMoreVariants(null);
         NightmareState.forceChallenges(null, null);
         NightmareState.forceQol(null, null, null);
+        NightmareState.forceMobRegen(null);
         NightmareState.forceEnabled(null);
         NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
     }
@@ -806,7 +807,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareExplosions")
     public static void spiderAndEndermanVariantsApplyTheirBites(GameTestHelper helper) {
         off();
         var cow = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(3, 2, 3));
@@ -901,6 +902,57 @@ public class NightmareGameTests {
         off();
         helper.assertTrue(!tooEarly, "grace not over at tick 100 of the night");
         helper.assertTrue(due && spawning, "grace over after 2100 ticks, mob spawning back on");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void eclipseMobsGetBonusesAndMobsRegenerate(GameTestHelper helper) {
+        off();
+        NightmareState.forceEnabled(true);
+        NightmareState.witherSwapEnabled = false;
+        NightmareState.force(NightmareStage.POST_DRAGON, false, true);
+        var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(3, 2, 3));
+        NightmareMobs.apply(zombie, 3, false);
+        double hp = zombie.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        helper.assertTrue(Math.abs(hp - (io.github.neworangecatfish.btcf.core.nightmare.MobScaling.zombieHealth(3, false) + 20.0)) < 1e-6, "eclipse zombie has 20 more health, was " + hp);
+        helper.assertTrue(NightmareMobs.isEclipsed(zombie), "eclipse marker set");
+        NightmareState.force(NightmareStage.POST_DRAGON, false, false);
+        var plain = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(4, 2, 3));
+        NightmareMobs.apply(plain, 3, false);
+        helper.assertTrue(!NightmareMobs.isEclipsed(plain), "no marker without an eclipse");
+        plain.setHealth(plain.getMaxHealth() - 5.0F);
+        float before = plain.getHealth();
+        plain.tickCount = 90;
+        NightmareState.force(NightmareStage.POST_DRAGON, false, false);
+        for (int i = 0; i < 100; i++) {
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent(plain));
+            plain.tickCount++;
+        }
+        float after = plain.getHealth();
+        off();
+        helper.assertTrue(after > before, "a quiet monster regenerates, " + before + " -> " + after);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareExplosions")
+    public static void eclipseDoublesAnimalHealthAndItEndsWithTheEclipse(GameTestHelper helper) {
+        off();
+        NightmareState.forceEnabled(true);
+        var cow = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(3, 2, 3));
+        var chicken = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.CHICKEN, new BlockPos(4, 2, 3));
+        double cowBase = cow.getMaxHealth();
+        double chickenBase = chicken.getMaxHealth();
+        boolean on = io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(cow, true) && io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(chicken, true);
+        double cowEclipse = cow.getMaxHealth();
+        double chickenEclipse = chicken.getMaxHealth();
+        boolean again = io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(cow, true);
+        boolean off = io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(cow, false);
+        double cowAfter = cow.getMaxHealth();
+        off();
+        helper.assertTrue(on && !again && off, "sync changes state once each way");
+        helper.assertTrue(Math.abs(cowEclipse - cowBase * 2.5) < 1e-6, "cow health x2.5, " + cowBase + " -> " + cowEclipse);
+        helper.assertTrue(Math.abs(chickenEclipse - chickenBase * 4.0) < 1e-6, "chicken health x4, " + chickenBase + " -> " + chickenEclipse);
+        helper.assertTrue(Math.abs(cowAfter - cowBase) < 1e-6 && cow.getHealth() <= cowBase, "cow health returns after the eclipse");
         helper.succeed();
     }
 

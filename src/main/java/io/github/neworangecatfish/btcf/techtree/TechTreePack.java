@@ -23,6 +23,10 @@ public final class TechTreePack {
     public static final String PACK_ID = "builtin/btcf_techtree";
     /** Folder inside the mod jar (and in the resources of a dev run). */
     public static final String FOLDER = "btcf_techtree";
+    /** Second pack, selected only when Tinkers' Construct is loaded: unconditional removals of non-Tinkers tool recipes. */
+    public static final String TINKERS_PACK_ID = "builtin/btcf_techtree_tinkers";
+    public static final String TINKERS_FOLDER = "btcf_techtree_tinkers";
+    public static final String TINKERS_MOD = "tconstruct";
 
     private TechTreePack() {}
 
@@ -30,8 +34,15 @@ public final class TechTreePack {
         if (event.getPackType() != PackType.SERVER_DATA) {
             return;
         }
-        Path root = ModList.get().getModFileById(BtcfInfo.MOD_ID).getFile().findResource(FOLDER);
-        Pack pack = Pack.readMetaAndCreate(PACK_ID, Component.literal("Better Than Catfish tech tree"), true,
+        add(event, PACK_ID, "Better Than Catfish tech tree", FOLDER);
+        if (ModList.get().isLoaded(TINKERS_MOD)) {
+            add(event, TINKERS_PACK_ID, "Better Than Catfish tech tree: Tinkers tools only", TINKERS_FOLDER);
+        }
+    }
+
+    private static void add(AddPackFindersEvent event, String packId, String title, String folder) {
+        Path root = ModList.get().getModFileById(BtcfInfo.MOD_ID).getFile().findResource(folder);
+        Pack pack = Pack.readMetaAndCreate(packId, Component.literal(title), true,
                 id -> new PathPackResources(id, true, root), PackType.SERVER_DATA, Pack.Position.TOP, PackSource.BUILT_IN);
         if (pack != null) {
             event.addRepositorySource(consumer -> consumer.accept(pack));

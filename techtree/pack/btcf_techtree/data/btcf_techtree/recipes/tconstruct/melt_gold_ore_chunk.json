@@ -1,0 +1,18 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:melting",
+ "ingredient": {
+  "item": "btcf:gold_ore_chunk"
+ },
+ "result": {
+  "amount": 10,
+  "tag": "forge:molten_gold"
+ },
+ "temperature": 700,
+ "time": 20
+}

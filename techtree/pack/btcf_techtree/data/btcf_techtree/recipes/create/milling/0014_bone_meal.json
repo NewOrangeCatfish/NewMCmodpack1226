@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:milling",
+ "ingredients": [
+  {
+   "item": "minecraft:wither_skeleton_skull"
+  }
+ ],
+ "results": [
+  {
+   "item": "minecraft:bone_meal",
+   "count": 6
+  }
+ ],
+ "processingTime": 50
+}

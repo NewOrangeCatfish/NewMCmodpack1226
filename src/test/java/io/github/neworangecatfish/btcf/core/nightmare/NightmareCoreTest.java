@@ -331,4 +331,15 @@ class NightmareCoreTest {
         assertTrue(NightmareRules.isTotalEclipse(6000L));
         assertFalse(NightmareRules.isTotalEclipse(18000L));
     }
+
+    @Test
+    void eclipseAndRegenFollowTheSource() {
+        assertEquals(4, EclipseRules.zombieArmorBonus(2));
+        assertEquals(120, EclipseRules.regenInterval(0));
+        assertEquals(90, EclipseRules.regenInterval(3));
+        assertTrue(EclipseRules.shouldRegen(100, 141, 2));
+        assertFalse(EclipseRules.shouldRegen(100, 140, 2));
+        assertFalse(EclipseRules.shouldRegen(101, 500, 2));
+        assertEquals(0.38 / 0.28, EclipseRules.CREEPER_SPEED_FACTOR, 1e-9);
+    }
 }

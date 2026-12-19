@@ -5,7 +5,7 @@
    "modid": "tconstruct"
   }
  ],
- "parent": "btcf_techtree:tconstruct/tinker_station",
+ "parent": "btcf_techtree:tconstruct/pattern",
  "display": {
   "icon": {
    "item": "tconstruct:pickaxe"
@@ -14,7 +14,7 @@
    "text": "Your Own Pick"
   },
   "description": {
-   "text": "Build a Tinkers pickaxe."
+   "text": "Craft a Tinkers pickaxe."
   },
   "frame": "goal",
   "show_toast": true,

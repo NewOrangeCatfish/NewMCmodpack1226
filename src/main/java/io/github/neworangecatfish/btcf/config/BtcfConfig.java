@@ -47,6 +47,7 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_EVOLVED_MOBS;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_UNKILLABLE_MOBS;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_TOTAL_ECLIPSE;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_MOB_REGEN;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_PERFECT_START;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_EXTRA_ARMOR;
     private static final ForgeConfigSpec.BooleanValue ENABLE_LOCAL_CHAT;
@@ -113,6 +114,8 @@ public final class BtcfConfig {
                 .define("evolved-mobs", false);
         NIGHTMARE_UNKILLABLE_MOBS = s.comment("Nightmare Mode challenge Unkillable Mobs: monsters cannot take melee damage from players.")
                 .define("unkillable-mobs", false);
+        NIGHTMARE_MOB_REGEN = s.comment("Nightmare Mode: monsters heal 1 health every 120 minus 10 per stage ticks after 140 ticks without a hit. The add-on has this rule but its side check keeps it from ever running on the server; switch off to match the original.")
+                .define("mob-regen", true);
         NIGHTMARE_TOTAL_ECLIPSE = s.comment("Nightmare Mode challenge Total Eclipse: every day is an eclipse.")
                 .define("total-eclipse", false);
         NIGHTMARE_PERFECT_START = s.comment("Nightmare Mode QoL Perfect Start: the world starts at day 2 and each new player gets a brick oven, a stone axe, a tangled web, 16 loose dirt slabs and 8 stone.")
@@ -161,6 +164,7 @@ public final class BtcfConfig {
     public static boolean nightmareMoreVariants() { return read(NIGHTMARE_MORE_VARIANTS, () -> false); }
     public static boolean nightmareEvolvedMobs() { return read(NIGHTMARE_EVOLVED_MOBS, () -> false); }
     public static boolean nightmareUnkillableMobs() { return read(NIGHTMARE_UNKILLABLE_MOBS, () -> false); }
+    public static boolean nightmareMobRegen() { return read(NIGHTMARE_MOB_REGEN, () -> true); }
     public static boolean nightmareTotalEclipse() { return read(NIGHTMARE_TOTAL_ECLIPSE, () -> false); }
     public static boolean nightmarePerfectStart() { return read(NIGHTMARE_PERFECT_START, () -> false); }
     public static boolean nightmareExtraArmor() { return read(NIGHTMARE_EXTRA_ARMOR, () -> false); }
