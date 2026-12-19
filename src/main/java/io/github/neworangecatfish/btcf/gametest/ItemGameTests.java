@@ -50,33 +50,33 @@ public class ItemGameTests {
                 tool + " took " + steps + " steps, expected " + ProgressiveCraftingItem.stepsToFinish(startDamage, extra));
     }
 
-    @GameTest(template = ARENA)
+    @GameTest(batch = "items", template = ARENA)
     public static void boneCarvingBecomesAFishHook(GameTestHelper h) {
         check(h, "bone_carving", "bone_fish_hook", 599);
         h.succeed();
     }
 
-    @GameTest(template = ARENA)
+    @GameTest(batch = "items", template = ARENA)
     public static void webUntanglingBecomesString(GameTestHelper h) {
         check(h, "web_untangling", "minecraft:string", 599);
         h.succeed();
     }
 
-    @GameTest(template = ARENA)
+    @GameTest(batch = "items", template = ARENA)
     public static void sinewExtractingBecomesSinew(GameTestHelper h) {
         check(h, "sinew_extracting_beef", "sinew", 599);
         check(h, "sinew_extracting_wolf", "sinew", 599);
         h.succeed();
     }
 
-    @GameTest(template = ARENA)
+    @GameTest(batch = "items", template = ARENA)
     public static void wickerWeavingIsHalfAsLong(GameTestHelper h) {
         check(h, "wicker_weaving", "wicker_pane", 299);
         h.succeed();
     }
 
     /** Knitting hands out the closest knit wool and leaves the needles; a red colour gives red knit wool. */
-    @GameTest(template = ARENA)
+    @GameTest(batch = "items", template = ARENA)
     public static void knittingGivesKnitWoolAndNeedles(GameTestHelper h) {
         Player p = h.makeMockPlayer();
         ItemStack held = new ItemStack(item("knitting"));
@@ -87,6 +87,20 @@ public class ItemGameTests {
         boolean wool = false;
         for (ItemStack s : p.getInventory().items) wool |= s.getItem() == item("red_knit_wool");
         h.assertTrue(wool, "red knit wool is in the inventory");
+        h.succeed();
+    }
+
+    /** Dung on a sheep startles it and is kept; on a cow nothing happens. */
+    @GameTest(batch = "items", template = ARENA)
+    public static void dungStartlesSheepOnly(GameTestHelper h) {
+        Player p = h.makeMockPlayer();
+        ItemStack dung = new ItemStack(item("dung"), 3);
+        var sheep = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.SHEEP, new net.minecraft.core.BlockPos(2, 1, 2));
+        var cow = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new net.minecraft.core.BlockPos(4, 1, 2));
+        h.assertTrue(dung.getItem().interactLivingEntity(dung, p, sheep, InteractionHand.MAIN_HAND).consumesAction(), "dung works on a sheep");
+        h.assertTrue(!dung.getItem().interactLivingEntity(dung, p, cow, InteractionHand.MAIN_HAND).consumesAction(), "dung does nothing to a cow");
+        h.assertTrue(dung.getCount() == 3, "dung is not used up");
+        h.assertTrue(sheep.getHealth() == sheep.getMaxHealth(), "a hit of 0 does no damage");
         h.succeed();
     }
 }
