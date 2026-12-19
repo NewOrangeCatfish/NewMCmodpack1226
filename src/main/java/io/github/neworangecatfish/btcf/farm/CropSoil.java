@@ -27,12 +27,9 @@ public final class CropSoil {
                 || soil.getBlock() instanceof SoilPlanterBlock p && p.fertilized();
     }
 
-    /** A plant on this soil reached its last stage: fertilized planter soil is used up (BTW notifyOfFullStagePlantGrowthOn). */
+    /** A plant on this soil reached its last stage: fertilized soil is used up (BTW notifyOfFullStagePlantGrowthOn). */
     public static void onFullyGrown(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos soilPos) {
-        BlockState soil = level.getBlockState(soilPos);
-        if (soil.getBlock() instanceof SoilPlanterBlock p && p.fertilized()) {
-            level.setBlockAndUpdate(soilPos, io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("planter_soil").defaultBlockState()
-                    .setValue(SoilPlanterBlock.HYDRATED, soil.getValue(SoilPlanterBlock.HYDRATED)));
-        }
+        BlockState plain = Fertilizer.exhaust(level.getBlockState(soilPos));
+        if (plain != null) level.setBlockAndUpdate(soilPos, plain);
     }
 }

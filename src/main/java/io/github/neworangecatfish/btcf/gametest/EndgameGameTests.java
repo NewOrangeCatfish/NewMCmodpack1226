@@ -299,11 +299,12 @@ public class EndgameGameTests {
         BeaconLocations loc = BeaconLocations.get(h.getLevel());
         BeaconLocations.Point p = loc.at(h.absolutePos(BEACON));
         h.assertTrue(p != null && p.fieldLevel() == 2, "iron level 1 has field level 2");
-        // The level-wide sum (magneticStrengthAt) also counts beacons of neighbouring tests of this batch, which sit
-        // within 20 blocks depending on how many tests are registered; so check this one beacon's own numbers.
-        double s = io.github.neworangecatfish.btcf.endgame.logic.BeaconRules.magneticStrength(p.fieldLevel(), 10.0 * 10.0);
+        BlockPos c = h.absolutePos(BEACON);
+        // beacons of other tests in the same world add their own field, so measure this one alone
+        for (BeaconLocations.Point other : new java.util.ArrayList<>(loc.points())) if (!other.pos.equals(c)) loc.remove(other.pos);
+        double s = loc.magneticStrengthAt(c.getX() + 0.5 + 10, c.getZ() + 0.5);
         h.assertTrue(s > 0 && Math.abs(s - 0.08) < 0.02, "field level 2 at 10 blocks, got " + s);
-        h.assertTrue(io.github.neworangecatfish.btcf.endgame.logic.BeaconRules.magneticStrength(p.fieldLevel(), 25.0 * 25.0) < 0, "out of its 20 block range");
+        h.assertTrue(loc.magneticStrengthAt(c.getX() + 0.5 + 25, c.getZ() + 0.5) < 0, "out of its 20 block range");
         h.succeed();
     }
 
