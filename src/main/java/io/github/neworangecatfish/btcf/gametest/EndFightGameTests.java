@@ -60,7 +60,18 @@ public class EndFightGameTests {
         data.setMachine(before);
         EndFightController.forceEnabled(null);
         EndFightController.resetRoster();
-        // the arena chunks stay forced: unloading them while the next test spawns into them lost entities (ran)
+        // Unforce again: 121 to 289 forced End chunks left ticking slowed every later test down (CI: four timing tests failed).
+        // Each test waits for its own arena to tick, so the next one is safe (ran).
+        forceArena(end, false);
+        unforceRadius(end, 8);
+    }
+
+    private static void unforceRadius(ServerLevel end, int r) {
+        for (int x = -r; x <= r; x++) {
+            for (int z = -r; z <= r; z++) {
+                end.setChunkForced(x, z, false);
+            }
+        }
     }
 
     /** The ring (radius 40) is centred on the mock players at 0,70,0. Forced chunks tick only away from the edge of the forced area, so force 5 chunks out and wait for 3. */
@@ -335,6 +346,7 @@ public class EndFightGameTests {
             helper.assertTrue(end.noCollision(new net.minecraft.world.phys.AABB(p, p).inflate(4)), "the chosen point is free of blocks: " + p);
             helper.assertTrue(p.distanceTo(wanted) > 7, "the point moved away from the blocked one: " + p);
         } finally {
+            forceArena(end, false);
             for (net.minecraft.core.BlockPos q : placed) {
                 end.setBlock(q, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
             }
@@ -427,6 +439,7 @@ public class EndFightGameTests {
             long heights = all.stream().map(c -> (int) c.getY() / 10).distinct().count();
             helper.assertTrue(placed < 2 || heights >= 1, "heights vary");
         } finally {
+            forceArena(end, false);
             all.stream().filter(c -> c.getBeamTarget() == null && c.getY() >= 70 && c.getY() <= 100 && Math.abs(c.getX()) < 101 && !c.showsBottom()).forEach(Entity::discard);
         }
         }).thenSucceed();
