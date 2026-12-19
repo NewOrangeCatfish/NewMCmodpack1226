@@ -24,7 +24,7 @@
     "SnowLayerBlockMixin",
     "FallingBlockEntityMixin",
     "FireBlockMixin",
-    "LavaFluidMixin"
+    "LavaFluidMixin",
     "FishingHookMixin"
   ],
   "client": [
