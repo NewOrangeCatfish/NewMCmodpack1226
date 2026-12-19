@@ -1,580 +1,580 @@
 {
- "comment": "Recipe gates. action replace = same id as the mod recipe (our pack wins); disable = same id switched off; add = new id in btcf_techtree. Every file gets a forge:mod_loaded condition for its mod.",
- "gates": [
-  {
-   "id": "create:crafting/materials/andesite_alloy",
-   "mod": "create",
-   "era": "T1",
-   "action": "replace",
-   "why": "Alloy needs a BTW gear (made from sawn wood), so Create opens after the saw. Yields 2.",
-   "recipe": {
-    "type": "minecraft:crafting_shapeless",
-    "category": "misc",
-    "ingredients": [
-     {
-      "item": "minecraft:andesite"
-     },
-     {
-      "item": "minecraft:andesite"
-     },
-     {
-      "tag": "forge:nuggets/iron"
-     },
-     {
-      "item": "btcf:gear"
-     }
-    ],
-    "result": {
-     "item": "create:andesite_alloy",
-     "count": 2
-    }
-   }
-  },
-  {
-   "id": "create:crafting/materials/andesite_alloy_from_zinc",
-   "mod": "create",
-   "era": "T1",
-   "action": "replace",
-   "why": "Same gate for the zinc route.",
-   "recipe": {
-    "type": "minecraft:crafting_shapeless",
-    "category": "misc",
-    "ingredients": [
-     {
-      "item": "minecraft:andesite"
-     },
-     {
-      "item": "minecraft:andesite"
-     },
-     {
-      "tag": "forge:nuggets/zinc"
-     },
-     {
-      "item": "btcf:gear"
-     }
-    ],
-    "result": {
-     "item": "create:andesite_alloy",
-     "count": 2
-    }
-   }
-  },
-  {
-   "id": "create:crafting/materials/electron_tube",
-   "mod": "create",
-   "era": "T2",
-   "action": "replace",
-   "why": "Electron tubes need hellfire dust, so the electronics line starts after the Nether.",
-   "recipe": {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "pattern": [
-     "L",
-     "N",
-     "H"
-    ],
-    "key": {
-     "L": {
-      "item": "create:polished_rose_quartz"
-     },
-     "N": {
-      "tag": "forge:plates/iron"
-     },
-     "H": {
-      "item": "btcf:hellfire_dust"
-     }
+  "comment": "Recipe gates. action replace = same id as the mod recipe (our pack wins); disable = same id switched off; add = new id in btcf_techtree. Every file gets a forge:mod_loaded condition for its mod.",
+  "gates": [
+    {
+      "id": "create:crafting/materials/andesite_alloy",
+      "mod": "create",
+      "era": "T1",
+      "action": "replace",
+      "why": "Alloy needs a BTW gear (made from sawn wood), so Create opens after the saw. Yields 2.",
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+          {
+            "item": "minecraft:andesite"
+          },
+          {
+            "item": "minecraft:andesite"
+          },
+          {
+            "tag": "forge:nuggets/iron"
+          },
+          {
+            "item": "btcf:gear"
+          }
+        ],
+        "result": {
+          "item": "create:andesite_alloy",
+          "count": 2
+        }
+      }
     },
-    "result": {
-     "item": "create:electron_tube"
-    }
-   }
-  },
-  {
-   "id": "create:crafting/kinetics/steam_engine",
-   "mod": "create",
-   "era": "T2",
-   "action": "replace",
-   "why": "Steam engine sits on a BTW hibachi: heat comes from the Nether tier.",
-   "recipe": {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "pattern": [
-     "PS",
-     "A ",
-     "C "
-    ],
-    "key": {
-     "P": {
-      "tag": "forge:plates/gold"
-     },
-     "S": {
-      "item": "btcf:hibachi"
-     },
-     "A": {
-      "item": "create:andesite_alloy"
-     },
-     "C": {
-      "tag": "forge:storage_blocks/copper"
-     }
+    {
+      "id": "create:crafting/materials/andesite_alloy_from_zinc",
+      "mod": "create",
+      "era": "T1",
+      "action": "replace",
+      "why": "Same gate for the zinc route.",
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+          {
+            "item": "minecraft:andesite"
+          },
+          {
+            "item": "minecraft:andesite"
+          },
+          {
+            "tag": "forge:nuggets/zinc"
+          },
+          {
+            "item": "btcf:gear"
+          }
+        ],
+        "result": {
+          "item": "create:andesite_alloy",
+          "count": 2
+        }
+      }
     },
-    "result": {
-     "item": "create:steam_engine"
-    }
-   }
-  },
-  {
-   "id": "create:crafting/logistics/stock_ticker",
-   "mod": "create",
-   "era": "T4",
-   "action": "replace",
-   "why": "Package logistics is the End Age: the ticker needs an eye of ender.",
-   "recipe": {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "pattern": [
-     "CE",
-     "A ",
-     "B "
-    ],
-    "key": {
-     "C": {
-      "tag": "forge:glass"
-     },
-     "E": {
-      "item": "minecraft:ender_eye"
-     },
-     "A": {
-      "item": "create:stock_link"
-     },
-     "B": {
-      "tag": "forge:ingots/gold"
-     }
+    {
+      "id": "create:crafting/materials/electron_tube",
+      "mod": "create",
+      "era": "T2",
+      "action": "replace",
+      "why": "Electron tubes need hellfire dust, so the electronics line starts after the Nether.",
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "L",
+          "N",
+          "H"
+        ],
+        "key": {
+          "L": {
+            "item": "create:polished_rose_quartz"
+          },
+          "N": {
+            "tag": "forge:plates/iron"
+          },
+          "H": {
+            "item": "btcf:hellfire_dust"
+          }
+        },
+        "result": {
+          "item": "create:electron_tube"
+        }
+      }
     },
-    "result": {
-     "item": "create:stock_ticker"
-    }
-   }
-  },
-  {
-   "id": "create:crafting/kinetics/mechanical_arm",
-   "mod": "create",
-   "era": "T5",
-   "action": "replace",
-   "why": "Robotic arms need soulforged steel, so full factory automation is Dragon Age.",
-   "recipe": {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "pattern": [
-     "LLA",
-     "L S",
-     "IC "
-    ],
-    "key": {
-     "L": {
-      "tag": "forge:plates/brass"
-     },
-     "A": {
-      "item": "create:andesite_alloy"
-     },
-     "S": {
-      "item": "btcf:soulforged_steel_ingot"
-     },
-     "I": {
-      "item": "create:precision_mechanism"
-     },
-     "C": {
-      "item": "create:brass_casing"
-     }
+    {
+      "id": "create:crafting/kinetics/steam_engine",
+      "mod": "create",
+      "era": "T2",
+      "action": "replace",
+      "why": "Steam engine sits on a BTW hibachi: heat comes from the Nether tier.",
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "PS",
+          "A ",
+          "C "
+        ],
+        "key": {
+          "P": {
+            "tag": "forge:plates/gold"
+          },
+          "S": {
+            "item": "btcf:hibachi"
+          },
+          "A": {
+            "item": "create:andesite_alloy"
+          },
+          "C": {
+            "tag": "forge:storage_blocks/copper"
+          }
+        },
+        "result": {
+          "item": "create:steam_engine"
+        }
+      }
     },
-    "result": {
-     "item": "create:mechanical_arm"
-    }
-   }
-  },
-  {
-   "id": "tconstruct:smeltery/seared/seared_brick",
-   "mod": "tconstruct",
-   "era": "T1",
-   "action": "disable",
-   "why": "The furnace route is off. Seared bricks are made in the BTW stoked crucible (see the added recipe)."
-  },
-  {
-   "id": "btcf_techtree:tconstruct/seared_brick",
-   "mod": "tconstruct",
-   "era": "T1",
-   "action": "add",
-   "why": "Grout cooks into a seared brick in the stoked crucible.",
-   "recipe": {
-    "type": "btcf:stoked_crucible",
-    "order": 1000,
-    "inputs": [
-     {
-      "item": "tconstruct:grout"
-     }
-    ],
-    "outputs": [
-     {
-      "item": "tconstruct:seared_brick"
-     }
-    ],
-    "btcf": {
-     "source": "techtree"
-    }
-   }
-  },
-  {
-   "id": "tconstruct:smeltery/scorched/scorched_brick",
-   "mod": "tconstruct",
-   "era": "T2",
-   "action": "disable",
-   "why": "Furnace route off for scorched bricks too."
-  },
-  {
-   "id": "btcf_techtree:tconstruct/scorched_brick",
-   "mod": "tconstruct",
-   "era": "T2",
-   "action": "add",
-   "why": "Nether grout cooks into a scorched brick in the stoked crucible.",
-   "recipe": {
-    "type": "btcf:stoked_crucible",
-    "order": 1000,
-    "inputs": [
-     {
-      "item": "tconstruct:nether_grout"
-     }
-    ],
-    "outputs": [
-     {
-      "item": "tconstruct:scorched_brick"
-     }
-    ],
-    "btcf": {
-     "source": "techtree"
-    }
-   }
-  },
-  {
-   "id": "mekanism:metallurgic_infuser",
-   "mod": "mekanism",
-   "era": "T3",
-   "action": "replace",
-   "why": "Mekanism opens after the Wither: the first machine needs a nether star.",
-   "recipe": {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "pattern": [
-     "I#I",
-     "ROR",
-     "INI"
-    ],
-    "key": {
-     "#": {
-      "item": "minecraft:furnace"
-     },
-     "I": {
-      "tag": "forge:ingots/iron"
-     },
-     "O": {
-      "tag": "forge:ingots/osmium"
-     },
-     "R": {
-      "tag": "forge:dusts/redstone"
-     },
-     "N": {
-      "item": "minecraft:nether_star"
-     }
+    {
+      "id": "create:crafting/logistics/stock_ticker",
+      "mod": "create",
+      "era": "T4",
+      "action": "replace",
+      "why": "Package logistics is the End Age: the ticker needs an eye of ender.",
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "CE",
+          "A ",
+          "B "
+        ],
+        "key": {
+          "C": {
+            "tag": "forge:glass"
+          },
+          "E": {
+            "item": "minecraft:ender_eye"
+          },
+          "A": {
+            "item": "create:stock_link"
+          },
+          "B": {
+            "tag": "forge:ingots/gold"
+          }
+        },
+        "result": {
+          "item": "create:stock_ticker"
+        }
+      }
     },
-    "result": {
-     "item": "mekanism:metallurgic_infuser"
-    }
-   }
-  },
-  {
-   "id": "mekanism:tier_installer/elite",
-   "mod": "mekanism",
-   "era": "T4",
-   "action": "replace",
-   "why": "Elite tier needs an eye of ender in the middle.",
-   "recipe": {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "pattern": [
-     "ACA",
-     "IPI",
-     "ACA"
-    ],
-    "key": {
-     "A": {
-      "tag": "mekanism:alloys/reinforced"
-     },
-     "C": {
-      "tag": "forge:circuits/elite"
-     },
-     "I": {
-      "tag": "forge:ingots/gold"
-     },
-     "P": {
-      "item": "minecraft:ender_eye"
-     }
+    {
+      "id": "create:crafting/kinetics/mechanical_arm",
+      "mod": "create",
+      "era": "T5",
+      "action": "replace",
+      "why": "Robotic arms need soulforged steel, so full factory automation is Dragon Age.",
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "LLA",
+          "L S",
+          "IC "
+        ],
+        "key": {
+          "L": {
+            "tag": "forge:plates/brass"
+          },
+          "A": {
+            "item": "create:andesite_alloy"
+          },
+          "S": {
+            "item": "btcf:soulforged_steel_ingot"
+          },
+          "I": {
+            "item": "create:precision_mechanism"
+          },
+          "C": {
+            "item": "create:brass_casing"
+          }
+        },
+        "result": {
+          "item": "create:mechanical_arm"
+        }
+      }
     },
-    "result": {
-     "item": "mekanism:elite_tier_installer"
-    }
-   }
-  },
-  {
-   "id": "mekanism:teleportation_core",
-   "mod": "mekanism",
-   "era": "T4",
-   "action": "replace",
-   "why": "Teleportation needs an eye of ender, so it is End Age.",
-   "recipe": {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "pattern": [
-     "#A#",
-     "IDI",
-     "#E#"
-    ],
-    "key": {
-     "#": {
-      "tag": "forge:gems/lapis"
-     },
-     "A": {
-      "tag": "mekanism:alloys/atomic"
-     },
-     "D": {
-      "tag": "forge:gems/diamond"
-     },
-     "I": {
-      "tag": "forge:ingots/gold"
-     },
-     "E": {
-      "item": "minecraft:ender_eye"
-     }
+    {
+      "id": "tconstruct:smeltery/seared/seared_brick",
+      "mod": "tconstruct",
+      "era": "T1",
+      "action": "disable",
+      "why": "The furnace route is off. Seared bricks are made in the BTW stoked crucible (see the added recipe)."
     },
-    "result": {
-     "item": "mekanism:teleportation_core"
-    }
-   }
-  },
-  {
-   "id": "mekanism:tier_installer/ultimate",
-   "mod": "mekanism",
-   "era": "T5",
-   "action": "replace",
-   "why": "Ultimate tier needs dragon breath.",
-   "recipe": {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "pattern": [
-     "ACA",
-     "IPI",
-     "ACA"
-    ],
-    "key": {
-     "A": {
-      "tag": "mekanism:alloys/atomic"
-     },
-     "C": {
-      "tag": "forge:circuits/ultimate"
-     },
-     "I": {
-      "tag": "forge:gems/diamond"
-     },
-     "P": {
-      "item": "minecraft:dragon_breath"
-     }
+    {
+      "id": "btcf_techtree:tconstruct/seared_brick",
+      "mod": "tconstruct",
+      "era": "T1",
+      "action": "add",
+      "why": "Grout cooks into a seared brick in the stoked crucible.",
+      "recipe": {
+        "type": "btcf:stoked_crucible",
+        "order": 1000,
+        "inputs": [
+          {
+            "item": "tconstruct:grout"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "tconstruct:seared_brick"
+          }
+        ],
+        "btcf": {
+          "source": "techtree"
+        }
+      }
     },
-    "result": {
-     "item": "mekanism:ultimate_tier_installer"
-    }
-   }
-  },
-  {
-   "id": "mekanism:control_circuit/ultimate",
-   "mod": "mekanism",
-   "era": "T5",
-   "action": "replace",
-   "why": "Ultimate circuits (Meka suit, QIO, antimatter) need dragon breath.",
-   "recipe": {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "pattern": [
-     "ACA",
-     " B "
-    ],
-    "key": {
-     "A": {
-      "tag": "mekanism:alloys/atomic"
-     },
-     "C": {
-      "tag": "forge:circuits/elite"
-     },
-     "B": {
-      "item": "minecraft:dragon_breath"
-     }
+    {
+      "id": "tconstruct:smeltery/scorched/scorched_brick",
+      "mod": "tconstruct",
+      "era": "T2",
+      "action": "disable",
+      "why": "Furnace route off for scorched bricks too."
     },
-    "result": {
-     "item": "mekanism:ultimate_control_circuit"
-    }
-   }
-  },
-  {
-   "id": "iceandfire:dragonforge/dragonsteel_fire_ingot",
-   "mod": "iceandfire",
-   "era": "T5",
-   "action": "replace",
-   "why": "Dragonsteel is soulforged steel plus dragon blood, not plain iron.",
-   "recipe": {
-    "type": "iceandfire:dragonforge",
-    "dragon_type": "fire",
-    "cook_time": 1000,
-    "input": {
-     "item": "btcf:soulforged_steel_ingot"
+    {
+      "id": "btcf_techtree:tconstruct/scorched_brick",
+      "mod": "tconstruct",
+      "era": "T2",
+      "action": "add",
+      "why": "Nether grout cooks into a scorched brick in the stoked crucible.",
+      "recipe": {
+        "type": "btcf:stoked_crucible",
+        "order": 1000,
+        "inputs": [
+          {
+            "item": "tconstruct:nether_grout"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "tconstruct:scorched_brick"
+          }
+        ],
+        "btcf": {
+          "source": "techtree"
+        }
+      }
     },
-    "blood": {
-     "item": "iceandfire:fire_dragon_blood"
+    {
+      "id": "mekanism:metallurgic_infuser",
+      "mod": "mekanism",
+      "era": "T3",
+      "action": "replace",
+      "why": "Mekanism opens after the Wither: the first machine needs the energy core blueprint (nether star, steel, redstone blocks, eye of ender).",
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "I#I",
+          "ROR",
+          "INI"
+        ],
+        "key": {
+          "#": {
+            "item": "minecraft:furnace"
+          },
+          "I": {
+            "tag": "forge:ingots/iron"
+          },
+          "O": {
+            "tag": "forge:ingots/osmium"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          },
+          "N": {
+            "item": "btcf:energy_core_blueprint"
+          }
+        },
+        "result": {
+          "item": "mekanism:metallurgic_infuser"
+        }
+      }
     },
-    "result": {
-     "item": "iceandfire:dragonsteel_fire_ingot"
-    }
-   }
-  },
-  {
-   "id": "iceandfire:dragonforge/dragonsteel_ice_ingot",
-   "mod": "iceandfire",
-   "era": "T5",
-   "action": "replace",
-   "why": "Dragonsteel is soulforged steel plus dragon blood, not plain iron.",
-   "recipe": {
-    "type": "iceandfire:dragonforge",
-    "dragon_type": "ice",
-    "cook_time": 1000,
-    "input": {
-     "item": "btcf:soulforged_steel_ingot"
+    {
+      "id": "mekanism:tier_installer/elite",
+      "mod": "mekanism",
+      "era": "T4",
+      "action": "replace",
+      "why": "Elite tier needs an eye of ender in the middle.",
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "ACA",
+          "IPI",
+          "ACA"
+        ],
+        "key": {
+          "A": {
+            "tag": "mekanism:alloys/reinforced"
+          },
+          "C": {
+            "tag": "forge:circuits/elite"
+          },
+          "I": {
+            "tag": "forge:ingots/gold"
+          },
+          "P": {
+            "item": "minecraft:ender_eye"
+          }
+        },
+        "result": {
+          "item": "mekanism:elite_tier_installer"
+        }
+      }
     },
-    "blood": {
-     "item": "iceandfire:ice_dragon_blood"
+    {
+      "id": "mekanism:teleportation_core",
+      "mod": "mekanism",
+      "era": "T4",
+      "action": "replace",
+      "why": "Teleportation needs an eye of ender, so it is End Age.",
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "#A#",
+          "IDI",
+          "#E#"
+        ],
+        "key": {
+          "#": {
+            "tag": "forge:gems/lapis"
+          },
+          "A": {
+            "tag": "mekanism:alloys/atomic"
+          },
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "I": {
+            "tag": "forge:ingots/gold"
+          },
+          "E": {
+            "item": "minecraft:ender_eye"
+          }
+        },
+        "result": {
+          "item": "mekanism:teleportation_core"
+        }
+      }
     },
-    "result": {
-     "item": "iceandfire:dragonsteel_ice_ingot"
-    }
-   }
-  },
-  {
-   "id": "iceandfire:dragonforge/dragonsteel_lightning_ingot",
-   "mod": "iceandfire",
-   "era": "T5",
-   "action": "replace",
-   "why": "Dragonsteel is soulforged steel plus dragon blood, not plain iron.",
-   "recipe": {
-    "type": "iceandfire:dragonforge",
-    "dragon_type": "lightning",
-    "cook_time": 1000,
-    "input": {
-     "item": "btcf:soulforged_steel_ingot"
+    {
+      "id": "mekanism:tier_installer/ultimate",
+      "mod": "mekanism",
+      "era": "T5",
+      "action": "replace",
+      "why": "Ultimate tier needs dragon breath.",
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "ACA",
+          "IPI",
+          "ACA"
+        ],
+        "key": {
+          "A": {
+            "tag": "mekanism:alloys/atomic"
+          },
+          "C": {
+            "tag": "forge:circuits/ultimate"
+          },
+          "I": {
+            "tag": "forge:gems/diamond"
+          },
+          "P": {
+            "item": "minecraft:dragon_breath"
+          }
+        },
+        "result": {
+          "item": "mekanism:ultimate_tier_installer"
+        }
+      }
     },
-    "blood": {
-     "item": "iceandfire:lightning_dragon_blood"
+    {
+      "id": "mekanism:control_circuit/ultimate",
+      "mod": "mekanism",
+      "era": "T5",
+      "action": "replace",
+      "why": "Ultimate circuits (Meka suit, QIO, antimatter) need dragon breath.",
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "ACA",
+          " B "
+        ],
+        "key": {
+          "A": {
+            "tag": "mekanism:alloys/atomic"
+          },
+          "C": {
+            "tag": "forge:circuits/elite"
+          },
+          "B": {
+            "item": "minecraft:dragon_breath"
+          }
+        },
+        "result": {
+          "item": "mekanism:ultimate_control_circuit"
+        }
+      }
     },
-    "result": {
-     "item": "iceandfire:dragonsteel_lightning_ingot"
+    {
+      "id": "iceandfire:dragonforge/dragonsteel_fire_ingot",
+      "mod": "iceandfire",
+      "era": "T5",
+      "action": "replace",
+      "why": "Dragonsteel is soulforged steel plus dragon blood, not plain iron.",
+      "recipe": {
+        "type": "iceandfire:dragonforge",
+        "dragon_type": "fire",
+        "cook_time": 1000,
+        "input": {
+          "item": "btcf:soulforged_steel_ingot"
+        },
+        "blood": {
+          "item": "iceandfire:fire_dragon_blood"
+        },
+        "result": {
+          "item": "iceandfire:dragonsteel_fire_ingot"
+        }
+      }
+    },
+    {
+      "id": "iceandfire:dragonforge/dragonsteel_ice_ingot",
+      "mod": "iceandfire",
+      "era": "T5",
+      "action": "replace",
+      "why": "Dragonsteel is soulforged steel plus dragon blood, not plain iron.",
+      "recipe": {
+        "type": "iceandfire:dragonforge",
+        "dragon_type": "ice",
+        "cook_time": 1000,
+        "input": {
+          "item": "btcf:soulforged_steel_ingot"
+        },
+        "blood": {
+          "item": "iceandfire:ice_dragon_blood"
+        },
+        "result": {
+          "item": "iceandfire:dragonsteel_ice_ingot"
+        }
+      }
+    },
+    {
+      "id": "iceandfire:dragonforge/dragonsteel_lightning_ingot",
+      "mod": "iceandfire",
+      "era": "T5",
+      "action": "replace",
+      "why": "Dragonsteel is soulforged steel plus dragon blood, not plain iron.",
+      "recipe": {
+        "type": "iceandfire:dragonforge",
+        "dragon_type": "lightning",
+        "cook_time": 1000,
+        "input": {
+          "item": "btcf:soulforged_steel_ingot"
+        },
+        "blood": {
+          "item": "iceandfire:lightning_dragon_blood"
+        },
+        "result": {
+          "item": "iceandfire:dragonsteel_lightning_ingot"
+        }
+      }
+    },
+    {
+      "id": "iceandfire:summoning_crystal_fire",
+      "mod": "iceandfire",
+      "era": "T5",
+      "action": "replace",
+      "why": "Calling a dragon needs dragon breath on top of the original parts.",
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+          {
+            "item": "iceandfire:fire_dragon_blood"
+          },
+          {
+            "item": "minecraft:ender_pearl"
+          },
+          {
+            "tag": "forge:gems/diamond"
+          },
+          {
+            "tag": "forge:gems/emerald"
+          },
+          {
+            "item": "minecraft:dragon_breath"
+          }
+        ],
+        "result": {
+          "item": "iceandfire:summoning_crystal_fire"
+        }
+      }
+    },
+    {
+      "id": "iceandfire:summoning_crystal_ice",
+      "mod": "iceandfire",
+      "era": "T5",
+      "action": "replace",
+      "why": "Calling a dragon needs dragon breath on top of the original parts.",
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+          {
+            "item": "iceandfire:ice_dragon_blood"
+          },
+          {
+            "item": "minecraft:ender_pearl"
+          },
+          {
+            "tag": "forge:gems/diamond"
+          },
+          {
+            "tag": "forge:gems/sapphire"
+          },
+          {
+            "item": "minecraft:dragon_breath"
+          }
+        ],
+        "result": {
+          "item": "iceandfire:summoning_crystal_ice"
+        }
+      }
+    },
+    {
+      "id": "iceandfire:summoning_crystal_lightning",
+      "mod": "iceandfire",
+      "era": "T5",
+      "action": "replace",
+      "why": "Calling a dragon needs dragon breath on top of the original parts.",
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+          {
+            "item": "iceandfire:lightning_dragon_blood"
+          },
+          {
+            "item": "minecraft:ender_pearl"
+          },
+          {
+            "tag": "forge:gems/diamond"
+          },
+          {
+            "tag": "forge:gems/amethyst"
+          },
+          {
+            "item": "minecraft:dragon_breath"
+          }
+        ],
+        "result": {
+          "item": "iceandfire:summoning_crystal_lightning"
+        }
+      }
     }
-   }
-  },
-  {
-   "id": "iceandfire:summoning_crystal_fire",
-   "mod": "iceandfire",
-   "era": "T5",
-   "action": "replace",
-   "why": "Calling a dragon needs dragon breath on top of the original parts.",
-   "recipe": {
-    "type": "minecraft:crafting_shapeless",
-    "category": "misc",
-    "ingredients": [
-     {
-      "item": "iceandfire:fire_dragon_blood"
-     },
-     {
-      "item": "minecraft:ender_pearl"
-     },
-     {
-      "tag": "forge:gems/diamond"
-     },
-     {
-      "tag": "forge:gems/emerald"
-     },
-     {
-      "item": "minecraft:dragon_breath"
-     }
-    ],
-    "result": {
-     "item": "iceandfire:summoning_crystal_fire"
-    }
-   }
-  },
-  {
-   "id": "iceandfire:summoning_crystal_ice",
-   "mod": "iceandfire",
-   "era": "T5",
-   "action": "replace",
-   "why": "Calling a dragon needs dragon breath on top of the original parts.",
-   "recipe": {
-    "type": "minecraft:crafting_shapeless",
-    "category": "misc",
-    "ingredients": [
-     {
-      "item": "iceandfire:ice_dragon_blood"
-     },
-     {
-      "item": "minecraft:ender_pearl"
-     },
-     {
-      "tag": "forge:gems/diamond"
-     },
-     {
-      "tag": "forge:gems/sapphire"
-     },
-     {
-      "item": "minecraft:dragon_breath"
-     }
-    ],
-    "result": {
-     "item": "iceandfire:summoning_crystal_ice"
-    }
-   }
-  },
-  {
-   "id": "iceandfire:summoning_crystal_lightning",
-   "mod": "iceandfire",
-   "era": "T5",
-   "action": "replace",
-   "why": "Calling a dragon needs dragon breath on top of the original parts.",
-   "recipe": {
-    "type": "minecraft:crafting_shapeless",
-    "category": "misc",
-    "ingredients": [
-     {
-      "item": "iceandfire:lightning_dragon_blood"
-     },
-     {
-      "item": "minecraft:ender_pearl"
-     },
-     {
-      "tag": "forge:gems/diamond"
-     },
-     {
-      "tag": "forge:gems/amethyst"
-     },
-     {
-      "item": "minecraft:dragon_breath"
-     }
-    ],
-    "result": {
-     "item": "iceandfire:summoning_crystal_lightning"
-    }
-   }
-  }
- ]
+  ]
 }

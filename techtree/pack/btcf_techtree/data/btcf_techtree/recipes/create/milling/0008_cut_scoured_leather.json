@@ -1,0 +1,20 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:milling",
+ "ingredients": [
+  {
+   "item": "btcf:cut_leather"
+  }
+ ],
+ "results": [
+  {
+   "item": "btcf:cut_scoured_leather"
+  }
+ ],
+ "processingTime": 50
+}

@@ -1,0 +1,27 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "p": {
+   "item": "minecraft:flint"
+  },
+  "s": {
+   "tag": "forge:rods/wooden"
+  }
+ },
+ "pattern": [
+  "ps",
+  "sp"
+ ],
+ "result": {
+  "item": "tconstruct:pattern",
+  "count": 3
+ },
+ "show_notification": true
+}

@@ -4,33 +4,250 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 
 | Era | Mod | Recipe id | Action | Why |
 | --- | --- | --- | --- | --- |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0024_iron_hoe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0025_diamond_hoe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0026_golden_hoe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0275_diamond_sword` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0276_diamond_pickaxe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0277_diamond_shovel` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0287_iron_axe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0288_golden_axe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0289_diamond_axe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0291_iron_pickaxe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0292_iron_shovel` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0293_iron_sword` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0294_golden_pickaxe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0295_golden_shovel` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0296_golden_sword` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf_techtree:gravel_to_flint` | add | Three gravel make one flint, so a flint-and-stick start works without finding flint by luck. |
+| T0 | Vanilla | `minecraft:diamond_axe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:diamond_hoe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:diamond_pickaxe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:diamond_shovel` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:diamond_sword` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:golden_axe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:golden_hoe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:golden_pickaxe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:golden_shovel` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:golden_sword` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:iron_axe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:iron_hoe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:iron_pickaxe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:iron_shovel` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:iron_sword` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:netherite_axe_smithing` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:netherite_hoe_smithing` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:netherite_pickaxe_smithing` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:netherite_shovel_smithing` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:netherite_sword_smithing` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:stone_axe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:stone_hoe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:stone_pickaxe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:stone_shovel` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:stone_sword` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:wooden_axe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:wooden_hoe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:wooden_pickaxe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:wooden_shovel` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Vanilla | `minecraft:wooden_sword` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Tinkers' Construct | `btcf_techtree:tconstruct/beginner_flint_hand_axe` | add | Beginner flint hand axe in the 2x2 grid. Result carries its material list (untested in game). |
+| T0 | Tinkers' Construct | `btcf_techtree:tconstruct/beginner_flint_pickaxe` | add | Beginner flint pickaxe in the 2x2 grid. Result carries its material list (untested in game). |
+| T0 | Tinkers' Construct | `btcf_techtree:tconstruct/beginner_stone_hand_axe` | add | Beginner stone hand axe in the 2x2 grid. Result carries its material list (untested in game). |
+| T0 | Tinkers' Construct | `btcf_techtree:tconstruct/beginner_stone_pickaxe` | add | Beginner stone pickaxe in the 2x2 grid. Result carries its material list (untested in game). |
+| T0 | Tinkers' Construct | `tconstruct:tables/pattern` | replace | Patterns from two flint and two sticks (BTW has no planks before the iron axe or the saw). Crafted in the 2x2 grid. |
+| T0 | Tinkers' Construct | `tconstruct:tags/planklike` | tag | Logs count as planks for the Tinkers' tables, so the part builder (2x2) and tinker station (3x3, needs the stump bench) exist before planks do. |
+| T0 | Tinkers' Construct | `tconstruct:tinkering/materials/definition/cactus` | data | No cactus tools: the material is not craftable at the part builder. |
+| T0 | Tinkers' Construct | `tconstruct:tinkering/materials/definition/copper` | data | No copper tools: the material is not craftable at the part builder. |
+| T0 | Tinkers' Construct | `tconstruct:tinkering/materials/stats/wood` | data | Wood has no head stats: no wooden pickaxe, axe or shovel heads. Wood stays good for handles and bindings. |
+| T0 | Tinkers' Construct | `tconstruct:tools/materials/cactus` | disable | No cactus tools: material recipe off. |
+| T0 | Tinkers' Construct | `tconstruct:tools/materials/copper/block` | disable | No copper tools: material recipe off. |
+| T0 | Tinkers' Construct | `tconstruct:tools/materials/copper/ingot` | disable | No copper tools: material recipe off. |
+| T0 | Tinkers' Construct | `tconstruct:tools/materials/copper/nugget` | disable | No copper tools: material recipe off. |
+| T0 | Tinkers' Construct | `tconstruct:tools/materials/copper/oxidized` | disable | No copper tools: material recipe off. |
+| T1 | Create | `btcf_techtree:create/cutting/0000_oak_planks` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0001_spruce_planks` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0002_birch_planks` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0003_jungle_planks` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0004_blood_wood_planks` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0005_oak_siding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0006_oak_moulding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0007_oak_corner` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0008_gear` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0009_oak_corner` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0010_spruce_siding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0011_spruce_moulding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0012_spruce_corner` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0013_gear` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0014_spruce_corner` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0015_birch_siding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0016_birch_moulding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0017_birch_corner` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0018_gear` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0019_birch_corner` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0020_jungle_siding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0021_jungle_moulding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0022_jungle_corner` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0023_gear` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0024_jungle_corner` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0025_oak_siding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0026_oak_moulding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0027_oak_corner` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0028_gear` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0029_oak_corner` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0030_oak_moulding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0031_spruce_moulding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0032_birch_moulding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0033_jungle_moulding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0034_oak_moulding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0035_oak_siding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0036_spruce_siding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0037_birch_siding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0038_jungle_siding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0039_oak_siding` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0040_wicker_slab` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0041_wicker_slab` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0042_wicker_pane_block` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0043_bone` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0044_bone` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0045_rotten_flesh` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0046_rotten_flesh` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0047_creeper_oysters` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0048_creeper_oysters` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0049_spider_eye` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0050_spider_eye` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0051_nitre` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0052_nitre` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0053_melon_slice` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/0054_vine` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/milling/0000_red_dye` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0001_yellow_dye` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0002_cocoa_beans` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0003_flour` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0004_flour` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0005_sugar` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0006_hemp_fibers` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0007_scoured_leather` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0008_cut_scoured_leather` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0009_string` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0010_raw_wolf_chop` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0011_coal_dust` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0012_bone_meal` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0013_bone_meal` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0014_bone_meal` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0015_rotten_flesh` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0016_nitre` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0017_ground_netherrack` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/milling/0018_blaze_powder` | add | The BTW mill stone recipe on the Create millstone. |
+| T1 | Create | `btcf_techtree:create/{cutting,milling}` | summary | 55 saw and 19 mill stone recipes mirrored, 0 skipped (several inputs). |
+| T1 | Create | `create:crafting/kinetics/belt_connector` | replace | BTW theme: hemp and BTW gears instead of plain planks and dried kelp. |
+| T1 | Create | `create:crafting/kinetics/water_wheel` | replace | BTW theme: hemp and BTW gears instead of plain planks and dried kelp. |
+| T1 | Create | `create:crafting/kinetics/white_sail` | replace | BTW theme: hemp and BTW gears instead of plain planks and dried kelp. |
+| T1 | Create | `create:crafting/kinetics/windmill_bearing` | replace | BTW theme: hemp and BTW gears instead of plain planks and dried kelp. |
 | T1 | Create | `create:crafting/materials/andesite_alloy` | replace | Alloy needs a BTW gear (made from sawn wood), so Create opens after the saw. Yields 2. |
 | T1 | Create | `create:crafting/materials/andesite_alloy_from_zinc` | replace | Same gate for the zinc route. |
+| T1 | Tinkers' Construct | `btcf_techtree:tconstruct/melt_gold_ore_chunk` | add | One gold ore chunk melts to one nugget (10 mB). |
+| T1 | Tinkers' Construct | `btcf_techtree:tconstruct/melt_gold_ore_chunk_storage` | add | Nine chunks (the storage block) melt to one ingot (90 mB). |
+| T1 | Tinkers' Construct | `btcf_techtree:tconstruct/melt_iron_ore_chunk` | add | One iron ore chunk melts to one nugget (10 mB). |
+| T1 | Tinkers' Construct | `btcf_techtree:tconstruct/melt_iron_ore_chunk_storage` | add | Nine chunks (the storage block) melt to one ingot (90 mB). |
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/seared_brick` | add | Grout cooks into a seared brick in the stoked crucible. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/casting/scorched/foundry_controller` | disable | Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/casting/seared/smeltery_controller` | disable | Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/gold/ore_dense` | replace | gold ore melts 1:1 as in BTW (30 mB), no byproducts. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/gold/ore_singular` | replace | gold ore melts 1:1 as in BTW (10 mB), no byproducts. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/gold/raw` | replace | gold ore melts 1:1 as in BTW (10 mB), no byproducts. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/gold/raw_block` | replace | gold ore melts 1:1 as in BTW (90 mB), no byproducts. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/ore_dense` | replace | iron ore melts 1:1 as in BTW (30 mB), no byproducts. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/ore_singular` | replace | iron ore melts 1:1 as in BTW (10 mB), no byproducts. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/ore_sparse` | replace | iron ore melts 1:1 as in BTW (10 mB), no byproducts. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/raw` | replace | iron ore melts 1:1 as in BTW (10 mB), no byproducts. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/raw_block` | replace | iron ore melts 1:1 as in BTW (90 mB), no byproducts. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/fuel_tank` | disable | Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/ingot_tank` | disable | Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/proxy_tank` | disable | Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/seared/fuel_tank` | disable | Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/seared/ingot_tank` | disable | Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/seared/melter` | replace | The melter needs one iron ingot, the same key as the Tinkers iron pickaxe (iron parts cannot be hand-crafted). |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/seared/seared_brick` | disable | The furnace route is off. Seared bricks are made in the BTW stoked crucible (see the added recipe). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/seared/seared_casting_tank` | disable | Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only. |
 | T2 | Create | `create:crafting/kinetics/steam_engine` | replace | Steam engine sits on a BTW hibachi: heat comes from the Nether tier. |
 | T2 | Create | `create:crafting/materials/electron_tube` | replace | Electron tubes need hellfire dust, so the electronics line starts after the Nether. |
 | T2 | Tinkers' Construct | `btcf_techtree:tconstruct/scorched_brick` | add | Nether grout cooks into a scorched brick in the stoked crucible. |
 | T2 | Tinkers' Construct | `tconstruct:smeltery/scorched/scorched_brick` | disable | Furnace route off for scorched bricks too. |
-| T3 | Mekanism | `mekanism:metallurgic_infuser` | replace | Mekanism opens after the Wither: the first machine needs a nether star. |
+| T3 | Mekanism | `btcf_techtree:mekanism/energy_core_blueprint` | add | Blueprint: nether star, four BTW steel ingots, two redstone blocks and an eye of ender. Needs the Wither. |
+| T3 | Mekanism | `mekanism:metallurgic_infuser` | replace | Mekanism opens after the Wither: the first machine needs the energy core blueprint (nether star, steel, redstone blocks, eye of ender). |
+| T3 | Tinkers' Construct | `tconstruct:tools/modifiers/upgrade/diamond` | replace | Diamond upgrade: 3 diamonds, 3 iron ingots and 3 creeper oysters. |
+| T3 | Tinkers' Construct | `tconstruct:tools/modifiers/upgrade/emerald` | replace | Emerald upgrade: 3 emeralds. |
 | T4 | Create | `create:crafting/logistics/stock_ticker` | replace | Package logistics is the End Age: the ticker needs an eye of ender. |
 | T4 | Mekanism | `mekanism:teleportation_core` | replace | Teleportation needs an eye of ender, so it is End Age. |
 | T4 | Mekanism | `mekanism:tier_installer/elite` | replace | Elite tier needs an eye of ender in the middle. |
 | T5 | Create | `create:crafting/kinetics/mechanical_arm` | replace | Robotic arms need soulforged steel, so full factory automation is Dragon Age. |
+| T5 | Ice and Fire | `iceandfire:copper_axe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:copper_hoe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:copper_pickaxe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:copper_shovel` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:copper_sword` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonbone_axe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonbone_hoe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonbone_pickaxe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonbone_shovel` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonbone_sword` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonbone_sword_fire` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonbone_sword_ice` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonbone_sword_lightning` | disable | No separate tool lines: tools come from Tinkers' Construct. |
 | T5 | Ice and Fire | `iceandfire:dragonforge/dragonsteel_fire_ingot` | replace | Dragonsteel is soulforged steel plus dragon blood, not plain iron. |
 | T5 | Ice and Fire | `iceandfire:dragonforge/dragonsteel_ice_ingot` | replace | Dragonsteel is soulforged steel plus dragon blood, not plain iron. |
 | T5 | Ice and Fire | `iceandfire:dragonforge/dragonsteel_lightning_ingot` | replace | Dragonsteel is soulforged steel plus dragon blood, not plain iron. |
+| T5 | Ice and Fire | `iceandfire:dragonsteel_fire_axe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonsteel_fire_hoe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonsteel_fire_pickaxe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonsteel_fire_shovel` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonsteel_fire_sword` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonsteel_ice_axe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonsteel_ice_hoe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonsteel_ice_pickaxe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonsteel_ice_shovel` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonsteel_ice_sword` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonsteel_lightning_axe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonsteel_lightning_hoe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonsteel_lightning_pickaxe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonsteel_lightning_shovel` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:dragonsteel_lightning_sword` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:ghost_sword` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:hippogryph_sword` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:myrmex_desert_axe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:myrmex_desert_hoe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:myrmex_desert_pickaxe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:myrmex_desert_shovel` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:myrmex_desert_sword` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:myrmex_jungle_axe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:myrmex_jungle_hoe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:myrmex_jungle_pickaxe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:myrmex_jungle_shovel` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:myrmex_jungle_sword` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:myrmex_sword_venom_desert` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:myrmex_sword_venom_jungle` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:silver_axe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:silver_hoe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:silver_pickaxe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:silver_shovel` | disable | No separate tool lines: tools come from Tinkers' Construct. |
+| T5 | Ice and Fire | `iceandfire:silver_sword` | disable | No separate tool lines: tools come from Tinkers' Construct. |
 | T5 | Ice and Fire | `iceandfire:summoning_crystal_fire` | replace | Calling a dragon needs dragon breath on top of the original parts. |
 | T5 | Ice and Fire | `iceandfire:summoning_crystal_ice` | replace | Calling a dragon needs dragon breath on top of the original parts. |
 | T5 | Ice and Fire | `iceandfire:summoning_crystal_lightning` | replace | Calling a dragon needs dragon breath on top of the original parts. |
+| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/fire_dragon_cave` | data | Generates only after the Ender Dragon has been killed (placement filter btcf:dragon_defeated). Dragon skeletons still generate. |
+| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/fire_dragon_roost` | data | Generates only after the Ender Dragon has been killed (placement filter btcf:dragon_defeated). Dragon skeletons still generate. |
+| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/ice_dragon_cave` | data | Generates only after the Ender Dragon has been killed (placement filter btcf:dragon_defeated). Dragon skeletons still generate. |
+| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/ice_dragon_roost` | data | Generates only after the Ender Dragon has been killed (placement filter btcf:dragon_defeated). Dragon skeletons still generate. |
+| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/lightning_dragon_cave` | data | Generates only after the Ender Dragon has been killed (placement filter btcf:dragon_defeated). Dragon skeletons still generate. |
+| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/lightning_dragon_roost` | data | Generates only after the Ender Dragon has been killed (placement filter btcf:dragon_defeated). Dragon skeletons still generate. |
 | T5 | Mekanism | `mekanism:control_circuit/ultimate` | replace | Ultimate circuits (Meka suit, QIO, antimatter) need dragon breath. |
 | T5 | Mekanism | `mekanism:tier_installer/ultimate` | replace | Ultimate tier needs dragon breath. |
 
-Advancements: 65
+Advancements: 64
 
 | Mod | Count |
 | --- | --- |
 | Create | 17 |
-| Tinkers' Construct | 18 |
-| Mekanism | 17 |
+| Tinkers' Construct | 16 |
+| Mekanism | 18 |
 | Ice and Fire | 13 |

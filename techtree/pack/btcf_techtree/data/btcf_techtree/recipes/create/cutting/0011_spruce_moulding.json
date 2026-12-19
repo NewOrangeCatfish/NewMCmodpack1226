@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "btcf:spruce_siding"
+  }
+ ],
+ "results": [
+  {
+   "item": "btcf:spruce_moulding",
+   "count": 2
+  }
+ ],
+ "processingTime": 50
+}

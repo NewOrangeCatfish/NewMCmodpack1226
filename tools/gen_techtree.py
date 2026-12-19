@@ -14,17 +14,21 @@ import json
 import os
 import re
 import sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import techtree_v2
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPEC = os.path.join(ROOT, "techtree", "spec")
 OUT = os.path.join(ROOT, "techtree", "pack", "btcf_techtree")
+OUT2 = os.path.join(ROOT, "techtree", "pack", "btcf_techtree_tinkers")  # selected only with Tinkers' Construct, see tools/techtree_v2.py
 IDS = os.path.join(ROOT, "techtree", "ids")
 SCAN_DIRS = {"create": "create-*", "tconstruct": "TConstruct-*", "mekanism": "Mekanism-*", "iceandfire": "iceandfire-*"}
 MODS = ["create", "tconstruct", "mekanism", "iceandfire"]
-MOD_NAMES = {"create": "Create", "tconstruct": "Tinkers' Construct", "mekanism": "Mekanism", "iceandfire": "Ice and Fire"}
+MOD_NAMES = {"create": "Create", "tconstruct": "Tinkers' Construct", "mekanism": "Mekanism", "iceandfire": "Ice and Fire", "minecraft": "Vanilla", "btcf": "BTW / btcf"}
 NS = "btcf_techtree"
 # vanilla ids the spec uses (checked by hand against 1.20.1)
-VANILLA = {"andesite", "furnace", "nether_star", "ender_eye", "ender_pearl", "dragon_breath", "beacon"}
+VANILLA = {"andesite", "furnace", "nether_star", "ender_eye", "ender_pearl", "dragon_breath", "beacon", "flint", "gravel", "redstone_block"}
 
 
 def load(name):
@@ -204,6 +208,25 @@ def build():
         files[f'data/{NS}/tags/items/keys/{e["id"].lower()}.json'] = dump(
             {"replace": False, "values": [{"id": v, "required": False} for v in e["keys"]]})
 
+    # v2 rules (tools/techtree_v2.py): need the unpacked mod jars, otherwise the committed files are kept and only listed
+    v2rows, v2main, v2tink = [], {}, {}
+    if any(scan.values()):
+        v2 = techtree_v2.V2(ROOT, scan, v2main, v2tink, problems, v2rows)
+        v2.run()
+        v2files = {}
+        v2files.update(v2main)
+        v2files.update({"../btcf_techtree_tinkers/" + k: v for k, v in v2tink.items()})
+        v2files["../btcf_techtree_tinkers/pack.mcmeta"] = dump({"pack": {
+            "pack_format": 15, "description": "Better Than Catfish tech tree, Tinkers' Construct only: removes the other tool recipes."}})
+        for k, text in v2files.items():
+            if "/recipes/" in k and "/recipes/create/" not in k:  # mirrored BTW recipes were checked by tools/generate_recipes.py
+                for i in ids_in(json.loads(text)):
+                    check_id(i, k)
+        files.update(v2files)
+        files["../../v2_manifest.txt"] = "\n".join(sorted(v2files)) + "\n"
+        gates = gates + v2rows
+    else:
+        print("note: work/scan is missing, the v2 rules (tools/techtree_v2.py) are not regenerated or checked")
     files["../../GATES.md"] = gates_md(eras, gates, advs)
     if checked_originals:
         print(f"originals compared: {checked_originals} (type and result match the mod recipes)")
@@ -266,24 +289,42 @@ def main():
         print("PROBLEM:", p)
     if problems:
         return 1
+    manifest = os.path.join(ROOT, "techtree", "v2_manifest.txt")
+    if not any(f.startswith("../btcf_techtree_tinkers/") for f in files):
+        # no work/scan: keep the committed v2 files, compare only the rest
+        keep = set()
+        if os.path.exists(manifest):
+            keep = {l.strip() for l in open(manifest, encoding="utf-8") if l.strip()}
+        keep.add("../../GATES.md")
+        keep.add("../../v2_manifest.txt")
+        for k in keep:
+            files.pop(k, None)
+    else:
+        keep = set()
+    roots = (OUT, OUT2)
     if "--check" in sys.argv:
         stale = []
         for rel, text in files.items():
             path = os.path.normpath(os.path.join(OUT, rel))
             if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:
                 stale.append(rel)
-        want = {os.path.normpath(os.path.join(OUT, r)) for r in files}
-        for p in glob.glob(os.path.join(OUT, "**", "*"), recursive=True):
-            if os.path.isfile(p) and os.path.normpath(p) not in want:
-                stale.append("extra " + os.path.relpath(p, OUT))
+        want = {os.path.normpath(os.path.join(OUT, r)) for r in list(files) + list(keep)}
+        for r in roots:
+            for p in glob.glob(os.path.join(r, "**", "*"), recursive=True):
+                if os.path.isfile(p) and os.path.normpath(p) not in want:
+                    stale.append("extra " + os.path.relpath(p, OUT))
         if stale:
             print("STALE:", *stale[:10], sep="\n  ")
             return 1
-        print(f"CHECK OK: {len(files)} files")
+        print(f"CHECK OK: {len(files)} files compared, {len(keep)} v2 files kept (no work/scan)" if keep else f"CHECK OK: {len(files)} files")
         return 0
-    for p in glob.glob(os.path.join(OUT, "**", "*"), recursive=True):
-        if os.path.isfile(p):
-            os.remove(p)
+    if keep:
+        print("refusing to write: work/scan is missing, so the v2 files cannot be regenerated")
+        return 1
+    for r in roots:
+        for p in glob.glob(os.path.join(r, "**", "*"), recursive=True):
+            if os.path.isfile(p):
+                os.remove(p)
     for rel, text in files.items():
         path = os.path.normpath(os.path.join(OUT, rel))
         os.makedirs(os.path.dirname(path), exist_ok=True)

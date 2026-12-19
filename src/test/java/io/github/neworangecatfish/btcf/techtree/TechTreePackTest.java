@@ -59,8 +59,8 @@ class TechTreePackTest {
         for (Path p : all) {
             JsonArray cs = json(p).getAsJsonArray("conditions");
             assertNotNull(cs, p + " has no conditions");
-            assertEquals(1, cs.size(), p.toString());
-            JsonObject c = cs.get(0).getAsJsonObject();
+            assertTrue(cs.size() >= 1, p.toString());
+            JsonObject c = cs.get(0).getAsJsonObject(); // ours first; a mod's own extra conditions (Mantle tag checks) may follow
             String type = c.get("type").getAsString();
             if (type.equals("forge:mod_loaded")) {
                 assertTrue(MODS.contains(c.get("modid").getAsString()), p + " names an unknown mod");
@@ -114,5 +114,59 @@ class TechTreePackTest {
         JsonObject tag = json(PACK.resolve("data/forge/tags/items/ingots/steel.json"));
         assertFalse(tag.get("replace").getAsBoolean());
         assertEquals("btcf:soulforged_steel_ingot", tag.getAsJsonArray("values").get(0).getAsJsonObject().get("id").getAsString());
+    }
+
+    private static final Path TINKERS = ROOT.resolve("techtree/pack/btcf_techtree_tinkers");
+
+    @Test
+    void tinkersOnlyPackRemovesOtherToolsAndNothingElse() throws IOException {
+        assertEquals(15, json(TINKERS.resolve("pack.mcmeta")).getAsJsonObject("pack").get("pack_format").getAsInt());
+        int disabled = 0;
+        try (Stream<Path> s = Files.walk(TINKERS.resolve("data"))) {
+            for (Path p : s.filter(f -> f.toString().endsWith(".json")).collect(Collectors.toList())) {
+                JsonObject j = json(p);
+                String name = p.getFileName().toString();
+                if (name.equals("gravel_to_flint.json")) {
+                    assertFalse(j.has("conditions"), "the gravel recipe is plain");
+                    continue;
+                }
+                assertEquals("forge:false", j.getAsJsonArray("conditions").get(0).getAsJsonObject().get("type").getAsString(), p.toString());
+                assertTrue(name.matches(".*(pickaxe|axe|shovel|hoe|sword).*"), "only tool recipes are removed here: " + p);
+                disabled++;
+            }
+        }
+        assertTrue(disabled >= 30, "vanilla tools and BTW copies removed: " + disabled);
+        assertTrue(Files.exists(TINKERS.resolve("data/minecraft/recipes/iron_pickaxe.json")));
+        // steel tools are soulforge recipes of btcf and stay
+        assertFalse(Files.exists(TINKERS.resolve("data/btcf/recipes/soulforge")));
+    }
+
+    @Test
+    void orePackageRulesAreInPlace() throws IOException {
+        Path melt = PACK.resolve("data/tconstruct/recipes/smeltery/melting/metal");
+        JsonObject dense = json(melt.resolve("iron/ore_dense.json"));
+        assertEquals(30, dense.getAsJsonObject("result").get("amount").getAsInt(), "dense ore is three nuggets");
+        assertFalse(dense.has("byproducts"), "no byproducts");
+        JsonObject single = json(melt.resolve("gold/ore_singular.json"));
+        assertEquals(10, single.getAsJsonObject("result").get("amount").getAsInt(), "one ore is one nugget");
+        assertFalse(single.has("byproducts"));
+        JsonObject diamond = json(PACK.resolve("data/tconstruct/recipes/tools/modifiers/upgrade/diamond.json"));
+        assertEquals(3, diamond.getAsJsonArray("inputs").size());
+        for (JsonElement e : diamond.getAsJsonArray("inputs")) {
+            assertEquals(3, e.getAsJsonObject().get("amount_needed").getAsInt());
+        }
+        assertEquals(3, json(PACK.resolve("data/tconstruct/recipes/tools/modifiers/upgrade/emerald.json"))
+                .getAsJsonArray("inputs").get(0).getAsJsonObject().get("amount_needed").getAsInt());
+        // wood has no head stats, copper and cactus are not craftable
+        assertFalse(json(PACK.resolve("data/tconstruct/tinkering/materials/stats/wood.json")).getAsJsonObject("stats").has("tconstruct:head"));
+        assertFalse(json(PACK.resolve("data/tconstruct/tinkering/materials/definition/copper.json")).get("craftable").getAsBoolean());
+        assertFalse(json(PACK.resolve("data/tconstruct/tinkering/materials/definition/cactus.json")).get("craftable").getAsBoolean());
+        // dragon lairs wait for the Ender Dragon
+        for (String n : new String[] {"fire", "ice", "lightning"}) {
+            for (String k : new String[] {"roost", "cave"}) {
+                String f = json(PACK.resolve("data/iceandfire/worldgen/placed_feature/" + n + "_dragon_" + k + ".json")).toString();
+                assertTrue(f.contains("btcf:dragon_defeated"), n + " " + k);
+            }
+        }
     }
 }

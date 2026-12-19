@@ -15,7 +15,7 @@ MOD = "btcf"
 ORES = [
     ("coal", ["coal_ore", "deepslate_coal_ore"], "coal", "ore_drops", None),
     ("copper", ["copper_ore", "deepslate_copper_ore"], "raw_copper", "copper", "needs_stone_tool"),
-    ("iron", ["iron_ore", "deepslate_iron_ore"], "btcf:iron_ore_chunk", "ore_drops", "needs_stone_tool"),
+    ("iron", ["iron_ore", "deepslate_iron_ore"], "btcf:iron_ore_chunk", "iron_chunks", "needs_stone_tool"),
     ("gold", ["gold_ore", "deepslate_gold_ore"], "btcf:gold_ore_chunk", "ore_drops", "needs_iron_tool"),
     ("redstone", ["redstone_ore", "deepslate_redstone_ore"], "redstone", "redstone", "needs_iron_tool"),
     ("lapis", ["lapis_ore", "deepslate_lapis_ore"], "lapis_lazuli", "lapis", "needs_stone_tool"),
@@ -50,6 +50,8 @@ def loot(block_id, drop, kind):
     uniform = lambda lo, hi: {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}
     ore_bonus = {"function": "minecraft:apply_bonus", "enchantment": "minecraft:fortune", "formula": "minecraft:ore_drops"}
     decay = {"function": "minecraft:explosion_decay"}
+    if kind == "iron_chunks":
+        return loot_iron_chunks(block_id, drop)
     if kind == "ore_drops":
         fns = [ore_bonus, decay]
     elif kind == "copper":
@@ -65,6 +67,24 @@ def loot(block_id, drop, kind):
         "type": "minecraft:alternatives", "children": [
             {"type": "minecraft:item", "conditions": [silk(block_id)], "name": f"{MOD}:{block_id}"},
             {"type": "minecraft:item", "functions": fns, "name": drop if ":" in drop else f"minecraft:{drop}"}]}]}]}
+
+
+def loot_iron_chunks(block_id, drop):
+    """Modpack rule (owner, 2026-12-19): a stone or flint tool gets 1 iron ore chunk; an iron-tier tool or better gets 2, with
+    a 25 percent chance of 3; fortune adds uniform 0..2*level, so fortune III tops out at 9 chunks (3 + 6), which is one
+    iron ingot of nuggets. "Iron tier" is tested with `btcf:tool_can_harvest` on a block that needs an iron tool."""
+    fortune = {"function": "minecraft:apply_bonus", "enchantment": "minecraft:fortune",
+               "formula": "minecraft:uniform_bonus_count", "parameters": {"bonusMultiplier": 2}}
+    decay = {"function": "minecraft:explosion_decay"}
+    count = lambda c: {"function": "minecraft:set_count", "count": c, "add": False}
+    iron_tier = {"condition": "btcf:tool_can_harvest", "block": "minecraft:diamond_ore"}
+    return {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0, "entries": [{
+        "type": "minecraft:alternatives", "children": [
+            {"type": "minecraft:item", "conditions": [silk(block_id)], "name": f"{MOD}:{block_id}"},
+            {"type": "minecraft:item", "conditions": [iron_tier], "name": drop,
+             "functions": [count(2.0), {"function": "minecraft:set_count", "count": {"type": "minecraft:binomial", "n": 1, "p": 0.25}, "add": True},
+                           fortune, decay]},
+            {"type": "minecraft:item", "name": drop, "functions": [count(1.0), fortune, decay]}]}]}]}
 
 
 def loot_vanilla(block_id, drop, kind):

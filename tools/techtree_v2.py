@@ -1,0 +1,301 @@
+"""Tech tree v2 rules for tools/gen_techtree.py (owner answers of 2026-12-19, see docs/MODPACK_TECH_TREE.md).
+
+Everything here is derived from the mod jars unpacked in work/scan (gitignored) at generation time, so the committed pack
+holds only the changed files. Without work/scan the generator keeps the committed files of these rules and only checks
+that they are present.
+
+Output goes to two packs:
+  btcf_techtree            files that need a mod (conditions) or are orphans without it (a TiC data file with no TiC)
+  btcf_techtree_tinkers    selected by TechTreePack only when Tinkers' Construct is loaded: unconditional removals of the
+                           vanilla and btcf tool recipes (btcf alone keeps them) and the gravel to flint recipe
+"""
+import glob
+import json
+import os
+import re
+
+FALSE = [{"type": "forge:false"}]
+
+
+def mod_loaded(mod):
+    return [{"type": "forge:mod_loaded", "modid": mod}]
+
+
+class V2:
+    def __init__(self, root, scan, main, tinkers, problems, rows):
+        self.root, self.scan, self.main, self.tinkers = root, scan, main, tinkers
+        self.problems, self.rows = problems, rows
+        self.transformed = set()  # keys of `main`/`tinkers` entries that need work/scan to regenerate
+
+    # ---- helpers -----------------------------------------------------------------------------------------------------
+    def original(self, ns, rel):
+        """JSON of data/<ns>/<rel> in the unpacked mod jar of that namespace, or None."""
+        for base in self.scan.get(ns, []):
+            f = os.path.join(base, "data", ns, rel)
+            if os.path.exists(f):
+                with open(f, encoding="utf-8") as fh:
+                    return json.load(fh)
+        return None
+
+    def have_scan(self, ns):
+        return bool(self.scan.get(ns))
+
+    def row(self, era, mod, rid, action, why):
+        self.rows.append({"era": era, "mod": mod, "id": rid, "action": action, "why": why})
+
+    def put(self, pack, path, obj, transformed=False):
+        text = json.dumps(obj, indent=1, ensure_ascii=False) + "\n"
+        pack[path] = text
+        if transformed:
+            self.transformed.add((id(pack), path))
+
+    def recipe(self, pack, rid, obj, mod, era, action, why, transformed=False):
+        ns, p = rid.split(":", 1)
+        out = {"conditions": mod_loaded(mod)} if mod else {}
+        out.update(obj)
+        if mod and obj.get("conditions"):  # keep the mod's own conditions (Mantle tag checks) after ours
+            out["conditions"] = mod_loaded(mod) + obj["conditions"]
+        self.put(pack, f"data/{ns}/recipes/{p}.json", out, transformed)
+        self.row(era, mod or "btcf", rid, action, why)
+
+    def disable(self, pack, rid, mod, era, why):
+        ns, p = rid.split(":", 1)
+        self.put(pack, f"data/{ns}/recipes/{p}.json", {"conditions": FALSE})
+        self.row(era, mod, rid, "disable", why)
+
+    # ---- the rules ---------------------------------------------------------------------------------------------------
+    def run(self):
+        self.tinkers_tools_only()
+        self.tinkers_core()
+        self.tinkers_ores()
+        self.tinkers_beginner()
+        self.iceandfire()
+        self.create_theme()
+        self.mekanism()
+        self.create_machines()
+
+    def tinkers_tools_only(self):
+        """No vanilla, BTW or Ice and Fire tools from the crafting grid. Found tools keep working and melt as before."""
+        why = "Tools come from Tinkers' Construct only. Found tools still work and can be melted."
+        verbs = r"(pickaxe|axe|shovel|hoe|sword)"
+        vanilla = [f"{m}_{k}" for m in ("wooden", "stone", "iron", "golden", "diamond") for k in ("pickaxe", "axe", "shovel", "hoe", "sword")]
+        vanilla += [f"netherite_{k}_smithing" for k in ("pickaxe", "axe", "shovel", "hoe", "sword")]
+        for n in vanilla:
+            self.disable(self.tinkers, f"minecraft:{n}", "minecraft", "T0", why)
+        # btcf recipes whose result is one of those vanilla tools (BTW rewrote them), by path in our resources
+        res = os.path.join(self.root, "src/main/resources/data")
+        tool = re.compile(r"^minecraft:(wooden|stone|iron|golden|diamond)_" + verbs + "$")
+        for f in sorted(glob.glob(os.path.join(res, "btcf", "recipes", "**", "*.json"), recursive=True)):
+            with open(f, encoding="utf-8") as fh:
+                j = json.load(fh)
+            r = j.get("result")
+            r = r.get("item") if isinstance(r, dict) else r
+            if isinstance(r, str) and tool.match(r) and j.get("type", "").startswith("minecraft:crafting"):
+                rel = os.path.relpath(f, os.path.join(res, "btcf", "recipes"))[:-5]
+                self.disable(self.tinkers, f"btcf:{rel}", "btcf", "T0", why)
+
+    def tinkers_core(self):
+        mod, T = "tconstruct", "tconstruct"
+        want = "Tinkers' tables"
+        # --- no smeltery controller, tanks or foundry: just the crafting recipes go, blocks stay registered
+        for rid in ("smeltery/casting/seared/smeltery_controller", "smeltery/seared/fuel_tank", "smeltery/seared/ingot_tank",
+                    "smeltery/seared/seared_casting_tank", "smeltery/casting/scorched/foundry_controller",
+                    "smeltery/scorched/fuel_tank", "smeltery/scorched/ingot_tank", "smeltery/scorched/proxy_tank"):
+            if self.have_scan(T) and self.original(T, f"recipes/{rid}.json") is None:
+                self.problems.append(f"tconstruct:{rid}: no such recipe in the mod jar")
+            self.disable(self.main, f"tconstruct:{rid}", mod, "T1", "Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only.")
+        # --- melter: needs the iron ingot, so it opens with the iron pickaxe
+        o = self.original(T, "recipes/smeltery/seared/melter.json")
+        if o is not None:
+            r = dict(o)
+            r["pattern"] = ["BGB", "BIB"]
+            r["key"] = dict(o["key"])
+            r["key"]["I"] = {"tag": "forge:ingots/iron"}
+            self.recipe(self.main, "tconstruct:smeltery/seared/melter", r, mod, "T1", "replace",
+                        "The melter needs one iron ingot, the same key as the Tinkers iron pickaxe (iron parts cannot be hand-crafted).", True)
+        # --- patterns from flint and sticks, no planks in the Stone Age
+        o = self.original(T, "recipes/tables/pattern.json")
+        if o is not None:
+            r = dict(o)
+            r["key"] = {"p": {"item": "minecraft:flint"}, "s": {"tag": "forge:rods/wooden"}}
+            r["result"] = {"item": "tconstruct:pattern", "count": 3}
+            self.recipe(self.main, "tconstruct:tables/pattern", r, mod, "T0", "replace",
+                        "Patterns from two flint and two sticks (BTW has no planks before the iron axe or the saw). Crafted in the 2x2 grid.", True)
+        # --- tables may be made from logs (planklike tag), part builder is 2x2, tinker station needs the 3x3 bench
+        for kind in ("items", "blocks"):
+            self.put(self.main, f"data/tconstruct/tags/{kind}/planklike.json",
+                     {"replace": False, "values": [{"id": "#minecraft:logs", "required": False}]})
+        self.row("T0", mod, "tconstruct:tags/planklike", "tag", "Logs count as planks for the Tinkers' tables, so the part builder (2x2) and tinker station (3x3, needs the stump bench) exist before planks do.")
+        # --- no wooden heads
+        o = self.original(T, "tinkering/materials/stats/wood.json")
+        if o is not None:
+            o = json.loads(json.dumps(o))
+            o["stats"].pop("tconstruct:head", None)
+            self.put(self.main, "data/tconstruct/tinkering/materials/stats/wood.json", o, True)
+            self.row("T0", mod, "tconstruct:tinkering/materials/stats/wood", "data", "Wood has no head stats: no wooden pickaxe, axe or shovel heads. Wood stays good for handles and bindings.")
+        # --- copper and cactus cannot be crafted into parts
+        for m in ("copper", "cactus"):
+            o = self.original(T, f"tinkering/materials/definition/{m}.json")
+            if o is not None:
+                o = json.loads(json.dumps(o))
+                o["craftable"] = False
+                self.put(self.main, f"data/tconstruct/tinkering/materials/definition/{m}.json", o, True)
+                self.row("T0", mod, f"tconstruct:tinkering/materials/definition/{m}", "data", f"No {m} tools: the material is not craftable at the part builder.")
+        for base in self.scan.get(T, []):
+            mats = os.path.join(base, "data", "tconstruct", "recipes", "tools", "materials")
+            for m in ("copper", "cactus"):
+                for f in sorted(glob.glob(os.path.join(mats, m + ".json")) + glob.glob(os.path.join(mats, m, "*.json"))):
+                    rel = os.path.relpath(f, os.path.join(base, "data", "tconstruct", "recipes"))[:-5]
+                    self.disable(self.main, f"tconstruct:{rel}", mod, "T0", f"No {m} tools: material recipe off.")
+        # --- diamond and emerald upgrades cost three
+        o = self.original(T, "recipes/tools/modifiers/upgrade/diamond.json")
+        if o is not None:
+            r = dict(o)
+            r["inputs"] = [{"tag": "forge:gems/diamond", "amount_needed": 3}, {"tag": "forge:ingots/iron", "amount_needed": 3},
+                           {"item": "btcf:creeper_oysters", "amount_needed": 3}]
+            self.recipe(self.main, "tconstruct:tools/modifiers/upgrade/diamond", r, mod, "T3", "replace",
+                        "Diamond upgrade: 3 diamonds, 3 iron ingots and 3 creeper oysters.", True)
+        o = self.original(T, "recipes/tools/modifiers/upgrade/emerald.json")
+        if o is not None:
+            r = dict(o)
+            r["inputs"] = [{"tag": "forge:gems/emerald", "amount_needed": 3}]
+            self.recipe(self.main, "tconstruct:tools/modifiers/upgrade/emerald", r, mod, "T3", "replace",
+                        "Emerald upgrade: 3 emeralds.", True)
+
+    def tinkers_ores(self):
+        """1:1 as in BTW: one ore chunk is one nugget (10 mB), dense ore 3 nuggets, no byproducts."""
+        T, mod = "tconstruct", "tconstruct"
+        amounts = {"ore_sparse": 10, "ore_singular": 10, "ore_dense": 30, "raw": 10, "raw_block": 90}
+        for metal in ("iron", "gold"):
+            for kind, amt in amounts.items():
+                rel = f"smeltery/melting/metal/{metal}/{kind}"
+                o = self.original(T, f"recipes/{rel}.json")
+                if o is None:
+                    if self.have_scan(T) and not (metal == "gold" and kind == "ore_sparse"):
+                        self.problems.append(f"tconstruct:{rel}: no such recipe in the mod jar")
+                    continue
+                r = json.loads(json.dumps(o))
+                old = r["result"]["amount"]
+                r["result"]["amount"] = amt
+                r.pop("byproducts", None)
+                if "time" in r:
+                    r["time"] = max(20, round(r["time"] * amt / old))
+                self.recipe(self.main, f"tconstruct:{rel}", r, mod, "T1", "replace", f"{metal} ore melts 1:1 as in BTW ({amt} mB), no byproducts.", True)
+        # BTW chunks: 1 chunk is a nugget, 9 chunks (the storage block) an ingot
+        for metal, temp in (("iron", 800), ("gold", 700)):
+            self.recipe(self.main, f"btcf_techtree:tconstruct/melt_{metal}_ore_chunk",
+                        {"type": "tconstruct:melting", "ingredient": {"item": f"btcf:{metal}_ore_chunk"},
+                         "result": {"amount": 10, "tag": f"forge:molten_{metal}"}, "temperature": temp, "time": 20},
+                        mod, "T1", "add", f"One {metal} ore chunk melts to one nugget (10 mB).")
+            self.recipe(self.main, f"btcf_techtree:tconstruct/melt_{metal}_ore_chunk_storage",
+                        {"type": "tconstruct:melting", "ingredient": {"item": f"btcf:{metal}_ore_chunk_storage"},
+                         "result": {"amount": 90, "tag": f"forge:molten_{metal}"}, "temperature": temp, "time": 100},
+                        mod, "T1", "add", f"Nine chunks (the storage block) melt to one ingot (90 mB).")
+
+    def tinkers_beginner(self):
+        """2x2 beginner tools in the inventory, flint or stone heads and stick handle and binding (no wood heads)."""
+        mod = "tconstruct"
+        heads = {"flint": ({"item": "minecraft:flint"}, "tconstruct:flint"), "stone": ({"item": "btcf:stone_piece"}, "tconstruct:rock")}
+        shapes = {"pickaxe": ["XX", "SS"], "hand_axe": ["XS", "SS"]}
+        for tool, pat in shapes.items():
+            for hname, (ing, mat) in heads.items():
+                nbt = '{tic_materials:["%s","tconstruct:wood","tconstruct:wood"]}' % mat
+                self.recipe(self.main, f"btcf_techtree:tconstruct/beginner_{hname}_{tool}",
+                            {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": pat,
+                             "key": {"X": ing, "S": {"tag": "forge:rods/wooden"}},
+                             "result": {"item": f"tconstruct:{tool}", "nbt": nbt}},
+                            mod, "T0", "add", f"Beginner {hname} {tool.replace('_', ' ')} in the 2x2 grid. Result carries its material list (untested in game).")
+        # 3 gravel to a flint (BTW has no such recipe)
+        self.recipe(self.tinkers, "btcf_techtree:gravel_to_flint",
+                    {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "minecraft:gravel"}] * 3,
+                     "result": {"item": "minecraft:flint"}},
+                    None, "T0", "add", "Three gravel make one flint, so a flint-and-stick start works without finding flint by luck.")
+
+    def iceandfire(self):
+        I, mod = "iceandfire", "iceandfire"
+        # tools
+        names = []
+        for base in self.scan.get(I, []):
+            for f in sorted(glob.glob(os.path.join(base, "data", I, "recipes", "*.json"))):
+                n = os.path.basename(f)[:-5]
+                if re.match(r"^(copper|silver|dragonbone|dragonsteel_(fire|ice|lightning)|myrmex_(desert|jungle))_(pickaxe|axe|shovel|hoe|sword)(_.*)?$", n) \
+                        or n in ("ghost_sword", "hippogryph_sword") or re.match(r"^myrmex_sword_venom_", n) or re.match(r"^dragonbone_sword", n):
+                    names.append(n)
+        for n in sorted(set(names)):
+            self.disable(self.main, f"iceandfire:{n}", mod, "T5", "No separate tool lines: tools come from Tinkers' Construct.")
+        # dragon lairs only after the Ender Dragon
+        for name in ("fire", "ice", "lightning"):
+            for kind in ("roost", "cave"):
+                rel = f"worldgen/placed_feature/{name}_dragon_{kind}.json"
+                o = self.original(I, rel)
+                if o is None:
+                    if self.have_scan(I):
+                        self.problems.append(f"iceandfire:{rel}: no such placed feature in the mod jar")
+                    continue
+                o = json.loads(json.dumps(o))
+                if not any(m.get("type") == "btcf:dragon_defeated" for m in o["placement"]):
+                    o["placement"].append({"type": "btcf:dragon_defeated"})
+                # worldgen registry entries must not load without the mod (their placement types would be unknown): Forge's
+                # "forge:conditions" key on datapack registry entries skips the file when Ice and Fire is absent
+                o = {"forge:conditions": mod_loaded(I), **o}
+                self.put(self.main, f"data/{I}/{rel}", o, True)
+                self.row("T5", mod, f"iceandfire:{rel[:-5]}", "data", "Generates only after the Ender Dragon has been killed (placement filter btcf:dragon_defeated). Dragon skeletons still generate.")
+
+    def create_theme(self):
+        C, mod = "create", "create"
+        why = "BTW theme: hemp and BTW gears instead of plain planks and dried kelp."
+        edits = {
+            "crafting/kinetics/water_wheel": lambda r: (r.update(pattern=["SRS", "RCR", "SRS"]), r["key"].update(R={"item": "btcf:rope"})),
+            "crafting/kinetics/windmill_bearing": lambda r: r["key"].update(B={"item": "btcf:gear"}),
+            "crafting/kinetics/belt_connector": lambda r: r["key"].update(D={"item": "btcf:hemp_fibers"}),
+            "crafting/kinetics/white_sail": lambda r: r["key"].update(W={"item": "btcf:hemp_fibers"}),
+        }
+        for rel, fn in edits.items():
+            o = self.original(C, f"recipes/{rel}.json")
+            if o is None:
+                if self.have_scan(C):
+                    self.problems.append(f"create:{rel}: no such recipe in the mod jar")
+                continue
+            r = json.loads(json.dumps(o))
+            fn(r)
+            era = "T1"
+            self.recipe(self.main, f"create:{rel}", r, mod, era, "replace", why, True)
+
+    def mekanism(self):
+        """The energy core blueprint (our item) is the key of Mekanism: one goes into the metallurgic infuser."""
+        self.recipe(self.main, "btcf_techtree:mekanism/energy_core_blueprint",
+                    {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SRS", "SNE", "SRS"],
+                     "key": {"S": {"tag": "forge:ingots/steel"}, "R": {"item": "minecraft:redstone_block"},
+                             "N": {"item": "minecraft:nether_star"}, "E": {"item": "minecraft:ender_eye"}},
+                     "result": {"item": "btcf:energy_core_blueprint"}},
+                    "mekanism", "T3", "add", "Blueprint: nether star, four BTW steel ingots, two redstone blocks and an eye of ender. Needs the Wither.")
+
+    def create_machines(self):
+        """The BTW saw and mill stone recipes also run on the Create mechanical saw and millstone (the BTW machines stay)."""
+        res = os.path.join(self.root, "src/main/resources/data/btcf/recipes")
+        cut = mill = skipped = 0
+        for f in sorted(glob.glob(os.path.join(res, "saw", "*.json"))):
+            j = json.load(open(f, encoding="utf-8"))
+            blocks = j.get("input", {}).get("blocks", [])
+            if not blocks:
+                skipped += 1
+                continue
+            name = os.path.basename(f)[:-5]
+            self.recipe(self.main, f"btcf_techtree:create/cutting/{name}",
+                        {"type": "create:cutting", "ingredients": [blocks[0] and {"item": blocks[0]} if len(blocks) == 1 else [{"item": b} for b in blocks]],
+                         "results": [{k: v for k, v in o.items() if k in ("item", "count")} for o in j["outputs"]], "processingTime": 50},
+                        "create", "T1", "add", "The BTW saw recipe on the Create mechanical saw.")
+            cut += 1
+        for f in sorted(glob.glob(os.path.join(res, "mill_stone", "*.json"))):
+            j = json.load(open(f, encoding="utf-8"))
+            if len(j["inputs"]) != 1:
+                skipped += 1
+                continue
+            name = os.path.basename(f)[:-5]
+            ing = {k: v for k, v in j["inputs"][0].items() if k in ("item", "tag")}
+            self.recipe(self.main, f"btcf_techtree:create/milling/{name}",
+                        {"type": "create:milling", "ingredients": [ing],
+                         "results": [{k: v for k, v in o.items() if k in ("item", "count")} for o in j["outputs"]], "processingTime": 50},
+                        "create", "T1", "add", "The BTW mill stone recipe on the Create millstone.")
+            mill += 1
+        self.row("T1", "create", "btcf_techtree:create/{cutting,milling}", "summary", f"{cut} saw and {mill} mill stone recipes mirrored, {skipped} skipped (several inputs).")

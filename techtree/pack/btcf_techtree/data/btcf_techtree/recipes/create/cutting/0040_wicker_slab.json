@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "btcf:wicker_block"
+  }
+ ],
+ "results": [
+  {
+   "item": "btcf:wicker_slab",
+   "count": 2
+  }
+ ],
+ "processingTime": 50
+}

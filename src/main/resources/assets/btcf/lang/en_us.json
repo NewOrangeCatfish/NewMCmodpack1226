@@ -433,7 +433,6 @@
   "block.btcf.deep_strata_mossy_cobblestone_wall": "Deep Strata Mossy Cobblestone Wall",
   "block.btcf.deep_strata_mossy_stone_bricks": "Deep Strata Mossy Stone Bricks",
   "block.btcf.deep_strata_placed_stone": "Deep Strata Placed Stone",
-  "block.btcf.deepslate_placed_stone": "Deepslate Placed Stone",
   "block.btcf.deep_strata_redstone_ore": "Deep Strata Redstone Ore",
   "block.btcf.deep_strata_rough_stone": "Rough Stone",
   "block.btcf.deep_strata_stone": "Deep Strata Stone",
@@ -474,6 +473,7 @@
   "block.btcf.deepslate_corner": "Deepslate Corner",
   "block.btcf.deepslate_moulding": "Deepslate Moulding",
   "block.btcf.deepslate_pedestal": "Deepslate Pedestal",
+  "block.btcf.deepslate_placed_stone": "Deepslate Placed Stone",
   "block.btcf.deepslate_siding": "Deepslate Siding",
   "block.btcf.deepslate_table": "Deepslate Table",
   "block.btcf.detector_block": "Detector Block",
@@ -639,6 +639,7 @@
   "block.btcf.mossy_cobbled_deepslate_wall": "Mossy Cobbled Deepslate Wall",
   "block.btcf.mossy_deepslate_bricks": "Mossy Deepslate Bricks",
   "block.btcf.mossy_white_cobble": "Mossy White Cobble",
+  "block.btcf.mossy_white_cobble_wall": "Mossy White Cobble Wall",
   "block.btcf.mycelium_slab": "Mycelium Slab",
   "block.btcf.nether_brick_bench": "Nether Brick Bench",
   "block.btcf.nether_brick_column": "Nether Brick Column",
@@ -810,6 +811,7 @@
   "block.btcf.unfired_vase": "Unfired Vase",
   "block.btcf.upper_strata_placed_stone": "Upper Strata Placed Stone",
   "block.btcf.upper_strata_rough_stone": "Rough Stone",
+  "block.btcf.urn_block": "Urn Block",
   "block.btcf.vase": "Vase",
   "block.btcf.vine_trap": "Vine Trap",
   "block.btcf.weeds": "Weeds",
@@ -1012,6 +1014,7 @@
   "item.btcf.enchanted_book.languageUnfamiliar": "The language of this text is unfamiliar to you",
   "item.btcf.ender_slag": "Ender Slag",
   "item.btcf.ender_spectacles": "Ender Spectacles",
+  "item.btcf.energy_core_blueprint": "Energy Core Blueprint",
   "item.btcf.fabric": "Fabric",
   "item.btcf.filament": "Filament",
   "item.btcf.fire_plough": "Fire Plough",
@@ -1228,7 +1231,5 @@
   "status.hunger.hungry": "Hungry",
   "status.hunger.peckish": "Peckish",
   "status.hunger.starving": "Starving",
-  "status.invalid": "Invalid",
-  "block.btcf.mossy_white_cobble_wall": "Mossy White Cobble Wall",
-  "block.btcf.urn_block": "Urn Block"
+  "status.invalid": "Invalid"
 }
