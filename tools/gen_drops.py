@@ -70,3 +70,25 @@ def bad_break_for(name, spec):
     if spec.get("kind") == "part" and spec.get("name", "").split("_" + spec.get("shape", "?"))[0] in WOOD_FAMILIES:
         return [("saw_dust", WOOD_PART_SAWDUST[spec["shape"]])]
     return None
+
+
+# ---- staged crops (BTW CropsBlock family). Block states come from the BTW growth level (age) and are rendered per age.
+# "tex": BTW texture name per age 0..7 (a block with fewer stages repeats the last one). "drops": stacks dropped when the
+# block is fully grown (age >= full). Hemp top block has no age and drops always. chance None = always.
+def _seq(fmt, n):
+    return [fmt % i for i in range(n)]
+
+CROPS = {
+    "hemp_roots": {"tex": _seq("hemp_%d", 8), "full": 7, "drops": [("hemp_seeds", 1, None)]},
+    "wheat_crop": {"tex": _seq("wheat_%d", 8), "full": 7, "drops": [("straw", 1, None)]},
+    "wheat_crop_top": {"tex": _seq("wheat_top_%d", 4) + ["wheat_top_3"] * 4, "full": 3, "drops": [("wheat", 1, None)]},
+    "carrot_crop": {"tex": ["carrots_%d" % (a >> 1 if a < 6 else (2 if a == 6 else 3)) for a in range(8)], "full": 7,
+                    "drops": [("carrot", 1, None)]},
+    "flowering_carrot_crop": {"tex": ["carrot_flowers_%d" % (a >> 1 if a < 6 else (2 if a == 6 else 3)) for a in range(8)],
+                              "full": 7, "drops": [("carrot_seeds", 2, None)]},
+}
+# single-state crop: the hemp top block (one texture, drops hemp, 50 percent seeds)
+SINGLE_PLANTS = {"hemp_crop": {"tex": "hemp_top", "drops": [("hemp", 1, None), ("hemp_seeds", 1, 0.5)]}}
+
+# farmland drops loose dirt with the right tool (BTW), dirt piles otherwise
+DROP_ITEM_OVERRIDE = {"farmland": "loose_dirt", "fertilized_farmland": "loose_dirt", "legacy_fertilized_farmland": "loose_dirt"}

@@ -31,7 +31,7 @@ public class MoveToGrazeGoal extends Goal {
             cooldown--;
             return false;
         }
-        cooldown = 40;
+        cooldown = reducedTickDelay(40);
         HungerCap c = AnimalEvents.cap(animal).orElse(null);
         if (c == null || !c.hunger.isHungryEnoughToMoveToGraze(animal.isBaby()) || !c.hunger.isHungryEnoughToGraze(species.grazeGain())
                 || Grazing.target(animal, species, animal.blockPosition()) != null) {

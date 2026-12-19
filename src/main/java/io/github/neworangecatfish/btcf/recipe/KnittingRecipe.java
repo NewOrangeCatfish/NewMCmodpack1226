@@ -38,6 +38,14 @@ public final class KnittingRecipe implements CraftingRecipe, JsonGridSerializer.
         this.damage = GsonHelper.getAsInt(json, "damage", 0);
     }
 
+    public ItemRef needles() {
+        return needles;
+    }
+
+    public ItemRef wool() {
+        return wool;
+    }
+
     @Override
     public boolean matches(CraftingContainer c, Level level) {
         int needleCount = 0;

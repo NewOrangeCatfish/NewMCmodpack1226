@@ -5,7 +5,18 @@ import io.github.neworangecatfish.btcf.mob.ai.BreakBarricadeGoal;
 import io.github.neworangecatfish.btcf.mob.ai.GrazeGoal;
 import io.github.neworangecatfish.btcf.mob.ai.MoveToGrazeGoal;
 import io.github.neworangecatfish.btcf.mob.ai.SkeletonMountGoal;
+import io.github.neworangecatfish.btcf.mob.ai.WildWolfRules;
+import io.github.neworangecatfish.btcf.mob.ai.WildWolfTargetGoal;
+import io.github.neworangecatfish.btcf.mob.ai.ZombieSecondaryTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NonTameRandomTargetGoal;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.Chicken;
+import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.animal.Sheep;
+import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
@@ -28,8 +39,11 @@ public final class MobAiEvents {
         var e = event.getEntity();
         if (e instanceof Zombie z) {
             z.goalSelector.addGoal(1, new BreakBarricadeGoal(z));
+            z.targetSelector.addGoal(3, new ZombieSecondaryTargetGoal(z));
         } else if (e instanceof AbstractSkeleton s) {
             s.goalSelector.addGoal(4, new SkeletonMountGoal(s, 1.0D));
+        } else if (e instanceof Wolf w) {
+            wildWolfTargets(w);
         } else if (e instanceof Animal a && AnimalEvents.hasHunger(a)) {
             AnimalSpecies species = AnimalSpecies.of(a);
             if (species != null && species != AnimalSpecies.WOLF && species != AnimalSpecies.OCELOT) {
@@ -37,5 +51,16 @@ public final class MobAiEvents {
                 a.goalSelector.addGoal(5, new MoveToGrazeGoal(a, species));
             }
         }
+    }
+
+    /** BTW wild wolf targeting: vanilla's prey goals are replaced by mood based ones (hungry, starving, hostile). */
+    private static void wildWolfTargets(Wolf w) {
+        w.targetSelector.removeAllGoals(g -> g instanceof NonTameRandomTargetGoal);
+        w.targetSelector.addGoal(4, new WildWolfTargetGoal<>(w, Villager.class, WildWolfRules::isWildAndHostile));
+        w.targetSelector.addGoal(4, new WildWolfTargetGoal<>(w, Player.class, WildWolfRules::isWildAndHostile));
+        w.targetSelector.addGoal(4, new WildWolfTargetGoal<>(w, Chicken.class, WildWolfRules::isWildAndHungry));
+        w.targetSelector.addGoal(4, new WildWolfTargetGoal<>(w, Sheep.class, WildWolfRules::isWildAndHungry));
+        w.targetSelector.addGoal(4, new WildWolfTargetGoal<>(w, Pig.class, WildWolfRules::isWildAndHungry));
+        w.targetSelector.addGoal(4, new WildWolfTargetGoal<>(w, Cow.class, WildWolfRules::isWildAndStarving));
     }
 }

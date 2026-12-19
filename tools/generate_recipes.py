@@ -58,6 +58,41 @@ def slug(s):
     return re.sub(r"[^a-z0-9_]+", "_", s.lower()).strip("_")[:48] or "recipe"
 
 
+# recipe book categories, by result item id (inferred from the name; the book only groups tabs)
+_EQUIP = ("pickaxe", "axe", "shovel", "hoe", "sword", "helmet", "chestplate", "leggings", "boots", "bow",
+          "shears", "fishing_rod", "flint_and_steel", "club", "mattock", "chisel", "armor", "cap", "tunic",
+          "pants", "arrow", "compass", "clock", "bucket")
+_REDSTONE = ("piston", "rail", "redstone", "dispenser", "dropper", "hopper", "lever", "button",
+             "pressure_plate", "repeater", "comparator", "observer", "tnt", "door", "trapdoor", "fence_gate",
+             "note_block", "daylight_detector", "axle", "gear", "clutch", "detector", "lamp", "torch_lever")
+_BUILDING = ("slab", "stairs", "wall", "siding", "corner", "moulding", "column", "pedestal", "bench", "planks",
+             "bricks", "brick", "stone", "glass", "wool", "carpet", "log", "fence", "sandstone", "quartz",
+             "terracotta", "deepslate", "cobble", "table")
+
+
+def book_category(result_id):
+    """Crafting recipe book tab for a result item id."""
+    name = result_id.split(":")[-1]
+    if name == "crafting_table":
+        return "building"
+    for words, cat in ((_EQUIP, "equipment"), (_REDSTONE, "redstone"), (_BUILDING, "building")):
+        if any(w in name for w in words):
+            return cat
+    return "misc"
+
+
+def cooking_category(result_id, campfire):
+    """Cooking recipe book tab: food, blocks or misc."""
+    if campfire:
+        return "food"
+    name = result_id.split(":")[-1]
+    if any(w in name for w in ("cooked", "baked", "bread", "meat", "steak", "chop", "fish", "potato", "cake", "cookie")):
+        return "food"
+    if any(w in name for w in ("brick", "stone", "glass", "terracotta", "cobble", "deepslate", "block")):
+        return "blocks"
+    return "misc"
+
+
 class Gen:
     def __init__(self):
         blocks = [b["name"] for b in jload(os.path.join(ROOT, "data", "blocks.json"))["blocks"]]
@@ -355,7 +390,7 @@ class Gen:
                 self.skip(system, SKIP_SOURCES[src])
                 continue
             notes = []
-            body = OrderedDict(type=TYPE[system], category="misc")
+            body = OrderedDict(type=TYPE[system], category=book_category(self.stack_json(row["output"]).get("item", "")))
             if shaped:
                 body["pattern"] = row["pattern"]
                 body["key"] = OrderedDict((k, self.key_ingredient(v, notes)) for k, v in row["key"].items())
@@ -434,9 +469,10 @@ class Gen:
         for n, row in enumerate(rows):
             ing = self.ref(row["inputs"][0])
             out = row["outputs"][0]
-            body = OrderedDict(type=TYPE[system], category="food" if system == "campfire" else "misc",
-                               ingredient=self.ing_json(ing))
             res = self.stack_json(out)
+            body = OrderedDict(type=TYPE[system],
+                               category=cooking_category(res.get("item", ""), system == "campfire"),
+                               ingredient=self.ing_json(ing))
             body["result"] = res["item"] if list(res.keys()) == ["item"] else res
             body["experience"] = row.get("xp", 0.0)
             body["cookingtime"] = time_fn(row)
@@ -576,6 +612,16 @@ def main():
     g = Gen()
     g.run()
     g.files["btcf/recipe_manifest.json"] = g.manifest()
+    # Hand-written recipes of other features (not counted in the manifest; data/recipes_extra/<namespace>/<name>.json); they may not clash with generated ones.
+    extra_dir = os.path.join(ROOT, "data", "recipes_extra")
+    for ns in sorted(os.listdir(extra_dir)) if os.path.isdir(extra_dir) else []:
+        for fn in sorted(os.listdir(os.path.join(extra_dir, ns))):
+            rel = f"{ns}/recipes/{fn}"
+            if rel in g.files:
+                print("EXTRA RECIPE CLASH with a generated recipe:", rel)
+                sys.exit(1)
+            with open(os.path.join(extra_dir, ns, fn), encoding="utf-8") as f:
+                g.files[rel] = json.load(f, object_pairs_hook=OrderedDict)
     rendered = {rel: dumps(js) for rel, js in g.files.items()}
     managed = [os.path.join(OUT, "btcf", "recipes"), os.path.join(OUT, "minecraft", "recipes")]
     # Tag files are shared with the other threads (they keep hand-written ones in the same folder), so the generator owns

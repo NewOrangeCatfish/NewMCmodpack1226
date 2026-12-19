@@ -8,7 +8,9 @@ Credit: Better Than Wolves by FlowerChild; Community Edition by the BTW Communit
 
 `tools/extract_features.py` (run: `python3 -I tools/extract_features.py <unzipped jar dir> docs/features`, needs a JDK for `javap`) reads `assets/btw/lang/en_US.lang`, the registry classes (`javap` on `BTWBlocks`, `BTWItems`, `BTWAchievements`), the class folders under `btw/` and `CHANGELOG.md`. It writes the tables in `docs/features/`. Re-runnable on a newer BTW jar.
 
-## What is in the tables (all start at status `todo`)
+## What is in the tables
+
+Statuses are set by `tools/audit_features.py` from committed evidence (registries, lang file, advancements, Java sources). The missing and unfinished rows, grouped by milestone with a suggested owner, are in `docs/GAPS.md`. Run `python3 -I tools/audit_features.py` after any change; `--check` fails when the tables are stale.
 
 | File | Rows | What it is |
 |---|---|---|
@@ -22,7 +24,7 @@ Credit: Better Than Wolves by FlowerChild; Community Edition by the BTW Communit
 | `classes.tsv` | 734 | BTW's own outer classes by package, with a guessed group |
 | `changelog-areas.tsv` | 58 | Headings found in the 1,583-line changelog (44 versions, back to 1.0.0) |
 
-Status values to use: `todo`, `wip`, `done`, `ported-differently`, `skip` (always with a reason in the commit message).
+Status values: `done`, `needs-playtest`, `wip`, `missing`, `ported-differently`, `skip`. `done` needs a passing headless test; `todo` is no longer used.
 
 Limits of this inventory (important):
 
