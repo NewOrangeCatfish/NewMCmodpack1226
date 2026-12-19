@@ -42,9 +42,9 @@ done	BTW Items	item.fcItemHelmetPlate.name	Plate Helm	tools-weapons-armor
 done	BTW Items	item.fcItemChestplatePlate.name	Breastplate	tools-weapons-armor
 done	BTW Items	item.fcItemLeggingsPlate.name	Plate Leggings	farming-food
 done	BTW Items	item.fcItemBootsPlate.name	Plate Boots	tools-weapons-armor
-wip	BTW Items	item.fcItemBowComposite.name	Composite Bow	tools-weapons-armor
+done	BTW Items	item.fcItemBowComposite.name	Composite Bow	tools-weapons-armor
 done	BTW Items	item.fcItemArrowheadBroadhead.name	Broadhead	tools-weapons-armor
-wip	BTW Items	item.fcItemArrowBroadhead.name	Broadhead Arrow	tools-weapons-armor
+done	BTW Items	item.fcItemArrowBroadhead.name	Broadhead Arrow	tools-weapons-armor
 done	BTW Items	item.fcItemDustCoal.name	Pile of Coal Dust	materials-metals
 done	BTW Items	item.fcItemPadding.name	Padding	other
 done	BTW Items	item.fcItemFilament.name	Filament	other
@@ -62,8 +62,8 @@ done	BTW Items	item.fcItemGimpBoots.name	Biker Boots	tools-weapons-armor
 wip	BTW Items	item.fcItemDynamite.name	Dynamite	tools-weapons-armor
 wip	BTW Items	item.fcItemHarnessBreeding.name	Breeding Harness	other
 done	BTW Items	item.fcItemDustSoul.name	Soul Dust	nether-end-magic
-wip	BTW Items	item.fcItemMattock.name	Mattock	tools-weapons-armor
-wip	BTW Items	item.fcItemHatchetRefined.name	Refined Axe	tools-weapons-armor
+done	BTW Items	item.fcItemMattock.name	Mattock	tools-weapons-armor
+needs-playtest	BTW Items	item.fcItemHatchetRefined.name	Refined Axe	tools-weapons-armor
 wip	BTW Items	item.fcItemNetherSludge.name	Nether Sludge	nether-end-magic
 wip	BTW Items	item.fcItemBrickNether.name	Nether Brick	nether-end-magic
 wip	BTW Items	item.fcItemTuningFork.name	Tuning Fork	other
@@ -76,7 +76,7 @@ done	BTW Items	item.fcItemKibble.name	Kibble	farming-food
 done	BTW Items	item.fcItemEggRaw.name	Raw Egg	farming-food
 done	BTW Items	item.fcItemEggFried.name	Fried Egg	farming-food
 done	BTW Items	item.fcItemScrew.name	Screw	mechanical-power
-wip	BTW Items	item.fcItemArrowRotten.name	Rotted Arrow	tools-weapons-armor
+needs-playtest	BTW Items	item.fcItemArrowRotten.name	Rotted Arrow	tools-weapons-armor
 done	BTW Items	item.fcItemOcularOfEnder.name	Ocular of Ender	nether-end-magic
 needs-playtest	BTW Items	item.fcItemEnderSpectacles.name	Ender Spectacles	nether-end-magic
 done	BTW Items	item.fcItemStake.name	Stake	other
@@ -165,7 +165,7 @@ done	BTW Items	item.fcItemFireStarterSticks.name	Fire Plough	other
 done	BTW Items	item.fcItemFireStarterBow.name	Bow Drill	tools-weapons-armor
 wip	BTW Items	item.fcItemChunkIronOre.name	Chunk of Iron Ore	materials-metals
 done	BTW Items	item.fcItemPileIronOre.name	Pile of Iron Ore	materials-metals
-wip	BTW Items	item.fcItemChiselIron.name	Iron Chisel	tools-weapons-armor
+done	BTW Items	item.fcItemChiselIron.name	Iron Chisel	tools-weapons-armor
 wip	BTW Items	item.fcItemChunkGoldOre.name	Chunk of Gold Ore	materials-metals
 done	BTW Items	item.fcItemPileGoldOre.name	Pile of Gold Ore	materials-metals
 wip	BTW Items	item.fcItemWickerPiece.name	Wicker	farming-food
@@ -193,7 +193,7 @@ done	BTW Items	item.fcItemBrickUnfired.name	Wet Brick	building-aesthetic
 wip	BTW Items	item.fcItemBrickCrudeUnfired.name	Wet Crude Brick	building-aesthetic
 wip	BTW Items	item.fcItemBrickNetherUnfired.name	Wet Nether Brick	nether-end-magic
 wip	BTW Items	item.fcItemChiselDiamond.name	Diamond Chisel	tools-weapons-armor
-wip	BTW Items	item.fcItemShearsDiamond.name	Diamond Shears	tools-weapons-armor
+done	BTW Items	item.fcItemShearsDiamond.name	Diamond Shears	tools-weapons-armor
 done	BTW Items	item.fcItemReedRoots.name	Sugar Cane Roots	farming-food
 wip	BTW Items	item.fcItemCarrot.name	Carrot	farming-food
 done	BTW Items	item.fcItemCarrotSeeds.name	Carrot Seeds	farming-food
