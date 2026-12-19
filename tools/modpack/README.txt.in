@@ -1,0 +1,31 @@
+Better Than Catfish @VER@ - playtest pack (Windows)
+Minecraft @MC@, Forge @FORGE@. Work in progress: everything was tested headless only.
+
+HOW TO USE
+1. Install the official Minecraft Launcher (minecraft.net) and own Minecraft Java Edition. Close the launcher.
+2. Extract this whole zip into a normal folder (not inside the zip viewer), for example your Desktop.
+3. Double-click  Install-BetterThanCatfish.bat
+   - If Windows says "Windows protected your PC", click "More info" then "Run anyway".
+   - It needs internet. It downloads Forge, then JEI (recipe viewer) from Modrinth. A few minutes.
+   - It uses the Java that comes with the launcher, or downloads a portable Java 17 if there is none.
+4. Open the Minecraft Launcher, log in with your own account (the launcher shows the Minecraft EULA; accepting it is
+   your own choice, this pack never does it for you).
+5. Pick the profile "Better Than Catfish (playtest)" and press Play. The first start downloads game files.
+
+WHAT IT CHANGES
+- Adds Forge @FORGE@ to your launcher folder (%APPDATA%\.minecraft\versions) and ONE new launcher profile.
+- Puts the mods in their OWN game folder: %APPDATA%\btcf-playtest (worlds, screenshots, logs live there).
+  Your normal Minecraft profiles, worlds and mods are not touched.
+- Saves a backup of your profile list: %APPDATA%\.minecraft\launcher_profiles.json.btcf-backup (first run only).
+
+UPDATING: download the new zip, extract it, run the .bat again. It replaces the btcf jar.
+NO JEI: delete jei-*.jar and mezz_config-*.jar from %APPDATA%\btcf-playtest\mods (JEI is optional).
+UNINSTALL: delete the folder %APPDATA%\btcf-playtest and remove the profile in the launcher.
+MORE RAM: launcher > Installations > the profile > More options > JVM arguments (default -Xmx4G).
+
+If something fails, the file install-log.txt appears next to the .bat. Send it to the project thread.
+In game: the mod's items are in the "BTCF ..." creative tabs, or /give @s btcf:<id>. Make a new world and use the
+Difficulty button on the create-world screen. Playtest checklist: docs/REVIEW.md in the project repo, section 5.
+
+Mod jar: mods/btcf-@VER@.jar  sha256 @SHA@
+Licence: mod code MIT. BTW CE art, sounds and ideas are CC BY 4.0 (CREDITS.md in the project).
