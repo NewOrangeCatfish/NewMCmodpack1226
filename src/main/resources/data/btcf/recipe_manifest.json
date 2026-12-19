@@ -693,7 +693,7 @@
     "btcf:crafting/shaped/0015_bone_club",
     "btcf:crafting/shaped/0016_fire_plough",
     "btcf:crafting/shaped/0017_campfire",
-    "btcf:crafting/shaped/0018_oven",
+    "btcf:crafting/shaped/0018_loose_oven",
     "btcf:crafting/shaped/0019_ladder",
     "btcf:crafting/shaped/0020_stone_hoe",
     "btcf:crafting/shaped/0021_stone_pickaxe",
@@ -1255,10 +1255,10 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0018_oven": {
+    "btcf:crafting/shaped/0018_loose_oven": {
      "items": [
       "btcf:loose_brick_slab",
-      "btcf:oven"
+      "btcf:loose_oven"
      ],
      "tags": []
     },
@@ -8648,6 +8648,7 @@
   "btcf:loose_nether_brick": 8,
   "btcf:loose_nether_brick_slab": 6,
   "btcf:loose_nether_brick_stairs": 6,
+  "btcf:loose_oven": 2,
   "btcf:loose_snow": 3,
   "btcf:loose_snow_slab": 4,
   "btcf:loose_stone_brick": 8,
@@ -8739,7 +8740,7 @@
   "btcf:orange_vase": 2,
   "btcf:orange_wool_piece": 6,
   "btcf:orange_wool_slab": 6,
-  "btcf:oven": 3,
+  "btcf:oven": 1,
   "btcf:packed_earth": 5,
   "btcf:padded_boots": 2,
   "btcf:padded_chest": 3,
