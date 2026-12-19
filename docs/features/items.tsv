@@ -71,7 +71,7 @@ needs-playtest	BTW Items	item.fcItemScrollArcane.name	Arcane Scroll	nether-end-m
 wip	BTW Items	item.fcItemCandle.name	Candle	building-aesthetic
 done	BTW Items	item.fcItemSporesNetherGroth.name	Nether Groth Spores	nether-end-magic
 done	BTW Items	item.fcItemMould.name	Mould	other
-wip	BTW Items	item.fcItemCanvas.name	Canvas	other
+done	BTW Items	item.fcItemCanvas.name	Canvas	other
 done	BTW Items	item.fcItemKibble.name	Kibble	farming-food
 done	BTW Items	item.fcItemEggRaw.name	Raw Egg	farming-food
 done	BTW Items	item.fcItemEggFried.name	Fried Egg	farming-food

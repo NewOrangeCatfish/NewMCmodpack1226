@@ -15,8 +15,12 @@ public final class FloraSetup {
         BtcfBlocks.overrideFactory("spruce_sapling", p -> new BtcfSaplingBlock(p, new SpruceTreeGrower()));
         BtcfBlocks.overrideFactory("birch_sapling", p -> new BtcfSaplingBlock(p, new BirchTreeGrower()));
         BtcfBlocks.overrideFactory("jungle_sapling", p -> new BtcfSaplingBlock(p, new JungleTreeGrower()));
+        BtcfBlocks.overrideFactory("blood_wood_log", BloodWoodLogBlock::new);
+        BtcfBlocks.overrideFactory("blood_wood_sapling", BloodWoodSaplingBlock::new);
         BtcfBlocks.overrideFactory("loose_sparse_grass", LooseSparseGrassBlock::new);
         BtcfBlocks.overrideFactory("sparse_mycelium", SparseMyceliumBlock::new);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new io.github.neworangecatfish.btcf.misc.BedrockSpawnEvents());
+        BtcfBlocks.overrideFactory("ash_cover_block", io.github.neworangecatfish.btcf.misc.AshCoverBlock::new);
         io.github.neworangecatfish.btcf.infested.InfestedSetup.init();
         io.github.neworangecatfish.btcf.lava.LavaSetup.init();
         BtcfBlocks.overrideFactory("flaming_ladder", FlamingLadderBlock::new);

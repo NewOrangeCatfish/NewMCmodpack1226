@@ -43,6 +43,9 @@ for w in WOODS:
     for pre in ("", "stripped_"):
         for suf in ("_log", "_wood"):
             rule(mc(pre + w + suf), hardness=1.25, drop="self", bad=[(bt("saw_dust"), 6), (bt(w + "_bark"), 1)])
+# BTW PressurePlateBlockWood: harvest level 2 like planks, sawdust x2 for the wrong tool (hardness 0.5 is the vanilla value)
+for w in ("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "crimson", "warped"):
+    rule(mc(w + "_pressure_plate"), level=2, drop="self", bad=[(bt("saw_dust"), 2)])
 rule(mc("chest"), hardness=1.5, level=2, drop="self", bad=[(bt("saw_dust"), 6), (mc("stick"), 2)])
 rule(mc("trapped_chest"), hardness=1.5, level=2, drop="self", bad=[(bt("saw_dust"), 6), (mc("stick"), 2)])
 rule(mc("bookshelf"), level=2, drop=mc("book") + "*3", bad=[(bt("saw_dust"), 2), (mc("book"), 3)])
