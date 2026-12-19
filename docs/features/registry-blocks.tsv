@@ -110,7 +110,7 @@ done	aestheticVegetation	net.minecraft.class_197
 done	stoneMouldingAndDecorative	net.minecraft.class_197
 done	aestheticOpaque	net.minecraft.class_197
 wip	aestheticNonOpaque	net.minecraft.class_197
-wip	miningCharge	net.minecraft.class_197
+done	miningCharge	net.minecraft.class_197
 needs-playtest	buddyBlock	net.minecraft.class_197
 needs-playtest	kiln	btw.block.blocks.KilnBlock
 done	woolSlab	net.minecraft.class_197

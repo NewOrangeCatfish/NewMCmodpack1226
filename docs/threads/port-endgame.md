@@ -58,3 +58,21 @@ Result (ran, on `dev` merged at the time): `./gradlew build` 202 JUnit tests pas
 | Other | `fully_possessed` fact on `entity_interacted`; `tools/gen_advancements.py` now expects `minecraft:squid` (the port uses the vanilla squid) and was regenerated (icons of 5 advancements now point at real items); rows in `docs/features/*.tsv` flipped: `done` for the beacon effect classes and the beacon chat strings, `needs-playtest` for the vessel, enchanter, urn, scroll, spectacles, blight | |
 
 Not done: possession rendering (wolf head spin and possessed eyes, sheep and cow looks), possession sounds as BTW's own, the nether portal random tick hook (needs a mixin or a portal block replacement; the API is there), the hopper block itself, mutant cow and horse look. Needs a playtest: all client parts.
+
+## Follow-up (third PR): possession rendering, nether portal hook, dynamite, steel axe, soul flux
+
+Read from the BTW source: `WolfEntityModel` (head spin), `NetherPortalBlock` patch, `DynamiteItem`, `DynamiteEntity`, `AxeItemSteel`, `SoulFluxItem`. (read)
+
+Result (ran): `./gradlew build` green (verifyMixinJar: 8 mixin classes, all SRG), JUnit incl. 3 new `ClientPossessionTest`; `tools/run_gametests.sh`: all 326 required tests pass. `tools/audit_features.py --check` is up to date.
+
+| Area | What | Where |
+| --- | --- | --- |
+| Wolf head spin | The server sends one `HeadSpin` packet (SimpleChannel `btcf:endgame`) to trackers when the 200 tick possession attempt starts. The client counts 125 ticks at 0.008 turn per tick. `WolfModelMixin` (client mixin, tail of `setupAnim`) adds the turn to the head `zRot`. | `endgame/net/EndgameNetwork`, `client/ClientPossession`, `mixin/WolfModelMixin` |
+| Possessed eyes | An `EyesLayer` on the wolf renderer, only while the spin runs, texture `possessed_eyes.png` from BTW CE (CC BY 4.0, in CREDITS.md and assets-register) | `client/EndgameClient` |
+| Nether portal | `NetherPortalBlockMixin` at the head of `randomTick`: in the overworld 1 in 10 ticks calls `Possession.attemptAroundBlock(level, pos, 1, 16, nether_portal)`. GameTest scripts the dice. | `mixin/NetherPortalBlockMixin` |
+| Dynamite | New entity `btcf:dynamite` (own physics: gravity 0.04, drag 0.98, bounce, 100 tick fuse, power 1.5 explosion that breaks blocks, lava or fire lights it, an unlit stick at rest becomes an item, a blast in a pool throws up fish 1 in 25). The item throws at speed 0.75, lights itself if the thrower carries a flint and steel (1 damage). Dispenser: unlit, speed 1.1, random 6. Client uses `ThrownItemRenderer`. | `endgame/explosive/` |
+| Steel axe | `UseAnim.BLOCK`, 72000 use time, sneak skips (BTW `AxeItemSteel`). Only the pose: the blocking damage reduction is not ported. | `endgame/SteelAxeItem` |
+| Soul flux | Glows like an enchanted item | `EndgameRegistry` |
+| Infused skull | New block and item `btcf:infused_skull` (BTW skull type 5, 8 by 8 by 8, facing, glows as an item, BTW CE entity texture for the block model). Shapeless recipe soul urn + soul flux + wither skeleton skull (`data/recipes_extra/btcf/infused_skull.json`). It is now the head of the wither build: plain wither skulls no longer count (BTW checks skull type 5). Wall variant and the skull entity look are not done. | `endgame/InfusedSkullBlock`, `soul/SoulStructures` |
+
+Still open in GAPS (endgame): `BarkItem`, `NetherBrickItem`, `NetherSludgeItem` (generic items, the mortar behaviour belongs to the blocks thread), `SoulSandPileItem` (needs the spawn location list and a flying soul sand entity), `UnfiredNetherBrickItem` (places as an unfired pottery subtype; crafting sound only), the vanilla block classes (end stone, ender chest, netherrack, nether brick, sugar cane) and the 4 placeholder machine blocks (soulforge and friends, cooking thread). Needs a playtest: wolf spin and eyes, dynamite look and flight, steel axe pose.
