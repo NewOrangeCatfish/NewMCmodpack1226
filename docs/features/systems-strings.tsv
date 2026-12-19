@@ -1,7 +1,7 @@
 status	lang_section	lang_key	text
 todo	Potions	potion.fcFortune	Fortune
 todo	Potions	potion.fcLooting	Looting
-todo	Potions	potion.fcTrueSight	True Sight
+done	Potions	potion.fcTrueSight	True Sight
 todo	Potions	potion.hunger	Food Poisoning
 todo	Container	container.fcFurnaceBrick	Brick Oven
 todo	Container	container.fcHamper	Hamper
@@ -22,12 +22,12 @@ todo	Chat Messages	item.fcItemWaterWheel.notEnoughRoom	Not enough room to place 
 todo	Chat Messages	message.windMill.placementObstructed	Windmill placement is obstructed by something, or by you
 todo	Chat Messages	message.windMill.notEnoughRoom	Not enough room to place a Windmill (They are friggin HUGE!)
 todo	Chat Messages	item.fcItemWindMillVertical.tooFewAxles	Too few vertical Axles in column to place a Vertical Windmill here
-todo	Chat Messages	tile.beacon.playerBound	You have been bound to this beacon
+done	Chat Messages	tile.beacon.playerBound	You have been bound to this beacon
 todo	Chat Messages	tile.beacon.invalid	Your respawn location was invalid
-todo	Chat Messages	tile.beacon.notPresent	The beacon to which you were bound is no longer present
-todo	Chat Messages	tile.beacon.tooFar	The beacon to which you are bound was too far away
-todo	Chat Messages	tile.beacon.obstructed	The beacon to which you are bound was obstructed
-todo	Chat Messages	tile.beacon.wrongDimension	The beacon to which you were bound was in a different dimension
+done	Chat Messages	tile.beacon.notPresent	The beacon to which you were bound is no longer present
+done	Chat Messages	tile.beacon.tooFar	The beacon to which you are bound was too far away
+done	Chat Messages	tile.beacon.obstructed	The beacon to which you are bound was obstructed
+done	Chat Messages	tile.beacon.wrongDimension	The beacon to which you were bound was in a different dimension
 todo	Chat Messages	tile.beacon.unbound	The connection to your beacon has been severed
 todo	Chat Messages	tile.beacon.unknown	Your respawn failed for an unknown reason
 todo	Chat Messages	tile.bed.sleepImpossible	You are too troubled to rest here

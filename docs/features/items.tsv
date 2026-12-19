@@ -50,7 +50,7 @@ todo	BTW Items	item.fcItemPadding.name	Padding	other
 todo	BTW Items	item.fcItemFilament.name	Filament	other
 todo	BTW Items	item.fcItemRedstoneEye.name	Redstone Eye	building-aesthetic
 todo	BTW Items	item.fcItemUrn.name	Urn	other
-todo	BTW Items	item.fcItemUrnSoul.name	Soul Urn	nether-end-magic
+needs-playtest	BTW Items	item.fcItemUrnSoul.name	Soul Urn	nether-end-magic
 todo	BTW Items	item.fcItemEggPoached.name	Poached Egg	farming-food
 todo	BTW Items	item.fcItemPotash.name	Potash	materials-metals
 todo	BTW Items	item.fcItemSoap.name	Soap	other
@@ -67,7 +67,7 @@ todo	BTW Items	item.fcItemHatchetRefined.name	Refined Axe	tools-weapons-armor
 todo	BTW Items	item.fcItemNetherSludge.name	Nether Sludge	nether-end-magic
 todo	BTW Items	item.fcItemBrickNether.name	Nether Brick	nether-end-magic
 todo	BTW Items	item.fcItemTuningFork.name	Tuning Fork	other
-todo	BTW Items	item.fcItemScrollArcane.name	Arcane Scroll	nether-end-magic
+needs-playtest	BTW Items	item.fcItemScrollArcane.name	Arcane Scroll	nether-end-magic
 todo	BTW Items	item.fcItemCandle.name	Candle	building-aesthetic
 todo	BTW Items	item.fcItemSporesNetherGroth.name	Nether Groth Spores	nether-end-magic
 todo	BTW Items	item.fcItemMould.name	Mould	other
@@ -78,7 +78,7 @@ todo	BTW Items	item.fcItemEggFried.name	Fried Egg	farming-food
 todo	BTW Items	item.fcItemScrew.name	Screw	mechanical-power
 todo	BTW Items	item.fcItemArrowRotten.name	Rotted Arrow	tools-weapons-armor
 todo	BTW Items	item.fcItemOcularOfEnder.name	Ocular of Ender	nether-end-magic
-todo	BTW Items	item.fcItemEnderSpectacles.name	Ender Spectacles	nether-end-magic
+needs-playtest	BTW Items	item.fcItemEnderSpectacles.name	Ender Spectacles	nether-end-magic
 todo	BTW Items	item.fcItemStake.name	Stake	other
 todo	BTW Items	item.fcItemBrimstone.name	Brimstone	nether-end-magic
 todo	BTW Items	item.fcItemNitre.name	Nitre	materials-metals

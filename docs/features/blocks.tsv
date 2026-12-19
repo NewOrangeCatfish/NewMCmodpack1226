@@ -1,10 +1,10 @@
 status	lang_section	lang_key	display_name	group_heuristic
-todo	BTW Blocks	tile.fcBlockArcaneVessel.name	Vessel of the Dragon	nether-end-magic
+needs-playtest	BTW Blocks	tile.fcBlockArcaneVessel.name	Vessel of the Dragon	nether-end-magic
 todo	BTW Blocks	tile.fcBlockScrewPump.name	Screw Pump	mechanical-power
 todo	BTW Blocks	tile.FCBlockFarmlandFertilized.name	Farmland	farming-food
 todo	BTW Blocks	tile.fcBlockWoolSlab.name	Wool Slab	materials-metals
 todo	BTW Blocks	tile.fcBlockGroth.name	Nether Groth	nether-end-magic
-todo	BTW Blocks	tile.fcBlockInfernalEnchanter.name	Infernal Enchanter	nether-end-magic
+needs-playtest	BTW Blocks	tile.fcBlockInfernalEnchanter.name	Infernal Enchanter	nether-end-magic
 todo	BTW Blocks	tile.fcBlockSoulforgedSteel.name	Block of Soulforged Steel	nether-end-magic
 todo	BTW Blocks	tile.fcBlockDetectorLogicGlowing.name	Glowing Detector Logic	machines-processing
 todo	BTW Blocks	tile.fcBlockBloodWoodLeaves.name	Blood Leaves	nether-end-magic
@@ -440,8 +440,8 @@ todo	BTW Complex Blocks	tile.fcSandstoneMoulding.column.name	Sandstone Column	bu
 todo	BTW Complex Blocks	tile.fcSandstoneMoulding.pedestal.name	Sandstone Pedestal	building-aesthetic
 todo	BTW Complex Blocks	tile.fcSandstoneMoulding.table.name	Sandstone Table	building-aesthetic
 todo	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.name	Aesthetic Opaque Earth	other
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight.name	Blight	other
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight3.name	Mature Blight	other
+needs-playtest	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight.name	Blight	other
+needs-playtest	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight3.name	Mature Blight	other
 todo	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.packed.name	Packed Earth	other
 todo	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.dung.name	Block of Dung	machines-processing
 todo	BTW Complex Blocks	tile.fcBlockSlabDirt.name	Dirt Slab	building-aesthetic
