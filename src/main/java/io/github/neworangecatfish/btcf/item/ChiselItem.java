@@ -20,6 +20,16 @@ public class ChiselItem extends Item {
         this.speed = speed;
     }
 
+    /** BTW {@code ChiselItem.onEntityHit} returns false: hitting a mob neither hurts the chisel nor counts. */
+    @Override
+    public boolean hurtEnemy(ItemStack stack, net.minecraft.world.entity.LivingEntity target, net.minecraft.world.entity.LivingEntity attacker) {
+        return false;
+    }
+
+    public int harvestLevel() {
+        return harvestLevel;
+    }
+
     @Override
     public float getDestroySpeed(ItemStack stack, BlockState state) {
         return state.is(BtcfTags.MINEABLE_WITH_CHISEL) ? speed : 1.0F;
