@@ -1,7 +1,27 @@
 {
  "variants": {
-  "": {
+  "facing=north": {
    "model": "btcf:block/companion_cube"
+  },
+  "facing=east": {
+   "model": "btcf:block/companion_cube",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "btcf:block/companion_cube",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "btcf:block/companion_cube",
+   "y": 270
+  },
+  "facing=up": {
+   "model": "btcf:block/companion_cube",
+   "x": 270
+  },
+  "facing=down": {
+   "model": "btcf:block/companion_cube",
+   "x": 90
   }
  }
 }
