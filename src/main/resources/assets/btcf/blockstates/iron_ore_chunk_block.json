@@ -1,7 +1,7 @@
 {
- "variants": {
-  "": {
-   "model": "btcf:block/iron_ore_chunk_block"
+  "variants": {
+    "": {
+      "model": "btcf:block/iron_ore_chunk_block"
+    }
   }
- }
 }

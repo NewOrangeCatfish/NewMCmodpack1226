@@ -161,7 +161,7 @@ done	btw.block.blocks	NetherrackBlockFalling	nether-end-magic
 done	btw.block.blocks	NitreBlock	materials-metals
 done	btw.block.blocks	NitreSlabBlock	materials-metals
 skip	btw.block.blocks	OldJackOLanternBlock	other
-missing	btw.block.blocks	OreChunkBlock	materials-metals
+needs-playtest	btw.block.blocks	OreChunkBlock	materials-metals
 done	btw.block.blocks	OreChunkBlockGold	materials-metals
 done	btw.block.blocks	OreChunkBlockIron	materials-metals
 missing	btw.block.blocks	OreChunkStorageBlock	materials-metals
@@ -609,7 +609,7 @@ missing	btw.item.items	BucketItemWater	tools-weapons-armor
 done	btw.item.items	CandleItem	building-aesthetic
 wip	btw.item.items	CanvasItem	other
 missing	btw.item.items	ChiselItem	tools-weapons-armor
-wip	btw.item.items	ChiselItemDiamond	tools-weapons-armor
+ported-differently	btw.item.items	ChiselItemDiamond	tools-weapons-armor
 done	btw.item.items	ChiselItemIron	tools-weapons-armor
 wip	btw.item.items	ChiselItemStone	tools-weapons-armor
 wip	btw.item.items	ChiselItemWood	tools-weapons-armor
@@ -617,14 +617,14 @@ missing	btw.item.items	ClayItem	materials-metals
 done	btw.item.items	ClubItem	tools-weapons-armor
 done	btw.item.items	ClubItemWood	tools-weapons-armor
 missing	btw.item.items	ClusterBlockItem	other
-wip	btw.item.items	CocoaBeanItem	farming-food
+ported-differently	btw.item.items	CocoaBeanItem	farming-food
 done	btw.item.items	CompositeBowItem	tools-weapons-armor
 wip	btw.item.items	CookedMysteryMeatItem	farming-food
 done	btw.item.items	CookedWolfChopItem	farming-food
 wip	btw.item.items	CorpseEyeItem	other
 wip	btw.item.items	CreeperOysterItem	mobs-world
 done	btw.item.items	CrudeUnfiredBrickItem	building-aesthetic
-wip	btw.item.items	CuredFoodItem	farming-food
+ported-differently	btw.item.items	CuredFoodItem	farming-food
 done	btw.item.items	DirtPileItem	building-aesthetic
 missing	btw.item.items	DoorItem	building-aesthetic
 missing	btw.item.items	DoorItemWood	building-aesthetic
@@ -654,8 +654,8 @@ done	btw.item.items	NetherGrothSporesItem	nether-end-magic
 ported-differently	btw.item.items	NetherQuartzItem	nether-end-magic
 done	btw.item.items	NetherSludgeItem	nether-end-magic
 needs-playtest	btw.item.items	NetherStarItem	nether-end-magic
-wip	btw.item.items	OreChunkItemGold	materials-metals
-wip	btw.item.items	OreChunkItemIron	materials-metals
+ported-differently	btw.item.items	OreChunkItemGold	materials-metals
+ported-differently	btw.item.items	OreChunkItemIron	materials-metals
 done	btw.item.items	PickaxeItemSteel	tools-weapons-armor
 wip	btw.item.items	RawMysteryMeatItem	farming-food
 done	btw.item.items	RawWolfChopItem	farming-food

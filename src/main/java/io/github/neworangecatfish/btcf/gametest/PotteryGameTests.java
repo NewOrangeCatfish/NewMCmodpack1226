@@ -200,4 +200,45 @@ public class PotteryGameTests {
         h.assertTrue(count(h, cooked, urn) == 1, "one fired urn dropped");
         h.succeed();
     }
+    @GameTest(template = "arena", batch = BATCH)
+    public static void uncookedFoodItemsPlaceDropAndKeepBtwShapes(GameTestHelper h) {
+        Player p = h.makeMockPlayer();
+        String[][] foods = {{"unbaked_cake", "uncooked_cake_block"}, {"unbaked_pumpkin_pie", "uncooked_pumpkin_pie_block"},
+                {"bread_dough", "uncooked_bread_block"}, {"unbaked_cookies", "uncooked_cookies_block"}};
+        for (int i = 0; i < foods.length; i++) {
+            BlockPos floor = new BlockPos(2 + i, 1, 3), pos = floor.above();
+            h.setBlock(floor, Blocks.STONE);
+            ItemStack stack = new ItemStack(BtcfItems.get(foods[i][0]), 2);
+            p.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            InteractionResult r = stack.useOn(new UseOnContext(p, InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(h.absolutePos(floor)), Direction.UP, h.absolutePos(floor), false)));
+            final String blockName = foods[i][1];
+            h.assertTrue(r.consumesAction() && stack.getCount() == 1, foods[i][0] + " is placed");
+            h.assertBlock(pos, b -> b == block(blockName), () -> blockName + " stands there");
+            h.getLevel().destroyBlock(h.absolutePos(pos), true);
+            h.assertTrue(count(h, pos, BtcfItems.get(foods[i][0])) == 1, blockName + " drops its item");
+            drops(h, pos).forEach(e -> e.discard());
+        }
+        var level = h.getLevel();
+        BlockPos at = h.absolutePos(new BlockPos(2, 2, 3));
+        h.assertTrue(Math.abs(block("uncooked_cake_block").defaultBlockState().getShape(level, at).bounds().getYsize() - 0.5) < 1e-6, "cake is 8 sixteenths high");
+        h.assertTrue(Math.abs(block("uncooked_pumpkin_pie_block").defaultBlockState().getShape(level, at).bounds().getXsize() - 0.75) < 1e-6, "pie is 12 wide");
+        BlockState cookies = block("uncooked_cookies_block").defaultBlockState().setValue(BrickShape.AXIS, Direction.Axis.X);
+        h.assertTrue(Math.abs(cookies.getShape(level, at).bounds().getXsize() - 0.875) < 1e-6 && Math.abs(cookies.getShape(level, at).bounds().getYsize() - 0.0625) < 1e-6, "cookies along X: 14 x 1 x 6");
+        h.assertTrue(cookies.rotate(Rotation.CLOCKWISE_90).getValue(BrickShape.AXIS) == Direction.Axis.Z, "cookies turn");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", batch = BATCH)
+    public static void kilnRecipesCoverTheUncookedFood(GameTestHelper h) {
+        Object[][] table = {{"uncooked_cake_block", Items.CAKE, 1}, {"uncooked_pumpkin_pie_block", Items.PUMPKIN_PIE, 1},
+                {"uncooked_bread_block", Items.BREAD, 1}, {"uncooked_cookies_block", Items.COOKIE, 8}};
+        for (Object[] row : table) {
+            Optional<HeatRecipes.KilnMatch> m = HeatRecipes.findKiln(h.getLevel(), block((String) row[0]).defaultBlockState());
+            h.assertTrue(m.isPresent(), "kiln recipe for " + row[0]);
+            ItemStack out = m.get().outputs().get(0);
+            h.assertTrue(out.is((Item) row[1]) && out.getCount() == (int) row[2], row[0] + " bakes into " + row[1] + " x" + row[2] + ", got " + out);
+        }
+        h.succeed();
+    }
 }

@@ -200,6 +200,16 @@
    "owner": "power"
   },
   {
+   "bw": "ironOreChunk",
+   "id": "iron_ore_chunk_block",
+   "owner": "orechunk"
+  },
+  {
+   "bw": "goldOreChunk",
+   "id": "gold_ore_chunk_block",
+   "owner": "orechunk"
+  },
+  {
    "bw": "bedroll",
    "id": "bedroll_block",
    "owner": "bedroll"
