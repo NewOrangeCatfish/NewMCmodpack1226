@@ -33,6 +33,7 @@
     "MushroomBlockMixin",
     "ArrowPickupMixin",
     "CreeperAccessor",
+    "GhastAccessor",
     "MobXpAccessor",
     "AbstractSkeletonMixin",
     "CreeperMixin",

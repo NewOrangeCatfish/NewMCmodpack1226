@@ -58,6 +58,20 @@ public final class MobScaling {
         return (bloodMoon ? 10 : 20) + draw0to19 + 1;
     }
 
+    /** Ghast health: 20 plus 8 per stage. */
+    public static double ghastHealth(int p) {
+        return 20 + 8 * p;
+    }
+
+    /** Explosion power of a ghast fireball: 1, or 3 on a Blood Moon. */
+    public static int ghastExplosionPower(boolean bloodMoon) {
+        return bloodMoon ? 3 : 1;
+    }
+
+    /** After a player hurts it a ghast rages for 100 ticks and fires a fireball every 4 ticks at a player within 100 blocks. */
+    public static final int GHAST_RAGE_TICKS = 100;
+    public static final int GHAST_RAGE_INTERVAL = 4;
+
     public static double zombieArmor(int p, boolean bloodMoon) {
         return 2.0 + p * (bloodMoon ? 1.5 : 1.0);
     }
