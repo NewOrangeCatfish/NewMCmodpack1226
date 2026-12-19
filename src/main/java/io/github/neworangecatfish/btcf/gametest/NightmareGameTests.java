@@ -846,6 +846,34 @@ public class NightmareGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void bandageHealsAndCrimsonBottleMovesTheClock(GameTestHelper helper) {
+        off();
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        p.getAbilities().instabuild = false;
+        p.getAbilities().invulnerable = false;
+        p.setHealth(10.0F);
+        net.minecraft.world.item.Item bandage = io.github.neworangecatfish.btcf.nightmare.NightmareItems.BANDAGE.get();
+        ItemStack stack = new ItemStack(bandage, 2);
+        helper.assertTrue(stack.getMaxStackSize() == 2, "bandages stack to 2");
+        bandage.finishUsingItem(stack, helper.getLevel(), p);
+        helper.assertTrue(p.getHealth() == 11.0F, "a bandage heals half a heart, health " + p.getHealth());
+        var regen = p.getEffect(net.minecraft.world.effect.MobEffects.REGENERATION);
+        helper.assertTrue(regen != null && regen.getAmplifier() == 1 && regen.getDuration() == 40, "regeneration II for 40 ticks");
+        helper.assertTrue(stack.getCount() == 1, "one bandage used");
+        helper.assertTrue(p.getCooldowns().isOnCooldown(bandage), "bandage cooldown started");
+        helper.assertTrue(bandage.use(helper.getLevel(), p, net.minecraft.world.InteractionHand.MAIN_HAND).getResult() == net.minecraft.world.InteractionResult.FAIL, "cannot use it again during the cooldown");
+        var server = helper.getLevel().getServer();
+        long old = server.overworld().getDayTime();
+        server.overworld().setDayTime(1000L);
+        boolean moved = io.github.neworangecatfish.btcf.nightmare.CrimsonBottleItem.drink(server, p.getUUID(), 100L);
+        long now = server.overworld().getDayTime();
+        server.overworld().setDayTime(old);
+        helper.assertTrue(moved, "the bottle moved the clock");
+        helper.assertTrue(now == io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.nextBloodMoonTime(1000L), "the clock jumped to the next Blood Moon, was " + now);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void ghastScalesAndRages(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);

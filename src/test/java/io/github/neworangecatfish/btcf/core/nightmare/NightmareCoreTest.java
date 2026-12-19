@@ -313,4 +313,12 @@ class NightmareCoreTest {
         assertEquals(56.0, MobScaling.stoneZombieHealth(3, true, false));
         assertEquals(66.0, MobScaling.stoneZombieHealth(3, false, true));
     }
+
+    @Test
+    void crimsonBottleTimeFollowsTheSource() {
+        assertEquals(NightmareRules.nextBloodMoonTime(1000L), NightmareRules.crimsonBottleTime(1000L, false));
+        assertEquals(48000L, NightmareRules.crimsonBottleTime(30000L, true));
+        assertEquals(24000L, NightmareRules.crimsonBottleTime(0L, true));
+        assertEquals(2, NightmareRules.BANDAGE_STACK);
+    }
 }
