@@ -98,7 +98,7 @@ PR 53 (merged into `dev`, merge commit `9c320ca`; farming, thread `port-blocks-i
 
 PR flora (thread `port-blocks-items`, saplings, flaming ladders): `flora/` package, 4 new GameTests (sapling growth, tree growth, soil and drops, flaming ladder burn). Build 206 JUnit passed (ran); `tools/run_gametests.sh`: all pass except `hungryWildWolfHuntsAPig` (red on clean `dev` too, mobs thread). Not played in a client (unknown).
 
-PR 58 (merged into `dev`, saplings and flaming ladders) and PR farm-rules (hemp shears and re-tilling difficulty switches): 215 JUnit and 229 GameTests all passed (ran, on `dev` after the wolf test fix). Weeds, planters and grazing are still open (see `docs/threads/port-blocks-items.md`).
+PR 58 (merged into `dev`, merge commit `c2b3b80`, saplings and flaming ladders) and PR 61 (merged, `32c774b`, hemp shears and re-tilling difficulty switches): 220 JUnit and 235 GameTests all passed (ran, on `dev` with everything merged). Weeds, planters and grazing are still open (see `docs/threads/port-blocks-items.md`).
 
 ## Food values and death drops (thread `port-food-death`, branch `claude/project-thread-ncmpxo`)
 
