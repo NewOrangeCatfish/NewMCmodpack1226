@@ -123,6 +123,8 @@ EXTERNAL_BLOCKS = {
     "millstone": "machine", "saw": "machine", "turntable": "machine", "hopper": "machine", "blockDispenser": "machine",
     "detectorBlock": "machine", "detectorLogic": "machine", "glowingDetectorLogic": "machine", "lens": "machine",
     "buddyBlock": "machine", "lightBlockOff": "machine", "lightBlockOn": "machine",
+    # milk puddles (package mob): thin falling blocks that dry up
+    "milkFluid": "mob", "chocolateMilkFluid": "mob",
 }
 # external block registry ids that differ from snake(BTW name)
 EXTERNAL_REG = {"axlePowerSource": "powered_axle", "ropeBlock": "rope", "unlitCampfire": "campfire", "smallCampfire": "campfire",

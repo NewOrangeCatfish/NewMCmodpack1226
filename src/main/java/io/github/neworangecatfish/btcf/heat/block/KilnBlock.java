@@ -80,6 +80,29 @@ public class KilnBlock extends Block {
         return n >= 3;
     }
 
+    /** BTW KilnBlock.spawnParticles: white smoke around a block that is cooking above the kiln. */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource rand) {
+        BlockPos above = pos.above();
+        if (!StokedFireBlock.isStokedFire(level, pos.below()) || HeatRecipes.findKiln(level, level.getBlockState(above)).isEmpty()
+                || !hasIntegrity(level, above)) {
+            return;
+        }
+        var smoke = io.github.neworangecatfish.btcf.fx.BtcfParticles.WHITE_SMOKE.get();
+        if (!level.getBlockState(above).isCollisionShapeFullBlock(level, above)) {
+            for (int i = 0; i < 2; i++) {
+                level.addParticle(smoke, pos.getX() + rand.nextDouble(), pos.getY() + 1.0 + rand.nextDouble() * 0.75, pos.getZ() + rand.nextDouble(), 0, 0, 0);
+            }
+        } else {
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                double off = -0.75 + rand.nextDouble() * 1.5;
+                double x = pos.getX() + 0.5 + d.getStepX() * 0.75 + (d.getAxis() == Direction.Axis.Z ? off : 0);
+                double z = pos.getZ() + 0.5 + d.getStepZ() * 0.75 + (d.getAxis() == Direction.Axis.X ? off : 0);
+                level.addParticle(smoke, x, pos.getY() + 1.0 + rand.nextDouble() * 0.75, z, 0, 0, 0);
+            }
+        }
+    }
+
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource rand) {
         if (!StokedFireBlock.isStokedFire(level, pos.below())) {
