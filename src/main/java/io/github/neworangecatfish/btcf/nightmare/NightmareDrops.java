@@ -1,0 +1,65 @@
+package io.github.neworangecatfish.btcf.nightmare;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.mob.BloodZombie;
+import io.github.neworangecatfish.btcf.mob.ObsidianCreeper;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Skeleton;
+import net.minecraft.world.entity.monster.Spider;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.ZombifiedPiglin;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/**
+ * Nightmare Mode drops (numbers from Nightmare Mode 1.1.6 by elmi2305, MIT): blood orbs from mobs a player kills on a Blood
+ * Moon, obsidian shards from the Obsidian Creeper.
+ */
+@Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID)
+public final class NightmareDrops {
+    private NightmareDrops() {}
+
+    /** Blood orbs one kill gives on a Blood Moon (0 for mobs that give none). Looting adds 0 to looting more. */
+    public static int bloodOrbCount(Entity mob, RandomSource random, int looting) {
+        int n;
+        if (mob instanceof BloodZombie) {
+            n = random.nextInt(3) + 2;
+        } else if (mob instanceof Zombie && !(mob instanceof ZombifiedPiglin)) {
+            n = random.nextInt(2);
+        } else if (mob instanceof ZombifiedPiglin) {
+            n = random.nextInt(2);
+        } else if (mob instanceof Skeleton || mob instanceof Creeper || mob instanceof Spider) {
+            n = random.nextInt(3);
+        } else if (mob instanceof EnderMan) {
+            n = random.nextInt(4) + 1;
+        } else {
+            return 0;
+        }
+        return looting > 0 ? n + random.nextInt(looting + 1) : n;
+    }
+
+    @SubscribeEvent
+    public static void onDrops(LivingDropsEvent e) {
+        Entity mob = e.getEntity();
+        if (mob.level().isClientSide || !NightmareState.enabled() || !(e.getSource().getEntity() instanceof Player)) {
+            return;
+        }
+        if (NightmareState.bloodMoon()) {
+            int n = bloodOrbCount(mob, mob.level().random, e.getLootingLevel());
+            if (n > 0) {
+                e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(), new ItemStack(NightmareItems.BLOOD_ORB.get(), n)));
+            }
+        }
+        if (mob instanceof ObsidianCreeper) {
+            e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(),
+                    new ItemStack(NightmareItems.OBSIDIAN_SHARD.get(), mob.level().random.nextInt(4) + 2)));
+        }
+    }
+}
