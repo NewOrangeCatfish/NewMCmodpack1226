@@ -202,6 +202,8 @@ lang_path = os.path.join(ASSETS, "lang/en_us.json")
 if os.path.exists(lang_path):  # shared file: merge, never overwrite other threads' keys
     with open(lang_path) as fh:
         merged = json.load(fh)
+    for stale in ("block.btcf.light_block_off", "block.btcf.light_block_on", "block.btcf.glowing_detector_logic"):
+        merged.pop(stale, None)
     merged.update(lang)
     lang = dict(sorted(merged.items()))
 write(lang_path, lang)
@@ -221,11 +223,13 @@ tag("tags/blocks/breaks_saw", [])
 tag("tags/blocks/block_dispenser_collects", ["#minecraft:sand", "minecraft:gravel", "minecraft:dirt", "minecraft:coarse_dirt"])
 tag("tags/blocks/buddy_ignores", ["btcf:buddy_block", "minecraft:redstone_wire", "btcf:detector_logic"])
 tag("tags/blocks/turntable_ignores", ["btcf:detector_logic"])
-pick = ["btcf:millstone", "btcf:turntable", "btcf:block_dispenser", "btcf:detector_block", "btcf:lens", "btcf:buddy_block"]
+pick = ["btcf:light_block", "btcf:millstone", "btcf:turntable", "btcf:block_dispenser", "btcf:detector_block", "btcf:lens", "btcf:buddy_block"]
 axe = ["btcf:saw", "btcf:hopper"]
 for name, values in (("pickaxe", pick), ("axe", axe)):  # shared tags: add our ids, keep the others
     path = os.path.join(ROOT, "src/main/resources/data/minecraft/tags/blocks/mineable/%s.json" % name)
     old = json.load(open(path))["values"] if os.path.exists(path) else []
+    # BTW's two light block ids and the glowing logic block are single blocks with a property here
+    old = [v for v in old if v not in ("btcf:light_block_off", "btcf:light_block_on", "btcf:glowing_detector_logic")]
     write(path, {"replace": False, "values": old + [v for v in values if v not in old]})
 write(os.path.join(DATA, "damage_type/saw.json"), {"message_id": "btcf.saw", "scaling": "when_caused_by_living_non_player", "exhaustion": 0.1})
 

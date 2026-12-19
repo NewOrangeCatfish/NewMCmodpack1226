@@ -104,8 +104,6 @@
     "btcf:legacy_candle_block",
     "btcf:legacy_stone_and_oak_corner",
     "btcf:legacy_stone_and_oak_siding",
-    "btcf:light_block_off",
-    "btcf:light_block_on",
     "btcf:light_blue_candle",
     "btcf:light_gray_candle",
     "btcf:lightning_rod",
@@ -277,6 +275,7 @@
     "btcf:block_dispenser",
     "btcf:detector_block",
     "btcf:lens",
-    "btcf:buddy_block"
+    "btcf:buddy_block",
+    "btcf:light_block"
   ]
 }
