@@ -1,0 +1,38 @@
+{
+ "_meta": {
+  "generated_by": "tools/extract_food.py",
+  "source": "BTW CE 3.1.1 (CC BY 4.0): ServerPlayerEntity.customModDrops, dropMysteryMeat, checkForHeadDrop, PlayerEntity.dropHead",
+  "evidence": "(read) decompiled bytecode of the patch, no game run"
+ },
+ "called_from": "ServerPlayerEntity.onDeath, after the inventory drop and regardless of the keepInventory rule",
+ "looting": "max(ambient looting modifier, killer player's looting enchantment level); the ambient modifier is not read (unknown)",
+ "head": {
+  "roll": "nextInt(200) minus looting",
+  "roll_range": 200,
+  "drops_if_below": 5,
+  "forced_when": [
+   "killer is a player holding the battleaxe",
+   "the damage source is the chopping block (killer not a player)"
+  ],
+  "item": "skull, damage 3 (player head), SkullOwner = dead player's name"
+ },
+ "mystery_meat": {
+  "skipped_if": [
+   "the player has a head-crabbed squid"
+  ],
+  "window_ticks": 10800,
+  "drops_unless": "last hardcore spawn assignment is within the window (assignment time 0 or in the future counts as outside)",
+  "item": {
+   "default": "raw_mystery_meat",
+   "bound_respawn_beacon_exists": "rotten_flesh",
+   "on_fire": {
+    "if_param_ShouldBurningAnimalsDropCookedMeat": "cooked_mystery_meat",
+    "else": "burned_meat"
+   }
+  },
+  "item_priority": "beacon first, then on fire, then raw",
+  "count": "2 + fatPenaltyLevel / 2 (integer division), one item per drop call",
+  "base_count": 2,
+  "fat_divisor": 2
+ }
+}

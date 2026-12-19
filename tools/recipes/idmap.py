@@ -181,7 +181,7 @@ OVERRIDES = {
     # ids that the power and heat ports registered under another name (see src/main/resources/btcf_registry/external.json)
     "windMill": "btcf:windmill", "verticalWindMill": "btcf:vertical_windmill", "windMillBlade": "btcf:sail",
     "ropeBlock": "btcf:rope",
-    "unlitCampfire": "btcf:campfire", "idleOven": "btcf:oven", "idleLooseOven": "btcf:oven",
+    "unlitCampfire": "btcf:campfire", "idleOven": "btcf:oven", "idleLooseOven": "btcf:loose_oven",
 }
 
 # Families with a strata meta: block name -> id by strata meta (0 stone, 1 mid, 2 deep)
