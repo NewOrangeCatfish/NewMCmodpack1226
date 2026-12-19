@@ -87,29 +87,37 @@ class HungerModelTest {
     }
 
     @Test
-    void eatingAddsPointsAndSaturation() {
+    void eatingBelowTheCapAddsFoodButNoSaturation() {
         HungerModel h = new HungerModel();
         h.setFood(30);
-        h.eat(15, 1.2f);        // gained 15 -> saturation 15 * 1.2 / 3 = 6
+        h.eat(15, 1.2f);        // everything fits: no excess, no saturation
         assertEquals(45, h.food());
-        assertEquals(6f, h.saturation(), 1e-5);
+        assertEquals(0f, h.saturation(), 1e-5);
     }
 
     @Test
-    void eatingCapsAtMaxAndOnlyCountsGainedPoints() {
+    void excessFoodBecomesSaturation() {
         HungerModel h = new HungerModel();
         h.setFood(57);
-        h.eat(15, 3f);          // gained 3 -> saturation 3 * 3 / 3 = 3
+        h.eat(15, 3f);          // 3 fit, excess 12 -> saturation 12 * 3 / 3 = 12
         assertEquals(60, h.food());
-        assertEquals(3f, h.saturation(), 1e-5);
-        h.eat(15, 3f);          // full: nothing happens
-        assertEquals(3f, h.saturation(), 1e-5);
+        assertEquals(12f, h.saturation(), 1e-5);
+        h.eat(6, 0.5f);         // full: all 6 are excess -> + 6 * 0.5 / 3 = 1
+        assertEquals(13f, h.saturation(), 1e-5);
+    }
+
+    @Test
+    void zeroSaturationItemsNeverMakeFat() {
+        HungerModel h = new HungerModel();
+        h.eat(30, 0f);
+        assertEquals(60, h.food());
+        assertEquals(0f, h.saturation(), 1e-5);
     }
 
     @Test
     void saturationCapsAtTwenty() {
         HungerModel h = new HungerModel();
-        h.setFood(0);
+        h.setFood(60);
         h.setSaturation(19f);
         h.eat(60, 3f);
         assertEquals(20f, h.saturation());
