@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.power;
 
+import io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -78,7 +79,8 @@ public class MovingPlatformEntity extends Entity {
     /** Called by the pulley. Starts a moving platform if the pulley wants to move something that is hanging under it. */
     public static void tryStart(ServerLevel level, BlockPos pulley) {
         int dir = PulleyBlock.desiredDirection(level, pulley);
-        if (dir == 0 || !(level.getBlockEntity(pulley) instanceof PulleyBlockEntity be)) return;
+        PulleyBlockEntity be = BlockEntityHost.unwrap(level.getBlockEntity(pulley), PulleyBlockEntity.class);
+        if (dir == 0 || be == null) return;
         if (be.getMovingEntityId() != -1) {
             Entity e = level.getEntity(be.getMovingEntityId());
             if (e instanceof MovingPlatformEntity && !e.isRemoved()) return;
@@ -185,7 +187,7 @@ public class MovingPlatformEntity extends Entity {
             finish(sl);
             return false;
         }
-        PulleyBlockEntity be = sl.getBlockEntity(pulley) instanceof PulleyBlockEntity b ? b : null;
+        PulleyBlockEntity be = BlockEntityHost.unwrap(sl.getBlockEntity(pulley), PulleyBlockEntity.class);
         if (be == null) {
             finish(sl);
             return false;
@@ -256,7 +258,8 @@ public class MovingPlatformEntity extends Entity {
                 sl.setBlock(at, m.state, 3);
             }
         }
-        if (sl.getBlockEntity(pulley) instanceof PulleyBlockEntity be) be.setMovingEntityId(-1);
+        PulleyBlockEntity hosted = BlockEntityHost.unwrap(sl.getBlockEntity(pulley), PulleyBlockEntity.class);
+        if (hosted != null) hosted.setMovingEntityId(-1);
         BlockState ps = sl.getBlockState(pulley);
         if (ps.getBlock() instanceof PulleyBlock) sl.scheduleTick(pulley, ps.getBlock(), 2);
         members = new ArrayList<>();

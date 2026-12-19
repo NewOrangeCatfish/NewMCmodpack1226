@@ -259,7 +259,9 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
         Container target = HopperBlockEntity.getContainerAt(level, below);
         int moved;
         if (target != null) {
-            if (target instanceof MechanicalHopperBlockEntity other && !other.filter().isEmpty()) {
+            MechanicalHopperBlockEntity other = target instanceof BlockEntityHost host ? BlockEntityHost.unwrap(host.inner(), MechanicalHopperBlockEntity.class)
+                    : target instanceof MechanicalHopperBlockEntity direct ? direct : null;
+            if (other != null && !other.filter().isEmpty()) {
                 return; // a filtered hopper below takes nothing from above
             }
             ItemStack rest = HopperBlockEntity.addItem(this, target, portion, Direction.UP);
@@ -293,7 +295,8 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
         xpDelay = XP_DROP_DELAY + level.random.nextInt(3);
         BlockPos below = pos.below();
         int unit = Math.min(XP_EJECT_UNIT, xp);
-        if (level.getBlockEntity(below) instanceof MechanicalHopperBlockEntity other) {
+        MechanicalHopperBlockEntity other = BlockEntityHost.unwrap(level.getBlockEntity(below), MechanicalHopperBlockEntity.class);
+        if (other != null) {
             if (other.hasSoulSandFilter() && other.swallowXp(unit)) {
                 xp -= unit;
                 setChanged();

@@ -1,6 +1,8 @@
 package io.github.neworangecatfish.btcf.power;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.create.CreateCompat;
+import io.github.neworangecatfish.btcf.create.kinetic.CreateMachines;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.inventory.MenuType;
@@ -44,7 +46,7 @@ public final class PowerRegistry {
             () -> new AnchorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0f).sound(SoundType.STONE)));
     public static final RegistryObject<Block> PLATFORM = BLOCKS.register("platform",
             () -> new PlatformBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD)));
-    public static final RegistryObject<Block> PULLEY = BLOCKS.register("pulley", () -> new PulleyBlock(wood(2.0f)));
+    public static final RegistryObject<Block> PULLEY = BLOCKS.register("pulley", () -> CreateCompat.loaded() ? CreateMachines.pulley(wood(2.0f)) : new PulleyBlock(wood(2.0f)));
 
     // Items
     public static final RegistryObject<Item> AXLE_ITEM = ITEMS.register("axle", () -> new BlockItem(AXLE.get(), new Item.Properties()));
@@ -82,7 +84,7 @@ public final class PowerRegistry {
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, BtcfInfo.MOD_ID);
     public static final RegistryObject<BlockEntityType<PulleyBlockEntity>> PULLEY_ENTITY_TYPE = BLOCK_ENTITIES.register("pulley",
-            () -> BlockEntityType.Builder.of(PulleyBlockEntity::new, PULLEY.get()).build(null));
+            () -> CreateCompat.loaded() ? CreateMachines.<PulleyBlockEntity>pulleyType() : BlockEntityType.Builder.of(PulleyBlockEntity::new, PULLEY.get()).build(null));
 
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, BtcfInfo.MOD_ID);
     public static final RegistryObject<MenuType<PulleyMenu>> PULLEY_MENU = MENUS.register("pulley",

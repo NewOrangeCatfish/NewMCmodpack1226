@@ -78,6 +78,25 @@ repositories {
         forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
     }
+    // Create (compile only, never bundled): modmaven.dev serves the 1.20.1 builds. The jarjar'd libraries (Ponder, Flywheel,
+    // Registrate) sit inside the "all" jar and are unpacked by the extractCreateLibs task below.
+    exclusiveContent {
+        forRepository { maven { name = 'ModMaven'; url = 'https://modmaven.dev' } }
+        filter { includeGroup 'com.simibubi.create' }
+    }
+}
+
+configurations {
+    // the raw (SRG named) Create jar, only to read the libraries inside it
+    createRaw { canBeConsumed = false; canBeResolved = true }
+}
+
+// Unpacks Create's jarjar'd libraries (Ponder, Flywheel, Registrate, MixinExtras) for compile only. Their class names are all javac needs.
+tasks.register('extractCreateLibs', Sync) {
+    from(zipTree(configurations.createRaw.singleFile)) { include 'META-INF/jarjar/*.jar'; eachFile { it.path = it.name } }
+    includeEmptyDirs = false
+    into layout.buildDirectory.dir('createlibs')
+    doLast { println 'extractCreateLibs: ' + destinationDir.list().sort().join(', ') }
 }
 
 dependencies {
@@ -95,6 +114,10 @@ dependencies {
     // modmaven.dev has no 1.20.1 build of Tinkers, so they come from the Modrinth maven (rxIIYO6c = Tinkers 3.12.1.231, Cg6Uc79H = Mantle 1.11.128).
     compileOnly renamer.dependency('maven.modrinth:Cg6Uc79H:1.11.128')
     compileOnly renamer.dependency('maven.modrinth:rxIIYO6c:3.12.1.231')
+    // Create 6.0.x for 1.20.1, compile only: btcf.create.* is the only code that touches it and loads only behind ModList.isLoaded.
+    createRaw 'com.simibubi.create:create-1.20.1:6.0.6-205:all@jar'
+    compileOnly fileTree(layout.buildDirectory.dir('createlibs')) { include '*.jar'; builtBy tasks.named('extractCreateLibs') }
+    compileOnly renamer.dependency('com.simibubi.create:create-1.20.1:6.0.6-205:all')
     // Optional runtime test with Ice and Fire CE (docs/END_FIGHT.md): `GRADLE_EXTRA="-PwithIaf -PsrgMcp=<srg-mcp.srg>" tools/run_gametests.sh`.
     // Off by default, so the normal build and tests never see it. The jars are SRG-named (their mixins say m_129940_), so they go
     // through the renamer, and Mixin remaps their refmaps with the srg-mcp file (run config below).
@@ -156,6 +179,9 @@ tasks.named('processResources', ProcessResources) {
     }
     from('techtree/pack/btcf_techtree_tinkers') {
         into 'btcf_techtree_tinkers'
+    }
+    from('techtree/pack/btcf_techtree_create') {
+        into 'btcf_techtree_create'
     }
 
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {

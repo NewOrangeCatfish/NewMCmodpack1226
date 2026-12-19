@@ -86,6 +86,14 @@ description='''${mod_description}'''
     versionRange="[1.11,)"
     ordering="AFTER"
     side="BOTH"
+# Create is optional. With Create 6.x installed, btcf's hopper, turntable and pulley run on Create rotation and the hand cranks,
+# kinetic dynamo and Create recipes exist (code in io.github.neworangecatfish.btcf.create). Any other Create version is refused.
+[[dependencies.${mod_id}]]
+    modId="create"
+    mandatory=false
+    versionRange="[6.0,7)"
+    ordering="AFTER"
+    side="BOTH"
 
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
 # that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't
