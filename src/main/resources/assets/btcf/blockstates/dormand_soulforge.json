@@ -1,7 +1,20 @@
 {
  "variants": {
-  "": {
-   "model": "btcf:block/dormand_soulforge"
+  "facing=north": {
+   "model": "btcf:block/dormand_soulforge",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "btcf:block/dormand_soulforge",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "btcf:block/dormand_soulforge",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "btcf:block/dormand_soulforge",
+   "y": 270
   }
  }
 }

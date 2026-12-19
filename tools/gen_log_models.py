@@ -100,7 +100,20 @@ def smoldering_log():
                          {"from": [-0.01, -0.01, -0.01], "to": [16.01, 16.01, 16.01], "faces": faces("#embers", glow)}]}
 
 
+def dormant_soulforge():
+    """Dormant soulforge: one 10/16 thick box (BTW bounds 3..13 across its facing), the dormant texture on every face."""
+    faces = {d: {"texture": "#all"} for d in ("down", "up", "north", "south", "west", "east")}
+    box_model = {"textures": {"all": "btcf:block/dormant_soulforge", "particle": "btcf:block/dormant_soulforge"},
+             "elements": [{"from": [3, 0, 0], "to": [13, 16, 16], "faces": faces}]}
+    state = {"variants": {"facing=%s" % f: {"model": "btcf:block/dormand_soulforge", "y": y}
+                          for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}}
+    return box_model, state
+
+
 def main():
+    df_model, df_state = dormant_soulforge()
+    write(os.path.join(RES, "models", "block", "dormand_soulforge.json"), df_model)
+    write(os.path.join(RES, "blockstates", "dormand_soulforge.json"), df_state)
     write(os.path.join(RES, "models", "block", "smoldering_log.json"), smoldering_log())
     # work stumps (BTW WorkStumpBlock: four woods, finished flag)
     ws_variants = {}

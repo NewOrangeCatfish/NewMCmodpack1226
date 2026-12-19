@@ -600,6 +600,7 @@ PORTED_AS = {
     "btw.block.blocks.BucketBlock": ("PlacedBucketBlock", "blocks", "ported-differently", "base class of the placed bucket blocks; one PlacedBucketBlock class serves all five contents (bucket thread)"),
     "btw.block.blocks.BucketBlockFull": ("PlacedBucketBlock", "blocks", "ported-differently", "base class of the full placed buckets; PlacedBucketBlock (bucket thread)"),
     "btw.block.blocks.BedBlockBase": ("BedrollBlock", "blocks", "ported-differently", "the vanilla BedBlock stays and the bedroll extends it (bedroll thread); BTW's blocksHealing flag is not ported"),
+    "btw.block.blocks.MushroomBlockBrown": ("BrownMushroomSpread", "blocks", "ported-differently", "vanilla brown mushroom block with a mixin (MushroomBlockMixin): overworld only, huge mushroom on mycelium one tick in 50, spread only from or to mycelium or darkness; drops the btcf mushroom item"),
     "btw.item.items.FishingRodItemBaited": ("BaitedHooks", "fishing", "ported-differently", "a mixin on FishingHook plus event handlers; the rod itself is a FishingRodItem"),
     "btw.block.blocks.SnowCoverBlock": ("SnowRework", "blocks", "ported-differently", "vanilla snow layers with a mixin (SnowLayerBlockMixin): melts one layer at a time, piles up to 8 layers with the steepness limit; deep snow slows, shovel peels a layer (SnowEvents). Collision boxes on resting ground cover and fire spread are not ported"),
     "btw.block.blocks.GourdBlock": ("GourdBlock", "blocks"),

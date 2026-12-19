@@ -49,7 +49,7 @@ ported-differently	btw.block.blocks	CarvedPumpkinBlock	machines-processing
 needs-playtest	btw.block.blocks	CauldronBlock	machines-processing
 done	btw.block.blocks	CementBlock	materials-metals
 done	btw.block.blocks	CharredStumpBlock	other
-wip	btw.block.blocks	ChewedLogBlock	building-aesthetic
+done	btw.block.blocks	ChewedLogBlock	building-aesthetic
 done	btw.block.blocks	ChocolateMilkBlock	farming-food
 done	btw.block.blocks	CoalBlock	materials-metals
 ported-differently	btw.block.blocks	CoalOreBlock	materials-metals
@@ -66,7 +66,7 @@ needs-playtest	btw.block.blocks	DetectorLogicBlock	machines-processing
 ported-differently	btw.block.blocks	DiamondOreBlock	materials-metals
 wip	btw.block.blocks	DirtSlabBlock	building-aesthetic
 ported-differently	btw.block.blocks	DoorBlockWood	building-aesthetic
-wip	btw.block.blocks	DormantSoulforgeBlock	nether-end-magic
+done	btw.block.blocks	DormantSoulforgeBlock	nether-end-magic
 ported-differently	btw.block.blocks	EmeraldOreBlock	materials-metals
 ported-differently	btw.block.blocks	EndStoneBlock	building-aesthetic
 needs-playtest	btw.block.blocks	EnderChestBlock	nether-end-magic
@@ -145,7 +145,7 @@ needs-playtest	btw.block.blocks	MillstoneBlock	machines-processing
 done	btw.block.blocks	MiningChargeBlock	tools-weapons-armor
 ported-differently	btw.block.blocks	MossyCobblestoneBlock	building-aesthetic
 done	btw.block.blocks	MossyWhiteCobbleBlock	other
-missing	btw.block.blocks	MushroomBlockBrown	farming-food
+ported-differently	btw.block.blocks	MushroomBlockBrown	farming-food
 done	btw.block.blocks	MushroomCapBlock	farming-food
 ported-differently	btw.block.blocks	MyceliumBlock	other
 done	btw.block.blocks	MyceliumSlabBlock	building-aesthetic
@@ -607,7 +607,7 @@ ported-differently	btw.item.items	BucketItemMilk	farming-food
 done	btw.item.items	BucketItemMilkChocolate	farming-food
 missing	btw.item.items	BucketItemWater	tools-weapons-armor
 done	btw.item.items	CandleItem	building-aesthetic
-wip	btw.item.items	CanvasItem	other
+done	btw.item.items	CanvasItem	other
 missing	btw.item.items	ChiselItem	tools-weapons-armor
 ported-differently	btw.item.items	ChiselItemDiamond	tools-weapons-armor
 done	btw.item.items	ChiselItemIron	tools-weapons-armor

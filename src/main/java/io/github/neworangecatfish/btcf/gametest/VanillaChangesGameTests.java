@@ -616,4 +616,80 @@ public class VanillaChangesGameTests {
         h.assertTrue(h.getBlockState(new net.minecraft.core.BlockPos(3, 5, 3)).is(net.minecraft.tags.BlockTags.LEAVES), "its leaves stay");
         h.succeed();
     }
+
+    @GameTest(template = "arena")
+    public static void fireSpreadsIntoAshButNotIntoStone(GameTestHelper h) {
+        var level = h.getLevel();
+        var floorBlock = net.minecraft.world.level.block.Blocks.STONE;
+        for (int x = 1; x <= 4; x++) h.setBlock(new net.minecraft.core.BlockPos(x, 1, 3), floorBlock);
+        h.setBlock(new net.minecraft.core.BlockPos(1, 2, 3), net.minecraft.world.level.block.Blocks.OAK_PLANKS);
+        var ash = new net.minecraft.core.BlockPos(2, 2, 3);
+        h.setBlock(ash, io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("ash_cover_block"));
+        var fire = (net.minecraft.world.level.block.FireBlock) net.minecraft.world.level.block.Blocks.FIRE;
+        java.lang.reflect.Method odds = null;
+        for (var m : net.minecraft.world.level.block.FireBlock.class.getDeclaredMethods()) {
+            var t = m.getParameterTypes();
+            if (t.length == 2 && t[0] == net.minecraft.world.level.LevelReader.class && t[1] == net.minecraft.core.BlockPos.class && m.getReturnType() == int.class) odds = m;
+        }
+        h.assertTrue(odds != null, "FireBlock.getIgniteOdds(LevelReader, BlockPos) found");
+        try {
+            odds.setAccessible(true);
+            int onAsh = (int) odds.invoke(fire, level, h.absolutePos(ash));
+            h.assertTrue(onAsh > 0, "ash next to planks can catch fire, odds " + onAsh);
+            h.setBlock(ash, net.minecraft.world.level.block.Blocks.STONE);
+            int onStone = (int) odds.invoke(fire, level, h.absolutePos(ash));
+            h.assertTrue(onStone == 0, "stone does not, odds " + onStone);
+            int onAir = (int) odds.invoke(fire, level, h.absolutePos(new net.minecraft.core.BlockPos(2, 2, 3).above()));
+            h.assertTrue(onAir == 0, "air with nothing flammable next to it has odds 0, got " + onAir);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void dormantSoulforgeFacesAndIsTenSixteenthsThick(GameTestHelper h) {
+        var rel = new net.minecraft.core.BlockPos(1, 1, 1);
+        var block = io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("dormand_soulforge");
+        h.assertTrue(block instanceof io.github.neworangecatfish.btcf.heat.block.DormantSoulforgeBlock, "behaviour class, got " + block);
+        h.setBlock(rel, block.defaultBlockState().setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, net.minecraft.core.Direction.EAST));
+        var box = h.getBlockState(rel).getShape(h.getLevel(), h.absolutePos(rel)).bounds();
+        h.assertTrue(Math.abs(box.getXsize() - 1.0) < 1e-6 && Math.abs(box.getZsize() - 10.0 / 16.0) < 1e-6, "east facing is thin in z, got " + box);
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void brownMushroomsSpreadOnlyOverMyceliumOrInTheDark(GameTestHelper h) {
+        var level = h.getLevel();
+        for (int x = 0; x < 7; x++) for (int z = 0; z < 7; z++) {
+            h.setBlock(new net.minecraft.core.BlockPos(x, 1, z), x < 4 ? net.minecraft.world.level.block.Blocks.MYCELIUM : net.minecraft.world.level.block.Blocks.STONE);
+        }
+        var start = new net.minecraft.core.BlockPos(1, 2, 3);
+        h.setBlock(start, net.minecraft.world.level.block.Blocks.BROWN_MUSHROOM);
+        var random = net.minecraft.util.RandomSource.create(42);
+        int planted = 0;
+        for (int i = 0; i < 60; i++) {
+            if (io.github.neworangecatfish.btcf.log.BrownMushroomSpread.spread(level, h.absolutePos(start), random) != null) planted++;
+        }
+        h.assertTrue(planted > 0, "it spread at least once on mycelium");
+        for (int x = 4; x < 7; x++) for (int z = 0; z < 7; z++) {
+            h.assertTrue(!h.getBlockState(new net.minecraft.core.BlockPos(x, 2, z)).is(net.minecraft.world.level.block.Blocks.BROWN_MUSHROOM)
+                    || level.getMaxLocalRawBrightness(h.absolutePos(new net.minecraft.core.BlockPos(x, 2, z))) == 0, "none on lit stone at x " + x + " z " + z);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void brownMushroomDropsTheBtcfItem(GameTestHelper h) {
+        var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "brown_mushroom"));
+        var table = h.getLevel().getServer().getLootData().getLootTable(new net.minecraft.resources.ResourceLocation("minecraft", "blocks/brown_mushroom"));
+        var ctx = new net.minecraft.world.level.storage.loot.LootParams.Builder(h.getLevel())
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.ZERO)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_STATE, net.minecraft.world.level.block.Blocks.BROWN_MUSHROOM.defaultBlockState())
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, ItemStack.EMPTY)
+                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.BLOCK);
+        var drops = table.getRandomItems(ctx);
+        h.assertTrue(drops.size() == 1 && drops.get(0).is(item), "drops btcf:brown_mushroom, got " + drops);
+        h.succeed();
+    }
 }
