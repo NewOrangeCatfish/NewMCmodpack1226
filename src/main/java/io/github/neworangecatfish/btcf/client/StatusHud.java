@@ -1,0 +1,99 @@
+package io.github.neworangecatfish.btcf.client;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.config.BtcfConfig;
+import io.github.neworangecatfish.btcf.core.hud.HudText;
+import io.github.neworangecatfish.btcf.core.status.StatusCategory;
+import io.github.neworangecatfish.btcf.core.status.StatusEffectDef;
+import io.github.neworangecatfish.btcf.core.status.StatusLadders;
+import io.github.neworangecatfish.btcf.player.BtcfPlayerData;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.stats.Stats;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
+import net.minecraftforge.client.gui.overlay.ForgeGui;
+import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/**
+ * The text block at the right end of the hotbar, as in BTW and Nightmare Mode: the Blood Moon countdown (red), the day or
+ * night number, the game clock, then the status words of the four ladders (Hurt, Peckish, Dread, Plump...). Server data comes
+ * from the status packet (levels) and the HUD packet (Nightmare Mode on, stage, Blood Moon). Needs a playtest for looks.
+ */
+@Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class StatusHud {
+    private StatusHud() {}
+
+    private static volatile boolean nightmare;
+    private static volatile int stage;
+    private static volatile boolean bloodMoon;
+
+    public static void setNightmare(boolean on, int st, boolean blood) {
+        nightmare = on;
+        stage = st;
+        bloodMoon = blood;
+    }
+
+    @SubscribeEvent
+    public static void register(RegisterGuiOverlaysEvent e) {
+        e.registerAbove(VanillaGuiOverlay.FOOD_LEVEL.id(), "btcf_status_hud", StatusHud::render);
+    }
+
+    /** Status words for the levels, in the order health, hunger, gloom, fat; level 0 shows nothing. */
+    public static List<String> statusWords(int[] levels) {
+        List<String> out = new ArrayList<>();
+        StatusCategory[] order = {StatusCategory.GLOOM, StatusCategory.HEALTH, StatusCategory.HUNGER, StatusCategory.FAT};
+        for (StatusCategory cat : order) {
+            StatusEffectDef def = StatusLadders.def(cat, levels[cat.ordinal()]);
+            if (def != null) {
+                out.add(Component.translatable(def.langKey()).getString());
+            }
+        }
+        return out;
+    }
+
+    private static void render(ForgeGui gui, GuiGraphics g, float partialTick, int width, int height) {
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        if (player == null || mc.options.hideGui) {
+            return;
+        }
+        List<String> lines = new ArrayList<>();
+        int redLines = 0;
+        if (BtcfConfig.showDateTimer() && mc.level != null) {
+            long t = mc.level.getDayTime();
+            List<String> date = HudText.dateLines(t, nightmare, bloodMoon, BtcfConfig.showRealTimer(),
+                    mc.player.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)));
+            if (nightmare && date.size() > 0 && date.get(0).startsWith("Blood Moon")) {
+                redLines = 1;
+            }
+            lines.addAll(date);
+        }
+        if (BtcfConfig.showStatusWords()) {
+            BtcfPlayerData d = BtcfPlayerData.get(player);
+            if (d != null) {
+                lines.addAll(statusWords(d.levels));
+            }
+        }
+        if (lines.isEmpty()) {
+            return;
+        }
+        var font = mc.font;
+        int right = width / 2 + 91;
+        int lineHeight = 10;
+        int bottom = height - gui.rightHeight; // just above the hunger bar row (and the air bubbles move up with rightHeight)
+        int y = bottom - lines.size() * lineHeight + 1;
+        for (int i = 0; i < lines.size(); i++) {
+            String s = lines.get(i);
+            int color = i < redLines ? 0xFF5555 : 0xFFFFFF;
+            g.drawString(font, s, right - font.width(s), y + i * lineHeight, color, true);
+        }
+        gui.rightHeight += lines.size() * lineHeight;
+    }
+}

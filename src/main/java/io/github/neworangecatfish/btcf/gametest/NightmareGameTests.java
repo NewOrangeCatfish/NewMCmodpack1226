@@ -807,7 +807,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareExplosions")
     public static void spiderAndEndermanVariantsApplyTheirBites(GameTestHelper helper) {
         off();
         var cow = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(3, 2, 3));
@@ -934,6 +934,28 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = "nightmareExplosions")
+    public static void eclipseDoublesAnimalHealthAndItEndsWithTheEclipse(GameTestHelper helper) {
+        off();
+        NightmareState.forceEnabled(true);
+        var cow = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(3, 2, 3));
+        var chicken = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.CHICKEN, new BlockPos(4, 2, 3));
+        double cowBase = cow.getMaxHealth();
+        double chickenBase = chicken.getMaxHealth();
+        boolean on = io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(cow, true) && io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(chicken, true);
+        double cowEclipse = cow.getMaxHealth();
+        double chickenEclipse = chicken.getMaxHealth();
+        boolean again = io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(cow, true);
+        boolean off = io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(cow, false);
+        double cowAfter = cow.getMaxHealth();
+        off();
+        helper.assertTrue(on && !again && off, "sync changes state once each way");
+        helper.assertTrue(Math.abs(cowEclipse - cowBase * 2.5) < 1e-6, "cow health x2.5, " + cowBase + " -> " + cowEclipse);
+        helper.assertTrue(Math.abs(chickenEclipse - chickenBase * 4.0) < 1e-6, "chicken health x4, " + chickenBase + " -> " + chickenEclipse);
+        helper.assertTrue(Math.abs(cowAfter - cowBase) < 1e-6 && cow.getHealth() <= cowBase, "cow health returns after the eclipse");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void ghastScalesAndRages(GameTestHelper helper) {
         try {
@@ -998,6 +1020,36 @@ public class NightmareGameTests {
         helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_sword")).isEmpty(), "blood tools have no vanilla-style recipe (owner: they join the Tinkers chain)");
         helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_chestplate")).isPresent(), "blood chestplate recipe loaded");
         helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_ingot")).isPresent(), "blood ingot recipe loaded");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareExplosions")
+    public static void dragonDeathTurnsEndermenIntoShadowZombies(GameTestHelper helper) {
+        off();
+        net.minecraft.world.entity.monster.EnderMan man = helper.spawnWithNoFreeWill(EntityType.ENDERMAN, new BlockPos(2, 1, 2));
+        Mob cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(4, 1, 4));
+        net.minecraft.world.phys.Vec3 here = man.position();
+        int n = io.github.neworangecatfish.btcf.nightmare.EndRules.convertEndermen(helper.getLevel(), here);
+        helper.assertTrue(n >= 1, "at least our enderman was replaced, replaced " + n);
+        helper.assertTrue(man.isRemoved(), "the enderman is gone");
+        java.util.List<io.github.neworangecatfish.btcf.mob.ShadowZombie> zs = helper.getLevel().getEntitiesOfClass(
+                io.github.neworangecatfish.btcf.mob.ShadowZombie.class, new net.minecraft.world.phys.AABB(here, here).inflate(6));
+        helper.assertTrue(!zs.isEmpty(), "a shadow zombie stands where it was");
+        double hp = zs.get(0).getMaxHealth();
+        helper.assertTrue(hp >= 20.0 && hp <= 47.0 && Math.abs((hp - 20.0) % 3.0) < 1e-6, "health is 20 plus a multiple of 3, was " + hp);
+        helper.assertTrue(!cow.isRemoved(), "other mobs stay");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void endermenHuntOnlyPlayersWithoutSpectacles(GameTestHelper helper) {
+        off();
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        p.getAbilities().instabuild = false;
+        helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.EndRules.huntsPlayer(p), "bare head: hunted");
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,
+                new net.minecraft.world.item.ItemStack(io.github.neworangecatfish.btcf.registry.BtcfItems.get("ender_spectacles")));
+        helper.assertTrue(!io.github.neworangecatfish.btcf.nightmare.EndRules.huntsPlayer(p), "spectacles: left alone");
         helper.succeed();
     }
 }

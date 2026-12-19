@@ -97,6 +97,15 @@ public final class HardcoreSpawn {
     }
 
     /**
+     * BTW sends a player who dies within 10800 ticks of the last assignment back to the same place (the "soft respawn"). The
+     * owner's playtest 1 (2026-12-19) showed this as "respawned twice at the exact same spot" and asked for a new place every
+     * time, so it is off by default. Tests of the old rule switch it on.
+     */
+    public static volatile boolean softRespawnEnabled = false;
+    /** A new random spawn keeps at least this far from the player's previous one (blocks), so two deaths never share a place. */
+    public static final double MIN_DISTANCE_FROM_PREVIOUS = 128.0;
+
+    /**
      * Gives the player a hardcore spawn and moves them there.
      *
      * @param minSurfaceY lowest surface height accepted for a new assignment (the sea level in a real world)
@@ -113,7 +122,7 @@ public final class HardcoreSpawn {
         WorldProgressData prog = WorldProgressData.get(server);
 
         // 1. soft respawn: shortly after the last assignment, go back to the same place with a small penalty
-        if (d.hasSpawn && d.spawnDimension.equals(level.dimension().location().toString())
+        if (softRespawnEnabled && d.hasSpawn && d.spawnDimension.equals(level.dimension().location().toString())
                 && HardcoreSpawnMath.isSoftRespawn(now, d.lastAssignTime)) {
             move(p, level, d.spawnX, d.spawnY, d.spawnZ);
             p.setHealth(HardcoreSpawnMath.SOFT_RESPAWN_HEALTH);
@@ -150,7 +159,7 @@ public final class HardcoreSpawn {
         for (int i = 0; i < HardcoreSpawnMath.ATTEMPTS; i++) {
             double[] o = HardcoreSpawnMath.pointInRing(rMin, rMax, rng.nextDouble(), rng.nextDouble());
             BlockPos pos = surface(level, center.getX() + (int) o[0], center.getZ() + (int) o[1], minSurfaceY);
-            if (pos == null) {
+            if (pos == null || tooCloseToPrevious(d, level, pos)) {
                 continue;
             }
             if (isBlacklisted(level, pos)) {
@@ -177,6 +186,12 @@ public final class HardcoreSpawn {
         d.hasSpawn = false;
         p.sendSystemMessage(Component.translatable("message.death.newSpawn"));
         return Outcome.FALLBACK;
+    }
+
+    /** True when the player has an earlier spawn in this dimension and {@code pos} is within {@link #MIN_DISTANCE_FROM_PREVIOUS} of it. */
+    static boolean tooCloseToPrevious(BtcfPlayerData d, ServerLevel level, BlockPos pos) {
+        return d.hasSpawn && d.spawnDimension.equals(level.dimension().location().toString())
+                && Math.hypot(d.spawnX - (pos.getX() + 0.5), d.spawnZ - (pos.getZ() + 0.5)) < MIN_DISTANCE_FROM_PREVIOUS;
     }
 
     /**
@@ -219,7 +234,7 @@ public final class HardcoreSpawn {
         DifficultyMode mode = DifficultyData.current(server);
         long now = server.overworld().getGameTime();
         return RespawnKind.decide(mode.getBool(DifficultyMode.SHOULD_PLAYERS_HARDCORE_SPAWN),
-                HardcoreSpawnMath.isSoftRespawn(now, d.lastAssignTime));
+                softRespawnEnabled && HardcoreSpawnMath.isSoftRespawn(now, d.lastAssignTime));
     }
 
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST, receiveCanceled = false)

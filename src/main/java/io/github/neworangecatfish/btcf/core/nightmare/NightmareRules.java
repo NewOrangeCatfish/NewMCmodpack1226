@@ -127,6 +127,20 @@ public final class NightmareRules {
         return 20 + draw0to19;
     }
 
+    /** Creeper leap: closer than this (squared) a creeper just walks up, farther than the max it keeps walking. (inferred from the pig leap, NM numbers unread) */
+    public static final double CREEPER_LEAP_MIN_SQ = 2.0 * 2.0;
+    public static final double CREEPER_LEAP_MAX_SQ = 7.0 * 7.0;
+    public static final double CREEPER_LEAP_HORIZONTAL = 0.45;
+    public static final double CREEPER_LEAP_UP = 0.42;
+
+    public static boolean canCreeperLeap(double distanceSq, boolean onGround, boolean seesTarget) {
+        return onGround && seesTarget && distanceSq >= CREEPER_LEAP_MIN_SQ && distanceSq <= CREEPER_LEAP_MAX_SQ;
+    }
+
+    public static int creeperLeapCooldown(int draw0to19) {
+        return 30 + draw0to19;
+    }
+
     /**
      * Chance that a natural Blood Zombie spawn attempt goes through: only on a Blood Moon or a new moon (phase 4), 0.7 plus 0.1 per
      * stage, and 85 percent less below y 51 or above y 69. Needs y 40 or more.
@@ -173,4 +187,17 @@ public final class NightmareRules {
     public static final double NITRO_BLAST_FACTOR = 2.8; // radius 6 against 3, times 1.4
     public static final double OBSIDIAN_BLAST_FACTOR = 1.5;
     public static final double GEL_CREEPER_HEALTH = 4.0;
+
+    /** Nightmare Mode End gloom: the End is a gloom place unless the player wears Ender Spectacles. */
+    public static boolean endGloom(boolean enabled, boolean inEnd, boolean spectacles) {
+        return enabled && inEnd && !spectacles;
+    }
+
+    /** Health of a Shadow Zombie made from an Enderman when the dragon dies: 20 plus 3 for a roll of 0 to 9. */
+    public static double dragonDeathShadowHealth(int roll) {
+        return 20.0 + 3.0 * Math.max(0, Math.min(9, roll));
+    }
+
+    /** Dragon death replaces every Enderman inside this box (width, height, depth). */
+    public static final int[] DRAGON_DEATH_BOX = {200, 150, 200};
 }

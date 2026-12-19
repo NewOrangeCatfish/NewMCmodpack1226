@@ -1,8 +1,8 @@
 {
  "textures": {
-  "side": "btcf:block/spruce_stump",
+  "side": "btcf:block/spruce_chipped_log",
   "top": "btcf:block/spruce_stump_top",
-  "particle": "btcf:block/spruce_stump"
+  "particle": "btcf:block/spruce_chipped_log"
  },
  "elements": [
   {

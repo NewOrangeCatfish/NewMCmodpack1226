@@ -342,4 +342,22 @@ class NightmareCoreTest {
         assertFalse(EclipseRules.shouldRegen(101, 500, 2));
         assertEquals(0.38 / 0.28, EclipseRules.CREEPER_SPEED_FACTOR, 1e-9);
     }
+
+    @Test
+    void endGloomNeedsNightmareEndAndNoSpectacles() {
+        assertEquals(true, NightmareRules.endGloom(true, true, false));
+        assertEquals(false, NightmareRules.endGloom(true, true, true));
+        assertEquals(false, NightmareRules.endGloom(false, true, false));
+        assertEquals(false, NightmareRules.endGloom(true, false, false));
+    }
+
+    @Test
+    void dragonDeathShadowHealthIsTwentyPlusThreePerRoll() {
+        assertEquals(20.0, NightmareRules.dragonDeathShadowHealth(0), 1e-9);
+        assertEquals(47.0, NightmareRules.dragonDeathShadowHealth(9), 1e-9);
+        assertEquals(47.0, NightmareRules.dragonDeathShadowHealth(40), 1e-9);
+        assertEquals(20.0, NightmareRules.dragonDeathShadowHealth(-3), 1e-9);
+        assertEquals(200, NightmareRules.DRAGON_DEATH_BOX[0]);
+        assertEquals(150, NightmareRules.DRAGON_DEATH_BOX[1]);
+    }
 }
