@@ -43,6 +43,41 @@ public final class LogChewing {
         return -1;
     }
 
+    public static Block vanillaLog(int wood) {
+        return blockOf(WOODS[wood] + "_log");
+    }
+
+    /**
+     * The base trunk of a tree that was just placed becomes a stump (BTW tree growers mark the bottom log; the 2x2 jungle
+     * and spruce trunks get four stumps). Only plain vanilla logs of oak, spruce, birch and jungle change.
+     */
+    public static void stumpBase(net.minecraft.world.level.LevelAccessor level, BlockPos origin) {
+        int wood = plainLog(level.getBlockState(origin));
+        if (wood < 0) return;
+        boolean mega = true;
+        for (int dx = 0; dx <= 1 && mega; dx++) {
+            for (int dz = 0; dz <= 1; dz++) {
+                if (plainLog(level.getBlockState(origin.offset(dx, 0, dz))) != wood) { mega = false; break; }
+            }
+        }
+        if (!mega) {
+            level.setBlock(origin, LogRegistry.STUMPS[wood].get().defaultBlockState(), 2);
+            return;
+        }
+        for (int dx = 0; dx <= 1; dx++) {
+            for (int dz = 0; dz <= 1; dz++) {
+                level.setBlock(origin.offset(dx, 0, dz), LogRegistry.STUMPS[wood].get().defaultBlockState(), 2);
+            }
+        }
+    }
+
+    /** Wood index of an upright plain log (not stripped, not bark all round), else -1. */
+    private static int plainLog(BlockState s) {
+        if (!s.hasProperty(RotatedPillarBlock.AXIS) || s.getValue(RotatedPillarBlock.AXIS) != Direction.Axis.Y) return -1;
+        for (int i = 0; i < WOODS.length; i++) if (s.is(vanillaLog(i))) return i;
+        return -1;
+    }
+
     private static Block blockOf(String path) {
         return net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("minecraft", path));
     }
@@ -69,6 +104,12 @@ public final class LogChewing {
         if (wood >= 0 && !tool.isCorrectToolForDrops(state)) {
             chewLog(level, pos, state, wood);
             handled = true;
+        } else if (b instanceof StumpBlock stump && !tool.isCorrectToolForDrops(state)) {
+            stumpHit(level, pos, stump.wood(), tool);
+            handled = true;
+            if (isChiselLevel2(tool)) {
+                tool.hurtAndBreak(STUMP_CHISEL_DAMAGE - 1, player, p -> p.broadcastBreakEvent(net.minecraft.world.InteractionHand.MAIN_HAND));
+            }
         } else if (b instanceof ChewedLogBlock) {
             chewStep(level, pos, state);
             handled = true;
@@ -78,13 +119,28 @@ public final class LogChewing {
             level.playSound(null, pos, SoundType.WOOD.getBreakSound(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
             handled = true;
         } else if (b instanceof WorkStumpBlock) {
-            workStump(level, pos, state, tool);
+            workStump(level, pos, state, tool, player);
             handled = true;
         }
         if (handled) {
             e.setCanceled(true);
             tool.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(net.minecraft.world.InteractionHand.MAIN_HAND));
         }
+    }
+
+    /** BTW: an iron or diamond chisel loses 5 durability when it shapes a stump log into a work stump. */
+    public static final int STUMP_CHISEL_DAMAGE = 5;
+
+    /** A stump hit by a tool that cannot harvest it: a chisel shapes a work stump, anything else chews it. */
+    public static void stumpHit(Level level, BlockPos pos, int wood, ItemStack tool) {
+        if (isChiselLevel2(tool)) {
+            level.setBlock(pos, BtcfBlocks.get("work_stump").defaultBlockState().setValue(WorkStumpBlock.FINISHED, false), 3);
+            level.playSound(null, pos, SoundType.WOOD.getHitSound(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
+            return;
+        }
+        level.setBlock(pos, BtcfBlocks.get(WOODS[wood] + "_chewed_log").defaultBlockState().setValue(ChewedLogBlock.STUMP, true), 3);
+        Block.popResource(level, pos, new ItemStack(item(WOODS[wood] + "_bark")));
+        level.playSound(null, pos, SoundType.WOOD.getBreakSound(), net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 0.8F);
     }
 
     /** A log hit by a tool that does not harvest it becomes a chewed log of the same wood and axis and ejects its bark. */
@@ -113,10 +169,13 @@ public final class LogChewing {
         level.playSound(null, pos, SoundType.WOOD.getHitSound(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 0.9F);
     }
 
-    private static boolean joined(Level level, BlockPos neighbor, Direction.Axis axis, Direction awayFromMe) {
-        BlockState n = level.getBlockState(neighbor);
+    /**
+     * Whether a neighbour on the log's axis continues the log. {@code towardMe} is the direction from the neighbour to the
+     * chewed log (a spike joins when its open end points the other way).
+     */
+    public static boolean joined(BlockState n, Direction.Axis axis, Direction towardMe) {
         if (n.getBlock() instanceof ChewedLogBlock) return n.getValue(ChewedLogBlock.DAMAGE) == 0 && n.getValue(ChewedLogBlock.AXIS) == axis;
-        if (n.getBlock() instanceof LogSpikeBlock) return n.getValue(LogSpikeBlock.FACING) == awayFromMe;
+        if (n.getBlock() instanceof LogSpikeBlock) return n.getValue(LogSpikeBlock.FACING) == towardMe.getOpposite();
         return n.is(net.minecraft.tags.BlockTags.LOGS);
     }
 
@@ -125,8 +184,8 @@ public final class LogChewing {
         if (!(state.getBlock() instanceof ChewedLogBlock) || state.getValue(ChewedLogBlock.DAMAGE) != 3 || state.getValue(ChewedLogBlock.STUMP)) return false;
         Direction.Axis axis = state.getValue(ChewedLogBlock.AXIS);
         Direction positive = Direction.get(Direction.AxisDirection.POSITIVE, axis);
-        boolean posJoined = joined(level, pos.relative(positive), axis, positive);
-        boolean negJoined = joined(level, pos.relative(positive.getOpposite()), axis, positive.getOpposite());
+        boolean posJoined = joined(level.getBlockState(pos.relative(positive)), axis, positive.getOpposite());
+        boolean negJoined = joined(level.getBlockState(pos.relative(positive.getOpposite())), axis, positive);
         if (!ChewedLogRules.becomesSpike(3, false, posJoined, negJoined)) return false;
         Direction open = posJoined ? positive.getOpposite() : positive;
         String name = state.getBlock() == null ? "" : net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(state.getBlock()).getPath().replace("_chewed_log", "_log_spike");
@@ -134,9 +193,13 @@ public final class LogChewing {
         return true;
     }
 
-    private static void workStump(Level level, BlockPos pos, BlockState state, ItemStack tool) {
+    public static void workStump(Level level, BlockPos pos, BlockState state, ItemStack tool, Player player) {
         if (!state.getValue(WorkStumpBlock.FINISHED) && isChiselLevel2(tool)) {
             level.setBlock(pos, state.setValue(WorkStumpBlock.FINISHED, true), 3);
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) { // achievement hook (docs/advancement-events.md)
+                io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.fire(sp, "block_converted",
+                        io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.facts("block", "btcf:work_stump", "finished", "true"));
+            }
             level.playSound(null, pos, SoundType.WOOD.getHitSound(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.2F);
             return;
         }

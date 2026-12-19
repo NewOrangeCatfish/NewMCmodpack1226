@@ -62,7 +62,11 @@ public final class EndgameRegistry {
     /** BTW skull type 5. Bound to the wither build in {@link io.github.neworangecatfish.btcf.endgame.soul.SoulStructures}. */
     public static final RegistryObject<Block> INFUSED_SKULL = BLOCKS.register("infused_skull", () -> new InfusedSkullBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.0F).sound(SoundType.BONE_BLOCK).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
-    public static final RegistryObject<Item> INFUSED_SKULL_ITEM = ITEMS.register("infused_skull", () -> new BlockItem(INFUSED_SKULL.get(), new Item.Properties()) {
+    public static final RegistryObject<Block> INFUSED_WALL_SKULL = BLOCKS.register("infused_wall_skull", () -> new InfusedWallSkullBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.0F).sound(SoundType.BONE_BLOCK).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
+                    .dropsLike(INFUSED_SKULL.get())));
+    public static final RegistryObject<Item> INFUSED_SKULL_ITEM = ITEMS.register("infused_skull", () -> new net.minecraft.world.item.StandingAndWallBlockItem(
+            INFUSED_SKULL.get(), INFUSED_WALL_SKULL.get(), new Item.Properties(), net.minecraft.core.Direction.DOWN) {
         @Override
         public boolean isFoil(net.minecraft.world.item.ItemStack stack) {
             return true;
@@ -112,7 +116,6 @@ public final class EndgameRegistry {
         BtcfItems.overrideFactory("soul_urn", SoulUrnItem::new);
         BtcfItems.overrideFactory("arcane_scroll", ArcaneScrollItem::new);
         BtcfItems.overrideFactory("dynamite", io.github.neworangecatfish.btcf.endgame.explosive.DynamiteItem::new);
-        // BTW AxeItemSteel: tool damage 6 = 1 (hand) + 4 (steel tier) + 1.
         // BTW SoulFluxItem: glows like an enchanted item.
         BtcfItems.overrideFactory("soul_flux", p -> new Item(p) {
             @Override

@@ -30,17 +30,29 @@ public class BtcfMod {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         AutomationRegistry.register(bus); // loom, screw pump: override hooks and block entity types
         io.github.neworangecatfish.btcf.gui.GuiRegistry.register(bus); // hamper, anvil crafting and rename menus
+        io.github.neworangecatfish.btcf.placed.PlacedRegistry.register(bus); // vases, placed tools, arrow dispensers, crafted sounds
         StorageRegistry.register(bus); // hamper, baskets, bark boxes: override hooks and block entity types
         io.github.neworangecatfish.btcf.farm.FarmSetup.init(); // crops, farmland, seeds (override hooks, before the registry event)
-        io.github.neworangecatfish.btcf.fluid.BtcfFluids.register(bus); // milk and chocolate milk fluids, their block and bucket hooks
+        io.github.neworangecatfish.btcf.fluid.BtcfFluids.register(bus); // milk puddle block and chocolate bucket hooks
         io.github.neworangecatfish.btcf.registry.BtcfBlocks.overrideFactory("cement", io.github.neworangecatfish.btcf.cement.CementBlock::new);
         io.github.neworangecatfish.btcf.registry.BtcfItems.overrideFactory("cement_bucket", io.github.neworangecatfish.btcf.cement.CementBucketItem::new);
+        for (var c : io.github.neworangecatfish.btcf.bucket.PlacedBucketBlock.Content.values()) {
+            String name = switch (c) {
+                case EMPTY -> "placed_bucket";
+                case WATER -> "placed_water_bucket";
+                case MILK -> "placed_milk_bucket";
+                case CEMENT -> "placed_cement_bucket";
+                case CHOCOLATE -> "placed_milk_chocolate_bucket";
+            };
+            io.github.neworangecatfish.btcf.registry.BtcfBlocks.overrideFactory(name, p -> new io.github.neworangecatfish.btcf.bucket.PlacedBucketBlock(p, c));
+        }
         io.github.neworangecatfish.btcf.item.ItemSetup.init(); // progressive crafting items (override hooks)
         io.github.neworangecatfish.btcf.locator.LocatorItems.init(); // emerald, diamond and soul sand piles
         io.github.neworangecatfish.btcf.item.PrimitiveItems.init(); // clubs, fire starters (item override hooks)
         io.github.neworangecatfish.btcf.extras.ExtrasItems.init(); // stump remover, mould, tuning fork, candle
         io.github.neworangecatfish.btcf.flora.FloraSetup.init(); // saplings, flaming ladder
-        io.github.neworangecatfish.btcf.log.LogChewing.register(); // chewed logs, log spikes, work stump
+        io.github.neworangecatfish.btcf.log.LogChewing.register();
+        io.github.neworangecatfish.btcf.log.LogRegistry.register(bus); // stump logs // chewed logs, log spikes, work stump
         io.github.neworangecatfish.btcf.brick.BrickRegistry.register(bus); // sun-baked bricks (placed crude and fired brick blocks)
         io.github.neworangecatfish.btcf.placedtool.PlacedToolRegistry.register(bus); // placed tool block, block entity, tool_placed event
         io.github.neworangecatfish.btcf.item.ToolRegistry.register(); // steel tools, bows, special arrows, shears

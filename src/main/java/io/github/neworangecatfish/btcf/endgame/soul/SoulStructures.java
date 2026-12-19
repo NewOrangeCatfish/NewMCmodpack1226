@@ -38,7 +38,8 @@ public final class SoulStructures {
     }
 
     private static boolean isWitherHead(Level l, BlockPos p) {
-        return l.getBlockState(p).is(io.github.neworangecatfish.btcf.endgame.EndgameRegistry.INFUSED_SKULL.get());
+        return l.getBlockState(p).is(io.github.neworangecatfish.btcf.endgame.EndgameRegistry.INFUSED_SKULL.get())
+                || l.getBlockState(p).is(io.github.neworangecatfish.btcf.endgame.EndgameRegistry.INFUSED_WALL_SKULL.get());
     }
 
     /** Scan from the hit block up to two blocks, then the sideways iron golem case. Returns true when a build was turned into a mob. */
