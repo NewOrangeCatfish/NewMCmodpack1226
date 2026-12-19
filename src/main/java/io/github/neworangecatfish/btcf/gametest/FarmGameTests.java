@@ -1,6 +1,8 @@
 package io.github.neworangecatfish.btcf.gametest;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.core.difficulty.DifficultyModes;
+import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
 import io.github.neworangecatfish.btcf.farm.BtcfCropBlock;
 import io.github.neworangecatfish.btcf.farm.BtcfFarmlandBlock;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
@@ -174,5 +176,110 @@ public class FarmGameTests {
         h.setBlock(SOIL, wetFarmland());
         h.setBlock(CROP, Blocks.STONE);
         h.succeedWhen(() -> h.assertBlock(SOIL, b -> b == BtcfBlocks.get("loose_dirt"), () -> "farmland under stone becomes loose dirt"));
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void saplingGrowsThroughStagesIntoATree(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, Blocks.DIRT);
+        h.setBlock(CROP, BtcfBlocks.get("oak_sapling").defaultBlockState());
+        h.runAfterDelay(5, () -> {
+            ServerLevel level = h.getLevel();
+            long savedTime = level.getDayTime();
+            level.setDayTime(6000);
+            BlockPos abs = h.absolutePos(CROP);
+            tick(h, CROP, 300);
+            int age = h.getBlockState(CROP).getValue(io.github.neworangecatfish.btcf.flora.BtcfSaplingBlock.AGE);
+            level.setDayTime(savedTime);
+            h.assertTrue(age == 1, "a sapling grows one stage a day, age " + age);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void grownSaplingMakesATree(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, Blocks.DIRT);
+        h.setBlock(CROP, BtcfBlocks.get("oak_sapling").defaultBlockState().setValue(io.github.neworangecatfish.btcf.flora.BtcfSaplingBlock.AGE, 7));
+        h.runAfterDelay(5, () -> {
+            ServerLevel level = h.getLevel();
+            long savedTime = level.getDayTime();
+            level.setDayTime(6000);
+            tick(h, CROP, 300);
+            level.setDayTime(savedTime);
+            BlockPos abs = h.absolutePos(CROP);
+            boolean log = false;
+            for (int dy = 0; dy < 8; dy++) log |= level.getBlockState(abs.above(dy)).is(net.minecraft.tags.BlockTags.LOGS);
+            h.assertTrue(log, "a fully grown sapling grows a tree");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void saplingsNeedDirtAndDropThemselves(GameTestHelper h) {
+        h.setBlock(SOIL, Blocks.STONE);
+        h.assertTrue(!BtcfBlocks.get("oak_sapling").defaultBlockState().canSurvive(h.getLevel(), h.absolutePos(CROP)), "no sapling on stone");
+        h.setBlock(SOIL, Blocks.DIRT);
+        h.assertTrue(BtcfBlocks.get("oak_sapling").defaultBlockState().canSurvive(h.getLevel(), h.absolutePos(CROP)), "sapling on dirt");
+        h.assertTrue(drops(h, BtcfBlocks.get("oak_sapling").defaultBlockState(), "btcf:oak_sapling") == 1, "young sapling drops itself");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 500)
+    public static void flamingLadderBurnsAndSpreadsUp(GameTestHelper h) {
+        BlockPos wall = new BlockPos(2, 1, 2);
+        BlockPos low = wall.north(); // ladders on the north face of the wall block, they face north
+        h.setBlock(wall, Blocks.STONE);
+        h.setBlock(wall.above(), Blocks.STONE);
+        var ladder = BtcfBlocks.get("ladder").defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING, net.minecraft.core.Direction.NORTH);
+        h.setBlock(low, ladder);
+        h.setBlock(low.above(), ladder);
+        h.assertTrue(io.github.neworangecatfish.btcf.flora.FlamingLadderBlock.ignite(h.getLevel(), h.absolutePos(low)), "ignite turns a ladder into a flaming one");
+        h.assertTrue(h.getBlockState(low).is(BtcfBlocks.get("flaming_ladder")), "flaming ladder placed");
+        h.assertTrue(drops(h, h.getBlockState(low), "btcf:flaming_ladder") == 0 && drops(h, h.getBlockState(low), "btcf:ladder") == 0, "a flaming ladder drops nothing");
+        // it burns down within 4 steps of at most 89 ticks and lights the ladder above on the last one
+        h.succeedWhen(() -> {
+            h.assertTrue(h.getBlockState(low).isAir(), "the ladder burned away");
+            h.assertTrue(h.getBlockState(low.above()).is(BtcfBlocks.get("flaming_ladder")) || h.getBlockState(low.above()).isAir(), "the fire went up");
+        });
+    }
+
+    private static boolean hempCutBy(GameTestHelper h, String mode, net.minecraft.world.item.ItemStack tool) {
+        var server = h.getLevel().getServer();
+        DifficultyData.get(server).set(DifficultyModes.get().byId(mode));
+        floor(h);
+        h.setBlock(SOIL, wetFarmland());
+        h.setBlock(CROP, BtcfBlocks.get("hemp_roots").defaultBlockState().setValue(BtcfCropBlock.AGE, 7));
+        h.setBlock(CROP.above(), BtcfBlocks.get("hemp_crop"));
+        var player = h.makeMockPlayer();
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, tool);
+        BtcfBlocks.get("hemp_crop").playerWillDestroy(h.getLevel(), h.absolutePos(CROP.above()), h.getBlockState(CROP.above()), player);
+        boolean pulled = h.getBlockState(CROP).isAir();
+        DifficultyData.get(server).set(DifficultyModes.get().byId("btw:standard"));
+        return pulled;
+    }
+
+    @GameTest(template = "empty", batch = "farm_modes")
+    public static void hempNeedsShearsInStandardMode(GameTestHelper h) {
+        h.assertTrue(hempCutBy(h, "btw:standard", ItemStack.EMPTY), "by hand the roots are pulled up");
+        h.assertTrue(!hempCutBy(h, "btw:standard", new ItemStack(net.minecraft.world.item.Items.SHEARS)), "with shears the roots stay");
+        h.assertTrue(!hempCutBy(h, "btw:classic", ItemStack.EMPTY), "classic mode does not need shears");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "farm_modes")
+    public static void removedCropsRetillTheFarmlandInStandardMode(GameTestHelper h) {
+        var server = h.getLevel().getServer();
+        for (String mode : new String[]{"btw:standard", "btw:classic"}) {
+            DifficultyData.get(server).set(DifficultyModes.get().byId(mode));
+            floor(h);
+            h.setBlock(SOIL, wetFarmland());
+            h.setBlock(CROP, BtcfBlocks.get("wheat_crop").defaultBlockState());
+            h.setBlock(CROP, Blocks.AIR);
+            boolean loose = h.getBlockState(SOIL).is(BtcfBlocks.get("loose_dirt"));
+            h.assertTrue(loose == mode.equals("btw:standard"), mode + ": farmland after the crop is gone is " + h.getBlockState(SOIL));
+        }
+        DifficultyData.get(server).set(DifficultyModes.get().byId("btw:standard"));
+        h.succeed();
     }
 }

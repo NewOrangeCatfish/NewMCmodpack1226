@@ -20,6 +20,8 @@ Owner decision (2026-12-19, see `docs/DECISIONS.md`): BTW CE art, textures, soun
 ### Register
 | Path in this repo | What | Source | Changes |
 |---|---|---|---|
+| `src/main/resources/assets/btcf/textures/block/blight_level_{1,2,3,4}_{bottom,top,side}.png`, `blight_level_3_roots.png`, `blight_level_4_roots.png` | Blight block textures (13) | BTW CE 3.1.1 `assets/btw/textures/blocks/blight_level_*.png` (CC BY 4.0, BTW CE Team) | copied unchanged |
+| `src/main/resources/assets/btcf/textures/gui/overlay/spectacles_blur.png` | Ender spectacles screen overlay | BTW CE 3.1.1 `assets/btw/textures/gui/overlay/spectacles_blur.png` (CC BY 4.0, BTW CE Team) | copied unchanged |
 | `src/main/resources/assets/btcf/textures/block/deep_strata_stone.png` | Deep strata stone texture | BTW CE 3.1.1 `assets/btw/textures/blocks/stone_strata_3.png` (CC BY 4.0, BTW CE Team) | copied unchanged, renamed |
 | `src/main/resources/assets/btcf/textures/block/deep_strata_{coal,iron,gold,redstone,lapis,diamond,emerald}_ore.png` | Deep strata ore textures (7) | BTW CE 3.1.1 `assets/btw/textures/blocks/<ore>_ore_strata_3.png` (CC BY 4.0, BTW CE Team) | copied unchanged, renamed |
 | `src/main/resources/assets/btcf/textures/block/deep_strata_copper_ore.png` | Deep strata copper ore texture | derived from BTW CE `iron_ore_strata_3.png` and `stone_strata_3.png` (CC BY 4.0, BTW CE Team) | ore pixels recoloured to copper by `tools/gen_strata_data.py` (BTW 1.6.4 has no copper) |
@@ -28,6 +30,7 @@ Owner decision (2026-12-19, see `docs/DECISIONS.md`): BTW CE art, textures, soun
 | `src/main/resources/assets/btcf/textures/item/rope.png`, `hemp_fibers.png`, `saw_dust.png` | Item textures | BTW CE 3.1.1 `assets/btw/textures/items/` (CC BY 4.0) | Copied unchanged; `saw_dust.png` is BTW `sawdust.png` renamed |
 | `src/main/resources/assets/btcf/textures/item/gear.png`, `sail.png`, `windmill.png`, `vertical_windmill.png`, `water_wheel.png` | Item textures | BTW CE 3.1.1 `assets/btw/textures/items/` (CC BY 4.0) | Copied unchanged |
 | `src/main/resources/assets/btcf/textures/entity/windmill_cloth.png`, `windmill_wood_horizontal.png`, `windmill_wood_vertical.png` | Mill sail and arm textures | BTW CE 3.1.1 `assets/btw/textures/entity/` (CC BY 4.0) | Copied unchanged; the box models that use them are our own |
+| `src/main/resources/assets/btcf/textures/block/` `millstone*.png` (+ `.mcmeta`), `saw*.png` (+ `.mcmeta`), `turntable*.png`, `hopper*.png`, `block_dispenser*.png`, `detector_block*.png`, `buddy_block*.png`, `lens*.png`, `light_block*.png` (42 files including 4 `.mcmeta`) | Block textures of the powered machines (mill stone, saw, turntable, hopper, block dispenser, detector block, buddy block, lens, light block) | BTW CE 3.1.1 `assets/btw/textures/blocks/` (CC BY 4.0, BTW CE Team), copied by `tools/gen_machine_assets.py` | Copied unchanged under the same names; the block models that use them are our own |
 | `src/main/resources/assets/btcf/textures/entity/water_wheel.png` | Water wheel texture | BTW CE 3.1.1 `assets/btw/textures/entity/` (CC BY 4.0) | Copied unchanged |
 | `src/main/resources/assets/btcf/textures/block/` `hibachi*.png`, `bellows*.png`, `cauldron*.png`, `crucible*.png`, `loose_brick.png`, `kiln_cooking_overlay_1..7.png`, `oven*.png`, `campfire*.png`, `burned_campfire.png`, `soulforge_{front,side,top}.png`, `stoked_fire_base_{0,1}.png` (+ `.mcmeta` for the animated ones) | Block textures of the heat and cooking machines | BTW CE 3.1.1 `assets/btw/textures/blocks/` (CC BY 4.0) | Copied unchanged by `tools/gen_heat_assets.py`, same file names as in BTW |
 | `src/main/resources/assets/btcf/textures/gui/cooking_vessel.png`, `soulforge.png` | Cauldron/crucible and soulforge screens | BTW CE 3.1.1 `assets/btw/textures/gui/` (CC BY 4.0) | Copied unchanged |
@@ -44,4 +47,6 @@ Minecraft code, jars, textures and sounds belong to Mojang/Microsoft and are nev
 ## Other
 - JEI (Just Enough Items) is an optional dependency, not bundled.
 - Code and data written for this repo are MIT licensed, see `LICENSE`.
+- `client/SquidTentacleRender.java`: arm box size (2 x 16 x 2 pixels, texture offset 48,0), stretch, thinning and head-crab offsets follow BTW CE `SquidTentacleModel` and `SquidRenderer` (CC BY 4.0); the code is new and uses the vanilla squid texture by name at run time.
+- `mob/ai/WolfHowl.java`, `mob/SpiderWebProjectile.java`, `mob/WitchSpawnRule.java`: rules and numbers read from BTW CE `WolfHowlBehavior`, `SpiderWebEntity`, `WitchSpawnBehavior` (CC BY 4.0); new code.
 - `recipe/logic/WoolColors.java`: colour table and nearest-colour search translated from BTW CE `WoolItem` (CC BY 4.0).

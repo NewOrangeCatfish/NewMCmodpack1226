@@ -24,7 +24,6 @@ src/main/resources/assets/btcf/blockstates/blight_level_2.json
 src/main/resources/assets/btcf/blockstates/blight_level_3.json
 src/main/resources/assets/btcf/blockstates/blight_roots_level_2.json
 src/main/resources/assets/btcf/blockstates/blight_roots_level_3.json
-src/main/resources/assets/btcf/blockstates/block_dispenser.json
 src/main/resources/assets/btcf/blockstates/blood_wood_bench.json
 src/main/resources/assets/btcf/blockstates/blood_wood_column.json
 src/main/resources/assets/btcf/blockstates/blood_wood_corner.json
@@ -56,7 +55,6 @@ src/main/resources/assets/btcf/blockstates/brown_candle.json
 src/main/resources/assets/btcf/blockstates/brown_mushroom_cap.json
 src/main/resources/assets/btcf/blockstates/brown_vase.json
 src/main/resources/assets/btcf/blockstates/brown_wool_slab.json
-src/main/resources/assets/btcf/blockstates/buddy_block.json
 src/main/resources/assets/btcf/blockstates/carrot_crop.json
 src/main/resources/assets/btcf/blockstates/carved_pumpkin.json
 src/main/resources/assets/btcf/blockstates/cement.json
@@ -119,8 +117,6 @@ src/main/resources/assets/btcf/blockstates/deepslate_moulding.json
 src/main/resources/assets/btcf/blockstates/deepslate_pedestal.json
 src/main/resources/assets/btcf/blockstates/deepslate_siding.json
 src/main/resources/assets/btcf/blockstates/deepslate_table.json
-src/main/resources/assets/btcf/blockstates/detector_block.json
-src/main/resources/assets/btcf/blockstates/detector_logic.json
 src/main/resources/assets/btcf/blockstates/diamond_ingot_block.json
 src/main/resources/assets/btcf/blockstates/dirt_slab.json
 src/main/resources/assets/btcf/blockstates/dirt_slab_packed.json
@@ -140,7 +136,6 @@ src/main/resources/assets/btcf/blockstates/flaming_ladder.json
 src/main/resources/assets/btcf/blockstates/flint_block.json
 src/main/resources/assets/btcf/blockstates/flowering_carrot_crop.json
 src/main/resources/assets/btcf/blockstates/fresh_pumpkin.json
-src/main/resources/assets/btcf/blockstates/glowing_detector_logic.json
 src/main/resources/assets/btcf/blockstates/gold_ore_chunk_block.json
 src/main/resources/assets/btcf/blockstates/gold_ore_chunk_storage.json
 src/main/resources/assets/btcf/blockstates/grass_slab.json
@@ -156,7 +151,6 @@ src/main/resources/assets/btcf/blockstates/hamper.json
 src/main/resources/assets/btcf/blockstates/hellfire_block.json
 src/main/resources/assets/btcf/blockstates/hemp_crop.json
 src/main/resources/assets/btcf/blockstates/hemp_roots.json
-src/main/resources/assets/btcf/blockstates/hopper.json
 src/main/resources/assets/btcf/blockstates/infernal_enchanter.json
 src/main/resources/assets/btcf/blockstates/infested_chiseled_stone_brick.json
 src/main/resources/assets/btcf/blockstates/infested_chiseled_white_stone_brick.json
@@ -202,9 +196,6 @@ src/main/resources/assets/btcf/blockstates/legacy_candle_block.json
 src/main/resources/assets/btcf/blockstates/legacy_fertilized_farmland.json
 src/main/resources/assets/btcf/blockstates/legacy_stone_and_oak_corner.json
 src/main/resources/assets/btcf/blockstates/legacy_stone_and_oak_siding.json
-src/main/resources/assets/btcf/blockstates/lens.json
-src/main/resources/assets/btcf/blockstates/light_block_off.json
-src/main/resources/assets/btcf/blockstates/light_block_on.json
 src/main/resources/assets/btcf/blockstates/light_blue_candle.json
 src/main/resources/assets/btcf/blockstates/light_blue_vase.json
 src/main/resources/assets/btcf/blockstates/light_blue_wool_slab.json
@@ -255,7 +246,6 @@ src/main/resources/assets/btcf/blockstates/magenta_candle.json
 src/main/resources/assets/btcf/blockstates/magenta_vase.json
 src/main/resources/assets/btcf/blockstates/magenta_wool_slab.json
 src/main/resources/assets/btcf/blockstates/milk_fluid.json
-src/main/resources/assets/btcf/blockstates/millstone.json
 src/main/resources/assets/btcf/blockstates/mining_charge.json
 src/main/resources/assets/btcf/blockstates/mossy_cobbled_deepslate.json
 src/main/resources/assets/btcf/blockstates/mossy_cobbled_deepslate_wall.json
@@ -341,7 +331,6 @@ src/main/resources/assets/btcf/blockstates/sandstone_pedestal.json
 src/main/resources/assets/btcf/blockstates/sandstone_siding.json
 src/main/resources/assets/btcf/blockstates/sandstone_table.json
 src/main/resources/assets/btcf/blockstates/sandstone_wall.json
-src/main/resources/assets/btcf/blockstates/saw.json
 src/main/resources/assets/btcf/blockstates/screw_pump.json
 src/main/resources/assets/btcf/blockstates/slats_pane.json
 src/main/resources/assets/btcf/blockstates/smoldering_log.json
@@ -390,7 +379,6 @@ src/main/resources/assets/btcf/blockstates/stone_wall.json
 src/main/resources/assets/btcf/blockstates/sugar_cane.json
 src/main/resources/assets/btcf/blockstates/sugar_cane_roots_block.json
 src/main/resources/assets/btcf/blockstates/thatch.json
-src/main/resources/assets/btcf/blockstates/turntable.json
 src/main/resources/assets/btcf/blockstates/uncooked_bread_block.json
 src/main/resources/assets/btcf/blockstates/uncooked_cake_block.json
 src/main/resources/assets/btcf/blockstates/uncooked_cookies_block.json
@@ -468,6 +456,14 @@ src/main/resources/assets/btcf/models/block/birch_log_spike.json
 src/main/resources/assets/btcf/models/block/birch_moulding.json
 src/main/resources/assets/btcf/models/block/birch_pedestal.json
 src/main/resources/assets/btcf/models/block/birch_sapling.json
+src/main/resources/assets/btcf/models/block/birch_sapling_0.json
+src/main/resources/assets/btcf/models/block/birch_sapling_1.json
+src/main/resources/assets/btcf/models/block/birch_sapling_2.json
+src/main/resources/assets/btcf/models/block/birch_sapling_3.json
+src/main/resources/assets/btcf/models/block/birch_sapling_4.json
+src/main/resources/assets/btcf/models/block/birch_sapling_5.json
+src/main/resources/assets/btcf/models/block/birch_sapling_6.json
+src/main/resources/assets/btcf/models/block/birch_sapling_7.json
 src/main/resources/assets/btcf/models/block/birch_siding.json
 src/main/resources/assets/btcf/models/block/birch_table.json
 src/main/resources/assets/btcf/models/block/birch_wall.json
@@ -482,7 +478,6 @@ src/main/resources/assets/btcf/models/block/blight_level_2.json
 src/main/resources/assets/btcf/models/block/blight_level_3.json
 src/main/resources/assets/btcf/models/block/blight_roots_level_2.json
 src/main/resources/assets/btcf/models/block/blight_roots_level_3.json
-src/main/resources/assets/btcf/models/block/block_dispenser.json
 src/main/resources/assets/btcf/models/block/blood_wood_bench.json
 src/main/resources/assets/btcf/models/block/blood_wood_column.json
 src/main/resources/assets/btcf/models/block/blood_wood_corner.json
@@ -524,7 +519,6 @@ src/main/resources/assets/btcf/models/block/brown_vase.json
 src/main/resources/assets/btcf/models/block/brown_wool_slab.json
 src/main/resources/assets/btcf/models/block/brown_wool_slab_double.json
 src/main/resources/assets/btcf/models/block/brown_wool_slab_top.json
-src/main/resources/assets/btcf/models/block/buddy_block.json
 src/main/resources/assets/btcf/models/block/carrot_crop.json
 src/main/resources/assets/btcf/models/block/carrot_crop_0.json
 src/main/resources/assets/btcf/models/block/carrot_crop_1.json
@@ -623,8 +617,6 @@ src/main/resources/assets/btcf/models/block/deepslate_moulding.json
 src/main/resources/assets/btcf/models/block/deepslate_pedestal.json
 src/main/resources/assets/btcf/models/block/deepslate_siding.json
 src/main/resources/assets/btcf/models/block/deepslate_table.json
-src/main/resources/assets/btcf/models/block/detector_block.json
-src/main/resources/assets/btcf/models/block/detector_logic.json
 src/main/resources/assets/btcf/models/block/diamond_ingot_block.json
 src/main/resources/assets/btcf/models/block/dirt_slab.json
 src/main/resources/assets/btcf/models/block/dirt_slab_double.json
@@ -656,7 +648,6 @@ src/main/resources/assets/btcf/models/block/flowering_carrot_crop_5.json
 src/main/resources/assets/btcf/models/block/flowering_carrot_crop_6.json
 src/main/resources/assets/btcf/models/block/flowering_carrot_crop_7.json
 src/main/resources/assets/btcf/models/block/fresh_pumpkin.json
-src/main/resources/assets/btcf/models/block/glowing_detector_logic.json
 src/main/resources/assets/btcf/models/block/gold_ore_chunk_block.json
 src/main/resources/assets/btcf/models/block/gold_ore_chunk_storage.json
 src/main/resources/assets/btcf/models/block/grass_slab.json
@@ -693,7 +684,6 @@ src/main/resources/assets/btcf/models/block/hemp_roots_4.json
 src/main/resources/assets/btcf/models/block/hemp_roots_5.json
 src/main/resources/assets/btcf/models/block/hemp_roots_6.json
 src/main/resources/assets/btcf/models/block/hemp_roots_7.json
-src/main/resources/assets/btcf/models/block/hopper.json
 src/main/resources/assets/btcf/models/block/infernal_enchanter.json
 src/main/resources/assets/btcf/models/block/infested_chiseled_stone_brick.json
 src/main/resources/assets/btcf/models/block/infested_chiseled_white_stone_brick.json
@@ -730,6 +720,14 @@ src/main/resources/assets/btcf/models/block/jungle_log_spike.json
 src/main/resources/assets/btcf/models/block/jungle_moulding.json
 src/main/resources/assets/btcf/models/block/jungle_pedestal.json
 src/main/resources/assets/btcf/models/block/jungle_sapling.json
+src/main/resources/assets/btcf/models/block/jungle_sapling_0.json
+src/main/resources/assets/btcf/models/block/jungle_sapling_1.json
+src/main/resources/assets/btcf/models/block/jungle_sapling_2.json
+src/main/resources/assets/btcf/models/block/jungle_sapling_3.json
+src/main/resources/assets/btcf/models/block/jungle_sapling_4.json
+src/main/resources/assets/btcf/models/block/jungle_sapling_5.json
+src/main/resources/assets/btcf/models/block/jungle_sapling_6.json
+src/main/resources/assets/btcf/models/block/jungle_sapling_7.json
 src/main/resources/assets/btcf/models/block/jungle_siding.json
 src/main/resources/assets/btcf/models/block/jungle_table.json
 src/main/resources/assets/btcf/models/block/jungle_wall.json
@@ -739,9 +737,6 @@ src/main/resources/assets/btcf/models/block/legacy_candle_block.json
 src/main/resources/assets/btcf/models/block/legacy_fertilized_farmland.json
 src/main/resources/assets/btcf/models/block/legacy_stone_and_oak_corner.json
 src/main/resources/assets/btcf/models/block/legacy_stone_and_oak_siding.json
-src/main/resources/assets/btcf/models/block/lens.json
-src/main/resources/assets/btcf/models/block/light_block_off.json
-src/main/resources/assets/btcf/models/block/light_block_on.json
 src/main/resources/assets/btcf/models/block/light_blue_candle.json
 src/main/resources/assets/btcf/models/block/light_blue_vase.json
 src/main/resources/assets/btcf/models/block/light_blue_wool_slab.json
@@ -846,7 +841,6 @@ src/main/resources/assets/btcf/models/block/magenta_wool_slab.json
 src/main/resources/assets/btcf/models/block/magenta_wool_slab_double.json
 src/main/resources/assets/btcf/models/block/magenta_wool_slab_top.json
 src/main/resources/assets/btcf/models/block/milk_fluid.json
-src/main/resources/assets/btcf/models/block/millstone.json
 src/main/resources/assets/btcf/models/block/mining_charge.json
 src/main/resources/assets/btcf/models/block/mossy_cobbled_deepslate.json
 src/main/resources/assets/btcf/models/block/mossy_cobbled_deepslate_wall.json
@@ -884,6 +878,14 @@ src/main/resources/assets/btcf/models/block/oak_log_spike.json
 src/main/resources/assets/btcf/models/block/oak_moulding.json
 src/main/resources/assets/btcf/models/block/oak_pedestal.json
 src/main/resources/assets/btcf/models/block/oak_sapling.json
+src/main/resources/assets/btcf/models/block/oak_sapling_0.json
+src/main/resources/assets/btcf/models/block/oak_sapling_1.json
+src/main/resources/assets/btcf/models/block/oak_sapling_2.json
+src/main/resources/assets/btcf/models/block/oak_sapling_3.json
+src/main/resources/assets/btcf/models/block/oak_sapling_4.json
+src/main/resources/assets/btcf/models/block/oak_sapling_5.json
+src/main/resources/assets/btcf/models/block/oak_sapling_6.json
+src/main/resources/assets/btcf/models/block/oak_sapling_7.json
 src/main/resources/assets/btcf/models/block/oak_siding.json
 src/main/resources/assets/btcf/models/block/oak_table.json
 src/main/resources/assets/btcf/models/block/oak_wall.json
@@ -954,7 +956,6 @@ src/main/resources/assets/btcf/models/block/sandstone_pedestal.json
 src/main/resources/assets/btcf/models/block/sandstone_siding.json
 src/main/resources/assets/btcf/models/block/sandstone_table.json
 src/main/resources/assets/btcf/models/block/sandstone_wall.json
-src/main/resources/assets/btcf/models/block/saw.json
 src/main/resources/assets/btcf/models/block/screw_pump.json
 src/main/resources/assets/btcf/models/block/slats_pane.json
 src/main/resources/assets/btcf/models/block/slats_pane_noside.json
@@ -982,6 +983,14 @@ src/main/resources/assets/btcf/models/block/spruce_log_spike.json
 src/main/resources/assets/btcf/models/block/spruce_moulding.json
 src/main/resources/assets/btcf/models/block/spruce_pedestal.json
 src/main/resources/assets/btcf/models/block/spruce_sapling.json
+src/main/resources/assets/btcf/models/block/spruce_sapling_0.json
+src/main/resources/assets/btcf/models/block/spruce_sapling_1.json
+src/main/resources/assets/btcf/models/block/spruce_sapling_2.json
+src/main/resources/assets/btcf/models/block/spruce_sapling_3.json
+src/main/resources/assets/btcf/models/block/spruce_sapling_4.json
+src/main/resources/assets/btcf/models/block/spruce_sapling_5.json
+src/main/resources/assets/btcf/models/block/spruce_sapling_6.json
+src/main/resources/assets/btcf/models/block/spruce_sapling_7.json
 src/main/resources/assets/btcf/models/block/spruce_siding.json
 src/main/resources/assets/btcf/models/block/spruce_table.json
 src/main/resources/assets/btcf/models/block/spruce_wall.json
@@ -1019,7 +1028,6 @@ src/main/resources/assets/btcf/models/block/stone_wall.json
 src/main/resources/assets/btcf/models/block/sugar_cane.json
 src/main/resources/assets/btcf/models/block/sugar_cane_roots_block.json
 src/main/resources/assets/btcf/models/block/thatch.json
-src/main/resources/assets/btcf/models/block/turntable.json
 src/main/resources/assets/btcf/models/block/uncooked_bread_block.json
 src/main/resources/assets/btcf/models/block/uncooked_cake_block.json
 src/main/resources/assets/btcf/models/block/uncooked_cookies_block.json
@@ -1167,7 +1175,6 @@ src/main/resources/assets/btcf/models/item/blight_level_2.json
 src/main/resources/assets/btcf/models/item/blight_level_3.json
 src/main/resources/assets/btcf/models/item/blight_roots_level_2.json
 src/main/resources/assets/btcf/models/item/blight_roots_level_3.json
-src/main/resources/assets/btcf/models/item/block_dispenser.json
 src/main/resources/assets/btcf/models/item/blood_wood_bark.json
 src/main/resources/assets/btcf/models/item/blood_wood_bench.json
 src/main/resources/assets/btcf/models/item/blood_wood_column.json
@@ -1215,7 +1222,6 @@ src/main/resources/assets/btcf/models/item/brown_mushroom_cap.json
 src/main/resources/assets/btcf/models/item/brown_vase.json
 src/main/resources/assets/btcf/models/item/brown_wool_piece.json
 src/main/resources/assets/btcf/models/item/brown_wool_slab.json
-src/main/resources/assets/btcf/models/item/buddy_block.json
 src/main/resources/assets/btcf/models/item/burned_meat.json
 src/main/resources/assets/btcf/models/item/candle.json
 src/main/resources/assets/btcf/models/item/canvas.json
@@ -1314,8 +1320,6 @@ src/main/resources/assets/btcf/models/item/deepslate_pedestal.json
 src/main/resources/assets/btcf/models/item/deepslate_piece.json
 src/main/resources/assets/btcf/models/item/deepslate_siding.json
 src/main/resources/assets/btcf/models/item/deepslate_table.json
-src/main/resources/assets/btcf/models/item/detector_block.json
-src/main/resources/assets/btcf/models/item/detector_logic.json
 src/main/resources/assets/btcf/models/item/diamond_armor_plate.json
 src/main/resources/assets/btcf/models/item/diamond_chisel.json
 src/main/resources/assets/btcf/models/item/diamond_ingot.json
@@ -1357,7 +1361,6 @@ src/main/resources/assets/btcf/models/item/gimp_boots.json
 src/main/resources/assets/btcf/models/item/gimp_chest.json
 src/main/resources/assets/btcf/models/item/gimp_helmet.json
 src/main/resources/assets/btcf/models/item/gimp_leggings.json
-src/main/resources/assets/btcf/models/item/glowing_detector_logic.json
 src/main/resources/assets/btcf/models/item/glue.json
 src/main/resources/assets/btcf/models/item/gold_ore_chunk.json
 src/main/resources/assets/btcf/models/item/gold_ore_chunk_block.json
@@ -1390,7 +1393,6 @@ src/main/resources/assets/btcf/models/item/hemp.json
 src/main/resources/assets/btcf/models/item/hemp_crop.json
 src/main/resources/assets/btcf/models/item/hemp_roots.json
 src/main/resources/assets/btcf/models/item/hemp_seeds.json
-src/main/resources/assets/btcf/models/item/hopper.json
 src/main/resources/assets/btcf/models/item/infernal_enchanter.json
 src/main/resources/assets/btcf/models/item/infested_chiseled_stone_brick.json
 src/main/resources/assets/btcf/models/item/infested_chiseled_white_stone_brick.json
@@ -1447,9 +1449,6 @@ src/main/resources/assets/btcf/models/item/legacy_slats.json
 src/main/resources/assets/btcf/models/item/legacy_stone_and_oak_corner.json
 src/main/resources/assets/btcf/models/item/legacy_stone_and_oak_siding.json
 src/main/resources/assets/btcf/models/item/legacy_wicker_pane.json
-src/main/resources/assets/btcf/models/item/lens.json
-src/main/resources/assets/btcf/models/item/light_block_off.json
-src/main/resources/assets/btcf/models/item/light_block_on.json
 src/main/resources/assets/btcf/models/item/light_blue_candle.json
 src/main/resources/assets/btcf/models/item/light_blue_knit_wool.json
 src/main/resources/assets/btcf/models/item/light_blue_vase.json
@@ -1513,7 +1512,6 @@ src/main/resources/assets/btcf/models/item/mattock.json
 src/main/resources/assets/btcf/models/item/metal_fragment.json
 src/main/resources/assets/btcf/models/item/milk_chocolate_bucket.json
 src/main/resources/assets/btcf/models/item/milk_fluid.json
-src/main/resources/assets/btcf/models/item/millstone.json
 src/main/resources/assets/btcf/models/item/mining_charge.json
 src/main/resources/assets/btcf/models/item/mossy_cobbled_deepslate.json
 src/main/resources/assets/btcf/models/item/mossy_cobbled_deepslate_wall.json
@@ -1642,7 +1640,6 @@ src/main/resources/assets/btcf/models/item/sandstone_pedestal.json
 src/main/resources/assets/btcf/models/item/sandstone_siding.json
 src/main/resources/assets/btcf/models/item/sandstone_table.json
 src/main/resources/assets/btcf/models/item/sandstone_wall.json
-src/main/resources/assets/btcf/models/item/saw.json
 src/main/resources/assets/btcf/models/item/scoured_leather.json
 src/main/resources/assets/btcf/models/item/screw.json
 src/main/resources/assets/btcf/models/item/screw_pump.json
@@ -1728,7 +1725,6 @@ src/main/resources/assets/btcf/models/item/tanned_leather_leggings.json
 src/main/resources/assets/btcf/models/item/tasty_sandwich.json
 src/main/resources/assets/btcf/models/item/thatch.json
 src/main/resources/assets/btcf/models/item/tuning_fork.json
-src/main/resources/assets/btcf/models/item/turntable.json
 src/main/resources/assets/btcf/models/item/unbaked_cake.json
 src/main/resources/assets/btcf/models/item/unbaked_cookies.json
 src/main/resources/assets/btcf/models/item/unbaked_pumpkin_pie.json
@@ -2010,6 +2006,9 @@ src/main/resources/assets/btcf/sounds/block/vine/step5.ogg
 src/main/resources/assets/btcf/textures/block/ash.png
 src/main/resources/assets/btcf/textures/block/barrel.png
 src/main/resources/assets/btcf/textures/block/barrel_top.png
+src/main/resources/assets/btcf/textures/block/birch_sapling_0.png
+src/main/resources/assets/btcf/textures/block/birch_sapling_1.png
+src/main/resources/assets/btcf/textures/block/birch_sapling_2.png
 src/main/resources/assets/btcf/textures/block/birch_sapling_3.png
 src/main/resources/assets/btcf/textures/block/birch_stump.png
 src/main/resources/assets/btcf/textures/block/birch_stump_top.png
@@ -2028,10 +2027,6 @@ src/main/resources/assets/btcf/textures/block/blight_level_3_top.png
 src/main/resources/assets/btcf/textures/block/blight_level_4_roots.png
 src/main/resources/assets/btcf/textures/block/blight_level_4_side.png
 src/main/resources/assets/btcf/textures/block/blight_level_4_top.png
-src/main/resources/assets/btcf/textures/block/block_dispenser.png
-src/main/resources/assets/btcf/textures/block/block_dispenser_bottom.png
-src/main/resources/assets/btcf/textures/block/block_dispenser_front.png
-src/main/resources/assets/btcf/textures/block/block_dispenser_top.png
 src/main/resources/assets/btcf/textures/block/blood_wood_log_top.png
 src/main/resources/assets/btcf/textures/block/blood_wood_planks.png
 src/main/resources/assets/btcf/textures/block/blue_candle.png
@@ -2044,8 +2039,6 @@ src/main/resources/assets/btcf/textures/block/bucket.png
 src/main/resources/assets/btcf/textures/block/bucket_top.png
 src/main/resources/assets/btcf/textures/block/bucket_water.png
 src/main/resources/assets/btcf/textures/block/bucket_water.png.mcmeta
-src/main/resources/assets/btcf/textures/block/buddy_block.png
-src/main/resources/assets/btcf/textures/block/buddy_block_front.png
 src/main/resources/assets/btcf/textures/block/candle.png
 src/main/resources/assets/btcf/textures/block/carrot_flowers_0.png
 src/main/resources/assets/btcf/textures/block/carrot_flowers_1.png
@@ -2070,10 +2063,6 @@ src/main/resources/assets/btcf/textures/block/cooked_brick.png
 src/main/resources/assets/btcf/textures/block/creeper_oyster_block.png
 src/main/resources/assets/btcf/textures/block/cyan_candle.png
 src/main/resources/assets/btcf/textures/block/cyan_vase.png
-src/main/resources/assets/btcf/textures/block/detector_block.png
-src/main/resources/assets/btcf/textures/block/detector_block_bottom.png
-src/main/resources/assets/btcf/textures/block/detector_block_front.png
-src/main/resources/assets/btcf/textures/block/detector_block_top.png
 src/main/resources/assets/btcf/textures/block/diamond_gem_block.png
 src/main/resources/assets/btcf/textures/block/dirty_chopping_block.png
 src/main/resources/assets/btcf/textures/block/dormant_soulforge.png
@@ -2106,22 +2095,19 @@ src/main/resources/assets/btcf/textures/block/hemp_5.png
 src/main/resources/assets/btcf/textures/block/hemp_6.png
 src/main/resources/assets/btcf/textures/block/hemp_7.png
 src/main/resources/assets/btcf/textures/block/hemp_top.png
-src/main/resources/assets/btcf/textures/block/hopper.png
-src/main/resources/assets/btcf/textures/block/hopper_bottom.png
-src/main/resources/assets/btcf/textures/block/hopper_top.png
 src/main/resources/assets/btcf/textures/block/infernal_enchanter.png
 src/main/resources/assets/btcf/textures/block/infernal_enchanter_bottom.png
 src/main/resources/assets/btcf/textures/block/infernal_enchanter_top.png
 src/main/resources/assets/btcf/textures/block/iron_ore_block.png
 src/main/resources/assets/btcf/textures/block/iron_ore_chunk.png
 src/main/resources/assets/btcf/textures/block/iron_spike.png
+src/main/resources/assets/btcf/textures/block/jungle_sapling_0.png
+src/main/resources/assets/btcf/textures/block/jungle_sapling_1.png
+src/main/resources/assets/btcf/textures/block/jungle_sapling_2.png
 src/main/resources/assets/btcf/textures/block/jungle_sapling_3.png
 src/main/resources/assets/btcf/textures/block/jungle_stump.png
 src/main/resources/assets/btcf/textures/block/jungle_stump_top.png
 src/main/resources/assets/btcf/textures/block/lava_pillow.png
-src/main/resources/assets/btcf/textures/block/lens.png
-src/main/resources/assets/btcf/textures/block/light_block.png
-src/main/resources/assets/btcf/textures/block/light_block_lit.png
 src/main/resources/assets/btcf/textures/block/light_blue_candle.png
 src/main/resources/assets/btcf/textures/block/light_blue_vase.png
 src/main/resources/assets/btcf/textures/block/light_gray_candle.png
@@ -2149,9 +2135,6 @@ src/main/resources/assets/btcf/textures/block/loose_white_stone_brick.png
 src/main/resources/assets/btcf/textures/block/magenta_candle.png
 src/main/resources/assets/btcf/textures/block/magenta_vase.png
 src/main/resources/assets/btcf/textures/block/milk.png
-src/main/resources/assets/btcf/textures/block/millstone.png
-src/main/resources/assets/btcf/textures/block/millstone_bottom.png
-src/main/resources/assets/btcf/textures/block/millstone_top.png
 src/main/resources/assets/btcf/textures/block/mining_charge.png
 src/main/resources/assets/btcf/textures/block/mining_charge_bottom.png
 src/main/resources/assets/btcf/textures/block/mining_charge_top.png
@@ -2166,6 +2149,9 @@ src/main/resources/assets/btcf/textures/block/nether_torch_lit.png
 src/main/resources/assets/btcf/textures/block/nethercoal_block.png
 src/main/resources/assets/btcf/textures/block/netherrack.png
 src/main/resources/assets/btcf/textures/block/nitre_block.png
+src/main/resources/assets/btcf/textures/block/oak_sapling_0.png
+src/main/resources/assets/btcf/textures/block/oak_sapling_1.png
+src/main/resources/assets/btcf/textures/block/oak_sapling_2.png
 src/main/resources/assets/btcf/textures/block/oak_sapling_3.png
 src/main/resources/assets/btcf/textures/block/oak_stump.png
 src/main/resources/assets/btcf/textures/block/oak_stump_top.png
@@ -2191,8 +2177,6 @@ src/main/resources/assets/btcf/textures/block/red_vase.png
 src/main/resources/assets/btcf/textures/block/rotten_flesh_block.png
 src/main/resources/assets/btcf/textures/block/rough_stone.png
 src/main/resources/assets/btcf/textures/block/rough_white_stone.png
-src/main/resources/assets/btcf/textures/block/saw.png
-src/main/resources/assets/btcf/textures/block/saw_front.png
 src/main/resources/assets/btcf/textures/block/screw_pump.png
 src/main/resources/assets/btcf/textures/block/screw_pump_bottom.png
 src/main/resources/assets/btcf/textures/block/screw_pump_front.png
@@ -2207,6 +2191,9 @@ src/main/resources/assets/btcf/textures/block/soap_top.png
 src/main/resources/assets/btcf/textures/block/soulforged_steel_block.png
 src/main/resources/assets/btcf/textures/block/sparse_loose_grass.png
 src/main/resources/assets/btcf/textures/block/spider_eye_block.png
+src/main/resources/assets/btcf/textures/block/spruce_sapling_0.png
+src/main/resources/assets/btcf/textures/block/spruce_sapling_1.png
+src/main/resources/assets/btcf/textures/block/spruce_sapling_2.png
 src/main/resources/assets/btcf/textures/block/spruce_sapling_3.png
 src/main/resources/assets/btcf/textures/block/spruce_stump.png
 src/main/resources/assets/btcf/textures/block/spruce_stump_top.png
@@ -2222,9 +2209,6 @@ src/main/resources/assets/btcf/textures/block/stonebrick_strata_3.png
 src/main/resources/assets/btcf/textures/block/sugar_cane_roots.png
 src/main/resources/assets/btcf/textures/block/thatch_side.png
 src/main/resources/assets/btcf/textures/block/thatch_top.png
-src/main/resources/assets/btcf/textures/block/turntable.png
-src/main/resources/assets/btcf/textures/block/turntable_bottom.png
-src/main/resources/assets/btcf/textures/block/turntable_top.png
 src/main/resources/assets/btcf/textures/block/uncooked_pastry.png
 src/main/resources/assets/btcf/textures/block/uncooked_pumpkin_pie_top.png
 src/main/resources/assets/btcf/textures/block/unfired_brick.png
@@ -2512,7 +2496,6 @@ src/main/resources/data/btcf/loot_tables/blocks/blight_level_2.json
 src/main/resources/data/btcf/loot_tables/blocks/blight_level_3.json
 src/main/resources/data/btcf/loot_tables/blocks/blight_roots_level_2.json
 src/main/resources/data/btcf/loot_tables/blocks/blight_roots_level_3.json
-src/main/resources/data/btcf/loot_tables/blocks/block_dispenser.json
 src/main/resources/data/btcf/loot_tables/blocks/blood_wood_bench.json
 src/main/resources/data/btcf/loot_tables/blocks/blood_wood_column.json
 src/main/resources/data/btcf/loot_tables/blocks/blood_wood_corner.json
@@ -2544,7 +2527,6 @@ src/main/resources/data/btcf/loot_tables/blocks/brown_candle.json
 src/main/resources/data/btcf/loot_tables/blocks/brown_mushroom_cap.json
 src/main/resources/data/btcf/loot_tables/blocks/brown_vase.json
 src/main/resources/data/btcf/loot_tables/blocks/brown_wool_slab.json
-src/main/resources/data/btcf/loot_tables/blocks/buddy_block.json
 src/main/resources/data/btcf/loot_tables/blocks/carrot_crop.json
 src/main/resources/data/btcf/loot_tables/blocks/carved_pumpkin.json
 src/main/resources/data/btcf/loot_tables/blocks/cement.json
@@ -2607,8 +2589,6 @@ src/main/resources/data/btcf/loot_tables/blocks/deepslate_moulding.json
 src/main/resources/data/btcf/loot_tables/blocks/deepslate_pedestal.json
 src/main/resources/data/btcf/loot_tables/blocks/deepslate_siding.json
 src/main/resources/data/btcf/loot_tables/blocks/deepslate_table.json
-src/main/resources/data/btcf/loot_tables/blocks/detector_block.json
-src/main/resources/data/btcf/loot_tables/blocks/detector_logic.json
 src/main/resources/data/btcf/loot_tables/blocks/diamond_ingot_block.json
 src/main/resources/data/btcf/loot_tables/blocks/dirt_slab.json
 src/main/resources/data/btcf/loot_tables/blocks/dirt_slab_packed.json
@@ -2628,7 +2608,6 @@ src/main/resources/data/btcf/loot_tables/blocks/flaming_ladder.json
 src/main/resources/data/btcf/loot_tables/blocks/flint_block.json
 src/main/resources/data/btcf/loot_tables/blocks/flowering_carrot_crop.json
 src/main/resources/data/btcf/loot_tables/blocks/fresh_pumpkin.json
-src/main/resources/data/btcf/loot_tables/blocks/glowing_detector_logic.json
 src/main/resources/data/btcf/loot_tables/blocks/gold_ore_chunk_block.json
 src/main/resources/data/btcf/loot_tables/blocks/gold_ore_chunk_storage.json
 src/main/resources/data/btcf/loot_tables/blocks/grass_slab.json
@@ -2644,7 +2623,6 @@ src/main/resources/data/btcf/loot_tables/blocks/hamper.json
 src/main/resources/data/btcf/loot_tables/blocks/hellfire_block.json
 src/main/resources/data/btcf/loot_tables/blocks/hemp_crop.json
 src/main/resources/data/btcf/loot_tables/blocks/hemp_roots.json
-src/main/resources/data/btcf/loot_tables/blocks/hopper.json
 src/main/resources/data/btcf/loot_tables/blocks/infernal_enchanter.json
 src/main/resources/data/btcf/loot_tables/blocks/infested_chiseled_stone_brick.json
 src/main/resources/data/btcf/loot_tables/blocks/infested_chiseled_white_stone_brick.json
@@ -2690,9 +2668,6 @@ src/main/resources/data/btcf/loot_tables/blocks/legacy_candle_block.json
 src/main/resources/data/btcf/loot_tables/blocks/legacy_fertilized_farmland.json
 src/main/resources/data/btcf/loot_tables/blocks/legacy_stone_and_oak_corner.json
 src/main/resources/data/btcf/loot_tables/blocks/legacy_stone_and_oak_siding.json
-src/main/resources/data/btcf/loot_tables/blocks/lens.json
-src/main/resources/data/btcf/loot_tables/blocks/light_block_off.json
-src/main/resources/data/btcf/loot_tables/blocks/light_block_on.json
 src/main/resources/data/btcf/loot_tables/blocks/light_blue_candle.json
 src/main/resources/data/btcf/loot_tables/blocks/light_blue_vase.json
 src/main/resources/data/btcf/loot_tables/blocks/light_blue_wool_slab.json
@@ -2743,7 +2718,6 @@ src/main/resources/data/btcf/loot_tables/blocks/magenta_candle.json
 src/main/resources/data/btcf/loot_tables/blocks/magenta_vase.json
 src/main/resources/data/btcf/loot_tables/blocks/magenta_wool_slab.json
 src/main/resources/data/btcf/loot_tables/blocks/milk_fluid.json
-src/main/resources/data/btcf/loot_tables/blocks/millstone.json
 src/main/resources/data/btcf/loot_tables/blocks/mining_charge.json
 src/main/resources/data/btcf/loot_tables/blocks/mossy_cobbled_deepslate.json
 src/main/resources/data/btcf/loot_tables/blocks/mossy_cobbled_deepslate_wall.json
@@ -2829,7 +2803,6 @@ src/main/resources/data/btcf/loot_tables/blocks/sandstone_pedestal.json
 src/main/resources/data/btcf/loot_tables/blocks/sandstone_siding.json
 src/main/resources/data/btcf/loot_tables/blocks/sandstone_table.json
 src/main/resources/data/btcf/loot_tables/blocks/sandstone_wall.json
-src/main/resources/data/btcf/loot_tables/blocks/saw.json
 src/main/resources/data/btcf/loot_tables/blocks/screw_pump.json
 src/main/resources/data/btcf/loot_tables/blocks/slats_pane.json
 src/main/resources/data/btcf/loot_tables/blocks/smoldering_log.json
@@ -2878,7 +2851,6 @@ src/main/resources/data/btcf/loot_tables/blocks/stone_wall.json
 src/main/resources/data/btcf/loot_tables/blocks/sugar_cane.json
 src/main/resources/data/btcf/loot_tables/blocks/sugar_cane_roots_block.json
 src/main/resources/data/btcf/loot_tables/blocks/thatch.json
-src/main/resources/data/btcf/loot_tables/blocks/turntable.json
 src/main/resources/data/btcf/loot_tables/blocks/uncooked_bread_block.json
 src/main/resources/data/btcf/loot_tables/blocks/uncooked_cake_block.json
 src/main/resources/data/btcf/loot_tables/blocks/uncooked_cookies_block.json

@@ -149,7 +149,8 @@ EXPR = {
     "enter_end_root": ev("dimension_travel", {"dimension": "minecraft:the_end"}),
     "exploded_with_blasting_oil": ev("player_death", {"source": "btcf:blasting_oil"}),
     "make_packed_earth": ev("piston_pack", {"block": "btcf:packed_earth"}),
-    "craft_nether_plant": {"items": ["btcf:nether_groth_spores", "btcf:nether_plant"]},
+    # BTW also accepts aestheticVegetation metadata 2; no registered btcf item matches it (variant not expanded), so only the spores count.
+    "craft_nether_plant": {"items": ["btcf:nether_groth_spores"]},
     "traded_with_butcher": ev("villager_trade", {"profession": "btcf:butcher"}),
     "max_level_butcher": ev("villager_trade", {"profession": "btcf:butcher", "level": {"min": 5}}),
     "traded_with_priest": ev("villager_trade", {"profession": "btcf:priest"}),
@@ -162,14 +163,15 @@ EXPR = {
     "max_level_farmer": ev("villager_trade", {"profession": "btcf:farmer", "level": {"min": 5}}),
     "make_companion_cube": ev("entity_eaten_by_block_dispenser", {"entity": "minecraft:wolf"}),
     "make_companion_slab": {"items": ["btcf:companion_slab"]},
-    "get_runed_skull": {"items": ["btcf:runed_skull"]},
+    # Item.SKULL metadata 1 is the wither skeleton skull in 1.6.4 (inferred); metadata 5 (infused) has no 1.20.1 item yet.
+    "get_runed_skull": {"items": ["minecraft:wither_skeleton_skull"]},
     "get_infused_skull": {"items": ["btcf:infused_skull"]},
     "max_infernal_enchant": ev("infernal_enchant", {"max_power": "true"}),
     "max_steel_beacon": ev("beacon", {"effect": "btcf:spawn_anchor", "level": {"min": 4}}),
     "steel_beacon_respawn_across_dimensions": ev("steel_beacon_respawn", {"cross_dimension": "true"}),
     "possess_entity_with_death": ev("possession", {"source": "btcf:death"}),
     "possess_wolf": ev("possession", {"entity": "minecraft:wolf"}),
-    "possess_squid_with_wolf": ev("possession", {"entity": "btcf:squid", "source": "minecraft:wolf"}),
+    "possess_squid_with_wolf": ev("possession", {"entity": "minecraft:squid", "source": "minecraft:wolf"}),
     "possess_chicken": ev("possession", {"entity": "minecraft:chicken"}),
     "possess_cow": ev("possession", {"entity": "minecraft:cow"}),
     "cow_mutant_birth": ev("cow_mutant_birth"),
@@ -200,7 +202,19 @@ def snake(s):
     return s.lower()
 
 def load_overrides():
-    return json.loads(OVERRIDES.read_text()) if OVERRIDES.exists() else {}
+    """Hand overrides plus the ids other threads registered under a different name (btcf_registry/external.json,
+    e.g. BTWBlocks.unlitCampfire -> btcf:campfire, BTWItems.windMillBlade -> btcf:sail). Hand overrides win."""
+    out = {}
+    ext = ROOT / "src/main/resources/btcf_registry/external.json"
+    if ext.exists():
+        e = json.loads(ext.read_text())
+        for kind, prefix in (("blocks", "BTWBlocks."), ("items", "BTWItems.")):
+            for row in e.get(kind, []):
+                if row.get("bw") and row.get("id"):
+                    out[prefix + row["bw"]] = "btcf:" + row["id"]
+    if OVERRIDES.exists():
+        out.update(json.loads(OVERRIDES.read_text()))
+    return out
 
 def registered_names():
     """Names passed to `.register("name"` anywhere in src/main/java: if a btcf item/block of that name exists, icons use it."""

@@ -119,11 +119,16 @@ EXTERNAL_BLOCKS = {
     "cauldron": "heat", "crucible": "heat", "soulforge": "heat",
     "unlitCampfire": "heat", "smallCampfire": "heat", "mediumCampfire": "heat", "largeCampfire": "heat",
     "idleOven": "heat", "burningOven": "heat", "idleLooseOven": "heat", "burningLooseOven": "heat",
+    # powered machines (package machine): their own classes, block entities, models and textures
+    "millstone": "machine", "saw": "machine", "turntable": "machine", "hopper": "machine", "blockDispenser": "machine",
+    "detectorBlock": "machine", "detectorLogic": "machine", "glowingDetectorLogic": "machine", "lens": "machine",
+    "buddyBlock": "machine", "lightBlockOff": "machine", "lightBlockOn": "machine",
 }
 # external block registry ids that differ from snake(BTW name)
 EXTERNAL_REG = {"axlePowerSource": "powered_axle", "ropeBlock": "rope", "unlitCampfire": "campfire", "smallCampfire": "campfire",
                 "mediumCampfire": "campfire", "largeCampfire": "campfire", "idleOven": "oven", "burningOven": "oven",
-                "idleLooseOven": "loose_oven", "burningLooseOven": "loose_oven"}
+                "idleLooseOven": "loose_oven", "burningLooseOven": "loose_oven",
+                "glowingDetectorLogic": "detector_logic", "lightBlockOff": "light_block", "lightBlockOn": "light_block"}
 # ids of variant blocks that other threads already register (worldgen: deep strata stone and the deep ores)
 VARIANT_EXTERNAL = {"deep_strata_stone": "worldgen"}
 EXTERNAL_ITEMS = {"gear": "power", "waterWheel": "power", "windMill": "power", "verticalWindMill": "power",
@@ -316,9 +321,8 @@ def crop_loot(n):
     c = GD.CROPS.get(n)
     cond = [{"condition": "minecraft:survives_explosion"}]
     if c:
-        cond.append({"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {"age": str(c["full"])}})
-        if c["full"] < 7:  # the block never reaches age 7, so the growth stops at "full" and ages above it do not exist
-            cond[-1]["properties"] = {"age": str(c["full"])}
+        if not c.get("always"):
+            cond.append({"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {"age": str(c["full"])}})
     drops = (c or GD.SINGLE_PLANTS[n])["drops"]
     pools = []
     for item, count, chance in drops:
@@ -583,7 +587,7 @@ def expand_block_variants(out, by_rec, by_name):
             sp["bad_break"] = [{"item": i, "count": c} for i, c in bb]
         if sp["name"] in GD.FIXED:
             sp["fixed_drops"] = [{"item": i, "count": c} for i, c in GD.FIXED[sp["name"]]]
-        if sp["name"].startswith(GD.NOTHING_PREFIX):
+        if sp["name"].startswith(GD.NOTHING_PREFIX) or sp["name"] in GD.NOTHING:
             sp["no_drops"] = True
     names = [sp["name"] for sp in kept + extras]
     dup = sorted({n for n in names if names.count(n) > 1})
@@ -943,7 +947,7 @@ def main():
                 if ":" not in d["item"] and d["item"] not in known:
                     raise SystemExit("drop rule of %s names unknown item %s" % (b["name"], d["item"]))
     for n in GD.BAD_BREAK:
-        if n not in {b["name"] for b in blocks}:
+        if n not in {b["name"] for b in blocks} | {e["id"] for e in EXTERNAL_REPORT["blocks"]}:
             raise SystemExit("bad-break rule for unknown block " + n)
     if check:
         cb = json.load(open(os.path.join(SPEC_DIR, "blocks.json")))

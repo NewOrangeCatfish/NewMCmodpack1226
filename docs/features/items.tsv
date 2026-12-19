@@ -50,7 +50,7 @@ done	BTW Items	item.fcItemPadding.name	Padding	other
 done	BTW Items	item.fcItemFilament.name	Filament	other
 done	BTW Items	item.fcItemRedstoneEye.name	Redstone Eye	building-aesthetic
 done	BTW Items	item.fcItemUrn.name	Urn	other
-wip	BTW Items	item.fcItemUrnSoul.name	Soul Urn	nether-end-magic
+needs-playtest	BTW Items	item.fcItemUrnSoul.name	Soul Urn	nether-end-magic
 wip	BTW Items	item.fcItemEggPoached.name	Poached Egg	farming-food
 done	BTW Items	item.fcItemPotash.name	Potash	materials-metals
 wip	BTW Items	item.fcItemSoap.name	Soap	other
@@ -67,7 +67,7 @@ wip	BTW Items	item.fcItemHatchetRefined.name	Refined Axe	tools-weapons-armor
 wip	BTW Items	item.fcItemNetherSludge.name	Nether Sludge	nether-end-magic
 wip	BTW Items	item.fcItemBrickNether.name	Nether Brick	nether-end-magic
 wip	BTW Items	item.fcItemTuningFork.name	Tuning Fork	other
-wip	BTW Items	item.fcItemScrollArcane.name	Arcane Scroll	nether-end-magic
+needs-playtest	BTW Items	item.fcItemScrollArcane.name	Arcane Scroll	nether-end-magic
 wip	BTW Items	item.fcItemCandle.name	Candle	building-aesthetic
 wip	BTW Items	item.fcItemSporesNetherGroth.name	Nether Groth Spores	nether-end-magic
 wip	BTW Items	item.fcItemMould.name	Mould	other
@@ -78,7 +78,7 @@ done	BTW Items	item.fcItemEggFried.name	Fried Egg	farming-food
 done	BTW Items	item.fcItemScrew.name	Screw	mechanical-power
 wip	BTW Items	item.fcItemArrowRotten.name	Rotted Arrow	tools-weapons-armor
 done	BTW Items	item.fcItemOcularOfEnder.name	Ocular of Ender	nether-end-magic
-done	BTW Items	item.fcItemEnderSpectacles.name	Ender Spectacles	nether-end-magic
+needs-playtest	BTW Items	item.fcItemEnderSpectacles.name	Ender Spectacles	nether-end-magic
 done	BTW Items	item.fcItemStake.name	Stake	other
 done	BTW Items	item.fcItemBrimstone.name	Brimstone	nether-end-magic
 done	BTW Items	item.fcItemNitre.name	Nitre	materials-metals
@@ -160,9 +160,9 @@ wip	BTW Items	item.fcItemStone.deepslate.name	Loose Deepslate Rock	building-aest
 wip	BTW Items	item.fcItemStone.blackstone.name	Loose Blackstone Rock	building-aesthetic
 wip	BTW Items	item.fcItemWhiteStone.name	Loose White Stone Rock	building-aesthetic
 wip	BTW Items	item.fcItemChiselStone.name	Sharp Stone	tools-weapons-armor
-wip	BTW Items	item.fcItemClub.name	Wood Club	tools-weapons-armor
-wip	BTW Items	item.fcItemFireStarterSticks.name	Fire Plough	other
-wip	BTW Items	item.fcItemFireStarterBow.name	Bow Drill	tools-weapons-armor
+done	BTW Items	item.fcItemClub.name	Wood Club	tools-weapons-armor
+done	BTW Items	item.fcItemFireStarterSticks.name	Fire Plough	other
+done	BTW Items	item.fcItemFireStarterBow.name	Bow Drill	tools-weapons-armor
 wip	BTW Items	item.fcItemChunkIronOre.name	Chunk of Iron Ore	materials-metals
 done	BTW Items	item.fcItemPileIronOre.name	Pile of Iron Ore	materials-metals
 wip	BTW Items	item.fcItemChiselIron.name	Iron Chisel	tools-weapons-armor
@@ -172,7 +172,7 @@ wip	BTW Items	item.fcItemWickerPiece.name	Wicker	farming-food
 wip	BTW Items	item.fcItemKnittingNeedles.name	Knitting Needles	other
 wip	BTW Items	item.fcItemKnitting.name	Knitting	other
 wip	BTW Items	item.fcItemWoolKnit.name	Wool Knit	materials-metals
-wip	BTW Items	item.fcItemClubBone.name	Bone Club	tools-weapons-armor
+done	BTW Items	item.fcItemClubBone.name	Bone Club	tools-weapons-armor
 wip	BTW Items	item.fcItemMeatCured.name	Cured Meat	farming-food
 done	BTW Items	item.fcItemMetalFragment.name	Metal Fragment	other
 done	BTW Items	item.fcItemPileClay.name	Pile of Clay	materials-metals
@@ -214,18 +214,18 @@ wip	BTW Complex Items	item.fcItemBark.spruce.name	Spruce Bark	other
 wip	BTW Complex Items	item.fcItemBark.birch.name	Birch Bark	other
 wip	BTW Complex Items	item.fcItemBark.jungle.name	Jungle Bark	other
 wip	BTW Complex Items	item.fcItemBark.bloodwood.name	Blood Bark	nether-end-magic
-missing	Vanilla Items Renamed	item.cauldron.name	Cistern	machines-processing
-missing	Vanilla Items Renamed	item.mushroomStew.name	Cream of Mushroom	farming-food
-missing	Vanilla Items Renamed	item.enchantedBook.name	Ancient Manuscript	nether-end-magic
-missing	Vanilla Items Renamed	item.fireworks.name	Damp Firework	other
+done	Vanilla Items Renamed	item.cauldron.name	Cistern	machines-processing
+done	Vanilla Items Renamed	item.mushroomStew.name	Cream of Mushroom	farming-food
+done	Vanilla Items Renamed	item.enchantedBook.name	Ancient Manuscript	nether-end-magic
+done	Vanilla Items Renamed	item.fireworks.name	Damp Firework	other
 done	Vanilla Items Renamed	item.stick.name	Shaft	other
-missing	Vanilla Items Renamed	item.fermentedSpiderEye.name	Venom Sac	mobs-world
-missing	Vanilla Items Renamed	item.dyePowder.brown.name	Cocoa Powder	farming-food
-missing	Vanilla Items Renamed	item.skull.wither.name	Runed Skull	nether-end-magic
+done	Vanilla Items Renamed	item.fermentedSpiderEye.name	Venom Sac	mobs-world
+done	Vanilla Items Renamed	item.dyePowder.brown.name	Cocoa Powder	farming-food
+done	Vanilla Items Renamed	item.skull.wither.name	Runed Skull	nether-end-magic
 missing	Vanilla Items Renamed	item.skull.infused.name	Infused Skull	nether-end-magic
 missing	Vanilla Items Renamed	item.wheat.name	Old Wheat	farming-food
 missing	Vanilla Items Renamed	item.seeds.name	Old Seeds	farming-food
 missing	Vanilla Items Renamed	item.carrots.name	Old Carrot	farming-food
-missing	Vanilla Items Renamed	item.fishRaw.name	Raw Fish	farming-food
-missing	Vanilla Items Renamed	item.fishCooked.name	Cooked Fish	farming-food
-missing	Vanilla Items Renamed	item.shears.name	Iron Shears	tools-weapons-armor
+done	Vanilla Items Renamed	item.fishRaw.name	Raw Fish	farming-food
+done	Vanilla Items Renamed	item.fishCooked.name	Cooked Fish	farming-food
+done	Vanilla Items Renamed	item.shears.name	Iron Shears	tools-weapons-armor

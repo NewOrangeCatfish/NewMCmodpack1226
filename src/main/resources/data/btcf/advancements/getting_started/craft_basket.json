@@ -2,7 +2,7 @@
   "parent": "btcf:getting_started/craft_wicker",
   "display": {
     "icon": {
-      "item": "minecraft:bamboo"
+      "item": "btcf:wicker_basket"
     },
     "title": {
       "translate": "advancements.btcf.getting_started.craft_basket.title"
