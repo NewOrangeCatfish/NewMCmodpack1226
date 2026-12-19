@@ -1,0 +1,67 @@
+package io.github.neworangecatfish.btcf.nightmare;
+
+import io.github.neworangecatfish.btcf.config.BtcfConfig;
+import io.github.neworangecatfish.btcf.core.nightmare.NightmareRules;
+import io.github.neworangecatfish.btcf.core.nightmare.NightmareStage;
+import io.github.neworangecatfish.btcf.spawn.WorldProgressData;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+
+/**
+ * Server-side Nightmare Mode state: the current stage and event flags. Refreshed every 32 ticks by
+ * {@link NightmareEvents}; mob scaling reads it when a mob spawns. Tests may force values with the {@code force*} methods.
+ */
+public final class NightmareState {
+    private static volatile NightmareStage stage = NightmareStage.PRE_HARDMODE;
+    private static volatile boolean bloodMoon;
+    private static volatile boolean eclipse;
+    private static volatile Boolean forcedEnabled;
+
+    private NightmareState() {}
+
+    public static boolean enabled() {
+        Boolean f = forcedEnabled;
+        return f != null ? f : BtcfConfig.nightmareEnabled();
+    }
+
+    public static NightmareStage stage() {
+        return stage;
+    }
+
+    public static boolean bloodMoon() {
+        return bloodMoon;
+    }
+
+    public static boolean eclipse() {
+        return eclipse;
+    }
+
+    /** Stage from the milestones stored with the world. */
+    public static NightmareStage stageOf(MinecraftServer server) {
+        WorldProgressData w = WorldProgressData.get(server);
+        return NightmareStage.of(w.netherReached, w.witherSummoned || w.endReached, w.dragonDefeated);
+    }
+
+    /** Recomputes stage and event flags from the world. Returns true when the stage changed. */
+    public static boolean refresh(MinecraftServer server) {
+        ServerLevel overworld = server.overworld();
+        NightmareStage next = stageOf(server);
+        boolean changed = next != stage;
+        stage = next;
+        long t = overworld.getDayTime();
+        bloodMoon = NightmareRules.isBloodMoon(next, overworld.dimension() == Level.OVERWORLD, t, overworld.getMoonPhase(), BtcfConfig.nightmareBloodmare());
+        eclipse = NightmareRules.isEclipse(next, t);
+        return changed;
+    }
+
+    public static void forceEnabled(Boolean value) {
+        forcedEnabled = value;
+    }
+
+    public static void force(NightmareStage s, boolean blood, boolean eclipseOn) {
+        stage = s;
+        bloodMoon = blood;
+        eclipse = eclipseOn;
+    }
+}

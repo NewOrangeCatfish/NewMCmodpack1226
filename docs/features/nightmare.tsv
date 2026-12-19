@@ -1,119 +1,119 @@
-id	source	area	rule	numbers_or_detail	evidence	tier	dev_status	note
-nm001	NM	engine	World progress stages: pre-hardmode, hardmode (Nether portal lit), endgame (Wither killed), post-dragon (Dragon killed)	4 stages; every mob stat below scales on them	(read) README, Modrinth, pastebin	T1	partial	dev has WorldProgressData nether/wither/end flags used by hardcore spawn only; no dragon-killed flag, nothing scales mobs
-nm002	MEA	engine	World difficulty level rises at first Nether portal, first Wither summoned, first End portal activated; affects hostile health and other attributes	3 steps (MEA 0.2.0)	(read) MEA releases	T1	partial	same flags as above; MEA uses summoned/activated, NM uses killed: unify, config choice
-nm003	NM	engine	Hostile mob cap rises with progress	90 vanilla -> 105 -> 115 -> 130 -> 140 (BTW base from worldgen thread: 90)	(read) pastebin	T1	missing	
-nm004	NM	engine	Player spawns at night (world starts at night)		(read) Modrinth	T1	missing	
-nm005	NM	engine	On death: lightning strikes and the player's items explode		(read) Modrinth, pastebin	T2	missing	interacts with BTW death drops (mystery meat, head); needs a rule for item loss vs hardcore spawn
-nm006	NM	engine	Golden apples stack to 1; food and potions stack to 16 after the Dragon		(read) pastebin	T3	missing	
-nm007	NM	engine	Mobs regenerate health naturally, faster than the player		(read) Modrinth	T2	missing	
-nm008	NM	engine	Mob aggro radius up to 48 blocks (about 3x vanilla); mobs see through walls (sense through opaque blocks)	48 blocks max; MEA: sneaking shrinks range, mobs ignore transparent blocks (glass, leaves) for sight, cannot see behind unless very close, do not stare at nearest player	(read) Modrinth, MEA releases 0.1.3 to 0.1.4	T1	missing	
-nm009	NM	engine	Dynamic difficulty: mobs get stronger as world progresses (health, speed, reach, accuracy)	Skeleton health 16 -> 22 -> 28 -> 34 by stage (pastebin); MEA base skeleton 12	(read) pastebin, README	T1	missing	exact per-mob numbers (unknown) beyond those listed
-nm010	NM	engine	Mobs with held tools get longer melee reach		(read) MEA README	T2	missing	
-nm011	NM	engine	Mobs drop more XP as the world progresses; enchanting costs about 30 percent less XP		(read) NM 1.1.5	T3	missing	
-nm012	NM	engine	Some damage sources ignore armor and drain hunger	which sources (unknown)	(read) NM 1.1.5	T3	missing	
-nm013	NM	engine	Random Events system	which events (unknown)	(read) NM 1.1.5	T3	missing	
-nm014	NM	engine	Nether portal grace and multiplayer: Blood Moon starts only when all online players drink a Crimson Bottle (multiplayer sync)		(read) NM 1.1.6	T4	missing	
-nm015	NM	event	Blood Moon: every second full moon after the Nether is activated (night 25 then every 16 nights per pastebin); mobs buffed, spawn on any block, break blocks faster; drops blood orbs	blood moon exclusion radius 5 blocks (was 8); zombies break blocks faster	(read) README, pastebin, NM 1.1.5, 1.1.5a	T1	missing	
-nm016	NM	event	Blood Moon red screen tint, next-moon helper HUD	configs Bloodmoon Colors, Blood Moon Helper	(read) wiki Configurations	T4	missing	
-nm017	NM	event	Gloom nights: after the Wither falls every night is a Gloom night; steel becomes minable		(read) Modrinth	T1	partial	BTW gloom exists; the every-night rule is missing
-nm018	NM	event	Solar Eclipse every second day after both Dragons fall; eclipse mobs and loot		(read) Modrinth, pastebin	T2	missing	
-nm019	NM	event	Day of Reckoning also spawns wither skeletons and regular overworld mobs		(read) NM 1.1.5a	T3	missing	needs Day of Reckoning definition (unknown)
-nm020	NM	event	Hell event spawn tables (Nether)		(read) NM 1.1.5a fixes	T4	missing	(unknown) contents
-nm021	NM	mob	New mob: Fire Creeper	faster, shorter fuse, fire explosion	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm022	NM	mob	New mob: Shadow Zombie	hardmode, teleports to players, immune to fall damage, suffocation, arrows, knockback	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm023	NM	mob	New mob: Blood Zombie	gloom nights only, unlimited seek range, fast block breaking, drops raw meat	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm024	NM	mob	New mob: Nightmare Merchant	trader, unlocks trades after Dragons, eclipse	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm025	NM	mob	New mob: Bloodwither	final boss: 8 random attacks, 3 phases of 500 HP each, drops Star of the Blood God	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm026	NM	mob	New mob: Falling Chicken		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm027	NM	mob	New mob: Wither Minion		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm028	NM	mob	New mob: Fire Spider		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm029	NM	mob	New mob: Stone Zombie		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm030	NM	mob	New mob: Obsidian Creeper		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm031	NM	mob	New mob: Supercritical Creeper		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm032	NM	mob	New mob: Black Widow Spider		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm033	NM	mob	New mob: Radioactive Enderman		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm034	NM	mob	New mob: Dung Creeper		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm035	NM	mob	New mob: Lightning Creeper		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm036	NM	mob	New mob: Wandering Trader		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm037	NM	mob	New mob: Blood Moon Skeleton		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm038	NM	mob	New mob: Drowned		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm039	NM	mob	New mob: Inferno		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm040	NM	mob	New mob: Obsidian Fish		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm041	NM	mob	New mob: Creeper Ghast		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm042	NM	mob	New mob: The Twins (two dragons)	two dragons replace the End boss; after both fall eclipse starts	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm043	NM	mob	New mob: Mush Worm	mushroom island, spawns only from red mushrooms, no silverfish spread	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm044	NM	mob	New mob: Glitch Creeper	kicks the player from the world, harmless	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm045	NM	mob	New mob: Sticky Creeper	low HP, makes players drop held item	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm046	NM	mob	New mob: Void Creeper	black hole then explosion	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm047	NM	mob	New mob: Lightning Skeleton	lightning arrows, more common in storms	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm048	NM	mob	New mob: Baby zombie	1 in 32 zombies, keeps abilities and tools (MoreVariants)	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm049	NM	mob	New mob: Zombie variants: cave raider, piglin, crystalhead, tank	named in pastebin, details (unknown)	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	missing	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-nm050	NM	mob-rule	Creepers leap at the player before exploding; explode from farther away as progress advances, no line of sight needed, larger blasts	explosion range grows per stage	(read) NM changelogs	T2	missing	
-nm051	NM	mob-rule	Zombies have longer reach, lunge, break blocks; digging speed builds up while breaking and fades; zombie variant system	1.1.4, 1.1.6	(read) NM changelogs	T2	missing	
-nm052	NM	mob-rule	Skeletons: faster, shoot from farther, jumpshot	health scaling above	(read) NM changelogs	T2	missing	
-nm053	NM	mob-rule	Spiders: faster, poison then food poisoning; aggro radius grows with progress	1.1.5a	(read) NM changelogs	T2	missing	
-nm054	NM	mob-rule	Squids fire tentacles through walls: 8 block range, teleport the player	dev has squid hunt (BTW), not through walls	(read) NM changelogs	T2	missing	
-nm055	NM	mob-rule	Witches faster and throw Ender pearls		(read) NM changelogs	T2	missing	
-nm056	NM	mob-rule	Endermen teleport the player; gloom grows fast near them (MEA)		(read) NM changelogs	T2	missing	
-nm057	NM	mob-rule	Ghasts fire slower and smaller explosions before Hardmode	1.1.4	(read) NM changelogs	T2	missing	
-nm058	NM	mob-rule	Zombie pigmen attack players wearing gold armor, gold armor only reduces aggro range; swords give longer reach; sight range +2 blocks without gold armor	1.1.1, 1.1.4, 1.1.6	(read) NM changelogs	T2	missing	
-nm059	NM	mob-rule	Wither: takes at most 20 damage per hit, spawns wither skeletons, fully heals once for a second phase; killing it starts endgame	pastebin	(read) NM changelogs	T2	missing	
-nm060	NM	mob-rule	Wither skeletons spawn lower in the overworld (height limit 50 -> 30)	1.1.1	(read) NM changelogs	T2	missing	
-nm061	NM	mob-rule	Mooshrooms stronger and cannot be milked; mycelium no longer blocks mob spawning; brown mushroom moved to Hardmode	1.1.4	(read) NM changelogs	T2	missing	
-nm062	NM	mob-rule	Nether mob spawners have much higher explosion resistance; sticky creeper spawn rate reduced	1.1.6	(read) NM changelogs	T2	missing	
-nm063	NM	mob-rule	Villagers can be lured and bred with refined diamond ingots	dev already has diamond breeding (BTW)	(read) NM changelogs	T2	have	
-nm064	NM	item	Bandage (early-game healing item)	new texture 1.1.5a	(read) NM changelogs	T3	missing	
-nm065	NM	item	Knitting Needles	QoL	(read) NM changelogs	T3	missing	
-nm066	NM	item	Road and Asphalt blocks	late-game QoL	(read) NM changelogs	T3	missing	
-nm067	NM	item	Blood Ingot, Blood orbs; blood armor and tools	craftable from blood orbs	(read) NM changelogs	T3	missing	
-nm068	NM	item	Blood Ingot Block (beacon Strength I-IV) and Refined Diamond Block (beacon Speed I-IV); mined with diamond pickaxe	1.1.5a, 1.1.6	(read) NM changelogs	T3	missing	
-nm069	NM	item	Star of the Blood God (trade item)		(read) NM changelogs	T3	missing	
-nm070	NM	item	Crimson Bottle (triggers Blood Moon)		(read) NM changelogs	T3	missing	
-nm071	NM	item	Flint and Steel needs 2 flint and 3 nuggets, comes after the crafting table; raw and cooked crops heal much less food	1.1.4	(read) NM changelogs	T3	missing	
-nm072	NM	item	Anvil repairs cost less XP; cement spreads twice as fast	1.1.1	(read) NM changelogs	T3	missing	
-nm073	NM	item	Dragon vessel holds up to 100,000 XP, keeps overflow, ejects more XP when broken, hopper XP faster	1.1.6	(read) NM changelogs	T3	missing	
-nm074	NM	item	Empty planter and potion recipes added; vine trap and carpet recipes restored	1.1.5, 1.1.6	(read) NM changelogs	T3	missing	
-nm075	NM	item	Arrows cannot be duplicated via Infinity bow and crucible smelting	1.1.6	(read) NM changelogs	T3	missing	
-nm076	NM	achievements	100+ Nightmare Mode achievements in 5 tabs (Getting Started about 40, Iron Age about 70, Automation about 60, End Game about 50, Extras)	owner says use these; names (unknown)	(read) wiki Achievements	T4	missing	wiki page partly read; per-achievement list needs a second read
-nm077	NM	trade	Nightmare Merchant and Wandering Trader trades; Fast Villagers config resets trades 4 times a day		(read) wiki Trading (not read), configs	T4	missing	
-nm078	NM	config	Challenge config: More Variants	off	(read) wiki Configurations	T5	missing	
-nm079	NM	config	Challenge config: Evolved Mobs	off	(read) wiki Configurations	T5	missing	
-nm080	NM	config	Challenge config: Buffed Squids	off	(read) wiki Configurations	T5	missing	
-nm081	NM	config	Challenge config: NITE	off; 3 hearts and shanks	(read) wiki Configurations	T5	missing	
-nm082	NM	config	Challenge config: Dark Stormy Night	off	(read) wiki Configurations	T5	missing	
-nm083	NM	config	Challenge config: No Skybases	off; logs and planks have gravity	(read) wiki Configurations	T5	missing	
-nm084	NM	config	Challenge config: Cancer Mode	off	(read) wiki Configurations	T5	missing	
-nm085	NM	config	Challenge config: Real Time	off; 12 real hours per day, hardmode day 3, endgame day 5	(read) wiki Configurations	T5	missing	
-nm086	NM	config	Challenge config: Total Eclipse	off	(read) wiki Configurations	T5	missing	
-nm087	NM	config	Challenge config: Bloodmare	off	(read) wiki Configurations	T5	missing	
-nm088	NM	config	Challenge config: Magic Monsters	off	(read) wiki Configurations	T5	missing	
-nm089	NM	config	Challenge config: Unkillable Mobs	off	(read) wiki Configurations	T5	missing	
-nm090	NM	config	Challenge config: NoHit	off	(read) wiki Configurations	T5	missing	
-nm091	NM	config	Challenge config: Horde Mode	named in pastebin	(read) wiki Configurations	T5	missing	
-nm092	NM	config	QoL config: Perfect Start (day 2, brick oven, axe, 6 shanks)		(read) wiki Configurations	T5	missing	
-nm093	NM	config	QoL config: Extra Armor (cheap armor set)		(read) wiki Configurations	T5	missing	
-nm094	NM	config	QoL config: Full Bright (does not bypass gloom)		(read) wiki Configurations	T5	missing	
-nm095	NM	config	QoL config: Fast Villagers		(read) wiki Configurations	T5	missing	
-nm096	NM	config	QoL config: Date Timer		(read) wiki Configurations	T5	missing	
-nm097	NM	config	QoL config: Real Timer		(read) wiki Configurations	T5	missing	
-nm098	NM	config	QoL config: Config on HUD		(read) wiki Configurations	T5	missing	
-nm099	NM	config	QoL config: Potion Particles		(read) wiki Configurations	T5	missing	
-nm100	NM	config	QoL config: Fishing Alerts		(read) wiki Configurations	T5	missing	
-nm101	MEA	mob-rule	MEA zombie	max health 20 -> 16; break certain blocks by held item with cooldown; sometimes sense through opaque blocks; die in sunlight -> skeleton with half health	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm102	MEA	mob-rule	MEA skeleton	max health 20 -> 12 (16 -> 12 in 0.2.0); faster; do not burn; sometimes melee weapon or wither skeleton low Y after first portal; predict target; keep distance; flee at low health; target villagers; break burning torches in distance order; flee explosions; bow durability limited and restored at portal and wither; fewer bones	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm103	MEA	mob-rule	MEA creeper	fuse 1.5 s -> 1.25 s (shorter after first portal); sometimes charged after first portal; explode from centre; shears trigger them; explode when hit by explosions; keep fusing when sight blocked	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm104	MEA	mob-rule	MEA witch	faster; predictive potion throwing; keep distance; target villagers; flee explosions	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm105	MEA	mob-rule	MEA spider	positive potion effect often after first portal; cobwebs hard to turn	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm106	MEA	mob-rule	MEA slime	core slime on split: pulls nearby slimes and merges	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm107	MEA	mob-rule	MEA silverfish	infested stone in all biomes, more at depth; split in two with half health when hit	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm108	MEA	mob-rule	MEA zombie pigman	break blocks like zombies; summon others when creatures get close	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm109	MEA	mob-rule	MEA magma cube	small ones melt to lava on death; regenerate in lava	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm110	MEA	mob-rule	MEA blaze	fireballs explode after first wither	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm111	MEA	mob-rule	MEA ghast	translucent; arrows and throwables pass; only fireballs and magic hurt; larger explosions after first wither	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm112	MEA	mob-rule	MEA wither	follow from farther, summon wither skeletons above half health, dash below half health, more dashing above Y 256, more knockback	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm113	MEA	mob-rule	MEA enderman	teleport their target when unreachable; gloom grows near them; not into the void (0.3.1-fix)	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm114	MEA	mob-rule	MEA ender dragon	hit crystals become dried and cannot heal, crystal revenge lightning, crystals recharge dried ones, proximity raises gloom	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm115	MEA	mob-rule	MEA spawner	breaking one curses nearby players with negative potions; summoned mobs drop no loot	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm116	MEA	mob-rule	MEA passive	villagers and pigs flee explosions; pigs and cows counterattack; cows protect herd mates in view; squid head-crab locks first-person view; animals panic when pushed; longer attack reach and more damage for animals	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm117	MEA	mob-rule	MEA villager rep	attacking villagers lowers reputation; low reputation blocks trading	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
-nm118	MEA	mob-rule	MEA all mobs	hostile max health rises after first portal and first wither; groups spawn more after first End portal (group spawn removed in 0.2.2-fix, so effect (unknown))	(read) MEA README and releases	T2	missing	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+status	id	source	area	rule	numbers_or_detail	evidence	tier	note
+wip	nm001	NM	engine	World progress stages: pre-hardmode, hardmode (Nether portal lit), endgame (Wither killed), post-dragon (Dragon killed)	4 stages; every mob stat below scales on them	(read) README, Modrinth, pastebin	T1	ported: NightmareStage, dragon flag in WorldProgressData, mob scaling in 4 stages (JUnit + GameTest ran); eclipse and variant effects not yet
+wip	nm002	MEA	engine	World difficulty level rises at first Nether portal, first Wither summoned, first End portal activated; affects hostile health and other attributes	3 steps (MEA 0.2.0)	(read) MEA releases	T1	same flags as above; MEA uses summoned/activated, NM uses killed: unify, config choice
+done	nm003	NM	engine	Hostile mob cap rises with progress	100 -> 110 -> 120 -> 130 (read: NM source EnumCreatureTypeMixin; the 105/115/130/140 in the guide is the older value)	(read) pastebin	T1	ported: NightmareEvents.applyCap, GameTest monsterCapFollowsTheStage (ran)
+wip	nm004	NM	engine	Player spawns at night (world starts at night)	new world starts at tick 18000 (read: NM WorldInfoMixin)	(read) Modrinth	T1	ported: startAtNight tested (ran); the ServerStarted wiring is untested (unknown)
+missing	nm005	NM	engine	On death: lightning strikes and the player's items explode	lightning at the death spot, explosion power 3.0 with fire at the player position (read: NM EntityPlayerMPMixin, hostile difficulty only)	(read) Modrinth, pastebin	T2	numbers now known, not ported (needs the item-loss design with BTW death drops)
+missing	nm006	NM	engine	Golden apples stack to 1; food and potions stack to 16 after the Dragon		(read) pastebin	T3	
+missing	nm007	NM	engine	Mobs regenerate health naturally, faster than the player	1 hp every 120 - 10*stage ticks if 140 ticks since last attack (read: NM EntityMobMixin; guarded by isRemote in the source, so it may be client-only; verify in game)	(read) Modrinth	T2	
+missing	nm008	NM	engine	Mob aggro radius up to 48 blocks (about 3x vanilla); mobs see through walls (sense through opaque blocks)	skeleton follow range floor(20+1.5p), 24 on Blood Moon (ported); other mobs 24 to 48 (unknown per mob)	(read) Modrinth, MEA releases 0.1.3 to 0.1.4	T1	
+wip	nm009	NM	engine	Dynamic difficulty: mobs get stronger as world progresses (health, speed, reach, accuracy)	zombie 20+6p, skeleton 16+7p, wither skeleton 24+4p, creeper 20+6p, spider 13+7p (16 before hardmode), pigman 16+4p; more in core/nightmare/MobScaling	(read) pastebin, README	T1	ported for 7 mob kinds (ran). Eclipse and nite parts not ported
+missing	nm010	NM	engine	Mobs with held tools get longer melee reach		(read) MEA README	T2	
+missing	nm011	NM	engine	Mobs drop more XP as the world progresses; enchanting costs about 30 percent less XP		(read) NM 1.1.5	T3	
+missing	nm012	NM	engine	Some damage sources ignore armor and drain hunger	which sources (unknown)	(read) NM 1.1.5	T3	
+missing	nm013	NM	engine	Random Events system	which events (unknown)	(read) NM 1.1.5	T3	
+missing	nm014	NM	engine	Nether portal grace and multiplayer: Blood Moon starts only when all online players drink a Crimson Bottle (multiplayer sync)		(read) NM 1.1.6	T4	
+wip	nm015	NM	event	Blood Moon: every second full moon after the Nether is activated (night 25 then every 16 nights per pastebin); mobs buffed, spawn on any block, break blocks faster; drops blood orbs	from the Nether, overworld, night 12541..23459, full moon, dayCount % 16 == 9 (read: NM MinecraftServerMixin); zombie hp 24+8p, skeleton x1.4, creeper x1.25, spider x1.5	(read) README, pastebin, NM 1.1.5, 1.1.5a	T1	ported: schedule and stat buffs (JUnit ran). Not ported: spawn on any block, block breaking, blood orbs, tint
+missing	nm016	NM	event	Blood Moon red screen tint, next-moon helper HUD	configs Bloodmoon Colors, Blood Moon Helper	(read) wiki Configurations	T4	
+wip	nm017	NM	event	Gloom nights: after the Wither falls every night is a Gloom night; steel becomes minable		(read) Modrinth	T1	BTW gloom exists; the every-night rule is missing
+missing	nm018	NM	event	Solar Eclipse every second day after both Dragons fall; eclipse mobs and loot		(read) Modrinth, pastebin	T2	
+missing	nm019	NM	event	Day of Reckoning also spawns wither skeletons and regular overworld mobs		(read) NM 1.1.5a	T3	needs Day of Reckoning definition (unknown)
+missing	nm020	NM	event	Hell event spawn tables (Nether)		(read) NM 1.1.5a fixes	T4	(unknown) contents
+missing	nm021	NM	mob	New mob: Fire Creeper	faster, shorter fuse, fire explosion	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm022	NM	mob	New mob: Shadow Zombie	hardmode, teleports to players, immune to fall damage, suffocation, arrows, knockback	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm023	NM	mob	New mob: Blood Zombie	gloom nights only, unlimited seek range, fast block breaking, drops raw meat	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm024	NM	mob	New mob: Nightmare Merchant	trader, unlocks trades after Dragons, eclipse	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm025	NM	mob	New mob: Bloodwither	final boss: 8 random attacks, 3 phases of 500 HP each, drops Star of the Blood God	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm026	NM	mob	New mob: Falling Chicken		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm027	NM	mob	New mob: Wither Minion		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm028	NM	mob	New mob: Fire Spider		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm029	NM	mob	New mob: Stone Zombie		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm030	NM	mob	New mob: Obsidian Creeper		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm031	NM	mob	New mob: Supercritical Creeper		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm032	NM	mob	New mob: Black Widow Spider		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm033	NM	mob	New mob: Radioactive Enderman		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm034	NM	mob	New mob: Dung Creeper		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm035	NM	mob	New mob: Lightning Creeper		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm036	NM	mob	New mob: Wandering Trader		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm037	NM	mob	New mob: Blood Moon Skeleton		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm038	NM	mob	New mob: Drowned		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm039	NM	mob	New mob: Inferno		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm040	NM	mob	New mob: Obsidian Fish		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm041	NM	mob	New mob: Creeper Ghast		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm042	NM	mob	New mob: The Twins (two dragons)	two dragons replace the End boss; after both fall eclipse starts	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm043	NM	mob	New mob: Mush Worm	mushroom island, spawns only from red mushrooms, no silverfish spread	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm044	NM	mob	New mob: Glitch Creeper	kicks the player from the world, harmless	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm045	NM	mob	New mob: Sticky Creeper	low HP, makes players drop held item	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm046	NM	mob	New mob: Void Creeper	black hole then explosion	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm047	NM	mob	New mob: Lightning Skeleton	lightning arrows, more common in storms	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm048	NM	mob	New mob: Baby zombie	1 in 32 zombies, keeps abilities and tools (MoreVariants)	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm049	NM	mob	New mob: Zombie variants: cave raider, piglin, crystalhead, tank	named in pastebin, details (unknown)	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+missing	nm050	NM	mob-rule	Creepers leap at the player before exploding; explode from farther away as progress advances, no line of sight needed, larger blasts	explosion range grows per stage	(read) NM changelogs	T2	
+missing	nm051	NM	mob-rule	Zombies have longer reach, lunge, break blocks; digging speed builds up while breaking and fades; zombie variant system	1.1.4, 1.1.6	(read) NM changelogs	T2	
+missing	nm052	NM	mob-rule	Skeletons: faster, shoot from farther, jumpshot	health scaling above	(read) NM changelogs	T2	
+missing	nm053	NM	mob-rule	Spiders: faster, poison then food poisoning; aggro radius grows with progress	1.1.5a	(read) NM changelogs	T2	
+missing	nm054	NM	mob-rule	Squids fire tentacles through walls: 8 block range, teleport the player	dev has squid hunt (BTW), not through walls	(read) NM changelogs	T2	
+missing	nm055	NM	mob-rule	Witches faster and throw Ender pearls		(read) NM changelogs	T2	
+missing	nm056	NM	mob-rule	Endermen teleport the player; gloom grows fast near them (MEA)		(read) NM changelogs	T2	
+missing	nm057	NM	mob-rule	Ghasts fire slower and smaller explosions before Hardmode	1.1.4	(read) NM changelogs	T2	
+missing	nm058	NM	mob-rule	Zombie pigmen attack players wearing gold armor, gold armor only reduces aggro range; swords give longer reach; sight range +2 blocks without gold armor	1.1.1, 1.1.4, 1.1.6	(read) NM changelogs	T2	
+missing	nm059	NM	mob-rule	Wither: takes at most 20 damage per hit, spawns wither skeletons, fully heals once for a second phase; killing it starts endgame	pastebin	(read) NM changelogs	T2	
+missing	nm060	NM	mob-rule	Wither skeletons spawn lower in the overworld (height limit 50 -> 30)	1.1.1	(read) NM changelogs	T2	
+missing	nm061	NM	mob-rule	Mooshrooms stronger and cannot be milked; mycelium no longer blocks mob spawning; brown mushroom moved to Hardmode	1.1.4	(read) NM changelogs	T2	
+missing	nm062	NM	mob-rule	Nether mob spawners have much higher explosion resistance; sticky creeper spawn rate reduced	1.1.6	(read) NM changelogs	T2	
+wip	nm063	NM	mob-rule	Villagers can be lured and bred with refined diamond ingots	dev already has diamond breeding (BTW)	(read) NM changelogs	T2	dev already has diamond breeding (BTW CE); NM adds refined diamond (item not ported)
+missing	nm064	NM	item	Bandage (early-game healing item)	new texture 1.1.5a	(read) NM changelogs	T3	
+missing	nm065	NM	item	Knitting Needles	QoL	(read) NM changelogs	T3	
+missing	nm066	NM	item	Road and Asphalt blocks	late-game QoL	(read) NM changelogs	T3	
+missing	nm067	NM	item	Blood Ingot, Blood orbs; blood armor and tools	craftable from blood orbs	(read) NM changelogs	T3	
+missing	nm068	NM	item	Blood Ingot Block (beacon Strength I-IV) and Refined Diamond Block (beacon Speed I-IV); mined with diamond pickaxe	1.1.5a, 1.1.6	(read) NM changelogs	T3	
+missing	nm069	NM	item	Star of the Blood God (trade item)		(read) NM changelogs	T3	
+missing	nm070	NM	item	Crimson Bottle (triggers Blood Moon)		(read) NM changelogs	T3	
+missing	nm071	NM	item	Flint and Steel needs 2 flint and 3 nuggets, comes after the crafting table; raw and cooked crops heal much less food	1.1.4	(read) NM changelogs	T3	
+missing	nm072	NM	item	Anvil repairs cost less XP; cement spreads twice as fast	1.1.1	(read) NM changelogs	T3	
+missing	nm073	NM	item	Dragon vessel holds up to 100,000 XP, keeps overflow, ejects more XP when broken, hopper XP faster	1.1.6	(read) NM changelogs	T3	
+missing	nm074	NM	item	Empty planter and potion recipes added; vine trap and carpet recipes restored	1.1.5, 1.1.6	(read) NM changelogs	T3	
+missing	nm075	NM	item	Arrows cannot be duplicated via Infinity bow and crucible smelting	1.1.6	(read) NM changelogs	T3	
+missing	nm076	NM	achievements	100+ Nightmare Mode achievements in 5 tabs (Getting Started about 40, Iron Age about 70, Automation about 60, End Game about 50, Extras)	owner says use these; names (unknown)	(read) wiki Achievements	T4	wiki page partly read; per-achievement list needs a second read
+missing	nm077	NM	trade	Nightmare Merchant and Wandering Trader trades; Fast Villagers config resets trades 4 times a day		(read) wiki Trading (not read), configs	T4	
+missing	nm078	NM	config	Challenge config: More Variants	off	(read) wiki Configurations	T5	
+missing	nm079	NM	config	Challenge config: Evolved Mobs	off	(read) wiki Configurations	T5	
+missing	nm080	NM	config	Challenge config: Buffed Squids	off	(read) wiki Configurations	T5	
+missing	nm081	NM	config	Challenge config: NITE	off; 3 hearts and shanks	(read) wiki Configurations	T5	
+missing	nm082	NM	config	Challenge config: Dark Stormy Night	off	(read) wiki Configurations	T5	
+missing	nm083	NM	config	Challenge config: No Skybases	off; logs and planks have gravity	(read) wiki Configurations	T5	
+missing	nm084	NM	config	Challenge config: Cancer Mode	off	(read) wiki Configurations	T5	
+missing	nm085	NM	config	Challenge config: Real Time	off; 12 real hours per day, hardmode day 3, endgame day 5	(read) wiki Configurations	T5	
+missing	nm086	NM	config	Challenge config: Total Eclipse	off	(read) wiki Configurations	T5	
+missing	nm087	NM	config	Challenge config: Bloodmare	off	(read) wiki Configurations	T5	
+missing	nm088	NM	config	Challenge config: Magic Monsters	off	(read) wiki Configurations	T5	
+missing	nm089	NM	config	Challenge config: Unkillable Mobs	off	(read) wiki Configurations	T5	
+missing	nm090	NM	config	Challenge config: NoHit	off	(read) wiki Configurations	T5	
+missing	nm091	NM	config	Challenge config: Horde Mode	named in pastebin	(read) wiki Configurations	T5	
+missing	nm092	NM	config	QoL config: Perfect Start (day 2, brick oven, axe, 6 shanks)		(read) wiki Configurations	T5	
+missing	nm093	NM	config	QoL config: Extra Armor (cheap armor set)		(read) wiki Configurations	T5	
+missing	nm094	NM	config	QoL config: Full Bright (does not bypass gloom)		(read) wiki Configurations	T5	
+missing	nm095	NM	config	QoL config: Fast Villagers		(read) wiki Configurations	T5	
+missing	nm096	NM	config	QoL config: Date Timer		(read) wiki Configurations	T5	
+missing	nm097	NM	config	QoL config: Real Timer		(read) wiki Configurations	T5	
+missing	nm098	NM	config	QoL config: Config on HUD		(read) wiki Configurations	T5	
+missing	nm099	NM	config	QoL config: Potion Particles		(read) wiki Configurations	T5	
+missing	nm100	NM	config	QoL config: Fishing Alerts		(read) wiki Configurations	T5	
+missing	nm101	MEA	mob-rule	MEA zombie	max health 20 -> 16; break certain blocks by held item with cooldown; sometimes sense through opaque blocks; die in sunlight -> skeleton with half health	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm102	MEA	mob-rule	MEA skeleton	max health 20 -> 12 (16 -> 12 in 0.2.0); faster; do not burn; sometimes melee weapon or wither skeleton low Y after first portal; predict target; keep distance; flee at low health; target villagers; break burning torches in distance order; flee explosions; bow durability limited and restored at portal and wither; fewer bones	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm103	MEA	mob-rule	MEA creeper	fuse 1.5 s -> 1.25 s (shorter after first portal); sometimes charged after first portal; explode from centre; shears trigger them; explode when hit by explosions; keep fusing when sight blocked	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm104	MEA	mob-rule	MEA witch	faster; predictive potion throwing; keep distance; target villagers; flee explosions	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm105	MEA	mob-rule	MEA spider	positive potion effect often after first portal; cobwebs hard to turn	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm106	MEA	mob-rule	MEA slime	core slime on split: pulls nearby slimes and merges	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm107	MEA	mob-rule	MEA silverfish	infested stone in all biomes, more at depth; split in two with half health when hit	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm108	MEA	mob-rule	MEA zombie pigman	break blocks like zombies; summon others when creatures get close	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm109	MEA	mob-rule	MEA magma cube	small ones melt to lava on death; regenerate in lava	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm110	MEA	mob-rule	MEA blaze	fireballs explode after first wither	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm111	MEA	mob-rule	MEA ghast	translucent; arrows and throwables pass; only fireballs and magic hurt; larger explosions after first wither	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm112	MEA	mob-rule	MEA wither	follow from farther, summon wither skeletons above half health, dash below half health, more dashing above Y 256, more knockback	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm113	MEA	mob-rule	MEA enderman	teleport their target when unreachable; gloom grows near them; not into the void (0.3.1-fix)	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm114	MEA	mob-rule	MEA ender dragon	hit crystals become dried and cannot heal, crystal revenge lightning, crystals recharge dried ones, proximity raises gloom	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm115	MEA	mob-rule	MEA spawner	breaking one curses nearby players with negative potions; summoned mobs drop no loot	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm116	MEA	mob-rule	MEA passive	villagers and pigs flee explosions; pigs and cows counterattack; cows protect herd mates in view; squid head-crab locks first-person view; animals panic when pushed; longer attack reach and more damage for animals	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm117	MEA	mob-rule	MEA villager rep	attacking villagers lowers reputation; low reputation blocks trading	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)
+missing	nm118	MEA	mob-rule	MEA all mobs	hostile max health rises after first portal and first wither; groups spawn more after first End portal (group spawn removed in 0.2.2-fix, so effect (unknown))	(read) MEA README and releases	T2	no MEA licence found: ideas only, no code read (see docs/NIGHTMARE.md)

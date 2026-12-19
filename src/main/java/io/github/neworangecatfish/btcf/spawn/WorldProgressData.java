@@ -10,12 +10,15 @@ public class WorldProgressData extends SavedData {
     public boolean netherReached;
     public boolean witherSummoned;
     public boolean endReached;
+    /** The Ender Dragon has been killed (Nightmare Mode post-dragon stage). */
+    public boolean dragonDefeated;
 
     public static WorldProgressData load(CompoundTag t) {
         WorldProgressData d = new WorldProgressData();
         d.netherReached = t.getBoolean("Nether");
         d.witherSummoned = t.getBoolean("Wither");
         d.endReached = t.getBoolean("End");
+        d.dragonDefeated = t.getBoolean("DragonDefeated");
         return d;
     }
 
@@ -24,6 +27,7 @@ public class WorldProgressData extends SavedData {
         t.putBoolean("Nether", netherReached);
         t.putBoolean("Wither", witherSummoned);
         t.putBoolean("End", endReached);
+        t.putBoolean("DragonDefeated", dragonDefeated);
         return t;
     }
 
