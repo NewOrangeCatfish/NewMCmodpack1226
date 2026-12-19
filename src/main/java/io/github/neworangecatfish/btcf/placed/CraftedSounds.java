@@ -33,6 +33,9 @@ public final class CraftedSounds {
             p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_BREAK, SoundSource.PLAYERS, 0.5F, r.nextFloat() * 0.25F + 1.25F);
         } else if (out == ForgeRegistries.ITEMS.getValue(new ResourceLocation("btcf", "carved_pumpkin")) || out == Items.CARVED_PUMPKIN) {
             p.level().playSound(null, p.blockPosition(), SoundEvents.SLIME_ATTACK, SoundSource.PLAYERS, 0.5F, (r.nextFloat() - r.nextFloat()) * 0.1F + 0.7F);
+        } else if (out == ForgeRegistries.ITEMS.getValue(new ResourceLocation("btcf", "unfired_nether_brick"))) {
+            // BTW UnfiredNetherBrickItem.onCraft: slime attack, 0.25 volume, pitch 0.7 plus or minus 0.1
+            p.level().playSound(null, p.blockPosition(), SoundEvents.SLIME_ATTACK, SoundSource.PLAYERS, 0.25F, (r.nextFloat() - r.nextFloat()) * 0.1F + 0.7F);
         }
     }
 }

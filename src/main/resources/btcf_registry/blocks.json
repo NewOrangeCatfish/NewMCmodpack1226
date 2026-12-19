@@ -2261,6 +2261,12 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
+   "fixed_drops": [
+    {
+     "item": "minecraft:clay_ball",
+     "count": 9
+    }
+   ],
    "texture_resolved": "minecraft:block/clay"
   },
   {
@@ -6427,7 +6433,13 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/unfired_crude_brick"
+   "fixed_drops": [
+    {
+     "item": "unfired_brick",
+     "count": 1
+    }
+   ],
+   "texture_resolved": "btcf:block/unfired_pottery"
   },
   {
    "name": "unfired_nether_brick_placed",
@@ -6453,7 +6465,13 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/unfired_brick"
+   "fixed_drops": [
+    {
+     "item": "nether_sludge",
+     "count": 1
+    }
+   ],
+   "texture_resolved": "btcf:block/nether_sludge"
   },
   {
    "name": "uncooked_bread_block",

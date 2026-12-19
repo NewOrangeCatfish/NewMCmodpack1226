@@ -1,6 +1,3 @@
 {
- "parent": "minecraft:block/cube_all",
- "textures": {
-  "all": "btcf:block/unfired_crude_brick"
- }
+ "parent": "btcf:block/unfired_crude_brick_placed_x"
 }

@@ -230,7 +230,7 @@ missing	btw.block.blocks	TorchBlockUnlitBase	other
 needs-playtest	btw.block.blocks	TurntableBlock	machines-processing
 done	btw.block.blocks	UnfiredBrickBlock	building-aesthetic
 done	btw.block.blocks	UnfiredClayBlock	materials-metals
-wip	btw.block.blocks	UnfiredPotteryBlock	other
+ported-differently	btw.block.blocks	UnfiredPotteryBlock	other
 done	btw.block.blocks	VaseBlock	building-aesthetic
 needs-playtest	btw.block.blocks	VesselBlock	machines-processing
 missing	btw.block.blocks	WallBlock	building-aesthetic
@@ -559,7 +559,7 @@ missing	btw.item.blockitems	SaplingBlockItem	farming-food
 missing	btw.item.blockitems	SidingAndCornerBlockItem	building-aesthetic
 missing	btw.item.blockitems	SlabWithMetadataBlockItem	building-aesthetic
 missing	btw.item.blockitems	SnowBlockItem	other
-missing	btw.item.blockitems	UnfiredPotteryBlockItem	other
+ported-differently	btw.item.blockitems	UnfiredPotteryBlockItem	other
 missing	btw.item.blockitems	VaseBlockItem	building-aesthetic
 missing	btw.item.blockitems	WhiteStoneStairsBlockItem	building-aesthetic
 missing	btw.item.blockitems	WoodCornerStubBlockItem	building-aesthetic
@@ -684,7 +684,7 @@ done	btw.item.items	StumpRemoverItem	other
 done	btw.item.items	SwordItemSteel	tools-weapons-armor
 missing	btw.item.items	ThrowableItem	other
 done	btw.item.items	TuningForkItem	other
-wip	btw.item.items	UnfiredNetherBrickItem	nether-end-magic
+needs-playtest	btw.item.items	UnfiredNetherBrickItem	nether-end-magic
 needs-playtest	btw.item.items	VerticalWindMillItem	mechanical-power
 needs-playtest	btw.item.items	WaterWheelItem	mechanical-power
 done	btw.item.items	WebUntanglingItem	other
