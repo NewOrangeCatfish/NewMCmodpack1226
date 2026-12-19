@@ -1,0 +1,28 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ACA",
+  " B "
+ ],
+ "key": {
+  "A": {
+   "tag": "mekanism:alloys/atomic"
+  },
+  "C": {
+   "tag": "forge:circuits/elite"
+  },
+  "B": {
+   "item": "minecraft:dragon_breath"
+  }
+ },
+ "result": {
+  "item": "mekanism:ultimate_control_circuit"
+ }
+}

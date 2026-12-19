@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "parent": "btcf_techtree:create/blaze_burner",
+ "display": {
+  "icon": {
+   "item": "create:brass_ingot"
+  },
+  "title": {
+   "text": "Golden Alloy"
+  },
+  "description": {
+   "text": "Make brass."
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "create:brass_ingot"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

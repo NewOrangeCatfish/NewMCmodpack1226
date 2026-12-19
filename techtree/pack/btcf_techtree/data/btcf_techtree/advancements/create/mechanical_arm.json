@@ -1,0 +1,42 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "parent": "btcf_techtree:create/precision_mechanism",
+ "display": {
+  "icon": {
+   "item": "create:mechanical_arm"
+  },
+  "title": {
+   "text": "Robot Arm"
+  },
+  "description": {
+   "text": "Craft a mechanical arm. It needs soulforged steel."
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "create:mechanical_arm"
+    ],
+    "requires": [
+     "btcf:end_game/craft_steel"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

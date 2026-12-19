@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "parent": "btcf_techtree:iceandfire/dragonbone",
+ "display": {
+  "icon": {
+   "item": "iceandfire:dragonbone_sword"
+  },
+  "title": {
+   "text": "Bone Blade"
+  },
+  "description": {
+   "text": "Craft a dragonbone sword. It needs wither skeleton bones."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "iceandfire:dragonbone_sword"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

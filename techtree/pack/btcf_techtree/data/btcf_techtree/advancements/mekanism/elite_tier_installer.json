@@ -1,0 +1,42 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "parent": "btcf_techtree:mekanism/purification_chamber",
+ "display": {
+  "icon": {
+   "item": "mekanism:elite_tier_installer"
+  },
+  "title": {
+   "text": "Elite"
+  },
+  "description": {
+   "text": "Craft an elite tier installer. It needs an eye of ender."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "mekanism:elite_tier_installer"
+    ],
+    "requires": [
+     "btcf:automation/enter_end"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

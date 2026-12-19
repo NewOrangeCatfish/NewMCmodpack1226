@@ -1228,5 +1228,7 @@
   "status.hunger.hungry": "Hungry",
   "status.hunger.peckish": "Peckish",
   "status.hunger.starving": "Starving",
-  "status.invalid": "Invalid"
+  "status.invalid": "Invalid",
+  "block.btcf.mossy_white_cobble_wall": "Mossy White Cobble Wall",
+  "block.btcf.urn_block": "Urn Block"
 }

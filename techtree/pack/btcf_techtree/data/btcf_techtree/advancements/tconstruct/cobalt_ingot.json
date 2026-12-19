@@ -1,0 +1,42 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "parent": "btcf_techtree:tconstruct/smeltery_controller",
+ "display": {
+  "icon": {
+   "item": "tconstruct:cobalt_ingot"
+  },
+  "title": {
+   "text": "Blue Metal"
+  },
+  "description": {
+   "text": "Cast a cobalt ingot."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "tconstruct:cobalt_ingot"
+    ],
+    "requires": [
+     "btcf:iron_age/enter_nether"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

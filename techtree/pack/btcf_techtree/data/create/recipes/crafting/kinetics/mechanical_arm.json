@@ -1,0 +1,35 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LLA",
+  "L S",
+  "IC "
+ ],
+ "key": {
+  "L": {
+   "tag": "forge:plates/brass"
+  },
+  "A": {
+   "item": "create:andesite_alloy"
+  },
+  "S": {
+   "item": "btcf:soulforged_steel_ingot"
+  },
+  "I": {
+   "item": "create:precision_mechanism"
+  },
+  "C": {
+   "item": "create:brass_casing"
+  }
+ },
+ "result": {
+  "item": "create:mechanical_arm"
+ }
+}

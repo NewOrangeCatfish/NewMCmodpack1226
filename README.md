@@ -2,7 +2,7 @@
 
 Better Than Wolves, re-made natively for **Minecraft 1.20.1 Forge** as new code, so ordinary 1.20.1 mods run next to it. No compatibility bridge or shim. Fabric comes later.
 
-Status: early. The mod loads and has the achievement tree, the config and a server pack. The game content (blocks, items, machines, mobs, world generation) is still being ported milestone by milestone. See `docs/STATE.md` for the current state and `docs/FEATURES.md` for the plan (milestones M0 to M7).
+Status: a large part of M1 to M7 is ported and tested headless (317 JUnit before the Nightmare slice, 655 GameTests after it, on `dev`); nothing has been played in a real client yet. See `docs/STATE.md` and `docs/REVIEW.md` for the current state and `docs/FEATURES.md` for the plan.
 
 ## What works now
 
@@ -12,6 +12,10 @@ Status: early. The mod loads and has the achievement tree, the config and a serv
 | Achievements | 150 BTW achievements in 5 tabs as 1.20.1 advancements (47 / 45 / 31 / 11 / 16) with custom triggers. Events other features must fire are listed in `docs/advancement-events.md` |
 | Config | The 14 BTW options (general, client, server) as Forge config files |
 | Server pack | `tools/build_server_pack.sh` builds a zip with install and start scripts |
+
+## For Better Than Wolves players
+
+Coming from BTW CE 3.1.1? Read the [player guide](docs/guide/README.md): install, what differs (ids, the deepslate strata, ported-as and skipped rows), config and difficulty modes, the Nightmare Mode switch, known limits and credits. Nothing has been played in a real client yet.
 
 ## Build and test
 
@@ -31,7 +35,7 @@ The built jar is `build/libs/btcf-<version>.jar`. Jars are never committed.
 | --- | --- |
 | `config/btcf-common.toml` | `general.*`: hardcore buoy, End text, gear box drain, ghast spawns, large-biome hardcore spawn, snow rework |
 | `config/btcf-client.toml` | `client.*`: hardcore hearts in survival, nausea strength |
-| `<world>/serverconfig/btcf-server.toml` | `server.*`: hardcore names, initial spawn, spawn together, players per spawn location, local chat and range |
+| `<world>/serverconfig/btcf-server.toml` | `server.*`: hardcore names, initial spawn, spawn together, players per spawn location, local chat and range; `nightmare.*`: Nightmare Mode switch (`enabled`, `bloodmare`), see `docs/guide/04-nightmare-mode.md` |
 
 ## Generated and extracted data
 

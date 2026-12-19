@@ -19,6 +19,8 @@ BAD_BREAK = {
     "farmland": DIRT, "fertilized_farmland": DIRT, "legacy_fertilized_farmland": DIRT, "loose_dirt": DIRT,
     "loose_sparse_grass": DIRT, "dirt_slab": DIRT_SLAB, "grass_slab": DIRT_SLAB, "mycelium_slab": DIRT_SLAB,
     "loose_dirt_slab": DIRT_SLAB, "loose_sparse_grass_slab": DIRT_SLAB,
+    # (read) SandAndGravelSlabBlock.dropComponentItemsOnBadBreak: 3 sand piles or 3 gravel piles (a full block gives 6)
+    "sand_slab": [("sand_pile", 3)], "gravel_slab": [("gravel_pile", 3)], "sand_and_gravel_slab": [("gravel_pile", 3)],
     # stone
     "white_stone_block": [("white_stone", 5), ("gravel_pile", 1)],            # (read) 5 white stone, gravel count inferred
     "mossy_white_cobble": [("white_stone", 6)],                               # (read) x6
@@ -65,6 +67,7 @@ FIXED = {
     "unfired_crude_brick_placed": [("unfired_brick", 1)],
     "unfired_nether_brick_placed": [("nether_sludge", 1)],
     # uncooked food drops its item (BTW UnfiredPotteryBlock.idDropped)
+    "urn_block": [("urn", 1)],                                                  # (read) AestheticNonOpaqueBlock subtype 0 drops the urn item
     "uncooked_cake_block": [("unbaked_cake", 1)],
     "uncooked_pumpkin_pie_block": [("unbaked_pumpkin_pie", 1)],
     "uncooked_bread_block": [("bread_dough", 1)],
@@ -87,6 +90,7 @@ _VASE = [_b(0.25, 0, 0.25, 0.75, 0.0625, 0.75), _b(0.1875, 0.0625, 0.1875, 0.812
 _URN = [_b(0.375, 0, 0.375, 0.625, 0.0625, 0.625), _b(0.3125, 0.0625, 0.3125, 0.6875, 0.4375, 0.6875), _b(0.375, 0.4375, 0.375, 0.625, 0.5, 0.625),
         _b(0.3125, 0.5, 0.3125, 0.6875, 0.5625, 0.6875), _b(0.375, 0.5625, 0.375, 0.625, 0.625, 0.625)]
 UNFIRED_ELEMENTS = {
+    "urn_block": _URN,
     "unfired_crucible": _CRUCIBLE, "unfired_planter": _PLANTER, "unfired_vase": _VASE, "unfired_urn": _URN,
     "unfired_mould": [_b(0.3125, 0, 0.3125, 0.6875, 0.125, 0.6875)],
     "uncooked_cake_block": [_b(0.0625, 0, 0.0625, 0.9375, 0.5, 0.9375)],

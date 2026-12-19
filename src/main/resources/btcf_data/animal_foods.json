@@ -1,7 +1,7 @@
 {
   "_comment": "Hunger food values per species list, read from BTW CE 3.1.1 (CC BY 4.0): herbivore wheat 6400 and straw 1600 (WheatItem, StrawItem), pig and chicken basic foods 6400 (setAsBasicPigFood, setAsBasicChickenFood). Item value is multiplied by the species multiplier (cow, horse 2; sheep, pig 3; chicken 1). Wolf list: health regained per food (inferred from vanilla nutrition, BTW's per-item values were not found); the wolf food set is the BTW wolf_foods tag. Ids of BTW items (btcf:) are used when the items port registers them.",
-  "herbivore": {"minecraft:wheat": 6400, "btcf:straw": 1600},
-  "pig": {"minecraft:wheat": 6400, "minecraft:carrot": 6400, "minecraft:potato": 6400, "minecraft:baked_potato": 6400,
+  "herbivore": {"minecraft:wheat": 6400, "btcf:wheat": 6400, "btcf:straw": 1600},
+  "pig": {"minecraft:wheat": 6400, "btcf:wheat": 6400, "minecraft:carrot": 6400, "minecraft:potato": 6400, "minecraft:baked_potato": 6400,
           "btcf:boiled_potato": 6400, "btcf:cooked_carrot": 6400},
   "chicken": {"minecraft:wheat_seeds": 6400, "minecraft:pumpkin_seeds": 6400, "minecraft:melon_seeds": 6400,
               "minecraft:beetroot_seeds": 6400, "btcf:hemp_seeds": 6400, "btcf:chicken_feed": 6400},

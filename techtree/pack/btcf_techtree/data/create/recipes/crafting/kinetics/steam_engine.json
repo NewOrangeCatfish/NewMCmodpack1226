@@ -1,0 +1,32 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PS",
+  "A ",
+  "C "
+ ],
+ "key": {
+  "P": {
+   "tag": "forge:plates/gold"
+  },
+  "S": {
+   "item": "btcf:hibachi"
+  },
+  "A": {
+   "item": "create:andesite_alloy"
+  },
+  "C": {
+   "tag": "forge:storage_blocks/copper"
+  }
+ },
+ "result": {
+  "item": "create:steam_engine"
+ }
+}

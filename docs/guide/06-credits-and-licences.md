@@ -1,0 +1,21 @@
+# Credits and licences
+
+Evidence: (read) from `CREDITS.md`, `LICENSE`, `docs/NIGHTMARE.md`.
+
+The credit line to use in a pack page, mod metadata and in-game credits:
+
+> Based on Better Than Wolves by FlowerChild and the BTW Community Edition team (CC BY 4.0).
+
+| Thing | By | Licence | How we use it |
+|---|---|---|---|
+| Better Than Wolves | FlowerChild | | The idea and the game this re-makes |
+| Better Than Wolves Community Edition 3.1.1 | BTW Community team | CC BY 4.0 | Specification (names, numbers, rules, recipes, extracted into `data/*.json`) and reused art, textures, sounds (listed in `CREDITS.md`, with changes) |
+| Nightmare Mode 1.1.6 | elmi2305 (inspired by M.E.A. by Pot_Tx and BTW CE Hostile Difficulty by Arminias) | MIT since 1.1.4 (CC0 before) | Source read; rules and numbers re-written for 1.20.1, no copied code. Credited in `CREDITS.md` ("Other") |
+| M.E.A., Mobs Enhancement Addon 0.3.1 | Pot_Tx | **none found** | Public feature list used as ideas only; no source read, no assets |
+| Better Than Catfish code and data | the project | MIT (`LICENSE`) | New code written from the ideas, not translated (Decision 2) |
+| Minecraft | Mojang / Microsoft | the Minecraft EULA | No jars, textures or sounds are committed; the EULA is never accepted by automation |
+| JEI | mezz | | Optional compile-only dependency, not bundled |
+
+Reused BTW CE assets keep CC BY 4.0, not MIT. If you redistribute the mod jar or a pack, keep `CREDITS.md` with it and state any change you make to an asset. Small pure-logic pieces translated from BTW CE code (for example `recipe/logic/WoolColors.java`) are marked in `CREDITS.md`.
+
+Not legal advice. (inferred)
