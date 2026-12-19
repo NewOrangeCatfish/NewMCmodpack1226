@@ -806,6 +806,46 @@ public class NightmareGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void spiderAndEndermanVariantsApplyTheirBites(GameTestHelper helper) {
+        off();
+        var cow = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(3, 2, 3));
+        var fire = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.FIRE_SPIDER.get(), new BlockPos(2, 2, 3));
+        helper.assertTrue(fire.doHurtTarget(cow) && cow.getRemainingFireTicks() > 0, "a fire spider bite sets fire");
+        helper.assertTrue(!fire.hurt(fire.damageSources().onFire(), 5.0F) && fire.getHealth() == fire.getMaxHealth(), "a fire spider takes no fire damage");
+        helper.assertTrue(Math.abs(fire.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) - 0.2625) < 1e-9, "fire spider speed");
+        cow.clearFire();
+        var widow = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.BLACK_WIDOW.get(), new BlockPos(4, 2, 3));
+        widow.doHurtTarget(cow);
+        var poison = cow.getEffect(net.minecraft.world.effect.MobEffects.POISON);
+        helper.assertTrue(poison != null && poison.getAmplifier() == 1 && poison.getDuration() == 70, "black widow poison II for 70 ticks");
+        var rad = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.RADIOACTIVE_ENDERMAN.get(), new BlockPos(3, 2, 4));
+        var cow2 = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(5, 2, 3));
+        rad.doHurtTarget(cow2);
+        var poison2 = cow2.getEffect(net.minecraft.world.effect.MobEffects.POISON);
+        helper.assertTrue(poison2 != null && poison2.getAmplifier() == 0 && poison2.getDuration() == 80, "radioactive enderman poison for 80 ticks");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void stoneZombieOnlyYieldsToPickaxes(GameTestHelper helper) {
+        off();
+        var zombie = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.STONE_ZOMBIE.get(), new BlockPos(3, 2, 3));
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        p.getAbilities().invulnerable = false;
+        p.getAbilities().instabuild = false;
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WOODEN_PICKAXE));
+        float hp = zombie.getHealth();
+        zombie.hurt(p.damageSources().playerAttack(p), 4.0F);
+        helper.assertTrue(zombie.getHealth() == hp, "a wooden pickaxe does nothing");
+        helper.assertTrue(p.getMainHandItem().getDamageValue() > 0, "and the pickaxe is damaged, damage " + p.getMainHandItem().getDamageValue());
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
+        zombie.invulnerableTime = 0;
+        zombie.hurt(p.damageSources().playerAttack(p), 4.0F);
+        helper.assertTrue(zombie.getHealth() < hp, "an iron pickaxe hurts it, health " + zombie.getHealth());
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void ghastScalesAndRages(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -866,7 +906,8 @@ public class NightmareGameTests {
         ItemStack chest = new ItemStack(io.github.neworangecatfish.btcf.nightmare.NightmareItems.BLOOD_CHESTPLATE.get());
         helper.assertTrue(chest.getMaxDamage() == 1200, "blood chestplate has 1200 durability, was " + chest.getMaxDamage());
         helper.assertTrue(((net.minecraft.world.item.ArmorItem) chest.getItem()).getDefense() == 4, "blood chestplate gives 4 defence");
-        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare/blood_sword")).isPresent(), "blood sword recipe loaded");
+        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare/blood_sword")).isEmpty(), "blood tools have no vanilla-style recipe (owner: they join the Tinkers chain)");
+        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare/blood_chestplate")).isPresent(), "blood chestplate recipe loaded");
         helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare/blood_ingot")).isPresent(), "blood ingot recipe loaded");
         helper.succeed();
     }

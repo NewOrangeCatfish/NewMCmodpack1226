@@ -305,4 +305,12 @@ class NightmareCoreTest {
         assertTrue(WitherRules.teleportsPlayer(170));
         assertTrue(WitherRules.burnsPlayer(270));
     }
+
+    @Test
+    void stoneZombieHealthFollowsTheSource() {
+        assertEquals(28.0, MobScaling.stoneZombieHealth(0, false, false));
+        assertEquals(46.0, MobScaling.stoneZombieHealth(3, false, false));
+        assertEquals(56.0, MobScaling.stoneZombieHealth(3, true, false));
+        assertEquals(66.0, MobScaling.stoneZombieHealth(3, false, true));
+    }
 }
