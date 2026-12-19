@@ -17,6 +17,7 @@
     "ItemMixin",
     "ProjectileWeaponItemMixin",
     "PlayerMixin",
+    "PlayerExhaustionMixin",
     "BowItemMixin",
     "SwordBlockMixin",
     "TreeFeatureMixin",

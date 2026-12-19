@@ -4,7 +4,7 @@ Short version for the owner. `main` is still `fe2bfb3` (untouched). `dev` is abo
 
 ## 1. Health on `dev` (ran, 2026-12-19)
 
-- `./gradlew build`: 298 JUnit tests passed. `tools/run_gametests.sh`: 551 GameTests passed. (ran)
+- `./gradlew build`: 309 JUnit tests passed. `tools/run_gametests.sh`: 562 GameTests passed. (ran)
 - Generators are current: `tools/gen_registry.py --check` (441 blocks, 236 items), `generate_recipes.py --check` (1,905 files), `gen_advancements.py --check` (160 files), `audit_features.py --check`. (ran)
 - GitHub Actions: the `build` job never starts a step (red on every PR and on `dev`). Cause is the account billing, not code. Local build plus tests gated every merge. Fix the billing and CI turns green again. (inferred)
 - Nobody has opened a real client yet. Everything below is tested headless only. (unknown: looks, sounds, feel)
@@ -26,9 +26,9 @@ Short version for the owner. `main` is still `fe2bfb3` (untouched). `dev` is abo
 
 ## 3. Audit totals (`docs/GAPS.md`)
 
-Over 2,447 feature rows: done 1,436, needs-playtest 272, wip 253, missing 227, ported-differently 207, skip 52. Missing rows are listed with a suggested owner in [GAPS.md](GAPS.md). `done` means a passing headless test, so none of it has been seen in a client. (ran)
+Over 2,447 feature rows: done 1,446, needs-playtest 274, wip 250, missing 214, ported-differently 211, skip 52. Missing rows are listed with a suggested owner in [GAPS.md](GAPS.md). `done` means a passing headless test, so none of it has been seen in a client. (ran)
 
-Biggest holes (read from GAPS.md): block step sounds, client GUI and packet classes, Groth block and its death messages, key bindings, a few chat messages (beacon, bed, hand crank), ore and structure block classes.
+Biggest holes (read from GAPS.md): block step sounds, client GUI and packet classes, Groth block and its death messages, key bindings, a few chat messages (beacon respawn, world spawn failure, `[WARNING]`), the death-screen respawn labels, swimming with heavy armor, ore and structure block classes.
 
 ## 4. How to build and run
 
@@ -56,10 +56,11 @@ Make a new world first: on the create-world screen there is a **Difficulty** but
 6. **Buckets and cement.** Sneak + right click with an empty or water bucket places it as a block. Cement bucket on a floor spreads and dries to stone, look at the lowered surface and the drying texture.
 7. **Farming.** Hoe dirt, plant wheat or carrots, wait for the daily growth, look for weeds, try a planter and bone meal.
 8. **Worldgen.** Dig down: stone, deepslate, then a third layer below y -40. Check ore looks and cave lighting. Mobs: no sheep or cows in swamps and jungles.
-9. **Mobs.** Cow milk puddle, squid tentacles at night, dire wolf ("The Beast"), jungle spider, villager trades.
-10. **End Game.** Soulforge 4x4 grid, a beacon pyramid, infernal enchanter, soul urn with a snow golem. The infused skull and wither build.
-11. **Screens.** Hopper, mill stone, hamper, anvil grid and dispenser screens use BTW art. Check slot layouts and that items can be moved.
-12. **Advancements.** Open the advancement screen: five BTW tabs.
+9. **Armor and hunger.** Wear the plate armor (`/give @s btcf:plate_helmet` and friends): hover for the Hunger Cost and Armor Weight lines, hunger should drain twice as fast in the full suit. Beds in the Nether say "You are too troubled to rest here" instead of exploding. Hunger effect shows as Food Poisoning. A hungry player at a hand crank gets a chat line.
+10. **Mobs.** Cow milk puddle, squid tentacles at night, dire wolf ("The Beast"), jungle spider, villager trades.
+11. **End Game.** Soulforge 4x4 grid, a beacon pyramid, infernal enchanter, soul urn with a snow golem. The infused skull and wither build.
+12. **Screens.** Hopper, mill stone, hamper, anvil grid and dispenser screens use BTW art. Check slot layouts and that items can be moved.
+13. **Advancements.** Open the advancement screen: five BTW tabs.
 
 ## 6. Known issues and flaky tests
 
