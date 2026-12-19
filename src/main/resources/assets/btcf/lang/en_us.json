@@ -1520,5 +1520,11 @@
   "entity.btcf.obsidian_fish": "Obsidian Fish",
   "item.btcf.obsidian_fish_spawn_egg": "Obsidian Fish Spawn Egg",
   "entity.btcf.mush_worm": "Mush Worm",
-  "item.btcf.mush_worm_spawn_egg": "Mush Worm Spawn Egg"
+  "item.btcf.mush_worm_spawn_egg": "Mush Worm Spawn Egg",
+  "btcf.endfight.awake": "The elements wake.",
+  "btcf.endfight.interlude": "The elements are spent. Something older stirs.",
+  "btcf.endfight.emperor": "The Ender Dragon descends.",
+  "btcf.endfight.bar.fire": "Fire Dragon",
+  "btcf.endfight.bar.ice": "Ice Dragon",
+  "btcf.endfight.bar.lightning": "Lightning Dragon"
 }
