@@ -17,6 +17,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
@@ -87,52 +88,68 @@ public final class BeaconEffects {
 
     /** Called every tick for each working beacon of a kind with a world effect. */
     public static void ambientUpdate(ServerLevel level, BeaconLocations.Point point) {
+        ambientUpdate(level, point, level.random);
+    }
+
+    /** Same with the dice given, so a GameTest can script the rolls. */
+    public static void ambientUpdate(ServerLevel level, BeaconLocations.Point point, RandomSource rnd) {
         switch (point.kind) {
-            case SPAWN_ANCHOR -> blight(level, point);
-            case ENDER_ANTENNA -> enderAntenna(level, point);
+            case SPAWN_ANCHOR -> blight(level, point, rnd);
+            case ENDER_ANTENNA -> enderAntenna(level, point, rnd);
             default -> { }
         }
     }
 
-    private static void blight(ServerLevel level, BeaconLocations.Point p) {
-        if (level.random.nextInt(BeaconRules.BLIGHT_ROLL) != 0) return;
+    /** Dice order: roll (1 in 10000), x offset, z offset, height. Returns true when a grass block turned into blight. */
+    public static boolean blight(ServerLevel level, BeaconLocations.Point p, RandomSource rnd) {
+        if (rnd.nextInt(BeaconRules.BLIGHT_ROLL) != 0) return false;
         int range = BeaconRules.BLIGHT_RANGE[p.level];
-        int x = p.pos.getX() + level.random.nextInt(range * 2 + 1) - range;
-        int z = p.pos.getZ() + level.random.nextInt(range * 2 + 1) - range;
-        int y = level.getMinBuildHeight() + level.random.nextInt(level.getHeight());
+        int x = p.pos.getX() + rnd.nextInt(range * 2 + 1) - range;
+        int z = p.pos.getZ() + rnd.nextInt(range * 2 + 1) - range;
+        int y = level.getMinBuildHeight() + rnd.nextInt(level.getHeight());
         BlockPos pos = new BlockPos(x, y, z);
-        if (!level.isLoaded(pos)) return;
-        if (level.getBlockState(pos).is(Blocks.GRASS_BLOCK)) {
-            Block blight = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(BtcfInfo.MOD_ID, "blight_level_0"));
-            if (blight != null && blight != Blocks.AIR) level.setBlockAndUpdate(pos, blight.defaultBlockState());
-        }
+        if (!level.isLoaded(pos)) return false;
+        return blightAt(level, pos);
     }
 
-    private static void enderAntenna(ServerLevel level, BeaconLocations.Point p) {
+    /** Grass becomes blight stage 0 (the blight spreads on its own after that, see BlightBlock). */
+    public static boolean blightAt(ServerLevel level, BlockPos pos) {
+        if (!level.getBlockState(pos).is(Blocks.GRASS_BLOCK)) return false;
+        level.setBlockAndUpdate(pos, io.github.neworangecatfish.btcf.endgame.EndgameRegistry.BLIGHT.get().defaultBlockState());
+        return true;
+    }
+
+    /** Dice order: roll (chance out of 1200), x offset, z offset, height. Returns the mob that spawned, or null. */
+    public static Mob enderAntenna(ServerLevel level, BeaconLocations.Point p, RandomSource rnd) {
         int chance = BeaconRules.ENDER_SPAWN_CHANCE[p.level];
-        if (level.random.nextInt(BeaconRules.ENDER_SPAWN_ROLL) >= chance) return;
-        boolean end = level.dimension() == net.minecraft.world.level.Level.END;
-        if (countMonsters(level) >= MONSTER_CAP + (MONSTER_CAP >> 2)) return;
+        if (rnd.nextInt(BeaconRules.ENDER_SPAWN_ROLL) >= chance) return null;
+        if (countMonsters(level) >= MONSTER_CAP + (MONSTER_CAP >> 2)) return null;
         int range = BeaconRules.ENDER_SPAWN_RANGE[p.level];
-        int x = p.pos.getX() + level.random.nextInt(range * 2 + 1) - range;
-        int z = p.pos.getZ() + level.random.nextInt(range * 2 + 1) - range;
-        if (!level.isLoaded(new BlockPos(x, p.pos.getY(), z))) return;
+        int x = p.pos.getX() + rnd.nextInt(range * 2 + 1) - range;
+        int z = p.pos.getZ() + rnd.nextInt(range * 2 + 1) - range;
+        if (!level.isLoaded(new BlockPos(x, p.pos.getY(), z))) return null;
         int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-        int y = level.getMinBuildHeight() + level.random.nextInt(Math.max(1, top - level.getMinBuildHeight()));
-        BlockPos pos = new BlockPos(x, y, z);
-        if (!level.getBlockState(pos).getCollisionShape(level, pos).isEmpty() || !level.getFluidState(pos).isEmpty()) return;
-        if (!level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) return;
+        int y = level.getMinBuildHeight() + rnd.nextInt(Math.max(1, top - level.getMinBuildHeight()));
+        return spawnAntennaMob(level, new BlockPos(x, y, z));
+    }
+
+    /** Enderman (silverfish in the End) on a free spot with a sturdy floor. Returns null when the spot is not usable. */
+    public static Mob spawnAntennaMob(ServerLevel level, BlockPos pos) {
+        boolean end = level.dimension() == net.minecraft.world.level.Level.END;
+        if (!level.getBlockState(pos).getCollisionShape(level, pos).isEmpty() || !level.getFluidState(pos).isEmpty()) return null;
+        if (!level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) return null;
         EntityType<? extends Mob> type = end ? EntityType.SILVERFISH : EntityType.ENDERMAN;
         Mob mob = type.create(level);
-        if (mob == null) return;
-        mob.moveTo(x + 0.5, y, z + 0.5, level.random.nextFloat() * 360.0F, 0.0F);
+        if (mob == null) return null;
+        mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, level.random.nextFloat() * 360.0F, 0.0F);
         if (!level.noCollision(mob) || level.containsAnyLiquid(mob.getBoundingBox())) {
             mob.discard();
-            return;
+            return null;
         }
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null, null);
         level.addFreshEntity(mob);
         level.levelEvent(2247, pos, 0);
+        return mob;
     }
 
     static int countMonsters(ServerLevel level) {

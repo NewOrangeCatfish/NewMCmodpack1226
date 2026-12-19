@@ -24,8 +24,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * More advancement events that plain vanilla entities can report (no BTW feature needed): eating, dragon death,
  * curing a zombie villager, building a wither, interacting with an entity. Wired by the dev-health thread.
- * `fully_possessed` is left out of the interact facts: possession is a BTW feature that does not exist yet, so the
- * advancement that requires it cannot fire early.
+ * `fully_possessed` comes from the End Game possession (level 2).
  */
 @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID)
 public final class VanillaEventHooks {
@@ -98,8 +97,10 @@ public final class VanillaEventHooks {
             var id = ForgeRegistries.ENTITY_TYPES.getKey(target.getType());
             String sheared = target instanceof Sheep s ? String.valueOf(s.isSheared()) : "false";
             ItemStack held = p.getItemInHand(e.getHand());
+            String fully = target instanceof net.minecraft.world.entity.Mob m
+                    && io.github.neworangecatfish.btcf.endgame.soul.Possession.isFullyPossessed(m) ? "true" : "false";
             BtcfAdvancementApi.fire(p, "entity_interacted",
-                    BtcfAdvancementApi.facts("entity", String.valueOf(id), "sheared", sheared), held);
+                    BtcfAdvancementApi.facts("entity", String.valueOf(id), "sheared", sheared, "fully_possessed", fully), held);
         }
     }
 }

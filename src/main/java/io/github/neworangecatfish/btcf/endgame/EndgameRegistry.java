@@ -55,6 +55,10 @@ public final class EndgameRegistry {
             BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).strength(3.0F).sound(SoundType.GLASS).lightLevel(s -> 15).noOcclusion()));
     public static final RegistryObject<Item> BEACON_ITEM = ITEMS.register("beacon", () -> new BlockItem(BEACON.get(), new Item.Properties()));
 
+    /** The blight (BTW aestheticEarth subtypes 0 to 5) as one block with a stage property. No item: it only comes from spawn anchors. */
+    public static final RegistryObject<Block> BLIGHT = BLOCKS.register("blight", () -> new io.github.neworangecatfish.btcf.endgame.blight.BlightBlock(
+            io.github.neworangecatfish.btcf.endgame.blight.BlightBlock.defaultProperties()));
+
     public static final RegistryObject<MobEffect> FORTUNE = EFFECTS.register("fortune", () -> new BeaconPotionEffect(14270531));
     public static final RegistryObject<MobEffect> LOOTING = EFFECTS.register("looting", () -> new BeaconPotionEffect(9643043));
     public static final RegistryObject<MobEffect> TRUE_SIGHT = EFFECTS.register("true_sight", () -> new BeaconPotionEffect(14270531));

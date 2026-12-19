@@ -171,7 +171,7 @@ EXPR = {
     "steel_beacon_respawn_across_dimensions": ev("steel_beacon_respawn", {"cross_dimension": "true"}),
     "possess_entity_with_death": ev("possession", {"source": "btcf:death"}),
     "possess_wolf": ev("possession", {"entity": "minecraft:wolf"}),
-    "possess_squid_with_wolf": ev("possession", {"entity": "btcf:squid", "source": "minecraft:wolf"}),
+    "possess_squid_with_wolf": ev("possession", {"entity": "minecraft:squid", "source": "minecraft:wolf"}),
     "possess_chicken": ev("possession", {"entity": "minecraft:chicken"}),
     "possess_cow": ev("possession", {"entity": "minecraft:cow"}),
     "cow_mutant_birth": ev("cow_mutant_birth"),

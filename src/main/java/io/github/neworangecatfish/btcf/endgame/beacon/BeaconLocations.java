@@ -24,7 +24,7 @@ public final class BeaconLocations extends SavedData {
         public final BeaconKind kind;
         public int level;
 
-        Point(BlockPos pos, BeaconKind kind, int level) {
+        public Point(BlockPos pos, BeaconKind kind, int level) {
             this.pos = pos;
             this.kind = kind;
             this.level = level;
