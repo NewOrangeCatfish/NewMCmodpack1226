@@ -1,0 +1,31 @@
+{
+  "parent": "btcf:automation/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:redstone"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.automation.wrath.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.automation.wrath.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_wrath"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

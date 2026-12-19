@@ -1,0 +1,36 @@
+{
+  "parent": "btcf_nightmare:iron_age/craft_fabric",
+  "display": {
+    "icon": {
+      "item": "btcf:bed"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.iron_age.craft_bed.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.iron_age.craft_bed.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:bed"
+        ],
+        "requires": [
+          "btcf_nightmare:iron_age/craft_fabric"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

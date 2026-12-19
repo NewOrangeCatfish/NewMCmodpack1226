@@ -1,0 +1,36 @@
+{
+  "parent": "btcf_nightmare:iron_age/craft_tnt",
+  "display": {
+    "icon": {
+      "item": "btcf:ground_netherrack"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.iron_age.get_ground_netherrack.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.iron_age.get_ground_netherrack.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:ground_netherrack"
+        ],
+        "requires": [
+          "btcf_nightmare:iron_age/craft_tnt"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

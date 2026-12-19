@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:getting_started/craft_wooden_club",
+  "display": {
+    "icon": {
+      "item": "btcf:blood_zombie_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.getting_started.kill_bloodzombie.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.getting_started.kill_bloodzombie.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "entity_killed",
+        "facts": {
+          "entity": "btcf:blood_zombie"
+        },
+        "requires": [
+          "btcf:getting_started/craft_wooden_club"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}
