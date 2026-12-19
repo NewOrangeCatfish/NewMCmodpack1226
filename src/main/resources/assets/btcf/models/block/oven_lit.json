@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/orientable",
   "textures": {
-    "top": "btcf:block/oven_top",
-    "side": "btcf:block/oven",
-    "front": "btcf:block/oven_front_lit"
+    "top": "btcf:block/oven_top_mortared",
+    "side": "btcf:block/oven_mortared",
+    "front": "btcf:block/oven_front_lit_mortared"
   }
 }

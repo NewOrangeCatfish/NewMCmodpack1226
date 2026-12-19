@@ -11,7 +11,7 @@
   }
  },
  "result": {
-  "item": "btcf:oven"
+  "item": "btcf:loose_oven"
  },
  "btcf": {
   "source": "CraftingRecipeList.addEarlyGameRecipes"
@@ -23,7 +23,7 @@
   },
   {
    "type": "forge:item_exists",
-   "item": "btcf:oven"
+   "item": "btcf:loose_oven"
   }
  ]
 }

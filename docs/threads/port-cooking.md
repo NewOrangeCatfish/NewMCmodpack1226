@@ -56,3 +56,6 @@ Pure logic with JUnit (`HeatMathTest`, 15 tests): fire factor, cook ticks, explo
 
 ## Campfire check against BTW source (round 2)
 (read) `CampfireTileEntity`: cooking (medium+, 4800) and burning (large only, 1200, any held item that is not burned meat) are separate counters. Large fire burning food is intended. Fixed here: independent counters, blaze hysteresis strictly above 2400, rain extinguish without smoulder, first light sets burn 3200. (ran) JUnit `campfireRainPutsOutWithoutSmouldering`, GameTest `campfireLargeFireBurnsHeldFoodAfter1200`.
+
+## Loose oven (round 2b)
+(read) BTW has two oven blocks: `idleLooseOven` (crafted from 4 loose brick slabs, needs a solid floor, takes mortar) and `idleOven` (mortared brick oven), same logic. Here `btcf:oven` is the mortared one (mortared textures) and `btcf:loose_oven` the loose one (plain textures, `OvenBlock(props, false)`). `OvenBlock.applyMortar(level, pos)` converts loose to mortared and keeps contents; no item calls it yet because the mortar item and its use are not ported (needs the items/tools thread). idmap and gen_registry now map `idleLooseOven` to `btcf:loose_oven`; the oven recipe (4 loose brick slabs) now gives the loose oven. Registry id `loose_oven` is owned by HeatRegistry. (ran) GameTest `looseOvenBecomesMortaredOvenAndKeepsContents`; 172 JUnit and 147 GameTests passed.
