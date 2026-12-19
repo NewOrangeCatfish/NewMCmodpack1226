@@ -520,7 +520,7 @@ ported-differently	btw.inventory.slot	SlotHopperFilter	machines-processing
 missing	btw.item	BTWItemIDs	other
 missing	btw.item	BTWItems	other
 missing	btw.item	BTWTags	other
-missing	btw.item	Filtering	machines-processing
+needs-playtest	btw.item	Filtering	machines-processing
 missing	btw.item	FoodValues	farming-food
 missing	btw.item	ItemTemplate	tools-weapons-armor
 wip	btw.item	WhiteStoneBrickItem	building-aesthetic

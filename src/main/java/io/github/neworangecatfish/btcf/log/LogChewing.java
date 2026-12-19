@@ -119,7 +119,7 @@ public final class LogChewing {
             level.playSound(null, pos, SoundType.WOOD.getBreakSound(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
             handled = true;
         } else if (b instanceof WorkStumpBlock) {
-            workStump(level, pos, state, tool);
+            workStump(level, pos, state, tool, player);
             handled = true;
         }
         if (handled) {
@@ -193,9 +193,13 @@ public final class LogChewing {
         return true;
     }
 
-    private static void workStump(Level level, BlockPos pos, BlockState state, ItemStack tool) {
+    public static void workStump(Level level, BlockPos pos, BlockState state, ItemStack tool, Player player) {
         if (!state.getValue(WorkStumpBlock.FINISHED) && isChiselLevel2(tool)) {
             level.setBlock(pos, state.setValue(WorkStumpBlock.FINISHED, true), 3);
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) { // achievement hook (docs/advancement-events.md)
+                io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.fire(sp, "block_converted",
+                        io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.facts("block", "btcf:work_stump", "finished", "true"));
+            }
             level.playSound(null, pos, SoundType.WOOD.getHitSound(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.2F);
             return;
         }
