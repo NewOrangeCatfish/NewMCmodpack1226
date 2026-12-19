@@ -1,4 +1,5 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
   "particle": "btcf:block/ash",
   "all": "btcf:block/ash"

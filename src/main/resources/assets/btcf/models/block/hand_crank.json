@@ -1,4 +1,5 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
   "side": "btcf:block/hand_crank",
   "top": "btcf:block/hand_crank_top",

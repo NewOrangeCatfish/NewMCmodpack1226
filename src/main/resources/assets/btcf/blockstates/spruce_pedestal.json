@@ -1,7 +1,11 @@
 {
  "variants": {
-  "": {
+  "half=bottom": {
    "model": "btcf:block/spruce_pedestal"
+  },
+  "half=top": {
+   "model": "btcf:block/spruce_pedestal",
+   "x": 180
   }
  }
 }

@@ -534,17 +534,149 @@ EXTERNAL_REPORT = {"blocks": [], "items": []}
 REC_OF = {}   # variant block name -> BTW record it takes its stats from
 TEX_OF = {}   # variant block name -> texture key (str, or tuple side/top/bottom)
 
-# boxes in pixels (x0,y0,z0,x1,y1,z1) in the default pose, and how the part rotates
-PART_SHAPES = {
-    "siding": ("dir6", [[0, 0, 0, 16, 8, 16]]),
-    "corner": ("quad8", [[0, 0, 0, 8, 8, 8]]),
-    "moulding": ("quad8", [[0, 0, 0, 16, 8, 8]]),
-    "bench": ("horiz4", [[0, 6, 3, 16, 8, 13], [1, 0, 4, 3, 6, 12], [13, 0, 4, 15, 6, 12]]),
-    "wall": ("horiz4", [[0, 0, 4, 16, 16, 12]]),
-    "column": ("none", [[4, 0, 4, 12, 16, 12]]),
-    "pedestal": ("none", [[3, 0, 3, 13, 3, 13], [5, 3, 5, 11, 13, 11], [3, 13, 3, 13, 16, 13]]),
-    "table": ("none", [[0, 12, 0, 16, 16, 16], [6, 0, 6, 10, 12, 10]]),
+# Part shapes, in pixels (x0,y0,z0,x1,y1,z1) in the default pose. Numbers read from BTW CE (SidingAndCornerBlock,
+# MouldingAndDecorativeBlock, SidingAndCornerAndDecorativeBlock and the Wall variants), written in our own words:
+#   siding = bottom half slab, corner = 8 px cube, moulding = 16x8x8 bar, column = 10 px square full height,
+#   pedestal = 12 px slab + 14 px step + 12 px cap (bottom pose, "half2" flips it), table = 2 px top + leg (14 px tall),
+#   bench = 2 px top at y 6..8 + leg (6 px tall). Wood families have a 4 px leg, stone families a 8 px leg and a
+#   cobblestone-wall style decorative wall; wood families have a fence (post + two rails) instead.
+WOOD_FAMILIES = {"oak", "spruce", "birch", "jungle", "blood_wood"}
+
+
+def part_shape(shape, wood):
+    leg = [6, 0, 6, 10, 6, 10] if wood else [4, 0, 4, 12, 6, 12]
+    tleg = [6, 0, 6, 10, 14, 10] if wood else [4, 0, 4, 12, 14, 12]
+    return {
+        "siding": ("dir6", [[0, 0, 0, 16, 8, 16]], None),
+        "corner": ("quad8", [[0, 0, 0, 8, 8, 8]], None),
+        "moulding": ("edge12", [[0, 0, 0, 16, 8, 8]], None),
+        "bench": ("none", [[0, 6, 0, 16, 8, 16], leg], None),
+        # fence4: the post, plus arms in the north pose (they turn with y rotations) for each connected side
+        "wall": ("fence4", [[6, 0, 6, 10, 16, 10]] if wood else [[4, 0, 4, 12, 16, 12]],
+                 [[7, 12, 0, 9, 15, 6], [7, 6, 0, 9, 9, 6]] if wood else [[5, 0, 0, 11, 13, 4]]),
+        "column": ("none", [[3, 0, 3, 13, 16, 13]], None),
+        "pedestal": ("half2", [[0, 0, 0, 16, 12, 16], [1, 12, 1, 15, 14, 15], [2, 14, 2, 14, 16, 14]], None),
+        "table": ("none", [[0, 14, 0, 16, 16, 16], tleg], None),
+    }[shape]
+
+
+# BTW column texture of each moulding record (the sides of the column)
+COLUMN_TEX = {
+    "oakWoodMouldingAndDecorative": "oak_column", "spruceWoodMouldingAndDecorative": "spruce_column",
+    "birchWoodMouldingAndDecorative": "birch_column", "jungleWoodMouldingAndDecorative": "jungle_column",
+    "bloodWoodMouldingAndDecorative": "blood_wood_column", "quartzMouldingAndDecorative": "quartz_column",
+    "brickMouldingAndDecorative": "brick_column", "netherBrickMouldingAndDecorative": "nether_brick_column",
+    "sandstoneMouldingAndDecorative": "sandstone_column", "stoneMouldingAndDecorative": "stone_column",
+    "stoneBrickMouldingAndDecorative": "stonebrick_column", "whiteStoneMouldingAndDecorative": "white_stone_column",
+    "whiteStoneBrickMouldingAndDecorative": "white_stone_brick_column",
+    "midStrataStoneMouldingAndDecorative": "stone_column_strata_2", "deepStrataStoneMouldingAndDecorative": "stone_column_strata_3",
+    "midStrataStoneBrickMouldingAndDecorative": "stonebrick_column_strata_2",
+    "deepStrataStoneBrickMouldingAndDecorative": "stonebrick_column_strata_3",
 }
+
+
+def _box_el(b, roles=None):
+    r = roles or {}
+    return {"from": b[:3], "to": b[3:], "faces": {
+        "down": {"texture": "#" + r.get("down", "bottom")}, "up": {"texture": "#" + r.get("up", "top")},
+        "north": {"texture": "#" + r.get("side", "side")}, "south": {"texture": "#" + r.get("side", "side")},
+        "west": {"texture": "#" + r.get("side", "side")}, "east": {"texture": "#" + r.get("side", "side")}}}
+
+
+def part_models(spec, n, faces, tex, ms, bs):
+    """Block models, blockstate and item model of one part block (siding, corner, ... table). Returns the item parent.
+
+    Every model has the vanilla block parent, so the item shows with the usual inventory, hand and ground transforms
+    (a block model without it is drawn flat and oversized in JEI, which was the playtest-1 complaint). The inventory
+    shapes follow BTW CE: siding is a standing half block, corner a small centred cube, moulding a centred bar, fence
+    and wall a post with two arms."""
+    shape, orient, wood = spec["shape"], spec["orient"], spec.get("style") == "wood"
+    side, top, bottom = faces["side"], faces["top"], faces["bottom"]
+    if spec["bw"].startswith("sandstone"):  # BTW uses its sandstone top picture on every face of these
+        side = bottom = top
+    texs = {"particle": side, "side": side, "top": top, "bottom": bottom}
+    if shape == "column":
+        col = COLUMN_TEX.get(spec["bw"])
+        cf = tex.faces(col) if col else None
+        if cf:
+            texs["side"] = cf["side"]
+            texs["particle"] = cf["side"]
+        texs["top"] = texs["bottom"] = side
+    if shape in ("pedestal", "table", "bench"):
+        texs["top"] = texs["bottom"] = side
+        texs["side"] = side
+
+    def model(name, elements):
+        wj(os.path.join(ms, name + ".json"), {"parent": "minecraft:block/block", "textures": texs, "elements": elements})
+
+    els = [_box_el(b) for b in spec["boxes"]]
+    m = {"model": "btcf:block/" + n}
+    yrot = {"north": 0, "east": 90, "south": 180, "west": 270}
+    inv = None  # separate inventory model name, when it differs from the placed one
+    if shape == "siding":
+        model(n, els)
+        model(n + "_inv", [_box_el([0, 0, 0, 8, 16, 16])])
+        inv = n + "_inv"
+    elif shape == "corner":
+        model(n, els)
+        model(n + "_inv", [_box_el([4, 4, 4, 12, 12, 12])])
+        inv = n + "_inv"
+    elif shape == "moulding":
+        model(n, els)
+        model(n + "_vertical", [_box_el([0, 0, 0, 8, 16, 8])])
+        model(n + "_inv", [_box_el([0, 4, 4, 16, 12, 12])])
+        inv = n + "_inv"
+    elif shape == "wall":
+        post = [_box_el(b) for b in spec["boxes"]]
+        arm = [_box_el(b) for b in spec["arms"]]
+        model(n + "_post", post)
+        model(n + "_arm", arm)
+        # inventory: the post and two arms along x (BTW renderFenceInvBlock and the wall's inventory render)
+        east = [_box_el(b) for b in (_turn(a, 1) for a in spec["arms"])] + [_box_el(b) for b in (_turn(a, 3) for a in spec["arms"])]
+        model(n, post + east)
+    else:
+        model(n, els)
+    # blockstate
+    if orient == "dir6":
+        st = {"down": {}, "south": {"x": 90}, "west": {"x": 90, "y": 90}, "north": {"x": 90, "y": 180},
+              "east": {"x": 90, "y": 270}, "up": {"x": 180}}
+        wj(bs, {"variants": {"facing=" + d: {**m, **r} for d, r in st.items()}})
+    elif orient == "quad8":
+        v8 = {}
+        for d, y in yrot.items():
+            v8["facing=%s,half=bottom" % d] = {**m, **({"y": y} if y else {})}
+            v8["facing=%s,half=top" % d] = {**m, "x": 180, **({"y": y} if y else {})}
+        wj(bs, {"variants": v8})
+    elif orient == "edge12":
+        v12 = {}
+        for d, y in yrot.items():
+            yy = {"y": y} if y else {}
+            v12["facing=%s,edge=bottom" % d] = {**m, **yy}
+            v12["facing=%s,edge=top" % d] = {**m, "x": 180, **yy}
+            v12["facing=%s,edge=vertical" % d] = {"model": "btcf:block/%s_vertical" % n, **yy}
+        wj(bs, {"variants": v12})
+    elif orient == "half2":
+        wj(bs, {"variants": {"half=bottom": m, "half=top": {**m, "x": 180}}})
+    elif orient == "fence4":
+        mp = [{"apply": {"model": "btcf:block/%s_post" % n}}]
+        for d, y in yrot.items():
+            mp.append({"when": {d: "true"}, "apply": {"model": "btcf:block/%s_arm" % n, **({"y": y} if y else {})}})
+        wj(bs, {"multipart": mp})
+    else:
+        wj(bs, {"variants": {"": m}})
+    return "btcf:block/" + (inv or n)
+
+
+def _turn(b, steps):
+    """Box turned by y steps of 90 degrees (the same maths as block/PartGeometry.rotate)."""
+    lo, hi = [99, 99, 99], [-99, -99, -99]
+    for i in range(8):
+        p = [b[3] if i & 1 else b[0], b[4] if i & 2 else b[1], b[5] if i & 4 else b[2]]
+        for _ in range(steps):
+            p = [16 - p[2], p[1], p[0]]
+        for d in range(3):
+            lo[d], hi[d] = min(lo[d], p[d]), max(hi[d], p[d])
+    return lo + hi
 
 
 def expand_block_variants(out, by_rec, by_name):
@@ -585,13 +717,14 @@ def expand_block_variants(out, by_rec, by_name):
     for rec, fam, shapes in parts:
         base = by_rec[rec]
         for shape in shapes:
-            orient, boxes = PART_SHAPES[shape]
+            orient, boxes, arms = part_shape(shape, fam in WOOD_FAMILIES)
             sp = copy.deepcopy(base)
             for k in ("block_item", "base", "variants_todo"):
                 sp.pop(k, None)
             name = "%s_%s" % (fam, shape)
             sp.update({"name": name, "display": pretty(name).replace("Wall", "Decorative Wall") if shape == "wall" else pretty(name),
                        "kind": "part", "shape": shape, "orient": orient, "boxes": boxes, "opaque": False, "extra": True,
+                       "style": "wood" if fam in WOOD_FAMILIES else "stone", **({"arms": arms} if arms else {}),
                        "bw": rec, "random_ticks": False})
             REC_OF[name] = by_name[rec]
             TEX_OF[name] = ALIAS.get(rec) or fam
@@ -1249,29 +1382,7 @@ def main():
             wj(bs, {"variants": {"": {"model": "btcf:block/" + n}}})
             item_generated = faces["side"]
         elif k == "part":
-            els = []
-            for b in spec["boxes"]:
-                els.append({"from": b[:3], "to": b[3:], "faces": {
-                    "down": {"texture": "#bottom"}, "up": {"texture": "#top"}, "north": {"texture": "#side"},
-                    "south": {"texture": "#side"}, "west": {"texture": "#side"}, "east": {"texture": "#side"}}})
-            wj(os.path.join(ms, n + ".json"), {"textures": {"particle": faces["side"], "side": faces["side"], "top": faces["top"],
-                                                            "bottom": faces["bottom"]}, "elements": els})
-            m = {"model": "btcf:block/" + n}
-            yrot = {"north": 0, "east": 90, "south": 180, "west": 270}
-            if spec["orient"] == "dir6":
-                st = {"down": {}, "south": {"x": 90}, "west": {"x": 90, "y": 90}, "north": {"x": 90, "y": 180},
-                      "east": {"x": 90, "y": 270}, "up": {"x": 180}}
-                wj(bs, {"variants": {"facing=" + d: {**m, **r} for d, r in st.items()}})
-            elif spec["orient"] == "quad8":
-                v8 = {}
-                for d, y in yrot.items():
-                    v8["facing=%s,half=bottom" % d] = {**m, **({"y": y} if y else {})}
-                    v8["facing=%s,half=top" % d] = {**m, "x": 180, **({"y": y} if y else {})}
-                wj(bs, {"variants": v8})
-            elif spec["orient"] == "horiz4":
-                wj(bs, {"variants": {"facing=" + d: {**m, **({"y": y} if y else {})} for d, y in yrot.items()}})
-            else:
-                wj(bs, {"variants": {"": m}})
+            item_parent = part_models(spec, n, faces, tex, ms, bs)
         else:
             raise SystemExit("unknown kind " + k)
         im = {"parent": item_parent} if not item_generated else {"parent": "minecraft:item/generated", "textures": {"layer0": item_generated}}
@@ -1442,6 +1553,8 @@ def main():
     print("blocks", len(blocks), "skipped", len(skipped), "merged", len(merged), "items", len(items))
     print("unresolved block textures (placeholder):", unresolved)
     print("unresolved item textures:", unresolved_items)
+    import fix_block_display  # noqa: E402  (display transforms for parent-less block models)
+    fix_block_display.fix()
     print("copied block textures", len(tex.copy_blocks), "item textures", len(tex.copy_items), "sound dirs", len(sdirs),
           "register rows", len(reg_rows))
 

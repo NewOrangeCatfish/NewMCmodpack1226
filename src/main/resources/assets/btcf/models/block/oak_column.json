@@ -1,21 +1,22 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
-  "particle": "minecraft:block/oak_planks",
-  "side": "minecraft:block/oak_planks",
+  "particle": "btcf:block/oak_column",
+  "side": "btcf:block/oak_column",
   "top": "minecraft:block/oak_planks",
   "bottom": "minecraft:block/oak_planks"
  },
  "elements": [
   {
    "from": [
-    4,
+    3,
     0,
-    4
+    3
    ],
    "to": [
-    12,
+    13,
     16,
-    12
+    13
    ],
    "faces": {
     "down": {

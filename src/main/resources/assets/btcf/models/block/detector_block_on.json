@@ -1,43 +1,44 @@
 {
-  "textures": {
-    "front": "btcf:block/detector_block_front_on",
-    "side": "btcf:block/detector_block",
-    "top": "btcf:block/detector_block_top",
-    "bottom": "btcf:block/detector_block_bottom",
-    "particle": "btcf:block/detector_block"
-  },
-  "elements": [
-    {
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        16,
-        16,
-        16
-      ],
-      "faces": {
-        "north": {
-          "texture": "#front"
-        },
-        "south": {
-          "texture": "#side"
-        },
-        "east": {
-          "texture": "#side"
-        },
-        "west": {
-          "texture": "#side"
-        },
-        "up": {
-          "texture": "#top"
-        },
-        "down": {
-          "texture": "#bottom"
-        }
-      }
+ "parent": "minecraft:block/block",
+ "textures": {
+  "front": "btcf:block/detector_block_front_on",
+  "side": "btcf:block/detector_block",
+  "top": "btcf:block/detector_block_top",
+  "bottom": "btcf:block/detector_block_bottom",
+  "particle": "btcf:block/detector_block"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#front"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "down": {
+     "texture": "#bottom"
     }
-  ]
+   }
+  }
+ ]
 }

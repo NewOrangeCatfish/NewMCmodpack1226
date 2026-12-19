@@ -1,4 +1,5 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
   "particle": "minecraft:block/bricks",
   "side": "minecraft:block/bricks",
@@ -10,12 +11,12 @@
    "from": [
     0,
     6,
-    3
+    0
    ],
    "to": [
     16,
     8,
-    13
+    16
    ],
    "faces": {
     "down": {
@@ -40,44 +41,12 @@
   },
   {
    "from": [
-    1,
+    4,
     0,
     4
    ],
    "to": [
-    3,
-    6,
-    12
-   ],
-   "faces": {
-    "down": {
-     "texture": "#bottom"
-    },
-    "up": {
-     "texture": "#top"
-    },
-    "north": {
-     "texture": "#side"
-    },
-    "south": {
-     "texture": "#side"
-    },
-    "west": {
-     "texture": "#side"
-    },
-    "east": {
-     "texture": "#side"
-    }
-   }
-  },
-  {
-   "from": [
-    13,
-    0,
-    4
-   ],
-   "to": [
-    15,
+    12,
     6,
     12
    ],

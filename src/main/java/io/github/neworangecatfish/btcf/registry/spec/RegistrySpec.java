@@ -144,10 +144,14 @@ public final class RegistrySpec {
         @SerializedName("no_drops") public boolean noDrops;
         /** For kind "part": siding, corner, moulding, bench, wall, column, pedestal or table. */
         public String shape;
-        /** For kind "part": dir6 (six directions), quad8 (four facings and top or bottom), horiz4 or none. */
+        /** For kind "part": dir6 (six directions), quad8 (four facings and top or bottom), edge12 (moulding, twelve edges), half2 (bottom or top), fence4 (connects on four sides) or none. */
         public String orient;
         /** For kind "part": boxes in pixels (x0, y0, z0, x1, y1, z1) in the default pose. */
         public double[][] boxes;
+        /** For kind "part", shape wall (fence4): the arm boxes in the north pose, turned for each connected side. */
+        public double[][] arms;
+        /** For kind "part": "wood" (fence, 4 px legs) or "stone" (cobblestone-wall style, 8 px legs). */
+        public String style;
     }
 
     public static final class DropStack {

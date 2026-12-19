@@ -1,21 +1,22 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
-  "particle": "minecraft:block/polished_deepslate",
-  "side": "minecraft:block/polished_deepslate",
+  "particle": "btcf:block/stone_column_strata_2",
+  "side": "btcf:block/stone_column_strata_2",
   "top": "minecraft:block/polished_deepslate",
   "bottom": "minecraft:block/polished_deepslate"
  },
  "elements": [
   {
    "from": [
-    4,
+    3,
     0,
-    4
+    3
    ],
    "to": [
-    12,
+    13,
     16,
-    12
+    13
    ],
    "faces": {
     "down": {

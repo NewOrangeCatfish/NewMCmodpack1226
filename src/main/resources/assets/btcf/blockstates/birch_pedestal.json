@@ -1,7 +1,11 @@
 {
  "variants": {
-  "": {
+  "half=bottom": {
    "model": "btcf:block/birch_pedestal"
+  },
+  "half=top": {
+   "model": "btcf:block/birch_pedestal",
+   "x": 180
   }
  }
 }
