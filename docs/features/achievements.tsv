@@ -140,16 +140,16 @@ skip	End Game Tab	achievement.btw.eatMysteryMeat	Soylent Green	"You tell everybo
 needs-playtest	Extras Tab	achievement.btw.possess_entity	Souls Just Want a Home	Possess an animal (or Villager, we don't judge) with a soul of the damned
 needs-playtest	Extras Tab	achievement.btw.possess_entity_with_death	Host Hopping	Kill a possessed animal and have its soul find a new host
 needs-playtest	Extras Tab	achievement.btw.possess_chicken	Wait For It...	Possess a Chicken
-wip	Extras Tab	achievement.btw.possessed_chicken_explodes	Kaboom!	Detonate a Chicken into far too many feathers
+needs-playtest	Extras Tab	achievement.btw.possessed_chicken_explodes	Kaboom!	Detonate a Chicken into far too many feathers
 needs-playtest	Extras Tab	achievement.btw.possess_cow	This Milk Tastes Funny...	Possess a Cow
-wip	Extras Tab	achievement.btw.cow_mutant_birth	Lovecraft Would Be Proud	Birth a mutant from a possessed Cow
+needs-playtest	Extras Tab	achievement.btw.cow_mutant_birth	Lovecraft Would Be Proud	Birth a mutant from a possessed Cow
 needs-playtest	Extras Tab	achievement.btw.possess_wolf	Is Its Head Supposed to Do That?	Possess a Wolf
 needs-playtest	Extras Tab	achievement.btw.possess_squid_with_wolf	Now You're Thinking With Souls	Possess a Squid using a Wolf... hopefully that was on purpose!
 wip	Extras Tab	achievement.btw.squid_transforms_into_ghast	These Ones Aren't Happy	Transform a Squid into a Ghast by possessing it
 needs-playtest	Extras Tab	achievement.btw.possess_sheep	Lighter Than Air	Possess a Sheep
 wip	Extras Tab	achievement.btw.shear_possessed_sheep_with_block_dispenser	The Mechanical Shearing Marvel	Shear a possessed Sheep with a Block Dispenser while it is floating
 needs-playtest	Extras Tab	achievement.btw.lead_possessed_sheep	Balloon Man	Lead a floating Sheep
-wip	Extras Tab	achievement.btw.sheep_dive_bomb	Nature is Healing	Witness a Sheep donate its possessing soul
+needs-playtest	Extras Tab	achievement.btw.sheep_dive_bomb	Nature is Healing	Witness a Sheep donate its possessing soul
 needs-playtest	Extras Tab	achievement.btw.possess_pig	Oinking Mad	Possess a Pig
 needs-playtest	Extras Tab	achievement.btw.possess_horse	Off to the Glue Factory	Possess a Horse
 needs-playtest	Extras Tab	achievement.btw.possess_villager	That's Wicked	Possess a Villager

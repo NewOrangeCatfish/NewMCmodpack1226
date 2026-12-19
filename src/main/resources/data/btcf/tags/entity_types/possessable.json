@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:chicken",
+  "minecraft:pig",
+  "minecraft:cow",
+  "minecraft:mooshroom",
+  "minecraft:sheep",
+  "minecraft:wolf",
+  "minecraft:villager",
+  "minecraft:horse",
+  "minecraft:donkey",
+  "minecraft:mule",
+  "minecraft:skeleton_horse",
+  "minecraft:zombie_horse"
+ ]
+}

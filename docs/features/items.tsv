@@ -78,7 +78,7 @@ done	BTW Items	item.fcItemEggFried.name	Fried Egg	farming-food
 done	BTW Items	item.fcItemScrew.name	Screw	mechanical-power
 wip	BTW Items	item.fcItemArrowRotten.name	Rotted Arrow	tools-weapons-armor
 done	BTW Items	item.fcItemOcularOfEnder.name	Ocular of Ender	nether-end-magic
-done	BTW Items	item.fcItemEnderSpectacles.name	Ender Spectacles	nether-end-magic
+needs-playtest	BTW Items	item.fcItemEnderSpectacles.name	Ender Spectacles	nether-end-magic
 done	BTW Items	item.fcItemStake.name	Stake	other
 done	BTW Items	item.fcItemBrimstone.name	Brimstone	nether-end-magic
 done	BTW Items	item.fcItemNitre.name	Nitre	materials-metals

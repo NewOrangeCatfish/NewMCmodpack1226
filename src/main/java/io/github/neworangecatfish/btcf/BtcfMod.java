@@ -27,6 +27,7 @@ public class BtcfMod {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         io.github.neworangecatfish.btcf.farm.FarmSetup.init(); // crops, farmland, seeds (override hooks, before the registry event)
         io.github.neworangecatfish.btcf.item.ItemSetup.init(); // progressive crafting items (override hooks)
+        io.github.neworangecatfish.btcf.flora.FloraSetup.init(); // saplings, flaming ladder
         EndgameRegistry.register(bus); // before BtcfRegistries: installs the block and item override hooks
         BtcfRegistries.register(bus); // BTW blocks and items from the spec (registry package)
         PowerRegistry.register(bus);

@@ -20,6 +20,8 @@ Owner decision (2026-12-19, see `docs/DECISIONS.md`): BTW CE art, textures, soun
 ### Register
 | Path in this repo | What | Source | Changes |
 |---|---|---|---|
+| `src/main/resources/assets/btcf/textures/block/blight_level_{1,2,3,4}_{bottom,top,side}.png`, `blight_level_3_roots.png`, `blight_level_4_roots.png` | Blight block textures (13) | BTW CE 3.1.1 `assets/btw/textures/blocks/blight_level_*.png` (CC BY 4.0, BTW CE Team) | copied unchanged |
+| `src/main/resources/assets/btcf/textures/gui/overlay/spectacles_blur.png` | Ender spectacles screen overlay | BTW CE 3.1.1 `assets/btw/textures/gui/overlay/spectacles_blur.png` (CC BY 4.0, BTW CE Team) | copied unchanged |
 | `src/main/resources/assets/btcf/textures/block/deep_strata_stone.png` | Deep strata stone texture | BTW CE 3.1.1 `assets/btw/textures/blocks/stone_strata_3.png` (CC BY 4.0, BTW CE Team) | copied unchanged, renamed |
 | `src/main/resources/assets/btcf/textures/block/deep_strata_{coal,iron,gold,redstone,lapis,diamond,emerald}_ore.png` | Deep strata ore textures (7) | BTW CE 3.1.1 `assets/btw/textures/blocks/<ore>_ore_strata_3.png` (CC BY 4.0, BTW CE Team) | copied unchanged, renamed |
 | `src/main/resources/assets/btcf/textures/block/deep_strata_copper_ore.png` | Deep strata copper ore texture | derived from BTW CE `iron_ore_strata_3.png` and `stone_strata_3.png` (CC BY 4.0, BTW CE Team) | ore pixels recoloured to copper by `tools/gen_strata_data.py` (BTW 1.6.4 has no copper) |
