@@ -19,6 +19,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -441,6 +442,136 @@ public class EndgameFollowupGameTests {
         h.assertTrue(spawned.blockPosition().equals(h.absolutePos(spot)), "on the rolled spot, was " + spawned.blockPosition());
         h.assertTrue(BeaconEffects.spawnAntennaMob(level, h.absolutePos(spot.above(5)).offset(0, 10, 0)) == null, "no spawn without a floor");
         spawned.discard();
+        h.succeed();
+    }
+
+    // ---------------------------------------------------------------- nether portal soul hook
+
+    @GameTest(template = "arena", batch = B)
+    public static void netherPortalRandomTickPossessesACreatureNearby(GameTestHelper h) {
+        Cow cow = add(h, EntityType.COW, new BlockPos(3, 1, 3));
+        BlockPos portal = new BlockPos(1, 2, 1);
+        h.setBlock(portal, Blocks.NETHER_PORTAL);
+        var abs = h.absolutePos(portal);
+        // roll 5 of 10: nothing happens
+        Blocks.NETHER_PORTAL.randomTick(h.getBlockState(portal), h.getLevel(), abs, new Scripted(5, 5, 5, 5));
+        h.assertTrue(Possession.level(cow) == 0, "roll 5 of 10 does nothing");
+        // roll 0 of 10: one soul goes to a creature within 16 blocks (other tests may have left animals, so count them)
+        AABB box = new AABB(abs).inflate(16);
+        Blocks.NETHER_PORTAL.randomTick(h.getBlockState(portal), h.getLevel(), abs, new Scripted(0, 0, 0, 0));
+        int taken = 0;
+        for (Mob m : h.getLevel().getEntitiesOfClass(Mob.class, box)) if (Possession.level(m) == 1) taken++;
+        h.assertTrue(taken == 1, "exactly one creature took the soul, was " + taken);
+        for (Mob m : h.getLevel().getEntitiesOfClass(Mob.class, box)) m.discard();
+        h.succeed();
+    }
+
+    // ---------------------------------------------------------------- dynamite, steel axe, soul flux
+
+    @GameTest(template = "arena", batch = B)
+    public static void litDynamiteExplodesAfterTheFuseAndBreaksBlocks(GameTestHelper h) {
+        BlockPos c = new BlockPos(3, 2, 3);
+        var d = new io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity(h.getLevel(),
+                h.absolutePos(c).getX() + 0.5, h.absolutePos(c).getY() + 0.5, h.absolutePos(c).getZ() + 0.5);
+        d.setDeltaMovement(0, 0, 0);
+        d.light();
+        h.assertTrue(d.isLit() && d.fuse() == io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity.FUSE_TICKS, "lit with a 100 tick fuse");
+        h.getLevel().addFreshEntity(d);
+        for (int i = 0; i < 98; i++) d.tick();
+        h.assertTrue(d.isAlive() && d.fuse() == 2, "still burning, was " + d.fuse());
+        // gravity has settled it on the floor by now: put dirt around where it lies, then let it go off
+        BlockPos at = d.blockPosition();
+        BlockPos[] ring = {at.north(), at.south(), at.east(), at.west()};
+        for (BlockPos r : ring) h.getLevel().setBlockAndUpdate(r, Blocks.DIRT.defaultBlockState());
+        d.tick();
+        h.assertTrue(d.isAlive() && d.fuse() == 1, "1 tick left, was " + d.fuse());
+        d.tick();
+        h.assertTrue(!d.isAlive(), "gone after the fuse");
+        int broken = 0;
+        for (BlockPos r : ring) if (h.getLevel().getBlockState(r).isAir()) broken++;
+        h.assertTrue(broken >= 1, "the blast broke dirt next to it, broken " + broken);
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", batch = B)
+    public static void unlitDynamiteComingToRestTurnsBackIntoAnItem(GameTestHelper h) {
+        BlockPos at = new BlockPos(5, 1, 5);
+        var d = new io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity(h.getLevel(),
+                h.absolutePos(at).getX() + 0.5, h.absolutePos(at).getY() + 0.2, h.absolutePos(at).getZ() + 0.5);
+        d.setDeltaMovement(0, 0, 0);
+        h.getLevel().addFreshEntity(d);
+        for (int i = 0; i < 80 && d.isAlive(); i++) d.tick();
+        h.assertTrue(!d.isAlive(), "an unlit stick that stopped is picked off the floor as an item");
+        h.assertTrue(items(h, at, EndgameRegistry.dynamite()) >= 1, "a dynamite item lies there");
+        h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(at)).inflate(6)).forEach(Entity::discard);
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", batch = B)
+    public static void dynamiteLightsInFireAndThrowingTakesAFlintAndSteelDamage(GameTestHelper h) {
+        BlockPos fire = new BlockPos(3, 1, 3);
+        h.setBlock(fire.below(), Blocks.NETHERRACK);
+        h.setBlock(fire, Blocks.FIRE);
+        var d = new io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity(h.getLevel(),
+                h.absolutePos(fire).getX() + 0.5, h.absolutePos(fire).getY() + 0.5, h.absolutePos(fire).getZ() + 0.5);
+        d.setDeltaMovement(0, 0, 0);
+        h.getLevel().addFreshEntity(d);
+        d.tick();
+        h.assertTrue(d.isLit(), "a stick in a fire block lights");
+        d.discard();
+        ServerPlayer p = EndgameGameTests.newPlayer(h);
+        ItemStack fas = new ItemStack(Items.FLINT_AND_STEEL);
+        p.getInventory().setItem(5, fas);
+        ItemStack stick = new ItemStack(EndgameRegistry.dynamite(), 3);
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stick);
+        stick.getItem().use(h.getLevel(), p, net.minecraft.world.InteractionHand.MAIN_HAND);
+        h.assertTrue(fas.getDamageValue() == 1, "flint and steel lost 1 durability, was " + fas.getDamageValue());
+        h.assertTrue(stick.getCount() == 2, "one stick thrown");
+        var thrown = h.getLevel().getEntitiesOfClass(io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity.class, new AABB(p.blockPosition()).inflate(4));
+        h.assertTrue(thrown.size() == 1 && thrown.get(0).isLit(), "the thrown stick is lit");
+        thrown.forEach(Entity::discard);
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", batch = B)
+    public static void steelAxeBlocksWhenUsedAndSoulFluxGlows(GameTestHelper h) {
+        ItemStack axe = new ItemStack(BtcfItems.get("steel_axe"));
+        h.assertTrue(axe.getUseAnimation() == net.minecraft.world.item.UseAnim.BLOCK && axe.getUseDuration() == 72000, "steel axe is held up like a sword");
+        ServerPlayer p = EndgameGameTests.newPlayer(h);
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, axe);
+        axe.getItem().use(h.getLevel(), p, net.minecraft.world.InteractionHand.MAIN_HAND);
+        h.assertTrue(p.isUsingItem(), "using starts the block pose");
+        p.stopUsingItem();
+        p.setShiftKeyDown(true);
+        axe.getItem().use(h.getLevel(), p, net.minecraft.world.InteractionHand.MAIN_HAND);
+        h.assertTrue(!p.isUsingItem(), "sneaking skips it");
+        h.assertTrue(BtcfItems.get("soul_flux").isFoil(new ItemStack(BtcfItems.get("soul_flux"))), "soul flux glows");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", batch = B)
+    public static void infusedSkullIsMadeFromUrnFluxAndWitherSkullAndIsTheWitherHead(GameTestHelper h) {
+        var id = new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "infused_skull");
+        var recipe = h.getLevel().getRecipeManager().byKey(id);
+        h.assertTrue(recipe.isPresent(), "recipe btcf:infused_skull is loaded");
+        var r = recipe.get();
+        h.assertTrue(r.getResultItem(h.getLevel().registryAccess()).is(EndgameRegistry.INFUSED_SKULL_ITEM.get()), "it makes the infused skull");
+        var in = r.getIngredients();
+        h.assertTrue(in.size() == 3 && in.stream().anyMatch(g -> g.test(new ItemStack(EndgameRegistry.soulUrn())))
+                && in.stream().anyMatch(g -> g.test(new ItemStack(BtcfItems.get("soul_flux"))))
+                && in.stream().anyMatch(g -> g.test(new ItemStack(Items.WITHER_SKELETON_SKULL))), "soul urn, soul flux and a wither skeleton skull");
+        h.assertTrue(!in.stream().anyMatch(g -> g.test(new ItemStack(Items.SKELETON_SKULL))), "a plain skull does not do");
+        h.setBlock(new BlockPos(2, 1, 2), EndgameRegistry.INFUSED_SKULL.get());
+        h.assertBlock(new BlockPos(2, 1, 2), b -> b == EndgameRegistry.INFUSED_SKULL.get(), "placed");
+        h.assertTrue(EndgameRegistry.INFUSED_SKULL_ITEM.get().isFoil(new ItemStack(EndgameRegistry.INFUSED_SKULL_ITEM.get())), "glows");
+        // a plain wither skull row is no longer a wither head
+        BlockPos mid = new BlockPos(3, 4, 5);
+        for (int dz = -1; dz <= 1; dz++) {
+            h.setBlock(mid.offset(0, -1, dz), Blocks.BONE_BLOCK);
+            h.setBlock(mid.offset(0, 0, dz), Blocks.WITHER_SKELETON_SKULL);
+        }
+        h.setBlock(mid.offset(0, -2, 0), Blocks.BONE_BLOCK);
+        h.assertTrue(!io.github.neworangecatfish.btcf.endgame.soul.SoulStructures.attempt(h.getLevel(), h.absolutePos(mid.offset(0, -2, 0))), "plain wither skulls do not build a wither");
         h.succeed();
     }
 }

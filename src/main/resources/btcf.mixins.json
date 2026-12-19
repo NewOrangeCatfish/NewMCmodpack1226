@@ -11,6 +11,7 @@
     "ArmorMaterialsMixin",
     "BlockStateBaseMixin",
     "BlockMixin",
+    "NetherPortalBlockMixin",
     "EnchantmentHelperMixin",
     "EnchantmentTableBlockMixin",
     "ItemMixin",
@@ -18,7 +19,9 @@
     "PlayerMixin",
     "BowItemMixin"
   ],
-  "client": [],
+  "client": [
+    "WolfModelMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
