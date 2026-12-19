@@ -68,9 +68,20 @@ def stake():
     wj(os.path.join(RES, "models", "block", "stake_string.json"), {"parent": "btcf:block/stake_string_x"})
 
 
+OPP = {"up": "down", "down": "up", "north": "south", "south": "north", "east": "west", "west": "east"}
+
+
+def shaft():
+    """Shaft pushed into the block on its FACING side: the column starts 4/16 off that side (BTW boxShaft 0.25..1)."""
+    model("placed_shaft", "shaft", [elem(7, 4, 7, 9, 16, 9)])
+    wj(os.path.join(RES, "blockstates", "placed_shaft.json"),
+       {"variants": {"facing=" + f: dict({"model": "btcf:block/placed_shaft"}, **ROT[OPP[f]]) for f in ROT}})
+
+
 def main():
     spikes()
     stake()
+    shaft()
 
 
 if __name__ == "__main__":
