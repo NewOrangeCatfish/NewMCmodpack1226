@@ -91,7 +91,16 @@ def companion():
        {"variants": {"facing=" + f: dict({"model": "btcf:block/companion_cube"}, **r) for f, r in rots.items()}})
 
 
+def carved_pumpkin():
+    """Vanilla's orientable carved pumpkin model, rotated to the carved face looking toward the player."""
+    wj(os.path.join(RES, "models", "block", "carved_pumpkin.json"), {"parent": "minecraft:block/carved_pumpkin"})
+    wj(os.path.join(RES, "blockstates", "carved_pumpkin.json"),
+       {"variants": {"facing=" + f: dict({"model": "btcf:block/carved_pumpkin"}, **({"y": y} if y else {}))
+                     for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
+
+
 def main():
+    carved_pumpkin()
     companion()
     spikes()
     stake()

@@ -660,4 +660,95 @@ public class FarmGameTests {
         if (spec != n) h.fail("registered infested blocks " + spec + " but hooked " + n);
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void waterPutsAnInfiniteTorchOutAndDropsTheUnlitOne(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, BtcfBlocks.get("infinite_burning_torch"));
+        h.setBlock(at.east(), Blocks.WATER);
+        var level = h.getLevel();
+        var abs = h.absolutePos(at);
+        var stacks = level.getBlockState(abs).getDrops(new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.atCenterOf(abs)));
+        if (stacks.size() != 1 || stacks.get(0).getItem() != BtcfBlocks.get("infinite_unlit_torch").asItem())
+            h.fail("water should drop the unlit infinite torch, got " + stacks);
+        // a player breaking it still gets the burning torch
+        var withTool = level.getBlockState(abs).getDrops(new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.atCenterOf(abs))
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, ItemStack.EMPTY));
+        if (withTool.size() != 1 || withTool.get(0).getItem() != BtcfBlocks.get("infinite_burning_torch").asItem())
+            h.fail("a hand break drops the burning torch, got " + withTool);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void flintAndSteelLightsAnUnlitTorch(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, BtcfBlocks.get("infinite_unlit_torch"));
+        var player = h.makeMockPlayer();
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.FLINT_AND_STEEL));
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(at)), net.minecraft.core.Direction.UP, h.absolutePos(at), false);
+        new io.github.neworangecatfish.btcf.torch.TorchEvents().onLight(new net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock(player, net.minecraft.world.InteractionHand.MAIN_HAND, h.absolutePos(at), hit));
+        h.assertBlock(at, b -> b == BtcfBlocks.get("infinite_burning_torch"), "the unlit torch is burning");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void lavaLightsAnUnlitTorchNextToIt(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, BtcfBlocks.get("finite_unlit_torch"));
+        h.setBlock(at.east(), Blocks.LAVA);
+        var level = h.getLevel();
+        var lavaPos = h.absolutePos(at.east());
+        // the random tick of the lava (it is a source block: always ticks as fluid)
+        for (int i = 0; i < 3; i++) Blocks.LAVA.defaultBlockState().getFluidState().randomTick(level, lavaPos, level.random);
+        h.assertBlock(at, b -> b == BtcfBlocks.get("finite_burning_torch"), "lava lit the torch");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void fallingBlockCrushesAnUnlitTorch(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, BtcfBlocks.get("infinite_unlit_torch"));
+        var level = h.getLevel();
+        net.minecraft.world.entity.item.FallingBlockEntity.fall(level, h.absolutePos(at.above(3)), Blocks.SAND.defaultBlockState());
+        h.runAfterDelay(40, () -> {
+            h.assertBlock(at, b -> b == Blocks.SAND, "the sand landed where the torch was");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void everyLooseStoneFusesIntoAnExistingBlock(GameTestHelper h) {
+        for (var e : io.github.neworangecatfish.btcf.lava.LavaSetup.SOLIDIFIES_TO.entrySet()) {
+            var b = BtcfBlocks.get(e.getKey());
+            if (!(b instanceof io.github.neworangecatfish.btcf.lava.LavaReceiverBlock lr)) { h.fail(e.getKey() + " is not a LavaReceiverBlock"); return; }
+            var target = lr.solidBlock();
+            var want = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation(e.getValue()));
+            if (want == null || want == Blocks.AIR || target != want) h.fail(e.getKey() + " fuses into " + target + " but should into " + e.getValue());
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void lavaFillsLooseCobblestoneAndWaterHardensIt(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, BtcfBlocks.get("loose_cobblestone"));
+        h.setBlock(at.above(), Blocks.LAVA);
+        var level = h.getLevel();
+        var abs = h.absolutePos(at);
+        // run the scheduled work directly (no waiting for 20 ticks of lava)
+        var self = (io.github.neworangecatfish.btcf.lava.LavaReceiverBlock) BtcfBlocks.get("loose_cobblestone");
+        self.tick(level.getBlockState(abs), level, abs, level.random);
+        h.assertBlockState(at, s -> s.getValue(io.github.neworangecatfish.btcf.lava.LavaReceiverBlock.LAVA_CRACKS), () -> "lava ran into the cracks");
+        h.setBlock(at.above(), Blocks.WATER);
+        self.tick(level.getBlockState(abs), level, abs, level.random);
+        h.assertBlock(at, b -> b == Blocks.STONE, "water hardened the lava-filled block into stone");
+        h.succeed();
+    }
 }
