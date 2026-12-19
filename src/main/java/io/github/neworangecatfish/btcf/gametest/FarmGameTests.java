@@ -413,9 +413,11 @@ public class FarmGameTests {
         var burning = BtcfBlocks.get("finite_burning_torch").defaultBlockState();
         h.setBlock(CROP, burning);
         BlockPos abs = h.absolutePos(CROP);
-        // run the two scheduled steps by hand instead of waiting a day
+        // set the burn counter by hand instead of waiting a day: 600 ticks left sputter, none left is out
+        io.github.neworangecatfish.btcf.torch.FiniteTorch.setRemaining(h.getLevel(), abs, 600);
         h.getLevel().getBlockState(abs).tick(h.getLevel(), abs, h.getLevel().random);
         h.assertTrue(h.getBlockState(CROP).getValue(io.github.neworangecatfish.btcf.torch.FiniteTorch.SPUTTERING), "the torch sputters before it goes out");
+        io.github.neworangecatfish.btcf.torch.FiniteTorch.setRemaining(h.getLevel(), abs, 0);
         h.getLevel().getBlockState(abs).tick(h.getLevel(), abs, h.getLevel().random);
         h.assertTrue(h.getBlockState(CROP).is(BtcfBlocks.get("finite_unlit_torch")), "then it is the unlit torch");
         h.assertTrue(io.github.neworangecatfish.btcf.torch.FiniteTorch.light(h.getLevel(), abs) && h.getBlockState(CROP).is(BtcfBlocks.get("finite_burning_torch")), "lighting makes it burn again");
