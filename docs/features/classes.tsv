@@ -111,7 +111,7 @@ needs-playtest	btw.block.blocks	LensBlock	machines-processing
 done	btw.block.blocks	LightBlock	other
 wip	btw.block.blocks	LightningRodBlock	other
 done	btw.block.blocks	LogSpikeBlock	building-aesthetic
-wip	btw.block.blocks	LoomBlock	machines-processing
+done	btw.block.blocks	LoomBlock	machines-processing
 needs-playtest	btw.block.blocks	LooseBrickBlock	building-aesthetic
 done	btw.block.blocks	LooseBrickSlabBlock	building-aesthetic
 done	btw.block.blocks	LooseBrickStairsBlock	building-aesthetic
@@ -201,7 +201,7 @@ done	btw.block.blocks	SandstoneSidingAndCornerAndDecorativeBlock	building-aesthe
 missing	btw.block.blocks	SandstoneStairsBlock	building-aesthetic
 wip	btw.block.blocks	SaplingBlock	farming-food
 needs-playtest	btw.block.blocks	SawBlock	machines-processing
-wip	btw.block.blocks	ScrewPumpBlock	mechanical-power
+done	btw.block.blocks	ScrewPumpBlock	mechanical-power
 missing	btw.block.blocks	SignBlockWall	building-aesthetic
 done	btw.block.blocks	SilverfishBlock	farming-food
 done	btw.block.blocks	SlatsBlock	other
@@ -308,7 +308,7 @@ missing	btw.block.tileentity	FiniteTorchTileEntity	other
 needs-playtest	btw.block.tileentity	HamperTileEntity	other
 missing	btw.block.tileentity	HopperTileEntity	machines-processing
 needs-playtest	btw.block.tileentity	InfernalEnchanterTileEntity	nether-end-magic
-missing	btw.block.tileentity	LoomTileEntity	machines-processing
+needs-playtest	btw.block.tileentity	LoomTileEntity	machines-processing
 missing	btw.block.tileentity	MillstoneTileEntity	machines-processing
 needs-playtest	btw.block.tileentity	OvenTileEntity	machines-processing
 missing	btw.block.tileentity	PlacedToolTileEntity	other
