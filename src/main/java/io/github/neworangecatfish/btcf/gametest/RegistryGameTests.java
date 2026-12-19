@@ -211,16 +211,15 @@ public class RegistryGameTests {
         ItemStack stoneAxe = new ItemStack(net.minecraft.world.item.Items.STONE_AXE);
         ItemStack shovel = new ItemStack(net.minecraft.world.item.Items.IRON_SHOVEL);
         h.assertTrue(dropCount(h, "wicker_block", hand, "btcf:wicker_pane") == 3 && dropCount(h, "wicker_block", hand, "btcf:saw_dust") == 6,
-                "wicker block by hand drops 3 wicker panes and 6 saw dust, pane item " + ForgeRegistries.ITEMS.getValue(new ResourceLocation("btcf", "wicker_pane")) + " got " + Block.getDrops(BtcfBlocks.get("wicker_block").defaultBlockState(),
-                        h.getLevel(), h.absolutePos(BlockPos.ZERO), null, null, hand));
+                "wicker block by hand drops 3 wicker panes and 6 saw dust");
         h.assertTrue(dropCount(h, "wicker_block", hand, "btcf:wicker_block") == 0, "wicker block by hand does not drop itself");
         h.assertTrue(dropCount(h, "wicker_block", ironAxe, "btcf:wicker_block") == 1 && dropCount(h, "wicker_block", ironAxe, "btcf:saw_dust") == 0,
                 "wicker block with an axe drops itself");
         h.assertTrue(dropCount(h, "hopper", stoneAxe, "btcf:hopper") == 0 && dropCount(h, "hopper", stoneAxe, "btcf:gear") == 1,
                 "hopper needs an iron axe, a stone axe breaks it into parts");
         h.assertTrue(dropCount(h, "hopper", ironAxe, "btcf:hopper") == 1, "hopper with an iron axe drops itself");
-        h.assertTrue(dropCount(h, "farmland", hand, "btcf:dirt_pile") == 6 && dropCount(h, "farmland", shovel, "btcf:farmland") == 1,
-                "farmland: dirt piles by hand, itself with a shovel");
+        h.assertTrue(dropCount(h, "farmland", hand, "btcf:dirt_pile") == 6 && dropCount(h, "farmland", shovel, "btcf:loose_dirt") == 1,
+                "farmland: dirt piles by hand, loose dirt with a shovel");
         h.assertTrue(dropCount(h, "oak_siding", hand, "btcf:saw_dust") == 2 && dropCount(h, "oak_siding", ironAxe, "btcf:oak_siding") == 1,
                 "wood parts: saw dust by hand, themselves with an axe");
         h.assertTrue(dropCount(h, "upper_strata_rough_stone", hand, "btcf:stone_piece") == 8, "rough stone breaks into 8 stone pieces");

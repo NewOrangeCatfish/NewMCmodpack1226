@@ -3759,7 +3759,10 @@
     60
    ],
    "drops_todo": true,
-   "texture_resolved": "btcf:block/wheat_7"
+   "texture_resolved": "btcf:block/wheat_7",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "wheat_crop_top",
@@ -3785,7 +3788,10 @@
     60
    ],
    "drops_todo": true,
-   "texture_resolved": "btcf:block/wheat_top_3"
+   "texture_resolved": "btcf:block/wheat_top_3",
+   "crop": {
+    "full": 3
+   }
   },
   {
    "name": "weeds",
@@ -3909,7 +3915,10 @@
     60
    ],
    "drops_todo": true,
-   "texture_resolved": "btcf:block/carrots_3"
+   "texture_resolved": "btcf:block/carrots_3",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "flowering_carrot_crop",
@@ -3935,7 +3944,10 @@
     60
    ],
    "drops_todo": true,
-   "texture_resolved": "btcf:block/carrot_flowers_3"
+   "texture_resolved": "btcf:block/carrot_flowers_3",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "plain_candle",
@@ -5211,7 +5223,10 @@
     60
    ],
    "drops_todo": true,
-   "texture_resolved": "btcf:block/hemp_0"
+   "texture_resolved": "btcf:block/hemp_0",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "carved_pumpkin",

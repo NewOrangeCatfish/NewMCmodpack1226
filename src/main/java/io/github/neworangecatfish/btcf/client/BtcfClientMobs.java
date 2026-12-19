@@ -70,6 +70,7 @@ public final class BtcfClientMobs {
             }
         });
         event.registerEntityRenderer(BtcfVillagers.VILLAGER.get(), BtcfVillagerRenderer::new);
+        event.registerEntityRenderer(BtcfMobs.SPIDER_WEB.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
     }
 
     static final class DireWolfRenderer extends MobRenderer<DireWolf, DireWolfModel> {

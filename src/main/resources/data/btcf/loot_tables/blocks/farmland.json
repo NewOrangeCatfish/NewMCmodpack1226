@@ -7,7 +7,7 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "btcf:farmland"
+     "name": "btcf:loose_dirt"
     }
    ],
    "conditions": [

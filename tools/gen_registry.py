@@ -316,6 +316,23 @@ def stack_entries(stacks):
              "functions": [{"function": "minecraft:set_count", "count": d["count"], "add": False}]} for d in stacks]
 
 
+def crop_loot(n):
+    """Staged crops drop only when fully grown (BTW CropsBlock); the hemp top block always drops."""
+    c = GD.CROPS.get(n)
+    cond = [{"condition": "minecraft:survives_explosion"}]
+    if c:
+        cond.append({"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {"age": str(c["full"])}})
+        if c["full"] < 7:  # the block never reaches age 7, so the growth stops at "full" and ages above it do not exist
+            cond[-1]["properties"] = {"age": str(c["full"])}
+    drops = (c or GD.SINGLE_PLANTS[n])["drops"]
+    pools = []
+    for item, count, chance in drops:
+        conds = list(cond) + ([{"condition": "minecraft:random_chance", "chance": chance}] if chance else [])
+        pools.append({"rolls": 1, "bonus_rolls": 0, "conditions": conds, "entries": [
+            {"type": "minecraft:item", "name": item_ref(item), "functions": [{"function": "minecraft:set_count", "count": count, "add": False}]}]})
+    return {"type": "minecraft:block", "pools": pools}
+
+
 def loot_table(spec, n, drop_item, k):
     """Loot table of a block. See tools/gen_drops.py for the rules."""
     surv = [{"condition": "minecraft:survives_explosion"}]
@@ -326,6 +343,9 @@ def loot_table(spec, n, drop_item, k):
         return [{"rolls": 1, "bonus_rolls": 0, "entries": [e], "conditions": conds} for e in stack_entries(stacks)]
     if spec.get("fixed_drops"):
         return {"type": "minecraft:block", "pools": pools_for(spec["fixed_drops"], surv)}
+    if n in GD.CROPS or n in GD.SINGLE_PLANTS:
+        return crop_loot(n)
+    drop_item = GD.DROP_ITEM_OVERRIDE.get(n, drop_item)
     own = {"type": "minecraft:item", "name": "btcf:" + drop_item}
     if k == "slab":
         own["functions"] = [{"function": "minecraft:set_count", "count": 2, "add": False,
@@ -1047,6 +1067,25 @@ def main():
             wj(os.path.join(ms, n + ".json"), {"parent": "minecraft:block/pressure_plate_up", "textures": {"texture": faces["side"]}})
             wj(os.path.join(ms, n + "_down.json"), {"parent": "minecraft:block/pressure_plate_down", "textures": {"texture": faces["side"]}})
             wj(bs, {"variants": {"powered=false": {"model": "btcf:block/" + n}, "powered=true": {"model": "btcf:block/%s_down" % n}}})
+        elif n in GD.CROPS:
+            c = GD.CROPS[n]
+            for age, t in enumerate(c["tex"]):
+                if t not in tex.blocks:
+                    raise SystemExit("crop %s: no BTW texture %s" % (n, t))
+                tex.copy_blocks.add(t)
+                wj(os.path.join(ms, "%s_%d.json" % (n, age)), {"parent": "minecraft:block/cross", "textures": {"cross": "btcf:block/" + t}})
+            wj(bs, {"multipart": [{"when": {"age": str(a)}, "apply": {"model": "btcf:block/%s_%d" % (n, a)}} for a in range(8)]})
+            wj(os.path.join(ms, n + ".json"), {"parent": "btcf:block/%s_%d" % (n, c["full"])})
+            item_generated = "btcf:block/" + c["tex"][-1]
+            spec["crop"] = {"full": c["full"]}
+        elif n in GD.SINGLE_PLANTS:
+            t = GD.SINGLE_PLANTS[n]["tex"]
+            if t not in tex.blocks:
+                raise SystemExit("plant %s: no BTW texture %s" % (n, t))
+            tex.copy_blocks.add(t)
+            wj(os.path.join(ms, n + ".json"), {"parent": "minecraft:block/cross", "textures": {"cross": "btcf:block/" + t}})
+            wj(bs, {"variants": {"": {"model": "btcf:block/" + n}}})
+            item_generated = "btcf:block/" + t
         elif k in ("plant", "small"):
             wj(os.path.join(ms, n + ".json"), {"parent": "minecraft:block/cross", "textures": {"cross": faces["side"]}})
             wj(bs, {"variants": {"": {"model": "btcf:block/" + n}}})

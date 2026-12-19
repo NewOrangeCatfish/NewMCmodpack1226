@@ -1,7 +1,68 @@
 {
- "variants": {
-  "": {
-   "model": "btcf:block/hemp_roots"
+ "multipart": [
+  {
+   "when": {
+    "age": "0"
+   },
+   "apply": {
+    "model": "btcf:block/hemp_roots_0"
+   }
+  },
+  {
+   "when": {
+    "age": "1"
+   },
+   "apply": {
+    "model": "btcf:block/hemp_roots_1"
+   }
+  },
+  {
+   "when": {
+    "age": "2"
+   },
+   "apply": {
+    "model": "btcf:block/hemp_roots_2"
+   }
+  },
+  {
+   "when": {
+    "age": "3"
+   },
+   "apply": {
+    "model": "btcf:block/hemp_roots_3"
+   }
+  },
+  {
+   "when": {
+    "age": "4"
+   },
+   "apply": {
+    "model": "btcf:block/hemp_roots_4"
+   }
+  },
+  {
+   "when": {
+    "age": "5"
+   },
+   "apply": {
+    "model": "btcf:block/hemp_roots_5"
+   }
+  },
+  {
+   "when": {
+    "age": "6"
+   },
+   "apply": {
+    "model": "btcf:block/hemp_roots_6"
+   }
+  },
+  {
+   "when": {
+    "age": "7"
+   },
+   "apply": {
+    "model": "btcf:block/hemp_roots_7"
+   }
   }
- }
+ ]
 }
