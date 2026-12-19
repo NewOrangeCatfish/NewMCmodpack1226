@@ -61,6 +61,7 @@ FIXED = {
 }
 
 NOTHING_PREFIX = "infested_"
+NOTHING = {"flaming_ladder"}  # BTW LadderBlockFlaming drops nothing
 
 
 def bad_break_for(name, spec):
@@ -92,3 +93,9 @@ SINGLE_PLANTS = {"hemp_crop": {"tex": "hemp_top", "drops": [("hemp", 1, None), (
 
 # farmland drops loose dirt with the right tool (BTW), dirt piles otherwise
 DROP_ITEM_OVERRIDE = {"farmland": "loose_dirt", "fertilized_farmland": "loose_dirt", "legacy_fertilized_farmland": "loose_dirt"}
+
+# saplings (BTW SaplingBlock): 8 growth stages shown with 4 textures, always drop themselves (also when young)
+_SAPLING_STAGE_TEX = [0, 0, 0, 1, 1, 2, 2, 3]
+for _t in ("oak", "spruce", "birch", "jungle"):
+    CROPS[_t + "_sapling"] = {"tex": ["%s_sapling_%d" % (_t, i) for i in _SAPLING_STAGE_TEX], "full": 7, "always": True,
+                              "drops": [(_t + "_sapling", 1, None)]}

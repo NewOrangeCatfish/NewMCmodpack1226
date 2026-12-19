@@ -1,0 +1,20 @@
+package io.github.neworangecatfish.btcf.flora;
+
+import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
+import net.minecraft.world.level.block.grower.BirchTreeGrower;
+import net.minecraft.world.level.block.grower.JungleTreeGrower;
+import net.minecraft.world.level.block.grower.OakTreeGrower;
+import net.minecraft.world.level.block.grower.SpruceTreeGrower;
+
+/** Plants and ladders: saplings and the flaming ladder get their classes through the override hooks. Call once from the mod constructor. */
+public final class FloraSetup {
+    private FloraSetup() {}
+
+    public static void init() {
+        BtcfBlocks.overrideFactory("oak_sapling", p -> new BtcfSaplingBlock(p, new OakTreeGrower()));
+        BtcfBlocks.overrideFactory("spruce_sapling", p -> new BtcfSaplingBlock(p, new SpruceTreeGrower()));
+        BtcfBlocks.overrideFactory("birch_sapling", p -> new BtcfSaplingBlock(p, new BirchTreeGrower()));
+        BtcfBlocks.overrideFactory("jungle_sapling", p -> new BtcfSaplingBlock(p, new JungleTreeGrower()));
+        BtcfBlocks.overrideFactory("flaming_ladder", FlamingLadderBlock::new);
+    }
+}
