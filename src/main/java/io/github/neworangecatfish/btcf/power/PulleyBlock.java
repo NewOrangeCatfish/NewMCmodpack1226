@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.power;
 
+import io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,7 +47,8 @@ public class PulleyBlock extends MechanicalConsumerBlock implements EntityBlock 
         if (!(s.getBlock() instanceof PulleyBlock)) return 0;
         if (level.hasNeighborSignal(pos) || level.hasNeighborSignal(pos.above())) return 0;
         if (MechPower.isPowered(level, pos, s)) return 1;
-        return level.getBlockEntity(pos) instanceof PulleyBlockEntity be && be.getRope() > 0 ? -1 : 0;
+        PulleyBlockEntity be = BlockEntityHost.unwrap(level.getBlockEntity(pos), PulleyBlockEntity.class);
+        return be != null && be.getRope() > 0 ? -1 : 0;
     }
 
     @Override
@@ -62,7 +64,8 @@ public class PulleyBlock extends MechanicalConsumerBlock implements EntityBlock 
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof PulleyBlockEntity be)) return InteractionResult.PASS;
+        PulleyBlockEntity be = BlockEntityHost.unwrap(level.getBlockEntity(pos), PulleyBlockEntity.class);
+        if (be == null) return InteractionResult.PASS;
         if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer sp) {
             net.minecraftforge.network.NetworkHooks.openScreen(sp, new net.minecraft.world.MenuProvider() {
                 @Override
@@ -82,7 +85,8 @@ public class PulleyBlock extends MechanicalConsumerBlock implements EntityBlock 
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-        if (!state.is(newState.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof PulleyBlockEntity be) {
+        PulleyBlockEntity be = state.is(newState.getBlock()) || level.isClientSide ? null : BlockEntityHost.unwrap(level.getBlockEntity(pos), PulleyBlockEntity.class);
+        if (be != null) {
             int all = be.takeAllRope();
             var rope = PowerRegistry.ROPE_ITEM.get();
             while (all > 0) {
