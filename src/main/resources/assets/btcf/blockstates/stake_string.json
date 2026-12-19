@@ -1,7 +1,28 @@
 {
- "variants": {
-  "": {
-   "model": "btcf:block/stake_string"
+ "multipart": [
+  {
+   "when": {
+    "x": "true"
+   },
+   "apply": {
+    "model": "btcf:block/stake_string_x"
+   }
+  },
+  {
+   "when": {
+    "y": "true"
+   },
+   "apply": {
+    "model": "btcf:block/stake_string_y"
+   }
+  },
+  {
+   "when": {
+    "z": "true"
+   },
+   "apply": {
+    "model": "btcf:block/stake_string_z"
+   }
   }
- }
+ ]
 }

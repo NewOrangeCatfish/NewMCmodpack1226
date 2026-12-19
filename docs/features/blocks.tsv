@@ -153,7 +153,7 @@ done	BTW Blocks	tile.fcBlockRedstoneClutch.name	Redstone Clutch	building-aesthet
 done	BTW Blocks	tile.fcBlockSpikeIron.name	Iron Spike	materials-metals
 done	BTW Blocks	tile.fcBlockLightningRod.name	Lightning Rod	other
 done	BTW Blocks	tile.fcBlockToolPlaced.name	Placed Tool	other
-wip	BTW Blocks	tile.fcBlockStake.name	Stake	other
+done	BTW Blocks	tile.fcBlockStake.name	Stake	other
 wip	BTW Blocks	tile.fcBlockStoneBrickLoose.stone.name	Loose Stone Bricks	building-aesthetic
 wip	BTW Blocks	tile.fcBlockStoneBrickLoose.deepslate.name	Loose Deepslate Bricks	building-aesthetic
 wip	BTW Blocks	tile.fcBlockStoneBrickLoose.blackstone.name	Loose Blackstone Bricks	building-aesthetic

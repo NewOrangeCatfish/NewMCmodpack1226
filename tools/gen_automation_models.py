@@ -53,8 +53,24 @@ def spikes():
            {"parent": "btcf:block/%s_center" % n})
 
 
+ROT = {"up": {}, "down": {"x": 180}, "north": {"x": 90}, "south": {"x": 270}, "east": {"x": 90, "y": 90}, "west": {"x": 90, "y": 270}}
+
+
+def stake():
+    model("stake_block", "stake_side", [elem(6, 0, 6, 10, 10, 10)])
+    wj(os.path.join(RES, "blockstates", "stake_block.json"),
+       {"variants": {"facing=" + f: dict({"model": "btcf:block/stake_block"}, **r) for f, r in ROT.items()}})
+    model("stake_string_x", "stake_string", [elem(0, 7.5, 7.5, 16, 8.5, 8.5)])
+    model("stake_string_y", "stake_string", [elem(7.5, 0, 7.5, 8.5, 16, 8.5)])
+    model("stake_string_z", "stake_string", [elem(7.5, 7.5, 0, 8.5, 8.5, 16)])
+    parts = [{"when": {a: "true"}, "apply": {"model": "btcf:block/stake_string_" + a}} for a in "xyz"]
+    wj(os.path.join(RES, "blockstates", "stake_string.json"), {"multipart": parts})
+    wj(os.path.join(RES, "models", "block", "stake_string.json"), {"parent": "btcf:block/stake_string_x"})
+
+
 def main():
     spikes()
+    stake()
 
 
 if __name__ == "__main__":
