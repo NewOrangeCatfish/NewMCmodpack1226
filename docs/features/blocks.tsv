@@ -1,14 +1,14 @@
 status	lang_section	lang_key	display_name	group_heuristic
-done	BTW Blocks	tile.fcBlockArcaneVessel.name	Vessel of the Dragon	nether-end-magic
+needs-playtest	BTW Blocks	tile.fcBlockArcaneVessel.name	Vessel of the Dragon	nether-end-magic
 wip	BTW Blocks	tile.fcBlockScrewPump.name	Screw Pump	mechanical-power
-wip	BTW Blocks	tile.FCBlockFarmlandFertilized.name	Farmland	farming-food
+done	BTW Blocks	tile.FCBlockFarmlandFertilized.name	Farmland	farming-food
 done	BTW Blocks	tile.fcBlockWoolSlab.name	Wool Slab	materials-metals
 done	BTW Blocks	tile.fcBlockGroth.name	Nether Groth	nether-end-magic
-done	BTW Blocks	tile.fcBlockInfernalEnchanter.name	Infernal Enchanter	nether-end-magic
+needs-playtest	BTW Blocks	tile.fcBlockInfernalEnchanter.name	Infernal Enchanter	nether-end-magic
 done	BTW Blocks	tile.fcBlockSoulforgedSteel.name	Block of Soulforged Steel	nether-end-magic
 wip	BTW Blocks	tile.fcBlockDetectorLogicGlowing.name	Glowing Detector Logic	machines-processing
 done	BTW Blocks	tile.fcBlockBloodWoodLeaves.name	Blood Leaves	nether-end-magic
-wip	BTW Blocks	tile.fcBlockBloodWood.name	Blood Wood	nether-end-magic
+done	BTW Blocks	tile.fcBlockBloodWood.name	Blood Wood	nether-end-magic
 wip	BTW Blocks	tile.fcBlockMiningCharge.name	Mining Charge	tools-weapons-armor
 wip	BTW Blocks	tile.fcBlockBuddyBlock.name	Buddy Block	machines-processing
 needs-playtest	BTW Blocks	tile.fcBlockKiln.name	Kiln	machines-processing
@@ -28,7 +28,7 @@ needs-playtest	BTW Blocks	tile.fcBlockCauldron.name	Cauldron	machines-processing
 wip	BTW Blocks	tile.fcBlockDetectorBlock.name	Detector Block	machines-processing
 wip	BTW Blocks	tile.fcBlockDetectorLogic.name	Detector Logic	machines-processing
 wip	BTW Blocks	tile.fcBlockLens.name	Lens	machines-processing
-wip	BTW Blocks	tile.fcBlockHemp.name	Hemp Crop	farming-food
+done	BTW Blocks	tile.fcBlockHemp.name	Hemp Crop	farming-food
 done	BTW Blocks	tile.fcBlockHandCrank.name	Hand Crank	mechanical-power
 wip	BTW Blocks	tile.fcBlockMillStone.name	Millstone	machines-processing
 done	BTW Blocks	tile.fcBlockAnchor.name	Anchor	machines-processing
@@ -60,33 +60,33 @@ done	BTW Blocks	tile.fcBlockSmoothstoneStairs.blackstone.name	Blackstone Stairs	
 done	BTW Blocks	tile.fcBlockRottenFleshSlab.name	Flesh Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockBoneSlab.name	Bone Slab	materials-metals
 wip	BTW Blocks	tile.fcBlockPumpkinFresh.name	Pumpkin	machines-processing
-wip	BTW Blocks	tile.fcBlockWoodBloodStairs.name	Blood Wood Stairs	nether-end-magic
+done	BTW Blocks	tile.fcBlockWoodBloodStairs.name	Blood Wood Stairs	nether-end-magic
 wip	BTW Blocks	tile.fcBlockLogDamaged.name	Chewed Oak Log	building-aesthetic
 wip	BTW Blocks	tile.fcBlockLogDamagedSpruce.name	Chewed Spruce Log	building-aesthetic
 wip	BTW Blocks	tile.fcBlockLogDamagedBirch.name	Chewed Birch Log	building-aesthetic
 wip	BTW Blocks	tile.fcBlockLogDamagedJungle.name	Chewed Jungle Log	building-aesthetic
-wip	BTW Blocks	tile.fcBlockGrassSparseLoose.name	Sparse Loose Grass Block	building-aesthetic
-wip	BTW Blocks	tile.fcBlockDirtLoose.name	Loose Dirt	building-aesthetic
-wip	BTW Blocks	tile.fcBlockDirtLooseSlab.name	Loose Dirt Slab	building-aesthetic
-wip	BTW Blocks	tile.fcBlockGrassSlabSparseLoose.name	Sparse Loose Grass Slab	building-aesthetic
-wip	BTW Blocks	tile.fcBlockFarmlandFertilizedNew.name	Farmland	farming-food
+done	BTW Blocks	tile.fcBlockGrassSparseLoose.name	Sparse Loose Grass Block	building-aesthetic
+done	BTW Blocks	tile.fcBlockDirtLoose.name	Loose Dirt	building-aesthetic
+done	BTW Blocks	tile.fcBlockDirtLooseSlab.name	Loose Dirt Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockGrassSlabSparseLoose.name	Sparse Loose Grass Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockFarmlandFertilizedNew.name	Farmland	farming-food
 needs-playtest	BTW Blocks	tile.fcBlockCampfire.name	Campfire	machines-processing
 done	BTW Blocks	tile.fcBlockUnfiredBrick.name	Unfired Brick	building-aesthetic
 done	BTW Blocks	tile.fcBlockCookedBrick.name	Brick	farming-food
 needs-playtest	BTW Blocks	tile.fcBlockBrickLoose.name	Loose Bricks	building-aesthetic
 done	BTW Blocks	tile.fcBlockBrickLooseSlab.name	Loose Brick Slab	building-aesthetic
-wip	BTW Blocks	tile.bucket.name	Bucket	tools-weapons-armor
-wip	BTW Blocks	tile.bucketWater.name	Bucket of Water	tools-weapons-armor
-wip	BTW Blocks	tile.fcItemBucketCement.name	Bucket of Cement	tools-weapons-armor
-wip	BTW Blocks	tile.fcBlockBucketMilk.name	Bucket of Milk	farming-food
-wip	BTW Blocks	tile.fcBlockBucketMilkChocolate.name	Bucket of Chocolate Milk	farming-food
+done	BTW Blocks	tile.bucket.name	Bucket	tools-weapons-armor
+done	BTW Blocks	tile.bucketWater.name	Bucket of Water	tools-weapons-armor
+done	BTW Blocks	tile.fcItemBucketCement.name	Bucket of Cement	tools-weapons-armor
+done	BTW Blocks	tile.fcBlockBucketMilk.name	Bucket of Milk	farming-food
+done	BTW Blocks	tile.fcBlockBucketMilkChocolate.name	Bucket of Chocolate Milk	farming-food
 done	BTW Blocks	tile.fcBlockMilk.name	Milk	farming-food
 done	BTW Blocks	tile.fcBlockMilkChocolate.name	Chocolate Milk	farming-food
-wip	BTW Blocks	tile.fcBlockWheatCrop.name	Wheat	farming-food
-wip	BTW Blocks	tile.fcBlockWheatCropTop.name	Wheat	farming-food
+done	BTW Blocks	tile.fcBlockWheatCrop.name	Wheat	farming-food
+done	BTW Blocks	tile.fcBlockWheatCropTop.name	Wheat	farming-food
 done	BTW Blocks	tile.fcBlockReedRoots.name	Sugar Cane Roots	farming-food
-wip	BTW Blocks	tile.fcBlockCarrots.name	Carrots	farming-food
-wip	BTW Blocks	tile.fcBlockCarrotFlowers.name	Carrots	farming-food
+done	BTW Blocks	tile.fcBlockCarrots.name	Carrots	farming-food
+done	BTW Blocks	tile.fcBlockCarrotFlowers.name	Carrots	farming-food
 wip	BTW Blocks	tile.fcBlockShaft.name	Shaft	other
 wip	BTW Blocks	tile.fcBlockCandle_plain.name	Plain Candle	building-aesthetic
 wip	BTW Blocks	tile.fcBlockCandle_black.name	Black Candle	building-aesthetic
@@ -115,7 +115,7 @@ needs-playtest	BTW Blocks	tile.fcBlockLooseFurnaceBrick.name	Loose Brick Oven	ma
 needs-playtest	BTW Blocks	tile.fcBlockFurnaceBrick.name	Brick Oven	machines-processing
 done	BTW Blocks	tile.fcBlockTorchFiniteIdle.name	Crude Torch	other
 wip	BTW Blocks	tile.fcBlockTorchFiniteBurning.name	Burning Crude Torch	other
-wip	BTW Blocks	tile.fcBlockStoneRough.name	Rough Stone	building-aesthetic
+done	BTW Blocks	tile.fcBlockStoneRough.name	Rough Stone	building-aesthetic
 wip	BTW Blocks	tile.fcBlockWorkStump.name	Work Stump	other
 wip	BTW Blocks	tile.fcBlockBasketWicker.name	Wicker Basket	building-aesthetic
 done	BTW Blocks	tile.fcBlockLogSpike.name	Oak Log Spike	building-aesthetic
@@ -125,7 +125,7 @@ done	BTW Blocks	tile.fcBlockLogSpikeJungle.name	Jungle Log Spike	building-aesthe
 done	BTW Blocks	tile.fcBlockTorchIdle.name	Unlit Torch	other
 done	BTW Blocks	tile.fcBlockUnfiredClay.name	Block of Clay	machines-processing
 done	BTW Blocks	tile.fcBlockNetherSludge.name	Block of Nether Sludge	nether-end-magic
-wip	BTW Blocks	tile.fcBlockMyceliumSlab.name	Mycelium Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockMyceliumSlab.name	Mycelium Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockBrickLooseStairs.name	Loose Brick Stairs	building-aesthetic
 wip	BTW Blocks	tile.fcBlockBoxBark.name	Bark Box	other
 done	BTW Blocks	tile.fcBlockCobblestoneLooseStairs.stone.name	Loose Cobblestone Stairs	building-aesthetic
@@ -169,18 +169,18 @@ done	BTW Blocks	tile.fcBlockStoneBrickStairs.blackstone.name	Blackstone Brick St
 done	BTW Blocks	tile.fcBlockNetherBrickLoose.name	Loose Nether Brick	nether-end-magic
 done	BTW Blocks	tile.fcBlockNetherBrickLooseSlab.name	Loose Nether Brick Slab	nether-end-magic
 done	BTW Blocks	tile.fcBlockNetherBrickLooseStairs.name	Loose Nether Brick Stairs	nether-end-magic
-missing	BTW Blocks	tile.fcBlockNetherrackFalling.name	Falling Netherrack	nether-end-magic
+done	BTW Blocks	tile.fcBlockNetherrackFalling.name	Falling Netherrack	nether-end-magic
 done	BTW Blocks	tile.fcBlockLavaPillow.name	Lava Pillow	other
-wip	BTW Blocks	tile.fcBlockChunkOreStorageIron.name	Block of Iron Ore	machines-processing
-wip	BTW Blocks	tile.fcBlockChunkOreStorageGold.name	Block of Gold Ore	machines-processing
+done	BTW Blocks	tile.fcBlockChunkOreStorageIron.name	Block of Iron Ore	machines-processing
+done	BTW Blocks	tile.fcBlockChunkOreStorageGold.name	Block of Gold Ore	machines-processing
 done	BTW Blocks	tile.fcBlockChunkOreGold.name	Chunk of Gold Ore	materials-metals
 done	BTW Blocks	tile.fcBlockChunkOreIron.name	Chunk of Iron Ore	materials-metals
-wip	BTW Blocks	tile.fcBlockWicker.name	Block of Wicker	machines-processing
-wip	BTW Blocks	tile.fcBlockWickerSlab.name	Wicker Slab	building-aesthetic
-wip	BTW Blocks	tile.fcBlockWickerPane.name	Wicker Pane	other
-wip	BTW Blocks	tile.fcBlockGrate.name	Grate	other
-wip	BTW Blocks	tile.fcBlockSlats.name	Slats	other
-wip	BTW Blocks	tile.fcBlockFarmlandNew.name	Farmland	farming-food
+done	BTW Blocks	tile.fcBlockWicker.name	Block of Wicker	machines-processing
+done	BTW Blocks	tile.fcBlockWickerSlab.name	Wicker Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockWickerPane.name	Wicker Pane	other
+done	BTW Blocks	tile.fcBlockGrate.name	Grate	other
+done	BTW Blocks	tile.fcBlockSlats.name	Slats	other
+done	BTW Blocks	tile.fcBlockFarmlandNew.name	Farmland	farming-food
 wip	BTW Blocks	tile.fcBlockPlanterSoil.name	Planter With Soil	other
 done	BTW Blocks	tile.fcBlockSilverfishStone.stone.name	Infested Stone	farming-food
 done	BTW Blocks	tile.fcBlockSilverfishCobblestone.stone.name	Infested Cobblestone	farming-food
@@ -207,10 +207,10 @@ done	BTW Blocks	tile.fcBlockSilverfishWhiteStoneBrickMossy.name	Infested Mossy W
 done	BTW Blocks	tile.fcBlockSilverfishWhiteStoneBrickCracked.name	Infested Cracked White Stone Bricks	farming-food
 done	BTW Blocks	tile.fcBlockSilverfishWhiteStoneBrickChiseled.name	Infested Chiseled White Stone Bricks	farming-food
 missing	BTW Blocks	tile.fcBlockClay.name	Clay Ore	materials-metals
-wip	BTW Blocks	tile.fcBlockGrassSlab.name	Grass Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockGrassSlab.name	Grass Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockBedroll.name	Bedroll	building-aesthetic
 done	BTW Blocks	tile.fcBlockBedrollOld.name	Old Bedroll	building-aesthetic
-wip	BTW Blocks	tile.fcBlockBed.name	Bed	building-aesthetic
+done	BTW Blocks	tile.fcBlockBed.name	Bed	building-aesthetic
 done	BTW Blocks	tile.fcBlockSpiderEye.name	Block of Spider Eyes	machines-processing
 done	BTW Blocks	tile.fcBlockSpiderEyeSlab.name	Spider Eye Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockNitre.name	Block of Nitre	machines-processing
@@ -223,15 +223,15 @@ wip	BTW Blocks	tile.fcBlockSaplingBirch.name	Birch Sapling	farming-food
 wip	BTW Blocks	tile.fcBlockSaplingBirch.mature.name	Mature Birch Sapling	farming-food
 wip	BTW Blocks	tile.fcBlockSaplingJungle.name	Jungle Sapling	farming-food
 wip	BTW Blocks	tile.fcBlockSaplingJungle.mature.name	Mature Jungle Sapling	farming-food
-missing	BTW Blocks	tile.fcBlockMushroomCap.name	Mushroom Block	farming-food
+done	BTW Blocks	tile.fcBlockMushroomCap.name	Mushroom Block	farming-food
 wip	BTW Blocks	tile.fcBlockLoom.name	Loom	machines-processing
 done	BTW Blocks	tile.fcBlockCharcoal.name	Block of Charcoal	machines-processing
 done	BTW Blocks	tile.fcBlockNethercoal.name	Block of Nethercoal	nether-end-magic
-wip	BTW Blocks	tile.fcBlockWhiteStoneBlock.name	White Stone	building-aesthetic
-wip	BTW Blocks	tile.fcBlockWhiteStoneRough.name	Rough White Stone	building-aesthetic
-wip	BTW Blocks	tile.fcBlockWhiteStoneSlab.name	White Stone Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockWhiteStoneBlock.name	White Stone	building-aesthetic
+done	BTW Blocks	tile.fcBlockWhiteStoneRough.name	Rough White Stone	building-aesthetic
+done	BTW Blocks	tile.fcBlockWhiteStoneSlab.name	White Stone Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockWhiteCobbleStairs.name	White Cobble Stairs	building-aesthetic
-wip	BTW Blocks	tile.fcBlockMossyWhiteCobble.name	Mossy White Cobble	other
+done	BTW Blocks	tile.fcBlockMossyWhiteCobble.name	Mossy White Cobble	other
 wip	BTW Blocks	tile.fcBlockWhiteCobbleWall.normal.name	White Cobble Wall	building-aesthetic
 wip	BTW Blocks	tile.fcBlockWhiteCobbleWall.mossy.name	Mossy White Cobble Wall	building-aesthetic
 wip	BTW Blocks	tile.fcBlockWhiteCobbleLoose.whitestone.name	Loose White Cobble	building-aesthetic
@@ -258,7 +258,7 @@ done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.padding.name	Block of Paddin
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.soap.name	Block of Soap	machines-processing
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.rope.name	Coil of Rope	materials-metals
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.flint.name	Block of Flint	machines-processing
-wip	BTW Complex Blocks	tile.fcBlockAestheticOpaque.whitestone.name	White Stone	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.whitestone.name	White Stone	building-aesthetic
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.whitecobble.name	White Cobble	other
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.barrel.name	Barrel	building-aesthetic
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.choppingblockbloody.name	Bloody Chopping Block	nether-end-magic
@@ -440,8 +440,8 @@ done	BTW Complex Blocks	tile.fcSandstoneMoulding.column.name	Sandstone Column	bu
 done	BTW Complex Blocks	tile.fcSandstoneMoulding.pedestal.name	Sandstone Pedestal	building-aesthetic
 done	BTW Complex Blocks	tile.fcSandstoneMoulding.table.name	Sandstone Table	building-aesthetic
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.name	Aesthetic Opaque Earth	other
-done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight.name	Blight	other
-done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight3.name	Mature Blight	other
+needs-playtest	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight.name	Blight	other
+needs-playtest	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight3.name	Mature Blight	other
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.packed.name	Packed Earth	other
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.dung.name	Block of Dung	machines-processing
 wip	BTW Complex Blocks	tile.fcBlockSlabDirt.name	Dirt Slab	building-aesthetic
@@ -454,11 +454,11 @@ done	BTW Complex Blocks	tile.fcBlockDiamondIngot.name	Block of Diamond Ingots	ma
 wip	BTW Complex Blocks	tile.fcBlockCarvedPumpkin.name	Carved Pumpkin	machines-processing
 wip	BTW Complex Blocks	tile.fcBlockJackOLantern.name	Jack o'Lantern	other
 missing	Vanilla Blocks Renamed	tile.fence.name	Old Oak fence	building-aesthetic
-missing	Vanilla Blocks Renamed	tile.tnt.name	Powder Keg	other
+done	Vanilla Blocks Renamed	tile.tnt.name	Powder Keg	other
 done	Vanilla Blocks Renamed	tile.mushroom.name	Old Mushroom	farming-food
-missing	Vanilla Blocks Renamed	tile.anvil.intact.name	Dead Weight	machines-processing
-missing	Vanilla Blocks Renamed	tile.anvil.slightlyDamaged.name	Dead Weight	machines-processing
-missing	Vanilla Blocks Renamed	tile.anvil.veryDamaged.name	Dead Weight	machines-processing
+done	Vanilla Blocks Renamed	tile.anvil.intact.name	Dead Weight	machines-processing
+done	Vanilla Blocks Renamed	tile.anvil.slightlyDamaged.name	Dead Weight	machines-processing
+done	Vanilla Blocks Renamed	tile.anvil.veryDamaged.name	Dead Weight	machines-processing
 ported-differently	Vanilla Blocks Renamed	tile.stairsQuartz.name	Quartz Stairs	building-aesthetic
 wip	Vanilla Blocks Renamed	tile.stoneSlab.quartz.name	Quartz Slab	building-aesthetic
 ported-differently	Vanilla Blocks Renamed	tile.quartzBlock.default.name	Quartz Block	other

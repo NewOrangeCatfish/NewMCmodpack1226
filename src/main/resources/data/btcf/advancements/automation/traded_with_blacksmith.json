@@ -2,7 +2,7 @@
   "parent": "btcf:automation/cure_villager",
   "display": {
     "icon": {
-      "item": "minecraft:campfire"
+      "item": "btcf:hibachi"
     },
     "title": {
       "translate": "advancements.btcf.automation.traded_with_blacksmith.title"

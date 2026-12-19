@@ -2,7 +2,7 @@
   "parent": "btcf:automation/traded_with_priest",
   "display": {
     "icon": {
-      "item": "minecraft:enchanting_table"
+      "item": "btcf:infernal_enchanter"
     },
     "title": {
       "translate": "advancements.btcf.automation.max_level_priest.title"

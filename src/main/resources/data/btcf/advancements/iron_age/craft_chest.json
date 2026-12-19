@@ -20,7 +20,7 @@
       "trigger": "btcf:item_obtained",
       "conditions": {
         "items": [
-          "btcf:chest"
+          "minecraft:chest"
         ],
         "requires": [
           "btcf:iron_age/craft_saw"
