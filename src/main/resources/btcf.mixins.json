@@ -11,7 +11,13 @@
     "ArmorMaterialsMixin",
     "BlockStateBaseMixin",
     "BlockMixin",
-    "NetherPortalBlockMixin"
+    "NetherPortalBlockMixin",
+    "EnchantmentHelperMixin",
+    "EnchantmentTableBlockMixin",
+    "ItemMixin",
+    "ProjectileWeaponItemMixin",
+    "PlayerMixin",
+    "BowItemMixin"
   ],
   "client": [
     "WolfModelMixin"
