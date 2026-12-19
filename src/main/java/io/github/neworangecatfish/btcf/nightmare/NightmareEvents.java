@@ -122,6 +122,18 @@ public final class NightmareEvents {
         }
     }
 
+    /** A zombie the sun would kill gets up as a skeleton half the time (hostile rule: 1 in 2). */
+    @SubscribeEvent
+    public static void onZombieSunDeath(LivingHurtEvent e) {
+        if (NightmareState.enabled() && e.getEntity() instanceof net.minecraft.world.entity.monster.Zombie zombie
+                && zombie.level() instanceof ServerLevel level
+                && NightmareMobs.sunConvertible(zombie, e.getSource(), e.getAmount())
+                && zombie.getRandom().nextInt(2) == 0) {
+            e.setCanceled(true);
+            NightmareMobs.sunConvert(zombie, level, NightmareState.stage().progress());
+        }
+    }
+
     /** Creepers take a fifth of explosion damage. */
     @SubscribeEvent
     public static void onHurt(LivingHurtEvent e) {
@@ -185,11 +197,16 @@ public final class NightmareEvents {
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent e) {
-        if (e.getLevel().isClientSide || e.loadedFromDisk() || !(e.getEntity() instanceof LivingEntity mob)
-                || !NightmareState.enabled()) {
+        if (e.getLevel().isClientSide || !(e.getEntity() instanceof LivingEntity mob) || !NightmareState.enabled()) {
             return;
         }
-        if (mob.getType() == EntityType.SKELETON && e.getLevel() instanceof ServerLevel sl
+        if (mob instanceof net.minecraft.world.entity.monster.Zombie z) {
+            z.goalSelector.addGoal(3, new LungeGoal(z));
+        }
+        if (e.loadedFromDisk()) {
+            return;
+        }
+        if (NightmareState.witherSwapEnabled && mob.getType() == EntityType.SKELETON && e.getLevel() instanceof ServerLevel sl
                 && NightmareMobs.shouldBeWitherSkeleton(mob.getRandom(), NightmareState.stage().progress(), NightmareState.bloodMoon())) {
             e.setCanceled(true);
             NightmareMobs.replaceWithWitherSkeleton((net.minecraft.world.entity.monster.Skeleton) mob, sl);

@@ -65,8 +65,14 @@ public final class NightmareMobs {
             if (!jungle && mob.getRandom().nextInt(MobScaling.spiderInvisibleOdds(p)) == 0) {
                 mob.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, MobEffectInstance.INFINITE_DURATION, 0, false, false));
             }
+        } else if (mob instanceof net.minecraft.world.entity.monster.Witch) {
+            set(mob, Attributes.MAX_HEALTH, MobScaling.witchHealth(p, bm));
+            set(mob, Attributes.FOLLOW_RANGE, MobScaling.WITCH_FOLLOW_RANGE);
+            scale(mob, Attributes.MOVEMENT_SPEED, MobScaling.WITCH_SPEED_FACTOR);
         } else if (mob instanceof EnderMan) {
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.endermanDamage(p, bm));
+            set(mob, Attributes.MAX_HEALTH, MobScaling.endermanHealth(p));
+            set(mob, Attributes.MOVEMENT_SPEED, MobScaling.endermanSpeed(p, bm));
         } else {
             return false;
         }
@@ -170,5 +176,45 @@ public final class NightmareMobs {
         piglin.setPersistentAngerTarget(player.getUUID());
         piglin.startPersistentAngerTimer();
         return true;
+    }
+
+    /**
+     * Can the sun finish this zombie? A grown plain zombie with an empty head slot that stands in daylight under open sky,
+     * out of water and rain, and takes lethal fire damage.
+     */
+    public static boolean sunConvertible(Zombie zombie, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        if (!(zombie.getType() == EntityType.ZOMBIE) || zombie.isBaby() || zombie.isInWaterOrRain() || zombie.fireImmune()
+                || !source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE) || zombie.getHealth() > amount
+                || !zombie.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty()) {
+            return false;
+        }
+        Level level = zombie.level();
+        return level.isDay() && level.canSeeSky(net.minecraft.core.BlockPos.containing(zombie.getX(), zombie.getEyeY() + 0.5, zombie.getZ()));
+    }
+
+    /**
+     * A zombie killed by the sun gets up as a skeleton (a wither skeleton from hardmode on) with its gear and target, and
+     * a one in ten zombie head. Returns the new skeleton.
+     */
+    public static net.minecraft.world.entity.monster.AbstractSkeleton sunConvert(Zombie zombie, ServerLevel level, int p) {
+        EntityType<? extends net.minecraft.world.entity.monster.AbstractSkeleton> type =
+                p >= 1 ? EntityType.WITHER_SKELETON : EntityType.SKELETON;
+        net.minecraft.world.entity.monster.AbstractSkeleton skeleton = type.create(level);
+        skeleton.moveTo(zombie.getX(), zombie.getY(), zombie.getZ(), zombie.getYRot(), zombie.getXRot());
+        for (net.minecraft.world.entity.EquipmentSlot slot : net.minecraft.world.entity.EquipmentSlot.values()) {
+            skeleton.setItemSlot(slot, zombie.getItemBySlot(slot).copy());
+            skeleton.setDropChance(slot, 0.0F);
+        }
+        if (skeleton.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty() && zombie.getRandom().nextInt(10) == 0) {
+            skeleton.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ZOMBIE_HEAD));
+        }
+        if (zombie.getTarget() != null) {
+            skeleton.setTarget(zombie.getTarget());
+        }
+        level.addFreshEntity(skeleton);
+        set(skeleton, Attributes.FOLLOW_RANGE, 30.0);
+        skeleton.setHealth((float) MobScaling.sunSkeletonHealth(skeleton.getMaxHealth(), p, zombie.getRandom().nextInt(7)));
+        zombie.discard();
+        return skeleton;
     }
 }

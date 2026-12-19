@@ -99,6 +99,22 @@ public final class MobScaling {
         return p >= 2 ? 10 : 0;
     }
 
+    public static double witchHealth(int p, boolean bloodMoon) {
+        return (20.0 + p * 4) * (bloodMoon ? 1.5 : 1.0);
+    }
+
+    public static final double WITCH_FOLLOW_RANGE = 40.0;
+    /** Witch speed 0.4 against the 1.6.4 vanilla 0.25. */
+    public static final double WITCH_SPEED_FACTOR = 0.4 / 0.25;
+
+    /**
+     * Health of the skeleton a zombie turns into when the sun kills it: the skeleton's maximum minus 2 minus a draw
+     * from 0 to 6, plus 2 per stage, never above the maximum and at least 1. {@code draw} is {@code nextInt(7)}.
+     */
+    public static double sunSkeletonHealth(double skeletonMaxHealth, int p, int draw) {
+        return Math.max(1.0, Math.min(skeletonMaxHealth - draw - 2 + p * 2, skeletonMaxHealth));
+    }
+
     /** Creeper speed 0.28 against the 1.6.4 vanilla 0.25. */
     public static final double CREEPER_SPEED_FACTOR = 0.28 / 0.25;
 
@@ -122,6 +138,15 @@ public final class MobScaling {
     }
 
     public static double endermanDamage(int p, boolean bloodMoon) {
-        return 6.0 + p * 2 + (bloodMoon ? 1.25 : 1.0);
+        return 6.0 + p * 2 + (bloodMoon ? 1.5 : 1.0);
+    }
+
+    public static double endermanHealth(int p) {
+        return 40 + p * 20;
+    }
+
+    /** Enderman speed: 0.35 before hardmode, 0.38 from it, plus 0.04 on a Blood Moon (1.6.4 and 1.20.1 both start at 0.3). */
+    public static double endermanSpeed(int p, boolean bloodMoon) {
+        return (p > 0 ? 0.38 : 0.35) + (bloodMoon ? 0.04 : 0.0);
     }
 }
