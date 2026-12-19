@@ -144,7 +144,9 @@ public class DynamiteEntity extends Entity implements ItemSupplier {
             for (int dx = -2; dx <= 2; dx++) for (int dy = 0; dy <= 4; dy++) for (int dz = -2; dz <= 2; dz++) {
                 BlockPos p = c.offset(dx, dy, dz);
                 if (waterAround(level, p) && level.getRandom().nextInt(REDNECK_FISH_CHANCE) == 0) {
-                    level.addFreshEntity(new ItemEntity(level, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, redneckFish(level)));
+                    ItemEntity fish = new ItemEntity(level, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, redneckFish(level));
+                    io.github.neworangecatfish.btcf.item.SpecialItemEntities.markFloating(fish);
+                    level.addFreshEntity(fish);
                     // BTW fires RedneckFishingEvent for players within 16 blocks of the blast, once per fish
                     if (level instanceof net.minecraft.server.level.ServerLevel sl) {
                         io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.fireNear(sl, c, 16.0, "redneck_fishing", java.util.Map.of());
