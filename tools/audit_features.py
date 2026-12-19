@@ -72,7 +72,7 @@ PORTED_ITEMS = set()
 for _f in PORTED_ITEM_FILES:
     with open(os.path.join(ROOT, "src", "main", "java", "io", "github", "neworangecatfish", "btcf", _f), encoding="utf-8") as _h:
         PORTED_ITEMS |= set(re.findall(r'BtcfItems\.overrideFactory\(\s*"([a-z0-9_]+)"', _h.read()))
-FIRED = set(re.findall(r'fire\w*\([^"\n]*?"([a-z_]+)"', JAVA))
+FIRED = set(re.findall(r'fire\w*\([^"]{0,200}?"([a-z_]+)"', JAVA))
 
 blocks_by_name = {b["name"]: b for b in spec_b["blocks"]}
 blocks_by_bw = defaultdict(list)
