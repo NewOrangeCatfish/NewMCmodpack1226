@@ -110,7 +110,7 @@ done	aestheticVegetation	net.minecraft.class_197
 done	stoneMouldingAndDecorative	net.minecraft.class_197
 done	aestheticOpaque	net.minecraft.class_197
 wip	aestheticNonOpaque	net.minecraft.class_197
-wip	miningCharge	net.minecraft.class_197
+done	miningCharge	net.minecraft.class_197
 needs-playtest	buddyBlock	net.minecraft.class_197
 needs-playtest	kiln	btw.block.blocks.KilnBlock
 done	woolSlab	net.minecraft.class_197
@@ -256,7 +256,7 @@ done	fertilizedFarmland	btw.block.blocks.FarmlandBlockFertilized
 done	wheatCrop	btw.block.blocks.WheatCropBlock
 done	wheatCropTop	btw.block.blocks.WheatCropTopBlock
 done	weeds	btw.block.blocks.WeedsBlock
-wip	planterWithSoil	btw.block.blocks.PlanterBlockSoil
+done	planterWithSoil	btw.block.blocks.PlanterBlockSoil
 done	sugarCane	net.minecraft.class_197
 done	sugarCaneRoots	net.minecraft.class_197
 done	carrotCrop	net.minecraft.class_197
