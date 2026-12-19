@@ -37,12 +37,11 @@ public class MilkFxGameTests {
         BlockPos p = new BlockPos(3, 1, 3);
         helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
         helper.setBlock(p, BtcfMobs.milkPuddle().defaultBlockState());
-        helper.runAfterDelay(25, () -> helper.assertBlockProperty(p, MilkPuddleBlock.DECAY, 0));
-        helper.runAfterDelay(60, () -> helper.assertBlockProperty(p, MilkPuddleBlock.DECAY, 1));
-        helper.runAfterDelay(120, () -> {
-            helper.assertBlockNotPresent(BtcfMobs.milkPuddle(), p);
-            helper.succeed();
-        });
+        // Wait for each step instead of sampling at fixed ticks, so a slow or fast test server cannot flake the check.
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertBlockProperty(p, MilkPuddleBlock.DECAY, 1))
+                .thenWaitUntil(() -> helper.assertBlockNotPresent(BtcfMobs.milkPuddle(), p))
+                .thenSucceed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 100)

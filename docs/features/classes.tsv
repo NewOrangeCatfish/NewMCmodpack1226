@@ -215,8 +215,8 @@ done	btw.block.blocks	SoulforgedSteelBlock	nether-end-magic
 done	btw.block.blocks	SpiderEyeBlock	mobs-world
 done	btw.block.blocks	SpiderEyeSlab	building-aesthetic
 missing	btw.block.blocks	StairsBlockBase	building-aesthetic
-wip	btw.block.blocks	StakeBlock	other
-wip	btw.block.blocks	StakeStringBlock	materials-metals
+done	btw.block.blocks	StakeBlock	other
+done	btw.block.blocks	StakeStringBlock	materials-metals
 needs-playtest	btw.block.blocks	StokedFireBlock	machines-processing
 wip	btw.block.blocks	StoneBrickSlabBlock	building-aesthetic
 done	btw.block.blocks	StoneBrickStairsBlock	building-aesthetic
@@ -650,7 +650,7 @@ done	btw.item.items	MushroomItem	farming-food
 missing	btw.item.items	MushroomSoupItem	farming-food
 wip	btw.item.items	MysteriousGlandItem	other
 done	btw.item.items	NetherBrickItem	nether-end-magic
-wip	btw.item.items	NetherGrothSporesItem	nether-end-magic
+done	btw.item.items	NetherGrothSporesItem	nether-end-magic
 ported-differently	btw.item.items	NetherQuartzItem	nether-end-magic
 done	btw.item.items	NetherSludgeItem	nether-end-magic
 needs-playtest	btw.item.items	NetherStarItem	nether-end-magic

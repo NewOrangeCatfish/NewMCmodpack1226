@@ -1016,6 +1016,25 @@ def main():
                            for f in ("down", "up", "north", "south", "west", "east")}}]})
             wj(bs, {"variants": cv})
             wj(os.path.join(ms, n + ".json"), {"parent": "btcf:block/cement_16_wet"})
+        elif n == "nether_groth":
+            # BTW NetherGrothBlock: height level 0..7, box height (level + 1) / 16, the mature top (level 7) has its own texture
+            for tname in ("nether_groth", "nether_groth_top", "nether_groth_bottom", "nether_groth_top_mature"):
+                if tname not in tex.blocks:
+                    raise SystemExit("nether groth: no BTW texture " + tname)
+                tex.copy_blocks.add(tname)
+            gv = {}
+            for lvl in range(8):
+                top = "btcf:block/nether_groth_top_mature" if lvl == 7 else "btcf:block/nether_groth_top"
+                wj(os.path.join(ms, "nether_groth_h%d.json" % lvl), {"textures": {
+                    "side": "btcf:block/nether_groth", "top": top, "bottom": "btcf:block/nether_groth_bottom",
+                    "particle": "btcf:block/nether_groth"},
+                    "elements": [{"from": [0, 0, 0], "to": [16, lvl + 1, 16], "faces": {
+                        "down": {"texture": "#bottom", "cullface": "down"}, "up": {"texture": "#top"},
+                        "north": {"texture": "#side"}, "south": {"texture": "#side"},
+                        "west": {"texture": "#side"}, "east": {"texture": "#side"}}}]})
+                gv["height=%d" % lvl] = {"model": "btcf:block/nether_groth_h%d" % lvl}
+            wj(os.path.join(ms, n + ".json"), {"parent": "btcf:block/nether_groth_h7"})
+            wj(bs, {"variants": gv})
         elif n in GD_PLACED_BUCKETS:
             # BTW bucket blocks: a small bucket, open top shows the contents (btw bucket, bucket_top, contents)
             contents = GD_PLACED_BUCKETS[n]
