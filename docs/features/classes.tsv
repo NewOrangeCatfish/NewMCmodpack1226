@@ -4,7 +4,7 @@ missing	btw.achievement	BTWAchievementEvents	other
 missing	btw.achievement	BTWAchievements	other
 missing	btw.block	BTWBlockIDs	other
 missing	btw.block	BTWBlocks	other
-missing	btw.block	PlacedWhiteStoneBlock	building-aesthetic
+needs-playtest	btw.block	PlacedWhiteStoneBlock	building-aesthetic
 wip	btw.block.blocks	AestheticNonOpaqueBlock	other
 done	btw.block.blocks	AestheticOpaqueBlock	other
 done	btw.block.blocks	AestheticOpaqueEarthBlock	other
@@ -175,7 +175,7 @@ ported-differently	btw.block.blocks	PaneBlock	other
 ported-differently	btw.block.blocks	PillarBlock	building-aesthetic
 done	btw.block.blocks	PistonShovelBlock	machines-processing
 done	btw.block.blocks	PlacedShaftBlock	other
-wip	btw.block.blocks	PlacedStoneBlock	building-aesthetic
+needs-playtest	btw.block.blocks	PlacedStoneBlock	building-aesthetic
 done	btw.block.blocks	PlacedToolBlock	other
 wip	btw.block.blocks	PlanterBlock	other
 ported-differently	btw.block.blocks	PlanterBlockBase	other
@@ -523,8 +523,8 @@ missing	btw.item	BTWTags	other
 needs-playtest	btw.item	Filtering	machines-processing
 ported-differently	btw.item	FoodValues	farming-food
 missing	btw.item	ItemTemplate	tools-weapons-armor
-wip	btw.item	WhiteStoneBrickItem	building-aesthetic
-wip	btw.item	WhiteStoneItem	building-aesthetic
+done	btw.item	WhiteStoneBrickItem	building-aesthetic
+needs-playtest	btw.item	WhiteStoneItem	building-aesthetic
 missing	btw.item.blockitems	AestheticEarthBlockItem	other
 missing	btw.item.blockitems	AestheticNonOpaqueBlockItem	other
 missing	btw.item.blockitems	AestheticOpaqueBlockItem	other
@@ -616,7 +616,7 @@ wip	btw.item.items	ChiselItemWood	tools-weapons-armor
 missing	btw.item.items	ClayItem	materials-metals
 done	btw.item.items	ClubItem	tools-weapons-armor
 done	btw.item.items	ClubItemWood	tools-weapons-armor
-missing	btw.item.items	ClusterBlockItem	other
+ported-differently	btw.item.items	ClusterBlockItem	other
 ported-differently	btw.item.items	CocoaBeanItem	farming-food
 done	btw.item.items	CompositeBowItem	tools-weapons-armor
 wip	btw.item.items	CookedMysteryMeatItem	farming-food
@@ -676,8 +676,8 @@ done	btw.item.items	SoulFluxItem	nether-end-magic
 done	btw.item.items	SoulSandPileItem	nether-end-magic
 needs-playtest	btw.item.items	SoulUrnItem	nether-end-magic
 done	btw.item.items	SoupItem	farming-food
-wip	btw.item.items	StoneBrickItem	building-aesthetic
-wip	btw.item.items	StoneItem	building-aesthetic
+done	btw.item.items	StoneBrickItem	building-aesthetic
+needs-playtest	btw.item.items	StoneItem	building-aesthetic
 wip	btw.item.items	StrawItem	farming-food
 missing	btw.item.items	StubItem	other
 done	btw.item.items	StumpRemoverItem	other

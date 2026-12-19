@@ -1,7 +1,68 @@
 {
- "variants": {
-  "": {
-   "model": "btcf:block/upper_strata_placed_stone"
+ "multipart": [
+  {
+   "when": {
+    "sw": "true"
+   },
+   "apply": [
+    {
+     "model": "btcf:block/upper_strata_placed_stone_sw_0"
+    },
+    {
+     "model": "btcf:block/upper_strata_placed_stone_sw_1"
+    },
+    {
+     "model": "btcf:block/upper_strata_placed_stone_sw_2"
+    }
+   ]
+  },
+  {
+   "when": {
+    "se": "true"
+   },
+   "apply": [
+    {
+     "model": "btcf:block/upper_strata_placed_stone_se_0"
+    },
+    {
+     "model": "btcf:block/upper_strata_placed_stone_se_1"
+    },
+    {
+     "model": "btcf:block/upper_strata_placed_stone_se_2"
+    }
+   ]
+  },
+  {
+   "when": {
+    "ne": "true"
+   },
+   "apply": [
+    {
+     "model": "btcf:block/upper_strata_placed_stone_ne_0"
+    },
+    {
+     "model": "btcf:block/upper_strata_placed_stone_ne_1"
+    },
+    {
+     "model": "btcf:block/upper_strata_placed_stone_ne_2"
+    }
+   ]
+  },
+  {
+   "when": {
+    "nw": "true"
+   },
+   "apply": [
+    {
+     "model": "btcf:block/upper_strata_placed_stone_nw_0"
+    },
+    {
+     "model": "btcf:block/upper_strata_placed_stone_nw_1"
+    },
+    {
+     "model": "btcf:block/upper_strata_placed_stone_nw_2"
+    }
+   ]
   }
- }
+ ]
 }
