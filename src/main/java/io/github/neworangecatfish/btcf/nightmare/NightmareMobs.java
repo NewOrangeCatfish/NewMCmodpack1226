@@ -142,6 +142,10 @@ public final class NightmareMobs {
         }
     }
 
+    public static void setBase(LivingEntity mob, Attribute attribute, double value) {
+        set(mob, attribute, value);
+    }
+
     private static void set(LivingEntity mob, Attribute attribute, double value) {
         AttributeInstance inst = mob.getAttribute(attribute);
         if (inst != null) {

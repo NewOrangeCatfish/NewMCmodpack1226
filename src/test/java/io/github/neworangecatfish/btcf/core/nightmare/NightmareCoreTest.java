@@ -203,4 +203,26 @@ class NightmareCoreTest {
         assertEquals(8.0F, MobScaling.arrowSpread(0), 1e-6);
         assertEquals(2.0F, MobScaling.arrowSpread(3), 1e-6);
     }
+
+    @Test
+    void skeletonVariantChances() {
+        assertEquals(0.0, SkeletonVariant.enderChance(1, 1.0), 1e-9);
+        assertEquals(0.13, SkeletonVariant.enderChance(2, 1.0), 1e-9);
+        assertEquals(0.20, SkeletonVariant.enderChance(3, 1.0), 1e-9);
+        assertEquals(0.0, SkeletonVariant.fireChance(0, 1.0, false), 1e-9);
+        assertEquals(0.0, SkeletonVariant.fireChance(2, 1.0, true), 1e-9);
+        assertEquals(0.09, SkeletonVariant.fireChance(1, 1.0, false), 1e-9);
+        assertEquals(0.07, SkeletonVariant.iceChance(0, 1.0), 1e-9);
+        assertEquals(0.34, SkeletonVariant.jungleChance(0, 1.0, true), 1e-9);
+        assertEquals(0.0, SkeletonVariant.lightningChance(3, 1.0, false, false), 1e-9);
+        assertEquals(0.44, SkeletonVariant.lightningChance(3, 1.0, true, true), 1e-9);
+        double[] none = {0.99, 0.99, 0.99, 0.99, 0.99, 0.99};
+        assertEquals(SkeletonVariant.NONE, SkeletonVariant.pick(3, 1.0, false, false, false, true, true, none));
+        double[] fire = {0.99, 0.0, 0.99, 0.99, 0.99, 0.99};
+        assertEquals(SkeletonVariant.FIRE, SkeletonVariant.pick(1, 1.0, false, false, false, false, false, fire));
+        double[] ender = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+        assertEquals(SkeletonVariant.ENDER, SkeletonVariant.pick(2, 1.0, false, false, false, false, false, ender));
+        assertEquals(SkeletonVariant.ICE, SkeletonVariant.pick(0, 1.0, false, false, false, false, false, ender));
+        assertEquals(42.0, SkeletonVariant.enderHealth(3), 1e-9);
+    }
 }

@@ -19,6 +19,8 @@ public final class NightmareState {
     private static volatile Boolean forcedEnabled;
     /** Tests switch the random skeleton to wither skeleton swap off so a spawned skeleton stays the entity they hold. */
     public static volatile boolean witherSwapEnabled = true;
+    /** Tests switch the random skeleton variant roll off. */
+    public static volatile boolean skeletonVariantsEnabled = true;
     /** Radius of the last creeper blast Nightmare Mode set (read by tests). */
     public static volatile float lastCreeperBlast;
 
