@@ -41,6 +41,7 @@ public final class BtcfWorldgen {
     public static final Map<String, Item> DEEP_ORE_ITEMS = new LinkedHashMap<>();
     public static Feature<StrataConfig> STRATA_FEATURE;
     public static Feature<OreConfiguration> EXPOSED_ORE_FEATURE;
+    public static Feature<net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration> BONUS_BASKET_FEATURE;
 
     private BtcfWorldgen() {}
 
@@ -85,6 +86,8 @@ public final class BtcfWorldgen {
             EXPOSED_ORE_FEATURE = new ExposedOreFeature();
             h.register(WorldgenIds.STRATA_FEATURE, STRATA_FEATURE);
             h.register(WorldgenIds.EXPOSED_ORE_FEATURE, EXPOSED_ORE_FEATURE);
+            BONUS_BASKET_FEATURE = new BonusBasketFeature();
+            h.register(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "bonus_basket"), BONUS_BASKET_FEATURE);
         });
     }
 

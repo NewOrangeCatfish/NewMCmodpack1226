@@ -254,6 +254,7 @@ src/main/resources/assets/btcf/blockstates/mossy_cobbled_deepslate.json
 src/main/resources/assets/btcf/blockstates/mossy_cobbled_deepslate_wall.json
 src/main/resources/assets/btcf/blockstates/mossy_deepslate_bricks.json
 src/main/resources/assets/btcf/blockstates/mossy_white_cobble.json
+src/main/resources/assets/btcf/blockstates/mossy_white_cobble_wall.json
 src/main/resources/assets/btcf/blockstates/mycelium_slab.json
 src/main/resources/assets/btcf/blockstates/nether_brick_bench.json
 src/main/resources/assets/btcf/blockstates/nether_brick_column.json
@@ -397,6 +398,7 @@ src/main/resources/assets/btcf/blockstates/unfired_urn.json
 src/main/resources/assets/btcf/blockstates/unfired_vase.json
 src/main/resources/assets/btcf/blockstates/upper_strata_placed_stone.json
 src/main/resources/assets/btcf/blockstates/upper_strata_rough_stone.json
+src/main/resources/assets/btcf/blockstates/urn_block.json
 src/main/resources/assets/btcf/blockstates/vase.json
 src/main/resources/assets/btcf/blockstates/vine_trap.json
 src/main/resources/assets/btcf/blockstates/weeds.json
@@ -978,6 +980,11 @@ src/main/resources/assets/btcf/models/block/mossy_cobbled_deepslate_wall_side.js
 src/main/resources/assets/btcf/models/block/mossy_cobbled_deepslate_wall_side_tall.json
 src/main/resources/assets/btcf/models/block/mossy_deepslate_bricks.json
 src/main/resources/assets/btcf/models/block/mossy_white_cobble.json
+src/main/resources/assets/btcf/models/block/mossy_white_cobble_wall.json
+src/main/resources/assets/btcf/models/block/mossy_white_cobble_wall_inventory.json
+src/main/resources/assets/btcf/models/block/mossy_white_cobble_wall_post.json
+src/main/resources/assets/btcf/models/block/mossy_white_cobble_wall_side.json
+src/main/resources/assets/btcf/models/block/mossy_white_cobble_wall_side_tall.json
 src/main/resources/assets/btcf/models/block/mycelium_slab.json
 src/main/resources/assets/btcf/models/block/mycelium_slab_double.json
 src/main/resources/assets/btcf/models/block/mycelium_slab_top.json
@@ -1253,6 +1260,7 @@ src/main/resources/assets/btcf/models/block/upper_strata_placed_stone_sw_0.json
 src/main/resources/assets/btcf/models/block/upper_strata_placed_stone_sw_1.json
 src/main/resources/assets/btcf/models/block/upper_strata_placed_stone_sw_2.json
 src/main/resources/assets/btcf/models/block/upper_strata_rough_stone.json
+src/main/resources/assets/btcf/models/block/urn_block.json
 src/main/resources/assets/btcf/models/block/vase.json
 src/main/resources/assets/btcf/models/block/vine_trap.json
 src/main/resources/assets/btcf/models/block/weeds.json
@@ -1766,6 +1774,7 @@ src/main/resources/assets/btcf/models/item/mossy_cobbled_deepslate.json
 src/main/resources/assets/btcf/models/item/mossy_cobbled_deepslate_wall.json
 src/main/resources/assets/btcf/models/item/mossy_deepslate_bricks.json
 src/main/resources/assets/btcf/models/item/mossy_white_cobble.json
+src/main/resources/assets/btcf/models/item/mossy_white_cobble_wall.json
 src/main/resources/assets/btcf/models/item/mould.json
 src/main/resources/assets/btcf/models/item/mycelium_slab.json
 src/main/resources/assets/btcf/models/item/mysterious_gland.json
@@ -1996,6 +2005,7 @@ src/main/resources/assets/btcf/models/item/unfired_vase.json
 src/main/resources/assets/btcf/models/item/upper_strata_placed_stone.json
 src/main/resources/assets/btcf/models/item/upper_strata_rough_stone.json
 src/main/resources/assets/btcf/models/item/urn.json
+src/main/resources/assets/btcf/models/item/urn_block.json
 src/main/resources/assets/btcf/models/item/vase.json
 src/main/resources/assets/btcf/models/item/vine_trap.json
 src/main/resources/assets/btcf/models/item/web_untangling.json
@@ -2500,6 +2510,7 @@ src/main/resources/assets/btcf/textures/block/thatch_top.png
 src/main/resources/assets/btcf/textures/block/uncooked_pastry.png
 src/main/resources/assets/btcf/textures/block/uncooked_pumpkin_pie_top.png
 src/main/resources/assets/btcf/textures/block/unfired_pottery.png
+src/main/resources/assets/btcf/textures/block/urn.png
 src/main/resources/assets/btcf/textures/block/vine_trap.png
 src/main/resources/assets/btcf/textures/block/weeds_0.png
 src/main/resources/assets/btcf/textures/block/weeds_1.png
@@ -3017,6 +3028,7 @@ src/main/resources/data/btcf/loot_tables/blocks/mossy_cobbled_deepslate.json
 src/main/resources/data/btcf/loot_tables/blocks/mossy_cobbled_deepslate_wall.json
 src/main/resources/data/btcf/loot_tables/blocks/mossy_deepslate_bricks.json
 src/main/resources/data/btcf/loot_tables/blocks/mossy_white_cobble.json
+src/main/resources/data/btcf/loot_tables/blocks/mossy_white_cobble_wall.json
 src/main/resources/data/btcf/loot_tables/blocks/mycelium_slab.json
 src/main/resources/data/btcf/loot_tables/blocks/nether_brick_bench.json
 src/main/resources/data/btcf/loot_tables/blocks/nether_brick_column.json
@@ -3160,6 +3172,7 @@ src/main/resources/data/btcf/loot_tables/blocks/unfired_urn.json
 src/main/resources/data/btcf/loot_tables/blocks/unfired_vase.json
 src/main/resources/data/btcf/loot_tables/blocks/upper_strata_placed_stone.json
 src/main/resources/data/btcf/loot_tables/blocks/upper_strata_rough_stone.json
+src/main/resources/data/btcf/loot_tables/blocks/urn_block.json
 src/main/resources/data/btcf/loot_tables/blocks/vase.json
 src/main/resources/data/btcf/loot_tables/blocks/vine_trap.json
 src/main/resources/data/btcf/loot_tables/blocks/weeds.json

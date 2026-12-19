@@ -48,6 +48,57 @@ public final class MobScaling {
         return (20 + p * 6) * (bloodMoon ? 1.25 : 1.0);
     }
 
+    /** Blast radius of a creeper (Nightmare Mode: 3.375 before hardmode, 3.6 in hardmode, 4.2 later, +0.25 on a Blood Moon). */
+    public static double creeperBlastRadius(int p, boolean bloodMoon) {
+        double base = p >= 2 ? 4.2 : p == 1 ? 3.6 : 3.375;
+        return base + (bloodMoon ? 0.25 : 0.0);
+    }
+
+    /** Squared distance at which a creeper starts its fuse: 36, 81, 121, 121; three times that on a Blood Moon. */
+    public static double creeperBreachRangeSq(int p, boolean bloodMoon) {
+        double base = p >= 2 ? 121 : p == 1 ? 81 : 36;
+        return base * (bloodMoon ? 3 : 1);
+    }
+
+    /** Chance that a new overworld creeper is charged: none before hardmode, then 0.15 + 0.03 per stage past hardmode. */
+    public static double creeperChargeChance(int p) {
+        return p <= 0 ? 0.0 : 0.15 + (p - 1) * 0.03;
+    }
+
+    /** Experience of a hostile mob: 5, or 20 on a Blood Moon and 40 on a Blood Moon after the Wither. */
+    public static int bloodMoonXp(int p, boolean bloodMoon) {
+        if (!bloodMoon) {
+            return 5;
+        }
+        return p >= 2 ? 40 : 20;
+    }
+
+    /** Explosion power when a creeper is sheared: 3, or 8 when charged, times 1.25 on a Blood Moon. */
+    public static double shearedCreeperPower(boolean charged, boolean bloodMoon) {
+        return (charged ? 8.0 : 3.0) * (bloodMoon ? 1.25 : 1.0);
+    }
+
+    /** Damage a creeper takes from explosions: one fifth. */
+    public static final double CREEPER_EXPLOSION_DAMAGE_FACTOR = 0.2;
+
+    /** One in this many new creepers gets a Speed effect: 8 - 2 per stage, at least 2. */
+    public static int creeperSpeedOdds(int p) {
+        return Math.max(8 - p * 2, 2);
+    }
+
+    /** One in this many new spiders (not jungle spiders) is invisible: 20 - stage. */
+    public static int spiderInvisibleOdds(int p) {
+        return 20 - p;
+    }
+
+    /** One in this many new skeletons is a wither skeleton: 16 on a Blood Moon, else 10 after the Wither, else never (0). */
+    public static int witherSkeletonOdds(int p, boolean bloodMoon) {
+        if (bloodMoon) {
+            return 16;
+        }
+        return p >= 2 ? 10 : 0;
+    }
+
     /** Creeper speed 0.28 against the 1.6.4 vanilla 0.25. */
     public static final double CREEPER_SPEED_FACTOR = 0.28 / 0.25;
 

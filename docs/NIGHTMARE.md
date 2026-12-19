@@ -22,6 +22,8 @@ Done and tested (ran: `./gradlew build` green, 8 new JUnit tests, `tools/run_gam
 - Blood Moon schedule (Nether reached, overworld, night, full moon, day count 9 mod 16) and eclipse schedule (post-dragon, even days). The clock refresh is tested; the effects of an eclipse are not ported.
 - Stage-scaled base stats for new zombies, zombified piglins, skeletons, wither skeletons, creepers, spiders, jungle spiders, endermen; Blood Moon multipliers.
 
+Slice 2 (same branch family, ran: 662 GameTests, build green): death lightning and the delayed explosion that destroys the dropped items (`nightmare.death-explosion`, default on while Nightmare Mode is on); creeper rules (blast radius by stage, fuse range, charged chance, speed effect, one fifth explosion damage, shear detonation, fire priming, no drowning on a Blood Moon); Blood Moon experience (20, 40 after the Wither); wither skeletons replacing skeletons; invisible spiders. Two mixins (`CreeperMixin`, `SwellGoalMixin`) and two accessors.
+
 Not done: everything else in `nightmare.tsv` (status `missing`): death lightning and explosion (numbers known), mob AI rules, new mobs, items, Blood Moon spawn and block-break rules, eclipse mobs, achievements, challenge configs. Speed numbers are scaled relative to vanilla because 1.6.4 and 1.20.1 base speeds differ (inferred).
 
 Source read (MIT, `elmi2305/Nightmare-Mode-CE-3.x` v1.1.6, cloned shallow into the gitignored `work/nm-src`, never committed): `NMUtils`, `NMFields`, `MinecraftServerMixin`, `EnumCreatureTypeMixin`, the zombie, skeleton, creeper, spider, enderman, pigman and player mixins. The wiki and guide differ from the source in places (mob cap 105/115/130/140 in the guide, 100/110/120/130 in the source); the source wins.
@@ -51,3 +53,7 @@ Exception from the owner: hand-dug clay stays 1 clay + 4 dirt piles (already so 
 1. Numbers still needed from the BTW Discord or the NM author are listed in the thread report (eclipse mob modifiers, Day of Reckoning, the Twins and Bloodwither fights, achievement list).
 2. M.E.A. has no licence: either ask Pot_Tx for one, or rely on NM (MIT) for the same behaviours. NM already carries most of them.
 3. Fabric and the big new bosses (Twins, Bloodwither) are far off; propose T1 to T2 first, then playtest.
+
+## Recorder add-on (for the missing numbers)
+
+`tools/nm-recorder/` builds a small add-on the owner drops into their real BTW Nightmare install. It logs mob stats, eclipse and Blood Moon state, boss damage, achievement triggers and mob regen side to a JSON-lines file. See `tools/nm-recorder/README.md` and `docs/threads/nm-recorder.md`. Built, not yet run in a game (EULA).

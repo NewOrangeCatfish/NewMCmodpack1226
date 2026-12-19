@@ -96,6 +96,9 @@ def block_variants():
     for n in ("uncooked_bread_block", "uncooked_cake_block", "uncooked_cookies_block", "uncooked_pumpkin_pie_block"):
         v.append(V(n, "unfiredPottery", ("uncooked_pastry", "uncooked_pumpkin_pie_top") if "pie" in n else "uncooked_pastry"))
 
+    # the placed urn (BTW aestheticNonOpaque subtype 0): a fired urn standing on a block; a powered soul sand hopper above fills it with souls
+    v.append(V("urn_block", "aestheticNonOpaque", "urn", kind="full", opaque=False, hardness=2.0, resistance=2.0))
+
     # sparse mycelium: mycelium that has not grown in (BTW mycelium metadata 1); spreads onto loose dirt, grows into mycelium
     v.append(V("sparse_mycelium", "myceliumSlab", ("minecraft:mycelium_side", "sparse_mycelium", "minecraft:dirt"), kind="full"))
 
@@ -117,6 +120,7 @@ def block_variants():
     v.append(V("gravel_slab", "dirtSlab", "minecraft:gravel", kind="slab", sound={"vanilla": "GRAVEL"}))
     v.append(V("white_cobblestone_slab", "whiteStoneSlab", "white_cobble", kind="slab"))
     v.append(V("white_cobblestone_wall", "whiteCobbleWall", "white_cobble", kind="wall"))
+    v.append(V("mossy_white_cobble_wall", "whiteCobbleWall", "mossy_white_cobble", kind="wall"))
     for s, t in (("chiseled", "white_stone_brick_chiseled"), ("cracked", "white_stone_brick_cracked"),
                  ("mossy", "white_stone_brick_mossy")):
         v.append(V("white_stone_brick_" + s, "whiteStoneBrick", t))
