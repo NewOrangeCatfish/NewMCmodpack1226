@@ -84,6 +84,10 @@ Merged into `dev` as PR 49 (merge commit `fc45ee5`) after merging `dev` into the
 
 Merged into `dev` as PR 56 after merging `dev` into the branch; `./gradlew build` 213 JUnit and `tools/run_gametests.sh` 223 GameTests passed, twice (ran). Also fixes the red `hungryWildWolfHuntsAPig` test (a hungry wolf also hunts sheep and chickens, and animals of neighbouring tests can be nearer than its own pig; it now accepts any of the three). Delivers: secondary squid targets (animals and villagers in the dark, in water or in clear sight), wolf panic under a head crab, damage type `btcf:chopping_block` with the quick head-drop rule (nothing deals that damage yet, the saw block is a placeholder), wolf howl goals for vanilla wolves (growl sound, no BTW howl file exists), spider web spitting (`btcf:spider_web` projectile, cobweb or tangled web), witch spawn rule (pure function, not wired), squid tentacle arm and head-crab pose on the client (needs a playtest, nothing was seen). Souls and possession left to End Game. Report: `docs/threads/port-mobs-4.md`. Rows set to `wip`, none `done`.
 
+## Mobs part 5 (thread `port-mobs`, branch `claude/mobs-part5`)
+
+Cow milk (24000 ticks, bucket only with milk, squirts when hurt, empty when famished), udder overlay, cow to mooshroom on mycelium, bat second wing, spider web sprite, jungle spider without glowing eyes, wild wolf starving skin while hunting, witch spawn rule wired into spawning (natural and chunk generation). Report: `docs/threads/port-mobs-5.md`. Visuals need a playtest. Rows stay `wip`.
+
 ## Blocks, items and art port (thread `port-blocks-items`, branch `claude/project-thread-9f98zp`)
 
 Merged into `dev`: PR 28 (merge commit `2f15406`, 2026-12-18 23:1x UTC) and PR 35 (merge commit `ab8d325`, 23:3x UTC), each after `dev` was merged into the branch and `./gradlew build` plus `tools/run_gametests.sh` passed (PR 28: 108 JUnit, 106 GameTests; PR 35: 171 JUnit, 142 GameTests) (ran). GitHub CI was still queued at merge time (unknown result).
