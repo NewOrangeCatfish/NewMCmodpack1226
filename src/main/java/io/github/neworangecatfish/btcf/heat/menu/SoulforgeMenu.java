@@ -31,11 +31,45 @@ public class SoulforgeMenu extends AbstractContainerMenu {
         super(HeatRegistry.SOULFORGE_MENU.get(), id);
         this.access = access;
         this.player = inv.player;
-        addSlot(new ResultSlot(inv.player, grid, result, 0, 136, 44));
+        addSlot(new SoulforgeResultSlot(inv.player, grid, result, 0, 136, 44));
         for (int r = 0; r < H; r++) for (int c = 0; c < W; c++) addSlot(new Slot(grid, c + r * W, 23 + c * 18, 17 + r * 18));
         for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 102 + r * 18));
         for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, 160));
         restoreMoulds(inv.player);
+    }
+
+    /**
+     * Vanilla ResultSlot.onTake asks the CRAFTING recipe type for the leftover items, which returns the grid's own stack
+     * objects for a custom recipe type: a cell of 2 was never consumed and a cell of 64 grew to 126. One item per cell is used.
+     */
+    private static final class SoulforgeResultSlot extends ResultSlot {
+        private final CraftingContainer craftGrid;
+        private final Player owner;
+
+        SoulforgeResultSlot(Player player, CraftingContainer grid, net.minecraft.world.Container result, int slot, int x, int y) {
+            super(player, grid, result, slot, x, y);
+            this.craftGrid = grid;
+            this.owner = player;
+        }
+
+        @Override
+        public void onTake(Player player, ItemStack stack) {
+            checkTakeAchievements(stack);
+            for (int i = 0; i < craftGrid.getContainerSize(); i++) {
+                ItemStack in = craftGrid.getItem(i);
+                if (in.isEmpty()) continue;
+                ItemStack remainder = in.getCraftingRemainingItem();
+                craftGrid.removeItem(i, 1);   // also tells the menu the grid changed
+                if (remainder.isEmpty()) {
+                    continue;
+                }
+                if (craftGrid.getItem(i).isEmpty()) {
+                    craftGrid.setItem(i, remainder);
+                } else if (!owner.getInventory().add(remainder)) {
+                    owner.drop(remainder, false);
+                }
+            }
+        }
     }
 
     /** Legacy BTW rule: cells that held a mould item get one back when the screen opens, then the mask is cleared. */

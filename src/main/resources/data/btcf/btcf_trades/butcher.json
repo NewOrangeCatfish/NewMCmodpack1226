@@ -289,10 +289,9 @@
    "level_up": false,
    "mode": "villager_buys",
    "input": {
-    "item": "btcf:bark",
+    "item": "btcf:spruce_bark",
     "min": 48,
-    "max": 64,
-    "btw_meta": 1
+    "max": 64
    },
    "output": {
     "item": "minecraft:emerald",
@@ -855,10 +854,9 @@
    "level_up": true,
    "mode": "villager_buys",
    "input": {
-    "item": "btcf:aesthetic_opaque",
+    "item": "btcf:chopping_block_dirty",
     "min": 1,
-    "max": 1,
-    "btw_meta": 12
+    "max": 1
    },
    "output": {
     "item": "minecraft:emerald",

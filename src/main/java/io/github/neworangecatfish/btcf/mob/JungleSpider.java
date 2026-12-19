@@ -39,7 +39,10 @@ public class JungleSpider extends Spider {
         if (level.getDifficulty() == Difficulty.PEACEFUL) {
             return false;
         }
-        return pos.getY() > level.getSeaLevel() - 5 && level.getBlockState(pos.below()).is(BlockTags.LEAVES);
+        // The placement type is NO_RESTRICTIONS (ON_GROUND rejects leaves), so the free cells are checked here.
+        return pos.getY() > level.getSeaLevel() - 5 && level.getBlockState(pos.below()).is(BlockTags.LEAVES)
+                && level.getBlockState(pos).getCollisionShape(level, pos).isEmpty() && level.getFluidState(pos).isEmpty()
+                && level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty();
     }
 
     @Override
