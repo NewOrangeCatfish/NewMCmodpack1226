@@ -179,4 +179,6 @@ Config `endfight.emperor-rules` (default false; the playtest installer sets it w
 - Breaking an End crystal by hand or arrow strikes the player with lightning: magic damage `2 x stage + rand(0..3) + 3`, slowness, mining fatigue, nausea, blindness and weakness, shortened by plate armor points (boots 1, leggings 3, breastplate 5, plate helmet or Ender Spectacles 1).
 - Dragon death turning Endermen into Shadow Zombies is already in `nightmare/EndRules` (Nightmare thread).
 Test: `emperorRulesCapHitsLaunchRiddenFireballsAndStrikeCrystalBreakers` (a 200 damage hit costs 50 HP; about 63% of 60 fireballs carry a rider; the crystal breaker gets slowness and weakness; Forge fake players are invulnerable so the damage number is only unit tested).
-Not ported yet: the charge (starts at 1 in 20 when the attack timer hits 25, ignores hits, breaks obsidian) and the crystal proximity blast (power 6 within 2 blocks).
+- The charge: at the fireball tick, 1 in 20, when none runs and the cooldown (first `100 + rand(400)`, then `200 + rand(200)` ticks) is over, the dragon enters the vanilla `CHARGING_PLAYER` phase aimed at the player. Not ported: ignoring hits while charging and breaking obsidian.
+- A crystal explodes (power 6, fire) when a player is within 2 blocks; crystals are immune to explosions (no chain reaction).
+- The rules are on when `endfight.emperor-rules` is true or Nightmare Mode is on (`nightmare.enabled`).

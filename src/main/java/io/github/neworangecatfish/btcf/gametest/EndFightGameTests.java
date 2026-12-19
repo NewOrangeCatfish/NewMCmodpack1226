@@ -553,6 +553,8 @@ public class EndFightGameTests {
             }
             helper.assertTrue(ridden >= 15 && ridden <= 50, "about 63 percent of fireballs carry a rider, got " + ridden + " of 60");
 
+            io.github.neworangecatfish.btcf.endfight.EmperorEvents.startCharge(dragon, victim);
+            helper.assertTrue(dragon.getPhaseManager().getCurrentPhase().getPhase() == net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase.CHARGING_PLAYER, "the dragon charges");
             net.minecraftforge.common.util.FakePlayer fake = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(end);
             fake.setHealth(fake.getMaxHealth());
             io.github.neworangecatfish.btcf.endfight.EmperorEvents.crystalLightning(fake);

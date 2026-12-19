@@ -140,7 +140,7 @@ public final class BtcfConfig {
                 .define("keep-dragon-loot", false);
         ENDFIGHT_EXTRA_CRYSTALS = s.comment("Elemental Trial: End crystals added at random places (x and z within 100 blocks, height 70 to 100) when the Ender Dragon is released, on top of the 10 on the pillars (Nightmare Mode has about 20 in total). 0 = none.")
                 .defineInRange("extra-crystals", 10, 0, 40);
-        ENDFIGHT_EMPEROR_RULES = s.comment("Nightmare-style Ender Dragon (docs/NIGHTMARE_DATA.md): a fireball every 25 ticks with a rider (wither skeleton, charged creeper, dire wolf, TNT, witch), hits above 20 count a sixth of the excess, and breaking an End crystal by hand or arrow strikes you with lightning. Off by default.")
+        ENDFIGHT_EMPEROR_RULES = s.comment("Nightmare-style Ender Dragon (docs/NIGHTMARE_DATA.md): a fireball every 25 ticks with a rider (wither skeleton, charged creeper, dire wolf, TNT, witch), hits above 20 count a sixth of the excess, and breaking an End crystal by hand or arrow strikes you with lightning. On whenever Nightmare Mode is on; this switch turns it on without Nightmare Mode.")
                 .define("emperor-rules", false);
         s.pop();
         SERVER_SPEC = s.build();

@@ -41,6 +41,25 @@ public final class EmperorRules {
         return Rider.NONE;
     }
 
+    /** First charge cooldown: {@code 100 + rand(400)} ticks. */
+    public static int firstChargeCooldown(int rand0to399) {
+        return 100 + rand0to399;
+    }
+
+    /** Cooldown after a charge: {@code 200 + rand(200)} ticks. */
+    public static int chargeCooldown(int rand0to199) {
+        return 200 + rand0to199;
+    }
+
+    /** A charge starts only at the fireball tick, 1 in 20, when none runs and the cooldown is over. */
+    public static boolean startsCharge(boolean atFireballTick, boolean charging, int cooldownLeft, int rand0to19) {
+        return atFireballTick && !charging && cooldownLeft <= 0 && rand0to19 == 0;
+    }
+
+    /** Blast of a crystal when a player comes within this many blocks (1 when riding). */
+    public static final double CRYSTAL_PROXIMITY = 2.0;
+    public static final float CRYSTAL_BLAST_POWER = 6f;
+
     /** Magic damage of the lightning that strikes a player who breaks a crystal: {@code 2 x stage + rand(0..3) + 3}. */
     public static float crystalLightningDamage(int stage, int rand0to3) {
         return 2f * stage + rand0to3 + 3f;

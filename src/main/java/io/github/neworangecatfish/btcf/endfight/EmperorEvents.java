@@ -18,6 +18,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
+import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.player.Player;
@@ -43,6 +44,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID)
 public final class EmperorEvents {
     private static final String TIMER = "btcf_emperor_fireball";
+    private static final String CHARGE_CD = "btcf_emperor_charge_cd";
     private static final double REACH = 80;
 
     private EmperorEvents() {
@@ -55,9 +57,18 @@ public final class EmperorEvents {
         forced = v;
     }
 
-    static boolean on(Entity e) {
+    /** On when the config says so, or while Nightmare Mode is on (the rules are Nightmare's). */
+    private static boolean forcedOrConfig() {
         Boolean f = forced;
-        return !e.level().isClientSide && e.level().dimension() == Level.END && (f != null ? f : BtcfConfig.endfightEmperorRules());
+        return f != null ? f : (BtcfConfig.endfightEmperorRules() || NightmareState.enabled());
+    }
+
+    static boolean on(Entity e) {
+        return !e.level().isClientSide && e.level().dimension() == Level.END && forcedOrConfig();
+    }
+
+    private static boolean on(Object unused, ServerLevel level) {
+        return level.dimension() == Level.END && forcedOrConfig();
     }
 
     @SubscribeEvent
@@ -72,17 +83,59 @@ public final class EmperorEvents {
         if (!(e.getEntity() instanceof EnderDragon d) || !on(d) || !(d.level() instanceof ServerLevel level)) {
             return;
         }
-        int t = d.getPersistentData().getInt(TIMER) + 1;
+        var data = d.getPersistentData();
+        if (!data.contains(CHARGE_CD)) {
+            data.putInt(CHARGE_CD, EmperorRules.firstChargeCooldown(level.random.nextInt(400)));
+        }
+        data.putInt(CHARGE_CD, data.getInt(CHARGE_CD) - 1);
+        int t = data.getInt(TIMER) + 1;
         if (t < EmperorRules.FIREBALL_EVERY) {
-            d.getPersistentData().putInt(TIMER, t);
+            data.putInt(TIMER, t);
             return;
         }
-        d.getPersistentData().putInt(TIMER, 0);
+        data.putInt(TIMER, 0);
         Player target = level.getNearestPlayer(d, REACH);
         if (target == null || target.isCreative() || target.isSpectator()) {
             return;
         }
+        boolean charging = d.getPhaseManager().getCurrentPhase().getPhase() == EnderDragonPhase.CHARGING_PLAYER;
+        if (EmperorRules.startsCharge(true, charging, data.getInt(CHARGE_CD), level.random.nextInt(20))) {
+            startCharge(d, target);
+            return;
+        }
         launchFireball(level, d, target);
+    }
+
+    /** The vanilla charge phase, aimed at the player's position; the next one waits {@code 200 + rand(200)} ticks. Public for the GameTests. */
+    public static void startCharge(EnderDragon d, LivingEntity target) {
+        d.getPhaseManager().setPhase(EnderDragonPhase.CHARGING_PLAYER);
+        d.getPhaseManager().getPhase(EnderDragonPhase.CHARGING_PLAYER).setTarget(target.position());
+        d.getPersistentData().putInt(CHARGE_CD, EmperorRules.chargeCooldown(d.getRandom().nextInt(200)));
+    }
+
+    /** A crystal blows up (power 6, with fire) when a player comes within 2 blocks. */
+    @SubscribeEvent
+    public static void crystalProximity(net.minecraftforge.event.TickEvent.LevelTickEvent e) {
+        if (e.phase != net.minecraftforge.event.TickEvent.Phase.END || !(e.level instanceof ServerLevel level)
+                || level.dimension() != Level.END || !on(null, level)
+                || level.getGameTime() % 10 != 0) {
+            return;
+        }
+        for (EndCrystal c : level.getEntities(EntityType.END_CRYSTAL, x -> x.isAlive())) {
+            Player p = level.getNearestPlayer(c, EmperorRules.CRYSTAL_PROXIMITY);
+            if (p != null && !p.isCreative() && !p.isSpectator()) {
+                c.discard();
+                level.explode(c, c.getX(), c.getY(), c.getZ(), EmperorRules.CRYSTAL_BLAST_POWER, true, Level.ExplosionInteraction.BLOCK);
+            }
+        }
+    }
+
+    /** Crystals are immune to explosions (no chain reaction). */
+    @SubscribeEvent
+    public static void crystalsSurviveBlasts(net.minecraftforge.event.level.ExplosionEvent.Detonate e) {
+        if (e.getLevel().dimension() == Level.END && forcedOrConfig()) {
+            e.getAffectedEntities().removeIf(x -> x instanceof EndCrystal);
+        }
     }
 
     /** One large fireball at the player, with a rider by the odds of {@link EmperorRules#rider}. Public for the GameTests. */

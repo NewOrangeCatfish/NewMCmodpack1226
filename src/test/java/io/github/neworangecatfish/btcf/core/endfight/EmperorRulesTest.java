@@ -39,4 +39,16 @@ class EmperorRulesTest {
         assertEquals(800 - 75 * 3, EmperorRules.weaknessTicks(3));
         assertEquals(10, EmperorRules.steelPoints(true, true, true, true));
     }
+
+    @Test
+    void chargeRules() {
+        assertEquals(100, EmperorRules.firstChargeCooldown(0));
+        assertEquals(499, EmperorRules.firstChargeCooldown(399));
+        assertEquals(399, EmperorRules.chargeCooldown(199));
+        assertEquals(true, EmperorRules.startsCharge(true, false, 0, 0));
+        assertEquals(false, EmperorRules.startsCharge(true, false, 0, 1));
+        assertEquals(false, EmperorRules.startsCharge(false, false, 0, 0));
+        assertEquals(false, EmperorRules.startsCharge(true, true, 0, 0));
+        assertEquals(false, EmperorRules.startsCharge(true, false, 5, 0));
+    }
 }
