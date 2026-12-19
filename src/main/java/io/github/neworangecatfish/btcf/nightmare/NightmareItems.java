@@ -1,7 +1,21 @@
 package io.github.neworangecatfish.btcf.nightmare;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -45,12 +59,60 @@ public final class NightmareItems {
     public static final RegistryObject<Item> CHARRED_FLESH = ITEMS.register("nm_charred_flesh", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> DECAYED_FLESH = ITEMS.register("nm_decayed_flesh", () -> new Item(new Item.Properties()));
 
+    /** Blood tools (Nightmare Mode: emerald class, 1200 uses; diamond-class speed and damage here). */
+    public static final Tier BLOOD_TIER = new Tier() {
+        @Override public int getUses() { return 1200; }
+        @Override public float getSpeed() { return 8.0F; }
+        @Override public float getAttackDamageBonus() { return 3.0F; }
+        @Override public int getLevel() { return 3; }
+        @Override public int getEnchantmentValue() { return 10; }
+        @Override public Ingredient getRepairIngredient() { return Ingredient.of(BLOOD_INGOT.get()); }
+        @Override public TagKey<Block> getTag() { return BlockTags.NEEDS_DIAMOND_TOOL; }
+    };
+
+    /** Blood armour: 1200 durability a piece, defence 2/4/3/1, knockback resistance 0.05, enchantability 28. */
+    public static final ArmorMaterial BLOOD_ARMOR = new ArmorMaterial() {
+        @Override public int getDurabilityForType(ArmorItem.Type type) { return 1200; }
+        @Override public int getDefenseForType(ArmorItem.Type type) {
+            return switch (type) { case HELMET -> 2; case CHESTPLATE -> 4; case LEGGINGS -> 3; case BOOTS -> 1; };
+        }
+        @Override public int getEnchantmentValue() { return 28; }
+        @Override public SoundEvent getEquipSound() { return SoundEvents.ARMOR_EQUIP_IRON; }
+        @Override public Ingredient getRepairIngredient() { return Ingredient.of(BLOOD_INGOT.get()); }
+        @Override public String getName() { return BtcfInfo.MOD_ID + ":blood"; }
+        @Override public float getToughness() { return 0.0F; }
+        @Override public float getKnockbackResistance() { return 0.05F; }
+    };
+
+    public static final RegistryObject<Item> BLOOD_PICKAXE = ITEMS.register("nm_blood_pickaxe", () -> new PickaxeItem(BLOOD_TIER, 1, -2.8F, new Item.Properties().fireResistant()));
+    public static final RegistryObject<Item> BLOOD_AXE = ITEMS.register("nm_blood_axe", () -> new AxeItem(BLOOD_TIER, 5.0F, -3.0F, new Item.Properties().fireResistant()));
+    public static final RegistryObject<Item> BLOOD_SHOVEL = ITEMS.register("nm_blood_shovel", () -> new ShovelItem(BLOOD_TIER, 1.5F, -3.0F, new Item.Properties().fireResistant()));
+    public static final RegistryObject<Item> BLOOD_HOE = ITEMS.register("nm_blood_hoe", () -> new HoeItem(BLOOD_TIER, -3, 0.0F, new Item.Properties().fireResistant()));
+    public static final RegistryObject<Item> BLOOD_SWORD = ITEMS.register("nm_blood_sword", () -> new SwordItem(BLOOD_TIER, 3, -2.4F, new Item.Properties().fireResistant()));
+    public static final RegistryObject<Item> BLOOD_HELMET = ITEMS.register("nm_blood_helmet", () -> new ArmorItem(BLOOD_ARMOR, ArmorItem.Type.HELMET, new Item.Properties().fireResistant()));
+    public static final RegistryObject<Item> BLOOD_CHESTPLATE = ITEMS.register("nm_blood_chestplate", () -> new ArmorItem(BLOOD_ARMOR, ArmorItem.Type.CHESTPLATE, new Item.Properties().fireResistant()));
+    public static final RegistryObject<Item> BLOOD_LEGGINGS = ITEMS.register("nm_blood_leggings", () -> new ArmorItem(BLOOD_ARMOR, ArmorItem.Type.LEGGINGS, new Item.Properties().fireResistant()));
+    public static final RegistryObject<Item> BLOOD_BOOTS = ITEMS.register("nm_blood_boots", () -> new ArmorItem(BLOOD_ARMOR, ArmorItem.Type.BOOTS, new Item.Properties().fireResistant()));
+
     public static void register(IEventBus bus) {
         ITEMS.register(bus);
         bus.addListener(NightmareItems::creativeTabs);
     }
 
     private static void creativeTabs(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+            event.accept(BLOOD_SWORD);
+            event.accept(BLOOD_AXE);
+            event.accept(BLOOD_HELMET);
+            event.accept(BLOOD_CHESTPLATE);
+            event.accept(BLOOD_LEGGINGS);
+            event.accept(BLOOD_BOOTS);
+        }
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(BLOOD_PICKAXE);
+            event.accept(BLOOD_SHOVEL);
+            event.accept(BLOOD_HOE);
+        }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(BLOOD_ORB);
             event.accept(BLOOD_INGOT);
