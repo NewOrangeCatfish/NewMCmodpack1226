@@ -2,6 +2,8 @@ package io.github.neworangecatfish.btcf.machine;
 
 import io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi;
 import io.github.neworangecatfish.btcf.automation.MiningChargeEntity;
+import io.github.neworangecatfish.btcf.log.LogChewing;
+import io.github.neworangecatfish.btcf.log.WorkStumpBlock;
 import io.github.neworangecatfish.btcf.endgame.soul.Possession;
 import io.github.neworangecatfish.btcf.machine.entity.BlockDispenserBlockEntity;
 import java.util.ArrayList;
@@ -53,6 +55,23 @@ public final class DispenserRules {
             }
         }
         throw new IllegalStateException("dispenser behaviour table not found");
+    }
+
+    // ------------------------------------------------------------------ effects (BTW world events)
+
+    /** Effect 2241: ten puffs of smoke leaving the front face of the dispenser. */
+    public static void smoke(ServerLevel level, BlockPos pos, Direction facing) {
+        double x = pos.getX() + 0.5 + facing.getStepX() * 0.6;
+        double y = pos.getY() + 0.5 + facing.getStepY() * 0.6;
+        double z = pos.getZ() + 0.5 + facing.getStepZ() * 0.6;
+        for (int i = 0; i < 10; i++) {
+            double speed = level.random.nextDouble() * 0.2 + 0.01;
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE,
+                    x + facing.getStepX() * 0.01 + (level.random.nextDouble() - 0.5) * (facing.getStepX() * 0.5),
+                    y + facing.getStepY() * 0.01 + (level.random.nextDouble() - 0.5) * 0.5,
+                    z + facing.getStepZ() * 0.01 + (level.random.nextDouble() - 0.5) * (facing.getStepZ() * 0.5),
+                    0, facing.getStepX() * speed, facing.getStepY() * speed - 0.03, facing.getStepZ() * speed, 1.0);
+        }
     }
 
     // ------------------------------------------------------------------ throwing
@@ -118,12 +137,33 @@ public final class DispenserRules {
             }
             return out.isEmpty() ? null : out;
         }
-        ItemStack stack = new ItemStack(state.getBlock());
+        ItemStack stack = stackFor(state);
         if (stack.isEmpty()) {
             return null;
         }
         out.add(stack);
         return out;
+    }
+
+    /**
+     * The item a taken block turns into. BTW: the block itself with its metadata; a work stump gives the log of its wood
+     * (it asks the log block); a wall torch has no item of its own, it gives the standing torch.
+     */
+    private static ItemStack stackFor(BlockState state) {
+        Block block = state.getBlock();
+        if (block instanceof WorkStumpBlock && state.hasProperty(WorkStumpBlock.WOOD)) {
+            String wood = LogChewing.WOODS[state.getValue(WorkStumpBlock.WOOD)];
+            return new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation("minecraft", wood + "_log")));
+        }
+        ItemStack stack = new ItemStack(block);
+        if (stack.isEmpty()) {
+            ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
+            String base = id.getPath().replace("wall_", "").replace("_wall", "");
+            if (!base.equals(id.getPath())) {
+                stack = new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(id.getNamespace(), base)));
+            }
+        }
+        return stack;
     }
 
     /** Called after the block was taken (or destroyed): the lava pillow turns into lava. */
@@ -164,7 +204,9 @@ public final class DispenserRules {
         for (Entity e : level.getEntities((Entity) null, new AABB(target), x -> x.isAlive())) {
             if (e instanceof Wolf) {
                 fire(level, dispenserPos, e);
-                level.playSound(null, target, SoundEvents.WOLF_WHINE, SoundSource.BLOCKS, 1.0F, 0.8F);
+                // effect 2239 at the wolf: wolf hurt, volume 0.4, pitch 1 +- 0.2
+                level.playSound(null, e.getX(), e.getY(), e.getZ(), SoundEvents.WOLF_HURT, SoundSource.BLOCKS, 0.4F,
+                        (level.random.nextFloat() - level.random.nextFloat()) * 0.2F + 1.0F);
                 e.discard();
                 give(level, dispenserPos, facing, be, new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation("btcf", "companion_cube"))));
                 spit(level, dispenserPos, facing, new ItemStack(net.minecraft.world.item.Items.STRING, 2));
@@ -178,7 +220,9 @@ public final class DispenserRules {
                 return true;
             } else if (e instanceof net.minecraft.world.entity.animal.Chicken) {
                 fire(level, dispenserPos, e);
-                level.playSound(null, target, SoundEvents.CHICKEN_HURT, SoundSource.BLOCKS, 1.0F, 1.0F);
+                // effect 2240 at the dispenser: chicken hurt, volume 1, pitch 1 +- 0.2
+                level.playSound(null, dispenserPos, SoundEvents.CHICKEN_HURT, SoundSource.BLOCKS, 1.0F,
+                        (level.random.nextFloat() - level.random.nextFloat()) * 0.2F + 1.0F);
                 e.discard();
                 give(level, dispenserPos, facing, be, new ItemStack(net.minecraft.world.item.Items.EGG));
                 return true;
