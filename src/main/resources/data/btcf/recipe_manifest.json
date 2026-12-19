@@ -8993,9 +8993,9 @@
   "btcf:wools/colored": 1
  },
  "totals": {
-  "recipe_files": 1424,
+  "recipe_files": 1423,
   "tag_files": 276,
-  "vanilla_overrides": 203,
+  "vanilla_overrides": 202,
   "source_rows": 1631,
   "skipped_rows": 34
  }

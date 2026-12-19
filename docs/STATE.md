@@ -89,7 +89,7 @@ Merged into `dev` after merging `dev` into the branch: build with 183 JUnit test
 
 ## End Game port (thread `port-endgame`, branch `claude/project-thread-i8toym`)
 
-Beacons (13 kinds, pyramid rules, magnetic points), respawn beacon (sets `PlayerDeathDrops.boundBeacon`), arcane vessel, infernal enchanter, arcane scrolls and the soul urn builds (snow and iron golem, wither, possession). (ran, after merging `dev` at `e665e40`) 193 JUnit tests passed, `tools/run_gametests.sh` End Game tests all passed (28 new; one flaky skeleton test of another thread failed once). New: `BtcfItems.overrideFactory`, `data/recipes_extra/` merged by `tools/generate_recipes.py` for hand-written recipes. Needs a playtest: all client parts. Not done: ender antenna and blight in a real world, species possession behaviour, dragon xp hopper path, true sight view. Feature rows not flipped to `done`. Details: `docs/threads/port-endgame.md`.
+Beacons (13 kinds, pyramid rules, magnetic points), respawn beacon (sets `PlayerDeathDrops.boundBeacon`), arcane vessel, infernal enchanter, arcane scrolls and the soul urn builds (snow and iron golem, wither, possession). (ran, after merging `dev` at `e665e40`) 193 JUnit tests passed, `tools/run_gametests.sh` End Game tests all passed (28 new; only `skeletonwalkstoaspiderandmountsit` fails, also on clean `dev`). New: `BtcfItems.overrideFactory`, `data/recipes_extra/` merged by `tools/generate_recipes.py` for hand-written recipes. Needs a playtest: all client parts. Not done: ender antenna and blight in a real world, species possession behaviour, dragon xp hopper path, true sight view. Feature rows not flipped to `done`. Details: `docs/threads/port-endgame.md`.
 
 ## Running or not started
 
