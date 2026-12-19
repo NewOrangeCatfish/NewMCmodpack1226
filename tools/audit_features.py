@@ -457,7 +457,10 @@ STRING_VANILLA_EQUIV = {"commands.setworldspawn.usage", "commands.setworldspawn.
                         # assets/minecraft/lang for the description lines, and classic respawn is the Classic difficulty mode
                         "selectWorld.gameMode.survival", "selectWorld.gameMode.survivalClassic",
                         "selectWorld.gameMode.survivalClassic.line1", "selectWorld.gameMode.survivalClassic.line2",
-                        "selectWorld.gameMode.survivalClassic.line3"}
+                        "selectWorld.gameMode.survivalClassic.line3",
+                        # BTW's Ctrl + right click "alternative use" is sneak + right click here (placed tools and buckets);
+                        # the achievements key is vanilla's advancements key; vanilla has an armor attribute under the same name
+                        "key.special", "key.achievements", "attribute.name.generic.armor"}
 STRING_UNUSED = {"command.time.currentWorldTime", "command.time.totalWorldTime"}
 
 
@@ -569,6 +572,12 @@ PORTED_AS = {
     "btw.block.blocks.SnowCoverBlock": ("SnowRework", "blocks", "ported-differently", "vanilla snow layers with a mixin (SnowLayerBlockMixin): melts one layer at a time, piles up to 8 layers with the steepness limit; deep snow slows, shovel peels a layer (SnowEvents). Collision boxes on resting ground cover and fire spread are not ported"),
     "btw.block.blocks.GourdBlock": ("GourdBlock", "blocks"),
     "btw.block.blocks.PumpkinBlock": ("GourdBlock", "blocks"),
+    "btw.block.blocks.IronOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla ore blocks keep vanilla behaviour; the BTW drop rule is in their loot tables (iron and gold give ore chunks) and the ore to rough stone conversion is OreConversion; chipping rough stone further is not ported"),
+    "btw.block.blocks.GoldOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla ore blocks keep vanilla behaviour; the BTW drop rule is in their loot tables (iron and gold give ore chunks) and the ore to rough stone conversion is OreConversion; chipping rough stone further is not ported"),
+    "btw.block.blocks.CoalOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla ore blocks keep vanilla behaviour; the BTW drop rule is in their loot tables (iron and gold give ore chunks) and the ore to rough stone conversion is OreConversion; chipping rough stone further is not ported"),
+    "btw.block.blocks.DiamondOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla ore blocks keep vanilla behaviour; the BTW drop rule is in their loot tables (iron and gold give ore chunks) and the ore to rough stone conversion is OreConversion; chipping rough stone further is not ported"),
+    "btw.block.blocks.EmeraldOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla ore blocks keep vanilla behaviour; the BTW drop rule is in their loot tables (iron and gold give ore chunks) and the ore to rough stone conversion is OreConversion; chipping rough stone further is not ported"),
+    "btw.block.blocks.LapisOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla ore blocks keep vanilla behaviour; the BTW drop rule is in their loot tables (iron and gold give ore chunks) and the ore to rough stone conversion is OreConversion; chipping rough stone further is not ported"),
     "btw.block.blocks.MelonBlock": ("MelonFall", "blocks", "ported-differently", "the vanilla melon block falls through MelonFall (events) and a FallingBlockEntity mixin runs the gourd landing rule; arrows burst it (GourdEvents)"),
     "btw.block.blocks.MyceliumBlock": ("GrassSpread", "blocks", "ported-differently", "SpreadingSnowyDirtBlockMixin: mycelium spreads onto loose dirt as btcf:sparse_mycelium. Grazing and the hoe on sparse mycelium are not ported"),
     "btw.block.blocks.FlowerBlock": ("FallingBlockEntityMixin", "blocks", "ported-differently", "flowers are crushed by falling blocks (mixin); pigs and cows already graze them (mobs thread)"),
