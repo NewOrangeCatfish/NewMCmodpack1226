@@ -115,6 +115,10 @@ public class BlockDispenserBlock extends BaseEntityBlock {
         BlockState ts = level.getBlockState(target);
         if (level.getBlockEntity(pos) instanceof BlockDispenserBlockEntity be && (ts.isAir() || ts.canBeReplaced())) {
             int slot = be.pickSlot();
+            if (slot >= 0 && DispenserRules.dispenseMiningCharge(level, pos, facing, be, slot)) {
+                be.advancePast(slot);
+                return true;
+            }
             if (slot >= 0 && DispenserRules.throwItem(level, pos, be, slot)) {
                 be.advancePast(slot);
                 return true;

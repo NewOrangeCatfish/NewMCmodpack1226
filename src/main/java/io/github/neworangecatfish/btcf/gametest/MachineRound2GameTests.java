@@ -284,7 +284,40 @@ public class MachineRound2GameTests {
         pulseDown(helper, redstone, 5, 15);
         helper.runAfterDelay(30, () -> {
             helper.assertTrue(sheep.isSheared(), "the sheep is sheared");
-            helper.assertTrue(countInside(be, Items.WHITE_WOOL) >= 1, "wool inside");
+            helper.assertTrue(countInside(be, Items.WHITE_WOOL) == 2, "2 wool inside");
+            helper.assertTrue(countItems(helper, Items.STRING, new BlockPos(3, 1, 4), 4.0) == 2, "two strings are spat out");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = ROOM, timeoutTicks = 100)
+    public static void blockDispenserTakesAChickenIntoAnEgg(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(2, 1, 4);
+        floor(helper);
+        BlockDispenserBlockEntity be = dispenser(helper, pos, Direction.EAST);
+        var chicken = helper.spawnWithNoFreeWill(EntityType.CHICKEN, new BlockPos(3, 1, 4));
+        pulseDown(helper, new BlockPos(2, 1, 3), 5, 15);
+        helper.runAfterDelay(30, () -> {
+            helper.assertTrue(chicken.isRemoved(), "the chicken is gone");
+            helper.assertTrue(countInside(be, Items.EGG) == 1, "an egg is inside");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = ROOM, timeoutTicks = 100)
+    public static void blockDispenserLightsAMiningChargeInsteadOfPlacingIt(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(2, 1, 4);
+        floor(helper);
+        BlockDispenserBlockEntity be = dispenser(helper, pos, Direction.EAST);
+        be.setItem(0, new ItemStack(BtcfItems.get("mining_charge"), 2));
+        helper.setBlock(new BlockPos(2, 1, 3), Blocks.REDSTONE_BLOCK);
+        helper.runAfterDelay(10, () -> {
+            helper.assertTrue(be.getItem(0).getCount() == 1, "one charge used, left " + be.getItem(0).getCount());
+            helper.assertTrue(helper.getBlockState(new BlockPos(3, 1, 4)).isAir(), "no block was placed");
+            var charges = helper.getLevel().getEntitiesOfClass(io.github.neworangecatfish.btcf.automation.MiningChargeEntity.class,
+                    new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(3, 1, 4))).inflate(1.0));
+            helper.assertTrue(charges.size() == 1, "a lit charge is in front, found " + charges.size());
+            charges.forEach(net.minecraft.world.entity.Entity::discard);
             helper.succeed();
         });
     }
