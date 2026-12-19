@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 
 /** Standing burning crude torch, rules in {@link FiniteTorch}. */
-public class FiniteTorchBlock extends TorchBlock {
+public class FiniteTorchBlock extends TorchBlock implements net.minecraft.world.level.block.EntityBlock {
     public FiniteTorchBlock(Properties properties) {
         super(properties.randomTicks(), ParticleTypes.FLAME);
         registerDefaultState(stateDefinition.any().setValue(FiniteTorch.SPUTTERING, false));
@@ -20,6 +20,22 @@ public class FiniteTorchBlock extends TorchBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FiniteTorch.SPUTTERING);
+    }
+
+    @Override
+    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new FiniteTorchBlockEntity(pos, state);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.LivingEntity placer, net.minecraft.world.item.ItemStack stack) {
+        FiniteTorch.placedBy(level, pos, stack);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public java.util.List<net.minecraft.world.item.ItemStack> getDrops(BlockState state, net.minecraft.world.level.storage.loot.LootParams.Builder builder) {
+        return FiniteTorch.drops(super.getDrops(state, builder), builder);
     }
 
     @Override
