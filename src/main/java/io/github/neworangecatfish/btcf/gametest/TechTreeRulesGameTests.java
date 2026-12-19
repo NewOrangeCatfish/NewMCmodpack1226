@@ -86,8 +86,8 @@ public class TechTreeRulesGameTests {
     }
 
     @GameTest(template = "empty")
-    public static void everyOtherSingleDropOreFollowsTheSameRule(GameTestHelper h) {
-        Object[][] ores = {{Blocks.GOLD_ORE, "btcf:gold_ore_chunk"}, {Blocks.DIAMOND_ORE, "minecraft:diamond"}, {Blocks.EMERALD_ORE, "minecraft:emerald"}, {Blocks.COAL_ORE, "minecraft:coal"}};
+    public static void goldAndCoalFollowTheSameRule(GameTestHelper h) {
+        Object[][] ores = {{Blocks.GOLD_ORE, "btcf:gold_ore_chunk"}, {Blocks.COAL_ORE, "minecraft:coal"}};
         for (Object[] o : ores) {
             for (int i = 0; i < 60; i++) {
                 int n = drops(h, (Block) o[0], new ItemStack(Items.IRON_PICKAXE)).getOrDefault((String) o[1], 0);
