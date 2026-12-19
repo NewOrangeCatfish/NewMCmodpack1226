@@ -55,6 +55,17 @@ public class MillstoneBlockEntity extends MachineBlockEntity {
     public void setChanged() {
         super.setChanged();
         dirty = true;
+        // BTW: every contents change with a whole companion cube inside makes the wolf whine (method_543).
+        if (level != null && !level.isClientSide && containsWholeCompanionCube()) {
+            io.github.neworangecatfish.btcf.automation.CompanionCubeBlock.whine(level, worldPosition);
+        }
+    }
+
+    /** True when slot 0 holds a companion cube item (the slab is a different item). */
+    public boolean containsWholeCompanionCube() {
+        ItemStack stack = getItem(0);
+        return !stack.isEmpty() && stack.getItem() == net.minecraft.core.registries.BuiltInRegistries.ITEM
+                .get(new net.minecraft.resources.ResourceLocation("btcf", "companion_cube"));
     }
 
     @Override
@@ -138,6 +149,11 @@ public class MillstoneBlockEntity extends MachineBlockEntity {
     private void grind(Level level, BlockPos pos) {
         progress = 0;
         BulkRecipe r = recipe;
+        if (containsWholeCompanionCube() && level instanceof net.minecraft.server.level.ServerLevel sl) {
+            // BTW effect 2242: hearts and a whine at the mill stone as the cube goes in.
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 7, 0.4, 0.3, 0.4, 0.02);
+            io.github.neworangecatfish.btcf.automation.CompanionCubeBlock.whine(level, pos);
+        }
         setItem(0, ItemStack.EMPTY);
         if (r != null) {
             for (ItemStack out : r.outputs()) {
