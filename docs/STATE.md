@@ -246,3 +246,5 @@ Mode menu text and Borderless Fullscreen (recipes thread, 2026-12-19): BTW Survi
 Armor weight and string rows (recipes thread, 2026-12-19): plate armor weight multiplies exhaustion (mixin), tooltip lines, bed and hand crank messages, local chat prefix, Food Poisoning name. (ran JUnit and GameTests; tooltip not seen in a client)
 
 Heavy armor swimming, exhaustion multiplier on jump and break, death-screen respawn labels (recipes thread, 2026-12-19): `WeightedSwimming`, `RespawnKind` sync packet, `DeathScreenLabels`; 315 JUnit and 589 GameTests green; the packet, button and water feel are not seen in a client.
+
+Last string rows (recipes thread, 2026-12-19): death-screen label rule corrected from BTW's patched `DeathScreen.init`, enchanted-book "language unfamiliar" chat line, spawn-failure strings classified. 314 JUnit and 593 GameTests green; button not seen in a client.

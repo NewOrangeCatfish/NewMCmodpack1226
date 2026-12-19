@@ -16,7 +16,7 @@ done	Entities	entity.addonVillagerLibrarian.name	Librarian
 done	Entities	entity.addonVillagerPriest.name	Priest
 ported-differently	KeyBindings	key.special	Alternative Use
 ported-differently	KeyBindings	key.achievements	Achievements
-missing	Chat Messages	message.warning	[WARNING]: %1$s
+ported-differently	Chat Messages	message.warning	[WARNING]: %1$s
 done	Chat Messages	item.fcItemWaterWheel.placementObstructed	Water Wheel placement is obstructed by something, or by you
 done	Chat Messages	item.fcItemWaterWheel.notEnoughRoom	Not enough room to place Water Wheel
 done	Chat Messages	message.windMill.placementObstructed	Windmill placement is obstructed by something, or by you
@@ -32,11 +32,11 @@ ported-differently	Chat Messages	tile.beacon.unbound	The connection to your beac
 ported-differently	Chat Messages	tile.beacon.unknown	Your respawn failed for an unknown reason
 done	Chat Messages	tile.bed.sleepImpossible	You are too troubled to rest here
 done	Chat Messages	tile.fcBlockHandCrank.playerExhausted	You're too exhausted for manual labor
-missing	Chat Messages	item.enchantedBook.languageUnfamiliar	The language of this text is unfamiliar to you
+done	Chat Messages	item.enchantedBook.languageUnfamiliar	The language of this text is unfamiliar to you
 done	Chat Messages	message.death.newSpawn	You have been cast to the winds...
 done	Chat Messages	message.death.newSpawnNearPlayers	You have been cast to the winds, but someone seems to be near...
 done	Chat Messages	message.death.oldSpawn	This area feels familiar...
-missing	Chat Messages	message.worldSpawn.failed	Could not create a valid world spawn. Create a new world with a different seed, or continue at your own risk.
+ported-differently	Chat Messages	message.worldSpawn.failed	Could not create a valid world spawn. Create a new world with a different seed, or continue at your own risk.
 done	Chat Messages	chat.type.local	[Local] <%s> %s
 done	Chat Messages	chat.type.global	[Global] <%s> %s
 done	Death Messages	death.attack.fcSaw	%1$s rests in pieces
