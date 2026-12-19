@@ -40,6 +40,8 @@ public final class MobModEvents {
         event.put(BtcfMobs.BLOOD_ZOMBIE.get(), BloodZombie.createAttributes().build());
         event.put(BtcfMobs.SHADOW_ZOMBIE.get(), ShadowZombie.createAttributes().build());
         event.put(BtcfMobs.DUNG_CREEPER.get(), DungCreeper.createAttributes().build());
+        event.put(BtcfMobs.VOID_CREEPER.get(), VoidCreeper.createAttributes().build());
+        event.put(BtcfMobs.CREEPER_GHAST.get(), CreeperGhast.createAttributes().build());
         event.put(BtcfMobs.NITRO_CREEPER.get(), NitroCreeper.createAttributes().build());
         event.put(BtcfMobs.OBSIDIAN_CREEPER.get(), ObsidianCreeper.createAttributes().build());
         event.put(BtcfMobs.LIGHTNING_CREEPER.get(), LightningCreeper.createAttributes().build());
@@ -97,6 +99,10 @@ public final class MobModEvents {
                 ShadowZombie::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BtcfMobs.DUNG_CREEPER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 DungCreeper::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(BtcfMobs.VOID_CREEPER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                VoidCreeper::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(BtcfMobs.CREEPER_GHAST.get(), SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                CreeperGhast::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BtcfMobs.NITRO_CREEPER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 NitroCreeper::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BtcfMobs.OBSIDIAN_CREEPER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

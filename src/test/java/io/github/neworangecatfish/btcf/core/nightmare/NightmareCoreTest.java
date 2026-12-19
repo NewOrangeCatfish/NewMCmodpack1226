@@ -271,4 +271,38 @@ class NightmareCoreTest {
         assertEquals(1, MobScaling.ghastExplosionPower(false));
         assertEquals(3, MobScaling.ghastExplosionPower(true));
     }
+
+    @Test
+    void blackHoleNumbersFollowTheSource() {
+        assertEquals(1.0, BlackHoleRules.radius(0), 1e-9);
+        assertEquals(2.0, BlackHoleRules.radius(3), 1e-9);
+        assertEquals(0.42 * 0.04, BlackHoleRules.pull(5.0, 1.0, true), 1e-9);
+        assertEquals(0.42, BlackHoleRules.pull(0.0, 1.0, true), 1e-9);
+        assertEquals(1.75, BlackHoleRules.pull(0.0, 2.0, false), 1e-9);
+        assertEquals(0.0, BlackHoleRules.spin(1.0, 2.0), 1e-9);
+        assertEquals(0.30, BlackHoleRules.spin(0.0, 2.0), 1e-9);
+    }
+
+    @Test
+    void witherNumbersFollowTheSource() {
+        assertEquals(20.0F, WitherRules.capDamage(35.0F, false));
+        assertEquals(35.0F, WitherRules.capDamage(35.0F, true));
+        assertEquals(400.0F, WitherRules.capDamage(250.0F, false));
+        assertEquals(10.0F, WitherRules.capDamage(10.0F, false));
+        assertTrue(WitherRules.shouldRevive(10.0F, 14.0F, false));
+        assertFalse(WitherRules.shouldRevive(10.0F, 14.0F, true));
+        assertFalse(WitherRules.shouldRevive(5.0F, 300.0F, false));
+        assertEquals(205, WitherRules.tick(200, 5, false));
+        assertEquals(208, WitherRules.tick(200, 5, true));
+        assertEquals(1750, WitherRules.tick(1750, 5, true));
+        assertEquals(1750, WitherRules.hurt(1700, 40.0F));
+        assertEquals(280, WitherRules.hurt(200, 40.0F));
+        assertEquals(WitherRules.Minion.WITHER_SKELETON, WitherRules.minion(false, 0.9F, 300.0F, true));
+        assertEquals(WitherRules.Minion.FIRE_CREEPER, WitherRules.minion(true, 0.3F, 300.0F, true));
+        assertEquals(WitherRules.Minion.BLAZE, WitherRules.minion(true, 0.9F, 50.0F, true));
+        assertEquals(WitherRules.Minion.DIRE_WOLF, WitherRules.minion(true, 0.9F, 50.0F, false));
+        assertEquals(WitherRules.Minion.DIRE_WOLF, WitherRules.minion(true, 0.9F, 200.0F, true));
+        assertTrue(WitherRules.teleportsPlayer(170));
+        assertTrue(WitherRules.burnsPlayer(270));
+    }
 }
