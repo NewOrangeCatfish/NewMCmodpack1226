@@ -26,6 +26,10 @@ public final class FarmSetup {
         BtcfBlocks.overrideFactory("flowering_carrot_crop", p -> new BtcfCropBlock(p, BtcfCropBlock.Kind.CARROT));
         BtcfBlocks.overrideFactory("hemp_roots", p -> new BtcfCropBlock(p, BtcfCropBlock.Kind.HEMP_ROOTS));
         BtcfBlocks.overrideFactory("hemp_crop", HempTopBlock::new);
+        BtcfBlocks.overrideFactory("weeds", BtcfWeedsBlock::new);
+        BtcfBlocks.overrideFactory("planter_soil", p -> new SoilPlanterBlock(p, false));
+        BtcfBlocks.overrideFactory("planter_with_soil", p -> new SoilPlanterBlock(p, false));
+        BtcfBlocks.overrideFactory("planter_soil_fertilized", p -> new SoilPlanterBlock(p, true));
         // seeds plant their crop (carrot seeds plant the carrot crop: inferred, BTW's item class was not checked)
         BtcfItems.overrideFactory("hemp_seeds", p -> new ItemNameBlockItem(BtcfBlocks.get("hemp_roots"), p));
         BtcfItems.overrideFactory("wheat_seeds", p -> new ItemNameBlockItem(BtcfBlocks.get("wheat_crop"), p));

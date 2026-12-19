@@ -1,6 +1,3 @@
 {
- "parent": "minecraft:block/cube_all",
- "textures": {
-  "all": "btcf:block/farmland_fertilized_dry"
- }
+ "parent": "btcf:block/legacy_fertilized_farmland_dry"
 }
