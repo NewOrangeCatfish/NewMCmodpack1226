@@ -1,15 +1,15 @@
 status	lang_section	lang_key	display_name	group_heuristic
-todo	BTW Blocks	tile.fcBlockArcaneVessel.name	Vessel of the Dragon	nether-end-magic
-todo	BTW Blocks	tile.fcBlockScrewPump.name	Screw Pump	mechanical-power
-todo	BTW Blocks	tile.FCBlockFarmlandFertilized.name	Farmland	farming-food
-todo	BTW Blocks	tile.fcBlockWoolSlab.name	Wool Slab	materials-metals
-todo	BTW Blocks	tile.fcBlockGroth.name	Nether Groth	nether-end-magic
-todo	BTW Blocks	tile.fcBlockInfernalEnchanter.name	Infernal Enchanter	nether-end-magic
-todo	BTW Blocks	tile.fcBlockSoulforgedSteel.name	Block of Soulforged Steel	nether-end-magic
+done	BTW Blocks	tile.fcBlockArcaneVessel.name	Vessel of the Dragon	nether-end-magic
+wip	BTW Blocks	tile.fcBlockScrewPump.name	Screw Pump	mechanical-power
+wip	BTW Blocks	tile.FCBlockFarmlandFertilized.name	Farmland	farming-food
+done	BTW Blocks	tile.fcBlockWoolSlab.name	Wool Slab	materials-metals
+done	BTW Blocks	tile.fcBlockGroth.name	Nether Groth	nether-end-magic
+done	BTW Blocks	tile.fcBlockInfernalEnchanter.name	Infernal Enchanter	nether-end-magic
+done	BTW Blocks	tile.fcBlockSoulforgedSteel.name	Block of Soulforged Steel	nether-end-magic
 done	BTW Blocks	tile.fcBlockDetectorLogicGlowing.name	Glowing Detector Logic	machines-processing
-todo	BTW Blocks	tile.fcBlockBloodWoodLeaves.name	Blood Leaves	nether-end-magic
-todo	BTW Blocks	tile.fcBlockBloodWood.name	Blood Wood	nether-end-magic
-todo	BTW Blocks	tile.fcBlockMiningCharge.name	Mining Charge	tools-weapons-armor
+done	BTW Blocks	tile.fcBlockBloodWoodLeaves.name	Blood Leaves	nether-end-magic
+wip	BTW Blocks	tile.fcBlockBloodWood.name	Blood Wood	nether-end-magic
+wip	BTW Blocks	tile.fcBlockMiningCharge.name	Mining Charge	tools-weapons-armor
 done	BTW Blocks	tile.fcBlockBuddyBlock.name	Buddy Block	machines-processing
 needs-playtest	BTW Blocks	tile.fcBlockKiln.name	Kiln	machines-processing
 needs-playtest	BTW Blocks	tile.fcBlockAnvil.name	Soulforge	nether-end-magic
@@ -18,497 +18,497 @@ needs-playtest	BTW Blocks	tile.fcBlockHibachi.name	Hibachi	other
 needs-playtest	BTW Blocks	tile.fcBlockHopper.name	Hopper	machines-processing
 needs-playtest	BTW Blocks	tile.fcBlockSaw.name	Saw	machines-processing
 done	BTW Blocks	tile.fcBlockPlatform.name	Platform	machines-processing
-todo	BTW Blocks	tile.fcBlockCement.name	Cement	materials-metals
+wip	BTW Blocks	tile.fcBlockCement.name	Cement	materials-metals
 done	BTW Blocks	tile.fcBlockPulley.name	Pulley	mechanical-power
-todo	BTW Blocks	tile.fcBlockWoodOakMoulding.name	Old Moulding	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWoodOakMoulding.moulding.name	Old Moulding	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCorner.name	Old Corner	building-aesthetic
+done	BTW Blocks	tile.fcBlockWoodOakMoulding.name	Old Moulding	building-aesthetic
+done	BTW Blocks	tile.fcBlockWoodOakMoulding.moulding.name	Old Moulding	building-aesthetic
+done	BTW Blocks	tile.fcBlockCorner.name	Old Corner	building-aesthetic
 needs-playtest	BTW Blocks	tile.fcBlockBlockDispenser.name	Block Dispenser	machines-processing
 needs-playtest	BTW Blocks	tile.fcBlockCauldron.name	Cauldron	machines-processing
 done	BTW Blocks	tile.fcBlockDetectorBlock.name	Detector Block	machines-processing
 done	BTW Blocks	tile.fcBlockDetectorLogic.name	Detector Logic	machines-processing
 needs-playtest	BTW Blocks	tile.fcBlockLens.name	Lens	machines-processing
-todo	BTW Blocks	tile.fcBlockHemp.name	Hemp Crop	farming-food
+wip	BTW Blocks	tile.fcBlockHemp.name	Hemp Crop	farming-food
 done	BTW Blocks	tile.fcBlockHandCrank.name	Hand Crank	mechanical-power
 needs-playtest	BTW Blocks	tile.fcBlockMillStone.name	Millstone	machines-processing
 done	BTW Blocks	tile.fcBlockAnchor.name	Anchor	machines-processing
 done	BTW Blocks	tile.fcBlockRope.name	Rope	materials-metals
-todo	BTW Blocks	tile.fcBlockOmniSlab.name	Old Siding	building-aesthetic
+done	BTW Blocks	tile.fcBlockOmniSlab.name	Old Siding	building-aesthetic
 done	BTW Blocks	tile.fcBlockAxle.name	Axle	mechanical-power
 done	BTW Blocks	tile.fcBlockAxlePowerSource.name	Powered Axle	mechanical-power
 done	BTW Blocks	tile.fcBlockGearBox.name	Gear Box	mechanical-power
 needs-playtest	BTW Blocks	tile.fcBlockTurntable.name	Turntable	machines-processing
 needs-playtest	BTW Blocks	tile.fcBlockBellows.name	Bellows	machines-processing
-todo	BTW Blocks	tile.fcBlockStokedFire.name	Stoked Fire	machines-processing
-todo	BTW Blocks	tile.fcBlockUnfiredPottery.name	Unfired Pottery	other
-todo	BTW Blocks	tile.fcBlockUnfiredPottery.crucible.name	Unfired Crucible	machines-processing
-todo	BTW Blocks	tile.fcBlockUnfiredPottery.planter.name	Unfired Planter	other
-todo	BTW Blocks	tile.fcBlockUnfiredPottery.vase.name	Unfired Vase	building-aesthetic
-todo	BTW Blocks	tile.fcBlockUnfiredPottery.urn.name	Unfired Urn	other
-todo	BTW Blocks	tile.fcBlockUnfiredPottery.mould.name	Unfired Mould	other
+needs-playtest	BTW Blocks	tile.fcBlockStokedFire.name	Stoked Fire	machines-processing
+wip	BTW Blocks	tile.fcBlockUnfiredPottery.name	Unfired Pottery	other
+wip	BTW Blocks	tile.fcBlockUnfiredPottery.crucible.name	Unfired Crucible	machines-processing
+wip	BTW Blocks	tile.fcBlockUnfiredPottery.planter.name	Unfired Planter	other
+wip	BTW Blocks	tile.fcBlockUnfiredPottery.vase.name	Unfired Vase	building-aesthetic
+wip	BTW Blocks	tile.fcBlockUnfiredPottery.urn.name	Unfired Urn	other
+wip	BTW Blocks	tile.fcBlockUnfiredPottery.mould.name	Unfired Mould	other
 needs-playtest	BTW Blocks	tile.fcBlockCrucible.name	Crucible	machines-processing
-todo	BTW Blocks	tile.fcBlockPlanter.name	Planter	other
-todo	BTW Blocks	tile.fcBlockPlanter.soulSand.name	Planter With Soul Sand	nether-end-magic
-todo	BTW Blocks	tile.fcBlockVase.name	Vase	building-aesthetic
-todo	BTW Blocks	tile.fcBlockDetectorRailWood.name	Detector Rail	machines-processing
-todo	BTW Blocks	tile.fcBlockDetectorRailSoulforgedSteel.name	Detector Rail	nether-end-magic
-todo	BTW Blocks	tile.fcBlockRottenFlesh.name	Block of Flesh	machines-processing
-todo	BTW Blocks	tile.fcBlockSoulforgeDormant.name	Dormant Soulforge	nether-end-magic
-todo	BTW Blocks	tile.fcBlockSmoothstoneStairs.stone.name	Stone Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockSmoothstoneStairs.deepslate.name	Deepslate Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockSmoothstoneStairs.blackstone.name	Blackstone Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockRottenFleshSlab.name	Flesh Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockBoneSlab.name	Bone Slab	materials-metals
-todo	BTW Blocks	tile.fcBlockPumpkinFresh.name	Pumpkin	machines-processing
-todo	BTW Blocks	tile.fcBlockWoodBloodStairs.name	Blood Wood Stairs	nether-end-magic
-todo	BTW Blocks	tile.fcBlockLogDamaged.name	Chewed Oak Log	building-aesthetic
-todo	BTW Blocks	tile.fcBlockLogDamagedSpruce.name	Chewed Spruce Log	building-aesthetic
-todo	BTW Blocks	tile.fcBlockLogDamagedBirch.name	Chewed Birch Log	building-aesthetic
-todo	BTW Blocks	tile.fcBlockLogDamagedJungle.name	Chewed Jungle Log	building-aesthetic
-todo	BTW Blocks	tile.fcBlockGrassSparseLoose.name	Sparse Loose Grass Block	building-aesthetic
-todo	BTW Blocks	tile.fcBlockDirtLoose.name	Loose Dirt	building-aesthetic
-todo	BTW Blocks	tile.fcBlockDirtLooseSlab.name	Loose Dirt Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockGrassSlabSparseLoose.name	Sparse Loose Grass Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockFarmlandFertilizedNew.name	Farmland	farming-food
+wip	BTW Blocks	tile.fcBlockPlanter.name	Planter	other
+wip	BTW Blocks	tile.fcBlockPlanter.soulSand.name	Planter With Soul Sand	nether-end-magic
+done	BTW Blocks	tile.fcBlockVase.name	Vase	building-aesthetic
+done	BTW Blocks	tile.fcBlockDetectorRailWood.name	Detector Rail	machines-processing
+done	BTW Blocks	tile.fcBlockDetectorRailSoulforgedSteel.name	Detector Rail	nether-end-magic
+done	BTW Blocks	tile.fcBlockRottenFlesh.name	Block of Flesh	machines-processing
+wip	BTW Blocks	tile.fcBlockSoulforgeDormant.name	Dormant Soulforge	nether-end-magic
+done	BTW Blocks	tile.fcBlockSmoothstoneStairs.stone.name	Stone Stairs	building-aesthetic
+ported-differently	BTW Blocks	tile.fcBlockSmoothstoneStairs.deepslate.name	Deepslate Stairs	building-aesthetic
+done	BTW Blocks	tile.fcBlockSmoothstoneStairs.blackstone.name	Blackstone Stairs	building-aesthetic
+done	BTW Blocks	tile.fcBlockRottenFleshSlab.name	Flesh Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockBoneSlab.name	Bone Slab	materials-metals
+wip	BTW Blocks	tile.fcBlockPumpkinFresh.name	Pumpkin	machines-processing
+wip	BTW Blocks	tile.fcBlockWoodBloodStairs.name	Blood Wood Stairs	nether-end-magic
+wip	BTW Blocks	tile.fcBlockLogDamaged.name	Chewed Oak Log	building-aesthetic
+wip	BTW Blocks	tile.fcBlockLogDamagedSpruce.name	Chewed Spruce Log	building-aesthetic
+wip	BTW Blocks	tile.fcBlockLogDamagedBirch.name	Chewed Birch Log	building-aesthetic
+wip	BTW Blocks	tile.fcBlockLogDamagedJungle.name	Chewed Jungle Log	building-aesthetic
+wip	BTW Blocks	tile.fcBlockGrassSparseLoose.name	Sparse Loose Grass Block	building-aesthetic
+wip	BTW Blocks	tile.fcBlockDirtLoose.name	Loose Dirt	building-aesthetic
+wip	BTW Blocks	tile.fcBlockDirtLooseSlab.name	Loose Dirt Slab	building-aesthetic
+wip	BTW Blocks	tile.fcBlockGrassSlabSparseLoose.name	Sparse Loose Grass Slab	building-aesthetic
+wip	BTW Blocks	tile.fcBlockFarmlandFertilizedNew.name	Farmland	farming-food
 needs-playtest	BTW Blocks	tile.fcBlockCampfire.name	Campfire	machines-processing
-todo	BTW Blocks	tile.fcBlockUnfiredBrick.name	Unfired Brick	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCookedBrick.name	Brick	farming-food
-todo	BTW Blocks	tile.fcBlockBrickLoose.name	Loose Bricks	building-aesthetic
-todo	BTW Blocks	tile.fcBlockBrickLooseSlab.name	Loose Brick Slab	building-aesthetic
-todo	BTW Blocks	tile.bucket.name	Bucket	tools-weapons-armor
-todo	BTW Blocks	tile.bucketWater.name	Bucket of Water	tools-weapons-armor
-todo	BTW Blocks	tile.fcItemBucketCement.name	Bucket of Cement	tools-weapons-armor
-todo	BTW Blocks	tile.fcBlockBucketMilk.name	Bucket of Milk	farming-food
-todo	BTW Blocks	tile.fcBlockBucketMilkChocolate.name	Bucket of Chocolate Milk	farming-food
-todo	BTW Blocks	tile.fcBlockMilk.name	Milk	farming-food
-todo	BTW Blocks	tile.fcBlockMilkChocolate.name	Chocolate Milk	farming-food
-todo	BTW Blocks	tile.fcBlockWheatCrop.name	Wheat	farming-food
-todo	BTW Blocks	tile.fcBlockWheatCropTop.name	Wheat	farming-food
-todo	BTW Blocks	tile.fcBlockReedRoots.name	Sugar Cane Roots	farming-food
-todo	BTW Blocks	tile.fcBlockCarrots.name	Carrots	farming-food
-todo	BTW Blocks	tile.fcBlockCarrotFlowers.name	Carrots	farming-food
-todo	BTW Blocks	tile.fcBlockShaft.name	Shaft	other
-todo	BTW Blocks	tile.fcBlockCandle_plain.name	Plain Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCandle_black.name	Black Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCandle_red.name	Red Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCandle_green.name	Green Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCandle_brown.name	Brown Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCandle_blue.name	Blue Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCandle_purple.name	Purple Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCandle_cyan.name	Cyan Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCandle_lightGray.name	Light Gray Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCandle_gray.name	Gray Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCandle_pink.name	Pink Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCandle_lime.name	Lime Candle	materials-metals
-todo	BTW Blocks	tile.fcBlockCandle_yellow.name	Yellow Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCandle_lightBlue.name	Light Blue Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCandle_magenta.name	Magenta Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCandle_orange.name	Orange Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCandle_white.name	White Candle	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCobblestoneLoose.stone.name	Loose Cobblestone	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCobblestoneLoose.deepslate.name	Loose Cobbled Deepslate	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCobblestoneLoose.blackstone.name	Loose Cobbled Blackstone	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCobblestoneLooseSlab.stone.name	Loose Cobblestone Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCobblestoneLooseSlab.deepslate.name	Loose Cobbled Deepslate Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCobblestoneLooseSlab.blackstone.name	Loose Cobbled Blackstone Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockLooseFurnaceBrick.name	Loose Brick Oven	machines-processing
+done	BTW Blocks	tile.fcBlockUnfiredBrick.name	Unfired Brick	building-aesthetic
+done	BTW Blocks	tile.fcBlockCookedBrick.name	Brick	farming-food
+needs-playtest	BTW Blocks	tile.fcBlockBrickLoose.name	Loose Bricks	building-aesthetic
+done	BTW Blocks	tile.fcBlockBrickLooseSlab.name	Loose Brick Slab	building-aesthetic
+wip	BTW Blocks	tile.bucket.name	Bucket	tools-weapons-armor
+wip	BTW Blocks	tile.bucketWater.name	Bucket of Water	tools-weapons-armor
+wip	BTW Blocks	tile.fcItemBucketCement.name	Bucket of Cement	tools-weapons-armor
+wip	BTW Blocks	tile.fcBlockBucketMilk.name	Bucket of Milk	farming-food
+wip	BTW Blocks	tile.fcBlockBucketMilkChocolate.name	Bucket of Chocolate Milk	farming-food
+done	BTW Blocks	tile.fcBlockMilk.name	Milk	farming-food
+done	BTW Blocks	tile.fcBlockMilkChocolate.name	Chocolate Milk	farming-food
+wip	BTW Blocks	tile.fcBlockWheatCrop.name	Wheat	farming-food
+wip	BTW Blocks	tile.fcBlockWheatCropTop.name	Wheat	farming-food
+done	BTW Blocks	tile.fcBlockReedRoots.name	Sugar Cane Roots	farming-food
+wip	BTW Blocks	tile.fcBlockCarrots.name	Carrots	farming-food
+wip	BTW Blocks	tile.fcBlockCarrotFlowers.name	Carrots	farming-food
+wip	BTW Blocks	tile.fcBlockShaft.name	Shaft	other
+wip	BTW Blocks	tile.fcBlockCandle_plain.name	Plain Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCandle_black.name	Black Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCandle_red.name	Red Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCandle_green.name	Green Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCandle_brown.name	Brown Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCandle_blue.name	Blue Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCandle_purple.name	Purple Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCandle_cyan.name	Cyan Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCandle_lightGray.name	Light Gray Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCandle_gray.name	Gray Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCandle_pink.name	Pink Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCandle_lime.name	Lime Candle	materials-metals
+wip	BTW Blocks	tile.fcBlockCandle_yellow.name	Yellow Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCandle_lightBlue.name	Light Blue Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCandle_magenta.name	Magenta Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCandle_orange.name	Orange Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCandle_white.name	White Candle	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCobblestoneLoose.stone.name	Loose Cobblestone	building-aesthetic
+done	BTW Blocks	tile.fcBlockCobblestoneLoose.deepslate.name	Loose Cobbled Deepslate	building-aesthetic
+done	BTW Blocks	tile.fcBlockCobblestoneLoose.blackstone.name	Loose Cobbled Blackstone	building-aesthetic
+wip	BTW Blocks	tile.fcBlockCobblestoneLooseSlab.stone.name	Loose Cobblestone Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockCobblestoneLooseSlab.deepslate.name	Loose Cobbled Deepslate Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockCobblestoneLooseSlab.blackstone.name	Loose Cobbled Blackstone Slab	building-aesthetic
+needs-playtest	BTW Blocks	tile.fcBlockLooseFurnaceBrick.name	Loose Brick Oven	machines-processing
 needs-playtest	BTW Blocks	tile.fcBlockFurnaceBrick.name	Brick Oven	machines-processing
-todo	BTW Blocks	tile.fcBlockTorchFiniteIdle.name	Crude Torch	other
-todo	BTW Blocks	tile.fcBlockTorchFiniteBurning.name	Burning Crude Torch	other
-todo	BTW Blocks	tile.fcBlockStoneRough.name	Rough Stone	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWorkStump.name	Work Stump	other
-todo	BTW Blocks	tile.fcBlockBasketWicker.name	Wicker Basket	building-aesthetic
-todo	BTW Blocks	tile.fcBlockLogSpike.name	Oak Log Spike	building-aesthetic
-todo	BTW Blocks	tile.fcBlockLogSpikeSpruce.name	Spruce Log Spike	building-aesthetic
-todo	BTW Blocks	tile.fcBlockLogSpikeBirch.name	Birch Log Spike	building-aesthetic
-todo	BTW Blocks	tile.fcBlockLogSpikeJungle.name	Jungle Log Spike	building-aesthetic
-todo	BTW Blocks	tile.fcBlockTorchIdle.name	Unlit Torch	other
-todo	BTW Blocks	tile.fcBlockUnfiredClay.name	Block of Clay	machines-processing
-todo	BTW Blocks	tile.fcBlockNetherSludge.name	Block of Nether Sludge	nether-end-magic
-todo	BTW Blocks	tile.fcBlockMyceliumSlab.name	Mycelium Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockBrickLooseStairs.name	Loose Brick Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockBoxBark.name	Bark Box	other
-todo	BTW Blocks	tile.fcBlockCobblestoneLooseStairs.stone.name	Loose Cobblestone Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCobblestoneLooseStairs.deepslate.name	Loose Cobbled Deepslate Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCobblestoneLooseStairs.blackstone.name	Loose Cobbled Blackstone Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCobblestoneStairs.stone.name	Cobblestone Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCobblestoneStairs.deepslate.name	Cobbled Deepslate Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockCobblestoneStairs.blackstone.name	Cobbled Blackstone Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockLogSmouldering.name	Smouldering Log	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWoodCinders.name	Cinders	building-aesthetic
-todo	BTW Blocks	tile.fcBlockStumpCharred.name	Charred Stump	other
-todo	BTW Blocks	tile.fcBlockAshGroundCover.name	Ash	materials-metals
-todo	BTW Blocks	tile.fcBlockSnowLoose.name	Loose Snow	other
-todo	BTW Blocks	tile.fcBlockSnowLooseSlab.name	Loose Snow Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockSnowSolid.name	Snow	other
-todo	BTW Blocks	tile.fcBlockSnowSolidSlab.name	Snow Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockLadder.name	Ladder	building-aesthetic
-todo	BTW Blocks	tile.fcBlockLadderOnFire.name	Flaming Ladder	building-aesthetic
-todo	BTW Blocks	tile.fcBlockShovel.name	Piston Shovel	machines-processing
-todo	BTW Blocks	tile.fcBlockHamper.name	Hamper	other
-todo	BTW Blocks	tile.fcBlockCreeperOysters.name	Block of Oysters	machines-processing
-todo	BTW Blocks	tile.fcBlockCreeperOystersSlab.name	Oyster Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockTorchNetherBurning.name	Burning Torch	nether-end-magic
+done	BTW Blocks	tile.fcBlockTorchFiniteIdle.name	Crude Torch	other
+wip	BTW Blocks	tile.fcBlockTorchFiniteBurning.name	Burning Crude Torch	other
+wip	BTW Blocks	tile.fcBlockStoneRough.name	Rough Stone	building-aesthetic
+wip	BTW Blocks	tile.fcBlockWorkStump.name	Work Stump	other
+wip	BTW Blocks	tile.fcBlockBasketWicker.name	Wicker Basket	building-aesthetic
+done	BTW Blocks	tile.fcBlockLogSpike.name	Oak Log Spike	building-aesthetic
+done	BTW Blocks	tile.fcBlockLogSpikeSpruce.name	Spruce Log Spike	building-aesthetic
+done	BTW Blocks	tile.fcBlockLogSpikeBirch.name	Birch Log Spike	building-aesthetic
+done	BTW Blocks	tile.fcBlockLogSpikeJungle.name	Jungle Log Spike	building-aesthetic
+done	BTW Blocks	tile.fcBlockTorchIdle.name	Unlit Torch	other
+done	BTW Blocks	tile.fcBlockUnfiredClay.name	Block of Clay	machines-processing
+done	BTW Blocks	tile.fcBlockNetherSludge.name	Block of Nether Sludge	nether-end-magic
+wip	BTW Blocks	tile.fcBlockMyceliumSlab.name	Mycelium Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockBrickLooseStairs.name	Loose Brick Stairs	building-aesthetic
+wip	BTW Blocks	tile.fcBlockBoxBark.name	Bark Box	other
+done	BTW Blocks	tile.fcBlockCobblestoneLooseStairs.stone.name	Loose Cobblestone Stairs	building-aesthetic
+done	BTW Blocks	tile.fcBlockCobblestoneLooseStairs.deepslate.name	Loose Cobbled Deepslate Stairs	building-aesthetic
+done	BTW Blocks	tile.fcBlockCobblestoneLooseStairs.blackstone.name	Loose Cobbled Blackstone Stairs	building-aesthetic
+ported-differently	BTW Blocks	tile.fcBlockCobblestoneStairs.stone.name	Cobblestone Stairs	building-aesthetic
+ported-differently	BTW Blocks	tile.fcBlockCobblestoneStairs.deepslate.name	Cobbled Deepslate Stairs	building-aesthetic
+done	BTW Blocks	tile.fcBlockCobblestoneStairs.blackstone.name	Cobbled Blackstone Stairs	building-aesthetic
+done	BTW Blocks	tile.fcBlockLogSmouldering.name	Smouldering Log	building-aesthetic
+done	BTW Blocks	tile.fcBlockWoodCinders.name	Cinders	building-aesthetic
+done	BTW Blocks	tile.fcBlockStumpCharred.name	Charred Stump	other
+done	BTW Blocks	tile.fcBlockAshGroundCover.name	Ash	materials-metals
+done	BTW Blocks	tile.fcBlockSnowLoose.name	Loose Snow	other
+done	BTW Blocks	tile.fcBlockSnowLooseSlab.name	Loose Snow Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockSnowSolid.name	Snow	other
+done	BTW Blocks	tile.fcBlockSnowSolidSlab.name	Snow Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockLadder.name	Ladder	building-aesthetic
+done	BTW Blocks	tile.fcBlockLadderOnFire.name	Flaming Ladder	building-aesthetic
+wip	BTW Blocks	tile.fcBlockShovel.name	Piston Shovel	machines-processing
+wip	BTW Blocks	tile.fcBlockHamper.name	Hamper	other
+done	BTW Blocks	tile.fcBlockCreeperOysters.name	Block of Oysters	machines-processing
+done	BTW Blocks	tile.fcBlockCreeperOystersSlab.name	Oyster Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockTorchNetherBurning.name	Burning Torch	nether-end-magic
 done	BTW Blocks	tile.fcBlockRedstoneClutch.name	Redstone Clutch	building-aesthetic
-todo	BTW Blocks	tile.fcBlockSpikeIron.name	Iron Spike	materials-metals
-todo	BTW Blocks	tile.fcBlockLightningRod.name	Lightning Rod	other
-todo	BTW Blocks	tile.fcBlockToolPlaced.name	Placed Tool	other
-todo	BTW Blocks	tile.fcBlockStake.name	Stake	other
-todo	BTW Blocks	tile.fcBlockStoneBrickLoose.stone.name	Loose Stone Bricks	building-aesthetic
-todo	BTW Blocks	tile.fcBlockStoneBrickLoose.deepslate.name	Loose Deepslate Bricks	building-aesthetic
-todo	BTW Blocks	tile.fcBlockStoneBrickLoose.blackstone.name	Loose Blackstone Bricks	building-aesthetic
-todo	BTW Blocks	tile.fcBlockStoneBrickLooseSlab.stone.name	Loose Stone Brick Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockStoneBrickLooseSlab.deepslate.name	Loose Deepslate Brick Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockStoneBrickLooseSlab.blackstone.name	Loose Blackstone Brick Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockStoneBrickLooseStairs.stone.name	Loose Stone Brick Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockStoneBrickLooseStairs.deepslate.name	Loose Deepslate Brick Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockStoneBrickLooseStairs.blackstone.name	Loose Blackstone Brick Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockStoneBrickStairs.stone.name	Stone Brick Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockStoneBrickStairs.deepslate.name	Deepslate Brick Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockStoneBrickStairs.blackstone.name	Blackstone Brick Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockNetherBrickLoose.name	Loose Nether Brick	nether-end-magic
-todo	BTW Blocks	tile.fcBlockNetherBrickLooseSlab.name	Loose Nether Brick Slab	nether-end-magic
-todo	BTW Blocks	tile.fcBlockNetherBrickLooseStairs.name	Loose Nether Brick Stairs	nether-end-magic
-todo	BTW Blocks	tile.fcBlockNetherrackFalling.name	Falling Netherrack	nether-end-magic
-todo	BTW Blocks	tile.fcBlockLavaPillow.name	Lava Pillow	other
-todo	BTW Blocks	tile.fcBlockChunkOreStorageIron.name	Block of Iron Ore	machines-processing
-todo	BTW Blocks	tile.fcBlockChunkOreStorageGold.name	Block of Gold Ore	machines-processing
-todo	BTW Blocks	tile.fcBlockChunkOreGold.name	Chunk of Gold Ore	materials-metals
-todo	BTW Blocks	tile.fcBlockChunkOreIron.name	Chunk of Iron Ore	materials-metals
-todo	BTW Blocks	tile.fcBlockWicker.name	Block of Wicker	machines-processing
-todo	BTW Blocks	tile.fcBlockWickerSlab.name	Wicker Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWickerPane.name	Wicker Pane	other
-todo	BTW Blocks	tile.fcBlockGrate.name	Grate	other
-todo	BTW Blocks	tile.fcBlockSlats.name	Slats	other
-todo	BTW Blocks	tile.fcBlockFarmlandNew.name	Farmland	farming-food
-todo	BTW Blocks	tile.fcBlockPlanterSoil.name	Planter With Soil	other
-todo	BTW Blocks	tile.fcBlockSilverfishStone.stone.name	Infested Stone	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishCobblestone.stone.name	Infested Cobblestone	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishStoneBrick.stone.name	Infested Stone Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishStoneBrickMossy.stone.name	Infested Mossy Stone Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishStoneCracked.stone.name	Infested Cracked Stone Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishStoneChiseled.stone.name	Infested Chiseled Stone Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishStone.deepslate.name	Infested Deepslate	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishCobblestone.deepslate.name	Infested Cobbled Deepslate	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishStoneBrick.deepslate.name	Infested Deepslate Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishStoneBrickMossy.deepslate.name	Infested Mossy Deepslate Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishStoneCracked.deepslate.name	Infested Cracked Deepslate Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishStoneChiseled.deepslate.name	Infested Chiseled Deepslate Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishStone.blackstone.name	Infested Blackstone	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishCobblestone.blackstone.name	Infested Cobbled Blackstone	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishStoneBrick.blackstone.name	Infested Blackstone Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishStoneBrickMossy.blackstone.name	Infested Mossy Blackstone Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishStoneCracked.blackstone.name	Infested Cracked Blackstone Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishStoneChiseled.blackstone.name	Infested Chiseled Blackstone Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishWhiteStone.name	Infested White Stone	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishWhiteCobble.name	Infested White Cobblestone	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishWhiteStoneBrick.name	Infested White Stone Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishWhiteStoneBrickMossy.name	Infested Mossy White Stone Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishWhiteStoneBrickCracked.name	Infested Cracked White Stone Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockSilverfishWhiteStoneBrickChiseled.name	Infested Chiseled White Stone Bricks	farming-food
-todo	BTW Blocks	tile.fcBlockClay.name	Clay Ore	materials-metals
-todo	BTW Blocks	tile.fcBlockGrassSlab.name	Grass Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockBedroll.name	Bedroll	building-aesthetic
-todo	BTW Blocks	tile.fcBlockBedrollOld.name	Old Bedroll	building-aesthetic
-todo	BTW Blocks	tile.fcBlockBed.name	Bed	building-aesthetic
-todo	BTW Blocks	tile.fcBlockSpiderEye.name	Block of Spider Eyes	machines-processing
-todo	BTW Blocks	tile.fcBlockSpiderEyeSlab.name	Spider Eye Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockNitre.name	Block of Nitre	machines-processing
-todo	BTW Blocks	tile.fcBlockNitreSlab.name	Nitre Slab	materials-metals
-todo	BTW Blocks	tile.fcBlockSaplingOak.name	Oak Sapling	farming-food
-todo	BTW Blocks	tile.fcBlockSaplingOak.mature.name	Mature Oak Sapling	farming-food
-todo	BTW Blocks	tile.fcBlockSaplingSpruce.name	Spruce Sapling	farming-food
-todo	BTW Blocks	tile.fcBlockSaplingSpruce.mature.name	Mature Spruce Sapling	farming-food
-todo	BTW Blocks	tile.fcBlockSaplingBirch.name	Birch Sapling	farming-food
-todo	BTW Blocks	tile.fcBlockSaplingBirch.mature.name	Mature Birch Sapling	farming-food
-todo	BTW Blocks	tile.fcBlockSaplingJungle.name	Jungle Sapling	farming-food
-todo	BTW Blocks	tile.fcBlockSaplingJungle.mature.name	Mature Jungle Sapling	farming-food
-todo	BTW Blocks	tile.fcBlockMushroomCap.name	Mushroom Block	farming-food
-todo	BTW Blocks	tile.fcBlockLoom.name	Loom	machines-processing
-todo	BTW Blocks	tile.fcBlockCharcoal.name	Block of Charcoal	machines-processing
-todo	BTW Blocks	tile.fcBlockNethercoal.name	Block of Nethercoal	nether-end-magic
-todo	BTW Blocks	tile.fcBlockWhiteStoneBlock.name	White Stone	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteStoneRough.name	Rough White Stone	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteStoneSlab.name	White Stone Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteCobbleStairs.name	White Cobble Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockMossyWhiteCobble.name	Mossy White Cobble	other
-todo	BTW Blocks	tile.fcBlockWhiteCobbleWall.normal.name	White Cobble Wall	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteCobbleWall.mossy.name	Mossy White Cobble Wall	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteCobbleLoose.whitestone.name	Loose White Cobble	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteCobbleLooseStairs.name	Loose White Cobble Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteCobbleLooseSlab.name	Loose White Cobble Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteStoneBrickLoose.name	Loose White Stone Bricks	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteStoneBrickLooseStairs.name	Loose White Stone Brick Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteStoneBrickLooseSlab.name	Loose White Stone Brick Slab	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteStoneBrick.name	White Stone Bricks	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteStoneBrick.normal.name	White Stone Bricks	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteStoneBrick.mossy.name	Mossy White Stone Bricks	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteStoneBrick.cracked.name	Cracked White Stone Bricks	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteStoneBrick.chiseled.name	Chiseled White Stone Bricks	tools-weapons-armor
-todo	BTW Blocks	tile.fcBlockWhiteStoneBrickStairs.name	White Stone Brick Stairs	building-aesthetic
-todo	BTW Blocks	tile.fcBlockWhiteStoneBrickSlab.name	White Stone Brick Slab	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockCompanionCube.cube.name	Companion Cube	other
-todo	BTW Complex Blocks	tile.fcBlockCompanionCube.slab.name	Companion Slab	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.name	Aesthetic Opaque	other
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.wicker.name	Old Block of Wicker	machines-processing
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.dung.name	Old Dung	other
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.steel.name	Block of Soulforged Steel	nether-end-magic
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.hellfire.name	Block of Concentrated Hellfire	nether-end-magic
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.padding.name	Block of Padding	machines-processing
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.soap.name	Block of Soap	machines-processing
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.rope.name	Coil of Rope	materials-metals
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.flint.name	Block of Flint	machines-processing
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.whitestone.name	White Stone	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.whitecobble.name	White Cobble	other
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.barrel.name	Barrel	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.choppingblockbloody.name	Bloody Chopping Block	nether-end-magic
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.choppingblock.name	Chopping Block	farming-food
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.enderblock.name	Ender Block	nether-end-magic
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaque.bone.name	Block of Bone	machines-processing
-todo	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.name	Aesthetic Non Opaque	other
-todo	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.urn.name	Urn	other
-todo	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.column.name	Old Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.pedestal.name	Old Pedestal	other
-todo	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.table.name	Old Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.wickerslab.name	Old Wicker Slab	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.whitecobbleslab.name	White Cobble Slab	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.lightningrod.name	Old Soulforged Rod	nether-end-magic
-todo	BTW Complex Blocks	tile.fcBlockAestheticVegetation.name	Aesthetic Vegetation	other
-todo	BTW Complex Blocks	tile.fcBlockAestheticVegetation.vinetrap.name	Vine Trap	other
-todo	BTW Complex Blocks	tile.fcBlockAestheticVegetation.bloodwoodsapling.name	Blood Wood Sapling	nether-end-magic
-todo	BTW Complex Blocks	tile.fcBlockAestheticVegetation.bloodleaves.name	Blood Leaves	nether-end-magic
-todo	BTW Complex Blocks	tile.fcWoodSpruceSiding.oak.name	Oak Wood Siding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodSpruceSiding.spruce.name	Spruce Wood Siding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodSpruceSiding.birch.name	Birch Wood Siding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodSpruceSiding.jungle.name	Jungle Wood Siding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodSpruceSiding.blood.name	Blood Wood Siding	nether-end-magic
-todo	BTW Complex Blocks	tile.fcWoodSpruceMoulding.oak.name	Oak Wood Moulding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodSpruceMoulding.spruce.name	Spruce Wood Moulding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodSpruceMoulding.birch.name	Birch Wood Moulding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodSpruceMoulding.jungle.name	Jungle Wood Moulding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodSpruceMoulding.blood.name	Blood Wood Moulding	nether-end-magic
-todo	BTW Complex Blocks	tile.fcWoodBirchSiding.oak.name	Oak Wood Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchSiding.spruce.name	Spruce Wood Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchSiding.birch.name	Birch Wood Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchSiding.jungle.name	Jungle Wood Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchSiding.blood.name	Blood Wood Corner	nether-end-magic
-todo	BTW Complex Blocks	tile.fcWoodBirchMoulding.oak.pedestal.name	Oak Wood Pedestal	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchMoulding.spruce.pedestal.name	Spruce Wood Pedestal	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchMoulding.birch.pedestal.name	Birch Wood Pedestal	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchMoulding.jungle.pedestal.name	Jungle Wood Pedestal	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchMoulding.blood.pedestal.name	Blood Wood Pedestal	nether-end-magic
-todo	BTW Complex Blocks	tile.fcWoodBirchMoulding.oak.column.name	Oak Wood Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchMoulding.spruce.column.name	Spruce Wood Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchMoulding.birch.column.name	Birch Wood Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchMoulding.jungle.column.name	Jungle Wood Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchMoulding.blood.column.name	Blood Wood Column	nether-end-magic
-todo	BTW Complex Blocks	tile.fcWoodBirchMoulding.oak.table.name	Oak Wood Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchMoulding.spruce.table.name	Spruce Wood Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchMoulding.birch.table.name	Birch Wood Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchMoulding.jungle.table.name	Jungle Wood Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodBirchMoulding.blood.table.name	Blood Wood Table	nether-end-magic
-todo	BTW Complex Blocks	tile.fcWoodJungleSiding.oak.bench.name	Oak Wood Bench	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodJungleSiding.spruce.bench.name	Spruce Wood Bench	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodJungleSiding.birch.bench.name	Birch Wood Bench	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodJungleSiding.jungle.bench.name	Jungle Wood Bench	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodJungleSiding.blood.bench.name	Blood Wood Bench	nether-end-magic
-todo	BTW Complex Blocks	tile.fcWoodJungleSiding.oak.fence.name	Oak Wood Fence	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodJungleSiding.spruce.fence.name	Spruce Wood Fence	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodJungleSiding.birch.fence.name	Birch Wood Fence	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodJungleSiding.jungle.fence.name	Jungle Wood Fence	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWoodJungleSiding.blood.fence.name	Blood Wood Fence	nether-end-magic
-todo	BTW Complex Blocks	tile.fcBlockSidingQuartz.name	Siding And Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockSidingQuartz.siding.name	Quartz Siding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockSidingQuartz.corner.name	Quartz Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockSidingQuartz.bench.name	Quartz Bench	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockSidingQuartz.fence.name	Quartz Wall	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockMouldingQuartz.name	Moulding And Decorative	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockMouldingQuartz.moulding.name	Quartz Moulding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockMouldingQuartz.column.name	Quartz Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockMouldingQuartz.pedestal.name	Quartz Pedestal	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockMouldingQuartz.table.name	Quartz Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneBrickSiding.name	Siding And Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneBrickSiding.siding.name	Stone Brick Siding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneBrickSiding.corner.name	Stone Brick Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneBrickSiding.bench.name	Stone Brick Bench	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneBrickSiding.fence.name	Stone Brick Wall	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneBrickMoulding.name	Moulding And Decorative	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneBrickMoulding.moulding.name	Stone Brick Moulding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneBrickMoulding.column.name	Stone Brick Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneBrickMoulding.pedestal.name	Stone Brick Pedestal	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneBrickMoulding.table.name	Stone Brick Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcDeepslateBrickSiding.name	Siding And Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcDeepslateBrickSiding.siding.name	Deepslate Brick Siding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcDeepslateBrickSiding.corner.name	Deepslate Brick Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcDeepslateBrickSiding.bench.name	Deepslate Brick Bench	building-aesthetic
-todo	BTW Complex Blocks	tile.fcDeepslateBrickSiding.fence.name	Deepslate Brick Wall	building-aesthetic
-todo	BTW Complex Blocks	tile.fcDeepslateBrickMoulding.name	Moulding And Decorative	building-aesthetic
-todo	BTW Complex Blocks	tile.fcDeepslateBrickMoulding.moulding.name	Deepslate Brick Moulding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcDeepslateBrickMoulding.column.name	Deepslate Brick Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcDeepslateBrickMoulding.pedestal.name	Deepslate Brick Pedestal	building-aesthetic
-todo	BTW Complex Blocks	tile.fcDeepslateBrickMoulding.table.name	Deepslate Brick Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlackstoneBrickSiding.name	Siding And Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlackstoneBrickSiding.siding.name	Blackstone Brick Siding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlackstoneBrickSiding.corner.name	Blackstone Brick Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlackstoneBrickSiding.bench.name	Blackstone Brick Bench	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlackstoneBrickSiding.fence.name	Blackstone Brick Wall	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlackstoneBrickMoulding.name	Moulding And Decorative	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlackstoneBrickMoulding.moulding.name	Blackstone Brick Moulding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlackstoneBrickMoulding.column.name	Blackstone Brick Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlackstoneBrickMoulding.pedestal.name	Blackstone Brick Pedestal	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlackstoneBrickMoulding.table.name	Blackstone Brick Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneSiding.name	Siding And Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneSiding.siding.name	White Stone Siding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneSiding.corner.name	White Stone Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneSiding.bench.name	White Stone Bench	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneSiding.fence.name	White Stone Wall	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneMoulding.name	Moulding And Decorative	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneMoulding.moulding.name	White Stone Moulding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneMoulding.column.name	White Stone Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneMoulding.pedestal.name	White Stone Pedestal	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneMoulding.table.name	White Stone Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneBrickSiding.name	Siding And Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneBrickSiding.siding.name	White Stone Brick Siding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneBrickSiding.corner.name	White Stone Brick Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneBrickSiding.bench.name	White Stone Brick Bench	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneBrickSiding.fence.name	White Stone Brick Wall	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneBrickMoulding.name	Moulding And Decorative	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneBrickMoulding.moulding.name	White Stone Brick Moulding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneBrickMoulding.column.name	White Stone Brick Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneBrickMoulding.pedestal.name	White Stone Brick Pedestal	building-aesthetic
-todo	BTW Complex Blocks	tile.fcWhiteStoneBrickMoulding.table.name	White Stone Brick Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockWhiteStoneStairs.smooth.name	White Stone Stairs	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockWhiteStoneStairs.cobble.name	White Cobble Stairs	building-aesthetic
-todo	BTW Complex Blocks	tile.fcNetherBrickSiding.name	Siding And Corner	nether-end-magic
-todo	BTW Complex Blocks	tile.fcNetherBrickSiding.siding.name	Nether Brick Siding	nether-end-magic
-todo	BTW Complex Blocks	tile.fcNetherBrickSiding.corner.name	Nether Brick Corner	nether-end-magic
-todo	BTW Complex Blocks	tile.fcNetherBrickSiding.bench.name	Nether Brick Bench	nether-end-magic
-todo	BTW Complex Blocks	tile.fcNetherBrickSiding.fence.name	Nether Brick Wall	nether-end-magic
-todo	BTW Complex Blocks	tile.fcNetherBrickMoulding.name	Moulding And Decorative	nether-end-magic
-todo	BTW Complex Blocks	tile.fcNetherBrickMoulding.moulding.name	Nether Brick Moulding	nether-end-magic
-todo	BTW Complex Blocks	tile.fcNetherBrickMoulding.column.name	Nether Brick Column	nether-end-magic
-todo	BTW Complex Blocks	tile.fcNetherBrickMoulding.pedestal.name	Nether Brick Pedestal	nether-end-magic
-todo	BTW Complex Blocks	tile.fcNetherBrickMoulding.table.name	Nether Brick Table	nether-end-magic
-todo	BTW Complex Blocks	tile.fcBrickSiding.name	Siding And Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBrickSiding.siding.name	Brick Siding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBrickSiding.corner.name	Brick Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBrickSiding.bench.name	Brick Bench	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBrickSiding.fence.name	Brick Wall	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBrickMoulding.name	Moulding And Decorative	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBrickMoulding.moulding.name	Brick Moulding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBrickMoulding.column.name	Brick Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBrickMoulding.pedestal.name	Brick Pedestal	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBrickMoulding.table.name	Brick Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneSiding.stone.name	Siding And Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneSiding.stone.siding.name	Stone Siding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneSiding.stone.corner.name	Stone Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneSiding.stone.bench.name	Stone Bench	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneSiding.stone.fence.name	Stone Wall	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneMoulding.stone.name	Moulding And Decorative	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneMoulding.stone.moulding.name	Stone Moulding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneMoulding.stone.column.name	Stone Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneMoulding.stone.pedestal.name	Stone Pedestal	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneMoulding.stone.table.name	Stone Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneSiding.deepslate.name	Siding And Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneSiding.deepslate.siding.name	Deepslate Siding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneSiding.deepslate.corner.name	Deepslate Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneSiding.deepslate.bench.name	Deepslate Bench	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneSiding.deepslate.fence.name	Deepslate Wall	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneMoulding.deepslate.name	Moulding And Decorative	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneMoulding.deepslate.moulding.name	Deepslate Moulding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneMoulding.deepslate.column.name	Deepslate Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneMoulding.deepslate.pedestal.name	Deepslate Pedestal	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneMoulding.deepslate.table.name	Deepslate Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneSiding.blackstone.name	Siding And Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneSiding.blackstone.siding.name	Blackstone Siding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneSiding.blackstone.corner.name	Blackstone Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneSiding.blackstone.bench.name	Blackstone Bench	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneSiding.blackstone.fence.name	Blackstone Wall	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneMoulding.blackstone.name	Moulding And Decorative	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneMoulding.blackstone.moulding.name	Blackstone Moulding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneMoulding.blackstone.column.name	Blackstone Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneMoulding.blackstone.pedestal.name	Blackstone Pedestal	building-aesthetic
-todo	BTW Complex Blocks	tile.fcStoneMoulding.blackstone.table.name	Blackstone Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcSandstoneSiding.name	Siding And Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcSandstoneSiding.siding.name	Sandstone Siding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcSandstoneSiding.corner.name	Sandstone Corner	building-aesthetic
-todo	BTW Complex Blocks	tile.fcSandstoneSiding.bench.name	Sandstone Bench	building-aesthetic
-todo	BTW Complex Blocks	tile.fcSandstoneSiding.fence.name	Sandstone Wall	building-aesthetic
-todo	BTW Complex Blocks	tile.fcSandstoneMoulding.name	Moulding And Decorative	building-aesthetic
-todo	BTW Complex Blocks	tile.fcSandstoneMoulding.moulding.name	Sandstone Moulding	building-aesthetic
-todo	BTW Complex Blocks	tile.fcSandstoneMoulding.column.name	Sandstone Column	building-aesthetic
-todo	BTW Complex Blocks	tile.fcSandstoneMoulding.pedestal.name	Sandstone Pedestal	building-aesthetic
-todo	BTW Complex Blocks	tile.fcSandstoneMoulding.table.name	Sandstone Table	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.name	Aesthetic Opaque Earth	other
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight.name	Blight	other
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight3.name	Mature Blight	other
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.packed.name	Packed Earth	other
-todo	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.dung.name	Block of Dung	machines-processing
-todo	BTW Complex Blocks	tile.fcBlockSlabDirt.name	Dirt Slab	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockSlabDirt.grass.name	Old Grass Slab	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockSlabDirt.packed.name	Packed Earth Slab	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockSlabFalling.name	Gravel Slab	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockSlabFalling.sand.name	Sand Slab	building-aesthetic
-todo	BTW Complex Blocks	tile.fcBlockThatch.name	Thatch	other
-todo	BTW Complex Blocks	tile.fcBlockDiamondIngot.name	Block of Diamond Ingots	machines-processing
-todo	BTW Complex Blocks	tile.fcBlockCarvedPumpkin.name	Carved Pumpkin	machines-processing
-todo	BTW Complex Blocks	tile.fcBlockJackOLantern.name	Jack o'Lantern	other
-todo	Vanilla Blocks Renamed	tile.fence.name	Old Oak fence	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.tnt.name	Powder Keg	other
-todo	Vanilla Blocks Renamed	tile.mushroom.name	Old Mushroom	farming-food
-todo	Vanilla Blocks Renamed	tile.anvil.intact.name	Dead Weight	machines-processing
-todo	Vanilla Blocks Renamed	tile.anvil.slightlyDamaged.name	Dead Weight	machines-processing
-todo	Vanilla Blocks Renamed	tile.anvil.veryDamaged.name	Dead Weight	machines-processing
-todo	Vanilla Blocks Renamed	tile.stairsQuartz.name	Quartz Stairs	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stoneSlab.quartz.name	Quartz Slab	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.quartzBlock.default.name	Quartz Block	other
-todo	Vanilla Blocks Renamed	tile.quartzBlock.chiseled.name	Chiseled Quartz	tools-weapons-armor
-todo	Vanilla Blocks Renamed	tile.quartzBlock.lines.name	Quartz Pillar	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.pumpkin.name	Old Carved Pumpkin	machines-processing
-todo	Vanilla Blocks Renamed	tile.wood.blood.name	Blood Wood Planks	nether-end-magic
-todo	Vanilla Blocks Renamed	tile.woodSlab.blood.name	Blood Wood Slab	nether-end-magic
-todo	Vanilla Blocks Renamed	tile.bed.name	Old Bed	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.litpumpkin.name	Old Jack o'Lantern	machines-processing
-todo	Vanilla Blocks Renamed	tile.torch.name	Old Torch	other
-todo	Vanilla Blocks Renamed	tile.stone.stone.name	Stone	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stone.deepslate.name	Deepslate	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stone.blackstone.name	Blackstone	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stonebrick.stone.name	Cobblestone	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stonebrick.deepslate.name	Cobbled Deepslate	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stonebrick.blackstone.name	Cobbled Blackstone	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stoneMoss.stone.name	Mossy Cobblestone	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stoneMoss.deepslate.name	Mossy Cobbled Deepslate	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stoneMoss.blackstone.name	Mossy Cobbled Blackstone	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stonebricksmooth.stone.name	Stone Bricks	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stonebricksmooth.stone.mossy.name	Mossy Stone Bricks	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stonebricksmooth.stone.cracked.name	Cracked Stone Bricks	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stonebricksmooth.stone.chiseled.name	Chiseled Stone Bricks	tools-weapons-armor
-todo	Vanilla Blocks Renamed	tile.stonebricksmooth.deepslate.name	Deepslate Bricks	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stonebricksmooth.deepslate.mossy.name	Mossy Deepslate Bricks	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stonebricksmooth.deepslate.cracked.name	Cracked Deepslate Bricks	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stonebricksmooth.deepslate.chiseled.name	Chiseled Deepslate Bricks	tools-weapons-armor
-todo	Vanilla Blocks Renamed	tile.stonebricksmooth.blackstone.name	Blackstone Bricks	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stonebricksmooth.blackstone.mossy.name	Mossy Blackstone Bricks	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stonebricksmooth.blackstone.cracked.name	Cracked Blackstone Bricks	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stonebricksmooth.blackstone.chiseled.name	Chiseled Blackstone Bricks	tools-weapons-armor
-todo	Vanilla Blocks Renamed	tile.cobblestoneSlab.stone.name	Cobblestone Slab	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.cobblestoneSlab.deepslate.name	Cobbled Deepslate Slab	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.cobblestoneSlab.blackstone.name	Cobbled Blackstone Slab	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stoneBrickSlab.stone.name	Stone Brick Slab	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stoneBrickSlab.deepslate.name	Deepslate Brick Slab	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stoneBrickSlab.blackstone.name	Blackstone Brick Slab	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stoneSlab.stone.name	Stone Slab	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stoneSlab.deepslate.name	Deepslate Slab	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.stoneSlab.blackstone.name	Blackstone Slab	building-aesthetic
-todo	Vanilla Blocks Renamed	tile.sapling.oak.name	Old Oak Sapling	farming-food
-todo	Vanilla Blocks Renamed	tile.sapling.spruce.name	Old Spruce Sapling	farming-food
-todo	Vanilla Blocks Renamed	tile.sapling.birch.name	Old Birch Sapling	farming-food
-todo	Vanilla Blocks Renamed	tile.sapling.jungle.name	Old Jungle Sapling	farming-food
-todo	Vanilla Blocks Renamed	tile.sapling.oakMature.name	Old Mature Oak Sapling	farming-food
-todo	Vanilla Blocks Renamed	tile.sapling.spruceMature.name	Old Mature Spruce Sapling	farming-food
-todo	Vanilla Blocks Renamed	tile.sapling.birchMature.name	Old Mature Birch Sapling	farming-food
-todo	Vanilla Blocks Renamed	tile.sapling.jungleMature.name	Old Mature Jungle Sapling	farming-food
-todo	Vanilla Blocks Renamed	tile.netherrack.name	Netherrack	nether-end-magic
-todo	Vanilla Blocks Renamed	tile.portal.name	Nether Portal	nether-end-magic
-todo	Vanilla Blocks Renamed	tile.ice.natural.name	Natural Ice	other
-todo	Vanilla Blocks Renamed	tile.ice.artificial.name	Ice	other
+done	BTW Blocks	tile.fcBlockSpikeIron.name	Iron Spike	materials-metals
+wip	BTW Blocks	tile.fcBlockLightningRod.name	Lightning Rod	other
+wip	BTW Blocks	tile.fcBlockToolPlaced.name	Placed Tool	other
+wip	BTW Blocks	tile.fcBlockStake.name	Stake	other
+wip	BTW Blocks	tile.fcBlockStoneBrickLoose.stone.name	Loose Stone Bricks	building-aesthetic
+wip	BTW Blocks	tile.fcBlockStoneBrickLoose.deepslate.name	Loose Deepslate Bricks	building-aesthetic
+wip	BTW Blocks	tile.fcBlockStoneBrickLoose.blackstone.name	Loose Blackstone Bricks	building-aesthetic
+wip	BTW Blocks	tile.fcBlockStoneBrickLooseSlab.stone.name	Loose Stone Brick Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockStoneBrickLooseSlab.deepslate.name	Loose Deepslate Brick Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockStoneBrickLooseSlab.blackstone.name	Loose Blackstone Brick Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockStoneBrickLooseStairs.stone.name	Loose Stone Brick Stairs	building-aesthetic
+done	BTW Blocks	tile.fcBlockStoneBrickLooseStairs.deepslate.name	Loose Deepslate Brick Stairs	building-aesthetic
+done	BTW Blocks	tile.fcBlockStoneBrickLooseStairs.blackstone.name	Loose Blackstone Brick Stairs	building-aesthetic
+ported-differently	BTW Blocks	tile.fcBlockStoneBrickStairs.stone.name	Stone Brick Stairs	building-aesthetic
+ported-differently	BTW Blocks	tile.fcBlockStoneBrickStairs.deepslate.name	Deepslate Brick Stairs	building-aesthetic
+done	BTW Blocks	tile.fcBlockStoneBrickStairs.blackstone.name	Blackstone Brick Stairs	building-aesthetic
+done	BTW Blocks	tile.fcBlockNetherBrickLoose.name	Loose Nether Brick	nether-end-magic
+done	BTW Blocks	tile.fcBlockNetherBrickLooseSlab.name	Loose Nether Brick Slab	nether-end-magic
+done	BTW Blocks	tile.fcBlockNetherBrickLooseStairs.name	Loose Nether Brick Stairs	nether-end-magic
+missing	BTW Blocks	tile.fcBlockNetherrackFalling.name	Falling Netherrack	nether-end-magic
+done	BTW Blocks	tile.fcBlockLavaPillow.name	Lava Pillow	other
+wip	BTW Blocks	tile.fcBlockChunkOreStorageIron.name	Block of Iron Ore	machines-processing
+wip	BTW Blocks	tile.fcBlockChunkOreStorageGold.name	Block of Gold Ore	machines-processing
+done	BTW Blocks	tile.fcBlockChunkOreGold.name	Chunk of Gold Ore	materials-metals
+done	BTW Blocks	tile.fcBlockChunkOreIron.name	Chunk of Iron Ore	materials-metals
+wip	BTW Blocks	tile.fcBlockWicker.name	Block of Wicker	machines-processing
+wip	BTW Blocks	tile.fcBlockWickerSlab.name	Wicker Slab	building-aesthetic
+wip	BTW Blocks	tile.fcBlockWickerPane.name	Wicker Pane	other
+wip	BTW Blocks	tile.fcBlockGrate.name	Grate	other
+wip	BTW Blocks	tile.fcBlockSlats.name	Slats	other
+wip	BTW Blocks	tile.fcBlockFarmlandNew.name	Farmland	farming-food
+wip	BTW Blocks	tile.fcBlockPlanterSoil.name	Planter With Soil	other
+done	BTW Blocks	tile.fcBlockSilverfishStone.stone.name	Infested Stone	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishCobblestone.stone.name	Infested Cobblestone	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishStoneBrick.stone.name	Infested Stone Bricks	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishStoneBrickMossy.stone.name	Infested Mossy Stone Bricks	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishStoneCracked.stone.name	Infested Cracked Stone Bricks	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishStoneChiseled.stone.name	Infested Chiseled Stone Bricks	farming-food
+missing	BTW Blocks	tile.fcBlockSilverfishStone.deepslate.name	Infested Deepslate	farming-food
+missing	BTW Blocks	tile.fcBlockSilverfishCobblestone.deepslate.name	Infested Cobbled Deepslate	farming-food
+missing	BTW Blocks	tile.fcBlockSilverfishStoneBrick.deepslate.name	Infested Deepslate Bricks	farming-food
+missing	BTW Blocks	tile.fcBlockSilverfishStoneBrickMossy.deepslate.name	Infested Mossy Deepslate Bricks	farming-food
+missing	BTW Blocks	tile.fcBlockSilverfishStoneCracked.deepslate.name	Infested Cracked Deepslate Bricks	farming-food
+missing	BTW Blocks	tile.fcBlockSilverfishStoneChiseled.deepslate.name	Infested Chiseled Deepslate Bricks	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishStone.blackstone.name	Infested Blackstone	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishCobblestone.blackstone.name	Infested Cobbled Blackstone	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishStoneBrick.blackstone.name	Infested Blackstone Bricks	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishStoneBrickMossy.blackstone.name	Infested Mossy Blackstone Bricks	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishStoneCracked.blackstone.name	Infested Cracked Blackstone Bricks	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishStoneChiseled.blackstone.name	Infested Chiseled Blackstone Bricks	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishWhiteStone.name	Infested White Stone	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishWhiteCobble.name	Infested White Cobblestone	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishWhiteStoneBrick.name	Infested White Stone Bricks	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishWhiteStoneBrickMossy.name	Infested Mossy White Stone Bricks	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishWhiteStoneBrickCracked.name	Infested Cracked White Stone Bricks	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishWhiteStoneBrickChiseled.name	Infested Chiseled White Stone Bricks	farming-food
+missing	BTW Blocks	tile.fcBlockClay.name	Clay Ore	materials-metals
+wip	BTW Blocks	tile.fcBlockGrassSlab.name	Grass Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockBedroll.name	Bedroll	building-aesthetic
+done	BTW Blocks	tile.fcBlockBedrollOld.name	Old Bedroll	building-aesthetic
+wip	BTW Blocks	tile.fcBlockBed.name	Bed	building-aesthetic
+done	BTW Blocks	tile.fcBlockSpiderEye.name	Block of Spider Eyes	machines-processing
+done	BTW Blocks	tile.fcBlockSpiderEyeSlab.name	Spider Eye Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockNitre.name	Block of Nitre	machines-processing
+done	BTW Blocks	tile.fcBlockNitreSlab.name	Nitre Slab	materials-metals
+wip	BTW Blocks	tile.fcBlockSaplingOak.name	Oak Sapling	farming-food
+wip	BTW Blocks	tile.fcBlockSaplingOak.mature.name	Mature Oak Sapling	farming-food
+wip	BTW Blocks	tile.fcBlockSaplingSpruce.name	Spruce Sapling	farming-food
+wip	BTW Blocks	tile.fcBlockSaplingSpruce.mature.name	Mature Spruce Sapling	farming-food
+wip	BTW Blocks	tile.fcBlockSaplingBirch.name	Birch Sapling	farming-food
+wip	BTW Blocks	tile.fcBlockSaplingBirch.mature.name	Mature Birch Sapling	farming-food
+wip	BTW Blocks	tile.fcBlockSaplingJungle.name	Jungle Sapling	farming-food
+wip	BTW Blocks	tile.fcBlockSaplingJungle.mature.name	Mature Jungle Sapling	farming-food
+missing	BTW Blocks	tile.fcBlockMushroomCap.name	Mushroom Block	farming-food
+wip	BTW Blocks	tile.fcBlockLoom.name	Loom	machines-processing
+done	BTW Blocks	tile.fcBlockCharcoal.name	Block of Charcoal	machines-processing
+done	BTW Blocks	tile.fcBlockNethercoal.name	Block of Nethercoal	nether-end-magic
+wip	BTW Blocks	tile.fcBlockWhiteStoneBlock.name	White Stone	building-aesthetic
+wip	BTW Blocks	tile.fcBlockWhiteStoneRough.name	Rough White Stone	building-aesthetic
+wip	BTW Blocks	tile.fcBlockWhiteStoneSlab.name	White Stone Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockWhiteCobbleStairs.name	White Cobble Stairs	building-aesthetic
+wip	BTW Blocks	tile.fcBlockMossyWhiteCobble.name	Mossy White Cobble	other
+wip	BTW Blocks	tile.fcBlockWhiteCobbleWall.normal.name	White Cobble Wall	building-aesthetic
+wip	BTW Blocks	tile.fcBlockWhiteCobbleWall.mossy.name	Mossy White Cobble Wall	building-aesthetic
+wip	BTW Blocks	tile.fcBlockWhiteCobbleLoose.whitestone.name	Loose White Cobble	building-aesthetic
+done	BTW Blocks	tile.fcBlockWhiteCobbleLooseStairs.name	Loose White Cobble Stairs	building-aesthetic
+done	BTW Blocks	tile.fcBlockWhiteCobbleLooseSlab.name	Loose White Cobble Slab	building-aesthetic
+done	BTW Blocks	tile.fcBlockWhiteStoneBrickLoose.name	Loose White Stone Bricks	building-aesthetic
+done	BTW Blocks	tile.fcBlockWhiteStoneBrickLooseStairs.name	Loose White Stone Brick Stairs	building-aesthetic
+done	BTW Blocks	tile.fcBlockWhiteStoneBrickLooseSlab.name	Loose White Stone Brick Slab	building-aesthetic
+wip	BTW Blocks	tile.fcBlockWhiteStoneBrick.name	White Stone Bricks	building-aesthetic
+wip	BTW Blocks	tile.fcBlockWhiteStoneBrick.normal.name	White Stone Bricks	building-aesthetic
+wip	BTW Blocks	tile.fcBlockWhiteStoneBrick.mossy.name	Mossy White Stone Bricks	building-aesthetic
+wip	BTW Blocks	tile.fcBlockWhiteStoneBrick.cracked.name	Cracked White Stone Bricks	building-aesthetic
+wip	BTW Blocks	tile.fcBlockWhiteStoneBrick.chiseled.name	Chiseled White Stone Bricks	tools-weapons-armor
+done	BTW Blocks	tile.fcBlockWhiteStoneBrickStairs.name	White Stone Brick Stairs	building-aesthetic
+done	BTW Blocks	tile.fcBlockWhiteStoneBrickSlab.name	White Stone Brick Slab	building-aesthetic
+wip	BTW Complex Blocks	tile.fcBlockCompanionCube.cube.name	Companion Cube	other
+done	BTW Complex Blocks	tile.fcBlockCompanionCube.slab.name	Companion Slab	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.name	Aesthetic Opaque	other
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.wicker.name	Old Block of Wicker	machines-processing
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.dung.name	Old Dung	other
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.steel.name	Block of Soulforged Steel	nether-end-magic
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.hellfire.name	Block of Concentrated Hellfire	nether-end-magic
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.padding.name	Block of Padding	machines-processing
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.soap.name	Block of Soap	machines-processing
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.rope.name	Coil of Rope	materials-metals
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.flint.name	Block of Flint	machines-processing
+wip	BTW Complex Blocks	tile.fcBlockAestheticOpaque.whitestone.name	White Stone	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.whitecobble.name	White Cobble	other
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.barrel.name	Barrel	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.choppingblockbloody.name	Bloody Chopping Block	nether-end-magic
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.choppingblock.name	Chopping Block	farming-food
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.enderblock.name	Ender Block	nether-end-magic
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.bone.name	Block of Bone	machines-processing
+wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.name	Aesthetic Non Opaque	other
+wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.urn.name	Urn	other
+wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.column.name	Old Column	building-aesthetic
+wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.pedestal.name	Old Pedestal	other
+wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.table.name	Old Table	building-aesthetic
+wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.wickerslab.name	Old Wicker Slab	building-aesthetic
+wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.whitecobbleslab.name	White Cobble Slab	building-aesthetic
+wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.lightningrod.name	Old Soulforged Rod	nether-end-magic
+done	BTW Complex Blocks	tile.fcBlockAestheticVegetation.name	Aesthetic Vegetation	other
+done	BTW Complex Blocks	tile.fcBlockAestheticVegetation.vinetrap.name	Vine Trap	other
+done	BTW Complex Blocks	tile.fcBlockAestheticVegetation.bloodwoodsapling.name	Blood Wood Sapling	nether-end-magic
+done	BTW Complex Blocks	tile.fcBlockAestheticVegetation.bloodleaves.name	Blood Leaves	nether-end-magic
+done	BTW Complex Blocks	tile.fcWoodSpruceSiding.oak.name	Oak Wood Siding	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodSpruceSiding.spruce.name	Spruce Wood Siding	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodSpruceSiding.birch.name	Birch Wood Siding	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodSpruceSiding.jungle.name	Jungle Wood Siding	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodSpruceSiding.blood.name	Blood Wood Siding	nether-end-magic
+done	BTW Complex Blocks	tile.fcWoodSpruceMoulding.oak.name	Oak Wood Moulding	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodSpruceMoulding.spruce.name	Spruce Wood Moulding	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodSpruceMoulding.birch.name	Birch Wood Moulding	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodSpruceMoulding.jungle.name	Jungle Wood Moulding	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodSpruceMoulding.blood.name	Blood Wood Moulding	nether-end-magic
+done	BTW Complex Blocks	tile.fcWoodBirchSiding.oak.name	Oak Wood Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchSiding.spruce.name	Spruce Wood Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchSiding.birch.name	Birch Wood Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchSiding.jungle.name	Jungle Wood Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchSiding.blood.name	Blood Wood Corner	nether-end-magic
+done	BTW Complex Blocks	tile.fcWoodBirchMoulding.oak.pedestal.name	Oak Wood Pedestal	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchMoulding.spruce.pedestal.name	Spruce Wood Pedestal	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchMoulding.birch.pedestal.name	Birch Wood Pedestal	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchMoulding.jungle.pedestal.name	Jungle Wood Pedestal	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchMoulding.blood.pedestal.name	Blood Wood Pedestal	nether-end-magic
+done	BTW Complex Blocks	tile.fcWoodBirchMoulding.oak.column.name	Oak Wood Column	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchMoulding.spruce.column.name	Spruce Wood Column	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchMoulding.birch.column.name	Birch Wood Column	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchMoulding.jungle.column.name	Jungle Wood Column	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchMoulding.blood.column.name	Blood Wood Column	nether-end-magic
+done	BTW Complex Blocks	tile.fcWoodBirchMoulding.oak.table.name	Oak Wood Table	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchMoulding.spruce.table.name	Spruce Wood Table	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchMoulding.birch.table.name	Birch Wood Table	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchMoulding.jungle.table.name	Jungle Wood Table	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodBirchMoulding.blood.table.name	Blood Wood Table	nether-end-magic
+done	BTW Complex Blocks	tile.fcWoodJungleSiding.oak.bench.name	Oak Wood Bench	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodJungleSiding.spruce.bench.name	Spruce Wood Bench	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodJungleSiding.birch.bench.name	Birch Wood Bench	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodJungleSiding.jungle.bench.name	Jungle Wood Bench	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodJungleSiding.blood.bench.name	Blood Wood Bench	nether-end-magic
+done	BTW Complex Blocks	tile.fcWoodJungleSiding.oak.fence.name	Oak Wood Fence	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodJungleSiding.spruce.fence.name	Spruce Wood Fence	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodJungleSiding.birch.fence.name	Birch Wood Fence	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodJungleSiding.jungle.fence.name	Jungle Wood Fence	building-aesthetic
+done	BTW Complex Blocks	tile.fcWoodJungleSiding.blood.fence.name	Blood Wood Fence	nether-end-magic
+ported-differently	BTW Complex Blocks	tile.fcBlockSidingQuartz.name	Siding And Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockSidingQuartz.siding.name	Quartz Siding	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockSidingQuartz.corner.name	Quartz Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockSidingQuartz.bench.name	Quartz Bench	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockSidingQuartz.fence.name	Quartz Wall	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcBlockMouldingQuartz.name	Moulding And Decorative	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockMouldingQuartz.moulding.name	Quartz Moulding	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockMouldingQuartz.column.name	Quartz Column	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockMouldingQuartz.pedestal.name	Quartz Pedestal	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockMouldingQuartz.table.name	Quartz Table	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcStoneBrickSiding.name	Siding And Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneBrickSiding.siding.name	Stone Brick Siding	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneBrickSiding.corner.name	Stone Brick Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneBrickSiding.bench.name	Stone Brick Bench	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneBrickSiding.fence.name	Stone Brick Wall	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcStoneBrickMoulding.name	Moulding And Decorative	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneBrickMoulding.moulding.name	Stone Brick Moulding	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneBrickMoulding.column.name	Stone Brick Column	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneBrickMoulding.pedestal.name	Stone Brick Pedestal	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneBrickMoulding.table.name	Stone Brick Table	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcDeepslateBrickSiding.name	Siding And Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcDeepslateBrickSiding.siding.name	Deepslate Brick Siding	building-aesthetic
+done	BTW Complex Blocks	tile.fcDeepslateBrickSiding.corner.name	Deepslate Brick Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcDeepslateBrickSiding.bench.name	Deepslate Brick Bench	building-aesthetic
+done	BTW Complex Blocks	tile.fcDeepslateBrickSiding.fence.name	Deepslate Brick Wall	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcDeepslateBrickMoulding.name	Moulding And Decorative	building-aesthetic
+done	BTW Complex Blocks	tile.fcDeepslateBrickMoulding.moulding.name	Deepslate Brick Moulding	building-aesthetic
+done	BTW Complex Blocks	tile.fcDeepslateBrickMoulding.column.name	Deepslate Brick Column	building-aesthetic
+done	BTW Complex Blocks	tile.fcDeepslateBrickMoulding.pedestal.name	Deepslate Brick Pedestal	building-aesthetic
+done	BTW Complex Blocks	tile.fcDeepslateBrickMoulding.table.name	Deepslate Brick Table	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcBlackstoneBrickSiding.name	Siding And Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlackstoneBrickSiding.siding.name	Blackstone Brick Siding	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlackstoneBrickSiding.corner.name	Blackstone Brick Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlackstoneBrickSiding.bench.name	Blackstone Brick Bench	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlackstoneBrickSiding.fence.name	Blackstone Brick Wall	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcBlackstoneBrickMoulding.name	Moulding And Decorative	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlackstoneBrickMoulding.moulding.name	Blackstone Brick Moulding	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlackstoneBrickMoulding.column.name	Blackstone Brick Column	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlackstoneBrickMoulding.pedestal.name	Blackstone Brick Pedestal	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlackstoneBrickMoulding.table.name	Blackstone Brick Table	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcWhiteStoneSiding.name	Siding And Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneSiding.siding.name	White Stone Siding	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneSiding.corner.name	White Stone Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneSiding.bench.name	White Stone Bench	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneSiding.fence.name	White Stone Wall	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcWhiteStoneMoulding.name	Moulding And Decorative	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneMoulding.moulding.name	White Stone Moulding	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneMoulding.column.name	White Stone Column	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneMoulding.pedestal.name	White Stone Pedestal	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneMoulding.table.name	White Stone Table	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcWhiteStoneBrickSiding.name	Siding And Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneBrickSiding.siding.name	White Stone Brick Siding	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneBrickSiding.corner.name	White Stone Brick Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneBrickSiding.bench.name	White Stone Brick Bench	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneBrickSiding.fence.name	White Stone Brick Wall	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcWhiteStoneBrickMoulding.name	Moulding And Decorative	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneBrickMoulding.moulding.name	White Stone Brick Moulding	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneBrickMoulding.column.name	White Stone Brick Column	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneBrickMoulding.pedestal.name	White Stone Brick Pedestal	building-aesthetic
+done	BTW Complex Blocks	tile.fcWhiteStoneBrickMoulding.table.name	White Stone Brick Table	building-aesthetic
+wip	BTW Complex Blocks	tile.fcBlockWhiteStoneStairs.smooth.name	White Stone Stairs	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockWhiteStoneStairs.cobble.name	White Cobble Stairs	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcNetherBrickSiding.name	Siding And Corner	nether-end-magic
+done	BTW Complex Blocks	tile.fcNetherBrickSiding.siding.name	Nether Brick Siding	nether-end-magic
+done	BTW Complex Blocks	tile.fcNetherBrickSiding.corner.name	Nether Brick Corner	nether-end-magic
+done	BTW Complex Blocks	tile.fcNetherBrickSiding.bench.name	Nether Brick Bench	nether-end-magic
+done	BTW Complex Blocks	tile.fcNetherBrickSiding.fence.name	Nether Brick Wall	nether-end-magic
+ported-differently	BTW Complex Blocks	tile.fcNetherBrickMoulding.name	Moulding And Decorative	nether-end-magic
+done	BTW Complex Blocks	tile.fcNetherBrickMoulding.moulding.name	Nether Brick Moulding	nether-end-magic
+done	BTW Complex Blocks	tile.fcNetherBrickMoulding.column.name	Nether Brick Column	nether-end-magic
+done	BTW Complex Blocks	tile.fcNetherBrickMoulding.pedestal.name	Nether Brick Pedestal	nether-end-magic
+done	BTW Complex Blocks	tile.fcNetherBrickMoulding.table.name	Nether Brick Table	nether-end-magic
+ported-differently	BTW Complex Blocks	tile.fcBrickSiding.name	Siding And Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcBrickSiding.siding.name	Brick Siding	building-aesthetic
+done	BTW Complex Blocks	tile.fcBrickSiding.corner.name	Brick Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcBrickSiding.bench.name	Brick Bench	building-aesthetic
+done	BTW Complex Blocks	tile.fcBrickSiding.fence.name	Brick Wall	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcBrickMoulding.name	Moulding And Decorative	building-aesthetic
+done	BTW Complex Blocks	tile.fcBrickMoulding.moulding.name	Brick Moulding	building-aesthetic
+done	BTW Complex Blocks	tile.fcBrickMoulding.column.name	Brick Column	building-aesthetic
+done	BTW Complex Blocks	tile.fcBrickMoulding.pedestal.name	Brick Pedestal	building-aesthetic
+done	BTW Complex Blocks	tile.fcBrickMoulding.table.name	Brick Table	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcStoneSiding.stone.name	Siding And Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneSiding.stone.siding.name	Stone Siding	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneSiding.stone.corner.name	Stone Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneSiding.stone.bench.name	Stone Bench	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneSiding.stone.fence.name	Stone Wall	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcStoneMoulding.stone.name	Moulding And Decorative	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneMoulding.stone.moulding.name	Stone Moulding	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneMoulding.stone.column.name	Stone Column	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneMoulding.stone.pedestal.name	Stone Pedestal	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneMoulding.stone.table.name	Stone Table	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcStoneSiding.deepslate.name	Siding And Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneSiding.deepslate.siding.name	Deepslate Siding	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneSiding.deepslate.corner.name	Deepslate Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneSiding.deepslate.bench.name	Deepslate Bench	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcStoneSiding.deepslate.fence.name	Deepslate Wall	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcStoneMoulding.deepslate.name	Moulding And Decorative	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneMoulding.deepslate.moulding.name	Deepslate Moulding	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneMoulding.deepslate.column.name	Deepslate Column	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneMoulding.deepslate.pedestal.name	Deepslate Pedestal	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneMoulding.deepslate.table.name	Deepslate Table	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcStoneSiding.blackstone.name	Siding And Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneSiding.blackstone.siding.name	Blackstone Siding	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneSiding.blackstone.corner.name	Blackstone Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneSiding.blackstone.bench.name	Blackstone Bench	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneSiding.blackstone.fence.name	Blackstone Wall	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcStoneMoulding.blackstone.name	Moulding And Decorative	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneMoulding.blackstone.moulding.name	Blackstone Moulding	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneMoulding.blackstone.column.name	Blackstone Column	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneMoulding.blackstone.pedestal.name	Blackstone Pedestal	building-aesthetic
+done	BTW Complex Blocks	tile.fcStoneMoulding.blackstone.table.name	Blackstone Table	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcSandstoneSiding.name	Siding And Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcSandstoneSiding.siding.name	Sandstone Siding	building-aesthetic
+done	BTW Complex Blocks	tile.fcSandstoneSiding.corner.name	Sandstone Corner	building-aesthetic
+done	BTW Complex Blocks	tile.fcSandstoneSiding.bench.name	Sandstone Bench	building-aesthetic
+done	BTW Complex Blocks	tile.fcSandstoneSiding.fence.name	Sandstone Wall	building-aesthetic
+ported-differently	BTW Complex Blocks	tile.fcSandstoneMoulding.name	Moulding And Decorative	building-aesthetic
+done	BTW Complex Blocks	tile.fcSandstoneMoulding.moulding.name	Sandstone Moulding	building-aesthetic
+done	BTW Complex Blocks	tile.fcSandstoneMoulding.column.name	Sandstone Column	building-aesthetic
+done	BTW Complex Blocks	tile.fcSandstoneMoulding.pedestal.name	Sandstone Pedestal	building-aesthetic
+done	BTW Complex Blocks	tile.fcSandstoneMoulding.table.name	Sandstone Table	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.name	Aesthetic Opaque Earth	other
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight.name	Blight	other
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight3.name	Mature Blight	other
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.packed.name	Packed Earth	other
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.dung.name	Block of Dung	machines-processing
+wip	BTW Complex Blocks	tile.fcBlockSlabDirt.name	Dirt Slab	building-aesthetic
+wip	BTW Complex Blocks	tile.fcBlockSlabDirt.grass.name	Old Grass Slab	building-aesthetic
+wip	BTW Complex Blocks	tile.fcBlockSlabDirt.packed.name	Packed Earth Slab	building-aesthetic
+wip	BTW Complex Blocks	tile.fcBlockSlabFalling.name	Gravel Slab	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockSlabFalling.sand.name	Sand Slab	building-aesthetic
+done	BTW Complex Blocks	tile.fcBlockThatch.name	Thatch	other
+done	BTW Complex Blocks	tile.fcBlockDiamondIngot.name	Block of Diamond Ingots	machines-processing
+wip	BTW Complex Blocks	tile.fcBlockCarvedPumpkin.name	Carved Pumpkin	machines-processing
+wip	BTW Complex Blocks	tile.fcBlockJackOLantern.name	Jack o'Lantern	other
+missing	Vanilla Blocks Renamed	tile.fence.name	Old Oak fence	building-aesthetic
+missing	Vanilla Blocks Renamed	tile.tnt.name	Powder Keg	other
+done	Vanilla Blocks Renamed	tile.mushroom.name	Old Mushroom	farming-food
+missing	Vanilla Blocks Renamed	tile.anvil.intact.name	Dead Weight	machines-processing
+missing	Vanilla Blocks Renamed	tile.anvil.slightlyDamaged.name	Dead Weight	machines-processing
+missing	Vanilla Blocks Renamed	tile.anvil.veryDamaged.name	Dead Weight	machines-processing
+ported-differently	Vanilla Blocks Renamed	tile.stairsQuartz.name	Quartz Stairs	building-aesthetic
+wip	Vanilla Blocks Renamed	tile.stoneSlab.quartz.name	Quartz Slab	building-aesthetic
+ported-differently	Vanilla Blocks Renamed	tile.quartzBlock.default.name	Quartz Block	other
+ported-differently	Vanilla Blocks Renamed	tile.quartzBlock.chiseled.name	Chiseled Quartz	tools-weapons-armor
+ported-differently	Vanilla Blocks Renamed	tile.quartzBlock.lines.name	Quartz Pillar	building-aesthetic
+missing	Vanilla Blocks Renamed	tile.pumpkin.name	Old Carved Pumpkin	machines-processing
+done	Vanilla Blocks Renamed	tile.wood.blood.name	Blood Wood Planks	nether-end-magic
+done	Vanilla Blocks Renamed	tile.woodSlab.blood.name	Blood Wood Slab	nether-end-magic
+missing	Vanilla Blocks Renamed	tile.bed.name	Old Bed	building-aesthetic
+missing	Vanilla Blocks Renamed	tile.litpumpkin.name	Old Jack o'Lantern	machines-processing
+missing	Vanilla Blocks Renamed	tile.torch.name	Old Torch	other
+ported-differently	Vanilla Blocks Renamed	tile.stone.stone.name	Stone	building-aesthetic
+ported-differently	Vanilla Blocks Renamed	tile.stone.deepslate.name	Deepslate	building-aesthetic
+ported-differently	Vanilla Blocks Renamed	tile.stone.blackstone.name	Blackstone	building-aesthetic
+ported-differently	Vanilla Blocks Renamed	tile.stonebrick.stone.name	Cobblestone	building-aesthetic
+ported-differently	Vanilla Blocks Renamed	tile.stonebrick.deepslate.name	Cobbled Deepslate	building-aesthetic
+done	Vanilla Blocks Renamed	tile.stonebrick.blackstone.name	Cobbled Blackstone	building-aesthetic
+ported-differently	Vanilla Blocks Renamed	tile.stoneMoss.stone.name	Mossy Cobblestone	building-aesthetic
+done	Vanilla Blocks Renamed	tile.stoneMoss.deepslate.name	Mossy Cobbled Deepslate	building-aesthetic
+done	Vanilla Blocks Renamed	tile.stoneMoss.blackstone.name	Mossy Cobbled Blackstone	building-aesthetic
+ported-differently	Vanilla Blocks Renamed	tile.stonebricksmooth.stone.name	Stone Bricks	building-aesthetic
+ported-differently	Vanilla Blocks Renamed	tile.stonebricksmooth.stone.mossy.name	Mossy Stone Bricks	building-aesthetic
+ported-differently	Vanilla Blocks Renamed	tile.stonebricksmooth.stone.cracked.name	Cracked Stone Bricks	building-aesthetic
+ported-differently	Vanilla Blocks Renamed	tile.stonebricksmooth.stone.chiseled.name	Chiseled Stone Bricks	tools-weapons-armor
+ported-differently	Vanilla Blocks Renamed	tile.stonebricksmooth.deepslate.name	Deepslate Bricks	building-aesthetic
+done	Vanilla Blocks Renamed	tile.stonebricksmooth.deepslate.mossy.name	Mossy Deepslate Bricks	building-aesthetic
+ported-differently	Vanilla Blocks Renamed	tile.stonebricksmooth.deepslate.cracked.name	Cracked Deepslate Bricks	building-aesthetic
+ported-differently	Vanilla Blocks Renamed	tile.stonebricksmooth.deepslate.chiseled.name	Chiseled Deepslate Bricks	tools-weapons-armor
+done	Vanilla Blocks Renamed	tile.stonebricksmooth.blackstone.name	Blackstone Bricks	building-aesthetic
+done	Vanilla Blocks Renamed	tile.stonebricksmooth.blackstone.mossy.name	Mossy Blackstone Bricks	building-aesthetic
+done	Vanilla Blocks Renamed	tile.stonebricksmooth.blackstone.cracked.name	Cracked Blackstone Bricks	building-aesthetic
+done	Vanilla Blocks Renamed	tile.stonebricksmooth.blackstone.chiseled.name	Chiseled Blackstone Bricks	tools-weapons-armor
+wip	Vanilla Blocks Renamed	tile.cobblestoneSlab.stone.name	Cobblestone Slab	building-aesthetic
+wip	Vanilla Blocks Renamed	tile.cobblestoneSlab.deepslate.name	Cobbled Deepslate Slab	building-aesthetic
+done	Vanilla Blocks Renamed	tile.cobblestoneSlab.blackstone.name	Cobbled Blackstone Slab	building-aesthetic
+wip	Vanilla Blocks Renamed	tile.stoneBrickSlab.stone.name	Stone Brick Slab	building-aesthetic
+wip	Vanilla Blocks Renamed	tile.stoneBrickSlab.deepslate.name	Deepslate Brick Slab	building-aesthetic
+done	Vanilla Blocks Renamed	tile.stoneBrickSlab.blackstone.name	Blackstone Brick Slab	building-aesthetic
+wip	Vanilla Blocks Renamed	tile.stoneSlab.stone.name	Stone Slab	building-aesthetic
+wip	Vanilla Blocks Renamed	tile.stoneSlab.deepslate.name	Deepslate Slab	building-aesthetic
+done	Vanilla Blocks Renamed	tile.stoneSlab.blackstone.name	Blackstone Slab	building-aesthetic
+missing	Vanilla Blocks Renamed	tile.sapling.oak.name	Old Oak Sapling	farming-food
+missing	Vanilla Blocks Renamed	tile.sapling.spruce.name	Old Spruce Sapling	farming-food
+missing	Vanilla Blocks Renamed	tile.sapling.birch.name	Old Birch Sapling	farming-food
+missing	Vanilla Blocks Renamed	tile.sapling.jungle.name	Old Jungle Sapling	farming-food
+missing	Vanilla Blocks Renamed	tile.sapling.oakMature.name	Old Mature Oak Sapling	farming-food
+missing	Vanilla Blocks Renamed	tile.sapling.spruceMature.name	Old Mature Spruce Sapling	farming-food
+missing	Vanilla Blocks Renamed	tile.sapling.birchMature.name	Old Mature Birch Sapling	farming-food
+missing	Vanilla Blocks Renamed	tile.sapling.jungleMature.name	Old Mature Jungle Sapling	farming-food
+done	Vanilla Blocks Renamed	tile.netherrack.name	Netherrack	nether-end-magic
+ported-differently	Vanilla Blocks Renamed	tile.portal.name	Nether Portal	nether-end-magic
+ported-differently	Vanilla Blocks Renamed	tile.ice.natural.name	Natural Ice	other
+ported-differently	Vanilla Blocks Renamed	tile.ice.artificial.name	Ice	other
