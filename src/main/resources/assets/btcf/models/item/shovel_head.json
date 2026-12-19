@@ -1,0 +1,11 @@
+{
+  "parent": "forge:item/default",
+  "loader": "tconstruct:material",
+  "offset": [
+    -5,
+    5
+  ],
+  "textures": {
+    "texture": "btcf:item/tool/shovel/head"
+  }
+}

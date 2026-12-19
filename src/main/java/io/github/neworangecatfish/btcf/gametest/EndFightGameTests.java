@@ -570,4 +570,40 @@ public class EndFightGameTests {
         }
         }).thenSucceed();
     }
+
+    @GameTest(template = "empty", batch = "endfight14")
+    public static void trialDragonsDoNotHurtEachOther(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        helper.startSequence().thenWaitUntil(() -> {
+            forceArena(end, true);
+            helper.assertTrue(arenaReady(end), "arena chunks tick");
+        }).thenExecute(() -> {
+        List<Entity> made = new ArrayList<>();
+        try {
+            net.minecraft.world.entity.animal.Sheep a = net.minecraft.world.entity.EntityType.SHEEP.create(end);
+            net.minecraft.world.entity.animal.Sheep b = net.minecraft.world.entity.EntityType.SHEEP.create(end);
+            net.minecraft.world.entity.animal.Sheep outsider = net.minecraft.world.entity.EntityType.SHEEP.create(end);
+            for (var m : List.of(a, b, outsider)) {
+                m.setNoAi(true);
+                m.moveTo(0.5, 100, 0.5);
+                end.addFreshEntity(m);
+                made.add(m);
+            }
+            a.getPersistentData().putString(EndFightController.TAG, "FIRE");
+            b.getPersistentData().putString(EndFightController.TAG, "ICE");
+            float hp = a.getHealth();
+            a.hurt(end.damageSources().mobAttack(b), 3);
+            helper.assertTrue(a.getHealth() == hp, "a trial dragon does not hurt another one");
+            a.hurt(end.damageSources().mobAttack(outsider), 3);
+            helper.assertTrue(a.getHealth() < hp, "others still hurt it");
+            a.setTarget(b);
+            helper.assertTrue(a.getTarget() == null, "it does not target another trial dragon");
+            a.setTarget(outsider);
+            helper.assertTrue(a.getTarget() == outsider, "it can target anyone else");
+        } finally {
+            made.forEach(Entity::discard);
+            forceArena(end, false);
+        }
+        }).thenSucceed();
+    }
 }

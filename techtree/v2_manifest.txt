@@ -122,8 +122,10 @@ data/btcf_techtree/recipes/create/milling/0018_blaze_powder.json
 data/btcf_techtree/recipes/mekanism/energy_core_blueprint.json
 data/btcf_techtree/recipes/tconstruct/beginner_flint_hand_axe.json
 data/btcf_techtree/recipes/tconstruct/beginner_flint_pickaxe.json
+data/btcf_techtree/recipes/tconstruct/beginner_flint_shovel.json
 data/btcf_techtree/recipes/tconstruct/beginner_stone_hand_axe.json
 data/btcf_techtree/recipes/tconstruct/beginner_stone_pickaxe.json
+data/btcf_techtree/recipes/tconstruct/beginner_stone_shovel.json
 data/btcf_techtree/recipes/tconstruct/material_rock_loose_cobblestone.json
 data/btcf_techtree/recipes/tconstruct/material_rock_sharp_stone.json
 data/btcf_techtree/recipes/tconstruct/material_rock_stone_piece.json
