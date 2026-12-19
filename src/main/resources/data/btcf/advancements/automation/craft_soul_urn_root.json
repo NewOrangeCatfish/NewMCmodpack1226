@@ -2,7 +2,7 @@
   "parent": "btcf:automation/root",
   "display": {
     "icon": {
-      "item": "minecraft:glass_bottle"
+      "item": "btcf:soul_urn"
     },
     "title": {
       "translate": "advancements.btcf.automation.craft_soul_urn_root.title"

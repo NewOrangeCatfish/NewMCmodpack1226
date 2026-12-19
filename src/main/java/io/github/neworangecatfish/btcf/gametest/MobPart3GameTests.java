@@ -139,7 +139,8 @@ public class MobPart3GameTests {
 
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void hungryWildWolfHuntsAPig(GameTestHelper helper) {
-        Wolf wolf = helper.spawn(EntityType.WOLF, new BlockPos(1, 1, 1));
+        // next to the pig: a hungry wolf takes the NEAREST prey, and sheep of neighbouring test arenas are in range (ran: it targeted one)
+        Wolf wolf = helper.spawn(EntityType.WOLF, new BlockPos(5, 1, 5));
         helper.assertTrue(wolf.targetSelector.getAvailableGoals().stream().anyMatch(w -> w.getGoal() instanceof WildWolfTargetGoal),
                 "wolf has the BTW target goals");
         helper.assertTrue(wolf.targetSelector.getAvailableGoals().stream().noneMatch(w -> w.getGoal() instanceof NonTameRandomTargetGoal),
@@ -147,10 +148,16 @@ public class MobPart3GameTests {
         HungerCap cap = AnimalEvents.cap(wolf).orElseThrow();
         cap.initialized = true;
         cap.hunger.load(1, 24000, AnimalHunger.HEALING_PERIOD);
-        wolf.targetSelector.removeAllGoals(g -> !(g instanceof WildWolfTargetGoal));
+        // each prey class has its own goal and the first one to fire wins: chickens and sheep of neighbouring test
+        // arenas (in range) were targeted before the pig (ran). Keep only the pig goal, built as MobAiEvents builds it.
+        wolf.targetSelector.removeAllGoals(g -> true);
+        wolf.targetSelector.addGoal(4, new WildWolfTargetGoal<>(wolf, Pig.class, WildWolfRules::isWildAndHungry));
         Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(6, 1, 6));
         pig.setNoAi(true);
-        helper.succeedWhen(() -> helper.assertTrue(wolf.getTarget() == pig, "the hungry wolf targets the pig"));
+        helper.succeedWhen(() -> helper.assertTrue(wolf.getTarget() == pig, "the hungry wolf targets the pig (state: target=" + wolf.getTarget()
+                + " hungry=" + WildWolfRules.isWildAndHungry(wolf) + " tame=" + wolf.isTame() + " dist=" + wolf.distanceTo(pig)
+                + " goals=" + wolf.targetSelector.getAvailableGoals().size() + " running=" + wolf.targetSelector.getRunningGoals().count()
+                + " noAi=" + wolf.isNoAi() + " pigAlive=" + pig.isAlive() + " pigDmg=" + pig.getLastDamageSource() + " pigPos=" + pig.blockPosition() + " wolfPos=" + wolf.blockPosition() + ")"));
     }
 
     @GameTest(template = "empty", timeoutTicks = 200)

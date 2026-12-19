@@ -355,7 +355,8 @@ def merged_lang(mine):
     merged = {k: v for k, v in old.items() if not k.startswith(OWNED_PREFIX) or k in mine}
     for k, v in sorted(mine.items()):
         merged[k] = v
-    return json.dumps(merged, indent=1, ensure_ascii=False) + "\n"
+    indent = 2 if LANG.exists() and LANG.read_text().split("\n")[1].startswith('  "') else 1  # keep the file's current style
+    return json.dumps(merged, indent=indent, ensure_ascii=False) + "\n"
 
 def files():
     d, adv, lang, events = build()
