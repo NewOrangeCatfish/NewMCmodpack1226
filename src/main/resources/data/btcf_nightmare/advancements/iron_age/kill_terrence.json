@@ -1,0 +1,34 @@
+{
+  "parent": "btcf_nightmare:iron_age/hardmode",
+  "display": {
+    "icon": {
+      "item": "minecraft:skeleton_skull"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.iron_age.kill_terrence.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.iron_age.kill_terrence.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_kill_terrence",
+        "requires": [
+          "btcf_nightmare:iron_age/hardmode"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

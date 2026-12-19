@@ -1,0 +1,36 @@
+{
+  "parent": "btcf_nightmare:end_game/first_eclipse",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_darksun_fragment"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.get_eclipse_shard.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.get_eclipse_shard.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_darksun_fragment"
+        ],
+        "requires": [
+          "btcf_nightmare:end_game/first_eclipse"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

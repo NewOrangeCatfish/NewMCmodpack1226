@@ -1,0 +1,36 @@
+{
+  "parent": "btcf_nightmare:iron_age/filter_brimstone",
+  "display": {
+    "icon": {
+      "item": "minecraft:gunpowder"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.iron_age.craft_gunpowder.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.iron_age.craft_gunpowder.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "minecraft:gunpowder"
+        ],
+        "requires": [
+          "btcf_nightmare:iron_age/filter_brimstone"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

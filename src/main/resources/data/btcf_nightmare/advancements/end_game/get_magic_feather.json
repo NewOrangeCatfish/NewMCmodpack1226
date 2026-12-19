@@ -1,0 +1,36 @@
+{
+  "parent": "btcf_nightmare:end_game/kill_eclipse_animal",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_magic_feather"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.get_magic_feather.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.get_magic_feather.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_magic_feather"
+        ],
+        "requires": [
+          "btcf_nightmare:end_game/kill_eclipse_animal"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "btcf:automation/crafted_beacon",
+  "display": {
+    "icon": {
+      "item": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.beacon_lapis.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.beacon_lapis.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_beacon_lapis",
+        "requires": [
+          "btcf:automation/crafted_beacon"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}
