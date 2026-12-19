@@ -1,26 +1,27 @@
 {
  "textures": {
   "all": "btcf:block/unfired_pottery",
+  "top": "btcf:block/unfired_pottery",
   "particle": "btcf:block/unfired_pottery"
  },
  "elements": [
   {
    "from": [
-    5,
+    5.0,
     0,
-    2
+    2.0
    ],
    "to": [
-    11,
-    4,
-    14
+    11.0,
+    4.0,
+    14.0
    ],
    "faces": {
     "down": {
      "texture": "#all"
     },
     "up": {
-     "texture": "#all"
+     "texture": "#top"
     },
     "north": {
      "texture": "#all"
