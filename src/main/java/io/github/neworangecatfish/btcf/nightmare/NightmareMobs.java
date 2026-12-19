@@ -46,9 +46,11 @@ public final class NightmareMobs {
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.zombieDamage(p));
         } else if (mob instanceof WitherSkeleton) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.witherSkeletonHealth(p));
+            set(mob, Attributes.MOVEMENT_SPEED, MobScaling.skeletonSpeed(p, true));
             set(mob, Attributes.FOLLOW_RANGE, MobScaling.skeletonFollowRange(p, bm));
         } else if (mob instanceof Skeleton) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.skeletonHealth(p, bm));
+            set(mob, Attributes.MOVEMENT_SPEED, MobScaling.skeletonSpeed(p, false));
             set(mob, Attributes.FOLLOW_RANGE, MobScaling.skeletonFollowRange(p, bm));
         } else if (mob instanceof Creeper) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.creeperHealth(p, bm));

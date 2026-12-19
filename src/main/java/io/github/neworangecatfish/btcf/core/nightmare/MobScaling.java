@@ -17,6 +17,16 @@ public final class MobScaling {
         return 18 + p * 6;
     }
 
+    /** Skeleton walking speed: 0.29 plus 0.005 per stage, wither skeletons 0.3. */
+    public static double skeletonSpeed(int p, boolean wither) {
+        return wither ? 0.3 : 0.29 + p * 0.005;
+    }
+
+    /** Arrow spread of a skeleton: 8, 6, 4, 2 by stage. */
+    public static float arrowSpread(int p) {
+        return 8.0F - p * 2.0F;
+    }
+
     public static double zombieArmor(int p, boolean bloodMoon) {
         return 2.0 + p * (bloodMoon ? 1.5 : 1.0);
     }
