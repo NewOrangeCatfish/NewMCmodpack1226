@@ -71,3 +71,11 @@ Branch `claude/port-recipes` (from `dev`). Tags: (ran) measured, (read) read fro
 - 5 GameTests in `ItemGameTests` (step counts match the formula, results, knit wool colour). Sounds are vanilla stand-ins (inferred); particles and the client hold animation are not done.
 - Audit: an item with an override hook counts as `done` when a GameTest names it, else `needs-playtest`. Totals now: done 1,238, needs-playtest 143, wip 479, missing 449, ported-differently 129, skip 9.
 - Not done here (owner suggestions in `docs/GAPS.md`): infused skull (BTW skull type 5, made from a soul urn, soul flux and a runed skull; no item exists yet, endgame), cement and chocolate milk buckets (need fluids), piles, dung, soap, stump remover and the other BTW item classes.
+
+## Follow-up 6: fluids and cement
+
+- `fluid/BtcfFluids` is the shared fluid base: Forge fluid types, source and flowing fluids for milk and chocolate milk, and the hooks that give the spec blocks `milk_fluid` and `chocolate_milk_fluid` the `LiquidBlock` class. Other threads place milk with `BtcfFluids.MILK_SOURCE.get().defaultFluidState().createLegacyBlock()` (cow squirting, dispensers); the vanilla milk bucket is the bucket of the milk fluid. Flow numbers are water-like (slope distance 2, level drop 1), not BTW's AbstractFluidBlock numbers (unknown).
+- `ChocolateMilkBucketItem`: on a block it pours chocolate milk, in the air it is drunk (nutrition 9, saturation 0.25, clears effects, refused while Hunger is active) and leaves an empty bucket.
+- `cement/CementBlock` and `CementBucketItem`: BTW cement is not a fluid but a spreading block with its own rules (source, pour down to distance 16, spread on floors, dries to stone when its dry time passes 12, ticks every 20 game ticks). BTW keeps distance and dry time in a tile entity; here they are block state properties. Not done: render height by distance, the drying texture, BTW's exact flow-blocking rule (any non-replaceable block blocks it here, inferred).
+- Placed bucket blocks (`placed_*_bucket`) and the falling-entity combine rule are not ported.
+- 4 GameTests in `FluidGameTests` (cement spreads and dries to stone, pours down, chocolate bucket pours, milk fluid flows). Not seen in a client.
