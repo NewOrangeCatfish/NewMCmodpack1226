@@ -46,4 +46,14 @@ public class LogSpikeBlock extends Block {
     public VoxelShape getShape(BlockState s, BlockGetter g, BlockPos pos, CollisionContext c) {
         return SHAPES[s.getValue(FACING).ordinal()];
     }
+
+    @Override
+    public int getFlammability(BlockState s, BlockGetter level, BlockPos pos, Direction face) {
+        return 5;
+    }
+
+    @Override
+    public int getFireSpreadSpeed(BlockState s, BlockGetter level, BlockPos pos, Direction face) {
+        return 5;
+    }
 }

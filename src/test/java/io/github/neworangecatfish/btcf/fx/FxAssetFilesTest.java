@@ -50,4 +50,21 @@ class FxAssetFilesTest {
             assertNotNull(getClass().getResource(n), n);
         }
     }
+
+    @Test
+    void everyEffectIdHasClientCode() throws Exception {
+        String ids = java.nio.file.Files.readString(java.nio.file.Path.of("src/main/java/io/github/neworangecatfish/btcf/fx/BtcfFx.java"));
+        String client = java.nio.file.Files.readString(java.nio.file.Path.of("src/main/java/io/github/neworangecatfish/btcf/fx/client/FxClient.java"));
+        var m = java.util.regex.Pattern.compile("public static final int (\\w+) = (22\\d\\d);").matcher(ids);
+        int n = 0;
+        java.util.Set<String> missing = new java.util.TreeSet<>();
+        while (m.find()) {
+            n++;
+            if (!client.contains("def(BtcfFx." + m.group(1) + ",")) {
+                missing.add(m.group(1));
+            }
+        }
+        assertTrue(n >= 73, "BTW has 74 effects, found " + n);
+        assertEquals(java.util.Set.of(), missing, "effects without client code");
+    }
 }
