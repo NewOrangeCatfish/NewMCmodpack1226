@@ -79,3 +79,10 @@ Branch `claude/port-recipes` (from `dev`). Tags: (ran) measured, (read) read fro
 - `cement/CementBlock` and `CementBucketItem`: BTW cement is not a fluid but a spreading block with its own rules (source, pour down to distance 16, spread on floors, dries to stone when its dry time passes 12, ticks every 20 game ticks). BTW keeps distance and dry time in a tile entity; here they are block state properties. Not done: render height by distance, the drying texture, BTW's exact flow-blocking rule (any non-replaceable block blocks it here, inferred).
 - Placed bucket blocks (`placed_*_bucket`) and the falling-entity combine rule are not ported.
 - 4 GameTests in `FluidGameTests` (cement spreads and dries to stone, pours down, chocolate bucket pours, milk fluid flows). Not seen in a client.
+
+## Follow-up 7: dung and plain piles
+
+- `item/DungItem`: on a sheep it hits for 0 damage (the sheep flinches) and is kept; nothing on other animals (BTW `DungItem.canUseOnEntity`, read). GameTest `dungStartlesSheepOnly`.
+- Dirt, sand and gravel piles are plain materials in BTW (the classes only set name and texture, read), so they need no class; the audit counts them as done.
+- Not done: soul sand pile and the locator piles (emerald and diamond): they spawn a flying `SoulSandEntity` that moves toward the closest spawn location or the Nether fortress and fires the locate achievements. Needs an entity; suggested owner endgame or mobs.
+- ItemGameTests and FluidGameTests run in their own batches: the mob GameTest `squidSecondaryTargetNeedsNightAndSight` picks up any animal within 16 blocks, so a neighbouring test that spawns animals breaks it.

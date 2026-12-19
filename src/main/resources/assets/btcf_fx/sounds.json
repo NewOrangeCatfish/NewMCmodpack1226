@@ -1,0 +1,194 @@
+{
+ "misc.gloom.bite": {
+  "sounds": [
+   "btcf_fx:misc/gloom/bite1",
+   "btcf_fx:misc/gloom/bite2"
+  ]
+ },
+ "misc.soul.scream": {
+  "sounds": [
+   "btcf_fx:misc/soul/scream1",
+   "btcf_fx:misc/soul/scream2",
+   "btcf_fx:misc/soul/scream3",
+   "btcf_fx:misc/soul/scream4",
+   "btcf_fx:misc/soul/scream5"
+  ]
+ },
+ "misc.soul.spread": {
+  "sounds": [
+   "btcf_fx:misc/soul/spread1",
+   "btcf_fx:misc/soul/spread10",
+   "btcf_fx:misc/soul/spread11",
+   "btcf_fx:misc/soul/spread12",
+   "btcf_fx:misc/soul/spread13",
+   "btcf_fx:misc/soul/spread2",
+   "btcf_fx:misc/soul/spread3",
+   "btcf_fx:misc/soul/spread4",
+   "btcf_fx:misc/soul/spread5",
+   "btcf_fx:misc/soul/spread6",
+   "btcf_fx:misc/soul/spread7",
+   "btcf_fx:misc/soul/spread8",
+   "btcf_fx:misc/soul/spread9"
+  ]
+ },
+ "misc.soul.possession_complete": {
+  "sounds": [
+   "btcf_fx:misc/soul/possession_complete"
+  ]
+ },
+ "item.chisel.stone": {
+  "sounds": [
+   "btcf_fx:item/chisel/stone1",
+   "btcf_fx:item/chisel/stone2"
+  ]
+ },
+ "item.chisel.wood": {
+  "sounds": [
+   "btcf_fx:item/chisel/wood1",
+   "btcf_fx:item/chisel/wood2",
+   "btcf_fx:item/chisel/wood3",
+   "btcf_fx:item/chisel/wood4"
+  ]
+ },
+ "item.hoe.till": {
+  "sounds": [
+   "btcf_fx:item/hoe/till1",
+   "btcf_fx:item/hoe/till2",
+   "btcf_fx:item/hoe/till3",
+   "btcf_fx:item/hoe/till4"
+  ]
+ },
+ "block.loom.working": {
+  "sounds": [
+   "btcf_fx:block/loom/working"
+  ]
+ },
+ "block.loom.finished": {
+  "sounds": [
+   "btcf_fx:block/loom/finished1",
+   "btcf_fx:block/loom/finished2"
+  ]
+ },
+ "block.door.open": {
+  "sounds": [
+   "btcf_fx:block/door/open1",
+   "btcf_fx:block/door/open2",
+   "btcf_fx:block/door/open3",
+   "btcf_fx:block/door/open4"
+  ]
+ },
+ "block.door.close": {
+  "sounds": [
+   "btcf_fx:block/door/close1",
+   "btcf_fx:block/door/close2",
+   "btcf_fx:block/door/close3",
+   "btcf_fx:block/door/close4",
+   "btcf_fx:block/door/close5",
+   "btcf_fx:block/door/close6"
+  ]
+ },
+ "block.iron_door.open": {
+  "sounds": [
+   "btcf_fx:block/iron_door/open1",
+   "btcf_fx:block/iron_door/open2",
+   "btcf_fx:block/iron_door/open3",
+   "btcf_fx:block/iron_door/open4"
+  ]
+ },
+ "block.iron_door.close": {
+  "sounds": [
+   "btcf_fx:block/iron_door/close1",
+   "btcf_fx:block/iron_door/close2",
+   "btcf_fx:block/iron_door/close3",
+   "btcf_fx:block/iron_door/close4"
+  ]
+ },
+ "block.trapdoor.open": {
+  "sounds": [
+   "btcf_fx:block/trapdoor/open1",
+   "btcf_fx:block/trapdoor/open2",
+   "btcf_fx:block/trapdoor/open3",
+   "btcf_fx:block/trapdoor/open4",
+   "btcf_fx:block/trapdoor/open5"
+  ]
+ },
+ "block.trapdoor.close": {
+  "sounds": [
+   "btcf_fx:block/trapdoor/close1",
+   "btcf_fx:block/trapdoor/close2",
+   "btcf_fx:block/trapdoor/close3"
+  ]
+ },
+ "block.chest.open": {
+  "sounds": [
+   "btcf_fx:block/chest/open"
+  ]
+ },
+ "block.chest.close": {
+  "sounds": [
+   "btcf_fx:block/chest/close1",
+   "btcf_fx:block/chest/close2",
+   "btcf_fx:block/chest/close3"
+  ]
+ },
+ "entity.itemframe.add_item": {
+  "sounds": [
+   "btcf_fx:entity/itemframe/add_item1",
+   "btcf_fx:entity/itemframe/add_item2",
+   "btcf_fx:entity/itemframe/add_item3",
+   "btcf_fx:entity/itemframe/add_item4"
+  ]
+ },
+ "entity.itemframe.break": {
+  "sounds": [
+   "btcf_fx:entity/itemframe/break1",
+   "btcf_fx:entity/itemframe/break2",
+   "btcf_fx:entity/itemframe/break3"
+  ]
+ },
+ "entity.itemframe.place": {
+  "sounds": [
+   "btcf_fx:entity/itemframe/place1",
+   "btcf_fx:entity/itemframe/place2",
+   "btcf_fx:entity/itemframe/place3",
+   "btcf_fx:entity/itemframe/place4"
+  ]
+ },
+ "entity.itemframe.remove_item": {
+  "sounds": [
+   "btcf_fx:entity/itemframe/remove_item1",
+   "btcf_fx:entity/itemframe/remove_item2",
+   "btcf_fx:entity/itemframe/remove_item3",
+   "btcf_fx:entity/itemframe/remove_item4"
+  ]
+ },
+ "entity.itemframe.rotate_item": {
+  "sounds": [
+   "btcf_fx:entity/itemframe/rotate_item1",
+   "btcf_fx:entity/itemframe/rotate_item2",
+   "btcf_fx:entity/itemframe/rotate_item3",
+   "btcf_fx:entity/itemframe/rotate_item4"
+  ]
+ },
+ "entity.painting.break": {
+  "sounds": [
+   "btcf_fx:entity/painting/break1",
+   "btcf_fx:entity/painting/break2",
+   "btcf_fx:entity/painting/break3"
+  ]
+ },
+ "entity.painting.place": {
+  "sounds": [
+   "btcf_fx:entity/painting/place1",
+   "btcf_fx:entity/painting/place2",
+   "btcf_fx:entity/painting/place3",
+   "btcf_fx:entity/painting/place4"
+  ]
+ },
+ "entity.enderman.change_dimension": {
+  "sounds": [
+   "btcf_fx:entity/enderman/change_dimension1",
+   "btcf_fx:entity/enderman/change_dimension2"
+  ]
+ }
+}

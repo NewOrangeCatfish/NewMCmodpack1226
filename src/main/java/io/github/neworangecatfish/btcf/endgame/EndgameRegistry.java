@@ -113,7 +113,6 @@ public final class EndgameRegistry {
         BtcfItems.overrideFactory("arcane_scroll", ArcaneScrollItem::new);
         BtcfItems.overrideFactory("dynamite", io.github.neworangecatfish.btcf.endgame.explosive.DynamiteItem::new);
         // BTW AxeItemSteel: tool damage 6 = 1 (hand) + 4 (steel tier) + 1.
-        BtcfItems.overrideFactory("steel_axe", p -> new SteelAxeItem(io.github.neworangecatfish.btcf.registry.BtcfTiers.SOULFORGED_STEEL, 1.0F, -3.0F, p));
         // BTW SoulFluxItem: glows like an enchanted item.
         BtcfItems.overrideFactory("soul_flux", p -> new Item(p) {
             @Override

@@ -4,6 +4,9 @@ import io.github.neworangecatfish.btcf.BtcfInfo;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -17,6 +20,7 @@ public final class BtcfMobs {
     private BtcfMobs() {}
 
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, BtcfInfo.MOD_ID);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, BtcfInfo.MOD_ID);
     public static final DeferredRegister<Item> EGGS = DeferredRegister.create(ForgeRegistries.ITEMS, BtcfInfo.MOD_ID);
 
     public static final RegistryObject<EntityType<DireWolf>> DIRE_WOLF = ENTITIES.register("dire_wolf",
@@ -27,6 +31,14 @@ public final class BtcfMobs {
             () -> EntityType.Builder.<SpiderWebProjectile>of(SpiderWebProjectile::new, MobCategory.MISC).sized(0.25F, 0.25F)
                     .clientTrackingRange(4).updateInterval(10).build("btcf:spider_web"));
 
+    private static BlockBehaviour.Properties puddle() {
+        return BlockBehaviour.Properties.of().strength(0.0F, 0.0F).sound(SoundType.SLIME_BLOCK).noOcclusion().replaceable()
+                .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
+    }
+
+    public static final RegistryObject<Block> MILK_PUDDLE = BLOCKS.register("milk_puddle", () -> new MilkPuddleBlock(puddle()));
+    public static final RegistryObject<Block> CHOCOLATE_MILK_PUDDLE = BLOCKS.register("chocolate_milk_puddle", () -> new MilkPuddleBlock(puddle()));
+
     // egg colours from data/mobs.json entity_registry (1841177 / 6770483 and 1847581 / 1775889)
     public static final RegistryObject<Item> DIRE_WOLF_EGG = EGGS.register("dire_wolf_spawn_egg",
             () -> new ForgeSpawnEggItem(DIRE_WOLF, 1841177, 6770483, new Item.Properties()));
@@ -35,6 +47,7 @@ public final class BtcfMobs {
 
     public static void register(IEventBus bus) {
         ENTITIES.register(bus);
+        BLOCKS.register(bus);
         EGGS.register(bus);
         bus.addListener(BtcfMobs::creativeTabs);
     }

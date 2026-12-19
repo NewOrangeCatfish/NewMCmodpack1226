@@ -65,6 +65,7 @@ public final class Grazing {
     /** BTW CowEntity.convertToMooshroom: a cow that grazes mycelium turns into a mooshroom (health, age and name kept). */
     public static void convertToMooshroom(net.minecraft.world.entity.animal.Cow cow) {
         if (cow.level() instanceof net.minecraft.server.level.ServerLevel level && cow.isAlive()) {
+            io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.COW_TO_MOOSHROOM, cow.getX(), cow.getY() + 1.0, cow.getZ(), cow.isBaby() ? 1 : 0);
             cow.convertTo(net.minecraft.world.entity.EntityType.MOOSHROOM, true);
         }
     }

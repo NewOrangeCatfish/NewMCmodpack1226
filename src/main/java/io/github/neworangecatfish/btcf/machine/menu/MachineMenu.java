@@ -28,16 +28,15 @@ public class MachineMenu extends AbstractContainerMenu {
         this.container = container;
         container.startOpen(inv.player);
         for (int i = 0; i < kind.size; i++) {
-            addSlot(new MachineSlot(container, i, 8 + (i % 9) * 18, 18 + (i / 9) * 18, kind.slotLimit.applyAsInt(i)));
+            addSlot(new MachineSlot(container, i, kind.slotX(i), kind.slotY(i), kind.slotLimit.applyAsInt(i)));
         }
-        int yOffset = (kind.rows() - 4) * 18;
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 103 + row * 18 + yOffset));
+                addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, kind.inventoryY() + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inv, col, 8 + col * 18, 161 + yOffset));
+            addSlot(new Slot(inv, col, 8 + col * 18, kind.hotbarY()));
         }
     }
 

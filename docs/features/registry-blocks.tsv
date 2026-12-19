@@ -188,7 +188,7 @@ wip	upperStrataPlacedStone	net.minecraft.class_197
 ported-differently	midStrataPlacedStone	net.minecraft.class_197
 wip	deepStrataPlacedStone	net.minecraft.class_197
 wip	whiteStonePlacedStone	net.minecraft.class_197
-wip	workStump	net.minecraft.class_197
+done	workStump	net.minecraft.class_197
 done	wickerBasket	btw.block.blocks.WickerBasketBlock
 done	oakLogSpike	btw.block.blocks.LogSpikeBlock
 done	spruceLogSpike	btw.block.blocks.LogSpikeBlock
