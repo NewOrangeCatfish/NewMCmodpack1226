@@ -110,6 +110,10 @@ public final class LogChewing {
             if (isChiselLevel2(tool)) {
                 tool.hurtAndBreak(STUMP_CHISEL_DAMAGE - 1, player, p -> p.broadcastBreakEvent(net.minecraft.world.InteractionHand.MAIN_HAND));
             }
+        } else if (b instanceof CharredStumpBlock && state.getValue(CharredStumpBlock.DAMAGE) < 3) {
+            level.setBlock(pos, state.setValue(CharredStumpBlock.DAMAGE, state.getValue(CharredStumpBlock.DAMAGE) + 1), 3);
+            level.playSound(null, pos, SoundType.GRAVEL.getHitSound(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 0.9F);
+            handled = true;
         } else if (b instanceof ChewedLogBlock) {
             chewStep(level, pos, state);
             handled = true;
@@ -134,7 +138,8 @@ public final class LogChewing {
     /** A stump hit by a tool that cannot harvest it: a chisel shapes a work stump, anything else chews it. */
     public static void stumpHit(Level level, BlockPos pos, int wood, ItemStack tool) {
         if (isChiselLevel2(tool)) {
-            level.setBlock(pos, BtcfBlocks.get("work_stump").defaultBlockState().setValue(WorkStumpBlock.FINISHED, false), 3);
+            level.setBlock(pos, BtcfBlocks.get("work_stump").defaultBlockState().setValue(WorkStumpBlock.FINISHED, false)
+                    .setValue(WorkStumpBlock.WOOD, wood), 3);
             level.playSound(null, pos, SoundType.WOOD.getHitSound(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
             return;
         }
@@ -194,6 +199,7 @@ public final class LogChewing {
     }
 
     public static void workStump(Level level, BlockPos pos, BlockState state, ItemStack tool, Player player) {
+        int wood = state.getValue(WorkStumpBlock.WOOD);
         if (!state.getValue(WorkStumpBlock.FINISHED) && isChiselLevel2(tool)) {
             level.setBlock(pos, state.setValue(WorkStumpBlock.FINISHED, true), 3);
             if (player instanceof net.minecraft.server.level.ServerPlayer sp) { // achievement hook (docs/advancement-events.md)
@@ -203,10 +209,15 @@ public final class LogChewing {
             level.playSound(null, pos, SoundType.WOOD.getHitSound(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.2F);
             return;
         }
-        BlockState chewedStump = BtcfBlocks.get("oak_chewed_log").defaultBlockState().setValue(ChewedLogBlock.STUMP, true);
+        BlockState chewedStump = BtcfBlocks.get(WOODS[wood] + "_chewed_log").defaultBlockState().setValue(ChewedLogBlock.STUMP, true);
         level.setBlock(pos, chewedStump, 3);
-        Block.popResource(level, pos, new ItemStack(item("oak_bark")));
+        Block.popResource(level, pos, new ItemStack(item(WOODS[wood] + "_bark")));
         level.playSound(null, pos, SoundType.WOOD.getBreakSound(), net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 0.8F);
+    }
+
+    /** BTW {@code onDestroyedByFire}: a stump that burns becomes a charred stump (damage kept). */
+    public static void charr(Level level, BlockPos pos, int damage) {
+        level.setBlock(pos, BtcfBlocks.get("charred_stump").defaultBlockState().setValue(CharredStumpBlock.DAMAGE, damage), 3);
     }
 
     /** Called by the registry setup. */
@@ -220,5 +231,6 @@ public final class LogChewing {
         BtcfBlocks.overrideFactory("birch_log_spike", LogSpikeBlock::new);
         BtcfBlocks.overrideFactory("jungle_log_spike", LogSpikeBlock::new);
         BtcfBlocks.overrideFactory("work_stump", WorkStumpBlock::new);
+        BtcfBlocks.overrideFactory("charred_stump", CharredStumpBlock::new);
     }
 }

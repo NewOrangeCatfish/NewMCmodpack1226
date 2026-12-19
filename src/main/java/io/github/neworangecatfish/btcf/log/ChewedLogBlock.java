@@ -24,14 +24,15 @@ public class ChewedLogBlock extends Block {
     public static final BooleanProperty JOIN_POS = BooleanProperty.create("join_pos");
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
 
-    private static final VoxelShape[][] SHAPES = new VoxelShape[3][4]; // [axis ordinal][damage]
+    private static final VoxelShape[] SHAPES = new VoxelShape[3 * 4 * 4]; // [axis][damage][join_neg * 2 + join_pos]
 
     static {
-        for (int d = 0; d < 4; d++) {
-            double g = 1.0 + d; // pixels
-            SHAPES[0][d] = Block.box(0, g, g, 16, 16 - g, 16 - g);
-            SHAPES[1][d] = Block.box(g, 0, g, 16 - g, 16, 16 - g);
-            SHAPES[2][d] = Block.box(g, g, 0, 16 - g, 16 - g, 16);
+        for (Direction.Axis axis : Direction.Axis.values()) {
+            for (int d = 0; d < 4; d++) {
+                for (int j = 0; j < 4; j++) {
+                    SHAPES[(axis.ordinal() * 4 + d) * 4 + j] = ChewedLogShapes.shape(axis, ChewedLogShapes.boxes(d, (j & 2) != 0, (j & 1) != 0));
+                }
+            }
         }
     }
 
@@ -76,7 +77,8 @@ public class ChewedLogBlock extends Block {
 
     @Override
     public VoxelShape getShape(BlockState s, BlockGetter g, BlockPos pos, CollisionContext c) {
-        return SHAPES[s.getValue(AXIS).ordinal()][s.getValue(DAMAGE)];
+        int j = (s.getValue(JOIN_NEG) ? 2 : 0) | (s.getValue(JOIN_POS) ? 1 : 0);
+        return SHAPES[(s.getValue(AXIS).ordinal() * 4 + s.getValue(DAMAGE)) * 4 + j];
     }
 
     @Override
@@ -87,5 +89,22 @@ public class ChewedLogBlock extends Block {
     @Override
     public void neighborChanged(BlockState s, Level level, BlockPos pos, Block block, BlockPos from, boolean moving) {
         if (!level.isClientSide) LogChewing.turnToSpikeIfOpen(level, pos, s);
+    }
+
+    @Override
+    public int getFlammability(BlockState s, BlockGetter level, BlockPos pos, Direction face) {
+        return 5;
+    }
+
+    @Override
+    public int getFireSpreadSpeed(BlockState s, BlockGetter level, BlockPos pos, Direction face) {
+        return 5;
+    }
+
+    /** BTW {@code onDestroyedByFire}: a burnt stump keeps its damage and becomes a charred stump. */
+    @Override
+    public void onCaughtFire(BlockState s, Level level, BlockPos pos, @javax.annotation.Nullable Direction face,
+                             @javax.annotation.Nullable net.minecraft.world.entity.LivingEntity igniter) {
+        if (s.getValue(STUMP)) LogChewing.charr(level, pos, s.getValue(DAMAGE));
     }
 }
