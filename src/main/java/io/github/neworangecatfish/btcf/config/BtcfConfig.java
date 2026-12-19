@@ -52,6 +52,7 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_EXTRA_ARMOR;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_DARK_STORMY_NIGHT;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_NO_HIT;
+    private static final ForgeConfigSpec.BooleanValue MEA_ENABLED;
     private static final ForgeConfigSpec.BooleanValue ENABLE_LOCAL_CHAT;
     private static final ForgeConfigSpec.IntValue LOCAL_CHAT_RANGE;
 
@@ -129,6 +130,10 @@ public final class BtcfConfig {
         NIGHTMARE_NO_HIT = s.comment("Nightmare Mode challenge NoHit: every player has half a heart, so any hit kills.")
                 .define("no-hit", false);
         s.pop();
+        s.push("mea");
+        MEA_ENABLED = s.comment("Mobs Enhancement Addon rules (after M.E.A. by Pot_Tx, MIT): lower base health that rises with the Nether and Wither, tool reach, smarter creepers, skeletons, spiders, ghasts, silverfish and magma cubes. Off by default.")
+                .define("enabled", false);
+        s.pop();
         SERVER_SPEC = s.build();
     }
 
@@ -174,6 +179,7 @@ public final class BtcfConfig {
     public static boolean nightmareTotalEclipse() { return read(NIGHTMARE_TOTAL_ECLIPSE, () -> false); }
     public static boolean nightmarePerfectStart() { return read(NIGHTMARE_PERFECT_START, () -> false); }
     public static boolean nightmareDarkStormyNight() { return read(NIGHTMARE_DARK_STORMY_NIGHT, () -> false); }
+    public static boolean meaEnabled() { return read(MEA_ENABLED, () -> false); }
     public static boolean nightmareNoHit() { return read(NIGHTMARE_NO_HIT, () -> false); }
     public static boolean nightmareExtraArmor() { return read(NIGHTMARE_EXTRA_ARMOR, () -> false); }
     public static boolean nightmareBloodmare() { return read(NIGHTMARE_BLOODMARE, () -> false); }
