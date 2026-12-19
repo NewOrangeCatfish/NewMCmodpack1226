@@ -47,6 +47,7 @@ public final class ArrowDispensers {
         Arrow arrow = new Arrow(level, pos.x(), pos.y(), pos.z());
         arrow.pickup = AbstractArrow.Pickup.ALLOWED;
         arrow.setBaseDamage(arrow.getBaseDamage() * ArrowItems.BROADHEAD_DAMAGE);
+        arrow.addTag(ArrowItems.BROADHEAD_TAG);
         return arrow;
     }
 

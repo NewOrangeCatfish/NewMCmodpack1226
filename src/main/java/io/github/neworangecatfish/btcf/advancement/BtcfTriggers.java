@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.advancements.Advancement;
@@ -153,7 +154,11 @@ public final class BtcfTriggers {
         }
 
         public void trigger(ServerPlayer player, ItemStack stack) {
-            trigger(player, inst -> inst.matches(player, stack));
+            // The inventory scan fires this for every stack every second, and a player has a hundred or more open
+            // criteria. The id string and the tag answers do not depend on the criterion, so work them out once.
+            String id = itemId(stack);
+            Map<String, Boolean> tags = new HashMap<>(4);
+            trigger(player, inst -> inst.matches(player, stack, id, tags));
         }
 
         public static final class Instance extends AbstractCriterionTriggerInstance {
@@ -168,6 +173,12 @@ public final class BtcfTriggers {
 
             boolean matches(ServerPlayer player, ItemStack stack) {
                 return !stack.isEmpty() && stackMatches(item, stack) && prerequisitesDone(player, requires);
+            }
+
+            boolean matches(ServerPlayer player, ItemStack stack, String id, Map<String, Boolean> tagAnswers) {
+                return !stack.isEmpty()
+                        && item.matches(id, tag -> tagAnswers.computeIfAbsent(tag, t -> stack.is(TagKey.create(Registries.ITEM, new ResourceLocation(t)))))
+                        && prerequisitesDone(player, requires);
             }
 
             @Override

@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.torch;
 
+import io.github.neworangecatfish.btcf.misc.BuildPermission;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -16,6 +17,7 @@ public final class TorchEvents {
         var level = event.getLevel();
         var pos = event.getPos();
         if (!TorchPairs.isUnlit(level.getBlockState(pos))) return;
+        if (!BuildPermission.mayUse(event.getEntity(), pos, event.getFace(), stack)) return;
         if (!level.isClientSide) {
             TorchPairs.ignite(level, pos);
             level.playSound(null, pos, SoundEvents.GHAST_SHOOT, SoundSource.BLOCKS, 1.0F, level.random.nextFloat() * 0.4F + 0.8F);

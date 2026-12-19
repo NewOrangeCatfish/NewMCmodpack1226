@@ -20,6 +20,12 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "src", "main", "resources")
 
+WOOD_TYPES = ["oak", "spruce", "birch", "jungle", "blood_wood"]
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+from recipes.idmap import OVERRIDES as ID_OVERRIDES  # BTW name#meta -> registry id, shared with the recipe generator
+
+DYE_COLORS = ["black", "red", "green", "brown", "blue", "purple", "cyan", "light_gray", "gray", "pink", "lime",
+              "yellow", "light_blue", "magenta", "orange", "white"]
 WOOL_COLORS = ["white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
                "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"]
 # 1.6.4 item name (Yarn constant, lower case) -> 1.20.1 item id. Names that are the same are listed too, so a typo fails.
@@ -99,7 +105,15 @@ def item_id(slot):
         extra["enchantment"] = mc(slot["enchantment"])
         return "btcf:arcane_scroll", extra
     if name in ("candle", "woolKnit"):
-        return "btcf:" + snake(name) + "_" + WOOL_COLORS[meta_color(meta)], extra
+        # registry ids are <colour>_candle and <colour>_knit_wool (same names the recipe generator uses)
+        # knit wool is numbered in dye order, candles in block colour order (see tools/recipes/idmap.py)
+        palette = DYE_COLORS if name == "woolKnit" else WOOL_COLORS
+        colour = meta["color"] if isinstance(meta, dict) and meta.get("color") in WOOL_COLORS else palette[meta_color(meta)]
+        return "btcf:" + colour + ("_candle" if name == "candle" else "_knit_wool"), extra
+    if name == "bark" and isinstance(meta, int) and 0 <= meta < len(WOOD_TYPES):
+        return "btcf:" + WOOD_TYPES[meta] + "_bark", extra
+    if name in ID_OVERRIDES or "%s#%s" % (name, meta) in ID_OVERRIDES:
+        return ID_OVERRIDES.get("%s#%s" % (name, meta)) or ID_OVERRIDES[name], extra
     if name in ("aestheticOpaque", "aestheticVegetation", "bark"):
         extra["btw_meta"] = meta
         return "btcf:" + snake(name), extra

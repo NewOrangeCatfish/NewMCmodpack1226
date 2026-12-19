@@ -1,55 +1,11 @@
 {
  "values": [
   {
-   "id": "btcf:white_wool_piece",
+   "id": "btcf:black_wool_piece",
    "required": false
   },
   {
-   "id": "btcf:orange_wool_piece",
-   "required": false
-  },
-  {
-   "id": "btcf:magenta_wool_piece",
-   "required": false
-  },
-  {
-   "id": "btcf:light_blue_wool_piece",
-   "required": false
-  },
-  {
-   "id": "btcf:yellow_wool_piece",
-   "required": false
-  },
-  {
-   "id": "btcf:lime_wool_piece",
-   "required": false
-  },
-  {
-   "id": "btcf:pink_wool_piece",
-   "required": false
-  },
-  {
-   "id": "btcf:gray_wool_piece",
-   "required": false
-  },
-  {
-   "id": "btcf:light_gray_wool_piece",
-   "required": false
-  },
-  {
-   "id": "btcf:cyan_wool_piece",
-   "required": false
-  },
-  {
-   "id": "btcf:purple_wool_piece",
-   "required": false
-  },
-  {
-   "id": "btcf:blue_wool_piece",
-   "required": false
-  },
-  {
-   "id": "btcf:brown_wool_piece",
+   "id": "btcf:red_wool_piece",
    "required": false
   },
   {
@@ -57,7 +13,51 @@
    "required": false
   },
   {
-   "id": "btcf:red_wool_piece",
+   "id": "btcf:brown_wool_piece",
+   "required": false
+  },
+  {
+   "id": "btcf:blue_wool_piece",
+   "required": false
+  },
+  {
+   "id": "btcf:purple_wool_piece",
+   "required": false
+  },
+  {
+   "id": "btcf:cyan_wool_piece",
+   "required": false
+  },
+  {
+   "id": "btcf:light_gray_wool_piece",
+   "required": false
+  },
+  {
+   "id": "btcf:gray_wool_piece",
+   "required": false
+  },
+  {
+   "id": "btcf:pink_wool_piece",
+   "required": false
+  },
+  {
+   "id": "btcf:lime_wool_piece",
+   "required": false
+  },
+  {
+   "id": "btcf:yellow_wool_piece",
+   "required": false
+  },
+  {
+   "id": "btcf:light_blue_wool_piece",
+   "required": false
+  },
+  {
+   "id": "btcf:magenta_wool_piece",
+   "required": false
+  },
+  {
+   "id": "btcf:orange_wool_piece",
    "required": false
   }
  ]

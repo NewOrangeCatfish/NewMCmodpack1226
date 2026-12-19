@@ -46,33 +46,33 @@ public final class BtcfConfig {
     static {
         ForgeConfigSpec.Builder c = new ForgeConfigSpec.Builder();
         c.push("general");
-        HARDCORE_BUOY = c.comment("Hardcore buoy: players float in water without swimming (BTW general.hardcore-buoy).")
+        HARDCORE_BUOY = c.comment("Hardcore buoy: btcf items that BTW does not mark buoyant sink in water, neutral ones hang (BTW general.hardcore-buoy). Off: vanilla item floating.")
                 .define("hardcore-buoy", true);
         DISABLE_END_TEXT = c.comment("Skip the vanilla End poem and credits (BTW general.disable-end-text).")
                 .define("disable-end-text", true);
         DISABLE_GEAR_BOX_POWER_DRAIN = c.comment("Gear boxes do not drain mechanical power (BTW general.disable-gear-box-power-drain).")
                 .define("disable-gear-box-power-drain", false);
-        INCREASE_GHAST_SPAWNS = c.comment("More ghasts spawn in the Nether (BTW general.increase-ghast-spawns).")
+        INCREASE_GHAST_SPAWNS = c.comment("About three times as many ghasts in the Nether: spawn weight x3 and an easier spawn roll (BTW general.increase-ghast-spawns; factor inferred).")
                 .define("increase-ghast-spawns", false);
         INCREASE_LARGE_BIOME_HCS = c.comment("Hardcore spawn radius is multiplied by 4 on large-biome worlds (BTW general.increase-large-biome-HCS).")
                 .define("increase-large-biome-HCS", true);
-        ENABLE_SNOW_REWORK = c.comment("Snow rework: snow layers pile and melt differently (BTW general.enable-snow-rework).")
+        ENABLE_SNOW_REWORK = c.comment("Snow rework: snow layers pile up while it snows and melt one layer at a time in light; off = vanilla whole-block melt (BTW general.enable-snow-rework).")
                 .define("enable-snow-rework", false);
         c.pop();
         COMMON_SPEC = c.build();
 
         ForgeConfigSpec.Builder cl = new ForgeConfigSpec.Builder();
         cl.push("client");
-        USE_HARDCORE_HEARTS_IN_SURVIVAL = cl.comment("Draw hardcore hearts in survival mode (BTW client.use-hardcore-hearts-in-survival).")
+        USE_HARDCORE_HEARTS_IN_SURVIVAL = cl.comment("Draw hardcore hearts in survival mode too, not only in hardcore worlds (BTW client.use-hardcore-hearts-in-survival).")
                 .define("use-hardcore-hearts-in-survival", true);
-        NAUSEA_STRENGTH = cl.comment("Strength of the nausea screen wobble, 0 = off (BTW client.nausea-strength; range 0 to 10 inferred).")
+        NAUSEA_STRENGTH = cl.comment("Strength of the nausea screen wobble, 0 = off, 3 = vanilla, 10 about 3.3 times (BTW client.nausea-strength; range and scale inferred).")
                 .defineInRange("nausea-strength", 3, 0, 10);
         cl.pop();
         CLIENT_SPEC = cl.build();
 
         ForgeConfigSpec.Builder s = new ForgeConfigSpec.Builder();
         s.push("server");
-        ENABLE_HARDCORE_PLAYER_NAMES = s.comment("Hardcore player names mode (BTW server.enable-hardcore-player-names; 0 to 2 inferred).")
+        ENABLE_HARDCORE_PLAYER_NAMES = s.comment("Hardcore player names mode: 0 = vanilla name tags, 1 and 2 hide the name tag over other players (BTW server.enable-hardcore-player-names; 0 to 2 inferred).")
                 .defineInRange("enable-hardcore-player-names", 2, 0, 2);
         INITIAL_SPAWN_IS_HARDCORE = s.comment("The first spawn of a player already uses hardcore spawn rules (BTW server.initial-spawn-is-hardcore).")
                 .define("initial-spawn-is-hardcore", false);

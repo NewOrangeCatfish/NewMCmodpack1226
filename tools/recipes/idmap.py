@@ -388,7 +388,10 @@ class IdMap:
             if name == "candle" and m == 16:
                 return self._ref("btcf:candle")
             if 0 <= m <= 15:
-                return self._ref("btcf:" + COLORED[name].format(c=WOOL[m]))
+                # wool pieces and knit wool are items: BTW numbers them in dye order (0 black ... 15 white; read from the
+                # dye recipes: black dye + meta 15 gives meta 0). Slabs and candles use the block order.
+                palette = DYE if name in ("wool", "woolKnit") else WOOL
+                return self._ref("btcf:" + COLORED[name].format(c=palette[m]))
         if name == "arcaneScroll":
             return self._ref("btcf:arcane_scroll", nbt=None if m == ANY else f"{{Scroll:{m}}}")
         if re.fullmatch(r"(oak|spruce|birch|jungle)Sapling", name):

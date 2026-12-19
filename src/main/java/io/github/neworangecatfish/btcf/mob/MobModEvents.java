@@ -78,7 +78,8 @@ public final class MobModEvents {
 
     @SubscribeEvent
     public static void spawnPlacements(SpawnPlacementRegisterEvent event) {
-        event.register(BtcfMobs.JUNGLE_SPIDER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING,
+        event.register(BtcfMobs.JUNGLE_SPIDER.get(), SpawnPlacements.Type.NO_RESTRICTIONS, // ON_GROUND would reject leaves (isValidSpawn) before our rule runs
+                 Heightmap.Types.MOTION_BLOCKING,
                 JungleSpider::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 
