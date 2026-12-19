@@ -123,7 +123,6 @@ public final class MachineRegistry {
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
         modBus.addListener(MachineRegistry::fillTabs);
-        modBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) -> e.enqueueWork(DispenserRules::registerArrowBehaviours));
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(PistonPacking::onPistonPost);
     }
 

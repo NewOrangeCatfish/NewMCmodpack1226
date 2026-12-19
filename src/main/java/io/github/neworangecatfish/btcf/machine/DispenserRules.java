@@ -5,14 +5,7 @@ import io.github.neworangecatfish.btcf.endgame.soul.Possession;
 import io.github.neworangecatfish.btcf.machine.entity.BlockDispenserBlockEntity;
 import java.util.ArrayList;
 import java.util.List;
-import io.github.neworangecatfish.btcf.item.ArrowItems;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Position;
-import net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.projectile.Arrow;
-import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.level.Level;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockSourceImpl;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
@@ -62,35 +55,6 @@ public final class DispenserRules {
     }
 
     // ------------------------------------------------------------------ throwing
-
-    /**
-     * BTW registers dispenser behaviours for its broadhead and rotten arrows (BTWDispenserBehaviorManager); the vanilla
-     * dispenser and the block dispenser both shoot them through the vanilla registry. Soul urn and mortar are registered by
-     * the end game and cooking code, dynamite and the mining charge do not exist yet.
-     */
-    public static void registerArrowBehaviours() {
-        arrowBehaviour("rotten_arrow", arrow -> {
-            arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
-            arrow.addTag(ArrowItems.ROTTEN_TAG);
-        });
-        arrowBehaviour("broadhead_arrow", arrow -> arrow.setBaseDamage(arrow.getBaseDamage() * ArrowItems.BROADHEAD_DAMAGE));
-    }
-
-    private static void arrowBehaviour(String id, java.util.function.Consumer<Arrow> tune) {
-        Item item = BuiltInRegistries.ITEM.get(new ResourceLocation("btcf", id));
-        if (item == net.minecraft.world.item.Items.AIR) {
-            return;
-        }
-        DispenserBlock.registerBehavior(item, new AbstractProjectileDispenseBehavior() {
-            @Override
-            protected Projectile getProjectile(Level level, Position pos, ItemStack stack) {
-                Arrow arrow = new Arrow(level, pos.x(), pos.y(), pos.z());
-                arrow.pickup = AbstractArrow.Pickup.ALLOWED;
-                tune.accept(arrow);
-                return arrow;
-            }
-        });
-    }
 
     /**
      * Fires a whitelisted non-block item (eggs, snowballs, arrows, potions, soul urn, dynamite...) the way the vanilla
