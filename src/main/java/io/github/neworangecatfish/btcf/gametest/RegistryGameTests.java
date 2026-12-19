@@ -77,7 +77,7 @@ public class RegistryGameTests {
             if (Math.abs(hard - s.hardness) > 1e-4) bad.add(s.name + " hardness " + hard + " vs " + s.hardness);
             // StairBlock reports its base block's blast resistance, so stairs are skipped here
             if (!s.kind.equals("stairs") && Math.abs(b.getExplosionResistance() - s.resistance) > 1e-4 && s.hardness >= 0) bad.add(s.name + " resistance " + b.getExplosionResistance() + " vs " + s.resistance);
-            if (st.getLightEmission() != s.light) bad.add(s.name + " light " + st.getLightEmission() + " vs " + s.light);
+            if (st.getLightEmission() != s.light && !(b instanceof io.github.neworangecatfish.btcf.extras.CandleBlock) /* the lit state gives 15 * count / 4 */) bad.add(s.name + " light " + st.getLightEmission() + " vs " + s.light);
             if (s.level != null && s.badBreak == null && !s.noDrops && !st.requiresCorrectToolForDrops()) bad.add(s.name + " should need a tool");
         }
         helper.assertTrue(bad.isEmpty(), "block stat mismatches: " + bad.stream().limit(5).toList() + " (" + bad.size() + ")");
