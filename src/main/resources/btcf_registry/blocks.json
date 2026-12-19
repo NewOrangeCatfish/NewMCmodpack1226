@@ -60,7 +60,7 @@
   "midStrataStoneBrickStairs",
   "midStrataStoneStairs"
  ],
- "count": 439,
+ "count": 444,
  "blocks": [
   {
    "name": "sand_and_gravel_slab",
@@ -2466,6 +2466,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
+   "no_drops": true,
    "texture_resolved": "btcf:block/charred_stump"
   },
   {
@@ -6607,6 +6608,131 @@
    "drops_todo": true,
    "extra": true,
    "texture_resolved": "minecraft:block/mycelium_side"
+  },
+  {
+   "name": "infested_cobbled_deepslate",
+   "bw": null,
+   "id16": 1114,
+   "kind": "full",
+   "hardness": 1.5,
+   "resistance": 1.5,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": null,
+   "random_ticks": true,
+   "display": "Infested Cobbled Deepslate",
+   "tab": null,
+   "hidden": true,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "no_drops": true,
+   "texture_resolved": "minecraft:block/cobbled_deepslate"
+  },
+  {
+   "name": "infested_deepslate_bricks",
+   "bw": null,
+   "id16": 1114,
+   "kind": "full",
+   "hardness": 1.5,
+   "resistance": 1.5,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": null,
+   "random_ticks": true,
+   "display": "Infested Deepslate Bricks",
+   "tab": null,
+   "hidden": true,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "no_drops": true,
+   "texture_resolved": "minecraft:block/deepslate_bricks"
+  },
+  {
+   "name": "infested_cracked_deepslate_bricks",
+   "bw": null,
+   "id16": 1114,
+   "kind": "full",
+   "hardness": 1.5,
+   "resistance": 1.5,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": null,
+   "random_ticks": true,
+   "display": "Infested Cracked Deepslate Bricks",
+   "tab": null,
+   "hidden": true,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "no_drops": true,
+   "texture_resolved": "minecraft:block/cracked_deepslate_bricks"
+  },
+  {
+   "name": "infested_chiseled_deepslate",
+   "bw": null,
+   "id16": 1114,
+   "kind": "full",
+   "hardness": 1.5,
+   "resistance": 1.5,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": null,
+   "random_ticks": true,
+   "display": "Infested Chiseled Deepslate Bricks",
+   "tab": null,
+   "hidden": true,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "no_drops": true,
+   "texture_resolved": "minecraft:block/chiseled_deepslate"
+  },
+  {
+   "name": "infested_mossy_deepslate_bricks",
+   "bw": null,
+   "id16": 1114,
+   "kind": "full",
+   "hardness": 1.5,
+   "resistance": 1.5,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": null,
+   "random_ticks": true,
+   "display": "Infested Mossy Deepslate Bricks",
+   "tab": null,
+   "hidden": true,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "no_drops": true,
+   "texture_resolved": "btcf:block/stonebrick_mossy_strata_2"
   },
   {
    "name": "companion_slab",

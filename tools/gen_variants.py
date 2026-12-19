@@ -99,6 +99,14 @@ def block_variants():
     # sparse mycelium: mycelium that has not grown in (BTW mycelium metadata 1); spreads onto loose dirt, grows into mycelium
     v.append(V("sparse_mycelium", "myceliumSlab", ("minecraft:mycelium_side", "sparse_mycelium", "minecraft:dirt"), kind="full"))
 
+    # infested deepslate (Decision 4: BTW's infested mid strata blocks are deepslate; vanilla has only infested_deepslate)
+    for n, t in (("infested_cobbled_deepslate", "minecraft:cobbled_deepslate"),
+                 ("infested_deepslate_bricks", "minecraft:deepslate_bricks"),
+                 ("infested_cracked_deepslate_bricks", "minecraft:cracked_deepslate_bricks"),
+                 ("infested_chiseled_deepslate", "minecraft:chiseled_deepslate"),
+                 ("infested_mossy_deepslate_bricks", "stonebrick_mossy_strata_2")):
+        v.append(V(n, "infestedStone", t, display="Infested Chiseled Deepslate Bricks" if n == "infested_chiseled_deepslate" else None))
+
     # companion cube slab, dirt/sand/gravel slabs the recipes name
     v.append(V("companion_slab", "dirtSlab", "minecraft:white_wool", kind="slab"))
     v.append(V("dirt_slab_packed", "dirtSlab", "packed_earth", kind="slab"))

@@ -223,9 +223,9 @@ done	Vanilla Items Renamed	item.fermentedSpiderEye.name	Venom Sac	mobs-world
 done	Vanilla Items Renamed	item.dyePowder.brown.name	Cocoa Powder	farming-food
 done	Vanilla Items Renamed	item.skull.wither.name	Runed Skull	nether-end-magic
 missing	Vanilla Items Renamed	item.skull.infused.name	Infused Skull	nether-end-magic
-missing	Vanilla Items Renamed	item.wheat.name	Old Wheat	farming-food
-missing	Vanilla Items Renamed	item.seeds.name	Old Seeds	farming-food
-missing	Vanilla Items Renamed	item.carrots.name	Old Carrot	farming-food
+skip	Vanilla Items Renamed	item.wheat.name	Old Wheat	farming-food
+skip	Vanilla Items Renamed	item.seeds.name	Old Seeds	farming-food
+skip	Vanilla Items Renamed	item.carrots.name	Old Carrot	farming-food
 done	Vanilla Items Renamed	item.fishRaw.name	Raw Fish	farming-food
 done	Vanilla Items Renamed	item.fishCooked.name	Cooked Fish	farming-food
 done	Vanilla Items Renamed	item.shears.name	Iron Shears	tools-weapons-armor

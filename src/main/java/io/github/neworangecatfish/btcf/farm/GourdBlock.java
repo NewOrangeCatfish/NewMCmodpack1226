@@ -11,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -41,17 +40,24 @@ public class GourdBlock extends FallingBlock {
     @Override
     public void onLand(Level level, BlockPos pos, BlockState state, BlockState replaced, FallingBlockEntity entity) {
         if (level.isClientSide) return;
-        float fall = entity.fallDistance;
-        int dmg = (int) Math.floor(fall - 1.0F);
-        if (dmg > 0) {
+        boolean water = replaced.getFluidState().is(net.minecraft.tags.FluidTags.WATER);
+        landed(level, pos, entity.fallDistance, entity, burstItem.get(), burstCount, water);
+    }
+
+    /**
+     * The landing rule shared by gourds and the vanilla melon: things under the block take 1 damage after a fall over 1 block,
+     * and the block bursts into {@code count} of the item with chance floor(fall - 5) in 10, never into water.
+     */
+    public static void landed(Level level, BlockPos pos, float fall, net.minecraft.world.entity.Entity cause, Item item, int count, boolean water) {
+        if (level.isClientSide) return;
+        if ((int) Math.floor(fall - 1.0F) > 0) {
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos))) {
-                e.hurt(level.damageSources().fallingBlock(entity), 1.0F);
+                e.hurt(level.damageSources().fallingBlock(cause), 1.0F);
             }
         }
-        FluidState fluid = replaced.getFluidState();
-        boolean water = fluid.is(net.minecraft.tags.FluidTags.WATER) || level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER);
+        water = water || level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER);
         if (!water && level.random.nextInt(10) < burstChanceTenths(fall)) {
-            burst(level, pos);
+            burst(level, pos, item, count);
         } else {
             level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F);
         }
