@@ -22,6 +22,8 @@ BAD_BREAK = {
     # stone
     "white_stone_block": [("white_stone", 5), ("gravel_pile", 1)],            # (read) 5 white stone, gravel count inferred
     "mossy_white_cobble": [("white_stone", 6)],                               # (read) x6
+    # (read) MossyCobblestoneBlock drops 6 stone pieces per strata; the mid strata piece id is inferred
+    "mossy_cobbled_deepslate": [("stone_piece", 6)], "deep_strata_mossy_cobblestone": [("deep_strata_stone_piece", 6)],
     "white_stone_slab": [("loose_white_cobble_slab", 1)],                      # (inferred) count
     "cobblestone_slab": [("loose_cobblestone_slab", 1)], "stone_slab": [("loose_cobblestone_slab", 1)],
     "stone_brick_slab": [("loose_stone_brick_slab", 1)],
@@ -138,7 +140,8 @@ SINGLE_PLANTS = {"hemp_crop": {"tex": "hemp_top", "drops": [("hemp", 1, None), (
 
 # farmland drops loose dirt with the right tool (BTW), dirt piles otherwise
 DROP_ITEM_OVERRIDE = {"farmland": "loose_dirt", "fertilized_farmland": "loose_dirt", "legacy_fertilized_farmland": "loose_dirt",
-                      "sparse_mycelium": "minecraft:dirt"}  # BTW sparse mycelium drops plain dirt
+                      "sparse_mycelium": "minecraft:dirt",
+                      "deep_strata_cobblestone": "loose_deep_strata_cobblestone"}  # BTW CobblestoneBlock drops the loose block of its strata  # BTW sparse mycelium drops plain dirt
 
 # saplings (BTW SaplingBlock): 8 growth stages shown with 4 textures, always drop themselves (also when young)
 _SAPLING_STAGE_TEX = [0, 0, 0, 1, 1, 2, 2, 3]

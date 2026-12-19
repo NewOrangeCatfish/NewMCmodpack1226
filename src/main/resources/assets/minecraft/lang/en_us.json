@@ -22,5 +22,6 @@
   "selectWorld.gameMode.creative.info": "Unlimited resources, free flying, and destroy blocks instantly.",
   "selectWorld.gameMode.creative.line1": "Unlimited resources, free",
   "selectWorld.gameMode.creative.line2": "flying, and destroy blocks",
-  "selectWorld.gameMode.creative.line3": "instantly."
+  "selectWorld.gameMode.creative.line3": "instantly.",
+  "effect.minecraft.hunger": "Food Poisoning"
 }

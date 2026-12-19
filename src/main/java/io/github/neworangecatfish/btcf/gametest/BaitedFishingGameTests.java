@@ -47,6 +47,7 @@ public class BaitedFishingGameTests {
     }
 
     private static void reset() {
+        BaitedHooks.bootsOverride = null;
         BaitedHooks.skyOverride = null;
         BaitedHooks.denominatorOverride = -1;
     }
@@ -121,6 +122,30 @@ public class BaitedFishingGameTests {
         h.assertTrue(now.getItem() == Items.FISHING_ROD && now.getDamageValue() == 5, "plain rod, same wear");
         h.assertTrue(!BaitedHooks.isBaited(hook), "bait is gone");
         items.forEach(ItemEntity::discard);
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", batch = "fishing")
+    public static void baitedCatchFiresTheVanillaFishingAdvancement(GameTestHelper h) {
+        pond(h, 3);
+        var server = h.getLevel().getServer();
+        var conn = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+        new io.netty.channel.embedded.EmbeddedChannel(conn);
+        var sp = new net.minecraft.server.level.ServerPlayer(server, h.getLevel(),
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "btcf-fish"));
+        new net.minecraft.server.network.ServerGamePacketListenerImpl(server, conn, sp);
+        sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        BlockPos abs = h.absolutePos(new BlockPos(5, 3, 5));
+        sp.setPos(abs.getX() + 0.5, abs.getY() + 1, abs.getZ() + 0.5);
+        BaitedHooks.bootsOverride = false;
+        try {
+            FishingHook hook = hookIn(h, sp, new ItemStack(BtcfItems.get("baited_fishing_rod")));
+            BaitedHooks.onFished(new ItemFishedEvent(List.of(), 1, hook));
+            var adv = server.getAdvancements().getAdvancement(new net.minecraft.resources.ResourceLocation("minecraft:husbandry/fishy_business"));
+            h.assertTrue(adv != null, "advancement exists");
+            h.assertTrue(sp.getAdvancements().getOrStartProgress(adv).isDone(), "caught a cod: Fishy Business");
+            h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(abs).inflate(3)).forEach(ItemEntity::discard);
+        } finally { reset(); }
         h.succeed();
     }
 }

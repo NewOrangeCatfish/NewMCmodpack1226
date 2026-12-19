@@ -71,6 +71,12 @@ public final class LogChewing {
         }
     }
 
+    /** Wood index of a plain log of any axis (not stripped, not wood) that fire turns into a smouldering log, else -1. */
+    public static int burnableLog(BlockState s) {
+        for (int i = 0; i < WOODS.length; i++) if (s.is(vanillaLog(i))) return i;
+        return -1;
+    }
+
     /** Wood index of an upright plain log (not stripped, not bark all round), else -1. */
     private static int plainLog(BlockState s) {
         if (!s.hasProperty(RotatedPillarBlock.AXIS) || s.getValue(RotatedPillarBlock.AXIS) != Direction.Axis.Y) return -1;
@@ -114,6 +120,17 @@ public final class LogChewing {
             level.setBlock(pos, state.setValue(CharredStumpBlock.DAMAGE, state.getValue(CharredStumpBlock.DAMAGE) + 1), 3);
             level.playSound(null, pos, SoundType.GRAVEL.getHitSound(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 0.9F);
             handled = true;
+        } else if (b instanceof SmolderingLogBlock || b instanceof WoodCindersBlock) {
+            boolean stump = b instanceof SmolderingLogBlock ? state.getValue(SmolderingLogBlock.STUMP) : state.getValue(WoodCindersBlock.STUMP);
+            if (stump) { // BTW convertBlock: a smouldering or cinder stump turns into a charred stump
+                charr(level, pos, 0);
+                level.playSound(null, pos, SoundType.GRAVEL.getHitSound(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 0.9F);
+                handled = true;
+            } else if (b instanceof SmolderingLogBlock) { // harvest level 1000: breaking it improperly explodes it
+                level.removeBlock(pos, false);
+                level.explode(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 1.0F, true, Level.ExplosionInteraction.BLOCK);
+                handled = true;
+            }
         } else if (b instanceof ChewedLogBlock) {
             chewStep(level, pos, state);
             handled = true;
@@ -127,9 +144,20 @@ public final class LogChewing {
             handled = true;
         }
         if (handled) {
+            convertedEvent(player, level, pos, b);
             e.setCanceled(true);
             tool.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(net.minecraft.world.InteractionHand.MAIN_HAND));
         }
+    }
+
+    /** BTW fires {@code BlockConvertedEvent} for every conversion; the work stump finish is fired in {@link #workStump}. */
+    private static void convertedEvent(Player player, Level level, BlockPos pos, Block old) {
+        BlockState now = level.getBlockState(pos);
+        if (old instanceof WorkStumpBlock || now.isAir() || !(player instanceof net.minecraft.server.level.ServerPlayer sp)) return;
+        io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.fire(sp, "block_converted",
+                io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.facts("block",
+                        String.valueOf(net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(now.getBlock())),
+                        "finished", String.valueOf(now.getBlock() instanceof WorkStumpBlock && now.getValue(WorkStumpBlock.FINISHED))));
     }
 
     /** BTW: an iron or diamond chisel loses 5 durability when it shapes a stump log into a work stump. */
@@ -232,5 +260,7 @@ public final class LogChewing {
         BtcfBlocks.overrideFactory("jungle_log_spike", LogSpikeBlock::new);
         BtcfBlocks.overrideFactory("work_stump", WorkStumpBlock::new);
         BtcfBlocks.overrideFactory("charred_stump", CharredStumpBlock::new);
+        BtcfBlocks.overrideFactory("smoldering_log", SmolderingLogBlock::new);
+        BtcfBlocks.overrideFactory("wood_cinders", WoodCindersBlock::new);
     }
 }

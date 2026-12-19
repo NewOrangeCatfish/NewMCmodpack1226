@@ -72,7 +72,7 @@ PORTED_ITEMS = set()
 for _f in PORTED_ITEM_FILES:
     with open(os.path.join(ROOT, "src", "main", "java", "io", "github", "neworangecatfish", "btcf", _f), encoding="utf-8") as _h:
         PORTED_ITEMS |= set(re.findall(r'BtcfItems\.overrideFactory\(\s*"([a-z0-9_]+)"', _h.read()))
-FIRED = set(re.findall(r'fire\w*\([^"\n]*?"([a-z_]+)"', JAVA))
+FIRED = set(re.findall(r'fire\w*\([^"]{0,200}?"([a-z_]+)"', JAVA))
 
 blocks_by_name = {b["name"]: b for b in spec_b["blocks"]}
 blocks_by_bw = defaultdict(list)
@@ -457,7 +457,10 @@ STRING_VANILLA_EQUIV = {"commands.setworldspawn.usage", "commands.setworldspawn.
                         # assets/minecraft/lang for the description lines, and classic respawn is the Classic difficulty mode
                         "selectWorld.gameMode.survival", "selectWorld.gameMode.survivalClassic",
                         "selectWorld.gameMode.survivalClassic.line1", "selectWorld.gameMode.survivalClassic.line2",
-                        "selectWorld.gameMode.survivalClassic.line3"}
+                        "selectWorld.gameMode.survivalClassic.line3",
+                        # BTW's Ctrl + right click "alternative use" is sneak + right click here (placed tools and buckets);
+                        # the achievements key is vanilla's advancements key; vanilla has an armor attribute under the same name
+                        "key.special", "key.achievements", "attribute.name.generic.armor"}
 STRING_UNUSED = {"command.time.currentWorldTime", "command.time.totalWorldTime"}
 
 
@@ -555,6 +558,28 @@ CLASS_RULES = [
 # BTW tile entity and container classes whose counterpart exists under another name: BTW class -> (our class, owner).
 # Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
 PORTED_AS = {
+    "btw.block.blocks.WaterBlockFlowing": ("LavaFluidMixin", "blocks", "ported-differently", "vanilla water; BTW's class only changes the path-finding weight of water for mobs, and vanilla 1.20.1 path-finding already avoids water for land mobs (BlockPathTypes.WATER malus); nothing is ported (inferred, not played)"),
+    "btw.block.blocks.WaterBlockStationary": ("LavaFluidMixin", "blocks", "ported-differently", "vanilla water; see WaterBlockFlowing"),
+    "btw.block.blocks.BasketBlock": ("BasketBlock", "storage"),
+    "btw.block.blocks.CarrotBlockBase": ("BtcfCropBlock", "blocks", "ported-differently", "carrot_crop and flowering_carrot_crop use BtcfCropBlock (daily growth, stages from the spec)"),
+    "btw.block.blocks.FarmlandBlockBase": ("BtcfFarmlandBlock", "blocks", "ported-differently", "BtcfFarmlandBlock: weeds, fertilized state, hydration"),
+    "btw.block.blocks.PlanterBlockBase": ("SoilPlanterBlock", "blocks", "ported-differently", "SoilPlanterBlock and PlanterBlock: soil, fertilized soil and soul sand planters"),
+    "btw.block.blocks.FiniteBurningTorchBlock": ("FiniteTorchBlock", "blocks", "ported-differently", "FiniteTorch: sputter and burn-out are scheduled ticks"),
+    "btw.block.blocks.CarvedPumpkinBlock": ("GourdBlock", "blocks", "ported-differently", "vanilla CarvedPumpkinBlock; the gourd fall and burst rule is GourdBlock for BTW's own gourds"),
+    "btw.block.blocks.JackOLanternBlock": ("GourdBlock", "blocks", "ported-differently", "vanilla jack o'lantern; the gourd fall and burst rule is GourdBlock"),
+    "btw.block.blocks.LooseCobblestoneBlock": ("LavaReceiverBlock", "blocks", "ported-differently", "LavaReceiverBlock: falls, takes lava from above and fuses with water; glow overlay is the lava_cracks model"),
+    "btw.block.blocks.LooseStoneBrickBlock": ("LavaReceiverBlock", "blocks", "ported-differently", "see LooseCobblestoneBlock"),
+    "btw.block.blocks.LooseWhiteCobbleBlock": ("LavaReceiverBlock", "blocks", "ported-differently", "see LooseCobblestoneBlock"),
+    "btw.block.blocks.SaplingBlock": ("BtcfSaplingBlock", "blocks", "ported-differently", "BtcfSaplingBlock with vanilla tree growers; blood wood growth is not ported"),
+    "btw.block.blocks.BedrockBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla bedrock (unbreakable, wither immune); BTW's no-mob-spawn flag is not ported"),
+    "btw.block.blocks.StructureVoidBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla bedrock stands in; BTW uses it as an unbreakable marker block"),
+    "btw.block.blocks.WoolBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla wool (flammable); slabs are spec blocks with hardness 0.8"),
+    "btw.block.blocks.IronBarsBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla IronBarsBlock connections"),
+    "btw.block.blocks.SignBlockWall": ("BtcfBlocks", "blocks", "ported-differently", "vanilla wall sign"),
+    "btw.block.blocks.PillarBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla RotatedPillarBlock axis state replaces BTW's metadata orientation"),
+    "btw.block.blocks.CobblestoneBlock": ("BtcfBlocks", "blocks", "ported-differently", "strata as separate blocks; loose cobblestone drop and silverfish infestation are in the loot tables and InfestedSetup"),
+    "btw.block.blocks.MossyCobblestoneBlock": ("BtcfBlocks", "blocks", "ported-differently", "strata as separate blocks; loose drop from the loot tables"),
+    "btw.block.blocks.BrickBlock": ("BtcfBlocks", "blocks", "ported-differently", "loose brick drop from the loot table; mortar rule is the brick placement code"),
     "btw.block.blocks.TorchBlockBase": ("TorchPairs", "blocks", "ported-differently", "vanilla TorchBlock and WallTorchBlock replace BTW's orientation metadata and placement code; the four torches are paired in torch/TorchPairs"),
     "btw.block.blocks.TorchBlockBurningBase": ("InfiniteTorchBlock", "blocks", "ported-differently", "water next to a burning infinite torch makes it drop the unlit torch (InfiniteTorchBlock); flame and smoke particles are vanilla's; lighting items on fire is not ported"),
     "btw.block.blocks.TorchBlockUnlitBase": ("TorchEvents", "blocks", "ported-differently", "flint and steel or a fire charge lights an unlit torch, lava lights it (LavaFluidMixin), falling blocks crush it; fire spreading onto it is not ported"),
@@ -568,7 +593,17 @@ PORTED_AS = {
     "btw.item.items.FishingRodItemBaited": ("BaitedHooks", "fishing", "ported-differently", "a mixin on FishingHook plus event handlers; the rod itself is a FishingRodItem"),
     "btw.block.blocks.SnowCoverBlock": ("SnowRework", "blocks", "ported-differently", "vanilla snow layers with a mixin (SnowLayerBlockMixin): melts one layer at a time, piles up to 8 layers with the steepness limit; deep snow slows, shovel peels a layer (SnowEvents). Collision boxes on resting ground cover and fire spread are not ported"),
     "btw.block.blocks.GourdBlock": ("GourdBlock", "blocks"),
+    "btw.block.blocks.BasketBlock": ("BasketBlock", "blocks"),
+    "btw.block.blocks.CobblestoneBlock": ("VanillaBlockRules", "blocks", "ported-differently", "vanilla cobblestone and cobbled deepslate drop the loose block of their strata (deep strata via gen_drops.py); mortar, infesting and mob spawner conversion are not ported"),
+    "btw.block.blocks.MossyCobblestoneBlock": ("VanillaBlockRules", "blocks", "ported-differently", "iron pickaxe harvest and 6 stone pieces on a bad break, per strata; the vanilla block keeps vanilla hardness"),
+    "btw.block.blocks.NetherQuartzOreBlock": ("VanillaBlockRules", "worldgen", "ported-differently", "vanilla nether quartz ore with BTW hardness 1.0"),
     "btw.block.blocks.PumpkinBlock": ("GourdBlock", "blocks"),
+    "btw.block.blocks.IronOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla ore blocks keep vanilla behaviour; the BTW drop rule is in their loot tables (iron and gold give ore chunks) and the ore to rough stone conversion is OreConversion; chipping rough stone further is not ported"),
+    "btw.block.blocks.GoldOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla ore blocks keep vanilla behaviour; the BTW drop rule is in their loot tables (iron and gold give ore chunks) and the ore to rough stone conversion is OreConversion; chipping rough stone further is not ported"),
+    "btw.block.blocks.CoalOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla ore blocks keep vanilla behaviour; the BTW drop rule is in their loot tables (iron and gold give ore chunks) and the ore to rough stone conversion is OreConversion; chipping rough stone further is not ported"),
+    "btw.block.blocks.DiamondOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla ore blocks keep vanilla behaviour; the BTW drop rule is in their loot tables (iron and gold give ore chunks) and the ore to rough stone conversion is OreConversion; chipping rough stone further is not ported"),
+    "btw.block.blocks.EmeraldOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla ore blocks keep vanilla behaviour; the BTW drop rule is in their loot tables (iron and gold give ore chunks) and the ore to rough stone conversion is OreConversion; chipping rough stone further is not ported"),
+    "btw.block.blocks.LapisOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla ore blocks keep vanilla behaviour; the BTW drop rule is in their loot tables (iron and gold give ore chunks) and the ore to rough stone conversion is OreConversion; chipping rough stone further is not ported"),
     "btw.block.blocks.MelonBlock": ("MelonFall", "blocks", "ported-differently", "the vanilla melon block falls through MelonFall (events) and a FallingBlockEntity mixin runs the gourd landing rule; arrows burst it (GourdEvents)"),
     "btw.block.blocks.MyceliumBlock": ("GrassSpread", "blocks", "ported-differently", "SpreadingSnowyDirtBlockMixin: mycelium spreads onto loose dirt as btcf:sparse_mycelium. Grazing and the hoe on sparse mycelium are not ported"),
     "btw.block.blocks.FlowerBlock": ("FallingBlockEntityMixin", "blocks", "ported-differently", "flowers are crushed by falling blocks (mixin); pigs and cows already graze them (mobs thread)"),

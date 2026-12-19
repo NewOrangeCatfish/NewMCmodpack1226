@@ -82,6 +82,23 @@ class SideSeparationTest {
         assertFalse(json.getAsJsonArray("client").size() == 0, "the client mixin list is empty");
     }
 
+    /** A mixin class that is not in the config is silently never applied (it happened to FireBlockMixin after a merge). */
+    @Test
+    void everyMixinClassIsListedInTheConfig() throws IOException {
+        Path cfg = Path.of(System.getProperty("user.dir"), "src", "main", "resources", "btcf.mixins.json");
+        var json = com.google.gson.JsonParser.parseString(Files.readString(cfg)).getAsJsonObject();
+        Set<String> listed = new TreeSet<>();
+        for (String key : new String[] {"mixins", "client", "server"}) {
+            if (json.has(key)) json.getAsJsonArray(key).forEach(e -> listed.add(e.getAsString()));
+        }
+        Set<String> present = new TreeSet<>();
+        try (Stream<Path> files = Files.list(Path.of(System.getProperty("user.dir"), "build", "sourceSets", "main", ROOT, "mixin"))) {
+            files.map(p -> p.getFileName().toString()).filter(n -> n.endsWith(".class") && !n.contains("$"))
+                    .forEach(n -> present.add(n.substring(0, n.length() - 6)));
+        }
+        assertEquals(present, listed, "mixin classes and btcf.mixins.json differ");
+    }
+
     @Test
     void clientEventSubscribersAreClientOnly() throws IOException {
         Path root = Path.of(System.getProperty("user.dir"), "build", "sourceSets", "main", ROOT);

@@ -7,7 +7,7 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "btcf:deep_strata_cobblestone"
+     "name": "btcf:loose_deep_strata_cobblestone"
     }
    ],
    "conditions": [
