@@ -59,6 +59,13 @@ public final class AnimalHunger {
         return Event.LEVEL_UP;
     }
 
+    /** BTW cows that collect milk get hungry one tick faster: an extra countdown tick that never changes the level. */
+    public void drainOne() {
+        if (countdown > 1) {
+            countdown--;
+        }
+    }
+
     /** Eating. Returns true if the hunger level dropped. */
     public boolean addFood(int value) {
         countdown += value;

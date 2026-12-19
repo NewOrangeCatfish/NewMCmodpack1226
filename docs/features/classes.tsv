@@ -366,7 +366,7 @@ missing	btw.client.render	BTWRenderMapper	nether-end-magic
 missing	btw.client.render.entity	BlockLiftedByPlatformRenderer	nether-end-magic
 missing	btw.client.render.entity	BroadheadArrowRenderer	nether-end-magic
 missing	btw.client.render.entity	CanvasRenderer	nether-end-magic
-missing	btw.client.render.entity	CaveSpiderRenderer	nether-end-magic
+wip	btw.client.render.entity	CaveSpiderRenderer	nether-end-magic
 needs-playtest	btw.client.render.entity	DireWolfRenderer	nether-end-magic
 missing	btw.client.render.entity	DynamiteRenderer	nether-end-magic
 missing	btw.client.render.entity	InfiniteArrowRenderer	nether-end-magic
@@ -375,9 +375,9 @@ missing	btw.client.render.entity	MovingAnchorRenderer	nether-end-magic
 missing	btw.client.render.entity	MovingPlatformRenderer	nether-end-magic
 missing	btw.client.render.entity	RottenArrowRenderer	nether-end-magic
 missing	btw.client.render.entity	SoulSandRenderer	nether-end-magic
-missing	btw.client.render.entity	SpiderRenderer	nether-end-magic
-missing	btw.client.render.entity	SpiderWebRenderer	nether-end-magic
-missing	btw.client.render.entity	SquidRenderer	nether-end-magic
+wip	btw.client.render.entity	SpiderRenderer	nether-end-magic
+wip	btw.client.render.entity	SpiderWebRenderer	nether-end-magic
+wip	btw.client.render.entity	SquidRenderer	nether-end-magic
 missing	btw.client.render.entity	UrnRenderer	nether-end-magic
 missing	btw.client.render.entity	VerticalWindMillRenderer	nether-end-magic
 missing	btw.client.render.entity	WaterWheelRenderer	nether-end-magic
@@ -454,7 +454,7 @@ missing	btw.entity	MiningChargeEntity	tools-weapons-armor
 missing	btw.entity	MiningChargeExplosion	tools-weapons-armor
 missing	btw.entity	RottenArrowEntity	tools-weapons-armor
 missing	btw.entity	SoulSandEntity	nether-end-magic
-missing	btw.entity	SpiderWebEntity	mobs-world
+wip	btw.entity	SpiderWebEntity	mobs-world
 missing	btw.entity	UrnEntity	other
 missing	btw.entity.attribute	BTWAttributes	other
 missing	btw.entity.item	BloodWoodSaplingItemEntity	nether-end-magic
@@ -488,12 +488,12 @@ ported-differently	btw.entity.mob.villager	FarmerVillagerEntity	mobs-world
 ported-differently	btw.entity.mob.villager	LibrarianVillagerEntity	machines-processing
 ported-differently	btw.entity.mob.villager	PriestVillagerEntity	mobs-world
 wip	btw.entity.mob.villager	TradeList	other
-missing	btw.entity.model	CowUdderModel	mobs-world
-missing	btw.entity.model	DireWolfModel	mobs-world
-missing	btw.entity.model	ModernBatModel	mobs-world
+wip	btw.entity.model	CowUdderModel	mobs-world
+wip	btw.entity.model	DireWolfModel	mobs-world
+wip	btw.entity.model	ModernBatModel	mobs-world
 missing	btw.entity.model	PlayerArmorModel	tools-weapons-armor
 missing	btw.entity.model	PlayerModel	other
-missing	btw.entity.model	SquidTentacleModel	mobs-world
+wip	btw.entity.model	SquidTentacleModel	mobs-world
 missing	btw.entity.model	WaterWheelModel	mechanical-power
 missing	btw.entity.model	WindMillModel	mechanical-power
 missing	btw.entity.model	WindMillVerticalFrameModel	mechanical-power
