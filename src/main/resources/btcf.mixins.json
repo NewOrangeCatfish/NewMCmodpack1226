@@ -19,7 +19,8 @@
     "PlayerMixin",
     "BowItemMixin",
     "SwordBlockMixin",
-    "TreeFeatureMixin"
+    "TreeFeatureMixin",
+    "SpreadingSnowyDirtBlockMixin"
   ],
   "client": [
     "WolfModelMixin"

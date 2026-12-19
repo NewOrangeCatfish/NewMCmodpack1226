@@ -889,6 +889,10 @@ def wj(path, obj):
     WRITTEN.add(os.path.relpath(path, ROOT).replace(os.sep, "/"))
 
 
+# placed bucket blocks (hand-written classes in the bucket package): block name -> contents texture on top
+GD_PLACED_BUCKETS = {"placed_bucket": "bucket_top", "placed_water_bucket": "bucket_water", "placed_milk_bucket": "milk",
+                     "placed_cement_bucket": "cement", "placed_milk_chocolate_bucket": "chocolate_milk"}
+
 ROT_Y = {"north": 0, "east": 90, "south": 180, "west": 270}
 
 
@@ -990,7 +994,43 @@ def main():
         bs = os.path.join(ASSETS, "blockstates", n + ".json")
         item_parent = "btcf:block/" + n
         item_generated = None
-        if n in GD.HYDRATED:
+        if n == "cement":
+            # BTW CementBlock render height: surface = 1 - (dist + 1) / 18 * (0.5 wet, 0.1 from dry time 8). (read)
+            for tname in ("cement", "cement_drying"):
+                if tname not in tex.blocks:
+                    raise SystemExit("cement: no BTW texture " + tname)
+                tex.copy_blocks.add(tname)
+            cv = {}
+            for dist in range(17):
+                for dry in range(13):
+                    wet = dry < 8
+                    px = max(8, min(16, round(16 * (1.0 - (dist + 1) / 18.0 * (0.5 if wet else 0.1)))))
+                    name = "cement_%d_%s" % (px, "wet" if wet else "dry")
+                    cv["dist=%d,dry=%d" % (dist, dry)] = {"model": "btcf:block/" + name}
+                    tn = "cement" if wet else "cement_drying"
+                    wj(os.path.join(ms, name + ".json"), {"textures": {"all": "btcf:block/" + tn, "particle": "btcf:block/" + tn},
+                       "elements": [{"from": [0, 0, 0], "to": [16, px, 16], "faces": {
+                           f: {"texture": "#all", **({"cullface": f} if f in ("down",) else {})}
+                           for f in ("down", "up", "north", "south", "west", "east")}}]})
+            wj(bs, {"variants": cv})
+            wj(os.path.join(ms, n + ".json"), {"parent": "btcf:block/cement_16_wet"})
+        elif n in GD_PLACED_BUCKETS:
+            # BTW bucket blocks: a small bucket, open top shows the contents (btw bucket, bucket_top, contents)
+            contents = GD_PLACED_BUCKETS[n]
+            for tname in ("bucket", "bucket_top", contents):
+                if tname not in tex.blocks:
+                    raise SystemExit("placed bucket %s: no BTW texture %s" % (n, tname))
+                tex.copy_blocks.add(tname)
+            top = "btcf:block/" + (contents if contents != "bucket_top" else "bucket_top")
+            wj(os.path.join(ms, n + ".json"), {"textures": {"side": "btcf:block/bucket", "top": top, "particle": "btcf:block/bucket"},
+               "elements": [{"from": [4.5, 1, 4.5], "to": [11.5, 8, 11.5], "faces": {
+                   "down": {"texture": "#side"}, "up": {"texture": "#top"}, "north": {"texture": "#side"},
+                   "south": {"texture": "#side"}, "west": {"texture": "#side"}, "east": {"texture": "#side"}}}]})
+            m = {"model": "btcf:block/" + n}
+            wj(bs, {"variants": {"facing=up": m, "facing=down": {**m, "x": 180}, "facing=north": {**m, "x": 90},
+                                 "facing=east": {**m, "x": 90, "y": 90}, "facing=south": {**m, "x": 90, "y": 180},
+                                 "facing=west": {**m, "x": 90, "y": 270}}})
+        elif n in GD.HYDRATED:
             dry, wet, side, bottom = GD.HYDRATED[n]
             def _ref(t):
                 if t.startswith("minecraft:"):
