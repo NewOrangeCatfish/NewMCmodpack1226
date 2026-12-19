@@ -457,7 +457,10 @@ STRING_VANILLA_EQUIV = {"commands.setworldspawn.usage", "commands.setworldspawn.
                         # assets/minecraft/lang for the description lines, and classic respawn is the Classic difficulty mode
                         "selectWorld.gameMode.survival", "selectWorld.gameMode.survivalClassic",
                         "selectWorld.gameMode.survivalClassic.line1", "selectWorld.gameMode.survivalClassic.line2",
-                        "selectWorld.gameMode.survivalClassic.line3"}
+                        "selectWorld.gameMode.survivalClassic.line3",
+                        # BTW's Ctrl + right click "alternative use" is sneak + right click here (placed tools and buckets);
+                        # the achievements key is vanilla's advancements key; vanilla has an armor attribute under the same name
+                        "key.special", "key.achievements", "attribute.name.generic.armor"}
 STRING_UNUSED = {"command.time.currentWorldTime", "command.time.totalWorldTime"}
 
 
