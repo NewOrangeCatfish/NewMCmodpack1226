@@ -53,6 +53,14 @@ public class VanillaChangesGameTests {
         h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BLAZE_ROD), smelting) == 25600, "blaze rod 12800 x 2");
         h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.COAL), smelting) == 3200, "coal stays 1600 x 2");
         h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_PLANKS), null) == 400, "raw value (campfire, oven) is not doubled");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_LOG), smelting) == 3200, "oak log 4 x planks x 2");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BIRCH_LOG), smelting) == 4000, "birch log 2000 x 2");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BOOKSHELF), smelting) == 400, "bookshelf 200 x 2");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.STICK), smelting) == 100, "stick 50 x 2");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BOW), smelting) == 300, "bow 150 x 2");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_SAPLING), smelting) == 50, "sapling 25 x 2");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_DOOR), smelting) == 0, "wooden door does not burn in BTW");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.WHITE_WOOL), smelting) == 0, "wool block does not burn in BTW");
         h.succeed();
     }
 
@@ -115,6 +123,137 @@ public class VanillaChangesGameTests {
         h.assertTrue(net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState().getDestroySpeed(level, pos) == 0.5F, "dirt keeps 0.5");
         h.assertTrue(net.minecraft.world.level.block.Blocks.QUARTZ_BLOCK.getExplosionResistance() == 3.0F, "quartz blast resistance 3.0 (got " + net.minecraft.world.level.block.Blocks.QUARTZ_BLOCK.getExplosionResistance() + ")");
         h.assertTrue(net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultBlockState().getDestroySpeed(level, pos) == 50.0F, "obsidian keeps 50");
+        h.succeed();
+    }
+
+    // ---- round 5: tools, bows, enchanting ----
+
+    private static net.minecraft.world.item.Item btcf(String name) {
+        return net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("btcf", name));
+    }
+
+    @GameTest(template = "empty")
+    public static void steelToolsBlockAndMattockMinesBoth(GameTestHelper h) {
+        var pick = new ItemStack(btcf("steel_pickaxe"));
+        var mattock = new ItemStack(btcf("mattock"));
+        var battle = new ItemStack(btcf("battleaxe"));
+        var dirt = net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState();
+        var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        var web = net.minecraft.world.level.block.Blocks.COBWEB.defaultBlockState();
+        h.assertTrue(pick.getItem() instanceof io.github.neworangecatfish.btcf.item.BlockingTool, "steel pickaxe blocks");
+        h.assertTrue(pick.getUseAnimation() == net.minecraft.world.item.UseAnim.BLOCK && pick.getUseDuration() == 72000, "block animation and 72000 ticks");
+        h.assertTrue(pick.getDestroySpeed(dirt) <= 1.0F, "pickaxe is slow on dirt");
+        h.assertTrue(mattock.getDestroySpeed(dirt) == 12.0F, "mattock digs dirt at steel speed, got " + mattock.getDestroySpeed(dirt));
+        h.assertTrue(mattock.getDestroySpeed(stone) == 12.0F, "mattock mines stone at steel speed");
+        h.assertTrue(mattock.isCorrectToolForDrops(dirt) && mattock.isCorrectToolForDrops(stone), "mattock harvests both");
+        h.assertTrue(!pick.isCorrectToolForDrops(dirt) || dirt.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE), "pickaxe does not count dirt");
+        h.assertTrue(battle.getDestroySpeed(web) == 15.0F && battle.isCorrectToolForDrops(web), "battle axe cuts cobwebs at 15");
+        h.assertTrue(io.github.neworangecatfish.btcf.item.ToolBlocking.blocked(7.0F) == 4.0F, "7 damage blocked leaves 4");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void blockingHalvesDamageAndCostsDurability(GameTestHelper h) {
+        var player = h.makeMockPlayer();
+        var sword = new ItemStack(btcf("steel_sword"));
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, sword);
+        player.startUsingItem(net.minecraft.world.InteractionHand.MAIN_HAND);
+        h.assertTrue(io.github.neworangecatfish.btcf.item.ToolBlocking.isBlocking(player), "player is blocking");
+        var attacker = new net.minecraft.world.entity.animal.Pig(net.minecraft.world.entity.EntityType.PIG, h.getLevel());
+        var ev = new net.minecraftforge.event.entity.living.LivingHurtEvent(player, h.getLevel().damageSources().mobAttack(attacker), 7.0F);
+        io.github.neworangecatfish.btcf.item.ToolBlocking.onHurt(ev);
+        h.assertTrue(ev.getAmount() == 4.0F, "7 becomes (1+7)/2 = 4, got " + ev.getAmount());
+        h.assertTrue(sword.getDamageValue() == 1, "1 durability lost");
+        var bypass = new net.minecraftforge.event.entity.living.LivingHurtEvent(player, h.getLevel().damageSources().fellOutOfWorld(), 7.0F);
+        io.github.neworangecatfish.btcf.item.ToolBlocking.onHurt(bypass);
+        h.assertTrue(bypass.getAmount() == 7.0F, "damage that bypasses armor is not blocked");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void diamondShearsAreFasterAndEnchantable(GameTestHelper h) {
+        var diamond = new ItemStack(btcf("diamond_shears"));
+        var iron = new ItemStack(Items.SHEARS);
+        var web = net.minecraft.world.level.block.Blocks.COBWEB.defaultBlockState();
+        h.assertTrue(Math.abs(diamond.getDestroySpeed(web) - iron.getDestroySpeed(web) * 1.33F) < 0.01F, "diamond shears 1.33x");
+        h.assertTrue(diamond.getMaxDamage() == 500, "500 uses");
+        h.assertTrue(iron.getEnchantmentValue() == 14, "iron shears enchantability 14, got " + iron.getEnchantmentValue());
+        h.assertTrue(diamond.getEnchantmentValue() > 0, "diamond shears enchantable");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void chiselDoesNotHurtMobsOrItself(GameTestHelper h) {
+        var chisel = new ItemStack(btcf("iron_chisel"));
+        var target = new net.minecraft.world.entity.animal.Pig(net.minecraft.world.entity.EntityType.PIG, h.getLevel());
+        var attacker = h.makeMockPlayer();
+        boolean r = chisel.getItem().hurtEnemy(chisel, target, attacker);
+        h.assertTrue(!r && chisel.getDamageValue() == 0, "chisel hit does nothing");
+        h.assertTrue(chisel.getMaxDamage() == 50, "iron chisel 50 uses");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void bowTakesArrowsFromHotbarOnly(GameTestHelper h) {
+        var player = h.makeMockPlayer();
+        var bow = new ItemStack(Items.BOW);
+        player.getInventory().clearContent();
+        player.getInventory().setItem(20, new ItemStack(Items.ARROW, 5)); // main inventory, not hotbar
+        h.assertTrue(player.getProjectile(bow).isEmpty(), "arrow outside the hotbar is not found");
+        player.getInventory().setItem(3, new ItemStack(Items.ARROW, 5));
+        h.assertTrue(player.getProjectile(bow).is(Items.ARROW), "hotbar arrow is found");
+        var composite = new ItemStack(btcf("composite_bow"));
+        var broadhead = new ItemStack(btcf("broadhead_arrow"));
+        player.getInventory().clearContent();
+        player.getInventory().setItem(0, broadhead);
+        h.assertTrue(player.getProjectile(bow).isEmpty(), "broadhead arrows do not fit the plain bow");
+        h.assertTrue(player.getProjectile(composite).is(broadhead.getItem()), "broadhead arrows fit the composite bow");
+        h.assertTrue(composite.getMaxDamage() == 576, "composite bow 576 uses");
+        h.assertTrue(Items.BOW.getEnchantmentValue() == 0 && composite.getItem().getEnchantmentValue() == 0, "bows have enchantability 0");
+        h.assertTrue(io.github.neworangecatfish.btcf.item.BowRules.velocityMultiplier((net.minecraft.world.item.BowItem) Items.BOW) == 2.0F
+                && io.github.neworangecatfish.btcf.item.BowRules.velocityMultiplier((net.minecraft.world.item.BowItem) composite.getItem()) == 3.0F, "speed multipliers 2 and 3");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void bowShotLeavesAtBtwSpeed(GameTestHelper h) {
+        var player = h.makeMockPlayer();
+        player.getInventory().clearContent();
+        player.setXRot(0.0F);
+        player.setYRot(0.0F);
+        var bow = new ItemStack(Items.BOW);
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, bow);
+        player.getInventory().setItem(1, new ItemStack(Items.ARROW, 3));
+        Items.BOW.releaseUsing(bow, h.getLevel(), player, Items.BOW.getUseDuration(bow) - 20); // 20 ticks: pull strength 1
+        var arrows = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.projectile.AbstractArrow.class, player.getBoundingBox().inflate(3.0));
+        h.assertTrue(arrows.size() == 1, "one arrow flew, got " + arrows.size());
+        double speed = arrows.get(0).getDeltaMovement().length();
+        h.assertTrue(speed > 1.9 && speed < 2.2, "arrow speed about 2 (pull 1 x 2), got " + speed);
+        h.assertTrue(player.getInventory().getItem(1).getCount() == 2, "one arrow used");
+        h.assertTrue(bow.getDamageValue() == 1, "bow lost 1 durability");
+        arrows.get(0).discard();
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void enchantingTableUsesBtwCubeAndCosts(GameTestHelper h) {
+        var level = h.getLevel();
+        var table = h.absolutePos(new net.minecraft.core.BlockPos(3, 2, 3));
+        level.setBlock(table, net.minecraft.world.level.block.Blocks.ENCHANTING_TABLE.defaultBlockState(), 3);
+        var shelfRel = new net.minecraft.core.BlockPos(3, 2, 0); // far corner of the BTW box, offset from the table
+        var shelf = table.offset(shelfRel);
+        level.setBlock(shelf, net.minecraft.world.level.block.Blocks.BOOKSHELF.defaultBlockState(), 3);
+        h.assertTrue(net.minecraft.world.level.block.EnchantmentTableBlock.BOOKSHELF_OFFSETS.contains(shelfRel), "offset list holds (3,2,0)");
+        h.assertTrue(net.minecraft.world.level.block.EnchantmentTableBlock.isValidBookShelf(level, table, shelfRel), "shelf with air next to it counts");
+        // wall it in on all four sides: no longer valid
+        for (var d : net.minecraft.core.Direction.Plane.HORIZONTAL) level.setBlock(shelf.relative(d), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+        h.assertTrue(!net.minecraft.world.level.block.EnchantmentTableBlock.isValidBookShelf(level, table, shelfRel), "shelf with no air next to it does not count");
+        var rnd = net.minecraft.util.RandomSource.create(1L);
+        var sword = new ItemStack(Items.IRON_SWORD);
+        h.assertTrue(net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentCost(rnd, 0, 30, sword) == 1, "option 0 costs 1 level");
+        h.assertTrue(net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentCost(rnd, 2, 30, sword) == 15, "option 2 costs 15 with 30 shelves");
+        h.assertTrue(net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentCost(rnd, 2, 8, sword) == 4, "option 2 costs shelves / 2");
+        h.assertTrue(net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentCost(rnd, 2, 30, new ItemStack(Items.BOW)) == 0, "bows cannot be enchanted at the table");
         h.succeed();
     }
 }
