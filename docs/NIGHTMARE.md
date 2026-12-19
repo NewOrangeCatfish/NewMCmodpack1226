@@ -63,3 +63,5 @@ Exception from the owner: hand-dug clay stays 1 clay + 4 dirt piles (already so 
 ## Recorder add-on (for the missing numbers)
 
 `tools/nm-recorder/` builds a small add-on the owner drops into their real BTW Nightmare install. It logs mob stats, eclipse and Blood Moon state, boss damage, achievement triggers and mob regen side to a JSON-lines file. See `tools/nm-recorder/README.md` and `docs/threads/nm-recorder.md`. Built, not yet run in a game (EULA).
+
+Answers to the open numbers (eclipse, Day of Reckoning = achievement for the Hell event, Twins = two Ender Dragons, Bloodwither, achievements, mob regen) and the End fight rules: `docs/NIGHTMARE_DATA.md`, achievement table `data/nightmare/achievements.tsv`.
