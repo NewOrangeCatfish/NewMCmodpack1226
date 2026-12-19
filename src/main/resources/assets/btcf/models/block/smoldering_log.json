@@ -1,4 +1,5 @@
 {
+ "parent": "minecraft:block/block",
  "render_type": "minecraft:cutout",
  "textures": {
   "all": "btcf:block/smouldering_log",

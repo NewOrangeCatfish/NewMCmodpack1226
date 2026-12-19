@@ -1,37 +1,52 @@
 {
  "variants": {
-  "facing=north,half=bottom": {
+  "facing=north,edge=bottom": {
    "model": "btcf:block/deepslate_moulding"
   },
-  "facing=north,half=top": {
+  "facing=north,edge=top": {
    "model": "btcf:block/deepslate_moulding",
    "x": 180
   },
-  "facing=east,half=bottom": {
+  "facing=north,edge=vertical": {
+   "model": "btcf:block/deepslate_moulding_vertical"
+  },
+  "facing=east,edge=bottom": {
    "model": "btcf:block/deepslate_moulding",
    "y": 90
   },
-  "facing=east,half=top": {
+  "facing=east,edge=top": {
    "model": "btcf:block/deepslate_moulding",
    "x": 180,
    "y": 90
   },
-  "facing=south,half=bottom": {
+  "facing=east,edge=vertical": {
+   "model": "btcf:block/deepslate_moulding_vertical",
+   "y": 90
+  },
+  "facing=south,edge=bottom": {
    "model": "btcf:block/deepslate_moulding",
    "y": 180
   },
-  "facing=south,half=top": {
+  "facing=south,edge=top": {
    "model": "btcf:block/deepslate_moulding",
    "x": 180,
    "y": 180
   },
-  "facing=west,half=bottom": {
+  "facing=south,edge=vertical": {
+   "model": "btcf:block/deepslate_moulding_vertical",
+   "y": 180
+  },
+  "facing=west,edge=bottom": {
    "model": "btcf:block/deepslate_moulding",
    "y": 270
   },
-  "facing=west,half=top": {
+  "facing=west,edge=top": {
    "model": "btcf:block/deepslate_moulding",
    "x": 180,
+   "y": 270
+  },
+  "facing=west,edge=vertical": {
+   "model": "btcf:block/deepslate_moulding_vertical",
    "y": 270
   }
  }

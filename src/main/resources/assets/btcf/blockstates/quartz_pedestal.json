@@ -1,7 +1,11 @@
 {
  "variants": {
-  "": {
+  "half=bottom": {
    "model": "btcf:block/quartz_pedestal"
+  },
+  "half=top": {
+   "model": "btcf:block/quartz_pedestal",
+   "x": 180
   }
  }
 }

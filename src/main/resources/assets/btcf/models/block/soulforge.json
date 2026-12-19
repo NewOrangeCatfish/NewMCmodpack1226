@@ -1,69 +1,70 @@
 {
-  "textures": {
-    "front": "btcf:block/soulforge_front",
-    "side": "btcf:block/soulforge_side",
-    "top": "btcf:block/soulforge_top",
-    "particle": "btcf:block/soulforge_side"
-  },
-  "elements": [
-    {
-      "from": [
-        3,
-        0,
-        0
-      ],
-      "to": [
-        13,
-        16,
-        16
-      ],
-      "faces": {
-        "up": {
-          "texture": "#top",
-          "uv": [
-            3,
-            0,
-            13,
-            16
-          ]
-        },
-        "down": {
-          "texture": "#side",
-          "uv": [
-            3,
-            0,
-            13,
-            16
-          ],
-          "cullface": "down"
-        },
-        "north": {
-          "texture": "#side",
-          "uv": [
-            3,
-            0,
-            13,
-            16
-          ],
-          "cullface": "north"
-        },
-        "south": {
-          "texture": "#side",
-          "uv": [
-            3,
-            0,
-            13,
-            16
-          ],
-          "cullface": "south"
-        },
-        "east": {
-          "texture": "#front"
-        },
-        "west": {
-          "texture": "#front"
-        }
-      }
+ "parent": "minecraft:block/block",
+ "textures": {
+  "front": "btcf:block/soulforge_front",
+  "side": "btcf:block/soulforge_side",
+  "top": "btcf:block/soulforge_top",
+  "particle": "btcf:block/soulforge_side"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    0
+   ],
+   "to": [
+    13,
+    16,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#top",
+     "uv": [
+      3,
+      0,
+      13,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#side",
+     "uv": [
+      3,
+      0,
+      13,
+      16
+     ],
+     "cullface": "down"
+    },
+    "north": {
+     "texture": "#side",
+     "uv": [
+      3,
+      0,
+      13,
+      16
+     ],
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#side",
+     "uv": [
+      3,
+      0,
+      13,
+      16
+     ],
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#front"
+    },
+    "west": {
+     "texture": "#front"
     }
-  ]
+   }
+  }
+ ]
 }

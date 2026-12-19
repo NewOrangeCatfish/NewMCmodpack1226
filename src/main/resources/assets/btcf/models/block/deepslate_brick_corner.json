@@ -1,4 +1,5 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
   "particle": "minecraft:block/deepslate_bricks",
   "side": "minecraft:block/deepslate_bricks",

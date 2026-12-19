@@ -1,44 +1,45 @@
 {
-  "textures": {
-    "front": "btcf:block/lens_spotlight",
-    "side": "btcf:block/lens",
-    "top": "btcf:block/lens",
-    "bottom": "btcf:block/lens",
-    "particle": "btcf:block/lens",
-    "back": "btcf:block/lens_input"
-  },
-  "elements": [
-    {
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        16,
-        16,
-        16
-      ],
-      "faces": {
-        "north": {
-          "texture": "#front"
-        },
-        "south": {
-          "texture": "#back"
-        },
-        "east": {
-          "texture": "#side"
-        },
-        "west": {
-          "texture": "#side"
-        },
-        "up": {
-          "texture": "#top"
-        },
-        "down": {
-          "texture": "#bottom"
-        }
-      }
+ "parent": "minecraft:block/block",
+ "textures": {
+  "front": "btcf:block/lens_spotlight",
+  "side": "btcf:block/lens",
+  "top": "btcf:block/lens",
+  "bottom": "btcf:block/lens",
+  "particle": "btcf:block/lens",
+  "back": "btcf:block/lens_input"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#front"
+    },
+    "south": {
+     "texture": "#back"
+    },
+    "east": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "down": {
+     "texture": "#bottom"
     }
-  ]
+   }
+  }
+ ]
 }

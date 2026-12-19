@@ -1,4 +1,5 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
   "particle": "btcf:block/loose_cobblestone_strata_2",
   "all": "btcf:block/loose_cobblestone_strata_2",

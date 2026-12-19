@@ -1,19 +1,44 @@
 {
- "variants": {
-  "facing=north": {
-   "model": "btcf:block/deep_strata_stone_brick_wall"
+ "multipart": [
+  {
+   "apply": {
+    "model": "btcf:block/deep_strata_stone_brick_wall_post"
+   }
   },
-  "facing=east": {
-   "model": "btcf:block/deep_strata_stone_brick_wall",
-   "y": 90
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "btcf:block/deep_strata_stone_brick_wall_arm"
+   }
   },
-  "facing=south": {
-   "model": "btcf:block/deep_strata_stone_brick_wall",
-   "y": 180
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "btcf:block/deep_strata_stone_brick_wall_arm",
+    "y": 90
+   }
   },
-  "facing=west": {
-   "model": "btcf:block/deep_strata_stone_brick_wall",
-   "y": 270
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "btcf:block/deep_strata_stone_brick_wall_arm",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "btcf:block/deep_strata_stone_brick_wall_arm",
+    "y": 270
+   }
   }
- }
+ ]
 }

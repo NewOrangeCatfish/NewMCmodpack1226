@@ -1,21 +1,22 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
-  "particle": "minecraft:block/birch_planks",
-  "side": "minecraft:block/birch_planks",
+  "particle": "btcf:block/birch_column",
+  "side": "btcf:block/birch_column",
   "top": "minecraft:block/birch_planks",
   "bottom": "minecraft:block/birch_planks"
  },
  "elements": [
   {
    "from": [
-    4,
+    3,
     0,
-    4
+    3
    ],
    "to": [
-    12,
+    13,
     16,
-    12
+    13
    ],
    "faces": {
     "down": {

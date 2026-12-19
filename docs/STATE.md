@@ -23,6 +23,10 @@ Current state only. Last updated 2026-12-19, 00:30 local (integration thread: PR
 - M1 core rules is in progress (separate thread). All E data items (E0 to E10) are done and on `dev`.
 - Not started: most BTW features in mod code, any feature row flipped to `done`. Feature rows are `todo` or `wip` (achievements); no feature row is `done` yet.
 
+## Part models rebuilt (thread "Fix BTW siding and plank models", 2026-12-20)
+
+Siding, corner, moulding, bench, decorative wall, column, pedestal and table were reshaped to BTW CE's numbers and 346 parent-less block models got the `minecraft:block/block` parent (the cause of flat, oversized items in JEI). Moulding now has all 12 edges, decorative wall connects like a fence or cobble wall, pedestal can hang, columns use BTW column pictures. 7 PartBlocksTest + BlockModelDisplayTest JUnit, 789 of 789 GameTests incl. `partDecor` (ran). Looks are unseen: needs owner playtest (unknown). Details and gaps in `docs/threads/part-models.md`.
+
 ## Wave 1 to 3 results (all merged into `dev`, see the merge log)
 
 | PR | Thread | Branch | Delivers | Review verdict |

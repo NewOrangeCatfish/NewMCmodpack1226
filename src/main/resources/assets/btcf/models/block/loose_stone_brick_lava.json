@@ -1,4 +1,5 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
   "particle": "btcf:block/loose_stone_brick",
   "all": "btcf:block/loose_stone_brick",
