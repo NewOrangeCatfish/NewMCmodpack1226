@@ -1,5 +1,5 @@
 status	field	type_intermediary
-wip	cementBucket	net.minecraft.class_1069
+done	cementBucket	net.minecraft.class_1069
 done	rawWolfChop	net.minecraft.class_1069
 done	cookedWolfChop	net.minecraft.class_1069
 done	nethercoal	net.minecraft.class_1069
@@ -145,7 +145,7 @@ done	steelNugget	net.minecraft.class_1069
 wip	wool	net.minecraft.class_1069
 wip	cocoaBeans	net.minecraft.class_1069
 done	chocolate	net.minecraft.class_1069
-wip	milkChocolateBucket	net.minecraft.class_1069
+done	milkChocolateBucket	net.minecraft.class_1069
 wip	soulFlux	net.minecraft.class_1069
 done	enderSlag	net.minecraft.class_1069
 done	unbakedCake	net.minecraft.class_1069

@@ -31,6 +31,9 @@ public class BtcfMod {
         AutomationRegistry.register(bus); // loom, screw pump: override hooks and block entity types
         StorageRegistry.register(bus); // hamper, baskets, bark boxes: override hooks and block entity types
         io.github.neworangecatfish.btcf.farm.FarmSetup.init(); // crops, farmland, seeds (override hooks, before the registry event)
+        io.github.neworangecatfish.btcf.fluid.BtcfFluids.register(bus); // milk and chocolate milk fluids, their block and bucket hooks
+        io.github.neworangecatfish.btcf.registry.BtcfBlocks.overrideFactory("cement", io.github.neworangecatfish.btcf.cement.CementBlock::new);
+        io.github.neworangecatfish.btcf.registry.BtcfItems.overrideFactory("cement_bucket", io.github.neworangecatfish.btcf.cement.CementBucketItem::new);
         io.github.neworangecatfish.btcf.item.ItemSetup.init(); // progressive crafting items (override hooks)
         io.github.neworangecatfish.btcf.item.PrimitiveItems.init(); // clubs, fire starters (item override hooks)
         io.github.neworangecatfish.btcf.flora.FloraSetup.init(); // saplings, flaming ladder

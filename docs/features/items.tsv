@@ -1,5 +1,5 @@
 status	lang_section	lang_key	display_name	group_heuristic
-wip	BTW Items	item.fcItemBucketCement.name	Cement Bucket	tools-weapons-armor
+done	BTW Items	item.fcItemBucketCement.name	Cement Bucket	tools-weapons-armor
 done	BTW Items	item.fcItemWolfChopRaw.name	Raw Wolfchop	farming-food
 done	BTW Items	item.fcItemWolfChopCooked.name	Cooked Wolfchop	farming-food
 done	BTW Items	item.fcItemNethercoal.name	Nethercoal	nether-end-magic
@@ -143,7 +143,7 @@ done	BTW Items	item.fcItemNuggetSteel.name	Soulforged Steel Nugget	nether-end-ma
 wip	BTW Items	item.fcItemWool.name	Wool	materials-metals
 wip	BTW Items	item.fcItemCocoaBeans.name	Cocoa Beans	farming-food
 done	BTW Items	item.fcItemChocolate.name	Chocolate	farming-food
-wip	BTW Items	item.fcItemBucketChocolateMilk.name	Chocolate Milk	farming-food
+done	BTW Items	item.fcItemBucketChocolateMilk.name	Chocolate Milk	farming-food
 wip	BTW Items	item.fcItemSoulFlux.name	Soul Flux	nether-end-magic
 done	BTW Items	item.fcItemEnderSlag.name	Ender Slag	nether-end-magic
 done	BTW Items	item.fcItemPastryUncookedCake.name	Cake Batter	farming-food
