@@ -16,7 +16,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -47,7 +47,7 @@ public class BrickGameTests {
         return h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(rel)).inflate(1.5));
     }
 
-    @GameTest(template = "arena")
+    @GameTest(template = "arena", batch = "brick")
     public static void crudeBrickDriesInSunAndTurnsIntoBrick(GameTestHelper h) {
         BlockPos pos = new BlockPos(3, 2, 3);
         h.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
@@ -63,7 +63,7 @@ public class BrickGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "arena")
+    @GameTest(template = "arena", batch = "brick")
     public static void shadeKeepsProgressAndNoSkyIsNotSunny(GameTestHelper h) {
         BlockPos pos = new BlockPos(3, 2, 3);
         h.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
@@ -78,7 +78,7 @@ public class BrickGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "arena")
+    @GameTest(template = "arena", batch = "brick")
     public static void bricksBreakWithoutFloorAndDrop(GameTestHelper h) {
         BlockPos floor = new BlockPos(3, 1, 3);
         h.setBlock(floor, Blocks.STONE);
@@ -98,14 +98,15 @@ public class BrickGameTests {
         });
     }
 
-    @GameTest(template = "arena")
+    @GameTest(template = "arena", batch = "brick")
     public static void walkingCreatureTramplesCrudeBrickWhenTheModeSaysSo(GameTestHelper h) {
         BlockPos pos = new BlockPos(3, 2, 3);
         h.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
         h.setBlock(pos, crude());
         boolean tramples = DifficultyData.current(h.getLevel().getServer()).getBool("ShouldCrudeClayBricksBeTrampled");
-        Pig pig = h.spawn(EntityType.PIG, new BlockPos(3, 2, 3));
+        Zombie pig = h.spawn(EntityType.ZOMBIE, new BlockPos(3, 2, 3));
         pig.setNoAi(true);
+        pig.setPersistenceRequired();
         BlockPos abs = h.absolutePos(pos);
         h.getBlockState(pos).entityInside(h.getLevel(), abs, pig);
         boolean gone = h.getBlockState(pos).isAir();
@@ -119,7 +120,7 @@ public class BrickGameTests {
         return stack.useOn(new UseOnContext(p, InteractionHand.MAIN_HAND, hit));
     }
 
-    @GameTest(template = "arena")
+    @GameTest(template = "arena", batch = "brick")
     public static void crudeBrickItemPlacesTheBlock(GameTestHelper h) {
         Player p = h.makeMockPlayer();
         h.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
@@ -132,7 +133,7 @@ public class BrickGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "arena")
+    @GameTest(template = "arena", batch = "brick")
     public static void brickItemPlacesFiredBrickViaPlacementHelper(GameTestHelper h) {
         Player p = h.makeMockPlayer();
         h.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
@@ -150,7 +151,7 @@ public class BrickGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "arena")
+    @GameTest(template = "arena", batch = "brick")
     public static void sideClickLaysBrickAlongTheWallAxis(GameTestHelper h) {
         Player p = h.makeMockPlayer();
         h.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
