@@ -148,6 +148,9 @@ public final class NightmareMobs {
     public static void applyXp(Mob mob, int p, boolean bm) {
         if (mob instanceof Monster && bm) {
             ((MobXpAccessor) mob).btcf$setXpReward(MobScaling.bloodMoonXp(p, true));
+        } else if (mob instanceof Monster) {
+            MobXpAccessor acc = (MobXpAccessor) mob;
+            acc.btcf$setXpReward(MobScaling.stagedXp(acc.btcf$getXpReward(), p));
         }
     }
 
