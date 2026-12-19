@@ -140,7 +140,7 @@ Torches and lava (blocks thread, PR torch-lava): infinite torch extinguished by 
 
 Blocks thread, lava glow (PR lava-glow): the 8 loose stone blocks show BTW's glow overlay when `lava_cracks` is set (models from `tools/gen_lava_models.py`, blockstates switch on the state); water classes and 24 more block classes are audit rows (`ported-differently`). Left unported: potato growth, mushroom spread, wood button and plate tool rules, candle, ground cover. 569 GameTests pass (ran); the overlay is not seen in a client (unknown).
 
-Blocks thread, small block rules (PR small-blocks): wooden pressure plate tool rule, BTW potato loot, no spawns on bedrock, huge brown mushrooms on mycelium (mixin), ash cover layer, blood wood sapling and growing logs. 594 GameTests pass (ran). Not ported: once-a-day vanilla potato growth, dark-only mushroom spread, soul fertilize on the blood wood sapling.
+Blocks thread, small block rules (PR small-blocks): wooden pressure plate tool rule, BTW potato loot, no spawns on bedrock, huge brown mushrooms on mycelium (mixin), ash cover layer, blood wood sapling and growing logs. 594 GameTests pass (ran). Follow-up in the same PR series: btcf:potato_crop with once-a-day growth, dark-only brown mushroom spread, soul fertilizing of the blood wood sapling.
 
 ## Food values and death drops (thread `port-food-death`, branch `claude/project-thread-ncmpxo`)
 

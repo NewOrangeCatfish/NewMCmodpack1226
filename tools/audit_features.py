@@ -564,7 +564,7 @@ CLASS_RULES = [
 # Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
 PORTED_AS = {
     "btw.block.blocks.OvenBlock": ("OvenBlock", "cooking"),
-    "btw.block.blocks.PotatoBlock": ("FarmSetup", "blocks", "ported-differently", "vanilla potato crop with BTW's drops (nothing until grown, 1 potato and 1 in 3 a second) as a loot table; daily growth is not applied to potatoes"),
+    "btw.block.blocks.PotatoBlock": ("BtcfCropBlock", "blocks", "ported-differently", "btcf:potato_crop is a BtcfCropBlock (once-a-day growth like the carrot); the vanilla potato item plants it on btcf farmland (PotatoPlanting); nothing drops until ripe, then 1 potato plus a 1 in 3 second one"),
     "btw.item.items.BucketItemMilk": ("FoodRules", "cooking", "ported-differently", "vanilla milk bucket; the BTW hunger points (6, 0.25) are added in FoodRules.drankMilk, chocolate milk (9) in ChocolateMilkBucketItem"),
     "btw.item.items.EggItem": ("FoodRules", "cooking", "ported-differently", "vanilla egg (also stacks to 16 and is thrown); dispenser throw belongs to the block dispenser"),
     "btw.item.items.MushroomSoupItem": ("FoodRules", "cooking", "ported-differently", "vanilla mushroom stew already leaves the bowl; the BTW points come from FoodTable"),
@@ -586,8 +586,8 @@ PORTED_AS = {
     "btw.block.blocks.SaplingBlock": ("BtcfSaplingBlock", "blocks", "ported-differently", "BtcfSaplingBlock with vanilla tree growers; the blood wood sapling is BloodWoodSaplingBlock (soul sand, Nether, 1 in 14 per random tick)"),
     "btw.block.blocks.BedrockBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla bedrock (unbreakable, wither immune); nothing spawns on it (BedrockSpawnEvents)"),
     "btw.block.blocks.StructureVoidBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla bedrock stands in; BTW uses it as an unbreakable marker block"),
-    "btw.block.blocks.BloodWoodLogBlock": ("BloodWoodLogBlock", "blocks", "ported-differently", "grow and can_grow block states replace the metadata; BTW's growth odds, the two-neighbour limit and the leaf wrap are ported; leaf decay is vanilla's (blood wood log is in the logs tag)"),
-    "btw.block.blocks.MushroomBlockBrown": ("MushroomBlockMixin", "blocks", "ported-differently", "a mixin on vanilla mushrooms: on mycelium, 1 in 50 per random tick in the overworld grows a huge mushroom; BTW's dark-only spreading is not ported (vanilla spreading stays)"),
+    "btw.block.blocks.BloodWoodLogBlock": ("BloodWoodLogBlock", "blocks", "ported-differently", "grow and can_grow block states replace the metadata; BTW's growth odds, the two-neighbour limit and the leaf wrap are ported; soul fertilizing the sapling is BloodWoodSaplingBlock.fertilizeWithSoul (urn hit); leaf decay is vanilla's (blood wood log is in the logs tag)"),
+    "btw.block.blocks.MushroomBlockBrown": ("MushroomBlockMixin", "blocks", "ported-differently", "a mixin replaces the brown mushroom random tick (overworld only): 1 in 50 grows a huge mushroom on mycelium, else 1 in 25 spreads from and into mycelium or full darkness with at most 5 within 4 blocks; the red mushroom stays vanilla"),
     "btw.block.blocks.PressurePlateBlockWood": ("BtcfBlocks", "blocks", "ported-differently", "vanilla wooden plates with the planks rule from tools/gen_vanilla_block_rules.py: harvest level 2 and 2 sawdust for the wrong tool"),
     "btw.block.blocks.PressurePlateBlockStone": ("BtcfBlocks", "blocks", "ported-differently", "vanilla stone plate; pickaxes are already the effective tool"),
     "btw.block.blocks.ButtonBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla buttons; wood buttons are axe blocks and stone buttons pickaxe blocks in vanilla tags"),

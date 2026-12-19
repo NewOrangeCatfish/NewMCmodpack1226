@@ -132,6 +132,8 @@ CROPS = {
     "wheat_crop_top": {"tex": _seq("wheat_top_%d", 4) + ["wheat_top_3"] * 4, "full": 3, "drops": [("wheat", 1, None)]},
     "carrot_crop": {"tex": ["carrots_%d" % (a >> 1 if a < 6 else (2 if a == 6 else 3)) for a in range(8)], "full": 7,
                     "drops": [("carrot", 1, None)]},
+    "potato_crop": {"tex": ["potatoes_%d" % (a >> 1 if a < 6 else (2 if a == 6 else 3)) for a in range(8)], "full": 7,
+                    "drops": [("minecraft:potato", 1, None), ("minecraft:potato", 1, 0.3333333)]},
     "flowering_carrot_crop": {"tex": ["carrot_flowers_%d" % (a >> 1 if a < 6 else (2 if a == 6 else 3)) for a in range(8)],
                               "full": 7, "drops": [("carrot_seeds", 2, None)]},
 }
@@ -152,7 +154,7 @@ for _t in ("oak", "spruce", "birch", "jungle"):
 # weeds: the weed level (0 to 7) is the block state; shown with 4 textures, drops nothing
 CROPS["weeds"] = {"prop": "weeds", "tex": ["weeds_%d" % i for i in (0, 0, 1, 1, 2, 2, 3, 3)], "full": 7, "always": True, "drops": []}
 # crops that show weeds over them (a multipart overlay with the weeds models, picked by the "weeds" state)
-WEEDY = {"hemp_roots", "wheat_crop", "carrot_crop", "flowering_carrot_crop"}
+WEEDY = {"hemp_roots", "wheat_crop", "carrot_crop", "flowering_carrot_crop", "potato_crop"}
 
 # blocks with a wet and a dry top (state "hydrated"): name -> (dry top, wet top, side, bottom); "minecraft:..." is a vanilla texture name
 HYDRATED = {

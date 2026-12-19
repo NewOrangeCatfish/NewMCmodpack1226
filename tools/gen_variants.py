@@ -99,6 +99,9 @@ def block_variants():
     # sparse mycelium: mycelium that has not grown in (BTW mycelium metadata 1); spreads onto loose dirt, grows into mycelium
     v.append(V("sparse_mycelium", "myceliumSlab", ("minecraft:mycelium_side", "sparse_mycelium", "minecraft:dirt"), kind="full"))
 
+    # potato crop: BTW PotatoBlock replaces the vanilla potato and grows once a day like the carrot (stats and states copied from the carrot crop)
+    v.append(V("potato_crop", "carrotCrop", "potatoes_0"))
+
     # infested deepslate (Decision 4: BTW's infested mid strata blocks are deepslate; vanilla has only infested_deepslate)
     for n, t in (("infested_cobbled_deepslate", "minecraft:cobbled_deepslate"),
                  ("infested_deepslate_bricks", "minecraft:deepslate_bricks"),
