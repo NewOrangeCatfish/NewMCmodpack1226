@@ -619,4 +619,15 @@ public class HeatGameTests {
         h.assertTrue(be.mouldMask() == 0, "ejecting clears the mask");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void campfireRefusesLogsAndHalfMadeWickerAsFuel(GameTestHelper h) {
+        h.assertTrue(!io.github.neworangecatfish.btcf.heat.entity.CampfireBlockEntity.canBeFedDirectly(new ItemStack(Items.OAK_LOG)), "logs are no campfire fuel");
+        h.assertTrue(!io.github.neworangecatfish.btcf.heat.entity.CampfireBlockEntity.canBeFedDirectly(new ItemStack(Items.JUNGLE_LOG)), "jungle log either");
+        h.assertTrue(io.github.neworangecatfish.btcf.heat.entity.CampfireBlockEntity.canBeFedDirectly(new ItemStack(Items.OAK_PLANKS)), "planks are");
+        h.assertTrue(io.github.neworangecatfish.btcf.heat.entity.CampfireBlockEntity.canBeFedDirectly(new ItemStack(Items.STICK)), "sticks are");
+        var wicker = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "wicker_pane"));
+        h.assertTrue(!io.github.neworangecatfish.btcf.heat.entity.CampfireBlockEntity.canBeFedDirectly(new ItemStack(wicker)), "wicker pieces are not");
+        h.succeed();
+    }
 }
