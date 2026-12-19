@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
-/** Headless tests of farming rows: BTW potato drops. */
+/** Headless tests of farming and block rows: BTW potato drops, brick block drop. */
 @GameTestHolder(BtcfInfo.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class FarmRowsGameTests {
@@ -37,6 +37,17 @@ public class FarmRowsGameTests {
             if (n == 1) ones++; else if (n == 2) twos++; else h.fail("a grown potato drops 1 or 2, got " + n);
         }
         h.assertTrue(twos > 120 && twos < 280, "about one in three gives a second potato, got " + twos + " of 600");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "farmrows")
+    public static void aBrickBlockDropsTheLooseBrickBlock(GameTestHelper h) {
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(h.getLevel())
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(new BlockPos(1, 1, 1))))
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, new ItemStack(Items.IRON_PICKAXE));
+        var drops = Blocks.BRICKS.defaultBlockState().getDrops(params);
+        h.assertTrue(drops.size() == 1 && net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(drops.get(0).getItem()).toString().equals("btcf:loose_brick"),
+                "bricks drop one loose brick block, got " + drops);
         h.succeed();
     }
 }

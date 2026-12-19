@@ -1,6 +1,18 @@
 {
  "_about": "BTW CE 3.1.1 changes to vanilla blocks, written by tools/gen_vanilla_block_rules.py (read from patched vanilla block classes)",
  "blocks": {
+  "minecraft:acacia_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:bamboo_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
   "minecraft:birch_fence_gate": {
    "hardness": 1.5,
    "resistance": null,
@@ -19,6 +31,12 @@
    "level": 2,
    "wrongToolDrops": true
   },
+  "minecraft:birch_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
   "minecraft:birch_wood": {
    "hardness": 1.25,
    "resistance": null,
@@ -26,6 +44,18 @@
    "wrongToolDrops": true
   },
   "minecraft:bookshelf": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:bricks": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:cherry_pressure_plate": {
    "hardness": null,
    "resistance": null,
    "level": 2,
@@ -79,10 +109,22 @@
    "level": null,
    "wrongToolDrops": true
   },
+  "minecraft:crimson_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
   "minecraft:cut_sandstone": {
    "hardness": 1.5,
    "resistance": null,
    "level": 3,
+   "wrongToolDrops": true
+  },
+  "minecraft:dark_oak_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
    "wrongToolDrops": true
   },
   "minecraft:deepslate": {
@@ -145,10 +187,22 @@
    "level": 2,
    "wrongToolDrops": true
   },
+  "minecraft:jungle_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
   "minecraft:jungle_wood": {
    "hardness": 1.25,
    "resistance": null,
    "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:mangrove_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
    "wrongToolDrops": true
   },
   "minecraft:mossy_cobblestone": {
@@ -201,6 +255,12 @@
   },
   "minecraft:oak_planks": {
    "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:oak_pressure_plate": {
+   "hardness": null,
    "resistance": null,
    "level": 2,
    "wrongToolDrops": true
@@ -267,6 +327,12 @@
   },
   "minecraft:spruce_planks": {
    "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:spruce_pressure_plate": {
+   "hardness": null,
    "resistance": null,
    "level": 2,
    "wrongToolDrops": true
@@ -345,6 +411,12 @@
   },
   "minecraft:trapped_chest": {
    "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:warped_pressure_plate": {
+   "hardness": null,
    "resistance": null,
    "level": 2,
    "wrongToolDrops": true

@@ -37,11 +37,11 @@ ported-differently	btw.block.blocks	BucketBlockFull	tools-weapons-armor
 done	btw.block.blocks	BucketBlockMilk	farming-food
 done	btw.block.blocks	BucketBlockWater	tools-weapons-armor
 needs-playtest	btw.block.blocks	BuddyBlock	machines-processing
-missing	btw.block.blocks	ButtonBlock	other
-missing	btw.block.blocks	ButtonBlockStone	building-aesthetic
-missing	btw.block.blocks	ButtonBlockWood	building-aesthetic
+ported-differently	btw.block.blocks	ButtonBlock	other
+ported-differently	btw.block.blocks	ButtonBlockStone	building-aesthetic
+ported-differently	btw.block.blocks	ButtonBlockWood	building-aesthetic
 needs-playtest	btw.block.blocks	CampfireBlock	machines-processing
-wip	btw.block.blocks	CandleBlock	building-aesthetic
+needs-playtest	btw.block.blocks	CandleBlock	building-aesthetic
 done	btw.block.blocks	CarrotBlock	farming-food
 ported-differently	btw.block.blocks	CarrotBlockBase	farming-food
 done	btw.block.blocks	CarrotBlockFlowers	farming-food
@@ -96,7 +96,7 @@ done	btw.block.blocks	InfiniteBurningTorchBlock	other
 done	btw.block.blocks	InfiniteUnlitTorchBlock	other
 ported-differently	btw.block.blocks	IronBarsBlock	materials-metals
 ported-differently	btw.block.blocks	IronOreBlock	materials-metals
-missing	btw.block.blocks	ItemGroundCoverBlock	other
+ported-differently	btw.block.blocks	ItemGroundCoverBlock	other
 ported-differently	btw.block.blocks	JackOLanternBlock	other
 needs-playtest	btw.block.blocks	KilnBlock	machines-processing
 done	btw.block.blocks	LadderBlock	building-aesthetic
@@ -184,8 +184,8 @@ missing	btw.block.blocks	PlantsBlock	other
 needs-playtest	btw.block.blocks	PlatformBlock	machines-processing
 ported-differently	btw.block.blocks	PotatoBlock	farming-food
 done	btw.block.blocks	PressurePlateBlock	tools-weapons-armor
-missing	btw.block.blocks	PressurePlateBlockStone	tools-weapons-armor
-missing	btw.block.blocks	PressurePlateBlockWood	tools-weapons-armor
+ported-differently	btw.block.blocks	PressurePlateBlockStone	tools-weapons-armor
+ported-differently	btw.block.blocks	PressurePlateBlockWood	tools-weapons-armor
 needs-playtest	btw.block.blocks	PulleyBlock	mechanical-power
 needs-playtest	btw.block.blocks	PumpkinBlock	machines-processing
 needs-playtest	btw.block.blocks	RedstoneClutchBlock	building-aesthetic

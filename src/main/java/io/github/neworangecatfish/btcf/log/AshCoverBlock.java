@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -27,7 +26,7 @@ public class AshCoverBlock extends Block {
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 2, 16);
 
     public AshCoverBlock(Properties p) {
-        super(p);
+        super(p.replaceable());
     }
 
     @Override
@@ -49,11 +48,6 @@ public class AshCoverBlock extends Block {
     public BlockState updateShape(BlockState s, Direction dir, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         if (dir == Direction.DOWN && !canSurvive(s, level, pos)) return Blocks.AIR.defaultBlockState();
         return super.updateShape(s, dir, neighbour, level, pos, neighbourPos);
-    }
-
-    @Override
-    public boolean canBeReplaced(BlockState s, BlockPlaceContext ctx) {
-        return true;
     }
 
     @Override

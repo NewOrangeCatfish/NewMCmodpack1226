@@ -43,6 +43,9 @@ for w in WOODS:
     for pre in ("", "stripped_"):
         for suf in ("_log", "_wood"):
             rule(mc(pre + w + suf), hardness=1.25, drop="self", bad=[(bt("saw_dust"), 6), (bt(w + "_bark"), 1)])
+# BTW PressurePlateBlockWood: harvest level 2 like planks, sawdust x2 for the wrong tool (hardness 0.5 is the vanilla value)
+for w in ("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "crimson", "warped"):
+    rule(mc(w + "_pressure_plate"), level=2, drop="self", bad=[(bt("saw_dust"), 2)])
 rule(mc("chest"), hardness=1.5, level=2, drop="self", bad=[(bt("saw_dust"), 6), (mc("stick"), 2)])
 rule(mc("trapped_chest"), hardness=1.5, level=2, drop="self", bad=[(bt("saw_dust"), 6), (mc("stick"), 2)])
 rule(mc("bookshelf"), level=2, drop=mc("book") + "*3", bad=[(bt("saw_dust"), 2), (mc("book"), 3)])
@@ -64,6 +67,8 @@ rule(mc("enchanting_table"), level=3, drop="self")
 # BTW CobblestoneBlock.method_398 gives the loose block of the strata (stone: loose cobblestone, mid: loose cobbled deepslate); no bad-break parts (read)
 rule(mc("cobblestone"), drop=bt("loose_cobblestone"))
 rule(mc("cobbled_deepslate"), drop=bt("loose_cobbled_deepslate"))
+# BTW BrickBlock.method_398 gives the loose brick block (mortared again with clay, MortarApplication); no bad-break parts (read)
+rule(mc("bricks"), drop=bt("loose_brick"))
 # BTW MossyCobblestoneBlock: harvest level 2 (iron), hardness 2.0 and resistance 10 x 0.6 = vanilla; the wrong tool drops 6 stone pieces (read)
 rule(mc("mossy_cobblestone"), level=2, drop="self", bad=[(bt("stone_piece"), 6)])
 # BTW NetherQuartzOreBlock setStrength(1.0), vanilla 3.0; resistance 5 x 0.6 = 3.0 = vanilla (read)
