@@ -52,21 +52,24 @@ public class MobPart3GameTests {
         }
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "empty", timeoutTicks = 200)
     public static void squidTentacleFlingsALandAnimal(GameTestHelper helper) {
         tank(helper);
         Squid squid = helper.spawnWithNoFreeWill(EntityType.SQUID, new BlockPos(2, 3, 2));
         Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(5, 1, 2));
-        helper.runAfterDelay(3, () -> {
-            SquidState s = SquidEvents.state(squid);
-            helper.assertTrue(s != null, "the squid has BTW state after a tick");
-            Vec3 from = squid.position().add(0, squid.getBbHeight() / 2.0, 0);
-            Vec3 to = cow.position().add(0, cow.getBbHeight() / 2.0, 0);
-            SquidEvents.launchTentacle(squid, s, to.subtract(from).normalize());
-            helper.assertTrue(s.tentacleTick == 0, "attack started");
-            helper.assertTrue(s.tentacleCooldown == 100, "cooldown 100");
-        });
-        helper.succeedWhen(() -> helper.assertTrue(cow.getY() > helper.absolutePos(new BlockPos(5, 1, 2)).getY() + 0.3, "the cow was flung up, y " + cow.getY()));
+        // the squid gets its BTW state on its first tick, which can come late when many tests start at once: wait for it
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(SquidEvents.state(squid) != null, "the squid has BTW state after a tick"))
+                .thenExecute(() -> {
+                    SquidState s = SquidEvents.state(squid);
+                    Vec3 from = squid.position().add(0, squid.getBbHeight() / 2.0, 0);
+                    Vec3 to = cow.position().add(0, cow.getBbHeight() / 2.0, 0);
+                    SquidEvents.launchTentacle(squid, s, to.subtract(from).normalize());
+                    helper.assertTrue(s.tentacleTick == 0, "attack started");
+                    helper.assertTrue(s.tentacleCooldown == 100, "cooldown 100");
+                })
+                .thenWaitUntil(() -> helper.assertTrue(cow.getY() > helper.absolutePos(new BlockPos(5, 1, 2)).getY() + 0.3, "the cow was flung up, y " + cow.getY()))
+                .thenSucceed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 150)
@@ -95,21 +98,21 @@ public class MobPart3GameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", timeoutTicks = 200)
     public static void possessedSquidIsPersistentAndTurnsIntoAGhastInTheAir(GameTestHelper helper) {
         Squid squid = helper.spawnWithNoFreeWill(EntityType.SQUID, new BlockPos(2, 8, 2));
         helper.assertTrue(SquidEvents.possess(squid), "possession works");
         helper.assertTrue(SquidEvents.isPossessed(squid), "flag set");
         helper.assertTrue(!SquidEvents.possess(squid), "a second possession does nothing");
-        helper.runAfterDelay(2, () -> {
-            SquidState s = SquidEvents.state(squid);
-            helper.assertTrue(s != null, "state exists");
-            s.ghastRoll = 0.1F;
-        });
-        helper.succeedWhen(() -> {
-            helper.assertTrue(!squid.isAlive(), "the squid is gone");
-            helper.assertTrue(!helper.getLevel().getEntitiesOfClass(Ghast.class, new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(2, 8, 2))).inflate(16)).isEmpty(), "a ghast replaced the squid");
-        });
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(SquidEvents.state(squid) != null, "state exists"))
+                .thenExecute(() -> SquidEvents.state(squid).ghastRoll = 0.1F)
+                .thenWaitUntil(() -> {
+                    helper.assertTrue(!squid.isAlive(), "the squid is gone");
+                    helper.assertTrue(!helper.getLevel().getEntitiesOfClass(Ghast.class, new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(2, 8, 2))).inflate(16)).isEmpty(),
+                            "a ghast replaced the squid");
+                })
+                .thenSucceed();
     }
 
     @GameTest(template = "empty")
