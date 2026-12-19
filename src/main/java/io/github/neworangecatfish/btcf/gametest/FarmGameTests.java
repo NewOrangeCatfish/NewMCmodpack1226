@@ -369,4 +369,40 @@ public class FarmGameTests {
         h.assertTrue(h.getBlockState(CROP).isAir(), "the eaten crop is gone");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void boneMealFertilizesFarmlandAndPlantersAndIsUsedUp(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, wetFarmland().setValue(BtcfFarmlandBlock.WEEDS, 2));
+        var stack = new ItemStack(net.minecraft.world.item.Items.BONE_MEAL, 2);
+        h.assertTrue(io.github.neworangecatfish.btcf.farm.Fertilizer.apply(h.getLevel(), h.absolutePos(SOIL), stack, false), "bone meal fertilizes farmland");
+        h.assertTrue(h.getBlockState(SOIL).is(BtcfBlocks.get("fertilized_farmland")) && h.getBlockState(SOIL).getValue(BtcfFarmlandBlock.HYDRATED)
+                && weeds(h) == 2 && stack.getCount() == 1, "fertilized farmland keeps wetness and weeds, one bone meal used");
+        h.assertTrue(!io.github.neworangecatfish.btcf.farm.Fertilizer.apply(h.getLevel(), h.absolutePos(SOIL), stack, false), "already fertilized");
+        // a plant that reaches its last stage uses the fertilizer up
+        h.setBlock(CROP, BtcfBlocks.get("carrot_crop").defaultBlockState().setValue(BtcfCropBlock.AGE, 6));
+        h.setBlock(SOIL, BtcfBlocks.get("fertilized_farmland").defaultBlockState().setValue(BtcfFarmlandBlock.HYDRATED, true));
+        h.setBlock(SOIL.east(2), Blocks.WATER);
+        h.runAfterDelay(5, () -> {
+            long savedTime = h.getLevel().getDayTime();
+            h.getLevel().setDayTime(6000);
+            tick(h, CROP, 400);
+            h.getLevel().setDayTime(savedTime);
+            h.assertTrue(h.getBlockState(CROP).getValue(BtcfCropBlock.AGE) == 7, "carrot is grown");
+            h.assertTrue(h.getBlockState(SOIL).is(BtcfBlocks.get("farmland")), "fertilized farmland is plain farmland after the last stage");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void netherWartGrowsOnlyInSoulSandPlanters(GameTestHelper h) {
+        var wart = Blocks.NETHER_WART.defaultBlockState();
+        h.setBlock(SOIL, BtcfBlocks.get("planter_soul_sand"));
+        h.assertTrue(wart.canSurvive(h.getLevel(), h.absolutePos(CROP)), "nether wart survives in a soul sand planter");
+        h.setBlock(SOIL, BtcfBlocks.get("planter"));
+        h.assertTrue(!wart.canSurvive(h.getLevel(), h.absolutePos(CROP)), "nothing grows in an empty planter");
+        h.setBlock(SOIL, BtcfBlocks.get("planter_soil"));
+        h.assertTrue(!wart.canSurvive(h.getLevel(), h.absolutePos(CROP)), "no nether wart in a soil planter");
+        h.succeed();
+    }
 }

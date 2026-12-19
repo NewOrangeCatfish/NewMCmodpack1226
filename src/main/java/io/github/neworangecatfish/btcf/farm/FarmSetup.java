@@ -27,6 +27,8 @@ public final class FarmSetup {
         BtcfBlocks.overrideFactory("hemp_roots", p -> new BtcfCropBlock(p, BtcfCropBlock.Kind.HEMP_ROOTS));
         BtcfBlocks.overrideFactory("hemp_crop", HempTopBlock::new);
         BtcfBlocks.overrideFactory("weeds", BtcfWeedsBlock::new);
+        BtcfBlocks.overrideFactory("planter", p -> new PlanterBlock(p, false));
+        BtcfBlocks.overrideFactory("planter_soul_sand", p -> new PlanterBlock(p, true));
         BtcfBlocks.overrideFactory("planter_soil", p -> new SoilPlanterBlock(p, false));
         BtcfBlocks.overrideFactory("planter_with_soil", p -> new SoilPlanterBlock(p, false));
         BtcfBlocks.overrideFactory("planter_soil_fertilized", p -> new SoilPlanterBlock(p, true));
@@ -35,6 +37,7 @@ public final class FarmSetup {
         BtcfItems.overrideFactory("wheat_seeds", p -> new ItemNameBlockItem(BtcfBlocks.get("wheat_crop"), p));
         BtcfItems.overrideFactory("carrot_seeds", p -> new ItemNameBlockItem(BtcfBlocks.get("carrot_crop"), p));
         MinecraftForge.EVENT_BUS.register(new FarmSetup());
+        MinecraftForge.EVENT_BUS.register(new Fertilizer());
     }
 
     /** Hoes make btcf farmland instead of vanilla farmland. */
