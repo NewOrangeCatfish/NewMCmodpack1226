@@ -72,7 +72,7 @@ PORTED_ITEMS = set()
 for _f in PORTED_ITEM_FILES:
     with open(os.path.join(ROOT, "src", "main", "java", "io", "github", "neworangecatfish", "btcf", _f), encoding="utf-8") as _h:
         PORTED_ITEMS |= set(re.findall(r'BtcfItems\.overrideFactory\(\s*"([a-z0-9_]+)"', _h.read()))
-FIRED = set(re.findall(r'fire\w*\([^"\n]*?"([a-z_]+)"', JAVA))
+FIRED = set(re.findall(r'fire\w*\([^"]{0,200}?"([a-z_]+)"', JAVA))
 
 blocks_by_name = {b["name"]: b for b in spec_b["blocks"]}
 blocks_by_bw = defaultdict(list)
@@ -558,6 +558,28 @@ CLASS_RULES = [
 # BTW tile entity and container classes whose counterpart exists under another name: BTW class -> (our class, owner).
 # Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
 PORTED_AS = {
+    "btw.block.blocks.WaterBlockFlowing": ("LavaFluidMixin", "blocks", "ported-differently", "vanilla water; BTW's class only changes the path-finding weight of water for mobs, and vanilla 1.20.1 path-finding already avoids water for land mobs (BlockPathTypes.WATER malus); nothing is ported (inferred, not played)"),
+    "btw.block.blocks.WaterBlockStationary": ("LavaFluidMixin", "blocks", "ported-differently", "vanilla water; see WaterBlockFlowing"),
+    "btw.block.blocks.BasketBlock": ("BasketBlock", "storage"),
+    "btw.block.blocks.CarrotBlockBase": ("BtcfCropBlock", "blocks", "ported-differently", "carrot_crop and flowering_carrot_crop use BtcfCropBlock (daily growth, stages from the spec)"),
+    "btw.block.blocks.FarmlandBlockBase": ("BtcfFarmlandBlock", "blocks", "ported-differently", "BtcfFarmlandBlock: weeds, fertilized state, hydration"),
+    "btw.block.blocks.PlanterBlockBase": ("SoilPlanterBlock", "blocks", "ported-differently", "SoilPlanterBlock and PlanterBlock: soil, fertilized soil and soul sand planters"),
+    "btw.block.blocks.FiniteBurningTorchBlock": ("FiniteTorchBlock", "blocks", "ported-differently", "FiniteTorch: sputter and burn-out are scheduled ticks"),
+    "btw.block.blocks.CarvedPumpkinBlock": ("GourdBlock", "blocks", "ported-differently", "vanilla CarvedPumpkinBlock; the gourd fall and burst rule is GourdBlock for BTW's own gourds"),
+    "btw.block.blocks.JackOLanternBlock": ("GourdBlock", "blocks", "ported-differently", "vanilla jack o'lantern; the gourd fall and burst rule is GourdBlock"),
+    "btw.block.blocks.LooseCobblestoneBlock": ("LavaReceiverBlock", "blocks", "ported-differently", "LavaReceiverBlock: falls, takes lava from above and fuses with water; glow overlay is the lava_cracks model"),
+    "btw.block.blocks.LooseStoneBrickBlock": ("LavaReceiverBlock", "blocks", "ported-differently", "see LooseCobblestoneBlock"),
+    "btw.block.blocks.LooseWhiteCobbleBlock": ("LavaReceiverBlock", "blocks", "ported-differently", "see LooseCobblestoneBlock"),
+    "btw.block.blocks.SaplingBlock": ("BtcfSaplingBlock", "blocks", "ported-differently", "BtcfSaplingBlock with vanilla tree growers; blood wood growth is not ported"),
+    "btw.block.blocks.BedrockBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla bedrock (unbreakable, wither immune); BTW's no-mob-spawn flag is not ported"),
+    "btw.block.blocks.StructureVoidBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla bedrock stands in; BTW uses it as an unbreakable marker block"),
+    "btw.block.blocks.WoolBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla wool (flammable); slabs are spec blocks with hardness 0.8"),
+    "btw.block.blocks.IronBarsBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla IronBarsBlock connections"),
+    "btw.block.blocks.SignBlockWall": ("BtcfBlocks", "blocks", "ported-differently", "vanilla wall sign"),
+    "btw.block.blocks.PillarBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla RotatedPillarBlock axis state replaces BTW's metadata orientation"),
+    "btw.block.blocks.CobblestoneBlock": ("BtcfBlocks", "blocks", "ported-differently", "strata as separate blocks; loose cobblestone drop and silverfish infestation are in the loot tables and InfestedSetup"),
+    "btw.block.blocks.MossyCobblestoneBlock": ("BtcfBlocks", "blocks", "ported-differently", "strata as separate blocks; loose drop from the loot tables"),
+    "btw.block.blocks.BrickBlock": ("BtcfBlocks", "blocks", "ported-differently", "loose brick drop from the loot table; mortar rule is the brick placement code"),
     "btw.block.blocks.TorchBlockBase": ("TorchPairs", "blocks", "ported-differently", "vanilla TorchBlock and WallTorchBlock replace BTW's orientation metadata and placement code; the four torches are paired in torch/TorchPairs"),
     "btw.block.blocks.TorchBlockBurningBase": ("InfiniteTorchBlock", "blocks", "ported-differently", "water next to a burning infinite torch makes it drop the unlit torch (InfiniteTorchBlock); flame and smoke particles are vanilla's; lighting items on fire is not ported"),
     "btw.block.blocks.TorchBlockUnlitBase": ("TorchEvents", "blocks", "ported-differently", "flint and steel or a fire charge lights an unlit torch, lava lights it (LavaFluidMixin), falling blocks crush it; fire spreading onto it is not ported"),

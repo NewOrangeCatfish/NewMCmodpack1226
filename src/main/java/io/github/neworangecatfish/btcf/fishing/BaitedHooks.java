@@ -2,7 +2,9 @@ package io.github.neworangecatfish.btcf.fishing;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.registry.BtcfItems;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.FluidTags;
@@ -34,6 +36,7 @@ public final class BaitedHooks {
     /** Test seams: GameTest arenas have a roof and a fixed clock. {@code null} / {@code -1} = use the real world. */
     public static Boolean skyOverride = null;
     public static int denominatorOverride = -1;
+    public static Boolean bootsOverride = null;
 
     public static boolean isBaitedRod(ItemStack s) {
         return !s.isEmpty() && s.getItem() == BtcfItems.get("baited_fishing_rod");
@@ -80,7 +83,7 @@ public final class BaitedHooks {
         if (p == null) return;
         event.setCanceled(true);
         ItemStack catchStack = new ItemStack(Items.COD);
-        if (BaitedFishing.bootsInsteadOfFish(level.getRandom())) {
+        if (bootsOverride != null ? bootsOverride : BaitedFishing.bootsInsteadOfFish(level.getRandom())) {
             catchStack = new ItemStack(Items.LEATHER_BOOTS);
             catchStack.setDamageValue(BaitedFishing.bootsDamage(level.getRandom(), Items.LEATHER_BOOTS.getMaxDamage()));
         }
@@ -89,6 +92,11 @@ public final class BaitedHooks {
         e.setDeltaMovement(d.x * 0.1, d.y * 0.1 + Math.sqrt(d.length()) * 0.08, d.z * 0.1);
         level.addFreshEntity(e);
         p.awardStat(Stats.FISH_CAUGHT, 1);
+        // Cancelling the event skips vanilla's own trigger, so "Fishy Business" and friends are fired here.
+        if (p instanceof ServerPlayer sp) {
+            ItemStack rod = isBaitedRod(sp.getMainHandItem()) ? sp.getMainHandItem() : sp.getOffhandItem();
+            CriteriaTriggers.FISHING_ROD_HOOKED.trigger(sp, rod, hook, java.util.List.of(catchStack));
+        }
         hook.getPersistentData().putBoolean(TAG, false);
         loseBait(p);
     }

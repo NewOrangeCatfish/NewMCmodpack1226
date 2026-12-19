@@ -9,6 +9,14 @@
     {
       "id": "btcf:placed_cement_bucket",
       "required": false
+    },
+    {
+      "id": "btcf:upper_strata_rough_stone",
+      "required": false
+    },
+    {
+      "id": "btcf:deep_strata_rough_stone",
+      "required": false
     }
   ]
 }

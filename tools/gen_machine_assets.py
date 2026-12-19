@@ -226,7 +226,8 @@ tag("tags/blocks/saw_drops_as_item", ["#minecraft:leaves"])
 tag("tags/blocks/breaks_saw", [])
 tag("tags/blocks/saw_chopping_block_clean", ["btcf:chopping_block"])
 tag("tags/blocks/saw_chopping_block_dirty", ["btcf:chopping_block_dirty"])
-tag("tags/blocks/block_dispenser_keeps", ["minecraft:bedrock", OPT("btcf:cement"), OPT("btcf:placed_cement_bucket")])
+tag("tags/blocks/block_dispenser_keeps", ["minecraft:bedrock", OPT("btcf:cement"), OPT("btcf:placed_cement_bucket"),
+    OPT("btcf:upper_strata_rough_stone"), OPT("btcf:deep_strata_rough_stone")])  # BTW: rough stone is only taken at metadata 0 (the surface layer)
 tag("tags/blocks/block_dispenser_destroys", [OPT("btcf:lava_pillow")])
 tag("tags/items/block_dispenser_throws", ["minecraft:egg", "minecraft:snowball", "minecraft:arrow", "minecraft:spectral_arrow",
     "minecraft:tipped_arrow", "minecraft:splash_potion", "minecraft:lingering_potion", "minecraft:experience_bottle",
