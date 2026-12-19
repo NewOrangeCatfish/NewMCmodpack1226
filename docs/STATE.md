@@ -75,6 +75,11 @@ Merged into `dev` as PR 19 (merge commit `3f08cb5`, 2026-12-18 23:3x UTC) after 
 
 Merged into `dev` as PR 33 (merge commit `5d8bd32`) after `dev` was merged into the branch; `./gradlew build` 165 JUnit and `tools/run_gametests.sh` 141 GameTests passed (ran). Hunger numbers replaced with the ones read from BTW's source (speed -25/-50 percent, starve damage 5 adult / 1 baby per tick for babies, food values 6400/1600 times species multiplier, graze gain 200 x multiplier, wolf eating rules). New: zombie and dire wolf barricade breaking (`btcf:zombie_barricades`), skeleton mounts spiders, dire wolf howl and shade seeking, graze goals, head drops, arcane scrolls on any death, BTW CE textures for dire wolf, jungle spider and four villager professions (CREDITS.md). Not done: squid possession, witch (spawn rule only, worldgen), zombie secondary attack, wolf howl and hunger-targeting behaviours, hunger skins, sounds. Needs a playtest. Details and test evidence: `docs/threads/port-mobs-2.md`.
 
+
+## Mobs part 3 (thread `port-mobs`, branch `claude/mobs-part3`)
+
+Merged into `dev` as PR 49 (merge commit `fc45ee5`) after merging `dev` into the branch; `./gradlew build` 191 JUnit and `tools/run_gametests.sh` 177 GameTests passed (ran). Squid tentacle attack, aggression, head crab and possession (server side, possession source not ported), zombie secondary targets, wild wolf hunger targeting, villager breeding with diamonds, BTW hunger skins (30 textures), BTW squid, witch and priest sounds (credited, own namespace `btcf_mobs`). Fixed: goals now tick every tick (part 2 timers ran at half speed; skeleton mount GameTest was flaky because of it). Not done: wolf howl sound (BTW CE ships none), squid client model, possession source, wolf panic on head crab. Needs a playtest. Details: `docs/threads/port-mobs-3.md`.
+
 ## Blocks, items and art port (thread `port-blocks-items`, branch `claude/project-thread-9f98zp`)
 
 Merged into `dev`: PR 28 (merge commit `2f15406`, 2026-12-18 23:1x UTC) and PR 35 (merge commit `ab8d325`, 23:3x UTC), each after `dev` was merged into the branch and `./gradlew build` plus `tools/run_gametests.sh` passed (PR 28: 108 JUnit, 106 GameTests; PR 35: 171 JUnit, 142 GameTests) (ran). GitHub CI was still queued at merge time (unknown result).
@@ -89,6 +94,10 @@ PR drops (block drop rules, thread `port-blocks-items`): loot tables for all 431
 ## Food values and death drops (thread `port-food-death`, branch `claude/project-thread-ncmpxo`)
 
 Merged into `dev` after merging `dev` into the branch: build with 183 JUnit tests and `tools/run_gametests.sh` "All 162 required tests passed" (14 new) (ran, on `dev` at `acda34d` merged in). Delivers: `data/food.json` (43 BTW foods, 25 vanilla foods BTW redefines, cake) and `data/death-drops.json` with `tools/extract_food.py` and `tools/gen_food_rules.py`; BTW food points on the 0 to 60 scale (hunger_healed x 3, except mushroom, cocoa, seed foods and high resolution foods), saturation only from the excess over 60 (this fixes the M1 reading, `HungerModel.eat`), `FoodProperties` of 68 items replaced at setup, food poisoning blocks eating, milk and cake, BTW cake (4 points, 6 slices), player death drops (mystery meat by fat level, head 1 in 40 or sure with the battleaxe). Hooks for later threads: `PlayerDeathDrops.boundBeacon`, `headCrabbedSquid`, damage type id `btcf:chopping_block`. Not done: ambient looting, per damage exhaustion, wolf and zombie food flags read by the mob side, client food preview. Rows in the feature tsv not flipped. Decision 5 in `docs/DECISIONS.md`, details in `docs/threads/port-food-death.md`.
+
+## End Game port (thread `port-endgame`, branch `claude/project-thread-i8toym`)
+
+Beacons (13 kinds, pyramid rules, magnetic points), respawn beacon (sets `PlayerDeathDrops.boundBeacon`), arcane vessel, infernal enchanter, arcane scrolls and the soul urn builds (snow and iron golem, wither, possession). (ran, after merging `dev` at `e665e40`) 193 JUnit tests passed, `tools/run_gametests.sh` End Game tests all passed (28 new; only `skeletonwalkstoaspiderandmountsit` fails, also on clean `dev`). New: `BtcfItems.overrideFactory`, `data/recipes_extra/` merged by `tools/generate_recipes.py` for hand-written recipes. Needs a playtest: all client parts. Not done: ender antenna and blight in a real world, species possession behaviour, dragon xp hopper path, true sight view. Feature rows not flipped to `done`. Details: `docs/threads/port-endgame.md`.
 
 ## Running or not started
 

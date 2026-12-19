@@ -284,6 +284,7 @@ public class FoodDeathGameTests {
         PlayerDeathDrops.drops(p, p.damageSources().generic(), 0, 199);
         h.assertTrue(count(h, item("btcf:burned_meat")) == 2, "burning in standard mode: burned meat");
         h.assertTrue(count(h, item("btcf:raw_mystery_meat")) == 0, "no raw meat");
+        var oldBound = PlayerDeathDrops.boundBeacon;
         PlayerDeathDrops.boundBeacon = pl -> true;
         try {
             PlayerDeathDrops.drops(p, p.damageSources().generic(), 0, 199);
@@ -292,7 +293,7 @@ public class FoodDeathGameTests {
             PlayerDeathDrops.drops(p, p.damageSources().generic(), 0, 199);
             h.assertTrue(count(h, Items.ROTTEN_FLESH) == 2, "head-crabbed squid: no new meat");
         } finally {
-            PlayerDeathDrops.boundBeacon = pl -> false;
+            PlayerDeathDrops.boundBeacon = oldBound;
             PlayerDeathDrops.headCrabbedSquid = pl -> false;
         }
         finish(h, p);
