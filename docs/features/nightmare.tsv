@@ -78,15 +78,15 @@ wip	nm076	NM	achievements	100+ Nightmare Mode achievements in 5 tabs (Getting St
 missing	nm077	NM	trade	Nightmare Merchant and Wandering Trader trades; Fast Villagers config resets trades 4 times a day		(read) wiki Trading (not read), configs	T4	
 wip	nm078	NM	config	Challenge config: More Variants	server config nightmare.more-variants (default false, as in the add-on) gates jungle/supercritical/lightning skeletons and Nitro/Gel creepers	(ran) GameTest moreVariantsGatesNitroAndGelSpawns; (read) NM NightmareMode config	T5	
 wip	nm079	NM	config	Challenge config: Evolved Mobs	server config nightmare.evolved-mobs (default false): skeleton variants and the jungle spider swap work at any stage; other variants follow the mobs	(ran) GameTest evolvedMobsAllowVariantsAtStageZero	T5	
-missing	nm080	NM	config	Challenge config: Buffed Squids	off	(read) wiki Configurations	T5	
+wip	nm080	NM	config	Challenge config: Buffed Squids	off	(read) wiki Configurations	T5	Buffed Squids: config nightmare.buffed-squids, mixin SquidWaterMixin (ran GameTest buffedSquidsAlwaysSwim)
 missing	nm081	NM	config	Challenge config: NITE	off; 3 hearts and shanks	(read) wiki Configurations	T5	
 wip	nm082	NM	config	Challenge config: Dark Stormy Night	nightmare.dark-stormy-night (default false); off: the overworld sky stays dry until day time 140000 on worlds with cheats off (NightmareState.refresh)	(ran) JUnit skyIsDryEarlyUnlessStormyOrCheats, GameTest noHitPlayerHasHalfAHeart; needs playtest	T5	
-missing	nm083	NM	config	Challenge config: No Skybases	off; logs and planks have gravity	(read) wiki Configurations	T5	
+wip	nm083	NM	config	Challenge config: No Skybases	off; logs and planks have gravity	(read) wiki Configurations	T5	No Skybases: config nightmare.no-skybases, logs/planks/slabs/stairs/wooden trapdoors fall 4 ticks after a neighbour change (ran GameTest noSkybasesLetsHangingWoodFall); BTW siding/moulding blocks not covered
 missing	nm084	NM	config	Challenge config: Cancer Mode	off	(read) wiki Configurations	T5	
-missing	nm085	NM	config	Challenge config: Real Time	off; 12 real hours per day, hardmode day 3, endgame day 5	(read) wiki Configurations	T5	
+wip	nm085	NM	config	Challenge config: Real Time	off; 12 real hours per day, hardmode day 3, endgame day 5	(read) wiki Configurations	T5	Real Time: config nightmare.real-time, clock moves 1 tick in 36, hardmode after 47600 and endgame after 96000 world ticks (ran GameTest realTimeSlowsTheClock); hemp growth change not ported
 wip	nm086	NM	config	Challenge config: Total Eclipse	Total Eclipse: config nightmare.total-eclipse, it is an eclipse whenever it is not night	(ran) JUnit startAndGraceFollowTheSource; (read) NM MinecraftServerMixin	T5	
 missing	nm087	NM	config	Challenge config: Bloodmare	off	(read) wiki Configurations	T5	
-missing	nm088	NM	config	Challenge config: Magic Monsters	off	(read) wiki Configurations	T5	
+wip	nm088	NM	config	Challenge config: Magic Monsters	off	(read) wiki Configurations	T5	Magic Monsters: config nightmare.magic-monsters, PositionCheck gate denies natural non-witch monsters, witches added in Nether (40) and End (4) (ran GameTest magicMonstersOnlyLetWitchesSpawn); witch drops not ported
 wip	nm089	NM	config	Challenge config: Unkillable Mobs	server config nightmare.unkillable-mobs (default false): players deal no melee damage to monsters	(ran) GameTest unkillableMobsTakeNoMeleeDamage	T5	
 wip	nm090	NM	config	Challenge config: NoHit	nightmare.no-hit (default false): every player has max health 1 (login and respawn); the golden apple and crystal parts belong to other rows	(ran) JUnit skyIsDryEarlyUnlessStormyOrCheats, GameTest noHitPlayerHasHalfAHeart; needs playtest	T5	
 missing	nm091	NM	config	Challenge config: Horde Mode	named in pastebin	(read) wiki Configurations	T5	

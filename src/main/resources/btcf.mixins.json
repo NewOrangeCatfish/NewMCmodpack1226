@@ -39,6 +39,7 @@
     "MobSunBurnMixin",
     "CreeperMixin",
     "SwellGoalMixin",
+    "SquidWaterMixin",
     "SensingAccessor",
     "SensingMixin",
     "TargetingConditionsMixin",
