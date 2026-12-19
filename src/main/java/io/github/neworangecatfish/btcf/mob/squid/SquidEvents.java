@@ -439,5 +439,7 @@ public final class SquidEvents {
         squid.discard();
         ghast.setPersistenceRequired();
         level.addFreshEntity(ghast);
+        io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.fireNear(level, squid.blockPosition(), 32.0,
+                "squid_transforms_into_ghast", io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.facts());
     }
 }

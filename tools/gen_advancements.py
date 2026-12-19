@@ -195,7 +195,12 @@ EVENT_NAMES = {
 # Events this mod already fires (Forge event hooks in AdvancementHooks.java). Everything else is a hook for a feature thread.
 HOOKED = {"item_obtained", "equip_armor", "entity_killed", "player_death", "dimension_travel",
           "item_eaten", "ender_dragon_killed", "cure_villager", "summon_wither", "entity_interacted",
-          "villager_trade", "stoke_fire", "bait_fishing_rod"}
+          "villager_trade", "stoke_fire", "bait_fishing_rod",
+          # fired by feature threads (checked by scanning src/main/java for the event name, 2026-12-19)
+          "possession", "chicken_explodes", "cow_mutant_birth", "sheep_dive_bomb", "steel_beacon_respawn", "beacon",
+          "infernal_enchant", "listen_to_music", "locate_fortress_bounds_with_pile", "locate_fortress_with_pile",
+          "use_locator_pile", "piston_pack", "piston_shovel", "tool_placed", "entity_interacted",
+          "squid_transforms_into_ghast"}
 
 def snake(s):
     s = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", s)

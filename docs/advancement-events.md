@@ -6,11 +6,11 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 |---|---|---|---|---|---|
 | `anger_pigmen_with_plants` | Nether plants or spores anger zombie pigmen. Hook in BTW: NetherGrothSporesItem and AestheticVegetationBlockItem (BTW). | - | - | 1: anger_pigmen_with_plants | **needs a hook** from the feature thread |
 | `bait_fishing_rod` | The player baits a fishing rod. Hook in BTW: FishingRodItem. | - | - | 1: bait_fishing_rod | **done (AdvancementHooks or VanillaEventHooks)** |
-| `beacon` | A beacon starts working for the player. Hook in BTW: BeaconBlockEntity. | `effect`, `level` | - | 1: max_steel_beacon | **needs a hook** from the feature thread |
+| `beacon` | A beacon starts working for the player. Hook in BTW: BeaconBlockEntity. | `effect`, `level` | - | 1: max_steel_beacon | **done (AdvancementHooks or VanillaEventHooks)** |
 | `block_converted` | A block is converted by a tool (for example a chisel or hoe style conversion). Hook in BTW: ServerPlayerInteractionManager. | `block`, `finished` | - | 1: make_work_stump | **needs a hook** from the feature thread |
 | `boat_with_sail` | A boat with a sail moves under wind power. Hook in BTW: BoatEntity. | - | - | 1: boat_with_sail | **needs a hook** from the feature thread |
-| `chicken_explodes` | A chicken explodes. Hook in BTW: ChickenEntity. | - | - | 1: possessed_chicken_explodes | **needs a hook** from the feature thread |
-| `cow_mutant_birth` | A cow gives birth to a mutant. Hook in BTW: CowEntity. | - | - | 1: cow_mutant_birth | **needs a hook** from the feature thread |
+| `chicken_explodes` | A chicken explodes. Hook in BTW: ChickenEntity. | - | - | 1: possessed_chicken_explodes | **done (AdvancementHooks or VanillaEventHooks)** |
+| `cow_mutant_birth` | A cow gives birth to a mutant. Hook in BTW: CowEntity. | - | - | 1: cow_mutant_birth | **done (AdvancementHooks or VanillaEventHooks)** |
 | `cure_villager` | A zombie villager is cured. Hook in BTW: ZombieEntity. | - | - | 1: cure_villager | **done (AdvancementHooks or VanillaEventHooks)** |
 | `dimension_travel` | The player arrives in another dimension. Hook in BTW: ServerPlayerEntity. | `dimension` | - | 3: enter_nether, enter_end, enter_end_root | **done (AdvancementHooks or VanillaEventHooks)** |
 | `ender_dragon_killed` | The ender dragon dies and its portal opens. Hook in BTW: EndPortalBlock. | - | - | 1: killed_dragon | **done (AdvancementHooks or VanillaEventHooks)** |
@@ -19,27 +19,27 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 | `entity_killed` | The player kills an entity, with the held item recorded. Hook in BTW: PlayerEntity (on killed other). | `entity` | yes | 1: killed_skeleton_with_club | **done (AdvancementHooks or VanillaEventHooks)** |
 | `equip_armor` | The player puts an item into an armor slot. Hook in BTW: PlayerEntity and the armor slot class. | - | yes | 4: equip_wool_armor, equip_iron_armor, equip_diamond_armor, equip_steel_armor | **done (AdvancementHooks or VanillaEventHooks)** |
 | `fertilize_nether_plant` | The player fertilises a Nether plant. Hook in BTW: NetherGrothBlock (BTW). | - | - | 1: fertilize_nether_plant | **needs a hook** from the feature thread |
-| `infernal_enchant` | The player enchants an item at the infernal enchanter. Hook in BTW: InfernalEnchanterContainer (BTW). | `max_power` | - | 2: use_infernal_enchanter, max_infernal_enchant | **needs a hook** from the feature thread |
+| `infernal_enchant` | The player enchants an item at the infernal enchanter. Hook in BTW: InfernalEnchanterContainer (BTW). | `max_power` | - | 2: use_infernal_enchanter, max_infernal_enchant | **done (AdvancementHooks or VanillaEventHooks)** |
 | `item_eaten` | The player finishes eating a food item. Hook in BTW: ItemStack (finish use of food). | - | yes | 2: craft_bone_hook, craft_wool_knit | **done (AdvancementHooks or VanillaEventHooks)** |
 | `item_obtained` | An item stack enters the player's inventory (pickup, crafting, cooking). Done here by a scan every 20 ticks. | - | yes | 87: find_reeds, craft_wicker, find_bones, craft_bone_club, ... | **done (AdvancementHooks or VanillaEventHooks)** |
-| `listen_to_music` | A music disc plays in a jukebox near the player. Hook in BTW: JukeboxBlock. | - | - | 1: listen_to_music | **needs a hook** from the feature thread |
-| `locate_fortress_bounds_with_pile` | A pile locates the bounds of a fortress. Hook in BTW: SoulSandPileItem (BTW). | - | - | 1: locate_fortress_bounds_with_pile | **needs a hook** from the feature thread |
-| `locate_fortress_with_pile` | A soul sand pile points the player to a Nether fortress. Hook in BTW: SoulSandPileItem (BTW). | - | - | 1: locate_fortress_with_pile | **needs a hook** from the feature thread |
-| `piston_pack` | A piston packs a block (packing recipe). Hook in BTW: PistonBlockEntity. | `block` | - | 1: make_packed_earth | **needs a hook** from the feature thread |
-| `piston_shovel` | A piston shovels a block. Hook in BTW: PistonBlock. | - | - | 1: use_piston_shovel | **needs a hook** from the feature thread |
+| `listen_to_music` | A music disc plays in a jukebox near the player. Hook in BTW: JukeboxBlock. | - | - | 1: listen_to_music | **done (AdvancementHooks or VanillaEventHooks)** |
+| `locate_fortress_bounds_with_pile` | A pile locates the bounds of a fortress. Hook in BTW: SoulSandPileItem (BTW). | - | - | 1: locate_fortress_bounds_with_pile | **done (AdvancementHooks or VanillaEventHooks)** |
+| `locate_fortress_with_pile` | A soul sand pile points the player to a Nether fortress. Hook in BTW: SoulSandPileItem (BTW). | - | - | 1: locate_fortress_with_pile | **done (AdvancementHooks or VanillaEventHooks)** |
+| `piston_pack` | A piston packs a block (packing recipe). Hook in BTW: PistonBlockEntity. | `block` | - | 1: make_packed_earth | **done (AdvancementHooks or VanillaEventHooks)** |
+| `piston_shovel` | A piston shovels a block. Hook in BTW: PistonBlock. | - | - | 1: use_piston_shovel | **done (AdvancementHooks or VanillaEventHooks)** |
 | `player_death` | The player dies. Hook in BTW: ServerPlayerEntity. | `source` | - | 1: exploded_with_blasting_oil | **done (AdvancementHooks or VanillaEventHooks)** |
 | `poke_companion` | The player pokes a companion cube. Hook in BTW: CompanionCubeBlock (BTW). | - | - | 1: poke_companion | **needs a hook** from the feature thread |
-| `possession` | A mob becomes possessed by a soul, or a possessed mob is used. Hook in BTW: PathAwareEntity and WolfEntity. | `entity`, `source` | - | 10: possess_entity, possess_entity_with_death, possess_wolf, possess_squid_with_wolf, ... | **needs a hook** from the feature thread |
+| `possession` | A mob becomes possessed by a soul, or a possessed mob is used. Hook in BTW: PathAwareEntity and WolfEntity. | `entity`, `source` | - | 10: possess_entity, possess_entity_with_death, possess_wolf, possess_squid_with_wolf, ... | **done (AdvancementHooks or VanillaEventHooks)** |
 | `power_cake` | A cake is powered or eaten in the special way the achievement names. Hook in BTW: CakeBlock. | - | - | 1: power_the_cake | **needs a hook** from the feature thread |
 | `redneck_fishing` | Fishing done the joke way the achievement names. Hook in BTW: BTW fishing code. | - | - | 1: redneck_fishing | **needs a hook** from the feature thread |
-| `sheep_dive_bomb` | A sheep dive-bombs. Hook in BTW: SheepEntity. | - | - | 1: sheep_dive_bomb | **needs a hook** from the feature thread |
-| `squid_transforms_into_ghast` | A squid turns into a ghast. Hook in BTW: BTWSquidEntity (BTW). | - | - | 1: squid_transforms_into_ghast | **needs a hook** from the feature thread |
-| `steel_beacon_respawn` | The player respawns at a steel beacon. Hook in BTW: PlayerManager. | `cross_dimension` | - | 1: steel_beacon_respawn_across_dimensions | **needs a hook** from the feature thread |
+| `sheep_dive_bomb` | A sheep dive-bombs. Hook in BTW: SheepEntity. | - | - | 1: sheep_dive_bomb | **done (AdvancementHooks or VanillaEventHooks)** |
+| `squid_transforms_into_ghast` | A squid turns into a ghast. Hook in BTW: BTWSquidEntity (BTW). | - | - | 1: squid_transforms_into_ghast | **done (AdvancementHooks or VanillaEventHooks)** |
+| `steel_beacon_respawn` | The player respawns at a steel beacon. Hook in BTW: PlayerManager. | `cross_dimension` | - | 1: steel_beacon_respawn_across_dimensions | **done (AdvancementHooks or VanillaEventHooks)** |
 | `stoke_fire` | Fire is stoked into a stoked fire block. Hook in BTW: StokedFireBlock (BTW). | - | - | 1: stoke_fire | **done (AdvancementHooks or VanillaEventHooks)** |
 | `summon_wither` | A wither is built. Hook in BTW: UrnEntity (BTW). | - | - | 1: summon_wither | **done (AdvancementHooks or VanillaEventHooks)** |
-| `tool_placed` | The player stores a tool in a block (ctrl right click, BTW's place-tool). Replaces BTW's ItemUsedEvent test. | - | - | 1: place_tool | **needs a hook** from the feature thread |
+| `tool_placed` | The player stores a tool in a block (ctrl right click, BTW's place-tool). Replaces BTW's ItemUsedEvent test. | - | - | 1: place_tool | **done (AdvancementHooks or VanillaEventHooks)** |
 | `toss_the_milk` | The player throws milk at a villager. Hook in BTW: VillagerEntity. | - | - | 1: toss_the_milk | **needs a hook** from the feature thread |
-| `use_locator_pile` | The player uses a locator pile item (stack recorded). Hook in BTW: LocatorPileItem (BTW). | - | yes | 2: use_emerald_pile, use_diamond_pile | **needs a hook** from the feature thread |
+| `use_locator_pile` | The player uses a locator pile item (stack recorded). Hook in BTW: LocatorPileItem (BTW). | - | yes | 2: use_emerald_pile, use_diamond_pile | **done (AdvancementHooks or VanillaEventHooks)** |
 | `villager_trade` | The player trades with a villager (BTW EntityInteractedEvent with a villager); `profession` and trade `level`. | `level`, `profession` | - | 10: traded_with_butcher, max_level_butcher, traded_with_priest, max_level_priest, ... | **done (AdvancementHooks or VanillaEventHooks)** |
 
-Totals: 37 event names (item_obtained included), 24 need a hook still.
+Totals: 37 event names (item_obtained included), 9 need a hook still.
