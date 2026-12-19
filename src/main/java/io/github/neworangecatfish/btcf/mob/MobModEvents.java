@@ -38,6 +38,10 @@ public final class MobModEvents {
         event.put(BtcfMobs.JUNGLE_SPIDER.get(), JungleSpider.createAttributes().build());
         event.put(BtcfMobs.FIRE_CREEPER.get(), FireCreeper.createAttributes().build());
         event.put(BtcfMobs.BLOOD_ZOMBIE.get(), BloodZombie.createAttributes().build());
+        event.put(BtcfMobs.NITRO_CREEPER.get(), NitroCreeper.createAttributes().build());
+        event.put(BtcfMobs.OBSIDIAN_CREEPER.get(), ObsidianCreeper.createAttributes().build());
+        event.put(BtcfMobs.LIGHTNING_CREEPER.get(), LightningCreeper.createAttributes().build());
+        event.put(BtcfMobs.GEL_CREEPER.get(), GelCreeper.createAttributes().build());
     }
 
     /** Applies data/btcf attribute values (btcf_data/mob_attributes.json, from data/mobs.json) to the vanilla mobs BTW changes. */
@@ -87,6 +91,14 @@ public final class MobModEvents {
                 FireCreeper::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BtcfMobs.BLOOD_ZOMBIE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 BloodZombie::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(BtcfMobs.NITRO_CREEPER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                NightmareCreeper::nightmareSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(BtcfMobs.OBSIDIAN_CREEPER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                ObsidianCreeper::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(BtcfMobs.LIGHTNING_CREEPER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                LightningCreeper::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(BtcfMobs.GEL_CREEPER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                NightmareCreeper::nightmareSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 
     @SubscribeEvent

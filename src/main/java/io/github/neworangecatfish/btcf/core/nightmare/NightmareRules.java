@@ -122,4 +122,23 @@ public final class NightmareRules {
     public static double fireCreeperFollowRange(int p) {
         return 24.0 + (p >= 1 ? 12 : 0);
     }
+
+    /** Lightning Creeper fuse: 90 ticks minus 10 per stage. */
+    public static int lightningCreeperFuse(int p) {
+        return 90 - p * 10;
+    }
+
+    /** Obsidian Creeper: health (24 + 6 per stage, 1.25 times on a Blood Moon), armour 6 + 2 per stage, speed 0.18. */
+    public static double obsidianCreeperHealth(int p, boolean bloodMoon) {
+        return (24 + p * 6) * (bloodMoon ? 1.25 : 1.0);
+    }
+
+    public static double obsidianCreeperArmor(int p) {
+        return 6 + p * 2;
+    }
+
+    public static final double OBSIDIAN_CREEPER_SPEED = 0.18;
+    public static final double NITRO_BLAST_FACTOR = 2.8; // radius 6 against 3, times 1.4
+    public static final double OBSIDIAN_BLAST_FACTOR = 1.5;
+    public static final double GEL_CREEPER_HEALTH = 4.0;
 }

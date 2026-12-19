@@ -56,12 +56,20 @@ public final class NightmareMobs {
             set(mob, Attributes.MAX_HEALTH, MobScaling.creeperHealth(p, bm));
             if (mob instanceof io.github.neworangecatfish.btcf.mob.FireCreeper) {
                 set(mob, Attributes.FOLLOW_RANGE, io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.fireCreeperFollowRange(p));
-            } else {
+            } else if (!(mob instanceof io.github.neworangecatfish.btcf.mob.NightmareCreeper)) {
                 scale(mob, Attributes.MOVEMENT_SPEED, MobScaling.CREEPER_SPEED_FACTOR);
             }
-            maybeCharge((Creeper) mob, p, bm);
+            int chargeMode = mob instanceof io.github.neworangecatfish.btcf.mob.NightmareCreeper nc ? nc.chargeMode() : 0;
+            if (chargeMode == 1) {
+                ((Creeper) mob).getEntityData().set(CreeperAccessor.btcf$dataIsPowered(), true);
+            } else if (chargeMode == 0) {
+                maybeCharge((Creeper) mob, p, bm);
+            }
             if (mob.getRandom().nextInt(MobScaling.creeperSpeedOdds(p)) == 0) {
                 mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, MobEffectInstance.INFINITE_DURATION, 0, false, false));
+            }
+            if (mob instanceof io.github.neworangecatfish.btcf.mob.NightmareCreeper nc) {
+                nc.applyNightmareStats(p, bm);
             }
         } else if (mob instanceof Spider spider) {
             boolean jungle = spider instanceof io.github.neworangecatfish.btcf.mob.JungleSpider;

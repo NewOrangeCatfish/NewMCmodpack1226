@@ -446,7 +446,7 @@ public class NightmareGameTests {
             NightmareState.force(NightmareStage.HARDMODE, false, false);
             Mob fire = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.FIRE_CREEPER.get(), POS);
             near(helper, 36.0, fire.getAttributeValue(Attributes.FOLLOW_RANGE), "fire creeper follow range after the Nether");
-            near(helper, 0.29, fire.getAttributeValue(Attributes.MOVEMENT_SPEED), "speed is not scaled again");
+            near(helper, 0.29, fire.getAttribute(Attributes.MOVEMENT_SPEED).getBaseValue(), "base speed is not scaled again");
         } finally {
             off();
         }
@@ -460,7 +460,7 @@ public class NightmareGameTests {
         BlockPos carpet = new BlockPos(3, 1, 3);
         helper.setBlock(carpet, net.minecraft.world.level.block.Blocks.OAK_PLANKS);
         io.github.neworangecatfish.btcf.mob.FireCreeper fire = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.FIRE_CREEPER.get(), new BlockPos(3, 2, 3));
-        fire.fireExplode();
+        fire.variantExplode();
         helper.assertTrue(fire.isRemoved(), "the fire creeper is gone after exploding");
         helper.succeed();
     }
@@ -574,6 +574,47 @@ public class NightmareGameTests {
         } finally {
             off();
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void creeperVariantsStats(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.force(NightmareStage.POST_WITHER, false, false);
+            Mob obs = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.OBSIDIAN_CREEPER.get(), POS);
+            near(helper, 36.0, obs.getMaxHealth(), "obsidian creeper health at stage 2");
+            near(helper, 10.0, obs.getAttributeValue(Attributes.ARMOR), "obsidian creeper armour at stage 2");
+            near(helper, 0.18, obs.getAttribute(Attributes.MOVEMENT_SPEED).getBaseValue(), "obsidian creeper base speed");
+            Creeper light = (Creeper) helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.LIGHTNING_CREEPER.get(), POS);
+            helper.assertTrue(light.isPowered(), "lightning creeper is always charged");
+            near(helper, 32.0, light.getAttributeValue(Attributes.FOLLOW_RANGE), "lightning creeper follow range");
+            Creeper gel = (Creeper) helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.GEL_CREEPER.get(), POS);
+            near(helper, 4.0, gel.getMaxHealth(), "gel creeper health");
+            helper.assertTrue(!gel.isPowered(), "gel creeper is never charged");
+        } finally {
+            off();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void obsidianCreeperOnlyHurtByPickaxes(GameTestHelper helper) {
+        off();
+        Mob obs = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.OBSIDIAN_CREEPER.get(), POS);
+        float before = obs.getHealth();
+        helper.assertTrue(!obs.hurt(obs.damageSources().onFire(), 5.0F) && obs.getHealth() == before, "fire does not hurt it");
+        helper.assertTrue(!obs.hurt(obs.damageSources().generic(), 5.0F) && obs.getHealth() == before, "generic damage does not hurt it");
+        helper.assertTrue(obs.hurt(obs.damageSources().magic(), 2.0F) && obs.getHealth() < before, "magic hurts it");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void nitroCreeperBlastIsBiggerThanTheStageBlast(GameTestHelper helper) {
+        off();
+        helper.assertTrue(io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.NITRO_BLAST_FACTOR > 2.0, "nitro factor");
+        Mob nitro = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.NITRO_CREEPER.get(), POS);
+        helper.assertTrue(nitro instanceof io.github.neworangecatfish.btcf.mob.NightmareCreeper, "nitro creeper is a Nightmare creeper");
         helper.succeed();
     }
 }

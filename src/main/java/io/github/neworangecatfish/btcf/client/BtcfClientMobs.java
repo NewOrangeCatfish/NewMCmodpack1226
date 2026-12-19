@@ -82,6 +82,10 @@ public final class BtcfClientMobs {
             }
         });
         event.registerEntityRenderer(BtcfMobs.BLOOD_ZOMBIE.get(), net.minecraft.client.renderer.entity.ZombieRenderer::new);
+        event.registerEntityRenderer(BtcfMobs.NITRO_CREEPER.get(), net.minecraft.client.renderer.entity.CreeperRenderer::new);
+        event.registerEntityRenderer(BtcfMobs.OBSIDIAN_CREEPER.get(), net.minecraft.client.renderer.entity.CreeperRenderer::new);
+        event.registerEntityRenderer(BtcfMobs.LIGHTNING_CREEPER.get(), net.minecraft.client.renderer.entity.CreeperRenderer::new);
+        event.registerEntityRenderer(BtcfMobs.GEL_CREEPER.get(), net.minecraft.client.renderer.entity.CreeperRenderer::new);
         event.registerEntityRenderer(BtcfVillagers.VILLAGER.get(), BtcfVillagerRenderer::new);
         event.registerEntityRenderer(BtcfMobs.SPIDER_WEB.get(), SpiderWebRenderer::new);
     }

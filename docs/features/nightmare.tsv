@@ -28,12 +28,12 @@ missing	nm026	NM	mob	New mob: Falling Chicken		(read) wiki Mobs (id list), Modri
 missing	nm027	NM	mob	New mob: Wither Minion		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
 missing	nm028	NM	mob	New mob: Fire Spider		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
 missing	nm029	NM	mob	New mob: Stone Zombie		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-missing	nm030	NM	mob	New mob: Obsidian Creeper		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-missing	nm031	NM	mob	New mob: Supercritical Creeper		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+wip	nm030	NM	mob	New mob: Obsidian Creeper	slow 0.18, fuse 50, blast x1.5, health 24+6p, armour 6+2p, only pickaxes and magic hurt it, spawns below y 24 or in the Nether, drops obsidian	(ran) NightmareGameTests creeperVariantsStats, obsidianCreeperOnlyHurtByPickaxes; (read) NM entity/creepers	T3	mob/ObsidianCreeper; obsidian shard item missing, no skin
+wip	nm031	NM	mob	New mob: Supercritical Creeper	fuse 15, blast x2.8 (called Nitro in the source)	(ran) NightmareGameTests creeperVariantsStats, obsidianCreeperOnlyHurtByPickaxes; (read) NM entity/creepers	T3	mob/NitroCreeper; no skin
 missing	nm032	NM	mob	New mob: Black Widow Spider		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
 missing	nm033	NM	mob	New mob: Radioactive Enderman		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
 missing	nm034	NM	mob	New mob: Dung Creeper		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-missing	nm035	NM	mob	New mob: Lightning Creeper		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+wip	nm035	NM	mob	New mob: Lightning Creeper	always charged, thunderstorm spawn above y 50, follow range 32, fuse 90-10p, hunts nearest player within 70	(ran) NightmareGameTests creeperVariantsStats, obsidianCreeperOnlyHurtByPickaxes; (read) NM entity/creepers	T3	mob/LightningCreeper; no skin
 missing	nm036	NM	mob	New mob: Wandering Trader		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
 missing	nm037	NM	mob	New mob: Blood Moon Skeleton		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
 missing	nm038	NM	mob	New mob: Drowned		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
@@ -42,8 +42,8 @@ missing	nm040	NM	mob	New mob: Obsidian Fish		(read) wiki Mobs (id list), Modrint
 missing	nm041	NM	mob	New mob: Creeper Ghast		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
 skip	nm042	NM	mob	New mob: The Twins (two dragons)	two dragons replace the End boss; after both fall eclipse starts	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	owner dropped the Twins on 2026-12-19; the triple-dragon End fight is designed in docs/END_FIGHT.md (PR 170)
 missing	nm043	NM	mob	New mob: Mush Worm	mushroom island, spawns only from red mushrooms, no silverfish spread	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-missing	nm044	NM	mob	New mob: Glitch Creeper	kicks the player from the world, harmless	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-missing	nm045	NM	mob	New mob: Sticky Creeper	low HP, makes players drop held item	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+skip	nm044	NM	mob	New mob: Glitch Creeper	kicks the player from the server with garbage text and sets their health random	(read) NM EntityGlitchCreeper	T3	not ported on purpose: it disconnects players; ask the owner if wanted
+wip	nm045	NM	mob	New mob: Sticky Creeper	4 health, never charged, hitting it makes the player drop the held item and get mining fatigue (called Gel in the source)	(ran) NightmareGameTests creeperVariantsStats, obsidianCreeperOnlyHurtByPickaxes; (read) NM entity/creepers	T3	mob/GelCreeper; no skin
 missing	nm046	NM	mob	New mob: Void Creeper	black hole then explosion	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
 missing	nm047	NM	mob	New mob: Lightning Skeleton	lightning arrows, more common in storms	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
 missing	nm048	NM	mob	New mob: Baby zombie	1 in 32 zombies, keeps abilities and tools (MoreVariants)	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md

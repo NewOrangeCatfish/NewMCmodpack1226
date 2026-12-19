@@ -233,4 +233,13 @@ class NightmareCoreTest {
         assertEquals(16.0, MobScaling.spiderFollowRange(0), 1e-9);
         assertEquals(28.0, MobScaling.spiderFollowRange(3), 1e-9);
     }
+
+    @Test
+    void creeperVariantNumbers() {
+        assertEquals(90, NightmareRules.lightningCreeperFuse(0));
+        assertEquals(60, NightmareRules.lightningCreeperFuse(3));
+        assertEquals(24.0, NightmareRules.obsidianCreeperHealth(0, false), 1e-9);
+        assertEquals(45.0, NightmareRules.obsidianCreeperHealth(2, true), 1e-9);
+        assertEquals(12.0, NightmareRules.obsidianCreeperArmor(3), 1e-9);
+    }
 }
