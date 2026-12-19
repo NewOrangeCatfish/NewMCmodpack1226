@@ -44,4 +44,6 @@ Minecraft code, jars, textures and sounds belong to Mojang/Microsoft and are nev
 ## Other
 - JEI (Just Enough Items) is an optional dependency, not bundled.
 - Code and data written for this repo are MIT licensed, see `LICENSE`.
+- `client/SquidTentacleRender.java`: arm box size (2 x 16 x 2 pixels, texture offset 48,0), stretch, thinning and head-crab offsets follow BTW CE `SquidTentacleModel` and `SquidRenderer` (CC BY 4.0); the code is new and uses the vanilla squid texture by name at run time.
+- `mob/ai/WolfHowl.java`, `mob/SpiderWebProjectile.java`, `mob/WitchSpawnRule.java`: rules and numbers read from BTW CE `WolfHowlBehavior`, `SpiderWebEntity`, `WitchSpawnBehavior` (CC BY 4.0); new code.
 - `recipe/logic/WoolColors.java`: colour table and nearest-colour search translated from BTW CE `WoolItem` (CC BY 4.0).

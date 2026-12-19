@@ -275,6 +275,12 @@ public final class AnimalEvents {
         }
     }
 
+    /** True for the {@code btcf:chopping_block} damage type, the source BTW uses when a saw cuts a mob on a chopping block. */
+    public static boolean isChoppingBlock(net.minecraft.world.damagesource.DamageSource source) {
+        return source.typeHolder().unwrapKey()
+                .map(k -> k.location().equals(io.github.neworangecatfish.btcf.death.PlayerDeathDrops.CHOPPING_BLOCK)).orElse(false);
+    }
+
     private static void headDrop(LivingDropsEvent event, LivingEntity e, ResourceLocation key) {
         String head = key == null ? null : HeadDrop.HEADS.get(key.toString());
         if (head == null || e.isBaby() || !e.level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBLOOT)
@@ -284,7 +290,8 @@ public final class AnimalEvents {
         boolean axe = event.getSource().getEntity() instanceof Player p
                 && ForgeRegistries.ITEMS.getKey(p.getMainHandItem().getItem()) != null
                 && ForgeRegistries.ITEMS.getKey(p.getMainHandItem().getItem()).toString().equals("btcf:battleaxe");
-        if (HeadDrop.roll(e.getRandom()::nextInt, event.getLootingLevel(), axe)) {
+        boolean chopping = isChoppingBlock(event.getSource());
+        if (HeadDrop.roll(e.getRandom()::nextInt, event.getLootingLevel(), axe || chopping)) {
             Item item = itemOrNull(head);
             if (item != null) {
                 ItemEntity ie = new ItemEntity(e.level(), e.getX(), e.getY(), e.getZ(), new ItemStack(item));

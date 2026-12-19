@@ -58,4 +58,14 @@ public final class SquidRules {
         boolean dry = night && dryAttack && visible;
         return deep || wet || dry;
     }
+
+    /** BTW ClosestEntitySelectionCriteriaSquidSecondaryTarget: animals and villagers, at night or in the dark, in water or in clear sight. */
+    public static boolean validSecondaryTarget(boolean night, boolean preyDark, boolean preyInWater, boolean rayClear) {
+        return (night || preyDark) && (preyInWater || rayClear);
+    }
+
+    /** Secondary targets are searched once every 32 ticks, offset by the squid id (BTW: (timeOfDay + id) and 31 equals 0). */
+    public static boolean secondarySearchTick(long gameTime, int squidId) {
+        return ((gameTime + squidId) & 31L) == 0L;
+    }
 }
