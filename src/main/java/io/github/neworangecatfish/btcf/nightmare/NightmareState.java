@@ -59,6 +59,17 @@ public final class NightmareState {
         forcedUnkillable = unkillable;
     }
 
+    private static volatile Boolean forcedRegen;
+
+    public static boolean mobRegen() {
+        Boolean f = forcedRegen;
+        return f != null ? f : BtcfConfig.nightmareMobRegen();
+    }
+
+    public static void forceMobRegen(Boolean value) {
+        forcedRegen = value;
+    }
+
     private static volatile Boolean forcedPerfect;
     private static volatile Boolean forcedArmor;
     private static volatile Boolean forcedTotalEclipse;
