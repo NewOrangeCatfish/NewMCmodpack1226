@@ -745,3 +745,7 @@ src/main/resources/assets/btcf/textures/item/nm_blood_leggings.png	MIT (Nightmar
 src/main/resources/assets/btcf/textures/item/nm_blood_boots.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmBloodBoots.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/entity/void_creeper/void_creeper.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/creeperVoid.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/entity/creeper_ghast/creeper_ghast.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/ghastCreeper.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/entity/fire_spider/fire_spider.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/spiderFire.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/entity/black_widow/black_widow.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/spiderBlackWidow.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/entity/radioactive_enderman/radioactive_enderman.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/endermanRadioactive.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/entity/stone_zombie/stone_zombie.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/zombieStone.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
