@@ -663,6 +663,11 @@ def main():
                 existing[rel] = open(p, encoding="utf-8").read()
         if os.path.exists(mp):
             existing["btcf/recipe_manifest.json"] = open(mp, encoding="utf-8").read()
+        # single files outside the managed folders (crafting_secondary.json): compare the committed copy
+        for rel in rendered:
+            p = os.path.join(OUT, rel)
+            if rel not in existing and os.path.exists(p):
+                existing[rel] = open(p, encoding="utf-8").read()
         bad = [p for p in set(rendered) | set(existing) if rendered.get(p) != existing.get(p)]
         if bad:
             print("OUT OF DATE:", len(bad), "files, e.g.", sorted(bad)[:5])
