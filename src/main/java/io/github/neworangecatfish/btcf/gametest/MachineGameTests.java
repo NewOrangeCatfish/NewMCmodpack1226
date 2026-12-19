@@ -582,6 +582,48 @@ public class MachineGameTests {
         });
     }
 
+    /** End game seam: a powered hopper with xp pushes regular experience into an arcane vessel below, 20 points a step. */
+    @GameTest(template = ROOM, timeoutTicks = 200)
+    public static void hopperPushesXpIntoAnArcaneVesselBelow(GameTestHelper helper) {
+        BlockPos hopper = new BlockPos(4, 2, 4);
+        BlockPos vessel = new BlockPos(4, 1, 4);
+        floor(helper);
+        helper.setBlock(vessel, io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("dragon_vessel"));
+        MechanicalHopperBlockEntity be = hopperAt(helper, hopper);
+        be.swallowXp(60);
+        power(helper, hopper, true);
+        var vesselBe = (io.github.neworangecatfish.btcf.endgame.vessel.ArcaneVesselBlockEntity) helper.getBlockEntity(vessel);
+        helper.runAfterDelay(90, () -> {
+            helper.assertTrue(vesselBe.regularXp() == 60, "all 60 points went into the vessel in steps of 20, was " + vesselBe.regularXp());
+            helper.assertTrue(be.xp() == 0, "the hopper is empty, was " + be.xp());
+            helper.assertTrue(countItems(helper, Items.EXPERIENCE_BOTTLE, hopper, 4) == 0, "no orbs fell");
+            helper.succeed();
+        });
+    }
+
+    /** End game seam: souls call the end game possession rule, with the explosion source when the hopper overloads. */
+    @GameTest(template = ROOM)
+    public static void hopperOverloadCallsThePossessionRule(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(4, 2, 4);
+        MechanicalHopperBlockEntity be = hopperAt(helper, pos);
+        BlockPos abs = helper.absolutePos(pos);
+        var original = io.github.neworangecatfish.btcf.machine.HopperSouls.current();
+        java.util.List<String> calls = new java.util.concurrent.CopyOnWriteArrayList<>();
+        io.github.neworangecatfish.btcf.machine.HopperSouls.setPossession((level, p, creatures, radius, source) -> {
+            if (p.equals(abs)) {
+                calls.add(source + ":" + creatures + ":" + radius);
+            }
+        });
+        try {
+            be.addSouls(helper.getLevel(), abs, 8);
+        } finally {
+            io.github.neworangecatfish.btcf.machine.HopperSouls.setPossession(original);
+        }
+        helper.assertTrue(calls.equals(java.util.List.of(
+                io.github.neworangecatfish.btcf.endgame.soul.Possession.SRC_HOPPER_EXPLOSION + ":4:16")), "explosion source, 4 creatures, 16 blocks: " + calls);
+        helper.succeed();
+    }
+
     @GameTest(template = ROOM)
     public static void hopperBreaksAtEightSouls(GameTestHelper helper) {
         BlockPos pos = new BlockPos(4, 2, 4);
