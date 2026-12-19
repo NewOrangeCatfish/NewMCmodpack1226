@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.heat.client;
 
+import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.heat.menu.VesselMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -7,14 +8,17 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-/** Cauldron and crucible screen: three chest rows. The background is the vanilla chest texture, loaded at run time. */
+/** Cauldron and crucible screen. Texture: BTW CE `gui/cooking_vessel.png` (CC BY 4.0, see CREDITS.md). Layout as in BTW. */
 public class VesselScreen extends AbstractContainerScreen<VesselMenu> {
-    private static final ResourceLocation BG = new ResourceLocation("textures/gui/container/generic_54.png");
+    private static final ResourceLocation BG = new ResourceLocation(BtcfInfo.MOD_ID, "textures/gui/cooking_vessel.png");
 
     public VesselScreen(VesselMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
-        imageHeight = 114 + VesselMenu.ROWS * 18;
-        inventoryLabelY = imageHeight - 94;
+        imageWidth = 176;
+        imageHeight = 193;
+        titleLabelX = 66;
+        titleLabelY = 6;
+        inventoryLabelY = imageHeight - 96 + 2;
     }
 
     @Override
@@ -28,7 +32,11 @@ public class VesselScreen extends AbstractContainerScreen<VesselMenu> {
     protected void renderBg(GuiGraphics g, float partial, int mx, int my) {
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
-        g.blit(BG, x, y, 0, 0, imageWidth, VesselMenu.ROWS * 18 + 17);
-        g.blit(BG, x, y + VesselMenu.ROWS * 18 + 17, 0, 126, imageWidth, 96);
+        g.blit(BG, x, y, 0, 0, imageWidth, imageHeight);
+        int progress = menu.cookProgress();
+        if (progress > 0) {
+            int h = progress * 12 / 1000;
+            g.blit(BG, x + 81, y + 19 + 12 - h, 176, 12 - h, 14, h + 2);
+        }
     }
 }

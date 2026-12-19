@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "# ",
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:deepslate_brick_moulding"
+  }
+ },
+ "result": {
+  "item": "minecraft:deepslate_brick_stairs"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_brick_moulding"
+  }
+ ]
+}

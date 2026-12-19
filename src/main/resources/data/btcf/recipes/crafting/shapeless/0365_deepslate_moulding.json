@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:deepslate_corner"
+  },
+  {
+   "item": "btcf:deepslate_corner"
+  }
+ ],
+ "result": {
+  "item": "btcf:deepslate_moulding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_corner"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_moulding"
+  }
+ ]
+}

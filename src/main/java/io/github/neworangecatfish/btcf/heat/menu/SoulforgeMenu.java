@@ -31,10 +31,25 @@ public class SoulforgeMenu extends AbstractContainerMenu {
         super(HeatRegistry.SOULFORGE_MENU.get(), id);
         this.access = access;
         this.player = inv.player;
-        addSlot(new ResultSlot(inv.player, grid, result, 0, 134, 44));
-        for (int r = 0; r < H; r++) for (int c = 0; c < W; c++) addSlot(new Slot(grid, c + r * W, 30 + c * 18, 17 + r * 18));
-        for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 98 + r * 18));
-        for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, 156));
+        addSlot(new ResultSlot(inv.player, grid, result, 0, 136, 44));
+        for (int r = 0; r < H; r++) for (int c = 0; c < W; c++) addSlot(new Slot(grid, c + r * W, 23 + c * 18, 17 + r * 18));
+        for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 102 + r * 18));
+        for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, 160));
+        restoreMoulds(inv.player);
+    }
+
+    /** Legacy BTW rule: cells that held a mould item get one back when the screen opens, then the mask is cleared. */
+    private void restoreMoulds(Player p) {
+        if (p.level().isClientSide) return;
+        access.execute((level, pos) -> {
+            if (level.getBlockEntity(pos) instanceof io.github.neworangecatfish.btcf.heat.entity.SoulforgeBlockEntity be && be.mouldMask() != 0) {
+                var mould = io.github.neworangecatfish.btcf.heat.entity.SoulforgeBlockEntity.mouldItem();
+                if (mould != net.minecraft.world.item.Items.AIR) {
+                    for (int cell = 0; cell < W * H; cell++) if (be.hasMould(cell)) grid.setItem(cell, new ItemStack(mould));
+                }
+                be.clearMoulds();
+            }
+        });
     }
 
     public CraftingContainer grid() { return grid; }

@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "": {
+   "model": "btcf:block/chopping_block_dirty"
+  }
+ }
+}

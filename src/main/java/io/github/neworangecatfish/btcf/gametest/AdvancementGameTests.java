@@ -163,4 +163,30 @@ public class AdvancementGameTests {
         helper.assertTrue(done(p, server, "btcf:iron_age/stoke_fire"), "stoke_fire achievement done for the nearby player");
         helper.succeed();
     }
+
+    /** bait_fishing_rod: crafting the baited rod item fires the event (the event path, as the crafting slot would). */
+    @GameTest(template = "empty")
+    public static void baitedRodCraftFiresHook(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer p = newPlayer(helper);
+        net.minecraft.world.item.Item baited = net.minecraftforge.registries.ForgeRegistries.ITEMS
+                .getValue(new ResourceLocation("btcf:baited_fishing_rod"));
+        helper.assertTrue(baited != null && baited != Items.AIR, "btcf:baited_fishing_rod is registered");
+        award(p, server, "btcf:getting_started/craft_bone_hook");
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.player.PlayerEvent.ItemCraftedEvent(
+                p, new ItemStack(Items.FISHING_ROD), new net.minecraft.world.inventory.TransientCraftingContainer(
+                        new net.minecraft.world.inventory.AbstractContainerMenu(null, 0) {
+                            public net.minecraft.world.item.ItemStack quickMoveStack(net.minecraft.world.entity.player.Player pl, int i) { return ItemStack.EMPTY; }
+                            public boolean stillValid(net.minecraft.world.entity.player.Player pl) { return true; }
+                        }, 1, 1)));
+        helper.assertFalse(done(p, server, "btcf:getting_started/bait_fishing_rod"), "a plain rod does not count");
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.player.PlayerEvent.ItemCraftedEvent(
+                p, new ItemStack(baited), new net.minecraft.world.inventory.TransientCraftingContainer(
+                        new net.minecraft.world.inventory.AbstractContainerMenu(null, 0) {
+                            public net.minecraft.world.item.ItemStack quickMoveStack(net.minecraft.world.entity.player.Player pl, int i) { return ItemStack.EMPTY; }
+                            public boolean stillValid(net.minecraft.world.entity.player.Player pl) { return true; }
+                        }, 1, 1)));
+        helper.assertTrue(done(p, server, "btcf:getting_started/bait_fishing_rod"), "baited rod crafted: achievement done");
+        helper.succeed();
+    }
 }

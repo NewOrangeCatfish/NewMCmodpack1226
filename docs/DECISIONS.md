@@ -80,3 +80,15 @@ Recorded from the owner's chat answers (2026-12-19 00:21 local), the coordinator
 7. **Parallel threads.** Up to 10 at once, hard maximum 15. (read)
 8. **Approvals.** Anything that would need an approval overnight is skipped and done another way that needs none. (read)
 
+
+## Decision 5: food scale and food values (thread port-food-death, 2026-12-19)
+
+Read from BTW CE 3.1.1 (CC BY 4.0), decompiled `FoodItem`, `HungerManager`, `CakeBlock`, `Item.<clinit>` (patch). Evidence (read). Data: `data/food.json`, `tools/extract_food.py`.
+
+1. **`hunger_healed` scale: vanilla shanks, times 3.** The food bar holds 0 to 60 points (3 per shank). `FoodItem.getHungerRestored` returns `hunger_healed * 3`. The four classes that return the value unchanged (already points) are mushroom, cocoa beans, seed foods (carrot, potato, pumpkin seeds) and high resolution foods (melon slice, mashed melon). `data/food.json` has a `points` field for every item, so nobody has to repeat this rule.
+2. **Saturation (fat) comes only from food that does not fit.** `food = min(food + points, 60)`; the excess is `points - gained`; `saturation = min(saturation + excess * item_saturation / 3, 20)`. The earlier M1 reading ("gained points times saturation") was wrong and is fixed in `HungerModel.eat`. A food at 0.0 saturation (apple, carrot, melon) never makes fat.
+3. **BTW values win for every food in the table**: the 43 BTW foods and 25 vanilla foods BTW redefines (apple 1 shank, bread 3, raw pork/beef 4 and cooked 5, raw/cooked chicken 3 and 4, fish 3 and 4, cookie 1 at saturation 1.0, golden apple 1, pumpkin pie 2 at 2.5, ...). They replace the item's `FoodProperties` at common setup (reflection on `Item.foodProperties`, no mixin), so effects, always-edible and the meat flag follow BTW. Any other food (other mods, 1.20.1-only vanilla foods): vanilla nutrition times 3 points and its own saturation modifier. (inferred: BTW has no rule for foods that did not exist in 1.6.4)
+4. **Food poisoning blocks eating.** While the Hunger effect is active a player cannot start eating, cannot drink milk and cannot eat cake (BTW `canConsume` and `canDrink`). Raw meats and eggs poison for 60 s at 50 %, rotten flesh and foul food at 80 %.
+5. **Cake**: 4 points per slice at saturation 4.0, always edible, 6 slices (vanilla has 7). Implemented on the right-click event; the vanilla cake code is skipped.
+6. **No spoilage timer.** BTW has none: food does not rot with time. The only "spoilage" is the cauldron turning food into foul food (heat port).
+7. **Death drops** (`data/death-drops.json`): a dying player always runs `customModDrops` (also with keepInventory). Mystery meat: unless the last hardcore spawn assignment was within 10800 ticks, `2 + fat level / 2` single items of raw mystery meat; rotten flesh if a respawn beacon is bound; cooked mystery meat (relaxed mode) or burned meat when burning. Head: roll 0 to 199 minus looting, below 5 drops a player head with the owner's name; always with the battleaxe or the chopping block.

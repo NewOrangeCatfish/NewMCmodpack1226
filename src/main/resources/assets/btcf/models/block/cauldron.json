@@ -1,10 +1,79 @@
 {
-  "parent": "minecraft:block/cauldron",
   "textures": {
-    "particle": "minecraft:block/cauldron_side",
-    "top": "minecraft:block/cauldron_top",
-    "bottom": "minecraft:block/cauldron_bottom",
-    "side": "minecraft:block/cauldron_side",
-    "inside": "minecraft:block/cauldron_inner"
-  }
+    "side": "btcf:block/cauldron",
+    "top": "btcf:block/cauldron_top",
+    "bottom": "btcf:block/cauldron_bottom",
+    "contents": "btcf:block/cauldron_contents",
+    "particle": "btcf:block/cauldron"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#bottom",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            1,
+            0,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            1,
+            0,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            1,
+            0,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            1,
+            0,
+            15,
+            16
+          ]
+        }
+      }
+    }
+  ]
 }

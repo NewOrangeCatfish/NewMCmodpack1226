@@ -1,1 +1,7 @@
-{ "variants": { "": { "model": "btcf:block/deep_strata_stone" } } }
+{
+ "variants": {
+  "": {
+   "model": "btcf:block/deep_strata_stone"
+  }
+ }
+}

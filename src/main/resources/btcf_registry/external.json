@@ -106,12 +106,12 @@
   },
   {
    "bw": "idleLooseOven",
-   "id": "oven",
+   "id": "loose_oven",
    "owner": "heat"
   },
   {
    "bw": "burningLooseOven",
-   "id": "oven",
+   "id": "loose_oven",
    "owner": "heat"
   },
   {
@@ -128,6 +128,11 @@
    "bw": "gearBox",
    "id": "gear_box",
    "owner": "power"
+  },
+  {
+   "bw": null,
+   "id": "deep_strata_stone",
+   "owner": "worldgen"
   }
  ],
  "items": [

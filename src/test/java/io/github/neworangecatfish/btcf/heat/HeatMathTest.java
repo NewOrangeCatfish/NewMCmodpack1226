@@ -116,6 +116,17 @@ class HeatMathTest {
     }
 
     @Test
+    void campfireRainPutsOutWithoutSmouldering() {
+        CampfireState c = new CampfireState();
+        c.load(true, 3000, 300, 0);
+        c.extinguish(false);
+        assertEquals(0, c.smoulder());
+        c.load(true, 3000, 300, 0);
+        c.extinguish(true);
+        assertEquals(CampfireState.SMOULDER_TICKS, c.smoulder());
+    }
+
+    @Test
     void campfireLevels() {
         CampfireState c = new CampfireState();
         assertEquals(0, c.level());
@@ -131,10 +142,14 @@ class HeatMathTest {
         c.load(true, 2500, 300, 0);
         c.tick();
         assertEquals(3, c.level()); // large until it falls below 2400
-        c.load(true, 2401, 300, 0);
-        c.tick();
-        c.tick();
+        c.load(true, 5000, 300, 0);
+        c.load(true, 2402, 300, 0);
+        c.tick(); // 2400 left: strictly above 2400 is needed to stay large
         assertEquals(2, c.level());
+        c.load(true, 5000, 300, 0);
+        c.load(true, 2403, 300, 0);
+        c.tick();
+        assertEquals(3, c.level()); // 2401 left, still large
         c.load(true, 450, 300, 0);
         c.tick();
         c.tick();

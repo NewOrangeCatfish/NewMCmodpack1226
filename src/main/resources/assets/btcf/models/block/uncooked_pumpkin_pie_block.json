@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "btcf:block/uncooked_pastry",
+  "top": "btcf:block/uncooked_pumpkin_pie_top",
+  "bottom": "btcf:block/uncooked_pumpkin_pie_top"
+ }
+}

@@ -4,10 +4,7 @@
    "id": "btcf:stone_brick_slab",
    "required": false
   },
-  {
-   "id": "btcf:mid_strata_stone_brick_slab",
-   "required": false
-  },
+  "minecraft:deepslate_brick_slab",
   {
    "id": "btcf:deep_strata_stone_brick_slab",
    "required": false

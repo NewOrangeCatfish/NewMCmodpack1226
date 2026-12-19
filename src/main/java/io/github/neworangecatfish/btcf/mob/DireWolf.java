@@ -22,15 +22,36 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import io.github.neworangecatfish.btcf.mob.ai.BreakBarricadeGoal;
+import io.github.neworangecatfish.btcf.mob.ai.DireWolfHowlGoal;
+import io.github.neworangecatfish.btcf.mob.ai.FindShadeGoal;
+import java.util.List;
 
 /**
  * The dire wolf (BTW "The Beast"): a wolf that ate rotten flesh turns into one. Always hostile, 40 health, speed 0.45, attack 6,
  * follow range 32, hunts players (32 blocks), villagers, chickens, cows, pigs and sheep (16) without needing line of sight.
- * Not implemented yet (data/mobs.json lists them): shade seeking, sun restriction, barricade breaking, howling.
+ * It breaks barricade blocks, howls at night (80 ticks, 1 in 2400) and seeks shade in daylight (see the mob.ai package).
  */
 public class DireWolf extends Monster {
+    private int howlTicks;
+
     public DireWolf(EntityType<? extends DireWolf> type, Level level) {
         super(type, level);
+    }
+
+    public int howlTicks() { return howlTicks; }
+
+    public void setHowlTicks(int ticks) { howlTicks = ticks; }
+
+    /** Starts a howl and tells the other dire wolves within 32 blocks, which then howl too (BTW notifies other wolves). */
+    public void startHowl() {
+        howlTicks = DireWolfHowlGoal.HOWL_TICKS;
+        level().playSound(null, blockPosition(), SoundEvents.WOLF_GROWL, net.minecraft.sounds.SoundSource.HOSTILE, 2.0F, 0.5F);
+        List<DireWolf> others = level().getEntitiesOfClass(DireWolf.class, getBoundingBox().inflate(32.0D), w -> w != this && w.getTarget() == null);
+        for (DireWolf w : others) {
+            w.getNavigation().stop();
+            w.howlTicks = DireWolfHowlGoal.HOWL_TICKS;
+        }
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -44,8 +65,11 @@ public class DireWolf extends Monster {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new BreakBarricadeGoal(this));
         goalSelector.addGoal(1, new LeapAtTargetGoal(this, 0.4F));
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0D, true));
+        goalSelector.addGoal(5, new FindShadeGoal(this, 1.0D, 24, 6));
+        goalSelector.addGoal(6, new DireWolfHowlGoal(this));
         goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.6666667D));
         goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(9, new RandomLookAroundGoal(this));

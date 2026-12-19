@@ -25,6 +25,7 @@ import idmap  # noqa: E402
 DATA = os.path.join(ROOT, "data", "recipes")
 OUT = os.path.join(ROOT, "src", "main", "resources", "data")
 ANY = idmap.ANY
+is_mid_strata = idmap.is_mid_strata
 
 # system file -> (output folder, recipe type)
 BULK = {"cauldron": "btcf:cauldron", "stoked-cauldron": "btcf:stoked_cauldron", "crucible": "btcf:crucible",
@@ -132,6 +133,11 @@ class Gen:
                         ids.append(i)
             elif ref["id"] not in ids:
                 ids.append(ref["id"])
+        # a mid-strata id with no deepslate equivalent is left out when other blocks remain; a recipe that names only
+        # such ids keeps them and is dropped by emit (Decision 4)
+        kept = [i for i in ids if not is_mid_strata(i)]
+        if kept:
+            ids = kept
         out = OrderedDict()
         if ids:
             out["blocks"] = ids
@@ -175,7 +181,16 @@ class Gen:
         return m
 
     # ---------- emit
+    def dropped(self, system, body):
+        """True (and counted) when the recipe still names a mid-strata block that Decision 4 removed."""
+        if is_mid_strata(json.dumps(body)):
+            self.skip(system, "names a mid-strata block; the middle layer is vanilla deepslate (Decision 4) and has no equivalent")
+            return True
+        return False
+
     def emit(self, system, order, row, body, needs_from=None):
+        if self.dropped(system, body):
+            return
         hint = ""
         for key in ("result", "filtered_output", "output_block", "output", "hopper_output"):
             v = body.get(key)
@@ -396,6 +411,8 @@ class Gen:
             self.manifest_systems[system]["ids"].append(f"btcf:crafting/custom/{name}")
 
     def emit_conditional(self, system, order, row, wrapped):
+        if self.dropped(system, wrapped):
+            return
         hint = wrapped["recipe"]["result"].get("item", "x")
         name = f"{order:04d}_{slug(hint.split(':')[-1])}"
         rel = f"btcf/recipes/{FOLDER[system]}/{name}.json"

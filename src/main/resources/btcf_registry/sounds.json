@@ -88,12 +88,6 @@
    "place": 0
   },
   {
-   "dir": "stone_strata_2",
-   "break": 4,
-   "step": 6,
-   "place": 0
-  },
-  {
    "dir": "stone_strata_3",
    "break": 5,
    "step": 6,

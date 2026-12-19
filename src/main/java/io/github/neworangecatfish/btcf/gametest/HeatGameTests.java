@@ -80,6 +80,12 @@ public class HeatGameTests {
         }
     }
 
+    private static int countOf(VesselBlockEntity be, net.minecraft.world.item.Item item) {
+        int n = 0;
+        for (int i = 0; i < VesselBlockEntity.SLOTS; i++) if (be.getItem(i).is(item)) n += be.getItem(i).getCount();
+        return n;
+    }
+
     private static void tickVessel(GameTestHelper h, BlockPos rel, int times) {
         ServerLevel level = h.getLevel();
         BlockPos abs = h.absolutePos(rel);
@@ -295,7 +301,7 @@ public class HeatGameTests {
         h.assertTrue(be.getItem(0).getCount() == 2, "a stoked recipe does not run on plain fire");
         h.setBlock(new BlockPos(3, 2, 3), HeatRegistry.STOKED_FIRE.get());
         tickVessel(h, vessel, HeatMath.vesselCookTicks(5) + 1);
-        h.assertTrue(be.getItem(0).isEmpty(), "sugar consumed on stoked fire");
+        h.assertTrue(countOf(be, Items.SUGAR) == 0, "sugar consumed on stoked fire");
         boolean found = false;
         for (int i = VesselBlockEntity.OUTPUT_FIRST; i < VesselBlockEntity.SLOTS; i++) if (be.getItem(i).is(Items.BONE_MEAL)) found = true;
         h.assertTrue(found, "bone meal made");
@@ -311,7 +317,7 @@ public class HeatGameTests {
         CrucibleBlockEntity be = (CrucibleBlockEntity) h.getBlockEntity(vessel);
         be.setItem(0, new ItemStack(Items.GOLDEN_PICKAXE));
         tickVessel(h, vessel, HeatMath.vesselCookTicks(5) + 1);
-        h.assertTrue(be.getItem(0).isEmpty(), "pickaxe melted");
+        h.assertTrue(countOf(be, Items.GOLDEN_PICKAXE) == 0, "pickaxe melted");
         boolean ingots = false;
         for (int i = VesselBlockEntity.OUTPUT_FIRST; i < VesselBlockEntity.SLOTS; i++) if (be.getItem(i).is(Items.GOLD_INGOT) && be.getItem(i).getCount() == 2) ingots = true;
         h.assertTrue(ingots, "2 gold ingots made");
@@ -372,6 +378,23 @@ public class HeatGameTests {
     }
 
     @GameTest(template = "arena")
+    public static void campfireLargeFireBurnsHeldFoodAfter1200(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 1, 3);
+        h.setBlock(pos, HeatRegistry.CAMPFIRE.get());
+        CampfireBlockEntity be = (CampfireBlockEntity) h.getBlockEntity(pos);
+        be.fire().load(true, 6000, 300, 0);
+        be.setHeld(new ItemStack(Items.BEEF));
+        for (int i = 0; i < 1200; i++) {
+            if (be.fire().burn() < 5000) be.fire().load(true, 6000, 300, 0); // keep it large, test only
+            be.tickOnce(h.getLevel(), h.absolutePos(pos));
+        }
+        net.minecraft.world.item.Item burned = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "burned_meat"));
+        if (burned == null || burned == Items.AIR) { h.succeed(); return; } // item thread not merged
+        h.assertTrue(be.held().is(burned), "beef burns after 1200 ticks at large (held: " + be.held() + ")");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
     public static void campfireSmallFireDoesNotCook(GameTestHelper h) {
         BlockPos pos = new BlockPos(3, 1, 3);
         h.setBlock(pos, HeatRegistry.CAMPFIRE.get());
@@ -409,6 +432,49 @@ public class HeatGameTests {
         be.tickOnce(level, abs);
         h.assertTrue(be.getItem(OvenBlockEntity.OUTPUT).is(Items.COOKED_BEEF), "cooked at tick 1600");
         h.assertTrue(be.total() == 1600, "total time 1600");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void looseOvenBecomesMortaredOvenAndKeepsContents(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 1, 3);
+        h.setBlock(pos.below(), net.minecraft.world.level.block.Blocks.STONE);
+        h.setBlock(pos, HeatRegistry.LOOSE_OVEN.get());
+        OvenBlockEntity be = (OvenBlockEntity) h.getBlockEntity(pos);
+        be.setItem(OvenBlockEntity.INPUT, new ItemStack(Items.BEEF, 3));
+        be.setFuel(777);
+        net.minecraft.world.level.block.state.BlockState st = h.getBlockState(pos);
+        h.assertTrue(!((io.github.neworangecatfish.btcf.heat.block.OvenBlock) st.getBlock()).isMortared(), "loose oven is not mortared");
+        h.assertTrue(((io.github.neworangecatfish.btcf.heat.block.OvenBlock) st.getBlock()).applyMortar(h.getLevel(), h.absolutePos(pos)), "mortar applies");
+        h.assertBlockPresent(HeatRegistry.OVEN.get(), pos);
+        OvenBlockEntity after = (OvenBlockEntity) h.getBlockEntity(pos);
+        h.assertTrue(after.getItem(OvenBlockEntity.INPUT).getCount() == 3 && after.fuel() == 777, "contents and fuel kept");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void mortarTurnsLooseBlocksIntoMortaredOnes(GameTestHelper h) {
+        h.assertTrue(new ItemStack(Items.CLAY_BALL).is(io.github.neworangecatfish.btcf.heat.MortarApplication.MORTARS)
+                && new ItemStack(Items.SLIME_BALL).is(io.github.neworangecatfish.btcf.heat.MortarApplication.MORTARS), "clay and slime balls are mortar");
+        var reg = net.minecraftforge.registries.ForgeRegistries.BLOCKS;
+        var loose = reg.getValue(new net.minecraft.resources.ResourceLocation("btcf", "loose_brick_stairs"));
+        h.assertTrue(loose != null && loose != net.minecraft.world.level.block.Blocks.AIR, "loose brick stairs exist");
+        BlockPos pos = new BlockPos(3, 1, 3);
+        h.setBlock(pos, loose.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, net.minecraft.core.Direction.EAST)
+                .setValue(net.minecraft.world.level.block.StairBlock.HALF, net.minecraft.world.level.block.state.properties.Half.TOP));
+        BlockPos abs = h.absolutePos(pos);
+        h.assertTrue(io.github.neworangecatfish.btcf.heat.MortarApplication.apply(h.getLevel(), abs), "mortar applies to loose brick stairs");
+        var now = h.getBlockState(pos);
+        h.assertTrue(now.is(net.minecraft.world.level.block.Blocks.BRICK_STAIRS)
+                && now.getValue(net.minecraft.world.level.block.StairBlock.FACING) == net.minecraft.core.Direction.EAST
+                && now.getValue(net.minecraft.world.level.block.StairBlock.HALF) == net.minecraft.world.level.block.state.properties.Half.TOP,
+                "became brick stairs with facing and half kept (got " + now + ")");
+        h.assertTrue(!io.github.neworangecatfish.btcf.heat.MortarApplication.apply(h.getLevel(), abs), "a mortared block takes no more mortar");
+        // loose oven goes through the same entry point
+        h.setBlock(pos, HeatRegistry.LOOSE_OVEN.get());
+        h.assertTrue(io.github.neworangecatfish.btcf.heat.MortarApplication.apply(h.getLevel(), abs), "mortar applies to the loose oven");
+        h.assertBlockPresent(HeatRegistry.OVEN.get(), pos);
+        h.assertTrue(io.github.neworangecatfish.btcf.heat.MortarApplication.map().size() >= 20, "most loose blocks have a mortared partner (" + io.github.neworangecatfish.btcf.heat.MortarApplication.map().size() + ")");
         h.succeed();
     }
 
@@ -497,7 +563,60 @@ public class HeatGameTests {
             if (be.getItem(i).is(Items.YELLOW_TERRACOTTA) && be.getItem(i).getCount() == 8) made = true;
         }
         h.assertTrue(made, "the datapack cauldron recipe made 8 yellow terracotta");
-        h.assertTrue(be.getItem(0).isEmpty() && be.getItem(1).isEmpty(), "inputs consumed");
+        h.assertTrue(countOf(be, Items.YELLOW_DYE) == 0 && countOf(be, Items.TERRACOTTA) == 0, "inputs consumed");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void vesselOverflowIsThrownOutAbove(GameTestHelper h) {
+        HeatRecipes.CAULDRON.add(new VesselRecipe(List.of(new VesselRecipe.Input(Ingredient.of(Items.FLINT), 1)), List.of(new ItemStack(Items.STICK))));
+        BlockPos vessel = new BlockPos(3, 3, 3);
+        h.setBlock(vessel, HeatRegistry.CAULDRON.get());
+        plainFire(h, 3, 3);
+        CauldronBlockEntity be = (CauldronBlockEntity) h.getBlockEntity(vessel);
+        h.assertTrue(be.getContainerSize() == 9, "a vessel has the 9 slots of the 3x3 screen");
+        be.setItem(0, new ItemStack(Items.FLINT, 2));
+        for (int i = 1; i < 9; i++) be.setItem(i, new ItemStack(Items.WOODEN_SWORD));
+        tickVessel(h, vessel, HeatMath.vesselCookTicks(5));
+        h.assertTrue(be.getItem(0).getCount() == 1, "one flint used");
+        var drops = h.getLevel().getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(vessel).above()).inflate(1));
+        h.assertTrue(drops.stream().anyMatch(e -> e.getItem().is(Items.STICK)), "no room: the stick is thrown out above the vessel");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void vanillaFurnaceRecipesTake400Ticks(GameTestHelper h) {
+        var rm = h.getLevel().getRecipeManager();
+        var beef = rm.getRecipeFor(RecipeType.SMELTING, new net.minecraft.world.SimpleContainer(new ItemStack(Items.BEEF)), h.getLevel());
+        h.assertTrue(beef.isPresent() && beef.get().getCookingTime() == 400, "beef smelts in 400 ticks (400 << 0)");
+        long wrong = rm.getAllRecipesFor(RecipeType.SMELTING).stream()
+                .filter(r -> r.getId().getNamespace().equals("minecraft") && r.getCookingTime() == 200).count();
+        h.assertTrue(wrong == 0, wrong + " vanilla smelting recipes are still at 200 ticks");
+        // BTW per-recipe shift: this mod's own recipes carry 400 << shift (2 for unfired bricks, 3 for ore chunks)
+        var brick = rm.getAllRecipesFor(RecipeType.SMELTING).stream()
+                .filter(r -> r.getId().getNamespace().equals("btcf") && r.getResultItem(h.getLevel().registryAccess()).is(Items.BRICK)).findFirst();
+        h.assertTrue(brick.isPresent() && brick.get().getCookingTime() == (400 << 2), "unfired brick smelts in 400 << 2 = 1600");
+        var nugget = rm.getAllRecipesFor(RecipeType.SMELTING).stream()
+                .filter(r -> r.getId().getNamespace().equals("btcf") && r.getIngredients().get(0).getItems().length > 0
+                        && net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(r.getIngredients().get(0).getItems()[0].getItem()).getPath().equals("iron_ore_chunk")).findFirst();
+        h.assertTrue(nugget.isPresent() && nugget.get().getCookingTime() == (400 << 3), "ore chunk smelts in 400 << 3 = 3200");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void soulforgeKeepsMouldMask(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 1, 3);
+        h.setBlock(pos, HeatRegistry.SOULFORGE.get());
+        var be = (io.github.neworangecatfish.btcf.heat.entity.SoulforgeBlockEntity) h.getBlockEntity(pos);
+        be.setMould(0);
+        be.setMould(15);
+        h.assertTrue(be.mouldMask() == (1 | (1 << 15)) && be.hasMould(15) && !be.hasMould(7), "one bit per grid cell");
+        net.minecraft.nbt.CompoundTag tag = be.saveWithoutMetadata();
+        be.clearMoulds();
+        be.load(tag);
+        h.assertTrue(be.mouldMask() == (1 | (1 << 15)), "mask survives save and load");
+        be.ejectMoulds(h.getLevel(), h.absolutePos(pos));
+        h.assertTrue(be.mouldMask() == 0, "ejecting clears the mask");
         h.succeed();
     }
 }

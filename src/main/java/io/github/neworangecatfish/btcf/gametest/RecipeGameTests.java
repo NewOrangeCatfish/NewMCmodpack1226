@@ -82,6 +82,7 @@ public class RecipeGameTests {
         RecipeManager rm = helper.getLevel().getServer().getRecipeManager();
         int loaded = 0;
         int skipped = 0;
+        List<String> notLoaded = new ArrayList<>();
         for (Map.Entry<String, JsonElement> e : manifest().getAsJsonObject("systems").entrySet()) {
             JsonObject s = e.getValue().getAsJsonObject();
             String stype = s.get("type").getAsString();
@@ -106,11 +107,14 @@ public class RecipeGameTests {
                     loaded++;
                 } else {
                     skipped++;
+                    if (notLoaded.size() < 8) {
+                        notLoaded.add(id + " needs " + n);
+                    }
                 }
             }
         }
-        helper.assertTrue(loaded + skipped > 870, "checked " + (loaded + skipped));
-        helper.assertTrue(loaded >= 30, "only " + loaded + " vanilla-typed recipes loaded (vanilla-only ones must load)");
+        helper.assertTrue(loaded + skipped > 820, "checked " + (loaded + skipped));
+        helper.assertTrue(skipped == 0, "vanilla-typed recipes not loaded: " + skipped + " of " + (loaded + skipped) + ", e.g. " + notLoaded);
         helper.succeed();
     }
 

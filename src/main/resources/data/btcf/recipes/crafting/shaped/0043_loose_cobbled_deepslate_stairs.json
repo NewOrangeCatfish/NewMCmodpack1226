@@ -7,7 +7,7 @@
  ],
  "key": {
   "#": {
-   "item": "btcf:loose_mid_strata_cobblestone_slab"
+   "item": "btcf:loose_cobbled_deepslate_slab"
   }
  },
  "result": {
@@ -20,11 +20,11 @@
  "conditions": [
   {
    "type": "forge:item_exists",
-   "item": "btcf:loose_cobbled_deepslate_stairs"
+   "item": "btcf:loose_cobbled_deepslate_slab"
   },
   {
    "type": "forge:item_exists",
-   "item": "btcf:loose_mid_strata_cobblestone_slab"
+   "item": "btcf:loose_cobbled_deepslate_stairs"
   }
  ]
 }
