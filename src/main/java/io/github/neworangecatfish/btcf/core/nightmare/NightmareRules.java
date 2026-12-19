@@ -46,6 +46,19 @@ public final class NightmareRules {
         return isNight(dayTime) && moonPhase == 0 && dayCount(dayTime) % 16 == 9;
     }
 
+    /**
+     * The Hell event (ideas from Nightmare Mode, MIT): a night on every 100th day, from the first Nether visit on. The night start
+     * tick itself counts; the day tick 0 never does.
+     */
+    public static boolean isHell(NightmareStage stage, long dayTime) {
+        return stage != NightmareStage.PRE_HARDMODE && isNight(dayTime) && dayCount(dayTime) > 0 && dayCount(dayTime) % 100 == 0;
+    }
+
+    /** Hell zombified piglin speed: 0.22 plus up to 0.1 (draw 0 to 99). */
+    public static double hellPiglinSpeed(int draw0to99) {
+        return 0.22 + 0.001 * Math.max(0, Math.min(99, draw0to99));
+    }
+
     /** Solar eclipse: after the dragon, every even day, in daylight. */
     public static boolean isEclipse(NightmareStage stage, long dayTime) {
         if (stage.progress() <= NightmareStage.POST_WITHER.progress()) {

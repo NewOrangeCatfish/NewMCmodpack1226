@@ -2,6 +2,7 @@ package io.github.neworangecatfish.btcf.nightmare;
 
 import io.github.neworangecatfish.btcf.core.nightmare.EclipseRules;
 import io.github.neworangecatfish.btcf.core.nightmare.MobScaling;
+import io.github.neworangecatfish.btcf.core.nightmare.NightmareRules;
 import io.github.neworangecatfish.btcf.mixin.CreeperAccessor;
 import io.github.neworangecatfish.btcf.mixin.MobXpAccessor;
 import net.minecraft.server.level.ServerLevel;
@@ -38,6 +39,9 @@ public final class NightmareMobs {
         if (mob instanceof ZombifiedPiglin) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.pigmanHealth(p));
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.pigmanDamage(p));
+            if (NightmareState.hell()) {
+                set(mob, Attributes.MOVEMENT_SPEED, NightmareRules.hellPiglinSpeed(mob.getRandom().nextInt(100)));
+            }
         } else if (mob instanceof io.github.neworangecatfish.btcf.mob.ShadowZombie) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.shadowZombieHealth(p, bm));
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.shadowZombieDamage(p));

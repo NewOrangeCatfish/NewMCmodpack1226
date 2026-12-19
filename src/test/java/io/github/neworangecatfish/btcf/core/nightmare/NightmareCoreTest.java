@@ -360,4 +360,17 @@ class NightmareCoreTest {
         assertEquals(200, NightmareRules.DRAGON_DEATH_BOX[0]);
         assertEquals(150, NightmareRules.DRAGON_DEATH_BOX[1]);
     }
+
+    @Test
+    void hellIsTheNightOfEveryHundredthDayFromHardmode() {
+        long night100 = 99L * 24000L + 14000L; // night of day 100
+        assertEquals(100, NightmareRules.dayCount(night100));
+        assertEquals(true, NightmareRules.isHell(NightmareStage.HARDMODE, night100));
+        assertEquals(false, NightmareRules.isHell(NightmareStage.PRE_HARDMODE, night100));
+        assertEquals(false, NightmareRules.isHell(NightmareStage.HARDMODE, 99L * 24000L + 6000L), "daytime is never Hell");
+        assertEquals(false, NightmareRules.isHell(NightmareStage.POST_DRAGON, 98L * 24000L + 14000L), "day 99 is not");
+        assertEquals(false, NightmareRules.isHell(NightmareStage.HARDMODE, 14000L), "day 1 is not");
+        assertEquals(0.22, NightmareRules.hellPiglinSpeed(0), 1e-9);
+        assertEquals(0.319, NightmareRules.hellPiglinSpeed(99), 1e-9);
+    }
 }
