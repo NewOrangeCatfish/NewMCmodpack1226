@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "btcf:nitre_block"
+  }
+ ],
+ "results": [
+  {
+   "item": "btcf:nitre",
+   "count": 5
+  }
+ ],
+ "processingTime": 50
+}

@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:milling",
+ "ingredients": [
+  {
+   "item": "minecraft:zombie_head"
+  }
+ ],
+ "results": [
+  {
+   "item": "minecraft:rotten_flesh",
+   "count": 2
+  }
+ ],
+ "processingTime": 50
+}

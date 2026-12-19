@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "btcf:nitre_slab"
+  }
+ ],
+ "results": [
+  {
+   "item": "btcf:nitre",
+   "count": 2
+  }
+ ],
+ "processingTime": 50
+}

@@ -1,0 +1,23 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "minecraft:birch_stairs"
+  }
+ ],
+ "results": [
+  {
+   "item": "btcf:birch_siding"
+  },
+  {
+   "item": "btcf:birch_moulding"
+  }
+ ],
+ "processingTime": 50
+}

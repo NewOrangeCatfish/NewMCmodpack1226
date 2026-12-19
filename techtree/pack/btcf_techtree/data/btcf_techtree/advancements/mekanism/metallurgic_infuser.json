@@ -5,7 +5,7 @@
    "modid": "mekanism"
   }
  ],
- "parent": "btcf_techtree:mekanism/osmium_ingot",
+ "parent": "btcf_techtree:mekanism/energy_core_blueprint",
  "display": {
   "icon": {
    "item": "mekanism:metallurgic_infuser"

@@ -5,7 +5,7 @@
    "modid": "tconstruct"
   }
  ],
- "parent": "btcf:iron_age/craft_planks",
+ "parent": "btcf:getting_started/root",
  "display": {
   "icon": {
    "item": "tconstruct:pattern"
@@ -14,7 +14,7 @@
    "text": "Blank Pattern"
   },
   "description": {
-   "text": "Craft a Tinkers pattern."
+   "text": "Craft a blank pattern from flint and sticks."
   },
   "frame": "task",
   "show_toast": true,

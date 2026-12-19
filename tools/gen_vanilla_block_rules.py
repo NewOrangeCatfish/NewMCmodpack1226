@@ -128,6 +128,11 @@ def loot(bid, r):
     for n, c in (r["bad"] or []):  # one pool per part: a pool picks only one of its entries
         pools.append({"rolls": 1, "bonus_rolls": 0, "entries": [item(n, c)],
                       "conditions": [{"condition": "minecraft:inverted", "term": cond_correct()}, surv]})
+    if bid == mc("gravel"):  # modpack rule (owner 2026-12-19): breaking gravel with a sharp stone has a 25 percent chance of flint
+        pools.append({"rolls": 1, "bonus_rolls": 0, "entries": [item(mc("flint"))], "conditions": [
+            {"condition": "minecraft:inverted", "term": cond_correct()},
+            {"condition": "minecraft:match_tool", "predicate": {"items": [bt("sharp_stone")]}},
+            {"condition": "minecraft:random_chance", "chance": 0.25}, surv]})
     return {"type": "minecraft:block", "pools": pools}
 
 

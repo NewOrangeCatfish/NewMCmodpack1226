@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "btcf:rotten_flesh_slab"
+  }
+ ],
+ "results": [
+  {
+   "item": "minecraft:rotten_flesh",
+   "count": 2
+  }
+ ],
+ "processingTime": 50
+}

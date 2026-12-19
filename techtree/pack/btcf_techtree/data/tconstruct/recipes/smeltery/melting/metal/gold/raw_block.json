@@ -1,0 +1,19 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:ore_melting",
+ "ingredient": {
+  "tag": "forge:storage_blocks/raw_gold"
+ },
+ "rate": "metal",
+ "result": {
+  "amount": 90,
+  "tag": "forge:molten_gold"
+ },
+ "temperature": 700,
+ "time": 38
+}
