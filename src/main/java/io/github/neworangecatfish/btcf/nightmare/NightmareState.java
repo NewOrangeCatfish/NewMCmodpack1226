@@ -54,7 +54,15 @@ public final class NightmareState {
         long t = overworld.getDayTime();
         bloodMoon = NightmareRules.isBloodMoon(next, overworld.dimension() == Level.OVERWORLD, t, overworld.getMoonPhase(), BtcfConfig.nightmareBloodmare());
         eclipse = NightmareRules.isEclipse(next, t);
+        bloodMoonWeather(overworld);
         return changed;
+    }
+
+    /** A Blood Moon is rainy: when it begins the weather turns to rain for the night. */
+    public static void bloodMoonWeather(ServerLevel overworld) {
+        if (bloodMoon && !overworld.getLevelData().isRaining()) {
+            overworld.setWeatherParameters(0, 12000, true, false);
+        }
     }
 
     public static void forceEnabled(Boolean value) {

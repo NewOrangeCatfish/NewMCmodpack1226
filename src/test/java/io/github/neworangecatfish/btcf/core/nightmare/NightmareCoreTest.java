@@ -131,4 +131,18 @@ class NightmareCoreTest {
         assertEquals(10, MobScaling.witherSkeletonOdds(2, false));
         assertEquals(16, MobScaling.witherSkeletonOdds(0, true));
     }
+
+    @Test
+    void gloomNightsAndPigmen() {
+        assertTrue(NightmareRules.isGloomNight(NightmareStage.POST_WITHER, 18000, false));
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.POST_WITHER, 6000, false));
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.POST_WITHER, 18000, true), "not on a Blood Moon");
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.HARDMODE, 18000, false));
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.POST_DRAGON, 18000, false));
+        assertEquals(8.0, NightmareRules.pigmanAggroRange(0, false));
+        assertEquals(4.0, NightmareRules.pigmanAggroRange(1, false));
+        assertEquals(2.0, NightmareRules.pigmanAggroRange(2, false));
+        assertEquals(0.5, NightmareRules.pigmanAggroRange(4, false));
+        assertEquals(30.0, NightmareRules.pigmanAggroRange(4, true));
+    }
 }

@@ -287,6 +287,7 @@ Design in `docs/MODPACK_TECH_TREE.md`. Data pack `techtree/pack/btcf_techtree` (
 
 
 Nightmare slice 2 (same thread): death lightning and explosion, creeper rules (2 mixins), Blood Moon xp, wither skeleton replacement, creeper speed and spider invisibility odds. (ran) `./gradlew build` green, 662 GameTests pass.
+Nightmare slice 3: pigman gold-armour aggro, gloom nights after the Wither, Blood Moon rain and 5-block spawn exclusion (`NaturalSpawnerMixin`). (ran) build green, 665 GameTests pass. The Twins row is `skip` (owner).
 
 ## Player guide for BTW players (thread `player-guide`, branch `claude/project-thread-4eg2gb`, 2026-12-19)
 

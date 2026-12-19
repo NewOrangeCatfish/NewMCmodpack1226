@@ -13,9 +13,9 @@ missing	nm011	NM	engine	Mobs drop more XP as the world progresses; enchanting co
 missing	nm012	NM	engine	Some damage sources ignore armor and drain hunger	which sources (unknown)	(read) NM 1.1.5	T3	
 missing	nm013	NM	engine	Random Events system	which events (unknown)	(read) NM 1.1.5	T3	
 missing	nm014	NM	engine	Nether portal grace and multiplayer: Blood Moon starts only when all online players drink a Crimson Bottle (multiplayer sync)		(read) NM 1.1.6	T4	
-wip	nm015	NM	event	Blood Moon: every second full moon after the Nether is activated (night 25 then every 16 nights per pastebin); mobs buffed, spawn on any block, break blocks faster; drops blood orbs	from the Nether, overworld, night 12541..23459, full moon, dayCount % 16 == 9 (read: NM MinecraftServerMixin); zombie hp 24+8p, skeleton x1.4, creeper x1.25, spider x1.5	(read) README, pastebin, NM 1.1.5, 1.1.5a	T1	ported: schedule and stat buffs (JUnit ran). Not ported: spawn on any block, block breaking, blood orbs, tint; mobs give 20 xp (40 after the Wither) on a Blood Moon (ran)
+wip	nm015	NM	event	Blood Moon: every second full moon after the Nether is activated (night 25 then every 16 nights per pastebin); mobs buffed, spawn on any block, break blocks faster; drops blood orbs	from the Nether, overworld, night 12541..23459, full moon, dayCount % 16 == 9 (read: NM MinecraftServerMixin); zombie hp 24+8p, skeleton x1.4, creeper x1.25, spider x1.5	(read) README, pastebin, NM 1.1.5, 1.1.5a	T1	ported: schedule and stat buffs (JUnit ran). Not ported: spawn on any block, block breaking, blood orbs, tint; mobs give 20 xp (40 after the Wither) on a Blood Moon (ran); spawn exclusion radius 5 and rain on a Blood Moon (ran)
 missing	nm016	NM	event	Blood Moon red screen tint, next-moon helper HUD	configs Bloodmoon Colors, Blood Moon Helper	(read) wiki Configurations	T4	
-wip	nm017	NM	event	Gloom nights: after the Wither falls every night is a Gloom night; steel becomes minable		(read) Modrinth	T1	BTW gloom exists; the every-night rule is missing
+wip	nm017	NM	event	Gloom nights: after the Wither falls every night is a Gloom night; steel becomes minable		(read) Modrinth	T1	ported: post-wither nights count only block light for the gloom test (GameTest ran); steel mining after the Wither not ported
 missing	nm018	NM	event	Solar Eclipse every second day after both Dragons fall; eclipse mobs and loot		(read) Modrinth, pastebin	T2	
 missing	nm019	NM	event	Day of Reckoning also spawns wither skeletons and regular overworld mobs		(read) NM 1.1.5a	T3	needs Day of Reckoning definition (unknown)
 missing	nm020	NM	event	Hell event spawn tables (Nether)		(read) NM 1.1.5a fixes	T4	(unknown) contents
@@ -40,7 +40,7 @@ missing	nm038	NM	mob	New mob: Drowned		(read) wiki Mobs (id list), Modrinth, NM 
 missing	nm039	NM	mob	New mob: Inferno		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
 missing	nm040	NM	mob	New mob: Obsidian Fish		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
 missing	nm041	NM	mob	New mob: Creeper Ghast		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-missing	nm042	NM	mob	New mob: The Twins (two dragons)	two dragons replace the End boss; after both fall eclipse starts	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+skip	nm042	NM	mob	New mob: The Twins (two dragons)	two dragons replace the End boss; after both fall eclipse starts	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	owner dropped the Twins on 2026-12-19; the triple-dragon End fight is designed in docs/END_FIGHT.md (PR 170)
 missing	nm043	NM	mob	New mob: Mush Worm	mushroom island, spawns only from red mushrooms, no silverfish spread	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
 missing	nm044	NM	mob	New mob: Glitch Creeper	kicks the player from the world, harmless	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
 missing	nm045	NM	mob	New mob: Sticky Creeper	low HP, makes players drop held item	(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
@@ -56,7 +56,7 @@ missing	nm054	NM	mob-rule	Squids fire tentacles through walls: 8 block range, te
 missing	nm055	NM	mob-rule	Witches faster and throw Ender pearls		(read) NM changelogs	T2	
 missing	nm056	NM	mob-rule	Endermen teleport the player; gloom grows fast near them (MEA)		(read) NM changelogs	T2	
 missing	nm057	NM	mob-rule	Ghasts fire slower and smaller explosions before Hardmode	1.1.4	(read) NM changelogs	T2	
-missing	nm058	NM	mob-rule	Zombie pigmen attack players wearing gold armor, gold armor only reduces aggro range; swords give longer reach; sight range +2 blocks without gold armor	1.1.1, 1.1.4, 1.1.6	(read) NM changelogs	T2	
+wip	nm058	NM	mob-rule	Zombie pigmen attack players wearing gold armor, gold armor only reduces aggro range; swords give longer reach; sight range +2 blocks without gold armor	1.1.1, 1.1.4, 1.1.6	(read) NM changelogs	T2	ported: notice range 8, halved per gold piece, 30 on a Blood Moon (JUnit + GameTest ran); sight +2 without gold and longer sword reach not ported
 missing	nm059	NM	mob-rule	Wither: takes at most 20 damage per hit, spawns wither skeletons, fully heals once for a second phase; killing it starts endgame	pastebin	(read) NM changelogs	T2	
 missing	nm060	NM	mob-rule	Wither skeletons spawn lower in the overworld (height limit 50 -> 30)	1.1.1	(read) NM changelogs	T2	
 missing	nm061	NM	mob-rule	Mooshrooms stronger and cannot be milked; mycelium no longer blocks mob spawning; brown mushroom moved to Hardmode	1.1.4	(read) NM changelogs	T2	

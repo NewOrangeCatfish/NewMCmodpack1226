@@ -34,7 +34,8 @@
     "CreeperAccessor",
     "MobXpAccessor",
     "CreeperMixin",
-    "SwellGoalMixin"
+    "SwellGoalMixin",
+    "NaturalSpawnerMixin"
   ],
   "client": [
     "WolfModelMixin",

@@ -141,4 +141,34 @@ public final class NightmareMobs {
             inst.setBaseValue(inst.getBaseValue() * factor);
         }
     }
+
+    /** Number of gold armour pieces a player wears. */
+    public static int goldArmorPieces(net.minecraft.world.entity.player.Player player) {
+        int n = 0;
+        for (net.minecraft.world.item.ItemStack stack : player.getArmorSlots()) {
+            if (stack.getItem() instanceof net.minecraft.world.item.ArmorItem armor
+                    && armor.getMaterial() == net.minecraft.world.item.ArmorMaterials.GOLD) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    /**
+     * Zombified piglins notice a player within 8 blocks (30 on a Blood Moon); every gold armour piece halves that range.
+     * Returns true if the piglin turned on the player.
+     */
+    public static boolean pigmanConsider(ZombifiedPiglin piglin, net.minecraft.world.entity.player.Player player, boolean bm) {
+        if (piglin.getTarget() != null || player.getAbilities().invulnerable || player.isSpectator()) {
+            return false;
+        }
+        double range = io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.pigmanAggroRange(goldArmorPieces(player), bm);
+        if (player.distanceToSqr(piglin) > range * range) {
+            return false;
+        }
+        piglin.setTarget(player);
+        piglin.setPersistentAngerTarget(player.getUUID());
+        piglin.startPersistentAngerTimer();
+        return true;
+    }
 }
