@@ -2,7 +2,10 @@ package io.github.neworangecatfish.btcf.farm;
 
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,6 +26,17 @@ public class HempTopBlock extends BushBlock {
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         return SHAPE;
+    }
+
+    /** ShouldHempRequireShears: cutting hemp without shears pulls up the roots too (they drop, the plant is gone). */
+    @Override
+    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (!level.isClientSide && !(player.getMainHandItem().getItem() instanceof ShearsItem)
+                && FarmRules.flag(level, "ShouldHempRequireShears")
+                && level.getBlockState(pos.below()).is(BtcfBlocks.get("hemp_roots"))) {
+            level.destroyBlock(pos.below(), !player.isCreative());
+        }
+        super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override
