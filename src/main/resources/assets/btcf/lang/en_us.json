@@ -1173,5 +1173,7 @@
  "status.hunger.hungry": "Hungry",
  "status.hunger.peckish": "Peckish",
  "status.hunger.starving": "Starving",
- "status.invalid": "Invalid"
+ "status.invalid": "Invalid",
+ "block.btcf.milk_puddle": "Milk Puddle",
+ "block.btcf.chocolate_milk_puddle": "Chocolate Milk Puddle"
 }

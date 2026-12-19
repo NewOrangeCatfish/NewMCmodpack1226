@@ -1,0 +1,6 @@
+{
+ "variants": {
+  "decay=0": {"model": "btcf:block/milk_puddle"},
+  "decay=1": {"model": "btcf:block/milk_puddle"}
+ }
+}

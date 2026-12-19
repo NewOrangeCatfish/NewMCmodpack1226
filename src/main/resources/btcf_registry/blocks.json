@@ -60,7 +60,7 @@
   "midStrataStoneBrickStairs",
   "midStrataStoneStairs"
  ],
- "count": 436,
+ "count": 438,
  "blocks": [
   {
    "name": "sand_and_gravel_slab",
@@ -2965,6 +2965,52 @@
      "count": 1
     }
    ],
+   "texture_resolved": "btcf:block/chocolate_milk"
+  },
+  {
+   "name": "milk_fluid",
+   "bw": "milkFluid",
+   "id16": 1063,
+   "kind": "falling",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "SLIME_BLOCK"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Milk",
+   "tab": null,
+   "hidden": true,
+   "flammable": null,
+   "drops_todo": false,
+   "texture_resolved": "btcf:block/milk"
+  },
+  {
+   "name": "chocolate_milk_fluid",
+   "bw": "chocolateMilkFluid",
+   "id16": 1064,
+   "kind": "falling",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "SLIME_BLOCK"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Chocolate Milk",
+   "tab": null,
+   "hidden": true,
+   "flammable": null,
+   "drops_todo": false,
    "texture_resolved": "btcf:block/chocolate_milk"
   },
   {

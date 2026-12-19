@@ -195,16 +195,6 @@
    "owner": "heat"
   },
   {
-   "bw": "milkFluid",
-   "id": "milk_fluid",
-   "owner": "mob"
-  },
-  {
-   "bw": "chocolateMilkFluid",
-   "id": "chocolate_milk_fluid",
-   "owner": "mob"
-  },
-  {
    "bw": "gearBox",
    "id": "gear_box",
    "owner": "power"

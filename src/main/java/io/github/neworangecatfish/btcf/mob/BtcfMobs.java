@@ -36,8 +36,8 @@ public final class BtcfMobs {
                 .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
     }
 
-    public static final RegistryObject<Block> MILK_FLUID = BLOCKS.register("milk_fluid", () -> new MilkPuddleBlock(puddle()));
-    public static final RegistryObject<Block> CHOCOLATE_MILK_FLUID = BLOCKS.register("chocolate_milk_fluid", () -> new MilkPuddleBlock(puddle()));
+    public static final RegistryObject<Block> MILK_PUDDLE = BLOCKS.register("milk_puddle", () -> new MilkPuddleBlock(puddle()));
+    public static final RegistryObject<Block> CHOCOLATE_MILK_PUDDLE = BLOCKS.register("chocolate_milk_puddle", () -> new MilkPuddleBlock(puddle()));
 
     // egg colours from data/mobs.json entity_registry (1841177 / 6770483 and 1847581 / 1775889)
     public static final RegistryObject<Item> DIRE_WOLF_EGG = EGGS.register("dire_wolf_spawn_egg",

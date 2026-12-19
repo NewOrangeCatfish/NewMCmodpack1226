@@ -110,7 +110,7 @@ public final class CowMilk {
         if (bucket != null && at.is(bucket) && milkBucket != null) {
             level.setBlockAndUpdate(pos, milkBucket.defaultBlockState());
         } else if (at.isAir() || (at.canBeReplaced() && at.getFluidState().isEmpty())) {
-            level.setBlockAndUpdate(pos, BtcfMobs.MILK_FLUID.get().defaultBlockState());
+            level.setBlockAndUpdate(pos, BtcfMobs.MILK_PUDDLE.get().defaultBlockState());
         }
     }
 

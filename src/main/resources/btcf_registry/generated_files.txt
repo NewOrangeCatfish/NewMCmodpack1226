@@ -60,6 +60,7 @@ src/main/resources/assets/btcf/blockstates/carved_pumpkin.json
 src/main/resources/assets/btcf/blockstates/cement.json
 src/main/resources/assets/btcf/blockstates/charcoal_block.json
 src/main/resources/assets/btcf/blockstates/charred_stump.json
+src/main/resources/assets/btcf/blockstates/chocolate_milk_fluid.json
 src/main/resources/assets/btcf/blockstates/chopping_block.json
 src/main/resources/assets/btcf/blockstates/chopping_block_dirty.json
 src/main/resources/assets/btcf/blockstates/cobblestone_slab.json
@@ -244,6 +245,7 @@ src/main/resources/assets/btcf/blockstates/loose_white_stone_brick_stairs.json
 src/main/resources/assets/btcf/blockstates/magenta_candle.json
 src/main/resources/assets/btcf/blockstates/magenta_vase.json
 src/main/resources/assets/btcf/blockstates/magenta_wool_slab.json
+src/main/resources/assets/btcf/blockstates/milk_fluid.json
 src/main/resources/assets/btcf/blockstates/mining_charge.json
 src/main/resources/assets/btcf/blockstates/mossy_cobbled_deepslate.json
 src/main/resources/assets/btcf/blockstates/mossy_cobbled_deepslate_wall.json
@@ -528,6 +530,7 @@ src/main/resources/assets/btcf/models/block/carved_pumpkin.json
 src/main/resources/assets/btcf/models/block/cement.json
 src/main/resources/assets/btcf/models/block/charcoal_block.json
 src/main/resources/assets/btcf/models/block/charred_stump.json
+src/main/resources/assets/btcf/models/block/chocolate_milk_fluid.json
 src/main/resources/assets/btcf/models/block/chopping_block.json
 src/main/resources/assets/btcf/models/block/chopping_block_dirty.json
 src/main/resources/assets/btcf/models/block/cobblestone_slab.json
@@ -841,6 +844,7 @@ src/main/resources/assets/btcf/models/block/magenta_vase.json
 src/main/resources/assets/btcf/models/block/magenta_wool_slab.json
 src/main/resources/assets/btcf/models/block/magenta_wool_slab_double.json
 src/main/resources/assets/btcf/models/block/magenta_wool_slab_top.json
+src/main/resources/assets/btcf/models/block/milk_fluid.json
 src/main/resources/assets/btcf/models/block/mining_charge.json
 src/main/resources/assets/btcf/models/block/mossy_cobbled_deepslate.json
 src/main/resources/assets/btcf/models/block/mossy_cobbled_deepslate_wall.json
@@ -1248,6 +1252,7 @@ src/main/resources/assets/btcf/models/item/charred_stump.json
 src/main/resources/assets/btcf/models/item/chicken_feed.json
 src/main/resources/assets/btcf/models/item/chicken_soup.json
 src/main/resources/assets/btcf/models/item/chocolate.json
+src/main/resources/assets/btcf/models/item/chocolate_milk_fluid.json
 src/main/resources/assets/btcf/models/item/chopping_block.json
 src/main/resources/assets/btcf/models/item/chopping_block_dirty.json
 src/main/resources/assets/btcf/models/item/chowder.json
@@ -1522,6 +1527,7 @@ src/main/resources/assets/btcf/models/item/mashed_melon.json
 src/main/resources/assets/btcf/models/item/mattock.json
 src/main/resources/assets/btcf/models/item/metal_fragment.json
 src/main/resources/assets/btcf/models/item/milk_chocolate_bucket.json
+src/main/resources/assets/btcf/models/item/milk_fluid.json
 src/main/resources/assets/btcf/models/item/mining_charge.json
 src/main/resources/assets/btcf/models/item/mossy_cobbled_deepslate.json
 src/main/resources/assets/btcf/models/item/mossy_cobbled_deepslate_wall.json
@@ -2545,6 +2551,7 @@ src/main/resources/data/btcf/loot_tables/blocks/carved_pumpkin.json
 src/main/resources/data/btcf/loot_tables/blocks/cement.json
 src/main/resources/data/btcf/loot_tables/blocks/charcoal_block.json
 src/main/resources/data/btcf/loot_tables/blocks/charred_stump.json
+src/main/resources/data/btcf/loot_tables/blocks/chocolate_milk_fluid.json
 src/main/resources/data/btcf/loot_tables/blocks/chopping_block.json
 src/main/resources/data/btcf/loot_tables/blocks/chopping_block_dirty.json
 src/main/resources/data/btcf/loot_tables/blocks/cobblestone_slab.json
@@ -2729,6 +2736,7 @@ src/main/resources/data/btcf/loot_tables/blocks/loose_white_stone_brick_stairs.j
 src/main/resources/data/btcf/loot_tables/blocks/magenta_candle.json
 src/main/resources/data/btcf/loot_tables/blocks/magenta_vase.json
 src/main/resources/data/btcf/loot_tables/blocks/magenta_wool_slab.json
+src/main/resources/data/btcf/loot_tables/blocks/milk_fluid.json
 src/main/resources/data/btcf/loot_tables/blocks/mining_charge.json
 src/main/resources/data/btcf/loot_tables/blocks/mossy_cobbled_deepslate.json
 src/main/resources/data/btcf/loot_tables/blocks/mossy_cobbled_deepslate_wall.json
