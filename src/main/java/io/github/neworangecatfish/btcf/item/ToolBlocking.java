@@ -37,7 +37,21 @@ public final class ToolBlocking {
     }
 
     public static boolean isBlocking(Player player) {
-        return player.isUsingItem() && player.getUseItem().getItem() instanceof BlockingTool;
+        return player.isUsingItem() && blocksWith(player.getUseItem().getItem());
+    }
+
+    /** BTW tools and every sword block. */
+    public static boolean blocksWith(net.minecraft.world.item.Item item) {
+        return item instanceof BlockingTool || item instanceof net.minecraft.world.item.SwordItem;
+    }
+
+    @SubscribeEvent
+    public static void onArrowLoose(net.minecraftforge.event.entity.player.ArrowLooseEvent e) {
+        if (!BowRules.isBtwBow(e.getBow().getItem())) return;
+        var data = io.github.neworangecatfish.btcf.player.BtcfPlayerData.get(e.getEntity());
+        if (data == null) return;
+        float m = io.github.neworangecatfish.btcf.core.status.StatusCombiner.combine(data.levels).attack();
+        e.setCharge(BowRules.chargeAfterModifier(e.getCharge(), m));
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
