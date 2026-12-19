@@ -54,7 +54,7 @@ public class FarmGameTests {
     @GameTest(template = "empty")
     public static void wheatGrowsOncePerDayOnWetFarmland(GameTestHelper h) {
         ServerLevel level = h.getLevel();
-        long oldTime = level.getDayTime();
+        long savedTime = level.getDayTime();
         level.setDayTime(6000);
         floor(h);
         h.setBlock(SOIL, wetFarmland());
@@ -69,7 +69,7 @@ public class FarmGameTests {
             level.setDayTime(30000); // next morning
             tick(h, CROP, 400);
             age = h.getBlockState(CROP).getValue(BtcfCropBlock.AGE);
-            level.setDayTime(oldTime);
+            level.setDayTime(savedTime);
             h.assertTrue(age == 2, "next day one more stage, age " + age);
             h.succeed();
         });
@@ -77,23 +77,27 @@ public class FarmGameTests {
 
     @GameTest(template = "empty")
     public static void cropsDoNotGrowOnDryFarmland(GameTestHelper h) {
+        long savedTime = h.getLevel().getDayTime();
         h.getLevel().setDayTime(6000);
         floor(h);
         h.setBlock(SOIL, BtcfBlocks.get("farmland").defaultBlockState());
         h.setBlock(CROP, BtcfBlocks.get("wheat_crop").defaultBlockState());
         tick(h, CROP, 300);
+        h.getLevel().setDayTime(savedTime);
         h.assertTrue(h.getBlockState(CROP).getValue(BtcfCropBlock.AGE) == 0, "dry farmland: no growth");
         h.succeed();
     }
 
     @GameTest(template = "empty")
     public static void wheatGrowsATopBlockAtTheLastStage(GameTestHelper h) {
+        long savedTime = h.getLevel().getDayTime();
         h.getLevel().setDayTime(6000);
         floor(h);
         h.setBlock(SOIL, wetFarmland());
         h.setBlock(CROP, BtcfBlocks.get("wheat_crop").defaultBlockState().setValue(BtcfCropBlock.AGE, 6));
         h.runAfterDelay(5, () -> { // the light block needs a tick to light the crop
             tick(h, CROP, 400);
+            h.getLevel().setDayTime(savedTime);
             h.assertTrue(h.getBlockState(CROP).getValue(BtcfCropBlock.AGE) == 7, "wheat reached stage 7");
             h.assertTrue(h.getBlockState(CROP.above()).is(BtcfBlocks.get("wheat_crop_top")), "top block placed above");
             h.succeed();
@@ -102,12 +106,14 @@ public class FarmGameTests {
 
     @GameTest(template = "empty")
     public static void hempRootsGrowATopBlock(GameTestHelper h) {
+        long savedTime = h.getLevel().getDayTime();
         h.getLevel().setDayTime(6000);
         floor(h);
         h.setBlock(SOIL, wetFarmland());
         h.setBlock(CROP, BtcfBlocks.get("hemp_roots").defaultBlockState().setValue(BtcfCropBlock.AGE, 7));
         h.runAfterDelay(5, () -> { // the light block needs a tick to light the crop
             tick(h, CROP, 600);
+            h.getLevel().setDayTime(savedTime);
             h.assertTrue(h.getBlockState(CROP.above()).is(BtcfBlocks.get("hemp_crop")), "hemp top above fully grown roots");
             h.succeed();
         });
