@@ -33,7 +33,9 @@ public class StumpRemoverItem extends Item {
         BlockPos pos = ctx.getClickedPos();
         BlockState state = level.getBlockState(pos);
         if (!state.is(REMOVABLE) && !(state.getBlock() instanceof io.github.neworangecatfish.btcf.log.ChewedLogBlock
-                && state.getValue(io.github.neworangecatfish.btcf.log.ChewedLogBlock.STUMP))) return InteractionResult.PASS;
+                && state.getValue(io.github.neworangecatfish.btcf.log.ChewedLogBlock.STUMP))
+                && !(state.getBlock() instanceof io.github.neworangecatfish.btcf.log.WoodCindersBlock
+                && state.getValue(io.github.neworangecatfish.btcf.log.WoodCindersBlock.STUMP))) return InteractionResult.PASS;
         var player = ctx.getPlayer();
         if (player != null && !player.mayInteract(level, pos)) return InteractionResult.FAIL;
         if (!level.isClientSide) {

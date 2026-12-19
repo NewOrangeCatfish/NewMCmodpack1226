@@ -205,4 +205,25 @@ public class AdvancementGameTests {
         helper.assertTrue(done(p, server, "btcf:getting_started/make_work_stump"), "make_work_stump done after finishing a work stump");
         helper.succeed();
     }
+
+    /** The whole chisel path: a stump log shaped to a work stump (event, finished = false), then finished: make_work_stump. */
+    @GameTest(template = "empty")
+    public static void chiselShapesAStumpLogIntoAFinishedWorkStump(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer p = newPlayer(helper);
+        award(p, server, "btcf:getting_started/craft_iron_chisel");
+        var rel = new net.minecraft.core.BlockPos(2, 1, 2);
+        var pos = helper.absolutePos(rel);
+        helper.setBlock(rel, net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new ResourceLocation("btcf:oak_stump")));
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation("btcf:iron_chisel"))));
+        io.github.neworangecatfish.btcf.log.LogChewing.onBreak(new net.minecraftforge.event.level.BlockEvent.BreakEvent(helper.getLevel(), pos, helper.getLevel().getBlockState(pos), p));
+        var s = helper.getBlockState(rel);
+        helper.assertTrue(s.getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("work_stump")
+                && !s.getValue(io.github.neworangecatfish.btcf.log.WorkStumpBlock.FINISHED), "the chisel made an unfinished work stump, got " + s);
+        helper.assertTrue(!done(p, server, "btcf:getting_started/make_work_stump"), "unfinished does not count");
+        io.github.neworangecatfish.btcf.log.LogChewing.onBreak(new net.minecraftforge.event.level.BlockEvent.BreakEvent(helper.getLevel(), pos, s, p));
+        helper.assertTrue(helper.getBlockState(rel).getValue(io.github.neworangecatfish.btcf.log.WorkStumpBlock.FINISHED), "the second chisel hit finishes it");
+        helper.assertTrue(done(p, server, "btcf:getting_started/make_work_stump"), "make_work_stump done");
+        helper.succeed();
+    }
 }
