@@ -160,6 +160,16 @@
    "owner": "heat"
   },
   {
+   "bw": "placedUnfiredCrudeBrick",
+   "id": "placed_unfired_crude_brick",
+   "owner": "brick"
+  },
+  {
+   "bw": "placedBrick",
+   "id": "placed_brick",
+   "owner": "brick"
+  },
+  {
    "bw": "looseBrick",
    "id": "loose_brick",
    "owner": "heat"

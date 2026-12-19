@@ -1,6 +1,6 @@
 status	lang_section	lang_key	display_name	group_heuristic
 needs-playtest	BTW Blocks	tile.fcBlockArcaneVessel.name	Vessel of the Dragon	nether-end-magic
-wip	BTW Blocks	tile.fcBlockScrewPump.name	Screw Pump	mechanical-power
+done	BTW Blocks	tile.fcBlockScrewPump.name	Screw Pump	mechanical-power
 done	BTW Blocks	tile.FCBlockFarmlandFertilized.name	Farmland	farming-food
 done	BTW Blocks	tile.fcBlockWoolSlab.name	Wool Slab	materials-metals
 done	BTW Blocks	tile.fcBlockGroth.name	Nether Groth	nether-end-magic
@@ -181,7 +181,7 @@ done	BTW Blocks	tile.fcBlockWickerPane.name	Wicker Pane	other
 done	BTW Blocks	tile.fcBlockGrate.name	Grate	other
 done	BTW Blocks	tile.fcBlockSlats.name	Slats	other
 done	BTW Blocks	tile.fcBlockFarmlandNew.name	Farmland	farming-food
-wip	BTW Blocks	tile.fcBlockPlanterSoil.name	Planter With Soil	other
+done	BTW Blocks	tile.fcBlockPlanterSoil.name	Planter With Soil	other
 done	BTW Blocks	tile.fcBlockSilverfishStone.stone.name	Infested Stone	farming-food
 done	BTW Blocks	tile.fcBlockSilverfishCobblestone.stone.name	Infested Cobblestone	farming-food
 done	BTW Blocks	tile.fcBlockSilverfishStoneBrick.stone.name	Infested Stone Bricks	farming-food
@@ -224,7 +224,7 @@ wip	BTW Blocks	tile.fcBlockSaplingBirch.mature.name	Mature Birch Sapling	farming
 wip	BTW Blocks	tile.fcBlockSaplingJungle.name	Jungle Sapling	farming-food
 wip	BTW Blocks	tile.fcBlockSaplingJungle.mature.name	Mature Jungle Sapling	farming-food
 done	BTW Blocks	tile.fcBlockMushroomCap.name	Mushroom Block	farming-food
-wip	BTW Blocks	tile.fcBlockLoom.name	Loom	machines-processing
+done	BTW Blocks	tile.fcBlockLoom.name	Loom	machines-processing
 done	BTW Blocks	tile.fcBlockCharcoal.name	Block of Charcoal	machines-processing
 done	BTW Blocks	tile.fcBlockNethercoal.name	Block of Nethercoal	nether-end-magic
 done	BTW Blocks	tile.fcBlockWhiteStoneBlock.name	White Stone	building-aesthetic
