@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Vanilla block rules BTW CE 3.1.1 changes (hardness, blast resistance, harvest level, wrong-tool drops).
+
+Source (read): the patched vanilla block classes decompiled by tools/extract_worldgen_dump.py (Yarn names), constructors
+(setStrength = hardness, setResistance x 0.6 = 1.20.1 resistance) and the added methods getHarvestToolLevel,
+dropComponentItemsOnBadBreak and method_398 (item dropped with the right tool). BTW has four woods: oak, spruce, birch,
+jungle; the other 1.20.1 woods have no BTW rule and stay vanilla. Only values that differ from 1.20.1 vanilla are listed
+for hardness and resistance.
+
+Writes (all ours, committed):
+  src/main/resources/btcf_data/vanilla_blocks.json         table read by io.github.neworangecatfish.btcf.tool.VanillaBlockRules
+  src/main/resources/data/minecraft/loot_tables/blocks/*.json   right tool: the block's drop; wrong tool or hand: its parts
+  src/main/resources/data/minecraft/tags/blocks/needs_{iron,diamond}_tool.json   (vanilla entries merged, ours kept)
+Run: python3 -I tools/gen_vanilla_block_rules.py      Check: python3 -I tools/gen_vanilla_block_rules.py --check
+"""
+import json, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RES = os.path.join(ROOT, "src/main/resources")
+WOODS = ["oak", "spruce", "birch", "jungle"]
+
+
+def mc(n):
+    return "minecraft:" + n
+
+
+def bt(n):
+    return "btcf:" + n
+
+
+# id -> rule. hardness/resistance None = vanilla value stays. level: BTW harvest level 2 iron, 3 diamond.
+# drop: item the right tool gives ("self" = the block, a (item, chance) pair for gravel); bad: [(item, count)] for the wrong tool.
+R = {}
+
+
+def rule(i, hardness=None, resistance=None, level=None, drop=None, bad=None):
+    R[i] = dict(hardness=hardness, resistance=resistance, level=level, drop=drop, bad=bad)
+
+
+for w in WOODS:
+    rule(mc(w + "_planks"), hardness=1.0, level=2, drop="self", bad=[(bt("saw_dust"), 2)])
+    rule(mc(w + "_fence_gate"), hardness=1.5, level=2, drop="self", bad=[(bt("saw_dust"), 2)])
+    for pre in ("", "stripped_"):
+        for suf in ("_log", "_wood"):
+            rule(mc(pre + w + suf), hardness=1.25, drop="self", bad=[(bt("saw_dust"), 6), (bt(w + "_bark"), 1)])
+rule(mc("chest"), hardness=1.5, level=2, drop="self", bad=[(bt("saw_dust"), 6), (mc("stick"), 2)])
+rule(mc("trapped_chest"), hardness=1.5, level=2, drop="self", bad=[(bt("saw_dust"), 6), (mc("stick"), 2)])
+rule(mc("bookshelf"), level=2, drop=mc("book") + "*3", bad=[(bt("saw_dust"), 2), (mc("book"), 3)])
+rule(mc("crafting_table"), drop="self", bad=[(bt("saw_dust"), 3), (mc("stick"), 1)])
+rule(mc("jukebox"), hardness=1.5)
+rule(mc("furnace"), hardness=3.0)
+for q in ("quartz_block", "chiseled_quartz_block", "quartz_pillar"):
+    rule(mc(q), hardness=1.0, resistance=3.0)
+for s in ("sandstone", "chiseled_sandstone", "cut_sandstone"):
+    rule(mc(s), hardness=1.5, level=3, drop="self", bad=[(bt("sand_pile"), 16)])
+rule(mc("stone"), hardness=2.25, level=2, drop=bt("loose_cobblestone"), bad=[(bt("stone_piece"), 5), (bt("gravel_pile"), 3)])
+for s in ("stone_bricks", "mossy_stone_bricks", "cracked_stone_bricks", "chiseled_stone_bricks"):
+    rule(mc(s), hardness=2.25)
+for p in ("piston", "sticky_piston", "piston_head"):
+    rule(mc(p), hardness=0.5)
+rule(mc("enchanting_table"), level=3, drop="self")
+rule(mc("deepslate"), level=2)  # BTW mid strata stone (decision 4: vanilla deepslate); loot stays vanilla
+rule(mc("dirt"), drop=bt("loose_dirt"), bad=[(bt("dirt_pile"), 6)])
+rule(mc("grass_block"), drop=bt("loose_dirt"), bad=[(bt("dirt_pile"), 6)])
+rule(mc("mycelium"), drop=bt("loose_dirt"), bad=[(bt("dirt_pile"), 6)])
+rule(mc("gravel"), drop=(mc("flint"), 0.1, mc("gravel")), bad=[(bt("gravel_pile"), 6)])
+rule(mc("sand"), drop="self", bad=[(bt("sand_pile"), 6)])
+rule(mc("soul_sand"), drop="self", bad=[(bt("soul_sand_pile"), 3)])
+
+
+def wj(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf8") as f:
+        json.dump(obj, f, indent=1)
+        f.write("\n")
+
+
+def cond_correct():
+    return {"condition": "btcf:correct_tool"}
+
+
+def item(name, count=1):
+    e = {"type": "minecraft:item", "name": name}
+    if count != 1:
+        e["functions"] = [{"function": "minecraft:set_count", "count": count, "add": False}]
+    return e
+
+
+def loot(bid, r):
+    d = r["drop"]
+    surv = {"condition": "minecraft:survives_explosion"}
+    if d == "self":
+        right = item(bid)
+    elif isinstance(d, tuple):  # (rare item, chance, common item)
+        right = {"type": "minecraft:alternatives", "children": [
+            {**item(d[0]), "conditions": [{"condition": "minecraft:random_chance", "chance": d[1]}]}, item(d[2])]}
+    elif "*" in d:
+        n, c = d.split("*")
+        right = item(n, int(c))
+    else:
+        right = item(d)
+    pools = [{"rolls": 1, "bonus_rolls": 0, "entries": [right], "conditions": [cond_correct(), surv]}]
+    for n, c in (r["bad"] or []):  # one pool per part: a pool picks only one of its entries
+        pools.append({"rolls": 1, "bonus_rolls": 0, "entries": [item(n, c)],
+                      "conditions": [{"condition": "minecraft:inverted", "term": cond_correct()}, surv]})
+    return {"type": "minecraft:block", "pools": pools}
+
+
+def merge_needs(name, ids):
+    path = os.path.join(RES, "data/minecraft/tags/blocks", name + ".json")
+    old = json.load(open(path, encoding="utf8"))["values"] if os.path.exists(path) else []
+    keep = [v for v in old if not (isinstance(v, str) and v.startswith("minecraft:") and v in R)]
+    wj(path, {"replace": False, "values": sorted(set(keep) | set(ids))})
+
+
+def main():
+    spec = {"_about": "BTW CE 3.1.1 changes to vanilla blocks, written by tools/gen_vanilla_block_rules.py (read from patched vanilla block classes)",
+            "blocks": {}}
+    for bid, r in sorted(R.items()):
+        spec["blocks"][bid] = {"hardness": r["hardness"], "resistance": r["resistance"], "level": r["level"],
+                               "wrongToolDrops": bool(r["drop"] is not None)}
+    out = {}
+    if "--check" in sys.argv:
+        cur = json.load(open(os.path.join(RES, "btcf_data/vanilla_blocks.json"), encoding="utf8"))
+        if cur != spec:
+            sys.exit("vanilla_blocks.json is out of date: run tools/gen_vanilla_block_rules.py")
+        print("ok:", len(spec["blocks"]), "blocks")
+        return
+    wj(os.path.join(RES, "btcf_data/vanilla_blocks.json"), spec)
+    n = 0
+    for bid, r in R.items():
+        if r["drop"] is not None:
+            wj(os.path.join(RES, "data/minecraft/loot_tables/blocks", bid.split(":")[1] + ".json"), loot(bid, r))
+            n += 1
+    for lv, name in ((2, "needs_iron_tool"), (3, "needs_diamond_tool")):
+        merge_needs(name, [b for b, r in R.items() if r["level"] == lv])
+    print("rules", len(R), "loot tables", n)
+
+
+main()

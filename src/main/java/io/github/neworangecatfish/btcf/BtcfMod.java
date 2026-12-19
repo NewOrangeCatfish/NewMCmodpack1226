@@ -27,6 +27,8 @@ public class BtcfMod {
         DifficultyRecipeConditions.registerAll();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         StorageRegistry.register(bus); // hamper, baskets, bark boxes: override hooks and block entity types
+        io.github.neworangecatfish.btcf.farm.FarmSetup.init(); // crops, farmland, seeds (override hooks, before the registry event)
+        io.github.neworangecatfish.btcf.flora.FloraSetup.init(); // saplings, flaming ladder
         EndgameRegistry.register(bus); // before BtcfRegistries: installs the block and item override hooks
         BtcfRegistries.register(bus); // BTW blocks and items from the spec (registry package)
         PowerRegistry.register(bus);

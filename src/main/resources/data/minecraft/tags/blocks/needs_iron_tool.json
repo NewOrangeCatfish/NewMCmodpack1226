@@ -65,6 +65,19 @@
   "btcf:spruce_table",
   "btcf:spruce_wall",
   "btcf:steel_block",
-  "btcf:white_stone_block"
+  "btcf:white_stone_block",
+  "minecraft:birch_fence_gate",
+  "minecraft:birch_planks",
+  "minecraft:bookshelf",
+  "minecraft:chest",
+  "minecraft:deepslate",
+  "minecraft:jungle_fence_gate",
+  "minecraft:jungle_planks",
+  "minecraft:oak_fence_gate",
+  "minecraft:oak_planks",
+  "minecraft:spruce_fence_gate",
+  "minecraft:spruce_planks",
+  "minecraft:stone",
+  "minecraft:trapped_chest"
  ]
 }

@@ -147,6 +147,9 @@ public final class SquidEvents {
             if (dark) {
                 s.target = findTarget(squid, SquidRules.AGGRESSION_RANGE);
             }
+            if (s.target == null && SquidRules.secondarySearchTick(squid.level().getGameTime(), squid.getId())) {
+                s.target = findSecondaryTarget(squid, SquidRules.AGGRESSION_RANGE);
+            }
         } else if (!s.target.isAlive() || squid.distanceTo(s.target) > SquidRules.AGGRESSION_RANGE
                 || (s.target instanceof Player p && (p.isCreative() || p.isSpectator()))) {
             s.target = null;
@@ -175,6 +178,37 @@ public final class SquidEvents {
             boolean dark = p.level().getMaxLocalRawBrightness(p.blockPosition()) <= 1;
             if (SquidRules.validPlayerTarget(night, MobRules.squidsAttackDryPlayers(), squid.hasLineOfSight(p), dark, p.isInWater())) {
                 best = p;
+                bestD = d;
+            }
+        }
+        return best;
+    }
+
+    /** Closest animal or villager that passes {@link SquidRules#validSecondaryTarget}. */
+    public static LivingEntity findSecondaryTarget(Squid squid, double range) {
+        return findSecondaryTarget(squid, range, !squid.level().isDay());
+    }
+
+    public static LivingEntity findSecondaryTarget(Squid squid, double range, boolean night) {
+        LivingEntity best = null;
+        double bestD = range * range;
+        Vec3 from = squid.position().add(0, squid.getBbHeight() / 2.0, 0);
+        for (LivingEntity e : squid.level().getEntitiesOfClass(LivingEntity.class, squid.getBoundingBox().inflate(range))) {
+            if (!(e instanceof net.minecraft.world.entity.animal.Animal || e instanceof net.minecraft.world.entity.npc.Villager)
+                    || e instanceof Squid || !e.isAlive()) {
+                continue;
+            }
+            double d = e.distanceToSqr(squid);
+            if (d >= bestD) {
+                continue;
+            }
+            boolean dark = e.level().getMaxLocalRawBrightness(e.blockPosition()) <= 1;
+            Vec3 to = e.position().add(0, e.getBbHeight() / 2.0, 0);
+            boolean clear = squid.level().clip(new net.minecraft.world.level.ClipContext(from, to,
+                    net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, squid))
+                    .getType() == net.minecraft.world.phys.HitResult.Type.MISS;
+            if (SquidRules.validSecondaryTarget(night, dark, e.isInWater(), clear)) {
+                best = e;
                 bestD = d;
             }
         }
@@ -218,6 +252,7 @@ public final class SquidEvents {
         s.tentacleCooldown = SquidRules.TENTACLE_COOLDOWN;
         Vec3 center = squid.position().add(0, squid.getBbHeight() / 2.0, 0);
         s.tentacleTip = center.add(unit.scale(SquidRules.TENTACLE_RANGE));
+        io.github.neworangecatfish.btcf.mob.MobNetwork.sendTentacle(squid, 0, s.tentacleTip);
         if (squid.level() instanceof ServerLevel level) {
             level.playSound(null, squid.blockPosition(), SoundEvents.CROSSBOW_SHOOT, SoundSource.HOSTILE, 1.0F, 0.5F);
             level.playSound(null, squid.blockPosition(), SoundEvents.SLIME_ATTACK, SoundSource.HOSTILE, 1.0F, 0.5F);
@@ -252,6 +287,7 @@ public final class SquidEvents {
                 continue;
             }
             s.tentacleTick = SquidRules.retractTick(s.tentacleTick);
+            io.github.neworangecatfish.btcf.mob.MobNetwork.sendTentacle(squid, s.tentacleTick, s.tentacleTip);
             fling(squid, e, true);
             break;
         }

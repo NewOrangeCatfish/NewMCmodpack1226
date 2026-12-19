@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/craft_urn",
   "display": {
     "icon": {
-      "item": "minecraft:glass_bottle"
+      "item": "btcf:soul_urn"
     },
     "title": {
       "translate": "advancements.btcf.iron_age.craft_soul_urn.title"

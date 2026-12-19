@@ -50,6 +50,8 @@ def snake(n):
 
 # ---------------------------------------------------------------- evidence
 lang = jload(os.path.join(RES, "assets", "btcf", "lang", "en_us.json"))
+# vanilla names BTW renames, overridden by our assets/minecraft/lang/en_us.json (JUnit FeatureAuditTest checks the file)
+MC_LANG_OVERLAY = set(jload(os.path.join(RES, "assets", "minecraft", "lang", "en_us.json")).values())
 spec_b = jload(os.path.join(RES, "btcf_registry", "blocks.json"))
 spec_i = jload(os.path.join(RES, "btcf_registry", "items.json"))
 ext = jload(os.path.join(RES, "btcf_registry", "external.json"))
@@ -63,14 +65,6 @@ for dp, _, fs in os.walk(os.path.join(ROOT, "src", "main", "java")):
             with open(os.path.join(dp, fn), encoding="utf-8") as f:
                 JAVA += f.read() + "\n"
 OVERRIDDEN = set(re.findall(r'overrideFactory\(\s*"([a-z0-9_]+)"', JAVA))
-GAMETEST_TEXT = ""
-for dp, _, fs in os.walk(os.path.join(ROOT, "src", "main", "java")):
-    for fn in fs:
-        if fn.endswith(".java") and "gametest" in dp:
-            with open(os.path.join(dp, fn), encoding="utf-8") as f:
-                GAMETEST_TEXT += f.read() + "\n"
-# blocks with their own class whose registry name appears in a GameTest (a test of the block, not proof of every rule)
-TESTED_BEHAVIOUR = {n for n in OVERRIDDEN if '"%s"' % n in GAMETEST_TEXT}
 FIRED = set(re.findall(r'fire\w*\([^"\n]*?"([a-z_]+)"', JAVA))
 
 blocks_by_name = {b["name"]: b for b in spec_b["blocks"]}
@@ -109,6 +103,9 @@ for n, r in rec_b.items():
     tk = r["properties"].get("translation_key")
     if isinstance(tk, str):
         tk_to_recs[tk].append(n)
+# lang keys whose BTW record carries no translation_key property (read from the registries by hand)
+for _tk, _bw in (("fcBlockNetherrackFalling", "fallingNetherrack"), ("fcBlockMushroomCap", "brownMushroomCap")):
+    tk_to_recs[_tk].append(_bw)
 tk_to_irecs = defaultdict(list)
 for n, r in rec_i.items():
     tk = r["properties"].get("translation_key")
@@ -152,18 +149,28 @@ VANILLA_EQUIV = {"Cobblestone Stairs", "Stone Brick Stairs", "Cobbled Deepslate 
 UMBRELLA = {"Moulding And Decorative", "Siding And Corner"}
 
 
+def drop_rule_ported(name):
+    """True when the generated loot table (tools/gen_drops.py) differs from "drops itself": a wrong-tool rule
+    (btcf:correct_tool), a fixed drop, or no drop at all. (read) the loot table file."""
+    f = os.path.join(RES, "data", "btcf", "loot_tables", "blocks", name + ".json")
+    if not os.path.exists(f):
+        return False
+    t = jload(f)
+    if not t.get("pools"):
+        return True
+    if "btcf:correct_tool" in json.dumps(t):
+        return True
+    names = {e.get("name") for p in t["pools"] for e in p.get("entries", [])}
+    return names != {"btcf:" + name}
+
+
 def block_status(b):
     """Status of one registered spec block."""
     rec = rec_b.get(b.get("bw") or "")
     drops = (rec or {}).get("drops") or {}
     if b["kind"] == "machine" and b["name"] not in OVERRIDDEN:
         return "wip", "placeholder machine block (plain full block)"
-    special = SPECIAL_DROPS & set(drops)
-    if b.get("bad_break") and b["name"] in TESTED_BEHAVIOUR:
-        # tools/gen_drops.py writes the wrong-tool component drops of this block into its loot table (BAD_BREAK); the block
-        # has its own class (overrideFactory) and a GameTest that names it, so the component drops count as ported
-        special -= {"dropComponentItemsOnBadBreak"}
-    if special:
+    if SPECIAL_DROPS & set(drops) and not drop_rule_ported(b["name"]):
         return "wip", "BTW drop rule not ported"
     if b.get("variants_todo"):
         return "wip", "metadata subtypes not expanded"
@@ -328,6 +335,8 @@ def audit_blocks():
             sts = [s for s in sts if s[2]]
             if sts:
                 new, note, found = worst(sts)[0], worst(sts)[1], True
+        if not found and section.startswith("Vanilla") and disp in MC_LANG_OVERLAY:
+            new, note, found = "done", "vanilla block renamed by assets/minecraft/lang/en_us.json", True
         if not found and section.startswith("Vanilla"):
             new, note = "missing", "lang rename of a vanilla block: our lang has no block.minecraft.* overrides"
         if not found and not note:
@@ -355,6 +364,8 @@ def audit_items():
                 new, note = worst(sts)[0], worst(sts)[1]
             elif norm(disp) in disp_blocks:
                 new, note = "done", "block item"
+            elif section.startswith("Vanilla") and disp in MC_LANG_OVERLAY:
+                new, note = "done", "vanilla item renamed by assets/minecraft/lang/en_us.json"
         set_status("items", r, 0, new, note, disp, owner)
     OUT["items.tsv"] = (head, rows)
 
@@ -470,11 +481,15 @@ CLASS_RULES = [
     (r"^btw\.entity\.mechanical", r".", "needs-playtest", "power", "power thread, GameTests"),
     (r"^btw\.entity\.mob", r".", "wip", "mobs", "mob threads"),
     (r"^btw\.client\.render\.entity", r"DireWolf|JungleSpider|Wolf", "needs-playtest", "mobs", "renderer written"),
+    (r"^btw\.client\.gui", r"InfernalEnchanterGui", "needs-playtest", "extras", "End Game: screen written (docs/threads/port-endgame.md)"),
     (r"^btw\.client", r".", "missing", "extras", "client code: GUI, renderers, particles"),
     (r"^btw\.command", r".", "needs-playtest", "vanilla-changes", "commands (GameTests)"),
     (r"^btw\.network", r".", "missing", "extras", "network packets"),
     (r"^btw\.community", r".", "ported-differently", "extras", "Fabric mixin glue of BTW CE; Forge mixins are in docs/MIXINS.md"),
+    (r"^btw\.inventory", r"InfernalEnchanter", "needs-playtest", "extras", "End Game: menu and slots (GameTests)"),
     (r"^btw\.inventory", r".", "missing", "machines", "menus and slots"),
+    (r"^btw\.block\.tileentity\.beacon", r".", "done", "extras", "End Game: beacon kinds, effects, magnetic points, respawn (EndgameGameTests, EndgameRulesTest)"),
+    (r"^btw\.block\.tileentity", r"ArcaneVessel|InfernalEnchanter", "needs-playtest", "extras", "End Game: block entity (GameTests)"),
     (r"^btw\.block\.tileentity", r".", "missing", "machines", "block entities"),
     (r"^btw\.block\.(material|stepsound|model)", r".", "ported-differently", "blocks", "folded into the block spec"),
 ]

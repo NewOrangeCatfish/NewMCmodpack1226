@@ -3005,6 +3005,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": false,
+   "no_drops": true,
    "texture_resolved": "minecraft:block/ladder"
   },
   {
@@ -4081,7 +4082,10 @@
     60
    ],
    "drops_todo": true,
-   "texture_resolved": "btcf:block/wheat_7"
+   "texture_resolved": "btcf:block/wheat_7",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "wheat_crop_top",
@@ -4107,7 +4111,10 @@
     60
    ],
    "drops_todo": true,
-   "texture_resolved": "btcf:block/wheat_top_3"
+   "texture_resolved": "btcf:block/wheat_top_3",
+   "crop": {
+    "full": 3
+   }
   },
   {
    "name": "weeds",
@@ -4231,7 +4238,10 @@
     60
    ],
    "drops_todo": true,
-   "texture_resolved": "btcf:block/carrots_3"
+   "texture_resolved": "btcf:block/carrots_3",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "flowering_carrot_crop",
@@ -4257,7 +4267,10 @@
     60
    ],
    "drops_todo": true,
-   "texture_resolved": "btcf:block/carrot_flowers_3"
+   "texture_resolved": "btcf:block/carrot_flowers_3",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "plain_candle",
@@ -5091,7 +5104,10 @@
    "variants_todo": [
     "mature"
    ],
-   "texture_resolved": "btcf:block/oak_sapling_3"
+   "texture_resolved": "btcf:block/oak_sapling_3",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "spruce_sapling",
@@ -5120,7 +5136,10 @@
    "variants_todo": [
     "mature"
    ],
-   "texture_resolved": "btcf:block/spruce_sapling_3"
+   "texture_resolved": "btcf:block/spruce_sapling_3",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "birch_sapling",
@@ -5149,7 +5168,10 @@
    "variants_todo": [
     "mature"
    ],
-   "texture_resolved": "btcf:block/birch_sapling_3"
+   "texture_resolved": "btcf:block/birch_sapling_3",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "jungle_sapling",
@@ -5178,7 +5200,10 @@
    "variants_todo": [
     "mature"
    ],
-   "texture_resolved": "btcf:block/jungle_sapling_3"
+   "texture_resolved": "btcf:block/jungle_sapling_3",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "loom",
@@ -5533,7 +5558,10 @@
     60
    ],
    "drops_todo": true,
-   "texture_resolved": "btcf:block/hemp_0"
+   "texture_resolved": "btcf:block/hemp_0",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "carved_pumpkin",

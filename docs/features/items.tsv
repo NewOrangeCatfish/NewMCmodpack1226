@@ -50,7 +50,7 @@ done	BTW Items	item.fcItemPadding.name	Padding	other
 done	BTW Items	item.fcItemFilament.name	Filament	other
 done	BTW Items	item.fcItemRedstoneEye.name	Redstone Eye	building-aesthetic
 done	BTW Items	item.fcItemUrn.name	Urn	other
-wip	BTW Items	item.fcItemUrnSoul.name	Soul Urn	nether-end-magic
+needs-playtest	BTW Items	item.fcItemUrnSoul.name	Soul Urn	nether-end-magic
 wip	BTW Items	item.fcItemEggPoached.name	Poached Egg	farming-food
 done	BTW Items	item.fcItemPotash.name	Potash	materials-metals
 wip	BTW Items	item.fcItemSoap.name	Soap	other
@@ -67,7 +67,7 @@ wip	BTW Items	item.fcItemHatchetRefined.name	Refined Axe	tools-weapons-armor
 wip	BTW Items	item.fcItemNetherSludge.name	Nether Sludge	nether-end-magic
 wip	BTW Items	item.fcItemBrickNether.name	Nether Brick	nether-end-magic
 wip	BTW Items	item.fcItemTuningFork.name	Tuning Fork	other
-wip	BTW Items	item.fcItemScrollArcane.name	Arcane Scroll	nether-end-magic
+needs-playtest	BTW Items	item.fcItemScrollArcane.name	Arcane Scroll	nether-end-magic
 wip	BTW Items	item.fcItemCandle.name	Candle	building-aesthetic
 wip	BTW Items	item.fcItemSporesNetherGroth.name	Nether Groth Spores	nether-end-magic
 wip	BTW Items	item.fcItemMould.name	Mould	other
@@ -78,7 +78,7 @@ done	BTW Items	item.fcItemEggFried.name	Fried Egg	farming-food
 done	BTW Items	item.fcItemScrew.name	Screw	mechanical-power
 wip	BTW Items	item.fcItemArrowRotten.name	Rotted Arrow	tools-weapons-armor
 done	BTW Items	item.fcItemOcularOfEnder.name	Ocular of Ender	nether-end-magic
-done	BTW Items	item.fcItemEnderSpectacles.name	Ender Spectacles	nether-end-magic
+needs-playtest	BTW Items	item.fcItemEnderSpectacles.name	Ender Spectacles	nether-end-magic
 done	BTW Items	item.fcItemStake.name	Stake	other
 done	BTW Items	item.fcItemBrimstone.name	Brimstone	nether-end-magic
 done	BTW Items	item.fcItemNitre.name	Nitre	materials-metals
@@ -214,18 +214,18 @@ wip	BTW Complex Items	item.fcItemBark.spruce.name	Spruce Bark	other
 wip	BTW Complex Items	item.fcItemBark.birch.name	Birch Bark	other
 wip	BTW Complex Items	item.fcItemBark.jungle.name	Jungle Bark	other
 wip	BTW Complex Items	item.fcItemBark.bloodwood.name	Blood Bark	nether-end-magic
-missing	Vanilla Items Renamed	item.cauldron.name	Cistern	machines-processing
-missing	Vanilla Items Renamed	item.mushroomStew.name	Cream of Mushroom	farming-food
-missing	Vanilla Items Renamed	item.enchantedBook.name	Ancient Manuscript	nether-end-magic
-missing	Vanilla Items Renamed	item.fireworks.name	Damp Firework	other
+done	Vanilla Items Renamed	item.cauldron.name	Cistern	machines-processing
+done	Vanilla Items Renamed	item.mushroomStew.name	Cream of Mushroom	farming-food
+done	Vanilla Items Renamed	item.enchantedBook.name	Ancient Manuscript	nether-end-magic
+done	Vanilla Items Renamed	item.fireworks.name	Damp Firework	other
 done	Vanilla Items Renamed	item.stick.name	Shaft	other
-missing	Vanilla Items Renamed	item.fermentedSpiderEye.name	Venom Sac	mobs-world
-missing	Vanilla Items Renamed	item.dyePowder.brown.name	Cocoa Powder	farming-food
-missing	Vanilla Items Renamed	item.skull.wither.name	Runed Skull	nether-end-magic
+done	Vanilla Items Renamed	item.fermentedSpiderEye.name	Venom Sac	mobs-world
+done	Vanilla Items Renamed	item.dyePowder.brown.name	Cocoa Powder	farming-food
+done	Vanilla Items Renamed	item.skull.wither.name	Runed Skull	nether-end-magic
 missing	Vanilla Items Renamed	item.skull.infused.name	Infused Skull	nether-end-magic
 missing	Vanilla Items Renamed	item.wheat.name	Old Wheat	farming-food
 missing	Vanilla Items Renamed	item.seeds.name	Old Seeds	farming-food
 missing	Vanilla Items Renamed	item.carrots.name	Old Carrot	farming-food
-missing	Vanilla Items Renamed	item.fishRaw.name	Raw Fish	farming-food
-missing	Vanilla Items Renamed	item.fishCooked.name	Cooked Fish	farming-food
-missing	Vanilla Items Renamed	item.shears.name	Iron Shears	tools-weapons-armor
+done	Vanilla Items Renamed	item.fishRaw.name	Raw Fish	farming-food
+done	Vanilla Items Renamed	item.fishCooked.name	Cooked Fish	farming-food
+done	Vanilla Items Renamed	item.shears.name	Iron Shears	tools-weapons-armor

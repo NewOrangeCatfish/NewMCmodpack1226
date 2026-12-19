@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:block/cross",
  "textures": {
-  "cross": "btcf:block/hemp_7"
+  "cross": "btcf:block/hemp_top"
  }
 }
