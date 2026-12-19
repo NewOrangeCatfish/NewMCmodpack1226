@@ -59,7 +59,7 @@ done	BTW Items	item.fcItemGimpHelm.name	Gimp Mask	other
 done	BTW Items	item.fcItemGimpChest.name	Leather Vest	materials-metals
 done	BTW Items	item.fcItemGimpLeggings.name	Chaps	farming-food
 done	BTW Items	item.fcItemGimpBoots.name	Biker Boots	tools-weapons-armor
-wip	BTW Items	item.fcItemDynamite.name	Dynamite	tools-weapons-armor
+needs-playtest	BTW Items	item.fcItemDynamite.name	Dynamite	tools-weapons-armor
 wip	BTW Items	item.fcItemHarnessBreeding.name	Breeding Harness	other
 done	BTW Items	item.fcItemDustSoul.name	Soul Dust	nether-end-magic
 done	BTW Items	item.fcItemMattock.name	Mattock	tools-weapons-armor
@@ -143,8 +143,13 @@ done	BTW Items	item.fcItemNuggetSteel.name	Soulforged Steel Nugget	nether-end-ma
 wip	BTW Items	item.fcItemWool.name	Wool	materials-metals
 wip	BTW Items	item.fcItemCocoaBeans.name	Cocoa Beans	farming-food
 done	BTW Items	item.fcItemChocolate.name	Chocolate	farming-food
+<<<<<<< HEAD
 done	BTW Items	item.fcItemBucketChocolateMilk.name	Chocolate Milk	farming-food
 wip	BTW Items	item.fcItemSoulFlux.name	Soul Flux	nether-end-magic
+=======
+wip	BTW Items	item.fcItemBucketChocolateMilk.name	Chocolate Milk	farming-food
+done	BTW Items	item.fcItemSoulFlux.name	Soul Flux	nether-end-magic
+>>>>>>> origin/dev
 done	BTW Items	item.fcItemEnderSlag.name	Ender Slag	nether-end-magic
 done	BTW Items	item.fcItemPastryUncookedCake.name	Cake Batter	farming-food
 done	BTW Items	item.fcItemPastryUncookedCookies.name	Cookie Dough	farming-food
@@ -190,7 +195,7 @@ needs-playtest	BTW Items	item.fcItemWheatSeeds.name	Wheat Seeds	farming-food
 done	BTW Items	item.fcItemBreadDough.name	Bread Dough	farming-food
 wip	BTW Items	item.fcItemStraw.name	Straw	farming-food
 done	BTW Items	item.fcItemBrickUnfired.name	Wet Brick	building-aesthetic
-wip	BTW Items	item.fcItemBrickCrudeUnfired.name	Wet Crude Brick	building-aesthetic
+done	BTW Items	item.fcItemBrickCrudeUnfired.name	Wet Crude Brick	building-aesthetic
 wip	BTW Items	item.fcItemBrickNetherUnfired.name	Wet Nether Brick	nether-end-magic
 wip	BTW Items	item.fcItemChiselDiamond.name	Diamond Chisel	tools-weapons-armor
 done	BTW Items	item.fcItemShearsDiamond.name	Diamond Shears	tools-weapons-armor

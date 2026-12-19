@@ -112,6 +112,8 @@ PR 58 (merged into `dev`, merge commit `c2b3b80`, saplings and flaming ladders) 
 
 PR 72 (merged into `dev`, merge commit `0967b5e`; thread `port-blocks-items`): weeds with crop overlay, soil planters, wet and dry farmland tops, grazing on crops. 222 JUnit and 258 GameTests passed (ran). Not played in a client, so the weed overlay look is unchecked (unknown).
 
+PR planters-fertilizer (thread `port-blocks-items`): empty and soul sand planters (nether wart), bone meal fertilizer for farmland and soil planters. 247 JUnit and 357 GameTests passed (ran). Not played in a client (unknown).
+
 ## Food values and death drops (thread `port-food-death`, branch `claude/project-thread-ncmpxo`)
 
 Merged into `dev` after merging `dev` into the branch: build with 183 JUnit tests and `tools/run_gametests.sh` "All 162 required tests passed" (14 new) (ran, on `dev` at `acda34d` merged in). Delivers: `data/food.json` (43 BTW foods, 25 vanilla foods BTW redefines, cake) and `data/death-drops.json` with `tools/extract_food.py` and `tools/gen_food_rules.py`; BTW food points on the 0 to 60 scale (hunger_healed x 3, except mushroom, cocoa, seed foods and high resolution foods), saturation only from the excess over 60 (this fixes the M1 reading, `HungerModel.eat`), `FoodProperties` of 68 items replaced at setup, food poisoning blocks eating, milk and cake, BTW cake (4 points, 6 slices), player death drops (mystery meat by fat level, head 1 in 40 or sure with the battleaxe). Hooks for later threads: `PlayerDeathDrops.boundBeacon`, `headCrabbedSquid`, damage type id `btcf:chopping_block`. Not done: ambient looting, per damage exhaustion, wolf and zombie food flags read by the mob side, client food preview. Rows in the feature tsv not flipped. Decision 5 in `docs/DECISIONS.md`, details in `docs/threads/port-food-death.md`.
@@ -170,7 +172,12 @@ Hosts reachable from the chat workspace (ran): maven.fabricmc.net, maven.minecra
 ## Feature audit (recipes thread, 2026-12-19)
 
 `tools/audit_features.py` set every row's status in `docs/features/*.tsv` and wrote `docs/GAPS.md` (done 1,082, needs-playtest 120, wip 638, missing 469, ported-differently 129, skip 9; heuristic, see the file). Also: JEI extensions for knitting, baiting, wool and conditional recipes, and recipe book categories. Then (second pass): advancement ids remapped, vanilla lang renames added, drop rules counted; totals now done 1,220, needs-playtest 134, wip 505, missing 450, ported-differently 129, skip 9. Next: owners work through `docs/GAPS.md` and re-run the audit. (ran build, GameTests; unknown JEI in a client)
-
 Items (recipes thread): progressive crafting items done with GameTests (bone carving, web untangling, sinew extracting, wicker weaving, knitting); audit totals done 1,238, needs-playtest 143, wip 479, missing 449. Remaining item behaviours are listed in `docs/GAPS.md`. (ran)
 
+<<<<<<< HEAD
 Fluids (recipes thread): shared fluid base `fluid/BtcfFluids` (milk, chocolate milk), cement block with BTW's spread and dry rules, cement and chocolate milk buckets; 4 GameTests. Mobs thread can place milk through `BtcfFluids.MILK_SOURCE`. (ran; not seen in a client)
+=======
+## End Game third follow-up (endgame thread, 2026-12-19)
+
+Possessed wolf head spin and glowing eyes (client mixin + packet), nether portal soul hook (mixin), dynamite (entity, item, dispenser), steel axe block pose, soul flux glint, infused skull (block, item, recipe, wither head). Build green, 340 of 340 GameTests, audit up to date. Open: soul sand pile, bark, nether brick item rows, block classes (end stone, ender chest, netherrack, sugar cane), steel axe damage reduction. Needs playtest: all client parts. Details in `docs/threads/port-endgame.md`. (ran)
+>>>>>>> origin/dev

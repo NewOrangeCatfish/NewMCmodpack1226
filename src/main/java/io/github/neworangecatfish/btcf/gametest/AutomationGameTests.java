@@ -4,6 +4,8 @@ import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.automation.AutomationRegistry;
 import io.github.neworangecatfish.btcf.automation.LoomBlock;
 import io.github.neworangecatfish.btcf.automation.LoomBlockEntity;
+import io.github.neworangecatfish.btcf.automation.MiningChargeBlock;
+import io.github.neworangecatfish.btcf.automation.MiningChargeEntity;
 import io.github.neworangecatfish.btcf.automation.ScrewPumpBlock;
 import io.github.neworangecatfish.btcf.heat.MechPower;
 import io.github.neworangecatfish.btcf.power.AxleBlock;
@@ -16,6 +18,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -238,6 +241,116 @@ public class AutomationGameTests {
         h.setBlock(p.below(), Blocks.AIR);
         tickPump(h, p);
         h.assertTrue(h.getBlockState(p.above()).is(Blocks.WATER), "that source stays");
+        h.succeed();
+    }
+
+    // ---------------------------------------------------------------- mining charge
+    private static void wall(GameTestHelper h, int x0, int x1, int y0, int y1, int z0, int z1, net.minecraft.world.level.block.Block b) {
+        for (int x = x0; x <= x1; x++) for (int y = y0; y <= y1; y++) for (int z = z0; z <= z1; z++) h.setBlock(new BlockPos(x, y, z), b);
+    }
+
+    private static MiningChargeBlock chargeBlock() {
+        return (MiningChargeBlock) BtcfBlocks.get("mining_charge");
+    }
+
+    private static BlockState charge(Direction anchor) {
+        return chargeBlock().defaultBlockState().setValue(MiningChargeBlock.FACING, anchor);
+    }
+
+    @GameTest(template = "arena")
+    public static void chargeBlastBreaksACubeAndOneMoreBlockButNotObsidian(GameTestHelper h) {
+        // a stone wall x=3..4... along z: the charge at (3,3,1) is stuck to stone at z=2 (facing SOUTH = +z)
+        wall(h, 1, 5, 1, 5, 2, 5, Blocks.STONE);
+        h.setBlock(new BlockPos(3, 3, 1), Blocks.AIR);
+        // an obsidian plate at z=5 must survive
+        wall(h, 1, 5, 1, 5, 5, 5, Blocks.OBSIDIAN);
+        ServerLevel level = h.getLevel();
+        Vec3 at = h.absoluteVec(new Vec3(3.5, 3.5, 1.5));
+        MiningChargeEntity.explode(level, at, Direction.SOUTH);
+        // centre = (3,3,2): the cube x 2..4, y 2..4, z 1..3 goes
+        h.assertTrue(h.getBlockState(new BlockPos(2, 2, 2)).isAir() && h.getBlockState(new BlockPos(4, 4, 3)).isAir(), "cube around the anchor block is gone");
+        h.assertTrue(h.getBlockState(new BlockPos(3, 3, 3)).isAir(), "back of the cube is gone");
+        h.assertTrue(h.getBlockState(new BlockPos(3, 3, 4)).isAir(), "one block more along the facing is gone");
+        h.assertTrue(h.getBlockState(new BlockPos(3, 3, 5)).is(Blocks.OBSIDIAN), "obsidian is untouched");
+        h.assertTrue(h.getBlockState(new BlockPos(1, 3, 3)).is(Blocks.STONE), "stone outside the cube stays");
+        h.assertTrue(h.getBlockState(new BlockPos(3, 3, 5)).is(Blocks.OBSIDIAN) && h.getBlockState(new BlockPos(3, 3, 4)).isAir(), "reach stops at the plate");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void chargeAgainstObsidianBlastsTheFreeSide(GameTestHelper h) {
+        // anchored to obsidian: the centre falls back to the charge's own cell
+        wall(h, 1, 5, 1, 5, 4, 4, Blocks.OBSIDIAN);
+        wall(h, 1, 5, 1, 5, 1, 3, Blocks.STONE);
+        h.setBlock(new BlockPos(3, 3, 3), Blocks.AIR);
+        MiningChargeEntity.explode(h.getLevel(), h.absoluteVec(new Vec3(3.5, 3.5, 3.5)), Direction.SOUTH);
+        h.assertTrue(h.getBlockState(new BlockPos(3, 3, 2)).isAir() && h.getBlockState(new BlockPos(2, 2, 2)).isAir(), "stone around the charge cell is gone");
+        h.assertTrue(h.getBlockState(new BlockPos(3, 3, 4)).is(Blocks.OBSIDIAN), "obsidian stays");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 100)
+    public static void litChargeBlowsAfterItsFuse(GameTestHelper h) {
+        wall(h, 1, 5, 1, 5, 2, 3, Blocks.STONE);
+        BlockPos at = new BlockPos(3, 3, 1);
+        MiningChargeEntity e = new MiningChargeEntity(h.getLevel(), h.absolutePos(at), Direction.SOUTH, 3);
+        h.getLevel().addFreshEntity(e);
+        h.assertTrue(!h.getBlockState(new BlockPos(3, 3, 2)).isAir(), "not yet");
+        h.runAfterDelay(8, () -> {
+            h.assertTrue(e.isRemoved(), "the charge is used up");
+            h.assertTrue(h.getBlockState(new BlockPos(3, 3, 2)).isAir() && h.getBlockState(new BlockPos(3, 3, 3)).isAir(), "it blew a hole in the wall");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "arena")
+    public static void chargeBlockLightsFromRedstoneFlintAndExplosion(GameTestHelper h) {
+        h.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
+        BlockPos p = new BlockPos(3, 2, 3);
+        h.setBlock(p, charge(Direction.DOWN));
+        h.assertTrue(chargeBlock().canSurvive(h.getBlockState(p), h.getLevel(), h.absolutePos(p)), "anchored on stone");
+        // redstone: a powered block next to it
+        h.setBlock(p.east(), Blocks.REDSTONE_BLOCK);
+        h.getBlockState(p).tick(h.getLevel(), h.absolutePos(p), h.getLevel().random);
+        h.assertTrue(h.getBlockState(p).isAir(), "block is replaced");
+        var lit = h.getLevel().getEntitiesOfClass(MiningChargeEntity.class, new AABB(h.absolutePos(p)).inflate(1));
+        h.assertTrue(lit.size() == 1 && lit.get(0).fuse == MiningChargeEntity.DEFAULT_FUSE && lit.get(0).facing() == Direction.DOWN, "one lit charge with fuse 80");
+        lit.get(0).discard();
+        // flint and steel
+        h.setBlock(p.east(), Blocks.AIR);
+        h.setBlock(p, charge(Direction.DOWN));
+        Player pl = h.makeMockPlayer();
+        pl.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.FLINT_AND_STEEL));
+        BlockPos abs = h.absolutePos(p);
+        h.getBlockState(p).use(h.getLevel(), pl, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false));
+        h.assertTrue(h.getBlockState(p).isAir(), "flint and steel lights it");
+        h.getLevel().getEntitiesOfClass(MiningChargeEntity.class, new AABB(abs).inflate(1)).forEach(Entity::discard);
+        // an explosion next to it: fuse 1
+        h.setBlock(p, charge(Direction.DOWN));
+        chargeBlock().onBlockExploded(h.getBlockState(p), h.getLevel(), abs, null);
+        var after = h.getLevel().getEntitiesOfClass(MiningChargeEntity.class, new AABB(abs).inflate(1));
+        h.assertTrue(after.size() == 1 && after.get(0).fuse == 1, "explosion starts a 1 tick fuse");
+        after.get(0).discard();
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void chargeComesOffWhenItsBlockGoes(GameTestHelper h) {
+        h.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
+        BlockPos p = new BlockPos(3, 2, 3);
+        h.setBlock(p, charge(Direction.DOWN));
+        h.setBlock(new BlockPos(3, 1, 3), Blocks.AIR);
+        h.getBlockState(p).tick(h.getLevel(), h.absolutePos(p), h.getLevel().random);
+        h.assertTrue(h.getBlockState(p).isAir() && itemsNear(h, BtcfItems.get("mining_charge")) == 1, "it drops as an item");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void chargeBlastHurtsNearbyCreatures(GameTestHelper h) {
+        var cow = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(3, 2, 3));
+        float before = cow.getHealth();
+        MiningChargeEntity.explode(h.getLevel(), h.absoluteVec(new Vec3(3.5, 2.5, 4.5)), Direction.DOWN);
+        h.assertTrue(cow.getHealth() < before || cow.isRemoved() || cow.isDeadOrDying(), "the cow took damage");
         h.succeed();
     }
 }

@@ -1,7 +1,52 @@
 {
- "variants": {
-  "": {
-   "model": "btcf:block/placed_unfired_crude_brick"
+  "variants": {
+    "axis=x,cook=0": {
+      "model": "btcf:block/placed_unfired_crude_brick_x_0"
+    },
+    "axis=x,cook=1": {
+      "model": "btcf:block/placed_unfired_crude_brick_x_1"
+    },
+    "axis=x,cook=2": {
+      "model": "btcf:block/placed_unfired_crude_brick_x_2"
+    },
+    "axis=x,cook=3": {
+      "model": "btcf:block/placed_unfired_crude_brick_x_3"
+    },
+    "axis=x,cook=4": {
+      "model": "btcf:block/placed_unfired_crude_brick_x_4"
+    },
+    "axis=x,cook=5": {
+      "model": "btcf:block/placed_unfired_crude_brick_x_5"
+    },
+    "axis=x,cook=6": {
+      "model": "btcf:block/placed_unfired_crude_brick_x_6"
+    },
+    "axis=x,cook=7": {
+      "model": "btcf:block/placed_unfired_crude_brick_x_7"
+    },
+    "axis=z,cook=0": {
+      "model": "btcf:block/placed_unfired_crude_brick_z_0"
+    },
+    "axis=z,cook=1": {
+      "model": "btcf:block/placed_unfired_crude_brick_z_1"
+    },
+    "axis=z,cook=2": {
+      "model": "btcf:block/placed_unfired_crude_brick_z_2"
+    },
+    "axis=z,cook=3": {
+      "model": "btcf:block/placed_unfired_crude_brick_z_3"
+    },
+    "axis=z,cook=4": {
+      "model": "btcf:block/placed_unfired_crude_brick_z_4"
+    },
+    "axis=z,cook=5": {
+      "model": "btcf:block/placed_unfired_crude_brick_z_5"
+    },
+    "axis=z,cook=6": {
+      "model": "btcf:block/placed_unfired_crude_brick_z_6"
+    },
+    "axis=z,cook=7": {
+      "model": "btcf:block/placed_unfired_crude_brick_z_7"
+    }
   }
- }
 }

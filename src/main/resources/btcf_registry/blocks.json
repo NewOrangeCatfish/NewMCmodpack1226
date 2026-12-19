@@ -60,7 +60,7 @@
   "midStrataStoneBrickStairs",
   "midStrataStoneStairs"
  ],
- "count": 440,
+ "count": 438,
  "blocks": [
   {
    "name": "sand_and_gravel_slab",
@@ -1766,56 +1766,6 @@
     }
    ],
    "texture_resolved": "btcf:block/loose_dirt"
-  },
-  {
-   "name": "placed_unfired_crude_brick",
-   "bw": "placedUnfiredCrudeBrick",
-   "id16": 1017,
-   "kind": "full",
-   "hardness": 0.0,
-   "resistance": 0.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "clay",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "shovel",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Unfired Brick",
-   "tab": null,
-   "hidden": true,
-   "flammable": null,
-   "drops_todo": false,
-   "texture_resolved": "btcf:block/unfired_crude_brick"
-  },
-  {
-   "name": "placed_brick",
-   "bw": "placedBrick",
-   "id16": 1018,
-   "kind": "full",
-   "hardness": 0.0,
-   "resistance": 0.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "small_object",
-    "volume": 1.0,
-    "pitch": 0.8
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Brick",
-   "tab": null,
-   "hidden": true,
-   "flammable": null,
-   "drops_todo": false,
-   "texture_resolved": "btcf:block/cooked_brick"
   },
   {
    "name": "loose_brick_slab",

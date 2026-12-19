@@ -123,6 +123,8 @@ EXTERNAL_BLOCKS = {
     "millstone": "machine", "saw": "machine", "turntable": "machine", "hopper": "machine", "blockDispenser": "machine",
     "detectorBlock": "machine", "detectorLogic": "machine", "glowingDetectorLogic": "machine", "lens": "machine",
     "buddyBlock": "machine", "lightBlockOff": "machine", "lightBlockOn": "machine",
+    # sun-baked crude bricks (package brick): own classes, block entity, models, loot tables
+    "placedUnfiredCrudeBrick": "brick", "placedBrick": "brick",
 }
 # external block registry ids that differ from snake(BTW name)
 EXTERNAL_REG = {"axlePowerSource": "powered_axle", "ropeBlock": "rope", "unlitCampfire": "campfire", "smallCampfire": "campfire",

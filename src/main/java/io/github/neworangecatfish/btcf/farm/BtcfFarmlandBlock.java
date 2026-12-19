@@ -22,7 +22,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * BTW farmland (FarmlandBlockBase and FarmlandBlock): wet or dry, no moisture steps. Water within 4 blocks (2 in a dry
  * biome) on its level or one above, or rain, makes it wet; otherwise a wet farmland dries, and a dry one reverts to loose
  * dirt (1 in 8 per random tick) unless a crop stands on it. Falling on it can break it, a solid block above turns it
- * back to loose dirt. Fertilized farmland is a separate block and never reverts by itself.
+ * back to loose dirt. Fertilized farmland is a separate block that behaves the same and turns into plain farmland when a plant on it is fully grown.
  */
 public class BtcfFarmlandBlock extends Block {
     public static final BooleanProperty HYDRATED = BooleanProperty.create("hydrated");
@@ -62,7 +62,7 @@ public class BtcfFarmlandBlock extends Block {
             if (!state.getValue(HYDRATED)) level.setBlock(pos, state.setValue(HYDRATED, true), 2);
         } else if (state.getValue(HYDRATED)) {
             level.setBlock(pos, state.setValue(HYDRATED, false), 2);
-        } else if (!fertilized && random.nextInt(8) == 0 && !crop(level.getBlockState(pos.above()))) {
+        } else if (random.nextInt(8) == 0 && !crop(level.getBlockState(pos.above()))) {
             level.setBlockAndUpdate(pos, BtcfBlocks.get("loose_dirt").defaultBlockState());
         }
         BlockState now = level.getBlockState(pos);
