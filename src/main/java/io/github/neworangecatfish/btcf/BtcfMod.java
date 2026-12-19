@@ -3,6 +3,7 @@ package io.github.neworangecatfish.btcf;
 import com.mojang.logging.LogUtils;
 import io.github.neworangecatfish.btcf.config.BtcfConfig;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyRecipeConditions;
+import io.github.neworangecatfish.btcf.endgame.EndgameRegistry;
 import io.github.neworangecatfish.btcf.net.BtcfNetwork;
 import io.github.neworangecatfish.btcf.heat.HeatRegistry;
 import io.github.neworangecatfish.btcf.mob.BtcfMobs;
@@ -25,6 +26,7 @@ public class BtcfMod {
         DifficultyRecipeConditions.registerAll();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         io.github.neworangecatfish.btcf.farm.FarmSetup.init(); // crops, farmland, seeds (override hooks, before the registry event)
+        EndgameRegistry.register(bus); // before BtcfRegistries: installs the block and item override hooks
         BtcfRegistries.register(bus); // BTW blocks and items from the spec (registry package)
         PowerRegistry.register(bus);
         HeatRegistry.register(bus);

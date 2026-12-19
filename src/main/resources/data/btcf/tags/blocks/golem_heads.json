@@ -1,0 +1,15 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:carved_pumpkin",
+  "minecraft:jack_o_lantern",
+  {
+   "id": "btcf:carved_pumpkin",
+   "required": false
+  },
+  {
+   "id": "btcf:jack_o_lantern",
+   "required": false
+  }
+ ]
+}

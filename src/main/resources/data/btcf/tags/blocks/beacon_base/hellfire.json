@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "btcf:hellfire_block",
+   "required": false
+  }
+ ]
+}
