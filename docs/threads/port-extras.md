@@ -10,3 +10,6 @@ Findings first: the Extras advancement tab (16) is creature possession, already 
 - **Candle**: the `candle` item places the plain candle block. Clusters of up to four candles are not ported.
 - **Bark**: already has its kindling burn time in the registry spec. **Soap**: BTW has no behaviour beyond being an item. **Bed, canvas**: not done (bed is a block thing, canvas needs BTW's custom painting art).
 - Tests (ran): `ExtrasGameTests`, 7 GameTests.
+
+## Test layout note (ran)
+Adding tests moves the other tests to new places in the GameTest grid, and tests that use positions outside their 3 x 3 x 3 `empty` template stand in whatever terrain is there. `squidSecondaryTargetNeedsNightAndSight` (positions up to x 6) failed 3 of 3 runs on this branch for that reason (line of sight crossed rock); with `MobPart4GameTests` moved to the 7 x 7 x 7 `arena` template it passed 3 of 3. Earlier the same class of problem hit `skeletonwalkstoaspiderandmountsit`. Rule for new tests: use `arena` whenever a position is outside x, y, z 0 to 2.
