@@ -844,7 +844,7 @@
     "btcf:crafting/shaped/0166_white_cobblestone_wall",
     "btcf:crafting/shaped/0167_white_stone_slab",
     "btcf:crafting/shaped/0168_mining_charge",
-    "btcf:crafting/shaped/0169_light_block_off",
+    "btcf:crafting/shaped/0169_light_block",
     "btcf:crafting/shaped/0170_redstone_lamp",
     "btcf:crafting/shaped/0171_hibachi",
     "btcf:crafting/shaped/0172_hopper",
@@ -2354,10 +2354,10 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0169_light_block_off": {
+    "btcf:crafting/shaped/0169_light_block": {
      "items": [
       "btcf:filament",
-      "btcf:light_block_off"
+      "btcf:light_block"
      ],
      "tags": []
     },
@@ -8580,7 +8580,7 @@
   "btcf:legacy_slats": 1,
   "btcf:legacy_wicker_pane": 1,
   "btcf:lens": 4,
-  "btcf:light_block_off": 2,
+  "btcf:light_block": 2,
   "btcf:light_blue_candle": 3,
   "btcf:light_blue_knit_wool": 8,
   "btcf:light_blue_vase": 3,

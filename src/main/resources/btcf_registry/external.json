@@ -10,6 +10,16 @@
    "owner": "power"
   },
   {
+   "bw": "glowingDetectorLogic",
+   "id": "detector_logic",
+   "owner": "machine"
+  },
+  {
+   "bw": "buddyBlock",
+   "id": "buddy_block",
+   "owner": "machine"
+  },
+  {
    "bw": "kiln",
    "id": "kiln",
    "owner": "heat"
@@ -20,9 +30,29 @@
    "owner": "heat"
   },
   {
+   "bw": "lightBlockOff",
+   "id": "light_block",
+   "owner": "machine"
+  },
+  {
+   "bw": "lightBlockOn",
+   "id": "light_block",
+   "owner": "machine"
+  },
+  {
    "bw": "hibachi",
    "id": "hibachi",
    "owner": "heat"
+  },
+  {
+   "bw": "hopper",
+   "id": "hopper",
+   "owner": "machine"
+  },
+  {
+   "bw": "saw",
+   "id": "saw",
+   "owner": "machine"
   },
   {
    "bw": "platform",
@@ -35,14 +65,39 @@
    "owner": "power"
   },
   {
+   "bw": "blockDispenser",
+   "id": "block_dispenser",
+   "owner": "machine"
+  },
+  {
    "bw": "cauldron",
    "id": "cauldron",
    "owner": "heat"
   },
   {
+   "bw": "detectorBlock",
+   "id": "detector_block",
+   "owner": "machine"
+  },
+  {
+   "bw": "detectorLogic",
+   "id": "detector_logic",
+   "owner": "machine"
+  },
+  {
+   "bw": "lens",
+   "id": "lens",
+   "owner": "machine"
+  },
+  {
    "bw": "handCrank",
    "id": "hand_crank",
    "owner": "power"
+  },
+  {
+   "bw": "millstone",
+   "id": "millstone",
+   "owner": "machine"
   },
   {
    "bw": "anchor",
@@ -63,6 +118,11 @@
    "bw": "redstoneClutch",
    "id": "redstone_clutch",
    "owner": "power"
+  },
+  {
+   "bw": "turntable",
+   "id": "turntable",
+   "owner": "machine"
   },
   {
    "bw": "bellows",

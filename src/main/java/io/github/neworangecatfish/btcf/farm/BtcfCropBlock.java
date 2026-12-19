@@ -123,9 +123,17 @@ public class BtcfCropBlock extends BushBlock {
         }
     }
 
-    /** Breaking the wheat top breaks the wheat below it too; the base only drops when the top was fully grown (BTW). */
+    /**
+     * Breaking the wheat top breaks the wheat below it too; the base only drops when the top was fully grown (BTW).
+     * With the difficulty switch ShouldFarmlandRequireReTilling, farmland under a removed crop turns back into loose dirt.
+     */
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
+        if (kind != Kind.WHEAT_TOP && !level.isClientSide && !state.is(newState.getBlock())
+                && level.getBlockState(pos.below()).getBlock() instanceof BtcfFarmlandBlock
+                && FarmRules.flag(level, "ShouldFarmlandRequireReTilling")) {
+            level.setBlockAndUpdate(pos.below(), BtcfBlocks.get("loose_dirt").defaultBlockState());
+        }
         if (kind == Kind.WHEAT_TOP && !level.isClientSide && !state.is(newState.getBlock())) {
             BlockPos below = pos.below();
             if (level.getBlockState(below).is(BtcfBlocks.get("wheat_crop"))) {

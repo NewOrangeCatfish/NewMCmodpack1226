@@ -1,6 +1,8 @@
 package io.github.neworangecatfish.btcf.gametest;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.core.difficulty.DifficultyModes;
+import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
 import io.github.neworangecatfish.btcf.farm.BtcfCropBlock;
 import io.github.neworangecatfish.btcf.farm.BtcfFarmlandBlock;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
@@ -240,5 +242,44 @@ public class FarmGameTests {
             h.assertTrue(h.getBlockState(low).isAir(), "the ladder burned away");
             h.assertTrue(h.getBlockState(low.above()).is(BtcfBlocks.get("flaming_ladder")) || h.getBlockState(low.above()).isAir(), "the fire went up");
         });
+    }
+
+    private static boolean hempCutBy(GameTestHelper h, String mode, net.minecraft.world.item.ItemStack tool) {
+        var server = h.getLevel().getServer();
+        DifficultyData.get(server).set(DifficultyModes.get().byId(mode));
+        floor(h);
+        h.setBlock(SOIL, wetFarmland());
+        h.setBlock(CROP, BtcfBlocks.get("hemp_roots").defaultBlockState().setValue(BtcfCropBlock.AGE, 7));
+        h.setBlock(CROP.above(), BtcfBlocks.get("hemp_crop"));
+        var player = h.makeMockPlayer();
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, tool);
+        BtcfBlocks.get("hemp_crop").playerWillDestroy(h.getLevel(), h.absolutePos(CROP.above()), h.getBlockState(CROP.above()), player);
+        boolean pulled = h.getBlockState(CROP).isAir();
+        DifficultyData.get(server).set(DifficultyModes.get().byId("btw:standard"));
+        return pulled;
+    }
+
+    @GameTest(template = "empty", batch = "farm_modes")
+    public static void hempNeedsShearsInStandardMode(GameTestHelper h) {
+        h.assertTrue(hempCutBy(h, "btw:standard", ItemStack.EMPTY), "by hand the roots are pulled up");
+        h.assertTrue(!hempCutBy(h, "btw:standard", new ItemStack(net.minecraft.world.item.Items.SHEARS)), "with shears the roots stay");
+        h.assertTrue(!hempCutBy(h, "btw:classic", ItemStack.EMPTY), "classic mode does not need shears");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "farm_modes")
+    public static void removedCropsRetillTheFarmlandInStandardMode(GameTestHelper h) {
+        var server = h.getLevel().getServer();
+        for (String mode : new String[]{"btw:standard", "btw:classic"}) {
+            DifficultyData.get(server).set(DifficultyModes.get().byId(mode));
+            floor(h);
+            h.setBlock(SOIL, wetFarmland());
+            h.setBlock(CROP, BtcfBlocks.get("wheat_crop").defaultBlockState());
+            h.setBlock(CROP, Blocks.AIR);
+            boolean loose = h.getBlockState(SOIL).is(BtcfBlocks.get("loose_dirt"));
+            h.assertTrue(loose == mode.equals("btw:standard"), mode + ": farmland after the crop is gone is " + h.getBlockState(SOIL));
+        }
+        DifficultyData.get(server).set(DifficultyModes.get().byId("btw:standard"));
+        h.succeed();
     }
 }
