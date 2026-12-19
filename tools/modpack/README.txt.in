@@ -12,6 +12,11 @@ HOW TO USE
    your own choice, this pack never does it for you).
 5. Pick the profile "Better Than Catfish (playtest)" and press Play. The first start downloads game files.
 
+END FIGHT TRIAL (optional): run Install-BetterThanCatfish-WithIceAndFire.bat instead. It also downloads Ice and Fire CE 1.2.7 and its libraries (Uranus, Jupiter, Cloth Config, Architectury) and turns the Elemental Trial on for NEW worlds.
+  Warning: Ice and Fire also spawns its own dragons in the world; the pack does not hide them yet.
+  Test: go to the End (or /execute in minecraft:the_end run tp @s 0 70 0). The fire, ice and lightning dragons appear around you and three boss bars show. Kill all three; about 10 seconds later the Ender Dragon comes. Dying keeps the kills.
+  To change it: <world>\serverconfig\btcf-server.toml, section [endfight].
+
 WHAT IT CHANGES
 - Adds Forge @FORGE@ to your launcher folder (%APPDATA%\.minecraft\versions) and ONE new launcher profile.
 - Puts the mods in their OWN game folder: %APPDATA%\btcf-playtest (worlds, screenshots, logs live there).
