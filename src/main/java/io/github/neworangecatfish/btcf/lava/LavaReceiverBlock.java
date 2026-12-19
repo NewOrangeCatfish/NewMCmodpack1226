@@ -72,6 +72,9 @@ public class LavaReceiverBlock extends FallingBlock {
 
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        // A StairBlock built on this block forwards tick and randomTick here with its own state, which has no lava_cracks.
+        // Reading the property then throws, and an exception in a random tick stops the server. Stairs just do nothing.
+        if (!state.hasProperty(LAVA_CRACKS)) return;
         super.tick(state, level, pos, random); // falls when nothing holds it
         BlockState now = level.getBlockState(pos);
         if (!now.is(this)) return;
@@ -84,6 +87,7 @@ public class LavaReceiverBlock extends FallingBlock {
 
     @Override
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!state.hasProperty(LAVA_CRACKS)) return; // see tick
         if (state.getValue(LAVA_CRACKS) && level.isRainingAt(pos.above())) solidify(level, pos);
     }
 

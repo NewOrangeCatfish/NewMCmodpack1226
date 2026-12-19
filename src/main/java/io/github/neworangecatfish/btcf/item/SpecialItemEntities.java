@@ -32,8 +32,17 @@ public final class SpecialItemEntities {
         return e.getPersistentData().getBoolean(FLOATING_TAG);
     }
 
+    private static volatile net.minecraft.world.item.Item saplingItem;
+
+    /** The registry lookup by name used to run for every grounded item entity on every tick; it is looked up once. */
+    private static net.minecraft.world.item.Item saplingItem() {
+        net.minecraft.world.item.Item i = saplingItem;
+        if (i == null) saplingItem = i = BtcfBlocks.get("blood_wood_sapling").asItem();
+        return i;
+    }
+
     public static boolean isBloodWoodSapling(ItemEntity e) {
-        return e.getItem().getItem() == BtcfBlocks.get("blood_wood_sapling").asItem();
+        return e.getItem().getItem() == saplingItem();
     }
 
     /** Runs at the end of each server tick of an item entity. */

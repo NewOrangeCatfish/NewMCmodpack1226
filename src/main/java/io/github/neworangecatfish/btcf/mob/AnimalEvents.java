@@ -185,9 +185,18 @@ public final class AnimalEvents {
         return species == AnimalSpecies.CHICKEN ? h.isHungryEnoughToEatChicken(animal.isBaby(), species.grazeGain()) : h.isHungryEnoughToEat();
     }
 
+    /** The hunger half of {@link #looseFoodWanted}: false means no item on the ground can be wanted right now. */
+    static boolean mayEatLooseFood(Animal animal, HungerCap c, AnimalSpecies species) {
+        AnimalHunger h = c.hunger;
+        if (species == AnimalSpecies.WOLF) {
+            return h.isWolfHungryEnoughToEat(animal.isBaby());
+        }
+        return species == AnimalSpecies.CHICKEN ? h.isHungryEnoughToEatChicken(animal.isBaby(), species.grazeGain()) : h.isHungryEnoughToEat();
+    }
+
     private static void eatLooseFood(Animal animal, HungerCap c, AnimalSpecies species) {
-        if (species == AnimalSpecies.OCELOT) {
-            return;
+        if (species == AnimalSpecies.OCELOT || !mayEatLooseFood(animal, c, species)) {
+            return; // a fed animal wants nothing: skip the entity query (it ran for every animal every 15 ticks)
         }
         List<ItemEntity> items = animal.level().getEntitiesOfClass(ItemEntity.class, animal.getBoundingBox().inflate(1.5D, 1.0D, 1.5D),
                 ie -> ie.isAlive() && looseFoodWanted(animal, c, species, ie.getItem()));
