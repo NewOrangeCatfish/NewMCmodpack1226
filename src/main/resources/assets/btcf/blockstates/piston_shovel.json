@@ -1,7 +1,12 @@
 {
  "variants": {
-  "": {
-   "model": "btcf:block/piston_shovel"
-  }
+  "facing=north,tilt_up=true": { "model": "btcf:block/piston_shovel" },
+  "facing=north,tilt_up=false": { "model": "btcf:block/piston_shovel" },
+  "facing=east,tilt_up=true": { "model": "btcf:block/piston_shovel" },
+  "facing=east,tilt_up=false": { "model": "btcf:block/piston_shovel" },
+  "facing=south,tilt_up=true": { "model": "btcf:block/piston_shovel" },
+  "facing=south,tilt_up=false": { "model": "btcf:block/piston_shovel" },
+  "facing=west,tilt_up=true": { "model": "btcf:block/piston_shovel" },
+  "facing=west,tilt_up=false": { "model": "btcf:block/piston_shovel" }
  }
 }
