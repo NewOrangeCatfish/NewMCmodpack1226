@@ -26,6 +26,9 @@ public final class PotteryRegistry {
         BtcfBlocks.overrideFactory("unfired_mould", p -> new UnfiredPotteryBlock(p, Block.box(5, 0, 5, 11, 2, 11)));
         BtcfBlocks.overrideFactory("unfired_crude_brick_placed", p -> new UnfiredBrickBlock(p, () -> BtcfItems.get("unfired_brick")));
         BtcfBlocks.overrideFactory("unfired_nether_brick_placed", p -> new UnfiredBrickBlock(p, () -> BtcfItems.get("unfired_nether_brick")));
+        // the fired urn: the item places the block, a powered soul sand hopper above fills it (hopper block entity)
+        BtcfBlocks.overrideFactory("urn_block", UrnBlock::new);
+        BtcfItems.overrideFactory("urn", p -> new BlockItem(BtcfBlocks.get("urn_block"), p));
         // uncooked food (BTW unfiredPottery subtypes 9 to 14): shapes in 16ths
         BtcfBlocks.overrideFactory("uncooked_cake_block", p -> new UnfiredPotteryBlock(p, Block.box(1, 0, 1, 15, 8, 15), () -> BtcfItems.get("unbaked_cake")));
         BtcfBlocks.overrideFactory("uncooked_pumpkin_pie_block", p -> new UnfiredPotteryBlock(p, Block.box(2, 0, 2, 14, 4, 14), () -> BtcfItems.get("unbaked_pumpkin_pie")));

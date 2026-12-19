@@ -571,8 +571,7 @@
    "id16": 271,
    "display": "Urn",
    "tab": "materials",
-   "block": "aesthetic_non_opaque",
-   "kind": "block_item",
+   "kind": "item",
    "todo": [],
    "texture": "urn"
   },
