@@ -88,7 +88,7 @@ Merged into `dev` as PR 56 after merging `dev` into the branch; `./gradlew build
 
 ## Mobs part 5 (thread `port-mobs`, branch `claude/mobs-part5`)
 
-Cow milk (24000 ticks, bucket only with milk, squirts when hurt, empty when famished), udder overlay, cow to mooshroom on mycelium, bat second wing, spider web sprite, jungle spider without glowing eyes, wild wolf starving skin while hunting, witch spawn rule wired into spawning (natural and chunk generation). Report: `docs/threads/port-mobs-5.md`. Visuals need a playtest. Rows stay `wip`.
+Merged into `dev` as PR 69 after merging `dev` into the branch; `./gradlew build` 236 JUnit and `tools/run_gametests.sh` 329 GameTests passed (ran). Cow milk (24000 ticks, bucket only with milk, squirts when hurt, empty when famished), udder overlay, cow to mooshroom on mycelium, bat second wing, spider web sprite, jungle spider without glowing eyes, wild wolf starving skin while hunting, witch spawn rule wired into spawning (natural and chunk generation). Report: `docs/threads/port-mobs-5.md`. Visuals need a playtest. Rows stay `wip`.
 
 ## Blocks, items and art port (thread `port-blocks-items`, branch `claude/project-thread-9f98zp`)
 
