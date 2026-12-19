@@ -1,0 +1,31 @@
+package io.github.neworangecatfish.btcf.log;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * BTW stump log: the base trunk block of every grown tree (BTW sets the stump flag, metadata | 12, on the trunk's bottom log).
+ * It is a log for every purpose (leaf support, tags, drops), but a tool that cannot harvest it chews it instead of breaking it,
+ * see {@link LogChewing}. An axe harvests it and gets the plain log.
+ */
+public class StumpBlock extends Block {
+    private final int wood;
+
+    public StumpBlock(Properties p, int wood) {
+        super(p);
+        this.wood = wood;
+    }
+
+    public int wood() {
+        return wood;
+    }
+
+    @Override
+    public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
+        return new ItemStack(LogChewing.vanillaLog(wood));
+    }
+}
