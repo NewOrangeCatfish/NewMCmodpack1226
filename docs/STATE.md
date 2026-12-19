@@ -177,3 +177,7 @@ Items (recipes thread): progressive crafting items done with GameTests (bone car
 ## End Game third follow-up (endgame thread, 2026-12-19)
 
 Possessed wolf head spin and glowing eyes (client mixin + packet), nether portal soul hook (mixin), dynamite (entity, item, dispenser), steel axe block pose, soul flux glint, infused skull (block, item, recipe, wither head). Build green, 340 of 340 GameTests, audit up to date. Open: soul sand pile, bark, nether brick item rows, block classes (end stone, ender chest, netherrack, sugar cane), steel axe damage reduction. Needs playtest: all client parts. Details in `docs/threads/port-endgame.md`. (ran)
+
+## End Game fourth follow-up (endgame thread, 2026-12-19)
+
+Infused wall skull, ender chest antenna inventories, soul sand pile with a spawn point list, netherrack hardness, nether star crafting sound. 380 of 380 GameTests (ran). GitHub CI does not start (account payments failed, not code). Open: end stone, nether brick, sugar cane classes, three block items, flint and steel, bark and nether brick items. Lesson: a test that summons a Wither in batch `endgame2` breaks two M1 hardcore spawn tests. Details in `docs/threads/port-endgame.md`. (ran)

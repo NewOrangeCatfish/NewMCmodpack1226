@@ -652,4 +652,17 @@ public class EndgameFollowupGameTests {
         h.assertTrue(!e.isAlive(), "gone after 80 ticks");
         h.succeed();
     }
+
+    @GameTest(template = "arena", batch = B)
+    public static void netherrackIsSofterToBreakThanVanillaAndNetherStarCraftingIsDetected(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 1, 2);
+        h.setBlock(at, Blocks.NETHERRACK);
+        float hardness = h.getBlockState(at).getDestroySpeed(h.getLevel(), h.absolutePos(at));
+        h.assertTrue(Math.abs(hardness - 0.6F) < 1e-4, "BTW netherrack hardness 0.6, was " + hardness);
+        net.minecraft.world.SimpleContainer grid = new net.minecraft.world.SimpleContainer(9);
+        h.assertTrue(!io.github.neworangecatfish.btcf.endgame.NetherStarCrafting.usesNetherStar(grid), "empty grid");
+        grid.setItem(4, new ItemStack(Items.NETHER_STAR));
+        h.assertTrue(io.github.neworangecatfish.btcf.endgame.NetherStarCrafting.usesNetherStar(grid), "nether star in the grid");
+        h.succeed();
+    }
 }
