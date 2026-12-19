@@ -138,7 +138,7 @@ OVERRIDES = {
     "aestheticOpaque#0": "btcf:wicker_block", "aestheticOpaque#1": "btcf:dung_block",
     "aestheticOpaque#2": "btcf:steel_block", "aestheticOpaque#3": "btcf:hellfire_block",
     "aestheticOpaque#4": "btcf:padding_block", "aestheticOpaque#5": "btcf:soap_block",
-    "aestheticOpaque#6": "btcf:rope_block", "aestheticOpaque#7": "btcf:flint_block",
+    "aestheticOpaque#6": "btcf:rope", "aestheticOpaque#7": "btcf:flint_block",
     "aestheticOpaque#8": "btcf:netherrack_with_growth", "aestheticOpaque#9": "btcf:white_stone",
     "aestheticOpaque#10": "btcf:white_cobblestone", "aestheticOpaque#11": "btcf:barrel",
     "aestheticOpaque#12": "btcf:chopping_block_dirty", "aestheticOpaque#13": "btcf:chopping_block",
@@ -175,6 +175,13 @@ OVERRIDES = {
     "legacyStoneAndOakCorner#0": "btcf:legacy_oak_corner", "legacyStoneAndOakCorner#8": "btcf:legacy_stone_corner",
     "legacyStoneAndOakSiding#0": "btcf:legacy_stone_siding", "legacyStoneAndOakSiding#1": "btcf:legacy_oak_siding",
     "bark#5": "btcf:bark",
+    # BTW blocks that are vanilla blocks in 1.20.1 (blocks/items thread: tools/gen_registry.py VANILLA_OVERRIDE)
+    "chest": "minecraft:chest", "web": "minecraft:cobweb", "workbench": "minecraft:crafting_table",
+    "woodenDoor": "minecraft:oak_door",
+    # ids that the power and heat ports registered under another name (see src/main/resources/btcf_registry/external.json)
+    "windMill": "btcf:windmill", "verticalWindMill": "btcf:vertical_windmill", "windMillBlade": "btcf:sail",
+    "ropeBlock": "btcf:rope",
+    "unlitCampfire": "btcf:campfire", "idleOven": "btcf:oven", "idleLooseOven": "btcf:loose_oven",
 }
 
 # Families with a strata meta: block name -> id by strata meta (0 stone, 1 mid, 2 deep)
@@ -186,6 +193,32 @@ STRATA_PREFIX = {0: "", 1: "mid_strata_", 2: "deep_strata_"}
 LOOSE_STRATA = {"looseCobblestone", "looseCobblestoneSlab", "looseStoneBrick", "looseStoneBrickSlab"}
 COLORED = {"wool": "{c}_wool_piece", "woolKnit": "{c}_knit_wool", "woolSlab": "{c}_wool_slab",
            "candle": "{c}_candle"}
+
+
+# Decision 4: the middle strata layer is vanilla deepslate, so BTW's mid-strata blocks are not registered. Recipe ids
+# that named one are mapped to the nearest vanilla deepslate block; the rest (mossy, loose, pieces, siding, corner,
+# bench, moulding, column, pedestal, table) have no vanilla equivalent and their recipes are dropped by the generator.
+MID_STRATA_TO_DEEPSLATE = {
+    "stone": "deepslate",
+    "cobblestone": "cobbled_deepslate", "cobblestone_slab": "cobbled_deepslate_slab",
+    "cobblestone_stairs": "cobbled_deepslate_stairs", "cobblestone_wall": "cobbled_deepslate_wall",
+    "stone_slab": "polished_deepslate_slab", "stone_stairs": "polished_deepslate_stairs",
+    "stone_wall": "polished_deepslate_wall",
+    "stone_bricks": "deepslate_bricks", "cracked_stone_bricks": "cracked_deepslate_bricks",
+    "chiseled_stone_bricks": "chiseled_deepslate", "stone_brick_slab": "deepslate_brick_slab",
+    "stone_brick_stairs": "deepslate_brick_stairs", "stone_brick_wall": "deepslate_brick_wall",
+}
+
+
+def is_mid_strata(i):
+    return "mid_strata_" in i
+
+
+def mid_to_deepslate(i):
+    """Vanilla deepslate id for a btcf mid-strata id, or None when there is none."""
+    if i.startswith("btcf:mid_strata_") and i[len("btcf:mid_strata_"):] in MID_STRATA_TO_DEEPSLATE:
+        return "minecraft:" + MID_STRATA_TO_DEEPSLATE[i[len("btcf:mid_strata_"):]]
+    return None
 
 
 def snake(name):
@@ -214,7 +247,9 @@ class IdMap:
         if value.startswith("#"):
             return {"tag": value[1:]}
         value = ns(value)
-        if value.startswith("btcf:"):
+        if is_mid_strata(value) and mid_to_deepslate(value):
+            value = mid_to_deepslate(value)
+        if value.startswith("btcf:") and not is_mid_strata(value):
             self.used[value] = self.used.get(value, 0) + 1
         r = {"id": value}
         if nbt:
@@ -227,8 +262,16 @@ class IdMap:
 
     def _any(self, ids):
         ids = [i if ":" in i else "btcf:" + i for i in ids]
+        mapped = []
         for i in ids:
-            self.used[i] = self.used.get(i, 0) + 1
+            if is_mid_strata(i):
+                i = mid_to_deepslate(i)   # None: no vanilla equivalent, left out of the alternatives
+            if i and i not in mapped:
+                mapped.append(i)
+        ids = mapped
+        for i in ids:
+            if i.startswith("btcf:"):
+                self.used[i] = self.used.get(i, 0) + 1
         return {"any": ids}
 
     # ---- vanilla

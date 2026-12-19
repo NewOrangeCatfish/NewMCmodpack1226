@@ -4,10 +4,7 @@
    "id": "btcf:stone_stairs",
    "required": false
   },
-  {
-   "id": "btcf:mid_strata_stone_stairs",
-   "required": false
-  },
+  "minecraft:polished_deepslate_stairs",
   {
    "id": "btcf:deep_strata_stone_stairs",
    "required": false

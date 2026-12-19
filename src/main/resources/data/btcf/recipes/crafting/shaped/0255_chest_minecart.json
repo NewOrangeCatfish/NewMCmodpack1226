@@ -7,7 +7,7 @@
  ],
  "key": {
   "A": {
-   "item": "btcf:chest"
+   "item": "minecraft:chest"
   },
   "B": {
    "item": "minecraft:minecart"
@@ -18,11 +18,5 @@
  },
  "btcf": {
   "source": "CraftingRecipeList.addAlternateVanillaRecipes"
- },
- "conditions": [
-  {
-   "type": "forge:item_exists",
-   "item": "btcf:chest"
-  }
- ]
+ }
 }

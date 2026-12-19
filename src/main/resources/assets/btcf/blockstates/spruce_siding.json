@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=down": {
+   "model": "btcf:block/spruce_siding"
+  },
+  "facing=south": {
+   "model": "btcf:block/spruce_siding",
+   "x": 90
+  },
+  "facing=west": {
+   "model": "btcf:block/spruce_siding",
+   "x": 90,
+   "y": 90
+  },
+  "facing=north": {
+   "model": "btcf:block/spruce_siding",
+   "x": 90,
+   "y": 180
+  },
+  "facing=east": {
+   "model": "btcf:block/spruce_siding",
+   "x": 90,
+   "y": 270
+  },
+  "facing=up": {
+   "model": "btcf:block/spruce_siding",
+   "x": 180
+  }
+ }
+}

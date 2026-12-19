@@ -137,9 +137,11 @@ public class OvenBlockEntity extends BaseContainerBlockEntity {
         }
         // 3. cook
         ItemStack in = items.get(INPUT);
-        Optional<ItemStack> result = in.isEmpty() ? Optional.empty() : HeatRecipes.findSmelting(sl, in);
+        var recipe = HeatRecipes.findSmeltingRecipe(sl, in);
+        Optional<ItemStack> result = recipe.map(r -> r.getResultItem(sl.registryAccess()).copy());
         if (result.isPresent() && canOutput(result.get())) {
-            total = HeatMath.ovenCookTime(HeatTags.ovenShift(in));
+            // the recipe time already is 400 << shift (see AbstractCookingRecipeMixin and the recipe generator); the oven takes 4 times as long
+            total = recipe.get().getCookingTime() * HeatMath.OVEN_COOK_MULT;
             if (lit) {
                 if (++progress >= total) {
                     progress = 0;

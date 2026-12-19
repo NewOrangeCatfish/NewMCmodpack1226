@@ -35,10 +35,10 @@ public class CrucibleBlockEntity extends VesselBlockEntity {
     protected boolean canCook(ServerLevel level, boolean stoked) {
         if (!stoked) {
             Optional<VesselMatch> r = findRecipe(BulkSystem.CRUCIBLE);
-            return r.isPresent() && outputsFit(r.get().outputs());
+            return r.isPresent();
         }
         Optional<VesselMatch> r = findRecipe(BulkSystem.STOKED_CRUCIBLE);
-        if (r.isPresent()) return outputsFit(r.get().outputs());
+        if (r.isPresent()) return true;
         return hasExplosives() || incinerableSlot() >= 0;
     }
 
@@ -46,14 +46,14 @@ public class CrucibleBlockEntity extends VesselBlockEntity {
     protected void completeCook(ServerLevel level, BlockPos pos, boolean stoked) {
         if (!stoked) {
             findRecipe(BulkSystem.CRUCIBLE).ifPresent(r -> {
-                if (outputsFit(r.outputs()) && r.consume(items)) insertOutputs(r.outputs());
+                if (r.consume(items)) insertOutputs(r.outputs());
             });
             setChanged();
             return;
         }
         Optional<VesselMatch> r = findRecipe(BulkSystem.STOKED_CRUCIBLE);
         if (r.isPresent()) {
-            if (outputsFit(r.get().outputs()) && r.get().consume(items)) insertOutputs(r.get().outputs());
+            if (r.get().consume(items)) insertOutputs(r.get().outputs());
         } else if (hasExplosives()) {
             explode(level, pos);
             return;

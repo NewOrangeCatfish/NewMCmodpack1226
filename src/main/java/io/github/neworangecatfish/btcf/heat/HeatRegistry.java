@@ -38,7 +38,7 @@ import net.minecraftforge.registries.RegistryObject;
 /**
  * Registry of the heat and cooking machines. Registry names are the snake case of the BTW names. If the block
  * registration thread registers any of these ids as well, one side must drop its copy (a duplicate id crashes the
- * game at load): hibachi, bellows, stoked_fire, loose_brick, kiln, cauldron, crucible, campfire, oven, soulforge.
+ * game at load): hibachi, bellows, stoked_fire, loose_brick, kiln, cauldron, crucible, campfire, oven, loose_oven, soulforge.
  */
 public final class HeatRegistry {
     private HeatRegistry() {}
@@ -74,9 +74,12 @@ public final class HeatRegistry {
     public static final RegistryObject<Block> OVEN = block("oven", () -> new OvenBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.0F, 3.33F).sound(SoundType.STONE)
                     .requiresCorrectToolForDrops()));
+    public static final RegistryObject<Block> LOOSE_OVEN = block("loose_oven", () -> new OvenBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.0F, 3.33F).sound(SoundType.STONE)
+                    .requiresCorrectToolForDrops(), false));
     public static final RegistryObject<Block> SOULFORGE = block("soulforge", () -> new SoulforgeBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5F, 6.0F).sound(SoundType.ANVIL)
-                    .requiresCorrectToolForDrops()));
+                    .requiresCorrectToolForDrops().noOcclusion()));
 
     public static final RegistryObject<BlockEntityType<CauldronBlockEntity>> CAULDRON_BE = BLOCK_ENTITIES.register("cauldron",
             () -> BlockEntityType.Builder.of(CauldronBlockEntity::new, CAULDRON.get()).build(null));
@@ -85,10 +88,16 @@ public final class HeatRegistry {
     public static final RegistryObject<BlockEntityType<CampfireBlockEntity>> CAMPFIRE_BE = BLOCK_ENTITIES.register("campfire",
             () -> BlockEntityType.Builder.of(CampfireBlockEntity::new, CAMPFIRE.get()).build(null));
     public static final RegistryObject<BlockEntityType<OvenBlockEntity>> OVEN_BE = BLOCK_ENTITIES.register("oven",
-            () -> BlockEntityType.Builder.of(OvenBlockEntity::new, OVEN.get()).build(null));
+            () -> BlockEntityType.Builder.of(OvenBlockEntity::new, OVEN.get(), LOOSE_OVEN.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<io.github.neworangecatfish.btcf.heat.entity.SoulforgeBlockEntity>> SOULFORGE_BE = BLOCK_ENTITIES.register("soulforge",
+            () -> BlockEntityType.Builder.of(io.github.neworangecatfish.btcf.heat.entity.SoulforgeBlockEntity::new, SOULFORGE.get()).build(null));
 
     public static final RegistryObject<MenuType<VesselMenu>> VESSEL_MENU = MENUS.register("vessel",
-            () -> IForgeMenuType.create((id, inv, buf) -> new VesselMenu(id, inv)));
+            () -> IForgeMenuType.create((id, inv, buf) -> {
+                buf.readBlockPos();
+                return new VesselMenu(id, inv, buf.readBoolean());
+            }));
     public static final RegistryObject<MenuType<OvenMenu>> OVEN_MENU = MENUS.register("oven",
             () -> IForgeMenuType.create((id, inv, buf) -> new OvenMenu(id, inv)));
     public static final RegistryObject<MenuType<SoulforgeMenu>> SOULFORGE_MENU = MENUS.register("soulforge",

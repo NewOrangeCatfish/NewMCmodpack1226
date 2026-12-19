@@ -37,6 +37,7 @@ public abstract class MillEntity extends Entity {
     /** GameTest seam: when set, replaces the real sky and storm checks (the test arena sits deep underground). Not saved. */
     private Boolean testSky;
     private Boolean testStorm;
+    private boolean manualUpdate;
     /** Client spin angle in degrees. */
     public float angle;
     public float oldAngle;
@@ -127,7 +128,7 @@ public abstract class MillEntity extends Entity {
             return;
         }
         if (damage > 0) damage--;
-        if ((tickCount + getId()) % PowerRules.MILL_UPDATE_TICKS == 0) fullUpdate();
+        if (!manualUpdate && (tickCount + getId()) % PowerRules.MILL_UPDATE_TICKS == 0) fullUpdate();
     }
 
     /** One full check (every 20 ticks). Public so GameTests can step it. */
@@ -157,6 +158,11 @@ public abstract class MillEntity extends Entity {
     public void forceWeatherForTests(boolean openSky, boolean storm) {
         testSky = openSky;
         testStorm = storm;
+    }
+
+    /** For GameTests only: no automatic 20 tick update, the test calls {@link #fullUpdate} itself. */
+    public void setManualUpdateForTests(boolean manual) {
+        manualUpdate = manual;
     }
 
     protected final boolean skyOpen(Level level, BlockPos pos) {

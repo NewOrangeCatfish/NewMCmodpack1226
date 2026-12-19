@@ -1,0 +1,42 @@
+{
+ "textures": {
+  "particle": "btcf:block/white_stone_brick",
+  "side": "btcf:block/white_stone_brick",
+  "top": "btcf:block/white_stone_brick",
+  "bottom": "btcf:block/white_stone_brick"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    4
+   ],
+   "to": [
+    12,
+    16,
+    12
+   ],
+   "faces": {
+    "down": {
+     "texture": "#bottom"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    }
+   }
+  }
+ ]
+}

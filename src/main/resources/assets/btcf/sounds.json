@@ -857,60 +857,6 @@
    }
   ]
  },
- "block.stone_strata_2.break": {
-  "sounds": [
-   {
-    "name": "btcf:block/stone_strata_2/break1"
-   },
-   {
-    "name": "btcf:block/stone_strata_2/break2"
-   },
-   {
-    "name": "btcf:block/stone_strata_2/break3"
-   },
-   {
-    "name": "btcf:block/stone_strata_2/break4"
-   }
-  ]
- },
- "block.stone_strata_2.step": {
-  "sounds": [
-   {
-    "name": "btcf:block/stone_strata_2/step1"
-   },
-   {
-    "name": "btcf:block/stone_strata_2/step2"
-   },
-   {
-    "name": "btcf:block/stone_strata_2/step3"
-   },
-   {
-    "name": "btcf:block/stone_strata_2/step4"
-   },
-   {
-    "name": "btcf:block/stone_strata_2/step5"
-   },
-   {
-    "name": "btcf:block/stone_strata_2/step6"
-   }
-  ]
- },
- "block.stone_strata_2.place": {
-  "sounds": [
-   {
-    "name": "btcf:block/stone_strata_2/break1"
-   },
-   {
-    "name": "btcf:block/stone_strata_2/break2"
-   },
-   {
-    "name": "btcf:block/stone_strata_2/break3"
-   },
-   {
-    "name": "btcf:block/stone_strata_2/break4"
-   }
-  ]
- },
  "block.stone_strata_3.break": {
   "sounds": [
    {

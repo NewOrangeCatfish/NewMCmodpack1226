@@ -135,7 +135,10 @@ public class RegistryGameTests {
             }
             if (s.food != null) {
                 var f = it.getFoodProperties(st, null);
-                if (f == null || f.getNutrition() != s.food.nutrition || Math.abs(f.getSaturationModifier() - s.food.saturation) > 1e-4) bad.add(s.name + " food");
+                // The BTW food table (port-food-death) owns nutrition: foods of the "raw points" classes show 1 shank for 1 to 3 points.
+                var btw = io.github.neworangecatfish.btcf.core.food.FoodTable.get().food("btcf:" + s.name);
+                int wantNutrition = btw != null ? btw.vanillaNutrition() : s.food.nutrition;
+                if (f == null || f.getNutrition() != wantNutrition || Math.abs(f.getSaturationModifier() - s.food.saturation) > 1e-4) bad.add(s.name + " food");
             } else if (it.isEdible()) {
                 bad.add(s.name + " is edible but the spec has no food");
             }
@@ -166,6 +169,27 @@ public class RegistryGameTests {
         BlockState st = BtcfBlocks.get(first.name).defaultBlockState();
         int odds = ((FireBlock) Blocks.FIRE).getIgniteOdds(st);
         helper.assertTrue(odds == first.flammable[0], "ignite odds of " + first.name + " = " + odds + " expected " + first.flammable[0]);
+        helper.succeed();
+    }
+
+    /** Parts: the collision box of a placed corner and siding follows their facing. */
+    @GameTest(template = "empty")
+    public static void partShapes(GameTestHelper helper) {
+        var level = helper.getLevel();
+        Block corner = BtcfBlocks.get("oak_corner");
+        BlockState ne = corner.defaultBlockState()
+                .setValue(io.github.neworangecatfish.btcf.block.PartBlock.Quad8.FACING, net.minecraft.core.Direction.EAST)
+                .setValue(io.github.neworangecatfish.btcf.block.PartBlock.Quad8.HALF, net.minecraft.world.level.block.state.properties.Half.BOTTOM);
+        var b = ne.getShape(level, BlockPos.ZERO).bounds();
+        helper.assertTrue(Math.abs(b.minX - 0.5) < 1e-6 && Math.abs(b.maxX - 1.0) < 1e-6 && Math.abs(b.maxY - 0.5) < 1e-6 && Math.abs(b.maxZ - 0.5) < 1e-6,
+                "north-east bottom corner box: " + b);
+        Block siding = BtcfBlocks.get("stone_siding");
+        BlockState up = siding.defaultBlockState().setValue(io.github.neworangecatfish.btcf.block.PartBlock.Dir6.FACING, net.minecraft.core.Direction.UP);
+        var s = up.getShape(level, BlockPos.ZERO).bounds();
+        helper.assertTrue(Math.abs(s.minY - 0.5) < 1e-6 && Math.abs(s.maxY - 1.0) < 1e-6, "siding facing up is the top half: " + s);
+        BlockState column = BtcfBlocks.get("oak_column").defaultBlockState();
+        var c = column.getShape(level, BlockPos.ZERO).bounds();
+        helper.assertTrue(Math.abs(c.getXsize() - 0.5) < 1e-6 && Math.abs(c.getYsize() - 1.0) < 1e-6, "column is 8 wide and full height: " + c);
         helper.succeed();
     }
 }
