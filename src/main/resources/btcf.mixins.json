@@ -18,6 +18,8 @@
     "ProjectileWeaponItemMixin",
     "PlayerMixin",
     "BowItemMixin",
+    "SwordBlockMixin",
+    "TreeFeatureMixin",
     "SpreadingSnowyDirtBlockMixin"
   ],
   "client": [

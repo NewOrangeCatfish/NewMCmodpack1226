@@ -1004,6 +1004,14 @@ def main():
                    "textures": {"top": _ref(top), "side": _ref(side), "bottom": _ref(bottom)}})
             wj(os.path.join(ms, n + ".json"), {"parent": "btcf:block/%s_dry" % n})
             wj(bs, {"variants": {"hydrated=false": {"model": "btcf:block/%s_dry" % n}, "hydrated=true": {"model": "btcf:block/%s_wet" % n}}})
+        elif n in ("milk_fluid", "chocolate_milk_fluid"):
+            # BTW MilkBlock: a puddle 1/16 high with a decay level (mob/MilkPuddleBlock)
+            side_uv = {"texture": "#all", "uv": [0, 15, 16, 16]}
+            wj(os.path.join(ms, n + ".json"), {"textures": {"particle": faces["top"], "all": faces["top"]},
+               "elements": [{"from": [0, 0, 0], "to": [16, 1, 16], "faces": {
+                   "up": {"texture": "#all"}, "down": {"texture": "#all", "cullface": "down"},
+                   "north": side_uv, "south": side_uv, "east": side_uv, "west": side_uv}}]})
+            wj(bs, {"variants": {"decay=0": {"model": "btcf:block/" + n}, "decay=1": {"model": "btcf:block/" + n}}})
         elif k in ("full", "falling", "machine", "leaves"):
             wj(os.path.join(ms, n + ".json"), cube_model(faces))
             wj(bs, {"variants": {"": {"model": "btcf:block/" + n}}})
@@ -1200,6 +1208,11 @@ def main():
                                                 and k.split(".", 2)[2] in mine_names) and not k.startswith("itemGroup.btcf.")}
     keep.update(en)
     wj(lp, dict(sorted(keep.items())))
+
+    # ---- hand-modelled blocks: chewed logs and log spikes get element models and rotated blockstates (tools/gen_log_models.py)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gen_log_models
+    gen_log_models.main()
 
     # ---- sounds
     sdirs = sorted({b["sound"]["btcf"] for b in blocks if "btcf" in b["sound"]})

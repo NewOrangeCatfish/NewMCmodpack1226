@@ -27,7 +27,7 @@ public class MilkFxGameTests {
             BlockPos at = helper.relativePos(cow.blockPosition());
             CowMilk.squirt(cow);
             helper.assertTrue(!CowMilk.gotMilk(cow), "milk is gone");
-            helper.assertTrue(helper.getLevel().getBlockState(cow.blockPosition()).is(BtcfMobs.MILK_PUDDLE.get()), "a puddle lies where the cow stood");
+            helper.assertTrue(helper.getLevel().getBlockState(cow.blockPosition()).is(BtcfMobs.milkPuddle()), "a puddle lies where the cow stood");
             helper.succeed();
         });
     }
@@ -36,11 +36,11 @@ public class MilkFxGameTests {
     public static void puddleDriesUpInTwoSteps(GameTestHelper helper) {
         BlockPos p = new BlockPos(3, 1, 3);
         helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
-        helper.setBlock(p, BtcfMobs.MILK_PUDDLE.get().defaultBlockState());
+        helper.setBlock(p, BtcfMobs.milkPuddle().defaultBlockState());
         helper.runAfterDelay(25, () -> helper.assertBlockProperty(p, MilkPuddleBlock.DECAY, 0));
         helper.runAfterDelay(60, () -> helper.assertBlockProperty(p, MilkPuddleBlock.DECAY, 1));
         helper.runAfterDelay(120, () -> {
-            helper.assertBlockNotPresent(BtcfMobs.MILK_PUDDLE.get(), p);
+            helper.assertBlockNotPresent(BtcfMobs.milkPuddle(), p);
             helper.succeed();
         });
     }
@@ -48,9 +48,9 @@ public class MilkFxGameTests {
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void puddleFallsLikeSand(GameTestHelper helper) {
         BlockPos top = new BlockPos(3, 4, 3);
-        helper.setBlock(top, BtcfMobs.MILK_PUDDLE.get().defaultBlockState());
+        helper.setBlock(top, BtcfMobs.milkPuddle().defaultBlockState());
         helper.runAfterDelay(8, () -> {
-            helper.assertBlockNotPresent(BtcfMobs.MILK_PUDDLE.get(), top);
+            helper.assertBlockNotPresent(BtcfMobs.milkPuddle(), top);
             helper.succeed();
         });
     }

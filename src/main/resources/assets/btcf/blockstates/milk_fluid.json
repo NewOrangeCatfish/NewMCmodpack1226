@@ -1,6 +1,9 @@
 {
  "variants": {
-  "": {
+  "decay=0": {
+   "model": "btcf:block/milk_fluid"
+  },
+  "decay=1": {
    "model": "btcf:block/milk_fluid"
   }
  }
