@@ -59,11 +59,15 @@ public class GourdBlock extends FallingBlock {
 
     /** Removes the block and throws its drops. */
     public void burst(Level level, BlockPos pos) {
+        burst(level, pos, burstItem.get(), burstCount);
+    }
+
+    /** Bursts whatever block is at the position into {@code count} of the item (also used for vanilla melons). */
+    public static void burst(Level level, BlockPos pos, Item item, int count) {
         BlockState state = level.getBlockState(pos);
         level.removeBlock(pos, false);
         if (level.isClientSide) return;
-        Item item = burstItem.get();
-        for (int i = 0; i < burstCount; i++) {
+        for (int i = 0; i < count; i++) {
             net.minecraft.world.entity.item.ItemEntity ie = new net.minecraft.world.entity.item.ItemEntity(level,
                     pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, new ItemStack(item));
             ie.setDeltaMovement((level.random.nextDouble() - 0.5) * 0.5, 0.2 + level.random.nextDouble() * 0.3,

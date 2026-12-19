@@ -60,7 +60,7 @@
   "midStrataStoneBrickStairs",
   "midStrataStoneStairs"
  ],
- "count": 438,
+ "count": 439,
  "blocks": [
   {
    "name": "sand_and_gravel_slab",
@@ -6583,6 +6583,30 @@
    "drops_todo": true,
    "extra": true,
    "texture_resolved": "btcf:block/uncooked_pastry"
+  },
+  {
+   "name": "sparse_mycelium",
+   "bw": null,
+   "id16": 1039,
+   "kind": "full",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "GRASS"
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "Sparse Mycelium",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/mycelium_side"
   },
   {
    "name": "companion_slab",
