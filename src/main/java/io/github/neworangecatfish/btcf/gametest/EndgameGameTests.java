@@ -300,6 +300,8 @@ public class EndgameGameTests {
         BeaconLocations.Point p = loc.at(h.absolutePos(BEACON));
         h.assertTrue(p != null && p.fieldLevel() == 2, "iron level 1 has field level 2");
         BlockPos c = h.absolutePos(BEACON);
+        // beacons of other tests in the same world add their own field, so measure this one alone
+        for (BeaconLocations.Point other : new java.util.ArrayList<>(loc.points())) if (!other.pos.equals(c)) loc.remove(other.pos);
         double s = loc.magneticStrengthAt(c.getX() + 0.5 + 10, c.getZ() + 0.5);
         h.assertTrue(s > 0 && Math.abs(s - 0.08) < 0.02, "field level 2 at 10 blocks, got " + s);
         h.assertTrue(loc.magneticStrengthAt(c.getX() + 0.5 + 25, c.getZ() + 0.5) < 0, "out of its 20 block range");
