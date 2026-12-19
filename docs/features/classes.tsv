@@ -629,7 +629,7 @@ wip	btw.item.items	DirtPileItem	building-aesthetic
 missing	btw.item.items	DoorItem	building-aesthetic
 missing	btw.item.items	DoorItemWood	building-aesthetic
 wip	btw.item.items	DungItem	other
-wip	btw.item.items	DynamiteItem	tools-weapons-armor
+needs-playtest	btw.item.items	DynamiteItem	tools-weapons-armor
 missing	btw.item.items	EggItem	farming-food
 wip	btw.item.items	FishingRodItemBaited	farming-food
 missing	btw.item.items	FlintAndSteelItem	materials-metals
@@ -672,7 +672,7 @@ missing	btw.item.items	ShovelItemStone	tools-weapons-armor
 done	btw.item.items	SinewExtractingItem	other
 missing	btw.item.items	SlimeballItem	materials-metals
 wip	btw.item.items	SoapItem	other
-wip	btw.item.items	SoulFluxItem	nether-end-magic
+done	btw.item.items	SoulFluxItem	nether-end-magic
 wip	btw.item.items	SoulSandPileItem	nether-end-magic
 needs-playtest	btw.item.items	SoulUrnItem	nether-end-magic
 done	btw.item.items	SoupItem	farming-food
