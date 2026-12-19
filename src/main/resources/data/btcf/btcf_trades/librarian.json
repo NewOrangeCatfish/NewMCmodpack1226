@@ -625,10 +625,9 @@
    "level_up": false,
    "mode": "villager_buys",
    "input": {
-    "item": "btcf:aesthetic_vegetation",
+    "item": "btcf:blood_wood_sapling",
     "min": 24,
-    "max": 32,
-    "btw_meta": 2
+    "max": 32
    },
    "output": {
     "item": "minecraft:emerald",

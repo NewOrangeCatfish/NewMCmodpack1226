@@ -45,7 +45,10 @@ public final class HardcoreSpawn {
             return;   // a player who killed the dragon respawns at the world spawn
         }
         if (p.getRespawnPosition() != null) {
-            return;   // an explicit respawn point (bed) wins; BTW's beacon respawn is a later milestone
+            return;   // an explicit respawn point (bed) wins
+        }
+        if (io.github.neworangecatfish.btcf.endgame.beacon.BeaconEvents.hasWorkingBeacon(p)) {
+            return;   // a bound spawn anchor decides (its own handler moves the player)
         }
         assign(p, p.serverLevel().getSeaLevel(), new Random());
     }

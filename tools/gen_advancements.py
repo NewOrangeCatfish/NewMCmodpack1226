@@ -58,10 +58,10 @@ VANILLA = {
 # Item tags: BTWTags.x -> tag id. Vanilla tags are reused where the meaning is the same.
 TAGS = {
     "BTWTags.logs": "minecraft:logs", "BTWTags.planks": "minecraft:planks",
-    "BTWTags.cookedMeats": "btcf:cooked_meats", "BTWTags.woolArmor": "btcf:wool_armor",
-    "BTWTags.barkBoxes": "btcf:bark_boxes", "BTWTags.stoneBrickItems": "btcf:stone_brick_items",
+    "BTWTags.cookedMeats": "btcf:cooked_meats", "BTWTags.woolArmor": "btcf:armor/wool",
+    "BTWTags.barkBoxes": "btcf:bark_boxes", "BTWTags.stoneBrickItems": "btcf:bricks/stone",
     "BTWTags.ironArmor": "btcf:iron_armor", "BTWTags.diamondArmor": "btcf:diamond_armor",
-    "BTWTags.steelArmor": "btcf:steel_armor",
+    "BTWTags.steelArmor": "btcf:armor/steel",
 }
 # Tags this tool ships (members known now). Empty list = the owning feature thread fills it.
 TAG_MEMBERS = {
@@ -71,7 +71,7 @@ TAG_MEMBERS = {
     "iron_armor": ["minecraft:iron_helmet", "minecraft:iron_chestplate", "minecraft:iron_leggings", "minecraft:iron_boots"],
     "diamond_armor": ["minecraft:diamond_helmet", "minecraft:diamond_chestplate", "minecraft:diamond_leggings",
                       "minecraft:diamond_boots"],
-    "wool_armor": [], "steel_armor": [], "bark_boxes": [], "stone_brick_items": [],
+    "bark_boxes": [],   # wool_armor, steel_armor, stone_brick_items are armor/wool, armor/steel, bricks/stone (tools/extract_tags.py)
 }
 # Icon fallbacks (vanilla items) for BTW things that do not exist as btcf items yet. Used until the item is registered.
 ICON_FALLBACK = {

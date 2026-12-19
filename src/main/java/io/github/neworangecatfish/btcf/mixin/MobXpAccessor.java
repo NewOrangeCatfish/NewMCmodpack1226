@@ -9,4 +9,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface MobXpAccessor {
     @Accessor("xpReward")
     void btcf$setXpReward(int value);
+
+    @Accessor("xpReward")
+    int btcf$getXpReward();
 }

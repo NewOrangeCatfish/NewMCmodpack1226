@@ -24,6 +24,10 @@ Done and tested (ran: `./gradlew build` green, 8 new JUnit tests, `tools/run_gam
 
 Slice 2 (same branch family, ran: 662 GameTests, build green): death lightning and the delayed explosion that destroys the dropped items (`nightmare.death-explosion`, default on while Nightmare Mode is on); creeper rules (blast radius by stage, fuse range, charged chance, speed effect, one fifth explosion damage, shear detonation, fire priming, no drowning on a Blood Moon); Blood Moon experience (20, 40 after the Wither); wither skeletons replacing skeletons; invisible spiders. Two mixins (`CreeperMixin`, `SwellGoalMixin`) and two accessors.
 
+Slice 3 (ran: 665 GameTests, build green, `verifyMixinJar` ok): zombified piglin notice range with gold armour, gloom nights after the Wither, Blood Moon rain, Blood Moon spawn exclusion radius 5 (`NaturalSpawnerMixin`). The Twins boss is skipped by owner decision.
+
+Slice 4 (ran: 684 GameTests, build green): zombie lunge goal, sun-killed zombie turns into a skeleton, witch and enderman stats.
+
 Not done: everything else in `nightmare.tsv` (status `missing`): death lightning and explosion (numbers known), mob AI rules, new mobs, items, Blood Moon spawn and block-break rules, eclipse mobs, achievements, challenge configs. Speed numbers are scaled relative to vanilla because 1.6.4 and 1.20.1 base speeds differ (inferred).
 
 Source read (MIT, `elmi2305/Nightmare-Mode-CE-3.x` v1.1.6, cloned shallow into the gitignored `work/nm-src`, never committed): `NMUtils`, `NMFields`, `MinecraftServerMixin`, `EnumCreatureTypeMixin`, the zombie, skeleton, creeper, spider, enderman, pigman and player mixins. The wiki and guide differ from the source in places (mob cap 105/115/130/140 in the guide, 100/110/120/130 in the source); the source wins.

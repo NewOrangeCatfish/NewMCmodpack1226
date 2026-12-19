@@ -6,6 +6,9 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
@@ -30,6 +33,9 @@ public class DynamiteEntity extends Entity implements ItemSupplier {
     public static final int FUSE_TICKS = 100;
     public static final float POWER = 1.5F;
     public static final int REDNECK_FISH_CHANCE = 25;
+
+    /** Fuse as the client sees it (smoke trail); the server counts it down and sends it every tick. */
+    private static final EntityDataAccessor<Integer> DATA_FUSE = SynchedEntityData.defineId(DynamiteEntity.class, EntityDataSerializers.INT);
 
     /** Ticks left on the fuse, -1 while unlit. */
     private int fuse = -1;
@@ -62,6 +68,11 @@ public class DynamiteEntity extends Entity implements ItemSupplier {
         return fuse;
     }
 
+    /** The fuse value the client receives. */
+    public int syncedFuse() {
+        return entityData.get(DATA_FUSE);
+    }
+
     public void light() {
         fuse = FUSE_TICKS;
     }
@@ -71,7 +82,9 @@ public class DynamiteEntity extends Entity implements ItemSupplier {
     }
 
     @Override
-    protected void defineSynchedData() {}
+    protected void defineSynchedData() {
+        entityData.define(DATA_FUSE, -1);
+    }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
@@ -101,6 +114,12 @@ public class DynamiteEntity extends Entity implements ItemSupplier {
     @Override
     public void tick() {
         super.tick();
+        if (level().isClientSide) {
+            fuse = entityData.get(DATA_FUSE);
+            if (fuse > 0) smoke();
+            physics();
+            return;
+        }
         BlockPos here = blockPosition();
         var state = level().getBlockState(here);
         if (state.getFluidState().is(FluidTags.LAVA)) fuse = Math.min(fuse < 0 ? 1 : fuse, 1);
@@ -108,19 +127,28 @@ public class DynamiteEntity extends Entity implements ItemSupplier {
             fuse--;
             if (fuse == 0) {
                 discard();
-                if (!level().isClientSide) explode();
+                explode();
                 return;
             }
-            Vec3 m = getDeltaMovement();
-            level().addParticle(ParticleTypes.SMOKE, getX() - m.x * 0.25, getY() + 0.5 - m.y * 0.25, getZ() - m.z * 0.25, m.x * 0.1, m.y * 0.1, m.z * 0.1);
         } else if (state.is(Blocks.FIRE) || state.is(Blocks.SOUL_FIRE)) {
             fuse = FUSE_TICKS;
             level().playSound(null, getX(), getY(), getZ(), SoundEvents.TNT_PRIMED, SoundSource.NEUTRAL, 1.0F, 1.0F);
-        } else if (onGround() && getDeltaMovement().lengthSqr() < 0.0001 && !level().isClientSide) {
+        } else if (onGround() && getDeltaMovement().horizontalDistanceSqr() < 0.0001) {
+            // (y never settles below ~0.013: bounce and gravity have a fixed point, so only the horizontal speed counts)
             level().addFreshEntity(new ItemEntity(level(), getX(), getY(), getZ(), new ItemStack(EndgameRegistry.dynamite())));
             discard();
             return;
         }
+        entityData.set(DATA_FUSE, fuse);
+        physics();
+    }
+
+    private void smoke() {
+        Vec3 m = getDeltaMovement();
+        level().addParticle(ParticleTypes.SMOKE, getX() - m.x * 0.25, getY() + 0.5 - m.y * 0.25, getZ() - m.z * 0.25, m.x * 0.1, m.y * 0.1, m.z * 0.1);
+    }
+
+    private void physics() {
         Vec3 v = getDeltaMovement().add(0, -0.04, 0);
         move(net.minecraft.world.entity.MoverType.SELF, v);
         v = v.scale(0.98);

@@ -17,6 +17,10 @@ public final class NightmareState {
     private static volatile boolean bloodMoon;
     private static volatile boolean eclipse;
     private static volatile Boolean forcedEnabled;
+    /** Tests switch the random skeleton to wither skeleton swap off so a spawned skeleton stays the entity they hold. */
+    public static volatile boolean witherSwapEnabled = true;
+    /** Tests switch the random skeleton variant roll off. */
+    public static volatile boolean skeletonVariantsEnabled = true;
     /** Radius of the last creeper blast Nightmare Mode set (read by tests). */
     public static volatile float lastCreeperBlast;
 
@@ -25,6 +29,38 @@ public final class NightmareState {
     public static boolean enabled() {
         Boolean f = forcedEnabled;
         return f != null ? f : BtcfConfig.nightmareEnabled();
+    }
+
+    private static volatile Boolean forcedMoreVariants;
+
+    /** Challenge More Variants: jungle, supercritical and lightning skeletons, Nitro and Gel creepers may spawn. */
+    public static boolean moreVariants() {
+        Boolean f = forcedMoreVariants;
+        return f != null ? f : BtcfConfig.nightmareMoreVariants();
+    }
+
+    private static volatile Boolean forcedEvolved;
+    private static volatile Boolean forcedUnkillable;
+
+    /** Challenge Evolved Mobs: variants spawn at any world stage. */
+    public static boolean evolvedMobs() {
+        Boolean f = forcedEvolved;
+        return f != null ? f : BtcfConfig.nightmareEvolvedMobs();
+    }
+
+    /** Challenge Unkillable Mobs: no melee damage to monsters. */
+    public static boolean unkillableMobs() {
+        Boolean f = forcedUnkillable;
+        return f != null ? f : BtcfConfig.nightmareUnkillableMobs();
+    }
+
+    public static void forceChallenges(Boolean evolved, Boolean unkillable) {
+        forcedEvolved = evolved;
+        forcedUnkillable = unkillable;
+    }
+
+    public static void forceMoreVariants(Boolean value) {
+        forcedMoreVariants = value;
     }
 
     public static NightmareStage stage() {
@@ -54,7 +90,15 @@ public final class NightmareState {
         long t = overworld.getDayTime();
         bloodMoon = NightmareRules.isBloodMoon(next, overworld.dimension() == Level.OVERWORLD, t, overworld.getMoonPhase(), BtcfConfig.nightmareBloodmare());
         eclipse = NightmareRules.isEclipse(next, t);
+        bloodMoonWeather(overworld);
         return changed;
+    }
+
+    /** A Blood Moon is rainy: when it begins the weather turns to rain for the night. */
+    public static void bloodMoonWeather(ServerLevel overworld) {
+        if (bloodMoon && !overworld.getLevelData().isRaining()) {
+            overworld.setWeatherParameters(0, 12000, true, false);
+        }
     }
 
     public static void forceEnabled(Boolean value) {

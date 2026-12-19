@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 100,
+ "inputs": [
+  {
+   "item": "btcf:potash"
+  },
+  {
+   "tag": "btcf:wools/colored",
+   "count": 32
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:white_wool_piece",
+   "count": 32
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

@@ -131,7 +131,7 @@ public final class CowMilk {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void bucket(PlayerInteractEvent.EntityInteract event) {
-        if (event.getLevel().isClientSide() || !(event.getTarget() instanceof Cow cow) || cow.isBaby()) {
+        if (!(event.getTarget() instanceof Cow cow) || cow.isBaby()) {
             return;
         }
         ItemStack held = event.getItemStack();
@@ -141,6 +141,9 @@ public final class CowMilk {
         Player player = event.getEntity();
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
+        if (event.getLevel().isClientSide()) {
+            return;   // cancel on the client too, or vanilla Cow.mobInteract swaps in a milk bucket that the server never gives
+        }
         if (!gotMilk(cow)) {
             if (MobRules.incorrectMilkingStartlesCows()) {
                 cow.setLastHurtByMob(player);

@@ -39,6 +39,10 @@ public class MiningChargeEntity extends Entity {
     public static final float RADIUS = 6.0F;
     private static final EntityDataAccessor<Integer> DATA_FACING = SynchedEntityData.defineId(MiningChargeEntity.class, EntityDataSerializers.INT);
 
+    /** Fuse and attached flag as the client sees them (flashing, falling); the server sends them every tick. */
+    private static final EntityDataAccessor<Integer> DATA_FUSE = SynchedEntityData.defineId(MiningChargeEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> DATA_ATTACHED = SynchedEntityData.defineId(MiningChargeEntity.class, EntityDataSerializers.BOOLEAN);
+
     public int fuse = DEFAULT_FUSE;
     public boolean attached = true;
 
@@ -69,6 +73,8 @@ public class MiningChargeEntity extends Entity {
     @Override
     protected void defineSynchedData() {
         entityData.define(DATA_FACING, Direction.DOWN.get3DDataValue());
+        entityData.define(DATA_FUSE, DEFAULT_FUSE);
+        entityData.define(DATA_ATTACHED, true);
     }
 
     @Override
@@ -99,7 +105,18 @@ public class MiningChargeEntity extends Entity {
         xo = getX();
         yo = getY();
         zo = getZ();
-        if (attached && !level().isClientSide) attached = stillAttached();
+        if (level().isClientSide) {
+            fuse = entityData.get(DATA_FUSE);
+            attached = entityData.get(DATA_ATTACHED);
+        } else {
+            if (attached) attached = stillAttached();
+            if (!attached && getY() < level().getMinBuildHeight() - 64) {
+                discard();   // fell out of the world (this tick does not call Entity.tick)
+                return;
+            }
+            entityData.set(DATA_FUSE, fuse);
+            entityData.set(DATA_ATTACHED, attached);
+        }
         if (!attached) {
             if (facing() == Direction.UP) setFacing(Direction.DOWN);
             setDeltaMovement(getDeltaMovement().add(0, -0.04, 0));

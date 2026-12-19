@@ -1,0 +1,162 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  [
+   {
+    "item": "btcf:white_knit_wool"
+   },
+   {
+    "item": "btcf:orange_knit_wool"
+   },
+   {
+    "item": "btcf:magenta_knit_wool"
+   },
+   {
+    "item": "btcf:light_blue_knit_wool"
+   },
+   {
+    "item": "btcf:yellow_knit_wool"
+   },
+   {
+    "item": "btcf:lime_knit_wool"
+   },
+   {
+    "item": "btcf:pink_knit_wool"
+   },
+   {
+    "item": "btcf:gray_knit_wool"
+   },
+   {
+    "item": "btcf:light_gray_knit_wool"
+   },
+   {
+    "item": "btcf:cyan_knit_wool"
+   },
+   {
+    "item": "btcf:purple_knit_wool"
+   },
+   {
+    "item": "btcf:blue_knit_wool"
+   },
+   {
+    "item": "btcf:brown_knit_wool"
+   },
+   {
+    "item": "btcf:green_knit_wool"
+   },
+   {
+    "item": "btcf:red_knit_wool"
+   },
+   {
+    "item": "btcf:black_knit_wool"
+   }
+  ],
+  [
+   {
+    "item": "btcf:white_wool_piece"
+   },
+   {
+    "item": "btcf:orange_wool_piece"
+   },
+   {
+    "item": "btcf:magenta_wool_piece"
+   },
+   {
+    "item": "btcf:light_blue_wool_piece"
+   },
+   {
+    "item": "btcf:yellow_wool_piece"
+   },
+   {
+    "item": "btcf:lime_wool_piece"
+   },
+   {
+    "item": "btcf:pink_wool_piece"
+   },
+   {
+    "item": "btcf:gray_wool_piece"
+   },
+   {
+    "item": "btcf:light_gray_wool_piece"
+   },
+   {
+    "item": "btcf:cyan_wool_piece"
+   },
+   {
+    "item": "btcf:purple_wool_piece"
+   },
+   {
+    "item": "btcf:blue_wool_piece"
+   },
+   {
+    "item": "btcf:brown_wool_piece"
+   },
+   {
+    "item": "btcf:green_wool_piece"
+   },
+   {
+    "item": "btcf:red_wool_piece"
+   },
+   {
+    "item": "btcf:black_wool_piece"
+   }
+  ],
+  [
+   {
+    "item": "btcf:white_wool_piece"
+   },
+   {
+    "item": "btcf:orange_wool_piece"
+   },
+   {
+    "item": "btcf:magenta_wool_piece"
+   },
+   {
+    "item": "btcf:light_blue_wool_piece"
+   },
+   {
+    "item": "btcf:yellow_wool_piece"
+   },
+   {
+    "item": "btcf:lime_wool_piece"
+   },
+   {
+    "item": "btcf:pink_wool_piece"
+   },
+   {
+    "item": "btcf:gray_wool_piece"
+   },
+   {
+    "item": "btcf:light_gray_wool_piece"
+   },
+   {
+    "item": "btcf:cyan_wool_piece"
+   },
+   {
+    "item": "btcf:purple_wool_piece"
+   },
+   {
+    "item": "btcf:blue_wool_piece"
+   },
+   {
+    "item": "btcf:brown_wool_piece"
+   },
+   {
+    "item": "btcf:green_wool_piece"
+   },
+   {
+    "item": "btcf:red_wool_piece"
+   },
+   {
+    "item": "btcf:black_wool_piece"
+   }
+  ],
+  {
+   "item": "minecraft:string"
+  }
+ ],
+ "result": {
+  "item": "btcf:nm_bandage",
+  "count": 2
+ }
+}

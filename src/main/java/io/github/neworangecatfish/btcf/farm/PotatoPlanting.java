@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.farm;
 
+import io.github.neworangecatfish.btcf.misc.BuildPermission;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,6 +21,7 @@ public final class PotatoPlanting {
     public void onUse(PlayerInteractEvent.RightClickBlock event) {
         var stack = event.getItemStack();
         if (!stack.is(Items.POTATO) || event.getFace() != Direction.UP) return;
+        if (!BuildPermission.mayUse(event.getEntity(), event.getPos(), event.getFace(), stack)) return;
         var level = event.getLevel();
         BlockPos soilPos = event.getPos();
         BlockPos cropPos = soilPos.above();

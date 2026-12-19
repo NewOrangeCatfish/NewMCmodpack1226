@@ -40,39 +40,42 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_ENABLED;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_BLOODMARE;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_DEATH_EXPLOSION;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_MORE_VARIANTS;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_EVOLVED_MOBS;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_UNKILLABLE_MOBS;
     private static final ForgeConfigSpec.BooleanValue ENABLE_LOCAL_CHAT;
     private static final ForgeConfigSpec.IntValue LOCAL_CHAT_RANGE;
 
     static {
         ForgeConfigSpec.Builder c = new ForgeConfigSpec.Builder();
         c.push("general");
-        HARDCORE_BUOY = c.comment("Hardcore buoy: players float in water without swimming (BTW general.hardcore-buoy).")
+        HARDCORE_BUOY = c.comment("Hardcore buoy: btcf items that BTW does not mark buoyant sink in water, neutral ones hang (BTW general.hardcore-buoy). Off: vanilla item floating.")
                 .define("hardcore-buoy", true);
         DISABLE_END_TEXT = c.comment("Skip the vanilla End poem and credits (BTW general.disable-end-text).")
                 .define("disable-end-text", true);
         DISABLE_GEAR_BOX_POWER_DRAIN = c.comment("Gear boxes do not drain mechanical power (BTW general.disable-gear-box-power-drain).")
                 .define("disable-gear-box-power-drain", false);
-        INCREASE_GHAST_SPAWNS = c.comment("More ghasts spawn in the Nether (BTW general.increase-ghast-spawns).")
+        INCREASE_GHAST_SPAWNS = c.comment("About three times as many ghasts in the Nether: spawn weight x3 and an easier spawn roll (BTW general.increase-ghast-spawns; factor inferred).")
                 .define("increase-ghast-spawns", false);
         INCREASE_LARGE_BIOME_HCS = c.comment("Hardcore spawn radius is multiplied by 4 on large-biome worlds (BTW general.increase-large-biome-HCS).")
                 .define("increase-large-biome-HCS", true);
-        ENABLE_SNOW_REWORK = c.comment("Snow rework: snow layers pile and melt differently (BTW general.enable-snow-rework).")
+        ENABLE_SNOW_REWORK = c.comment("Snow rework: snow layers pile up while it snows and melt one layer at a time in light; off = vanilla whole-block melt (BTW general.enable-snow-rework).")
                 .define("enable-snow-rework", false);
         c.pop();
         COMMON_SPEC = c.build();
 
         ForgeConfigSpec.Builder cl = new ForgeConfigSpec.Builder();
         cl.push("client");
-        USE_HARDCORE_HEARTS_IN_SURVIVAL = cl.comment("Draw hardcore hearts in survival mode (BTW client.use-hardcore-hearts-in-survival).")
+        USE_HARDCORE_HEARTS_IN_SURVIVAL = cl.comment("Draw hardcore hearts in survival mode too, not only in hardcore worlds (BTW client.use-hardcore-hearts-in-survival).")
                 .define("use-hardcore-hearts-in-survival", true);
-        NAUSEA_STRENGTH = cl.comment("Strength of the nausea screen wobble, 0 = off (BTW client.nausea-strength; range 0 to 10 inferred).")
+        NAUSEA_STRENGTH = cl.comment("Strength of the nausea screen wobble, 0 = off, 3 = vanilla, 10 about 3.3 times (BTW client.nausea-strength; range and scale inferred).")
                 .defineInRange("nausea-strength", 3, 0, 10);
         cl.pop();
         CLIENT_SPEC = cl.build();
 
         ForgeConfigSpec.Builder s = new ForgeConfigSpec.Builder();
         s.push("server");
-        ENABLE_HARDCORE_PLAYER_NAMES = s.comment("Hardcore player names mode (BTW server.enable-hardcore-player-names; 0 to 2 inferred).")
+        ENABLE_HARDCORE_PLAYER_NAMES = s.comment("Hardcore player names mode: 0 = vanilla name tags, 1 and 2 hide the name tag over other players (BTW server.enable-hardcore-player-names; 0 to 2 inferred).")
                 .defineInRange("enable-hardcore-player-names", 2, 0, 2);
         INITIAL_SPAWN_IS_HARDCORE = s.comment("The first spawn of a player already uses hardcore spawn rules (BTW server.initial-spawn-is-hardcore).")
                 .define("initial-spawn-is-hardcore", false);
@@ -92,6 +95,12 @@ public final class BtcfConfig {
                 .define("bloodmare", false);
         NIGHTMARE_DEATH_EXPLOSION = s.comment("Nightmare Mode: a dying player is struck by lightning and the spot explodes (power 3, fire) one tick later, destroying the dropped items.")
                 .define("death-explosion", true);
+        NIGHTMARE_MORE_VARIANTS = s.comment("Nightmare Mode challenge More Variants (off in the add-on too): jungle, supercritical and lightning skeletons, Nitro and Gel creepers.")
+                .define("more-variants", false);
+        NIGHTMARE_EVOLVED_MOBS = s.comment("Nightmare Mode challenge Evolved Mobs: all mob variants can spawn, regardless of world progress.")
+                .define("evolved-mobs", false);
+        NIGHTMARE_UNKILLABLE_MOBS = s.comment("Nightmare Mode challenge Unkillable Mobs: monsters cannot take melee damage from players.")
+                .define("unkillable-mobs", false);
         s.pop();
         SERVER_SPEC = s.build();
     }
@@ -128,6 +137,9 @@ public final class BtcfConfig {
     public static int maxPlayersPerHardcoreSpawnLocation() { return read(MAX_PLAYERS_PER_HARDCORE_SPAWN_LOCATION, () -> 4); }
     public static boolean nightmareEnabled() { return read(NIGHTMARE_ENABLED, () -> false); }
     public static boolean nightmareDeathExplosion() { return read(NIGHTMARE_DEATH_EXPLOSION, () -> true); }
+    public static boolean nightmareMoreVariants() { return read(NIGHTMARE_MORE_VARIANTS, () -> false); }
+    public static boolean nightmareEvolvedMobs() { return read(NIGHTMARE_EVOLVED_MOBS, () -> false); }
+    public static boolean nightmareUnkillableMobs() { return read(NIGHTMARE_UNKILLABLE_MOBS, () -> false); }
     public static boolean nightmareBloodmare() { return read(NIGHTMARE_BLOODMARE, () -> false); }
     public static boolean enableLocalChat() { return read(ENABLE_LOCAL_CHAT, () -> false); }
     public static int localChatRange() { return read(LOCAL_CHAT_RANGE, () -> 128); }

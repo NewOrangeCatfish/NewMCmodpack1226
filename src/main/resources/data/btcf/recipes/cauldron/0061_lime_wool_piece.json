@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 61,
+ "inputs": [
+  {
+   "tag": "btcf:dyes/lime"
+  },
+  {
+   "item": "btcf:white_wool_piece",
+   "count": 32
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:lime_wool_piece",
+   "count": 32
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

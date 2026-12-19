@@ -24,6 +24,17 @@ public class VaseBlockEntity extends BlockEntity implements Container, Clearable
         return 1;
     }
 
+    /** The vase never gives its item back and takes none from a hopper (BTW VaseTileEntity). */
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return false;
+    }
+
+    @Override
+    public boolean canTakeItem(Container target, int slot, ItemStack stack) {
+        return false;
+    }
+
     @Override
     public int getMaxStackSize() {
         return 1;

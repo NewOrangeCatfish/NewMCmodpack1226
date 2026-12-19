@@ -12,6 +12,71 @@ public final class MobScaling {
         return (bloodMoon ? 24 : 20) + p * (bloodMoon ? 8 : 6);
     }
 
+    /** Blood Zombie: 18 health plus 6 per stage (the Blood Moon bonus does not apply). */
+    public static double bloodZombieHealth(int p) {
+        return 18 + p * 6;
+    }
+
+    /** Skeleton walking speed: 0.29 plus 0.005 per stage, wither skeletons 0.3. */
+    public static double skeletonSpeed(int p, boolean wither) {
+        return wither ? 0.3 : 0.29 + p * 0.005;
+    }
+
+    /** Arrow spread of a skeleton: 8, 6, 4, 2 by stage. */
+    public static float arrowSpread(int p) {
+        return 8.0F - p * 2.0F;
+    }
+
+    /** Experience of a monster at stage {@code p}: base up to 10 times (p+1)/1.5, never less than the base. */
+    public static int stagedXp(int base, int p) {
+        return (int) Math.max(Math.min(base, 10) * (p + 1) / 1.5F, base);
+    }
+
+    /** Golden apples stack to 1 in Nightmare Mode (vanilla 64). */
+    public static final int GOLDEN_APPLE_STACK = 1;
+
+    /** Stone Zombie health: 28 + 6 per stage (Blood Moon 32 + 8 per stage), 20 more in an eclipse. */
+    public static double stoneZombieHealth(int p, boolean bloodMoon, boolean eclipse) {
+        return (bloodMoon ? 32 + p * 8 : 28 + p * 6) + (eclipse ? 20 : 0);
+    }
+
+    /** Shadow Zombie: health 26 + 5 per stage (Blood Moon 28 + 8 per stage), damage 4 + 2 per stage, speed 0.26 (0.29 on a Blood Moon). */
+    public static double shadowZombieHealth(int p, boolean bloodMoon) {
+        return bloodMoon ? 28 + p * 8 : 26 + p * 5;
+    }
+
+    public static double shadowZombieDamage(int p) {
+        return 4.0 + p * 2;
+    }
+
+    public static double shadowZombieSpeed(boolean bloodMoon) {
+        return bloodMoon ? 0.29 : 0.26;
+    }
+
+    /** Squared range in which a shadow zombie teleports next to its target: 400, times 4 on a Blood Moon. */
+    public static double shadowTeleportRangeSq(boolean bloodMoon) {
+        return bloodMoon ? 1600.0 : 400.0;
+    }
+
+    /** Ticks between teleports: 20 (10 on a Blood Moon) plus 1 to 20. */
+    public static int shadowTeleportCooldown(boolean bloodMoon, int draw0to19) {
+        return (bloodMoon ? 10 : 20) + draw0to19 + 1;
+    }
+
+    /** Ghast health: 20 plus 8 per stage. */
+    public static double ghastHealth(int p) {
+        return 20 + 8 * p;
+    }
+
+    /** Explosion power of a ghast fireball: 1, or 3 on a Blood Moon. */
+    public static int ghastExplosionPower(boolean bloodMoon) {
+        return bloodMoon ? 3 : 1;
+    }
+
+    /** After a player hurts it a ghast rages for 100 ticks and fires a fireball every 4 ticks at a player within 100 blocks. */
+    public static final int GHAST_RAGE_TICKS = 100;
+    public static final int GHAST_RAGE_INTERVAL = 4;
+
     public static double zombieArmor(int p, boolean bloodMoon) {
         return 2.0 + p * (bloodMoon ? 1.5 : 1.0);
     }
@@ -99,6 +164,22 @@ public final class MobScaling {
         return p >= 2 ? 10 : 0;
     }
 
+    public static double witchHealth(int p, boolean bloodMoon) {
+        return (20.0 + p * 4) * (bloodMoon ? 1.5 : 1.0);
+    }
+
+    public static final double WITCH_FOLLOW_RANGE = 40.0;
+    /** Witch speed 0.4 against the 1.6.4 vanilla 0.25. */
+    public static final double WITCH_SPEED_FACTOR = 0.4 / 0.25;
+
+    /**
+     * Health of the skeleton a zombie turns into when the sun kills it: the skeleton's maximum minus 2 minus a draw
+     * from 0 to 6, plus 2 per stage, never above the maximum and at least 1. {@code draw} is {@code nextInt(7)}.
+     */
+    public static double sunSkeletonHealth(double skeletonMaxHealth, int p, int draw) {
+        return Math.max(1.0, Math.min(skeletonMaxHealth - draw - 2 + p * 2, skeletonMaxHealth));
+    }
+
     /** Creeper speed 0.28 against the 1.6.4 vanilla 0.25. */
     public static final double CREEPER_SPEED_FACTOR = 0.28 / 0.25;
 
@@ -117,11 +198,35 @@ public final class MobScaling {
     /** Spider speed 0.85 against the 1.6.4 vanilla 0.8, hardmode and later. */
     public static final double SPIDER_SPEED_FACTOR = 0.85 / 0.8;
 
+    /** Chance a spider bite poisons: 0.4 plus 0.2 per stage. */
+    public static double spiderVenomChance(int p) {
+        return 0.4 + p * 0.2;
+    }
+
+    /** Spider hunt range: 16 blocks plus 4 per stage. */
+    public static double spiderFollowRange(int p) {
+        return 16.0 + p * 4.0;
+    }
+
+    /** Venom ticks and amplifier: poison I for 50 ticks up to hardmode, poison II for 40 ticks and hunger for 80 after. */
+    public static final int VENOM_EARLY_TICKS = 50;
+    public static final int VENOM_LATE_TICKS = 40;
+    public static final int VENOM_HUNGER_TICKS = 80;
+
     public static double jungleSpiderHealth(int p, boolean bloodMoon) {
         return (12.0 + p * 6) * (bloodMoon ? 1.25 : 1.0);
     }
 
     public static double endermanDamage(int p, boolean bloodMoon) {
-        return 6.0 + p * 2 + (bloodMoon ? 1.25 : 1.0);
+        return 6.0 + p * 2 + (bloodMoon ? 1.5 : 1.0);
+    }
+
+    public static double endermanHealth(int p) {
+        return 40 + p * 20;
+    }
+
+    /** Enderman speed: 0.35 before hardmode, 0.38 from it, plus 0.04 on a Blood Moon (1.6.4 and 1.20.1 both start at 0.3). */
+    public static double endermanSpeed(int p, boolean bloodMoon) {
+        return (p > 0 ? 0.38 : 0.35) + (bloodMoon ? 0.04 : 0.0);
     }
 }

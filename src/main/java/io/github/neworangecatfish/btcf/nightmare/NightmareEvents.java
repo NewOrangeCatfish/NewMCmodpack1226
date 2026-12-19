@@ -29,6 +29,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraftforge.event.TickEvent;
+import io.github.neworangecatfish.btcf.core.nightmare.MobScaling;
+import io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
@@ -59,6 +61,20 @@ public final class NightmareEvents {
         }
         NightmareState.refresh(server);
         applyCap(NightmareState.stage());
+        setGoldenAppleStack(MobScaling.GOLDEN_APPLE_STACK);
+    }
+
+    /** Golden apples stack to 1 while a Nightmare world runs, 64 again when the server stops. */
+    @SubscribeEvent
+    public static void onServerStopped(net.minecraftforge.event.server.ServerStoppedEvent e) {
+        setGoldenAppleStack(64);
+    }
+
+    public static void setGoldenAppleStack(int size) {
+        io.github.neworangecatfish.btcf.mixin.ItemAccessor goldA = (io.github.neworangecatfish.btcf.mixin.ItemAccessor) net.minecraft.world.item.Items.GOLDEN_APPLE;
+        io.github.neworangecatfish.btcf.mixin.ItemAccessor enchA = (io.github.neworangecatfish.btcf.mixin.ItemAccessor) net.minecraft.world.item.Items.ENCHANTED_GOLDEN_APPLE;
+        goldA.btcf$setMaxStackSize(size);
+        enchA.btcf$setMaxStackSize(size);
     }
 
     /** A new Nightmare world starts at night. */
@@ -122,6 +138,18 @@ public final class NightmareEvents {
         }
     }
 
+    /** A zombie the sun would kill gets up as a skeleton half the time (hostile rule: 1 in 2). */
+    @SubscribeEvent
+    public static void onZombieSunDeath(LivingHurtEvent e) {
+        if (NightmareState.enabled() && e.getEntity() instanceof net.minecraft.world.entity.monster.Zombie zombie
+                && zombie.level() instanceof ServerLevel level
+                && NightmareMobs.sunConvertible(zombie, e.getSource(), e.getAmount())
+                && zombie.getRandom().nextInt(2) == 0) {
+            e.setCanceled(true);
+            NightmareMobs.sunConvert(zombie, level, NightmareState.stage().progress());
+        }
+    }
+
     /** Creepers take a fifth of explosion damage. */
     @SubscribeEvent
     public static void onHurt(LivingHurtEvent e) {
@@ -133,6 +161,11 @@ public final class NightmareEvents {
     /** Creepers cannot drown on a Blood Moon; fire primes a creeper outside the Nether (not on a Blood Moon, not fire resistant). */
     @SubscribeEvent
     public static void onAttack(LivingAttackEvent e) {
+        if (NightmareState.enabled() && NightmareState.unkillableMobs() && e.getEntity() instanceof net.minecraft.world.entity.monster.Enemy
+                && e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.player.Player && !e.getEntity().level().isClientSide) {
+            e.setCanceled(true);
+            return;
+        }
         if (!NightmareState.enabled() || !(e.getEntity() instanceof Creeper creeper) || creeper.level().isClientSide) {
             return;
         }
@@ -185,19 +218,49 @@ public final class NightmareEvents {
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent e) {
-        if (e.getLevel().isClientSide || e.loadedFromDisk() || !(e.getEntity() instanceof LivingEntity mob)
-                || !NightmareState.enabled()) {
+        if (e.getLevel().isClientSide || !(e.getEntity() instanceof LivingEntity mob) || !NightmareState.enabled()) {
             return;
         }
-        if (mob.getType() == EntityType.SKELETON && e.getLevel() instanceof ServerLevel sl
+        if (mob instanceof net.minecraft.world.entity.monster.Zombie z && !(mob instanceof io.github.neworangecatfish.btcf.mob.ShadowZombie)) {
+            z.goalSelector.addGoal(3, new LungeGoal(z));
+        }
+        if (e.loadedFromDisk()) {
+            return;
+        }
+        if (NightmareState.witherSwapEnabled && mob.getType() == EntityType.SKELETON && e.getLevel() instanceof ServerLevel sl
                 && NightmareMobs.shouldBeWitherSkeleton(mob.getRandom(), NightmareState.stage().progress(), NightmareState.bloodMoon())) {
             e.setCanceled(true);
             NightmareMobs.replaceWithWitherSkeleton((net.minecraft.world.entity.monster.Skeleton) mob, sl);
             return;
         }
+        if (NightmareState.witherSwapEnabled && mob.getType() == EntityType.SPIDER && e.getLevel() instanceof ServerLevel sl
+                && SpiderRules.shouldBeJungleSpider(mob.getRandom(), NightmareState.stage().progress())) {
+            e.setCanceled(true);
+            SpiderRules.replaceWithJungleSpider((net.minecraft.world.entity.monster.Spider) mob, sl);
+            return;
+        }
+        SkeletonVariant variant = mob.getType() == EntityType.SKELETON && NightmareState.skeletonVariantsEnabled
+                ? SkeletonVariants.assign((net.minecraft.world.entity.monster.Skeleton) mob, NightmareState.stage().progress(), NightmareState.bloodMoon())
+                : SkeletonVariant.NONE;
         NightmareMobs.apply(mob, NightmareState.stage().progress(), NightmareState.bloodMoon());
+        if (variant != SkeletonVariant.NONE) {
+            SkeletonVariants.applyStats((net.minecraft.world.entity.monster.Skeleton) mob, variant, NightmareState.stage().progress());
+        }
         if (mob instanceof Mob m) {
             NightmareMobs.applyXp(m, NightmareState.stage().progress(), NightmareState.bloodMoon());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingTick(net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent e) {
+        if (!(e.getEntity() instanceof net.minecraft.world.entity.monster.ZombifiedPiglin piglin) || piglin.level().isClientSide
+                || (piglin.tickCount + piglin.getId()) % 20 != 0 || !NightmareState.enabled()) {
+            return;
+        }
+        boolean bm = NightmareState.bloodMoon();
+        net.minecraft.world.entity.player.Player nearest = piglin.level().getNearestPlayer(piglin, bm ? 30.0 : 8.0);
+        if (nearest != null) {
+            NightmareMobs.pigmanConsider(piglin, nearest, bm);
         }
     }
 
