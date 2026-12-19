@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/craft_saw",
   "display": {
     "icon": {
-      "item": "minecraft:hopper"
+      "item": "btcf:hopper"
     },
     "title": {
       "translate": "advancements.btcf.iron_age.craft_hopper.title"
