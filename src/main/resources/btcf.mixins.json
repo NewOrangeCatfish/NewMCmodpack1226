@@ -36,7 +36,8 @@
   "client": [
     "WolfModelMixin",
     "HumanoidModelFatMixin",
-    "HumanoidArmorLayerFatMixin"
+    "HumanoidArmorLayerFatMixin",
+    "GuiHeartsMixin"
   ],
   "injectors": {
     "defaultRequire": 1
