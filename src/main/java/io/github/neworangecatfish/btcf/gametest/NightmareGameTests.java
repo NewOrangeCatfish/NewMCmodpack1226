@@ -1175,4 +1175,37 @@ public class NightmareGameTests {
         helper.assertTrue(after == 1.0 && hp == 1.0F, "NoHit: half a heart, max " + after + " health " + hp);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void obsidianFishOnlyHurtByPickaxes(GameTestHelper helper) {
+        off();
+        io.github.neworangecatfish.btcf.mob.ObsidianFish fish = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.OBSIDIAN_FISH.get(), new BlockPos(3, 1, 3));
+        near(helper, 12.0, fish.getMaxHealth(), "obsidian fish health");
+        near(helper, 10.0, fish.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR), "armour");
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        p.getAbilities().invulnerable = false;
+        p.getAbilities().instabuild = false;
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
+        helper.assertTrue(!fish.hurt(helper.getLevel().damageSources().playerAttack(p), 5.0F), "bare hand does nothing");
+        net.minecraft.world.item.ItemStack sword = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD);
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, sword);
+        helper.assertTrue(!fish.hurt(helper.getLevel().damageSources().playerAttack(p), 5.0F), "a sword does nothing");
+        helper.assertTrue(sword.getDamageValue() == 8, "the sword lost 8 durability, lost " + sword.getDamageValue());
+        helper.assertTrue(!fish.hurt(helper.getLevel().damageSources().inFire(), 5.0F), "fire does nothing");
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
+        float before = fish.getHealth();
+        fish.hurt(helper.getLevel().damageSources().playerAttack(p), 10.0F);
+        helper.assertTrue(fish.getHealth() < before, "a pickaxe hurts it, health " + fish.getHealth());
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void obsidianFishHatchesFromBrokenObsidian(GameTestHelper helper) {
+        off();
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        io.github.neworangecatfish.btcf.mob.ObsidianFish fish = io.github.neworangecatfish.btcf.mob.ObsidianFish.spawnFor(helper.getLevel(), helper.absolutePos(new BlockPos(2, 1, 2)), p);
+        helper.assertTrue(fish != null && fish.getTarget() == p, "a fish hatches and hunts the player");
+        fish.discard();
+        helper.succeed();
+    }
 }
