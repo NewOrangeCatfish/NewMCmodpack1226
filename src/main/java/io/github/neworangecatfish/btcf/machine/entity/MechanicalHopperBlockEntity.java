@@ -9,6 +9,7 @@ import io.github.neworangecatfish.btcf.machine.block.MechanicalHopperBlock;
 import io.github.neworangecatfish.btcf.machine.menu.MachineMenuKind;
 import java.util.ArrayList;
 import java.util.List;
+import io.github.neworangecatfish.btcf.machine.HopperFilters;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -68,7 +69,7 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
 
     @Override
     public boolean mayPlaceByPlayer(int slot, ItemStack stack) {
-        return true;
+        return slot != FILTER_SLOT || HopperFilters.isFilter(stack); // BTW SlotHopperFilter
     }
 
     public ItemStack filter() {
@@ -157,12 +158,12 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
     private void intake(Level level, ItemEntity entity) {
         ItemStack stack = entity.getItem();
         ItemStack filter = filter();
+        if (!HopperFilters.canProcess(filter, stack)) {
+            return; // the filter's category does not take this item (BTW canCurrentFilterProcessItem)
+        }
         Optional<HopperFilteringRecipe> found = filter.isEmpty() ? Optional.empty()
                 : BtcfRecipes.findHopperFiltering(level, stack, filterState(filter), hasSoulSandFilter());
         if (found.isEmpty()) {
-            if (!filter.isEmpty()) {
-                return; // a real filter only lets through what it processes (inferred, BTW keeps tag lists per filter)
-            }
             ItemStack rest = insertRange(stack.copy(), 0, INPUT_LAST);
             if (rest.getCount() != stack.getCount()) {
                 if (rest.isEmpty()) {

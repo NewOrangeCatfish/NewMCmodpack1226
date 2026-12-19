@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#btcf:powders",
+      "required": false
+    },
+    {
+      "id": "#btcf:seeds",
+      "required": false
+    },
+    {
+      "id": "btcf:chicken_feed",
+      "required": false
+    },
+    {
+      "id": "btcf:ender_slag",
+      "required": false
+    },
+    {
+      "id": "btcf:mashed_melon",
+      "required": false
+    },
+    {
+      "id": "btcf:wheat",
+      "required": false
+    },
+    "minecraft:gravel",
+    "minecraft:wheat_seeds"
+  ]
+}
