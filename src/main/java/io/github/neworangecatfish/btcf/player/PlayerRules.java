@@ -190,6 +190,7 @@ public final class PlayerRules {
         now[StatusCategory.HEALTH.ordinal()] = StatusLadders.healthLevel(p.getHealth(), offset, gap, creative);
         now[StatusCategory.FAT.ordinal()] = StatusLadders.fatLevel(d.hunger.saturation(), offset, gap, creative);
         boolean changed = !Arrays.equals(now, d.levels);
+        boolean fatChanged = now[StatusCategory.FAT.ordinal()] != d.levels[StatusCategory.FAT.ordinal()];
         System.arraycopy(now, 0, d.levels, 0, 4);
 
         StatusCombiner c = StatusCombiner.combine(now);
@@ -215,6 +216,20 @@ public final class PlayerRules {
         }
         if (changed || p.tickCount % 200 == 0) {
             BtcfNetwork.sendStatus(sp, now);
+        }
+        if (fatChanged || p.tickCount % 200 == 0) {
+            BtcfNetwork.sendFat(sp, now[StatusCategory.FAT.ordinal()]);
+        }
+    }
+
+    /** A player who comes into range of another sees the fat torso at once. */
+    @SubscribeEvent
+    public static void startTracking(PlayerEvent.StartTracking e) {
+        if (e.getEntity() instanceof ServerPlayer watcher && e.getTarget() instanceof ServerPlayer target) {
+            BtcfPlayerData td = BtcfPlayerData.get(target);
+            if (td != null) {
+                BtcfNetwork.sendFatTo(watcher, target, td.levels[StatusCategory.FAT.ordinal()]);
+            }
         }
     }
 

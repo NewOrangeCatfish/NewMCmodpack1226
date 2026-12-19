@@ -392,7 +392,7 @@ needs-playtest	btw.client.render.tileentity	WickerBasketRenderer	nether-end-magi
 skip	btw.client.render.util	LegacyRenderHandler	nether-end-magic
 skip	btw.client.render.util	RenderUtils	nether-end-magic
 ported-differently	btw.client.render.util	TranslucentModelBox	other
-missing	btw.client.texture	ArcaneVesselXPTexture	nether-end-magic
+needs-playtest	btw.client.texture	ArcaneVesselXPTexture	nether-end-magic
 ported-differently	btw.client.texture	FireAnimation	other
 ported-differently	btw.client.texture	FireTexture	other
 ported-differently	btw.client.texture	StokedFireTexture	machines-processing
@@ -490,9 +490,9 @@ ported-differently	btw.entity.mob.villager	PriestVillagerEntity	mobs-world
 wip	btw.entity.mob.villager	TradeList	other
 needs-playtest	btw.entity.model	CowUdderModel	mobs-world
 needs-playtest	btw.entity.model	DireWolfModel	mobs-world
-missing	btw.entity.model	ModernBatModel	mobs-world
-missing	btw.entity.model	PlayerArmorModel	tools-weapons-armor
-missing	btw.entity.model	PlayerModel	other
+ported-differently	btw.entity.model	ModernBatModel	mobs-world
+needs-playtest	btw.entity.model	PlayerArmorModel	tools-weapons-armor
+needs-playtest	btw.entity.model	PlayerModel	other
 needs-playtest	btw.entity.model	SquidTentacleModel	mobs-world
 needs-playtest	btw.entity.model	WaterWheelModel	mechanical-power
 needs-playtest	btw.entity.model	WindMillModel	mechanical-power
@@ -668,7 +668,7 @@ done	btw.item.items	SandPileItem	building-aesthetic
 needs-playtest	btw.item.items	ShaftItem	other
 done	btw.item.items	ShearsItemDiamond	tools-weapons-armor
 done	btw.item.items	ShovelItemSteel	tools-weapons-armor
-missing	btw.item.items	ShovelItemStone	tools-weapons-armor
+ported-differently	btw.item.items	ShovelItemStone	tools-weapons-armor
 done	btw.item.items	SinewExtractingItem	other
 needs-playtest	btw.item.items	SlimeballItem	materials-metals
 wip	btw.item.items	SoapItem	other

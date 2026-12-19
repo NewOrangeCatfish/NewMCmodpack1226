@@ -266,3 +266,5 @@ Placed stone clusters (upper, deep, white stone) with item placement, hand picku
 Cluster follow-up (endgame thread, 2026-12-19): deepslate cluster block (BTW mid strata), dispenser pickup of a whole cluster, one-piece conversion by hand. Details in `docs/threads/port-endgame.md`.
 
 Last missing rows (recipes thread, 2026-12-19): vanilla armor weights, bone stack 16, campfire/oven/storage renderers, 20 more class rows classified; missing rows now 5 (fat player model, bat model, vessel XP texture, stone shovel rule). Puddle test rewritten. Client code not seen in a client.
+
+Last five missing rows closed (thread `port-last-five`, 2026-12-19): clay digging (any shovel 4 balls, hand 1 clay pile plus 4 dirt piles, `ClayGameTests`), fat player torso and armor (`FatScale`, two client mixins, `FatSync` packet), vessel XP fill (`VesselXpRenderer`, hollow model), bat model is vanilla 1.20.1 already. Audit now: missing 0, needs-playtest 330, ported-differently 371 (ran). The client parts were not seen in a client. Details in `docs/threads/port-last-five.md`.

@@ -26,7 +26,7 @@ Short version for the owner. `main` is still `fe2bfb3` (untouched). `dev` is abo
 
 ## 3. Audit totals (`docs/GAPS.md`)
 
-Over 2,447 feature rows: done 1,495, needs-playtest 327, wip 187, missing 5, ported-differently 369, skip 64. Missing rows are listed with a suggested owner in [GAPS.md](GAPS.md). `done` means a passing headless test, so none of it has been seen in a client. (ran)
+Over 2,447 feature rows: done 1,495, needs-playtest 330, wip 187, missing 0, ported-differently 371, skip 64. Missing rows are listed with a suggested owner in [GAPS.md](GAPS.md). `done` means a passing headless test, so none of it has been seen in a client. (ran)
 
 Left missing (5): the fat player body model and its armor model, the modern bat model, the arcane vessel XP texture, and the stone shovel pile rule. Everything else in the class table has a counterpart or a reason (see the status notes in GAPS.md).
 

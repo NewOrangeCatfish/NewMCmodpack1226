@@ -897,6 +897,11 @@ PORTED_AS = {
     "btw.block.blocks.OreChunkStorageBlock": ("OreChunkRegistry", "materials-metals", "ported-differently", 'abstract base of the iron and gold ore chunk storage blocks, which are registered spec blocks with their own rows (iron_ore_chunk_storage, gold_ore_chunk_storage)'),
     "btw.block.blocks.RedstoneOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla redstone ore (lights up when mined or touched, like BTW's glowing variant); the ore to rough stone conversion is OreConversion"),
     "btw.block.blocks.PlantsBlock": ("BtcfSaplingBlock", "blocks", "ported-differently", 'abstract base for plants (no collision, not opaque): our plant blocks extend vanilla BushBlock'),
+    "btw.entity.model.ModernBatModel": ("BatRules", "mobs", "ported-differently", "BTW CE backports the modern (1.8 and later) bat model to 1.6.4; vanilla 1.20.1 already draws that model, so nothing is ported (read: BTW ModernBatModel is the plain bat model, no BTW rule in it)"),
+    "btw.entity.model.PlayerModel": ("HumanoidModelFatMixin", "extras", "needs-playtest", "client mixin: a fat player's torso is wider and deeper (core/status/FatScale, BTW factors, unit tested); the fat level is synced to the player and to everyone tracking them (BtcfNetwork.FatSync). Not seen in a client"),
+    "btw.entity.model.PlayerArmorModel": ("HumanoidArmorLayerFatMixin", "extras", "needs-playtest", "client mixin: armor over a fat torso uses BTW's smaller armor factors (core/status/FatScale.armor). Not seen in a client"),
+    "btw.client.texture.ArcaneVesselXPTexture": ("VesselXpRenderer", "extras", "needs-playtest", "endgame/client/VesselXpRenderer draws the XP fill box with BTW's dragon_vessel_xp texture and its red pulse as a vertex colour (no animated texture class needed); the vessel model is hollow now. Not seen in a client"),
+    "btw.item.items.ShovelItemStone": ("VanillaBlockRules", "blocks", "ported-differently", "owner decision 2026-12-19: a stone shovel is a normal shovel; BTW's rule (stone shovel digs only clay while DoesStoneShovelDropPiles is on) is not ported. Clay: any shovel gives 4 clay balls, a bare hand gives 1 clay pile and 4 dirt piles (tools/gen_vanilla_block_rules.py, ClayGameTests)"),
 }
 
 
