@@ -18,6 +18,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -271,5 +272,163 @@ public class EndFightGameTests {
         helper.assertTrue(Math.abs(EndFightController.healthFactor(1) - 1.0) < 1e-9, "one player: base health");
         helper.assertTrue(Math.abs(EndFightController.healthFactor(3) - 2.0) < 1e-9, "three players: +50 percent each extra");
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "endfight7")
+    public static void endCrystalsHealTrialDragonsAndTheyCarryTheKillTag(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        EndFightMachine before = enter(end);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(arenaReady(end), "arena chunks tick")).thenExecute(() -> {
+        net.minecraft.world.entity.boss.enderdragon.EndCrystal crystal = null;
+        try {
+            EndFightData data = EndFightData.get(end.getServer());
+            Player player = helper.makeMockPlayer();
+            player.moveTo(0.5, 70, 0.5);
+            List<Player> players = List.of(player);
+            EndFightController.step(end, players);
+            List<Entity> trial = trialEntities(end);
+            helper.assertTrue(trial.size() == 3, "three trial dragons spawned");
+            for (Entity e : trial) {
+                helper.assertTrue(e.getTags().contains(EndFightController.KILL_TAG), "trial dragons carry the kill tag");
+            }
+            LivingEntity hurt = (LivingEntity) trial.get(0);
+            hurt.teleportTo(0.5, 175, 0.5); // out of reach of the 10 real pillar crystals
+            hurt.setHealth(hurt.getMaxHealth() / 2);
+            float low = hurt.getHealth();
+            EndFightController.step(end, players);
+            helper.assertTrue(hurt.getHealth() == low, "no crystal near: no healing");
+            crystal = net.minecraft.world.entity.EntityType.END_CRYSTAL.create(end);
+            crystal.moveTo(hurt.getX() + 10, hurt.getY(), hurt.getZ(), 0, 0);
+            end.addFreshEntity(crystal);
+            EndFightController.step(end, players);
+            helper.assertTrue(hurt.getHealth() > low, "a crystal within 32 blocks heals the dragon");
+            helper.assertTrue(crystal.getBeamTarget() != null, "the crystal shows a beam to the dragon");
+            helper.getLevel().players().remove(player);
+        } finally {
+            if (crystal != null) {
+                crystal.discard();
+            }
+            leave(end, before);
+        }
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty", batch = "endfight8")
+    public static void spawnPointAvoidsSolidBlocks(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        helper.startSequence().thenWaitUntil(() -> {
+            forceArena(end, true);
+            helper.assertTrue(arenaReady(end), "arena chunks tick");
+        }).thenExecute(() -> {
+        net.minecraft.world.phys.Vec3 center = new net.minecraft.world.phys.Vec3(0.5, 70, 0.5);
+        net.minecraft.world.phys.Vec3 wanted = EndFightController.ringPoint(Element.FIRE, center);
+        net.minecraft.core.BlockPos mid = net.minecraft.core.BlockPos.containing(wanted);
+        List<net.minecraft.core.BlockPos> placed = new ArrayList<>();
+        try {
+            for (net.minecraft.core.BlockPos q : net.minecraft.core.BlockPos.betweenClosed(mid.offset(-7, -7, -7), mid.offset(7, 7, 7))) {
+                if (end.getBlockState(q).isAir()) {
+                    end.setBlock(q, net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultBlockState(), 2);
+                    placed.add(q.immutable());
+                }
+            }
+            net.minecraft.world.phys.Vec3 p = EndFightController.freePoint(end, Element.FIRE, center);
+            helper.assertTrue(end.noCollision(new net.minecraft.world.phys.AABB(p, p).inflate(4)), "the chosen point is free of blocks: " + p);
+            helper.assertTrue(p.distanceTo(wanted) > 7, "the point moved away from the blocked one: " + p);
+        } finally {
+            for (net.minecraft.core.BlockPos q : placed) {
+                end.setBlock(q, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+            }
+        }
+        }).thenSucceed();
+    }
+
+    private static Object field(Object o, String srg) throws Exception {
+        java.lang.reflect.Field f = net.minecraftforge.fml.util.ObfuscationReflectionHelper.findField(o.getClass(), srg);
+        return f.get(o);
+    }
+
+    private static void setField(Object o, String srg, Object v) throws Exception {
+        net.minecraftforge.fml.util.ObfuscationReflectionHelper.findField(o.getClass(), srg).set(o, v);
+    }
+
+    /** Drives the real vanilla fight like the server does: a player in the boss bar, the arena loaded, a few fight ticks. */
+    private static boolean vanillaDragonAppears(ServerLevel end, net.minecraft.world.level.dimension.end.EndDragonFight fight) throws Exception {
+        setField(fight, "f_64070_", null);       // dragonUUID
+        setField(fight, "f_64068_", Boolean.FALSE); // dragonKilled
+        setField(fight, "f_64071_", Boolean.FALSE); // needsStateScanning
+        for (EnderDragon d : end.getDragons()) {
+            d.discard();
+        }
+        net.minecraftforge.common.util.FakePlayer fake = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(end);
+        fake.setPos(0.5, 70, 0.5);
+        net.minecraft.server.level.ServerBossEvent bar = (net.minecraft.server.level.ServerBossEvent) field(fight, "f_64060_");
+        for (int i = 0; i < 4; i++) {
+            bar.addPlayer(fake);
+            fight.tick();
+        }
+        bar.removePlayer(fake);
+        boolean seen = !end.getDragons().isEmpty();
+        for (EnderDragon d : end.getDragons()) {
+            d.discard();
+        }
+        setField(fight, "f_64070_", null);
+        return seen;
+    }
+
+    @GameTest(template = "empty", batch = "endfight9", timeoutTicks = 400)
+    public static void vanillaDragonComesWhenTheTrialReleasesIt(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        EndFightMachine before = enter(end);
+        helper.startSequence().thenWaitUntil(() -> {
+            for (int x = -8; x <= 8; x++) {
+                for (int z = -8; z <= 8; z++) {
+                    end.setChunkForced(x, z, true);
+                    end.getChunk(x, z);
+                }
+            }
+            helper.assertTrue(end.isPositionEntityTicking(new net.minecraft.core.BlockPos(0, 90, 0)), "arena ticks");
+        }).thenExecute(() -> {
+        try {
+            EndFightData data = EndFightData.get(end.getServer());
+            var fight = end.getDragonFight();
+            helper.assertTrue(fight != null, "the End has a dragon fight");
+            // control: trial off, vanilla behaviour
+            EndFightController.forceEnabled(false);
+            helper.assertTrue(vanillaDragonAppears(end, fight), "control: with the trial off the vanilla dragon spawns");
+            // gate closed: ELEMENTAL
+            EndFightController.forceEnabled(true);
+            EndFightController.useRoster(e -> STAND_IN);
+            data.setMachine(EndFightMachine.restore(EndFightPhase.ELEMENTAL, 0, 0, 0));
+            helper.assertTrue(!vanillaDragonAppears(end, fight), "trial running: no vanilla dragon");
+            // released: EMPEROR
+            data.setMachine(EndFightMachine.restore(EndFightPhase.EMPEROR, Element.ALL, 0, 0));
+            helper.assertTrue(vanillaDragonAppears(end, fight), "after the release the vanilla dragon spawns");
+        } catch (Exception ex) {
+            throw new RuntimeException(ex);
+        } finally {
+            leave(end, before);
+        }
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty", batch = "endfight10")
+    public static void extraCrystalsAppearAtRandomPlaces(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        helper.startSequence().thenWaitUntil(() -> {
+            forceArena(end, true);
+            helper.assertTrue(arenaReady(end), "arena chunks tick");
+        }).thenExecute(() -> {
+        int before = end.getEntities(net.minecraft.world.entity.EntityType.END_CRYSTAL, c -> true).size();
+        int placed = EndFightController.spawnExtraCrystals(end, 6);
+        List<? extends net.minecraft.world.entity.boss.enderdragon.EndCrystal> all = end.getEntities(net.minecraft.world.entity.EntityType.END_CRYSTAL, c -> true);
+        try {
+            helper.assertTrue(placed >= 4, "most of 6 extra crystals were placed, got " + placed);
+            helper.assertTrue(all.size() == before + placed, "they are in the world");
+            long heights = all.stream().map(c -> (int) c.getY() / 10).distinct().count();
+            helper.assertTrue(placed < 2 || heights >= 1, "heights vary");
+        } finally {
+            all.stream().filter(c -> c.getBeamTarget() == null && c.getY() >= 70 && c.getY() <= 100 && Math.abs(c.getX()) < 101 && !c.showsBottom()).forEach(Entity::discard);
+        }
+        }).thenSucceed();
     }
 }

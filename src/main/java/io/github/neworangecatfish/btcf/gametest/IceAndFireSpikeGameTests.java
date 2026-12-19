@@ -241,6 +241,7 @@ public class IceAndFireSpikeGameTests {
                             Entity d = end.getEntity(id);
                             if (d instanceof LivingEntity l) {
                                 CompoundTag n = d.saveWithoutId(new CompoundTag());
+                                helper.assertTrue(n.getString("Variant").equals(el.variant()), el + " dragon colour is " + el.variant() + ", got " + n.getString("Variant"));
                                 sb.append(String.format(" | %s dist=%.0f y=%.0f tgt=%s sleep=%b fly=%b fire=%b hp=%.0f/%.0f", el, d.distanceTo(player), d.getY(),
                                         d instanceof Mob m && m.getTarget() != null, n.getBoolean("Sleeping"), n.getBoolean("Flying"), n.getBoolean("FireBreathing"), l.getHealth(), l.getMaxHealth()));
                             } else {
@@ -255,6 +256,52 @@ public class IceAndFireSpikeGameTests {
             for (Entity e : new ArrayList<>(data.dragons().values().stream().map(end::getEntity).filter(java.util.Objects::nonNull).toList())) {
                 e.discard();
             }
+            data.dragons().clear();
+            data.setMachine(before);
+            io.github.neworangecatfish.btcf.endfight.EndFightController.forceEnabled(null);
+            helper.getLevel().players().remove(player);
+        }).thenSucceed();
+    }
+
+    /** What the owner did in the playtest: /kill the three real dragons, then wait for the Ender Dragon (ran: see docs/END_FIGHT.md). */
+    @GameTest(template = "empty", batch = "iafTrial2", timeoutTicks = 600)
+    public static void iafTrialEndsAfterTheRealDragonsAreKilled(GameTestHelper helper) {
+        if (!iafLoaded()) {
+            helper.succeed();
+            return;
+        }
+        ServerLevel end = helper.getLevel().getServer().getLevel(Level.END);
+        for (int x = -5; x <= 5; x++) {
+            for (int z = -5; z <= 5; z++) {
+                end.setChunkForced(x, z, true);
+                end.getChunk(x, z);
+            }
+        }
+        io.github.neworangecatfish.btcf.endfight.EndFightData data = io.github.neworangecatfish.btcf.endfight.EndFightData.get(end.getServer());
+        io.github.neworangecatfish.btcf.core.endfight.EndFightMachine before = data.machine();
+        data.setMachine(new io.github.neworangecatfish.btcf.core.endfight.EndFightMachine());
+        data.setCheckedLegacy(true);
+        io.github.neworangecatfish.btcf.endfight.EndFightController.forceEnabled(true);
+        net.minecraft.world.entity.player.Player player = helper.makeMockPlayer();
+        player.moveTo(0.5, 70, 0.5);
+        List<net.minecraft.world.entity.player.Player> players = List.of(player);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(end.isPositionEntityTicking(new BlockPos(8, 90, 8)) && end.isPositionEntityTicking(new BlockPos(-40, 90, 8)), "arena chunks tick")).thenExecute(() -> {
+            io.github.neworangecatfish.btcf.endfight.EndFightController.step(end, players);
+            helper.assertTrue(data.dragons().size() == 3, "three dragons tracked: " + data.dragons());
+        }).thenIdle(40).thenExecute(() -> {
+            for (var id : new ArrayList<>(data.dragons().values())) {
+                Entity d = end.getEntity(id);
+                helper.assertTrue(d != null, "dragon is in the world");
+                d.kill();
+            }
+            LOG.info("IAFSPIKE kill: phase {} mask {}", data.machine().phase(), data.machine().killedMask());
+            helper.assertTrue(data.machine().phase() == io.github.neworangecatfish.btcf.core.endfight.EndFightPhase.INTERLUDE,
+                    "after /kill of all three the trial is in the interlude, phase=" + data.machine().phase() + " mask=" + data.machine().killedMask());
+            for (int i = 0; i < 12; i++) {
+                io.github.neworangecatfish.btcf.endfight.EndFightController.step(end, players);
+            }
+            helper.assertTrue(data.machine().phase() == io.github.neworangecatfish.btcf.core.endfight.EndFightPhase.EMPEROR,
+                    "the Ender Dragon is released, phase=" + data.machine().phase());
             data.dragons().clear();
             data.setMachine(before);
             io.github.neworangecatfish.btcf.endfight.EndFightController.forceEnabled(null);

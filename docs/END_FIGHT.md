@@ -149,3 +149,13 @@ Findings (ran):
 From the Nightmare thread (`docs/NIGHTMARE_DATA.md`, "End fight"): NM's dragon fires a large fireball every 25 ticks with riders (20% wither skeleton, 20% invisible charged creeper, 10% dire wolf, 10% TNT, 3% witch), a charge that ignores hits, and a damage cap of `20 + excess / 6`. That belongs to the adjusted vanilla dragon (EMPEROR phase), not to the trial.
 
 Still open: special attacks, advancements, `DragonXp` extension, Convergence, dragon-vs-dragon friendly fire, anti-cheese (owner decisions in section 8), and a human playtest.
+
+### 11.1 Fixes after the owner's first playtest (ran, 2026-12-19)
+- **`/kill` skipped the death tracking.** `/kill` removes a mob with reason KILLED and fires no `LivingDeathEvent` (ran: `iafTrialEndsAfterTheRealDragonsAreKilled` failed first with phase ELEMENTAL, mask 0), so the trial never released the Ender Dragon. A tracked trial dragon that leaves the level with reason KILLED now counts as killed (`EntityLeaveLevelEvent`); same for the vanilla dragon in EMPEROR. The release itself was proven separately with the real vanilla fight (`vanillaDragonComesWhenTheTrialReleasesIt`: control spawns, ELEMENTAL holds it back, EMPEROR spawns it).
+- Colours: the dragons get Ice and Fire `Variant` red (fire), blue (ice), amethyst (lightning).
+- End crystals heal the trial dragons (vanilla rate, 1 HP per 10 ticks, nearest crystal within 32 blocks, beam shown). Damage from crystals stays vanilla.
+- Spawn points: `freePoint` tries other angles, radii and heights until a 9x9x9 box is free of blocks (a dragon had spawned inside an obsidian pillar).
+- Extra crystals: when the Ender Dragon is released, `endfight.extra-crystals` (default 10) crystals appear at random x/z (15 to 100 blocks from the centre) and height 70 to 100, on top of the 10 pillar crystals (Nightmare Mode has about 20).
+- Every trial dragon has the scoreboard tag `btcf_trial`: `/kill @e[tag=btcf_trial]`. Operator command `/endfight status|skip|reset`: `skip` releases the Ender Dragon at once, `reset` restarts the trial.
+- Found on dev: the tech tree pack (`techtree/pack/btcf_techtree/data/iceandfire/worldgen/placed_feature/*_dragon_{cave,roost}.json`) points at configured features that do not exist in Ice and Fire CE 1.2.7, so a world with Ice and Fire 1.2.7 fails to load its registries. Reported to the coordinator; the tech tree thread owns the fix. The playtest zip is built with those 6 files left out until then.
+- Not done: the adjusted vanilla dragon (fireballs with riders, charges, lightning on crystal break, boss bar behaviour) from `docs/NIGHTMARE_DATA.md`.

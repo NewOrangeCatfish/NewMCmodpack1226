@@ -49,6 +49,10 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class EndFightController {
     /** Persistent-data key on a trial dragon: the {@link Element} name. */
     public static final String TAG = "btcf_trial_element";
+    /** Scoreboard tag on every trial dragon: {@code /kill @e[tag=btcf_trial]}. */
+    public static final String KILL_TAG = "btcf_trial";
+    private static final double CRYSTAL_RANGE = 32;
+    private static final int CRYSTAL_HEAL_PER_STEP = 2; // vanilla: 1 HP per 10 ticks while a crystal is in range; a step is 20 ticks
     private static final java.util.UUID HEALTH_MODIFIER = UUID.fromString("5b3f7f64-0b0e-4a43-9d6e-3a9a0e1c1001");
     /** Ice and Fire stage 5 starts at age day 100; 125 days is the middle of the stage (ran: 500 max health). */
     private static final int STAGE_FIVE_AGE_TICKS = 125 * 24000;
@@ -124,11 +128,42 @@ public final class EndFightController {
             }
             return;
         }
+        registerKill(level, dead);
+    }
+
+    /**
+     * {@code /kill} removes a mob with reason KILLED without a death event (ran: the three real dragons were gone and the
+     * trial stayed in ELEMENTAL), so a tracked trial dragon that leaves the level that way counts as killed too.
+     */
+    @SubscribeEvent
+    public static void onLeave(net.minecraftforge.event.entity.EntityLeaveLevelEvent e) {
+        if (e.getLevel().isClientSide() || !(e.getLevel() instanceof ServerLevel level) || level.getServer() == null) {
+            return;
+        }
+        if (e.getEntity().getRemovalReason() != Entity.RemovalReason.KILLED) {
+            return;
+        }
+        if (e.getEntity() instanceof EnderDragon) {
+            EndFightData data = EndFightData.get(level.getServer());
+            if (data.machine().phase() == EndFightPhase.EMPEROR) {
+                data.machine().emperorKilled();
+                data.setDirty();
+            }
+            return;
+        }
+        registerKill(level, e.getEntity());
+    }
+
+    /** Counts a trial dragon once: it must still be the tracked one. */
+    private static void registerKill(ServerLevel level, Entity dead) {
         Element el = elementOf(dead);
         if (el == null) {
             return;
         }
         EndFightData data = EndFightData.get(level.getServer());
+        if (!dead.getUUID().equals(data.dragons().get(el))) {
+            return;
+        }
         Command c = data.machine().killed(el);
         data.dragons().remove(el);
         removeBar(el);
@@ -211,8 +246,12 @@ public final class EndFightController {
             case START_INTERLUDE -> {
                 tell(end, "btcf.endfight.interlude");
                 end.playSound(null, 0, 100, 0, SoundEvents.ENDER_DRAGON_DEATH, SoundSource.HOSTILE, 8.0F, 1.0F);
+                clearBeams(end);
             }
-            case RELEASE_EMPEROR -> tell(end, "btcf.endfight.emperor");
+            case RELEASE_EMPEROR -> {
+                tell(end, "btcf.endfight.emperor");
+                spawnExtraCrystals(end, BtcfConfig.endfightExtraCrystals());
+            }
             case RESET_TRIAL -> {
                 for (Element el : Element.values()) {
                     Entity living = livingTrialDragon(end, data, el);
@@ -222,6 +261,7 @@ public final class EndFightController {
                     removeBar(el);
                 }
                 data.dragons().clear();
+                clearBeams(end);
             }
         }
     }
@@ -246,11 +286,12 @@ public final class EndFightController {
                     mob.setTarget(nearest);
                 }
                 if (mob.position().horizontalDistanceSqr() > LEASH_RADIUS * LEASH_RADIUS) {
-                    Vec3 p = ringPoint(el, centerOf(players));
+                    Vec3 p = freePoint(end, el, centerOf(players));
                     mob.teleportTo(p.x, p.y, p.z);
                 }
             }
             if (living instanceof LivingEntity l) {
+                healFromCrystals(end, l);
                 ServerBossEvent bar = BARS.computeIfAbsent(el, EndFightController::newBar);
                 bar.setProgress(Math.max(0f, Math.min(1f, l.getHealth() / l.getMaxHealth())));
                 for (Player p : players) {
@@ -319,6 +360,91 @@ public final class EndFightController {
         return new Vec3(center.x + RING_RADIUS * Math.cos(a), y, center.z + RING_RADIUS * Math.sin(a));
     }
 
+    /** End crystals heal a dragon like they heal the vanilla one: 1 HP per 10 ticks while one is within 32 blocks. */
+    private static void healFromCrystals(ServerLevel end, LivingEntity dragon) {
+        net.minecraft.world.entity.boss.enderdragon.EndCrystal best = null;
+        double bestD = Double.MAX_VALUE;
+        for (var c : end.getEntitiesOfClass(net.minecraft.world.entity.boss.enderdragon.EndCrystal.class,
+                dragon.getBoundingBox().inflate(CRYSTAL_RANGE))) {
+            double d = c.distanceToSqr(dragon);
+            if (c.isAlive() && d < bestD) {
+                bestD = d;
+                best = c;
+            }
+        }
+        if (best == null) {
+            return;
+        }
+        best.setBeamTarget(dragon.blockPosition());
+        if (dragon.getHealth() < dragon.getMaxHealth()) {
+            dragon.heal(CRYSTAL_HEAL_PER_STEP);
+        }
+    }
+
+    /** Nightmare Mode's End has about 20 crystals at random heights, not only the 10 on the pillars (docs/NIGHTMARE_DATA.md). */
+    public static int spawnExtraCrystals(ServerLevel end, int count) {
+        int placed = 0;
+        for (int attempt = 0; attempt < count * 12 && placed < count; attempt++) {
+            double a = end.random.nextDouble() * Math.PI * 2;
+            double r = 15 + end.random.nextDouble() * 85;
+            net.minecraft.core.BlockPos pos = net.minecraft.core.BlockPos.containing(Math.cos(a) * r, 70 + end.random.nextInt(31), Math.sin(a) * r);
+            if (!end.isPositionEntityTicking(pos) || !end.getBlockState(pos).isAir()) {
+                continue;
+            }
+            var crystal = EntityType.END_CRYSTAL.create(end);
+            if (crystal == null) {
+                return placed;
+            }
+            crystal.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0, 0);
+            crystal.setShowBottom(false);
+            if (end.addFreshEntity(crystal)) {
+                placed++;
+            }
+        }
+        return placed;
+    }
+
+    /** Removes the trial boss bars (used by the operator command). */
+    public static void clearBars() {
+        for (Element el : Element.values()) {
+            removeBar(el);
+        }
+    }
+
+    /** Takes the crystal beams away once the dragons are gone. */
+    private static void clearBeams(ServerLevel end) {
+        for (var c : end.getEntities(EntityType.END_CRYSTAL, c -> c.getBeamTarget() != null)) {
+            c.setBeamTarget(null);
+        }
+    }
+
+    /**
+     * A spawn point near {@link #ringPoint} whose surroundings are free of blocks. Tries other angles, radii and heights;
+     * obsidian pillars reach y 103 at radius 42 (ran: a dragon spawned inside one and could not move).
+     */
+    public static Vec3 freePoint(ServerLevel end, Element el, Vec3 center) {
+        double base = el.ordinal() * (2 * Math.PI / Element.values().length);
+        double[] radii = {RING_RADIUS, RING_RADIUS + 15, RING_RADIUS - 12};
+        double[] lifts = {30, 45, 60};
+        for (double lift : lifts) {
+            for (double r : radii) {
+                for (int i = 0; i < 12; i++) {
+                    double off = (i % 2 == 0 ? 1 : -1) * Math.toRadians(25.0 * ((i + 1) / 2));
+                    double a = base + off;
+                    double y = Math.max(RING_MIN_Y, Math.min(RING_MAX_Y + 30, center.y + lift));
+                    Vec3 p = new Vec3(center.x + r * Math.cos(a), y, center.z + r * Math.sin(a));
+                    net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(p, p).inflate(5);
+                    if (end.hasChunksAt(net.minecraft.core.BlockPos.containing(p), net.minecraft.core.BlockPos.containing(p))
+                            && end.noCollision(box)) {
+                        return p;
+                    }
+                }
+            }
+        }
+        Vec3 r = ringPoint(el, center);
+        return new Vec3(r.x, RING_MAX_Y + 30, r.z);
+    }
+
     /** Middle of the players, or the island centre when there are none. */
     public static Vec3 centerOf(List<? extends Player> players) {
         if (players.isEmpty()) {
@@ -347,8 +473,10 @@ public final class EndFightController {
         CompoundTag tag = dragon.saveWithoutId(new CompoundTag());
         tag.putInt("AgeTicks", STAGE_FIVE_AGE_TICKS);
         tag.putBoolean("AgingDisabled", true);
+        tag.putString("Variant", el.variant());
         dragon.load(tag);
-        Vec3 p = ringPoint(el, center);
+        dragon.addTag(KILL_TAG);
+        Vec3 p = freePoint(end, el, center);
         dragon.moveTo(p.x, p.y, p.z, (float) (el.ordinal() * 120.0), 0);
         dragon.getPersistentData().putString(TAG, el.name());
         if (dragon instanceof Mob mob) {
