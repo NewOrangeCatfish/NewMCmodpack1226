@@ -35,6 +35,7 @@ public final class BtcfCommands {
         d.register(Commands.literal("difficulty")
                 .requires(s -> s.hasPermission(2))
                 .executes(BtcfCommands::showDifficulty)
+                .then(Commands.literal("lock").executes(BtcfCommands::lockDifficulty))
                 .then(Commands.argument("mode", StringArgumentType.greedyString())
                         .suggests((ctx, b) -> {
                             for (String s : suggestions()) {
@@ -86,8 +87,24 @@ public final class BtcfCommands {
         return 1;
     }
 
+    /** BTW's difficulty lock is the world's lock flag (the lock button and this command set the same one). */
+    public static boolean isLocked(net.minecraft.server.MinecraftServer server) {
+        return server.getWorldData().isDifficultyLocked();
+    }
+
+    private static int lockDifficulty(CommandContext<CommandSourceStack> ctx) {
+        CommandSourceStack src = ctx.getSource();
+        src.getServer().setDifficultyLocked(true);
+        src.sendSuccess(() -> Component.translatable("commands.difficulty.locked"), true);
+        return 1;
+    }
+
     private static int setDifficulty(CommandContext<CommandSourceStack> ctx, String text) {
         CommandSourceStack src = ctx.getSource();
+        if (isLocked(src.getServer())) {
+            src.sendFailure(Component.translatable("commands.difficulty.is_locked"));
+            return 0;
+        }
         // Vanilla names still work: they set the vanilla world difficulty (peaceful, easy, normal, hard).
         Difficulty vanilla = Difficulty.byName(text.toLowerCase());
         if (vanilla != null && DifficultyModes.get().find(text) == null) {
