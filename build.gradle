@@ -109,6 +109,11 @@ dependencies {
     // Not on the dev runtime classpath: JEI 15.75 needs a second mod (mezz_config) and the headless GameTest run failed
     // without it (ran). To see JEI in a dev client, put the JEI and mezz_config jars into run/mods by hand.
     compileOnly renamer.dependency('maven.modrinth:jei:8v3RFqan')
+    // Tinkers' Construct and Mantle (owner tech tree, docs/TINKERS_JAVA.md): compileOnly, never bundled, never on the dev runtime
+    // classpath. Every class that names them lives in package btcf.tinkers and loads only behind ModList.isLoaded("tconstruct").
+    // modmaven.dev has no 1.20.1 build of Tinkers, so they come from the Modrinth maven (rxIIYO6c = Tinkers 3.12.1.231, Cg6Uc79H = Mantle 1.11.128).
+    compileOnly renamer.dependency('maven.modrinth:Cg6Uc79H:1.11.128')
+    compileOnly renamer.dependency('maven.modrinth:rxIIYO6c:3.12.1.231')
     // Create 6.0.x for 1.20.1, compile only: btcf.create.* is the only code that touches it and loads only behind ModList.isLoaded.
     createRaw 'com.simibubi.create:create-1.20.1:6.0.6-205:all@jar'
     compileOnly fileTree(layout.buildDirectory.dir('createlibs')) { include '*.jar'; builtBy tasks.named('extractCreateLibs') }

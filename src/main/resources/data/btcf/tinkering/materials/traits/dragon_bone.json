@@ -1,0 +1,26 @@
+{
+  "condition": {
+    "type": "forge:mod_loaded",
+    "modid": "iceandfire"
+  },
+  "default": [
+    {
+      "level": 1,
+      "name": "tconstruct:pierce"
+    }
+  ],
+  "perStat": {
+    "tconstruct:ammo": [
+      {
+        "level": 1,
+        "name": "tconstruct:spike"
+      }
+    ],
+    "tconstruct:armor": [
+      {
+        "level": 1,
+        "name": "tconstruct:piercing_guard"
+      }
+    ]
+  }
+}

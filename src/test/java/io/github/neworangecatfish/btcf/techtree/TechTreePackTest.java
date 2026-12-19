@@ -157,8 +157,9 @@ class TechTreePackTest {
         }
         assertEquals(3, json(PACK.resolve("data/tconstruct/recipes/tools/modifiers/upgrade/emerald.json"))
                 .getAsJsonArray("inputs").get(0).getAsJsonObject().get("amount_needed").getAsInt());
-        // wood has no head stats, copper and cactus are not craftable
-        assertFalse(json(PACK.resolve("data/tconstruct/tinkering/materials/stats/wood.json")).getAsJsonObject("stats").has("tconstruct:head"));
+        // wood has no head stats (Tinkers merges stat files key by key, so the head must be an explicit null), copper and cactus are not craftable
+        JsonObject woodStats = json(PACK.resolve("data/tconstruct/tinkering/materials/stats/wood.json")).getAsJsonObject("stats");
+        assertTrue(woodStats.has("tconstruct:head") && woodStats.get("tconstruct:head").isJsonNull(), "a null removes the merged wood head stats");
         assertFalse(json(PACK.resolve("data/tconstruct/tinkering/materials/definition/copper.json")).get("craftable").getAsBoolean());
         assertFalse(json(PACK.resolve("data/tconstruct/tinkering/materials/definition/cactus.json")).get("craftable").getAsBoolean());
         // dragon lairs (Ice and Fire CE structure sets) wait for the Ender Dragon
