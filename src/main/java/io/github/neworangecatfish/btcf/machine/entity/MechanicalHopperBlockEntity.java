@@ -299,6 +299,14 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
             }
             return;
         }
+        if (level.getBlockEntity(below) instanceof io.github.neworangecatfish.btcf.endgame.vessel.ArcaneVesselBlockEntity vessel) {
+            // BTW attemptToEjectXPIntoArcaneVessel: regular experience goes into the vessel below (20 points a step) unless it is
+            // being turned by a mechanical power source. The vessel keeps dragon xp apart, a hopper never carries it.
+            boolean vesselPowered = io.github.neworangecatfish.btcf.power.MechPower.isPowered(level, below, level.getBlockState(below));
+            xp -= vessel.insertRegularXp(unit, vesselPowered);
+            setChanged();
+            return;
+        }
         if (level.getBlockState(below).getCollisionShape(level, below).isEmpty()) {
             xp -= unit;
             level.addFreshEntity(new ExperienceOrb(level, pos.getX() + 0.5, pos.getY() - 0.3, pos.getZ() + 0.5, unit));
@@ -314,7 +322,7 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
         }
         if (souls >= OVERLOAD_SOULS) {
             souls = 0;
-            HopperSouls.possess(server, pos, POSSESSION_ON_OVERLOAD, POSSESSION_RADIUS);
+            HopperSouls.possessOnExplosion(server, pos, POSSESSION_ON_OVERLOAD, POSSESSION_RADIUS);
             server.destroyBlock(pos, true);
             return;
         }
@@ -336,7 +344,7 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
         souls += n;
         if (souls >= OVERLOAD_SOULS && level instanceof ServerLevel server) {
             souls = 0;
-            HopperSouls.possess(server, pos, POSSESSION_ON_OVERLOAD, POSSESSION_RADIUS);
+            HopperSouls.possessOnExplosion(server, pos, POSSESSION_ON_OVERLOAD, POSSESSION_RADIUS);
             server.destroyBlock(pos, true);
         }
     }

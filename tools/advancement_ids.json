@@ -1,3 +1,7 @@
 {
-  "BTWBlocks.chest": "minecraft:chest"
+  "BTWBlocks.chest": "minecraft:chest",
+  "BTWBlocks.idleLooseOven": "btcf:loose_oven",
+  "BTWBlocks.unlitCampfire": "btcf:campfire",
+  "BTWItems.windMill": "btcf:windmill",
+  "BTWItems.windMillBlade": "btcf:sail"
 }

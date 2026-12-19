@@ -65,6 +65,13 @@ for dp, _, fs in os.walk(os.path.join(ROOT, "src", "main", "java")):
             with open(os.path.join(dp, fn), encoding="utf-8") as f:
                 JAVA += f.read() + "\n"
 OVERRIDDEN = set(re.findall(r'overrideFactory\(\s*"([a-z0-9_]+)"', JAVA))
+# Items whose BTW class behaviour is ported: names given to BtcfItems.overrideFactory in these files (add a file here
+# when a thread ports item classes; the files must have GameTests).
+PORTED_ITEM_FILES = ["item/PrimitiveItems.java"]
+PORTED_ITEMS = set()
+for _f in PORTED_ITEM_FILES:
+    with open(os.path.join(ROOT, "src", "main", "java", "io", "github", "neworangecatfish", "btcf", _f), encoding="utf-8") as _h:
+        PORTED_ITEMS |= set(re.findall(r'BtcfItems\.overrideFactory\(\s*"([a-z0-9_]+)"', _h.read()))
 FIRED = set(re.findall(r'fire\w*\([^"\n]*?"([a-z_]+)"', JAVA))
 
 blocks_by_name = {b["name"]: b for b in spec_b["blocks"]}
@@ -190,6 +197,8 @@ def item_status(i):
     cls = (rec or {}).get("class", "")
     if i.get("todo"):
         return "wip", "spec todo"
+    if i["name"] in PORTED_ITEMS:
+        return "done", ""
     if cls and cls not in GENERIC_ITEM_CLASSES and not cls.startswith("ArmorItem") and not cls.startswith("class_"):
         return "wip", "BTW item behaviour (%s) not ported" % cls
     return "done", ""
