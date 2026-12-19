@@ -21,9 +21,15 @@ public final class VanillaBlockRules {
     /** @param hardness null = vanilla; @param wrongToolDrops the block has a loot table that decides by tool correctness */
     public record Rule(Float hardness, Float resistance, Integer level, boolean wrongToolDrops) {}
 
-    private static Map<Block, Rule> rules;
+    private static volatile Map<Block, Rule> rules;
 
-    private static synchronized Map<Block, Rule> rules() {
+    /** Called for every block break speed and drop check, so the built map is read without taking a lock. */
+    private static Map<Block, Rule> rules() {
+        Map<Block, Rule> built = rules;
+        return built != null ? built : build();
+    }
+
+    private static synchronized Map<Block, Rule> build() {
         if (rules == null) {
             Map<Block, Rule> m = new IdentityHashMap<>();
             try (Reader r = new InputStreamReader(VanillaBlockRules.class.getResourceAsStream("/btcf_data/vanilla_blocks.json"), StandardCharsets.UTF_8)) {
