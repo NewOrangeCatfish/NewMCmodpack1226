@@ -502,6 +502,7 @@ PORTED_AS = {
     "btw.block.tileentity.WickerBasketTileEntity": ("StorageBlockEntity", "storage"),
     "btw.block.tileentity.BarkBoxTileEntity": ("StorageBlockEntity", "storage"),
     "btw.block.tileentity.BasketTileEntity": ("StorageBlockEntity", "storage"),
+    "btw.block.tileentity.LoomTileEntity": ("LoomBlockEntity", "automation"),
     "btw.block.tileentity.CauldronTileEntity": ("CauldronBlockEntity", "cooking"),
     "btw.block.tileentity.CrucibleTileEntity": ("CrucibleBlockEntity", "cooking"),
     "btw.block.tileentity.CookingVesselTileEntity": ("VesselBlockEntity", "cooking"),
