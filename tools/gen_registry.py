@@ -1320,6 +1320,9 @@ def main():
     gen_log_models.main()
     import gen_automation_models
     gen_automation_models.main()
+    import gen_lava_models
+    tex.copy_blocks.update(gen_lava_models.OVERLAY_TEXTURES)
+    gen_lava_models.main()
 
     # ---- sounds
     sdirs = sorted({b["sound"]["btcf"] for b in blocks if "btcf" in b["sound"]})

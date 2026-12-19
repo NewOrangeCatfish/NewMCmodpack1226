@@ -1,7 +1,10 @@
 {
  "variants": {
-  "": {
+  "lava_cracks=false": {
    "model": "btcf:block/loose_deepslate_brick"
+  },
+  "lava_cracks=true": {
+   "model": "btcf:block/loose_deepslate_brick_lava"
   }
  }
 }
