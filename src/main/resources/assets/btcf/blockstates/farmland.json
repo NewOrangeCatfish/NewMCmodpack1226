@@ -1,7 +1,10 @@
 {
  "variants": {
-  "": {
-   "model": "btcf:block/farmland"
+  "hydrated=false": {
+   "model": "btcf:block/farmland_dry"
+  },
+  "hydrated=true": {
+   "model": "btcf:block/farmland_wet"
   }
  }
 }
