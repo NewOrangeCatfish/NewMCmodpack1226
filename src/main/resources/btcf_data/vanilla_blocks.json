@@ -79,6 +79,18 @@
    "level": null,
    "wrongToolDrops": false
   },
+  "minecraft:cobbled_deepslate": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:cobblestone": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
   "minecraft:cracked_stone_bricks": {
    "hardness": 2.25,
    "resistance": null,
@@ -187,6 +199,12 @@
    "level": 2,
    "wrongToolDrops": true
   },
+  "minecraft:mossy_cobblestone": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
   "minecraft:mossy_stone_bricks": {
    "hardness": 2.25,
    "resistance": null,
@@ -204,6 +222,12 @@
    "resistance": null,
    "level": null,
    "wrongToolDrops": true
+  },
+  "minecraft:nether_quartz_ore": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": false
   },
   "minecraft:netherrack": {
    "hardness": 0.6,

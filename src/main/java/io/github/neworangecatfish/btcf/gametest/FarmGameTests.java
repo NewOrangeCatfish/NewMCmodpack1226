@@ -620,18 +620,18 @@ public class FarmGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", timeoutTicks = 200)
     public static void melonWithNothingUnderItFalls(GameTestHelper h) {
         BlockPos at = new BlockPos(2, 5, 2);
         BlockPos floor = new BlockPos(2, 1, 2);
         h.setBlock(floor, Blocks.STONE);
         h.setBlock(at, Blocks.MELON);
         io.github.neworangecatfish.btcf.farm.MelonFall.check(h.getLevel(), h.absolutePos(at));
-        h.runAfterDelay(40, () -> {
+        // wait for the landing instead of a fixed delay: a loaded server can take longer than 40 ticks (it failed once)
+        h.succeedWhen(() -> {
             h.assertBlock(at, b -> b == Blocks.AIR, "the melon left its place");
-            // it landed on the floor (4 blocks fall: never bursts) and is a melon again
+            // it landed on the floor (3 blocks fall: never bursts) and is a melon again
             h.assertBlock(floor.above(), b -> b == Blocks.MELON, "the melon landed on the floor");
-            h.succeed();
         });
     }
 

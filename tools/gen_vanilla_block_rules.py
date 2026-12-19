@@ -64,6 +64,13 @@ for s in ("stone_bricks", "mossy_stone_bricks", "cracked_stone_bricks", "chisele
 for p in ("piston", "sticky_piston", "piston_head"):
     rule(mc(p), hardness=0.5)
 rule(mc("enchanting_table"), level=3, drop="self")
+# BTW CobblestoneBlock.method_398 gives the loose block of the strata (stone: loose cobblestone, mid: loose cobbled deepslate); no bad-break parts (read)
+rule(mc("cobblestone"), drop=bt("loose_cobblestone"))
+rule(mc("cobbled_deepslate"), drop=bt("loose_cobbled_deepslate"))
+# BTW MossyCobblestoneBlock: harvest level 2 (iron), hardness 2.0 and resistance 10 x 0.6 = vanilla; the wrong tool drops 6 stone pieces (read)
+rule(mc("mossy_cobblestone"), level=2, drop="self", bad=[(bt("stone_piece"), 6)])
+# BTW NetherQuartzOreBlock setStrength(1.0), vanilla 3.0; resistance 5 x 0.6 = 3.0 = vanilla (read)
+rule(mc("nether_quartz_ore"), hardness=1.0)
 rule(mc("deepslate"), level=2)  # BTW mid strata stone (decision 4: vanilla deepslate); loot stays vanilla
 rule(mc("dirt"), drop=bt("loose_dirt"), bad=[(bt("dirt_pile"), 6)])
 rule(mc("grass_block"), drop=bt("loose_dirt"), bad=[(bt("dirt_pile"), 6)])

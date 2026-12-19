@@ -460,7 +460,9 @@ STRING_VANILLA_EQUIV = {"commands.setworldspawn.usage", "commands.setworldspawn.
                         "selectWorld.gameMode.survivalClassic.line3",
                         # BTW's Ctrl + right click "alternative use" is sneak + right click here (placed tools and buckets);
                         # the achievements key is vanilla's advancements key; vanilla has an armor attribute under the same name
-                        "key.special", "key.achievements", "attribute.name.generic.armor"}
+                        "key.special", "key.achievements", "attribute.name.generic.armor",
+                        # the End Game thread shows four more specific beacon respawn texts (block.btcf.beacon.respawn.*)
+                        "tile.beacon.invalid", "tile.beacon.unbound", "tile.beacon.unknown"}
 STRING_UNUSED = {"command.time.currentWorldTime", "command.time.totalWorldTime"}
 
 
@@ -475,7 +477,7 @@ def audit_strings():
             owner = "vanilla-changes"
         new, note = ("done", "") if present else ("missing", "string not in our lang file")
         if new == "missing" and key in STRING_VANILLA_EQUIV:
-            new, note = "ported-differently", "vanilla 1.20.1 has this command, name or menu entry under its own text (see STRING_VANILLA_EQUIV)"
+            new, note = "ported-differently", "ported under another key or by vanilla 1.20.1 itself (see STRING_VANILLA_EQUIV)"
         elif new == "missing" and key in STRING_UNUSED:
             new, note = "skip", "unused lang key in BTW (no reference in the decompiled source)"
         set_status("systems-strings", r, 0, new, note, "%s (%s)" % (text[:50], key), owner)
@@ -558,6 +560,14 @@ CLASS_RULES = [
 # BTW tile entity and container classes whose counterpart exists under another name: BTW class -> (our class, owner).
 # Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
 PORTED_AS = {
+    "btw.block.blocks.OvenBlock": ("OvenBlock", "cooking"),
+    "btw.block.blocks.PotatoBlock": ("FarmSetup", "blocks", "ported-differently", "vanilla potato crop with BTW's drops (nothing until grown, 1 potato and 1 in 3 a second) as a loot table; daily growth is not applied to potatoes"),
+    "btw.item.items.BucketItemMilk": ("FoodRules", "cooking", "ported-differently", "vanilla milk bucket; the BTW hunger points (6, 0.25) are added in FoodRules.drankMilk, chocolate milk (9) in ChocolateMilkBucketItem"),
+    "btw.item.items.EggItem": ("FoodRules", "cooking", "ported-differently", "vanilla egg (also stacks to 16 and is thrown); dispenser throw belongs to the block dispenser"),
+    "btw.item.items.MushroomSoupItem": ("FoodRules", "cooking", "ported-differently", "vanilla mushroom stew already leaves the bowl; the BTW points come from FoodTable"),
+    "btw.item.FoodValues": ("FoodTable", "cooking", "ported-differently", "data/food.json read by core/food/FoodTable"),
+    "btw.item.blockitems.PlanterBlockItem": ("PlanterBlock", "blocks", "ported-differently", "BTW's metadata item (old planter names) is not needed: every planter is its own block and item"),
+    "btw.item.blockitems.SaplingBlockItem": ("BtcfSaplingBlock", "blocks", "ported-differently", "BTW's metadata item (mature sapling name) is not needed: saplings are their own blocks"),
     "btw.block.blocks.WaterBlockFlowing": ("LavaFluidMixin", "blocks", "ported-differently", "vanilla water; BTW's class only changes the path-finding weight of water for mobs, and vanilla 1.20.1 path-finding already avoids water for land mobs (BlockPathTypes.WATER malus); nothing is ported (inferred, not played)"),
     "btw.block.blocks.WaterBlockStationary": ("LavaFluidMixin", "blocks", "ported-differently", "vanilla water; see WaterBlockFlowing"),
     "btw.block.blocks.BasketBlock": ("BasketBlock", "storage"),
@@ -574,7 +584,6 @@ PORTED_AS = {
     "btw.block.blocks.BedrockBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla bedrock (unbreakable, wither immune); nothing spawns on it (BedrockSpawnEvents)"),
     "btw.block.blocks.StructureVoidBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla bedrock stands in; BTW uses it as an unbreakable marker block"),
     "btw.block.blocks.BloodWoodLogBlock": ("BloodWoodLogBlock", "blocks", "ported-differently", "grow and can_grow block states replace the metadata; BTW's growth odds, the two-neighbour limit and the leaf wrap are ported; leaf decay is vanilla's (blood wood log is in the logs tag)"),
-    "btw.block.blocks.PotatoBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla potatoes with BTW's loot table (nothing until ripe, then 1 potato plus a 1 in 3 second); BTW's once-a-day growth is not ported to the vanilla potato"),
     "btw.block.blocks.MushroomBlockBrown": ("MushroomBlockMixin", "blocks", "ported-differently", "a mixin on vanilla mushrooms: on mycelium, 1 in 50 per random tick in the overworld grows a huge mushroom; BTW's dark-only spreading is not ported (vanilla spreading stays)"),
     "btw.block.blocks.PressurePlateBlockWood": ("BtcfBlocks", "blocks", "ported-differently", "vanilla wooden plates with the planks rule from tools/gen_vanilla_block_rules.py: harvest level 2 and 2 sawdust for the wrong tool"),
     "btw.block.blocks.PressurePlateBlockStone": ("BtcfBlocks", "blocks", "ported-differently", "vanilla stone plate; pickaxes are already the effective tool"),
@@ -604,6 +613,10 @@ PORTED_AS = {
     "btw.item.items.FishingRodItemBaited": ("BaitedHooks", "fishing", "ported-differently", "a mixin on FishingHook plus event handlers; the rod itself is a FishingRodItem"),
     "btw.block.blocks.SnowCoverBlock": ("SnowRework", "blocks", "ported-differently", "vanilla snow layers with a mixin (SnowLayerBlockMixin): melts one layer at a time, piles up to 8 layers with the steepness limit; deep snow slows, shovel peels a layer (SnowEvents). Collision boxes on resting ground cover and fire spread are not ported"),
     "btw.block.blocks.GourdBlock": ("GourdBlock", "blocks"),
+    "btw.block.blocks.BasketBlock": ("BasketBlock", "blocks"),
+    "btw.block.blocks.CobblestoneBlock": ("VanillaBlockRules", "blocks", "ported-differently", "vanilla cobblestone and cobbled deepslate drop the loose block of their strata (deep strata via gen_drops.py); mortar, infesting and mob spawner conversion are not ported"),
+    "btw.block.blocks.MossyCobblestoneBlock": ("VanillaBlockRules", "blocks", "ported-differently", "iron pickaxe harvest and 6 stone pieces on a bad break, per strata; the vanilla block keeps vanilla hardness"),
+    "btw.block.blocks.NetherQuartzOreBlock": ("VanillaBlockRules", "worldgen", "ported-differently", "vanilla nether quartz ore with BTW hardness 1.0"),
     "btw.block.blocks.PumpkinBlock": ("GourdBlock", "blocks"),
     "btw.block.blocks.IronOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla ore blocks keep vanilla behaviour; the BTW drop rule is in their loot tables (iron and gold give ore chunks) and the ore to rough stone conversion is OreConversion; chipping rough stone further is not ported"),
     "btw.block.blocks.GoldOreBlock": ("OreConversion", "worldgen", "ported-differently", "vanilla ore blocks keep vanilla behaviour; the BTW drop rule is in their loot tables (iron and gold give ore chunks) and the ore to rough stone conversion is OreConversion; chipping rough stone further is not ported"),

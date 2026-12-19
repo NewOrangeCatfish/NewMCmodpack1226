@@ -124,7 +124,7 @@ Grazing: animals now eat crops (`Grazing.isGrazableCrop`, small edit in the mobs
 ## Small leftover block rules (PR small-blocks, owner: blocks thread)
 
 - **Wooden pressure plates** (`tools/gen_vanilla_block_rules.py`, 11 woods): harvest level 2 like planks, 2 sawdust for the wrong tool. GameTest `woodPressurePlateNeedsTheRightToolElseSawdust`. Buttons are audit rows only: vanilla tags already make wood buttons axe blocks and stone buttons pickaxe blocks.
-- **Potatoes** (`data/minecraft/loot_tables/blocks/potatoes.json`): nothing until ripe, then 1 potato plus a 1 in 3 second one, no poisonous potato (BTW PotatoBlock). BTW's once-a-day growth is not ported to the vanilla potato (the btcf carrot has it); this is a known gap.
+- **Potatoes** (loot table landed on dev from the farming-audit thread, identical to what I wrote): nothing until ripe, then 1 potato plus a 1 in 3 second one, no poisonous potato (BTW PotatoBlock). BTW's once-a-day growth is not ported to the vanilla potato (the btcf carrot has it); this is a known gap.
 - **Bedrock** (`misc/BedrockSpawnEvents`): natural spawns on vanilla bedrock are denied (BTW canMobsSpawnOn false). Wither immunity is vanilla.
 - **Brown mushroom** (`mixin/MushroomBlockMixin`): on mycelium in the overworld, 1 in 50 per random tick grows a huge mushroom. BTW's dark-only spreading is not ported; vanilla spreading stays.
 - **Ash cover** (`misc/AshCoverBlock`, `tools/gen_misc_models.py`): a 2/16 layer with no collision, replaceable, falls apart without a solid top face below, rain washes it away on a random tick. Nothing places it yet (BTW's wood cinders do; the cooking thread owns those, `attemptToPlaceAt` is the hook).

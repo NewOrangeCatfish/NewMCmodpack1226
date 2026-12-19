@@ -89,7 +89,19 @@ def work_stump(wood):
     return out
 
 
+def smoldering_log():
+    """Smouldering log: the plain cube plus a slightly larger shell with the ember overlay, lit at full brightness (Forge face data)."""
+    def faces(tex, extra):
+        return {d: dict({"uv": [0, 0, 16, 16], "texture": tex}, **extra) for d in ("down", "up", "north", "south", "west", "east")}
+    glow = {"forge_data": {"block_light": 15, "sky_light": 15}}
+    return {"render_type": "minecraft:cutout",
+            "textures": {"all": "btcf:block/smouldering_log", "embers": "btcf:block/smouldering_log_embers_overlay", "particle": "btcf:block/smouldering_log"},
+            "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": faces("#all", {})},
+                         {"from": [-0.01, -0.01, -0.01], "to": [16.01, 16.01, 16.01], "faces": faces("#embers", glow)}]}
+
+
 def main():
+    write(os.path.join(RES, "models", "block", "smoldering_log.json"), smoldering_log())
     # work stumps (BTW WorkStumpBlock: four woods, finished flag)
     ws_variants = {}
     for i, w in enumerate(WOODS):

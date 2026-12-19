@@ -517,4 +517,103 @@ public class VanillaChangesGameTests {
         h.assertTrue(h.getBlockState(rel).getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("spruce_chewed_log"), "a spruce chewed stump, got " + h.getBlockState(rel));
         h.succeed();
     }
+
+    // ---- round 9: ash, hard landings, lightning ----
+
+    private static net.minecraft.world.entity.item.FallingBlockEntity dropFrom(GameTestHelper h, net.minecraft.core.BlockPos fromRel,
+            net.minecraft.world.level.block.state.BlockState state, int startHeightAboveLanding) {
+        var e = net.minecraft.world.entity.item.FallingBlockEntity.fall(h.getLevel(), h.absolutePos(fromRel), state);
+        e.setStartPos(h.absolutePos(fromRel).below(2).above(startHeightAboveLanding));
+        return e;
+    }
+
+    @GameTest(template = "arena")
+    public static void ashNeedsASturdyFloorHasNoCollisionAndGoesWhenTheFloorGoes(GameTestHelper h) {
+        var floor = new net.minecraft.core.BlockPos(3, 1, 3);
+        var ashPos = floor.above();
+        var level = h.getLevel();
+        h.setBlock(floor, net.minecraft.world.level.block.Blocks.STONE);
+        h.assertTrue(io.github.neworangecatfish.btcf.log.AshCoverBlock.attemptPlace(level, h.absolutePos(ashPos)), "ash goes on stone");
+        var ash = h.getBlockState(ashPos);
+        h.assertTrue(ash.getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("ash_cover_block"), "it is ash");
+        h.assertTrue(ash.getCollisionShape(level, h.absolutePos(ashPos)).isEmpty(), "no collision");
+        h.assertTrue(!io.github.neworangecatfish.btcf.log.AshCoverBlock.attemptPlace(level, h.absolutePos(ashPos)), "ash does not replace ash");
+        var hanging = new net.minecraft.core.BlockPos(5, 4, 5);
+        h.assertTrue(!io.github.neworangecatfish.btcf.log.AshCoverBlock.attemptPlace(level, h.absolutePos(hanging)), "no ash on air");
+        h.setBlock(floor, net.minecraft.world.level.block.Blocks.AIR);
+        h.assertTrue(h.getBlockState(ashPos).isAir(), "ash vanishes with its floor");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void landingCindersScatterAshInsteadOfStaying(GameTestHelper h) {
+        var floor = new net.minecraft.core.BlockPos(3, 1, 3);
+        var land = floor.above();
+        h.setBlock(floor, net.minecraft.world.level.block.Blocks.STONE);
+        var e = dropFrom(h, land.above(2), io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("wood_cinders").defaultBlockState(), 2);
+        h.succeedWhen(() -> {
+            h.assertTrue(e.isRemoved(), "the cinders have landed");
+            h.assertTrue(h.getBlockState(land).getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("ash_cover_block"),
+                    "ash lies where they landed, got " + h.getBlockState(land));
+        });
+    }
+
+    @GameTest(template = "arena")
+    public static void aLongFallExplodesASmolderingLogAndAShortOneDoesNot(GameTestHelper h) {
+        var log = io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("smoldering_log").defaultBlockState()
+                .setValue(io.github.neworangecatfish.btcf.log.SmolderingLogBlock.BURN, 1);
+        var far = new net.minecraft.core.BlockPos(1, 1, 1);
+        var near = new net.minecraft.core.BlockPos(5, 1, 5);
+        h.setBlock(far.below(), net.minecraft.world.level.block.Blocks.STONE); // landing spots are y 1 .. a stone floor under each
+        h.setBlock(near.below(), net.minecraft.world.level.block.Blocks.STONE);
+        var eFar = dropFrom(h, far.above(2), log, 12); // 12 blocks: always explodes
+        var eNear = dropFrom(h, near.above(2), log, 2);
+        h.succeedWhen(() -> {
+            h.assertTrue(eFar.isRemoved() && eNear.isRemoved(), "both have landed");
+            h.assertTrue(h.getBlockState(near).getBlock() == log.getBlock(), "a short fall keeps the log, got " + h.getBlockState(near));
+            h.assertTrue(h.getBlockState(far).getBlock() != log.getBlock(), "a long fall blew it up, got " + h.getBlockState(far));
+        });
+    }
+
+    private static net.minecraft.world.entity.LightningBolt bolt(GameTestHelper h, net.minecraft.core.BlockPos rel) {
+        var b = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(h.getLevel());
+        var abs = h.absolutePos(rel);
+        b.moveTo(abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5);
+        return b;
+    }
+
+    private static void tree(GameTestHelper h, net.minecraft.world.level.block.Block log) {
+        for (int y = 1; y <= 3; y++) h.setBlock(new net.minecraft.core.BlockPos(3, y, 3), log);
+        h.setBlock(new net.minecraft.core.BlockPos(3, 4, 3), net.minecraft.world.level.block.Blocks.OAK_LEAVES);
+        h.setBlock(new net.minecraft.core.BlockPos(3, 5, 3), net.minecraft.world.level.block.Blocks.OAK_LEAVES);
+    }
+
+    @GameTest(template = "arena")
+    public static void lightningOnACanopyBurnsTheTrunkToSmolderingLogs(GameTestHelper h) {
+        h.getLevel().getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOFIRETICK).set(true, h.getLevel().getServer());
+        tree(h, net.minecraft.world.level.block.Blocks.OAK_LOG);
+        var event = new net.minecraftforge.event.entity.EntityJoinLevelEvent(bolt(h, new net.minecraft.core.BlockPos(3, 6, 3)), h.getLevel());
+        io.github.neworangecatfish.btcf.log.LogLightning.onBoltJoins(event);
+        var smoulder = io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("smoldering_log");
+        for (int y = 1; y <= 3; y++) {
+            h.assertTrue(h.getBlockState(new net.minecraft.core.BlockPos(3, y, 3)).getBlock() == smoulder, "log at y " + y + " smoulders, got " + h.getBlockState(new net.minecraft.core.BlockPos(3, y, 3)));
+        }
+        for (int y = 4; y <= 5; y++) {
+            h.assertTrue(!h.getBlockState(new net.minecraft.core.BlockPos(3, y, 3)).is(net.minecraft.tags.BlockTags.LEAVES), "leaves at y " + y + " are burnt away");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void lightningLeavesJungleTreesAlone(GameTestHelper h) {
+        h.getLevel().getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOFIRETICK).set(true, h.getLevel().getServer());
+        tree(h, net.minecraft.world.level.block.Blocks.JUNGLE_LOG);
+        io.github.neworangecatfish.btcf.log.LogLightning.onBoltJoins(new net.minecraftforge.event.entity.EntityJoinLevelEvent(
+                bolt(h, new net.minecraft.core.BlockPos(3, 6, 3)), h.getLevel()));
+        for (int y = 1; y <= 3; y++) {
+            h.assertTrue(h.getBlockState(new net.minecraft.core.BlockPos(3, y, 3)).is(net.minecraft.world.level.block.Blocks.JUNGLE_LOG), "jungle log at y " + y + " stays");
+        }
+        h.assertTrue(h.getBlockState(new net.minecraft.core.BlockPos(3, 5, 3)).is(net.minecraft.tags.BlockTags.LEAVES), "its leaves stay");
+        h.succeed();
+    }
 }

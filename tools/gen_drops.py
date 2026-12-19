@@ -22,6 +22,8 @@ BAD_BREAK = {
     # stone
     "white_stone_block": [("white_stone", 5), ("gravel_pile", 1)],            # (read) 5 white stone, gravel count inferred
     "mossy_white_cobble": [("white_stone", 6)],                               # (read) x6
+    # (read) MossyCobblestoneBlock drops 6 stone pieces per strata; BTW piece = stone item with strata damage, mid strata = deepslate_piece (idmap)
+    "mossy_cobbled_deepslate": [("deepslate_piece", 6)], "deep_strata_mossy_cobblestone": [("deep_strata_stone_piece", 6)],
     "white_stone_slab": [("loose_white_cobble_slab", 1)],                      # (inferred) count
     "cobblestone_slab": [("loose_cobblestone_slab", 1)], "stone_slab": [("loose_cobblestone_slab", 1)],
     "stone_brick_slab": [("loose_stone_brick_slab", 1)],
@@ -106,7 +108,7 @@ UNFIRED_AXIS_ELEMENTS = {
 }
 
 NOTHING_PREFIX = "infested_"
-NOTHING = {"flaming_ladder", "milk_fluid", "chocolate_milk_fluid", "charred_stump", "nether_groth"}  # BTW LadderBlockFlaming, the milk puddles, charred stumps and Groth drop nothing
+NOTHING = {"flaming_ladder", "milk_fluid", "chocolate_milk_fluid", "charred_stump", "nether_groth", "ash_cover_block"}  # BTW LadderBlockFlaming, the milk puddles, charred stumps, ash and Groth drop nothing
 
 
 def bad_break_for(name, spec):
@@ -138,7 +140,8 @@ SINGLE_PLANTS = {"hemp_crop": {"tex": "hemp_top", "drops": [("hemp", 1, None), (
 
 # farmland drops loose dirt with the right tool (BTW), dirt piles otherwise
 DROP_ITEM_OVERRIDE = {"farmland": "loose_dirt", "fertilized_farmland": "loose_dirt", "legacy_fertilized_farmland": "loose_dirt",
-                      "sparse_mycelium": "minecraft:dirt"}  # BTW sparse mycelium drops plain dirt
+                      "sparse_mycelium": "minecraft:dirt",
+                      "deep_strata_cobblestone": "loose_deep_strata_cobblestone"}  # BTW CobblestoneBlock drops the loose block of its strata  # BTW sparse mycelium drops plain dirt
 
 # saplings (BTW SaplingBlock): 8 growth stages shown with 4 textures, always drop themselves (also when young)
 _SAPLING_STAGE_TEX = [0, 0, 0, 1, 1, 2, 2, 3]
