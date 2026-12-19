@@ -44,7 +44,14 @@ public final class HeatRecipes {
 
     public static Optional<VesselMatch> findVessel(Level level, BulkSystem system, List<ItemStack> contents) {
         for (VesselRecipe r : local(system)) if (r.matches(contents)) return Optional.of(r);
-        return BtcfRecipes.findBulk(level, system, contents).map(r -> new VesselMatch() {
+        boolean nightmare = system == BulkSystem.STOKED_CRUCIBLE && io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled();
+        if (nightmare) {
+            Optional<VesselMatch> nm = io.github.neworangecatfish.btcf.nightmare.NightmareRecipes.find(contents);
+            if (nm.isPresent()) return nm;
+        }
+        return BtcfRecipes.findBulk(level, system, contents)
+                .filter(r -> !nightmare || !io.github.neworangecatfish.btcf.nightmare.NightmareRecipes.removed(contents, r.outputs()))
+                .map(r -> new VesselMatch() {
             @Override public List<ItemStack> outputs() { return r.outputs(); }
             @Override public boolean consume(List<ItemStack> c) { return r.consume(c); }
         });

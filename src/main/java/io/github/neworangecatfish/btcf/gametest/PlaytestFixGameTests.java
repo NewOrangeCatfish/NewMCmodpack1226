@@ -142,11 +142,11 @@ public class PlaytestFixGameTests {
                 .thenSucceed();
     }
 
-    /** The real goal: a zombie near its target hops. Uses a batch of its own because it keeps Nightmare Mode on for several ticks. */
+    /** The real goal: a zombie near its target hops. Uses a batch of its own (and the creeper test another) because each forces Nightmare Mode on for several ticks and resets it when done. */
     @GameTest(template = "empty", batch = "playtestFixNightmare", timeoutTicks = 300)
     public static void realZombieLungesWithItsGoal(GameTestHelper h) {
         NightmareState.forceEnabled(true);
-        var p = realPlayer(h, 4);
+        var p = realPlayer(h, 6); // 5 blocks away, inside the lunge range but far enough that the zombie walks for a while with a path
         Zombie z = h.spawn(EntityType.ZOMBIE, POS);
         z.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
         z.setTarget(p);
@@ -165,7 +165,7 @@ public class PlaytestFixGameTests {
                 .thenSucceed();
     }
 
-    @GameTest(template = "empty", batch = "playtestFixNightmare", timeoutTicks = 300)
+    @GameTest(template = "empty", batch = "playtestFixNightmareCreeper", timeoutTicks = 300)
     public static void realCreeperLeapsWithItsGoal(GameTestHelper h) {
         NightmareState.forceEnabled(true);
         var p = realPlayer(h, 5);
