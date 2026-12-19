@@ -1192,6 +1192,7 @@
   "message.death.newSpawn": "You have been cast to the winds...",
   "message.death.newSpawnNearPlayers": "You have been cast to the winds, but someone seems to be near...",
   "message.death.oldSpawn": "This area feels familiar...",
+  "options.borderlessFullscreen": "Borderless Fullscreen",
   "options.lock_difficulty": "Lock difficulty?",
   "options.lock_difficulty.warning": "This cannot be undone. The world's difficulty will stay as it is for good.",
   "selectWorld.difficulty": "Difficulty",

@@ -113,11 +113,20 @@ M4 "missing" is now 0 (ran: `docs/GAPS.md` has no M4 missing section; it was 16 
 - **Mining charge gravel** (PR 127): cobblestone, loose cobblestone and white cobblestone of every strata give one gravel instead of cobblestone (tag
   `btcf:mining_charge_gravel`). Everything else keeps its normal loot. (ran: 1 GameTest)
 
+## Round 4: ore chunks and lightning (PR 130, 133)
+
+- **Ore chunk drop rule** (PR 130): iron and gold ore (vanilla, deepslate and deep strata) drop `iron_ore_chunk` / `gold_ore_chunk` instead of raw metal; silk touch and
+  the fortune bonus stay. The `mine_iron_ore` advancement already asked for the chunk, so it could not be earned before. A mining charge uses the same loot table.
+  Loot tables come from `tools/gen_strata_data.py`. Coal, diamond, emerald, lapis, redstone and copper are unchanged. BTW's chisel and stone pick conversion of ore into
+  rough stone is not ported. (ran: 4 GameTests)
+- **Lightning rod draws lightning** (PR 133): a bolt created within 128 blocks sideways of a rod that sees the sky moves to the nearest rod (`LightningRods`, positions in
+  per-level saved data). The range and nearest-first rule are a guess from the vanilla rod; BTW does it in patched vanilla code. (ran: 3 GameTests; inferred rule)
+- M4 has no `missing` rows and the only `wip` rows the audit assigns to M4 are the two pumpkins, which the farm thread already ported (`farm/GourdBlock`, FarmGameTests);
+  `PumpkinBlock` is now mapped to it. The carved pumpkin's facing is not done.
+
 ### Not done, and why
 
-- `dropItemsOnDestroyedByMiningCharge` for ores: BTW ores drop ore chunks, ours drop what the worldgen thread's loot tables say (raw iron). Left to the ore drop rule, so a
-  charge and a pickaxe stay consistent. (inferred)
 - Advancement hooks `entity_eaten_by_block_dispenser` and `toss_the_milk`: BTW fires them from patched vanilla code that is not in the CE sources, so the trigger
   condition is not known. `fertilize_nether_plant`, `anger_pigmen_with_plants` and `boat_with_sail` were wired by other threads. `poke_companion` is mine, done. (unknown)
-- Lightning rod redirecting lightning, the mining charge TNT flash overlay, loom and pump differences listed above, a real client look at the new models. (unknown)
+- The mining charge TNT flash overlay, loom and pump differences listed above, a real client look at the new models. (unknown)
 - All of it is `needs-playtest` for look and feel: no client was ever run.
