@@ -63,12 +63,18 @@ public class BtcfFoodData extends FoodData {
         HungerModel.Result r = data.hunger.tick(new HungerModel.Input(peaceful, regen, player.getHealth(),
                 player.getMaxHealth(), mode.getDouble(DifficultyMode.HEALTH_REGEN_DELAY_MULTIPLIER),
                 !player.getAbilities().invulnerable));
-        if (r.heal() > 0f) {
+        if (r.heal() > 0f && !sleepsWhereHealingIsBlocked(player)) {
             player.heal(r.heal());
         }
         if (r.starveDamage() > 0f) {
             player.hurt(player.damageSources().starve(), r.starveDamage());
         }
+    }
+
+    /** BTW: a sleeper in a bedroll (or in anything that is not a bed) does not regenerate. */
+    public static boolean sleepsWhereHealingIsBlocked(Player player) {
+        return player.getSleepingPos().filter(p -> io.github.neworangecatfish.btcf.bedroll.BedrollBlock
+                .blocksHealing(player.level().getBlockState(p))).isPresent();
     }
 
     /** The vanilla save tags are still written (in vanilla scale) so a world stays readable without the mod. */

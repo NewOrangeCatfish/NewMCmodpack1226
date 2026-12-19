@@ -257,4 +257,40 @@ public class ExtrasGameTests {
         h.assertTrue(!again.useOn(side).consumesAction() && again.getCount() == 1, "no room for any picture on a one block wall");
         h.succeed();
     }
+
+    @GameTest(template = "arena")
+    public static void bedsDropTheirPartsAndABedrollBlocksHealing(GameTestHelper h) {
+        var level = h.getLevel();
+        BlockPos rel = new BlockPos(3, 1, 3);
+        var head = Blocks.WHITE_BED.defaultBlockState().setValue(net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD);
+        var foot = head.setValue(net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.FOOT);
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, Vec3.atCenterOf(h.absolutePos(rel)))
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, ItemStack.EMPTY);
+        var drops = head.getDrops(params);
+        int dust = 0, sticks = 0, padding = 0;
+        for (ItemStack d : drops) {
+            if (d.is(io.github.neworangecatfish.btcf.power.PowerRegistry.SAW_DUST.get())) dust += d.getCount();
+            else if (d.is(net.minecraft.world.item.Items.STICK)) sticks += d.getCount();
+            else if (d.is(BtcfItems.get("padding"))) padding += d.getCount();
+            else h.fail("unexpected drop " + d);
+        }
+        h.assertTrue(dust == 3 && sticks == 1 && padding == 2, "a bed drops 3 saw dust, 1 stick, 2 padding, got " + drops);
+        h.assertTrue(foot.getDrops(params).isEmpty(), "only the head pays out (the other half breaks with it)");
+        // healing in bed: a bedroll blocks it, a real bed does not
+        h.assertTrue(io.github.neworangecatfish.btcf.bedroll.BedrollBlock.blocksHealing(io.github.neworangecatfish.btcf.bedroll.BedrollRegistry.BEDROLL.get().defaultBlockState()), "bedroll blocks healing");
+        h.assertTrue(!io.github.neworangecatfish.btcf.bedroll.BedrollBlock.blocksHealing(head), "a bed does not");
+        h.assertTrue(io.github.neworangecatfish.btcf.bedroll.BedrollBlock.blocksHealing(Blocks.STONE.defaultBlockState()), "a sleeper in anything else does not heal either");
+        Player p = h.makeMockPlayer();
+        h.assertTrue(!io.github.neworangecatfish.btcf.player.BtcfFoodData.sleepsWhereHealingIsBlocked(p), "an awake player is not blocked");
+        h.setBlock(rel, io.github.neworangecatfish.btcf.bedroll.BedrollRegistry.BEDROLL.get().defaultBlockState());
+        p.startSleeping(h.absolutePos(rel));
+        h.assertTrue(io.github.neworangecatfish.btcf.player.BtcfFoodData.sleepsWhereHealingIsBlocked(p), "asleep in a bedroll: no healing");
+        p.stopSleeping();
+        h.setBlock(rel, head);
+        p.startSleeping(h.absolutePos(rel));
+        h.assertTrue(!io.github.neworangecatfish.btcf.player.BtcfFoodData.sleepsWhereHealingIsBlocked(p), "asleep in a bed: healing");
+        p.stopSleeping();
+        h.succeed();
+    }
 }
