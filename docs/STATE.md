@@ -220,3 +220,4 @@ M4 missing classes 60 to 0 (PR 63, 68, 76, 77, 85, 95, 106 on dev): hamper, wick
 
 Round 7 (cooking thread): stump leftovers merged (PR 103: work stump per wood, charred stump, fire spread, hitboxes follow joins). Review for client/server separation: new `SideSeparationTest` (constant-pool scan of all classes, mixin client list, client-only event subscribers) passes on dev, packets and mixin lists read ok, no data errors in the GameTest server log. Real production server boot not done (EULA). (ran)
 
+Create-world difficulty (recipes thread, 2026-12-19): Difficulty button on the create-world screen hands the picked BTW mode to the new world (`WorldCreationChoice`, `DifficultyData.create`), `/difficulty` prints its usage on a bad mode, audit strings classified. `docs/REVIEW.md` added for the owner's morning review. (ran JUnit and GameTests; button not seen in a client)

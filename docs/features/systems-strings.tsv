@@ -8,7 +8,7 @@ done	Container	container.fcHamper	Hamper
 done	Container	container.fcMillStone	Millstone
 done	Entities	entity.fcDireWolf.name	The Beast
 done	Entities	entity.fcJungleSpider.name	Jungle Spider
-missing	Entities	entity.WitherSkeleton.name	Wither Skeleton
+ported-differently	Entities	entity.WitherSkeleton.name	Wither Skeleton
 done	Entities	entity.addonVillagerFarmer.name	Farmer
 done	Entities	entity.addonVillagerBlacksmith.name	Blacksmith
 done	Entities	entity.addonVillagerButcher.name	Butcher
@@ -64,18 +64,18 @@ done	Status effects	status.fat.plump	Plump
 done	Status effects	status.fat.chubby	Chubby
 done	Status effects	status.fat.fat	Fat
 done	Status effects	status.fat.obese	Obese
-missing	Commands	commands.difficulty.usage	/difficulty [new difficulty]
+done	Commands	commands.difficulty.usage	/difficulty [new difficulty]
 done	Commands	commands.difficulty.unknown	Unrecognized difficulty mode
 done	Commands	commands.difficulty.current	Current difficulty mode is
 done	Commands	commands.difficulty.set	Set difficulty mode to
 done	Commands	commands.global.usage	/g or /global <your message ...>
 done	Commands	command.serverLoc.current	Current Location
 done	Commands	command.serverLoc.usage	/loc
-missing	Commands	command.time.currentWorldTime	Current Overworld Time
-missing	Commands	command.time.totalWorldTime	Total Overworld Time
-missing	Commands	commands.setworldspawn.usage	/setworldspawn OR /setworldspawn <x> <y> <z>
-missing	Commands	commands.setworldspawn.success	Set the world spawn point to (%d, %d, %d)
-missing	Menu strings	selectWorld.difficulty	Difficulty
+skip	Commands	command.time.currentWorldTime	Current Overworld Time
+skip	Commands	command.time.totalWorldTime	Total Overworld Time
+ported-differently	Commands	commands.setworldspawn.usage	/setworldspawn OR /setworldspawn <x> <y> <z>
+ported-differently	Commands	commands.setworldspawn.success	Set the world spawn point to (%d, %d, %d)
+done	Menu strings	selectWorld.difficulty	Difficulty
 missing	Menu strings	selectWorld.gameMode	Mode:
 missing	Menu strings	selectWorld.gameMode.survival	Hardcore Survival
 missing	Menu strings	selectWorld.gameMode.survival.line1	Respawn in a random area
@@ -95,21 +95,21 @@ missing	Menu strings	options.lock_difficulty.warning	Are you sure you want to lo
 missing	Menu strings	options.borderlessFullscreen	Borderless Fullscreen
 done	Menu strings	difficulty.btw.standard.name	Standard
 done	Menu strings	difficulty.btw.standard.description	The standard experience.
-missing	Menu strings	difficulty.btw.standard.description2	Recommended for those looking
-missing	Menu strings	difficulty.btw.standard.description3	for a moderate challenge.
+done	Menu strings	difficulty.btw.standard.description2	Recommended for those looking
+done	Menu strings	difficulty.btw.standard.description3	for a moderate challenge.
 done	Menu strings	difficulty.btw.relaxed.name	Relaxed
 done	Menu strings	difficulty.btw.relaxed.description	A more relaxed experience.
-missing	Menu strings	difficulty.btw.relaxed.description2	Recommended for those looking
-missing	Menu strings	difficulty.btw.relaxed.description3	for lower pressure survival.
+done	Menu strings	difficulty.btw.relaxed.description2	Recommended for those looking
+done	Menu strings	difficulty.btw.relaxed.description3	for lower pressure survival.
 done	Menu strings	difficulty.btw.hostile.name	Hostile
 done	Menu strings	difficulty.btw.hostile.description	A much more difficult experience.
-missing	Menu strings	difficulty.btw.hostile.description2	Recommended for those looking
-missing	Menu strings	difficulty.btw.hostile.description3	for the greatest challenge.
+done	Menu strings	difficulty.btw.hostile.description2	Recommended for those looking
+done	Menu strings	difficulty.btw.hostile.description3	for the greatest challenge.
 ported-differently	Menu strings	difficulty.btw.hostile_restricted.name	Hostile
 done	Menu strings	difficulty.btw.classic.name	Classic
 done	Menu strings	difficulty.btw.classic.description	The old-school BTW experience.
-missing	Menu strings	difficulty.btw.classic.description2	Returns BTW to its tech roots.
-missing	Menu strings	difficulty.btw.classic.description3	Provides little survival challenge.
+done	Menu strings	difficulty.btw.classic.description2	Returns BTW to its tech roots.
+done	Menu strings	difficulty.btw.classic.description3	Provides little survival challenge.
 missing	Attributes	attribute.name.generic.armor	Armor
 missing	Attributes	attribute.name.generic.armorWeight	Armor Weight
 missing	Attributes	attribute.name.generic.hungerCost	Hunger Cost

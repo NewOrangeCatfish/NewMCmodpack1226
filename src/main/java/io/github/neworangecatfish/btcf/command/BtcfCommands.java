@@ -98,6 +98,7 @@ public final class BtcfCommands {
         DifficultyMode target = DifficultyModes.get().find(text);
         if (target == null) {
             src.sendFailure(Component.translatable("commands.difficulty.unknown"));
+            src.sendFailure(Component.translatable("commands.difficulty.usage"));
             return 0;
         }
         DifficultyMode current = DifficultyData.current(src.getServer());
