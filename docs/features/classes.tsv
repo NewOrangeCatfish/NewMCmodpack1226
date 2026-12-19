@@ -631,7 +631,7 @@ missing	btw.item.items	DoorItemWood	building-aesthetic
 done	btw.item.items	DungItem	other
 needs-playtest	btw.item.items	DynamiteItem	tools-weapons-armor
 missing	btw.item.items	EggItem	farming-food
-wip	btw.item.items	FishingRodItemBaited	farming-food
+ported-differently	btw.item.items	FishingRodItemBaited	farming-food
 needs-playtest	btw.item.items	FlintAndSteelItem	materials-metals
 missing	btw.item.items	FlintItem	other
 done	btw.item.items	FoodItem	farming-food

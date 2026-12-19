@@ -127,4 +127,59 @@ public class SpikeGameTests {
         h.assertTrue(placed.getValue(MetalSpikeBlock.FACING) == Direction.WEST, "fixed to the west, was " + placed.getValue(MetalSpikeBlock.FACING));
         h.succeed();
     }
+
+    // ---------------------------------------------------------------- lightning redirection
+    private static final BlockPos ROD = new BlockPos(5, 2, 5);
+
+    @GameTest(template = "arena", timeoutTicks = 60)
+    public static void aLightningRodIsRememberedAndForgotten(GameTestHelper h) {
+        var level = h.getLevel();
+        h.setBlock(ROD.below(), Blocks.STONE);
+        h.setBlock(ROD, spike("lightning_rod", Direction.DOWN));
+        var reg = io.github.neworangecatfish.btcf.automation.LightningRods.get(level);
+        boolean old = io.github.neworangecatfish.btcf.automation.LightningRods.requireSky;
+        io.github.neworangecatfish.btcf.automation.LightningRods.requireSky = false;
+        try {
+            h.assertTrue(reg.find(level, h.absolutePos(P)).filter(p -> p.equals(h.absolutePos(ROD))).isPresent(), "strike near it finds it");
+            h.setBlock(ROD, Blocks.AIR);
+            h.assertTrue(reg.find(level, h.absolutePos(P)).filter(p -> p.equals(h.absolutePos(ROD))).isEmpty(), "gone once the rod is gone");
+        } finally {
+            io.github.neworangecatfish.btcf.automation.LightningRods.requireSky = old;
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 60)
+    public static void aBoltIsMovedToTheNearestRod(GameTestHelper h) {
+        var level = h.getLevel();
+        h.setBlock(ROD.below(), Blocks.STONE);
+        h.setBlock(ROD, spike("lightning_rod", Direction.DOWN));
+        boolean old = io.github.neworangecatfish.btcf.automation.LightningRods.requireSky;
+        io.github.neworangecatfish.btcf.automation.LightningRods.requireSky = false;
+        try {
+            net.minecraft.world.entity.LightningBolt bolt = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(level);
+            bolt.setVisualOnly(true);
+            bolt.moveTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(1, 2, 1))));
+            level.addFreshEntity(bolt);
+            BlockPos at = bolt.blockPosition();
+            h.assertTrue(at.equals(h.absolutePos(ROD.above())), "bolt moved above the rod, was " + at + " rod " + h.absolutePos(ROD));
+            bolt.discard();
+        } finally {
+            io.github.neworangecatfish.btcf.automation.LightningRods.requireSky = old;
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 60)
+    public static void withoutARodABoltStaysWhereItStruck(GameTestHelper h) {
+        var level = h.getLevel();
+        net.minecraft.world.entity.LightningBolt bolt = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(level);
+        bolt.setVisualOnly(true);
+        BlockPos start = h.absolutePos(new BlockPos(1, 2, 1));
+        bolt.moveTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(start));
+        level.addFreshEntity(bolt);
+        h.assertTrue(bolt.blockPosition().equals(start), "bolt stayed");
+        bolt.discard();
+        h.succeed();
+    }
 }

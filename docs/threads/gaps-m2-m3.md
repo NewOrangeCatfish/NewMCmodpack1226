@@ -68,3 +68,12 @@ Read from BTW `work/src` (ChiselItemIron, ChiselItemDiamond, OreChunkBlock, Coco
 - Not ported: stone chisel cobweb speed x2 (cobweb is not in `btcf:mineable/chisel`, unknown if BTW counts it as efficient), chisel placed sounds, straw and wicker (nothing to do beyond the spec burn times, herbivore food value belongs to the mob thread), mystery meat, poached egg and mashed melon (spec foods from the food thread, class rows only).
 - Baited fishing rod: not started. In BTW only a baited rod catches fish: `FishingBobberEntity.checkForBite` needs the bobber baited, under open sky, in a water body of enough water source blocks (`isBodyOfWaterLargeEnoughForFishing`), with a chance of 1/1500 per tick changed by time of day, moon and rain; `loseBait` swaps the baited rod for a plain rod. That is a fishing system (mixin on `FishingHook` plus the catch table), not an item row. (read)
 - Totals: see PR body.
+
+## PR 8: baited fishing rod
+
+Read from the patched `FishingBobberEntity` (tick, checkForBite, isBodyOfWaterLargeEnoughForFishing, retract, loseBait) and `FishingRodItemBaited`. Bytecode re-read: a bite start has no bait loss; the bait is used up when the bite is reeled in.
+- Only a bobber cast from a `btcf:baited_fishing_rod` is baited (flag set on join, `fishing/BaitedHooks`). A plain rod's bobber never gets a bite. `mixin/FishingHookMixin` cancels vanilla's lure logic in `catchingFish` and runs ours.
+- Bite chance 1 in 1500 per tick (`fishing/BaitedFishing`, pure): halved at dawn, dusk and in rain (day); at night x4 slower, 8x faster on a full moon, halved in rain. Needs open sky above the bobber and every block within Manhattan distance 2 (down to 2 below) a water source. A bite lasts 10..39 ticks, bobber dips and splashes.
+- Reeling in during a bite gives a raw cod, or 1 in 100 worn leather boots (damage max minus 1..10), tossed to the player, counts `fish_caught`, uses the bait up and turns the baited rod into a plain fishing rod (same wear). The vanilla fishing loot table is not used for baited hooks.
+- Tests (ran): 7 JUnit (`BaitedFishingTest`), 4 GameTests batch `fishing` (plain hook never bites, pond and sky rules, ticking hook starts a bite, reel in gives a catch and plains the rod). Test seams `BaitedHooks.skyOverride` and `denominatorOverride` because arenas have a roof.
+- Not ported: the fish catch rod damage numbers stay vanilla (1, or 2 on ground), the 32-block distance cut-off, bait lost when the rod is swapped away, JEI/loot display. The splash particles are vanilla's. Not seen in a client (needs-playtest).
