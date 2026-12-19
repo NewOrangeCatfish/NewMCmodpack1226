@@ -45,4 +45,24 @@ class SquidRulesTest {
         assertFalse(SquidRules.validPlayerTarget(true, false, true, false, false));
         assertFalse(SquidRules.validPlayerTarget(true, true, false, false, false));
     }
+
+    @org.junit.jupiter.api.Test
+    void secondaryTargetsNeedDarknessAndWaterOrSight() {
+        org.junit.jupiter.api.Assertions.assertTrue(io.github.neworangecatfish.btcf.mob.squid.SquidRules.validSecondaryTarget(true, false, false, true));
+        org.junit.jupiter.api.Assertions.assertTrue(io.github.neworangecatfish.btcf.mob.squid.SquidRules.validSecondaryTarget(false, true, true, false));
+        org.junit.jupiter.api.Assertions.assertFalse(io.github.neworangecatfish.btcf.mob.squid.SquidRules.validSecondaryTarget(false, false, true, true));
+        org.junit.jupiter.api.Assertions.assertFalse(io.github.neworangecatfish.btcf.mob.squid.SquidRules.validSecondaryTarget(true, true, false, false));
+    }
+
+    @org.junit.jupiter.api.Test
+    void secondarySearchRunsOnceIn32Ticks() {
+        int n = 0;
+        for (long t = 0; t < 320; t++) {
+            if (io.github.neworangecatfish.btcf.mob.squid.SquidRules.secondarySearchTick(t, 7)) {
+                n++;
+            }
+        }
+        org.junit.jupiter.api.Assertions.assertEquals(10, n);
+        org.junit.jupiter.api.Assertions.assertTrue(io.github.neworangecatfish.btcf.mob.squid.SquidRules.secondarySearchTick(25, 7));
+    }
 }

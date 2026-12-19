@@ -33,6 +33,17 @@ public final class MobNetwork {
         }
     }
 
+    /** A squid tentacle attack: the tick it is at and the world point the tip aims for, so the client can draw the arm. */
+    public record Tentacle(int entityId, int tick, double x, double y, double z) {
+        void encode(FriendlyByteBuf buf) {
+            buf.writeVarInt(entityId).writeVarInt(tick).writeDouble(x).writeDouble(y).writeDouble(z);
+        }
+
+        static Tentacle decode(FriendlyByteBuf buf) {
+            return new Tentacle(buf.readVarInt(), buf.readVarInt(), buf.readDouble(), buf.readDouble(), buf.readDouble());
+        }
+    }
+
     /** Called once from the common setup. */
     static synchronized void register() {
         if (channel != null) {
@@ -47,6 +58,20 @@ public final class MobNetwork {
                     ctx.get().setPacketHandled(true);
                 })
                 .add();
+        channel.messageBuilder(Tentacle.class, 1, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(Tentacle::encode)
+                .decoder(Tentacle::decode)
+                .consumerMainThread((msg, ctx) -> {
+                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.neworangecatfish.btcf.client.ClientSquid.set(msg));
+                    ctx.get().setPacketHandled(true);
+                })
+                .add();
+    }
+
+    public static void sendTentacle(Entity squid, int tick, net.minecraft.world.phys.Vec3 tip) {
+        if (channel != null) {
+            channel.send(PacketDistributor.TRACKING_ENTITY.with(() -> squid), new Tentacle(squid.getId(), tick, tip.x, tip.y, tip.z));
+        }
     }
 
     public static void sendToTrackers(Entity animal, int level) {
