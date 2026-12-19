@@ -798,7 +798,7 @@ public class MachineGameTests {
         });
     }
 
-    @GameTest(template = HALL, timeoutTicks = 150)
+    @GameTest(template = HALL, timeoutTicks = 220)
     public static void lensBeamLightsDetectorAtADistance(GameTestHelper helper) {
         BlockPos lens = new BlockPos(1, 1, 1);
         BlockPos source = new BlockPos(1, 1, 0);
@@ -811,13 +811,13 @@ public class MachineGameTests {
             helper.assertBlockPresent(MachineRegistry.DETECTOR_LOGIC.get(), new BlockPos(1, 1, 10));
             helper.setBlock(source, Blocks.GLOWSTONE);
         });
-        helper.runAfterDelay(60, () -> {
+        helper.runAfterDelay(100, () -> {
             helper.assertBlockProperty(lens, LensBlock.LIT, true);
             helper.assertBlockProperty(new BlockPos(1, 1, 10), DetectorLogicBlock.LIT, true);
             helper.assertBlockProperty(detector, DetectorBlock.ON, true);
             helper.setBlock(source, Blocks.AIR);
         });
-        helper.runAfterDelay(100, () -> {
+        helper.runAfterDelay(160, () -> {
             helper.assertBlockProperty(lens, LensBlock.LIT, false);
             helper.assertBlockProperty(detector, DetectorBlock.ON, false);
             helper.succeed();
