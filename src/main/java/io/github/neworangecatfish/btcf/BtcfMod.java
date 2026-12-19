@@ -29,6 +29,7 @@ public class BtcfMod {
         DifficultyRecipeConditions.registerAll();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         AutomationRegistry.register(bus); // loom, screw pump: override hooks and block entity types
+        io.github.neworangecatfish.btcf.placed.PlacedRegistry.register(bus); // vases, placed tools, arrow dispensers, crafted sounds
         StorageRegistry.register(bus); // hamper, baskets, bark boxes: override hooks and block entity types
         io.github.neworangecatfish.btcf.farm.FarmSetup.init(); // crops, farmland, seeds (override hooks, before the registry event)
         io.github.neworangecatfish.btcf.fluid.BtcfFluids.register(bus); // milk and chocolate milk fluids, their block and bucket hooks
