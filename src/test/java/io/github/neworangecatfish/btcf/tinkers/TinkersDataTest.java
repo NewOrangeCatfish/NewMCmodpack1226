@@ -75,11 +75,10 @@ class TinkersDataTest {
     }
 
     @Test
-    void dragonBoneIsBetterThanBoneAndOnlyWithIceAndFire() throws IOException {
-        JsonObject head = json("data/btcf/tinkering/materials/stats/dragon_bone.json").getAsJsonObject("stats").getAsJsonObject("tconstruct:head");
-        // bone (Tinkers 3.12.1): 100 durability, 1.25 attack, 2.5 speed, stone tier
-        assertTrue(head.get("durability").getAsInt() > 100 && head.get("durability").getAsInt() <= 200);
-        assertTrue(head.get("melee_attack").getAsDouble() > 1.25 && head.get("melee_attack").getAsDouble() <= 2.5);
+    void dragonBoneHasNoHeadStatsAndOnlyWithIceAndFire() throws IOException {
+        JsonObject stats = json("data/btcf/tinkering/materials/stats/dragon_bone.json").getAsJsonObject("stats");
+        assertFalse(stats.has("tconstruct:head"), "owner: no dragon bone pickaxe, axe, shovel or blade heads");
+        assertTrue(stats.has("tconstruct:handle") && stats.has("tconstruct:binding"));
         for (String f : List.of("data/btcf/tinkering/materials/definition/dragon_bone.json", "data/btcf/tinkering/materials/stats/dragon_bone.json",
                 "data/btcf/tinkering/materials/traits/dragon_bone.json")) {
             assertEquals("iceandfire", json(f).getAsJsonObject("condition").get("modid").getAsString(), f);

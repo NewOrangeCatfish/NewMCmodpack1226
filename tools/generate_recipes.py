@@ -496,6 +496,8 @@ class Gen:
         self.cooking(system, rows, lambda r: CAMPFIRE_COOK)
 
     # ---------- item tags (members of BTWTags)
+    EXTRA_TAG_MEMBERS = {"tools/weapons/melee/clubs": ["btcf:dragon_bone_club"]}
+
     def gen_tags(self, data):
         self.tag_files = []
         for t in data["tags"]:
@@ -523,6 +525,8 @@ class Gen:
                 for m in members:
                     # our own ids and tags may not exist yet: optional entries
                     add({"id": m, "required": False} if "btcf:" in m else m)
+            for m in self.EXTRA_TAG_MEMBERS.get(t["id"], []):  # btcf-only items (tech tree) that belong in a BTW tag
+                add({"id": m, "required": False})
             rel = f"btcf/tags/items/{t['id']}.json"
             body = OrderedDict(values=values)
             if t.get("note"):

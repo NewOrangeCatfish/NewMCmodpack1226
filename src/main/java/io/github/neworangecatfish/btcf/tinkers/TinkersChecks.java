@@ -112,7 +112,7 @@ public final class TinkersChecks {
         return bad;
     }
 
-    /** Dragon bone material exists only with Ice and Fire; it must be a little better than bone. */
+    /** Dragon bone material exists only with Ice and Fire; it has no head stats (no dragon bone tool heads) but does have bone-tier handle stats. */
     public static List<String> dragonBoneMaterial() {
         List<String> bad = new ArrayList<>();
         boolean iaf = ModList.get().isLoaded("iceandfire");
@@ -120,16 +120,15 @@ public final class TinkersChecks {
         boolean there = MaterialRegistry.getMaterial(id) != IMaterial.UNKNOWN;
         if (there != iaf) bad.add("dragon bone material present=" + there + " but Ice and Fire loaded=" + iaf);
         if (!there) return bad;
-        Optional<IMaterialStats> dragon = MaterialRegistry.getInstance().getMaterialStats(id, HeadMaterialStats.ID);
-        Optional<IMaterialStats> bone = MaterialRegistry.getInstance().getMaterialStats(new MaterialId("tconstruct:bone"), HeadMaterialStats.ID);
+        // owner: dragon bone is for the club and bone-tier parts, never tool heads (no dragon bone pickaxe, axe, shovel or blade)
+        if (MaterialRegistry.getInstance().getMaterialStats(id, HeadMaterialStats.ID).isPresent()) bad.add("dragon bone must have no head stats");
+        Optional<IMaterialStats> dragon = MaterialRegistry.getInstance().getMaterialStats(id, slimeknights.tconstruct.tools.stats.HandleMaterialStats.ID);
+        Optional<IMaterialStats> bone = MaterialRegistry.getInstance().getMaterialStats(new MaterialId("tconstruct:bone"), slimeknights.tconstruct.tools.stats.HandleMaterialStats.ID);
         if (dragon.isEmpty() || bone.isEmpty()) {
-            bad.add("dragon bone or bone head stats missing");
+            bad.add("dragon bone or bone handle stats missing");
             return bad;
         }
-        HeadMaterialStats d = (HeadMaterialStats) dragon.get();
-        HeadMaterialStats b = (HeadMaterialStats) bone.get();
-        MEASURED.add(String.format("dragon bone head %d/%.2f/%.1f vs bone %d/%.2f/%.1f (durability/attack/speed)", d.durability(), d.attack(), d.miningSpeed(), b.durability(), b.attack(), b.miningSpeed()));
-        if (d.durability() <= b.durability() || d.attack() <= b.attack()) bad.add("dragon bone is not better than bone");
+        MEASURED.add("dragon bone has handle stats and no head stats");
         return bad;
     }
 
