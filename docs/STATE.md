@@ -317,3 +317,4 @@ Left open (not fixed, from the audits): the loom carpet recipes look colour inve
 - Nightmare slice 11 (golden apples stack to 1 while a Nightmare server runs, restored on stop; monster xp scales with the stage): (ran) 724 GameTests pass. Rows nm006 and nm011 `wip`.
 - Nightmare slice 12 (challenge config More Variants, `nightmare.more-variants`, default false like the add-on: jungle/supercritical/lightning skeletons and Nitro/Gel creepers only spawn when it is on; the other challenge and QoL toggles are still missing): (ran) 725 GameTests pass. Row nm078 `wip`.
 - Nightmare slice 13 (Shadow Zombie, `mob/ShadowZombie`, NM skin): (ran) 727 GameTests pass. Wandering teleports and eclipse effects not ported. Row nm022 `wip`.
+- Nightmare slice 14 (Dung Creeper, `mob/DungCreeper`, needs `nightmare.more-variants`): (ran) 728 GameTests pass. Void Creeper (black hole entity) and Creeper Ghast still open. Row nm034 `wip`.
