@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " # ",
+  "#X#",
+  " # "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:nm_blood_orb"
+  },
+  "X": {
+   "item": "btcf:nm_refined_diamond_ingot"
+  }
+ },
+ "result": {
+  "item": "btcf:nm_blood_ingot"
+ }
+}

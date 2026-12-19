@@ -787,4 +787,17 @@ public class NightmareGameTests {
                 == io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant.ENDER, "ender skeleton at stage 0 with Evolved Mobs");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void bloodToolsAndArmourWork(GameTestHelper helper) {
+        ItemStack pick = new ItemStack(io.github.neworangecatfish.btcf.nightmare.NightmareItems.BLOOD_PICKAXE.get());
+        helper.assertTrue(pick.getMaxDamage() == 1200, "blood pickaxe has 1200 uses, was " + pick.getMaxDamage());
+        helper.assertTrue(pick.isCorrectToolForDrops(net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultBlockState()), "blood pickaxe mines obsidian");
+        ItemStack chest = new ItemStack(io.github.neworangecatfish.btcf.nightmare.NightmareItems.BLOOD_CHESTPLATE.get());
+        helper.assertTrue(chest.getMaxDamage() == 1200, "blood chestplate has 1200 durability, was " + chest.getMaxDamage());
+        helper.assertTrue(((net.minecraft.world.item.ArmorItem) chest.getItem()).getDefense() == 4, "blood chestplate gives 4 defence");
+        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare/blood_sword")).isPresent(), "blood sword recipe loaded");
+        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare/blood_ingot")).isPresent(), "blood ingot recipe loaded");
+        helper.succeed();
+    }
 }
