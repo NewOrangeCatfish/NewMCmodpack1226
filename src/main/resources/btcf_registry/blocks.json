@@ -57,14 +57,10 @@
   "midStrataCobblestoneStairs",
   "midStrataPlacedStone",
   "midStrataRoughStone",
-  "midStrataStoneBrickMouldingAndDecorative",
-  "midStrataStoneBrickSidingAndCorner",
   "midStrataStoneBrickStairs",
-  "midStrataStoneMouldingAndDecorative",
-  "midStrataStoneSidingAndCorner",
   "midStrataStoneStairs"
  ],
- "count": 431,
+ "count": 452,
  "blocks": [
   {
    "name": "sand_and_gravel_slab",
@@ -6830,6 +6826,182 @@
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
+   "name": "mossy_cobbled_deepslate",
+   "bw": null,
+   "id16": 1206,
+   "kind": "full",
+   "hardness": 4.0,
+   "resistance": 12.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Mossy Cobbled Deepslate",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/cobblestone_mossy_strata_2"
+  },
+  {
+   "name": "mossy_deepslate_bricks",
+   "bw": null,
+   "id16": 1206,
+   "kind": "full",
+   "hardness": 4.0,
+   "resistance": 12.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Mossy Deepslate Bricks",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_mossy_strata_2"
+  },
+  {
+   "name": "mossy_cobbled_deepslate_wall",
+   "bw": null,
+   "id16": 1210,
+   "kind": "wall",
+   "hardness": 2.0,
+   "resistance": 2.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mossy Cobbled Deepslate Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/cobblestone_mossy_strata_2"
+  },
+  {
+   "name": "loose_cobbled_deepslate",
+   "bw": null,
+   "id16": 1021,
+   "kind": "falling",
+   "hardness": 1.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": null,
+   "random_ticks": true,
+   "display": "Loose Cobbled Deepslate",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/loose_cobblestone_strata_2"
+  },
+  {
+   "name": "loose_cobbled_deepslate_slab",
+   "bw": null,
+   "id16": 1022,
+   "kind": "slab",
+   "hardness": 1.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": null,
+   "random_ticks": false,
+   "display": "Loose Cobbled Deepslate Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/loose_cobblestone_strata_2"
+  },
+  {
+   "name": "loose_deepslate_brick",
+   "bw": null,
+   "id16": 1070,
+   "kind": "falling",
+   "hardness": 1.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "Loose Deepslate Brick",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/loose_stone_brick_strata_2"
+  },
+  {
+   "name": "loose_deepslate_brick_slab",
+   "bw": null,
+   "id16": 1071,
+   "kind": "slab",
+   "hardness": 1.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Loose Deepslate Brick Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/loose_stone_brick_strata_2"
+  },
+  {
    "name": "deep_strata_cobblestone",
    "bw": null,
    "id16": 1206,
@@ -12386,6 +12558,298 @@
    "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
+   "name": "deepslate_brick_siding",
+   "bw": "midStrataStoneBrickSidingAndCorner",
+   "id16": 1139,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Brick Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/deepslate_bricks"
+  },
+  {
+   "name": "deepslate_brick_corner",
+   "bw": "midStrataStoneBrickSidingAndCorner",
+   "id16": 1139,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Brick Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/deepslate_bricks"
+  },
+  {
+   "name": "deepslate_brick_bench",
+   "bw": "midStrataStoneBrickSidingAndCorner",
+   "id16": 1139,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Brick Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/deepslate_bricks"
+  },
+  {
+   "name": "deepslate_brick_moulding",
+   "bw": "midStrataStoneBrickMouldingAndDecorative",
+   "id16": 1140,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Brick Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/deepslate_bricks"
+  },
+  {
+   "name": "deepslate_brick_column",
+   "bw": "midStrataStoneBrickMouldingAndDecorative",
+   "id16": 1140,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Brick Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/deepslate_bricks"
+  },
+  {
+   "name": "deepslate_brick_pedestal",
+   "bw": "midStrataStoneBrickMouldingAndDecorative",
+   "id16": 1140,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Brick Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/deepslate_bricks"
+  },
+  {
+   "name": "deepslate_brick_table",
+   "bw": "midStrataStoneBrickMouldingAndDecorative",
+   "id16": 1140,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Brick Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/deepslate_bricks"
+  },
+  {
    "name": "deep_strata_stone_brick_siding",
    "bw": "deepStrataStoneBrickSidingAndCorner",
    "id16": 1143,
@@ -12712,6 +13176,298 @@
    ],
    "extra": true,
    "texture_resolved": "btcf:block/stonebrick_strata_3"
+  },
+  {
+   "name": "deepslate_siding",
+   "bw": "midStrataStoneSidingAndCorner",
+   "id16": 1141,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/polished_deepslate"
+  },
+  {
+   "name": "deepslate_corner",
+   "bw": "midStrataStoneSidingAndCorner",
+   "id16": 1141,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/polished_deepslate"
+  },
+  {
+   "name": "deepslate_bench",
+   "bw": "midStrataStoneSidingAndCorner",
+   "id16": 1141,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/polished_deepslate"
+  },
+  {
+   "name": "deepslate_moulding",
+   "bw": "midStrataStoneMouldingAndDecorative",
+   "id16": 1142,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/polished_deepslate"
+  },
+  {
+   "name": "deepslate_column",
+   "bw": "midStrataStoneMouldingAndDecorative",
+   "id16": 1142,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/polished_deepslate"
+  },
+  {
+   "name": "deepslate_pedestal",
+   "bw": "midStrataStoneMouldingAndDecorative",
+   "id16": 1142,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/polished_deepslate"
+  },
+  {
+   "name": "deepslate_table",
+   "bw": "midStrataStoneMouldingAndDecorative",
+   "id16": 1142,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/polished_deepslate"
   },
   {
    "name": "deep_strata_stone_siding",

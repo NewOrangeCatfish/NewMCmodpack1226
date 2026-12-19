@@ -18,6 +18,8 @@ Minecraft textures are never copied: models point at minecraft:block/... names i
 import copy, json, os, re, shutil, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_variants as GV  # noqa: E402  (our own module next to this script)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "recipes"))
+import idmap as RM  # noqa: E402  (names of the deepslate versions, shared with the recipe generator)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JAR = os.path.join(ROOT, "work", "jar")
@@ -34,6 +36,44 @@ WRITTEN = set()
 def DROPPED(name):
     """Ids that are not registered because Decision 4 replaces them (mid strata = vanilla deepslate)."""
     return "mid_strata" in name or "midstrata" in name
+
+
+# Texture keys of the deepslate versions that keep a BTW mid-strata block's shape: vanilla textures by reference.
+# Mossy and loose blocks have no vanilla texture, so they keep their BTW mid-strata one.
+def deepslate_tex(new):
+    if re.fullmatch(r"deepslate_(siding|corner|bench|moulding|column|pedestal|table)", new):
+        return "minecraft:polished_deepslate"
+    if re.fullmatch(r"deepslate_brick_(siding|corner|bench|moulding|column|pedestal|table)", new):
+        return "minecraft:deepslate_bricks"
+    return None
+
+
+def apply_decision_4(specs, tex_of, rec_of=None):
+    """Mid-strata blocks and items: renamed to their deepslate version where vanilla has none, dropped otherwise."""
+    out = []
+    for sp in specs:
+        old = sp["name"]
+        if not DROPPED(old):
+            out.append(sp)
+            continue
+        new = RM.deepslate_name(old)
+        if not new:
+            continue
+        sp["name"] = new
+        sp["display"] = pretty(new)
+        for d in (tex_of, rec_of):
+            if d is not None and old in d:
+                d[new] = d.pop(old)
+        t = deepslate_tex(new)
+        if t and tex_of is not None:
+            tex_of[new] = t
+        out.append(sp)
+    renamed = {sp["name"] for sp in out}
+    for sp in out:
+        b = sp.get("base")
+        if isinstance(b, dict) and b.get("btcf") and DROPPED(b["btcf"]):
+            b["btcf"] = RM.deepslate_name(b["btcf"]) or b["btcf"]
+    return out
 
 
 def cp(src, dst):
@@ -827,10 +867,10 @@ def main():
     blocks, skipped, merged, block_item_of = build_blocks(bj, ij, lang, step_info)
     # Decision 4: the middle strata layer is vanilla deepslate, so BTW's mid-strata blocks and pieces are not registered
     all_bw = {b["bw"] for b in blocks if b["bw"]}
-    blocks = [b for b in blocks if not DROPPED(b["name"])]
+    blocks = apply_decision_4(blocks, TEX_OF, REC_OF)
     dropped_records = sorted(all_bw - {b["bw"] for b in blocks if b["bw"]})
     bmap = {b["bw"]: b["name"] for b in blocks}
-    items = [i for i in build_items(ij, bj, lang, bmap, block_item_of) if not DROPPED(i["name"])]
+    items = apply_decision_4(build_items(ij, bj, lang, bmap, block_item_of), ITEM_TEX_OF)
     if check:
         cb = json.load(open(os.path.join(SPEC_DIR, "blocks.json")))
         ci = json.load(open(os.path.join(SPEC_DIR, "items.json")))
