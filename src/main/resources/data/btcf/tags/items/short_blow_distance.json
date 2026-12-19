@@ -1,0 +1,71 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#btcf:knit_wools",
+      "required": false
+    },
+    "minecraft:arrow",
+    {
+      "id": "btcf:bone_carving",
+      "required": false
+    },
+    {
+      "id": "btcf:bone_fish_hook",
+      "required": false
+    },
+    {
+      "id": "btcf:cocoa_beans",
+      "required": false
+    },
+    {
+      "id": "btcf:creeper_oysters",
+      "required": false
+    },
+    {
+      "id": "btcf:ender_slag",
+      "required": false
+    },
+    {
+      "id": "btcf:element",
+      "required": false
+    },
+    {
+      "id": "btcf:fabric",
+      "required": false
+    },
+    {
+      "id": "btcf:filament",
+      "required": false
+    },
+    {
+      "id": "btcf:leather_strap",
+      "required": false
+    },
+    "minecraft:nether_wart",
+    {
+      "id": "btcf:rotten_arrow",
+      "required": false
+    },
+    {
+      "id": "btcf:stump_remover",
+      "required": false
+    },
+    {
+      "id": "btcf:wicker_pane",
+      "required": false
+    },
+    {
+      "id": "btcf:wicker_weaving",
+      "required": false
+    },
+    {
+      "id": "btcf:witch_wart",
+      "required": false
+    },
+    {
+      "id": "btcf:wheat",
+      "required": false
+    }
+  ]
+}
