@@ -215,7 +215,7 @@ done	solidSnow	btw.block.blocks.SolidSnowBlock
 done	solidSnowSlab	btw.block.blocks.SolidSnowSlabBlock
 done	ladder	btw.block.blocks.LadderBlock
 done	flamingLadder	btw.block.blocks.LadderBlockFlaming
-wip	pistonShovel	btw.block.blocks.PistonShovelBlock
+done	pistonShovel	btw.block.blocks.PistonShovelBlock
 done	hamper	btw.block.blocks.HamperBlock
 done	creeperOysterBlock	btw.block.blocks.CreeperOysterBlock
 done	creeperOysterSlab	btw.block.blocks.CreeperOysterSlabBlock

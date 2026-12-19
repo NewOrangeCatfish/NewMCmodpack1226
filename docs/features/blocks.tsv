@@ -144,7 +144,7 @@ done	BTW Blocks	tile.fcBlockSnowSolid.name	Snow	other
 done	BTW Blocks	tile.fcBlockSnowSolidSlab.name	Snow Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockLadder.name	Ladder	building-aesthetic
 done	BTW Blocks	tile.fcBlockLadderOnFire.name	Flaming Ladder	building-aesthetic
-wip	BTW Blocks	tile.fcBlockShovel.name	Piston Shovel	machines-processing
+done	BTW Blocks	tile.fcBlockShovel.name	Piston Shovel	machines-processing
 done	BTW Blocks	tile.fcBlockHamper.name	Hamper	other
 done	BTW Blocks	tile.fcBlockCreeperOysters.name	Block of Oysters	machines-processing
 done	BTW Blocks	tile.fcBlockCreeperOystersSlab.name	Oyster Slab	building-aesthetic

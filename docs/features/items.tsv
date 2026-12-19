@@ -66,11 +66,11 @@ done	BTW Items	item.fcItemMattock.name	Mattock	tools-weapons-armor
 needs-playtest	BTW Items	item.fcItemHatchetRefined.name	Refined Axe	tools-weapons-armor
 wip	BTW Items	item.fcItemNetherSludge.name	Nether Sludge	nether-end-magic
 wip	BTW Items	item.fcItemBrickNether.name	Nether Brick	nether-end-magic
-wip	BTW Items	item.fcItemTuningFork.name	Tuning Fork	other
+done	BTW Items	item.fcItemTuningFork.name	Tuning Fork	other
 needs-playtest	BTW Items	item.fcItemScrollArcane.name	Arcane Scroll	nether-end-magic
 wip	BTW Items	item.fcItemCandle.name	Candle	building-aesthetic
 wip	BTW Items	item.fcItemSporesNetherGroth.name	Nether Groth Spores	nether-end-magic
-wip	BTW Items	item.fcItemMould.name	Mould	other
+done	BTW Items	item.fcItemMould.name	Mould	other
 wip	BTW Items	item.fcItemCanvas.name	Canvas	other
 done	BTW Items	item.fcItemKibble.name	Kibble	farming-food
 done	BTW Items	item.fcItemEggRaw.name	Raw Egg	farming-food
@@ -153,7 +153,7 @@ wip	BTW Items	item.fcItemMysteriousGland.name	Mysterious Gland	other
 done	BTW Items	item.fcItemBeastLiverRaw.name	Liver of the Beast	farming-food
 done	BTW Items	item.fcItemBeastLiverCooked.name	Cooked Liver	farming-food
 wip	BTW Items	item.fcItemAncientProphecy.name	Prophecy Fragment	other
-wip	BTW Items	item.fcItemStumpRemover.name	Stump Remover	other
+done	BTW Items	item.fcItemStumpRemover.name	Stump Remover	other
 wip	BTW Items	item.fcItemChiselWood.name	Pointy Stick	tools-weapons-armor
 wip	BTW Items	item.fcItemStone.stone.name	Loose Rock	building-aesthetic
 wip	BTW Items	item.fcItemStone.deepslate.name	Loose Deepslate Rock	building-aesthetic
