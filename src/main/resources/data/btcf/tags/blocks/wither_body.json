@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "btcf:bone_block",
+   "required": false
+  },
+  "minecraft:bone_block"
+ ]
+}

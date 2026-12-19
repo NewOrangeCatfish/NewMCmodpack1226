@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "btcf:spider_eye_block",
+   "required": false
+  }
+ ]
+}

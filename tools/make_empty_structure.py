@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes GameTest templates under src/main/resources/data/btcf/structures/: empty.nbt (3x3x3) and arena.nbt (7x7x7), all air.
+"""Writes GameTest templates under src/main/resources/data/btcf/structures/: empty.nbt (3x3x3), arena.nbt (7x7x7) and endgame_arena.nbt (13x13x13), all air.
 
 Run: python3 tools/make_empty_structure.py
 Own work, no Mojang data. Minimal gzip NBT writer, standard library only.
@@ -32,3 +32,4 @@ def write(name, SIZE):
 
 write("empty", 3)
 write("arena", 7)
+write("endgame_arena", 13)  # beacon pyramids (9 wide, 4 deep) need more room

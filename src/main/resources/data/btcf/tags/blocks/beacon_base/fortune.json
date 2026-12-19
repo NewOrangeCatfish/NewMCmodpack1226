@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:diamond_block",
+  {
+   "id": "btcf:diamond_ingot_block",
+   "required": false
+  }
+ ]
+}

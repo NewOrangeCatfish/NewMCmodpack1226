@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "btcf:companion_cube",
+   "required": false
+  }
+ ]
+}
