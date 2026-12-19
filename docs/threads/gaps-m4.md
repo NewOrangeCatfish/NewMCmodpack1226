@@ -96,12 +96,28 @@ M4 "missing" is now 0 (ran: `docs/GAPS.md` has no M4 missing section; it was 16 
 - **Mob tests**: `hungryWildWolfHuntsAPig` and `squidSecondaryTargetNeedsNightAndSight` passed in every one of about 10 full GameTest runs after
   dev got the 7x7x7 arena fix (`5c4258b`), so nothing changed there. (ran)
 
-## Still wip in or near M4 (not missing, behaviour incomplete)
+## Round 3: multi-block shapes and connections (PR 111, 118, 122, 124, 127 on dev)
 
-- **Stake** and **stake string** (string between stakes, `StakeBlock.onActivated`), **placed shaft**, **lightning rod** and the other spike
-  blocks (`MetalSpikeBlock` strut shapes that connect to neighbouring spikes), **companion cube** slab and saw rules, **unfired vase** subtype:
-  plain blocks right now; each needs a multi-block shape or connection system. Unfired brick, cement, finite torch, work stump and placed tool are
-  done by other threads.
-- Advancement hooks in other threads' files: `entity_eaten_by_block_dispenser`, `poke_companion`, `fertilize_nether_plant`, `toss_the_milk`,
-  `boat_with_sail`.
-- `dropItemsOnDestroyedByMiningCharge` (ores dropping ore chunks), the TNT flash overlay of the mining charge, loom and pump differences listed above.
+- **Metal spike and lightning rod** (`automation/MetalSpikeBlock`, PR 111): FACING is the fixed side; it stays only on a block with a centre hard point toward it
+  or on a spike of the same kind (a lightning rod does not hold an iron spike); struts toward the fixed side and toward neighbouring spikes that point back
+  (four boolean states); thin column selection and BTW's strut collision; only a vertical spike carries things on its end. Multipart blockstates and models come from
+  `tools/gen_automation_models.py` (called by `tools/gen_registry.py`). Lightning strike redirection is not ported. (ran: 7 GameTests)
+- **Stake and stake string** (PR 118): stake FACING = the way it points, sits on the block behind it; right click with string runs string to the next stake in line
+  (BTW line choice: look direction, then east/west by yaw octant, north/south, up/down by pitch; one string per cell, as many as the stack holds); right click
+  toward a string takes it back; strings drop when a stake goes; click on a string plays a bass note and shows "Sounds like N." in the action bar. (ran: 7 GameTests)
+- **Placed shaft** (PR 122): a vanilla stick right-clicked on a block in the shovel-mineable tag is pushed in (FACING = side stuck into), no collision, drops a stick,
+  falls out with its ground, supports a block on its tip when stuck in the block below. Falling-block crushing is not ported. (ran: 6 GameTests)
+- **Companion cube and slab** (PR 124): cube faces the placer, hearts on placement, whines when broken, turned (1 in 12) or poked with a sword (fires
+  `poke_companion`). New interface `machine/Sawable` plus a 9 line hook in `SawBlock` (the machines thread's file): a sideways saw turns the cube into a
+  `companion_slab` and drops one slab, a vertical saw gives two slabs and no block, a slab is cut up only by a vertical saw. (ran: 6 GameTests)
+- **Mining charge gravel** (PR 127): cobblestone, loose cobblestone and white cobblestone of every strata give one gravel instead of cobblestone (tag
+  `btcf:mining_charge_gravel`). Everything else keeps its normal loot. (ran: 1 GameTest)
+
+### Not done, and why
+
+- `dropItemsOnDestroyedByMiningCharge` for ores: BTW ores drop ore chunks, ours drop what the worldgen thread's loot tables say (raw iron). Left to the ore drop rule, so a
+  charge and a pickaxe stay consistent. (inferred)
+- Advancement hooks `entity_eaten_by_block_dispenser` and `toss_the_milk`: BTW fires them from patched vanilla code that is not in the CE sources, so the trigger
+  condition is not known. `fertilize_nether_plant`, `anger_pigmen_with_plants` and `boat_with_sail` were wired by other threads. `poke_companion` is mine, done. (unknown)
+- Lightning rod redirecting lightning, the mining charge TNT flash overlay, loom and pump differences listed above, a real client look at the new models. (unknown)
+- All of it is `needs-playtest` for look and feel: no client was ever run.
