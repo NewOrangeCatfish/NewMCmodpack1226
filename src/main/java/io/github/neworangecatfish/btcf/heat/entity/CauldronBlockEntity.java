@@ -63,11 +63,11 @@ public class CauldronBlockEntity extends VesselBlockEntity {
     protected boolean canCook(ServerLevel level, boolean stoked) {
         if (stoked) {
             Optional<VesselMatch> r = findRecipe(BulkSystem.STOKED_CAULDRON);
-            if (r.isPresent()) return outputsFit(r.get().outputs());
+            if (r.isPresent()) return true;
             return hasExplosives();
         }
         Optional<VesselMatch> r = findRecipe(BulkSystem.CAULDRON);
-        if (r.isPresent()) return outputsFit(r.get().outputs());
+        if (r.isPresent()) return true;
         if (uncookedFoodSlot(level) >= 0) return true;
         return hasDung() && hasTaintableFood();
     }
@@ -77,7 +77,7 @@ public class CauldronBlockEntity extends VesselBlockEntity {
         if (stoked) {
             Optional<VesselMatch> r = findRecipe(BulkSystem.STOKED_CAULDRON);
             if (r.isPresent()) {
-                if (outputsFit(r.get().outputs()) && r.get().consume(items)) insertOutputs(r.get().outputs());
+                if (r.get().consume(items)) insertOutputs(r.get().outputs());
             } else if (hasExplosives()) {
                 explode(level, pos);
             }
@@ -86,7 +86,7 @@ public class CauldronBlockEntity extends VesselBlockEntity {
         }
         Optional<VesselMatch> r = findRecipe(BulkSystem.CAULDRON);
         if (r.isPresent()) {
-            if (outputsFit(r.get().outputs()) && r.get().consume(items)) insertOutputs(r.get().outputs());
+            if (r.get().consume(items)) insertOutputs(r.get().outputs());
         } else {
             int slot = uncookedFoodSlot(level);
             if (slot >= 0) {

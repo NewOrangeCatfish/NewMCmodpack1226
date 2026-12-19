@@ -6,28 +6,43 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-/** 27 slot menu of a cooking vessel (3 rows, like a chest). Slots 0 to 8 are the input row, 9 to 26 hold outputs. */
+/**
+ * Cooking vessel menu: a 3x3 grid (slots 0 to 8) at (62, 43), player inventory at (8, 111). The one synced number is
+ * the cook progress scaled to 0..1000. Layout numbers are BTW's (CookingVesselContainer).
+ */
 public class VesselMenu extends AbstractContainerMenu {
-    public static final int ROWS = 3;
+    public static final int SIZE = 9;
     private final Container container;
+    private final ContainerData data;
+    private final boolean crucible;
 
-    public VesselMenu(int id, Inventory inv) {
-        this(id, inv, new SimpleContainer(ROWS * 9));
+    public VesselMenu(int id, Inventory inv, boolean crucible) {
+        this(id, inv, new SimpleContainer(SIZE), new SimpleContainerData(1), crucible);
     }
 
-    public VesselMenu(int id, Inventory inv, Container container) {
+    public VesselMenu(int id, Inventory inv, Container container, ContainerData data, boolean crucible) {
         super(HeatRegistry.VESSEL_MENU.get(), id);
-        checkContainerSize(container, ROWS * 9);
+        checkContainerSize(container, SIZE);
+        checkContainerDataCount(data, 1);
         this.container = container;
+        this.data = data;
+        this.crucible = crucible;
         container.startOpen(inv.player);
-        for (int r = 0; r < ROWS; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(container, c + r * 9, 8 + c * 18, 18 + r * 18));
-        int y = (ROWS - 4) * 18;
-        for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 103 + r * 18 + y));
-        for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, 161 + y));
+        for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++) addSlot(new Slot(container, c + r * 3, 62 + c * 18, 43 + r * 18));
+        for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 111 + r * 18));
+        for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, 169));
+        addDataSlots(data);
     }
+
+    public boolean isCrucible() { return crucible; }
+
+    /** Cook progress 0..1000. */
+    public int cookProgress() { return data.get(0); }
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
@@ -36,10 +51,9 @@ public class VesselMenu extends AbstractContainerMenu {
         if (slot.hasItem()) {
             ItemStack stack = slot.getItem();
             copy = stack.copy();
-            int n = ROWS * 9;
-            if (index < n) {
-                if (!moveItemStackTo(stack, n, slots.size(), true)) return ItemStack.EMPTY;
-            } else if (!moveItemStackTo(stack, 0, n, false)) {
+            if (index < SIZE) {
+                if (!moveItemStackTo(stack, SIZE, slots.size(), true)) return ItemStack.EMPTY;
+            } else if (!moveItemStackTo(stack, 0, SIZE, false)) {
                 return ItemStack.EMPTY;
             }
             if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY); else slot.setChanged();

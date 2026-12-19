@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=down": {
+   "model": "btcf:block/sandstone_siding"
+  },
+  "facing=south": {
+   "model": "btcf:block/sandstone_siding",
+   "x": 90
+  },
+  "facing=west": {
+   "model": "btcf:block/sandstone_siding",
+   "x": 90,
+   "y": 90
+  },
+  "facing=north": {
+   "model": "btcf:block/sandstone_siding",
+   "x": 90,
+   "y": 180
+  },
+  "facing=east": {
+   "model": "btcf:block/sandstone_siding",
+   "x": 90,
+   "y": 270
+  },
+  "facing=up": {
+   "model": "btcf:block/sandstone_siding",
+   "x": 180
+  }
+ }
+}

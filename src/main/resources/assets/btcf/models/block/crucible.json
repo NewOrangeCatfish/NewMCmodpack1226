@@ -1,10 +1,79 @@
 {
-  "parent": "minecraft:block/cauldron",
   "textures": {
-    "particle": "minecraft:block/terracotta",
-    "top": "minecraft:block/terracotta",
-    "bottom": "minecraft:block/terracotta",
-    "side": "minecraft:block/terracotta",
-    "inside": "minecraft:block/terracotta"
-  }
+    "side": "btcf:block/crucible",
+    "top": "btcf:block/crucible_top",
+    "bottom": "btcf:block/crucible_bottom",
+    "contents": "btcf:block/crucible_contents",
+    "particle": "btcf:block/crucible"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#bottom",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            1,
+            0,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            1,
+            0,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            1,
+            0,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            1,
+            0,
+            15,
+            16
+          ]
+        }
+      }
+    }
+  ]
 }

@@ -72,6 +72,11 @@ public final class HeatRecipes {
                 .map(r -> r.getResultItem(level.registryAccess()).copy());
     }
 
+    public static Optional<net.minecraft.world.item.crafting.SmeltingRecipe> findSmeltingRecipe(Level level, ItemStack in) {
+        if (in.isEmpty()) return Optional.empty();
+        return level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, new SimpleContainer(in), level);
+    }
+
     /** Result of a furnace-type smelting recipe, used by the cauldron to cook one food item. */
     public static Optional<ItemStack> findSmelting(Level level, ItemStack in) {
         if (in.isEmpty()) return Optional.empty();

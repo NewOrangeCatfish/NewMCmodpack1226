@@ -1,0 +1,42 @@
+{
+ "textures": {
+  "particle": "btcf:block/stonebrick_strata_2",
+  "side": "btcf:block/stonebrick_strata_2",
+  "top": "btcf:block/stonebrick_strata_2",
+  "bottom": "btcf:block/stonebrick_strata_2"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    8,
+    8,
+    8
+   ],
+   "faces": {
+    "down": {
+     "texture": "#bottom"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "btcf:block/deep_strata_stone_brick_slab"
+  },
+  "type=top": {
+   "model": "btcf:block/deep_strata_stone_brick_slab_top"
+  },
+  "type=double": {
+   "model": "btcf:block/deep_strata_stone_brick_slab_double"
+  }
+ }
+}
