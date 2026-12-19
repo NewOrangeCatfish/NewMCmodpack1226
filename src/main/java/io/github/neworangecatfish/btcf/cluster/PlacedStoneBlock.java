@@ -123,6 +123,17 @@ public class PlacedStoneBlock extends Block {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
+    /**
+     * BTW ClusterBlock.convertBlock and PlacedStoneBlock.decrementClusterCount: take the highest occupied corner out (mask 8
+     * first) and return the state without it, or air when it was the last one.
+     */
+    public static BlockState withoutTopCorner(BlockState state) {
+        for (int i = 3; i >= 0; i--) {
+            if (state.getValue(CORNERS[i])) return state.setValue(CORNERS[i], false);
+        }
+        return state;
+    }
+
     /** A turntable turns the four corners a quarter (BTW rotateAroundJAxis shifts the bit mask). */
     @Override
     public BlockState rotate(BlockState state, Rotation rotation) {

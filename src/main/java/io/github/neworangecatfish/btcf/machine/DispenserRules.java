@@ -129,6 +129,10 @@ public final class DispenserRules {
             ItemStack torch = io.github.neworangecatfish.btcf.torch.FiniteTorch.stackFor(level, pos, state);
             return torch.isEmpty() ? null : new java.util.ArrayList<>(List.of(torch));
         }
+        if (state.getBlock() instanceof io.github.neworangecatfish.btcf.cluster.PlacedStoneBlock cluster) {
+            // BTW ClusterBlock.getStackRetrievedByBlockDispenser: all the pieces of the cluster in one stack
+            return new ArrayList<>(List.of(new ItemStack(cluster.piece(), io.github.neworangecatfish.btcf.cluster.PlacedStoneBlock.count(state))));
+        }
         if (state.isAir() || state.is(MachineTags.DISPENSER_KEEPS) || state.getDestroySpeed(level, pos) < 0
                 || !state.getFluidState().isEmpty() || level.getBlockEntity(pos) != null) {
             return null;

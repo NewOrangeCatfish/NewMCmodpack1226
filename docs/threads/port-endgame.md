@@ -149,4 +149,12 @@ Not done: the uncooked cake, cookies, pie and bread blocks (BTW subtypes 9 to 14
 | StoneBrickItem, WhiteStoneBrickItem | Plain items already (one item per strata); the audit counts them as generic. | `tools/audit_features.py` |
 | get_infused_skull achievement | The item and the trigger already worked; the audit did not see Java-registered items. It now reads `ITEMS.register("name"` calls, and a GameTest awards the advancement with the skull and both prerequisites. | `AdvancementGameTests`, `tools/audit_features.py` |
 
-Not done: BTW's mid strata piece (no spec block), the dispenser pickup and "convert" tool actions of a cluster. Needs a playtest: how the pieces look and the click corner feel.
+Needs a playtest: how the pieces look and the click corner feel.
+
+Follow-up in the same thread (ninth PR): the rest of the cluster.
+
+| BTW | What the port does | Where |
+| --- | --- | --- |
+| midStrataPlacedStone | New block `btcf:deepslate_placed_stone` (Decision 4 renames the mid strata to deepslate; `tools/recipes/idmap.py` maps `mid_strata_placed_stone` to it, texture is the BTW mid strata stone). Its piece is the existing `deepslate_piece`. | `tools/recipes/idmap.py`, `cluster/ClusterRegistry` |
+| getStackRetrievedByBlockDispenser | A block dispenser takes all pieces of a cluster in one stack. | `machine/DispenserRules.retrieved` |
+| convertBlock (survivalTryHarvestBlock) | A tool that cannot harvest the cluster (hand, shovel) takes one piece per break, highest corner first (mask 8, nw), the tool loses 1 durability; a pickaxe breaks the whole cluster; a single piece breaks as usual. | `cluster/ClusterEvents` |
