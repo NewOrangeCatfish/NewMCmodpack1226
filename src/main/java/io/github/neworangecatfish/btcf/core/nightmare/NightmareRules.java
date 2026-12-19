@@ -1,0 +1,63 @@
+package io.github.neworangecatfish.btcf.core.nightmare;
+
+/**
+ * Pure rules of Nightmare Mode: start time, night window, Blood Moon and eclipse schedule, hostile mob cap.
+ * Written new from Nightmare Mode (elmi2305, MIT) numbers; see CREDITS.md.
+ */
+public final class NightmareRules {
+    /** A new world starts at tick 18000 of day 1 (deep night). */
+    public static final long START_TIME = 18000L;
+    public static final int NIGHT_START = 12541;
+    public static final int NIGHT_END = 23459;
+    /** Hostile mob cap per stage (vanilla BTW: 90). */
+    private static final int[] MOB_CAP = {100, 110, 120, 130};
+
+    private NightmareRules() {}
+
+    public static int mobCap(NightmareStage stage) {
+        return MOB_CAP[stage.progress()];
+    }
+
+    public static boolean isNight(long dayTime) {
+        long t = Math.floorMod(dayTime, 24000L);
+        return t >= NIGHT_START && t <= NIGHT_END;
+    }
+
+    /**
+     * Nightmare Mode's day number: the ceiling of the day count, plus one from the last 541 ticks of a day so that the
+     * dawn belongs to the next day.
+     */
+    public static int dayCount(long dayTime) {
+        int day = (int) Math.ceil(dayTime / 24000.0);
+        return day + (Math.floorMod(dayTime, 24000L) >= 23459 ? 1 : 0);
+    }
+
+    /**
+     * Blood Moon: from the Nether on, in the overworld, at night on a full moon (phase 0) when the day count is 9 modulo 16.
+     * Vanilla moon phase 0 is the full moon. Bloodmare config makes every night one.
+     */
+    public static boolean isBloodMoon(NightmareStage stage, boolean overworld, long dayTime, int moonPhase, boolean bloodmare) {
+        if (stage == NightmareStage.PRE_HARDMODE || !overworld) {
+            return false;
+        }
+        if (bloodmare) {
+            return isNight(dayTime);
+        }
+        return isNight(dayTime) && moonPhase == 0 && dayCount(dayTime) % 16 == 9;
+    }
+
+    /** Solar eclipse: after the dragon, every even day, in daylight. */
+    public static boolean isEclipse(NightmareStage stage, long dayTime) {
+        if (stage.progress() <= NightmareStage.POST_WITHER.progress()) {
+            return false;
+        }
+        return !isNight(dayTime) && dayCount(dayTime) % 2 == 0;
+    }
+
+    /** Time of the next Blood Moon (18000 of the day), counting from {@code currentTime}. */
+    public static long nextBloodMoonTime(long currentTime) {
+        int currentDay = (int) Math.ceil(currentTime / 24000.0);
+        int nextDay = currentDay + (15 - (currentDay % 16) + 9) % 16;
+        return nextDay * 24000L + 18000L;
+    }
+}

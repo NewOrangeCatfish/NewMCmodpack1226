@@ -1,0 +1,53 @@
+# NIGHTMARE: Nightmare Mode and M.E.A. for the 1.20.1 port
+
+Goal (owner, 2026-12-19): play BTW Nightmare Mode on 1.20.1, then publish the finished modpack to the BTW community with new tech paths on the existing Nightmare advancements. Rule list: `docs/features/nightmare.tsv` (118 rows). Tags: (read) read from a public page, (inferred) reasoning, (unknown) not checked.
+
+## What the two add-ons are and their licences
+
+| Add-on | What | Licence | What we may do |
+|---|---|---|---|
+| Nightmare Mode (elmi2305), v1.1.6 for BTW CE 3.1.1 | Big difficulty add-on: 4 world stages, Blood Moon, eclipse, about 30 new mobs, bosses, items, 100+ achievements, 27 configs | MIT since 1.1.4 (CC0 before) (read: Modrinth, README) | Read source, translate pieces with credit. Assets reusable with credit (MIT). |
+| M.E.A., Mobs Enhancement Addon (Pot_Tx, BTW-Community org), 0.3.1 | Smarter, scaling vanilla mobs | **No licence found**: no LICENSE file in the repo (raw URLs 404), none on the releases page (read) | Use the public feature list as an idea only. Do not read its source, do not copy assets. Ask the author for a licence before publishing. |
+
+Nightmare Mode itself says it draws on M.E.A. and on BTW CE Hostile Difficulty (Arminias), so many NM mob rules overlap M.E.A. (read: README).
+
+## Status of the port (first slice, branch `claude/project-thread-p7m6au`)
+
+Switch: server config `nightmare.enabled` (default **false**, so a normal BTW world is unchanged), plus `nightmare.bloodmare` (challenge). Code: `core/nightmare/` (pure rules, JUnit) and `nightmare/` (Forge wiring, GameTests).
+
+Done and tested (ran: `./gradlew build` green, 8 new JUnit tests, `tools/run_gametests.sh` "All 655 required tests passed", 7 of them new in `NightmareGameTests`):
+- World stage (pre-hardmode, hardmode, post-wither, post-dragon) from the world milestones; the dragon kill is a new flag in `WorldProgressData`.
+- Hostile mob cap by stage: 100, 110, 120, 130.
+- New world starts at tick 18000 (night).
+- Blood Moon schedule (Nether reached, overworld, night, full moon, day count 9 mod 16) and eclipse schedule (post-dragon, even days). The clock refresh is tested; the effects of an eclipse are not ported.
+- Stage-scaled base stats for new zombies, zombified piglins, skeletons, wither skeletons, creepers, spiders, jungle spiders, endermen; Blood Moon multipliers.
+
+Not done: everything else in `nightmare.tsv` (status `missing`): death lightning and explosion (numbers known), mob AI rules, new mobs, items, Blood Moon spawn and block-break rules, eclipse mobs, achievements, challenge configs. Speed numbers are scaled relative to vanilla because 1.6.4 and 1.20.1 base speeds differ (inferred).
+
+Source read (MIT, `elmi2305/Nightmare-Mode-CE-3.x` v1.1.6, cloned shallow into the gitignored `work/nm-src`, never committed): `NMUtils`, `NMFields`, `MinecraftServerMixin`, `EnumCreatureTypeMixin`, the zombie, skeleton, creeper, spider, enderman, pigman and player mixins. The wiki and guide differ from the source in places (mob cap 105/115/130/140 in the guide, 100/110/120/130 in the source); the source wins.
+
+## How the list was made
+
+From public text only: Modrinth page, README, GitHub release notes (M.E.A. 0.1.0 to 0.3.1, NM 1.1.5 to 1.1.6), the NM wiki (Mobs, Configurations, Achievements, Versions), and a community changelog guide. Rows were first written from the public pages only. After the owner's yes the Nightmare Mode source was read for the numbers of the ported slice (see Status). No M.E.A. source was read. Where a number is in the table it came from those pages. The owner approved reading the MIT Nightmare Mode source on 2026-12-19.
+
+## Compared with `dev`
+
+- Already on dev, usable as the base (read, code on dev): `WorldProgressData` (Nether, Wither, End flags, only used by the hardcore spawn ring), gloom ladder, difficulty modes, hardcore spawn, BTW mob AI (dire wolf, squid hunt, zombie barricade break behind a flag, skeleton mount), death drops, vessel, beacons, advancements engine with 150 BTW achievements.
+- Not on dev: every row marked `missing` in the table. In short: stage scaling of mob stats, mob cap by stage, spawn at night, Blood Moon, eclipse, every-night gloom after the Wither, death lightning and item explosion, all MEA and NM mob AI changes, about 30 new mobs, 12 new items and blocks, the Nightmare achievements, 23 configs.
+- Counts by tier: T1 engine and stages 8 rows, T2 mob rules 36, T3 new mobs and items 46, T4 events, trades, achievements 5, T5 configs 23.
+
+## Proposed order (config-selectable, off by default)
+
+1. T1: one `NightmareMode` config switch, a world stage (pre-hardmode, hardmode, endgame, post-dragon) stored with `WorldProgressData`, stage-scaled mob attributes, mob cap, night start, sense range. Pure logic gets JUnit, wiring gets GameTests.
+2. T2: MEA/NM rules on vanilla mobs (creeper, zombie, skeleton, spider, witch, ghast, wither, enderman, passive mobs), each behind its own flag.
+3. Blood Moon, gloom nights after the Wither, eclipse.
+4. T3 new mobs and items, bosses last.
+5. T4/T5 achievements, trades, challenge configs.
+
+Exception from the owner: hand-dug clay stays 1 clay + 4 dirt piles (already so on dev), the Nightmare rule is not ported.
+
+## Open questions
+
+1. Numbers still needed from the BTW Discord or the NM author are listed in the thread report (eclipse mob modifiers, Day of Reckoning, the Twins and Bloodwither fights, achievement list).
+2. M.E.A. has no licence: either ask Pot_Tx for one, or rely on NM (MIT) for the same behaviours. NM already carries most of them.
+3. Fabric and the big new bosses (Twins, Bloodwither) are far off; propose T1 to T2 first, then playtest.
