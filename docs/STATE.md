@@ -256,7 +256,7 @@ Last string rows (recipes thread, 2026-12-19): death-screen label rule corrected
 - Merged into dev: Groth + spores + soul fertilizing (PR 117), pumpkin death message + villagers eat loose milk (PR 131), candle clusters (PR 141), canvas (PR 148). Events now fired: anger_pigmen_with_plants, fertilize_nether_plant, toss_the_milk (power_cake was already hooked). Details: `docs/threads/port-extras.md`. (ran: 311 JUnit, 591 GameTests on the last merged dev)
 - Not done in the Extras area: bed (vanilla beds stay, recipes use them; BTW's bad-break drops of a bed not ported), the bedroll blocksHealing rule, candles on a soulforge, Blood Wood saplings, soap and screw pump (no BTW behaviour / other owner), boat_with_sail and redneck_fishing (Getting Started gaps thread), dispenser eating and poke_companion (machines thread). Nothing seen in a client.
 
-Missing class rows (recipes thread, 2026-12-19): corpse eye item, floating item and blood wood sapling item rules (`ItemEntityMixin`), 143 class rows classified with evidence in `tools/audit_features.py`; missing rows 174 to 33. 315 JUnit and 623 GameTests green; corpse eye flight not seen in a client.
+Missing class rows (recipes thread, 2026-12-19): corpse eye item, floating item and blood wood sapling item rules (`ItemEntityMixin`), 143 class rows classified with evidence in `tools/audit_features.py`; missing rows 174 to 31 (with other threads' work). 315 JUnit and 640 GameTests green; corpse eye flight not seen in a client.
 
 ## End Game eighth follow-up (endgame thread, 2026-12-19)
 

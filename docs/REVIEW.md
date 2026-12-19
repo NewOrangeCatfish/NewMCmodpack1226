@@ -4,7 +4,7 @@ Short version for the owner. `main` is still `fe2bfb3` (untouched). `dev` is abo
 
 ## 1. Health on `dev` (ran, 2026-12-19)
 
-- `./gradlew build`: 315 JUnit tests passed. `tools/run_gametests.sh`: 623 GameTests passed. (ran)
+- `./gradlew build`: 315 JUnit tests passed. `tools/run_gametests.sh`: 640 GameTests passed. (ran)
 - Generators are current: `tools/gen_registry.py --check` (441 blocks, 236 items), `generate_recipes.py --check` (1,905 files), `gen_advancements.py --check` (160 files), `audit_features.py --check`. (ran)
 - GitHub Actions: the `build` job never starts a step (red on every PR and on `dev`). Cause is the account billing, not code. Local build plus tests gated every merge. Fix the billing and CI turns green again. (inferred)
 - Nobody has opened a real client yet. Everything below is tested headless only. (unknown: looks, sounds, feel)
@@ -26,7 +26,7 @@ Short version for the owner. `main` is still `fe2bfb3` (untouched). `dev` is abo
 
 ## 3. Audit totals (`docs/GAPS.md`)
 
-Over 2,447 feature rows: done 1,455, needs-playtest 308, wip 235, missing 33, ported-differently 357, skip 59. Missing rows are listed with a suggested owner in [GAPS.md](GAPS.md). `done` means a passing headless test, so none of it has been seen in a client. (ran)
+Over 2,447 feature rows: done 1,479, needs-playtest 312, wip 208, missing 31, ported-differently 358, skip 59. Missing rows are listed with a suggested owner in [GAPS.md](GAPS.md). `done` means a passing headless test, so none of it has been seen in a client. (ran)
 
 Biggest holes (read from GAPS.md): campfire, oven and basket tile renderers, fat player body model, BTW armor item classes (weights, infernal costs), bandage, bone stack size, door items, a few block classes. Everything else in the class table now has a counterpart or a reason (see the status notes).
 
