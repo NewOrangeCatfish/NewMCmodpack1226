@@ -442,4 +442,22 @@ public class MachineRound2GameTests {
                 new net.minecraft.world.phys.AABB(helper.absolutePos(at)).inflate(1.5)).isEmpty(), "a spent torch drops nothing");
         helper.succeed();
     }
+
+    @GameTest(template = ROOM, timeoutTicks = 260)
+    public static void millstoneGrindsACompanionCubeIntoStringButNotASlabIntoString(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(4, 1, 4);
+        floor(helper);
+        helper.setBlock(pos, MachineRegistry.MILLSTONE.get());
+        io.github.neworangecatfish.btcf.machine.entity.MillstoneBlockEntity be =
+                (io.github.neworangecatfish.btcf.machine.entity.MillstoneBlockEntity) helper.getBlockEntity(pos);
+        be.setItem(0, new ItemStack(BtcfItems.get("companion_cube")));
+        helper.assertTrue(be.containsWholeCompanionCube(), "a companion cube in the stone is a whole cube");
+        power(helper, pos, true);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(be.getItem(0).isEmpty(), "the cube is ground"))
+                .thenExecute(() -> {
+                    helper.assertTrue(countItems(helper, Items.STRING, pos, 3) > 0, "the cube leaves string");
+                    be.setItem(0, new ItemStack(BtcfItems.get("companion_slab")));
+                    helper.assertTrue(!be.containsWholeCompanionCube(), "a slab is not a whole cube");
+                }).thenSucceed();
+    }
 }
