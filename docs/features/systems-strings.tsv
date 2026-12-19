@@ -1,52 +1,52 @@
 status	lang_section	lang_key	text
-todo	Potions	potion.fcFortune	Fortune
-todo	Potions	potion.fcLooting	Looting
-done	Potions	potion.fcTrueSight	True Sight
-todo	Potions	potion.hunger	Food Poisoning
-todo	Container	container.fcFurnaceBrick	Brick Oven
-todo	Container	container.fcHamper	Hamper
-todo	Container	container.fcMillStone	Millstone
-todo	Entities	entity.fcDireWolf.name	The Beast
-todo	Entities	entity.fcJungleSpider.name	Jungle Spider
-todo	Entities	entity.WitherSkeleton.name	Wither Skeleton
-todo	Entities	entity.addonVillagerFarmer.name	Farmer
-todo	Entities	entity.addonVillagerBlacksmith.name	Blacksmith
-todo	Entities	entity.addonVillagerButcher.name	Butcher
-todo	Entities	entity.addonVillagerLibrarian.name	Librarian
-todo	Entities	entity.addonVillagerPriest.name	Priest
-todo	KeyBindings	key.special	Alternative Use
-todo	KeyBindings	key.achievements	Achievements
-todo	Chat Messages	message.warning	[WARNING]: %1$s
-todo	Chat Messages	item.fcItemWaterWheel.placementObstructed	Water Wheel placement is obstructed by something, or by you
-todo	Chat Messages	item.fcItemWaterWheel.notEnoughRoom	Not enough room to place Water Wheel
-todo	Chat Messages	message.windMill.placementObstructed	Windmill placement is obstructed by something, or by you
-todo	Chat Messages	message.windMill.notEnoughRoom	Not enough room to place a Windmill (They are friggin HUGE!)
-todo	Chat Messages	item.fcItemWindMillVertical.tooFewAxles	Too few vertical Axles in column to place a Vertical Windmill here
-done	Chat Messages	tile.beacon.playerBound	You have been bound to this beacon
-todo	Chat Messages	tile.beacon.invalid	Your respawn location was invalid
-done	Chat Messages	tile.beacon.notPresent	The beacon to which you were bound is no longer present
-done	Chat Messages	tile.beacon.tooFar	The beacon to which you are bound was too far away
-done	Chat Messages	tile.beacon.obstructed	The beacon to which you are bound was obstructed
-done	Chat Messages	tile.beacon.wrongDimension	The beacon to which you were bound was in a different dimension
-todo	Chat Messages	tile.beacon.unbound	The connection to your beacon has been severed
-todo	Chat Messages	tile.beacon.unknown	Your respawn failed for an unknown reason
-todo	Chat Messages	tile.bed.sleepImpossible	You are too troubled to rest here
-todo	Chat Messages	tile.fcBlockHandCrank.playerExhausted	You're too exhausted for manual labor
-todo	Chat Messages	item.enchantedBook.languageUnfamiliar	The language of this text is unfamiliar to you
+missing	Potions	potion.fcFortune	Fortune
+missing	Potions	potion.fcLooting	Looting
+missing	Potions	potion.fcTrueSight	True Sight
+missing	Potions	potion.hunger	Food Poisoning
+done	Container	container.fcFurnaceBrick	Brick Oven
+done	Container	container.fcHamper	Hamper
+done	Container	container.fcMillStone	Millstone
+missing	Entities	entity.fcDireWolf.name	The Beast
+done	Entities	entity.fcJungleSpider.name	Jungle Spider
+missing	Entities	entity.WitherSkeleton.name	Wither Skeleton
+done	Entities	entity.addonVillagerFarmer.name	Farmer
+done	Entities	entity.addonVillagerBlacksmith.name	Blacksmith
+done	Entities	entity.addonVillagerButcher.name	Butcher
+done	Entities	entity.addonVillagerLibrarian.name	Librarian
+done	Entities	entity.addonVillagerPriest.name	Priest
+missing	KeyBindings	key.special	Alternative Use
+missing	KeyBindings	key.achievements	Achievements
+missing	Chat Messages	message.warning	[WARNING]: %1$s
+missing	Chat Messages	item.fcItemWaterWheel.placementObstructed	Water Wheel placement is obstructed by something, or by you
+missing	Chat Messages	item.fcItemWaterWheel.notEnoughRoom	Not enough room to place Water Wheel
+missing	Chat Messages	message.windMill.placementObstructed	Windmill placement is obstructed by something, or by you
+missing	Chat Messages	message.windMill.notEnoughRoom	Not enough room to place a Windmill (They are friggin HUGE!)
+missing	Chat Messages	item.fcItemWindMillVertical.tooFewAxles	Too few vertical Axles in column to place a Vertical Windmill here
+missing	Chat Messages	tile.beacon.playerBound	You have been bound to this beacon
+missing	Chat Messages	tile.beacon.invalid	Your respawn location was invalid
+missing	Chat Messages	tile.beacon.notPresent	The beacon to which you were bound is no longer present
+missing	Chat Messages	tile.beacon.tooFar	The beacon to which you are bound was too far away
+missing	Chat Messages	tile.beacon.obstructed	The beacon to which you are bound was obstructed
+missing	Chat Messages	tile.beacon.wrongDimension	The beacon to which you were bound was in a different dimension
+missing	Chat Messages	tile.beacon.unbound	The connection to your beacon has been severed
+missing	Chat Messages	tile.beacon.unknown	Your respawn failed for an unknown reason
+missing	Chat Messages	tile.bed.sleepImpossible	You are too troubled to rest here
+missing	Chat Messages	tile.fcBlockHandCrank.playerExhausted	You're too exhausted for manual labor
+missing	Chat Messages	item.enchantedBook.languageUnfamiliar	The language of this text is unfamiliar to you
 done	Chat Messages	message.death.newSpawn	You have been cast to the winds...
 done	Chat Messages	message.death.newSpawnNearPlayers	You have been cast to the winds, but someone seems to be near...
 done	Chat Messages	message.death.oldSpawn	This area feels familiar...
-todo	Chat Messages	message.worldSpawn.failed	Could not create a valid world spawn. Create a new world with a different seed, or continue at your own risk.
-todo	Chat Messages	chat.type.local	[Local] <%s> %s
+missing	Chat Messages	message.worldSpawn.failed	Could not create a valid world spawn. Create a new world with a different seed, or continue at your own risk.
+missing	Chat Messages	chat.type.local	[Local] <%s> %s
 done	Chat Messages	chat.type.global	[Global] <%s> %s
-todo	Death Messages	death.attack.fcSaw	%1$s rests in pieces
-todo	Death Messages	death.attack.fcChoppingBlock	%1$s was put on the chopping block
-todo	Death Messages	death.attack.fcGroth	%1$s became one with the Groth
-todo	Death Messages	death.attack.fcGrothSpores	%1$s succumbed to the Groth menace
-todo	Death Messages	death.attack.fcMelon	%1$s was smothered in melons
-todo	Death Messages	death.attack.fcPumpkin	%1$s took wearing a pumpkin a bit too far
+missing	Death Messages	death.attack.fcSaw	%1$s rests in pieces
+missing	Death Messages	death.attack.fcChoppingBlock	%1$s was put on the chopping block
+missing	Death Messages	death.attack.fcGroth	%1$s became one with the Groth
+missing	Death Messages	death.attack.fcGrothSpores	%1$s succumbed to the Groth menace
+missing	Death Messages	death.attack.fcMelon	%1$s was smothered in melons
+missing	Death Messages	death.attack.fcPumpkin	%1$s took wearing a pumpkin a bit too far
 ported-differently	Death Messages	death.attack.fcGloom	%1$s was consumed by the darkness
-todo	Status effects	status.invalid	Invalid
+done	Status effects	status.invalid	Invalid
 done	Status effects	status.gloom.gloom	Gloom
 done	Status effects	status.gloom.dread	Dread
 done	Status effects	status.gloom.terror	Terror
@@ -64,56 +64,56 @@ done	Status effects	status.fat.plump	Plump
 done	Status effects	status.fat.chubby	Chubby
 done	Status effects	status.fat.fat	Fat
 done	Status effects	status.fat.obese	Obese
-todo	Commands	commands.difficulty.usage	/difficulty [new difficulty]
+missing	Commands	commands.difficulty.usage	/difficulty [new difficulty]
 done	Commands	commands.difficulty.unknown	Unrecognized difficulty mode
 done	Commands	commands.difficulty.current	Current difficulty mode is
 done	Commands	commands.difficulty.set	Set difficulty mode to
-todo	Commands	commands.global.usage	/g or /global <your message ...>
+done	Commands	commands.global.usage	/g or /global <your message ...>
 done	Commands	command.serverLoc.current	Current Location
-todo	Commands	command.serverLoc.usage	/loc
-todo	Commands	command.time.currentWorldTime	Current Overworld Time
-todo	Commands	command.time.totalWorldTime	Total Overworld Time
-todo	Commands	commands.setworldspawn.usage	/setworldspawn OR /setworldspawn <x> <y> <z>
-todo	Commands	commands.setworldspawn.success	Set the world spawn point to (%d, %d, %d)
-todo	Menu strings	selectWorld.difficulty	Difficulty
-todo	Menu strings	selectWorld.gameMode	Mode:
-todo	Menu strings	selectWorld.gameMode.survival	Hardcore Survival
-todo	Menu strings	selectWorld.gameMode.survival.line1	Respawn in a random area
-todo	Menu strings	selectWorld.gameMode.survival.line2	when you die. Get a compass
-todo	Menu strings	selectWorld.gameMode.survival.line3	to make it back to spawn.
-todo	Menu strings	selectWorld.gameMode.creative.line1	Unlimited resources, free
-todo	Menu strings	selectWorld.gameMode.creative.line2	flying, and destroy blocks
-todo	Menu strings	selectWorld.gameMode.creative.line3	instantly.
-todo	Menu strings	selectWorld.gameMode.survivalClassic	Survival
-todo	Menu strings	selectWorld.gameMode.survivalClassic.line1	Standard vanilla survival.
-todo	Menu strings	selectWorld.gameMode.survivalClassic.line2	Respawn at the world spawn
-todo	Menu strings	selectWorld.gameMode.survivalClassic.line3	point when you die.
-todo	Menu strings	deathScreen.respawnRandomly	Respawn Randomly
-todo	Menu strings	deathScreen.respawnNearby	Respawn Nearby
-todo	Menu strings	options.lock_difficulty	Lock World Difficulty
-todo	Menu strings	options.lock_difficulty.warning	Are you sure you want to lock the difficulty of this world? You will never be able to change it again.
-todo	Menu strings	options.borderlessFullscreen	Borderless Fullscreen
+done	Commands	command.serverLoc.usage	/loc
+missing	Commands	command.time.currentWorldTime	Current Overworld Time
+missing	Commands	command.time.totalWorldTime	Total Overworld Time
+missing	Commands	commands.setworldspawn.usage	/setworldspawn OR /setworldspawn <x> <y> <z>
+missing	Commands	commands.setworldspawn.success	Set the world spawn point to (%d, %d, %d)
+missing	Menu strings	selectWorld.difficulty	Difficulty
+missing	Menu strings	selectWorld.gameMode	Mode:
+missing	Menu strings	selectWorld.gameMode.survival	Hardcore Survival
+missing	Menu strings	selectWorld.gameMode.survival.line1	Respawn in a random area
+missing	Menu strings	selectWorld.gameMode.survival.line2	when you die. Get a compass
+missing	Menu strings	selectWorld.gameMode.survival.line3	to make it back to spawn.
+missing	Menu strings	selectWorld.gameMode.creative.line1	Unlimited resources, free
+missing	Menu strings	selectWorld.gameMode.creative.line2	flying, and destroy blocks
+missing	Menu strings	selectWorld.gameMode.creative.line3	instantly.
+missing	Menu strings	selectWorld.gameMode.survivalClassic	Survival
+missing	Menu strings	selectWorld.gameMode.survivalClassic.line1	Standard vanilla survival.
+missing	Menu strings	selectWorld.gameMode.survivalClassic.line2	Respawn at the world spawn
+missing	Menu strings	selectWorld.gameMode.survivalClassic.line3	point when you die.
+missing	Menu strings	deathScreen.respawnRandomly	Respawn Randomly
+missing	Menu strings	deathScreen.respawnNearby	Respawn Nearby
+missing	Menu strings	options.lock_difficulty	Lock World Difficulty
+missing	Menu strings	options.lock_difficulty.warning	Are you sure you want to lock the difficulty of this world? You will never be able to change it again.
+missing	Menu strings	options.borderlessFullscreen	Borderless Fullscreen
 done	Menu strings	difficulty.btw.standard.name	Standard
-todo	Menu strings	difficulty.btw.standard.description	The standard experience.
-todo	Menu strings	difficulty.btw.standard.description2	Recommended for those looking
-todo	Menu strings	difficulty.btw.standard.description3	for a moderate challenge.
+done	Menu strings	difficulty.btw.standard.description	The standard experience.
+missing	Menu strings	difficulty.btw.standard.description2	Recommended for those looking
+missing	Menu strings	difficulty.btw.standard.description3	for a moderate challenge.
 done	Menu strings	difficulty.btw.relaxed.name	Relaxed
-todo	Menu strings	difficulty.btw.relaxed.description	A more relaxed experience.
-todo	Menu strings	difficulty.btw.relaxed.description2	Recommended for those looking
-todo	Menu strings	difficulty.btw.relaxed.description3	for lower pressure survival.
+done	Menu strings	difficulty.btw.relaxed.description	A more relaxed experience.
+missing	Menu strings	difficulty.btw.relaxed.description2	Recommended for those looking
+missing	Menu strings	difficulty.btw.relaxed.description3	for lower pressure survival.
 done	Menu strings	difficulty.btw.hostile.name	Hostile
-todo	Menu strings	difficulty.btw.hostile.description	A much more difficult experience.
-todo	Menu strings	difficulty.btw.hostile.description2	Recommended for those looking
-todo	Menu strings	difficulty.btw.hostile.description3	for the greatest challenge.
+done	Menu strings	difficulty.btw.hostile.description	A much more difficult experience.
+missing	Menu strings	difficulty.btw.hostile.description2	Recommended for those looking
+missing	Menu strings	difficulty.btw.hostile.description3	for the greatest challenge.
 ported-differently	Menu strings	difficulty.btw.hostile_restricted.name	Hostile
 done	Menu strings	difficulty.btw.classic.name	Classic
-todo	Menu strings	difficulty.btw.classic.description	The old-school BTW experience.
-todo	Menu strings	difficulty.btw.classic.description2	Returns BTW to its tech roots.
-todo	Menu strings	difficulty.btw.classic.description3	Provides little survival challenge.
-todo	Attributes	attribute.name.generic.armor	Armor
-todo	Attributes	attribute.name.generic.armorWeight	Armor Weight
-todo	Attributes	attribute.name.generic.hungerCost	Hunger Cost
-todo	Attributes	attribute.name.generic.hungerCost.tiny	Tiny
-todo	Attributes	attribute.name.generic.hungerCost.small	Small
-todo	Attributes	attribute.name.generic.hungerCost.medium	Medium
-todo	Attributes	attribute.name.generic.hungerCost.large	Large
+done	Menu strings	difficulty.btw.classic.description	The old-school BTW experience.
+missing	Menu strings	difficulty.btw.classic.description2	Returns BTW to its tech roots.
+missing	Menu strings	difficulty.btw.classic.description3	Provides little survival challenge.
+missing	Attributes	attribute.name.generic.armor	Armor
+missing	Attributes	attribute.name.generic.armorWeight	Armor Weight
+missing	Attributes	attribute.name.generic.hungerCost	Hunger Cost
+missing	Attributes	attribute.name.generic.hungerCost.tiny	Tiny
+missing	Attributes	attribute.name.generic.hungerCost.small	Small
+missing	Attributes	attribute.name.generic.hungerCost.medium	Medium
+missing	Attributes	attribute.name.generic.hungerCost.large	Large
