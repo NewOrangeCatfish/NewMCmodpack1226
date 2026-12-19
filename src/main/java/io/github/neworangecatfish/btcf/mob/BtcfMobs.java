@@ -23,6 +23,9 @@ public final class BtcfMobs {
             () -> EntityType.Builder.of(DireWolf::new, MobCategory.MONSTER).sized(0.9F, 1.2F).clientTrackingRange(8).build("btcf:dire_wolf"));
     public static final RegistryObject<EntityType<JungleSpider>> JUNGLE_SPIDER = ENTITIES.register("jungle_spider",
             () -> EntityType.Builder.of(JungleSpider::new, MobCategory.MONSTER).sized(0.7F, 0.5F).clientTrackingRange(8).build("btcf:jungle_spider"));
+    public static final RegistryObject<EntityType<SpiderWebProjectile>> SPIDER_WEB = ENTITIES.register("spider_web",
+            () -> EntityType.Builder.<SpiderWebProjectile>of(SpiderWebProjectile::new, MobCategory.MISC).sized(0.25F, 0.25F)
+                    .clientTrackingRange(4).updateInterval(10).build("btcf:spider_web"));
 
     // egg colours from data/mobs.json entity_registry (1841177 / 6770483 and 1847581 / 1775889)
     public static final RegistryObject<Item> DIRE_WOLF_EGG = EGGS.register("dire_wolf_spawn_egg",

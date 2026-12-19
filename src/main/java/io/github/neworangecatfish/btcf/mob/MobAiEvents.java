@@ -4,8 +4,10 @@ import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.mob.ai.BreakBarricadeGoal;
 import io.github.neworangecatfish.btcf.mob.ai.GrazeGoal;
 import io.github.neworangecatfish.btcf.mob.ai.MoveToGrazeGoal;
+import io.github.neworangecatfish.btcf.mob.ai.PanicOnHeadCrabGoal;
 import io.github.neworangecatfish.btcf.mob.ai.SkeletonMountGoal;
 import io.github.neworangecatfish.btcf.mob.ai.WildWolfRules;
+import io.github.neworangecatfish.btcf.mob.ai.WolfHowlGoal;
 import io.github.neworangecatfish.btcf.mob.ai.WildWolfTargetGoal;
 import io.github.neworangecatfish.btcf.mob.ai.ZombieSecondaryTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NonTameRandomTargetGoal;
@@ -55,6 +57,9 @@ public final class MobAiEvents {
 
     /** BTW wild wolf targeting: vanilla's prey goals are replaced by mood based ones (hungry, starving, hostile). */
     private static void wildWolfTargets(Wolf w) {
+        w.goalSelector.addGoal(2, new PanicOnHeadCrabGoal(w, 1.0D));
+        w.goalSelector.addGoal(8, new WolfHowlGoal(w, false));
+        w.goalSelector.addGoal(8, new WolfHowlGoal(w, true));
         w.targetSelector.removeAllGoals(g -> g instanceof NonTameRandomTargetGoal);
         w.targetSelector.addGoal(4, new WildWolfTargetGoal<>(w, Villager.class, WildWolfRules::isWildAndHostile));
         w.targetSelector.addGoal(4, new WildWolfTargetGoal<>(w, Player.class, WildWolfRules::isWildAndHostile));
