@@ -21,11 +21,11 @@ public abstract class CreeperMixin {
         return io.github.neworangecatfish.btcf.nightmare.NightmareMobs.blastRadius((Creeper) (Object) this);
     }
 
-    /** The Fire Creeper blows up with fire instead of the vanilla blast. */
+    /** Nightmare creeper variants (Fire, Nitro, Obsidian, ...) blow up their own way instead of the vanilla blast. */
     @Inject(method = "explodeCreeper", at = @At("HEAD"), cancellable = true)
-    private void btcf$fireBlast(CallbackInfo ci) {
-        if ((Object) this instanceof io.github.neworangecatfish.btcf.mob.FireCreeper fire) {
-            fire.fireExplode();
+    private void btcf$variantBlast(CallbackInfo ci) {
+        if ((Object) this instanceof io.github.neworangecatfish.btcf.mob.NightmareCreeper variant) {
+            variant.variantExplode();
             ci.cancel();
         }
     }

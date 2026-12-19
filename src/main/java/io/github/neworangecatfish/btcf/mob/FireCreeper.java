@@ -1,7 +1,6 @@
 package io.github.neworangecatfish.btcf.mob;
 
 import io.github.neworangecatfish.btcf.core.nightmare.NightmareRules;
-import io.github.neworangecatfish.btcf.mixin.CreeperAccessor;
 import io.github.neworangecatfish.btcf.nightmare.NightmareMobs;
 import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import net.minecraft.core.BlockPos;
@@ -26,10 +25,14 @@ import net.minecraft.world.level.ServerLevelAccessor;
  * fuse, speed 0.29, immune to fire, whose blast sets things alight. On a Blood Moon it throws small fireballs at a target
  * farther than 8 blocks. One kill in 8 drops a fire charge. It only spawns while Nightmare Mode is enabled.
  */
-public class FireCreeper extends Creeper {
+public class FireCreeper extends NightmareCreeper {
     public FireCreeper(EntityType<? extends Creeper> type, Level level) {
-        super(type, level);
-        ((CreeperAccessor) this).btcf$setMaxSwell(NightmareRules.FIRE_CREEPER_FUSE);
+        super(type, level, NightmareRules.FIRE_CREEPER_FUSE);
+    }
+
+    @Override
+    protected boolean blastSetsFire() {
+        return true;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -45,16 +48,6 @@ public class FireCreeper extends Creeper {
     protected void registerGoals() {
         super.registerGoals();
         this.goalSelector.addGoal(3, new FireballGoal(this));
-    }
-
-    /** Called from {@code CreeperMixin} in place of the vanilla blast. */
-    public void fireExplode() {
-        if (level().isClientSide) {
-            return;
-        }
-        float radius = NightmareState.enabled() ? NightmareMobs.blastRadius(this) : 3.0F * (isPowered() ? 2.0F : 1.0F);
-        level().explode(this, getX(), getY(), getZ(), radius, true, Level.ExplosionInteraction.MOB);
-        discard();
     }
 
     @Override

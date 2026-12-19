@@ -31,6 +31,14 @@ public final class BtcfMobs {
             () -> EntityType.Builder.of(FireCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(8).fireImmune().build("btcf:fire_creeper"));
     public static final RegistryObject<EntityType<BloodZombie>> BLOOD_ZOMBIE = ENTITIES.register("blood_zombie",
             () -> EntityType.Builder.of(BloodZombie::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8).build("btcf:blood_zombie"));
+    public static final RegistryObject<EntityType<NitroCreeper>> NITRO_CREEPER = ENTITIES.register("nitro_creeper",
+            () -> EntityType.Builder.of(NitroCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(8).build("btcf:nitro_creeper"));
+    public static final RegistryObject<EntityType<ObsidianCreeper>> OBSIDIAN_CREEPER = ENTITIES.register("obsidian_creeper",
+            () -> EntityType.Builder.of(ObsidianCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(8).build("btcf:obsidian_creeper"));
+    public static final RegistryObject<EntityType<LightningCreeper>> LIGHTNING_CREEPER = ENTITIES.register("lightning_creeper",
+            () -> EntityType.Builder.of(LightningCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(8).build("btcf:lightning_creeper"));
+    public static final RegistryObject<EntityType<GelCreeper>> GEL_CREEPER = ENTITIES.register("gel_creeper",
+            () -> EntityType.Builder.of(GelCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(8).build("btcf:gel_creeper"));
     public static final RegistryObject<EntityType<SpiderWebProjectile>> SPIDER_WEB = ENTITIES.register("spider_web",
             () -> EntityType.Builder.<SpiderWebProjectile>of(SpiderWebProjectile::new, MobCategory.MISC).sized(0.25F, 0.25F)
                     .clientTrackingRange(4).updateInterval(10).build("btcf:spider_web"));
@@ -57,6 +65,15 @@ public final class BtcfMobs {
     public static final RegistryObject<Item> BLOOD_ZOMBIE_EGG = EGGS.register("blood_zombie_spawn_egg",
             () -> new ForgeSpawnEggItem(BLOOD_ZOMBIE, 0x4A0000, 0x9B1C1C, new Item.Properties()));
 
+    public static final RegistryObject<Item> NITRO_CREEPER_EGG = EGGS.register("nitro_creeper_spawn_egg",
+            () -> new ForgeSpawnEggItem(NITRO_CREEPER, 0x2B2B2B, 0xE8E800, new Item.Properties()));
+    public static final RegistryObject<Item> OBSIDIAN_CREEPER_EGG = EGGS.register("obsidian_creeper_spawn_egg",
+            () -> new ForgeSpawnEggItem(OBSIDIAN_CREEPER, 0x1B1033, 0x5B2D8E, new Item.Properties()));
+    public static final RegistryObject<Item> LIGHTNING_CREEPER_EGG = EGGS.register("lightning_creeper_spawn_egg",
+            () -> new ForgeSpawnEggItem(LIGHTNING_CREEPER, 0x1E3A5F, 0x9FD8FF, new Item.Properties()));
+    public static final RegistryObject<Item> GEL_CREEPER_EGG = EGGS.register("gel_creeper_spawn_egg",
+            () -> new ForgeSpawnEggItem(GEL_CREEPER, 0x3FA53F, 0xB6F5B6, new Item.Properties()));
+
     public static void register(IEventBus bus) {
         ENTITIES.register(bus);
         BLOCKS.register(bus);
@@ -70,6 +87,10 @@ public final class BtcfMobs {
             event.accept(JUNGLE_SPIDER_EGG);
             event.accept(FIRE_CREEPER_EGG);
             event.accept(BLOOD_ZOMBIE_EGG);
+            event.accept(NITRO_CREEPER_EGG);
+            event.accept(OBSIDIAN_CREEPER_EGG);
+            event.accept(LIGHTNING_CREEPER_EGG);
+            event.accept(GEL_CREEPER_EGG);
         }
     }
 }
