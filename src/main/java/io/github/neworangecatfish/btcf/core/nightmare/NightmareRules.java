@@ -187,4 +187,17 @@ public final class NightmareRules {
     public static final double NITRO_BLAST_FACTOR = 2.8; // radius 6 against 3, times 1.4
     public static final double OBSIDIAN_BLAST_FACTOR = 1.5;
     public static final double GEL_CREEPER_HEALTH = 4.0;
+
+    /** Nightmare Mode End gloom: the End is a gloom place unless the player wears Ender Spectacles. */
+    public static boolean endGloom(boolean enabled, boolean inEnd, boolean spectacles) {
+        return enabled && inEnd && !spectacles;
+    }
+
+    /** Health of a Shadow Zombie made from an Enderman when the dragon dies: 20 plus 3 for a roll of 0 to 9. */
+    public static double dragonDeathShadowHealth(int roll) {
+        return 20.0 + 3.0 * Math.max(0, Math.min(9, roll));
+    }
+
+    /** Dragon death replaces every Enderman inside this box (width, height, depth). */
+    public static final int[] DRAGON_DEATH_BOX = {200, 150, 200};
 }

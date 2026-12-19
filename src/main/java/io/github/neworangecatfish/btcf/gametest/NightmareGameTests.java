@@ -1022,4 +1022,34 @@ public class NightmareGameTests {
         helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_ingot")).isPresent(), "blood ingot recipe loaded");
         helper.succeed();
     }
+
+    @GameTest(template = "empty", batch = "nightmareExplosions")
+    public static void dragonDeathTurnsEndermenIntoShadowZombies(GameTestHelper helper) {
+        off();
+        net.minecraft.world.entity.monster.EnderMan man = helper.spawnWithNoFreeWill(EntityType.ENDERMAN, new BlockPos(2, 1, 2));
+        Mob cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(4, 1, 4));
+        net.minecraft.world.phys.Vec3 here = man.position();
+        int n = io.github.neworangecatfish.btcf.nightmare.EndRules.convertEndermen(helper.getLevel(), here);
+        helper.assertTrue(n >= 1, "at least our enderman was replaced, replaced " + n);
+        helper.assertTrue(man.isRemoved(), "the enderman is gone");
+        java.util.List<io.github.neworangecatfish.btcf.mob.ShadowZombie> zs = helper.getLevel().getEntitiesOfClass(
+                io.github.neworangecatfish.btcf.mob.ShadowZombie.class, new net.minecraft.world.phys.AABB(here, here).inflate(6));
+        helper.assertTrue(!zs.isEmpty(), "a shadow zombie stands where it was");
+        double hp = zs.get(0).getMaxHealth();
+        helper.assertTrue(hp >= 20.0 && hp <= 47.0 && Math.abs((hp - 20.0) % 3.0) < 1e-6, "health is 20 plus a multiple of 3, was " + hp);
+        helper.assertTrue(!cow.isRemoved(), "other mobs stay");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void endermenHuntOnlyPlayersWithoutSpectacles(GameTestHelper helper) {
+        off();
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        p.getAbilities().instabuild = false;
+        helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.EndRules.huntsPlayer(p), "bare head: hunted");
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,
+                new net.minecraft.world.item.ItemStack(io.github.neworangecatfish.btcf.registry.BtcfItems.get("ender_spectacles")));
+        helper.assertTrue(!io.github.neworangecatfish.btcf.nightmare.EndRules.huntsPlayer(p), "spectacles: left alone");
+        helper.succeed();
+    }
 }

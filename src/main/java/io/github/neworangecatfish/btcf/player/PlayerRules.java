@@ -147,7 +147,13 @@ public final class PlayerRules {
         if (p.getAbilities().invulnerable || p.isSpectator() || p.hasEffect(MobEffects.NIGHT_VISION)) {
             return false;
         }
-        if (p.level().dimension() != Level.OVERWORLD && !mode.getBool(DifficultyMode.SHOULD_NETHER_HAVE_GLOOM)) {
+        boolean nightmareEnd = io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.endGloom(
+                io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled(), p.level().dimension() == Level.END,
+                io.github.neworangecatfish.btcf.endgame.SoulforgedArmor.wearingEnderSpectacles(p));
+        if (p.level().dimension() == Level.END && io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() && !nightmareEnd) {
+            return false; // Nightmare Mode: Ender Spectacles show the End
+        }
+        if (!nightmareEnd && p.level().dimension() != Level.OVERWORLD && !mode.getBool(DifficultyMode.SHOULD_NETHER_HAVE_GLOOM)) {
             return false;
         }
         BlockPos feet = p.blockPosition();
