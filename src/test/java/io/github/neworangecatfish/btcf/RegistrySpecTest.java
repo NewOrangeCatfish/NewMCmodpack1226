@@ -39,11 +39,11 @@ class RegistrySpecTest {
         f.blocks.stream().filter(b -> b.bw != null).forEach(b -> records.add(b.bw));
         f.skipped.forEach(x -> records.add(x.bw));
         f.merged.forEach(x -> records.add(x.bw));
-        RegistrySpec.external().blocks.forEach(x -> records.add(x.bw));
+        RegistrySpec.external().blocks.stream().filter(x -> x.bw != null).forEach(x -> records.add(x.bw));
         assertEquals(data, records.size(),
                 "every BTW block record is registered, skipped (vanilla override), merged (double slab) or owned by another thread");
         assertEquals(f.count, f.blocks.size());
-        assertEquals(25, RegistrySpec.external().blocks.size());
+        assertEquals(25, RegistrySpec.external().blocks.stream().filter(x -> x.bw != null).count());
         assertEquals(4, f.skipped.size());
         assertEquals(5, f.merged.size());
     }
@@ -54,7 +54,7 @@ class RegistrySpecTest {
         assertEquals(206, data, "data/items.json record count");
         Set<String> records = new HashSet<>();
         RegistrySpec.items().items.stream().filter(i -> i.bw != null).forEach(i -> records.add(i.bw));
-        RegistrySpec.external().items.forEach(x -> records.add(x.bw));
+        RegistrySpec.external().items.stream().filter(x -> x.bw != null).forEach(x -> records.add(x.bw));
         assertEquals(data, records.size(), "every BTW item record is registered or owned by another thread");
     }
 
@@ -171,5 +171,39 @@ class RegistrySpecTest {
         var mill = RegistrySpec.blocks().blocks.stream().filter(b -> b.name.equals("millstone")).findFirst().orElseThrow();
         assertEquals("machine", mill.kind);
         assertTrue(RegistrySpec.external().blocks.stream().anyMatch(b -> b.id.equals("kiln")), "kiln belongs to the heat thread");
+    }
+
+    /** Every btcf id the recipes name (data/btcf/recipe_manifest.json) is registered here or by another thread. */
+    @Test
+    void recipeManifestIdsAreRegistered() throws IOException {
+        Set<String> own = new HashSet<>();
+        RegistrySpec.blocks().blocks.forEach(b -> own.add(b.name));
+        RegistrySpec.items().items.forEach(i -> own.add(i.name));
+        Set<String> scanned = new HashSet<>();   // registered by other threads in their own packages
+        RegistrySpec.external().blocks.forEach(b -> scanned.add(b.id));
+        RegistrySpec.external().items.forEach(i -> scanned.add(i.id));
+        Pattern reg = Pattern.compile("(?:BLOCKS|ITEMS|block)\\.register\\(\\s*\"([a-z0-9_]+)\"|\\bblock\\(\\s*\"([a-z0-9_]+)\"");
+        Path src = ROOT.resolve("src/main/java/io/github/neworangecatfish/btcf");
+        for (String d : new String[]{"power", "heat", "worldgen", "mob", "mobs", "villager"}) {
+            if (!Files.isDirectory(src.resolve(d))) continue;
+            try (Stream<Path> files = Files.walk(src.resolve(d))) {
+                for (Path f : (Iterable<Path>) files.filter(x -> x.toString().endsWith(".java"))::iterator) {
+                    var m = reg.matcher(Files.readString(f));
+                    while (m.find()) scanned.add(m.group(1) != null ? m.group(1) : m.group(2));
+                }
+            }
+        }
+        scanned.add("deep_strata_stone");
+        for (String o : new String[]{"coal", "copper", "iron", "gold", "redstone", "lapis", "diamond", "emerald"}) scanned.add("deep_strata_" + o + "_ore");
+        Set<String> clash = new java.util.TreeSet<>(own);
+        clash.retainAll(scanned);
+        assertTrue(clash.isEmpty(), "ids registered both here and by another thread (the game would crash): " + clash);
+        Set<String> have = new HashSet<>(own);
+        have.addAll(scanned);
+        JsonObject ids = json(RES.resolve("data/btcf/recipe_manifest.json")).getAsJsonObject("btcf_ids_referenced");
+        assertTrue(ids.size() > 500, "manifest ids " + ids.size());
+        Set<String> missing = new java.util.TreeSet<>();
+        for (String id : ids.keySet()) if (!have.contains(id.substring(5))) missing.add(id);
+        assertTrue(missing.isEmpty(), "recipes name ids nobody registers: " + missing);
     }
 }

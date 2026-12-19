@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "btcf:block/stonebrick_strata_3",
+  "top": "btcf:block/stonebrick_strata_3",
+  "side": "btcf:block/stonebrick_strata_3"
+ }
+}

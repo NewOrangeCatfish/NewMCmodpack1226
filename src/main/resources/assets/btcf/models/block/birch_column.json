@@ -1,0 +1,42 @@
+{
+ "textures": {
+  "particle": "minecraft:block/birch_planks",
+  "side": "minecraft:block/birch_planks",
+  "top": "minecraft:block/birch_planks",
+  "bottom": "minecraft:block/birch_planks"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    4
+   ],
+   "to": [
+    12,
+    16,
+    12
+   ],
+   "faces": {
+    "down": {
+     "texture": "#bottom"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    }
+   }
+  }
+ ]
+}

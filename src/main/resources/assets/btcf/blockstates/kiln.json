@@ -4,49 +4,49 @@
       "model": "btcf:block/kiln"
     },
     "cook=1": {
-      "model": "btcf:block/kiln_hot"
+      "model": "btcf:block/kiln_1"
     },
     "cook=2": {
-      "model": "btcf:block/kiln_hot"
+      "model": "btcf:block/kiln_1"
     },
     "cook=3": {
-      "model": "btcf:block/kiln_hot"
+      "model": "btcf:block/kiln_2"
     },
     "cook=4": {
-      "model": "btcf:block/kiln_hot"
+      "model": "btcf:block/kiln_2"
     },
     "cook=5": {
-      "model": "btcf:block/kiln_hot"
+      "model": "btcf:block/kiln_3"
     },
     "cook=6": {
-      "model": "btcf:block/kiln_hot"
+      "model": "btcf:block/kiln_3"
     },
     "cook=7": {
-      "model": "btcf:block/kiln_hot"
+      "model": "btcf:block/kiln_4"
     },
     "cook=8": {
-      "model": "btcf:block/kiln_hot"
+      "model": "btcf:block/kiln_4"
     },
     "cook=9": {
-      "model": "btcf:block/kiln_hot"
+      "model": "btcf:block/kiln_5"
     },
     "cook=10": {
-      "model": "btcf:block/kiln_hot"
+      "model": "btcf:block/kiln_5"
     },
     "cook=11": {
-      "model": "btcf:block/kiln_hot"
+      "model": "btcf:block/kiln_6"
     },
     "cook=12": {
-      "model": "btcf:block/kiln_hot"
+      "model": "btcf:block/kiln_6"
     },
     "cook=13": {
-      "model": "btcf:block/kiln_hot"
+      "model": "btcf:block/kiln_7"
     },
     "cook=14": {
-      "model": "btcf:block/kiln_hot"
+      "model": "btcf:block/kiln_7"
     },
     "cook=15": {
-      "model": "btcf:block/kiln_hot"
+      "model": "btcf:block/kiln_7"
     }
   }
 }

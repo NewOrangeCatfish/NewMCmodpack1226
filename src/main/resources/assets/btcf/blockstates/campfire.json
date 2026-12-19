@@ -1,16 +1,16 @@
 {
   "variants": {
     "level=0": {
-      "model": "minecraft:block/campfire_off"
+      "model": "btcf:block/campfire_0"
     },
     "level=1": {
-      "model": "minecraft:block/campfire"
+      "model": "btcf:block/campfire_1"
     },
     "level=2": {
-      "model": "minecraft:block/campfire"
+      "model": "btcf:block/campfire_2"
     },
     "level=3": {
-      "model": "minecraft:block/campfire"
+      "model": "btcf:block/campfire_3"
     }
   }
 }

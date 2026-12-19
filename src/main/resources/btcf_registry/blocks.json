@@ -47,7 +47,7 @@
    "reason": "1.20.1 slab block has a double state"
   }
  ],
- "count": 266,
+ "count": 474,
  "blocks": [
   {
    "name": "sand_and_gravel_slab",
@@ -102,95 +102,6 @@
    "texture_resolved": "btcf:block/dragon_vessel"
   },
   {
-   "name": "quartz_siding_and_corner",
-   "bw": "quartzSidingAndCorner",
-   "id16": 178,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Siding And Corner",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "bench",
-    "corner",
-    "fence",
-    "siding"
-   ],
-   "texture_resolved": "minecraft:block/quartz_block_side"
-  },
-  {
-   "name": "quartz_moulding_and_decorative",
-   "bw": "quartzMouldingAndDecorative",
-   "id16": 179,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "column",
-    "moulding",
-    "pedestal",
-    "table"
-   ],
-   "texture_resolved": "minecraft:block/quartz_block_side"
-  },
-  {
-   "name": "aesthetic_earth",
-   "bw": "aestheticEarth",
-   "id16": 180,
-   "kind": "full",
-   "hardness": 0.6,
-   "resistance": 0.6,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "dirt",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "shovel",
-   "chisel": false,
-   "level": null,
-   "random_ticks": true,
-   "display": "Aesthetic Opaque Earth",
-   "tab": "building",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "blight",
-    "blight3",
-    "dung",
-    "packed"
-   ],
-   "texture_resolved": "btcf:block/packed_earth"
-  },
-  {
    "name": "legacy_candle_block",
    "bw": "legacyCandle",
    "id16": 181,
@@ -212,235 +123,6 @@
    "flammable": null,
    "drops_todo": false,
    "texture_resolved": "btcf:block/old_candle_wick"
-  },
-  {
-   "name": "sandstone_siding_and_corner",
-   "bw": "sandstoneSidingAndCorner",
-   "id16": 182,
-   "kind": "full",
-   "hardness": 0.8,
-   "resistance": 0.804,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Siding And Corner",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "bench",
-    "corner",
-    "fence",
-    "siding"
-   ],
-   "texture_resolved": "minecraft:block/sandstone"
-  },
-  {
-   "name": "sandstone_moulding_and_decorative",
-   "bw": "sandstoneMouldingAndDecorative",
-   "id16": 183,
-   "kind": "full",
-   "hardness": 0.8,
-   "resistance": 0.804,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "column",
-    "moulding",
-    "pedestal",
-    "table"
-   ],
-   "texture_resolved": "minecraft:block/sandstone"
-  },
-  {
-   "name": "oak_wood_siding_and_corner",
-   "bw": "oakWoodSidingAndCorner",
-   "id16": 184,
-   "kind": "full",
-   "hardness": 2.0,
-   "resistance": 3.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "WOOD"
-   },
-   "tool": "axe",
-   "chisel": false,
-   "level": 2,
-   "random_ticks": false,
-   "display": "Oak Wood Siding And Corner",
-   "tab": "decoration",
-   "hidden": true,
-   "flammable": [
-    5,
-    20
-   ],
-   "drops_todo": true,
-   "texture_resolved": "minecraft:block/oak_planks"
-  },
-  {
-   "name": "stone_siding_and_corner",
-   "bw": "stoneSidingAndCorner",
-   "id16": 185,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Siding And Corner",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "bench",
-    "corner",
-    "fence",
-    "siding"
-   ],
-   "texture_resolved": "minecraft:block/stone"
-  },
-  {
-   "name": "brick_siding_and_corner",
-   "bw": "brickSidingAndCorner",
-   "id16": 186,
-   "kind": "full",
-   "hardness": 2.0,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Siding And Corner",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "bench",
-    "corner",
-    "fence",
-    "siding"
-   ],
-   "texture_resolved": "minecraft:block/bricks"
-  },
-  {
-   "name": "brick_moulding_and_decorative",
-   "bw": "brickMouldingAndDecorative",
-   "id16": 187,
-   "kind": "full",
-   "hardness": 2.0,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "column",
-    "moulding",
-    "pedestal",
-    "table"
-   ],
-   "texture_resolved": "minecraft:block/bricks"
-  },
-  {
-   "name": "nether_brick_siding_and_corner",
-   "bw": "netherBrickSidingAndCorner",
-   "id16": 188,
-   "kind": "full",
-   "hardness": 2.0,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Siding And Corner",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "bench",
-    "corner",
-    "fence",
-    "siding"
-   ],
-   "texture_resolved": "minecraft:block/nether_bricks"
-  },
-  {
-   "name": "nether_brick_moulding_and_decorative",
-   "bw": "netherBrickMouldingAndDecorative",
-   "id16": 189,
-   "kind": "full",
-   "hardness": 2.0,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "column",
-    "moulding",
-    "pedestal",
-    "table"
-   ],
-   "texture_resolved": "minecraft:block/nether_bricks"
   },
   {
    "name": "loose_white_cobble",
@@ -985,68 +667,6 @@
    "texture_resolved": "btcf:block/white_stone_brick_chiseled"
   },
   {
-   "name": "white_stone_brick_siding_and_corner",
-   "bw": "whiteStoneBrickSidingAndCorner",
-   "id16": 1222,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "stone_brick",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Siding And Corner",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "bench",
-    "corner",
-    "fence",
-    "siding"
-   ],
-   "texture_resolved": "btcf:block/white_stone_brick"
-  },
-  {
-   "name": "white_stone_brick_moulding_and_decorative",
-   "bw": "whiteStoneBrickMouldingAndDecorative",
-   "id16": 1223,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "stone_brick",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "column",
-    "moulding",
-    "pedestal",
-    "table"
-   ],
-   "texture_resolved": "btcf:block/white_stone_brick"
-  },
-  {
    "name": "white_stone_stairs",
    "bw": "whiteStoneStairs",
    "id16": 190,
@@ -1073,64 +693,6 @@
    "variants_todo": [
     "cobble",
     "smooth"
-   ],
-   "texture_resolved": "btcf:block/white_stone"
-  },
-  {
-   "name": "white_stone_siding_and_corner",
-   "bw": "whiteStoneSidingAndCorner",
-   "id16": 191,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Siding And Corner",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "bench",
-    "corner",
-    "fence",
-    "siding"
-   ],
-   "texture_resolved": "btcf:block/white_stone"
-  },
-  {
-   "name": "white_stone_moulding_and_decorative",
-   "bw": "whiteStoneMouldingAndDecorative",
-   "id16": 192,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "column",
-    "moulding",
-    "pedestal",
-    "table"
    ],
    "texture_resolved": "btcf:block/white_stone"
   },
@@ -1212,270 +774,6 @@
    ],
    "drops_todo": true,
    "texture_resolved": "btcf:block/screw_pump"
-  },
-  {
-   "name": "spruce_wood_siding_and_corner",
-   "bw": "spruceWoodSidingAndCorner",
-   "id16": 196,
-   "kind": "full",
-   "hardness": 2.0,
-   "resistance": 3.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "WOOD"
-   },
-   "tool": "axe",
-   "chisel": false,
-   "level": 2,
-   "random_ticks": false,
-   "display": "Spruce Wood Siding And Corner",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": [
-    5,
-    20
-   ],
-   "drops_todo": true,
-   "variants_todo": [
-    "birch",
-    "blood",
-    "jungle",
-    "oak",
-    "spruce"
-   ],
-   "texture_resolved": "minecraft:block/spruce_planks"
-  },
-  {
-   "name": "spruce_wood_moulding_and_decorative",
-   "bw": "spruceWoodMouldingAndDecorative",
-   "id16": 197,
-   "kind": "full",
-   "hardness": 2.0,
-   "resistance": 3.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "WOOD"
-   },
-   "tool": "axe",
-   "chisel": false,
-   "level": 2,
-   "random_ticks": false,
-   "display": "Spruce Wood Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": [
-    5,
-    20
-   ],
-   "drops_todo": true,
-   "variants_todo": [
-    "birch",
-    "blood",
-    "jungle",
-    "oak",
-    "spruce"
-   ],
-   "texture_resolved": "minecraft:block/spruce_planks"
-  },
-  {
-   "name": "birch_wood_siding_and_corner",
-   "bw": "birchWoodSidingAndCorner",
-   "id16": 198,
-   "kind": "full",
-   "hardness": 2.0,
-   "resistance": 3.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "WOOD"
-   },
-   "tool": "axe",
-   "chisel": false,
-   "level": 2,
-   "random_ticks": false,
-   "display": "Birch Wood Siding And Corner",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": [
-    5,
-    20
-   ],
-   "drops_todo": true,
-   "variants_todo": [
-    "birch",
-    "blood",
-    "jungle",
-    "oak",
-    "spruce"
-   ],
-   "texture_resolved": "minecraft:block/birch_planks"
-  },
-  {
-   "name": "birch_wood_moulding_and_decorative",
-   "bw": "birchWoodMouldingAndDecorative",
-   "id16": 199,
-   "kind": "full",
-   "hardness": 2.0,
-   "resistance": 3.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "WOOD"
-   },
-   "tool": "axe",
-   "chisel": false,
-   "level": 2,
-   "random_ticks": false,
-   "display": "Birch Wood Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": [
-    5,
-    20
-   ],
-   "drops_todo": true,
-   "variants_todo": [
-    "birch.column",
-    "birch.pedestal",
-    "birch.table",
-    "blood.column",
-    "blood.pedestal",
-    "blood.table",
-    "jungle.column",
-    "jungle.pedestal",
-    "jungle.table",
-    "oak.column",
-    "oak.pedestal",
-    "oak.table",
-    "spruce.column",
-    "spruce.pedestal",
-    "spruce.table"
-   ],
-   "texture_resolved": "minecraft:block/birch_planks"
-  },
-  {
-   "name": "jungle_wood_siding_and_corner",
-   "bw": "jungleWoodSidingAndCorner",
-   "id16": 200,
-   "kind": "full",
-   "hardness": 2.0,
-   "resistance": 3.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "WOOD"
-   },
-   "tool": "axe",
-   "chisel": false,
-   "level": 2,
-   "random_ticks": false,
-   "display": "Jungle Wood Siding And Corner",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": [
-    5,
-    20
-   ],
-   "drops_todo": true,
-   "variants_todo": [
-    "birch.bench",
-    "birch.fence",
-    "blood.bench",
-    "blood.fence",
-    "jungle.bench",
-    "jungle.fence",
-    "oak.bench",
-    "oak.fence",
-    "spruce.bench",
-    "spruce.fence"
-   ],
-   "texture_resolved": "minecraft:block/jungle_planks"
-  },
-  {
-   "name": "jungle_wood_moulding_and_decorative",
-   "bw": "jungleWoodMouldingAndDecorative",
-   "id16": 201,
-   "kind": "full",
-   "hardness": 2.0,
-   "resistance": 3.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "WOOD"
-   },
-   "tool": "axe",
-   "chisel": false,
-   "level": 2,
-   "random_ticks": false,
-   "display": "Jungle Wood Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": true,
-   "flammable": [
-    5,
-    20
-   ],
-   "drops_todo": true,
-   "texture_resolved": "minecraft:block/jungle_planks"
-  },
-  {
-   "name": "stone_brick_siding_and_corner",
-   "bw": "stoneBrickSidingAndCorner",
-   "id16": 202,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Siding And Corner",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "bench",
-    "corner",
-    "fence",
-    "siding"
-   ],
-   "texture_resolved": "minecraft:block/stone_bricks"
-  },
-  {
-   "name": "stone_brick_moulding_and_decorative",
-   "bw": "stoneBrickMouldingAndDecorative",
-   "id16": 203,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "column",
-    "moulding",
-    "pedestal",
-    "table"
-   ],
-   "texture_resolved": "minecraft:block/stone_bricks"
   },
   {
    "name": "legacy_fertilized_farmland",
@@ -1687,108 +985,6 @@
    "texture_resolved": "btcf:block/blood_wood_log_top"
   },
   {
-   "name": "aesthetic_vegetation",
-   "bw": "aestheticVegetation",
-   "id16": 213,
-   "kind": "full",
-   "hardness": 0.2,
-   "resistance": 0.2,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "btcf": "vine",
-    "volume": 1.0,
-    "pitch": 1.0
-   },
-   "tool": "axe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": true,
-   "display": "Aesthetic Vegetation",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": [
-    60,
-    100
-   ],
-   "drops_todo": true,
-   "variants_todo": [
-    "bloodleaves",
-    "bloodwoodsapling",
-    "vinetrap"
-   ],
-   "texture_resolved": "minecraft:block/grass_block_side"
-  },
-  {
-   "name": "stone_moulding_and_decorative",
-   "bw": "stoneMouldingAndDecorative",
-   "id16": 214,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "column",
-    "moulding",
-    "pedestal",
-    "table"
-   ],
-   "texture_resolved": "minecraft:block/stone"
-  },
-  {
-   "name": "aesthetic_opaque",
-   "bw": "aestheticOpaque",
-   "id16": 215,
-   "kind": "full",
-   "hardness": 2.0,
-   "resistance": 2.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Aesthetic Opaque",
-   "tab": "building",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "barrel",
-    "bone",
-    "choppingblock",
-    "choppingblockbloody",
-    "dung",
-    "enderblock",
-    "flint",
-    "hellfire",
-    "padding",
-    "rope",
-    "soap",
-    "steel",
-    "whitecobble",
-    "whitestone",
-    "wicker"
-   ],
-   "texture_resolved": "minecraft:block/stone"
-  },
-  {
    "name": "aesthetic_non_opaque",
    "bw": "aestheticNonOpaque",
    "id16": 216,
@@ -1868,32 +1064,6 @@
    "flammable": null,
    "drops_todo": false,
    "texture_resolved": "btcf:block/buddy_block"
-  },
-  {
-   "name": "wool_slab",
-   "bw": "woolSlab",
-   "id16": 220,
-   "kind": "slab",
-   "hardness": 0.8,
-   "resistance": 0.8,
-   "light": 0,
-   "opaque": false,
-   "sound": {
-    "vanilla": "WOOL"
-   },
-   "tool": null,
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Wool Slab",
-   "tab": "building",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "base": {
-    "minecraft": "white_wool"
-   },
-   "texture_resolved": "minecraft:block/white_wool"
   },
   {
    "name": "light_block_off",
@@ -2040,35 +1210,6 @@
    "flammable": null,
    "drops_todo": false,
    "texture_resolved": "minecraft:block/iron_block"
-  },
-  {
-   "name": "oak_wood_moulding_and_decorative",
-   "bw": "oakWoodMouldingAndDecorative",
-   "id16": 231,
-   "kind": "full",
-   "hardness": 2.0,
-   "resistance": 3.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "WOOD"
-   },
-   "tool": "axe",
-   "chisel": false,
-   "level": 2,
-   "random_ticks": false,
-   "display": "Old Moulding",
-   "tab": "decoration",
-   "hidden": true,
-   "flammable": [
-    5,
-    20
-   ],
-   "drops_todo": true,
-   "variants_todo": [
-    "moulding"
-   ],
-   "texture_resolved": "minecraft:block/oak_planks"
   },
   {
    "name": "legacy_stone_and_oak_corner",
@@ -2618,58 +1759,6 @@
    "flammable": null,
    "drops_todo": true,
    "texture_resolved": "minecraft:block/pumpkin_side"
-  },
-  {
-   "name": "blood_wood_siding_and_corner",
-   "bw": "bloodWoodSidingAndCorner",
-   "id16": 1007,
-   "kind": "full",
-   "hardness": 2.0,
-   "resistance": 3.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "WOOD"
-   },
-   "tool": "axe",
-   "chisel": false,
-   "level": 2,
-   "random_ticks": false,
-   "display": "Blood Wood Siding And Corner",
-   "tab": "decoration",
-   "hidden": true,
-   "flammable": [
-    5,
-    20
-   ],
-   "drops_todo": true,
-   "texture_resolved": "btcf:block/blood_wood_planks"
-  },
-  {
-   "name": "blood_wood_moulding_and_decorative",
-   "bw": "bloodWoodMouldingAndDecorative",
-   "id16": 1008,
-   "kind": "full",
-   "hardness": 2.0,
-   "resistance": 3.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "WOOD"
-   },
-   "tool": "axe",
-   "chisel": false,
-   "level": 2,
-   "random_ticks": false,
-   "display": "Blood Wood Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": true,
-   "flammable": [
-    5,
-    20
-   ],
-   "drops_todo": true,
-   "texture_resolved": "btcf:block/blood_wood_planks"
   },
   {
    "name": "blood_wood_stairs",
@@ -5608,238 +4697,6 @@
    "texture_resolved": "btcf:block/stone_strata_3"
   },
   {
-   "name": "mid_strata_stone_brick_siding_and_corner",
-   "bw": "midStrataStoneBrickSidingAndCorner",
-   "id16": 1139,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Siding And Corner",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "bench",
-    "corner",
-    "fence",
-    "siding"
-   ],
-   "texture_resolved": "btcf:block/stonebrick_strata_2"
-  },
-  {
-   "name": "mid_strata_stone_brick_moulding_and_decorative",
-   "bw": "midStrataStoneBrickMouldingAndDecorative",
-   "id16": 1140,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "column",
-    "moulding",
-    "pedestal",
-    "table"
-   ],
-   "texture_resolved": "btcf:block/stonebrick_strata_2"
-  },
-  {
-   "name": "deep_strata_stone_brick_siding_and_corner",
-   "bw": "deepStrataStoneBrickSidingAndCorner",
-   "id16": 1143,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Siding And Corner",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "bench",
-    "corner",
-    "fence",
-    "siding"
-   ],
-   "texture_resolved": "btcf:block/stonebrick_strata_3"
-  },
-  {
-   "name": "deep_strata_stone_brick_moulding_and_decorative",
-   "bw": "deepStrataStoneBrickMouldingAndDecorative",
-   "id16": 1144,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "column",
-    "moulding",
-    "pedestal",
-    "table"
-   ],
-   "texture_resolved": "btcf:block/stonebrick_strata_3"
-  },
-  {
-   "name": "mid_strata_stone_siding_and_corner",
-   "bw": "midStrataStoneSidingAndCorner",
-   "id16": 1141,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Siding And Corner",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "bench",
-    "corner",
-    "fence",
-    "siding"
-   ],
-   "texture_resolved": "btcf:block/stone_strata_2"
-  },
-  {
-   "name": "mid_strata_stone_moulding_and_decorative",
-   "bw": "midStrataStoneMouldingAndDecorative",
-   "id16": 1142,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "column",
-    "moulding",
-    "pedestal",
-    "table"
-   ],
-   "texture_resolved": "btcf:block/stone_strata_2"
-  },
-  {
-   "name": "deep_strata_stone_siding_and_corner",
-   "bw": "deepStrataStoneSidingAndCorner",
-   "id16": 1145,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Siding And Corner",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "bench",
-    "corner",
-    "fence",
-    "siding"
-   ],
-   "texture_resolved": "btcf:block/stone_strata_3"
-  },
-  {
-   "name": "deep_strata_stone_moulding_and_decorative",
-   "bw": "deepStrataStoneMouldingAndDecorative",
-   "id16": 1146,
-   "kind": "full",
-   "hardness": 1.5,
-   "resistance": 6.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Moulding And Decorative",
-   "tab": "decoration",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "variants_todo": [
-    "column",
-    "moulding",
-    "pedestal",
-    "table"
-   ],
-   "texture_resolved": "btcf:block/stone_strata_3"
-  },
-  {
    "name": "infested_mid_strata_cobblestone",
    "bw": "infestedMidStrataCobblestone",
    "id16": 1147,
@@ -7006,6 +5863,8506 @@
    "flammable": null,
    "drops_todo": true,
    "texture_resolved": "btcf:block/white_candle"
+  },
+  {
+   "name": "dung_block",
+   "bw": "aestheticOpaque",
+   "id16": 215,
+   "kind": "full",
+   "hardness": 2.0,
+   "resistance": 2.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Dung Block",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/dung"
+  },
+  {
+   "name": "steel_block",
+   "bw": "aestheticOpaque",
+   "id16": 215,
+   "kind": "full",
+   "hardness": 5.0,
+   "resistance": 10.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Steel Block",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/soulforged_steel_block"
+  },
+  {
+   "name": "hellfire_block",
+   "bw": "aestheticOpaque",
+   "id16": 215,
+   "kind": "full",
+   "hardness": 3.0,
+   "resistance": 6.0,
+   "light": 15,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Hellfire Block",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/concentrated_hellfire_block"
+  },
+  {
+   "name": "padding_block",
+   "bw": "aestheticOpaque",
+   "id16": 215,
+   "kind": "full",
+   "hardness": 0.5,
+   "resistance": 1.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Padding Block",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/padding"
+  },
+  {
+   "name": "soap_block",
+   "bw": "aestheticOpaque",
+   "id16": 215,
+   "kind": "full",
+   "hardness": 0.5,
+   "resistance": 1.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Soap Block",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/soap"
+  },
+  {
+   "name": "flint_block",
+   "bw": "aestheticOpaque",
+   "id16": 215,
+   "kind": "full",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Flint Block",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/gravel"
+  },
+  {
+   "name": "netherrack_with_growth",
+   "bw": "aestheticOpaque",
+   "id16": 215,
+   "kind": "full",
+   "hardness": 0.6,
+   "resistance": 1.7999999999999998,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Netherrack With Growth",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/netherrack"
+  },
+  {
+   "name": "white_cobblestone",
+   "bw": "aestheticOpaque",
+   "id16": 215,
+   "kind": "full",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Cobblestone",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/white_cobble"
+  },
+  {
+   "name": "barrel",
+   "bw": "aestheticOpaque",
+   "id16": 215,
+   "kind": "full",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Barrel",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/barrel"
+  },
+  {
+   "name": "chopping_block_dirty",
+   "bw": "aestheticOpaque",
+   "id16": 215,
+   "kind": "full",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Chopping Block Dirty",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/dirty_chopping_block"
+  },
+  {
+   "name": "chopping_block",
+   "bw": "aestheticOpaque",
+   "id16": 215,
+   "kind": "full",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Chopping Block",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/chopping_block"
+  },
+  {
+   "name": "ender_block",
+   "bw": "aestheticOpaque",
+   "id16": 215,
+   "kind": "full",
+   "hardness": 3.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Ender Block",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/ender_block"
+  },
+  {
+   "name": "bone_block",
+   "bw": "aestheticOpaque",
+   "id16": 215,
+   "kind": "full",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Bone Block",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/bone_block"
+  },
+  {
+   "name": "blight_level_0",
+   "bw": "aestheticEarth",
+   "id16": 180,
+   "kind": "full",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "dirt",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "Blight Level 0",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/blight_level_1_side"
+  },
+  {
+   "name": "blight_level_1",
+   "bw": "aestheticEarth",
+   "id16": 180,
+   "kind": "full",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "dirt",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "Blight Level 1",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/blight_level_2_side"
+  },
+  {
+   "name": "blight_level_2",
+   "bw": "aestheticEarth",
+   "id16": 180,
+   "kind": "full",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "dirt",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "Blight Level 2",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/blight_level_3_side"
+  },
+  {
+   "name": "blight_roots_level_2",
+   "bw": "aestheticEarth",
+   "id16": 180,
+   "kind": "full",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "dirt",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "Blight Roots Level 2",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/blight_level_3_side"
+  },
+  {
+   "name": "blight_level_3",
+   "bw": "aestheticEarth",
+   "id16": 180,
+   "kind": "full",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "dirt",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "Blight Level 3",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/blight_level_4_side"
+  },
+  {
+   "name": "blight_roots_level_3",
+   "bw": "aestheticEarth",
+   "id16": 180,
+   "kind": "full",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "dirt",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "Blight Roots Level 3",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/blight_level_4_side"
+  },
+  {
+   "name": "packed_earth",
+   "bw": "aestheticEarth",
+   "id16": 180,
+   "kind": "full",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "dirt",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "Packed Earth",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/packed_earth"
+  },
+  {
+   "name": "dung_earth",
+   "bw": "aestheticEarth",
+   "id16": 180,
+   "kind": "full",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "dirt",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "Dung Earth",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/dung"
+  },
+  {
+   "name": "vine_trap",
+   "bw": "aestheticVegetation",
+   "id16": 213,
+   "kind": "plant",
+   "hardness": 0.2,
+   "resistance": 0.2,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "vine",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Vine Trap",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    60,
+    100
+   ],
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/vine_trap"
+  },
+  {
+   "name": "blood_wood_sapling",
+   "bw": "aestheticVegetation",
+   "id16": 213,
+   "kind": "plant",
+   "hardness": 0.2,
+   "resistance": 0.2,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "vine",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Blood Wood Sapling",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    60,
+    100
+   ],
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/oak_sapling"
+  },
+  {
+   "name": "planter_soil",
+   "bw": null,
+   "id16": 1092,
+   "kind": "machine",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "Planter Soil",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": false,
+   "extra": true,
+   "texture_resolved": "btcf:block/planter"
+  },
+  {
+   "name": "planter_soil_fertilized",
+   "bw": null,
+   "id16": 1092,
+   "kind": "machine",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "Planter Soil Fertilized",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": false,
+   "extra": true,
+   "texture_resolved": "btcf:block/planter"
+  },
+  {
+   "name": "planter_soul_sand",
+   "bw": null,
+   "id16": 1092,
+   "kind": "machine",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "Planter Soul Sand",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": false,
+   "extra": true,
+   "texture_resolved": "btcf:block/planter"
+  },
+  {
+   "name": "unfired_crucible",
+   "bw": null,
+   "id16": 252,
+   "kind": "machine",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "clay",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Unfired Crucible",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/unfired_pottery"
+  },
+  {
+   "name": "unfired_planter",
+   "bw": null,
+   "id16": 252,
+   "kind": "machine",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "clay",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Unfired Planter",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/unfired_pottery"
+  },
+  {
+   "name": "unfired_urn",
+   "bw": null,
+   "id16": 252,
+   "kind": "machine",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "clay",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Unfired Urn",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/unfired_pottery"
+  },
+  {
+   "name": "unfired_vase",
+   "bw": null,
+   "id16": 252,
+   "kind": "machine",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "clay",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Unfired Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/unfired_pottery"
+  },
+  {
+   "name": "unfired_mould",
+   "bw": null,
+   "id16": 252,
+   "kind": "machine",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "clay",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Unfired Mould",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/unfired_pottery"
+  },
+  {
+   "name": "unfired_crude_brick_placed",
+   "bw": null,
+   "id16": 252,
+   "kind": "machine",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "clay",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Unfired Crude Brick Placed",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/unfired_crude_brick"
+  },
+  {
+   "name": "unfired_nether_brick_placed",
+   "bw": null,
+   "id16": 252,
+   "kind": "machine",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "clay",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Unfired Nether Brick Placed",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/unfired_brick"
+  },
+  {
+   "name": "uncooked_bread_block",
+   "bw": null,
+   "id16": 252,
+   "kind": "machine",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "clay",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Uncooked Bread Block",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/uncooked_pastry"
+  },
+  {
+   "name": "uncooked_cake_block",
+   "bw": null,
+   "id16": 252,
+   "kind": "machine",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "clay",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Uncooked Cake Block",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/uncooked_pastry"
+  },
+  {
+   "name": "uncooked_cookies_block",
+   "bw": null,
+   "id16": 252,
+   "kind": "machine",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "clay",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Uncooked Cookies Block",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/uncooked_pastry"
+  },
+  {
+   "name": "uncooked_pumpkin_pie_block",
+   "bw": null,
+   "id16": 252,
+   "kind": "machine",
+   "hardness": 0.6,
+   "resistance": 0.6,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "clay",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Uncooked Pumpkin Pie Block",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/uncooked_pastry"
+  },
+  {
+   "name": "companion_slab",
+   "bw": null,
+   "id16": 206,
+   "kind": "slab",
+   "hardness": 0.5,
+   "resistance": 0.5,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "dirt",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Companion Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/white_wool"
+  },
+  {
+   "name": "dirt_slab_packed",
+   "bw": null,
+   "id16": 206,
+   "kind": "slab",
+   "hardness": 0.5,
+   "resistance": 0.5,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "dirt",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Dirt Slab Packed",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/packed_earth"
+  },
+  {
+   "name": "sand_slab",
+   "bw": null,
+   "id16": 206,
+   "kind": "slab",
+   "hardness": 0.5,
+   "resistance": 0.5,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "SAND"
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Sand Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/sand"
+  },
+  {
+   "name": "gravel_slab",
+   "bw": null,
+   "id16": 206,
+   "kind": "slab",
+   "hardness": 0.5,
+   "resistance": 0.5,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "GRAVEL"
+   },
+   "tool": "shovel",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Gravel Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/gravel"
+  },
+  {
+   "name": "white_cobblestone_slab",
+   "bw": null,
+   "id16": 1216,
+   "kind": "slab",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Cobblestone Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/white_cobble"
+  },
+  {
+   "name": "white_cobblestone_wall",
+   "bw": null,
+   "id16": 1210,
+   "kind": "wall",
+   "hardness": 2.0,
+   "resistance": 2.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Cobblestone Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/white_cobble"
+  },
+  {
+   "name": "white_stone_brick_chiseled",
+   "bw": null,
+   "id16": 1209,
+   "kind": "full",
+   "hardness": 2.25,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "White Stone Brick Chiseled",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone_brick_chiseled"
+  },
+  {
+   "name": "white_stone_brick_cracked",
+   "bw": null,
+   "id16": 1209,
+   "kind": "full",
+   "hardness": 2.25,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "White Stone Brick Cracked",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone_brick_cracked"
+  },
+  {
+   "name": "white_stone_brick_mossy",
+   "bw": null,
+   "id16": 1209,
+   "kind": "full",
+   "hardness": 2.25,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "White Stone Brick Mossy",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone_brick_mossy"
+  },
+  {
+   "name": "blood_wood_planks",
+   "bw": null,
+   "id16": 1009,
+   "kind": "full",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Blood Wood Planks",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/blood_wood_planks"
+  },
+  {
+   "name": "blood_wood_slab",
+   "bw": null,
+   "id16": 1009,
+   "kind": "slab",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Blood Wood Slab",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/blood_wood_planks"
+  },
+  {
+   "name": "mid_strata_stone",
+   "bw": null,
+   "id16": 1206,
+   "kind": "full",
+   "hardness": 4.0,
+   "resistance": 12.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Mid Strata Stone",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_2"
+  },
+  {
+   "name": "mid_strata_cobblestone",
+   "bw": null,
+   "id16": 1206,
+   "kind": "full",
+   "hardness": 4.0,
+   "resistance": 12.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Mid Strata Cobblestone",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/cobblestone_strata_2"
+  },
+  {
+   "name": "mid_strata_mossy_cobblestone",
+   "bw": null,
+   "id16": 1206,
+   "kind": "full",
+   "hardness": 4.0,
+   "resistance": 12.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Mid Strata Mossy Cobblestone",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/cobblestone_mossy_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_bricks",
+   "bw": null,
+   "id16": 1206,
+   "kind": "full",
+   "hardness": 4.0,
+   "resistance": 12.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Bricks",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_2"
+  },
+  {
+   "name": "mid_strata_cracked_stone_bricks",
+   "bw": null,
+   "id16": 1206,
+   "kind": "full",
+   "hardness": 4.0,
+   "resistance": 12.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Mid Strata Cracked Stone Bricks",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_cracked_strata_2"
+  },
+  {
+   "name": "mid_strata_mossy_stone_bricks",
+   "bw": null,
+   "id16": 1206,
+   "kind": "full",
+   "hardness": 4.0,
+   "resistance": 12.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Mid Strata Mossy Stone Bricks",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_mossy_strata_2"
+  },
+  {
+   "name": "mid_strata_chiseled_stone_bricks",
+   "bw": null,
+   "id16": 1206,
+   "kind": "full",
+   "hardness": 4.0,
+   "resistance": 12.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Mid Strata Chiseled Stone Bricks",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_carved_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_slab",
+   "bw": null,
+   "id16": 1216,
+   "kind": "slab",
+   "hardness": 4.0,
+   "resistance": 12.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_2"
+  },
+  {
+   "name": "mid_strata_cobblestone_slab",
+   "bw": null,
+   "id16": 1216,
+   "kind": "slab",
+   "hardness": 4.0,
+   "resistance": 12.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Cobblestone Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/cobblestone_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_brick_slab",
+   "bw": null,
+   "id16": 1216,
+   "kind": "slab",
+   "hardness": 4.0,
+   "resistance": 12.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Brick Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_2"
+  },
+  {
+   "name": "mid_strata_cobblestone_wall",
+   "bw": null,
+   "id16": 1210,
+   "kind": "wall",
+   "hardness": 2.0,
+   "resistance": 2.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Cobblestone Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/cobblestone_strata_2"
+  },
+  {
+   "name": "mid_strata_mossy_cobblestone_wall",
+   "bw": null,
+   "id16": 1210,
+   "kind": "wall",
+   "hardness": 2.0,
+   "resistance": 2.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Mossy Cobblestone Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/cobblestone_mossy_strata_2"
+  },
+  {
+   "name": "loose_mid_strata_cobblestone",
+   "bw": null,
+   "id16": 1021,
+   "kind": "falling",
+   "hardness": 1.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": null,
+   "random_ticks": true,
+   "display": "Loose Mid Strata Cobblestone",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/loose_cobblestone_strata_2"
+  },
+  {
+   "name": "loose_mid_strata_cobblestone_slab",
+   "bw": null,
+   "id16": 1022,
+   "kind": "slab",
+   "hardness": 1.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": null,
+   "random_ticks": false,
+   "display": "Loose Mid Strata Cobblestone Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/loose_cobblestone_strata_2"
+  },
+  {
+   "name": "loose_mid_strata_stone_brick",
+   "bw": null,
+   "id16": 1070,
+   "kind": "falling",
+   "hardness": 1.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "Loose Mid Strata Stone Brick",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/loose_stone_brick_strata_2"
+  },
+  {
+   "name": "loose_mid_strata_stone_brick_slab",
+   "bw": null,
+   "id16": 1071,
+   "kind": "slab",
+   "hardness": 1.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Loose Mid Strata Stone Brick Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/loose_stone_brick_strata_2"
+  },
+  {
+   "name": "deep_strata_cobblestone",
+   "bw": null,
+   "id16": 1206,
+   "kind": "full",
+   "hardness": 5.0,
+   "resistance": 15.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Deep Strata Cobblestone",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/cobblestone_strata_3"
+  },
+  {
+   "name": "deep_strata_mossy_cobblestone",
+   "bw": null,
+   "id16": 1206,
+   "kind": "full",
+   "hardness": 5.0,
+   "resistance": 15.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Deep Strata Mossy Cobblestone",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/cobblestone_mossy_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_bricks",
+   "bw": null,
+   "id16": 1206,
+   "kind": "full",
+   "hardness": 5.0,
+   "resistance": 15.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Bricks",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_3"
+  },
+  {
+   "name": "deep_strata_cracked_stone_bricks",
+   "bw": null,
+   "id16": 1206,
+   "kind": "full",
+   "hardness": 5.0,
+   "resistance": 15.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Deep Strata Cracked Stone Bricks",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_cracked_strata_3"
+  },
+  {
+   "name": "deep_strata_mossy_stone_bricks",
+   "bw": null,
+   "id16": 1206,
+   "kind": "full",
+   "hardness": 5.0,
+   "resistance": 15.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Deep Strata Mossy Stone Bricks",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_mossy_strata_3"
+  },
+  {
+   "name": "deep_strata_chiseled_stone_bricks",
+   "bw": null,
+   "id16": 1206,
+   "kind": "full",
+   "hardness": 5.0,
+   "resistance": 15.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Deep Strata Chiseled Stone Bricks",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_carved_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_slab",
+   "bw": null,
+   "id16": 1216,
+   "kind": "slab",
+   "hardness": 5.0,
+   "resistance": 15.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_3"
+  },
+  {
+   "name": "deep_strata_cobblestone_slab",
+   "bw": null,
+   "id16": 1216,
+   "kind": "slab",
+   "hardness": 5.0,
+   "resistance": 15.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Cobblestone Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/cobblestone_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_brick_slab",
+   "bw": null,
+   "id16": 1216,
+   "kind": "slab",
+   "hardness": 5.0,
+   "resistance": 15.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Brick Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_3"
+  },
+  {
+   "name": "deep_strata_cobblestone_wall",
+   "bw": null,
+   "id16": 1210,
+   "kind": "wall",
+   "hardness": 2.0,
+   "resistance": 2.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Cobblestone Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/cobblestone_strata_3"
+  },
+  {
+   "name": "deep_strata_mossy_cobblestone_wall",
+   "bw": null,
+   "id16": 1210,
+   "kind": "wall",
+   "hardness": 2.0,
+   "resistance": 2.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Mossy Cobblestone Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/cobblestone_mossy_strata_3"
+  },
+  {
+   "name": "loose_deep_strata_cobblestone",
+   "bw": null,
+   "id16": 1021,
+   "kind": "falling",
+   "hardness": 1.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": null,
+   "random_ticks": true,
+   "display": "Loose Deep Strata Cobblestone",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/loose_cobblestone_strata_3"
+  },
+  {
+   "name": "loose_deep_strata_cobblestone_slab",
+   "bw": null,
+   "id16": 1022,
+   "kind": "slab",
+   "hardness": 1.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": true,
+   "level": null,
+   "random_ticks": false,
+   "display": "Loose Deep Strata Cobblestone Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/loose_cobblestone_strata_3"
+  },
+  {
+   "name": "loose_deep_strata_stone_brick",
+   "bw": null,
+   "id16": 1070,
+   "kind": "falling",
+   "hardness": 1.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": true,
+   "display": "Loose Deep Strata Stone Brick",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/loose_stone_brick_strata_3"
+  },
+  {
+   "name": "loose_deep_strata_stone_brick_slab",
+   "bw": null,
+   "id16": 1071,
+   "kind": "slab",
+   "hardness": 1.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Loose Deep Strata Stone Brick Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/loose_stone_brick_strata_3"
+  },
+  {
+   "name": "white_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/white_wool"
+  },
+  {
+   "name": "orange_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Orange Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/orange_wool"
+  },
+  {
+   "name": "magenta_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Magenta Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/magenta_wool"
+  },
+  {
+   "name": "light_blue_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Light Blue Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/light_blue_wool"
+  },
+  {
+   "name": "yellow_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Yellow Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/yellow_wool"
+  },
+  {
+   "name": "lime_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Lime Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/lime_wool"
+  },
+  {
+   "name": "pink_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Pink Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/pink_wool"
+  },
+  {
+   "name": "gray_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Gray Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/gray_wool"
+  },
+  {
+   "name": "light_gray_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Light Gray Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/light_gray_wool"
+  },
+  {
+   "name": "cyan_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Cyan Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/cyan_wool"
+  },
+  {
+   "name": "purple_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Purple Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/purple_wool"
+  },
+  {
+   "name": "blue_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Blue Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/blue_wool"
+  },
+  {
+   "name": "brown_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Brown Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/brown_wool"
+  },
+  {
+   "name": "green_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Green Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/green_wool"
+  },
+  {
+   "name": "red_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Red Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/red_wool"
+  },
+  {
+   "name": "black_wool_slab",
+   "bw": "woolSlab",
+   "id16": 220,
+   "kind": "slab",
+   "hardness": 0.8,
+   "resistance": 0.8,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOL"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Black Wool Slab",
+   "tab": "building",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "minecraft:block/black_wool"
+  },
+  {
+   "name": "orange_vase",
+   "bw": null,
+   "id16": 255,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Orange Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/orange_vase"
+  },
+  {
+   "name": "magenta_vase",
+   "bw": null,
+   "id16": 255,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Magenta Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/magenta_vase"
+  },
+  {
+   "name": "light_blue_vase",
+   "bw": null,
+   "id16": 255,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Light Blue Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/light_blue_vase"
+  },
+  {
+   "name": "yellow_vase",
+   "bw": null,
+   "id16": 255,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Yellow Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/yellow_vase"
+  },
+  {
+   "name": "lime_vase",
+   "bw": null,
+   "id16": 255,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Lime Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/lime_vase"
+  },
+  {
+   "name": "pink_vase",
+   "bw": null,
+   "id16": 255,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Pink Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/pink_vase"
+  },
+  {
+   "name": "gray_vase",
+   "bw": null,
+   "id16": 255,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Gray Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/gray_vase"
+  },
+  {
+   "name": "light_gray_vase",
+   "bw": null,
+   "id16": 255,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Light Gray Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/light_gray_vase"
+  },
+  {
+   "name": "cyan_vase",
+   "bw": null,
+   "id16": 255,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Cyan Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/cyan_vase"
+  },
+  {
+   "name": "purple_vase",
+   "bw": null,
+   "id16": 255,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Purple Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/purple_vase"
+  },
+  {
+   "name": "blue_vase",
+   "bw": null,
+   "id16": 255,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Blue Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/blue_vase"
+  },
+  {
+   "name": "brown_vase",
+   "bw": null,
+   "id16": 255,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Brown Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/brown_vase"
+  },
+  {
+   "name": "green_vase",
+   "bw": null,
+   "id16": 255,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Green Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/green_vase"
+  },
+  {
+   "name": "red_vase",
+   "bw": null,
+   "id16": 255,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Red Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/red_vase"
+  },
+  {
+   "name": "black_vase",
+   "bw": null,
+   "id16": 255,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.3
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Black Vase",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/black_vase"
+  },
+  {
+   "name": "quartz_siding",
+   "bw": "quartzSidingAndCorner",
+   "id16": 178,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Quartz Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/quartz_block_side"
+  },
+  {
+   "name": "quartz_corner",
+   "bw": "quartzSidingAndCorner",
+   "id16": 178,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Quartz Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/quartz_block_side"
+  },
+  {
+   "name": "quartz_bench",
+   "bw": "quartzSidingAndCorner",
+   "id16": 178,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Quartz Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/quartz_block_side"
+  },
+  {
+   "name": "quartz_wall",
+   "bw": "quartzSidingAndCorner",
+   "id16": 178,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Quartz Decorative Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/quartz_block_side"
+  },
+  {
+   "name": "quartz_moulding",
+   "bw": "quartzMouldingAndDecorative",
+   "id16": 179,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Quartz Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/quartz_block_side"
+  },
+  {
+   "name": "quartz_column",
+   "bw": "quartzMouldingAndDecorative",
+   "id16": 179,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Quartz Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/quartz_block_side"
+  },
+  {
+   "name": "quartz_pedestal",
+   "bw": "quartzMouldingAndDecorative",
+   "id16": 179,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Quartz Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/quartz_block_side"
+  },
+  {
+   "name": "quartz_table",
+   "bw": "quartzMouldingAndDecorative",
+   "id16": 179,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Quartz Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/quartz_block_side"
+  },
+  {
+   "name": "sandstone_siding",
+   "bw": "sandstoneSidingAndCorner",
+   "id16": 182,
+   "kind": "part",
+   "hardness": 0.8,
+   "resistance": 0.804,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Sandstone Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/sandstone"
+  },
+  {
+   "name": "sandstone_corner",
+   "bw": "sandstoneSidingAndCorner",
+   "id16": 182,
+   "kind": "part",
+   "hardness": 0.8,
+   "resistance": 0.804,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Sandstone Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/sandstone"
+  },
+  {
+   "name": "sandstone_bench",
+   "bw": "sandstoneSidingAndCorner",
+   "id16": 182,
+   "kind": "part",
+   "hardness": 0.8,
+   "resistance": 0.804,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Sandstone Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/sandstone"
+  },
+  {
+   "name": "sandstone_wall",
+   "bw": "sandstoneSidingAndCorner",
+   "id16": 182,
+   "kind": "part",
+   "hardness": 0.8,
+   "resistance": 0.804,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Sandstone Decorative Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/sandstone"
+  },
+  {
+   "name": "sandstone_moulding",
+   "bw": "sandstoneMouldingAndDecorative",
+   "id16": 183,
+   "kind": "part",
+   "hardness": 0.8,
+   "resistance": 0.804,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Sandstone Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/sandstone"
+  },
+  {
+   "name": "sandstone_column",
+   "bw": "sandstoneMouldingAndDecorative",
+   "id16": 183,
+   "kind": "part",
+   "hardness": 0.8,
+   "resistance": 0.804,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Sandstone Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/sandstone"
+  },
+  {
+   "name": "sandstone_pedestal",
+   "bw": "sandstoneMouldingAndDecorative",
+   "id16": 183,
+   "kind": "part",
+   "hardness": 0.8,
+   "resistance": 0.804,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Sandstone Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/sandstone"
+  },
+  {
+   "name": "sandstone_table",
+   "bw": "sandstoneMouldingAndDecorative",
+   "id16": 183,
+   "kind": "part",
+   "hardness": 0.8,
+   "resistance": 0.804,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Sandstone Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/sandstone"
+  },
+  {
+   "name": "oak_siding",
+   "bw": "oakWoodSidingAndCorner",
+   "id16": 184,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Oak Siding",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/oak_planks"
+  },
+  {
+   "name": "oak_corner",
+   "bw": "oakWoodSidingAndCorner",
+   "id16": 184,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Oak Corner",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/oak_planks"
+  },
+  {
+   "name": "oak_bench",
+   "bw": "oakWoodSidingAndCorner",
+   "id16": 184,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Oak Bench",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/oak_planks"
+  },
+  {
+   "name": "oak_wall",
+   "bw": "oakWoodSidingAndCorner",
+   "id16": 184,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Oak Decorative Wall",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/oak_planks"
+  },
+  {
+   "name": "stone_siding",
+   "bw": "stoneSidingAndCorner",
+   "id16": 185,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone"
+  },
+  {
+   "name": "stone_corner",
+   "bw": "stoneSidingAndCorner",
+   "id16": 185,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone"
+  },
+  {
+   "name": "stone_bench",
+   "bw": "stoneSidingAndCorner",
+   "id16": 185,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone"
+  },
+  {
+   "name": "stone_wall",
+   "bw": "stoneSidingAndCorner",
+   "id16": 185,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Decorative Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone"
+  },
+  {
+   "name": "brick_siding",
+   "bw": "brickSidingAndCorner",
+   "id16": 186,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Brick Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/bricks"
+  },
+  {
+   "name": "brick_corner",
+   "bw": "brickSidingAndCorner",
+   "id16": 186,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Brick Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/bricks"
+  },
+  {
+   "name": "brick_bench",
+   "bw": "brickSidingAndCorner",
+   "id16": 186,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Brick Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/bricks"
+  },
+  {
+   "name": "brick_wall",
+   "bw": "brickSidingAndCorner",
+   "id16": 186,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Brick Decorative Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/bricks"
+  },
+  {
+   "name": "brick_moulding",
+   "bw": "brickMouldingAndDecorative",
+   "id16": 187,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Brick Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/bricks"
+  },
+  {
+   "name": "brick_column",
+   "bw": "brickMouldingAndDecorative",
+   "id16": 187,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Brick Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/bricks"
+  },
+  {
+   "name": "brick_pedestal",
+   "bw": "brickMouldingAndDecorative",
+   "id16": 187,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Brick Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/bricks"
+  },
+  {
+   "name": "brick_table",
+   "bw": "brickMouldingAndDecorative",
+   "id16": 187,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Brick Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/bricks"
+  },
+  {
+   "name": "nether_brick_siding",
+   "bw": "netherBrickSidingAndCorner",
+   "id16": 188,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Nether Brick Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/nether_bricks"
+  },
+  {
+   "name": "nether_brick_corner",
+   "bw": "netherBrickSidingAndCorner",
+   "id16": 188,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Nether Brick Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/nether_bricks"
+  },
+  {
+   "name": "nether_brick_bench",
+   "bw": "netherBrickSidingAndCorner",
+   "id16": 188,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Nether Brick Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/nether_bricks"
+  },
+  {
+   "name": "nether_brick_wall",
+   "bw": "netherBrickSidingAndCorner",
+   "id16": 188,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Nether Brick Decorative Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/nether_bricks"
+  },
+  {
+   "name": "nether_brick_moulding",
+   "bw": "netherBrickMouldingAndDecorative",
+   "id16": 189,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Nether Brick Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/nether_bricks"
+  },
+  {
+   "name": "nether_brick_column",
+   "bw": "netherBrickMouldingAndDecorative",
+   "id16": 189,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Nether Brick Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/nether_bricks"
+  },
+  {
+   "name": "nether_brick_pedestal",
+   "bw": "netherBrickMouldingAndDecorative",
+   "id16": 189,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Nether Brick Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/nether_bricks"
+  },
+  {
+   "name": "nether_brick_table",
+   "bw": "netherBrickMouldingAndDecorative",
+   "id16": 189,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Nether Brick Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/nether_bricks"
+  },
+  {
+   "name": "white_stone_brick_siding",
+   "bw": "whiteStoneBrickSidingAndCorner",
+   "id16": 1222,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Brick Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone_brick"
+  },
+  {
+   "name": "white_stone_brick_corner",
+   "bw": "whiteStoneBrickSidingAndCorner",
+   "id16": 1222,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Brick Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone_brick"
+  },
+  {
+   "name": "white_stone_brick_bench",
+   "bw": "whiteStoneBrickSidingAndCorner",
+   "id16": 1222,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Brick Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone_brick"
+  },
+  {
+   "name": "white_stone_brick_wall",
+   "bw": "whiteStoneBrickSidingAndCorner",
+   "id16": 1222,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Brick Decorative Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone_brick"
+  },
+  {
+   "name": "white_stone_brick_moulding",
+   "bw": "whiteStoneBrickMouldingAndDecorative",
+   "id16": 1223,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Brick Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone_brick"
+  },
+  {
+   "name": "white_stone_brick_column",
+   "bw": "whiteStoneBrickMouldingAndDecorative",
+   "id16": 1223,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Brick Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone_brick"
+  },
+  {
+   "name": "white_stone_brick_pedestal",
+   "bw": "whiteStoneBrickMouldingAndDecorative",
+   "id16": 1223,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Brick Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone_brick"
+  },
+  {
+   "name": "white_stone_brick_table",
+   "bw": "whiteStoneBrickMouldingAndDecorative",
+   "id16": 1223,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "btcf": "stone_brick",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Brick Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone_brick"
+  },
+  {
+   "name": "white_stone_siding",
+   "bw": "whiteStoneSidingAndCorner",
+   "id16": 191,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone"
+  },
+  {
+   "name": "white_stone_corner",
+   "bw": "whiteStoneSidingAndCorner",
+   "id16": 191,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone"
+  },
+  {
+   "name": "white_stone_bench",
+   "bw": "whiteStoneSidingAndCorner",
+   "id16": 191,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone"
+  },
+  {
+   "name": "white_stone_wall",
+   "bw": "whiteStoneSidingAndCorner",
+   "id16": 191,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Decorative Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone"
+  },
+  {
+   "name": "white_stone_moulding",
+   "bw": "whiteStoneMouldingAndDecorative",
+   "id16": 192,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone"
+  },
+  {
+   "name": "white_stone_column",
+   "bw": "whiteStoneMouldingAndDecorative",
+   "id16": 192,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone"
+  },
+  {
+   "name": "white_stone_pedestal",
+   "bw": "whiteStoneMouldingAndDecorative",
+   "id16": 192,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone"
+  },
+  {
+   "name": "white_stone_table",
+   "bw": "whiteStoneMouldingAndDecorative",
+   "id16": 192,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "White Stone Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/white_stone"
+  },
+  {
+   "name": "spruce_siding",
+   "bw": "spruceWoodSidingAndCorner",
+   "id16": 196,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Spruce Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/spruce_planks"
+  },
+  {
+   "name": "spruce_corner",
+   "bw": "spruceWoodSidingAndCorner",
+   "id16": 196,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Spruce Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/spruce_planks"
+  },
+  {
+   "name": "spruce_bench",
+   "bw": "spruceWoodSidingAndCorner",
+   "id16": 196,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Spruce Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/spruce_planks"
+  },
+  {
+   "name": "spruce_wall",
+   "bw": "spruceWoodSidingAndCorner",
+   "id16": 196,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Spruce Decorative Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/spruce_planks"
+  },
+  {
+   "name": "spruce_moulding",
+   "bw": "spruceWoodMouldingAndDecorative",
+   "id16": 197,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Spruce Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/spruce_planks"
+  },
+  {
+   "name": "spruce_column",
+   "bw": "spruceWoodMouldingAndDecorative",
+   "id16": 197,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Spruce Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/spruce_planks"
+  },
+  {
+   "name": "spruce_pedestal",
+   "bw": "spruceWoodMouldingAndDecorative",
+   "id16": 197,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Spruce Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/spruce_planks"
+  },
+  {
+   "name": "spruce_table",
+   "bw": "spruceWoodMouldingAndDecorative",
+   "id16": 197,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Spruce Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/spruce_planks"
+  },
+  {
+   "name": "birch_siding",
+   "bw": "birchWoodSidingAndCorner",
+   "id16": 198,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Birch Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/birch_planks"
+  },
+  {
+   "name": "birch_corner",
+   "bw": "birchWoodSidingAndCorner",
+   "id16": 198,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Birch Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/birch_planks"
+  },
+  {
+   "name": "birch_bench",
+   "bw": "birchWoodSidingAndCorner",
+   "id16": 198,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Birch Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/birch_planks"
+  },
+  {
+   "name": "birch_wall",
+   "bw": "birchWoodSidingAndCorner",
+   "id16": 198,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Birch Decorative Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/birch_planks"
+  },
+  {
+   "name": "birch_moulding",
+   "bw": "birchWoodMouldingAndDecorative",
+   "id16": 199,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Birch Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/birch_planks"
+  },
+  {
+   "name": "birch_column",
+   "bw": "birchWoodMouldingAndDecorative",
+   "id16": 199,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Birch Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/birch_planks"
+  },
+  {
+   "name": "birch_pedestal",
+   "bw": "birchWoodMouldingAndDecorative",
+   "id16": 199,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Birch Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/birch_planks"
+  },
+  {
+   "name": "birch_table",
+   "bw": "birchWoodMouldingAndDecorative",
+   "id16": 199,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Birch Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/birch_planks"
+  },
+  {
+   "name": "jungle_siding",
+   "bw": "jungleWoodSidingAndCorner",
+   "id16": 200,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Jungle Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/jungle_planks"
+  },
+  {
+   "name": "jungle_corner",
+   "bw": "jungleWoodSidingAndCorner",
+   "id16": 200,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Jungle Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/jungle_planks"
+  },
+  {
+   "name": "jungle_bench",
+   "bw": "jungleWoodSidingAndCorner",
+   "id16": 200,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Jungle Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/jungle_planks"
+  },
+  {
+   "name": "jungle_wall",
+   "bw": "jungleWoodSidingAndCorner",
+   "id16": 200,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Jungle Decorative Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/jungle_planks"
+  },
+  {
+   "name": "jungle_moulding",
+   "bw": "jungleWoodMouldingAndDecorative",
+   "id16": 201,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Jungle Moulding",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/jungle_planks"
+  },
+  {
+   "name": "jungle_column",
+   "bw": "jungleWoodMouldingAndDecorative",
+   "id16": 201,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Jungle Column",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/jungle_planks"
+  },
+  {
+   "name": "jungle_pedestal",
+   "bw": "jungleWoodMouldingAndDecorative",
+   "id16": 201,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Jungle Pedestal",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/jungle_planks"
+  },
+  {
+   "name": "jungle_table",
+   "bw": "jungleWoodMouldingAndDecorative",
+   "id16": 201,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Jungle Table",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/jungle_planks"
+  },
+  {
+   "name": "stone_brick_siding",
+   "bw": "stoneBrickSidingAndCorner",
+   "id16": 202,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Brick Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone_bricks"
+  },
+  {
+   "name": "stone_brick_corner",
+   "bw": "stoneBrickSidingAndCorner",
+   "id16": 202,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Brick Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone_bricks"
+  },
+  {
+   "name": "stone_brick_bench",
+   "bw": "stoneBrickSidingAndCorner",
+   "id16": 202,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Brick Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone_bricks"
+  },
+  {
+   "name": "stone_brick_wall",
+   "bw": "stoneBrickSidingAndCorner",
+   "id16": 202,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Brick Decorative Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone_bricks"
+  },
+  {
+   "name": "stone_brick_moulding",
+   "bw": "stoneBrickMouldingAndDecorative",
+   "id16": 203,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Brick Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone_bricks"
+  },
+  {
+   "name": "stone_brick_column",
+   "bw": "stoneBrickMouldingAndDecorative",
+   "id16": 203,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Brick Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone_bricks"
+  },
+  {
+   "name": "stone_brick_pedestal",
+   "bw": "stoneBrickMouldingAndDecorative",
+   "id16": 203,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Brick Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone_bricks"
+  },
+  {
+   "name": "stone_brick_table",
+   "bw": "stoneBrickMouldingAndDecorative",
+   "id16": 203,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Brick Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone_bricks"
+  },
+  {
+   "name": "stone_moulding",
+   "bw": "stoneMouldingAndDecorative",
+   "id16": 214,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone"
+  },
+  {
+   "name": "stone_column",
+   "bw": "stoneMouldingAndDecorative",
+   "id16": 214,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone"
+  },
+  {
+   "name": "stone_pedestal",
+   "bw": "stoneMouldingAndDecorative",
+   "id16": 214,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone"
+  },
+  {
+   "name": "stone_table",
+   "bw": "stoneMouldingAndDecorative",
+   "id16": 214,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Stone Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/stone"
+  },
+  {
+   "name": "oak_moulding",
+   "bw": "oakWoodMouldingAndDecorative",
+   "id16": 231,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Oak Moulding",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/oak_planks"
+  },
+  {
+   "name": "oak_column",
+   "bw": "oakWoodMouldingAndDecorative",
+   "id16": 231,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Oak Column",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/oak_planks"
+  },
+  {
+   "name": "oak_pedestal",
+   "bw": "oakWoodMouldingAndDecorative",
+   "id16": 231,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Oak Pedestal",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/oak_planks"
+  },
+  {
+   "name": "oak_table",
+   "bw": "oakWoodMouldingAndDecorative",
+   "id16": 231,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Oak Table",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "minecraft:block/oak_planks"
+  },
+  {
+   "name": "blood_wood_siding",
+   "bw": "bloodWoodSidingAndCorner",
+   "id16": 1007,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Blood Wood Siding",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/blood_wood_planks"
+  },
+  {
+   "name": "blood_wood_corner",
+   "bw": "bloodWoodSidingAndCorner",
+   "id16": 1007,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Blood Wood Corner",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/blood_wood_planks"
+  },
+  {
+   "name": "blood_wood_bench",
+   "bw": "bloodWoodSidingAndCorner",
+   "id16": 1007,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Blood Wood Bench",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/blood_wood_planks"
+  },
+  {
+   "name": "blood_wood_wall",
+   "bw": "bloodWoodSidingAndCorner",
+   "id16": 1007,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Blood Wood Decorative Wall",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/blood_wood_planks"
+  },
+  {
+   "name": "blood_wood_moulding",
+   "bw": "bloodWoodMouldingAndDecorative",
+   "id16": 1008,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Blood Wood Moulding",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/blood_wood_planks"
+  },
+  {
+   "name": "blood_wood_column",
+   "bw": "bloodWoodMouldingAndDecorative",
+   "id16": 1008,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Blood Wood Column",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/blood_wood_planks"
+  },
+  {
+   "name": "blood_wood_pedestal",
+   "bw": "bloodWoodMouldingAndDecorative",
+   "id16": 1008,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Blood Wood Pedestal",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/blood_wood_planks"
+  },
+  {
+   "name": "blood_wood_table",
+   "bw": "bloodWoodMouldingAndDecorative",
+   "id16": 1008,
+   "kind": "part",
+   "hardness": 2.0,
+   "resistance": 3.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "WOOD"
+   },
+   "tool": "axe",
+   "chisel": false,
+   "level": 2,
+   "random_ticks": false,
+   "display": "Blood Wood Table",
+   "tab": "decoration",
+   "hidden": true,
+   "flammable": [
+    5,
+    20
+   ],
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/blood_wood_planks"
+  },
+  {
+   "name": "mid_strata_stone_brick_siding",
+   "bw": "midStrataStoneBrickSidingAndCorner",
+   "id16": 1139,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Brick Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_brick_corner",
+   "bw": "midStrataStoneBrickSidingAndCorner",
+   "id16": 1139,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Brick Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_brick_bench",
+   "bw": "midStrataStoneBrickSidingAndCorner",
+   "id16": 1139,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Brick Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_brick_wall",
+   "bw": "midStrataStoneBrickSidingAndCorner",
+   "id16": 1139,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Brick Decorative Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_brick_moulding",
+   "bw": "midStrataStoneBrickMouldingAndDecorative",
+   "id16": 1140,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Brick Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_brick_column",
+   "bw": "midStrataStoneBrickMouldingAndDecorative",
+   "id16": 1140,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Brick Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_brick_pedestal",
+   "bw": "midStrataStoneBrickMouldingAndDecorative",
+   "id16": 1140,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Brick Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_brick_table",
+   "bw": "midStrataStoneBrickMouldingAndDecorative",
+   "id16": 1140,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Brick Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_2"
+  },
+  {
+   "name": "deep_strata_stone_brick_siding",
+   "bw": "deepStrataStoneBrickSidingAndCorner",
+   "id16": 1143,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Brick Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_brick_corner",
+   "bw": "deepStrataStoneBrickSidingAndCorner",
+   "id16": 1143,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Brick Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_brick_bench",
+   "bw": "deepStrataStoneBrickSidingAndCorner",
+   "id16": 1143,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Brick Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_brick_wall",
+   "bw": "deepStrataStoneBrickSidingAndCorner",
+   "id16": 1143,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Brick Decorative Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_brick_moulding",
+   "bw": "deepStrataStoneBrickMouldingAndDecorative",
+   "id16": 1144,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Brick Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_brick_column",
+   "bw": "deepStrataStoneBrickMouldingAndDecorative",
+   "id16": 1144,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Brick Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_brick_pedestal",
+   "bw": "deepStrataStoneBrickMouldingAndDecorative",
+   "id16": 1144,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Brick Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_brick_table",
+   "bw": "deepStrataStoneBrickMouldingAndDecorative",
+   "id16": 1144,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Brick Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stonebrick_strata_3"
+  },
+  {
+   "name": "mid_strata_stone_siding",
+   "bw": "midStrataStoneSidingAndCorner",
+   "id16": 1141,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_corner",
+   "bw": "midStrataStoneSidingAndCorner",
+   "id16": 1141,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_bench",
+   "bw": "midStrataStoneSidingAndCorner",
+   "id16": 1141,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_wall",
+   "bw": "midStrataStoneSidingAndCorner",
+   "id16": 1141,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Decorative Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_moulding",
+   "bw": "midStrataStoneMouldingAndDecorative",
+   "id16": 1142,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_column",
+   "bw": "midStrataStoneMouldingAndDecorative",
+   "id16": 1142,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_pedestal",
+   "bw": "midStrataStoneMouldingAndDecorative",
+   "id16": 1142,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_2"
+  },
+  {
+   "name": "mid_strata_stone_table",
+   "bw": "midStrataStoneMouldingAndDecorative",
+   "id16": 1142,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Mid Strata Stone Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_2"
+  },
+  {
+   "name": "deep_strata_stone_siding",
+   "bw": "deepStrataStoneSidingAndCorner",
+   "id16": 1145,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Siding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "siding",
+   "orient": "dir6",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     16
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_corner",
+   "bw": "deepStrataStoneSidingAndCorner",
+   "id16": 1145,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Corner",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "corner",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_bench",
+   "bw": "deepStrataStoneSidingAndCorner",
+   "id16": 1145,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Bench",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "bench",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     6,
+     3,
+     16,
+     8,
+     13
+    ],
+    [
+     1,
+     0,
+     4,
+     3,
+     6,
+     12
+    ],
+    [
+     13,
+     0,
+     4,
+     15,
+     6,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_wall",
+   "bw": "deepStrataStoneSidingAndCorner",
+   "id16": 1145,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Decorative Wall",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "wall",
+   "orient": "horiz4",
+   "boxes": [
+    [
+     0,
+     0,
+     4,
+     16,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_moulding",
+   "bw": "deepStrataStoneMouldingAndDecorative",
+   "id16": 1146,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Moulding",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "moulding",
+   "orient": "quad8",
+   "boxes": [
+    [
+     0,
+     0,
+     0,
+     16,
+     8,
+     8
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_column",
+   "bw": "deepStrataStoneMouldingAndDecorative",
+   "id16": 1146,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Column",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "column",
+   "orient": "none",
+   "boxes": [
+    [
+     4,
+     0,
+     4,
+     12,
+     16,
+     12
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_pedestal",
+   "bw": "deepStrataStoneMouldingAndDecorative",
+   "id16": 1146,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Pedestal",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "pedestal",
+   "orient": "none",
+   "boxes": [
+    [
+     3,
+     0,
+     3,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     3,
+     5,
+     11,
+     13,
+     11
+    ],
+    [
+     3,
+     13,
+     3,
+     13,
+     16,
+     13
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_3"
+  },
+  {
+   "name": "deep_strata_stone_table",
+   "bw": "deepStrataStoneMouldingAndDecorative",
+   "id16": 1146,
+   "kind": "part",
+   "hardness": 1.5,
+   "resistance": 6.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "STONE"
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deep Strata Stone Table",
+   "tab": "decoration",
+   "hidden": false,
+   "flammable": null,
+   "drops_todo": true,
+   "shape": "table",
+   "orient": "none",
+   "boxes": [
+    [
+     0,
+     12,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     6,
+     0,
+     6,
+     10,
+     12,
+     10
+    ]
+   ],
+   "extra": true,
+   "texture_resolved": "btcf:block/stone_strata_3"
   }
  ]
 }

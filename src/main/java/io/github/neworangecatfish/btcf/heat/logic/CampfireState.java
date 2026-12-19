@@ -34,9 +34,9 @@ public final class CampfireState {
         this.level = computeLevel();
     }
 
-    /** Light the fire. With no burn time left it starts with 3200. */
+    /** Light the fire. BTW sets the burn time to 3200 whenever it is first lit. */
     public void ignite() {
-        if (burn <= 0) burn = HeatMath.CAMPFIRE_START_BURN;
+        burn = HeatMath.CAMPFIRE_START_BURN;
         lit = true;
         sinceLit = 0;
         smoulder = 0;
@@ -54,17 +54,20 @@ public final class CampfireState {
         level = computeLevel();
     }
 
-    public void extinguish() {
-        if (lit) smoulder = SMOULDER_TICKS;
+    /** Put the fire out. Rain does it without smouldering, burning out smoulders (6000 ticks). */
+    public void extinguish(boolean smoulders) {
+        if (lit && smoulders) smoulder = SMOULDER_TICKS;
         lit = false;
         level = 0;
     }
+
+    public void extinguish() { extinguish(true); }
 
     private int computeLevel() {
         if (!lit || burn <= 0) return 0;
         if (sinceLit < WARMUP_TICKS) return 1; // warming up (inferred: warm-up wins over blaze)
         if (burn > BLAZE_ABOVE) return 3;
-        if (level == 3 && burn >= BLAZE_BELOW) return 3;
+        if (level == 3 && burn > BLAZE_BELOW) return 3;
         if (burn < SMALL_BELOW) return 1;
         return 2;
     }

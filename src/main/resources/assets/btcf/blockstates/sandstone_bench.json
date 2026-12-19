@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "btcf:block/sandstone_bench"
+  },
+  "facing=east": {
+   "model": "btcf:block/sandstone_bench",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "btcf:block/sandstone_bench",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "btcf:block/sandstone_bench",
+   "y": 270
+  }
+ }
+}

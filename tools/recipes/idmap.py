@@ -138,7 +138,7 @@ OVERRIDES = {
     "aestheticOpaque#0": "btcf:wicker_block", "aestheticOpaque#1": "btcf:dung_block",
     "aestheticOpaque#2": "btcf:steel_block", "aestheticOpaque#3": "btcf:hellfire_block",
     "aestheticOpaque#4": "btcf:padding_block", "aestheticOpaque#5": "btcf:soap_block",
-    "aestheticOpaque#6": "btcf:rope_block", "aestheticOpaque#7": "btcf:flint_block",
+    "aestheticOpaque#6": "btcf:rope", "aestheticOpaque#7": "btcf:flint_block",
     "aestheticOpaque#8": "btcf:netherrack_with_growth", "aestheticOpaque#9": "btcf:white_stone",
     "aestheticOpaque#10": "btcf:white_cobblestone", "aestheticOpaque#11": "btcf:barrel",
     "aestheticOpaque#12": "btcf:chopping_block_dirty", "aestheticOpaque#13": "btcf:chopping_block",
@@ -175,6 +175,13 @@ OVERRIDES = {
     "legacyStoneAndOakCorner#0": "btcf:legacy_oak_corner", "legacyStoneAndOakCorner#8": "btcf:legacy_stone_corner",
     "legacyStoneAndOakSiding#0": "btcf:legacy_stone_siding", "legacyStoneAndOakSiding#1": "btcf:legacy_oak_siding",
     "bark#5": "btcf:bark",
+    # BTW blocks that are vanilla blocks in 1.20.1 (blocks/items thread: tools/gen_registry.py VANILLA_OVERRIDE)
+    "chest": "minecraft:chest", "web": "minecraft:cobweb", "workbench": "minecraft:crafting_table",
+    "woodenDoor": "minecraft:oak_door",
+    # ids that the power and heat ports registered under another name (see src/main/resources/btcf_registry/external.json)
+    "windMill": "btcf:windmill", "verticalWindMill": "btcf:vertical_windmill", "windMillBlade": "btcf:sail",
+    "ropeBlock": "btcf:rope",
+    "unlitCampfire": "btcf:campfire", "idleOven": "btcf:oven", "idleLooseOven": "btcf:loose_oven",
 }
 
 # Families with a strata meta: block name -> id by strata meta (0 stone, 1 mid, 2 deep)

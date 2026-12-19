@@ -19,6 +19,8 @@ public final class HungerCap {
 
     public final AnimalHunger hunger = new AnimalHunger();
     public int infection = -1;
+    /** False until the first tick gives the countdown its random start. */
+    public boolean initialized;
     /** Hunger level whose speed modifier is currently applied, -1 = none applied yet (so a loaded animal gets it re-applied). */
     public int appliedLevel = -1;
 
@@ -28,6 +30,7 @@ public final class HungerCap {
         t.putInt("Countdown", hunger.countdown());
         t.putInt("Healing", hunger.healing());
         t.putInt("Infection", infection);
+        t.putBoolean("Init", initialized);
         return t;
     }
 
@@ -35,6 +38,7 @@ public final class HungerCap {
         hunger.load(t.getInt("Level"), t.contains("Countdown") ? t.getInt("Countdown") : AnimalHunger.FULL_HUNGER_COUNT,
                 t.contains("Healing") ? t.getInt("Healing") : AnimalHunger.HEALING_PERIOD);
         infection = t.contains("Infection") ? t.getInt("Infection") : -1;
+        initialized = t.getBoolean("Init");
     }
 
     public static final class Provider implements ICapabilitySerializable<CompoundTag> {

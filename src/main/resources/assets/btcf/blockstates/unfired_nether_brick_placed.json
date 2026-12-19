@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "": {
+   "model": "btcf:block/unfired_nether_brick_placed"
+  }
+ }
+}

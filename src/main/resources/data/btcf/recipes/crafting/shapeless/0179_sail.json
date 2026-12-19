@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:vertical_windmill"
+  }
+ ],
+ "result": {
+  "item": "btcf:sail"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sail"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:vertical_windmill"
+  }
+ ]
+}

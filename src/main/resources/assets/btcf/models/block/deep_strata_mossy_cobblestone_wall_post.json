@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/template_wall_post",
+ "textures": {
+  "wall": "btcf:block/cobblestone_mossy_strata_3"
+ }
+}

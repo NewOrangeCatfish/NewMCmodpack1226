@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "btcf:block/blight_level_1_side",
+  "top": "btcf:block/blight_level_1_top",
+  "bottom": "btcf:block/blight_level_1_bottom"
+ }
+}
