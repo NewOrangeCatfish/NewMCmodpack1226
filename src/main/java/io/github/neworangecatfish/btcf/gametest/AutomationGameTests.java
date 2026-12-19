@@ -86,7 +86,7 @@ public class AutomationGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "arena")
+    @GameTest(template = "arena", batch = "loomBrokenRow") // own batch: a loom test next door that makes wicker panes would be counted by itemsNear
     public static void loomRowNeedsEveryLoomPowered(GameTestHelper h) {
         for (int x = 1; x <= 4; x++) {
             BlockPos p = new BlockPos(x, 2, 3);

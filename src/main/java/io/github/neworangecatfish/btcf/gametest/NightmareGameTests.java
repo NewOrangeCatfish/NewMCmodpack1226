@@ -1109,4 +1109,19 @@ public class NightmareGameTests {
         helper.assertTrue(most == 2, "the top roll shows up in 400 tries");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void hellMakesPiglinsFast(GameTestHelper helper) {
+        off();
+        net.minecraft.world.entity.monster.ZombifiedPiglin pig = helper.spawnWithNoFreeWill(EntityType.ZOMBIFIED_PIGLIN, new BlockPos(2, 1, 2));
+        NightmareState.forceHell(true);
+        NightmareMobs.apply(pig, 1, false);
+        NightmareState.forceHell(false);
+        double sp = pig.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).getBaseValue();
+        helper.assertTrue(sp >= 0.22 && sp <= 0.32, "hell piglin speed 0.22 to 0.32, was " + sp);
+        net.minecraft.world.entity.monster.ZombifiedPiglin calm = helper.spawnWithNoFreeWill(EntityType.ZOMBIFIED_PIGLIN, new BlockPos(4, 1, 2));
+        NightmareMobs.apply(calm, 1, false);
+        helper.assertTrue(Math.abs(calm.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).getBaseValue() - 0.23) < 1e-6, "no Hell, vanilla speed 0.23");
+        helper.succeed();
+    }
 }

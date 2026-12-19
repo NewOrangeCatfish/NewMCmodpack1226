@@ -16,6 +16,7 @@ public final class NightmareState {
     private static volatile NightmareStage stage = NightmareStage.PRE_HARDMODE;
     private static volatile boolean bloodMoon;
     private static volatile boolean eclipse;
+    private static volatile boolean hell;
     private static volatile Boolean forcedEnabled;
     /** Tests switch the random skeleton to wither skeleton swap off so a spawned skeleton stays the entity they hold. */
     public static volatile boolean witherSwapEnabled = true;
@@ -111,6 +112,11 @@ public final class NightmareState {
         return eclipse;
     }
 
+    /** The Hell event: night of every 100th day. */
+    public static boolean hell() {
+        return hell;
+    }
+
     /** Stage from the milestones stored with the world. */
     public static NightmareStage stageOf(MinecraftServer server) {
         WorldProgressData w = WorldProgressData.get(server);
@@ -126,6 +132,15 @@ public final class NightmareState {
         long t = overworld.getDayTime();
         bloodMoon = NightmareRules.isBloodMoon(next, overworld.dimension() == Level.OVERWORLD, t, overworld.getMoonPhase(), BtcfConfig.nightmareBloodmare());
         eclipse = totalEclipse() ? NightmareRules.isTotalEclipse(t) : NightmareRules.isEclipse(next, t);
+        boolean wasHell = hell;
+        hell = NightmareRules.isHell(next, t);
+        if (hell && !wasHell) {
+            server.getPlayerList().broadcastSystemMessage(
+                    net.minecraft.network.chat.Component.literal("The air feels warmer... Hell will break loose tonight").withStyle(net.minecraft.ChatFormatting.DARK_RED), false);
+        }
+        if (hell && overworld.getLevelData().isRaining()) {
+            overworld.setWeatherParameters(12000, 0, false, false); // Hell clears the rain
+        }
         bloodMoonWeather(overworld);
         return changed;
     }
@@ -141,7 +156,12 @@ public final class NightmareState {
         forcedEnabled = value;
     }
 
+    public static void forceHell(boolean on) {
+        hell = on;
+    }
+
     public static void force(NightmareStage s, boolean blood, boolean eclipseOn) {
+        hell = false;
         stage = s;
         bloodMoon = blood;
         eclipse = eclipseOn;
