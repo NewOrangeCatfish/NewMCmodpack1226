@@ -142,4 +142,92 @@ public class LeftoverBlocksGameTests {
         h.assertTrue(BloodWoodLogBlock.neighbourLogs(h.getLevel(), h.absolutePos(a)) == 2, "soul sand plus the log above make two");
         h.succeed();
     }
+
+    private static final BlockPos SOIL = new BlockPos(2, 1, 2);
+    private static final BlockPos CROP = new BlockPos(2, 2, 2);
+
+    @GameTest(template = "empty", batch = "leftover_day")
+    public static void potatoCropGrowsOncePerDayAndDropsWhenRipe(GameTestHelper h) {
+        var level = h.getLevel();
+        long savedTime = level.getDayTime();
+        level.setDayTime(6000);
+        h.setBlock(SOIL.below(), Blocks.STONE);
+        h.setBlock(CROP.east(), Blocks.LIGHT.defaultBlockState());
+        h.setBlock(SOIL, BtcfBlocks.get("farmland").defaultBlockState().setValue(io.github.neworangecatfish.btcf.farm.BtcfFarmlandBlock.HYDRATED, true));
+        h.setBlock(CROP, BtcfBlocks.get("potato_crop").defaultBlockState());
+        h.runAfterDelay(5, () -> {
+            BlockPos abs = h.absolutePos(CROP);
+            for (int i = 0; i < 400; i++) level.getBlockState(abs).randomTick(level, abs, level.random);
+            int age = h.getBlockState(CROP).getValue(io.github.neworangecatfish.btcf.farm.BtcfCropBlock.AGE);
+            level.setDayTime(savedTime);
+            h.assertTrue(age == 1, "one stage a day, age " + age);
+            BlockState young = BtcfBlocks.get("potato_crop").defaultBlockState().setValue(io.github.neworangecatfish.btcf.farm.BtcfCropBlock.AGE, 3);
+            BlockState ripe = BtcfBlocks.get("potato_crop").defaultBlockState().setValue(io.github.neworangecatfish.btcf.farm.BtcfCropBlock.AGE, 7);
+            h.assertTrue(drops(h, young, ItemStack.EMPTY, "minecraft:potato") == 0, "young potato crop drops nothing");
+            int n = drops(h, ripe, ItemStack.EMPTY, "minecraft:potato");
+            h.assertTrue(n == 1 || n == 2, "ripe crop drops 1 or 2 potatoes, was " + n);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void potatoItemPlantsThePotatoCropOnFarmland(GameTestHelper h) {
+        h.setBlock(SOIL.below(), Blocks.STONE);
+        h.setBlock(SOIL, BtcfBlocks.get("farmland").defaultBlockState());
+        var player = h.makeMockPlayer();
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.POTATO, 2));
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(SOIL)),
+                net.minecraft.core.Direction.UP, h.absolutePos(SOIL), false);
+        var ev = new net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock(player, net.minecraft.world.InteractionHand.MAIN_HAND, h.absolutePos(SOIL), hit);
+        new io.github.neworangecatfish.btcf.farm.PotatoPlanting().onUse(ev);
+        h.assertBlock(CROP, b -> b == BtcfBlocks.get("potato_crop"), "the potato was planted as a btcf crop");
+        h.succeed();
+    }
+
+    private static void mushroomRow(GameTestHelper h, Block belowSource) {
+        var level = h.getLevel();
+        level.setBlock(h.absolutePos(SOIL), belowSource.defaultBlockState(), 3);
+        for (int x = 3; x <= 4; x++) level.setBlock(h.absolutePos(new BlockPos(x, 1, 2)), Blocks.MYCELIUM.defaultBlockState(), 3);
+        h.setBlock(CROP, Blocks.BROWN_MUSHROOM);
+    }
+
+    /** nextInt answers: 1 for the 1-in-50 growth roll (on mycelium), 0 for the 1-in-25 spread roll, then five spread targets:
+     *  +1, +1, 0, 0, -1 in x (values 2, 2, 1, 1, 0), never in y or z. The hopper walks to x=4 and plants at x=3. */
+    private static EndgameFollowupGameTests.Scripted spreadScript() {
+        int[] xs = {2, 2, 1, 1, 0};
+        int[] v = new int[2 + 5 * 4];
+        v[0] = 1;
+        for (int i = 0; i < 5; i++) { v[2 + i * 4] = xs[i]; v[3 + i * 4] = 0; v[4 + i * 4] = 0; v[5 + i * 4] = 1; }
+        return new EndgameFollowupGameTests.Scripted(v);
+    }
+
+    @GameTest(template = "empty")
+    public static void brownMushroomSpreadsAlongMycelium(GameTestHelper h) {
+        mushroomRow(h, Blocks.MYCELIUM);
+        BlockPos abs = h.absolutePos(CROP);
+        h.getBlockState(CROP).randomTick(h.getLevel(), abs, spreadScript());
+        h.assertBlock(new BlockPos(3, 2, 2), b -> b == Blocks.BROWN_MUSHROOM, "a new mushroom stands next to the first");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void brownMushroomInTheLightOffMyceliumDoesNotSpread(GameTestHelper h) {
+        mushroomRow(h, Blocks.DIRT);
+        h.setBlock(CROP.above(), Blocks.LIGHT.defaultBlockState());
+        h.runAfterDelay(5, () -> {
+            h.getBlockState(CROP).randomTick(h.getLevel(), h.absolutePos(CROP), spreadScript());
+            h.assertBlock(new BlockPos(3, 2, 2), b -> b != Blocks.BROWN_MUSHROOM, "lit dirt: no spreading");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void soulFertilizesABloodWoodSaplingAtOnce(GameTestHelper h) {
+        h.setBlock(SOIL, Blocks.SOUL_SAND);
+        h.setBlock(CROP, BtcfBlocks.get("blood_wood_sapling"));
+        h.assertTrue(BloodWoodSaplingBlock.fertilizeWithSoul(h.getLevel(), h.absolutePos(CROP)), "the soul was used");
+        h.assertTrue(h.getBlockState(CROP).getBlock() instanceof BloodWoodLogBlock, "the sapling became a tree");
+        h.assertTrue(!BloodWoodSaplingBlock.fertilizeWithSoul(h.getLevel(), h.absolutePos(CROP.above(8))), "air is not fertilized");
+        h.succeed();
+    }
 }

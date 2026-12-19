@@ -658,27 +658,6 @@ public class VanillaChangesGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "arena")
-    public static void brownMushroomsSpreadOnlyOverMyceliumOrInTheDark(GameTestHelper h) {
-        var level = h.getLevel();
-        for (int x = 0; x < 7; x++) for (int z = 0; z < 7; z++) {
-            h.setBlock(new net.minecraft.core.BlockPos(x, 1, z), x < 4 ? net.minecraft.world.level.block.Blocks.MYCELIUM : net.minecraft.world.level.block.Blocks.STONE);
-        }
-        var start = new net.minecraft.core.BlockPos(1, 2, 3);
-        h.setBlock(start, net.minecraft.world.level.block.Blocks.BROWN_MUSHROOM);
-        var random = net.minecraft.util.RandomSource.create(42);
-        int planted = 0;
-        for (int i = 0; i < 60; i++) {
-            if (io.github.neworangecatfish.btcf.log.BrownMushroomSpread.spread(level, h.absolutePos(start), random) != null) planted++;
-        }
-        h.assertTrue(planted > 0, "it spread at least once on mycelium");
-        for (int x = 4; x < 7; x++) for (int z = 0; z < 7; z++) {
-            h.assertTrue(!h.getBlockState(new net.minecraft.core.BlockPos(x, 2, z)).is(net.minecraft.world.level.block.Blocks.BROWN_MUSHROOM)
-                    || level.getMaxLocalRawBrightness(h.absolutePos(new net.minecraft.core.BlockPos(x, 2, z))) == 0, "none on lit stone at x " + x + " z " + z);
-        }
-        h.succeed();
-    }
-
     @GameTest(template = "empty")
     public static void brownMushroomDropsTheBtcfItem(GameTestHelper h) {
         var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "brown_mushroom"));

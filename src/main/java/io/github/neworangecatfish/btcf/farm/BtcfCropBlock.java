@@ -16,14 +16,14 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * BTW "daily growth" crops: wheat (and its top block), carrots, hemp roots. A crop grows at most once per day (the flag
+ * BTW "daily growth" crops: wheat (and its top block), carrots, potatoes, hemp roots. A crop grows at most once per day (the flag
  * {@code grown_today} is reset at night), needs light 9 and wet farmland, and grows with chance 0.4 per random tick (0.8 on
  * fertilized farmland). Wheat at stage 6 needs air above and grows its top block with it. Hemp roots at stage 7 can grow
  * the hemp top block above them. Rules are in {@link CropRules}. Drops are in the loot tables (only fully grown crops drop).
  * Weeds and grazing are not ported yet.
  */
 public class BtcfCropBlock extends BushBlock {
-    public enum Kind { WHEAT, WHEAT_TOP, CARROT, HEMP_ROOTS }
+    public enum Kind { WHEAT, WHEAT_TOP, CARROT, POTATO, HEMP_ROOTS }
 
     public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 7);
     public static final BooleanProperty GROWN_TODAY = BooleanProperty.create("grown_today");
