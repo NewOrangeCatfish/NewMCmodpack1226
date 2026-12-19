@@ -121,7 +121,7 @@ needs-playtest	hibachi	btw.block.blocks.HibachiBlock
 needs-playtest	hopper	net.minecraft.class_197
 needs-playtest	saw	net.minecraft.class_197
 needs-playtest	platform	net.minecraft.class_197
-wip	cement	net.minecraft.class_197
+done	cement	net.minecraft.class_197
 needs-playtest	pulley	net.minecraft.class_197
 done	steelPressurePlate	net.minecraft.class_197
 done	oakWoodMouldingAndDecorative	net.minecraft.class_197
