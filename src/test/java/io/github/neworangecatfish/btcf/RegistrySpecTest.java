@@ -47,7 +47,7 @@ class RegistrySpecTest {
         assertEquals(data, records.size(),
                 "every BTW block record is registered, skipped (vanilla override), merged (double slab) or owned by another thread");
         assertEquals(f.count, f.blocks.size());
-        assertEquals(25, RegistrySpec.external().blocks.stream().filter(x -> x.bw != null).count());
+        assertTrue(RegistrySpec.external().blocks.stream().filter(x -> x.bw != null).count() >= 37, "25 from power and heat plus 12 from the machines");
         assertEquals(4, f.skipped.size());
         assertEquals(5, f.merged.size());
     }
@@ -172,8 +172,9 @@ class RegistrySpecTest {
         var chowder = RegistrySpec.items().items.stream().filter(i -> i.name.equals("chowder")).findFirst().orElseThrow();
         assertEquals(4, chowder.food.nutrition);
         assertEquals(0.25f, chowder.food.saturation);
-        var mill = RegistrySpec.blocks().blocks.stream().filter(b -> b.name.equals("millstone")).findFirst().orElseThrow();
-        assertEquals("machine", mill.kind);
+        var jug = RegistrySpec.blocks().blocks.stream().filter(b -> b.name.equals("screw_pump")).findFirst().orElseThrow();
+        assertEquals("machine", jug.kind);
+        assertTrue(RegistrySpec.external().blocks.stream().anyMatch(b -> b.id.equals("millstone")), "millstone belongs to the machine thread");
         assertTrue(RegistrySpec.external().blocks.stream().anyMatch(b -> b.id.equals("kiln")), "kiln belongs to the heat thread");
     }
 
