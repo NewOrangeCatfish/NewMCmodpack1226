@@ -245,3 +245,5 @@ Uncooked food blocks (cake, pie, bread, cookies) with items and shapes, hollow u
 Mode menu text and Borderless Fullscreen (recipes thread, 2026-12-19): BTW Survival and Creative descriptions in the minecraft lang overlay, Borderless Fullscreen button on the video settings screen, `generate_recipes.py --check` now covers `crafting_secondary.json`. (ran JUnit and GameTests; button not seen in a client)
 
 Armor weight and string rows (recipes thread, 2026-12-19): plate armor weight multiplies exhaustion (mixin), tooltip lines, bed and hand crank messages, local chat prefix, Food Poisoning name. (ran JUnit and GameTests; tooltip not seen in a client)
+
+Heavy armor swimming, exhaustion multiplier on jump and break, death-screen respawn labels (recipes thread, 2026-12-19): `WeightedSwimming`, `RespawnKind` sync packet, `DeathScreenLabels`; 315 JUnit and 589 GameTests green; the packet, button and water feel are not seen in a client.

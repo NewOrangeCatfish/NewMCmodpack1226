@@ -269,7 +269,7 @@ public final class PlayerRules {
             double mult = mode.getDouble(DifficultyMode.HUNGER_INTENSIVE_ACTION_COST_MULTIPLIER);
             float btw = (float) ((p.isSprinting() ? 1.0 : 0.2) * mult);
             float vanilla = p.isSprinting() ? 0.2f : 0.05f;
-            p.getFoodData().addExhaustion(btw - vanilla);
+            p.causeFoodExhaustion(btw - vanilla); // through the player so the armor hunger cost multiplies it
         }
     }
 
@@ -277,7 +277,7 @@ public final class PlayerRules {
     public static void harvest(BlockEvent.BreakEvent e) {
         // BTW default 0.025 per harvested block; vanilla 1.20.1 charges 0.005 itself.
         if (!e.getPlayer().level().isClientSide) {
-            e.getPlayer().getFoodData().addExhaustion(0.025f - 0.005f);
+            e.getPlayer().causeFoodExhaustion(0.025f - 0.005f);
         }
     }
 

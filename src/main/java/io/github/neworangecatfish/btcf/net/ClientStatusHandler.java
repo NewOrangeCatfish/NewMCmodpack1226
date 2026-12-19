@@ -19,5 +19,11 @@ final class ClientStatusHandler {
         }
     }
 
+    /** The respawn button label kind the server sent when this player died. */
+    static void applyRespawn(BtcfNetwork.RespawnSync msg) {
+        io.github.neworangecatfish.btcf.client.DeathScreenLabels.setKind(
+                io.github.neworangecatfish.btcf.core.spawn.RespawnKind.fromOrdinal(msg.kind()));
+    }
+
     private ClientStatusHandler() {}
 }
