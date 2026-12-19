@@ -51,7 +51,7 @@ public class PistonShovelGameTests {
     }
 
     private static int itemCount(GameTestHelper h) {
-        return h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(BlockPos.ZERO)).inflate(10)).stream()
+        return h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(BlockPos.ZERO), h.absolutePos(new BlockPos(7, 7, 7)))).stream()
                 .mapToInt(e -> e.getItem().getCount()).sum();
     }
 
