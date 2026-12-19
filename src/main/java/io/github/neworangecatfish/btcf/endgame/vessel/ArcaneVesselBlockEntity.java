@@ -57,6 +57,20 @@ public class ArcaneVesselBlockEntity extends BlockEntity {
         if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
+    /**
+     * The hopper path (BTW attemptToEjectXPIntoArcaneVessel): a hopper above pushes up to 20 points of regular experience per
+     * step. Nothing goes in while the vessel is mechanically powered (it is tipping). Returns how many points were taken.
+     * Dragon experience never comes through a hopper.
+     */
+    public int insertRegularXp(int amount, boolean mechanicallyPowered) {
+        if (mechanicallyPowered || amount <= 0) return 0;
+        int take = Math.min(Math.min(amount, SPILL_UNIT), MAX_XP - totalXp());
+        if (take <= 0) return 0;
+        regularXp += take;
+        changed();
+        return take;
+    }
+
     /** Takes up to the free room from an orb; removes the orb when it fit completely. Returns true when anything went in. */
     public boolean swallow(ExperienceOrb orb, boolean dragonOrb) {
         int room = MAX_XP - totalXp();

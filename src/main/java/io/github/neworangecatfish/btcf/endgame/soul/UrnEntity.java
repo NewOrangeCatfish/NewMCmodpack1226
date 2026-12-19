@@ -52,7 +52,7 @@ public class UrnEntity extends ThrowableItemProjectile {
         ServerPlayer cause = getOwner() instanceof ServerPlayer p ? p : null;
         boolean loose = true;
         if (hit instanceof EntityHitResult ehr) {
-            if (ehr.getEntity() instanceof Mob m && Possession.possess(m, cause, "urn")) loose = false;
+            if (ehr.getEntity() instanceof Mob m && Possession.possess(m, cause, Possession.SRC_URN)) loose = false;
         } else if (hit instanceof BlockHitResult bhr) {
             if (SoulStructures.attempt(level, bhr.getBlockPos())) loose = false;
         }
@@ -64,7 +64,7 @@ public class UrnEntity extends ThrowableItemProjectile {
     void looseSoul(ServerLevel level, double x, double y, double z, ServerPlayer cause) {
         AABB box = new AABB(x - LOOSE_SOUL_RANGE, y - LOOSE_SOUL_RANGE, z - LOOSE_SOUL_RANGE, x + LOOSE_SOUL_RANGE, y + LOOSE_SOUL_RANGE, z + LOOSE_SOUL_RANGE);
         for (Mob m : level.getEntitiesOfClass(Mob.class, box, Possession::canSoulAffect)) {
-            if (Possession.possess(m, cause, "urn")) return;
+            if (Possession.possess(m, cause, Possession.SRC_URN)) return;
         }
         List<BlockPos> cells = new ArrayList<>();
         BlockPos c = BlockPos.containing(x, y, z);

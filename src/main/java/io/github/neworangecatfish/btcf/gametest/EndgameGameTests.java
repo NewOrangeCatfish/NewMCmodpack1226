@@ -67,7 +67,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 public class EndgameGameTests {
     private static final String B = "endgame";
 
-    private static ServerPlayer newPlayer(GameTestHelper h) {
+    static ServerPlayer newPlayer(GameTestHelper h) {
         MinecraftServer server = h.getLevel().getServer();
         Connection conn = new Connection(PacketFlow.SERVERBOUND);
         new EmbeddedChannel(conn);
@@ -575,19 +575,21 @@ public class EndgameGameTests {
         BlockPos at = h.absolutePos(new BlockPos(3, 1, 3));
         cow.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
         h.getLevel().addFreshEntity(cow);
-        double base = cow.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
         UrnEntity urn = new UrnEntity(h.getLevel(), at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5);
         urn.onHit(new EntityHitResult(cow));
         h.assertTrue(urn.isRemoved(), "urn is used up");
         h.assertTrue(Possession.isPossessed(cow), "cow is possessed");
-        h.assertTrue(cow.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) > base, "possessed cow is faster");
-        // the soul jumps to a neighbour when the host dies
+        h.assertTrue(Possession.level(cow) == 1, "possession starts at level 1");
+        // the soul jumps to a creature within 16 blocks when the host dies (the first one found takes it; other tests may leave animals around)
         Mob pig = EntityType.PIG.create(h.getLevel());
         pig.moveTo(at.getX() + 2.5, at.getY(), at.getZ() + 0.5);
         h.getLevel().addFreshEntity(pig);
         Possession.died(new net.minecraftforge.event.entity.living.LivingDeathEvent(cow, DamageSource.class.cast(h.getLevel().damageSources().generic())));
-        h.assertTrue(Possession.isPossessed(pig), "soul moved to the pig");
-        h.assertTrue(!Possession.canSoulAffect(pig), "a possessed creature cannot be possessed again");
+        var near = h.getLevel().getEntitiesOfClass(Mob.class, cow.getBoundingBox().inflate(16), m -> m != cow && Possession.isPossessed(m));
+        h.assertTrue(near.size() == 1, "exactly one creature took the soul, " + near.size());
+        h.assertTrue(!Possession.canSoulAffect(near.get(0)), "a possessed creature cannot be possessed again");
+        near.get(0).getPersistentData().remove(Possession.TAG);
+        near.get(0).getPersistentData().remove(Possession.LEVEL_TAG);
         cow.discard();
         pig.discard();
         h.succeed();

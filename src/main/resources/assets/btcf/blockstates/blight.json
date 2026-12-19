@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "btcf:block/blight_stage_0"
+  },
+  "stage=1": {
+   "model": "btcf:block/blight_stage_1"
+  },
+  "stage=2": {
+   "model": "btcf:block/blight_stage_2"
+  },
+  "stage=3": {
+   "model": "btcf:block/blight_stage_3"
+  },
+  "stage=4": {
+   "model": "btcf:block/blight_stage_4"
+  },
+  "stage=5": {
+   "model": "btcf:block/blight_stage_5"
+  }
+ }
+}
