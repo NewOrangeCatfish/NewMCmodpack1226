@@ -2,7 +2,7 @@ status	id	source	area	rule	numbers_or_detail	evidence	tier	note
 wip	nm001	NM	engine	World progress stages: pre-hardmode, hardmode (Nether portal lit), endgame (Wither killed), post-dragon (Dragon killed)	4 stages; every mob stat below scales on them	(read) README, Modrinth, pastebin	T1	ported: NightmareStage, dragon flag in WorldProgressData, mob scaling in 4 stages (JUnit + GameTest ran); eclipse and variant effects not yet
 wip	nm002	MEA	engine	World difficulty level rises at first Nether portal, first Wither summoned, first End portal activated; affects hostile health and other attributes	3 steps (MEA 0.2.0)	(read) MEA releases	T1	same flags as above; MEA uses summoned/activated, NM uses killed: unify, config choice
 done	nm003	NM	engine	Hostile mob cap rises with progress	100 -> 110 -> 120 -> 130 (read: NM source EnumCreatureTypeMixin; the 105/115/130/140 in the guide is the older value)	(read) pastebin	T1	ported: NightmareEvents.applyCap, GameTest monsterCapFollowsTheStage (ran)
-wip	nm004	NM	engine	Player spawns at night (world starts at night)	new world starts at tick 18000 (read: NM WorldInfoMixin)	(read) Modrinth	T1	ported: startAtNight tested (ran); the ServerStarted wiring is untested (unknown)
+wip	nm004	NM	engine	Player spawns at night (world starts at night)	new world starts at tick 18000 (24000 with Perfect Start) with mob spawning off for 2100 ticks (2400 with Bloodmare), then the rule comes back on; the +2000 ticks of non-hostile difficulty are not ported	(ran) GameTest startKitsGraceAndTotalEclipse, startAtNight; (read) NM WorldInfoMixin	T1	ported: startAtNight tested (ran); the ServerStarted wiring is untested (unknown)
 done	nm005	NM	engine	On death: lightning strikes and the player's items explode	lightning at the death spot, explosion power 3.0 with fire at the player position (read: NM EntityPlayerMPMixin, hostile difficulty only)	(read) Modrinth, pastebin	T2	ported: NightmareEvents.smite, GameTest playerDeathStrikesLightningAndExplodesTheDrops (ran); config nightmare.death-explosion switches the explosion off
 wip	nm006	NM	engine	Golden apples stack to 1; food and potions stack to 16 after the Dragon	golden apples (and enchanted) stack to 1 while a Nightmare server runs; food and potion stack 16 after the Dragon not ported	(ran) GameTest goldenApplesStackToOneAndBack	T3	
 missing	nm007	NM	engine	Mobs regenerate health naturally, faster than the player	1 hp every 120 - 10*stage ticks if 140 ticks since last attack (read: NM EntityMobMixin; guarded by isRemote in the source, so it may be client-only; verify in game)	(read) Modrinth	T2	
@@ -84,14 +84,14 @@ missing	nm082	NM	config	Challenge config: Dark Stormy Night	off	(read) wiki Conf
 missing	nm083	NM	config	Challenge config: No Skybases	off; logs and planks have gravity	(read) wiki Configurations	T5	
 missing	nm084	NM	config	Challenge config: Cancer Mode	off	(read) wiki Configurations	T5	
 missing	nm085	NM	config	Challenge config: Real Time	off; 12 real hours per day, hardmode day 3, endgame day 5	(read) wiki Configurations	T5	
-missing	nm086	NM	config	Challenge config: Total Eclipse	off	(read) wiki Configurations	T5	
+wip	nm086	NM	config	Challenge config: Total Eclipse	Total Eclipse: config nightmare.total-eclipse, it is an eclipse whenever it is not night	(ran) JUnit startAndGraceFollowTheSource; (read) NM MinecraftServerMixin	T5	
 missing	nm087	NM	config	Challenge config: Bloodmare	off	(read) wiki Configurations	T5	
 missing	nm088	NM	config	Challenge config: Magic Monsters	off	(read) wiki Configurations	T5	
 wip	nm089	NM	config	Challenge config: Unkillable Mobs	server config nightmare.unkillable-mobs (default false): players deal no melee damage to monsters	(ran) GameTest unkillableMobsTakeNoMeleeDamage	T5	
 missing	nm090	NM	config	Challenge config: NoHit	off	(read) wiki Configurations	T5	
 missing	nm091	NM	config	Challenge config: Horde Mode	named in pastebin	(read) wiki Configurations	T5	
-missing	nm092	NM	config	QoL config: Perfect Start (day 2, brick oven, axe, 6 shanks)		(read) wiki Configurations	T5	
-missing	nm093	NM	config	QoL config: Extra Armor (cheap armor set)		(read) wiki Configurations	T5	
+wip	nm092	NM	config	QoL config: Perfect Start (day 2, brick oven, axe, 6 shanks)	Perfect Start: config nightmare.perfect-start, world starts at day 2 (24000) and new players get brick oven, stone axe, tangled web, 16 loose dirt slabs, 8 stone; the 6 shanks of food are not ported	(ran) GameTest startKitsGraceAndTotalEclipse; (read) NM InventoryPlayerMixin, WorldInfoMixin	T5	
+wip	nm093	NM	config	QoL config: Extra Armor (cheap armor set)	Extra Armor: config nightmare.extra-armor, new players get leather boots and wool jacket, britches and tuque	(ran) GameTest startKitsGraceAndTotalEclipse; (read) NM InventoryPlayerMixin	T5	
 missing	nm094	NM	config	QoL config: Full Bright (does not bypass gloom)		(read) wiki Configurations	T5	
 missing	nm095	NM	config	QoL config: Fast Villagers		(read) wiki Configurations	T5	
 missing	nm096	NM	config	QoL config: Date Timer		(read) wiki Configurations	T5	
