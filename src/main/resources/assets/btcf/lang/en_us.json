@@ -1518,5 +1518,7 @@
   "advancements.btcf_nightmare.extras.survive_hell.title": "Day of Reckoning",
   "advancements.btcf_nightmare.extras.survive_hell.description": "Survive Hell and earn a Hell Gem",
   "entity.btcf.obsidian_fish": "Obsidian Fish",
-  "item.btcf.obsidian_fish_spawn_egg": "Obsidian Fish Spawn Egg"
+  "item.btcf.obsidian_fish_spawn_egg": "Obsidian Fish Spawn Egg",
+  "entity.btcf.mush_worm": "Mush Worm",
+  "item.btcf.mush_worm_spawn_egg": "Mush Worm Spawn Egg"
 }

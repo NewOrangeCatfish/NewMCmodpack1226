@@ -57,6 +57,8 @@ public final class BtcfMobs {
             () -> EntityType.Builder.of(StoneZombie::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8).fireImmune().build("btcf:stone_zombie"));
     public static final RegistryObject<EntityType<ObsidianFish>> OBSIDIAN_FISH = ENTITIES.register("obsidian_fish",
             () -> EntityType.Builder.of(ObsidianFish::new, MobCategory.MONSTER).sized(0.4F, 0.3F).clientTrackingRange(8).fireImmune().build("btcf:obsidian_fish"));
+    public static final RegistryObject<EntityType<MushWorm>> MUSH_WORM = ENTITIES.register("mush_worm",
+            () -> EntityType.Builder.of(MushWorm::new, MobCategory.MONSTER).sized(0.4F, 0.3F).clientTrackingRange(8).build("btcf:mush_worm"));
     public static final RegistryObject<EntityType<BlackHole>> BLACK_HOLE = ENTITIES.register("black_hole",
             () -> EntityType.Builder.<BlackHole>of(BlackHole::new, MobCategory.MISC).sized(1.2F, 1.2F).fireImmune()
                     .clientTrackingRange(10).updateInterval(3).build("btcf:black_hole"));
@@ -110,6 +112,8 @@ public final class BtcfMobs {
             () -> new ForgeSpawnEggItem(RADIOACTIVE_ENDERMAN, 0x1C3A1C, 0x6EE05A, new Item.Properties()));
     public static final RegistryObject<Item> OBSIDIAN_FISH_EGG = EGGS.register("obsidian_fish_spawn_egg",
             () -> new ForgeSpawnEggItem(OBSIDIAN_FISH, 0x1B1229, 0x4B2A6E, new Item.Properties()));
+    public static final RegistryObject<Item> MUSH_WORM_EGG = EGGS.register("mush_worm_spawn_egg",
+            () -> new ForgeSpawnEggItem(MUSH_WORM, 0x8B1A1A, 0xE8D8C0, new Item.Properties()));
     public static final RegistryObject<Item> STONE_ZOMBIE_EGG = EGGS.register("stone_zombie_spawn_egg",
             () -> new ForgeSpawnEggItem(STONE_ZOMBIE, 0x6B6B6B, 0x3A3A3A, new Item.Properties()));
     public static final RegistryObject<Item> DUNG_CREEPER_EGG = EGGS.register("dung_creeper_spawn_egg",
@@ -137,6 +141,7 @@ public final class BtcfMobs {
             event.accept(RADIOACTIVE_ENDERMAN_EGG);
             event.accept(STONE_ZOMBIE_EGG);
             event.accept(OBSIDIAN_FISH_EGG);
+            event.accept(MUSH_WORM_EGG);
             event.accept(NITRO_CREEPER_EGG);
             event.accept(OBSIDIAN_CREEPER_EGG);
             event.accept(LIGHTNING_CREEPER_EGG);
