@@ -617,4 +617,28 @@ public class NightmareGameTests {
         helper.assertTrue(nitro instanceof io.github.neworangecatfish.btcf.mob.NightmareCreeper, "nitro creeper is a Nightmare creeper");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void nightmareItemsAreRegistered(GameTestHelper helper) {
+        for (String id : new String[] {"nm_blood_orb", "nm_obsidian_shard", "nm_blood_ingot", "nm_hell_gem", "nm_decayed_flesh"}) {
+            helper.assertTrue(net.minecraftforge.registries.ForgeRegistries.ITEMS.containsKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, id)), id + " is registered");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void bloodOrbCountsFollowTheSource(GameTestHelper helper) {
+        Mob bz = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.BLOOD_ZOMBIE.get(), POS);
+        Mob en = helper.spawnWithNoFreeWill(EntityType.ENDERMAN, POS);
+        Mob cow = helper.spawnWithNoFreeWill(EntityType.COW, POS);
+        var rnd = helper.getLevel().random;
+        for (int i = 0; i < 40; i++) {
+            int a = io.github.neworangecatfish.btcf.nightmare.NightmareDrops.bloodOrbCount(bz, rnd, 0);
+            helper.assertTrue(a >= 2 && a <= 4, "blood zombie gives 2 to 4 orbs, was " + a);
+            int b = io.github.neworangecatfish.btcf.nightmare.NightmareDrops.bloodOrbCount(en, rnd, 0);
+            helper.assertTrue(b >= 1 && b <= 4, "enderman gives 1 to 4 orbs, was " + b);
+            helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.NightmareDrops.bloodOrbCount(cow, rnd, 0) == 0, "a cow gives none");
+        }
+        helper.succeed();
+    }
 }

@@ -65,7 +65,7 @@ wip	nm063	NM	mob-rule	Villagers can be lured and bred with refined diamond ingot
 missing	nm064	NM	item	Bandage (early-game healing item)	new texture 1.1.5a	(read) NM changelogs	T3	
 missing	nm065	NM	item	Knitting Needles	QoL	(read) NM changelogs	T3	
 missing	nm066	NM	item	Road and Asphalt blocks	late-game QoL	(read) NM changelogs	T3	
-missing	nm067	NM	item	Blood Ingot, Blood orbs; blood armor and tools	craftable from blood orbs	(read) NM changelogs	T3	
+wip	nm067	NM	item	Blood Ingot, Blood orbs; blood armor and tools	items btcf:nm_blood_orb, nm_blood_ingot registered; blood orbs drop on a Blood Moon (zombie 0-1, skeleton/creeper/spider 0-2, enderman 1-4, blood zombie 2-4); no recipes, tools or armour yet	(ran) GameTests nightmareItemsAreRegistered, bloodOrbCountsFollowTheSource; (read) NM NMItems	T3	25 plain material items registered with NM art (MIT); blood tools and armour, recipes, foods open
 missing	nm068	NM	item	Blood Ingot Block (beacon Strength I-IV) and Refined Diamond Block (beacon Speed I-IV); mined with diamond pickaxe	1.1.5a, 1.1.6	(read) NM changelogs	T3	
 missing	nm069	NM	item	Star of the Blood God (trade item)		(read) NM changelogs	T3	
 missing	nm070	NM	item	Crimson Bottle (triggers Blood Moon)		(read) NM changelogs	T3	

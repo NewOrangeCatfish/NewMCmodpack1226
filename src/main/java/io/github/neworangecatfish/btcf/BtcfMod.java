@@ -67,6 +67,7 @@ public class BtcfMod {
         PowerRegistry.register(bus);
         HeatRegistry.register(bus);
         BtcfMobs.register(bus);
+        io.github.neworangecatfish.btcf.nightmare.NightmareItems.register(bus); // Nightmare Mode material items
         io.github.neworangecatfish.btcf.fx.BtcfParticles.register(bus);
         BtcfVillagers.register(bus);
         MachineRegistry.register(bus);
