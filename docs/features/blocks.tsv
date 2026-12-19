@@ -181,7 +181,7 @@ done	BTW Blocks	tile.fcBlockWickerPane.name	Wicker Pane	other
 done	BTW Blocks	tile.fcBlockGrate.name	Grate	other
 done	BTW Blocks	tile.fcBlockSlats.name	Slats	other
 done	BTW Blocks	tile.fcBlockFarmlandNew.name	Farmland	farming-food
-wip	BTW Blocks	tile.fcBlockPlanterSoil.name	Planter With Soil	other
+done	BTW Blocks	tile.fcBlockPlanterSoil.name	Planter With Soil	other
 done	BTW Blocks	tile.fcBlockSilverfishStone.stone.name	Infested Stone	farming-food
 done	BTW Blocks	tile.fcBlockSilverfishCobblestone.stone.name	Infested Cobblestone	farming-food
 done	BTW Blocks	tile.fcBlockSilverfishStoneBrick.stone.name	Infested Stone Bricks	farming-food

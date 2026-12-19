@@ -179,7 +179,7 @@ wip	btw.block.blocks	PlacedStoneBlock	building-aesthetic
 wip	btw.block.blocks	PlacedToolBlock	other
 wip	btw.block.blocks	PlanterBlock	other
 missing	btw.block.blocks	PlanterBlockBase	other
-wip	btw.block.blocks	PlanterBlockSoil	other
+done	btw.block.blocks	PlanterBlockSoil	other
 missing	btw.block.blocks	PlantsBlock	other
 needs-playtest	btw.block.blocks	PlatformBlock	machines-processing
 missing	btw.block.blocks	PotatoBlock	farming-food
@@ -623,7 +623,7 @@ wip	btw.item.items	CookedMysteryMeatItem	farming-food
 done	btw.item.items	CookedWolfChopItem	farming-food
 wip	btw.item.items	CorpseEyeItem	other
 wip	btw.item.items	CreeperOysterItem	mobs-world
-wip	btw.item.items	CrudeUnfiredBrickItem	building-aesthetic
+done	btw.item.items	CrudeUnfiredBrickItem	building-aesthetic
 wip	btw.item.items	CuredFoodItem	farming-food
 wip	btw.item.items	DirtPileItem	building-aesthetic
 missing	btw.item.items	DoorItem	building-aesthetic
