@@ -40,6 +40,7 @@ public final class AutomationRegistry {
         BtcfBlocks.overrideFactory("iron_spike", MetalSpikeBlock::new);
         BtcfBlocks.overrideFactory("lightning_rod", LightningRodBlock::new);
         MinecraftForge.EVENT_BUS.addListener(LightningRods::onJoin);
+        MinecraftForge.EVENT_BUS.addListener(OreConversion::onBreak);
         BtcfBlocks.overrideFactory("stake_block", StakeBlock::new);
         BtcfBlocks.overrideFactory("stake_string", StakeStringBlock::new);
         BtcfBlocks.overrideFactory("placed_shaft", PlacedShaftBlock::new);
