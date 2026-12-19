@@ -16,7 +16,7 @@ done	btw.block.blocks	AshGroundCoverBlock	materials-metals
 needs-playtest	btw.block.blocks	AxleBlock	mechanical-power
 needs-playtest	btw.block.blocks	AxlePowerSourceBlock	mechanical-power
 done	btw.block.blocks	BarkBoxBlock	other
-missing	btw.block.blocks	BasketBlock	building-aesthetic
+needs-playtest	btw.block.blocks	BasketBlock	building-aesthetic
 done	btw.block.blocks	BedBlock	building-aesthetic
 ported-differently	btw.block.blocks	BedBlockBase	building-aesthetic
 missing	btw.block.blocks	BedrockBlock	building-aesthetic
@@ -53,7 +53,7 @@ wip	btw.block.blocks	ChewedLogBlock	building-aesthetic
 done	btw.block.blocks	ChocolateMilkBlock	farming-food
 done	btw.block.blocks	CoalBlock	materials-metals
 ported-differently	btw.block.blocks	CoalOreBlock	materials-metals
-missing	btw.block.blocks	CobblestoneBlock	building-aesthetic
+ported-differently	btw.block.blocks	CobblestoneBlock	building-aesthetic
 wip	btw.block.blocks	CobblestoneSlabBlock	building-aesthetic
 done	btw.block.blocks	CobblestoneStairsBlock	building-aesthetic
 wip	btw.block.blocks	CompanionCubeBlock	other
@@ -143,7 +143,7 @@ done	btw.block.blocks	MetalSpikeBlock	other
 done	btw.block.blocks	MilkBlock	farming-food
 needs-playtest	btw.block.blocks	MillstoneBlock	machines-processing
 done	btw.block.blocks	MiningChargeBlock	tools-weapons-armor
-missing	btw.block.blocks	MossyCobblestoneBlock	building-aesthetic
+ported-differently	btw.block.blocks	MossyCobblestoneBlock	building-aesthetic
 done	btw.block.blocks	MossyWhiteCobbleBlock	other
 missing	btw.block.blocks	MushroomBlockBrown	farming-food
 done	btw.block.blocks	MushroomCapBlock	farming-food
@@ -154,7 +154,7 @@ done	btw.block.blocks	NetherBrickMouldingAndDecorativeBlock	nether-end-magic
 done	btw.block.blocks	NetherBrickSidingAndCornerAndDecorativeBlock	nether-end-magic
 ported-differently	btw.block.blocks	NetherBrickStairsBlock	nether-end-magic
 done	btw.block.blocks	NetherGrothBlock	nether-end-magic
-missing	btw.block.blocks	NetherQuartzOreBlock	nether-end-magic
+ported-differently	btw.block.blocks	NetherQuartzOreBlock	nether-end-magic
 done	btw.block.blocks	NetherSludgeBlock	nether-end-magic
 ported-differently	btw.block.blocks	NetherrackBlock	nether-end-magic
 done	btw.block.blocks	NetherrackBlockFalling	nether-end-magic
