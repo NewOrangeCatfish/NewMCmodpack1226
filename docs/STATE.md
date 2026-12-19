@@ -78,7 +78,7 @@ Merged into `dev` as PR 33 (merge commit `5d8bd32`) after `dev` was merged into 
 
 ## Mobs part 3 (thread `port-mobs`, branch `claude/mobs-part3`)
 
-Squid tentacle attack, aggression, head crab and possession (server side, possession source not ported), zombie secondary targets, wild wolf hunger targeting, villager breeding with diamonds, BTW hunger skins (30 textures), BTW squid, witch and priest sounds (credited, own namespace `btcf_mobs`). Fixed: goals now tick every tick (part 2 timers ran at half speed; skeleton mount GameTest was flaky because of it). Not done: wolf howl sound (BTW CE ships none), squid client model, possession source, wolf panic on head crab. Needs a playtest. Details: `docs/threads/port-mobs-3.md`.
+Merged into `dev` as PR 49 (merge commit `fc45ee5`) after merging `dev` into the branch; `./gradlew build` 191 JUnit and `tools/run_gametests.sh` 177 GameTests passed (ran). Squid tentacle attack, aggression, head crab and possession (server side, possession source not ported), zombie secondary targets, wild wolf hunger targeting, villager breeding with diamonds, BTW hunger skins (30 textures), BTW squid, witch and priest sounds (credited, own namespace `btcf_mobs`). Fixed: goals now tick every tick (part 2 timers ran at half speed; skeleton mount GameTest was flaky because of it). Not done: wolf howl sound (BTW CE ships none), squid client model, possession source, wolf panic on head crab. Needs a playtest. Details: `docs/threads/port-mobs-3.md`.
 
 ## Blocks, items and art port (thread `port-blocks-items`, branch `claude/project-thread-9f98zp`)
 
