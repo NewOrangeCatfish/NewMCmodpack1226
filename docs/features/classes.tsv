@@ -109,7 +109,7 @@ done	btw.block.blocks	LavaPillowBlock	other
 missing	btw.block.blocks	LavaReceiverBlock	other
 needs-playtest	btw.block.blocks	LensBlock	machines-processing
 done	btw.block.blocks	LightBlock	other
-wip	btw.block.blocks	LightningRodBlock	other
+done	btw.block.blocks	LightningRodBlock	other
 done	btw.block.blocks	LogSpikeBlock	building-aesthetic
 done	btw.block.blocks	LoomBlock	machines-processing
 needs-playtest	btw.block.blocks	LooseBrickBlock	building-aesthetic
