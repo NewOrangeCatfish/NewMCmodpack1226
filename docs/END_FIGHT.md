@@ -171,3 +171,12 @@ Still open: special attacks, advancements, `DragonXp` extension, Convergence, dr
 | Chain Lightning | 3 visual bolts at the target and two random marks, 7 damage within 3 blocks, 4 to any other player within 6 blocks of a hit one |
 | Convergence | each dragon fires a beam at the spot, 14 damage within 2 blocks unless a block is in the line (obsidian cover works, tested) |
 Tests: `specialAttacksHurtAndConvergenceIsBlockedByObsidian`, `livingDragonsStartAttacksOnTheirOwn` (stand-ins) and the real-dragon run (no exception, 780 GameTests pass with Ice and Fire). The numbers are untested by a human.
+
+## 13. The Ender Dragon after the trial (EMPEROR phase, ran 2026-12-19)
+Config `endfight.emperor-rules` (default false; the playtest installer sets it with the trial). `core/endfight/EmperorRules` (3 JUnit tests) and `endfight/EmperorEvents` apply Nightmare Mode's rules from `docs/NIGHTMARE_DATA.md` to the vanilla Ender Dragon in the End:
+- A large fireball every 25 ticks at the nearest survival player within 80 blocks, with a rider by the source odds: 20% wither skeleton (half with a stone sword), 20% invisible charged creeper, 10% dire wolf, 10% TNT (fuse 60), 3% witch, 37% none.
+- Hits above 20 count `20 + excess / 6` (the vanilla body-part divide stays).
+- Breaking an End crystal by hand or arrow strikes the player with lightning: magic damage `2 x stage + rand(0..3) + 3`, slowness, mining fatigue, nausea, blindness and weakness, shortened by plate armor points (boots 1, leggings 3, breastplate 5, plate helmet or Ender Spectacles 1).
+- Dragon death turning Endermen into Shadow Zombies is already in `nightmare/EndRules` (Nightmare thread).
+Test: `emperorRulesCapHitsLaunchRiddenFireballsAndStrikeCrystalBreakers` (a 200 damage hit costs 50 HP; about 63% of 60 fireballs carry a rider; the crystal breaker gets slowness and weakness; Forge fake players are invulnerable so the damage number is only unit tested).
+Not ported yet: the charge (starts at 1 in 20 when the attack timer hits 25, ignores hits, breaks obsidian) and the crystal proximity blast (power 6 within 2 blocks).

@@ -519,4 +519,53 @@ public class EndFightGameTests {
         }
         }).thenSucceed();
     }
+
+    @GameTest(template = "empty", batch = "endfight13", timeoutTicks = 200)
+    public static void emperorRulesCapHitsLaunchRiddenFireballsAndStrikeCrystalBreakers(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        helper.startSequence().thenWaitUntil(() -> {
+            forceArena(end, true);
+            helper.assertTrue(arenaReady(end), "arena chunks tick");
+        }).thenExecute(() -> {
+        List<Entity> made = new ArrayList<>();
+        io.github.neworangecatfish.btcf.endfight.EmperorEvents.forceOn(true);
+        try {
+            EnderDragon dragon = net.minecraft.world.entity.EntityType.ENDER_DRAGON.create(end);
+            dragon.moveTo(0.5, 140, 0.5);
+            end.addFreshEntity(dragon);
+            made.add(dragon);
+            float before = dragon.getHealth();
+            dragon.hurt(dragon.head, end.damageSources().explosion(null, null), 200f);
+            float lost = before - dragon.getHealth();
+            helper.assertTrue(lost > 40 && lost < 60, "a 200 damage hit counts 20 + 180/6 = 50, lost " + lost);
+
+            net.minecraft.world.entity.animal.Sheep victim = net.minecraft.world.entity.EntityType.SHEEP.create(end);
+            victim.setNoAi(true);
+            victim.moveTo(0.5, 100, 0.5);
+            end.addFreshEntity(victim);
+            made.add(victim);
+            int ridden = 0;
+            for (int i = 0; i < 60; i++) {
+                var fb = io.github.neworangecatfish.btcf.endfight.EmperorEvents.launchFireball(end, dragon, victim);
+                made.add(fb);
+                made.addAll(fb.getPassengers());
+                ridden += fb.getPassengers().isEmpty() ? 0 : 1;
+            }
+            helper.assertTrue(ridden >= 15 && ridden <= 50, "about 63 percent of fireballs carry a rider, got " + ridden + " of 60");
+
+            net.minecraftforge.common.util.FakePlayer fake = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(end);
+            fake.setHealth(fake.getMaxHealth());
+            io.github.neworangecatfish.btcf.endfight.EmperorEvents.crystalLightning(fake);
+            // (Forge fake players are invulnerable, so only the effects can be checked; the damage number is unit tested)
+            helper.assertTrue(fake.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "breaking a crystal slows the player");
+            helper.assertTrue(fake.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS), "and weakens them");
+            fake.removeAllEffects();
+            fake.setHealth(fake.getMaxHealth());
+        } finally {
+            io.github.neworangecatfish.btcf.endfight.EmperorEvents.forceOn(null);
+            made.forEach(Entity::discard);
+            forceArena(end, false);
+        }
+        }).thenSucceed();
+    }
 }

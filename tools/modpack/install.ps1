@@ -226,7 +226,7 @@ try {
             }
             $cfg = Join-Path $defCfg 'btcf-server.toml'
             if ((Test-Path $cfg) -and -not (Select-String -Path $cfg -Pattern '^\[endfight\]' -Quiet)) {
-                Add-Content -Path $cfg -Value "`r`n[endfight]`r`n`telemental-trial = true`r`n"
+                Add-Content -Path $cfg -Value "`r`n[endfight]`r`n`telemental-trial = true`r`n`temperor-rules = true`r`n"
             }
             Say 'Ice and Fire installed; End fight trial is ON for NEW worlds.'
         } catch {

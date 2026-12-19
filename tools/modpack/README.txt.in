@@ -16,6 +16,8 @@ END FIGHT TRIAL (optional): run Install-BetterThanCatfish-WithIceAndFire.bat ins
   Warning: Ice and Fire also spawns its own dragons in the world; the pack does not hide them yet.
   Test: go to the End (or /execute in minecraft:the_end run tp @s 0 70 0). The fire, ice and lightning dragons appear around you and three boss bars show. Kill all three; about 10 seconds later the Ender Dragon comes. Dying keeps the kills.
   Commands (cheats on): /kill @e[tag=btcf_trial]  kills the three dragons;  /endfight status  shows the phase;  /endfight skip  releases the Ender Dragon at once;  /endfight reset  restarts the trial.
+  Elemental dragons use special attacks (fire: Ember Rain and Scorched Ring; ice: Frost Nova and Glacier Spikes; lightning: Chain Lightning; all three alive: Convergence, which a block of obsidian stops). Each attack shows particles for 2 seconds first: move.
+  The Ender Dragon follows Nightmare rules (emperor-rules): a fireball every 25 ticks, often with a rider, hits over 20 count a sixth, breaking a crystal by hand or arrow strikes you with lightning. Not done yet: the charge.
   Dragons are red (fire), blue (ice) and amethyst (lightning). End crystals heal them. 10 extra crystals appear when the Ender Dragon is released.
   To change it: <world>\serverconfig\btcf-server.toml, section [endfight].
 
