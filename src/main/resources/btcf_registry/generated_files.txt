@@ -114,6 +114,7 @@ src/main/resources/assets/btcf/blockstates/deepslate_column.json
 src/main/resources/assets/btcf/blockstates/deepslate_corner.json
 src/main/resources/assets/btcf/blockstates/deepslate_moulding.json
 src/main/resources/assets/btcf/blockstates/deepslate_pedestal.json
+src/main/resources/assets/btcf/blockstates/deepslate_placed_stone.json
 src/main/resources/assets/btcf/blockstates/deepslate_siding.json
 src/main/resources/assets/btcf/blockstates/deepslate_table.json
 src/main/resources/assets/btcf/blockstates/diamond_ingot_block.json
@@ -672,6 +673,19 @@ src/main/resources/assets/btcf/models/block/deepslate_column.json
 src/main/resources/assets/btcf/models/block/deepslate_corner.json
 src/main/resources/assets/btcf/models/block/deepslate_moulding.json
 src/main/resources/assets/btcf/models/block/deepslate_pedestal.json
+src/main/resources/assets/btcf/models/block/deepslate_placed_stone.json
+src/main/resources/assets/btcf/models/block/deepslate_placed_stone_ne_0.json
+src/main/resources/assets/btcf/models/block/deepslate_placed_stone_ne_1.json
+src/main/resources/assets/btcf/models/block/deepslate_placed_stone_ne_2.json
+src/main/resources/assets/btcf/models/block/deepslate_placed_stone_nw_0.json
+src/main/resources/assets/btcf/models/block/deepslate_placed_stone_nw_1.json
+src/main/resources/assets/btcf/models/block/deepslate_placed_stone_nw_2.json
+src/main/resources/assets/btcf/models/block/deepslate_placed_stone_se_0.json
+src/main/resources/assets/btcf/models/block/deepslate_placed_stone_se_1.json
+src/main/resources/assets/btcf/models/block/deepslate_placed_stone_se_2.json
+src/main/resources/assets/btcf/models/block/deepslate_placed_stone_sw_0.json
+src/main/resources/assets/btcf/models/block/deepslate_placed_stone_sw_1.json
+src/main/resources/assets/btcf/models/block/deepslate_placed_stone_sw_2.json
 src/main/resources/assets/btcf/models/block/deepslate_siding.json
 src/main/resources/assets/btcf/models/block/deepslate_table.json
 src/main/resources/assets/btcf/models/block/diamond_ingot_block.json
@@ -1549,6 +1563,7 @@ src/main/resources/assets/btcf/models/item/deepslate_corner.json
 src/main/resources/assets/btcf/models/item/deepslate_moulding.json
 src/main/resources/assets/btcf/models/item/deepslate_pedestal.json
 src/main/resources/assets/btcf/models/item/deepslate_piece.json
+src/main/resources/assets/btcf/models/item/deepslate_placed_stone.json
 src/main/resources/assets/btcf/models/item/deepslate_siding.json
 src/main/resources/assets/btcf/models/item/deepslate_table.json
 src/main/resources/assets/btcf/models/item/diamond_armor_plate.json
@@ -2472,6 +2487,7 @@ src/main/resources/assets/btcf/textures/block/spruce_stump_top.png
 src/main/resources/assets/btcf/textures/block/stake_side.png
 src/main/resources/assets/btcf/textures/block/stake_string.png
 src/main/resources/assets/btcf/textures/block/steel_detector_rail.png
+src/main/resources/assets/btcf/textures/block/stone_strata_2.png
 src/main/resources/assets/btcf/textures/block/stone_strata_3.png
 src/main/resources/assets/btcf/textures/block/stonebrick_carved_strata_3.png
 src/main/resources/assets/btcf/textures/block/stonebrick_cracked_strata_3.png
@@ -2861,6 +2877,7 @@ src/main/resources/data/btcf/loot_tables/blocks/deepslate_column.json
 src/main/resources/data/btcf/loot_tables/blocks/deepslate_corner.json
 src/main/resources/data/btcf/loot_tables/blocks/deepslate_moulding.json
 src/main/resources/data/btcf/loot_tables/blocks/deepslate_pedestal.json
+src/main/resources/data/btcf/loot_tables/blocks/deepslate_placed_stone.json
 src/main/resources/data/btcf/loot_tables/blocks/deepslate_siding.json
 src/main/resources/data/btcf/loot_tables/blocks/deepslate_table.json
 src/main/resources/data/btcf/loot_tables/blocks/diamond_ingot_block.json

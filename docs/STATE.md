@@ -260,3 +260,5 @@ Last string rows (recipes thread, 2026-12-19): death-screen label rule corrected
 ## End Game eighth follow-up (endgame thread, 2026-12-19)
 
 Placed stone clusters (upper, deep, white stone) with item placement, hand pickup, turntable turn and per corner drops; `get_infused_skull` achievement now tested. 624 of 624 GameTests, build green (ran). Details in `docs/threads/port-endgame.md`.
+
+Cluster follow-up (endgame thread, 2026-12-19): deepslate cluster block (BTW mid strata), dispenser pickup of a whole cluster, one-piece conversion by hand. Details in `docs/threads/port-endgame.md`.
