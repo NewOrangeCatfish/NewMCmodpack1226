@@ -720,4 +720,16 @@ public class NightmareGameTests {
         helper.assertTrue(sz.distanceToSqr(cow) <= 36.0, "ended up within 6 blocks of the target, " + sz.distanceToSqr(cow));
         helper.succeed();
     }
+
+    @GameTest(template = "empty", batch = "nightmareExplosions")
+    public static void dungCreeperBurstsIntoDung(GameTestHelper helper) {
+        off();
+        io.github.neworangecatfish.btcf.mob.DungCreeper dc = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.DUNG_CREEPER.get(), new BlockPos(3, 2, 3));
+        dc.variantExplode();
+        helper.assertTrue(dc.isRemoved(), "the dung creeper is gone after exploding");
+        long dung = helper.getLevel().getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(3, 2, 3))).inflate(8))
+                .stream().filter(i -> i.getItem().getItem() == net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "dung"))).count();
+        helper.assertTrue(dung >= 1, "dung items were thrown, found " + dung);
+        helper.succeed();
+    }
 }

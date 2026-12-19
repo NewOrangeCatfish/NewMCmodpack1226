@@ -32,7 +32,7 @@ wip	nm030	NM	mob	New mob: Obsidian Creeper	slow 0.18, fuse 50, blast x1.5, healt
 wip	nm031	NM	mob	New mob: Supercritical Creeper	fuse 15, blast x2.8 (called Nitro in the source)	(ran) NightmareGameTests creeperVariantsStats, obsidianCreeperOnlyHurtByPickaxes; (read) NM entity/creepers	T3	mob/NitroCreeper; no skin
 missing	nm032	NM	mob	New mob: Black Widow Spider		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
 missing	nm033	NM	mob	New mob: Radioactive Enderman		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
-missing	nm034	NM	mob	New mob: Dung Creeper		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
+wip	nm034	NM	mob	New mob: Dung Creeper	plain creeper that bursts into 4 dung items; needs nightmare.more-variants	(ran) GameTest dungCreeperBurstsIntoDung; (read) NM EntityDungCreeper	T3	mob/DungCreeper; dung apple drop (1 in 100) not ported; vanilla skin
 wip	nm035	NM	mob	New mob: Lightning Creeper	always charged, thunderstorm spawn above y 50, follow range 32, fuse 90-10p, hunts nearest player within 70	(ran) NightmareGameTests creeperVariantsStats, obsidianCreeperOnlyHurtByPickaxes; (read) NM entity/creepers	T3	mob/LightningCreeper; no skin
 missing	nm036	NM	mob	New mob: Wandering Trader		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
 missing	nm037	NM	mob	New mob: Blood Moon Skeleton		(read) wiki Mobs (id list), Modrinth, NM 1.1.5 and 1.1.1	T3	numbers (unknown): needs source read, see docs/NIGHTMARE.md
