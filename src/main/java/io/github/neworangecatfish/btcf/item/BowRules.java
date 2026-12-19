@@ -30,6 +30,23 @@ public final class BowRules {
         return !(stack.getItem() instanceof ArrowItems.Broadhead) || bow instanceof CompositeBowItem;
     }
 
+    /** Vanilla pull power for a charge in ticks: (s^2 + 2s) / 3 with s = ticks / 20, at most 1. */
+    public static float pull(int chargeTicks) {
+        float s = Math.min(chargeTicks, 20) / 20.0F;
+        return Math.min(1.0F, (s * s + s * 2.0F) / 3.0F);
+    }
+
+    /**
+     * BTW {@code getBowPullStrengthModifier} is the attack multiplier of the shooter's status effects. The pull power is
+     * scaled by it, so the charge is replaced by the one that gives the scaled power (inverse of {@link #pull}).
+     */
+    public static int chargeAfterModifier(int chargeTicks, float modifier) {
+        if (modifier >= 1.0F || chargeTicks <= 0) return chargeTicks;
+        float f = pull(chargeTicks) * Math.max(0.0F, modifier);
+        double s = -1.0 + Math.sqrt(1.0 + 3.0 * f);
+        return (int) Math.round(s * 20.0);
+    }
+
     public static ItemStack firstArrowInHotbar(Player player, BowItem bow) {
         for (int i = 0; i < 9; i++) {
             ItemStack s = player.getInventory().getItem(i);

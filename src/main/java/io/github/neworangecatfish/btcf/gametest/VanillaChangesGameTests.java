@@ -319,4 +319,90 @@ public class VanillaChangesGameTests {
         h.assertTrue(s.getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("oak_chewed_log") && s.getValue(io.github.neworangecatfish.btcf.log.ChewedLogBlock.STUMP), "a finished stump broken by hand is a chewed stump");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void swordsBlockLikeBtwTools(GameTestHelper h) {
+        var player = h.makeMockPlayer();
+        var sword = new ItemStack(Items.IRON_SWORD);
+        h.assertTrue(sword.getUseAnimation() == net.minecraft.world.item.UseAnim.BLOCK, "sword use animation is block");
+        h.assertTrue(sword.getUseDuration() == 72000, "sword use time 72000");
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, sword);
+        sword.use(h.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        h.assertTrue(player.isUsingItem(), "right click raises the sword");
+        var attacker = new net.minecraft.world.entity.animal.Pig(net.minecraft.world.entity.EntityType.PIG, h.getLevel());
+        var ev = new net.minecraftforge.event.entity.living.LivingHurtEvent(player, h.getLevel().damageSources().mobAttack(attacker), 7.0F);
+        io.github.neworangecatfish.btcf.item.ToolBlocking.onHurt(ev);
+        h.assertTrue(ev.getAmount() == 4.0F && sword.getDamageValue() == 1, "sword block: 7 becomes 4 and costs 1 durability");
+        h.assertTrue(new ItemStack(Items.IRON_PICKAXE).getUseDuration() == 0, "other items are untouched");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void statusEffectsWeakenBowPull(GameTestHelper h) {
+        var player = h.makeMockPlayer();
+        var data = io.github.neworangecatfish.btcf.player.BtcfPlayerData.get(player);
+        var bow = new ItemStack(Items.BOW);
+        var normal = new net.minecraftforge.event.entity.player.ArrowLooseEvent(player, bow, h.getLevel(), 20, true);
+        io.github.neworangecatfish.btcf.item.ToolBlocking.onArrowLoose(normal);
+        h.assertTrue(normal.getCharge() == 20, "no effect, charge unchanged, got " + normal.getCharge());
+        // the starving ladder weakens attacks; find a level whose attack multiplier is below 1
+        float m = 1.0F;
+        for (var c : io.github.neworangecatfish.btcf.core.status.StatusCategory.values()) {
+            for (int lvl = 3; lvl >= 1 && m >= 1.0F; lvl--) {
+                java.util.Arrays.fill(data.levels, 0);
+                data.levels[c.ordinal()] = lvl;
+                m = io.github.neworangecatfish.btcf.core.status.StatusCombiner.combine(data.levels).attack();
+            }
+            if (m < 1.0F) break;
+        }
+        h.assertTrue(m < 1.0F, "some status level lowers the attack multiplier");
+        var weak = new net.minecraftforge.event.entity.player.ArrowLooseEvent(player, bow, h.getLevel(), 20, true);
+        io.github.neworangecatfish.btcf.item.ToolBlocking.onArrowLoose(weak);
+        h.assertTrue(weak.getCharge() < 20, "the pull is weaker, got charge " + weak.getCharge());
+        java.util.Arrays.fill(data.levels, 0);
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void grownTreesLeaveAStumpAndStumpsAreChewed(GameTestHelper h) {
+        var rel = new net.minecraft.core.BlockPos(3, 1, 3);
+        var log = net.minecraft.world.level.block.Blocks.BIRCH_LOG.defaultBlockState();
+        h.setBlock(rel, log);
+        h.setBlock(rel.above(), log);
+        io.github.neworangecatfish.btcf.log.LogChewing.stumpBase(h.getLevel(), h.absolutePos(rel));
+        var stumpBlock = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "birch_stump"));
+        h.assertTrue(h.getBlockState(rel).getBlock() == stumpBlock, "the base log is a stump, got " + h.getBlockState(rel));
+        h.assertTrue(h.getBlockState(rel.above()).is(net.minecraft.world.level.block.Blocks.BIRCH_LOG), "only the base changes");
+        h.assertTrue(h.getBlockState(rel).is(net.minecraft.tags.BlockTags.LOGS), "a stump is a log for leaves");
+        // an axe fells it and drops the log
+        var axe = new ItemStack(Items.IRON_AXE);
+        h.assertTrue(axe.isCorrectToolForDrops(h.getBlockState(rel)), "an axe harvests a stump");
+        // a chisel shapes a work stump and loses 5 durability
+        var chisel = new ItemStack(btcf("iron_chisel"));
+        h.assertTrue(breakWith(h, rel, chisel), "chisel break is converted");
+        h.assertTrue(h.getBlockState(rel).getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("work_stump")
+                && !h.getBlockState(rel).getValue(io.github.neworangecatfish.btcf.log.WorkStumpBlock.FINISHED), "an unfinished work stump");
+        h.assertTrue(chisel.getDamageValue() == 5, "5 durability lost, got " + chisel.getDamageValue());
+        // by hand it is chewed, as a stump of its own wood
+        h.setBlock(rel, stumpBlock.defaultBlockState());
+        h.assertTrue(breakWith(h, rel, ItemStack.EMPTY), "hand break is converted");
+        var s = h.getBlockState(rel);
+        h.assertTrue(s.getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("birch_chewed_log") && s.getValue(io.github.neworangecatfish.btcf.log.ChewedLogBlock.STUMP), "a chewed birch stump");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void realTreeGrowthPlacesAStump(GameTestHelper h) {
+        var rel = new net.minecraft.core.BlockPos(3, 1, 3);
+        for (int x = 0; x < 7; x++) for (int z = 0; z < 7; z++) h.setBlock(new net.minecraft.core.BlockPos(x, 0, z), net.minecraft.world.level.block.Blocks.DIRT);
+        var level = h.getLevel();
+        var feature = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.CONFIGURED_FEATURE)
+                .get(net.minecraft.data.worldgen.features.TreeFeatures.OAK);
+        boolean placed = feature.place(level, level.getChunkSource().getGenerator(), level.getRandom(), h.absolutePos(rel));
+        h.assertTrue(placed, "the oak grew");
+        var stumpBlock = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "oak_stump"));
+        h.assertTrue(h.getBlockState(rel).getBlock() == stumpBlock, "the real tree's base is a stump, got " + h.getBlockState(rel));
+        h.assertTrue(h.getBlockState(rel.above()).is(net.minecraft.world.level.block.Blocks.OAK_LOG), "the rest of the trunk is plain log");
+        h.succeed();
+    }
 }

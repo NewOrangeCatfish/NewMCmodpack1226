@@ -484,4 +484,72 @@ public class FarmGameTests {
         h.assertBlock(at, b -> b == Blocks.AIR, "a fast arrow (speed 3) bursts it");
         h.succeed();
     }
+
+    private static BlockState snow(int layers) {
+        return Blocks.SNOW.defaultBlockState().setValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS, layers);
+    }
+
+    @GameTest(template = "empty")
+    public static void snowDropsSnowballsByLayers(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        for (int layers = 1; layers <= 8; layers++) {
+            var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(h.getLevel())
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(at)))
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, ItemStack.EMPTY);
+            int n = snow(layers).getDrops(params).stream().filter(st -> st.is(net.minecraft.world.item.Items.SNOWBALL)).mapToInt(ItemStack::getCount).sum();
+            int want = io.github.neworangecatfish.btcf.snow.SnowRules.snowballs(layers);
+            if (n != want) h.fail("layers " + layers + ": expected " + want + " snowballs, got " + n);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void shovelTakesOneSnowLayerAtATime(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, snow(3));
+        var player = h.makeMockPlayer();
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.IRON_SHOVEL));
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(at)), net.minecraft.core.Direction.UP, h.absolutePos(at), false);
+        var ev = new net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock(player, net.minecraft.world.InteractionHand.MAIN_HAND, h.absolutePos(at), hit);
+        new io.github.neworangecatfish.btcf.snow.SnowEvents().onShovel(ev);
+        h.assertBlockState(at, st -> st.getValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS) == 2, () -> "one layer gone");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void deepSnowSlowsWalkers(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, snow(7));
+        var pig = h.spawn(net.minecraft.world.entity.EntityType.PIG, at);
+        pig.setOnGround(true);
+        pig.setDeltaMovement(1.0, 0.0, 0.0);
+        new io.github.neworangecatfish.btcf.snow.SnowEvents().onTick(new net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent(pig));
+        double x = pig.getDeltaMovement().x;
+        if (Math.abs(x - 0.85) > 1e-6) h.fail("expected 0.85, got " + x);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void grassSpreadsOntoLooseDirtAndMatures(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        for (int x = 0; x < 5; x++) for (int z = 0; z < 5; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        h.setBlock(at, BtcfBlocks.get("loose_dirt"));
+        h.setBlock(at.above(5), Blocks.LIGHT.defaultBlockState());
+        var level = h.getLevel();
+        var abs = h.absolutePos(at);
+        var into = BtcfBlocks.get("loose_sparse_grass").defaultBlockState();
+        if (!io.github.neworangecatfish.btcf.flora.GrassSpread.spreadInto(level, abs, into)) h.fail("loose dirt should take grass");
+        h.assertBlock(at, b -> b == into.getBlock(), "loose dirt became sparse loose grass");
+        // plain dirt is left alone
+        h.setBlock(at.east(), Blocks.DIRT);
+        if (io.github.neworangecatfish.btcf.flora.GrassSpread.spreadInto(level, h.absolutePos(at.east()), into)) h.fail("plain dirt must not be taken");
+        // dark: a block above kills it back to loose dirt
+        h.setBlock(at.above(), Blocks.STONE);
+        io.github.neworangecatfish.btcf.flora.GrassSpread.tickSparseGrass(level, abs, level.random);
+        h.assertBlock(at, b -> b == BtcfBlocks.get("loose_dirt"), "buried sparse grass dies back");
+        h.succeed();
+    }
 }
