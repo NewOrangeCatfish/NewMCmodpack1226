@@ -443,4 +443,25 @@ public class EndgameFollowupGameTests {
         spawned.discard();
         h.succeed();
     }
+
+    // ---------------------------------------------------------------- nether portal soul hook
+
+    @GameTest(template = "arena", batch = B)
+    public static void netherPortalRandomTickPossessesACreatureNearby(GameTestHelper h) {
+        Cow cow = add(h, EntityType.COW, new BlockPos(3, 1, 3));
+        BlockPos portal = new BlockPos(1, 2, 1);
+        h.setBlock(portal, Blocks.NETHER_PORTAL);
+        var abs = h.absolutePos(portal);
+        // roll 5 of 10: nothing happens
+        Blocks.NETHER_PORTAL.randomTick(h.getBlockState(portal), h.getLevel(), abs, new Scripted(5, 5, 5, 5));
+        h.assertTrue(Possession.level(cow) == 0, "roll 5 of 10 does nothing");
+        // roll 0 of 10: one soul goes to a creature within 16 blocks (other tests may have left animals, so count them)
+        AABB box = new AABB(abs).inflate(16);
+        Blocks.NETHER_PORTAL.randomTick(h.getBlockState(portal), h.getLevel(), abs, new Scripted(0, 0, 0, 0));
+        int taken = 0;
+        for (Mob m : h.getLevel().getEntitiesOfClass(Mob.class, box)) if (Possession.level(m) == 1) taken++;
+        h.assertTrue(taken == 1, "exactly one creature took the soul, was " + taken);
+        for (Mob m : h.getLevel().getEntitiesOfClass(Mob.class, box)) m.discard();
+        h.succeed();
+    }
 }

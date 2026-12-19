@@ -687,3 +687,4 @@ src/main/resources/assets/btcf/textures/block/blight_level_4_roots.png	CC BY 4.0
 src/main/resources/assets/btcf/textures/block/blight_level_4_top.png	CC BY 4.0	assets/btw/textures/blocks/blight_level_4_top.png	none (file copied)
 src/main/resources/assets/btcf/textures/block/blight_level_4_side.png	CC BY 4.0	assets/btw/textures/blocks/blight_level_4_side.png	none (file copied)
 src/main/resources/assets/btcf/textures/gui/overlay/spectacles_blur.png	CC BY 4.0	assets/btw/textures/gui/overlay/spectacles_blur.png	none (file copied)
+src/main/resources/assets/btcf/textures/entity/wolf/possessed_eyes.png	CC BY 4.0	assets/btw/textures/entity/mob/wolf/wolf_possessed_eyes.png	none (file copied, renamed)

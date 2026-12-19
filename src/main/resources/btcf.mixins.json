@@ -10,9 +10,12 @@
     "TiersMixin",
     "ArmorMaterialsMixin",
     "BlockStateBaseMixin",
-    "BlockMixin"
+    "BlockMixin",
+    "NetherPortalBlockMixin"
   ],
-  "client": [],
+  "client": [
+    "WolfModelMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
