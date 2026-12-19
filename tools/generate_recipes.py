@@ -103,6 +103,7 @@ class Gen:
         items = [i["name"] for i in jload(os.path.join(ROOT, "data", "items.json"))["items"]]
         self.ids = idmap.IdMap(blocks, items)
         self.files = OrderedDict()      # relative path under OUT -> json
+        self.crafting_secondary = OrderedDict()
         self.manifest_systems = OrderedDict()
         self.deferred = []              # rows that need code, not data
         self.notes = []
@@ -259,6 +260,9 @@ class Gen:
                 body["conditions"] = conds
             self.manifest_systems[system]["needs"][f"btcf:{FOLDER[system]}/{name}"] = {"items": items, "tags": tags}
         self.files[rel] = body
+        if row.get("secondary_output_indicator") and TYPE[system].startswith("minecraft:crafting"):
+            # BTW hands extra items back when this grid recipe is crafted; the client draws a "+" by the result slot
+            self.crafting_secondary[f"btcf:{FOLDER[system]}/{name}"] = [self.stack_json(x) for x in row["secondary_output_indicator"]]
         self.manifest_systems[system]["ids"].append(f"btcf:{FOLDER[system]}/{name}")
 
     # ---------- systems
@@ -618,6 +622,7 @@ def main():
     g = Gen()
     g.run()
     g.files["btcf/recipe_manifest.json"] = g.manifest()
+    g.files["btcf/crafting_secondary.json"] = OrderedDict(sorted(g.crafting_secondary.items()))
     # Hand-written recipes of other features (not counted in the manifest; data/recipes_extra/<namespace>/<name>.json); they may not clash with generated ones.
     extra_dir = os.path.join(ROOT, "data", "recipes_extra")
     for ns in sorted(os.listdir(extra_dir)) if os.path.isdir(extra_dir) else []:
