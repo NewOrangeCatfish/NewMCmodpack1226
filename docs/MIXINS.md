@@ -25,7 +25,7 @@ Set up in the cooking thread (round 3). Evidence tags: (ran) measured, (read) re
 
 - `SpreadingSnowyDirtBlockMixin` (tail of `randomTick`): grass and mycelium spread onto btcf loose dirt (`flora/GrassSpread`).
 - `SnowLayerBlockMixin` (`randomTick` HEAD, cancellable): snow melts one layer at a time and piles up with a steepness limit (`snow/SnowRework`).
-- `MushroomBlockMixin` (`randomTick` HEAD, cancellable): a small mushroom on mycelium grows a huge one, 1 in 50 per tick in the overworld.
+- `MushroomBlockMixin` (`randomTick` HEAD, cancellable): the brown mushroom follows BTW's tick: overworld only, huge mushroom on mycelium 1 in 50, spreading only from and into mycelium or darkness.
 - `FallingBlockEntityMixin` (`tick` HEAD and TAIL): a falling block crushes small flowers in its way; a landed vanilla melon runs the gourd landing rule (`farm/GourdBlock.landed`).
 - `LavaFluidMixin` (`LavaFluid.randomTick` HEAD): lava lights unlit torches next to it (`torch/TorchPairs`).
 

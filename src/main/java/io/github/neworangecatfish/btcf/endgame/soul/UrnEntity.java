@@ -55,6 +55,7 @@ public class UrnEntity extends ThrowableItemProjectile {
             if (ehr.getEntity() instanceof Mob m && Possession.possess(m, cause, Possession.SRC_URN)) loose = false;
         } else if (hit instanceof BlockHitResult bhr) {
             if (io.github.neworangecatfish.btcf.groth.NetherGrothBlock.fertilizeWithSoul(level, bhr.getBlockPos())) loose = false;
+            else if (io.github.neworangecatfish.btcf.flora.BloodWoodSaplingBlock.fertilizeWithSoul(level, bhr.getBlockPos())) loose = false;
             else if (SoulStructures.attempt(level, bhr.getBlockPos())) loose = false;
         }
         if (loose) looseSoul(level, hit.getLocation().x, hit.getLocation().y, hit.getLocation().z, cause);
