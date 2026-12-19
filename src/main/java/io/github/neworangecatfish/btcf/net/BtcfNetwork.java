@@ -52,6 +52,17 @@ public final class BtcfNetwork {
         }
     }
 
+    /** What the date block needs to know about Nightmare Mode: switched on, the world stage (0 to 3) and whether a Blood Moon is on. */
+    public record HudSync(boolean nightmare, int stage, boolean bloodMoon) {
+        void encode(FriendlyByteBuf buf) {
+            buf.writeBoolean(nightmare).writeByte(stage).writeBoolean(bloodMoon);
+        }
+
+        static HudSync decode(FriendlyByteBuf buf) {
+            return new HudSync(buf.readBoolean(), buf.readByte(), buf.readBoolean());
+        }
+    }
+
     public static synchronized void register() {
         if (registered) {
             return;
@@ -81,6 +92,14 @@ public final class BtcfNetwork {
                     ctx.get().setPacketHandled(true);
                 })
                 .add();
+        CHANNEL.messageBuilder(HudSync.class, 3, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(HudSync::encode)
+                .decoder(HudSync::decode)
+                .consumerMainThread((msg, ctx) -> {
+                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientStatusHandler.applyHud(msg));
+                    ctx.get().setPacketHandled(true);
+                })
+                .add();
     }
 
     public static void sendFat(ServerPlayer player, int level) {
@@ -100,6 +119,13 @@ public final class BtcfNetwork {
 
     public static void sendRespawnKind(ServerPlayer player, io.github.neworangecatfish.btcf.core.spawn.RespawnKind kind) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new RespawnSync(kind.ordinal()));
+    }
+
+    public static void sendHud(ServerPlayer player, boolean nightmare, int stage, boolean bloodMoon) {
+        if (player.connection == null) {
+            return;
+        }
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new HudSync(nightmare, stage, bloodMoon));
     }
 
     public static void sendStatus(ServerPlayer player, int[] levels) {

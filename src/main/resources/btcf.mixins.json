@@ -36,6 +36,7 @@
     "GhastAccessor",
     "MobXpAccessor",
     "AbstractSkeletonMixin",
+    "MobSunBurnMixin",
     "CreeperMixin",
     "SwellGoalMixin",
     "NaturalSpawnerMixin"

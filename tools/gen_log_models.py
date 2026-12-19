@@ -70,9 +70,10 @@ def write(path, obj):
         f.write("\n")
 
 
-def model(wood, elements):
-    return {"textures": {"side": "btcf:block/%s_stump" % wood, "top": "btcf:block/%s_stump_top" % wood,
-                         "particle": "btcf:block/%s_stump" % wood}, "elements": elements}
+def model(wood, elements, chipped=False):
+    """Chewed logs (chipped=True) use the smooth bark-chipped side from tools/gen_chipped_textures.py, like BTW; spikes keep the stump side."""
+    side = "btcf:block/%s_chipped_log" % wood if chipped else "btcf:block/%s_stump" % wood
+    return {"textures": {"side": side, "top": "btcf:block/%s_stump_top" % wood, "particle": side}, "elements": elements}
 
 
 ROT = {"y": {}, "x": {"x": 90, "y": 90}, "z": {"x": 270}}
@@ -137,13 +138,17 @@ def main():
             combos = [(False, False)] if d == 0 else [(False, False), (False, True), (True, False), (True, True)]
             for jn, jp in combos:
                 name = "%s_chewed_log_d%d%s" % (w, d, "" if d == 0 else "_%s%s" % ("n" if jn else "o", "p" if jp else "o"))
-                write(os.path.join(RES, "models", "block", name + ".json"), model(w, chewed_elements(d, jn, jp)))
+                write(os.path.join(RES, "models", "block", name + ".json"), model(w, chewed_elements(d, jn, jp), True))
                 for axis, rot in ROT.items():
                     key = "axis=%s,damage=%d" % (axis, d)
                     if d:
                         key += ",join_neg=%s,join_pos=%s" % (str(jn).lower(), str(jp).lower())
                     variants[key] = dict({"model": "btcf:block/" + name}, **rot)
         write(os.path.join(RES, "blockstates", "%s_chewed_log.json" % w), {"variants": variants})
+        # item / particle model (gen_registry writes a stump-textured cube first; this overwrites it)
+        write(os.path.join(RES, "models", "block", "%s_chewed_log.json" % w), {
+            "parent": "minecraft:block/cube_bottom_top", "textures": {
+                "side": "btcf:block/%s_chipped_log" % w, "top": "btcf:block/%s_stump_top" % w, "bottom": "btcf:block/%s_stump_top" % w}})
         write(os.path.join(RES, "models", "block", "%s_log_spike_model.json" % w), model(w, spike_elements()))
         write(os.path.join(RES, "blockstates", "%s_log_spike.json" % w),
               {"variants": {"facing=" + f: dict({"model": "btcf:block/%s_log_spike_model" % w}, **r) for f, r in SPIKE_ROT.items()}})
