@@ -92,6 +92,9 @@ Merged into `dev` as PR 56 after merging `dev` into the branch; `./gradlew build
 
 Merged into `dev` as PR 69 after merging `dev` into the branch; `./gradlew build` 236 JUnit and `tools/run_gametests.sh` 329 GameTests passed (ran). Cow milk (24000 ticks, bucket only with milk, squirts when hurt, empty when famished), udder overlay, cow to mooshroom on mycelium, bat second wing, spider web sprite, jungle spider without glowing eyes, wild wolf starving skin while hunting, witch spawn rule wired into spawning (natural and chunk generation). Report: `docs/threads/port-mobs-5.md`. Visuals need a playtest. Rows stay `wip`.
 
+## M7 client polish (thread `port-mobs`, branch `claude/m7-client-polish`)
+- Milk puddle block and piston squirt, BTW effect system (`fx/`), 92 BTW CE sounds, 4 BTW particles, dispenser screen with BTW art. 254 JUnit, 366 GameTests passed twice (ran). Visuals and sounds need a playtest (unknown). Report: `docs/threads/port-m7-client.md`.
+
 ## Blocks, items and art port (thread `port-blocks-items`, branch `claude/project-thread-9f98zp`)
 
 Merged into `dev`: PR 28 (merge commit `2f15406`, 2026-12-18 23:1x UTC) and PR 35 (merge commit `ab8d325`, 23:3x UTC), each after `dev` was merged into the branch and `./gradlew build` plus `tools/run_gametests.sh` passed (PR 28: 108 JUnit, 106 GameTests; PR 35: 171 JUnit, 142 GameTests) (ran). GitHub CI was still queued at merge time (unknown result).

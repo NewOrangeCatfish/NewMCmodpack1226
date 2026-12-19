@@ -82,4 +82,21 @@ class MachineResourcesTest {
         assertEquals(64, MachineMenuKind.HOPPER.slotLimit.applyAsInt(0));
         assertEquals(1, MachineMenuKind.MILLSTONE.slotLimit.applyAsInt(0));
     }
+
+    @Test
+    void dispenserUsesTheBtwFourByFourLayout() {
+        MachineMenuKind k = MachineMenuKind.BLOCK_DISPENSER;
+        assertTrue(k.btwLayout());
+        assertEquals(53, k.slotX(0));
+        assertEquals(17, k.slotY(0));
+        assertEquals(53 + 3 * 18, k.slotX(15));
+        assertEquals(17 + 3 * 18, k.slotY(15));
+        assertEquals(102, k.inventoryY());
+        assertEquals(160, k.hotbarY());
+        assertEquals(184, k.imageHeight());
+        assertNotNull(getClass().getResource("/assets/btcf/textures/gui/block_dispenser.png"));
+        assertFalse(MachineMenuKind.HOPPER.btwLayout());
+        assertEquals(8, MachineMenuKind.HOPPER.slotX(0));
+        assertEquals(103 + (MachineMenuKind.HOPPER.rows() - 4) * 18, MachineMenuKind.HOPPER.inventoryY());
+    }
 }

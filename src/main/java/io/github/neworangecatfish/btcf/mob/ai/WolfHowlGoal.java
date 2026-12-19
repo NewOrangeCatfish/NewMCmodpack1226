@@ -43,7 +43,7 @@ public class WolfHowlGoal extends Goal {
         if (!sittingVariant && WolfHowl.initiates(fullMoon(), wild(), WolfHowl.heard(wolf))) {
             WolfHowl.notifyOthers(wolf);
         }
-        wolf.level().playSound(null, wolf.blockPosition(), SoundEvents.WOLF_GROWL, SoundSource.NEUTRAL, 2.0F, 0.5F);
+        io.github.neworangecatfish.btcf.fx.BtcfFx.play(wolf.level(), io.github.neworangecatfish.btcf.fx.BtcfFx.WOLF_HOWL, wolf.getX(), wolf.getY(), wolf.getZ(), 0);
     }
 
     @Override
