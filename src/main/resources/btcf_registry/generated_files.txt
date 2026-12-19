@@ -2,7 +2,6 @@ src/main/resources/assets/btcf/blockstates/aesthetic_non_opaque.json
 src/main/resources/assets/btcf/blockstates/ash_cover_block.json
 src/main/resources/assets/btcf/blockstates/barrel.json
 src/main/resources/assets/btcf/blockstates/bed.json
-src/main/resources/assets/btcf/blockstates/bedroll_block.json
 src/main/resources/assets/btcf/blockstates/birch_bark_box.json
 src/main/resources/assets/btcf/blockstates/birch_bench.json
 src/main/resources/assets/btcf/blockstates/birch_chewed_log.json
@@ -445,7 +444,6 @@ src/main/resources/assets/btcf/models/block/aesthetic_non_opaque.json
 src/main/resources/assets/btcf/models/block/ash_cover_block.json
 src/main/resources/assets/btcf/models/block/barrel.json
 src/main/resources/assets/btcf/models/block/bed.json
-src/main/resources/assets/btcf/models/block/bedroll_block.json
 src/main/resources/assets/btcf/models/block/birch_bark_box.json
 src/main/resources/assets/btcf/models/block/birch_bench.json
 src/main/resources/assets/btcf/models/block/birch_chewed_log.json
@@ -1178,7 +1176,6 @@ src/main/resources/assets/btcf/models/item/bat_wing.json
 src/main/resources/assets/btcf/models/item/battleaxe.json
 src/main/resources/assets/btcf/models/item/bed.json
 src/main/resources/assets/btcf/models/item/bedroll.json
-src/main/resources/assets/btcf/models/item/bedroll_block.json
 src/main/resources/assets/btcf/models/item/belt.json
 src/main/resources/assets/btcf/models/item/birch_bark.json
 src/main/resources/assets/btcf/models/item/birch_bark_box.json
@@ -2510,7 +2507,6 @@ src/main/resources/data/btcf/loot_tables/blocks/aesthetic_non_opaque.json
 src/main/resources/data/btcf/loot_tables/blocks/ash_cover_block.json
 src/main/resources/data/btcf/loot_tables/blocks/barrel.json
 src/main/resources/data/btcf/loot_tables/blocks/bed.json
-src/main/resources/data/btcf/loot_tables/blocks/bedroll_block.json
 src/main/resources/data/btcf/loot_tables/blocks/birch_bark_box.json
 src/main/resources/data/btcf/loot_tables/blocks/birch_bench.json
 src/main/resources/data/btcf/loot_tables/blocks/birch_chewed_log.json

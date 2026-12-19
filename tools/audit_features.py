@@ -67,7 +67,7 @@ for dp, _, fs in os.walk(os.path.join(ROOT, "src", "main", "java")):
 OVERRIDDEN = set(re.findall(r'overrideFactory\(\s*"([a-z0-9_]+)"', JAVA))
 # Items whose BTW class behaviour is ported: names given to BtcfItems.overrideFactory in these files (add a file here
 # when a thread ports item classes; the files must have GameTests).
-PORTED_ITEM_FILES = ["item/PrimitiveItems.java", "endgame/EndgameRegistry.java", "locator/LocatorItems.java"]
+PORTED_ITEM_FILES = ["item/PrimitiveItems.java", "endgame/EndgameRegistry.java", "locator/LocatorItems.java", "bedroll/BedrollRegistry.java"]
 PORTED_ITEMS = set()
 for _f in PORTED_ITEM_FILES:
     with open(os.path.join(ROOT, "src", "main", "java", "io", "github", "neworangecatfish", "btcf", _f), encoding="utf-8") as _h:
@@ -519,6 +519,11 @@ CLASS_RULES = [
 # BTW tile entity and container classes whose counterpart exists under another name: BTW class -> (our class, owner).
 # Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
 PORTED_AS = {
+    "btw.block.blocks.BedrollBlock": ("BedrollBlock", "bedroll"),
+    "btw.client.render.tileentity.PlacedToolRenderer": ("PlacedToolRenderer", "placedtool"),
+    "btw.entity.LocatorPileEntity": ("PileFlight", "locator", "ported-differently", "no entity: the flight is simulated on the server (PileFlight) and drawn as particles by PileTracers"),
+    "btw.entity.SoulSandEntity": ("PileFlight", "locator", "ported-differently", "no entity: the flight is simulated on the server (PileFlight) and drawn as particles by PileTracers"),
+    "btw.item.items.BrickItem": ("BrickPlacement", "brick", "ported-differently", "the vanilla brick item cannot change class; a right click handler places the brick block"),
     "btw.block.tileentity.CementTileEntity": ("CementBlock", "cement", "ported-differently", "dry time and spread distance are block state properties (dist, dry) of CementBlock"),
     "btw.block.tileentity.FiniteTorchTileEntity": ("FiniteTorch", "torch", "ported-differently", "two scheduled ticks (sputter, burn out) replace the burn counter; see torch/FiniteTorch"),
     "btw.block.tileentity.UnfiredBrickTileEntity": ("CrudeBrickBlockEntity", "brick"),

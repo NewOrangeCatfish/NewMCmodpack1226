@@ -200,6 +200,11 @@
    "owner": "power"
   },
   {
+   "bw": "bedroll",
+   "id": "bedroll_block",
+   "owner": "bedroll"
+  },
+  {
    "bw": null,
    "id": "deep_strata_stone",
    "owner": "worldgen"
