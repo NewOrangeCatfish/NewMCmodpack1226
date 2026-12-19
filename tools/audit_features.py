@@ -67,7 +67,7 @@ for dp, _, fs in os.walk(os.path.join(ROOT, "src", "main", "java")):
 OVERRIDDEN = set(re.findall(r'overrideFactory\(\s*"([a-z0-9_]+)"', JAVA))
 # Items whose BTW class behaviour is ported: names given to BtcfItems.overrideFactory in these files (add a file here
 # when a thread ports item classes; the files must have GameTests).
-PORTED_ITEM_FILES = ["item/PrimitiveItems.java", "endgame/EndgameRegistry.java"]
+PORTED_ITEM_FILES = ["item/PrimitiveItems.java", "endgame/EndgameRegistry.java", "locator/LocatorItems.java"]
 PORTED_ITEMS = set()
 for _f in PORTED_ITEM_FILES:
     with open(os.path.join(ROOT, "src", "main", "java", "io", "github", "neworangecatfish", "btcf", _f), encoding="utf-8") as _h:
@@ -122,7 +122,9 @@ for n, r in rec_i.items():
 SPECIAL_DROPS = {"dropComponentItemsOnBadBreak", "explode", "dropSeeds", "convertBlock", "getTorchStack"}
 GENERIC_ITEM_CLASSES = {"class_1069", "FoodItem", "PlaceAsBlockItem", "SoupItem", "SeedItem", "MushroomItem", "FoulFoodItem",
                         "RawWolfChopItem", "CookedWolfChopItem", "PickaxeItemSteel", "ShovelItemSteel", "HoeItemSteel",
-                        "SwordItemSteel", "BattleAxeItem"}
+                        "SwordItemSteel", "BattleAxeItem",
+                        # plain materials: the BTW classes only set the name and texture (read)
+                        "DirtPileItem", "SandPileItem", "GravelPileItem"}
 
 
 def display_variants(disp, section):

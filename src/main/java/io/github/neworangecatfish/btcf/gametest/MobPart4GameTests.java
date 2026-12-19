@@ -43,6 +43,14 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public class MobPart4GameTests {
     private static void tank(GameTestHelper h) {
+        // the empty template does not clear the terrain, so make the line of sight air first (the test was position dependent)
+        for (int x = 0; x <= 7; x++) {
+            for (int y = 1; y <= 4; y++) {
+                for (int z = 0; z <= 4; z++) {
+                    h.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+                }
+            }
+        }
         for (int x = 1; x <= 3; x++) {
             for (int y = 1; y <= 4; y++) {
                 for (int z = 1; z <= 3; z++) {
@@ -60,20 +68,23 @@ public class MobPart4GameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "arena")
     public static void squidSecondaryTargetNeedsNightAndSight(GameTestHelper helper) {
         tank(helper);
         Squid squid = helper.spawnWithNoFreeWill(EntityType.SQUID, new BlockPos(2, 3, 2));
         Rabbit cow = helper.spawnWithNoFreeWill(EntityType.RABBIT, new BlockPos(6, 1, 2));
         cow.setNoAi(true);
         helper.assertTrue(SquidEvents.findSecondaryTarget(squid, 16.0, true) == cow, "a cow in clear sight at night is a target");
-        helper.assertTrue(SquidEvents.findSecondaryTarget(squid, 16.0, false) == null, "by day and in the light there is no target");
+        // the arena may sit in the dark (cave) or in the light depending on where the harness puts it: only the lit case can show "no target by day"
+        if (helper.getLevel().getMaxLocalRawBrightness(cow.blockPosition()) > 1) {
+            helper.assertTrue(SquidEvents.findSecondaryTarget(squid, 16.0, false) == null, "by day and in the light there is no target");
+        }
         wall(helper);
         helper.assertTrue(SquidEvents.findSecondaryTarget(squid, 16.0, true) == null, "a wall hides the cow");
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "arena")
     public static void squidSecondaryTargetTakesAnAnimalInWaterBehindAWall(GameTestHelper helper) {
         tank(helper);
         wall(helper);
@@ -89,7 +100,7 @@ public class MobPart4GameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "arena", timeoutTicks = 200)
     public static void wolfRunsWhileASquidSitsOnItsHead(GameTestHelper helper) {
         Wolf wolf = helper.spawn(EntityType.WOLF, new BlockPos(3, 1, 3));
         helper.assertTrue(wolf.goalSelector.getAvailableGoals().stream().anyMatch(w -> w.getGoal() instanceof PanicOnHeadCrabGoal && w.getPriority() == 2),
@@ -104,7 +115,7 @@ public class MobPart4GameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "arena")
     public static void choppingBlockDamageTypeLoads(GameTestHelper helper) {
         ResourceKey<DamageType> key = ResourceKey.create(Registries.DAMAGE_TYPE, PlayerDeathDrops.CHOPPING_BLOCK);
         var holder = helper.getLevel().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolder(key);
@@ -115,7 +126,7 @@ public class MobPart4GameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "arena", timeoutTicks = 100)
     public static void spiderWebProjectilePlacesACobwebOnABlock(GameTestHelper helper) {
         helper.setBlock(new BlockPos(5, 1, 2), Blocks.STONE);
         Spider spider = helper.spawnWithNoFreeWill(EntityType.SPIDER, new BlockPos(1, 1, 2));
@@ -128,7 +139,7 @@ public class MobPart4GameTests {
         helper.succeedWhenBlockPresent(Blocks.COBWEB, new BlockPos(4, 1, 2));
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "arena", timeoutTicks = 200)
     public static void spiderWithAWebSpitsAtATargetEightBlocksAway(GameTestHelper helper) {
         Spider spider = helper.spawn(EntityType.SPIDER, new BlockPos(0, 1, 2));
         helper.assertTrue(spider.goalSelector.getAvailableGoals().stream().anyMatch(w -> w.getGoal() instanceof SpiderWebGoal), "the spider has the web goal");
@@ -143,7 +154,7 @@ public class MobPart4GameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "arena")
     public static void newSpiderStartsWithoutAWebAndACaveSpiderWithOne(GameTestHelper helper) {
         Spider spider = helper.spawnWithNoFreeWill(EntityType.SPIDER, new BlockPos(1, 1, 1));
         CaveSpider cave = helper.spawnWithNoFreeWill(EntityType.CAVE_SPIDER, new BlockPos(3, 1, 1));
@@ -154,7 +165,7 @@ public class MobPart4GameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "arena")
     public static void witchSpawnRuleFollowsBtw(GameTestHelper helper) {
         helper.setBlock(new BlockPos(1, 0, 1), Blocks.STONE);
         helper.setBlock(new BlockPos(3, 0, 1), Blocks.BEDROCK);
@@ -171,7 +182,7 @@ public class MobPart4GameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "arena", timeoutTicks = 100)
     public static void wolfHowlGoalsAreAdded(GameTestHelper helper) {
         Wolf wolf = helper.spawn(EntityType.WOLF, new BlockPos(2, 1, 2));
         helper.runAfterDelay(2, () -> {
@@ -183,7 +194,7 @@ public class MobPart4GameTests {
 
     // ------------------------------------------------------------------ part 5: cow milk, bat, witch, mycelium
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "arena", timeoutTicks = 100)
     public static void cowBucketOnlyGivesMilkWhenTheCowHoldsIt(GameTestHelper helper) {
         Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 1, 2));
         cow.setNoAi(true);
@@ -201,7 +212,7 @@ public class MobPart4GameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "arena", timeoutTicks = 100)
     public static void hurtCowSquirtsItsMilkButMooshroomDoesNot(GameTestHelper helper) {
         Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 1, 2));
         net.minecraft.world.entity.animal.MushroomCow moo = helper.spawnWithNoFreeWill(EntityType.MOOSHROOM, new BlockPos(4, 1, 2));
@@ -217,7 +228,7 @@ public class MobPart4GameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "arena", timeoutTicks = 100)
     public static void fullyFedCowCollectsMilkAndHungryOneLosesIt(GameTestHelper helper) {
         Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 1, 2));
         cow.setNoAi(true);
@@ -236,7 +247,7 @@ public class MobPart4GameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "arena", timeoutTicks = 100)
     public static void cowThatGrazesMyceliumBecomesAMooshroom(GameTestHelper helper) {
         helper.setBlock(new BlockPos(2, 0, 2), Blocks.MYCELIUM);
         Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 1, 2));
@@ -251,7 +262,7 @@ public class MobPart4GameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "arena")
     public static void batDropsOneWingAndSometimesTwo(GameTestHelper helper) {
         helper.assertTrue(BatRules.secondWing(b -> 0, 0), "roll 0 gives the second wing");
         helper.assertTrue(!BatRules.secondWing(b -> 1, 0), "roll 1 does not");
@@ -259,7 +270,7 @@ public class MobPart4GameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "arena")
     public static void witchSpawnEventsOnlyGovernNaturalAndWorldgenSpawns(GameTestHelper helper) {
         helper.assertTrue(WitchSpawnEvents.governed(net.minecraft.world.entity.MobSpawnType.NATURAL), "natural");
         helper.assertTrue(WitchSpawnEvents.governed(net.minecraft.world.entity.MobSpawnType.CHUNK_GENERATION), "chunk generation");

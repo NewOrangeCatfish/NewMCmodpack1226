@@ -1,0 +1,64 @@
+package io.github.neworangecatfish.btcf.log;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/** BTW chewed log: damage 0..3 narrows the log, axis follows the clicked face, a stump is three times as hard. */
+public class ChewedLogBlock extends Block {
+    public static final IntegerProperty DAMAGE = IntegerProperty.create("damage", 0, 3);
+    public static final BooleanProperty STUMP = BooleanProperty.create("stump");
+    public static final net.minecraft.world.level.block.state.properties.EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
+
+    private static final VoxelShape[][] SHAPES = new VoxelShape[3][4]; // [axis ordinal][damage]
+
+    static {
+        for (int d = 0; d < 4; d++) {
+            double g = 1.0 + d; // pixels
+            SHAPES[0][d] = Block.box(0, g, g, 16, 16 - g, 16 - g);
+            SHAPES[1][d] = Block.box(g, 0, g, 16 - g, 16, 16 - g);
+            SHAPES[2][d] = Block.box(g, g, 0, 16 - g, 16 - g, 16);
+        }
+    }
+
+    public ChewedLogBlock(Properties p) {
+        super(p);
+        registerDefaultState(stateDefinition.any().setValue(DAMAGE, 0).setValue(STUMP, false).setValue(AXIS, Direction.Axis.Y));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+        b.add(DAMAGE, STUMP, AXIS);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        return defaultBlockState().setValue(AXIS, ctx.getClickedFace().getAxis());
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState s, BlockGetter g, BlockPos pos, CollisionContext c) {
+        return SHAPES[s.getValue(AXIS).ordinal()][s.getValue(DAMAGE)];
+    }
+
+    @Override
+    public float getDestroyProgress(BlockState s, Player player, BlockGetter g, BlockPos pos) {
+        return super.getDestroyProgress(s, player, g, pos) / ChewedLogRules.hardnessFactor(s.getValue(STUMP));
+    }
+
+    @Override
+    public void neighborChanged(BlockState s, Level level, BlockPos pos, Block block, BlockPos from, boolean moving) {
+        if (!level.isClientSide) LogChewing.turnToSpikeIfOpen(level, pos, s);
+    }
+}

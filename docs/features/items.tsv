@@ -1,5 +1,5 @@
 status	lang_section	lang_key	display_name	group_heuristic
-wip	BTW Items	item.fcItemBucketCement.name	Cement Bucket	tools-weapons-armor
+done	BTW Items	item.fcItemBucketCement.name	Cement Bucket	tools-weapons-armor
 done	BTW Items	item.fcItemWolfChopRaw.name	Raw Wolfchop	farming-food
 done	BTW Items	item.fcItemWolfChopCooked.name	Cooked Wolfchop	farming-food
 done	BTW Items	item.fcItemNethercoal.name	Nethercoal	nether-end-magic
@@ -12,7 +12,7 @@ done	BTW Items	item.fcItemLeatherScoured.name	Scoured Leather	materials-metals
 done	BTW Items	item.fcItemDonut.name	Donut	other
 needs-playtest	BTW Items	item.fcItemRope.name	Rope	materials-metals
 wip	BTW Items	item.fcItemSlats.name	Old Slats	other
-wip	BTW Items	item.fcItemDung.name	Dung	other
+done	BTW Items	item.fcItemDung.name	Dung	other
 needs-playtest	BTW Items	item.fcItemWaterWheel.name	Water Wheel	mechanical-power
 needs-playtest	BTW Items	item.fcItemBladeWindMill.name	Sail	mechanical-power
 needs-playtest	BTW Items	item.fcItemWindMill.name	Windmill	mechanical-power
@@ -66,11 +66,11 @@ done	BTW Items	item.fcItemMattock.name	Mattock	tools-weapons-armor
 needs-playtest	BTW Items	item.fcItemHatchetRefined.name	Refined Axe	tools-weapons-armor
 wip	BTW Items	item.fcItemNetherSludge.name	Nether Sludge	nether-end-magic
 wip	BTW Items	item.fcItemBrickNether.name	Nether Brick	nether-end-magic
-wip	BTW Items	item.fcItemTuningFork.name	Tuning Fork	other
+done	BTW Items	item.fcItemTuningFork.name	Tuning Fork	other
 needs-playtest	BTW Items	item.fcItemScrollArcane.name	Arcane Scroll	nether-end-magic
 wip	BTW Items	item.fcItemCandle.name	Candle	building-aesthetic
 wip	BTW Items	item.fcItemSporesNetherGroth.name	Nether Groth Spores	nether-end-magic
-wip	BTW Items	item.fcItemMould.name	Mould	other
+done	BTW Items	item.fcItemMould.name	Mould	other
 wip	BTW Items	item.fcItemCanvas.name	Canvas	other
 done	BTW Items	item.fcItemKibble.name	Kibble	farming-food
 done	BTW Items	item.fcItemEggRaw.name	Raw Egg	farming-food
@@ -130,20 +130,20 @@ done	BTW Items	item.fcItemLeatherCut.name	Cut Leather	materials-metals
 done	BTW Items	item.fcItemLeatherTannedCut.name	Cut Tanned Leather	materials-metals
 done	BTW Items	item.fcItemLeatherScouredCut.name	Cut Scoured Leather	materials-metals
 wip	BTW Items	item.fcItemFishingRodBaited.name	Baited Fishing Rod	farming-food
-wip	BTW Items	item.fcItemPileDirt.name	Pile of Dirt	building-aesthetic
-wip	BTW Items	item.fcItemPileSand.name	Pile of Sand	building-aesthetic
-wip	BTW Items	item.fcItemPileGravel.name	Pile of Gravel	other
+done	BTW Items	item.fcItemPileDirt.name	Pile of Dirt	building-aesthetic
+done	BTW Items	item.fcItemPileSand.name	Pile of Sand	building-aesthetic
+done	BTW Items	item.fcItemPileGravel.name	Pile of Gravel	other
 done	BTW Items	item.fcItemBatWing.name	Bat Wing	mobs-world
 done	BTW Items	item.fcItemDungGolden.name	Golden Dung	materials-metals
 done	BTW Items	item.fcItemPileSoulSand.name	Pile of Soul Sand	nether-end-magic
-wip	BTW Items	item.fcItemPileEmerald.name	Pile of Emerald Dust	materials-metals
-wip	BTW Items	item.fcItemPileDiamond.name	Pile of Diamond Dust	materials-metals
+done	BTW Items	item.fcItemPileEmerald.name	Pile of Emerald Dust	materials-metals
+done	BTW Items	item.fcItemPileDiamond.name	Pile of Diamond Dust	materials-metals
 done	BTW Items	item.fcItemRedstoneLatch.name	Redstone Latch	building-aesthetic
 done	BTW Items	item.fcItemNuggetSteel.name	Soulforged Steel Nugget	nether-end-magic
 wip	BTW Items	item.fcItemWool.name	Wool	materials-metals
 wip	BTW Items	item.fcItemCocoaBeans.name	Cocoa Beans	farming-food
 done	BTW Items	item.fcItemChocolate.name	Chocolate	farming-food
-wip	BTW Items	item.fcItemBucketChocolateMilk.name	Chocolate Milk	farming-food
+done	BTW Items	item.fcItemBucketChocolateMilk.name	Chocolate Milk	farming-food
 done	BTW Items	item.fcItemSoulFlux.name	Soul Flux	nether-end-magic
 done	BTW Items	item.fcItemEnderSlag.name	Ender Slag	nether-end-magic
 done	BTW Items	item.fcItemPastryUncookedCake.name	Cake Batter	farming-food
@@ -153,7 +153,7 @@ wip	BTW Items	item.fcItemMysteriousGland.name	Mysterious Gland	other
 done	BTW Items	item.fcItemBeastLiverRaw.name	Liver of the Beast	farming-food
 done	BTW Items	item.fcItemBeastLiverCooked.name	Cooked Liver	farming-food
 wip	BTW Items	item.fcItemAncientProphecy.name	Prophecy Fragment	other
-wip	BTW Items	item.fcItemStumpRemover.name	Stump Remover	other
+done	BTW Items	item.fcItemStumpRemover.name	Stump Remover	other
 wip	BTW Items	item.fcItemChiselWood.name	Pointy Stick	tools-weapons-armor
 wip	BTW Items	item.fcItemStone.stone.name	Loose Rock	building-aesthetic
 wip	BTW Items	item.fcItemStone.deepslate.name	Loose Deepslate Rock	building-aesthetic
