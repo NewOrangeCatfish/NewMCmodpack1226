@@ -5,7 +5,14 @@ import io.github.neworangecatfish.btcf.endgame.soul.Possession;
 import io.github.neworangecatfish.btcf.machine.entity.BlockDispenserBlockEntity;
 import java.util.ArrayList;
 import java.util.List;
+import io.github.neworangecatfish.btcf.item.ArrowItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Position;
+import net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.level.Level;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockSourceImpl;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
@@ -36,7 +43,54 @@ import net.minecraft.world.phys.AABB;
 public final class DispenserRules {
     private DispenserRules() {}
 
+    /** The vanilla behaviour table is private (no access transformer here): find the static map by its type. */
+    @SuppressWarnings("unchecked")
+    private static final java.util.Map<Item, DispenseItemBehavior> REGISTRY = findRegistry();
+
+    private static java.util.Map<Item, DispenseItemBehavior> findRegistry() {
+        for (java.lang.reflect.Field f : DispenserBlock.class.getDeclaredFields()) {
+            if (java.lang.reflect.Modifier.isStatic(f.getModifiers()) && java.util.Map.class.isAssignableFrom(f.getType())) {
+                try {
+                    f.setAccessible(true);
+                    return (java.util.Map<Item, DispenseItemBehavior>) f.get(null);
+                } catch (ReflectiveOperationException e) {
+                    throw new IllegalStateException("cannot read the dispenser behaviour table", e);
+                }
+            }
+        }
+        throw new IllegalStateException("dispenser behaviour table not found");
+    }
+
     // ------------------------------------------------------------------ throwing
+
+    /**
+     * BTW registers dispenser behaviours for its broadhead and rotten arrows (BTWDispenserBehaviorManager); the vanilla
+     * dispenser and the block dispenser both shoot them through the vanilla registry. Soul urn and mortar are registered by
+     * the end game and cooking code, dynamite and the mining charge do not exist yet.
+     */
+    public static void registerArrowBehaviours() {
+        arrowBehaviour("rotten_arrow", arrow -> {
+            arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
+            arrow.addTag(ArrowItems.ROTTEN_TAG);
+        });
+        arrowBehaviour("broadhead_arrow", arrow -> arrow.setBaseDamage(arrow.getBaseDamage() * ArrowItems.BROADHEAD_DAMAGE));
+    }
+
+    private static void arrowBehaviour(String id, java.util.function.Consumer<Arrow> tune) {
+        Item item = BuiltInRegistries.ITEM.get(new ResourceLocation("btcf", id));
+        if (item == net.minecraft.world.item.Items.AIR) {
+            return;
+        }
+        DispenserBlock.registerBehavior(item, new AbstractProjectileDispenseBehavior() {
+            @Override
+            protected Projectile getProjectile(Level level, Position pos, ItemStack stack) {
+                Arrow arrow = new Arrow(level, pos.x(), pos.y(), pos.z());
+                arrow.pickup = AbstractArrow.Pickup.ALLOWED;
+                tune.accept(arrow);
+                return arrow;
+            }
+        });
+    }
 
     /**
      * Fires a whitelisted non-block item (eggs, snowballs, arrows, potions, soul urn, dynamite...) the way the vanilla
@@ -47,8 +101,8 @@ public final class DispenserRules {
         if (stack.isEmpty() || !stack.is(MachineTags.DISPENSER_THROWS)) {
             return false;
         }
-        DispenseItemBehavior behaviour = DispenserBlock.DISPENSER_REGISTRY.get(stack.getItem());
-        if (behaviour == null || behaviour == DispenseItemBehavior.NOOP) {
+        DispenseItemBehavior behaviour = REGISTRY.get(stack.getItem());
+        if (behaviour == null || behaviour == DispenseItemBehavior.NOOP || behaviour.getClass() == net.minecraft.core.dispenser.DefaultDispenseItemBehavior.class) {
             return false;
         }
         int before = stack.getCount();
@@ -148,7 +202,7 @@ public final class DispenserRules {
     }
 
     private static Item woolItem(DyeColor color) {
-        return Sheep.ITEM_BY_DYE.get(color).asItem();
+        return BuiltInRegistries.ITEM.get(new ResourceLocation("minecraft", color.getName() + "_wool"));
     }
 
     private static void fire(ServerLevel level, BlockPos pos, Entity entity) {

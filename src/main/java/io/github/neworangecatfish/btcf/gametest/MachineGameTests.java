@@ -865,7 +865,8 @@ public class MachineGameTests {
         });
     }
 
-    @GameTest(template = HALL, timeoutTicks = 220)
+    // own batch: a lens beam is 128 blocks long and can reach the hall of a test running at the same time
+    @GameTest(template = HALL, timeoutTicks = 220, batch = "btcf_machine_lens_distance")
     public static void lensBeamLightsDetectorAtADistance(GameTestHelper helper) {
         BlockPos lens = new BlockPos(1, 1, 1);
         BlockPos source = new BlockPos(1, 1, 0);
@@ -891,7 +892,7 @@ public class MachineGameTests {
         });
     }
 
-    @GameTest(template = HALL, timeoutTicks = 100)
+    @GameTest(template = HALL, timeoutTicks = 100, batch = "btcf_machine_lens_range")
     public static void lensBeamReaches128BlocksAndNoFurther(GameTestHelper helper) {
         BlockPos lens = new BlockPos(1, 1, 1);
         helper.setBlock(lens, MachineRegistry.LENS.get().defaultBlockState().setValue(LensBlock.FACING, Direction.SOUTH));

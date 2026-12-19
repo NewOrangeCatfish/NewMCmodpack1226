@@ -11,6 +11,7 @@ import io.github.neworangecatfish.btcf.machine.block.CompanionCubeBlock;
 import io.github.neworangecatfish.btcf.machine.block.SawBlock;
 import io.github.neworangecatfish.btcf.machine.entity.BlockDispenserBlockEntity;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
+import io.github.neworangecatfish.btcf.registry.BtcfItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -45,11 +46,18 @@ public class MachineRound2GameTests {
 
     // ---------------------------------------------------------------- turntable
 
+    /** A companion cube on the turntable: a full, turnable block that a torch can hang on (a stairs side cannot hold one). */
+    private static void cubeOnTurntable(GameTestHelper helper, BlockPos table) {
+        helper.setBlock(table, MachineRegistry.TURNTABLE.get());
+        helper.setBlock(table.above(), BtcfBlocks.get("companion_cube").defaultBlockState().setValue(CompanionCubeBlock.FACING, Direction.NORTH));
+        power(helper, table, true);
+    }
+
     @GameTest(template = ROOM, timeoutTicks = 100)
     public static void turntableSwingsAWallTorchAroundTheTurnedBlock(GameTestHelper helper) {
         BlockPos table = new BlockPos(4, 1, 4);
         floor(helper);
-        stairsOnTurntable(helper, table, 1);
+        cubeOnTurntable(helper, table);
         helper.setBlock(new BlockPos(5, 2, 4), Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.EAST));
         helper.runAfterDelay(15, () -> {
             helper.assertBlockPresent(Blocks.WALL_TORCH, new BlockPos(4, 2, 5));
@@ -63,7 +71,7 @@ public class MachineRound2GameTests {
     public static void turntableSwingsLadderAndButtonToo(GameTestHelper helper) {
         BlockPos table = new BlockPos(4, 1, 4);
         floor(helper);
-        stairsOnTurntable(helper, table, 1);
+        cubeOnTurntable(helper, table);
         helper.setBlock(new BlockPos(3, 2, 4), Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING, Direction.WEST));
         helper.setBlock(new BlockPos(4, 2, 3), Blocks.STONE_BUTTON.defaultBlockState()
                 .setValue(net.minecraft.world.level.block.ButtonBlock.FACE, net.minecraft.world.level.block.state.properties.AttachFace.WALL)
@@ -79,7 +87,7 @@ public class MachineRound2GameTests {
     public static void turntableDropsASwingingTorchWhenItsNewPlaceIsTaken(GameTestHelper helper) {
         BlockPos table = new BlockPos(4, 1, 4);
         floor(helper);
-        stairsOnTurntable(helper, table, 1);
+        cubeOnTurntable(helper, table);
         helper.setBlock(new BlockPos(5, 2, 4), Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.EAST));
         helper.setBlock(new BlockPos(4, 2, 5), Blocks.STONE);
         helper.runAfterDelay(15, () -> {
@@ -234,6 +242,25 @@ public class MachineRound2GameTests {
         });
     }
 
+    @GameTest(template = ROOM, timeoutTicks = 100)
+    public static void blockDispenserShootsBroadheadAndRottenArrows(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(2, 1, 4);
+        floor(helper);
+        BlockDispenserBlockEntity be = dispenser(helper, pos, Direction.EAST);
+        net.minecraft.world.item.Item broadhead = BtcfItems.get("broadhead_arrow");
+        net.minecraft.world.item.Item rotten = BtcfItems.get("rotten_arrow");
+        be.setItem(0, new ItemStack(broadhead, 2));
+        be.setItem(1, new ItemStack(rotten, 2));
+        BlockPos redstone = new BlockPos(2, 1, 3);
+        pulseDown(helper, redstone, 5, 15);
+        pulseDown(helper, redstone, 25, 35);
+        helper.runAfterDelay(50, () -> {
+            helper.assertTrue(be.getItem(0).getCount() == 1, "a broadhead arrow was shot, left " + be.getItem(0).getCount());
+            helper.assertTrue(be.getItem(1).getCount() == 1, "a rotten arrow was shot, left " + be.getItem(1).getCount());
+            helper.succeed();
+        });
+    }
+
     private static void pulseDown(GameTestHelper helper, BlockPos redstone, int onAt, int offAt) {
         helper.runAfterDelay(onAt, () -> helper.setBlock(redstone, Blocks.REDSTONE_BLOCK));
         helper.runAfterDelay(offAt, () -> helper.setBlock(redstone, Blocks.AIR));
@@ -245,7 +272,8 @@ public class MachineRound2GameTests {
         BlockPos front = new BlockPos(3, 1, 4);
         floor(helper);
         BlockDispenserBlockEntity be = dispenser(helper, pos, Direction.EAST);
-        helper.setBlock(new BlockPos(3, 0, 4), Blocks.DIRT);
+        helper.setBlock(new BlockPos(3, 0, 4), Blocks.FARMLAND);
+        helper.setBlock(new BlockPos(3, 2, 4), Blocks.GLOWSTONE); // the room is dark and a crop pops off without light
         helper.setBlock(front, Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 3));
         BlockPos redstone = new BlockPos(2, 1, 3);
         pulseDown(helper, redstone, 5, 15);
