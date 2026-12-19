@@ -151,6 +151,12 @@
    "level": null,
    "wrongToolDrops": true
   },
+  "minecraft:nether_bricks": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
   "minecraft:netherrack": {
    "hardness": 0.6,
    "resistance": null,
