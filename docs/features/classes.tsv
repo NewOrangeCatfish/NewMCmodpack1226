@@ -47,7 +47,7 @@ missing	btw.block.blocks	CarrotBlockBase	farming-food
 done	btw.block.blocks	CarrotBlockFlowers	farming-food
 wip	btw.block.blocks	CarvedPumpkinBlock	machines-processing
 needs-playtest	btw.block.blocks	CauldronBlock	machines-processing
-wip	btw.block.blocks	CementBlock	materials-metals
+done	btw.block.blocks	CementBlock	materials-metals
 done	btw.block.blocks	CharredStumpBlock	other
 wip	btw.block.blocks	ChewedLogBlock	building-aesthetic
 done	btw.block.blocks	ChocolateMilkBlock	farming-food
@@ -598,13 +598,13 @@ wip	btw.item.items	BreedingHarnessItem	other
 missing	btw.item.items	BrickItem	building-aesthetic
 done	btw.item.items	BroadheadArrowItem	tools-weapons-armor
 missing	btw.item.items	BucketItem	tools-weapons-armor
-wip	btw.item.items	BucketItemCement	tools-weapons-armor
+done	btw.item.items	BucketItemCement	tools-weapons-armor
 missing	btw.item.items	BucketItemDrinkable	tools-weapons-armor
 missing	btw.item.items	BucketItemEmpty	tools-weapons-armor
 missing	btw.item.items	BucketItemFull	tools-weapons-armor
 missing	btw.item.items	BucketItemLava	tools-weapons-armor
 missing	btw.item.items	BucketItemMilk	farming-food
-wip	btw.item.items	BucketItemMilkChocolate	farming-food
+done	btw.item.items	BucketItemMilkChocolate	farming-food
 missing	btw.item.items	BucketItemWater	tools-weapons-armor
 wip	btw.item.items	CandleItem	building-aesthetic
 wip	btw.item.items	CanvasItem	other
@@ -642,7 +642,7 @@ wip	btw.item.items	HighResolutionFoodItem	farming-food
 done	btw.item.items	HoeItemSteel	tools-weapons-armor
 done	btw.item.items	KnittingItem	other
 wip	btw.item.items	KnittingNeedlesItem	other
-wip	btw.item.items	LocatorPileItem	other
+done	btw.item.items	LocatorPileItem	other
 done	btw.item.items	MattockItem	tools-weapons-armor
 missing	btw.item.items	MortarItem	other
 wip	btw.item.items	MouldItem	other
@@ -673,7 +673,7 @@ done	btw.item.items	SinewExtractingItem	other
 missing	btw.item.items	SlimeballItem	materials-metals
 wip	btw.item.items	SoapItem	other
 done	btw.item.items	SoulFluxItem	nether-end-magic
-wip	btw.item.items	SoulSandPileItem	nether-end-magic
+done	btw.item.items	SoulSandPileItem	nether-end-magic
 needs-playtest	btw.item.items	SoulUrnItem	nether-end-magic
 done	btw.item.items	SoupItem	farming-food
 wip	btw.item.items	StoneBrickItem	building-aesthetic
