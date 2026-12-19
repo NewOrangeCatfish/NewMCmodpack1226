@@ -35,7 +35,7 @@ public class GrazeGoal extends Goal {
             cooldown--;
             return false;
         }
-        cooldown = CHECK_INTERVAL;
+        cooldown = reducedTickDelay(CHECK_INTERVAL);
         HungerCap c = AnimalEvents.cap(animal).orElse(null);
         if (c == null || !c.hunger.isHungryEnoughToGraze(species.grazeGain())) {
             return false;
@@ -53,6 +53,11 @@ public class GrazeGoal extends Goal {
     @Override
     public boolean canContinueToUse() {
         return progress < species.grazeDuration;
+    }
+
+    @Override
+    public boolean requiresUpdateEveryTick() {
+        return true;
     }
 
     @Override

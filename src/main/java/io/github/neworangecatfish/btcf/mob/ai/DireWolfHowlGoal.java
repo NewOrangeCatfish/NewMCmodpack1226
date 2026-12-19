@@ -42,6 +42,11 @@ public class DireWolfHowlGoal extends Goal {
     }
 
     @Override
+    public boolean requiresUpdateEveryTick() {
+        return true;
+    }
+
+    @Override
     public void tick() {
         wolf.getNavigation().stop();
         wolf.setHowlTicks(wolf.howlTicks() - 1);

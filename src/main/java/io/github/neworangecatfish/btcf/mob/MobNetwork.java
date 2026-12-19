@@ -1,0 +1,79 @@
+package io.github.neworangecatfish.btcf.mob;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
+
+/** One packet for the mob port: the hunger level of an animal, so the client can draw the famished and starving skins. */
+public final class MobNetwork {
+    private MobNetwork() {}
+
+    private static final String PROTOCOL = "1";
+    private static SimpleChannel channel;
+
+    public record HungerLevel(int entityId, int level) {
+        void encode(FriendlyByteBuf buf) {
+            buf.writeVarInt(entityId).writeByte(level);
+        }
+
+        static HungerLevel decode(FriendlyByteBuf buf) {
+            return new HungerLevel(buf.readVarInt(), buf.readByte());
+        }
+    }
+
+    /** Called once from the common setup. */
+    static synchronized void register() {
+        if (channel != null) {
+            return;
+        }
+        channel = NetworkRegistry.newSimpleChannel(new ResourceLocation(BtcfInfo.MOD_ID, "mobs"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
+        channel.messageBuilder(HungerLevel.class, 0, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(HungerLevel::encode)
+                .decoder(HungerLevel::decode)
+                .consumerMainThread((msg, ctx) -> {
+                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.neworangecatfish.btcf.client.ClientHunger.set(msg.entityId(), msg.level()));
+                    ctx.get().setPacketHandled(true);
+                })
+                .add();
+    }
+
+    public static void sendToTrackers(Entity animal, int level) {
+        if (channel != null) {
+            channel.send(PacketDistributor.TRACKING_ENTITY.with(() -> animal), new HungerLevel(animal.getId(), level));
+        }
+    }
+
+    @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+    public static final class Setup {
+        @SubscribeEvent
+        public static void common(FMLCommonSetupEvent event) {
+            event.enqueueWork(MobNetwork::register);
+        }
+    }
+
+    @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+    public static final class Tracking {
+        @SubscribeEvent
+        public static void startTracking(PlayerEvent.StartTracking event) {
+            if (channel != null && event.getEntity() instanceof ServerPlayer player) {
+                AnimalEvents.cap(event.getTarget()).ifPresent(c -> {
+                    if (c.hunger.level() > 0) {
+                        channel.send(PacketDistributor.PLAYER.with(() -> player), new HungerLevel(event.getTarget().getId(), c.hunger.level()));
+                    }
+                });
+            }
+        }
+    }
+}
