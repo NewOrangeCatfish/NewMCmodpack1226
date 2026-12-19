@@ -1,6 +1,12 @@
 {
- "parent": "minecraft:block/cube_all",
+ "parent": "minecraft:block/cube",
  "textures": {
-  "all": "btcf:block/companion_cube"
+  "particle": "btcf:block/companion_cube",
+  "down": "btcf:block/companion_cube",
+  "up": "btcf:block/companion_cube",
+  "east": "btcf:block/companion_cube",
+  "south": "btcf:block/companion_cube",
+  "west": "btcf:block/companion_cube",
+  "north": "btcf:block/companion_cube_front"
  }
 }

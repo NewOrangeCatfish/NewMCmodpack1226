@@ -988,7 +988,20 @@ def main():
         bs = os.path.join(ASSETS, "blockstates", n + ".json")
         item_parent = "btcf:block/" + n
         item_generated = None
-        if k in ("full", "falling", "machine", "leaves"):
+        if n == "companion_cube":
+            # the front (north in the model) shows the face; the block has a 6-way facing (machine/block/CompanionCubeBlock)
+            side = faces["side"]
+            wj(os.path.join(ms, n + ".json"), {"parent": "minecraft:block/cube", "textures": {
+                "particle": side, "down": side, "up": side, "east": side, "south": side, "west": side,
+                "north": "btcf:block/companion_cube_front"}})
+            wj(bs, {"variants": {
+                "facing=north": {"model": "btcf:block/" + n},
+                "facing=east": {"model": "btcf:block/" + n, "y": 90},
+                "facing=south": {"model": "btcf:block/" + n, "y": 180},
+                "facing=west": {"model": "btcf:block/" + n, "y": 270},
+                "facing=up": {"model": "btcf:block/" + n, "x": 270},
+                "facing=down": {"model": "btcf:block/" + n, "x": 90}}})
+        elif k in ("full", "falling", "machine", "leaves"):
             wj(os.path.join(ms, n + ".json"), cube_model(faces))
             wj(bs, {"variants": {"": {"model": "btcf:block/" + n}}})
         elif k == "log":

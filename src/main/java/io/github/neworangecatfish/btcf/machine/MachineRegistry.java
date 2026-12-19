@@ -116,6 +116,8 @@ public final class MachineRegistry {
 
     /** Call once from the mod constructor. */
     public static void register(IEventBus modBus) {
+        io.github.neworangecatfish.btcf.registry.BtcfBlocks.overrideFactory("companion_cube", io.github.neworangecatfish.btcf.machine.block.CompanionCubeBlock::new);
+        io.github.neworangecatfish.btcf.registry.BtcfBlocks.overrideFactory("companion_slab", io.github.neworangecatfish.btcf.machine.block.CompanionSlabBlock::new);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);

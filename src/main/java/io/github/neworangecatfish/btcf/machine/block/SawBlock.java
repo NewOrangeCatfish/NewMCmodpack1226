@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.machine.block;
 
 import io.github.neworangecatfish.btcf.machine.MachineTags;
+import io.github.neworangecatfish.btcf.machine.Sawable;
 import io.github.neworangecatfish.btcf.heat.MechPower;
 import io.github.neworangecatfish.btcf.power.MechanicalConsumerBlock;
 import io.github.neworangecatfish.btcf.recipe.BtcfRecipes;
@@ -57,6 +58,13 @@ public class SawBlock extends MechanicalConsumerBlock {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(FACING, context.getNearestLookingDirection().getOpposite());
+    }
+
+    /** Turntables turn this block around the vertical axis (up and down facings stay). */
+    @SuppressWarnings("deprecation")
+    @Override
+    public BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
@@ -136,7 +144,7 @@ public class SawBlock extends MechanicalConsumerBlock {
 
     private static boolean isSawable(Level level, BlockPos target) {
         BlockState ts = level.getBlockState(target);
-        return !ts.isAir() && (ts.is(MachineTags.BREAKS_SAW) || ts.is(MachineTags.SAW_DROPS_AS_ITEM)
+        return !ts.isAir() && (ts.is(MachineTags.BREAKS_SAW) || ts.getBlock() instanceof Sawable || ts.is(MachineTags.SAW_DROPS_AS_ITEM)
                 || BtcfRecipes.findSaw(level, ts).isPresent());
     }
 
@@ -192,6 +200,10 @@ public class SawBlock extends MechanicalConsumerBlock {
         }
         if (ts.is(MachineTags.BREAKS_SAW)) {
             breakSaw(level, pos);
+            return;
+        }
+        if (ts.getBlock() instanceof Sawable sawable
+                && sawable.onSawed(level, target, ts, pos, state.getValue(FACING))) {
             return;
         }
         Optional<SawRecipe> recipe = BtcfRecipes.findSaw(level, ts);
