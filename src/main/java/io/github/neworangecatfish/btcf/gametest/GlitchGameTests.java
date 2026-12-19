@@ -44,20 +44,42 @@ public class GlitchGameTests {
         helper.succeed();
     }
 
+    /** A real server player with a connection, placed the way the project's other tests do (a bare ServerPlayer leaks and broke unrelated tests, ran). */
+    private static ServerPlayer realPlayer(GameTestHelper h, net.minecraft.network.Connection[] connOut) {
+        var level = h.getLevel();
+        var server = level.getServer();
+        var p = new ServerPlayer(server, level, new GameProfile(UUID.randomUUID(), "btcf-glitch"));
+        var conn = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+        var ch = new io.netty.channel.embedded.EmbeddedChannel();
+        ch.pipeline().addLast("packet_handler", conn);
+        ch.pipeline().fireChannelActive();
+        ch.attr(io.netty.util.AttributeKey.<String>valueOf("fml:netversion")).set("NONE");
+        server.getPlayerList().placeNewPlayer(conn, p);
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        var at = h.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 1.0, 1.5));
+        p.teleportTo(level, at.x, at.y, at.z, 0f, 0f);
+        connOut[0] = conn;
+        return p;
+    }
+
     @GameTest(template = "empty", batch = "glitchCreeper")
     public static void glitchBlastScaresButNeverHurtsOrKicksTheTarget(GameTestHelper helper) {
-        var level = helper.getLevel();
-        ServerPlayer player = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "glitchvictim"));
-        float before = player.getHealth();
-        GlitchCreeper c = helper.spawnWithNoFreeWill(GlitchMobs.GLITCH_CREEPER.get(), POS);
-        List<ServerPlayer> hit = new ArrayList<>();
-        c.sink = (p, seed) -> hit.add(p);
-        c.setTarget(player);
-        c.variantExplode();
-        helper.assertTrue(hit.size() == 1 && hit.get(0) == player, "the target got the scare exactly once");
-        helper.assertTrue(player.getHealth() == before, "health untouched (the original set it to a random value)");
-        helper.assertTrue(!c.isAlive() || c.isRemoved(), "the creeper is gone after the fuse");
-        helper.assertTrue(player.connection == null, "no connection was ever handled, so nothing could be kicked");
+        var conn = new net.minecraft.network.Connection[1];
+        ServerPlayer player = realPlayer(helper, conn);
+        try {
+            float before = player.getHealth();
+            GlitchCreeper c = helper.spawnWithNoFreeWill(GlitchMobs.GLITCH_CREEPER.get(), POS);
+            List<ServerPlayer> hit = new ArrayList<>();
+            c.sink = (p, seed) -> hit.add(p);
+            c.setTarget(player);
+            c.variantExplode();
+            helper.assertTrue(hit.size() == 1 && hit.get(0) == player, "the target got the scare exactly once");
+            helper.assertTrue(player.getHealth() == before, "health untouched (the original set it to a random value)");
+            helper.assertTrue(c.isRemoved(), "the creeper is gone after the fuse");
+            helper.assertTrue(conn[0].isConnected() && !player.hasDisconnected(), "the player is still connected (the original kicked them)");
+        } finally {
+            helper.getLevel().getServer().getPlayerList().remove(player);
+        }
         helper.succeed();
     }
 
