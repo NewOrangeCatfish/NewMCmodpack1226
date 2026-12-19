@@ -66,7 +66,7 @@ done	Iron Age Tab	achievement.btw.craft_chest	Look At All That Space	Obtain a Ch
 done	Iron Age Tab	achievement.btw.find_creeper_oysters	Deez Nuts	Snip an Oyster off a Creeper
 done	Iron Age Tab	achievement.btw.find_diamonds	Diamonds!	Mine some Diamonds
 done	Iron Age Tab	achievement.btw.craft_diamond_ingot	Shiny!	Obtain a Diamond Ingot
-wip	Iron Age Tab	achievement.btw.listen_to_music	Time to Raise Hell	Listen to a music disc
+needs-playtest	Iron Age Tab	achievement.btw.listen_to_music	Time to Raise Hell	Listen to a music disc
 skip	Iron Age Tab	achievement.btw.craft_diamond_pick	Digging Deep	Obtain a Diamond Pickaxe
 needs-playtest	Iron Age Tab	achievement.btw.equip_diamond_armor	Cover Me With Diamonds	Equip a piece of Diamond Armor
 done	Iron Age Tab	achievement.btw.find_obsidian	Ice Bucket Challenge	Obtain a block of Obsidian
@@ -93,8 +93,8 @@ done	Iron Age Tab	achievement.btw.craft_dynamite	With a Laser Beam!	Obtain Dynam
 wip	Iron Age Tab	achievement.btw.redneck_fishing	Yeehaw!	Throw Dynamite into a Lake to get Fish
 skip	Iron Age Tab	achievement.btw.blew_up_with_blasting_oil	Blasted Away	Blow yourself up with Blasting Oil. Oops!
 done	Automation Tab	achievement.btw.craft_piston	Pushover	Obtain a Piston
-wip	Automation Tab	achievement.btw.make_packed_earth	Solid Floating Dirt!	Use a Piston to pack 2 Loose Dirt Blocks into a Packed Earth Block
-wip	Automation Tab	achievement.btw.use_piston_shovel	Shoveling It In	Use a Piston Shovel to pick up a block
+needs-playtest	Automation Tab	achievement.btw.make_packed_earth	Solid Floating Dirt!	Use a Piston to pack 2 Loose Dirt Blocks into a Packed Earth Block
+needs-playtest	Automation Tab	achievement.btw.use_piston_shovel	Shoveling It In	Use a Piston Shovel to pick up a block
 done	Automation Tab	achievement.btw.craft_nether_plant	It's... Alive!	Create new life
 wip	Automation Tab	achievement.btw.fertilize_nether_plant	Nourishing Souls	Fertilize your new creation with a Soul Urn
 wip	Automation Tab	achievement.btw.anger_pigmen_with_plants	It Stinks and They Don't Like It	Anger a zombie pigman by planting Nether Groth or Blood Wood

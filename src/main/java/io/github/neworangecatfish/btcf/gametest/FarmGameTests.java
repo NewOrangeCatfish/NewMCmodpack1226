@@ -431,4 +431,104 @@ public class FarmGameTests {
         h.assertTrue(h.getLevel().getBlockTicks().hasScheduledTick(abs, BtcfBlocks.get("finite_burning_torch")), "placing a crude torch schedules its burn out");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void gourdBurstsAfterALongFall(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, BtcfBlocks.get("fresh_pumpkin"));
+        var level = h.getLevel();
+        var state = level.getBlockState(h.absolutePos(at));
+        var entity = net.minecraft.world.entity.item.FallingBlockEntity.fall(level, h.absolutePos(at.above(5)), state);
+        entity.fallDistance = 20.0F;
+        ((io.github.neworangecatfish.btcf.farm.GourdBlock) state.getBlock()).onLand(level, h.absolutePos(at), state, Blocks.AIR.defaultBlockState(), entity);
+        entity.discard();
+        h.runAfterDelay(2, () -> {
+            h.assertBlock(at, b -> b == Blocks.AIR, "the pumpkin bursts after a 20 block fall");
+            long seeds = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(2)).stream()
+                    .filter(e -> e.getItem().is(net.minecraft.world.item.Items.PUMPKIN_SEEDS)).count();
+            if (seeds != 4) h.fail("expected 4 pumpkin seeds, got " + seeds);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void gourdSurvivesAShortFall(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, BtcfBlocks.get("fresh_pumpkin"));
+        var level = h.getLevel();
+        var state = level.getBlockState(h.absolutePos(at));
+        var entity = net.minecraft.world.entity.item.FallingBlockEntity.fall(level, h.absolutePos(at.above(3)), state);
+        entity.fallDistance = 3.0F;
+        ((io.github.neworangecatfish.btcf.farm.GourdBlock) state.getBlock()).onLand(level, h.absolutePos(at), state, Blocks.AIR.defaultBlockState(), entity);
+        entity.discard();
+        h.assertBlock(at, b -> b == state.getBlock(), "a short fall leaves the pumpkin standing");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void fastArrowBurstsAGourdSlowOneDoesNot(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, BtcfBlocks.get("carved_pumpkin"));
+        var level = h.getLevel();
+        var arrow = new net.minecraft.world.entity.projectile.Arrow(level, h.absolutePos(at).getX() + 0.5, h.absolutePos(at).getY() + 1.5, h.absolutePos(at).getZ() + 0.5);
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(at)), net.minecraft.core.Direction.UP, h.absolutePos(at), false);
+        arrow.setDeltaMovement(0, -0.5, 0);
+        new io.github.neworangecatfish.btcf.farm.GourdEvents().onArrow(new net.minecraftforge.event.entity.ProjectileImpactEvent(arrow, hit));
+        h.assertBlock(at, b -> b == BtcfBlocks.get("carved_pumpkin"), "a slow arrow (speed 0.5) leaves it");
+        arrow.setDeltaMovement(0, -3.0, 0);
+        new io.github.neworangecatfish.btcf.farm.GourdEvents().onArrow(new net.minecraftforge.event.entity.ProjectileImpactEvent(arrow, hit));
+        h.assertBlock(at, b -> b == Blocks.AIR, "a fast arrow (speed 3) bursts it");
+        h.succeed();
+    }
+
+    private static BlockState snow(int layers) {
+        return Blocks.SNOW.defaultBlockState().setValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS, layers);
+    }
+
+    @GameTest(template = "empty")
+    public static void snowDropsSnowballsByLayers(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        for (int layers = 1; layers <= 8; layers++) {
+            var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(h.getLevel())
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(at)))
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, ItemStack.EMPTY);
+            int n = snow(layers).getDrops(params).stream().filter(st -> st.is(net.minecraft.world.item.Items.SNOWBALL)).mapToInt(ItemStack::getCount).sum();
+            int want = io.github.neworangecatfish.btcf.snow.SnowRules.snowballs(layers);
+            if (n != want) h.fail("layers " + layers + ": expected " + want + " snowballs, got " + n);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void shovelTakesOneSnowLayerAtATime(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, snow(3));
+        var player = h.makeMockPlayer();
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.IRON_SHOVEL));
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(at)), net.minecraft.core.Direction.UP, h.absolutePos(at), false);
+        var ev = new net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock(player, net.minecraft.world.InteractionHand.MAIN_HAND, h.absolutePos(at), hit);
+        new io.github.neworangecatfish.btcf.snow.SnowEvents().onShovel(ev);
+        h.assertBlockState(at, st -> st.getValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS) == 2, () -> "one layer gone");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void deepSnowSlowsWalkers(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, snow(7));
+        var pig = h.spawn(net.minecraft.world.entity.EntityType.PIG, at);
+        pig.setOnGround(true);
+        pig.setDeltaMovement(1.0, 0.0, 0.0);
+        new io.github.neworangecatfish.btcf.snow.SnowEvents().onTick(new net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent(pig));
+        double x = pig.getDeltaMovement().x;
+        if (Math.abs(x - 0.85) > 1e-6) h.fail("expected 0.85, got " + x);
+        h.succeed();
+    }
 }

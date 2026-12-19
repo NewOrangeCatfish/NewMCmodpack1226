@@ -174,17 +174,19 @@ public class LocatorGameTests {
     }
 
     @GameTest(template = "arena", batch = "locator")
-    public static void soulSandPileInTheOverworldOnlyHovers(GameTestHelper h) {
+    public static void soulSandPileInTheOverworldPointsAtTheNearestHardcoreSpawn(GameTestHelper h) {
         ServerPlayer p = player(h, 6000);
+        // the spawn point list is shared by the whole test world; this point is the nearest one to a player at x 6000
+        io.github.neworangecatfish.btcf.endgame.pile.SpawnLocations.get(h.getLevel().getServer()).addIfNew(new BlockPos(6040, 64, 0));
         PileTargets.set(fake(List.of(), List.of(), Optional.of(new BlockPos(6100, 64, 0)), Optional.empty()));
         try {
             Item item = BtcfItems.get("soul_sand_pile");
             p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item, 1));
             item.use(h.getLevel(), p, InteractionHand.MAIN_HAND);
             var mine = PileTracers.snapshot().stream().filter(t -> Math.abs(t.flight().x - 6000) < 2.0).toList();
-            h.assertTrue(mine.size() == 1, "one hovering trail");
+            h.assertTrue(mine.size() == 1, "one trail");
             PileFlight f = mine.get(0).flight();
-            h.assertTrue(Math.abs(f.tx - 6000) < 1e-6, "no target in the overworld, target is the player");
+            h.assertTrue(f.tx > 6000 && f.tx <= 6040, "heads toward the spawn point at x 6040, target " + f.tx);
         } finally {
             PileTargets.set(null);
         }

@@ -36,6 +36,10 @@ public final class FarmSetup {
         BtcfItems.overrideFactory("hemp_seeds", p -> new ItemNameBlockItem(BtcfBlocks.get("hemp_roots"), p));
         BtcfItems.overrideFactory("wheat_seeds", p -> new ItemNameBlockItem(BtcfBlocks.get("wheat_crop"), p));
         BtcfItems.overrideFactory("carrot_seeds", p -> new ItemNameBlockItem(BtcfBlocks.get("carrot_crop"), p));
+        BtcfBlocks.overrideFactory("fresh_pumpkin", p -> new GourdBlock(p, () -> net.minecraft.world.item.Items.PUMPKIN_SEEDS, 4));
+        BtcfBlocks.overrideFactory("carved_pumpkin", p -> new GourdBlock(p, () -> net.minecraft.world.item.Items.PUMPKIN_SEEDS, 4));
+        MinecraftForge.EVENT_BUS.register(new GourdEvents());
+        MinecraftForge.EVENT_BUS.register(new io.github.neworangecatfish.btcf.snow.SnowEvents());
         MinecraftForge.EVENT_BUS.register(new FarmSetup());
         MinecraftForge.EVENT_BUS.register(new Fertilizer());
     }
