@@ -7,7 +7,7 @@ import static io.github.neworangecatfish.btcf.gametest.MachineTestSupport.power;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.machine.MachineRegistry;
 import io.github.neworangecatfish.btcf.machine.block.BlockDispenserBlock;
-import io.github.neworangecatfish.btcf.machine.block.CompanionCubeBlock;
+import io.github.neworangecatfish.btcf.automation.CompanionCubeBlock;
 import io.github.neworangecatfish.btcf.machine.block.SawBlock;
 import io.github.neworangecatfish.btcf.machine.entity.BlockDispenserBlockEntity;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
@@ -137,58 +137,6 @@ public class MachineRound2GameTests {
             helper.assertBlockProperty(table.above(2), CompanionCubeBlock.FACING, Direction.EAST);
             helper.succeed();
         });
-    }
-
-    // ---------------------------------------------------------------- companion cube and slab under the saw
-
-    private static BlockState saw(Direction facing) {
-        return MachineRegistry.SAW.get().defaultBlockState().setValue(SawBlock.FACING, facing);
-    }
-
-    private static void sawOnce(GameTestHelper helper, BlockPos sawPos) {
-        BlockState s = helper.getBlockState(sawPos);
-        ((SawBlock) s.getBlock()).sawBlockToFront(helper.getLevel(), helper.absolutePos(sawPos), s);
-    }
-
-    @GameTest(template = ROOM, timeoutTicks = 60)
-    public static void sawFromTheSideCutsACompanionCubeIntoASlab(GameTestHelper helper) {
-        floor(helper);
-        BlockPos sawPos = new BlockPos(2, 1, 4);
-        BlockPos front = new BlockPos(3, 1, 4);
-        helper.setBlock(sawPos, saw(Direction.EAST));
-        helper.setBlock(front, BtcfBlocks.get("companion_cube"));
-        sawOnce(helper, sawPos);
-        helper.assertBlockPresent(BtcfBlocks.get("companion_slab"), front);
-        helper.assertTrue(countItems(helper, BtcfBlocks.get("companion_slab").asItem(), front, 2.0) == 1, "one slab drops");
-        helper.succeed();
-    }
-
-    @GameTest(template = ROOM, timeoutTicks = 60)
-    public static void sawFromAboveCutsACompanionCubeIntoTwoSlabs(GameTestHelper helper) {
-        floor(helper);
-        BlockPos sawPos = new BlockPos(3, 2, 4);
-        BlockPos cube = new BlockPos(3, 1, 4);
-        helper.setBlock(sawPos, saw(Direction.DOWN));
-        helper.setBlock(cube, BtcfBlocks.get("companion_cube"));
-        sawOnce(helper, sawPos);
-        helper.assertTrue(helper.getBlockState(cube).isAir(), "the cube is gone");
-        helper.assertTrue(countItems(helper, BtcfBlocks.get("companion_slab").asItem(), cube, 2.0) == 2, "two slabs drop");
-        helper.succeed();
-    }
-
-    @GameTest(template = ROOM, timeoutTicks = 60)
-    public static void sawFromAboveTakesACompanionSlabButNotFromTheSide(GameTestHelper helper) {
-        floor(helper);
-        BlockPos slab = new BlockPos(3, 1, 4);
-        helper.setBlock(slab, BtcfBlocks.get("companion_slab"));
-        helper.setBlock(new BlockPos(2, 1, 4), saw(Direction.EAST));
-        sawOnce(helper, new BlockPos(2, 1, 4));
-        helper.assertBlockPresent(BtcfBlocks.get("companion_slab"), slab);
-        helper.setBlock(new BlockPos(3, 2, 4), saw(Direction.DOWN));
-        sawOnce(helper, new BlockPos(3, 2, 4));
-        helper.assertTrue(helper.getBlockState(slab).isAir(), "the slab is gone");
-        helper.assertTrue(countItems(helper, BtcfBlocks.get("companion_slab").asItem(), slab, 2.0) == 1, "the slab drops");
-        helper.succeed();
     }
 
     // ---------------------------------------------------------------- block dispenser

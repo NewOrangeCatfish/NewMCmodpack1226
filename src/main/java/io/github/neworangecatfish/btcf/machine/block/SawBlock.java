@@ -1,7 +1,6 @@
 package io.github.neworangecatfish.btcf.machine.block;
 
 import io.github.neworangecatfish.btcf.machine.MachineTags;
-import io.github.neworangecatfish.btcf.machine.Sawable;
 import io.github.neworangecatfish.btcf.heat.MechPower;
 import io.github.neworangecatfish.btcf.power.MechanicalConsumerBlock;
 import io.github.neworangecatfish.btcf.recipe.BtcfRecipes;
@@ -137,14 +136,17 @@ public class SawBlock extends MechanicalConsumerBlock {
         if (level.isClientSide || !state.getValue(POWERED) || level.getBlockTicks().hasScheduledTick(pos, this)) {
             return;
         }
-        if (isSawable(level, pos.relative(state.getValue(FACING)))) {
+        if (isSawable(level, pos.relative(state.getValue(FACING)), pos, state.getValue(FACING))) {
             level.scheduleTick(pos, this, SAW_TICKS_BASE + level.random.nextInt(SAW_TICKS_RANDOM));
         }
     }
 
-    private static boolean isSawable(Level level, BlockPos target) {
+    private static boolean isSawable(Level level, BlockPos target, BlockPos sawPos, net.minecraft.core.Direction sawFacing) {
         BlockState ts = level.getBlockState(target);
-        return !ts.isAir() && (ts.is(MachineTags.BREAKS_SAW) || ts.getBlock() instanceof Sawable || ts.is(MachineTags.SAW_DROPS_AS_ITEM)
+        if (ts.getBlock() instanceof io.github.neworangecatfish.btcf.machine.Sawable sw) {
+            return sw.sawedBy(level, target, ts, sawPos, sawFacing, true);
+        }
+        return !ts.isAir() && (ts.is(MachineTags.BREAKS_SAW) || ts.is(MachineTags.SAW_DROPS_AS_ITEM)
                 || BtcfRecipes.findSaw(level, ts).isPresent());
     }
 
@@ -202,8 +204,8 @@ public class SawBlock extends MechanicalConsumerBlock {
             breakSaw(level, pos);
             return;
         }
-        if (ts.getBlock() instanceof Sawable sawable
-                && sawable.onSawed(level, target, ts, pos, state.getValue(FACING))) {
+        if (ts.getBlock() instanceof io.github.neworangecatfish.btcf.machine.Sawable sw) {
+            sw.sawedBy(level, target, ts, pos, state.getValue(FACING), false);
             return;
         }
         Optional<SawRecipe> recipe = BtcfRecipes.findSaw(level, ts);

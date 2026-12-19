@@ -2,18 +2,14 @@ package io.github.neworangecatfish.btcf.machine;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * A block that decides itself what a saw does to it (BTW's {@code onBlockSawed}). The saw asks this before it looks at
- * recipes and tags. Return true if the saw cut something.
- */
+/** A block with its own rule for what a powered saw does to it (BTW onBlockSawed), instead of a saw recipe. */
 public interface Sawable {
     /**
-     * @param pos      the block being sawn
-     * @param sawPos   the saw block
-     * @param sawFacing the direction the blade points (the saw's FACING)
+     * The saw at {@code sawPos} (blade pointing {@code sawFacing}) cuts this block. With {@code simulate} true nothing happens
+     * and the result tells whether a cut would do anything; otherwise the cut is made and the result tells whether it did.
      */
-    boolean onSawed(ServerLevel level, BlockPos pos, BlockState state, BlockPos sawPos, Direction sawFacing);
+    boolean sawedBy(Level level, BlockPos pos, BlockState state, BlockPos sawPos, Direction sawFacing, boolean simulate);
 }

@@ -1,12 +1,77 @@
 {
- "parent": "minecraft:block/cube",
  "textures": {
-  "particle": "btcf:block/companion_cube",
-  "down": "btcf:block/companion_cube",
-  "up": "btcf:block/companion_cube",
-  "east": "btcf:block/companion_cube",
-  "south": "btcf:block/companion_cube",
-  "west": "btcf:block/companion_cube",
-  "north": "btcf:block/companion_cube_front"
- }
+  "side": "btcf:block/companion_cube",
+  "front": "btcf:block/companion_cube_front",
+  "particle": "btcf:block/companion_cube"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#side"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#side"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#side"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#side"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#side"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#front"
+    }
+   }
+  }
+ ]
 }
