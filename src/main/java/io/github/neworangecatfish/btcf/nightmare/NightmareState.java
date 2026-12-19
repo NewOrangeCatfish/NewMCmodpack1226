@@ -91,6 +91,24 @@ public final class NightmareState {
         return f != null ? f : BtcfConfig.nightmareTotalEclipse();
     }
 
+    private static volatile Boolean forcedStormy;
+    private static volatile Boolean forcedNoHit;
+
+    public static boolean darkStormyNight() {
+        Boolean f = forcedStormy;
+        return f != null ? f : BtcfConfig.nightmareDarkStormyNight();
+    }
+
+    public static boolean noHit() {
+        Boolean f = forcedNoHit;
+        return f != null ? f : BtcfConfig.nightmareNoHit();
+    }
+
+    public static void forceChallenges2(Boolean darkStormy, Boolean noHit) {
+        forcedStormy = darkStormy;
+        forcedNoHit = noHit;
+    }
+
     public static void forceQol(Boolean perfect, Boolean armor, Boolean totalEclipse) {
         forcedPerfect = perfect;
         forcedArmor = armor;

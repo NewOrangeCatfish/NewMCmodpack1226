@@ -213,4 +213,14 @@ public final class NightmareRules {
 
     /** Dragon death replaces every Enderman inside this box (width, height, depth). */
     public static final int[] DRAGON_DEATH_BOX = {200, 150, 200};
+
+    /** Until this day time Nightmare Mode keeps the sky dry (unless Dark Stormy Night is on or cheats are allowed). */
+    public static final long DRY_SKY_UNTIL = 140000L;
+
+    public static boolean rainAllowed(boolean darkStormyNight, boolean commandsAllowed, long dayTime) {
+        return darkStormyNight || commandsAllowed || dayTime >= DRY_SKY_UNTIL;
+    }
+
+    /** NoHit challenge: a player has half a heart. */
+    public static final double NO_HIT_MAX_HEALTH = 1.0;
 }

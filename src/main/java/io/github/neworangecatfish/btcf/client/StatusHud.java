@@ -39,6 +39,11 @@ public final class StatusHud {
         return nightmare;
     }
 
+    /** Whether a Blood Moon is on (synced by the HUD packet). */
+    public static boolean bloodMoonOn() {
+        return nightmare && bloodMoon;
+    }
+
     public static void setNightmare(boolean on, int st, boolean blood) {
         nightmare = on;
         stage = st;

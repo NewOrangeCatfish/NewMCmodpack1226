@@ -39,6 +39,7 @@ public class NightmareGameTests {
         NightmareState.skeletonVariantsEnabled = true;
         NightmareState.forceMoreVariants(null);
         NightmareState.forceChallenges(null, null);
+        NightmareState.forceChallenges2(null, null);
         NightmareState.forceQol(null, null, null);
         NightmareState.forceMobRegen(null);
         NightmareState.forceEnabled(null);
@@ -1155,6 +1156,23 @@ public class NightmareGameTests {
                 }
             }
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void noHitPlayerHasHalfAHeart(GameTestHelper helper) {
+        off();
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        double before = p.getMaxHealth();
+        NightmareEvents.applyNoHit(p);
+        helper.assertTrue(p.getMaxHealth() == before, "off: unchanged");
+        NightmareState.forceEnabled(true);
+        NightmareState.forceChallenges2(null, true);
+        NightmareEvents.applyNoHit(p);
+        double after = p.getMaxHealth();
+        float hp = p.getHealth();
+        off();
+        helper.assertTrue(after == 1.0 && hp == 1.0F, "NoHit: half a heart, max " + after + " health " + hp);
         helper.succeed();
     }
 }
