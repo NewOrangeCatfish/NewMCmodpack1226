@@ -641,12 +641,11 @@ public class FarmGameTests {
         h.setBlock(at.below(), Blocks.STONE);
         h.setBlock(at, BtcfBlocks.get("infested_cobbled_deepslate"));
         h.getLevel().destroyBlock(h.absolutePos(at), true);
-        h.runAfterDelay(5, () -> {
-            long n = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Silverfish.class,
-                    new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(3)).size();
-            if (n < 1) h.fail("no silverfish came out");
-            h.succeed();
-        });
+        // check at once: the silverfish is added in this tick (a peaceful world would remove it on its first tick)
+        long n = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Silverfish.class,
+                new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(3)).size();
+        if (n < 1) h.fail("no silverfish came out");
+        h.succeed();
     }
 
     @GameTest(template = "empty")
