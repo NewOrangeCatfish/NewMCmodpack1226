@@ -189,4 +189,20 @@ public class AdvancementGameTests {
         helper.assertTrue(done(p, server, "btcf:getting_started/bait_fishing_rod"), "baited rod crafted: achievement done");
         helper.succeed();
     }
+
+    /** block_converted: finishing a work stump with an iron chisel fires the event with the block and finished facts. */
+    @GameTest(template = "empty")
+    public static void workStumpFinishFiresHook(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer p = newPlayer(helper);
+        var pos = helper.absolutePos(new net.minecraft.core.BlockPos(2, 2, 2));
+        var state = io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("work_stump").defaultBlockState()
+                .setValue(io.github.neworangecatfish.btcf.log.WorkStumpBlock.FINISHED, false);
+        helper.getLevel().setBlock(pos, state, 3);
+        award(p, server, "btcf:getting_started/craft_iron_chisel");
+        ItemStack chisel = new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation("btcf:iron_chisel")));
+        io.github.neworangecatfish.btcf.log.LogChewing.workStump(helper.getLevel(), pos, state, chisel, p);
+        helper.assertTrue(done(p, server, "btcf:getting_started/make_work_stump"), "make_work_stump done after finishing a work stump");
+        helper.succeed();
+    }
 }
