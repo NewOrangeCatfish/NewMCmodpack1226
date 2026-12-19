@@ -51,6 +51,11 @@ public final class WoolShapedRecipe implements CraftingRecipe, JsonGridSerialize
         this.inner = RecipeSerializer.SHAPED_RECIPE.fromJson(id, json);
     }
 
+    /** The vanilla shaped recipe this one wraps (shape, ingredients, result), for recipe viewers. */
+    public CraftingRecipe inner() {
+        return inner;
+    }
+
     public Mode mode() {
         return mode;
     }

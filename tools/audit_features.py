@@ -1,0 +1,633 @@
+#!/usr/bin/env python3
+"""Feature audit: sets the status column of docs/features/*.tsv from what is on this branch, and writes docs/GAPS.md.
+
+Usage: python3 -I tools/audit_features.py            rewrite the tables and docs/GAPS.md
+       python3 -I tools/audit_features.py --check    exit 1 if they are out of date (no work/ needed, CI can run it)
+
+Evidence it reads (all committed): src/main/resources/btcf_registry/{blocks,items,external}.json (what the registry
+generator and the other threads register), assets/btcf/lang/en_us.json, data/btcf/advancements, data/blocks.json and
+data/items.json (the BTW records), and the Java sources (event hooks, overrideFactory calls).
+
+Status words (see docs/GAPS.md):
+  done              registered, and a headless test covers it (registry GameTests place every block and check its stats;
+                    advancement GameTests load every file and run the trigger path)
+  needs-playtest    implemented by an owner thread with GameTests, but looks and feel need a human in a client
+  wip               registered or partly built, BTW behaviour not complete (placeholder machine, special drops, no hook)
+  missing           nothing registered or written for it
+  ported-differently  a vanilla 1.20.1 block or a different design replaces it (reason in the table notes)
+  skip              unused in BTW itself
+A status a thread attested (`done`, `needs-playtest`, `ported-differently`, `skip`) is kept; `todo` and `wip` rows are
+recomputed from the evidence, and a kept `done` with nothing registered is reported as a contradiction. The rules are heuristics where marked (inferred); each rule is one small function below.
+"""
+import csv
+import glob
+import json
+import os
+import re
+import sys
+from collections import Counter, OrderedDict, defaultdict
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RES = os.path.join(ROOT, "src", "main", "resources")
+FEAT = os.path.join(ROOT, "docs", "features")
+CHECK = "--check" in sys.argv
+
+
+def jload(p):
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def snake(n):
+    n = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", n)
+    n = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", n)
+    return n.lower()
+
+
+# ---------------------------------------------------------------- evidence
+lang = jload(os.path.join(RES, "assets", "btcf", "lang", "en_us.json"))
+spec_b = jload(os.path.join(RES, "btcf_registry", "blocks.json"))
+spec_i = jload(os.path.join(RES, "btcf_registry", "items.json"))
+ext = jload(os.path.join(RES, "btcf_registry", "external.json"))
+rec_b = {r["name"]: r for r in jload(os.path.join(ROOT, "data", "blocks.json"))["blocks"]}
+rec_i = {r["name"]: r for r in jload(os.path.join(ROOT, "data", "items.json"))["items"]}
+
+JAVA = ""
+for dp, _, fs in os.walk(os.path.join(ROOT, "src", "main", "java")):
+    for fn in fs:
+        if fn.endswith(".java") and "gametest" not in dp:
+            with open(os.path.join(dp, fn), encoding="utf-8") as f:
+                JAVA += f.read() + "\n"
+OVERRIDDEN = set(re.findall(r'overrideFactory\(\s*"([a-z0-9_]+)"', JAVA))
+FIRED = set(re.findall(r'fire\w*\([^"\n]*?"([a-z_]+)"', JAVA))
+
+blocks_by_name = {b["name"]: b for b in spec_b["blocks"]}
+blocks_by_bw = defaultdict(list)
+for b in spec_b["blocks"]:
+    if b.get("bw"):
+        blocks_by_bw[b["bw"]].append(b)
+ext_blocks = {e["bw"]: e for e in ext["blocks"] if e.get("bw")}
+ext_items = {e["bw"]: e for e in ext["items"] if e.get("bw")}
+ext_block_ids = {e["id"] for e in ext["blocks"]}
+skipped_bw = {s["bw"]: s["reason"] for s in spec_b.get("skipped_vanilla_overrides", [])}
+merged_bw = {s["bw"]: s["reason"] for s in spec_b.get("merged_double_slabs", [])}
+dropped_bw = set(spec_b.get("dropped_records_decision_4", []))
+items_by_name = {i["name"]: i for i in spec_i["items"]}
+items_by_bw = defaultdict(list)
+for i in spec_i["items"]:
+    if i.get("bw"):
+        items_by_bw[i["bw"]].append(i)
+
+disp_blocks = defaultdict(list)
+for b in spec_b["blocks"]:
+    disp_blocks[norm(b["display"])].append(b)
+for k, v in lang.items():
+    if k.startswith("block.btcf.") and k[len("block.btcf."):] in blocks_by_name:
+        disp_blocks[norm(v)].append(blocks_by_name[k[len("block.btcf."):]])
+disp_items = defaultdict(list)
+for i in spec_i["items"]:
+    disp_items[norm(i["display"])].append(i)
+for k, v in lang.items():
+    if k.startswith("item.btcf.") and k[len("item.btcf."):] in items_by_name:
+        disp_items[norm(v)].append(items_by_name[k[len("item.btcf."):]])
+
+# BTW record -> translation key, and back
+tk_to_recs = defaultdict(list)
+for n, r in rec_b.items():
+    tk = r["properties"].get("translation_key")
+    if isinstance(tk, str):
+        tk_to_recs[tk].append(n)
+tk_to_irecs = defaultdict(list)
+for n, r in rec_i.items():
+    tk = r["properties"].get("translation_key")
+    if isinstance(tk, str):
+        tk_to_irecs[tk].append(n)
+
+SPECIAL_DROPS = {"dropComponentItemsOnBadBreak", "explode", "dropSeeds", "convertBlock", "getTorchStack"}
+GENERIC_ITEM_CLASSES = {"class_1069", "FoodItem", "PlaceAsBlockItem", "SoupItem", "SeedItem", "MushroomItem", "FoulFoodItem",
+                        "RawWolfChopItem", "CookedWolfChopItem", "PickaxeItemSteel", "ShovelItemSteel", "HoeItemSteel",
+                        "SwordItemSteel", "BattleAxeItem"}
+
+
+def display_variants(disp, section):
+    """Names our registry may use for a BTW display name. BTW CE calls the deep strata layer Blackstone; here it is
+    `deep_strata_*` (Decision 4 keeps vanilla deepslate for the middle layer, so Deepslate names match as they are)."""
+    out = [disp]
+    d = disp
+    for a, b in (("Mossy Cobbled Blackstone", "Deep Strata Mossy Cobblestone"), ("Cobbled Blackstone", "Deep Strata Cobblestone"),
+                 ("Mossy Blackstone Bricks", "Deep Strata Mossy Stone Bricks"), ("Cracked Blackstone Bricks", "Deep Strata Cracked Stone Bricks"),
+                 ("Chiseled Blackstone Bricks", "Deep Strata Chiseled Stone Bricks"), ("Blackstone Bricks", "Deep Strata Stone Bricks"),
+                 ("Blackstone Brick", "Deep Strata Stone Brick"), ("Blackstone", "Deep Strata Stone")):
+        if a in d:
+            d = d.replace(a, b)
+            break
+    out.append(d)
+    if section == "BTW Complex Blocks" and d.endswith(" Wall"):
+        out.append(d[:-5] + " Decorative Wall")
+    if d.startswith("Loose "):
+        out.append(d.replace("Loose ", "Loose ", 1))
+    return out
+
+
+# 1.20.1 block names that BTW's "Vanilla Blocks Renamed" section repeats unchanged (vanilla provides the block)
+VANILLA_SAME = {"Stone", "Ice", "Nether Portal", "Cobblestone", "Mossy Cobblestone", "Stone Bricks", "Mossy Stone Bricks",
+                "Cracked Stone Bricks", "Chiseled Stone Bricks", "Chiseled Quartz", "Quartz Block", "Quartz Pillar",
+                "Quartz Stairs", "Deepslate", "Cobbled Deepslate", "Deepslate Bricks", "Cracked Deepslate Bricks",
+                "Chiseled Deepslate Bricks", "Blackstone", "Natural Ice"}
+# BTW strata blocks that vanilla 1.20.1 has (the recipes already use them, tools/recipes/idmap.py MID_STRATA_TO_DEEPSLATE)
+VANILLA_EQUIV = {"Cobblestone Stairs", "Stone Brick Stairs", "Cobbled Deepslate Stairs", "Deepslate Brick Stairs",
+                 "Deepslate Stairs", "Deepslate Wall"}
+UMBRELLA = {"Moulding And Decorative", "Siding And Corner"}
+
+
+def block_status(b):
+    """Status of one registered spec block."""
+    rec = rec_b.get(b.get("bw") or "")
+    drops = (rec or {}).get("drops") or {}
+    if b["kind"] == "machine" and b["name"] not in OVERRIDDEN:
+        return "wip", "placeholder machine block (plain full block)"
+    if SPECIAL_DROPS & set(drops):
+        return "wip", "BTW drop rule not ported"
+    if b.get("variants_todo"):
+        return "wip", "metadata subtypes not expanded"
+    return "done", ""
+
+
+def item_status(i):
+    rec = rec_i.get(i.get("bw") or "")
+    cls = (rec or {}).get("class", "")
+    if i.get("todo"):
+        return "wip", "spec todo"
+    if cls and cls not in GENERIC_ITEM_CLASSES and not cls.startswith("ArmorItem") and not cls.startswith("class_"):
+        return "wip", "BTW item behaviour (%s) not ported" % cls
+    return "done", ""
+
+
+def worst(sts):
+    order = ["missing", "wip", "needs-playtest", "done", "ported-differently", "skip"]
+    return min(sts, key=lambda s: order.index(s[0]))
+
+
+def record_block_status(bw):
+    """Status of a BTW block record by its name."""
+    if bw in ext_blocks:
+        return "needs-playtest", "implemented by the %s thread (GameTests, not seen in a client)" % ext_blocks[bw]["owner"], True
+    if bw in skipped_bw:
+        return "ported-differently", skipped_bw[bw], True
+    if bw in merged_bw:
+        return "ported-differently", merged_bw[bw], True
+    if bw in dropped_bw:
+        return "ported-differently", "Decision 4: vanilla deepslate replaces the mid strata layer", True
+    if bw in blocks_by_bw:
+        s = worst([block_status(b) for b in blocks_by_bw[bw]])
+        return s[0], s[1], True
+    return "missing", "", False
+
+
+def record_item_status(iw):
+    if iw in ext_items:
+        return "needs-playtest", "implemented by the %s thread (GameTests, not seen in a client)" % ext_items[iw]["owner"], True
+    if iw in items_by_bw:
+        s = worst([item_status(i) for i in items_by_bw[iw]])
+        return s[0], s[1], True
+    return "missing", "", False
+
+
+# ---------------------------------------------------------------- owners and milestones
+POWER = re.compile(r"axle|gear|crank|pulley|platform|anchor|windmill|wind_mill|water_?wheel|clutch|mechanical|rope|"
+                   r"power|belt|screw|hemp.*(mill)|detector|sail|windmill", re.I)
+MACHINE = re.compile(r"mill ?stone|millstone|saw|turntable|hopper|loom|piston|dispenser|filter|cistern|vessel|"
+                     r"pump|bulk|packing|crafting ?manager", re.I)
+COOK = re.compile(r"kiln|oven|campfire|cauldron|crucible|hibachi|bellows|fire|brick|cook|stoked|kindling|food|bread|"
+                  r"cake|meat|stew|soup|cooked|raw|chop|dough|batter|pie|cookie|sandwich|potato|carrot|mushroom|"
+                  r"hemp|flour|wheat|seed|farmland|planter|crop|weed|sapling", re.I)
+END = re.compile(r"soulforge|steel|beacon|infernal|enchant|nether|end|ender|hellfire|brimstone|dragon|wither|ghast|"
+                 r"soul|skull|scroll|arcane|totem|hell|blaze|pigmen|groth|netherrack|obsidian|dynamite|blasting", re.I)
+MOBS = re.compile(r"mob|entity|villager|trade|spider|wolf|squid|zombie|skeleton|creeper|animal|chicken|cow|sheep|pig|"
+                  r"horse|bat|witch|dire|jungle|hunger", re.I)
+WORLD = re.compile(r"world|tree|strata|biome|structure|generat|ore|spawn|fortress|chunk|feature", re.I)
+VANILLA = re.compile(r"vanilla|renamed|tile\.[a-z]+\.name$", re.I)
+
+
+def owner_for(name, group="", section="", package=""):
+    n = "%s %s %s" % (name, package, section)
+    if section.startswith("Vanilla"):
+        return "vanilla-changes"
+    if re.search(r"stairs|slab|siding|corner|moulding|column|pedestal|\btable\b|bench|\bwall\b|infested|cobble|stone bricks?|"
+                 r"deep ?slate|blackstone|bricks$", name, re.I) and not re.search(r"kiln|oven|hibachi|cauldron|crucible|soulforge", name, re.I):
+        return "blocks"
+    if re.search(r"client|render|gui|particle|texture|model", package):
+        return "extras"
+    if re.search(r"world|tree|structure|feature", package) or (WORLD.search(name) and not re.search(r"ore chunk", name, re.I)):
+        return "worldgen"
+    if MOBS.search(package) or (group == "mobs-world"):
+        return "mobs"
+    if END.search(n) or group == "nether-end-magic":
+        return "endgame"
+    if POWER.search(n) or group == "mechanical-power":
+        return "power"
+    if MACHINE.search(n):
+        return "machines"
+    if COOK.search(n) or group == "farming-food":
+        return "cooking"
+    if group in ("building-aesthetic", "tools-weapons-armor", "materials-metals"):
+        return "blocks"
+    if group == "machines-processing":
+        return "machines"
+    return "extras"
+
+
+def milestone_for(owner, name="", group=""):
+    if owner == "vanilla-changes":
+        return "M1"
+    if owner == "cooking":
+        return "M3"
+    if owner == "power" or owner == "machines":
+        return "M4"
+    if owner == "endgame":
+        return "M5"
+    if owner == "extras" and re.search(r"gui|render|texture|sound|client|particle", name, re.I):
+        return "M7"
+    if owner in ("mobs", "worldgen", "extras", "blocks"):
+        return "M6"
+    return "M6"
+
+
+# ---------------------------------------------------------------- the tables
+def read_tsv(name):
+    with open(os.path.join(FEAT, name), encoding="utf-8", newline="") as f:
+        lines = f.read().split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    rows = [ln.split("\t") for ln in lines]
+    return rows[0], rows[1:]
+
+
+def tsv_text(head, rows):
+    return "\n".join("\t".join(r) for r in [head] + rows) + "\n"
+
+
+GAPS = []     # (milestone, owner, table, name, status, note)
+STATS = defaultdict(Counter)
+CONTRA = []
+OUT = OrderedDict()
+
+
+def set_status(table, rows, idx_status, new, note, name, owner, group_note=None):
+    old = rows[idx_status]
+    final = old if old not in ("todo", "wip") else new
+    if old == "done" and new == "missing":
+        CONTRA.append("%s: %s is `done` but nothing is registered for it" % (table, name))
+    rows[idx_status] = final
+    STATS[table][final] += 1
+    if final in ("missing", "wip"):
+        GAPS.append((milestone_for(owner, name), owner, table, name, final, note))
+
+
+def audit_blocks():
+    head, rows = read_tsv("blocks.tsv")
+    for r in rows:
+        status, section, key, disp, group = r[:5]
+        m = re.match(r"tile\.(.+?)(?:\.(.+))?\.name$", key)
+        tk = m.group(1) if m else ""
+        owner = owner_for(disp, group, section)
+        new, note, found = "missing", "", False
+        cands = [b for v in display_variants(disp, section) for b in disp_blocks.get(norm(v), [])]
+        if disp in UMBRELLA:
+            new, note, found = "ported-differently", "umbrella lang name of a metadata block; each part has its own row", True
+        elif disp in VANILLA_EQUIV:
+            new, note, found = "ported-differently", "vanilla 1.20.1 block (deepslate or stone family) is used instead", True
+        elif section.startswith("Vanilla") and disp in VANILLA_SAME:
+            new, note, found = "ported-differently", "vanilla 1.20.1 has this block under the same name", True
+        elif cands:
+            s = worst([block_status(b) for b in cands])
+            new, note, found = s[0], s[1], True
+        if not found:
+            ext_hit = [bw for bw in tk_to_recs.get(tk, []) if bw in ext_blocks]
+            if ext_hit:
+                new, note, found = "needs-playtest", "implemented by the %s thread" % ext_blocks[ext_hit[0]]["owner"], True
+        if not found:
+            sts = [record_block_status(bw) for bw in tk_to_recs.get(tk, [])]
+            sts = [s for s in sts if s[2]]
+            if sts:
+                new, note, found = worst(sts)[0], worst(sts)[1], True
+        if not found and section.startswith("Vanilla"):
+            new, note = "missing", "lang rename of a vanilla block: our lang has no block.minecraft.* overrides"
+        if not found and not note:
+            note = "no block registered"
+        set_status("blocks", r, 0, new, note, disp, owner)
+    OUT["blocks.tsv"] = (head, rows)
+
+
+def audit_items():
+    head, rows = read_tsv("items.tsv")
+    for r in rows:
+        status, section, key, disp, group = r[:5]
+        m = re.match(r"item\.(.+?)(?:\.(.+))?\.name$", key)
+        tk = m.group(1) if m else ""
+        owner = owner_for(disp, group, section)
+        new, note = "missing", "no item registered"
+        cands = disp_items.get(norm(disp), [])
+        if cands:
+            s = worst([item_status(i) for i in cands])
+            new, note = s
+        else:
+            sts = [record_item_status(iw) for iw in tk_to_irecs.get(tk, [])]
+            sts = [s for s in sts if s[2]]
+            if sts:
+                new, note = worst(sts)[0], worst(sts)[1]
+            elif norm(disp) in disp_blocks:
+                new, note = "done", "block item"
+        set_status("items", r, 0, new, note, disp, owner)
+    OUT["items.tsv"] = (head, rows)
+
+
+def audit_achievements():
+    head, rows = read_tsv("achievements.tsv")
+    adv = {}
+    for f in glob.glob(os.path.join(RES, "data", "btcf", "advancements", "*", "*.json")):
+        adv[os.path.basename(f)[:-5]] = (os.path.basename(os.path.dirname(f)), jload(f))
+    for r in rows:
+        status, section, key, name, desc = r[:5]
+        aid = key.split(".")[-1]
+        if aid not in adv:
+            if aid == "question_mark" or not name.strip():
+                new, note = "skip", "unused lang key in BTW"
+            else:
+                new, note = "skip", "unused lang key in BTW (no registered achievement)"
+            set_status("achievements", r, 0, new, note, name, "extras")
+            continue
+        tab, d = adv[aid]
+        crit = d.get("criteria", {})
+        new, note = "done", ""
+        for c in crit.values():
+            trig, cond = c["trigger"], c.get("conditions", {})
+            if trig == "btcf:item_obtained":
+                ids = [i for i in cond.get("items", [])] + [i for i in cond.get("item", [])] if isinstance(cond.get("item"), list) else cond.get("items", [])
+                names = [x.split(":")[-1] for x in cond.get("items", [])] + ([cond["item"].split(":")[-1]] if isinstance(cond.get("item"), str) else [])
+                tags_ok = True
+                if names and not all(n in items_by_name or n in blocks_by_name or n in ext_block_ids or
+                                     n in {e["id"] for e in ext["items"]} or re.match(r"[a-z_]+$", n) and ("minecraft:" in json.dumps(cond)) for n in names):
+                    new, note = "wip", "item not registered yet: " + ", ".join(n for n in names if n not in items_by_name)
+            elif trig == "btcf:event":
+                ev = cond.get("event")
+                if ev not in FIRED:
+                    new, note = "wip", "no hook fires event `%s`" % ev
+                elif new == "done":
+                    new, note = "needs-playtest", "event `%s` hook written, not seen in a client" % ev
+            else:
+                new, note = "wip", "trigger %s" % trig
+        owner = {"getting_started": "cooking", "iron_age": "machines", "automation": "power", "end_game": "endgame",
+                 "extras": "extras"}.get(tab, "extras")
+        if "possession" in json.dumps(crit):
+            owner = "mobs"
+        set_status("achievements", r, 0, new, note, name, owner)
+    OUT["achievements.tsv"] = (head, rows)
+
+
+def audit_strings():
+    head, rows = read_tsv("systems-strings.tsv")
+    texts = {norm(v) for v in lang.values()}
+    for r in rows:
+        status, section, key, text = r[:4]
+        present = norm(text) in texts or key in lang
+        owner = "vanilla-changes" if section in ("Potions", "Death", "Attributes") else "extras"
+        if re.search(r"hunger|health|fat|status|gloom|difficulty|spawn", key, re.I):
+            owner = "vanilla-changes"
+        set_status("systems-strings", r, 0, "done" if present else "missing",
+                   "" if present else "string not in our lang file", "%s (%s)" % (text[:50], key), owner)
+    OUT["systems-strings.tsv"] = (head, rows)
+
+
+def audit_registry_blocks():
+    head, rows = read_tsv("registry-blocks.tsv")
+    for r in rows:
+        status, field, typ = r[:3]
+        if field in rec_b or field in ext_blocks or field in skipped_bw or field in merged_bw:
+            new, note, _ = record_block_status(field)
+            owner = owner_for(snake(field), "", "")
+        elif typ.endswith("class_63") or typ.endswith("class_143") or typ.endswith("class_197[]") or typ == "boolean[]":
+            new, note = "ported-differently", "material, step sound or array: folded into the block spec (stats, sound, tool tier)"
+            owner = "blocks"
+        else:
+            new, note, owner = "missing", "no BTW block record", "blocks"
+        set_status("registry-blocks", r, 0, new, note, field, owner)
+    OUT["registry-blocks.tsv"] = (head, rows)
+
+
+def audit_registry_items():
+    head, rows = read_tsv("registry-items.tsv")
+    for r in rows:
+        status, field, typ = r[:3]
+        if field in rec_i:
+            new, note, _ = record_item_status(field)
+            owner = owner_for(snake(field), "", "")
+        else:
+            new, note, owner = "ported-differently", "constant, not an item", "blocks"
+        set_status("registry-items", r, 0, new, note, field, owner)
+    OUT["registry-items.tsv"] = (head, rows)
+
+
+def audit_registry_achievements():
+    head, rows = read_tsv("registry-achievements.tsv")
+    ids = {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(RES, "data", "btcf", "advancements", "*", "*.json"))}
+    tabs = {os.path.basename(d) for d in glob.glob(os.path.join(RES, "data", "btcf", "advancements", "*"))}
+    for r in rows:
+        status, field, typ = r[:3]
+        if field.startswith("TAB_"):
+            new, note = ("done", "") if field[4:].lower() in tabs else ("wip", "tab folder missing")
+        elif snake(field).lower() in ids or field.lower() in ids:
+            new, note = "done", ""
+        else:
+            new, note = "wip", "no advancement file with this name (renamed or merged, check achievements.tsv)"
+        set_status("registry-achievements", r, 0, new, note, field, "extras")
+    OUT["registry-achievements.tsv"] = (head, rows)
+
+
+# class rules: (package regex, class regex) -> (status, owner, note); first match wins
+CLASS_RULES = [
+    (r"^btw\.crafting\.(manager|recipe)", r".", "done", "machines", "recipe types, serializers and lookup API (PR 18 and follow-ups)"),
+    (r"^btw\.world\.feature\.trees", r".", "wip", "worldgen", "tree growers: not ported, vanilla trees"),
+    (r"^btw\.world", r".", "wip", "worldgen", "strata and ore generation ported (WorldgenGameTests); rest not"),
+    (r"^btw\.util\.(status|hardcorespawn)", r".", "needs-playtest", "vanilla-changes", "M1 core rules"),
+    (r"^btw\.entity\.mechanical", r".", "needs-playtest", "power", "power thread, GameTests"),
+    (r"^btw\.entity\.mob", r".", "wip", "mobs", "mob threads"),
+    (r"^btw\.client\.render\.entity", r"DireWolf|JungleSpider|Wolf", "needs-playtest", "mobs", "renderer written"),
+    (r"^btw\.client", r".", "missing", "extras", "client code: GUI, renderers, particles"),
+    (r"^btw\.command", r".", "needs-playtest", "vanilla-changes", "commands (GameTests)"),
+    (r"^btw\.network", r".", "missing", "extras", "network packets"),
+    (r"^btw\.community", r".", "ported-differently", "extras", "Fabric mixin glue of BTW CE; Forge mixins are in docs/MIXINS.md"),
+    (r"^btw\.inventory", r".", "missing", "machines", "menus and slots"),
+    (r"^btw\.block\.tileentity", r".", "missing", "machines", "block entities"),
+    (r"^btw\.block\.(material|stepsound|model)", r".", "ported-differently", "blocks", "folded into the block spec"),
+]
+
+
+def audit_classes():
+    head, rows = read_tsv("classes.tsv")
+    # block and item classes inherit the status of the records that use them
+    by_cls_b, by_cls_i = defaultdict(list), defaultdict(list)
+    for n, r in rec_b.items():
+        by_cls_b[r["class"]].append(n)
+    for n, r in rec_i.items():
+        by_cls_i[r["class"]].append(n)
+    for r in rows:
+        status, pkg, cls, group = r[:4]
+        new = note = owner = None
+        for p, c, st, ow, nt in CLASS_RULES:
+            if re.search(p, pkg) and re.search(c, cls):
+                new, owner, note = st, ow, nt
+                break
+        if new is None and pkg.startswith("btw.block.blocks"):
+            recs = by_cls_b.get(cls, [])
+            sts = [record_block_status(n) for n in recs]
+            sts = [s for s in sts if s[2]]
+            if sts:
+                new, note = worst(sts)[0], "block class: " + (worst(sts)[1] or "its records are registered")
+            else:
+                new, note = "missing", "no registered block uses this class"
+            owner = owner_for(snake(cls), group, "", pkg)
+        elif new is None and pkg.startswith("btw.item"):
+            recs = by_cls_i.get(cls, [])
+            sts = [record_item_status(n) for n in recs]
+            sts = [s for s in sts if s[2]]
+            if sts:
+                new, note = worst(sts)[0], "item class: " + (worst(sts)[1] or "its records are registered")
+            else:
+                new, note = "missing", "no registered item uses this class"
+            owner = owner_for(snake(cls), group, "", pkg)
+        elif new is None:
+            new, note, owner = "missing", "no counterpart yet", owner_for(snake(cls), group, "", pkg)
+        set_status("classes", r, 0, new, note, "%s.%s" % (pkg, cls), owner)
+    OUT["classes.tsv"] = (head, rows)
+
+
+# ---------------------------------------------------------------- GAPS.md
+def gaps_md():
+    L = []
+    w = L.append
+    w("# GAPS: what is missing or unfinished, by milestone\n")
+    w("Generated by `tools/audit_features.py` (re-run it after any change; `--check` fails when this file or the status "
+      "columns are out of date). Every row of `docs/features/*.tsv` has a status; this file lists the `missing` and `wip` "
+      "ones. Evidence tags: (ran) counted by the script from committed files, (read) read from a file, (inferred) a "
+      "heuristic rule in the script, (unknown) not checked.\n")
+    w("## Status words\n")
+    w("| Status | Meaning |\n|---|---|")
+    w("| done | registered and covered by a headless test (registry GameTests place every block and check stats; advancement GameTests run the trigger path; recipes load in GameTests) |")
+    w("| needs-playtest | built by an owner thread with GameTests; look and feel need a human in a client |")
+    w("| wip | registered or partly built; BTW behaviour is not complete (placeholder machine block, special drop rule, no event hook, custom item behaviour) |")
+    w("| missing | nothing registered or written |")
+    w("| ported-differently | vanilla 1.20.1 or another design replaces it (folded materials and sounds, vanilla deepslate for the mid strata layer) |")
+    w("| skip | unused in BTW itself |\n")
+    w("## Counts (ran)\n")
+    w("| Table | rows | " + " | ".join(["done", "needs-playtest", "wip", "missing", "ported-differently", "skip"]) + " |")
+    w("|---|---|" + "---|" * 6)
+    tot = Counter()
+    for t, c in STATS.items():
+        n = sum(c.values())
+        w("| %s | %d | %s |" % (t, n, " | ".join(str(c.get(s, 0)) for s in ["done", "needs-playtest", "wip", "missing", "ported-differently", "skip"])))
+        tot.update(c)
+    w("| **all** | %d | %s |\n" % (sum(tot.values()), " | ".join(str(tot.get(s, 0)) for s in ["done", "needs-playtest", "wip", "missing", "ported-differently", "skip"])))
+    w("The tables overlap on purpose: a block appears in `blocks.tsv`, in `registry-blocks.tsv` (its static field) and "
+      "in `classes.tsv` (its class). `changelog-areas.tsv` is a list of changelog headings with mention counts, not features, so it has no status.\n")
+    if CONTRA:
+        w("## Contradictions (a row marked done with nothing behind it)\n")
+        for c in CONTRA:
+            w("- " + c)
+        w("")
+    w("## Owners\n")
+    w("blocks (registry, aesthetic blocks, items), power (axles, mills, platforms), machines (millstone, saw, turntable, hopper, "
+      "loom, piston packing, block dispenser, menus), cooking (heat, campfire, kiln, food, farming), endgame (soulforge, "
+      "steel, beacons, infernal enchanter, nether and end), mobs (animals, villagers, AI), worldgen (strata, ores, trees, "
+      "structures), extras (client code, GUI, sounds, achievements, misc), vanilla-changes (lang renames, status rules, "
+      "commands, difficulty). Owner and milestone are keyword guesses (inferred); the owner thread may move a row.\n")
+    ms = {"M1": "M1 Core rules", "M3": "M3 Iron Age and cooking", "M4": "M4 Automation", "M5": "M5 End game",
+          "M6": "M6 Extras, mobs, world, aesthetic blocks", "M7": "M7 Polish (client, textures, sounds)"}
+    for key in ["M1", "M3", "M4", "M5", "M6", "M7"]:
+        rowsm = [g for g in GAPS if g[0] == key and g[4] == "missing"]
+        if not rowsm:
+            continue
+        w("## %s: missing (%d)\n" % (ms[key], len(rowsm)))
+        byo = defaultdict(list)
+        for g in rowsm:
+            byo[g[1]].append(g)
+        for ow in sorted(byo):
+            items = byo[ow]
+            w("### Owner: %s (%d)\n" % (ow, len(items)))
+            bt = defaultdict(list)
+            for g in items:
+                bt[g[2]].append(g)
+            for t in sorted(bt):
+                names = sorted({g[3] for g in bt[t]})
+                shown = "; ".join(names[:25]) + (" … and %d more" % (len(names) - 25) if len(names) > 25 else "")
+                w("- **%s** (%d): %s" % (t, len(names), shown))
+            w("")
+    wip = [g for g in GAPS if g[4] == "wip"]
+    w("## wip: registered or partly built, behaviour incomplete (%d rows)\n" % len(wip))
+    def reason(note):
+        note = re.sub(r"^(block|item) class: ", "", note or "no note")
+        return re.sub(r"\((\w+)\)", "", note).strip()
+    byn = Counter((g[1], reason(g[5])) for g in wip)
+    w("Rows are counted once per table, so one block can appear three times (block row, registry field, class).\n")
+    w("| Owner | Reason | Rows |\n|---|---|---|")
+    for (ow, note), n in sorted(byn.items(), key=lambda x: (x[0][0], -x[1])):
+        w("| %s | %s | %d |" % (ow, note, n))
+    w("")
+    beh = defaultdict(set)
+    for g in wip:
+        m = re.search(r"\((\w+)\) not ported", g[5] or "")
+        if m:
+            beh[g[1]].add(m.group(1))
+    w("Item classes with BTW behaviour still to port, by owner:\n")
+    for ow in sorted(beh):
+        w("- **%s**: %s" % (ow, ", ".join(sorted(beh[ow]))))
+    w("")
+    return "\n".join(L) + "\n"
+
+
+def main():
+    audit_blocks()
+    audit_items()
+    audit_achievements()
+    audit_strings()
+    audit_registry_blocks()
+    audit_registry_items()
+    audit_registry_achievements()
+    audit_classes()
+    md = gaps_md()
+    bad = []
+    for name, (head, rows) in OUT.items():
+        path = os.path.join(FEAT, name)
+        old = open(path, encoding="utf-8").read()
+        new = tsv_text(head, rows)
+        if new != old:
+            bad.append(name)
+            if not CHECK:
+                with open(path, "w", encoding="utf-8", newline="") as f:
+                    f.write(new)
+    gp = os.path.join(ROOT, "docs", "GAPS.md")
+    old = open(gp, encoding="utf-8").read() if os.path.exists(gp) else ""
+    if md != old:
+        bad.append("GAPS.md")
+        if not CHECK:
+            with open(gp, "w", encoding="utf-8", newline="\n") as f:
+                f.write(md)
+    for t, c in STATS.items():
+        print("%-24s %s" % (t, dict(c)))
+    for c in CONTRA:
+        print("CONTRADICTION", c)
+    if CHECK:
+        if bad:
+            print("OUT OF DATE:", bad)
+            sys.exit(1)
+        print("feature audit is up to date")
+    else:
+        print("rewrote:", bad)
+
+
+if __name__ == "__main__":
+    main()

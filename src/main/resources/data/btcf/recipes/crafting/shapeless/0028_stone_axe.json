@@ -4,7 +4,7 @@
  "must_be": false,
  "recipe": {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
+  "category": "equipment",
   "ingredients": [
    {
     "tag": "btcf:tool_handles/low_quality"
