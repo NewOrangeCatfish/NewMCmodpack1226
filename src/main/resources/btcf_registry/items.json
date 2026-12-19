@@ -2,7 +2,7 @@
  "generated_by": "tools/gen_registry.py",
  "source": "data/blocks.json, data/items.json",
  "evidence": "(read) generated from our extracted data",
- "count": 234,
+ "count": 236,
  "items": [
   {
    "name": "cement_bucket",
@@ -3176,6 +3176,17 @@
    "texture": "stone"
   },
   {
+   "name": "deepslate_piece",
+   "bw": "stone",
+   "id16": 22310,
+   "display": "Deepslate Piece",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "stone_strata_2"
+  },
+  {
    "name": "deep_strata_stone_piece",
    "bw": "stone",
    "id16": 22310,
@@ -3196,6 +3207,17 @@
    "todo": [],
    "extra": true,
    "texture": "stone_brick"
+  },
+  {
+   "name": "deepslate_brick_piece",
+   "bw": "stoneBrick",
+   "id16": 22332,
+   "display": "Deepslate Brick Piece",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "stone_brick_strata_2"
   },
   {
    "name": "deep_strata_stone_brick_piece",

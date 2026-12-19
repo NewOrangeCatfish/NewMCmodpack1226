@@ -41,6 +41,19 @@ public final class VanillaEventHooks {
         }
     }
 
+    /** Crafting a baited fishing rod (recipe type btcf:fishing_rod_baiting) counts as baiting the rod. */
+    @SubscribeEvent
+    public static void onItemCrafted(net.minecraftforge.event.entity.player.PlayerEvent.ItemCraftedEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && isBaitedRod(e.getCrafting())) {
+            BtcfAdvancementApi.fire(p, "bait_fishing_rod");
+        }
+    }
+
+    public static boolean isBaitedRod(ItemStack stack) {
+        var id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        return id != null && id.getNamespace().equals(BtcfInfo.MOD_ID) && id.getPath().equals("baited_fishing_rod");
+    }
+
     @SubscribeEvent
     public static void onDragonDeath(LivingDeathEvent e) {
         if (e.getEntity() instanceof EnderDragon d && d.level() instanceof ServerLevel level) {

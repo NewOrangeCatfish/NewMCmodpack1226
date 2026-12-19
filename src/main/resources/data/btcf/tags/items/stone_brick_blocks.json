@@ -6,7 +6,7 @@
   "minecraft:chiseled_stone_bricks",
   "minecraft:deepslate_bricks",
   {
-   "id": "btcf:mid_strata_mossy_stone_bricks",
+   "id": "btcf:mossy_deepslate_bricks",
    "required": false
   },
   "minecraft:cracked_deepslate_bricks",

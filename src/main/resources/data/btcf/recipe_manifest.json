@@ -502,10 +502,8 @@
   "piston-packing": {
    "type": "btcf:piston_packing",
    "source_rows": 56,
-   "generated": 54,
-   "skipped": {
-    "names a mid-strata block; the middle layer is vanilla deepslate (Decision 4) and has no equivalent": 2
-   },
+   "generated": 56,
+   "skipped": {},
    "ids": [
     "btcf:piston_packing/0000_packed_earth",
     "btcf:piston_packing/0001_packed_earth",
@@ -535,12 +533,14 @@
     "btcf:piston_packing/0025_sandstone",
     "btcf:piston_packing/0026_flint_block",
     "btcf:piston_packing/0027_loose_cobblestone",
+    "btcf:piston_packing/0028_loose_cobbled_deepslate",
     "btcf:piston_packing/0029_loose_deep_strata_cobblestone",
     "btcf:piston_packing/0030_loose_white_cobble",
     "btcf:piston_packing/0031_loose_white_stone_brick",
     "btcf:piston_packing/0032_loose_brick",
     "btcf:piston_packing/0033_loose_nether_brick",
     "btcf:piston_packing/0034_loose_stone_brick",
+    "btcf:piston_packing/0035_loose_deepslate_brick",
     "btcf:piston_packing/0036_loose_deep_strata_stone_brick",
     "btcf:piston_packing/0037_bone_block",
     "btcf:piston_packing/0038_creeper_oyster_block",
@@ -582,25 +582,30 @@
   "soulforge": {
    "type": "btcf:soulforge",
    "source_rows": 66,
-   "generated": 59,
-   "skipped": {
-    "names a mid-strata block; the middle layer is vanilla deepslate (Decision 4) and has no equivalent": 7
-   },
+   "generated": 66,
+   "skipped": {},
    "ids": [
     "btcf:soulforge/0000_chiseled_stone_bricks",
     "btcf:soulforge/0001_chiseled_stone_bricks",
     "btcf:soulforge/0002_chiseled_deepslate",
+    "btcf:soulforge/0003_chiseled_deepslate",
     "btcf:soulforge/0004_deep_strata_chiseled_stone_bricks",
     "btcf:soulforge/0005_deep_strata_chiseled_stone_bricks",
     "btcf:soulforge/0006_stone_siding",
     "btcf:soulforge/0007_stone_moulding",
     "btcf:soulforge/0008_stone_corner",
+    "btcf:soulforge/0009_deepslate_siding",
+    "btcf:soulforge/0010_deepslate_moulding",
+    "btcf:soulforge/0011_deepslate_corner",
     "btcf:soulforge/0012_deep_strata_stone_siding",
     "btcf:soulforge/0013_deep_strata_stone_moulding",
     "btcf:soulforge/0014_deep_strata_stone_corner",
     "btcf:soulforge/0015_stone_brick_siding",
     "btcf:soulforge/0016_stone_brick_moulding",
     "btcf:soulforge/0017_stone_brick_corner",
+    "btcf:soulforge/0018_deepslate_brick_siding",
+    "btcf:soulforge/0019_deepslate_brick_moulding",
+    "btcf:soulforge/0020_deepslate_brick_corner",
     "btcf:soulforge/0021_deep_strata_stone_brick_siding",
     "btcf:soulforge/0022_deep_strata_stone_brick_moulding",
     "btcf:soulforge/0023_deep_strata_stone_brick_corner",
@@ -667,10 +672,8 @@
   "shaped-crafting": {
    "type": "minecraft:crafting_shaped",
    "source_rows": 457,
-   "generated": 428,
-   "skipped": {
-    "names a mid-strata block; the middle layer is vanilla deepslate (Decision 4) and has no equivalent": 29
-   },
+   "generated": 457,
+   "skipped": {},
    "ids": [
     "btcf:crafting/shaped/0000_rotten_flesh_slab",
     "btcf:crafting/shaped/0001_bone_slab",
@@ -712,6 +715,12 @@
     "btcf:crafting/shaped/0037_loose_cobblestone_stairs",
     "btcf:crafting/shaped/0038_loose_cobblestone",
     "btcf:crafting/shaped/0039_loose_cobblestone_slab",
+    "btcf:crafting/shaped/0040_loose_cobbled_deepslate_stairs",
+    "btcf:crafting/shaped/0041_loose_cobbled_deepslate_stairs",
+    "btcf:crafting/shaped/0042_loose_cobbled_deepslate_stairs",
+    "btcf:crafting/shaped/0043_loose_cobbled_deepslate_stairs",
+    "btcf:crafting/shaped/0044_loose_cobbled_deepslate",
+    "btcf:crafting/shaped/0045_loose_cobbled_deepslate_slab",
     "btcf:crafting/shaped/0046_loose_cobbled_blackstone_stairs",
     "btcf:crafting/shaped/0047_loose_cobbled_blackstone_stairs",
     "btcf:crafting/shaped/0048_loose_cobbled_blackstone_stairs",
@@ -731,6 +740,13 @@
     "btcf:crafting/shaped/0062_loose_stone_brick_stairs",
     "btcf:crafting/shaped/0063_loose_stone_brick",
     "btcf:crafting/shaped/0064_loose_stone_brick_slab",
+    "btcf:crafting/shaped/0065_loose_deepslate_brick_stairs",
+    "btcf:crafting/shaped/0066_loose_deepslate_brick_stairs",
+    "btcf:crafting/shaped/0067_loose_deepslate_brick_stairs",
+    "btcf:crafting/shaped/0068_loose_deepslate_brick_stairs",
+    "btcf:crafting/shaped/0069_loose_deepslate_brick_stairs",
+    "btcf:crafting/shaped/0070_loose_deepslate_brick",
+    "btcf:crafting/shaped/0071_loose_deepslate_brick_slab",
     "btcf:crafting/shaped/0072_loose_blackstone_brick_stairs",
     "btcf:crafting/shaped/0073_loose_blackstone_brick_stairs",
     "btcf:crafting/shaped/0074_loose_blackstone_brick_stairs",
@@ -900,6 +916,7 @@
     "btcf:crafting/shaped/0238_birch_stairs",
     "btcf:crafting/shaped/0239_jungle_stairs",
     "btcf:crafting/shaped/0240_stone_brick_stairs",
+    "btcf:crafting/shaped/0241_deepslate_brick_stairs",
     "btcf:crafting/shaped/0242_deep_strata_stone_brick_stairs",
     "btcf:crafting/shaped/0243_white_stone_stairs",
     "btcf:crafting/shaped/0244_nether_brick_stairs",
@@ -968,6 +985,7 @@
     "btcf:crafting/shaped/0307_stone_brick_slab",
     "btcf:crafting/shaped/0308_cobbled_deepslate_slab",
     "btcf:crafting/shaped/0309_cobbled_deepslate_wall",
+    "btcf:crafting/shaped/0310_mossy_cobbled_deepslate_wall",
     "btcf:crafting/shaped/0311_polished_deepslate_slab",
     "btcf:crafting/shaped/0312_deepslate_brick_slab",
     "btcf:crafting/shaped/0313_deep_strata_cobblestone_slab",
@@ -1025,7 +1043,14 @@
     "btcf:crafting/shaped/0365_stone_wall",
     "btcf:crafting/shaped/0366_stone_siding",
     "btcf:crafting/shaped/0367_stone_slab",
+    "btcf:crafting/shaped/0368_deepslate_column",
+    "btcf:crafting/shaped/0369_deepslate_pedestal",
+    "btcf:crafting/shaped/0370_deepslate_table",
+    "btcf:crafting/shaped/0371_deepslate_bench",
     "btcf:crafting/shaped/0372_polished_deepslate_wall",
+    "btcf:crafting/shaped/0373_polished_deepslate_wall",
+    "btcf:crafting/shaped/0374_deepslate_siding",
+    "btcf:crafting/shaped/0375_polished_deepslate_slab",
     "btcf:crafting/shaped/0376_deep_strata_stone_column",
     "btcf:crafting/shaped/0377_deep_strata_stone_pedestal",
     "btcf:crafting/shaped/0378_deep_strata_stone_table",
@@ -1042,7 +1067,14 @@
     "btcf:crafting/shaped/0389_stone_brick_wall",
     "btcf:crafting/shaped/0390_stone_brick_siding",
     "btcf:crafting/shaped/0391_stone_brick_slab",
+    "btcf:crafting/shaped/0392_deepslate_brick_column",
+    "btcf:crafting/shaped/0393_deepslate_brick_pedestal",
+    "btcf:crafting/shaped/0394_deepslate_brick_table",
+    "btcf:crafting/shaped/0395_deepslate_brick_bench",
     "btcf:crafting/shaped/0396_deepslate_brick_wall",
+    "btcf:crafting/shaped/0397_deepslate_brick_wall",
+    "btcf:crafting/shaped/0398_deepslate_brick_siding",
+    "btcf:crafting/shaped/0399_deepslate_brick_slab",
     "btcf:crafting/shaped/0400_deep_strata_stone_brick_column",
     "btcf:crafting/shaped/0401_deep_strata_stone_brick_pedestal",
     "btcf:crafting/shaped/0402_deep_strata_stone_brick_table",
@@ -1374,6 +1406,48 @@
      ],
      "tags": []
     },
+    "btcf:crafting/shaped/0040_loose_cobbled_deepslate_stairs": {
+     "items": [
+      "btcf:deepslate_piece",
+      "btcf:loose_cobbled_deepslate_stairs"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0041_loose_cobbled_deepslate_stairs": {
+     "items": [
+      "btcf:loose_cobbled_deepslate",
+      "btcf:loose_cobbled_deepslate_stairs"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0042_loose_cobbled_deepslate_stairs": {
+     "items": [
+      "btcf:loose_cobbled_deepslate",
+      "btcf:loose_cobbled_deepslate_stairs"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0043_loose_cobbled_deepslate_stairs": {
+     "items": [
+      "btcf:loose_cobbled_deepslate_slab",
+      "btcf:loose_cobbled_deepslate_stairs"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0044_loose_cobbled_deepslate": {
+     "items": [
+      "btcf:loose_cobbled_deepslate",
+      "btcf:loose_cobbled_deepslate_slab"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0045_loose_cobbled_deepslate_slab": {
+     "items": [
+      "btcf:loose_cobbled_deepslate",
+      "btcf:loose_cobbled_deepslate_slab"
+     ],
+     "tags": []
+    },
     "btcf:crafting/shaped/0046_loose_cobbled_blackstone_stairs": {
      "items": [
       "btcf:deep_strata_stone_piece",
@@ -1503,6 +1577,55 @@
      "items": [
       "btcf:loose_stone_brick",
       "btcf:loose_stone_brick_slab"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0065_loose_deepslate_brick_stairs": {
+     "items": [
+      "btcf:deepslate_brick_piece",
+      "btcf:loose_deepslate_brick_stairs"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0066_loose_deepslate_brick_stairs": {
+     "items": [
+      "btcf:loose_deepslate_brick",
+      "btcf:loose_deepslate_brick_stairs"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0067_loose_deepslate_brick_stairs": {
+     "items": [
+      "btcf:deepslate_brick_piece",
+      "btcf:loose_deepslate_brick_stairs"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0068_loose_deepslate_brick_stairs": {
+     "items": [
+      "btcf:loose_deepslate_brick",
+      "btcf:loose_deepslate_brick_stairs"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0069_loose_deepslate_brick_stairs": {
+     "items": [
+      "btcf:loose_deepslate_brick_slab",
+      "btcf:loose_deepslate_brick_stairs"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0070_loose_deepslate_brick": {
+     "items": [
+      "btcf:loose_deepslate_brick",
+      "btcf:loose_deepslate_brick_slab"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0071_loose_deepslate_brick_slab": {
+     "items": [
+      "btcf:loose_deepslate_brick",
+      "btcf:loose_deepslate_brick_slab"
      ],
      "tags": []
     },
@@ -2794,6 +2917,12 @@
      ],
      "tags": []
     },
+    "btcf:crafting/shaped/0241_deepslate_brick_stairs": {
+     "items": [
+      "btcf:deepslate_brick_moulding"
+     ],
+     "tags": []
+    },
     "btcf:crafting/shaped/0242_deep_strata_stone_brick_stairs": {
      "items": [
       "btcf:deep_strata_stone_brick_moulding",
@@ -3214,6 +3343,13 @@
      "items": [],
      "tags": []
     },
+    "btcf:crafting/shaped/0310_mossy_cobbled_deepslate_wall": {
+     "items": [
+      "btcf:mossy_cobbled_deepslate",
+      "btcf:mossy_cobbled_deepslate_wall"
+     ],
+     "tags": []
+    },
     "btcf:crafting/shaped/0311_polished_deepslate_slab": {
      "items": [],
      "tags": []
@@ -3602,8 +3738,57 @@
      ],
      "tags": []
     },
+    "btcf:crafting/shaped/0368_deepslate_column": {
+     "items": [
+      "btcf:deepslate_column",
+      "btcf:deepslate_moulding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0369_deepslate_pedestal": {
+     "items": [
+      "btcf:deepslate_pedestal",
+      "btcf:deepslate_siding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0370_deepslate_table": {
+     "items": [
+      "btcf:deepslate_moulding",
+      "btcf:deepslate_siding",
+      "btcf:deepslate_table"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0371_deepslate_bench": {
+     "items": [
+      "btcf:deepslate_bench",
+      "btcf:deepslate_moulding",
+      "btcf:deepslate_siding"
+     ],
+     "tags": []
+    },
     "btcf:crafting/shaped/0372_polished_deepslate_wall": {
      "items": [],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0373_polished_deepslate_wall": {
+     "items": [
+      "btcf:deepslate_moulding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0374_deepslate_siding": {
+     "items": [
+      "btcf:deepslate_moulding",
+      "btcf:deepslate_siding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0375_polished_deepslate_slab": {
+     "items": [
+      "btcf:deepslate_moulding"
+     ],
      "tags": []
     },
     "btcf:crafting/shaped/0376_deep_strata_stone_column": {
@@ -3722,8 +3907,57 @@
      ],
      "tags": []
     },
+    "btcf:crafting/shaped/0392_deepslate_brick_column": {
+     "items": [
+      "btcf:deepslate_brick_column",
+      "btcf:deepslate_brick_moulding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0393_deepslate_brick_pedestal": {
+     "items": [
+      "btcf:deepslate_brick_pedestal",
+      "btcf:deepslate_brick_siding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0394_deepslate_brick_table": {
+     "items": [
+      "btcf:deepslate_brick_moulding",
+      "btcf:deepslate_brick_siding",
+      "btcf:deepslate_brick_table"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0395_deepslate_brick_bench": {
+     "items": [
+      "btcf:deepslate_brick_bench",
+      "btcf:deepslate_brick_moulding",
+      "btcf:deepslate_brick_siding"
+     ],
+     "tags": []
+    },
     "btcf:crafting/shaped/0396_deepslate_brick_wall": {
      "items": [],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0397_deepslate_brick_wall": {
+     "items": [
+      "btcf:deepslate_brick_moulding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0398_deepslate_brick_siding": {
+     "items": [
+      "btcf:deepslate_brick_moulding",
+      "btcf:deepslate_brick_siding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0399_deepslate_brick_slab": {
+     "items": [
+      "btcf:deepslate_brick_moulding"
+     ],
      "tags": []
     },
     "btcf:crafting/shaped/0400_deep_strata_stone_brick_column": {
@@ -4139,9 +4373,8 @@
   "shapeless-crafting": {
    "type": "minecraft:crafting_shapeless",
    "source_rows": 420,
-   "generated": 370,
+   "generated": 386,
    "skipped": {
-    "names a mid-strata block; the middle layer is vanilla deepslate (Decision 4) and has no equivalent": 16,
     "legacy world-format conversion, hidden in recipe viewers, meaningless in a new world format": 34
    },
    "ids": [
@@ -4182,6 +4415,11 @@
     "btcf:crafting/shapeless/0034_stone_piece",
     "btcf:crafting/shapeless/0035_stone_piece",
     "btcf:crafting/shapeless/0036_stone_piece",
+    "btcf:crafting/shapeless/0037_loose_cobbled_deepslate",
+    "btcf:crafting/shapeless/0038_loose_cobbled_deepslate_slab",
+    "btcf:crafting/shapeless/0039_deepslate_piece",
+    "btcf:crafting/shapeless/0040_deepslate_piece",
+    "btcf:crafting/shapeless/0041_deepslate_piece",
     "btcf:crafting/shapeless/0042_loose_deep_strata_cobblestone",
     "btcf:crafting/shapeless/0043_loose_deep_strata_cobblestone_slab",
     "btcf:crafting/shapeless/0044_deep_strata_stone_piece",
@@ -4202,6 +4440,13 @@
     "btcf:crafting/shapeless/0059_stone_brick_piece",
     "btcf:crafting/shapeless/0060_stone_piece",
     "btcf:crafting/shapeless/0061_stone_brick_piece",
+    "btcf:crafting/shapeless/0062_loose_deepslate_brick",
+    "btcf:crafting/shapeless/0063_loose_deepslate_brick_slab",
+    "btcf:crafting/shapeless/0064_deepslate_brick_piece",
+    "btcf:crafting/shapeless/0065_deepslate_brick_piece",
+    "btcf:crafting/shapeless/0066_deepslate_brick_piece",
+    "btcf:crafting/shapeless/0067_deepslate_piece",
+    "btcf:crafting/shapeless/0068_deepslate_brick_piece",
     "btcf:crafting/shapeless/0069_loose_deep_strata_stone_brick",
     "btcf:crafting/shapeless/0070_loose_deep_strata_stone_brick_slab",
     "btcf:crafting/shapeless/0071_deep_strata_stone_brick_piece",
@@ -4497,10 +4742,14 @@
     "btcf:crafting/shapeless/0361_jack_o_lantern",
     "btcf:crafting/shapeless/0362_stone",
     "btcf:crafting/shapeless/0363_stone_moulding",
+    "btcf:crafting/shapeless/0364_deepslate",
+    "btcf:crafting/shapeless/0365_deepslate_moulding",
     "btcf:crafting/shapeless/0366_deep_strata_stone",
     "btcf:crafting/shapeless/0367_deep_strata_stone_moulding",
     "btcf:crafting/shapeless/0368_stone_bricks",
     "btcf:crafting/shapeless/0369_stone_brick_moulding",
+    "btcf:crafting/shapeless/0370_deepslate_bricks",
+    "btcf:crafting/shapeless/0371_deepslate_brick_moulding",
     "btcf:crafting/shapeless/0372_deep_strata_stone_bricks",
     "btcf:crafting/shapeless/0373_deep_strata_stone_brick_moulding",
     "btcf:crafting/shapeless/0374_white_stone_block",
@@ -4775,6 +5024,41 @@
      ],
      "tags": []
     },
+    "btcf:crafting/shapeless/0037_loose_cobbled_deepslate": {
+     "items": [
+      "btcf:deepslate_piece",
+      "btcf:loose_cobbled_deepslate"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shapeless/0038_loose_cobbled_deepslate_slab": {
+     "items": [
+      "btcf:deepslate_piece",
+      "btcf:loose_cobbled_deepslate_slab"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shapeless/0039_deepslate_piece": {
+     "items": [
+      "btcf:deepslate_piece",
+      "btcf:loose_cobbled_deepslate"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shapeless/0040_deepslate_piece": {
+     "items": [
+      "btcf:deepslate_piece",
+      "btcf:loose_cobbled_deepslate_slab"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shapeless/0041_deepslate_piece": {
+     "items": [
+      "btcf:deepslate_piece",
+      "btcf:loose_cobbled_deepslate_stairs"
+     ],
+     "tags": []
+    },
     "btcf:crafting/shapeless/0042_loose_deep_strata_cobblestone": {
      "items": [
       "btcf:deep_strata_stone_piece",
@@ -4905,6 +5189,58 @@
     "btcf:crafting/shapeless/0061_stone_brick_piece": {
      "items": [
       "btcf:stone_brick_piece"
+     ],
+     "tags": [
+      "btcf:tools/chisels"
+     ]
+    },
+    "btcf:crafting/shapeless/0062_loose_deepslate_brick": {
+     "items": [
+      "btcf:deepslate_brick_piece",
+      "btcf:loose_deepslate_brick"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shapeless/0063_loose_deepslate_brick_slab": {
+     "items": [
+      "btcf:deepslate_brick_piece",
+      "btcf:loose_deepslate_brick_slab"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shapeless/0064_deepslate_brick_piece": {
+     "items": [
+      "btcf:deepslate_brick_piece",
+      "btcf:loose_deepslate_brick"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shapeless/0065_deepslate_brick_piece": {
+     "items": [
+      "btcf:deepslate_brick_piece",
+      "btcf:loose_deepslate_brick_slab"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shapeless/0066_deepslate_brick_piece": {
+     "items": [
+      "btcf:deepslate_brick_piece",
+      "btcf:loose_deepslate_brick_stairs"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shapeless/0067_deepslate_piece": {
+     "items": [
+      "btcf:deepslate_brick_piece",
+      "btcf:deepslate_piece"
+     ],
+     "tags": [
+      "btcf:tools/chisels"
+     ]
+    },
+    "btcf:crafting/shapeless/0068_deepslate_brick_piece": {
+     "items": [
+      "btcf:deepslate_brick_piece"
      ],
      "tags": [
       "btcf:tools/chisels"
@@ -7025,6 +7361,19 @@
      ],
      "tags": []
     },
+    "btcf:crafting/shapeless/0364_deepslate": {
+     "items": [
+      "btcf:deepslate_siding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shapeless/0365_deepslate_moulding": {
+     "items": [
+      "btcf:deepslate_corner",
+      "btcf:deepslate_moulding"
+     ],
+     "tags": []
+    },
     "btcf:crafting/shapeless/0366_deep_strata_stone": {
      "items": [
       "btcf:deep_strata_stone",
@@ -7049,6 +7398,19 @@
      "items": [
       "btcf:stone_brick_corner",
       "btcf:stone_brick_moulding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shapeless/0370_deepslate_bricks": {
+     "items": [
+      "btcf:deepslate_brick_siding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shapeless/0371_deepslate_brick_moulding": {
+     "items": [
+      "btcf:deepslate_brick_corner",
+      "btcf:deepslate_brick_moulding"
      ],
      "tags": []
     },
@@ -8099,6 +8461,22 @@
   "btcf:deep_strata_stone_stairs": 2,
   "btcf:deep_strata_stone_table": 2,
   "btcf:deep_strata_stone_wall": 3,
+  "btcf:deepslate_bench": 2,
+  "btcf:deepslate_brick_bench": 1,
+  "btcf:deepslate_brick_column": 1,
+  "btcf:deepslate_brick_corner": 3,
+  "btcf:deepslate_brick_moulding": 10,
+  "btcf:deepslate_brick_pedestal": 1,
+  "btcf:deepslate_brick_piece": 16,
+  "btcf:deepslate_brick_siding": 8,
+  "btcf:deepslate_brick_table": 1,
+  "btcf:deepslate_column": 2,
+  "btcf:deepslate_corner": 4,
+  "btcf:deepslate_moulding": 10,
+  "btcf:deepslate_pedestal": 2,
+  "btcf:deepslate_piece": 19,
+  "btcf:deepslate_siding": 9,
+  "btcf:deepslate_table": 2,
   "btcf:detector_block": 1,
   "btcf:diamond_armor_plate": 6,
   "btcf:diamond_chisel": 5,
@@ -8225,6 +8603,8 @@
   "btcf:loose_brick_slab": 7,
   "btcf:loose_brick_stairs": 6,
   "btcf:loose_cobbled_blackstone_stairs": 6,
+  "btcf:loose_cobbled_deepslate": 8,
+  "btcf:loose_cobbled_deepslate_slab": 6,
   "btcf:loose_cobbled_deepslate_stairs": 6,
   "btcf:loose_cobblestone": 8,
   "btcf:loose_cobblestone_slab": 6,
@@ -8233,6 +8613,8 @@
   "btcf:loose_deep_strata_cobblestone_slab": 6,
   "btcf:loose_deep_strata_stone_brick": 8,
   "btcf:loose_deep_strata_stone_brick_slab": 6,
+  "btcf:loose_deepslate_brick": 8,
+  "btcf:loose_deepslate_brick_slab": 6,
   "btcf:loose_deepslate_brick_stairs": 7,
   "btcf:loose_dirt": 9,
   "btcf:loose_dirt_slab": 5,
@@ -8263,6 +8645,9 @@
   "btcf:milk_chocolate_bucket": 2,
   "btcf:millstone": 2,
   "btcf:mining_charge": 1,
+  "btcf:mossy_cobbled_deepslate": 2,
+  "btcf:mossy_cobbled_deepslate_wall": 2,
+  "btcf:mossy_deepslate_bricks": 1,
   "btcf:mossy_white_cobble": 2,
   "btcf:mycelium_slab": 1,
   "btcf:nether_brick": 20,
@@ -8608,10 +8993,10 @@
   "btcf:wools/colored": 1
  },
  "totals": {
-  "recipe_files": 1369,
+  "recipe_files": 1423,
   "tag_files": 276,
   "vanilla_overrides": 202,
   "source_rows": 1631,
-  "skipped_rows": 88
+  "skipped_rows": 34
  }
 }

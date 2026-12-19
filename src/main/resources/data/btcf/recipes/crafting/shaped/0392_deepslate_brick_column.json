@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "M",
+  "M",
+  "M"
+ ],
+ "key": {
+  "M": {
+   "item": "btcf:deepslate_brick_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:deepslate_brick_column"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_brick_column"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_brick_moulding"
+  }
+ ]
+}

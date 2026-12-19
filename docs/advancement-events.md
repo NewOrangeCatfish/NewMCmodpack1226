@@ -5,7 +5,7 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 | Event | Meaning | Facts used | Item condition | Used by | Fired by |
 |---|---|---|---|---|---|
 | `anger_pigmen_with_plants` | Nether plants or spores anger zombie pigmen. Hook in BTW: NetherGrothSporesItem and AestheticVegetationBlockItem (BTW). | - | - | 1: anger_pigmen_with_plants | **needs a hook** from the feature thread |
-| `bait_fishing_rod` | The player baits a fishing rod. Hook in BTW: FishingRodItem. | - | - | 1: bait_fishing_rod | **needs a hook** from the feature thread |
+| `bait_fishing_rod` | The player baits a fishing rod. Hook in BTW: FishingRodItem. | - | - | 1: bait_fishing_rod | **done (AdvancementHooks or VanillaEventHooks)** |
 | `beacon` | A beacon starts working for the player. Hook in BTW: BeaconBlockEntity. | `effect`, `level` | - | 1: max_steel_beacon | **needs a hook** from the feature thread |
 | `block_converted` | A block is converted by a tool (for example a chisel or hoe style conversion). Hook in BTW: ServerPlayerInteractionManager. | `block`, `finished` | - | 1: make_work_stump | **needs a hook** from the feature thread |
 | `boat_with_sail` | A boat with a sail moves under wind power. Hook in BTW: BoatEntity. | - | - | 1: boat_with_sail | **needs a hook** from the feature thread |
@@ -42,4 +42,4 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 | `use_locator_pile` | The player uses a locator pile item (stack recorded). Hook in BTW: LocatorPileItem (BTW). | - | yes | 2: use_emerald_pile, use_diamond_pile | **needs a hook** from the feature thread |
 | `villager_trade` | The player trades with a villager (BTW EntityInteractedEvent with a villager); `profession` and trade `level`. | `level`, `profession` | - | 10: traded_with_butcher, max_level_butcher, traded_with_priest, max_level_priest, ... | **done (AdvancementHooks or VanillaEventHooks)** |
 
-Totals: 37 event names (item_obtained included), 25 need a hook still.
+Totals: 37 event names (item_obtained included), 24 need a hook still.

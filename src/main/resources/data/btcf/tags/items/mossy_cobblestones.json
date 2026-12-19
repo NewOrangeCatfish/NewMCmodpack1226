@@ -2,7 +2,7 @@
  "values": [
   "minecraft:mossy_cobblestone",
   {
-   "id": "btcf:mid_strata_mossy_cobblestone",
+   "id": "btcf:mossy_cobbled_deepslate",
    "required": false
   },
   {
