@@ -18,7 +18,7 @@
   }
  },
  "result": {
-  "item": "btcf:light_block_off"
+  "item": "btcf:light_block"
  },
  "btcf": {
   "source": "CraftingRecipeList.addBlockRecipes"
@@ -30,7 +30,7 @@
   },
   {
    "type": "forge:item_exists",
-   "item": "btcf:light_block_off"
+   "item": "btcf:light_block"
   }
  ]
 }

@@ -135,6 +135,8 @@ BTW_ITEMS_DAMAGE_PROGRESS = {  # items whose meta is a progress/damage value, no
 
 # Explicit BTW overrides: "name" or "name#meta" -> id (already namespaced) or "#tag"
 OVERRIDES = {
+    # one block with a lit property (machine thread) replaces BTW's off and on blocks
+    "lightBlockOff": "btcf:light_block", "lightBlockOn": "btcf:light_block",
     "aestheticOpaque#0": "btcf:wicker_block", "aestheticOpaque#1": "btcf:dung_block",
     "aestheticOpaque#2": "btcf:steel_block", "aestheticOpaque#3": "btcf:hellfire_block",
     "aestheticOpaque#4": "btcf:padding_block", "aestheticOpaque#5": "btcf:soap_block",

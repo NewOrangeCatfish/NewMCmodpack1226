@@ -605,7 +605,7 @@
    "level_up": false,
    "mode": "villager_buys",
    "input": {
-    "item": "btcf:light_block_off",
+    "item": "btcf:light_block",
     "min": 2,
     "max": 4
    },
