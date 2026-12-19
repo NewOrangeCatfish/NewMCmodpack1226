@@ -5,6 +5,7 @@ import io.github.neworangecatfish.btcf.mob.AnimalFoods;
 import io.github.neworangecatfish.btcf.mob.AnimalSpecies;
 import io.github.neworangecatfish.btcf.mob.BtcfMobs;
 import io.github.neworangecatfish.btcf.mob.DireWolf;
+import io.github.neworangecatfish.btcf.mob.MobRules;
 import io.github.neworangecatfish.btcf.mob.ai.BreakBarricadeGoal;
 import io.github.neworangecatfish.btcf.mob.ai.DireWolfHowlGoal;
 import io.github.neworangecatfish.btcf.mob.ai.GrazeGoal;
@@ -36,6 +37,7 @@ public class MobAiGameTests {
 
     @GameTest(template = "empty")
     public static void zombieBreaksABarricadeInFrontOfTheTarget(GameTestHelper helper) {
+        MobRules.setZombiesBreakBlocks(true);
         helper.setBlock(new BlockPos(2, 1, 1), Blocks.PUMPKIN);
         helper.setBlock(new BlockPos(2, 2, 1), Blocks.PUMPKIN); // eye height of a zombie is above the first block
         Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
@@ -45,6 +47,10 @@ public class MobAiGameTests {
         zombie.setTarget(cow);
         BreakBarricadeGoal goal = new BreakBarricadeGoal(zombie);
         helper.assertTrue(goal.canUse(), "the pumpkin in front of the target counts as a barricade");
+        MobRules.setZombiesBreakBlocks(false);
+        helper.assertTrue(!goal.canUse(), "with CanZombiesBreakBlocks off the idle-target case does not start");
+        MobRules.setZombiesBreakBlocks(true);
+        helper.assertTrue(goal.canUse(), "back on");
         goal.start();
         for (int i = 0; i < BreakBarricadeGoal.BREAK_TICKS - 1; i++) {
             goal.tick();
@@ -57,6 +63,7 @@ public class MobAiGameTests {
 
     @GameTest(template = "empty")
     public static void zombieIgnoresStoneInFrontOfTheTarget(GameTestHelper helper) {
+        MobRules.setZombiesBreakBlocks(true);
         helper.setBlock(new BlockPos(2, 1, 1), Blocks.STONE);
         helper.setBlock(new BlockPos(2, 2, 1), Blocks.STONE);
         Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
@@ -71,6 +78,7 @@ public class MobAiGameTests {
         Spider spider = helper.spawnWithNoFreeWill(EntityType.SPIDER, new BlockPos(4, 1, 4));
         Skeleton skeleton = helper.spawnWithNoFreeWill(EntityType.SKELETON, new BlockPos(1, 1, 1));
         skeleton.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+        MobRules.setSkeletonsSeekSpiderMounts(true);
         skeleton.goalSelector.addGoal(4, new SkeletonMountGoal(skeleton, 1.0D));
         helper.succeedWhen(() -> helper.assertTrue(skeleton.getVehicle() == spider, "skeleton rides the spider"));
     }

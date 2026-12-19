@@ -11,7 +11,11 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerData;
 import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.trading.MerchantOffer;
@@ -164,6 +168,80 @@ public class BtcfVillager extends Villager {
         }
     }
 
+    // ------------------------------------------------------------------ breeding (BTW VillagerBreedBehavior)
+
+    /** In love: set to 1 by a diamond (or diamond ingot) from a player, cleared by breeding. Saved. */
+    private int inLove;
+
+    public int inLove() { return inLove; }
+
+    public void setInLove(int value) { inLove = value; }
+
+    /** Casteless groups a baby can switch inside: farmers alone, blacksmith and butcher, librarian and priest. */
+    public static final String[][] CASTES = {{"farmer"}, {"blacksmith", "butcher"}, {"librarian", "priest"}};
+
+    /** Baby profession: the parent's, or the mate's (even chance), and one time in three another of the same caste. */
+    public static String babyProfession(String mine, String mates, RandomSource rnd) {
+        String p = rnd.nextInt(2) == 0 ? mine : mates;
+        if (rnd.nextInt(3) == 0) {
+            for (String[] caste : CASTES) {
+                if (java.util.Arrays.asList(caste).contains(p) && caste.length > 1) {
+                    List<String> others = new ArrayList<>(java.util.Arrays.asList(caste));
+                    others.remove(p);
+                    p = others.get(rnd.nextInt(others.size()));
+                    break;
+                }
+            }
+        }
+        return p;
+    }
+
+    static boolean isBreedingGift(ItemStack stack) {
+        if (stack.is(net.minecraft.world.item.Items.DIAMOND)) {
+            return true;
+        }
+        var key = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(stack.getItem());
+        return key != null && key.toString().equals("btcf:diamond_ingot");
+    }
+
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack held = player.getItemInHand(hand);
+        if (isBreedingGift(held) && !isBaby() && getAge() == 0 && inLove == 0) {
+            if (!level().isClientSide) {
+                if (!player.getAbilities().instabuild) {
+                    held.shrink(1);
+                }
+                playSound(SoundEvents.VILLAGER_HURT, getSoundVolume(), getVoicePitch() * 2.0F);
+                inLove = 1;
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        return super.mobInteract(player, hand);
+    }
+
+    @Override
+    protected void registerGoals() {
+        super.registerGoals();
+        goalSelector.addGoal(1, new io.github.neworangecatfish.btcf.villager.VillagerBreedGoal(this));
+    }
+
+    /** The baby of two villagers, with a profession picked by the BTW rule. Not added to the level. */
+    public BtcfVillager makeBaby(BtcfVillager mate) {
+        BtcfVillager baby = BtcfVillagers.VILLAGER.get().create(level());
+        if (baby == null) {
+            return null;
+        }
+        String mine = btcfProfessionName();
+        String theirs = mate.btcfProfessionName();
+        if (mine != null && theirs != null) {
+            String prof = babyProfession(mine, theirs, getRandom());
+            baby.setVillagerData(baby.getVillagerData().setProfession(BtcfVillagers.PROFESSION.get(prof).get()).setLevel(1));
+        }
+        baby.setAge(-24000);
+        return baby;
+    }
+
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
@@ -214,6 +292,7 @@ public class BtcfVillager extends Villager {
         }
         tag.put(TAG_TRADE_IDS, list);
         tag.putLong(TAG_RESTOCK_DAY, restockDay);
+        tag.putInt("BtcfInLove", inLove);
     }
 
     @Override
@@ -224,6 +303,7 @@ public class BtcfVillager extends Villager {
             tradeIds.add(t.getAsString());
         }
         restockDay = tag.contains(TAG_RESTOCK_DAY) ? tag.getLong(TAG_RESTOCK_DAY) : -1;
+        inLove = tag.getInt("BtcfInLove");
     }
 
     /** For tests: the leaf trade id of each offer. */

@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.mob.ai;
 
+import io.github.neworangecatfish.btcf.mob.MobRules;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -11,7 +12,7 @@ import java.util.List;
 
 /**
  * BTW SkeletonMountBehavior: a skeleton walks to a spider without a rider within 16 blocks (4 up and down) and climbs on it
- * once closer than about 2.3 blocks.
+ * once closer than about 2.3 blocks. Only when the difficulty parameter ShouldSkeletonsSeekSpiderMounts is on (default off).
  */
 public class SkeletonMountGoal extends Goal {
     private static final double RANGE = 16.0D;
@@ -30,7 +31,7 @@ public class SkeletonMountGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (skeleton.isPassenger() || skeleton.isVehicle() || skeleton.getTarget() != null) {
+        if (!MobRules.skeletonsSeekSpiderMounts() || skeleton.isPassenger() || skeleton.isVehicle() || skeleton.getTarget() != null) {
             return false;
         }
         if (cooldown > 0) {
