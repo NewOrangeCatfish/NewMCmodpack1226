@@ -8,7 +8,9 @@
     "AbstractCookingRecipeMixin",
     "SmeltingRecipeCanaryMixin",
     "TiersMixin",
-    "ArmorMaterialsMixin"
+    "ArmorMaterialsMixin",
+    "BlockStateBaseMixin",
+    "BlockMixin"
   ],
   "client": [],
   "injectors": {
