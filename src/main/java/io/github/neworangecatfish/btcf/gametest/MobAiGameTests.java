@@ -141,6 +141,24 @@ public class MobAiGameTests {
         helper.succeed();
     }
 
+    /** BTW StrawItem.setHerbivoreFoodValue(1600): a quarter of wheat. Wicker has no herbivore value in BTW (WickerPieceItem). */
+    @GameTest(template = "empty")
+    public static void strawIsLowQualityHerbivoreFood(GameTestHelper helper) {
+        ItemStack straw = new ItemStack(io.github.neworangecatfish.btcf.registry.BtcfItems.get("straw"));
+        helper.assertTrue(AnimalFoods.foodValue(AnimalSpecies.COW, straw) == 3200, "cow straw 1600 x 2");
+        helper.assertTrue(AnimalFoods.foodValue(AnimalSpecies.SHEEP, straw) == 4800, "sheep straw 1600 x 3");
+        helper.assertTrue(AnimalFoods.foodValue(AnimalSpecies.HORSE, straw) == 3200, "horse straw 1600 x 2");
+        helper.assertTrue(AnimalFoods.foodValue(AnimalSpecies.PIG, straw) == 0, "a pig does not eat straw");
+        helper.assertTrue(AnimalFoods.foodValue(AnimalSpecies.CHICKEN, straw) == 0, "a chicken does not eat straw");
+        for (String name : new String[] {"wicker_piece", "wicker_pane"}) {
+            var reg = io.github.neworangecatfish.btcf.registry.BtcfItems.all().get(name);
+            helper.assertTrue(reg == null || AnimalFoods.foodValue(AnimalSpecies.COW, new ItemStack(reg.get())) == 0, name + " is no herbivore food");
+        }
+        helper.assertTrue(straw.is(net.minecraft.tags.ItemTags.create(new net.minecraft.resources.ResourceLocation("btcf", "herbivore_foods/low_quality"))),
+                "straw is in the low quality herbivore tag");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void foodValuesFollowBtw(GameTestHelper helper) {
         helper.assertTrue(AnimalFoods.foodValue(AnimalSpecies.COW, new ItemStack(Items.WHEAT)) == 12800, "cow wheat 6400 x 2");
