@@ -189,7 +189,7 @@ ported-differently	midStrataPlacedStone	net.minecraft.class_197
 wip	deepStrataPlacedStone	net.minecraft.class_197
 wip	whiteStonePlacedStone	net.minecraft.class_197
 wip	workStump	net.minecraft.class_197
-wip	wickerBasket	btw.block.blocks.WickerBasketBlock
+done	wickerBasket	btw.block.blocks.WickerBasketBlock
 done	oakLogSpike	btw.block.blocks.LogSpikeBlock
 done	spruceLogSpike	btw.block.blocks.LogSpikeBlock
 done	birchLogSpike	btw.block.blocks.LogSpikeBlock
@@ -216,7 +216,7 @@ done	solidSnowSlab	btw.block.blocks.SolidSnowSlabBlock
 done	ladder	btw.block.blocks.LadderBlock
 done	flamingLadder	btw.block.blocks.LadderBlockFlaming
 wip	pistonShovel	btw.block.blocks.PistonShovelBlock
-wip	hamper	btw.block.blocks.HamperBlock
+done	hamper	btw.block.blocks.HamperBlock
 done	creeperOysterBlock	btw.block.blocks.CreeperOysterBlock
 done	creeperOysterSlab	btw.block.blocks.CreeperOysterSlabBlock
 done	nitreBlock	btw.block.blocks.NitreBlock
@@ -323,10 +323,10 @@ done	charcoalBlock	net.minecraft.class_197
 done	nethercoalBlock	net.minecraft.class_197
 done	thatch	net.minecraft.class_197
 done	diamondIngot	net.minecraft.class_197
-wip	oakBarkBox	btw.block.blocks.BarkBoxBlock
-wip	spruceBarkBox	btw.block.blocks.BarkBoxBlock
-wip	birchBarkBox	btw.block.blocks.BarkBoxBlock
-wip	jungleBarkBox	btw.block.blocks.BarkBoxBlock
+done	oakBarkBox	btw.block.blocks.BarkBoxBlock
+done	spruceBarkBox	btw.block.blocks.BarkBoxBlock
+done	birchBarkBox	btw.block.blocks.BarkBoxBlock
+done	jungleBarkBox	btw.block.blocks.BarkBoxBlock
 done	hempRoots	btw.block.blocks.HempCropBlockRoots
 wip	carvedPumpkin	net.minecraft.class_197
 wip	jackOLantern	net.minecraft.class_197
