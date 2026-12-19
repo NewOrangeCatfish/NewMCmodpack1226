@@ -33,7 +33,9 @@
     "MushroomBlockMixin"
   ],
   "client": [
-    "WolfModelMixin"
+    "WolfModelMixin",
+    "HumanoidModelFatMixin",
+    "HumanoidArmorLayerFatMixin"
   ],
   "injectors": {
     "defaultRequire": 1

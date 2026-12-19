@@ -41,6 +41,17 @@ public final class BtcfNetwork {
         }
     }
 
+    /** The fat level (0 to 4) of a player, so every client in range can draw the wider torso. */
+    public record FatSync(int entityId, int level) {
+        void encode(FriendlyByteBuf buf) {
+            buf.writeVarInt(entityId).writeByte(level);
+        }
+
+        static FatSync decode(FriendlyByteBuf buf) {
+            return new FatSync(buf.readVarInt(), buf.readByte());
+        }
+    }
+
     public static synchronized void register() {
         if (registered) {
             return;
@@ -62,6 +73,29 @@ public final class BtcfNetwork {
                     ctx.get().setPacketHandled(true);
                 })
                 .add();
+        CHANNEL.messageBuilder(FatSync.class, 2, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(FatSync::encode)
+                .decoder(FatSync::decode)
+                .consumerMainThread((msg, ctx) -> {
+                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientStatusHandler.applyFat(msg));
+                    ctx.get().setPacketHandled(true);
+                })
+                .add();
+    }
+
+    public static void sendFat(ServerPlayer player, int level) {
+        if (player.connection == null) {
+            return;
+        }
+        CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), new FatSync(player.getId(), level));
+    }
+
+    /** Tells one watcher the fat level of a player who just came into range. */
+    public static void sendFatTo(ServerPlayer watcher, ServerPlayer fat, int level) {
+        if (watcher.connection == null) {
+            return;
+        }
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> watcher), new FatSync(fat.getId(), level));
     }
 
     public static void sendRespawnKind(ServerPlayer player, io.github.neworangecatfish.btcf.core.spawn.RespawnKind kind) {

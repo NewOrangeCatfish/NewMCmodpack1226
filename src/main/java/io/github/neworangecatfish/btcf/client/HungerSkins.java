@@ -97,6 +97,7 @@ public final class HungerSkins {
         @SubscribeEvent
         public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut event) {
             ClientHunger.clear();
+            ClientFat.clear();
         }
     }
 }

@@ -85,6 +85,12 @@
    "level": null,
    "wrongToolDrops": false
   },
+  "minecraft:clay": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
   "minecraft:cobbled_deepslate": {
    "hardness": null,
    "resistance": null,

@@ -80,6 +80,10 @@ rule(mc("mycelium"), drop=bt("loose_dirt"), bad=[(bt("dirt_pile"), 6)])
 rule(mc("gravel"), drop=(mc("flint"), 0.1, mc("gravel")), bad=[(bt("gravel_pile"), 6)])
 rule(mc("sand"), drop="self", bad=[(bt("sand_pile"), 6)])
 rule(mc("soul_sand"), drop="self", bad=[(bt("soul_sand_pile"), 3)])
+# BTW ClayBlock (patch): any shovel gives 4 clay balls with the normal fortune rule (method_397); by hand or any other wrong tool it
+# drops 1 clay pile and 4 dirt piles (dropComponentItemsOnBadBreak, piles mode, the default). Owner 2026-12-19: by hand 1 clay, shovel more;
+# the stone shovel restriction (ShovelItemStone, DoesStoneShovelDropPiles) is NOT ported, a stone shovel is a normal shovel.
+rule(mc("clay"), drop="clay_special", bad=[(bt("clay_pile"), 1), (bt("dirt_pile"), 4)])
 
 
 def wj(path, obj):
@@ -108,6 +112,13 @@ def loot(bid, r):
     elif isinstance(d, tuple):  # (rare item, chance, common item)
         right = {"type": "minecraft:alternatives", "children": [
             {**item(d[0]), "conditions": [{"condition": "minecraft:random_chance", "chance": d[1]}]}, item(d[2])]}
+    elif d == "clay_special":  # silk touch keeps the block; otherwise 4 clay balls with fortune like an ore (BTW quantityDroppedWithBonus)
+        right = {"type": "minecraft:alternatives", "children": [
+            {**item(bid), "conditions": [{"condition": "minecraft:match_tool", "predicate": {"enchantments": [
+                {"enchantment": "minecraft:silk_touch", "levels": {"min": 1}}]}}]},
+            {"type": "minecraft:item", "name": mc("clay_ball"), "functions": [
+                {"function": "minecraft:set_count", "count": 4, "add": False},
+                {"function": "minecraft:apply_bonus", "enchantment": "minecraft:fortune", "formula": "minecraft:ore_drops"}]}]}
     elif "*" in d:
         n, c = d.split("*")
         right = item(n, int(c))

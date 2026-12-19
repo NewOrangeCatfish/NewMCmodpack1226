@@ -19,6 +19,11 @@ final class ClientStatusHandler {
         }
     }
 
+    /** The fat level of a player in range (drawn by HumanoidModelFatMixin). */
+    static void applyFat(BtcfNetwork.FatSync msg) {
+        io.github.neworangecatfish.btcf.client.ClientFat.set(msg.entityId(), msg.level());
+    }
+
     /** The respawn button label kind the server sent when this player died. */
     static void applyRespawn(BtcfNetwork.RespawnSync msg) {
         io.github.neworangecatfish.btcf.client.DeathScreenLabels.setKind(
