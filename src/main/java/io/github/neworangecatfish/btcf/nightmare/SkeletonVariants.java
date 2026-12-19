@@ -61,7 +61,7 @@ public final class SkeletonVariants {
             draws[5] = 1.0;
         }
         SkeletonVariant v = SkeletonVariant.pick(p, bm ? 1.5 : 1.0, level.dimension() == Level.NETHER, biome.is(BiomeTags.IS_JUNGLE),
-                biome.is(Biomes.DESERT), level.isRaining(), level.isThundering(), draws);
+                biome.is(Biomes.DESERT), level.isRaining(), level.isThundering(), draws, NightmareState.evolvedMobs());
         set(skeleton, v);
         return v;
     }

@@ -161,6 +161,11 @@ public final class NightmareEvents {
     /** Creepers cannot drown on a Blood Moon; fire primes a creeper outside the Nether (not on a Blood Moon, not fire resistant). */
     @SubscribeEvent
     public static void onAttack(LivingAttackEvent e) {
+        if (NightmareState.enabled() && NightmareState.unkillableMobs() && e.getEntity() instanceof net.minecraft.world.entity.monster.Enemy
+                && e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.player.Player && !e.getEntity().level().isClientSide) {
+            e.setCanceled(true);
+            return;
+        }
         if (!NightmareState.enabled() || !(e.getEntity() instanceof Creeper creeper) || creeper.level().isClientSide) {
             return;
         }

@@ -41,6 +41,8 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_BLOODMARE;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_DEATH_EXPLOSION;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_MORE_VARIANTS;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_EVOLVED_MOBS;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_UNKILLABLE_MOBS;
     private static final ForgeConfigSpec.BooleanValue ENABLE_LOCAL_CHAT;
     private static final ForgeConfigSpec.IntValue LOCAL_CHAT_RANGE;
 
@@ -95,6 +97,10 @@ public final class BtcfConfig {
                 .define("death-explosion", true);
         NIGHTMARE_MORE_VARIANTS = s.comment("Nightmare Mode challenge More Variants (off in the add-on too): jungle, supercritical and lightning skeletons, Nitro and Gel creepers.")
                 .define("more-variants", false);
+        NIGHTMARE_EVOLVED_MOBS = s.comment("Nightmare Mode challenge Evolved Mobs: all mob variants can spawn, regardless of world progress.")
+                .define("evolved-mobs", false);
+        NIGHTMARE_UNKILLABLE_MOBS = s.comment("Nightmare Mode challenge Unkillable Mobs: monsters cannot take melee damage from players.")
+                .define("unkillable-mobs", false);
         s.pop();
         SERVER_SPEC = s.build();
     }
@@ -132,6 +138,8 @@ public final class BtcfConfig {
     public static boolean nightmareEnabled() { return read(NIGHTMARE_ENABLED, () -> false); }
     public static boolean nightmareDeathExplosion() { return read(NIGHTMARE_DEATH_EXPLOSION, () -> true); }
     public static boolean nightmareMoreVariants() { return read(NIGHTMARE_MORE_VARIANTS, () -> false); }
+    public static boolean nightmareEvolvedMobs() { return read(NIGHTMARE_EVOLVED_MOBS, () -> false); }
+    public static boolean nightmareUnkillableMobs() { return read(NIGHTMARE_UNKILLABLE_MOBS, () -> false); }
     public static boolean nightmareBloodmare() { return read(NIGHTMARE_BLOODMARE, () -> false); }
     public static boolean enableLocalChat() { return read(ENABLE_LOCAL_CHAT, () -> false); }
     public static int localChatRange() { return read(LOCAL_CHAT_RANGE, () -> 128); }

@@ -39,6 +39,26 @@ public final class NightmareState {
         return f != null ? f : BtcfConfig.nightmareMoreVariants();
     }
 
+    private static volatile Boolean forcedEvolved;
+    private static volatile Boolean forcedUnkillable;
+
+    /** Challenge Evolved Mobs: variants spawn at any world stage. */
+    public static boolean evolvedMobs() {
+        Boolean f = forcedEvolved;
+        return f != null ? f : BtcfConfig.nightmareEvolvedMobs();
+    }
+
+    /** Challenge Unkillable Mobs: no melee damage to monsters. */
+    public static boolean unkillableMobs() {
+        Boolean f = forcedUnkillable;
+        return f != null ? f : BtcfConfig.nightmareUnkillableMobs();
+    }
+
+    public static void forceChallenges(Boolean evolved, Boolean unkillable) {
+        forcedEvolved = evolved;
+        forcedUnkillable = unkillable;
+    }
+
     public static void forceMoreVariants(Boolean value) {
         forcedMoreVariants = value;
     }

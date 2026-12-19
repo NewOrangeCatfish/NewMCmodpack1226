@@ -38,6 +38,7 @@ public class NightmareGameTests {
         NightmareState.witherSwapEnabled = true;
         NightmareState.skeletonVariantsEnabled = true;
         NightmareState.forceMoreVariants(null);
+        NightmareState.forceChallenges(null, null);
         NightmareState.forceEnabled(null);
         NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
     }
@@ -262,6 +263,7 @@ public class NightmareGameTests {
     public static void bloodMoonMobsGiveMoreExperience(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
+            NightmareState.witherSwapEnabled = false;
             NightmareState.force(NightmareStage.POST_WITHER, true, false);
             Mob z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
             helper.assertTrue(z.getExperienceReward() == 40, "post-wither Blood Moon zombie gives 40, was " + z.getExperienceReward());
@@ -754,6 +756,35 @@ public class NightmareGameTests {
         } finally {
             off();
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void unkillableMobsTakeNoMeleeDamage(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.forceChallenges(null, true);
+            Mob z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
+            Player p = helper.makeMockPlayer();
+            float before = z.getHealth();
+            z.hurt(p.damageSources().playerAttack(p), 5.0F);
+            helper.assertTrue(z.getHealth() == before, "melee does nothing, health " + z.getHealth() + " of " + before);
+            NightmareState.forceChallenges(null, false);
+            z.hurt(p.damageSources().playerAttack(p), 5.0F);
+            helper.assertTrue(z.getHealth() < before, "melee works with the challenge off");
+        } finally {
+            off();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void evolvedMobsAllowVariantsAtStageZero(GameTestHelper helper) {
+        double[] draws = {0.0, 0.99, 0.99, 0.99, 0.99, 0.99};
+        helper.assertTrue(io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant.pick(0, 1.0, false, false, false, false, false, draws, false)
+                != io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant.ENDER, "no ender skeleton at stage 0 normally");
+        helper.assertTrue(io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant.pick(0, 1.0, false, false, false, false, false, draws, true)
+                == io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant.ENDER, "ender skeleton at stage 0 with Evolved Mobs");
         helper.succeed();
     }
 }
