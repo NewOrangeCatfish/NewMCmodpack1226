@@ -85,6 +85,16 @@ public final class SquidEvents {
         return true;
     }
 
+    /** Hooks the death thread's drop rule: a player with a squid on the head drops differently (PlayerDeathDrops.headCrabbedSquid). */
+    @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+    public static final class Setup {
+        @SubscribeEvent
+        public static void common(net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent event) {
+            event.enqueueWork(() -> io.github.neworangecatfish.btcf.death.PlayerDeathDrops.headCrabbedSquid =
+                    p -> p.getPassengers().stream().anyMatch(e -> e instanceof Squid));
+        }
+    }
+
     @SubscribeEvent
     public static void join(EntityJoinLevelEvent event) {
         if (!event.getLevel().isClientSide() && event.getEntity() instanceof Squid squid && isBtwSquid(squid)) {
@@ -271,6 +281,9 @@ public final class SquidEvents {
         } else {
             target.setDeltaMovement(f[0], f[1], f[2]);
             target.hurtMarked = true;
+        }
+        if (target instanceof net.minecraft.world.entity.animal.Animal animal) {
+            animal.hurt(squid.damageSources().mobAttack(squid), 0.0F); // BTW: a zero damage hit that angers animals
         }
         if (mount != null) {
             fling(squid, mount, false);

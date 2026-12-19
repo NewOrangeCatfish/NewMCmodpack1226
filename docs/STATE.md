@@ -75,6 +75,11 @@ Merged into `dev` as PR 19 (merge commit `3f08cb5`, 2026-12-18 23:3x UTC) after 
 
 Merged into `dev` as PR 33 (merge commit `5d8bd32`) after `dev` was merged into the branch; `./gradlew build` 165 JUnit and `tools/run_gametests.sh` 141 GameTests passed (ran). Hunger numbers replaced with the ones read from BTW's source (speed -25/-50 percent, starve damage 5 adult / 1 baby per tick for babies, food values 6400/1600 times species multiplier, graze gain 200 x multiplier, wolf eating rules). New: zombie and dire wolf barricade breaking (`btcf:zombie_barricades`), skeleton mounts spiders, dire wolf howl and shade seeking, graze goals, head drops, arcane scrolls on any death, BTW CE textures for dire wolf, jungle spider and four villager professions (CREDITS.md). Not done: squid possession, witch (spawn rule only, worldgen), zombie secondary attack, wolf howl and hunger-targeting behaviours, hunger skins, sounds. Needs a playtest. Details and test evidence: `docs/threads/port-mobs-2.md`.
 
+
+## Mobs part 3 (thread `port-mobs`, branch `claude/mobs-part3`)
+
+Squid tentacle attack, aggression, head crab and possession (server side, possession source not ported), zombie secondary targets, wild wolf hunger targeting, villager breeding with diamonds, BTW hunger skins (30 textures), BTW squid, witch and priest sounds (credited, own namespace `btcf_mobs`). Fixed: goals now tick every tick (part 2 timers ran at half speed; skeleton mount GameTest was flaky because of it). Not done: wolf howl sound (BTW CE ships none), squid client model, possession source, wolf panic on head crab. Needs a playtest. Details: `docs/threads/port-mobs-3.md`.
+
 ## Blocks, items and art port (thread `port-blocks-items`, branch `claude/project-thread-9f98zp`)
 
 Merged into `dev`: PR 28 (merge commit `2f15406`, 2026-12-18 23:1x UTC) and PR 35 (merge commit `ab8d325`, 23:3x UTC), each after `dev` was merged into the branch and `./gradlew build` plus `tools/run_gametests.sh` passed (PR 28: 108 JUnit, 106 GameTests; PR 35: 171 JUnit, 142 GameTests) (ran). GitHub CI was still queued at merge time (unknown result).
