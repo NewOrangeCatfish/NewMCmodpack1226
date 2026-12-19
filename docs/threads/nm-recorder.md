@@ -24,3 +24,7 @@ Goal: let the owner record Nightmare Mode numbers in their own BTW Nightmare ins
 ## Next
 - Owner runs it, sends `events.jsonl`. Then fill the numbers into `core/nightmare` and `docs/features/nightmare.tsv`.
 - If a hook count stays 0, the mixin target name differs in the owner's build: check `nm-recorder.mixins.json` against the game log.
+
+## Update 2026-12-19 (first owner run)
+- (ran) The owner's log (806 lines, 3 min) shows all hooks attach and the recorder works in game with BTW CE 3.1.1 + Nightmare Mode 1.1.6 + Less Grind + Master Of Time. Findings: `docs/NIGHTMARE_DATA.md`.
+- The earlier note that the NM source lacks the Twins and Reckoning was wrong: Twins = the two Ender Dragons (chat line `bosses.dragons.journeyEnd`), Day of Reckoning = the achievement for surviving the Hell event (lang file, not code). My grep missed them because they are in the lang file.
