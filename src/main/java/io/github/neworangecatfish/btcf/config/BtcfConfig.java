@@ -37,6 +37,9 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue INITIAL_SPAWN_IS_HARDCORE;
     private static final ForgeConfigSpec.BooleanValue ALWAYS_SPAWN_TOGETHER;
     private static final ForgeConfigSpec.IntValue MAX_PLAYERS_PER_HARDCORE_SPAWN_LOCATION;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_ENABLED;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_BLOODMARE;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_DEATH_EXPLOSION;
     private static final ForgeConfigSpec.BooleanValue ENABLE_LOCAL_CHAT;
     private static final ForgeConfigSpec.IntValue LOCAL_CHAT_RANGE;
 
@@ -82,6 +85,14 @@ public final class BtcfConfig {
         LOCAL_CHAT_RANGE = s.comment("Local chat range in blocks (BTW server.local-chat-range).")
                 .defineInRange("local-chat-range", 128, 1, 30_000_000);
         s.pop();
+        s.push("nightmare");
+        NIGHTMARE_ENABLED = s.comment("Nightmare Mode (after the add-on by elmi2305, MIT): world stages scale hostile mobs, night start, Blood Moon, mob cap. Off by default.")
+                .define("enabled", false);
+        NIGHTMARE_BLOODMARE = s.comment("Nightmare Mode challenge Bloodmare: every night after the Nether is a Blood Moon.")
+                .define("bloodmare", false);
+        NIGHTMARE_DEATH_EXPLOSION = s.comment("Nightmare Mode: a dying player is struck by lightning and the spot explodes (power 3, fire) one tick later, destroying the dropped items.")
+                .define("death-explosion", true);
+        s.pop();
         SERVER_SPEC = s.build();
     }
 
@@ -115,6 +126,9 @@ public final class BtcfConfig {
     public static boolean initialSpawnIsHardcore() { return read(INITIAL_SPAWN_IS_HARDCORE, () -> false); }
     public static boolean alwaysSpawnTogether() { return read(ALWAYS_SPAWN_TOGETHER, () -> false); }
     public static int maxPlayersPerHardcoreSpawnLocation() { return read(MAX_PLAYERS_PER_HARDCORE_SPAWN_LOCATION, () -> 4); }
+    public static boolean nightmareEnabled() { return read(NIGHTMARE_ENABLED, () -> false); }
+    public static boolean nightmareDeathExplosion() { return read(NIGHTMARE_DEATH_EXPLOSION, () -> true); }
+    public static boolean nightmareBloodmare() { return read(NIGHTMARE_BLOODMARE, () -> false); }
     public static boolean enableLocalChat() { return read(ENABLE_LOCAL_CHAT, () -> false); }
     public static int localChatRange() { return read(LOCAL_CHAT_RANGE, () -> 128); }
 }
