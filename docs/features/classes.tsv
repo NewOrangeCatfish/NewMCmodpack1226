@@ -215,8 +215,8 @@ done	btw.block.blocks	SoulforgedSteelBlock	nether-end-magic
 done	btw.block.blocks	SpiderEyeBlock	mobs-world
 done	btw.block.blocks	SpiderEyeSlab	building-aesthetic
 missing	btw.block.blocks	StairsBlockBase	building-aesthetic
-wip	btw.block.blocks	StakeBlock	other
-wip	btw.block.blocks	StakeStringBlock	materials-metals
+done	btw.block.blocks	StakeBlock	other
+done	btw.block.blocks	StakeStringBlock	materials-metals
 needs-playtest	btw.block.blocks	StokedFireBlock	machines-processing
 wip	btw.block.blocks	StoneBrickSlabBlock	building-aesthetic
 done	btw.block.blocks	StoneBrickStairsBlock	building-aesthetic

@@ -1,6 +1,3 @@
 {
- "parent": "minecraft:block/cube_all",
- "textures": {
-  "all": "btcf:block/stake_string"
- }
+ "parent": "btcf:block/stake_string_x"
 }

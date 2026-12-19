@@ -1,7 +1,29 @@
 {
  "variants": {
-  "": {
+  "facing=up": {
    "model": "btcf:block/stake_block"
+  },
+  "facing=down": {
+   "model": "btcf:block/stake_block",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "btcf:block/stake_block",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "btcf:block/stake_block",
+   "x": 270
+  },
+  "facing=east": {
+   "model": "btcf:block/stake_block",
+   "x": 90,
+   "y": 90
+  },
+  "facing=west": {
+   "model": "btcf:block/stake_block",
+   "x": 90,
+   "y": 270
   }
  }
 }
