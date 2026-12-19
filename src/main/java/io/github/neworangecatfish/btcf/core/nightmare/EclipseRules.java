@@ -44,4 +44,13 @@ public final class EclipseRules {
     public static boolean shouldRegen(int age, long ticksSinceHurt, int stage) {
         return age > 0 && age % regenInterval(stage) == 0 && ticksSinceHurt > REGEN_QUIET_TICKS;
     }
+
+    /** Animal health factors while an eclipse is on (measured in the owner's game: chicken 10 to 40, cow 30 to 75, pig 25 to 60, sheep 23 to 57.5, horse 24 to 36). They drop back when it ends. */
+    public static final double CHICKEN_HEALTH_FACTOR = 4.0;
+    public static final double COW_HEALTH_FACTOR = 2.5;
+    public static final double PIG_HEALTH_FACTOR = 2.4;
+    public static final double SHEEP_HEALTH_FACTOR = 2.5;
+    public static final double HORSE_HEALTH_FACTOR = 1.5;
+    /** Horse speed 0.225 becomes 0.4. */
+    public static final double HORSE_SPEED_FACTOR = 0.4 / 0.225;
 }
