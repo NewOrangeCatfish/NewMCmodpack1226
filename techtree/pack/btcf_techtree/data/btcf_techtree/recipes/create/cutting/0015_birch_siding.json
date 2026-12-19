@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "minecraft:birch_planks"
+  }
+ ],
+ "results": [
+  {
+   "item": "btcf:birch_siding",
+   "count": 2
+  }
+ ],
+ "processingTime": 50
+}

@@ -1,0 +1,23 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "D": {
+   "item": "btcf:hemp_fibers"
+  }
+ },
+ "pattern": [
+  "DDD",
+  "DDD"
+ ],
+ "result": {
+  "item": "create:belt_connector"
+ },
+ "show_notification": true
+}

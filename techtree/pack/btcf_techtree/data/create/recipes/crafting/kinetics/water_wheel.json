@@ -1,0 +1,30 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "C": {
+   "item": "create:shaft"
+  },
+  "S": {
+   "tag": "minecraft:planks"
+  },
+  "R": {
+   "item": "btcf:rope"
+  }
+ },
+ "pattern": [
+  "SRS",
+  "RCR",
+  "SRS"
+ ],
+ "result": {
+  "item": "create:water_wheel"
+ },
+ "show_notification": true
+}

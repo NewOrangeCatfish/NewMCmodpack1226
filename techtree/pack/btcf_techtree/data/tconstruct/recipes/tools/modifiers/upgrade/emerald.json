@@ -1,0 +1,24 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  {
+   "tag": "forge:gems/emerald",
+   "amount_needed": 3
+  }
+ ],
+ "level": 1,
+ "result": "tconstruct:emerald",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": {
+  "tag": "tconstruct:modifiable/durability"
+ }
+}

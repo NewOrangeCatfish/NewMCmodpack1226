@@ -5,7 +5,7 @@
    "modid": "tconstruct"
   }
  ],
- "parent": "btcf_techtree:tconstruct/smeltery_controller",
+ "parent": "btcf_techtree:tconstruct/seared_melter",
  "display": {
   "icon": {
    "item": "tconstruct:steel_ingot"

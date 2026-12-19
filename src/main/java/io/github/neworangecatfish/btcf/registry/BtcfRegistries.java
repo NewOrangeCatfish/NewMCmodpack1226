@@ -35,6 +35,7 @@ public final class BtcfRegistries {
             DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, BtcfInfo.MOD_ID);
     static {
         LOOT_CONDITIONS.register("correct_tool", () -> io.github.neworangecatfish.btcf.loot.CorrectToolCondition.TYPE);
+        LOOT_CONDITIONS.register("tool_can_harvest", () -> io.github.neworangecatfish.btcf.loot.ToolCanHarvestCondition.TYPE);
     }
 
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -52,6 +53,7 @@ public final class BtcfRegistries {
         SOUND_EVENTS.register(bus);
         CREATIVE_TABS.register(bus);
         LOOT_CONDITIONS.register(bus);
+        io.github.neworangecatfish.btcf.worldgen_gate.Registration.register(bus);
         bus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
             BtcfTiers.registerSorting();
             LOGGER.info("{} blocks got BTW fire chances", BtcfFlammability.apply());
