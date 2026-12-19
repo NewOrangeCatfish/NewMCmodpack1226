@@ -1,10 +1,7 @@
 {
  "values": [
   "minecraft:stone",
-  {
-   "id": "btcf:mid_strata_stone",
-   "required": false
-  },
+  "minecraft:deepslate",
   {
    "id": "btcf:deep_strata_stone",
    "required": false

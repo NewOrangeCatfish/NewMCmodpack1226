@@ -109,10 +109,13 @@ public class M1GameTests {
         BtcfPlayerData d = BtcfPlayerData.get(p);
         d.hunger.setFood(30);
         d.hunger.setSaturation(0f);
-        p.getFoodData().eat(5, 0.6f); // vanilla bread: 5 shanks
+        p.getFoodData().eat(5, 0.6f); // a food with no BTW entry: 5 shanks = 15 points, no saturation while it all fits
         h.assertTrue(d.hunger.food() == 45, "food 45, got " + d.hunger.food());
-        h.assertTrue(Math.abs(d.hunger.saturation() - 6f) < 1e-4, "saturation 6, got " + d.hunger.saturation());
+        h.assertTrue(d.hunger.saturation() == 0f, "no saturation, got " + d.hunger.saturation());
         h.assertTrue(p.getFoodData().getFoodLevel() == 15, "vanilla level 15");
+        p.getFoodData().eat(10, 0.6f); // 30 points: 15 fit, 15 excess -> 15 * 0.6 / 3 = 3
+        h.assertTrue(d.hunger.food() == 60, "food 60, got " + d.hunger.food());
+        h.assertTrue(Math.abs(d.hunger.saturation() - 3f) < 1e-4, "saturation 3, got " + d.hunger.saturation());
         finish(h, p);
     }
 

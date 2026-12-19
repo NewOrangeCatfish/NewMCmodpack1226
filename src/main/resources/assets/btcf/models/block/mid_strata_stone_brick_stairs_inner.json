@@ -1,8 +1,0 @@
-{
- "parent": "minecraft:block/inner_stairs",
- "textures": {
-  "bottom": "btcf:block/stonebrick_strata_2",
-  "top": "btcf:block/stonebrick_strata_2",
-  "side": "btcf:block/stonebrick_strata_2"
- }
-}
