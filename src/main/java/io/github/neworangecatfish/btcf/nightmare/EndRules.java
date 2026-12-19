@@ -86,6 +86,16 @@ public final class EndRules {
         }
     }
 
+    /** Zombified piglins spawn in the overworld only on the night of the Hell event (the biome modifier zombified_piglin_hell adds them). */
+    @SubscribeEvent
+    public static void hellPiglinGate(MobSpawnEvent.PositionCheck e) {
+        if (e.getEntity().getType() == EntityType.ZOMBIFIED_PIGLIN && e.getLevel().getLevel().dimension() == Level.OVERWORLD
+                && (e.getSpawnType() == MobSpawnType.NATURAL || e.getSpawnType() == MobSpawnType.CHUNK_GENERATION)
+                && !(NightmareState.enabled() && NightmareState.hell())) {
+            e.setResult(Event.Result.DENY);
+        }
+    }
+
     /** The End creeper spawn entry comes from a biome modifier; it only works while Nightmare Mode is on. */
     @SubscribeEvent
     public static void creeperGate(MobSpawnEvent.PositionCheck e) {
