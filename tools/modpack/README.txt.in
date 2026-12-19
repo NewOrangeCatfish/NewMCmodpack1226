@@ -28,6 +28,8 @@ The separate "Nightmare recorder" jar (nm-recorder) is NOT part of this pack: it
 UPDATING: download the new zip, extract it, run the .bat again. It replaces the btcf jar.
 NO JEI: delete jei-*.jar and mezz_config-*.jar from %APPDATA%\btcf-playtest\mods (JEI is optional).
 UNINSTALL: delete the folder %APPDATA%\btcf-playtest and remove the profile in the launcher.
+WINDOW SIZE: the profile opens the game at 1600x900. Change it in the launcher: Installations > the profile > More options > Resolution.
+  In game, F11 is fullscreen; the video settings also have a Borderless Fullscreen button.
 MORE RAM: launcher > Installations > the profile > More options > JVM arguments (default -Xmx4G).
 
 If something fails, the file install-log.txt appears next to the .bat. Send it to the project thread.
