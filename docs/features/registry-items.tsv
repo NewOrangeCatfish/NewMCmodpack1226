@@ -65,11 +65,11 @@ done	mattock	net.minecraft.class_1069
 needs-playtest	steelAxe	net.minecraft.class_1069
 wip	netherSludge	net.minecraft.class_1069
 wip	netherBrick	net.minecraft.class_1069
-wip	tuningFork	net.minecraft.class_1069
+done	tuningFork	net.minecraft.class_1069
 needs-playtest	arcaneScroll	net.minecraft.class_1069
 wip	legacyCandle	net.minecraft.class_1069
 wip	netherGrothSpores	net.minecraft.class_1069
-wip	mould	net.minecraft.class_1069
+done	mould	net.minecraft.class_1069
 wip	canvas	net.minecraft.class_1069
 done	kibble	net.minecraft.class_1069
 done	rawEgg	net.minecraft.class_1069
@@ -155,7 +155,7 @@ wip	mysteriousGland	net.minecraft.class_1069
 done	rawLiver	net.minecraft.class_1069
 done	cookedLiver	net.minecraft.class_1069
 wip	ancientProphecy	net.minecraft.class_1069
-wip	stumpRemover	net.minecraft.class_1069
+done	stumpRemover	net.minecraft.class_1069
 wip	pointyStick	net.minecraft.class_1069
 wip	stone	net.minecraft.class_1069
 wip	whiteStone	net.minecraft.class_1069
@@ -198,7 +198,7 @@ done	carrotSeeds	net.minecraft.class_1069
 done	diamondArmorPlate	net.minecraft.class_1069
 wip	mashedMelon	net.minecraft.class_1069
 wip	bedroll	net.minecraft.class_1069
-wip	candle	net.minecraft.class_1069
+done	candle	net.minecraft.class_1069
 wip	corpseEye	net.minecraft.class_1069
 done	tangledWeb	net.minecraft.class_1069
 done	webUntangling	net.minecraft.class_1069
