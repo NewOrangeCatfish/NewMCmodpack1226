@@ -33,7 +33,7 @@ done	Achievements	achievement.btw.craft_oven	Oven Fired	Construct a Brick Oven o
 done	Achievements	achievement.btw.mine_iron_ore	Chunked	Obtain a Chunk of Iron Ore
 done	Achievements	achievement.btw.smelt_iron	Is That All?	Smelt an Iron Chunk
 done	Achievements	achievement.btw.craft_iron_chisel	My First Iron Tool	Obtain an iron chisel
-wip	Achievements	achievement.btw.make_work_stump	Benchmarking	Create a Work Stump by using an Iron Chisel on a Tree Stump
+needs-playtest	Achievements	achievement.btw.make_work_stump	Benchmarking	Create a Work Stump by using an Iron Chisel on a Tree Stump
 done	Achievements	achievement.btw.find_stone_brick	A Squared One	Use an Iron Chisel to carve out stone
 done	Achievements	achievement.btw.craft_stone_pickaxe	Time to Mine	Obtain a Stone Pickaxe
 done	Achievements	achievement.btw.craft_iron_ingot	Acquire Hardware	Obtain an Iron Ingot

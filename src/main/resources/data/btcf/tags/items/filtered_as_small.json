@@ -1,0 +1,179 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#btcf:candles",
+      "required": false
+    },
+    {
+      "id": "#btcf:coals",
+      "required": false
+    },
+    {
+      "id": "#btcf:eggs/cooked",
+      "required": false
+    },
+    {
+      "id": "#btcf:flowers",
+      "required": false
+    },
+    {
+      "id": "#btcf:fruits",
+      "required": false
+    },
+    {
+      "id": "#btcf:gems",
+      "required": false
+    },
+    {
+      "id": "#btcf:gravels",
+      "required": false
+    },
+    {
+      "id": "#btcf:gravel_slabs",
+      "required": false
+    },
+    {
+      "id": "#btcf:loose_rocks",
+      "required": false
+    },
+    {
+      "id": "#btcf:mortar",
+      "required": false
+    },
+    {
+      "id": "#btcf:mushrooms",
+      "required": false
+    },
+    {
+      "id": "#btcf:nuggets",
+      "required": false
+    },
+    {
+      "id": "#btcf:vegetables/raw",
+      "required": false
+    },
+    {
+      "id": "btcf:bone_carving",
+      "required": false
+    },
+    {
+      "id": "btcf:bone_fish_hook",
+      "required": false
+    },
+    {
+      "id": "btcf:broadhead_arrow_head",
+      "required": false
+    },
+    {
+      "id": "btcf:chocolate",
+      "required": false
+    },
+    {
+      "id": "btcf:cocoa_beans",
+      "required": false
+    },
+    "minecraft:cookie",
+    {
+      "id": "btcf:corpse_eye",
+      "required": false
+    },
+    {
+      "id": "btcf:creeper_oysters",
+      "required": false
+    },
+    {
+      "id": "btcf:dung",
+      "required": false
+    },
+    "minecraft:egg",
+    "minecraft:ender_pearl",
+    "minecraft:ender_eye",
+    {
+      "id": "btcf:element",
+      "required": false
+    },
+    "minecraft:feather",
+    "minecraft:fermented_spider_eye",
+    {
+      "id": "btcf:filament",
+      "required": false
+    },
+    "minecraft:flint",
+    "minecraft:ghast_tear",
+    {
+      "id": "btcf:golden_dung",
+      "required": false
+    },
+    {
+      "id": "btcf:kibble",
+      "required": false
+    },
+    {
+      "id": "btcf:mysterious_gland",
+      "required": false
+    },
+    "minecraft:name_tag",
+    "minecraft:nether_star",
+    {
+      "id": "btcf:raw_egg",
+      "required": false
+    },
+    {
+      "id": "btcf:redstone_eye",
+      "required": false
+    },
+    {
+      "id": "btcf:redstone_latch",
+      "required": false
+    },
+    "minecraft:snowball",
+    {
+      "id": "btcf:soap",
+      "required": false
+    },
+    "minecraft:spider_eye",
+    {
+      "id": "btcf:straw",
+      "required": false
+    },
+    {
+      "id": "btcf:stump_remover",
+      "required": false
+    },
+    {
+      "id": "btcf:witch_wart",
+      "required": false
+    },
+    "minecraft:ink_sac",
+    {
+      "id": "#btcf:arcane_scrolls",
+      "required": false
+    },
+    {
+      "id": "#btcf:barks",
+      "required": false
+    },
+    {
+      "id": "#btcf:strings",
+      "required": false
+    },
+    {
+      "id": "#btcf:wools",
+      "required": false
+    },
+    {
+      "id": "btcf:bat_wing",
+      "required": false
+    },
+    {
+      "id": "btcf:fuse",
+      "required": false
+    },
+    {
+      "id": "btcf:mashed_melon",
+      "required": false
+    },
+    "minecraft:paper"
+  ]
+}

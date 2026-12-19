@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "btcf:slats_pane",
+      "required": false
+    }
+  ]
+}
