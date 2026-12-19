@@ -58,6 +58,11 @@ public final class NightmareEvents {
         ServerLevel overworld = server.overworld();
         if (overworld.getGameTime() < 20 && overworld.getDayTime() < 1000) {
             startAtNight(overworld);
+            startGrace(server);
+        }
+        if (overworld.getGameTime() < 4200 && !server.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING)
+                && overworld.getDayTime() < NightmareRules.graceEnd(NightmareState.perfectStart(), BtcfConfig.nightmareBloodmare())) {
+            graceActive = true;
         }
         NightmareState.refresh(server);
         applyCap(NightmareState.stage());
@@ -79,7 +84,68 @@ public final class NightmareEvents {
 
     /** A new Nightmare world starts at night. */
     public static void startAtNight(ServerLevel overworld) {
-        overworld.setDayTime(NightmareRules.START_TIME);
+        overworld.setDayTime(NightmareRules.startTime(NightmareState.perfectStart()));
+    }
+
+    /** A new world also has no mob spawning until the grace period is over. */
+    public static void startGrace(MinecraftServer server) {
+        server.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false, server);
+        graceActive = true;
+    }
+
+    /** True while a new Nightmare world is in its spawn-free grace period (set at world start, cleared when mob spawning returns). */
+    public static volatile boolean graceActive;
+
+    /** Turns mob spawning back on once the grace period is over. Returns true if it did. */
+    public static boolean endGraceIfDue(MinecraftServer server) {
+        if (!graceActive) {
+            return false;
+        }
+        ServerLevel overworld = server.overworld();
+        if (overworld.getDayTime() < NightmareRules.graceEnd(NightmareState.perfectStart(), BtcfConfig.nightmareBloodmare())) {
+            return false;
+        }
+        server.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(true, server);
+        graceActive = false;
+        return true;
+    }
+
+    /** Perfect Start and Extra Armor: each new player gets the start kit once. */
+    @SubscribeEvent
+    public static void onFirstLogin(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) {
+        if (e.getEntity().level().isClientSide || !NightmareState.enabled()) {
+            return;
+        }
+        giveStartKit(e.getEntity());
+    }
+
+    public static boolean giveStartKit(net.minecraft.world.entity.player.Player player) {
+        var data = player.getPersistentData();
+        if (data.getBoolean("btcf_nm_kit")) {
+            return false;
+        }
+        data.putBoolean("btcf_nm_kit", true);
+        if (NightmareState.perfectStart()) {
+            give(player, "btcf:oven", 1);
+            give(player, "minecraft:stone_axe", 1);
+            give(player, "btcf:tangled_web", 1);
+            give(player, "btcf:loose_dirt_slab", 16);
+            give(player, "btcf:stone", 8);
+        }
+        if (NightmareState.extraArmor()) {
+            give(player, "minecraft:leather_boots", 1);
+            give(player, "btcf:wool_leggings", 1);
+            give(player, "btcf:wool_chest", 1);
+            give(player, "btcf:wool_helmet", 1);
+        }
+        return true;
+    }
+
+    private static void give(net.minecraft.world.entity.player.Player player, String id, int count) {
+        var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(id));
+        if (item != null && item != net.minecraft.world.item.Items.AIR) {
+            player.getInventory().add(new net.minecraft.world.item.ItemStack(item, count));
+        }
     }
 
     /** A death explosion waiting for the tick after the player's items were dropped. */
@@ -211,6 +277,7 @@ public final class NightmareEvents {
             }
             return;
         }
+        endGraceIfDue(e.getServer());
         if (NightmareState.refresh(e.getServer())) {
             applyCap(NightmareState.stage());
         }

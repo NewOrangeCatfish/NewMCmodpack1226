@@ -54,6 +54,21 @@ public final class NightmareRules {
         return !isNight(dayTime) && dayCount(dayTime) % 2 == 0;
     }
 
+    /** Start time of a new world: tick 18000, or day 2 (24000) with Perfect Start. */
+    public static long startTime(boolean perfectStart) {
+        return perfectStart ? 24000L : START_TIME;
+    }
+
+    /** Mob spawning stays off for 2100 ticks after the start (2400 with Bloodmare), then the game rule comes back on. */
+    public static long graceEnd(boolean perfectStart, boolean bloodmare) {
+        return startTime(perfectStart) + (bloodmare ? 2400 : 2100);
+    }
+
+    /** Total Eclipse: it is an eclipse whenever it is not night. */
+    public static boolean isTotalEclipse(long dayTime) {
+        return !isNight(dayTime);
+    }
+
     /** The Crimson Bottle: when a Blood Moon is on, jump to the start of the next day; else to the next Blood Moon. */
     public static long crimsonBottleTime(long currentTime, boolean bloodMoonNow) {
         if (bloodMoonNow) {

@@ -39,6 +39,7 @@ public class NightmareGameTests {
         NightmareState.skeletonVariantsEnabled = true;
         NightmareState.forceMoreVariants(null);
         NightmareState.forceChallenges(null, null);
+        NightmareState.forceQol(null, null, null);
         NightmareState.forceEnabled(null);
         NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
     }
@@ -870,6 +871,36 @@ public class NightmareGameTests {
         server.overworld().setDayTime(old);
         helper.assertTrue(moved, "the bottle moved the clock");
         helper.assertTrue(now == io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.nextBloodMoonTime(1000L), "the clock jumped to the next Blood Moon, was " + now);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void startKitsGraceAndTotalEclipse(GameTestHelper helper) {
+        off();
+        NightmareState.forceEnabled(true);
+        NightmareState.forceQol(true, true, true);
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.NightmareEvents.giveStartKit(p), "the first call gives the kit");
+        helper.assertTrue(!io.github.neworangecatfish.btcf.nightmare.NightmareEvents.giveStartKit(p), "the kit is given only once");
+        var inv = p.getInventory();
+        helper.assertTrue(inv.contains(new ItemStack(net.minecraft.world.item.Items.STONE_AXE)), "perfect start gives a stone axe");
+        helper.assertTrue(inv.contains(new ItemStack(net.minecraft.world.item.Items.LEATHER_BOOTS)), "extra armor gives leather boots");
+        var server = helper.getLevel().getServer();
+        long old = server.overworld().getDayTime();
+        boolean rule = server.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING);
+        io.github.neworangecatfish.btcf.nightmare.NightmareEvents.graceActive = true;
+        server.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false, server);
+        server.overworld().setDayTime(24000L + 100L);
+        boolean tooEarly = io.github.neworangecatfish.btcf.nightmare.NightmareEvents.endGraceIfDue(server);
+        server.overworld().setDayTime(24000L + 2200L);
+        boolean due = io.github.neworangecatfish.btcf.nightmare.NightmareEvents.endGraceIfDue(server);
+        boolean spawning = server.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING);
+        server.overworld().setDayTime(old);
+        server.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(rule, server);
+        io.github.neworangecatfish.btcf.nightmare.NightmareEvents.graceActive = false;
+        off();
+        helper.assertTrue(!tooEarly, "grace not over at tick 100 of the night");
+        helper.assertTrue(due && spawning, "grace over after 2100 ticks, mob spawning back on");
         helper.succeed();
     }
 

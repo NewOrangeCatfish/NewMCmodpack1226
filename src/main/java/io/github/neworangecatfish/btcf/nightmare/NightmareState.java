@@ -59,6 +59,31 @@ public final class NightmareState {
         forcedUnkillable = unkillable;
     }
 
+    private static volatile Boolean forcedPerfect;
+    private static volatile Boolean forcedArmor;
+    private static volatile Boolean forcedTotalEclipse;
+
+    public static boolean perfectStart() {
+        Boolean f = forcedPerfect;
+        return f != null ? f : BtcfConfig.nightmarePerfectStart();
+    }
+
+    public static boolean extraArmor() {
+        Boolean f = forcedArmor;
+        return f != null ? f : BtcfConfig.nightmareExtraArmor();
+    }
+
+    public static boolean totalEclipse() {
+        Boolean f = forcedTotalEclipse;
+        return f != null ? f : BtcfConfig.nightmareTotalEclipse();
+    }
+
+    public static void forceQol(Boolean perfect, Boolean armor, Boolean totalEclipse) {
+        forcedPerfect = perfect;
+        forcedArmor = armor;
+        forcedTotalEclipse = totalEclipse;
+    }
+
     public static void forceMoreVariants(Boolean value) {
         forcedMoreVariants = value;
     }
@@ -89,7 +114,7 @@ public final class NightmareState {
         stage = next;
         long t = overworld.getDayTime();
         bloodMoon = NightmareRules.isBloodMoon(next, overworld.dimension() == Level.OVERWORLD, t, overworld.getMoonPhase(), BtcfConfig.nightmareBloodmare());
-        eclipse = NightmareRules.isEclipse(next, t);
+        eclipse = totalEclipse() ? NightmareRules.isTotalEclipse(t) : NightmareRules.isEclipse(next, t);
         bloodMoonWeather(overworld);
         return changed;
     }

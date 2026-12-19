@@ -43,6 +43,9 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_MORE_VARIANTS;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_EVOLVED_MOBS;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_UNKILLABLE_MOBS;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_TOTAL_ECLIPSE;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_PERFECT_START;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_EXTRA_ARMOR;
     private static final ForgeConfigSpec.BooleanValue ENABLE_LOCAL_CHAT;
     private static final ForgeConfigSpec.IntValue LOCAL_CHAT_RANGE;
 
@@ -101,6 +104,12 @@ public final class BtcfConfig {
                 .define("evolved-mobs", false);
         NIGHTMARE_UNKILLABLE_MOBS = s.comment("Nightmare Mode challenge Unkillable Mobs: monsters cannot take melee damage from players.")
                 .define("unkillable-mobs", false);
+        NIGHTMARE_TOTAL_ECLIPSE = s.comment("Nightmare Mode challenge Total Eclipse: every day is an eclipse.")
+                .define("total-eclipse", false);
+        NIGHTMARE_PERFECT_START = s.comment("Nightmare Mode QoL Perfect Start: the world starts at day 2 and each new player gets a brick oven, a stone axe, a tangled web, 16 loose dirt slabs and 8 stone.")
+                .define("perfect-start", false);
+        NIGHTMARE_EXTRA_ARMOR = s.comment("Nightmare Mode QoL Extra Armor: each new player gets leather boots and a wool jacket, britches and tuque.")
+                .define("extra-armor", false);
         s.pop();
         SERVER_SPEC = s.build();
     }
@@ -140,6 +149,9 @@ public final class BtcfConfig {
     public static boolean nightmareMoreVariants() { return read(NIGHTMARE_MORE_VARIANTS, () -> false); }
     public static boolean nightmareEvolvedMobs() { return read(NIGHTMARE_EVOLVED_MOBS, () -> false); }
     public static boolean nightmareUnkillableMobs() { return read(NIGHTMARE_UNKILLABLE_MOBS, () -> false); }
+    public static boolean nightmareTotalEclipse() { return read(NIGHTMARE_TOTAL_ECLIPSE, () -> false); }
+    public static boolean nightmarePerfectStart() { return read(NIGHTMARE_PERFECT_START, () -> false); }
+    public static boolean nightmareExtraArmor() { return read(NIGHTMARE_EXTRA_ARMOR, () -> false); }
     public static boolean nightmareBloodmare() { return read(NIGHTMARE_BLOODMARE, () -> false); }
     public static boolean enableLocalChat() { return read(ENABLE_LOCAL_CHAT, () -> false); }
     public static int localChatRange() { return read(LOCAL_CHAT_RANGE, () -> 128); }
