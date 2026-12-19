@@ -77,7 +77,7 @@ class PartBlocksTest {
             };
             assertEquals(want, variants, b.name + " variants for " + b.orient);
         }
-        assertEquals(17 * 8, parts, "17 materials, 8 shapes each");
+        assertEquals(15 * 8, parts, "15 materials, 8 shapes each");
         assertEquals(8, shapes.size());
     }
 
@@ -86,7 +86,7 @@ class PartBlocksTest {
         Set<String> names = new HashSet<>();
         RegistrySpec.blocks().blocks.forEach(b -> names.add(b.name));
         for (String w : new String[]{"oak", "spruce", "birch", "jungle", "blood_wood", "stone", "stone_brick", "brick", "nether_brick",
-                "sandstone", "quartz", "white_stone", "white_stone_brick", "mid_strata_stone", "mid_strata_stone_brick",
+                "sandstone", "quartz", "white_stone", "white_stone_brick",
                 "deep_strata_stone", "deep_strata_stone_brick"}) {
             for (String s : new String[]{"siding", "corner", "bench", "wall", "moulding", "column", "pedestal", "table"}) {
                 assertTrue(names.contains(w + "_" + s), w + "_" + s);

@@ -1,10 +1,7 @@
 {
  "values": [
   "minecraft:cobblestone_wall",
-  {
-   "id": "btcf:mid_strata_cobblestone_wall",
-   "required": false
-  },
+  "minecraft:cobbled_deepslate_wall",
   {
    "id": "btcf:deep_strata_cobblestone_wall",
    "required": false

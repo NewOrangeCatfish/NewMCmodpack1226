@@ -56,7 +56,6 @@ WOOD_FAMILIES = ["oak", "spruce", "birch", "jungle", "blood_wood"]
 # rough stone breaks into pieces whatever the tool (read: BTW RoughStoneBlock drops 8 - damage/2 stone pieces, fresh = 8)
 FIXED = {
     "upper_strata_rough_stone": [("stone_piece", 8)],
-    "mid_strata_rough_stone": [("mid_strata_stone_piece", 8)],
     "deep_strata_rough_stone": [("deep_strata_stone_piece", 8)],
     "rough_white_stone": [("white_stone", 8)],
 }

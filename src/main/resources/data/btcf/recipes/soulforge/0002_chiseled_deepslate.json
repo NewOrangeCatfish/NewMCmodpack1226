@@ -1,0 +1,23 @@
+{
+ "type": "btcf:soulforge",
+ "order": 2,
+ "shaped": true,
+ "pattern": [
+  "####",
+  "#  #",
+  "#  #",
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:deepslate_bricks"
+  }
+ },
+ "result": {
+  "item": "minecraft:chiseled_deepslate",
+  "count": 12
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ }
+}

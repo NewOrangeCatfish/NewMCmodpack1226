@@ -33,7 +33,7 @@
    "required": false
   },
   {
-   "id": "btcf:oven",
+   "id": "btcf:loose_oven",
    "required": false
   }
  ]
