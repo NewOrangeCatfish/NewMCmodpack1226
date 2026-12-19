@@ -1,0 +1,43 @@
+{
+ "textures": {
+  "side": "btcf:block/nether_groth",
+  "top": "btcf:block/nether_groth_top",
+  "bottom": "btcf:block/nether_groth_bottom",
+  "particle": "btcf:block/nether_groth"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    3,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#bottom",
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    }
+   }
+  }
+ ]
+}
