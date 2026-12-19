@@ -195,12 +195,17 @@ EVENT_NAMES = {
 # Events this mod already fires (Forge event hooks in AdvancementHooks.java). Everything else is a hook for a feature thread.
 HOOKED = {"item_obtained", "equip_armor", "entity_killed", "player_death", "dimension_travel",
           "item_eaten", "ender_dragon_killed", "cure_villager", "summon_wither", "entity_interacted",
-          "villager_trade", "stoke_fire", "bait_fishing_rod",
-          # fired by feature threads (checked by scanning src/main/java for the event name, 2026-12-19)
-          "possession", "chicken_explodes", "cow_mutant_birth", "sheep_dive_bomb", "steel_beacon_respawn", "beacon",
-          "infernal_enchant", "listen_to_music", "locate_fortress_bounds_with_pile", "locate_fortress_with_pile",
-          "use_locator_pile", "piston_pack", "piston_shovel", "tool_placed", "entity_interacted",
-          "squid_transforms_into_ghast"}
+          "villager_trade", "stoke_fire", "bait_fishing_rod"}
+
+def scan_fired_events():
+    """Event names that main code (not tests) passes to BtcfAdvancementApi.fire / fireNear: found by scanning src/main/java."""
+    found = set()
+    for f in (ROOT / "src/main/java").rglob("*.java"):
+        if "gametest" in f.parts:
+            continue
+        for m in re.finditer(r'\bfire(?:Near)?\(([^;]*?)"([a-z_]+)"', f.read_text()):
+            found.add(m.group(2))
+    return found
 
 def snake(s):
     s = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", s)
@@ -339,6 +344,7 @@ def build():
     return d, out, lang, events
 
 def event_doc(d, events):
+    hooked = HOOKED | scan_fired_events()  # static list plus every event name main code fires
     meaning = {}
     for k, v in d["events"].items():
         n = k.replace("BTWAchievementEvents.", "")
@@ -355,13 +361,13 @@ def event_doc(d, events):
              "| Event | Meaning | Facts used | Item condition | Used by | Fired by |", "|---|---|---|---|---|---|"]
     for name in sorted(events):
         e = events[name]
-        fired = "**done (AdvancementHooks or VanillaEventHooks)**" if name in HOOKED else "**needs a hook** from the feature thread"
+        fired = "**done (hooked in code)**" if name in hooked else "**needs a hook** from the feature thread"
         lines.append("| `%s` | %s | %s | %s | %d: %s | %s |" % (
             name, meaning.get(name, "(see data/achievements.json)"),
             ", ".join("`%s`" % f for f in sorted(e["facts"])) or "-", "yes" if e["item"] else "-",
             len(e["used_by"]), ", ".join(e["used_by"]) if len(e["used_by"]) <= 4 else ", ".join(e["used_by"][:4]) + ", ...", fired))
     lines += ["", "Totals: %d event names (item_obtained included), %d need a hook still." % (
-        len(events), len([n for n in events if n not in HOOKED])), ""]
+        len(events), len([n for n in events if n not in hooked])), ""]
     return "\n".join(lines)
 
 OWNED_PREFIX = "advancements.btcf."
