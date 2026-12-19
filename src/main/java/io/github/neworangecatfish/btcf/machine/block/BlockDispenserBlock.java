@@ -1,6 +1,6 @@
 package io.github.neworangecatfish.btcf.machine.block;
 
-import io.github.neworangecatfish.btcf.machine.MachineTags;
+import io.github.neworangecatfish.btcf.machine.DispenserRules;
 import io.github.neworangecatfish.btcf.machine.entity.BlockDispenserBlockEntity;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -23,7 +23,6 @@ import net.minecraft.world.item.context.DirectionalPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -116,6 +115,14 @@ public class BlockDispenserBlock extends BaseEntityBlock {
         BlockState ts = level.getBlockState(target);
         if (level.getBlockEntity(pos) instanceof BlockDispenserBlockEntity be && (ts.isAir() || ts.canBeReplaced())) {
             int slot = be.pickSlot();
+            if (slot >= 0 && DispenserRules.dispenseMiningCharge(level, pos, facing, be, slot)) {
+                be.advancePast(slot);
+                return true;
+            }
+            if (slot >= 0 && DispenserRules.throwItem(level, pos, be, slot)) {
+                be.advancePast(slot);
+                return true;
+            }
             if (slot >= 0 && be.getItem(slot).getItem() instanceof BlockItem blockItem) {
                 ItemStack one = be.getItem(slot).copy();
                 one.setCount(1);
@@ -132,11 +139,17 @@ public class BlockDispenserBlock extends BaseEntityBlock {
         return false;
     }
 
-    /** Takes item entities (else one collectable block) in front into the inventory. */
+    /**
+     * BTW order: an entity in front that the dispenser eats (wolf, sheep) first, else the item entities, else the block
+     * in front by {@link DispenserRules#retrieved} (destroyed blocks vanish even when the inventory is full).
+     */
     public boolean consume(ServerLevel level, BlockPos pos, BlockState state) {
         BlockPos target = pos.relative(state.getValue(FACING));
         if (!(level.getBlockEntity(pos) instanceof BlockDispenserBlockEntity be)) {
             return false;
+        }
+        if (DispenserRules.consumeEntity(level, pos, target, be)) {
+            return true;
         }
         List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, new AABB(target));
         for (ItemEntity e : items) {
@@ -154,15 +167,24 @@ public class BlockDispenserBlock extends BaseEntityBlock {
             }
         }
         BlockState ts = level.getBlockState(target);
-        if (!ts.isAir() && ts.is(MachineTags.DISPENSER_COLLECTS)) {
-            ItemStack stack = new ItemStack(ts.getBlock());
-            if (!stack.isEmpty() && be.roomFor(stack, 0, be.getContainerSize() - 1) >= stack.getCount()) {
-                be.addItem(stack);
-                level.setBlock(target, Blocks.AIR.defaultBlockState(), 3);
-                return true;
+        if (ts.isAir()) {
+            return false;
+        }
+        boolean destroyed = DispenserRules.isDestroyed(ts);
+        List<ItemStack> got = destroyed ? List.of() : DispenserRules.retrieved(level, target, ts);
+        if (got == null) {
+            return false;
+        }
+        for (ItemStack s : got) {
+            if (be.roomFor(s, 0, be.getContainerSize() - 1) < s.getCount()) {
+                return false;
             }
         }
-        return false;
+        for (ItemStack s : got) {
+            be.addItem(s);
+        }
+        DispenserRules.onRemoved(level, target, ts);
+        return true;
     }
 
     @SuppressWarnings("deprecation")

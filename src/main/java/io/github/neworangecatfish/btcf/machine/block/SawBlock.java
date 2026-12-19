@@ -59,6 +59,13 @@ public class SawBlock extends MechanicalConsumerBlock {
         return defaultBlockState().setValue(FACING, context.getNearestLookingDirection().getOpposite());
     }
 
+    /** Turntables turn this block around the vertical axis (up and down facings stay). */
+    @SuppressWarnings("deprecation")
+    @Override
+    public BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
     @Override
     public boolean acceptsAxleFrom(BlockState state, Direction face) {
         return face != state.getValue(FACING);

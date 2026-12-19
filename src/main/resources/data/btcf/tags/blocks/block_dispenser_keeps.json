@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bedrock",
+    {
+      "id": "btcf:cement",
+      "required": false
+    },
+    {
+      "id": "btcf:placed_cement_bucket",
+      "required": false
+    }
+  ]
+}

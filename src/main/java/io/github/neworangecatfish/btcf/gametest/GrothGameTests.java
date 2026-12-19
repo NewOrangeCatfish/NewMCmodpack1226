@@ -183,4 +183,53 @@ public class GrothGameTests {
         h.assertTrue(done(p, s, "btcf:automation/anger_pigmen_with_plants"), "advancement unlocked");
         h.succeed();
     }
+
+    @GameTest(template = "arena")
+    public static void aFallingGourdHurtsWithItsOwnDeathMessage(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, BtcfBlocks.get("fresh_pumpkin"));
+        var level = h.getLevel();
+        BlockState state = level.getBlockState(h.absolutePos(at));
+        var entity = net.minecraft.world.entity.item.FallingBlockEntity.fall(level, h.absolutePos(at.above(3)), state);
+        entity.fallDistance = 3.0F;
+        Cow cow = h.spawnWithNoFreeWill(EntityType.COW, at);
+        float before = cow.getHealth();
+        ((io.github.neworangecatfish.btcf.farm.GourdBlock) state.getBlock()).onLand(level, h.absolutePos(at), state, Blocks.AIR.defaultBlockState(), entity);
+        h.assertTrue(cow.getHealth() == before - 1.0F, "1 damage, health " + cow.getHealth());
+        h.assertTrue("btcf_pumpkin".equals(cow.getLastDamageSource().getMsgId()), "pumpkin message, got " + cow.getLastDamageSource().getMsgId());
+        Cow other = h.spawnWithNoFreeWill(EntityType.COW, new BlockPos(1, 2, 1));
+        io.github.neworangecatfish.btcf.farm.GourdBlock.crush(level, h.absolutePos(new BlockPos(1, 2, 1)), 3.0F, io.github.neworangecatfish.btcf.farm.GourdBlock.MELON_DAMAGE);
+        h.assertTrue("btcf_melon".equals(other.getLastDamageSource().getMsgId()), "melon message, got " + other.getLastDamageSource().getMsgId());
+        entity.discard();
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", batch = B)
+    public static void aVillagerEatsLooseMilkAndTossesTheBucketBack(GameTestHelper h) {
+        MinecraftServer s = h.getLevel().getServer();
+        ServerPlayer p = player(h, new BlockPos(1, 1, 1));
+        award(p, s, "btcf:automation/cure_villager");
+        h.assertTrue(!done(p, s, "btcf:automation/toss_the_milk"), "not yet");
+        var villager = h.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.villager.BtcfVillagers.VILLAGER.get(), new BlockPos(3, 1, 3));
+        var milk = new net.minecraft.world.entity.item.ItemEntity(h.getLevel(), villager.getX(), villager.getY() + 0.5, villager.getZ(), new ItemStack(net.minecraft.world.item.Items.MILK_BUCKET));
+        milk.setPickUpDelay(0);
+        h.getLevel().addFreshEntity(milk);
+        var dirt = new net.minecraft.world.entity.item.ItemEntity(h.getLevel(), villager.getX(), villager.getY() + 0.5, villager.getZ(), new ItemStack(net.minecraft.world.item.Items.DIRT));
+        dirt.setPickUpDelay(0);
+        h.getLevel().addFreshEntity(dirt);
+        h.getLevel().addNewPlayer(p);
+        try {
+            io.github.neworangecatfish.btcf.villager.LooseMilk.check(villager);
+        } finally {
+            h.getLevel().removePlayerImmediately(p, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+        }
+        h.assertTrue(milk.isRemoved(), "the milk is gone");
+        h.assertTrue(!dirt.isRemoved(), "dirt is left alone");
+        var items = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, villager.getBoundingBox().inflate(3));
+        h.assertTrue(items.stream().anyMatch(e -> e.getItem().is(net.minecraft.world.item.Items.BUCKET)), "an empty bucket was tossed back");
+        h.assertTrue(done(p, s, "btcf:automation/toss_the_milk"), "advancement unlocked");
+        items.forEach(net.minecraft.world.entity.Entity::discard);
+        h.succeed();
+    }
 }
