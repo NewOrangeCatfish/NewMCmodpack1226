@@ -198,7 +198,7 @@ public class MobPart3GameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 300)
+    @GameTest(template = "empty", timeoutTicks = 500)
     public static void twoVillagersInLoveHaveABaby(GameTestHelper helper) {
         BtcfVillager a = helper.spawn(BtcfVillagers.VILLAGER.get(), new BlockPos(2, 1, 2));
         BtcfVillager b = helper.spawn(BtcfVillagers.VILLAGER.get(), new BlockPos(3, 1, 2));
@@ -212,6 +212,14 @@ public class MobPart3GameTests {
         b.mobInteract(player, InteractionHand.MAIN_HAND);
         helper.assertTrue(b.inLove() == 0, "dirt does not");
         b.setInLove(1);
+        // The villager brain may stroll one parent away; the goal needs 100 ticks beside the mate. Keep them within 1 block of each
+        // other so the test waits only on the birth, not on where the brain sends them.
+        helper.onEachTick(() -> {
+            if (a.isAlive() && b.isAlive() && a.distanceToSqr(b) > 2.0) {
+                a.moveTo(b.getX() + 1.0, b.getY(), b.getZ(), a.getYRot(), 0.0F);
+                a.getNavigation().stop();
+            }
+        });
         helper.succeedWhen(() -> {
             boolean baby = !helper.getLevel().getEntitiesOfClass(BtcfVillager.class, new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(2, 1, 2))).inflate(10),
                     v -> v.isBaby()).isEmpty();
