@@ -58,11 +58,11 @@ done	gimpHelmet	net.minecraft.class_1069
 done	gimpChest	net.minecraft.class_1069
 done	gimpLeggings	net.minecraft.class_1069
 done	gimpBoots	net.minecraft.class_1069
-wip	dynamite	net.minecraft.class_1069
+needs-playtest	dynamite	net.minecraft.class_1069
 wip	breedingHarness	net.minecraft.class_1069
 done	soulDust	net.minecraft.class_1069
 wip	mattock	net.minecraft.class_1069
-wip	steelAxe	net.minecraft.class_1069
+done	steelAxe	net.minecraft.class_1069
 wip	netherSludge	net.minecraft.class_1069
 wip	netherBrick	net.minecraft.class_1069
 wip	tuningFork	net.minecraft.class_1069
@@ -146,7 +146,7 @@ wip	wool	net.minecraft.class_1069
 wip	cocoaBeans	net.minecraft.class_1069
 done	chocolate	net.minecraft.class_1069
 wip	milkChocolateBucket	net.minecraft.class_1069
-wip	soulFlux	net.minecraft.class_1069
+done	soulFlux	net.minecraft.class_1069
 done	enderSlag	net.minecraft.class_1069
 done	unbakedCake	net.minecraft.class_1069
 done	unbakedCookies	net.minecraft.class_1069
