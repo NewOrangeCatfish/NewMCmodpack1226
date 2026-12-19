@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/craft_planks",
   "display": {
     "icon": {
-      "item": "minecraft:feather"
+      "item": "btcf:sail"
     },
     "title": {
       "translate": "advancements.btcf.iron_age.craft_sail.title"
@@ -20,7 +20,7 @@
       "trigger": "btcf:item_obtained",
       "conditions": {
         "items": [
-          "btcf:wind_mill_blade"
+          "btcf:sail"
         ],
         "requires": [
           "btcf:iron_age/craft_planks"

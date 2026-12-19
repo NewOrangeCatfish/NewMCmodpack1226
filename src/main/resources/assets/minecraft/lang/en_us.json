@@ -1,0 +1,17 @@
+{
+  "block.minecraft.cauldron": "Cistern",
+  "block.minecraft.tnt": "Powder Keg",
+  "block.minecraft.anvil": "Dead Weight",
+  "block.minecraft.chipped_anvil": "Dead Weight",
+  "block.minecraft.damaged_anvil": "Dead Weight",
+  "block.minecraft.wither_skeleton_skull": "Runed Skull",
+  "block.minecraft.wither_skeleton_wall_skull": "Runed Skull",
+  "item.minecraft.mushroom_stew": "Cream of Mushroom",
+  "item.minecraft.enchanted_book": "Ancient Manuscript",
+  "item.minecraft.firework_rocket": "Damp Firework",
+  "item.minecraft.fermented_spider_eye": "Venom Sac",
+  "item.minecraft.cocoa_beans": "Cocoa Powder",
+  "item.minecraft.cod": "Raw Fish",
+  "item.minecraft.cooked_cod": "Cooked Fish",
+  "item.minecraft.shears": "Iron Shears"
+}

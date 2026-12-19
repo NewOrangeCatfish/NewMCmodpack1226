@@ -1,7 +1,7 @@
 status	lang_section	lang_key	text
-missing	Potions	potion.fcFortune	Fortune
-missing	Potions	potion.fcLooting	Looting
-missing	Potions	potion.fcTrueSight	True Sight
+done	Potions	potion.fcFortune	Fortune
+done	Potions	potion.fcLooting	Looting
+done	Potions	potion.fcTrueSight	True Sight
 missing	Potions	potion.hunger	Food Poisoning
 done	Container	container.fcFurnaceBrick	Brick Oven
 done	Container	container.fcHamper	Hamper

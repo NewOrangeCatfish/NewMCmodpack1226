@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/find_blaze_rod",
   "display": {
     "icon": {
-      "item": "minecraft:campfire"
+      "item": "btcf:hibachi"
     },
     "title": {
       "translate": "advancements.btcf.iron_age.craft_hibachi.title"

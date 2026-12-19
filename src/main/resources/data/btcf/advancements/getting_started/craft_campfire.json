@@ -2,7 +2,7 @@
   "parent": "btcf:getting_started/craft_fire_plough",
   "display": {
     "icon": {
-      "item": "minecraft:campfire"
+      "item": "btcf:campfire"
     },
     "title": {
       "translate": "advancements.btcf.getting_started.craft_campfire.title"
@@ -20,7 +20,7 @@
       "trigger": "btcf:item_obtained",
       "conditions": {
         "items": [
-          "btcf:unlit_campfire"
+          "btcf:campfire"
         ],
         "requires": [
           "btcf:getting_started/craft_fire_plough"
