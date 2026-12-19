@@ -124,4 +124,46 @@ public class MeaGameTests {
         }
         helper.succeed();
     }
+
+    /** MEA off: the sight helpers are plain functions, so they run without the switch. */
+    @GameTest(template = "empty", batch = "meaSenses")
+    public static void meaSightSeesThroughGlassButNotStone(GameTestHelper helper) {
+        for (int y = 1; y <= 4; y++) {
+            for (int z = 0; z <= 6; z++) {
+                helper.setBlock(new BlockPos(3, y, z), Blocks.GLASS);
+            }
+        }
+        Mob zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 3));
+        Mob cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(5, 1, 3));
+        helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaSenses.anyPointVisible(zombie, cow), "a wall of glass does not hide the cow");
+        for (int y = 1; y <= 4; y++) {
+            for (int z = 0; z <= 6; z++) {
+                helper.setBlock(new BlockPos(3, y, z), Blocks.STONE);
+            }
+        }
+        helper.assertTrue(!io.github.neworangecatfish.btcf.mea.MeaSenses.anyPointVisible(zombie, cow), "a wall of stone does");
+        // top of the cow shows over a one block high wall
+        for (int y = 2; y <= 4; y++) {
+            for (int z = 0; z <= 6; z++) {
+                helper.setBlock(new BlockPos(3, y, z), Blocks.AIR);
+            }
+        }
+        helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaSenses.anyPointVisible(zombie, cow), "the cow is seen over a low wall");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "meaSenses2")
+    public static void meaViewConeIgnoresWhatIsBehind(GameTestHelper helper) {
+        Mob zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 3));
+        Mob cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(6, 1, 3));
+        // yaw -90 looks along +x in 1.20.1, towards the cow
+        zombie.setYRot(-90.0F);
+        zombie.setYHeadRot(-90.0F);
+        helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaSenses.inCone(zombie, cow), "the cow is in front");
+        zombie.setYHeadRot(90.0F);
+        helper.assertTrue(!io.github.neworangecatfish.btcf.mea.MeaSenses.inCone(zombie, cow), "and not when the zombie looks the other way");
+        cow.setPos(zombie.getX() + 2.0, zombie.getY(), zombie.getZ());
+        helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaSenses.inCone(zombie, cow), "but 2 blocks behind is still sensed");
+        helper.succeed();
+    }
 }
