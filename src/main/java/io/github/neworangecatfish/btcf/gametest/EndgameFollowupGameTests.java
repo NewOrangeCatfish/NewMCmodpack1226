@@ -703,4 +703,38 @@ public class EndgameFollowupGameTests {
         h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(chest)).inflate(6)).forEach(Entity::discard);
         h.succeed();
     }
+    @GameTest(template = "arena", batch = B)
+    public static void netherrackNeedsAnIronPickToBeDugQuickly(GameTestHelper h) {
+        var state = Blocks.NETHERRACK.defaultBlockState();
+        float base = 8.0F;
+        float wood = io.github.neworangecatfish.btcf.endgame.NetherMisc.netherrackSpeed(base, new ItemStack(Items.WOODEN_PICKAXE), state);
+        float stone = io.github.neworangecatfish.btcf.endgame.NetherMisc.netherrackSpeed(base, new ItemStack(Items.STONE_PICKAXE), state);
+        float iron = io.github.neworangecatfish.btcf.endgame.NetherMisc.netherrackSpeed(base, new ItemStack(Items.IRON_PICKAXE), state);
+        h.assertTrue(wood < base && stone < base, "wood and stone pickaxes lose their speed bonus on netherrack: " + wood + ", " + stone);
+        h.assertTrue(iron == base, "an iron pickaxe keeps its speed");
+        h.assertTrue(io.github.neworangecatfish.btcf.endgame.NetherMisc.netherrackSpeed(base, new ItemStack(Items.WOODEN_PICKAXE), Blocks.STONE.defaultBlockState()) == base, "other blocks are unchanged");
+        ServerPlayer p = EndgameGameTests.newPlayer(h);
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        float hand = net.minecraftforge.event.ForgeEventFactory.getBreakSpeed(p, state, p.getDestroySpeed(state), h.absolutePos(new BlockPos(3, 1, 3)));
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.WOODEN_PICKAXE));
+        float withWood = net.minecraftforge.event.ForgeEventFactory.getBreakSpeed(p, state, p.getDestroySpeed(state), h.absolutePos(new BlockPos(3, 1, 3)));
+        h.assertTrue(Math.abs(withWood - hand) < 0.02F * hand, "through the event a wood pickaxe digs at hand speed: " + withWood + " vs " + hand);
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", batch = B)
+    public static void flintAndSteelAttemptsStartleNearbyAnimals(GameTestHelper h) {
+        ServerPlayer p = EndgameGameTests.newPlayer(h);
+        var near = add(h, net.minecraft.world.entity.EntityType.COW, new BlockPos(3, 1, 3));
+        var far = add(h, net.minecraft.world.entity.EntityType.COW, new BlockPos(3, 1, 3));
+        far.setPos(p.getX() + 20, p.getY(), p.getZ());
+        near.setPos(p.getX() + 3, p.getY(), p.getZ());
+        h.assertTrue(near.getLastHurtByMob() == null, "calm cow");
+        io.github.neworangecatfish.btcf.endgame.NetherMisc.startleNearbyAnimals(p);
+        h.assertTrue(near.getLastHurtByMob() == p, "the cow within 6 blocks flees the player");
+        h.assertTrue(far.getLastHurtByMob() == null, "the far cow does not care");
+        near.discard();
+        far.discard();
+        h.succeed();
+    }
 }

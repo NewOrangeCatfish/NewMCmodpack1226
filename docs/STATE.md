@@ -211,6 +211,15 @@ Infused wall skull, ender chest antenna inventories, soul sand pile with a spawn
 Flint and steel 1 in 4, falling netherrack outside the Nether, sugar cane in the End and slowdown, nether bricks drop loose blocks, blood wood log no campfire fuel, soulforge craft sound, ender chest explosion drops. 426 of 426 GameTests (ran). No `missing` End Game rows left in GAPS; open: unfired nether brick item. Details in `docs/threads/port-endgame.md`.
 Round 6 (cooking thread): vanilla sword blocking, bow pull scaled by status effects, 5 durability for chiselling a stump, stump logs left by every grown tree (`TreeFeatureMixin`, `btcf:*_stump`), BTW-box models for chewed logs and spikes (`tools/gen_log_models.py`). (ran) 16 mixin classes verified in the jar, all 405 GameTests passed. Looks of the new models need a playtest (unknown).
 
+Buckets follow-up (recipes thread, 2026-12-19): sneak + right click with an empty, water or milk bucket places the placed-bucket block (vanilla scooping stays), tilted buckets have their own collision box, legacy "Old" rows and legacy classes are `skip` in the audit, mill messages use BTW text. (ran GameTests; not seen in a client)
+
+
+## End Game sixth follow-up (endgame thread, 2026-12-19)
+
+Wet pottery system (package `pottery`): unfired clay block, crucible, planter, vase, urn, mould, wet brick, wet nether brick blocks with floor rule, shapes, drops and block states; wet brick items place them; turntable chain and kiln firing verified with real recipes. Flint and steel attempts startle animals within 6 blocks, netherrack needs an iron pickaxe to be dug quickly. 455 of 455 GameTests, build green (ran). Open: uncooked food blocks (subtypes 9 to 14). Details in `docs/threads/port-endgame.md`.
 ## Automation gaps (gaps-m4 thread, 2026-12-19)
 
 M4 missing classes 60 to 0 (PR 63, 68, 76, 77, 85, 95, 106 on dev): hamper, wicker basket, bark boxes, loom, screw pump, mining charge, piston shovel (`PistonEvent.Pre`), `piston_pack` and `piston_shovel` advancement hooks, vase, broadhead and rotten arrow dispensers, crafted sounds, hopper filter size classes (`HopperFilters`, `tools/gen_hopper_filters.py`). 456 GameTests and 276 JUnit passed on the last run (ran). Not seen in a client. Open: stake string, spike and lightning rod shapes, placed shaft, companion cube slab/saw, ore chunk drops from mining charges, advancement hooks owned by other threads. Details and (inferred) notes: `docs/threads/gaps-m4.md`.
+
+Round 7 (cooking thread): stump leftovers merged (PR 103: work stump per wood, charred stump, fire spread, hitboxes follow joins). Review for client/server separation: new `SideSeparationTest` (constant-pool scan of all classes, mixin client list, client-only event subscribers) passes on dev, packets and mixin lists read ok, no data errors in the GameTest server log. Real production server boot not done (EULA). (ran)
+

@@ -7,7 +7,14 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "btcf:unfired_nether_brick_placed"
+     "name": "btcf:nether_sludge",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": 1,
+       "add": false
+      }
+     ]
     }
    ],
    "conditions": [

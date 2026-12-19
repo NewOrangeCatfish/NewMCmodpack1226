@@ -162,4 +162,48 @@ public class FluidGameTests {
                 .thenExecute(() -> h.assertBlock(new BlockPos(2, 3, 2), b -> b == Blocks.AIR, "the puddle is used up"))
                 .thenSucceed();
     }
+
+    /** Sneak + use of a vanilla water, milk or empty bucket places it as a block; without sneaking nothing is placed. */
+    @GameTest(batch = "fluids", template = ARENA, timeoutTicks = 100)
+    public static void sneakingPlacesVanillaBuckets(GameTestHelper h) {
+        pit(h);
+        Player p = h.makeMockPlayer();
+        String[] names = {"placed_water_bucket", "placed_milk_bucket", "placed_bucket"};
+        net.minecraft.world.item.Item[] items = {net.minecraft.world.item.Items.WATER_BUCKET,
+                net.minecraft.world.item.Items.MILK_BUCKET, net.minecraft.world.item.Items.BUCKET};
+        for (int i = 0; i < 3; i++) {
+            BlockPos on = new BlockPos(1 + i, 1, 1);
+            ItemStack stack = new ItemStack(items[i]);
+            BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(h.absolutePos(on)), Direction.UP, h.absolutePos(on), false);
+            p.setShiftKeyDown(false);
+            h.assertTrue(io.github.neworangecatfish.btcf.bucket.BucketPlacement.handle(p, InteractionHand.MAIN_HAND, stack, hit)
+                    == net.minecraft.world.InteractionResult.PASS, "no sneak, no placing: " + names[i]);
+            p.setShiftKeyDown(true);
+            p.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            h.assertTrue(io.github.neworangecatfish.btcf.bucket.BucketPlacement.handle(p, InteractionHand.MAIN_HAND, stack, hit)
+                    .consumesAction(), "sneaking places " + names[i]);
+            h.assertBlock(on.above(), b -> b instanceof PlacedBucketBlock, "a placed bucket stands there: " + names[i]);
+            h.assertBlock(on.above(), b -> b == placed(names[0]) || b == placed(names[1]) || b == placed(names[2]), "known block");
+            h.assertTrue(h.getBlockState(on.above()).getBlock() == placed(names[i]), "the contents match " + names[i]);
+        }
+        h.succeed();
+    }
+
+    /** Each facing has its own box inside the block, and a tilted bucket hangs on the wall behind it. */
+    @GameTest(batch = "fluids", template = ARENA)
+    public static void tiltedBucketHasItsOwnCollisionBox(GameTestHelper h) {
+        var up = PlacedBucketBlock.shapeFor(Direction.UP).bounds();
+        for (Direction d : Direction.values()) {
+            var b = PlacedBucketBlock.shapeFor(d).bounds();
+            h.assertTrue(b.minX >= 0 && b.minY >= 0 && b.minZ >= 0 && b.maxX <= 1 && b.maxY <= 1 && b.maxZ <= 1, "inside the block: " + d);
+            h.assertTrue(Math.abs(b.getXsize() * b.getYsize() * b.getZsize() - up.getXsize() * up.getYsize() * up.getZsize()) < 1e-9,
+                    "same volume as the upright bucket: " + d);
+        }
+        h.assertTrue(PlacedBucketBlock.shapeFor(Direction.EAST).bounds().minX < 0.1, "east: the bottom sits on the west wall");
+        h.assertTrue(PlacedBucketBlock.shapeFor(Direction.WEST).bounds().maxX > 0.9, "west: the bottom sits on the east wall");
+        h.assertTrue(PlacedBucketBlock.shapeFor(Direction.NORTH).bounds().maxZ > 0.9, "north: the bottom sits on the south wall");
+        h.assertTrue(PlacedBucketBlock.shapeFor(Direction.SOUTH).bounds().minZ < 0.1, "south: the bottom sits on the north wall");
+        h.assertTrue(PlacedBucketBlock.shapeFor(Direction.DOWN).bounds().maxY > 0.9, "down: hangs from the ceiling");
+        h.succeed();
+    }
 }
