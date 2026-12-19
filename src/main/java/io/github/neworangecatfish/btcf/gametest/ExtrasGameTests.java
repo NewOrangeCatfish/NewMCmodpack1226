@@ -1,0 +1,134 @@
+package io.github.neworangecatfish.btcf.gametest;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.extras.BreedingHarness;
+import io.github.neworangecatfish.btcf.extras.TuningForkItem;
+import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
+import io.github.neworangecatfish.btcf.registry.BtcfItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.animal.Sheep;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+/** Extras item behaviours (stump remover, mould, tuning fork, breeding harness, candle). Headless, no EULA. */
+@GameTestHolder(BtcfInfo.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class ExtrasGameTests {
+    private static final String T = "arena";
+
+    private static UseOnContext use(GameTestHelper h, Player p, BlockPos rel) {
+        BlockPos abs = h.absolutePos(rel);
+        return new UseOnContext(p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false));
+    }
+
+    @GameTest(template = T, timeoutTicks = 50)
+    public static void stumpRemoverRemovesStumpsOnly(GameTestHelper h) {
+        Player p = h.makeMockPlayer();
+        var remover = BtcfItems.get("stump_remover");
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(remover, 3));
+        h.setBlock(new BlockPos(2, 1, 2), BtcfBlocks.get("work_stump"));
+        h.setBlock(new BlockPos(4, 1, 2), BtcfBlocks.get("charred_stump"));
+        h.setBlock(new BlockPos(2, 1, 4), Blocks.STONE);
+        remover.useOn(use(h, p, new BlockPos(2, 1, 4)));
+        h.assertBlockPresent(Blocks.STONE, new BlockPos(2, 1, 4));
+        h.assertTrue(p.getMainHandItem().getCount() == 3, "a stone is not a stump: nothing used");
+        remover.useOn(use(h, p, new BlockPos(2, 1, 2)));
+        h.assertBlockPresent(Blocks.AIR, new BlockPos(2, 1, 2));
+        remover.useOn(use(h, p, new BlockPos(4, 1, 2)));
+        h.assertBlockPresent(Blocks.AIR, new BlockPos(4, 1, 2));
+        h.assertTrue(p.getMainHandItem().getCount() == 1, "two stumps, two removers used, " + p.getMainHandItem().getCount() + " left");
+        h.succeed();
+    }
+
+    @GameTest(template = T, timeoutTicks = 50)
+    public static void mouldStaysInTheCraftingGrid(GameTestHelper h) {
+        var mould = BtcfItems.get("mould");
+        ItemStack stack = new ItemStack(mould);
+        h.assertTrue(mould.hasCraftingRemainingItem(stack), "the mould is not consumed");
+        ItemStack left = mould.getCraftingRemainingItem(stack);
+        h.assertTrue(left.getItem() == mould && left.getCount() == 1, "one mould comes back");
+        h.succeed();
+    }
+
+    @GameTest(template = T, timeoutTicks = 50)
+    public static void tuningForkPitchAndPlay(GameTestHelper h) {
+        h.assertTrue(TuningForkItem.frequency(12) == 1.0F && Math.abs(TuningForkItem.frequency(24) - 2.0F) < 1e-5 && Math.abs(TuningForkItem.frequency(0) - 0.5F) < 1e-5,
+                "one octave per 12 steps, 1.0 at 12");
+        ItemStack fork = TuningForkItem.withPitch(new ItemStack(BtcfItems.get("tuning_fork")), 99);
+        h.assertTrue(TuningForkItem.pitch(fork) == 24, "pitch is capped at 24");
+        h.assertTrue(TuningForkItem.pitch(new ItemStack(BtcfItems.get("tuning_fork"))) == 0, "default pitch 0");
+        Player p = h.makeMockPlayer();
+        p.setItemInHand(InteractionHand.MAIN_HAND, fork);
+        h.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
+        var result = fork.getItem().useOn(use(h, p, new BlockPos(3, 1, 3)));
+        h.assertTrue(result.consumesAction(), "using the fork on a block plays a note");
+        h.succeed();
+    }
+
+    @GameTest(template = T, timeoutTicks = 100)
+    public static void breedingHarnessHoldsAnimalsAndDropsOnDeath(GameTestHelper h) {
+        Player p = h.makeMockPlayer();
+        var harness = BtcfItems.get("breeding_harness");
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(harness, 4));
+        Cow cow = h.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 1, 2));
+        Cow baby = h.spawnWithNoFreeWill(EntityType.COW, new BlockPos(5, 1, 5));
+        baby.setAge(-24000);
+        Sheep sheep = h.spawnWithNoFreeWill(EntityType.SHEEP, new BlockPos(5, 1, 2));
+        h.assertTrue(!sheep.isSheared(), "starts unsheared");
+        p.interactOn(baby, InteractionHand.MAIN_HAND);
+        h.assertTrue(!BreedingHarness.isWearing(baby) && p.getMainHandItem().getCount() == 4, "a baby cannot wear a harness");
+        p.interactOn(cow, InteractionHand.MAIN_HAND);
+        h.assertTrue(BreedingHarness.isWearing(cow) && p.getMainHandItem().getCount() == 3, "the cow wears it and one harness is used");
+        p.interactOn(cow, InteractionHand.MAIN_HAND);
+        h.assertTrue(p.getMainHandItem().getCount() == 3, "no second harness on the same cow");
+        p.interactOn(sheep, InteractionHand.MAIN_HAND);
+        h.assertTrue(BreedingHarness.isWearing(sheep) && sheep.isSheared(), "a sheep is sheared by the harness");
+        // a harnessed animal does not walk: push it and check it stays
+        double x0 = cow.getX();
+        cow.setDeltaMovement(0.3, 0, 0);
+        h.startSequence()
+                .thenExecuteAfter(10, () -> h.assertTrue(Math.abs(cow.getX() - x0) < 0.35, "the harnessed cow does not walk away, moved " + (cow.getX() - x0)))
+                .thenExecute(() -> {
+                    cow.kill();
+                    long drops = h.getLevel().getEntitiesOfClass(ItemEntity.class, cow.getBoundingBox().inflate(3))
+                            .stream().filter(i -> i.getItem().getItem() == harness).count();
+                    h.assertTrue(drops == 1, "the harness drops when the animal dies, found " + drops);
+                })
+                .thenSucceed();
+    }
+
+    @GameTest(template = T, timeoutTicks = 100)
+    public static void harnessedAnimalsHurtEachOtherWhenTheyOverlap(GameTestHelper h) {
+        Cow a = h.spawnWithNoFreeWill(EntityType.COW, new BlockPos(3, 1, 3));
+        Cow b = h.spawnWithNoFreeWill(EntityType.COW, new BlockPos(3, 1, 3));
+        Cow far = h.spawnWithNoFreeWill(EntityType.COW, new BlockPos(0, 1, 6));
+        a.getPersistentData().putBoolean(BreedingHarness.KEY, true);
+        b.getPersistentData().putBoolean(BreedingHarness.KEY, true);
+        far.getPersistentData().putBoolean(BreedingHarness.KEY, true);
+        h.succeedWhen(() -> {
+            h.assertTrue(a.getHealth() < a.getMaxHealth() && b.getHealth() < b.getMaxHealth(), "both overlapping harnessed cows were hurt");
+            h.assertTrue(far.getHealth() == far.getMaxHealth(), "a harnessed cow on its own is not hurt");
+        });
+    }
+
+    @GameTest(template = T, timeoutTicks = 20)
+    public static void candleItemPlacesAPlainCandle(GameTestHelper h) {
+        var candle = BtcfItems.get("candle");
+        h.assertTrue(candle instanceof BlockItem bi && bi.getBlock() == BtcfBlocks.get("plain_candle"), "the candle item places the plain candle block");
+        h.succeed();
+    }
+}
