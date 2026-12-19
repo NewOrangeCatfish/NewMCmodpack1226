@@ -50,6 +50,16 @@ public class MilkPuddleBlock extends FallingBlock {
         }
     }
 
+    /** A falling block asks for a tick on every neighbour change; that would speed up the drying, so only ask when it can fall. */
+    @Override
+    public BlockState updateShape(BlockState state, net.minecraft.core.Direction dir, BlockState neighbour,
+            net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+        if (isFree(level.getBlockState(pos.below()))) {
+            level.scheduleTick(pos, this, 2);
+        }
+        return state;
+    }
+
     @Override
     public void onPlace(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState old, boolean moving) {
         level.scheduleTick(pos, this, isFree(level.getBlockState(pos.below())) ? 2 : DECAY_TICK_RATE);

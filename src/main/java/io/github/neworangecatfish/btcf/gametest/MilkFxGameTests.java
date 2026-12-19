@@ -32,14 +32,14 @@ public class MilkFxGameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "empty", timeoutTicks = 160)
     public static void puddleDriesUpInTwoSteps(GameTestHelper helper) {
         BlockPos p = new BlockPos(3, 1, 3);
         helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
         helper.setBlock(p, BtcfMobs.MILK_FLUID.get().defaultBlockState());
-        helper.runAfterDelay(30, () -> helper.assertBlockProperty(p, MilkPuddleBlock.DECAY, 0));
-        helper.runAfterDelay(50, () -> helper.assertBlockProperty(p, MilkPuddleBlock.DECAY, 1));
-        helper.runAfterDelay(90, () -> {
+        helper.runAfterDelay(25, () -> helper.assertBlockProperty(p, MilkPuddleBlock.DECAY, 0));
+        helper.runAfterDelay(60, () -> helper.assertBlockProperty(p, MilkPuddleBlock.DECAY, 1));
+        helper.runAfterDelay(120, () -> {
             helper.assertBlockNotPresent(BtcfMobs.MILK_FLUID.get(), p);
             helper.succeed();
         });
