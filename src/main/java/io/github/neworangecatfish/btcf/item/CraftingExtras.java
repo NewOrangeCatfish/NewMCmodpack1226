@@ -27,9 +27,7 @@ public final class CraftingExtras {
         if (p.level().isClientSide) return;
         var r = p.getRandom();
         var pos = p.blockPosition();
-        if (isCured(e.getCrafting())) {
-            p.level().playSound(null, pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.PLAYERS, 0.25F, 2.5F + (r.nextFloat() - r.nextFloat()) * 0.2F);
-        }
+        // cured food fizz: placed/CraftedSounds plays it (once per tick), a second one here doubled it
         if (e.getCrafting().is(BtcfItems.get("baited_fishing_rod"))) {
             p.level().playSound(null, pos, SoundEvents.SLIME_ATTACK, SoundSource.PLAYERS, 0.25F, (r.nextFloat() - r.nextFloat()) * 0.1F + 0.7F);
         }

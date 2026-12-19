@@ -1,0 +1,32 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ACA",
+  "IPI",
+  "ACA"
+ ],
+ "key": {
+  "A": {
+   "tag": "mekanism:alloys/reinforced"
+  },
+  "C": {
+   "tag": "forge:circuits/elite"
+  },
+  "I": {
+   "tag": "forge:ingots/gold"
+  },
+  "P": {
+   "item": "minecraft:ender_eye"
+  }
+ },
+ "result": {
+  "item": "mekanism:elite_tier_installer"
+ }
+}

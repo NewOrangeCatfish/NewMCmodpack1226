@@ -22,6 +22,11 @@ public final class PowerRules {
     public static final int GEAR_BOX_ON_DELAY = 10;
     /** Ticks until a gear box turns off after its input lost power. */
     public static final int GEAR_BOX_OFF_DELAY = 9;
+
+    /** Turn-off delay: 9 ticks, or the turn-on delay (10) when config {@code general.disable-gear-box-power-drain} is set. */
+    public static int gearBoxOffDelay(boolean drainDisabled) {
+        return drainDisabled ? GEAR_BOX_ON_DELAY : GEAR_BOX_OFF_DELAY;
+    }
     /** Hand crank: first update after a click, in ticks. */
     public static final int CRANK_FIRST_DELAY = 3;
     /** Hand crank: total on time in ticks (3 + 4+5+6+7+8 + 15 = 48 over 7 stages, see power.json). */

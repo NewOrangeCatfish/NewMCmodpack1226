@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "parent": "btcf:getting_started/find_bones",
+ "display": {
+  "icon": {
+   "item": "iceandfire:bestiary"
+  },
+  "title": {
+   "text": "Bestiary"
+  },
+  "description": {
+   "text": "Craft a bestiary from three manuscripts."
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "iceandfire:bestiary"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

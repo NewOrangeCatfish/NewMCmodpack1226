@@ -31,14 +31,17 @@ public final class VillagerEvents {
                 return;
             }
             Villager old = (Villager) event.getEntity();
-            CompoundTag data = old.saveWithoutId(new CompoundTag());
-            BtcfVillager replacement = BtcfVillagers.VILLAGER.get().create(level);
-            if (replacement == null) {
-                return;
-            }
-            replacement.load(data);
             event.setCanceled(true);
-            level.getServer().tell(new TickTask(level.getServer().getTickCount() + 1, () -> level.addFreshEntity(replacement)));
+            // The copy is taken one tick later: vanilla code (curing a zombie villager, breeding) keeps editing the
+            // cancelled entity after addFreshEntity returns (trades, gossip, xp, effects), and those edits must survive.
+            level.getServer().tell(new TickTask(level.getServer().getTickCount() + 1, () -> {
+                BtcfVillager replacement = BtcfVillagers.VILLAGER.get().create(level);
+                if (replacement == null) {
+                    return;
+                }
+                replacement.load(old.saveWithoutId(new CompoundTag()));
+                level.addFreshEntity(replacement);
+            }));
         }
     }
 

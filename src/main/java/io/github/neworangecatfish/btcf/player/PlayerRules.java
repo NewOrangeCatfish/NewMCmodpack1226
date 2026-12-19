@@ -73,7 +73,8 @@ public final class PlayerRules {
         if (e.getObject() instanceof Player) {
             BtcfPlayerData.Provider p = new BtcfPlayerData.Provider();
             e.addCapability(BtcfPlayerData.KEY, p);
-            e.addListener(p::invalidate);
+            // No invalidate listener: Forge revives a dead player's caps for PlayerEvent.Clone, but a LazyOptional
+            // that was invalidated on removal never comes back, so the copy below would find nothing.
         }
     }
 
@@ -101,11 +102,15 @@ public final class PlayerRules {
 
     /** Replaces the player's FoodData with {@link BtcfFoodData} (server side only; clients keep the vanilla one). */
     public static void installFoodData(Player player) {
-        if (player.level().isClientSide || player.getFoodData() instanceof BtcfFoodData) {
+        if (player.level().isClientSide) {
             return;
         }
         BtcfPlayerData d = BtcfPlayerData.get(player);
         if (d == null) {
+            return;
+        }
+        // A FoodData carried over by ServerPlayer.restoreFrom (End exit) still points at the old player's data.
+        if (player.getFoodData() instanceof BtcfFoodData bf && bf.model() == d.hunger) {
             return;
         }
         if (!d.hungerInitialized) {
@@ -146,6 +151,15 @@ public final class PlayerRules {
             return false;
         }
         BlockPos feet = p.blockPosition();
+        if (io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()
+                && p.level().dimension() == Level.OVERWORLD
+                && io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.isGloomNight(
+                        io.github.neworangecatfish.btcf.nightmare.NightmareState.stage(), p.level().getDayTime(),
+                        io.github.neworangecatfish.btcf.nightmare.NightmareState.bloodMoon())) {
+            // Nightmare Mode: a gloom night counts only light from blocks, the sky gives none
+            net.minecraft.world.level.LightLayer block = net.minecraft.world.level.LightLayer.BLOCK;
+            return Math.max(p.level().getBrightness(block, feet), p.level().getBrightness(block, feet.above())) == 0;
+        }
         int light = Math.max(p.level().getMaxLocalRawBrightness(feet), p.level().getMaxLocalRawBrightness(feet.above()));
         return light == 0;
     }

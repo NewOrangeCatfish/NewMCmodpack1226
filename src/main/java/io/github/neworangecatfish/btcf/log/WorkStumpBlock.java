@@ -45,10 +45,12 @@ public class WorkStumpBlock extends Block {
 
     @Override
     public InteractionResult use(BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (level.isClientSide) return InteractionResult.SUCCESS;
-        if (s.getValue(FINISHED) && !level.getBlockState(pos.above()).isFaceSturdy(level, pos.above(), net.minecraft.core.Direction.DOWN)) {
-            player.openMenu(menu(level, pos));
+        // An unfinished or covered stump must let the click through (placing a block or torch against it).
+        if (!s.getValue(FINISHED) || level.getBlockState(pos.above()).isFaceSturdy(level, pos.above(), net.minecraft.core.Direction.DOWN)) {
+            return InteractionResult.PASS;
         }
+        if (level.isClientSide) return InteractionResult.SUCCESS;
+        player.openMenu(menu(level, pos));
         return InteractionResult.CONSUME;
     }
 

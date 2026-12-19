@@ -48,6 +48,7 @@ public final class SpecialItemEntities {
     /** Runs at the end of each server tick of an item entity. */
     public static void afterTick(ItemEntity e) {
         if (isFloating(e)) floatTick(e);
+        ItemBuoyancy.afterTick(e);
         if (e.onGround() && isBloodWoodSapling(e)) tryPlant(e);
     }
 

@@ -1,0 +1,30 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "iceandfire:ice_dragon_blood"
+  },
+  {
+   "item": "minecraft:ender_pearl"
+  },
+  {
+   "tag": "forge:gems/diamond"
+  },
+  {
+   "tag": "forge:gems/sapphire"
+  },
+  {
+   "item": "minecraft:dragon_breath"
+  }
+ ],
+ "result": {
+  "item": "iceandfire:summoning_crystal_ice"
+ }
+}

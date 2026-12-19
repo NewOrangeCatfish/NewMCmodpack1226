@@ -88,6 +88,9 @@ public class OvenBlockEntity extends BaseContainerBlockEntity {
     @Override public ItemStack removeItemNoUpdate(int i) { return ContainerHelper.takeItem(items, i); }
     @Override public void setItem(int i, ItemStack s) { items.set(i, s); if (s.getCount() > getMaxStackSize()) s.setCount(getMaxStackSize()); setChanged(); }
     @Override public void clearContent() { items.clear(); }
+    /** Hoppers (vanilla and the BTW one) may only fill the input and fuel slots, and only take the output. */
+    @Override public boolean canPlaceItem(int slot, ItemStack s) { return slot == INPUT || (slot == FUEL && acceptsAsFuel(s)); }
+    @Override public boolean canTakeItem(net.minecraft.world.Container target, int slot, ItemStack s) { return slot == OUTPUT; }
     @Override public boolean stillValid(net.minecraft.world.entity.player.Player p) { return Container_stillValid(p); }
     private boolean Container_stillValid(net.minecraft.world.entity.player.Player p) {
         return level != null && level.getBlockEntity(worldPosition) == this
