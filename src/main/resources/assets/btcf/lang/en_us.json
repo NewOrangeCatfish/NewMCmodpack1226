@@ -1185,5 +1185,7 @@
  "status.hunger.hungry": "Hungry",
  "status.hunger.peckish": "Peckish",
  "status.hunger.starving": "Starving",
- "status.invalid": "Invalid"
+ "status.invalid": "Invalid",
+ "container.btcf.anvil_crafting": "Crafting",
+ "container.btcf.rename": "Rename"
 }

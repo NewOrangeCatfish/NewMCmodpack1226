@@ -680,8 +680,8 @@ public class MachineGameTests {
         Player player = helper.makeMockPlayer();
         MechanicalHopperBlockEntity be = hopperAt(helper, new BlockPos(4, 2, 4));
         MachineMenu menu = MachineMenu.create(MachineMenuKind.HOPPER, 1, player.getInventory(), be);
-        helper.assertTrue(menu.slots.size() == 19 + 36, "19 machine slots plus the player inventory, was " + menu.slots.size());
-        helper.assertTrue(menu.getSlot(18).getMaxStackSize() == 1, "filter slot holds one");
+        helper.assertTrue(menu.slots.size() == 10 + 36, "10 shown hopper slots (0 to 8 and the filter) plus the player inventory, was " + menu.slots.size());
+        helper.assertTrue(menu.getSlot(9).getMaxStackSize() == 1 && menu.getSlot(9).getContainerSlot() == 18, "filter slot holds one");
         helper.assertTrue(menu.getSlot(0).getMaxStackSize() == 64, "storage slot holds a stack");
         MachineMenu mill = new MachineMenu(MachineRegistry.menuType(MachineMenuKind.MILLSTONE), 2, player.getInventory(), MachineMenuKind.MILLSTONE);
         helper.assertTrue(mill.slots.size() == 1 + 36 && mill.getSlot(0).getMaxStackSize() == 1, "millstone menu: one slot of 1");
