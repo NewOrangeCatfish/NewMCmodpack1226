@@ -65,19 +65,43 @@ Evidence tags: (ran) measured, (read) read from a file, (inferred), (unknown).
 - Tests (ran): 6 GameTests (blast cube and extra block, obsidian plate, anchor on obsidian, fuse of 3 ticks blows a wall, redstone
   / flint / explosion light it, loses its anchor, hurts a cow), JUnit `BlastShapeTest` (5).
 
-## Audit mapping and what is left in M4
+## Round 2: the last 16 missing M4 classes (PR 85, 95, 106)
 
-- `PORTED_AS` in `tools/audit_features.py` now maps the BTW tile entity, container and dispenser classes that other threads ported under
-  other names (millstone, turntable, hopper, block dispenser, menus, soulforge, vessels, heat entities, mortar and urn dispensing).
-  M4 "missing" went from 60 to 16 classes (ran: GAPS.md header counts).
-- Still missing in M4 and not done here (each needs more than a small PR, or belongs to another thread):
-  - **Piston shovel** (`piston_shovel` block, `canBePistonShoveled` blocks, `piston_shovel` advancement): BTW patches the piston
-    block entity; it needs a hook into `PistonStructureResolver` (mixin) or a pre-extend event that eats the block in front of
-    the shovel. (inferred: an event-only version is possible, a mixin is cleaner.) Owner: powered machines thread, next to piston packing.
-  - **Advancement hooks** for Automation: `piston_pack` (PistonPacking has no player; BTW credits the nearest one),
-    `entity_eaten_by_block_dispenser`, `poke_companion`, `fertilize_nether_plant`, `toss_the_milk`, `boat_with_sail`. Each lives in
-    a file another thread owns; add `BtcfAdvancementApi.fire` there.
-  - **Cement** (liquid cement flow, drying, `CementTileEntity`), **placed tool**, **vase**, **unfired brick** and **finite torch** block
-    entities (pottery and Getting Started), the **work stump**, **stakes**, **placed shaft**, **companion cube** slab and saw rules,
-    **lightning rod** spike shape, `BroadheadArrow`, `RottedArrow` and `Dynamite` dispenser behaviours (the items are wip).
-  - `dropItemsOnDestroyedByMiningCharge` (ores).
+M4 "missing" is now 0 (ran: `docs/GAPS.md` has no M4 missing section; it was 16 before this round and 60 before round 1).
+
+- **Piston shovel** (PR 85): `automation/PistonShovelBlock` (FACING + TILT_UP) and `automation/PistonShovel`, which runs on
+  `PistonEvent.Pre` of an extend: our own `PistonStructureResolver` finds the shovels in the pushed row, a shovel pushed in a digging
+  direction (along its blade with the tilt as eject side, or along its tilt with the blade as eject side; BTW
+  `getPistonShovelEjectDirection`) removes the block in front of it if that is in tag `btcf:piston_shovelable` (BTW `canBePistonShoveled`,
+  40 blocks) and throws the drops out of the eject side; vanilla then moves the row as if that cell were empty. BTW's piston patch is
+  not in the CE sources, so timing, throw speed and the exact block list are (inferred). Also fires `piston_shovel` (players within 16
+  blocks) and `piston_pack` (from `PistonPacking`, with the packed block as fact `block`). Tests (ran): `PistonShovelGameTests` (dig,
+  not shovelable, sideways push, eject rules, both advancements awarded to a real `ServerPlayer`). Model is a placeholder cube.
+- **Vase** (PR 95): `placed/VaseBlock`, `VaseBlockEntity` for the 16 colours: right click stores one item, breaking throws it out, blasting oil
+  makes the vase explode (1.5, fire) unless broken with Silk Touch, an arrow breaks it, it only drops itself for Silk Touch. Tests (ran):
+  `PlacedGameTests` (4 vase tests).
+- **Arrow dispensers** (PR 95): `placed/ArrowDispensers` registers dispenser behaviours for the broadhead (pick-up-able, 1.5x damage) and the rotten
+  arrow (creative-only pick-up, slowed by `ArrowItems`). Tests (ran): 2 GameTests. Dynamite dispensing was already in `EndgameRegistry`.
+- **Crafted sounds** (PR 95): `placed/CraftedSounds` for anvil, millstone and carved pumpkin results (BTW `AnvilBlockItem`, `MillstoneBlockItem`,
+  `FreshPumpkinBlockItem`). Not testable headless, needs a playtest.
+- **Hopper filters** (PR 106): `machine/HopperFilters` and 20 item tags from `tools/gen_hopper_filters.py` (BTW `Filtering`). A filter block now
+  lets in its size class of items (powders, thin, small, narrow, stackable, any item, soul items) whether or not a recipe exists; before, the
+  hopper refused everything without a recipe. The filter slot takes filter blocks only (BTW `SlotHopperFilter`). Tests (ran): `HopperFilterGameTests`
+  (5). The two older machine tests that used a glass pane and blaze powder as filter input now use a wicker pane and soul dust.
+  The blow distance tags (bellows) are written but nothing reads them yet.
+- **Audit mapping** (PR 95, 106): cement, finite torch and unfired brick tile entities (other threads ported them as a block with properties,
+  scheduled ticks and `CrudeBrickBlockEntity`), workbench and rename containers (vanilla menus), dispenser manager, placed tool and vase block entities.
+- My own placed tool block was dropped before merging: the blocks thread landed theirs (`placedtool` package) while I worked, and the two
+  registered the same block entity id (the server refused to start). I kept only the vase side.
+- **Mob tests**: `hungryWildWolfHuntsAPig` and `squidSecondaryTargetNeedsNightAndSight` passed in every one of about 10 full GameTest runs after
+  dev got the 7x7x7 arena fix (`5c4258b`), so nothing changed there. (ran)
+
+## Still wip in or near M4 (not missing, behaviour incomplete)
+
+- **Stake** and **stake string** (string between stakes, `StakeBlock.onActivated`), **placed shaft**, **lightning rod** and the other spike
+  blocks (`MetalSpikeBlock` strut shapes that connect to neighbouring spikes), **companion cube** slab and saw rules, **unfired vase** subtype:
+  plain blocks right now; each needs a multi-block shape or connection system. Unfired brick, cement, finite torch, work stump and placed tool are
+  done by other threads.
+- Advancement hooks in other threads' files: `entity_eaten_by_block_dispenser`, `poke_companion`, `fertilize_nether_plant`, `toss_the_milk`,
+  `boat_with_sail`.
+- `dropItemsOnDestroyedByMiningCharge` (ores dropping ore chunks), the TNT flash overlay of the mining charge, loom and pump differences listed above.

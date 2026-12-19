@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#btcf:arcane_scrolls",
+      "required": false
+    },
+    {
+      "id": "#btcf:powders",
+      "required": false
+    },
+    {
+      "id": "btcf:bat_wing",
+      "required": false
+    },
+    "minecraft:map",
+    "minecraft:feather",
+    "minecraft:paper",
+    "minecraft:filled_map"
+  ]
+}

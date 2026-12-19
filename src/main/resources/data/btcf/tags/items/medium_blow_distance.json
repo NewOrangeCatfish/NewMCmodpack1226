@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#btcf:strings",
+      "required": false
+    },
+    {
+      "id": "#btcf:seeds",
+      "required": false
+    },
+    {
+      "id": "btcf:fuse",
+      "required": false
+    },
+    {
+      "id": "btcf:hemp",
+      "required": false
+    },
+    {
+      "id": "btcf:mysterious_gland",
+      "required": false
+    },
+    {
+      "id": "btcf:straw",
+      "required": false
+    },
+    "minecraft:ink_sac"
+  ]
+}

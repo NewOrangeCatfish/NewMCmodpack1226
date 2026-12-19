@@ -67,6 +67,44 @@ public final class BtcfFx {
     public static final int GLOOM_BITES = 2292;
     public static final int IRON_DOOR = 2293;
     public static final int WOOD_DOOR = 2295;
+    /** Ours, past BTW's range: the millstone starts a grind (BTW emitMillingParticles on power-on); data 0 jammed, 1 grinding, 4 netherrack. */
+    public static final int MILLSTONE_GRIND = 2296;
+
+    public static final int NETHER_GROTH_SPORES = 2224;
+    public static final int BLOCK_PLACE = 2236;
+    public static final int COMPANION_CUBE_DEATH = 2242;
+    public static final int POSSESSED_CHICKEN_EXPLOSION = 2243;
+    public static final int ENDERMAN_COLLECT_BLOCK = 2244;
+    public static final int ENDERMAN_CONVERT_BLOCK = 2245;
+    public static final int ENDERMAN_PLACE_BLOCK = 2246;
+    public static final int ENDERMAN_CHANGE_DIMENSION = 2247;
+    public static final int SOUL_URN_SHATTER = 2248;
+    public static final int MELON_EXPLODE = 2249;
+    public static final int PUMPKIN_EXPLODE = 2250;
+    public static final int GOURD_IMPACT_SOUND = 2251;
+    public static final int DESTROY_BLOCK_RESPECT_PARTICLES = 2252;
+    public static final int POSSESSED_PIG_TRANSFORMATION = 2259;
+    public static final int POSSESSED_VILLAGER_TRANSFORMATION = 2260;
+    public static final int CREATE_SNOW_GOLEM = 2263;
+    public static final int CREATE_IRON_GOLEM = 2264;
+    public static final int TOSS_THE_MILK = 2265;
+    public static final int APPLY_DUNG_TO_WOLF = 2266;
+    public static final int SHAFT_RIPPED_OFF = 2268;
+    public static final int STONE_RIPPED_OFF = 2269;
+    public static final int GRAVEL_RIPPED_OFF = 2270;
+    public static final int WOOD_BLOCK_DESTROYED = 2271;
+    public static final int BLOCK_DESTROYED_WITH_IMPROPER_TOOL = 2272;
+    public static final int POSSESSED_SQUID_TRANSFORMATION = 2273;
+    public static final int APPLY_MORTAR = 2274;
+    public static final int LOOSE_BLOCK_STUCK_TO_MORTAR = 2275;
+    public static final int CREATE_WITHER = 2279;
+    public static final int BLOCK_CONVERT = 2289;
+    public static final int BLOCK_BREAK = 2294;
+
+    /** The data int of the block effects: the block state's registry id (the effect only needs its sounds and break particles). */
+    public static int blockData(net.minecraft.world.level.block.state.BlockState state) {
+        return net.minecraft.world.level.block.Block.getId(state);
+    }
 
     /** Players within this many blocks see and hear an effect (the wolf howl carries further). */
     public static final double RANGE = 64.0;
