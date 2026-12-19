@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "btcf:tools/chisels"
+  },
+  {
+   "item": "btcf:deepslate_brick_piece"
+  }
+ ],
+ "result": {
+  "item": "btcf:deepslate_piece",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneBrickRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_brick_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_piece"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:tools/chisels"
+   }
+  }
+ ]
+}

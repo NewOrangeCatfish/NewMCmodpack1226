@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  " X "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:deepslate_siding"
+  },
+  "X": {
+   "item": "btcf:deepslate_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:deepslate_bench",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_bench"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_siding"
+  }
+ ]
+}

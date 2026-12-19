@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:deepslate"
+  },
+  "S": {
+   "item": "btcf:deepslate_siding"
+  }
+ },
+ "result": {
+  "item": "btcf:deepslate_pedestal",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType",
+  "notes": [
+   "slot count 8 ignored"
+  ]
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_pedestal"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_siding"
+  }
+ ]
+}
