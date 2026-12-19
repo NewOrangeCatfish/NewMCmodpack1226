@@ -86,6 +86,34 @@ public class TechTreeRulesGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void everyOtherSingleDropOreFollowsTheSameRule(GameTestHelper h) {
+        Object[][] ores = {{Blocks.GOLD_ORE, "btcf:gold_ore_chunk"}, {Blocks.DIAMOND_ORE, "minecraft:diamond"}, {Blocks.EMERALD_ORE, "minecraft:emerald"}, {Blocks.COAL_ORE, "minecraft:coal"}};
+        for (Object[] o : ores) {
+            for (int i = 0; i < 60; i++) {
+                int n = drops(h, (Block) o[0], new ItemStack(Items.IRON_PICKAXE)).getOrDefault((String) o[1], 0);
+                h.assertTrue(n == 2 || n == 3, o[0] + " gave " + n);
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void redstoneGivesThreeToSixAndFortuneThreeReachesEighteen(GameTestHelper h) {
+        var lucky = new ItemStack(Items.IRON_PICKAXE);
+        lucky.enchant(Enchantments.BLOCK_FORTUNE, 3);
+        int most = 0;
+        for (int i = 0; i < 2000; i++) {
+            int plain = drops(h, Blocks.REDSTONE_ORE, new ItemStack(Items.IRON_PICKAXE)).getOrDefault("minecraft:redstone", 0);
+            h.assertTrue(plain >= 3 && plain <= 6, "redstone without fortune gave " + plain);
+            int n = drops(h, Blocks.REDSTONE_ORE, lucky).getOrDefault("minecraft:redstone", 0);
+            h.assertTrue(n >= 3 && n <= 18, "redstone with fortune III gave " + n);
+            most = Math.max(most, n);
+        }
+        h.assertTrue(most == 18, "fortune III reached 18, best was " + most);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void silkTouchStillKeepsTheOre(GameTestHelper h) {
         var silk = new ItemStack(Items.IRON_PICKAXE);
         silk.enchant(Enchantments.SILK_TOUCH, 1);

@@ -124,6 +124,9 @@ data/btcf_techtree/recipes/tconstruct/beginner_flint_hand_axe.json
 data/btcf_techtree/recipes/tconstruct/beginner_flint_pickaxe.json
 data/btcf_techtree/recipes/tconstruct/beginner_stone_hand_axe.json
 data/btcf_techtree/recipes/tconstruct/beginner_stone_pickaxe.json
+data/btcf_techtree/recipes/tconstruct/material_rock_loose_cobblestone.json
+data/btcf_techtree/recipes/tconstruct/material_rock_sharp_stone.json
+data/btcf_techtree/recipes/tconstruct/material_rock_stone_piece.json
 data/btcf_techtree/recipes/tconstruct/melt_gold_ore_chunk.json
 data/btcf_techtree/recipes/tconstruct/melt_gold_ore_chunk_storage.json
 data/btcf_techtree/recipes/tconstruct/melt_iron_ore_chunk.json

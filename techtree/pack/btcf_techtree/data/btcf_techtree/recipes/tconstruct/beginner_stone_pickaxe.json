@@ -21,6 +21,6 @@
  },
  "result": {
   "item": "tconstruct:pickaxe",
-  "nbt": "{tic_materials:[\"tconstruct:rock\",\"tconstruct:wood\",\"tconstruct:wood\"]}"
+  "nbt": "{tic_materials:[\"tconstruct:rock#stone\",\"tconstruct:wood\",\"tconstruct:wood\"]}"
  }
 }

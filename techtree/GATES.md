@@ -54,10 +54,13 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T0 | Tinkers' Construct | `btcf_techtree:tconstruct/beginner_flint_pickaxe` | add | Beginner flint pickaxe in the 2x2 grid. Result carries its material list (untested in game). |
 | T0 | Tinkers' Construct | `btcf_techtree:tconstruct/beginner_stone_hand_axe` | add | Beginner stone hand axe in the 2x2 grid. Result carries its material list (untested in game). |
 | T0 | Tinkers' Construct | `btcf_techtree:tconstruct/beginner_stone_pickaxe` | add | Beginner stone pickaxe in the 2x2 grid. Result carries its material list (untested in game). |
+| T0 | Tinkers' Construct | `btcf_techtree:tconstruct/material_rock_loose_cobblestone` | add | The part builder takes btcf:loose_cobblestone as stone (1 per unit). |
+| T0 | Tinkers' Construct | `btcf_techtree:tconstruct/material_rock_sharp_stone` | add | The part builder takes btcf:sharp_stone as stone (1 per unit). |
+| T0 | Tinkers' Construct | `btcf_techtree:tconstruct/material_rock_stone_piece` | add | The part builder takes btcf:stone_piece as stone (2 per unit). |
 | T0 | Tinkers' Construct | `tconstruct:tables/pattern` | replace | Patterns from two flint and two sticks (BTW has no planks before the iron axe or the saw). Crafted in the 2x2 grid. |
 | T0 | Tinkers' Construct | `tconstruct:tags/planklike` | tag | Logs count as planks for the Tinkers' tables, so the part builder (2x2) and tinker station (3x3, needs the stump bench) exist before planks do. |
-| T0 | Tinkers' Construct | `tconstruct:tinkering/materials/definition/cactus` | data | No cactus tools: the material is not craftable at the part builder. |
-| T0 | Tinkers' Construct | `tconstruct:tinkering/materials/definition/copper` | data | No copper tools: the material is not craftable at the part builder. |
+| T0 | Tinkers' Construct | `tconstruct:tinkering/materials/definition/cactus` | data | Cactus parts are removed entirely (hidden, no part builder). |
+| T0 | Tinkers' Construct | `tconstruct:tinkering/materials/definition/copper` | data | Copper cannot be crafted into parts at the part builder. Casting from molten copper stays. |
 | T0 | Tinkers' Construct | `tconstruct:tinkering/materials/stats/wood` | data | Wood has no head stats: no wooden pickaxe, axe or shovel heads. Wood stays good for handles and bindings. |
 | T0 | Tinkers' Construct | `tconstruct:tools/materials/cactus` | disable | No cactus tools: material recipe off. |
 | T0 | Tinkers' Construct | `tconstruct:tools/materials/copper/block` | disable | No copper tools: material recipe off. |

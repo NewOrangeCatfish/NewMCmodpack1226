@@ -139,14 +139,22 @@ class V2:
             if o is not None:
                 o = json.loads(json.dumps(o))
                 o["craftable"] = False
+                if m == "cactus":  # owner: cactus parts are gone entirely, not craftable and not castable
+                    o["hidden"] = True
                 self.put(self.main, f"data/tconstruct/tinkering/materials/definition/{m}.json", o, True)
-                self.row("T0", mod, f"tconstruct:tinkering/materials/definition/{m}", "data", f"No {m} tools: the material is not craftable at the part builder.")
+                self.row("T0", mod, f"tconstruct:tinkering/materials/definition/{m}", "data",
+                         "Cactus parts are removed entirely (hidden, no part builder)." if m == "cactus" else "Copper cannot be crafted into parts at the part builder. Casting from molten copper stays.")
         for base in self.scan.get(T, []):
             mats = os.path.join(base, "data", "tconstruct", "recipes", "tools", "materials")
             for m in ("copper", "cactus"):
                 for f in sorted(glob.glob(os.path.join(mats, m + ".json")) + glob.glob(os.path.join(mats, m, "*.json"))):
                     rel = os.path.relpath(f, os.path.join(base, "data", "tconstruct", "recipes"))[:-5]
                     self.disable(self.main, f"tconstruct:{rel}", mod, "T0", f"No {m} tools: material recipe off.")
+        # --- the part builder takes BTW stone as a stone part: loose cobblestone, sharp stone, stone pieces (two make one)
+        for rid, item, needed in (("loose_cobblestone", "btcf:loose_cobblestone", 1), ("sharp_stone", "btcf:sharp_stone", 1), ("stone_piece", "btcf:stone_piece", 2)):
+            self.recipe(self.main, f"btcf_techtree:tconstruct/material_rock_{rid}",
+                        {"type": "tconstruct:material", "ingredient": {"item": item}, "material": "tconstruct:rock#stone", "needed": needed, "value": 1},
+                        mod, "T0", "add", f"The part builder takes {item} as stone ({needed} per unit).")
         # --- diamond and emerald upgrades cost three
         o = self.original(T, "recipes/tools/modifiers/upgrade/diamond.json")
         if o is not None:
@@ -195,7 +203,7 @@ class V2:
     def tinkers_beginner(self):
         """2x2 beginner tools in the inventory, flint or stone heads and stick handle and binding (no wood heads)."""
         mod = "tconstruct"
-        heads = {"flint": ({"item": "minecraft:flint"}, "tconstruct:flint"), "stone": ({"item": "btcf:stone_piece"}, "tconstruct:rock")}
+        heads = {"flint": ({"item": "minecraft:flint"}, "tconstruct:flint"), "stone": ({"item": "btcf:stone_piece"}, "tconstruct:rock#stone")}
         shapes = {"pickaxe": ["XX", "SS"], "hand_axe": ["XS", "SS"]}
         for tool, pat in shapes.items():
             for hname, (ing, mat) in heads.items():
