@@ -767,7 +767,8 @@ public class MachineGameTests {
         });
     }
 
-    @GameTest(template = ROOM, timeoutTicks = 100)
+    /** Each step waits for the dispenser's own state (TRIGGERED) instead of a fixed delay, so slow ticks cannot skip a pulse edge. */
+    @GameTest(template = ROOM, timeoutTicks = 300)
     public static void blockDispenserCollectsItemsAndBlocksWhenPowerDrops(GameTestHelper helper) {
         BlockPos pos = new BlockPos(2, 1, 4);
         BlockPos front = new BlockPos(3, 1, 4);
@@ -776,25 +777,29 @@ public class MachineGameTests {
         dispenserAt(helper, pos, Direction.EAST);
         BlockDispenserBlockEntity be = (BlockDispenserBlockEntity) helper.getBlockEntity(pos);
         helper.setBlock(redstone, Blocks.REDSTONE_BLOCK);
-        helper.runAfterDelay(15, () -> {
-            spawnStack(helper, new ItemStack(Items.APPLE, 2), 3.5, 1.2, 4.5);
-            helper.setBlock(redstone, Blocks.AIR);
-        });
-        helper.runAfterDelay(35, () -> {
-            helper.assertTrue(be.getItem(0).is(Items.APPLE) && be.getItem(0).getCount() == 2, "item entities are taken in");
-            helper.setBlock(front, Blocks.DIRT);
-            helper.setBlock(redstone, Blocks.REDSTONE_BLOCK);
-        });
-        helper.runAfterDelay(50, () -> helper.setBlock(redstone, Blocks.AIR));
-        helper.runAfterDelay(70, () -> {
-            helper.assertTrue(helper.getBlockState(front).isAir(), "collectable dirt removed");
-            boolean hasDirt = false;
-            for (int i = 0; i < be.getContainerSize(); i++) {
-                hasDirt |= be.getItem(i).is(Items.DIRT);
-            }
-            helper.assertTrue(hasDirt, "dirt is in the inventory");
-            helper.succeed();
-        });
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertBlockProperty(pos, BlockDispenserBlock.TRIGGERED, true))
+                .thenExecute(() -> {
+                    spawnStack(helper, new ItemStack(Items.APPLE, 2), 3.5, 1.2, 4.5);
+                    helper.setBlock(redstone, Blocks.AIR);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(be.getItem(0).is(Items.APPLE) && be.getItem(0).getCount() == 2, "item entities are taken in"))
+                .thenWaitUntil(() -> helper.assertBlockProperty(pos, BlockDispenserBlock.TRIGGERED, false))
+                .thenExecute(() -> {
+                    helper.setBlock(front, Blocks.DIRT);
+                    helper.setBlock(redstone, Blocks.REDSTONE_BLOCK);
+                })
+                .thenWaitUntil(() -> helper.assertBlockProperty(pos, BlockDispenserBlock.TRIGGERED, true))
+                .thenExecute(() -> helper.setBlock(redstone, Blocks.AIR))
+                .thenWaitUntil(() -> {
+                    helper.assertTrue(helper.getBlockState(front).isAir(), "collectable dirt removed");
+                    boolean hasDirt = false;
+                    for (int i = 0; i < be.getContainerSize(); i++) {
+                        hasDirt |= be.getItem(i).is(Items.DIRT);
+                    }
+                    helper.assertTrue(hasDirt, "dirt is in the inventory");
+                })
+                .thenSucceed();
     }
 
     // ---------------------------------------------------------------- detector, lens, buddy, light
