@@ -51,3 +51,10 @@ Hooks read from BTW's patched vanilla classes with `work/` (javap through the Ya
 - Not done: what `blocksHealing()` changes (read in patched player code, not checked), spawn point rules when sleeping (vanilla sets the respawn point; the HardcoreSpawn thread owns respawn), the Nether explosion rule is the vanilla one. The models were never seen in a client (needs-playtest).
 - The `placed_tool` block state is now the single `""` variant again (the generator wrote it; my block keeps its orientation in the block entity).
 - Audit mappings added for classes ported by this thread: `PlacedToolRenderer`, `LocatorPileEntity`, `SoulSandEntity`, `BrickItem`, `BedrollBlock`.
+
+## What is left in the M2 and M3 rows (checked at the end of the thread)
+
+- `GAPS.md` M3 "missing" (23 rows) are all class rows owned by the cooking, farming and block drops threads: farmland, planters, saplings, melon, potato, carrot, legacy blocks, oven, `FoodValues`, milk bucket, egg, mushroom soup, unfired pottery item. Skipped on purpose (block drops thread) or already covered differently (oven and food are in `heat` and `food`, the audit only matches class names).
+- Wip item rows in M2 and M3 that nobody ported: chisel subclasses (`pointy_stick`, `sharp_stone`, `diamond_chisel` use the generic `ChiselItem`; missing are the stone chisel cobweb speed x2, the diamond chisel not being used up by crafting, and the placed sounds), cocoa beans, wicker, straw, cured meat, mashed melon, mystery meat, poached egg, baited fishing rod, chunk of iron ore. (read) from the audit; none started here.
+- Event hooks still without a hook (M5/M6, not taken): `squid_transforms_into_ghast`, `entity_eaten_by_block_dispenser`, `fertilize_nether_plant`, `anger_pigmen_with_plants`, `poke_companion`, `toss_the_milk`.
+- Needs a playtest (none of these was seen in a client): placed tool render and box, brick models and textures, bedroll models, pile particle trails, fire starter feel.
