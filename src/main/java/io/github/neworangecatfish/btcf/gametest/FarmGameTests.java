@@ -531,4 +531,25 @@ public class FarmGameTests {
         if (Math.abs(x - 0.85) > 1e-6) h.fail("expected 0.85, got " + x);
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void grassSpreadsOntoLooseDirtAndMatures(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        for (int x = 0; x < 5; x++) for (int z = 0; z < 5; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        h.setBlock(at, BtcfBlocks.get("loose_dirt"));
+        h.setBlock(at.above(5), Blocks.LIGHT.defaultBlockState());
+        var level = h.getLevel();
+        var abs = h.absolutePos(at);
+        var into = BtcfBlocks.get("loose_sparse_grass").defaultBlockState();
+        if (!io.github.neworangecatfish.btcf.flora.GrassSpread.spreadInto(level, abs, into)) h.fail("loose dirt should take grass");
+        h.assertBlock(at, b -> b == into.getBlock(), "loose dirt became sparse loose grass");
+        // plain dirt is left alone
+        h.setBlock(at.east(), Blocks.DIRT);
+        if (io.github.neworangecatfish.btcf.flora.GrassSpread.spreadInto(level, h.absolutePos(at.east()), into)) h.fail("plain dirt must not be taken");
+        // dark: a block above kills it back to loose dirt
+        h.setBlock(at.above(), Blocks.STONE);
+        io.github.neworangecatfish.btcf.flora.GrassSpread.tickSparseGrass(level, abs, level.random);
+        h.assertBlock(at, b -> b == BtcfBlocks.get("loose_dirt"), "buried sparse grass dies back");
+        h.succeed();
+    }
 }
