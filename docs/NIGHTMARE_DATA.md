@@ -1,15 +1,15 @@
 # NIGHTMARE_DATA: numbers and rules for the Nightmare port
 
-Sources, with tags. (ran) = measured in the owner's game by `tools/nm-recorder` (log of 2026-12-19, about 3 minutes, one test world). (read) = read from the Nightmare Mode v1.1.6 source (MIT, `elmi2305/Nightmare-Mode-CE-3.x`, gitignored clone in `work/nm-src`). (inferred) = reasoning. (unknown) = not checked.
+Sources, with tags. (ran) = measured in the owner's game by `tools/nm-recorder` (two logs of 2026-12-19: run A, 528 s, one world with both dragons killed and a real eclipse; run B, 103 s, `/state 3` then `/event eclipse true` and summoned mobs). (read) = read from the Nightmare Mode v1.1.6 source (MIT, `elmi2305/Nightmare-Mode-CE-3.x`, gitignored clone in `work/nm-src`). (inferred) = reasoning. (unknown) = not checked.
 
 The owner's install: BTW CE 3.1.1, Nightmare Mode v1.1.6, Less Grind 1.0.2, Master Of Time 1.6.0, Nightmare Stat Recorder 0.1.0 (ran: title screen and chat in the screenshot). The v1.1.6 source clone is the same version, so it answers most of the open questions. Less Grind and Master Of Time were not read.
 
-## What the recorder log covers
+## What the recorder logs cover
 
-- (ran) 806 lines, 183 s of play. Day 1, world time 18020 to 20690. World state 0 for the first 1520 ticks, then 2 (set by command, not earned). Player was in the End from about tick 1100 on, with both dragons alive and untouched (all dragon samples at 200/200 health).
-- (ran) The log has no Blood Moon, no eclipse, no Hell event, no boss kill, no crystal breaking and no hit on the player. The eclipse screenshot is from another run that was not recorded (the sun shows a bright ring in a dark day sky).
-- (ran) All five hooks attached: server tick, heal, damage, achievement event, achievement unlock (heartbeat counters: 1200 ticks, 145 events, 3 unlocks; later 56 damage calls, 46 heals).
-- What this means: the recorder works. The eclipse, Day of Reckoning, regen and dragon answers below come mostly from the source and are checked against the log where the log has the same situation.
+- (ran) **Run A** (`20261219-232713`): 5535 lines, 528 s. Day 1 to day 3. World state 0, then 2 (tick 1520), then both dragons killed (t 295 s and 321 s), state 3 at world time 23600, **eclipse on at world time 23640** (day 2, even day, matches the source rule) and off at 66010 (day 3). 20 achievement unlocks, 45 hits on dragons, 2147 mob rows.
+- (ran) **Run B** (`20261219-234552`): 1767 lines, 103 s. `/state 3` at tick 180, eclipse flag at tick 500, summoned 5 Zombie, 3 Skeleton, 3 Creeper, then a note. 358 mob spawns, 29 `manual` snapshots.
+- (ran) All five hooks attached in both runs. Player took no damage in either run (no damage line has the player as victim), so there is no data on dragon, lightning or fireball damage **to the player**. No Blood Moon and no Hell event in either run.
+- What this means: the eclipse column below is now measured. Dragon HP, arrow damage, crystal healing and the dragon-death sequence are measured. Lightning on crystal break, damage to the player and the Bloodwither are still source-only.
 
 ## Q1 Eclipse: which mobs get modifiers, exact values
 
@@ -44,7 +44,32 @@ The owner's install: BTW CE 3.1.1, Nightmare Mode v1.1.6, Less Grind 1.0.2, Mast
 
 (read) Eclipse mob drops (stage 3 only): Eclipse Shard (any hostile killed), Blood Milk (cow), Creeper Chop (pig), Void Sack (squid), **Ender Flesh** (Shadow Zombie, item id `nmCharredFlesh`), Spider Fangs, Hellfire Rod (blaze), Water Rod (aqua blaze), Sulfur (creeper), Creeper Tear (creeper ghast), Silver Lump (silverfish), Withered Bone (wither skeleton), Void Membrane (witch), Decayed Flesh (zombie, pig zombie). The item list with descriptions is in `en_US.lang` (`nm.*.info`).
 
-(ran, stage 2, no eclipse, checks the "normal" column) Zombie 32 HP (20 + 12), Skeleton 30 (16 + 14), Spider 27 (13 + 14) with damage 8, Creeper 32 (20 + 12), Enderman 80 HP and damage 11, Pig 20, Cow 25, Sheep 18, Chicken 8 (about double the stage 0 values 10, 15, 8, 4), Shadow Zombie 36 HP, damage 8, armor 4, knockback resistance 1.0. All match the source formulas. (unknown) The eclipse column is not measured yet: no eclipse was recorded.
+**Measured, stage 3 normal vs eclipse (ran, runs A and B, overworld, spawned mobs only).** The eclipse flag is true for the whole eclipse; mobs spawned before it that are still around get their stats changed in place (a mob row with `reason: changed`).
+
+| Mob | Stage 3, no eclipse | Stage 3, eclipse | Matches source? |
+|---|---|---|---|
+| Zombie | HP 38, damage 4 (6 with armor/food buff), armor 5 to 9 | HP **58** (+20), damage 4 to 8, armor 7 to 12 | yes (+20 HP) |
+| Skeleton | HP 36 or 37 (damage 7 or 11), 48 to 52 for variants | HP **51 or 52** (+15), damage 8 or 12 | yes (+15 HP) |
+| Spider | HP 34, damage 10, speed 0.85 | HP **54** (+20), damage **11** (+1), speed **0.9** | yes |
+| Creeper | HP 38, speed 0.28 or 0.336 | HP **58** (+20), speed 0.38 or 0.456 | yes (speed +0.1 and +0.12, so the 0.28 base stays and the potion factor scales) |
+| Fire Creeper (NM) | HP 38, speed 0.29 or 0.348 | HP **58** | yes (+20) |
+| Obsidian Creeper (NM) | HP 42, armor 12 | HP **62**, armor 12 | yes (+20) |
+| Enderman | HP 100, damage 13, speed 0.38 | speed **0.45** (+0.07), HP and damage unchanged | yes |
+| Shadow Zombie (NM) | HP 41, damage 10, armor 4 | same (no eclipse change) | n/a |
+| Squid | HP 36 or 48 | HP **48** | partly (see source: squid are flying and bigger) |
+| Ghast | n/a | HP 44 | n/a |
+| Chicken | HP 10 | HP **40** (x4) | yes |
+| Cow | HP 30 | HP **75** (x2.5) | yes |
+| Pig | HP 25 | HP **60** (x2.4) | yes |
+| Sheep | HP 23 | HP **57.5** (x2.5) | yes |
+| Horse | HP 24, speed 0.225 | HP **36** (x1.5), speed **0.4** | yes |
+| Bat, Wolf | 6, 20 | unchanged | yes |
+
+- (ran) A mob that was eclipsed keeps its numbers after the eclipse ends only if it carries the marker. In run A the chickens, cows, pigs and sheep went back down (60 to 25, 75 to 30, 57.5 to 23, 40 to 10) when the flag turned off at world time 66010, so **animal numbers follow the flag, not a marker**.
+- (ran) Zombies that ate loose food during the eclipse reached damage 9.2 and 41.4 (Shadow Zombie variant had 18 before), speed 0.322. That is the food buff (Strength, Speed), not the eclipse itself.
+- (ran) Monster HP stage numbers (stage 2): Zombie 32, Skeleton 30, Spider 27, Creeper 32, Enderman 80 HP damage 11, Shadow Zombie 36 HP. Stage 3 adds 6 (zombie, creeper) and 7 (skeleton, spider), 20 to the Enderman (100, damage 13). Matches `HP = base + stage x step`.
+- (ran) Mob counts: 188 Squids in one eclipse window (all HP 48), so squids spawn far more often during an eclipse, as the source says.
+- (unknown) Witch, Blaze, Pig Zombie, Slime eclipse numbers: none spawned in the logs.
 
 ## Q2 "Day of Reckoning"
 
@@ -74,15 +99,31 @@ Full End fight rules are in the next section.
 
 Spread by tab: End Game 37, Iron Age 32, Getting Started 23, Automation 17, Extras 1. By trigger event: ItemEvent 51 (craft, get or smelt an item), BeaconEvent 11, EntityKilledEvent 10, MiscPlayerEvent 7 (checked every 32 ticks), EntityInteractedEvent 5, then singles (time, blood moon, eclipse, sleep, damage source, arrow hit, skybase, poison, merchant, lust, armor-less, ...).
 
-(ran) Unlocks seen and what fired them: "The All Seeing Eye" (ItemEvent with 64 Eyes of Ender), "The End?" (DimensionTravelEvent, data 1), "That Was The Easy Part?" (MiscPlayerEvent, stage 2 reached = "Enter Hardmode"), "Greed" (MiscPlayerEvent), "Head In The Clouds" (SkybaseScoreEvent). Unlock fires on the client and the server thread, so every unlock appears 2 to 3 times in the log; count it once.
+(ran) Unlocks seen and what fired them (every unlock appears 2 to 3 times in the log: client and server thread; count once). Time is seconds into run A.
+- 90 s "The All Seeing Eye": ItemEvent, a trade for Eyes of Ender (data: the item stack).
+- 121 s "The End?": DimensionTravelEvent, data Integer 1 (the End).
+- 125 s "That Was The Easy Part?" (Enter Hardmode): MiscPlayerEvent, fires when stage 2 is reached.
+- 129 s "Greed": MiscPlayerEvent.
+- 171 s "Head In The Clouds": SkybaseScoreEvent.
+- 198 s "There Will Be Bloodshed!": ItemEvent, craft a Blood Sword (`item.nmBloodSword`).
+- 200 s "Absolute Cinema": ItemEvent, craft the rifle (`item.nmRifle`).
+- 333 s "Free the End": `BTWAchievementEvents$EnderDragonKilledEvent`, fires 12 s after the **second** dragon's death (321 s), at world time 23645, day 2, stage 3.
+- 352 s "And So It Begins...": TimeEvent.
+- 364 s "Slaughter Under the Dark Sun": EntityKilledEvent (kill an animal in an eclipse).
+- 423 s "Eldritch Horrors": ItemEvent with 1 x `item.nmVoidSack` (the Eclipse Squid drop).
+- 428 s "No More Punching": ItemEvent with a log.
+- 444 s "Eclipse Conqueror": `NMAchievementEvents$EclipseEvent`, data Boolean false = fires when the eclipse ends (world time 66010).
+- 465 s "Now That's Just Unnecessary": DamageSourceEvent (hit by a skeleton's flaming arrow).
 
 ## Q5 Mob health regen
 
 (read) `EntityMobMixin.manageHealingOverTime` runs at the end of the mob living update and heals 1 HP every `120 - 10 x stage` ticks (age based), if the last hit was more than 140 ticks ago, but only inside `if (worldObj.isRemote)`.
 
-(ran) 213 heals by this method, **all on the client copy**: Enderman 184, Creeper 25, Skeleton 4, each +1.0 HP, at exact intervals of 100 ticks at stage 2 (ages 200, 300, 400, 500). **Zero** of them on the server world. The only server-side mob heals were 4 HP per bite from zombies eating loose food (see below).
+(ran, run A, 7389 heal calls, regen log sample) **Hostile mobs heal only on the client copy; animals heal on the server.**
+- Client only (never server): Enderman 1187 calls, Shadow Zombie 611, Skeleton 595, Creeper 343, Fire Creeper 135, Spider 93, Zombie 53, Obsidian Creeper 18, Jungle Spider 8. Each call heals exactly 1.0 HP, 100 ticks apart at stage 2.
+- Server side: Pig 1361, Chicken 1157, Sheep 917, Cow 489, Wolf 380 calls of 1.0 HP (animals have their own regen that runs on the server), and Zombie 34 calls of 4.0 HP and Shadow Zombie 2 calls of 4.0 (loose food), Witch 2 calls of 6.0 (potion), Horse 4.
 
-Result: the regen rule never runs on the real (server) mob. The client copy is only a display copy, so it does nothing for gameplay (inferred; not tested by hitting a mob and watching it for 3 minutes). It is almost certainly a bug (the check is the wrong way round). **Decision for the port: implement the intended rule on the server** (1 HP per `120 - 10 x stage` ticks after 140 ticks without being hit), or leave it out and say so. Tell the owner which; default in the port: server side, because that is what the code was written to do.
+Result: the NM hostile-mob regen rule never runs on the real (server) mob, only on the display copy. That is a bug in the source (the check is the wrong way round). **Decision for the port: implement the intended rule on the server** (1 HP per `120 - 10 x stage` ticks after 140 ticks without being hit). It does not change a fight in 3 minutes, but it matters for mobs left alone for a day.
 
 (ran + read) Zombie loose food: eating dropped food heals 4 HP, gives Strength I for 80 ticks and Speed II for 160 ticks (seen on zombies: speed 0.322, damage 9.2 or 13.8).
 
@@ -92,7 +133,8 @@ Result: the regen rule never runs on the real (server) mob. The client copy is o
 
 **Setup**
 - Two dragons, 200 HP each (times the nite multiplier). Portal and the "dragon defeated" flag (stage 3) only after the **second** dragon is killed; the first kill only sets a flag. After the first kill the retarget timer is 15 ticks shorter.
-- Crystals: Nightmare Mode does not change how many spawn. (ran) 16 crystals were seen within 48 blocks of a dragon in 3 minutes, at heights 70 to 100 (Y 70, 71, 72, 73, 74, 74, 75, 76, 80, 80, 84, 91, 91, 92, 99, 100) and random x/z (not a circle), 13 of them already at world generation and 3 more as farther chunks loaded. The count therefore grows with the area loaded (inferred: vanilla 1.6.4 End decorator puts one random obsidian spike with a crystal in about 1 of 5 End chunks; not verified). For the port: place a random spike per chunk with chance 0.2 until about 20, random height 70 to 100, any x/z on the island.
+- Crystals: Nightmare Mode does not change how many spawn. (ran, run A) 22 crystal entities were logged: **18 within about 110 blocks of the dragons**, y 70 to 100, random x/z (not a circle): (-30,80,-8), (-10,72,-30), (-20,74,-20), (4,92,-20), (22,76,-6), (14,71,-50), (-44,80,10), (-50,73,64), (72,91,8), (72,91,-22), (16,75,-58), (50,74,72), (64,70,46) at world generation, then (-74,99,32), (-62,100,40), (-96,84,38), (-104,70,12), (-94,86,-26) when farther chunks loaded. 4 more at y 13 to 23 are far out on the island edge (-78,23,182), (-86,13,248), (4026,20,1794), (4066,18,1874). So the count grows with the area loaded: the owner's "about 20" is right and there is no fixed ring. For the port: spawn a random spike per chunk with chance 0.2 until 20 in a 120-block area, random height 70 to 100, any x/z on the island.
+- (ran) Crystals heal the dragon: 188 to 189 and 155.25 to 167.25 (+12 in 8 s) while its crystals were alive, about 1 HP every 10 ticks per beam, as in vanilla.
 - Crystal rules: hitbox 1.8 x 3.2; a fire block under it; immune to explosions (no chain reaction); explodes (power 6, with fire) when a player comes within 2 blocks (1 if riding); **when a player destroys it (melee, arrow or thrown), lightning strikes the player's position** (not in the overworld, not with `noHit`, buffed difficulty only). Outside the End, crystals vanish after 3000 ticks unless riding.
 - Lightning on a player: magic damage `2 x stage + rand(0..3) + 3`, no fire damage. Then Slowness `110 - 10s` ticks at level `max(10 - s/2 - stage, 0)`, Mining Fatigue `800 - 79s` ticks amplifier 3, Nausea and Blindness `260 - 25s` ticks amplifier 0, Weakness `800 - 75s` ticks amplifier 1. s = steel armor points: boots 1, leggings 3, chestplate 5, plate helmet or Ender Spectacles 1.
 - Arena blocks `specialObsidian` and `cryingObsidian` cannot be broken by the dragon.
@@ -104,6 +146,11 @@ Result: the regen rule never runs on the real (server) mob. The client copy is o
 - **Charge:** starts only at the moment the attack timer equals 25, with a 1 in 20 chance, when not charging and the charge cooldown is over (starts 100 + rand(400), reset to 200 + rand(200) after a charge). Lasts until it is within about 2.2 blocks of the player or has overlapped the player's box for 12 ticks. While charging it takes damage from players and explosions only, is not interrupted, knocks back by 0.15 and breaks obsidian (as glass).
 - **Damage cap:** a single hit above 20 counts as `20 + (damage - 20) / 6`. Head hits full, body parts `damage / 4 + 1`, explosions `/ 3`.
 - On death: every Enderman within 200 x 150 x 200 blocks becomes a Shadow Zombie (HP 20 + 3 x rand(0..9)).
+- (ran) **Both dragons spawn together** at t 124 s (ids 4446 and 4454, at (0,118,4) and (3,73,-3)), both 200 HP, flying independent paths (positions up to 100 blocks apart). Total fight 124 s to 321 s: **the owner killed the first at 295 s and the second at 321 s**, the second dragon had been left alone in the meantime and healed from crystals.
+- (ran) Damage the dragons took, 45 hits: arrows (`fcInfiniteArrow`) 12.0 to 12.5 per hit and 24.2 to 24.3 for a full-power hit, plus 0.17 to 0.5 scraps (the body-part divide), explosions 10.0 (twice per dragon, TNT riders) and 1.5. A dragon with 200 HP died in about 17 arrow hits inside 10 s.
+- (ran) Dragon fireballs hit Skeletons 23 times for 6.0 each (fire, projectile) and a Creeper once; one TNT rider lit at the fireball hit (fuse 60); 129 arrow entities and 88 fireballs were in the world in 8.7 minutes.
+- (ran) **Dragon death makes Shadow Zombies:** 93 Shadow Zombies appear within 10 s after the first dragon died (t 300 to 309 s), 10 more after the second (330 s); Enderman spawns stop at the same moment. Matches the source rule (each death converts nearby Endermen).
+- (ran) The End held 301 Endermen spawns (HP 80 at stage 2, 100 at stage 3), 36 Creepers (HP 32), 23 Skeletons, 5 Dire Wolves, and Wither Skeletons riding fireballs.
 - (ran) 5 Wither Skeletons and 17 Creepers spawned in the End inside 3 minutes; Endermen: 116 (stage 2: 80 HP, damage 11, speed 0.38).
 
 **Charged creepers (read).** In the End every creeper is charged when the difficulty buffs mobs and stage is 1 or more (the Nether too, any difficulty). Elsewhere charge chance `0.15 + 0.03 x (stage - 1)` at stage 1+.
@@ -119,16 +166,9 @@ Result: the regen rule never runs on the real (server) mob. The client copy is o
 
 ## What is still missing, and the next in-game run
 
-(unknown) eclipse column in real play, dragon damage to the player (body, charge, fireball explosion on a player), lightning damage and effects measured, the second-dragon kill sequence, Bloodwither damage numbers, Hell event. All can be read from the source, a run only confirms them. Run to do, in a new world with cheats:
+(unknown) Everything about damage **to the player**: dragon body hit, charge, fireball explosion, lightning from a broken crystal and its status effects. The recorder logs every mob, fireball or lightning hit on a player (read: `Recorder.onDamage`), and none came, so the player was probably in creative mode or never hit (inferred). Play in survival for the next run. Also the Hell event, the Bloodwither numbers and wither skulls in the End. Next run, in the same world, with the recorder on:
 
 ```
-/state 3
-/nmrec snap 40
-/event eclipse true
-/nmrec summon Zombie 5
-/nmrec summon Skeleton 3
-/nmrec summon Creeper 3
-/nmrec snap 40
-/nmrec note eclipse on, mobs summoned
+/nmrec note about to break crystal
 ```
-Then fight one dragon in the End and break one crystal with an arrow, then `/nmrec note crystal broken`. Zip the whole `nm-recorder` folder (every launch makes a new folder) and send it.
+Then break one crystal with an arrow and one by hand, get hit once by a dragon fireball and once by the charge, wait for `/event hell true` or run `/day 100` then `/night` if the command exists, then `/nmrec summon NmBloodWither 1` and fight it for a minute. Then `/nmrec note done`. Zip the whole `nm-recorder` folder (every launch makes a new folder) and send it. 

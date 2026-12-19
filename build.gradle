@@ -39,6 +39,12 @@ minecraft {
 
             // Mixin config for the dev runs. In the built jar the manifest attribute MixinConfigs does the same (see jar task).
             args "-mixin.config=${mod_id}.mixins.json"
+
+            // With -PwithIaf: Ice and Fire's mixin refmaps name SRG methods; tell Mixin to remap them to the dev names.
+            if (project.hasProperty('withIaf') && project.hasProperty('srgMcp')) {
+                systemProperty 'mixin.env.remapRefMap', 'true'
+                systemProperty 'mixin.env.refMapRemappingFile', project.property('srgMcp')
+            }
         }
 
         register('client') {
@@ -89,6 +95,18 @@ dependencies {
     // modmaven.dev has no 1.20.1 build of Tinkers, so they come from the Modrinth maven (rxIIYO6c = Tinkers 3.12.1.231, Cg6Uc79H = Mantle 1.11.128).
     compileOnly renamer.dependency('maven.modrinth:Cg6Uc79H:1.11.128')
     compileOnly renamer.dependency('maven.modrinth:rxIIYO6c:3.12.1.231')
+    // Optional runtime test with Ice and Fire CE (docs/END_FIGHT.md): `GRADLE_EXTRA="-PwithIaf -PsrgMcp=<srg-mcp.srg>" tools/run_gametests.sh`.
+    // Off by default, so the normal build and tests never see it. The jars are SRG-named (their mixins say m_129940_), so they go
+    // through the renamer, and Mixin remaps their refmaps with the srg-mcp file (run config below).
+    // 1.20.1 Forge versions on the Modrinth maven: iceandfire-ce 1.2.7 (er2PNtdp), uranus 2.2.6-bugfix.2 (py0cld87),
+    // jupiter 2.3.7 (m0j5CMqc), cloth-config 11.1.165 (XDxq18VI), architectury 9.2.14 (1MKTLiiG, also nested in uranus).
+    if (project.hasProperty('withIaf')) {
+        runtimeOnly renamer.dependency('maven.modrinth:iceandfire-ce:er2PNtdp')
+        runtimeOnly renamer.dependency('maven.modrinth:uranus:py0cld87')
+        runtimeOnly renamer.dependency('maven.modrinth:jupiter:m0j5CMqc')
+        runtimeOnly renamer.dependency('maven.modrinth:cloth-config:XDxq18VI')
+        runtimeOnly renamer.dependency('maven.modrinth:architectury-api:1MKTLiiG')
+    }
     // Mixin annotation processor: writes btcf.refmap.json (Mojang names to SRG names) so method-target mixins work in the built jar
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 

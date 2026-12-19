@@ -162,12 +162,13 @@ class TechTreePackTest {
         assertTrue(woodStats.has("tconstruct:head") && woodStats.get("tconstruct:head").isJsonNull(), "a null removes the merged wood head stats");
         assertFalse(json(PACK.resolve("data/tconstruct/tinkering/materials/definition/copper.json")).get("craftable").getAsBoolean());
         assertFalse(json(PACK.resolve("data/tconstruct/tinkering/materials/definition/cactus.json")).get("craftable").getAsBoolean());
-        // dragon lairs wait for the Ender Dragon
-        for (String n : new String[] {"fire", "ice", "lightning"}) {
-            for (String k : new String[] {"roost", "cave"}) {
-                String f = json(PACK.resolve("data/iceandfire/worldgen/placed_feature/" + n + "_dragon_" + k + ".json")).toString();
-                assertTrue(f.contains("btcf:dragon_defeated"), n + " " + k);
-            }
+        // dragon lairs (Ice and Fire CE structure sets) wait for the Ender Dragon
+        for (String k : new String[] {"roost", "cave"}) {
+            JsonObject set = json(PACK.resolve("data/iceandfire/worldgen/structure_set/dragon_" + k + ".json"));
+            assertEquals("btcf:dragon_defeated_spread", set.getAsJsonObject("placement").get("type").getAsString(), k);
+            assertEquals(3, set.getAsJsonArray("structures").size(), k);
+            assertTrue(set.toString().contains("forge:mod_loaded"), k + " must be skipped without Ice and Fire");
         }
+        assertFalse(Files.exists(PACK.resolve("data/iceandfire/worldgen/placed_feature/fire_dragon_cave.json")), "CE has no lair placed features");
     }
 }

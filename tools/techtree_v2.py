@@ -229,23 +229,24 @@ class V2:
                     names.append(n)
         for n in sorted(set(names)):
             self.disable(self.main, f"iceandfire:{n}", mod, "T5", "No separate tool lines: tools come from Tinkers' Construct.")
-        # dragon lairs only after the Ender Dragon
-        for name in ("fire", "ice", "lightning"):
-            for kind in ("roost", "cave"):
-                rel = f"worldgen/placed_feature/{name}_dragon_{kind}.json"
-                o = self.original(I, rel)
-                if o is None:
-                    if self.have_scan(I):
-                        self.problems.append(f"iceandfire:{rel}: no such placed feature in the mod jar")
-                    continue
-                o = json.loads(json.dumps(o))
-                if not any(m.get("type") == "btcf:dragon_defeated" for m in o["placement"]):
-                    o["placement"].append({"type": "btcf:dragon_defeated"})
-                # worldgen registry entries must not load without the mod (their placement types would be unknown): Forge's
-                # "forge:conditions" key on datapack registry entries skips the file when Ice and Fire is absent
-                o = {"forge:conditions": mod_loaded(I), **o}
-                self.put(self.main, f"data/{I}/{rel}", o, True)
-                self.row("T5", mod, f"iceandfire:{rel[:-5]}", "data", "Generates only after the Ender Dragon has been killed (placement filter btcf:dragon_defeated). Dragon skeletons still generate.")
+        # dragon lairs only after the Ender Dragon. In Ice and Fire CE lairs are structures: two structure sets that
+        # use random_spread. We keep their JSON and swap the placement type for btcf:dragon_defeated_spread.
+        for kind in ("cave", "roost"):
+            rel = f"worldgen/structure_set/dragon_{kind}.json"
+            o = self.original(I, rel)
+            if o is None:
+                if self.have_scan(I):
+                    self.problems.append(f"iceandfire:{rel}: no such structure set in the mod jar")
+                continue
+            o = json.loads(json.dumps(o))
+            if o["placement"].get("type") != "minecraft:random_spread":
+                self.problems.append(f"iceandfire:{rel}: placement is {o['placement'].get('type')}, expected minecraft:random_spread")
+                continue
+            o["placement"]["type"] = "btcf:dragon_defeated_spread"
+            # "forge:conditions" on a datapack registry entry skips the file when Ice and Fire is absent
+            o = {"forge:conditions": mod_loaded(I), **o}
+            self.put(self.main, f"data/{I}/{rel}", o, True)
+            self.row("T5", mod, f"iceandfire:{rel[:-5]}", "data", f"Dragon {kind}s generate only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread). Dragon skeletons still generate.")
 
     def create_theme(self):
         C, mod = "create", "create"

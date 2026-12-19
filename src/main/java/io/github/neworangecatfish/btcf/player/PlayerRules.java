@@ -147,7 +147,13 @@ public final class PlayerRules {
         if (p.getAbilities().invulnerable || p.isSpectator() || p.hasEffect(MobEffects.NIGHT_VISION)) {
             return false;
         }
-        if (p.level().dimension() != Level.OVERWORLD && !mode.getBool(DifficultyMode.SHOULD_NETHER_HAVE_GLOOM)) {
+        boolean nightmareEnd = io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.endGloom(
+                io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled(), p.level().dimension() == Level.END,
+                io.github.neworangecatfish.btcf.endgame.SoulforgedArmor.wearingEnderSpectacles(p));
+        if (p.level().dimension() == Level.END && io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() && !nightmareEnd) {
+            return false; // Nightmare Mode: Ender Spectacles show the End
+        }
+        if (!nightmareEnd && p.level().dimension() != Level.OVERWORLD && !mode.getBool(DifficultyMode.SHOULD_NETHER_HAVE_GLOOM)) {
             return false;
         }
         BlockPos feet = p.blockPosition();
@@ -181,7 +187,9 @@ public final class PlayerRules {
             }
             return;
         }
-        ServerPlayer sp = (ServerPlayer) p;
+        if (!(p instanceof ServerPlayer sp)) {
+            return; // GameTest mock players are plain Players
+        }
         DifficultyMode mode = DifficultyData.current(sp.getServer());
         boolean creative = p.getAbilities().invulnerable;
 
@@ -230,6 +238,11 @@ public final class PlayerRules {
         }
         if (changed || p.tickCount % 200 == 0) {
             BtcfNetwork.sendStatus(sp, now);
+        }
+        if (p.tickCount % 100 == 1) {
+            BtcfNetwork.sendHud(sp, io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled(),
+                    io.github.neworangecatfish.btcf.nightmare.NightmareState.stage().progress(),
+                    io.github.neworangecatfish.btcf.nightmare.NightmareState.bloodMoon());
         }
         if (fatChanged || p.tickCount % 200 == 0) {
             BtcfNetwork.sendFat(sp, now[StatusCategory.FAT.ordinal()]);

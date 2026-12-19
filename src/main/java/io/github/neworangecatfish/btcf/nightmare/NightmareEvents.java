@@ -117,6 +117,25 @@ public final class NightmareEvents {
             return;
         }
         giveStartKit(e.getEntity());
+        applyNoHit(e.getEntity());
+    }
+
+    /** NoHit challenge: the player has half a heart. */
+    public static void applyNoHit(net.minecraft.world.entity.player.Player player) {
+        if (NightmareState.enabled() && NightmareState.noHit()) {
+            var attr = player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            if (attr != null) {
+                attr.setBaseValue(NightmareRules.NO_HIT_MAX_HEALTH);
+                player.setHealth((float) NightmareRules.NO_HIT_MAX_HEALTH);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRespawnNoHit(net.minecraftforge.event.entity.player.PlayerEvent.PlayerRespawnEvent e) {
+        if (!e.getEntity().level().isClientSide) {
+            applyNoHit(e.getEntity());
+        }
     }
 
     public static boolean giveStartKit(net.minecraft.world.entity.player.Player player) {
@@ -291,6 +310,9 @@ public final class NightmareEvents {
         if (mob instanceof net.minecraft.world.entity.monster.Zombie z && !(mob instanceof io.github.neworangecatfish.btcf.mob.ShadowZombie)) {
             z.goalSelector.addGoal(3, new LungeGoal(z));
         }
+        if (mob instanceof Creeper creeper) {
+            creeper.goalSelector.addGoal(3, new CreeperLeapGoal(creeper));
+        }
         if (e.loadedFromDisk()) {
             return;
         }
@@ -345,6 +367,7 @@ public final class NightmareEvents {
             w.dragonDefeated = true;
             w.setDirty();
         }
+        io.github.neworangecatfish.btcf.worldgen_gate.DragonGate.markDefeated();
     }
 
     public static boolean applyCap(NightmareStage stage) {

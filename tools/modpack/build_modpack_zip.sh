@@ -30,6 +30,7 @@ cp tools/modpack/btcf-server.toml "$OUT/defaultconfigs/"
 cp "$JAR" "$OUT/mods/"
 # Windows wants CRLF in .bat and .ps1; sources in the repo stay LF.
 sed 's/$/\r/' tools/modpack/Install-BetterThanCatfish.bat > "$OUT/Install-BetterThanCatfish.bat"
+sed 's/$/\r/' tools/modpack/Install-BetterThanCatfish-WithIceAndFire.bat > "$OUT/Install-BetterThanCatfish-WithIceAndFire.bat"
 sed "s/\r\$//; s/\$/\r/" tools/modpack/install.ps1 > "$OUT/install.ps1"
 grep -P '[^\x00-\x7F]' "$OUT/install.ps1" && { echo "install.ps1 must be ASCII (Windows PowerShell 5.1 reads BOM-less files as ANSI)"; exit 1; } || true
 

@@ -1,0 +1,34 @@
+{
+  "parent": "btcf_nightmare:getting_started/kill_animal",
+  "display": {
+    "icon": {
+      "item": "minecraft:beef"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.getting_started.eat_raw_food.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.getting_started.eat_raw_food.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_eat_raw_food",
+        "requires": [
+          "btcf_nightmare:getting_started/kill_animal"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

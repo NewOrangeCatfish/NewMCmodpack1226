@@ -80,7 +80,7 @@ public class ShadowZombie extends Zombie {
     public boolean teleportNear(Entity target, int minOffset) {
         for (int tries = 0; tries < 6; tries++) {
             int x = (int) Math.floor(target.getX() + (random.nextBoolean() ? -1 : 1) * (random.nextInt(3) + minOffset));
-            int y = (int) Math.floor(target.getY());
+            int y = (int) Math.floor(target.getY() + 0.01); // a mob resting on a block can sit at 0.99999
             int z = (int) Math.floor(target.getZ() + (random.nextBoolean() ? -1 : 1) * (random.nextInt(3) + minOffset));
             BlockPos pos = new BlockPos(x, y, z);
             if (level().isEmptyBlock(pos) && level().isEmptyBlock(pos.above()) && !level().isEmptyBlock(pos.below())) {

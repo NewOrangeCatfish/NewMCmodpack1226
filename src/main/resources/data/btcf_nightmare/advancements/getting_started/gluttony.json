@@ -1,0 +1,31 @@
+{
+  "parent": "btcf:getting_started/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:paper"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.getting_started.gluttony.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.getting_started.gluttony.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_gluttony"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

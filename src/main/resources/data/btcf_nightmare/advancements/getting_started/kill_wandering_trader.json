@@ -1,0 +1,34 @@
+{
+  "parent": "btcf:getting_started/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.getting_started.kill_wandering_trader.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.getting_started.kill_wandering_trader.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "entity_killed",
+        "facts": {
+          "entity": "minecraft:wandering_trader"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

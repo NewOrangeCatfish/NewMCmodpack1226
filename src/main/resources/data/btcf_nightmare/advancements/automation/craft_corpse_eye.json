@@ -1,0 +1,36 @@
+{
+  "parent": "btcf_nightmare:automation/wither_bloodmoon",
+  "display": {
+    "icon": {
+      "item": "btcf:corpse_eye"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.automation.craft_corpse_eye.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.automation.craft_corpse_eye.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:corpse_eye"
+        ],
+        "requires": [
+          "btcf_nightmare:automation/wither_bloodmoon"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

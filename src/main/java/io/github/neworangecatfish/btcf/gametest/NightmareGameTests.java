@@ -39,7 +39,9 @@ public class NightmareGameTests {
         NightmareState.skeletonVariantsEnabled = true;
         NightmareState.forceMoreVariants(null);
         NightmareState.forceChallenges(null, null);
+        NightmareState.forceChallenges2(null, null);
         NightmareState.forceQol(null, null, null);
+        NightmareState.forceMobRegen(null);
         NightmareState.forceEnabled(null);
         NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
     }
@@ -48,7 +50,7 @@ public class NightmareGameTests {
         h.assertTrue(Math.abs(expected - actual) < 1e-4, what + ": expected " + expected + " but was " + actual);
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void nightmareIsOffByDefault(GameTestHelper helper) {
         off();
         helper.assertTrue(!NightmareState.enabled(), "config nightmare.enabled defaults to false");
@@ -57,7 +59,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void zombieAndSkeletonScaleWithTheStage(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -83,7 +85,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void creeperSpiderPigmanScale(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -102,7 +104,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void monsterCapFollowsTheStage(GameTestHelper helper) {
         int before = MobCategory.MONSTER.getMaxInstancesPerChunk();
         try {
@@ -116,7 +118,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void dragonKillAndMilestonesSetTheStage(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         WorldProgressData w = WorldProgressData.get(level.getServer());
@@ -137,7 +139,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void newWorldStartsAtNight(GameTestHelper helper) {
         ServerLevel level = helper.getLevel().getServer().overworld();
         long before = level.getDayTime();
@@ -152,7 +154,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void refreshReadsTheWorldClock(GameTestHelper helper) {
         ServerLevel level = helper.getLevel().getServer().overworld();
         long before = level.getDayTime();
@@ -173,7 +175,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void creeperStartsItsFuseFartherAwayInNightmare(GameTestHelper helper) {
         try {
             Player target = helper.makeMockPlayer();
@@ -198,7 +200,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void creeperBlastRadiusFollowsTheStage(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -260,7 +262,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void bloodMoonMobsGiveMoreExperience(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -276,7 +278,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void skeletonsCanBecomeWitherSkeletons(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -302,7 +304,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void creeperSpeedAndSpiderInvisibilityOdds(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -322,7 +324,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void goldArmourShrinksPigmanAggro(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -344,7 +346,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void gloomNightCountsOnlyBlockLight(GameTestHelper helper) {
         ServerLevel level = helper.getLevel().getServer().overworld();
         long before = level.getDayTime();
@@ -371,7 +373,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void bloodMoonBringsRain(GameTestHelper helper) {
         ServerLevel level = helper.getLevel().getServer().overworld();
         boolean wasRaining = level.getLevelData().isRaining();
@@ -387,7 +389,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void zombieLungesAndWitchScales(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -412,7 +414,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void sunKilledZombieBecomesASkeleton(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -433,7 +435,7 @@ public class NightmareGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void fireCreeperIsFastAndFireImmune(GameTestHelper helper) {
         off();
         Mob fire = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.FIRE_CREEPER.get(), POS);
@@ -443,7 +445,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void fireCreeperFollowRangeGrowsAfterTheNether(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -469,7 +471,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void bloodZombieStatsAndNoSunBurn(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -484,7 +486,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void newMobsDoNotSpawnWhileNightmareIsOff(GameTestHelper helper) {
         off();
         var level = helper.getLevel();
@@ -496,7 +498,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void skeletonSpeedGrowsWithTheStage(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -513,7 +515,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void iceSkeletonArrowSlowsWhatItHits(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -529,7 +531,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void enderAndLightningSkeletonStats(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -548,7 +550,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void everySkeletonIgnoresFireDamageInNightmare(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -562,7 +564,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void spiderBiteVenomByStage(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -581,7 +583,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void creeperVariantsStats(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -602,7 +604,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void obsidianCreeperOnlyHurtByPickaxes(GameTestHelper helper) {
         off();
         Mob obs = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.OBSIDIAN_CREEPER.get(), POS);
@@ -613,7 +615,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void nitroCreeperBlastIsBiggerThanTheStageBlast(GameTestHelper helper) {
         off();
         helper.assertTrue(io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.NITRO_BLAST_FACTOR > 2.0, "nitro factor");
@@ -622,7 +624,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void nightmareItemsAreRegistered(GameTestHelper helper) {
         for (String id : new String[] {"nm_blood_orb", "nm_obsidian_shard", "nm_blood_ingot", "nm_hell_gem", "nm_decayed_flesh"}) {
             helper.assertTrue(net.minecraftforge.registries.ForgeRegistries.ITEMS.containsKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, id)), id + " is registered");
@@ -630,7 +632,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void bloodOrbCountsFollowTheSource(GameTestHelper helper) {
         Mob bz = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.BLOOD_ZOMBIE.get(), POS);
         Mob en = helper.spawnWithNoFreeWill(EntityType.ENDERMAN, POS);
@@ -646,7 +648,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void monstersGiveMoreXpWithTheStage(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -661,7 +663,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void goldenApplesStackToOneAndBack(GameTestHelper helper) {
         try {
             NightmareEvents.setGoldenAppleStack(1);
@@ -674,7 +676,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void moreVariantsGatesNitroAndGelSpawns(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -691,7 +693,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void shadowZombieStatsAndImmunities(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -710,13 +712,13 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void shadowZombieTeleportsNextToItsTarget(GameTestHelper helper) {
         off();
         io.github.neworangecatfish.btcf.mob.ShadowZombie sz = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.SHADOW_ZOMBIE.get(), new BlockPos(1, 1, 1));
         Mob cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(3, 1, 3));
         boolean moved = false;
-        for (int i = 0; i < 12 && !moved; i++) {
+        for (int i = 0; i < 60 && !moved; i++) {
             moved = sz.teleportNear(cow, 1);
         }
         helper.assertTrue(moved, "found a free cell next to the target");
@@ -760,7 +762,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void creeperGhastSpawnsOnlyDuringAnEclipse(GameTestHelper helper) {
         off();
         NightmareState.forceEnabled(true);
@@ -782,7 +784,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void witherCapsHitsRevivesOnceAndSummons(GameTestHelper helper) {
         off();
         NightmareState.forceEnabled(true);
@@ -806,7 +808,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareExplosions")
     public static void spiderAndEndermanVariantsApplyTheirBites(GameTestHelper helper) {
         off();
         var cow = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(3, 2, 3));
@@ -827,7 +829,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void stoneZombieOnlyYieldsToPickaxes(GameTestHelper helper) {
         off();
         var zombie = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.STONE_ZOMBIE.get(), new BlockPos(3, 2, 3));
@@ -846,7 +848,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void bandageHealsAndCrimsonBottleMovesTheClock(GameTestHelper helper) {
         off();
         net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
@@ -874,7 +876,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void startKitsGraceAndTotalEclipse(GameTestHelper helper) {
         off();
         NightmareState.forceEnabled(true);
@@ -904,7 +906,58 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
+    public static void eclipseMobsGetBonusesAndMobsRegenerate(GameTestHelper helper) {
+        off();
+        NightmareState.forceEnabled(true);
+        NightmareState.witherSwapEnabled = false;
+        NightmareState.force(NightmareStage.POST_DRAGON, false, true);
+        var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(3, 2, 3));
+        NightmareMobs.apply(zombie, 3, false);
+        double hp = zombie.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        helper.assertTrue(Math.abs(hp - (io.github.neworangecatfish.btcf.core.nightmare.MobScaling.zombieHealth(3, false) + 20.0)) < 1e-6, "eclipse zombie has 20 more health, was " + hp);
+        helper.assertTrue(NightmareMobs.isEclipsed(zombie), "eclipse marker set");
+        NightmareState.force(NightmareStage.POST_DRAGON, false, false);
+        var plain = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(4, 2, 3));
+        NightmareMobs.apply(plain, 3, false);
+        helper.assertTrue(!NightmareMobs.isEclipsed(plain), "no marker without an eclipse");
+        plain.setHealth(plain.getMaxHealth() - 5.0F);
+        float before = plain.getHealth();
+        plain.tickCount = 90;
+        NightmareState.force(NightmareStage.POST_DRAGON, false, false);
+        for (int i = 0; i < 100; i++) {
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent(plain));
+            plain.tickCount++;
+        }
+        float after = plain.getHealth();
+        off();
+        helper.assertTrue(after > before, "a quiet monster regenerates, " + before + " -> " + after);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareExplosions")
+    public static void eclipseDoublesAnimalHealthAndItEndsWithTheEclipse(GameTestHelper helper) {
+        off();
+        NightmareState.forceEnabled(true);
+        var cow = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(3, 2, 3));
+        var chicken = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.CHICKEN, new BlockPos(4, 2, 3));
+        double cowBase = cow.getMaxHealth();
+        double chickenBase = chicken.getMaxHealth();
+        boolean on = io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(cow, true) && io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(chicken, true);
+        double cowEclipse = cow.getMaxHealth();
+        double chickenEclipse = chicken.getMaxHealth();
+        boolean again = io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(cow, true);
+        boolean off = io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(cow, false);
+        double cowAfter = cow.getMaxHealth();
+        off();
+        helper.assertTrue(on && !again && off, "sync changes state once each way");
+        helper.assertTrue(Math.abs(cowEclipse - cowBase * 2.5) < 1e-6, "cow health x2.5, " + cowBase + " -> " + cowEclipse);
+        helper.assertTrue(Math.abs(chickenEclipse - chickenBase * 4.0) < 1e-6, "chicken health x4, " + chickenBase + " -> " + chickenEclipse);
+        helper.assertTrue(Math.abs(cowAfter - cowBase) < 1e-6 && cow.getHealth() <= cowBase, "cow health returns after the eclipse");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void ghastScalesAndRages(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -928,7 +981,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void unkillableMobsTakeNoMeleeDamage(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -947,7 +1000,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void evolvedMobsAllowVariantsAtStageZero(GameTestHelper helper) {
         double[] draws = {0.0, 0.99, 0.99, 0.99, 0.99, 0.99};
         helper.assertTrue(io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant.pick(0, 1.0, false, false, false, false, false, draws, false)
@@ -957,7 +1010,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareMain")
     public static void bloodToolsAndArmourWork(GameTestHelper helper) {
         ItemStack pick = new ItemStack(io.github.neworangecatfish.btcf.nightmare.NightmareItems.BLOOD_PICKAXE.get());
         helper.assertTrue(pick.getMaxDamage() == 1200, "blood pickaxe has 1200 uses, was " + pick.getMaxDamage());
@@ -968,6 +1021,203 @@ public class NightmareGameTests {
         helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_sword")).isEmpty(), "blood tools have no vanilla-style recipe (owner: they join the Tinkers chain)");
         helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_chestplate")).isPresent(), "blood chestplate recipe loaded");
         helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_ingot")).isPresent(), "blood ingot recipe loaded");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareExplosions")
+    public static void dragonDeathTurnsEndermenIntoShadowZombies(GameTestHelper helper) {
+        off();
+        net.minecraft.world.entity.monster.EnderMan man = helper.spawnWithNoFreeWill(EntityType.ENDERMAN, new BlockPos(2, 1, 2));
+        Mob cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(4, 1, 4));
+        net.minecraft.world.phys.Vec3 here = man.position();
+        int n = io.github.neworangecatfish.btcf.nightmare.EndRules.convertEndermen(helper.getLevel(), here);
+        helper.assertTrue(n >= 1, "at least our enderman was replaced, replaced " + n);
+        helper.assertTrue(man.isRemoved(), "the enderman is gone");
+        java.util.List<io.github.neworangecatfish.btcf.mob.ShadowZombie> zs = helper.getLevel().getEntitiesOfClass(
+                io.github.neworangecatfish.btcf.mob.ShadowZombie.class, new net.minecraft.world.phys.AABB(here, here).inflate(6));
+        helper.assertTrue(!zs.isEmpty(), "a shadow zombie stands where it was");
+        double hp = zs.get(0).getMaxHealth();
+        helper.assertTrue(hp >= 20.0 && hp <= 47.0 && Math.abs((hp - 20.0) % 3.0) < 1e-6, "health is 20 plus a multiple of 3, was " + hp);
+        helper.assertTrue(!cow.isRemoved(), "other mobs stay");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareMain")
+    public static void endermenHuntOnlyPlayersWithoutSpectacles(GameTestHelper helper) {
+        off();
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        p.getAbilities().instabuild = false;
+        helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.EndRules.huntsPlayer(p), "bare head: hunted");
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,
+                new net.minecraft.world.item.ItemStack(io.github.neworangecatfish.btcf.registry.BtcfItems.get("ender_spectacles")));
+        helper.assertTrue(!io.github.neworangecatfish.btcf.nightmare.EndRules.huntsPlayer(p), "spectacles: left alone");
+        helper.succeed();
+    }
+
+    private static java.util.List<net.minecraft.world.item.ItemStack> contents(net.minecraft.world.item.Item... items) {
+        java.util.List<net.minecraft.world.item.ItemStack> l = new java.util.ArrayList<>();
+        for (net.minecraft.world.item.Item i : items) {
+            l.add(new net.minecraft.world.item.ItemStack(i));
+        }
+        return l;
+    }
+
+    @GameTest(template = "empty", batch = "nightmareMain")
+    public static void nightmareChangesThreeCrucibleRecipes(GameTestHelper helper) {
+        var slag = io.github.neworangecatfish.btcf.registry.BtcfItems.get("ender_slag");
+        var flux = io.github.neworangecatfish.btcf.registry.BtcfItems.get("soul_flux");
+        var urn = io.github.neworangecatfish.btcf.registry.BtcfItems.get("soul_urn");
+        var dust = io.github.neworangecatfish.btcf.registry.BtcfItems.get("coal_dust");
+        var ocular = io.github.neworangecatfish.btcf.registry.BtcfItems.get("ocular_of_ender");
+        var spectacles = io.github.neworangecatfish.btcf.registry.BtcfItems.get("ender_spectacles");
+        var steel = io.github.neworangecatfish.btcf.registry.BtcfItems.get("soulforged_steel_ingot");
+        var sys = io.github.neworangecatfish.btcf.recipe.BulkSystem.STOKED_CRUCIBLE;
+        var level = helper.getLevel();
+        var fluxSet = contents(net.minecraft.world.item.Items.IRON_INGOT, dust, urn, flux);
+        var slagSet = contents(net.minecraft.world.item.Items.IRON_INGOT, dust, urn, slag);
+        // BTW: flux makes steel, slag does not, ocular 5 nuggets, spectacles 11
+        NightmareState.forceEnabled(false);
+        helper.assertTrue(io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes.findVessel(level, sys, fluxSet).isPresent(), "BTW: flux makes steel");
+        helper.assertTrue(io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes.findVessel(level, sys, slagSet).isEmpty(), "BTW: slag does not make steel");
+        var o = io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes.findVessel(level, sys, contents(ocular)).orElseThrow();
+        helper.assertTrue(o.outputs().get(0).getCount() == 5, "BTW ocular melts to 5 nuggets");
+        // Nightmare
+        NightmareState.forceEnabled(true);
+        helper.assertTrue(io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes.findVessel(level, sys, fluxSet).isEmpty(), "Nightmare: flux no longer makes steel");
+        var st = io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes.findVessel(level, sys, slagSet);
+        helper.assertTrue(st.isPresent() && st.get().outputs().get(0).getItem() == steel, "Nightmare: slag makes steel");
+        o = io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes.findVessel(level, sys, contents(ocular)).orElseThrow();
+        helper.assertTrue(o.outputs().get(0).getCount() == 3, "Nightmare ocular melts to 3 nuggets");
+        var sp = io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes.findVessel(level, sys, contents(spectacles)).orElseThrow();
+        helper.assertTrue(sp.outputs().get(0).getCount() == 5, "Nightmare spectacles melt to 5 nuggets");
+        NightmareState.forceEnabled(null);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareMain")
+    public static void eclipseDropCountsStayInRange(GameTestHelper helper) {
+        net.minecraft.util.RandomSource r = net.minecraft.util.RandomSource.create(7);
+        int most = 0;
+        for (int i = 0; i < 400; i++) {
+            int f = io.github.neworangecatfish.btcf.nightmare.NightmareDrops.enderFleshCount(r, 0);
+            helper.assertTrue(f >= 0 && f <= 2, "ender flesh 0..2 without looting, got " + f);
+            most = Math.max(most, f);
+            int fl = io.github.neworangecatfish.btcf.nightmare.NightmareDrops.enderFleshCount(r, 2);
+            helper.assertTrue(fl >= 0 && fl <= 4, "ender flesh 0..4 with looting 2, got " + fl);
+            int d = io.github.neworangecatfish.btcf.nightmare.NightmareDrops.darksunCount(r, 0);
+            helper.assertTrue(d >= 0 && d <= 1, "darksun 0..1 without looting, got " + d);
+        }
+        helper.assertTrue(most == 2, "the top roll shows up in 400 tries");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareMain")
+    public static void hellMakesPiglinsFast(GameTestHelper helper) {
+        off();
+        net.minecraft.world.entity.monster.ZombifiedPiglin pig = helper.spawnWithNoFreeWill(EntityType.ZOMBIFIED_PIGLIN, new BlockPos(2, 1, 2));
+        NightmareState.forceHell(true);
+        NightmareMobs.apply(pig, 1, false);
+        NightmareState.forceHell(false);
+        double sp = pig.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).getBaseValue();
+        helper.assertTrue(sp >= 0.22 && sp <= 0.32, "hell piglin speed 0.22 to 0.32, was " + sp);
+        net.minecraft.world.entity.monster.ZombifiedPiglin calm = helper.spawnWithNoFreeWill(EntityType.ZOMBIFIED_PIGLIN, new BlockPos(4, 1, 2));
+        NightmareMobs.apply(calm, 1, false);
+        helper.assertTrue(Math.abs(calm.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).getBaseValue() - 0.23) < 1e-6, "no Hell, vanilla speed 0.23");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareMain")
+    public static void nightmareAdvancementsLoadWithRealParentsAndItems(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        var ids = new java.util.ArrayList<net.minecraft.resources.ResourceLocation>();
+        server.getResourceManager().listResources("advancements", rl -> rl.getNamespace().equals("btcf_nightmare") && rl.getPath().endsWith(".json"))
+                .keySet().forEach(rl -> ids.add(new net.minecraft.resources.ResourceLocation(rl.getNamespace(),
+                        rl.getPath().substring("advancements/".length(), rl.getPath().length() - ".json".length()))));
+        helper.assertTrue(ids.size() == 109, "109 Nightmare advancement files, found " + ids.size());
+        for (var id : ids) {
+            var adv = server.getAdvancements().getAdvancement(id);
+            helper.assertTrue(adv != null, "loaded: " + id);
+            helper.assertTrue(adv.getParent() != null, "has a parent: " + id);
+            var crit = adv.getCriteria().get("unlock");
+            helper.assertTrue(crit != null, "has the unlock criterion: " + id);
+            var json = crit.serializeToJson().getAsJsonObject();
+            helper.assertTrue(json != null, "serialises: " + id);
+            var conds = json.has("conditions") ? json.getAsJsonObject("conditions") : null;
+            if (conds != null && conds.has("items")) {
+                for (var el : conds.getAsJsonArray("items")) {
+                    var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(el.getAsString()));
+                    helper.assertTrue(item != null && item != net.minecraft.world.item.Items.AIR, id + " names a real item " + el.getAsString());
+                }
+            }
+            if (conds != null && conds.has("requires")) {
+                for (var el : conds.getAsJsonArray("requires")) {
+                    helper.assertTrue(server.getAdvancements().getAdvancement(new net.minecraft.resources.ResourceLocation(el.getAsString())) != null,
+                            id + " requires a real advancement " + el.getAsString());
+                }
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareMain")
+    public static void noHitPlayerHasHalfAHeart(GameTestHelper helper) {
+        off();
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        double before = p.getMaxHealth();
+        NightmareEvents.applyNoHit(p);
+        helper.assertTrue(p.getMaxHealth() == before, "off: unchanged");
+        NightmareState.forceEnabled(true);
+        NightmareState.forceChallenges2(null, true);
+        NightmareEvents.applyNoHit(p);
+        double after = p.getMaxHealth();
+        float hp = p.getHealth();
+        off();
+        helper.assertTrue(after == 1.0 && hp == 1.0F, "NoHit: half a heart, max " + after + " health " + hp);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareMain")
+    public static void obsidianFishOnlyHurtByPickaxes(GameTestHelper helper) {
+        off();
+        io.github.neworangecatfish.btcf.mob.ObsidianFish fish = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.OBSIDIAN_FISH.get(), new BlockPos(3, 1, 3));
+        near(helper, 12.0, fish.getMaxHealth(), "obsidian fish health");
+        near(helper, 10.0, fish.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR), "armour");
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        p.getAbilities().invulnerable = false;
+        p.getAbilities().instabuild = false;
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
+        helper.assertTrue(!fish.hurt(helper.getLevel().damageSources().playerAttack(p), 5.0F), "bare hand does nothing");
+        net.minecraft.world.item.ItemStack sword = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD);
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, sword);
+        helper.assertTrue(!fish.hurt(helper.getLevel().damageSources().playerAttack(p), 5.0F), "a sword does nothing");
+        helper.assertTrue(sword.getDamageValue() == 8, "the sword lost 8 durability, lost " + sword.getDamageValue());
+        helper.assertTrue(!fish.hurt(helper.getLevel().damageSources().inFire(), 5.0F), "fire does nothing");
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
+        float before = fish.getHealth();
+        fish.hurt(helper.getLevel().damageSources().playerAttack(p), 10.0F);
+        helper.assertTrue(fish.getHealth() < before, "a pickaxe hurts it, health " + fish.getHealth());
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareMain")
+    public static void obsidianFishHatchesFromBrokenObsidian(GameTestHelper helper) {
+        off();
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        io.github.neworangecatfish.btcf.mob.ObsidianFish fish = io.github.neworangecatfish.btcf.mob.ObsidianFish.spawnFor(helper.getLevel(), helper.absolutePos(new BlockPos(2, 1, 2)), p);
+        helper.assertTrue(fish != null && fish.getTarget() == p, "a fish hatches and hunts the player");
+        fish.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareMain")
+    public static void mushWormHasItsStatsAndHatches(GameTestHelper helper) {
+        off();
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        io.github.neworangecatfish.btcf.mob.MushWorm worm = io.github.neworangecatfish.btcf.mob.MushWorm.spawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(2, 1, 2)), p);
+        helper.assertTrue(worm != null && worm.getTarget() == p, "a worm hatches and hunts the player");
+        near(helper, 12.0, worm.getMaxHealth(), "mush worm health");
+        near(helper, 0.4, worm.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED), "speed");
+        worm.discard();
         helper.succeed();
     }
 }
