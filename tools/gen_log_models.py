@@ -79,7 +79,33 @@ ROT = {"y": {}, "x": {"x": 90, "y": 90}, "z": {"x": 270}}
 SPIKE_ROT = {"up": {}, "down": {"x": 180}, "north": {"x": 90}, "south": {"x": 270}, "east": {"x": 90, "y": 90}, "west": {"x": 90, "y": 270}}
 
 
+def work_stump(wood):
+    """Work stump per wood: side from the work stump texture; an unfinished one has the plain stump top."""
+    out = {}
+    for finished in (True, False):
+        top = "btcf:block/%s_work_stump_top" % wood if finished else "btcf:block/%s_stump_top" % wood
+        out[finished] = {"parent": "minecraft:block/cube_bottom_top", "textures": {
+            "side": "btcf:block/%s_work_stump" % wood, "top": top, "bottom": "btcf:block/%s_stump_top" % wood}}
+    return out
+
+
 def main():
+    # work stumps (BTW WorkStumpBlock: four woods, finished flag)
+    ws_variants = {}
+    for i, w in enumerate(WOODS):
+        for finished, m in work_stump(w).items():
+            name = "work_stump_%s%s" % (w, "" if finished else "_unfinished")
+            write(os.path.join(RES, "models", "block", name + ".json"), m)
+            ws_variants["finished=%s,wood=%d" % (str(finished).lower(), i)] = {"model": "btcf:block/" + name}
+    write(os.path.join(RES, "blockstates", "work_stump.json"), {"variants": ws_variants})
+    # charred stump: narrow at the top (caps and rings at the bottom), one texture
+    cv = {}
+    for d in range(4):
+        m = {"textures": {"side": "btcf:block/charred_stump", "top": "btcf:block/charred_stump", "particle": "btcf:block/charred_stump"},
+             "elements": chewed_elements(d, False, True)}
+        write(os.path.join(RES, "models", "block", "charred_stump_d%d.json" % d), m)
+        cv["damage=%d" % d] = {"model": "btcf:block/charred_stump_d%d" % d}
+    write(os.path.join(RES, "blockstates", "charred_stump.json"), {"variants": cv})
     for w in WOODS:
         variants = {}
         for d in range(4):

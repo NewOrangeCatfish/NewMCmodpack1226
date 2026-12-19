@@ -94,6 +94,46 @@ public final class FxClient {
         }
     }
 
+    private static net.minecraft.world.level.block.state.BlockState stateOf(int data) {
+        return net.minecraft.world.level.block.Block.stateById(data);
+    }
+
+    private static void blockSound(ClientLevel l, double x, double y, double z, int data, int kind, float volume, float pitch) {
+        var st = stateOf(data);
+        if (st.isAir()) {
+            return;
+        }
+        var type = st.getSoundType();
+        sound(l, x, y, z, kind == 0 ? type.getBreakSound() : kind == 1 ? type.getPlaceSound() : type.getStepSound(), volume, pitch);
+    }
+
+    private static void blockBreakParticles(ClientLevel l, double x, double y, double z, int data) {
+        var st = stateOf(data);
+        if (!st.isAir()) {
+            Minecraft.getInstance().particleEngine.destroy(net.minecraft.core.BlockPos.containing(x, y, z), st);
+        }
+    }
+
+    private static void rain(ClientLevel l, RandomSource r, ParticleOptions p, int n, double x, double y, double z, double w, double h) {
+        for (int i = 0; i < n; i++) {
+            particle(l, p, x + r.nextDouble() * w - w / 2, y + r.nextDouble() * h - h / 2, z + r.nextDouble() * w - w / 2, 0, 0, 0);
+        }
+    }
+
+    private static void golemCreation(ClientLevel l, RandomSource r, double x, double y, double z, ParticleOptions fall, SoundEvent s1,
+            float v1, float p1, SoundEvent s2, float v2, float p2) {
+        for (int i = 0; i < 120; i++) {
+            particle(l, fall, x + r.nextDouble(), y - 2 + r.nextDouble() * 2.5, z + r.nextDouble(), 0, 0, 0);
+        }
+        for (int i = 0; i < 8; i++) {
+            particle(l, item(Items.SNOWBALL), x, y, z, 0, 0, 0);
+        }
+        sound(l, x, y, z, SoundEvents.GLASS_BREAK, 1.0F, 1.2F / (r.nextFloat() * 0.2F + 0.9F));
+        sound(l, x, y, z, s1, v1, p1);
+        sound(l, x, y, z, SoundEvents.ENDER_DRAGON_GROWL, v2, p2);
+        spell(l, r, x, y, z, 100, 3.0);
+    }
+
     private static void def(int id, Effect e) {
         EFFECTS.put(id, e);
     }
@@ -248,5 +288,156 @@ public final class FxClient {
         def(BtcfFx.GLOOM_BITES, (l, r, x, y, z, d) -> sound(l, x, y, z, FxSounds.GLOOM_BITE, 3.0F, 0.9F + r.nextFloat() * 0.1F));
         def(BtcfFx.IRON_DOOR, (l, r, x, y, z, d) -> sound(l, x, y, z, d == 0 ? FxSounds.IRON_DOOR_CLOSE : FxSounds.IRON_DOOR_OPEN, 1.0F, 1.0F));
         def(BtcfFx.WOOD_DOOR, (l, r, x, y, z, d) -> sound(l, x, y, z, d == 0 ? FxSounds.DOOR_CLOSE : FxSounds.DOOR_OPEN, 1.0F, 1.0F));
+
+        // ---- part 2: the remaining BTW effects (BTWEffectManager 2224 to 2294, read)
+        def(BtcfFx.NETHER_GROTH_SPORES, (l, r, x, y, z, d) -> {
+            sound(l, x, y, z, FxSounds.SOUL_SCREAM, 4.0F, r.nextFloat() * 0.4F + 0.8F);
+            for (int i = 0; i < 10; i++) {
+                particle(l, ParticleTypes.EXPLOSION_EMITTER, x + r.nextDouble() * 10.0 - 5.0, y + r.nextDouble() * 10.0 - 5.0, z + r.nextDouble() * 10.0 - 5.0, 0, 0, 0);
+            }
+        });
+        def(BtcfFx.BLOCK_PLACE, (l, r, x, y, z, d) -> blockSound(l, x, y, z, d, 1, 1.0F, 0.8F));
+        def(BtcfFx.COMPANION_CUBE_DEATH, (l, r, x, y, z, d) -> {
+            for (int i = 0; i < 7; i++) {
+                particle(l, ParticleTypes.HEART, x + r.nextDouble(), y + 0.5 + r.nextDouble(), z + r.nextDouble(), 0, 0, 0);
+            }
+            sound(l, x, y, z, SoundEvents.WOLF_WHINE, 0.5F, 2.6F + spread(r) * 0.8F);
+        });
+        def(BtcfFx.POSSESSED_CHICKEN_EXPLOSION, (l, r, x, y, z, d) -> {
+            sound(l, x, y, z, SoundEvents.GENERIC_EXPLODE, 1.0F, spread(r) * 0.2F + 1.0F);
+            sound(l, x, y, z, SoundEvents.CHICKEN_HURT, 2.0F, r.nextFloat() * 0.4F + 1.2F);
+            for (int i = 0; i < 10; i++) {
+                particle(l, RED_DUST, x + r.nextDouble(), y + 1.0 + r.nextDouble(), z + r.nextDouble(), 0, 0, 0);
+            }
+            for (int i = 0; i < 10; i++) {
+                particle(l, ParticleTypes.DRIPPING_LAVA, x - 0.5 + r.nextDouble(), y + r.nextDouble() * 0.5, z - 0.5 + r.nextDouble(), 0, 0, 0);
+            }
+            itemBurst(l, r, x, y, z, Items.FEATHER, 300, -1.0, 0.2, 0.6);
+        });
+        def(BtcfFx.ENDERMAN_COLLECT_BLOCK, (l, r, x, y, z, d) -> {
+            blockSound(l, x, y, z, d, 0, 1.0F, 0.8F);
+            blockBreakParticles(l, x, y, z, d);
+        });
+        def(BtcfFx.ENDERMAN_CONVERT_BLOCK, (l, r, x, y, z, d) -> {
+            blockSound(l, x, y, z, d, 0, 1.0F, 0.8F);
+            blockBreakParticles(l, x, y, z, d);
+            spell(l, r, x, y, z, 25, 1.5);
+            sound(l, x, y, z, SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
+        });
+        def(BtcfFx.ENDERMAN_PLACE_BLOCK, (l, r, x, y, z, d) -> {
+            blockSound(l, x, y, z, d, 2, 1.0F, 0.8F);
+            sound(l, x, y, z, SoundEvents.ENDERMAN_HURT, 1.0F, 1.0F);
+        });
+        def(BtcfFx.ENDERMAN_CHANGE_DIMENSION, (l, r, x, y, z, d) -> {
+            particle(l, ParticleTypes.EXPLOSION, x, y, z, 0, 0, 0);
+            sound(l, x, y, z, FxSounds.ENDERMAN_CHANGE_DIMENSION, 3.0F, r.nextFloat() * 0.4F + 0.8F);
+        });
+        def(BtcfFx.SOUL_URN_SHATTER, (l, r, x, y, z, d) -> {
+            for (int i = 0; i < 8; i++) {
+                particle(l, item(Items.SNOWBALL), x, y, z, 0, 0, 0);
+            }
+            sound(l, x, y, z, SoundEvents.GLASS_BREAK, 1.0F, 1.2F / (r.nextFloat() * 0.2F + 0.9F));
+            sound(l, x, y, z, SoundEvents.GHAST_SCREAM, 0.2F, r.nextFloat() * 0.2F + 0.5F);
+            spell(l, r, x, y, z, 100, 3.0);
+        });
+        def(BtcfFx.MELON_EXPLODE, (l, r, x, y, z, d) -> {
+            itemBurst(l, r, x, y, z, Items.MELON_SLICE, 150, -0.45, 0.0, 0.7);
+            sound(l, x, y, z, SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, 0.2F, 0.6F + r.nextFloat() * 0.25F);
+            sound(l, x, y, z, SoundEvents.SLIME_ATTACK, 1.0F, spread(r) * 0.2F + 0.6F);
+        });
+        def(BtcfFx.PUMPKIN_EXPLODE, (l, r, x, y, z, d) -> {
+            itemBurst(l, r, x, y, z, Items.PUMPKIN_PIE, 150, -0.45, 0.0, 0.7);
+            sound(l, x, y, z, SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, 0.2F, 0.6F + r.nextFloat() * 0.25F);
+            sound(l, x, y, z, SoundEvents.SLIME_ATTACK, 1.0F, spread(r) * 0.2F + 0.6F);
+        });
+        def(BtcfFx.GOURD_IMPACT_SOUND, (l, r, x, y, z, d) -> sound(l, x, y, z, SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, 0.1F, 0.4F + r.nextFloat() * 0.25F));
+        def(BtcfFx.DESTROY_BLOCK_RESPECT_PARTICLES, (l, r, x, y, z, d) -> {
+            blockSound(l, x, y, z, d, 0, 1.0F, 0.8F);
+            blockBreakParticles(l, x, y, z, d);
+        });
+        def(BtcfFx.POSSESSED_PIG_TRANSFORMATION, (l, r, x, y, z, d) -> {
+            sound(l, x, y, z, SoundEvents.PIG_DEATH, 2.0F, r.nextFloat() * 0.4F + 1.2F);
+            sound(l, x, y, z, SoundEvents.ZOMBIFIED_PIGLIN_ANGRY, 2.0F, (spread(r) * 0.2F + 1.0F) * 1.8F);
+            sound(l, x, y, z, SoundEvents.SLIME_ATTACK, 1.0F, spread(r) * 0.2F + 1.0F);
+            particle(l, ParticleTypes.EXPLOSION, x, y, z, 0, 0, 0);
+            itemBurst(l, r, x, y, z, Items.PORKCHOP, 50, -1.0, 0.2, 0.6);
+        });
+        def(BtcfFx.POSSESSED_VILLAGER_TRANSFORMATION, (l, r, x, y, z, d) -> {
+            sound(l, x, y, z, SoundEvents.LIGHTNING_BOLT_THUNDER, 3.0F, r.nextFloat() * 0.4F + 0.8F);
+            sound(l, x, y, z, SoundEvents.GHAST_SCREAM, 2.0F, 0.5F + r.nextFloat() * 0.25F);
+            particle(l, ParticleTypes.EXPLOSION, x, y, z, 0, 0, 0);
+            int n = r.nextInt(35) + 10;
+            for (int i = 0; i < n; i++) {
+                particle(l, ParticleTypes.WITCH, x + r.nextGaussian() * 0.125, y + 2.0 + r.nextGaussian() * 0.125, z + r.nextGaussian() * 0.125, 0, 0, 0);
+            }
+        });
+        def(BtcfFx.CREATE_SNOW_GOLEM, (l, r, x, y, z, d) ->
+                golemCreation(l, r, x, y, z, ParticleTypes.SNOWFLAKE, SoundEvents.ENDER_DRAGON_GROWL, 0.25F, r.nextFloat() * 0.2F + 1.8F,
+                        SoundEvents.ENDER_DRAGON_GROWL, 0.25F, r.nextFloat() * 0.2F + 1.8F));
+        def(BtcfFx.CREATE_IRON_GOLEM, (l, r, x, y, z, d) ->
+                golemCreation(l, r, x, y, z, item(Items.SNOWBALL), SoundEvents.IRON_GOLEM_DEATH, 1.0F, r.nextFloat() * 0.2F + 0.5F,
+                        SoundEvents.ENDER_DRAGON_GROWL, 0.5F, r.nextFloat() * 0.2F + 1.5F));
+        def(BtcfFx.CREATE_WITHER, (l, r, x, y, z, d) ->
+                golemCreation(l, r, x, y, z, item(Items.SNOWBALL), SoundEvents.WITHER_DEATH, 1.0F, r.nextFloat() * 0.2F + 0.5F,
+                        SoundEvents.ENDER_DRAGON_GROWL, 0.5F, r.nextFloat() * 0.2F + 1.5F));
+        def(BtcfFx.TOSS_THE_MILK, (l, r, x, y, z, d) -> {
+            for (int i = 0; i < 120; i++) {
+                particle(l, item(Items.SNOWBALL), x + r.nextDouble(), y - 2 + r.nextDouble() * 2.5, z + r.nextDouble(), 0, 0, 0);
+            }
+            sound(l, x, y, z, SoundEvents.SLIME_ATTACK, 0.5F, spread(r) * 0.1F + 0.6F);
+            sound(l, x, y, z, SoundEvents.PLAYER_HURT, 0.25F, d > 0 ? 1.2F : 2.0F);
+        });
+        def(BtcfFx.APPLY_DUNG_TO_WOLF, (l, r, x, y, z, d) -> {
+            sound(l, x, y, z, SoundEvents.WOLF_WHINE, 0.5F, 1.5F + spread(r) * 0.4F);
+            for (int i = 0; i < 15; i++) {
+                particle(l, item(Items.BROWN_DYE), x + r.nextDouble() - 0.5, y - 0.5 + r.nextDouble() * 0.25, z + r.nextDouble() - 0.5,
+                        (r.nextDouble() - 0.5) * 0.25, 0.1 + r.nextDouble() * 0.1, (r.nextDouble() - 0.5) * 0.25);
+            }
+            sound(l, x, y, z, SoundEvents.SLIME_ATTACK, 0.5F, spread(r) * 0.1F + 0.8F);
+        });
+        def(BtcfFx.SHAFT_RIPPED_OFF, (l, r, x, y, z, d) -> {
+            sound(l, x, y, z, FxSounds.CHISEL_STONE, 0.25F, 1.1F + r.nextFloat() * 0.1F);
+            sound(l, x, y, z, FxSounds.CHISEL_WOOD, 1.5F, 0.5F + r.nextFloat() * 0.1F);
+        });
+        def(BtcfFx.STONE_RIPPED_OFF, (l, r, x, y, z, d) -> {
+            var ore = net.minecraftforge.registries.ForgeRegistries.SOUND_EVENTS.getValue(
+                    new net.minecraft.resources.ResourceLocation("btcf", "block.ore.break"));
+            sound(l, x, y, z, ore != null ? ore : SoundEvents.STONE_BREAK, 2.0F, 0.9F);
+        });
+        def(BtcfFx.GRAVEL_RIPPED_OFF, (l, r, x, y, z, d) -> {
+            sound(l, x, y, z, FxSounds.CHISEL_STONE, 0.5F, 1.1F + r.nextFloat() * 0.1F);
+            sound(l, x, y, z, SoundEvents.GRAVEL_STEP, 1.0F, r.nextFloat() * 0.25F + 1.0F);
+        });
+        def(BtcfFx.WOOD_BLOCK_DESTROYED, (l, r, x, y, z, d) -> sound(l, x, y, z, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, 0.25F, 1.0F + r.nextFloat() * 0.25F));
+        def(BtcfFx.BLOCK_DESTROYED_WITH_IMPROPER_TOOL, (l, r, x, y, z, d) -> {
+            var st = stateOf(d);
+            if (st.is(net.minecraft.tags.BlockTags.ANVIL)) {
+                sound(l, x, y, z, SoundEvents.ANVIL_LAND, 1.0F, r.nextFloat() * 0.25F + 0.75F);
+            } else if (st.getSoundType() == net.minecraft.world.level.block.SoundType.WOOD) {
+                sound(l, x, y, z, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, 0.25F, 1.0F + r.nextFloat() * 0.25F);
+            }
+        });
+        def(BtcfFx.POSSESSED_SQUID_TRANSFORMATION, (l, r, x, y, z, d) -> {
+            sound(l, x, y, z, SoundEvents.SLIME_ATTACK, 1.0F, spread(r) * 0.2F + 1.0F);
+            sound(l, x, y, z, SoundEvents.GHAST_SCREAM, 10.0F, spread(r) * 0.2F + 1.0F);
+            for (int i = 0; i < 10; i++) {
+                particle(l, ParticleTypes.EXPLOSION, x + (r.nextDouble() - 0.5) * 4.0, y + (r.nextDouble() - 0.5) * 4.0, z + (r.nextDouble() - 0.5) * 4.0, 0, 0, 0);
+            }
+        });
+        def(BtcfFx.APPLY_MORTAR, (l, r, x, y, z, d) -> sound(l, x, y, z, SoundEvents.SLIME_ATTACK, 0.7F + r.nextFloat() * 0.1F, 0.85F + r.nextFloat() * 0.1F));
+        def(BtcfFx.LOOSE_BLOCK_STUCK_TO_MORTAR, (l, r, x, y, z, d) -> sound(l, x, y, z, SoundEvents.SLIME_ATTACK, 0.15F + r.nextFloat() * 0.1F, 0.6F + r.nextFloat() * 0.1F));
+        def(BtcfFx.BLOCK_CONVERT, (l, r, x, y, z, d) -> {
+            blockSound(l, x, y, z, d, 0, 1.0F, 0.8F);
+            blockBreakParticles(l, x, y, z, d);
+        });
+        def(BtcfFx.BLOCK_BREAK, (l, r, x, y, z, d) -> blockSound(l, x, y, z, d, 0, 1.0F, 0.8F));
+        def(BtcfFx.MILLSTONE_GRIND, (l, r, x, y, z, d) -> {
+            sound(l, x, y, z, SoundEvents.MINECART_RIDING, 1.5F + r.nextFloat() * 0.1F, 0.5F + r.nextFloat() * 0.1F);
+            ParticleOptions p = d == 0 ? ParticleTypes.SMOKE : d == 4 ? ParticleTypes.LARGE_SMOKE
+                    : io.github.neworangecatfish.btcf.fx.BtcfParticles.WHITE_SMOKE.get();
+            for (int i = 0; i < 5; i++) {
+                particle(l, p, Math.floor(x) + r.nextFloat(), Math.floor(y) + r.nextFloat() * 0.5 + 1.0, Math.floor(z) + r.nextFloat(), 0, 0, 0);
+            }
+        });
     }
 }

@@ -29,6 +29,7 @@ public class BtcfMod {
         DifficultyRecipeConditions.registerAll();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         AutomationRegistry.register(bus); // loom, screw pump: override hooks and block entity types
+        io.github.neworangecatfish.btcf.gui.GuiRegistry.register(bus); // hamper, anvil crafting and rename menus
         io.github.neworangecatfish.btcf.placed.PlacedRegistry.register(bus); // vases, placed tools, arrow dispensers, crafted sounds
         StorageRegistry.register(bus); // hamper, baskets, bark boxes: override hooks and block entity types
         io.github.neworangecatfish.btcf.farm.FarmSetup.init(); // crops, farmland, seeds (override hooks, before the registry event)
@@ -54,6 +55,7 @@ public class BtcfMod {
         io.github.neworangecatfish.btcf.log.LogChewing.register();
         io.github.neworangecatfish.btcf.log.LogRegistry.register(bus); // stump logs // chewed logs, log spikes, work stump
         io.github.neworangecatfish.btcf.brick.BrickRegistry.register(bus); // sun-baked bricks (placed crude and fired brick blocks)
+        io.github.neworangecatfish.btcf.bedroll.BedrollRegistry.register(bus); // bedroll block and item
         io.github.neworangecatfish.btcf.placedtool.PlacedToolRegistry.register(bus); // placed tool block, block entity, tool_placed event
         io.github.neworangecatfish.btcf.item.ToolRegistry.register(); // steel tools, bows, special arrows, shears
         EndgameRegistry.register(bus); // before BtcfRegistries: installs the block and item override hooks

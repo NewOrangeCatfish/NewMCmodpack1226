@@ -125,12 +125,14 @@ EXTERNAL_BLOCKS = {
     "buddyBlock": "machine", "lightBlockOff": "machine", "lightBlockOn": "machine",
     # sun-baked crude bricks (package brick): own classes, block entity, models, loot tables
     "placedUnfiredCrudeBrick": "brick", "placedBrick": "brick",
+    # bedroll (package bedroll): own class, models, block state, loot table
+    "bedroll": "bedroll",
 }
 # external block registry ids that differ from snake(BTW name)
 EXTERNAL_REG = {"axlePowerSource": "powered_axle", "ropeBlock": "rope", "unlitCampfire": "campfire", "smallCampfire": "campfire",
                 "mediumCampfire": "campfire", "largeCampfire": "campfire", "idleOven": "oven", "burningOven": "oven",
                 "idleLooseOven": "loose_oven", "burningLooseOven": "loose_oven",
-                "glowingDetectorLogic": "detector_logic", "lightBlockOff": "light_block", "lightBlockOn": "light_block"}
+                "bedroll": "bedroll_block", "glowingDetectorLogic": "detector_logic", "lightBlockOff": "light_block", "lightBlockOn": "light_block"}
 # ids of variant blocks that other threads already register (worldgen: deep strata stone and the deep ores)
 VARIANT_EXTERNAL = {"deep_strata_stone": "worldgen"}
 EXTERNAL_ITEMS = {"gear": "power", "waterWheel": "power", "windMill": "power", "verticalWindMill": "power",
@@ -347,7 +349,7 @@ def loot_table(spec, n, drop_item, k):
     if n in GD.CROPS or n in GD.SINGLE_PLANTS:
         return crop_loot(n)
     drop_item = GD.DROP_ITEM_OVERRIDE.get(n, drop_item)
-    own = {"type": "minecraft:item", "name": "btcf:" + drop_item}
+    own = {"type": "minecraft:item", "name": drop_item if ":" in drop_item else "btcf:" + drop_item}
     if k == "slab":
         own["functions"] = [{"function": "minecraft:set_count", "count": 2, "add": False,
             "conditions": [{"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {"type": "double"}}]}]
@@ -1272,6 +1274,8 @@ def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import gen_log_models
     gen_log_models.main()
+    import gen_automation_models
+    gen_automation_models.main()
 
     # ---- sounds
     sdirs = sorted({b["sound"]["btcf"] for b in blocks if "btcf" in b["sound"]})

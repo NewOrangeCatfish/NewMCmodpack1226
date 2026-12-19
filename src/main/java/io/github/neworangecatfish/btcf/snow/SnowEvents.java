@@ -8,28 +8,19 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ShovelItem;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
- * Snow rework on top of vanilla snow layers, without a mixin: snow piles up to 7 layers (the vanilla gamerule is raised
- * from its default 1), walking in deep snow is slower, and a shovel takes one layer off at a time.
+ * Snow rework on top of vanilla snow layers: walking in deep snow is slower and a shovel takes one layer off at a time
+ * (piling up and melting are in {@link SnowRework}, called from the SnowLayerBlock mixin).
  */
 public final class SnowEvents {
-    /** The accumulation height is only raised while it still holds the vanilla default, so a player's own value stays. */
-    @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event) {
-        GameRules.IntegerValue rule = event.getServer().getGameRules().getRule(GameRules.RULE_SNOW_ACCUMULATION_HEIGHT);
-        if (rule.get() == 1) rule.set(SnowRules.MAX_LAYERS, event.getServer());
-    }
-
     @SubscribeEvent
     public void onTick(LivingEvent.LivingTickEvent event) {
         var e = event.getEntity();

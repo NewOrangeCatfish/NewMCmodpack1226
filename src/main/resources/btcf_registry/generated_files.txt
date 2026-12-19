@@ -2,7 +2,6 @@ src/main/resources/assets/btcf/blockstates/aesthetic_non_opaque.json
 src/main/resources/assets/btcf/blockstates/ash_cover_block.json
 src/main/resources/assets/btcf/blockstates/barrel.json
 src/main/resources/assets/btcf/blockstates/bed.json
-src/main/resources/assets/btcf/blockstates/bedroll_block.json
 src/main/resources/assets/btcf/blockstates/birch_bark_box.json
 src/main/resources/assets/btcf/blockstates/birch_bench.json
 src/main/resources/assets/btcf/blockstates/birch_chewed_log.json
@@ -336,6 +335,7 @@ src/main/resources/assets/btcf/blockstates/soap_block.json
 src/main/resources/assets/btcf/blockstates/solid_snow.json
 src/main/resources/assets/btcf/blockstates/solid_snow_slab.json
 src/main/resources/assets/btcf/blockstates/soulforged_steel_block.json
+src/main/resources/assets/btcf/blockstates/sparse_mycelium.json
 src/main/resources/assets/btcf/blockstates/spider_eye_block.json
 src/main/resources/assets/btcf/blockstates/spider_eye_slab.json
 src/main/resources/assets/btcf/blockstates/spruce_bark_box.json
@@ -444,7 +444,6 @@ src/main/resources/assets/btcf/models/block/aesthetic_non_opaque.json
 src/main/resources/assets/btcf/models/block/ash_cover_block.json
 src/main/resources/assets/btcf/models/block/barrel.json
 src/main/resources/assets/btcf/models/block/bed.json
-src/main/resources/assets/btcf/models/block/bedroll_block.json
 src/main/resources/assets/btcf/models/block/birch_bark_box.json
 src/main/resources/assets/btcf/models/block/birch_bench.json
 src/main/resources/assets/btcf/models/block/birch_chewed_log.json
@@ -998,6 +997,7 @@ src/main/resources/assets/btcf/models/block/solid_snow_slab.json
 src/main/resources/assets/btcf/models/block/solid_snow_slab_double.json
 src/main/resources/assets/btcf/models/block/solid_snow_slab_top.json
 src/main/resources/assets/btcf/models/block/soulforged_steel_block.json
+src/main/resources/assets/btcf/models/block/sparse_mycelium.json
 src/main/resources/assets/btcf/models/block/spider_eye_block.json
 src/main/resources/assets/btcf/models/block/spider_eye_slab.json
 src/main/resources/assets/btcf/models/block/spider_eye_slab_double.json
@@ -1184,7 +1184,6 @@ src/main/resources/assets/btcf/models/item/bat_wing.json
 src/main/resources/assets/btcf/models/item/battleaxe.json
 src/main/resources/assets/btcf/models/item/bed.json
 src/main/resources/assets/btcf/models/item/bedroll.json
-src/main/resources/assets/btcf/models/item/bedroll_block.json
 src/main/resources/assets/btcf/models/item/belt.json
 src/main/resources/assets/btcf/models/item/birch_bark.json
 src/main/resources/assets/btcf/models/item/birch_bark_box.json
@@ -1693,6 +1692,7 @@ src/main/resources/assets/btcf/models/item/soul_sand_pile.json
 src/main/resources/assets/btcf/models/item/soul_urn.json
 src/main/resources/assets/btcf/models/item/soulforged_steel_block.json
 src/main/resources/assets/btcf/models/item/soulforged_steel_ingot.json
+src/main/resources/assets/btcf/models/item/sparse_mycelium.json
 src/main/resources/assets/btcf/models/item/spider_eye_block.json
 src/main/resources/assets/btcf/models/item/spider_eye_slab.json
 src/main/resources/assets/btcf/models/item/spruce_bark.json
@@ -2228,6 +2228,7 @@ src/main/resources/assets/btcf/textures/block/soap.png
 src/main/resources/assets/btcf/textures/block/soap_top.png
 src/main/resources/assets/btcf/textures/block/soulforged_steel_block.png
 src/main/resources/assets/btcf/textures/block/sparse_loose_grass.png
+src/main/resources/assets/btcf/textures/block/sparse_mycelium.png
 src/main/resources/assets/btcf/textures/block/spider_eye_block.png
 src/main/resources/assets/btcf/textures/block/spruce_sapling_0.png
 src/main/resources/assets/btcf/textures/block/spruce_sapling_1.png
@@ -2515,7 +2516,6 @@ src/main/resources/data/btcf/loot_tables/blocks/aesthetic_non_opaque.json
 src/main/resources/data/btcf/loot_tables/blocks/ash_cover_block.json
 src/main/resources/data/btcf/loot_tables/blocks/barrel.json
 src/main/resources/data/btcf/loot_tables/blocks/bed.json
-src/main/resources/data/btcf/loot_tables/blocks/bedroll_block.json
 src/main/resources/data/btcf/loot_tables/blocks/birch_bark_box.json
 src/main/resources/data/btcf/loot_tables/blocks/birch_bench.json
 src/main/resources/data/btcf/loot_tables/blocks/birch_chewed_log.json
@@ -2849,6 +2849,7 @@ src/main/resources/data/btcf/loot_tables/blocks/soap_block.json
 src/main/resources/data/btcf/loot_tables/blocks/solid_snow.json
 src/main/resources/data/btcf/loot_tables/blocks/solid_snow_slab.json
 src/main/resources/data/btcf/loot_tables/blocks/soulforged_steel_block.json
+src/main/resources/data/btcf/loot_tables/blocks/sparse_mycelium.json
 src/main/resources/data/btcf/loot_tables/blocks/spider_eye_block.json
 src/main/resources/data/btcf/loot_tables/blocks/spider_eye_slab.json
 src/main/resources/data/btcf/loot_tables/blocks/spruce_bark_box.json

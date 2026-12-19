@@ -729,6 +729,7 @@
  "block.btcf.solid_snow_slab": "Snow Slab",
  "block.btcf.soulforge": "Soulforge",
  "block.btcf.soulforged_steel_block": "Block of Soulforged Steel",
+ "block.btcf.sparse_mycelium": "Sparse Mycelium",
  "block.btcf.spider_eye_block": "Block of Spider Eyes",
  "block.btcf.spider_eye_slab": "Spider Eye Slab",
  "block.btcf.spruce_bark_box": "Bark Box",
@@ -1184,5 +1185,7 @@
  "status.hunger.hungry": "Hungry",
  "status.hunger.peckish": "Peckish",
  "status.hunger.starving": "Starving",
- "status.invalid": "Invalid"
+ "status.invalid": "Invalid",
+ "container.btcf.anvil_crafting": "Crafting",
+ "container.btcf.rename": "Rename"
 }
