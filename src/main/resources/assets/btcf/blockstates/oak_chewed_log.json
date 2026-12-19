@@ -1,7 +1,160 @@
 {
  "variants": {
-  "": {
-   "model": "btcf:block/oak_chewed_log"
+  "axis=y,damage=0": {
+   "model": "btcf:block/oak_chewed_log_d0"
+  },
+  "axis=x,damage=0": {
+   "model": "btcf:block/oak_chewed_log_d0",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z,damage=0": {
+   "model": "btcf:block/oak_chewed_log_d0",
+   "x": 270
+  },
+  "axis=y,damage=1,join_neg=false,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d1_oo"
+  },
+  "axis=x,damage=1,join_neg=false,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d1_oo",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z,damage=1,join_neg=false,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d1_oo",
+   "x": 270
+  },
+  "axis=y,damage=1,join_neg=false,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d1_op"
+  },
+  "axis=x,damage=1,join_neg=false,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d1_op",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z,damage=1,join_neg=false,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d1_op",
+   "x": 270
+  },
+  "axis=y,damage=1,join_neg=true,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d1_no"
+  },
+  "axis=x,damage=1,join_neg=true,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d1_no",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z,damage=1,join_neg=true,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d1_no",
+   "x": 270
+  },
+  "axis=y,damage=1,join_neg=true,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d1_np"
+  },
+  "axis=x,damage=1,join_neg=true,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d1_np",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z,damage=1,join_neg=true,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d1_np",
+   "x": 270
+  },
+  "axis=y,damage=2,join_neg=false,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d2_oo"
+  },
+  "axis=x,damage=2,join_neg=false,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d2_oo",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z,damage=2,join_neg=false,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d2_oo",
+   "x": 270
+  },
+  "axis=y,damage=2,join_neg=false,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d2_op"
+  },
+  "axis=x,damage=2,join_neg=false,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d2_op",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z,damage=2,join_neg=false,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d2_op",
+   "x": 270
+  },
+  "axis=y,damage=2,join_neg=true,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d2_no"
+  },
+  "axis=x,damage=2,join_neg=true,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d2_no",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z,damage=2,join_neg=true,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d2_no",
+   "x": 270
+  },
+  "axis=y,damage=2,join_neg=true,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d2_np"
+  },
+  "axis=x,damage=2,join_neg=true,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d2_np",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z,damage=2,join_neg=true,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d2_np",
+   "x": 270
+  },
+  "axis=y,damage=3,join_neg=false,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d3_oo"
+  },
+  "axis=x,damage=3,join_neg=false,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d3_oo",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z,damage=3,join_neg=false,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d3_oo",
+   "x": 270
+  },
+  "axis=y,damage=3,join_neg=false,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d3_op"
+  },
+  "axis=x,damage=3,join_neg=false,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d3_op",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z,damage=3,join_neg=false,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d3_op",
+   "x": 270
+  },
+  "axis=y,damage=3,join_neg=true,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d3_no"
+  },
+  "axis=x,damage=3,join_neg=true,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d3_no",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z,damage=3,join_neg=true,join_pos=false": {
+   "model": "btcf:block/oak_chewed_log_d3_no",
+   "x": 270
+  },
+  "axis=y,damage=3,join_neg=true,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d3_np"
+  },
+  "axis=x,damage=3,join_neg=true,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d3_np",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z,damage=3,join_neg=true,join_pos=true": {
+   "model": "btcf:block/oak_chewed_log_d3_np",
+   "x": 270
   }
  }
 }
