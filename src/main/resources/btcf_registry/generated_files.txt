@@ -135,7 +135,6 @@ src/main/resources/assets/btcf/blockstates/flaming_ladder.json
 src/main/resources/assets/btcf/blockstates/flint_block.json
 src/main/resources/assets/btcf/blockstates/flowering_carrot_crop.json
 src/main/resources/assets/btcf/blockstates/fresh_pumpkin.json
-src/main/resources/assets/btcf/blockstates/gold_ore_chunk_block.json
 src/main/resources/assets/btcf/blockstates/gold_ore_chunk_storage.json
 src/main/resources/assets/btcf/blockstates/grass_slab.json
 src/main/resources/assets/btcf/blockstates/grate_pane.json
@@ -173,7 +172,6 @@ src/main/resources/assets/btcf/blockstates/infinite_burning_torch.json
 src/main/resources/assets/btcf/blockstates/infinite_burning_torch_wall.json
 src/main/resources/assets/btcf/blockstates/infinite_unlit_torch.json
 src/main/resources/assets/btcf/blockstates/infinite_unlit_torch_wall.json
-src/main/resources/assets/btcf/blockstates/iron_ore_chunk_block.json
 src/main/resources/assets/btcf/blockstates/iron_ore_chunk_storage.json
 src/main/resources/assets/btcf/blockstates/iron_spike.json
 src/main/resources/assets/btcf/blockstates/jack_o_lantern.json
@@ -661,7 +659,6 @@ src/main/resources/assets/btcf/models/block/flowering_carrot_crop_5.json
 src/main/resources/assets/btcf/models/block/flowering_carrot_crop_6.json
 src/main/resources/assets/btcf/models/block/flowering_carrot_crop_7.json
 src/main/resources/assets/btcf/models/block/fresh_pumpkin.json
-src/main/resources/assets/btcf/models/block/gold_ore_chunk_block.json
 src/main/resources/assets/btcf/models/block/gold_ore_chunk_storage.json
 src/main/resources/assets/btcf/models/block/grass_slab.json
 src/main/resources/assets/btcf/models/block/grass_slab_double.json
@@ -720,7 +717,6 @@ src/main/resources/assets/btcf/models/block/infinite_burning_torch.json
 src/main/resources/assets/btcf/models/block/infinite_burning_torch_wall.json
 src/main/resources/assets/btcf/models/block/infinite_unlit_torch.json
 src/main/resources/assets/btcf/models/block/infinite_unlit_torch_wall.json
-src/main/resources/assets/btcf/models/block/iron_ore_chunk_block.json
 src/main/resources/assets/btcf/models/block/iron_ore_chunk_storage.json
 src/main/resources/assets/btcf/models/block/iron_spike.json
 src/main/resources/assets/btcf/models/block/jack_o_lantern.json
@@ -1406,7 +1402,6 @@ src/main/resources/assets/btcf/models/item/gimp_helmet.json
 src/main/resources/assets/btcf/models/item/gimp_leggings.json
 src/main/resources/assets/btcf/models/item/glue.json
 src/main/resources/assets/btcf/models/item/gold_ore_chunk.json
-src/main/resources/assets/btcf/models/item/gold_ore_chunk_block.json
 src/main/resources/assets/btcf/models/item/gold_ore_chunk_storage.json
 src/main/resources/assets/btcf/models/item/gold_ore_pile.json
 src/main/resources/assets/btcf/models/item/golden_dung.json
@@ -1460,7 +1455,6 @@ src/main/resources/assets/btcf/models/item/infinite_unlit_torch.json
 src/main/resources/assets/btcf/models/item/iron_chisel.json
 src/main/resources/assets/btcf/models/item/iron_nugget.json
 src/main/resources/assets/btcf/models/item/iron_ore_chunk.json
-src/main/resources/assets/btcf/models/item/iron_ore_chunk_block.json
 src/main/resources/assets/btcf/models/item/iron_ore_chunk_storage.json
 src/main/resources/assets/btcf/models/item/iron_ore_pile.json
 src/main/resources/assets/btcf/models/item/iron_spike.json
@@ -2118,7 +2112,6 @@ src/main/resources/assets/btcf/textures/block/farmland_fertilized_wet.png
 src/main/resources/assets/btcf/textures/block/finite_torch.png
 src/main/resources/assets/btcf/textures/block/finite_torch_lit.png
 src/main/resources/assets/btcf/textures/block/gold_ore_block.png
-src/main/resources/assets/btcf/textures/block/gold_ore_chunk.png
 src/main/resources/assets/btcf/textures/block/grass_slab.png
 src/main/resources/assets/btcf/textures/block/grate.png
 src/main/resources/assets/btcf/textures/block/gray_candle.png
@@ -2142,7 +2135,6 @@ src/main/resources/assets/btcf/textures/block/infernal_enchanter.png
 src/main/resources/assets/btcf/textures/block/infernal_enchanter_bottom.png
 src/main/resources/assets/btcf/textures/block/infernal_enchanter_top.png
 src/main/resources/assets/btcf/textures/block/iron_ore_block.png
-src/main/resources/assets/btcf/textures/block/iron_ore_chunk.png
 src/main/resources/assets/btcf/textures/block/iron_spike.png
 src/main/resources/assets/btcf/textures/block/jungle_sapling_0.png
 src/main/resources/assets/btcf/textures/block/jungle_sapling_1.png
@@ -2655,7 +2647,6 @@ src/main/resources/data/btcf/loot_tables/blocks/flaming_ladder.json
 src/main/resources/data/btcf/loot_tables/blocks/flint_block.json
 src/main/resources/data/btcf/loot_tables/blocks/flowering_carrot_crop.json
 src/main/resources/data/btcf/loot_tables/blocks/fresh_pumpkin.json
-src/main/resources/data/btcf/loot_tables/blocks/gold_ore_chunk_block.json
 src/main/resources/data/btcf/loot_tables/blocks/gold_ore_chunk_storage.json
 src/main/resources/data/btcf/loot_tables/blocks/grass_slab.json
 src/main/resources/data/btcf/loot_tables/blocks/grate_pane.json
@@ -2693,7 +2684,6 @@ src/main/resources/data/btcf/loot_tables/blocks/infinite_burning_torch.json
 src/main/resources/data/btcf/loot_tables/blocks/infinite_burning_torch_wall.json
 src/main/resources/data/btcf/loot_tables/blocks/infinite_unlit_torch.json
 src/main/resources/data/btcf/loot_tables/blocks/infinite_unlit_torch_wall.json
-src/main/resources/data/btcf/loot_tables/blocks/iron_ore_chunk_block.json
 src/main/resources/data/btcf/loot_tables/blocks/iron_ore_chunk_storage.json
 src/main/resources/data/btcf/loot_tables/blocks/iron_spike.json
 src/main/resources/data/btcf/loot_tables/blocks/jack_o_lantern.json
