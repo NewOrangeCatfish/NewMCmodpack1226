@@ -50,7 +50,7 @@ done	filament	net.minecraft.class_1069
 done	redstoneEye	net.minecraft.class_1069
 done	urn	net.minecraft.class_1069
 needs-playtest	soulUrn	net.minecraft.class_1069
-wip	hardBoiledEgg	net.minecraft.class_1069
+done	hardBoiledEgg	net.minecraft.class_1069
 done	potash	net.minecraft.class_1069
 wip	soap	net.minecraft.class_1069
 needs-playtest	sawDust	net.minecraft.class_1069
@@ -105,8 +105,8 @@ done	redMushroom	net.minecraft.class_1069
 done	brownMushroom	net.minecraft.class_1069
 done	ironNugget	net.minecraft.class_1069
 done	mail	net.minecraft.class_1069
-wip	rawMysteryMeat	net.minecraft.class_1069
-wip	cookedMysteryMeat	net.minecraft.class_1069
+done	rawMysteryMeat	net.minecraft.class_1069
+done	cookedMysteryMeat	net.minecraft.class_1069
 done	rawCheval	net.minecraft.class_1069
 done	cookedCheval	net.minecraft.class_1069
 done	rawMushroomOmelet	net.minecraft.class_1069
@@ -130,7 +130,7 @@ done	diamondIngot	net.minecraft.class_1069
 done	cutLeather	net.minecraft.class_1069
 done	cutTannedLeather	net.minecraft.class_1069
 done	cutScouredLeather	net.minecraft.class_1069
-wip	baitedFishingRod	net.minecraft.class_1069
+done	baitedFishingRod	net.minecraft.class_1069
 done	dirtPile	net.minecraft.class_1069
 done	sandPile	net.minecraft.class_1069
 done	gravelPile	net.minecraft.class_1069
@@ -169,12 +169,12 @@ done	ironChisel	net.minecraft.class_1069
 wip	diamondChisel	net.minecraft.class_1069
 done	goldOreChunk	net.minecraft.class_1069
 done	goldOrePile	net.minecraft.class_1069
-wip	wickerPane	net.minecraft.class_1069
+done	wickerPane	net.minecraft.class_1069
 wip	knittingNeedles	net.minecraft.class_1069
 done	knitting	net.minecraft.class_1069
 wip	woolKnit	net.minecraft.class_1069
 done	boneClub	net.minecraft.class_1069
-wip	curedMeat	net.minecraft.class_1069
+done	curedMeat	net.minecraft.class_1069
 done	metalFragment	net.minecraft.class_1069
 done	clayPile	net.minecraft.class_1069
 done	burnedMeat	net.minecraft.class_1069
@@ -193,10 +193,10 @@ done	unfiredCrudeBrick	net.minecraft.class_1069
 done	unfiredNetherBrick	net.minecraft.class_1069
 done	diamondShears	net.minecraft.class_1069
 done	sugarCaneRoots	net.minecraft.class_1069
-wip	carrot	net.minecraft.class_1069
+done	carrot	net.minecraft.class_1069
 done	carrotSeeds	net.minecraft.class_1069
 done	diamondArmorPlate	net.minecraft.class_1069
-wip	mashedMelon	net.minecraft.class_1069
+done	mashedMelon	net.minecraft.class_1069
 done	bedroll	net.minecraft.class_1069
 done	candle	net.minecraft.class_1069
 wip	corpseEye	net.minecraft.class_1069

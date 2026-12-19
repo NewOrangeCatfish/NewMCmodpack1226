@@ -146,3 +146,11 @@ Pure logic with JUnit (`HeatMathTest`, 15 tests): fire factor, cook ticks, explo
 - (read, ran) Campfire fuel: BTW logs (`LogBlockItem.getCampfireBurnTime` returns 0), blood wood logs and the half-made wicker piece, wicker weaving, knitting and knitting needles are not fed into a campfire by hand. `CampfireBlockEntity.canBeFedDirectly`; GameTest `campfireRefusesLogsAndHalfMadeWickerAsFuel`. Round 2 only excluded blood wood. The oven is fed through its fuel slot, not by hand, so BTW's wicker rule for the oven is not ported.
 - Audit: `tools/audit_features.py` has `MushroomBlockBrown` as ported-differently; the cooking rows still open in `docs/GAPS.md` are food and trivial item classes (straw, wheat, mystery meat, cured food, hard boiled egg, stone and white stone brick items, baited rod), which the food and items threads own. CuredFoodItem's fizz sound on crafting and the herbivore food values (straw 1600) are not ported.
 
+## Round 11: food and item class rows
+
+- (read, ran) Cured meat fizz (BTW `CuredFoodItem.onCraft`): `placed/CraftedSounds` plays the fire-extinguish sound (volume 0.25, pitch 2.5 +- 0.2) once per tick per player when cured meat is crafted, so shift-click crafting plays it once. JUnit `CraftedSoundsTest` checks the once-per-tick rule; (unknown) nobody listened to it.
+- (read, ran) Oven wicker rule (BTW `getCanBeFedDirectlyIntoBrickOven` false for the wicker piece): the oven's fuel slot refuses `btcf:wicker_pane` (`OvenBlockEntity.acceptsAsFuel`, also used by shift-click). GameTest `ovenFuelSlotRefusesWickerPieces`.
+- (read, ran) Carrot (BTW `SeedFoodItem`): `btcf:carrot` is a food item that also plants the carrot crop (`FarmSetup`, an `ItemNameBlockItem`). GameTest `carrotItemPlantsTheCarrotCrop`.
+- (read) Mystery meat, hard boiled egg, high resolution food (mashed melon), cured meat: their BTW classes only set hunger, saturation, stack size and flags; those come from the food table and item registry (stack 32 for cured meat, poisoning on raw mystery meat, x3 scale). The audit now counts these classes as generic. The baited rod row is covered by `BaitedHooks` and `BaitedFishingGameTests`.
+- Left open on purpose: `StrawItem` and `WheatItem` (herbivore and pig food values, the mobs thread owns them). Straw's furnace burn time is in the item spec.
+

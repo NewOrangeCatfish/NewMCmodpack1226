@@ -630,4 +630,16 @@ public class HeatGameTests {
         h.assertTrue(!io.github.neworangecatfish.btcf.heat.entity.CampfireBlockEntity.canBeFedDirectly(new ItemStack(wicker)), "wicker pieces are not");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void ovenFuelSlotRefusesWickerPieces(GameTestHelper h) {
+        var player = h.makeMockPlayer();
+        var menu = new io.github.neworangecatfish.btcf.heat.menu.OvenMenu(0, player.getInventory(),
+                new net.minecraft.world.SimpleContainer(3), new net.minecraft.world.inventory.SimpleContainerData(4));
+        var wicker = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "wicker_pane"));
+        h.assertTrue(!menu.getSlot(1).mayPlace(new ItemStack(wicker)), "no wicker piece in the fuel slot");
+        h.assertTrue(menu.getSlot(1).mayPlace(new ItemStack(Items.COAL)), "coal goes in");
+        h.assertTrue(menu.getSlot(0).mayPlace(new ItemStack(wicker)), "the input slot is not restricted");
+        h.succeed();
+    }
 }

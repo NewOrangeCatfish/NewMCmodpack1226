@@ -36,6 +36,8 @@ public final class FarmSetup {
         // seeds plant their crop (carrot seeds plant the carrot crop: inferred, BTW's item class was not checked)
         BtcfItems.overrideFactory("hemp_seeds", p -> new ItemNameBlockItem(BtcfBlocks.get("hemp_roots"), p));
         BtcfItems.overrideFactory("wheat_seeds", p -> new ItemNameBlockItem(BtcfBlocks.get("wheat_crop"), p));
+        // BTW SeedFoodItem: the carrot is food and also plants the carrot crop when used on the top of a block
+        BtcfItems.overrideFactory("carrot", p -> new ItemNameBlockItem(BtcfBlocks.get("carrot_crop"), p));
         BtcfItems.overrideFactory("carrot_seeds", p -> new ItemNameBlockItem(BtcfBlocks.get("carrot_crop"), p));
         BtcfBlocks.overrideFactory("fresh_pumpkin", p -> new GourdBlock(p, () -> net.minecraft.world.item.Items.PUMPKIN_SEEDS, 4));
         BtcfBlocks.overrideFactory("carved_pumpkin", p -> new CarvedPumpkinBlock(p, () -> net.minecraft.world.item.Items.PUMPKIN_SEEDS, 4));

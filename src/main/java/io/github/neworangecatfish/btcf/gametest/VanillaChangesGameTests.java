@@ -671,4 +671,18 @@ public class VanillaChangesGameTests {
         h.assertTrue(drops.size() == 1 && drops.get(0).is(item), "drops btcf:brown_mushroom, got " + drops);
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void carrotItemPlantsTheCarrotCrop(GameTestHelper h) {
+        var floor = new net.minecraft.core.BlockPos(2, 1, 2);
+        h.setBlock(floor, net.minecraft.world.level.block.Blocks.FARMLAND);
+        var player = h.makeMockPlayer();
+        var stack = new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "carrot")));
+        h.assertTrue(stack.getItem() instanceof net.minecraft.world.item.ItemNameBlockItem, "the carrot is a seed food item");
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(floor)), net.minecraft.core.Direction.UP, h.absolutePos(floor), false);
+        var result = stack.useOn(new net.minecraft.world.item.context.UseOnContext(h.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND, stack, hit));
+        h.assertTrue(result.consumesAction(), "the click was used, got " + result);
+        h.assertTrue(h.getBlockState(floor.above()).getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("carrot_crop"), "carrot crop planted, got " + h.getBlockState(floor.above()));
+        h.succeed();
+    }
 }

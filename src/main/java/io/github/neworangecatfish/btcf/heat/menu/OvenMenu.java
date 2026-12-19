@@ -27,7 +27,9 @@ public class OvenMenu extends AbstractContainerMenu {
         this.container = container;
         this.data = data;
         addSlot(new Slot(container, 0, 56, 17));
-        addSlot(new Slot(container, 1, 56, 53));
+        addSlot(new Slot(container, 1, 56, 53) {
+            @Override public boolean mayPlace(ItemStack s) { return io.github.neworangecatfish.btcf.heat.entity.OvenBlockEntity.acceptsAsFuel(s); }
+        });
         addSlot(new Slot(container, 2, 116, 35) {
             @Override public boolean mayPlace(ItemStack s) { return false; }
         });
