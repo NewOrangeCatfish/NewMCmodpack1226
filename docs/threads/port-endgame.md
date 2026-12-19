@@ -93,3 +93,21 @@ Result (ran): `tools/run_gametests.sh` All 380 required tests passed; `./gradlew
 A GameTest lesson: batch `endgame2` runs before batch `m1`, and a Wither joining the world sets `WorldProgressData.witherSummoned` for good, which widens the hardcore spawn ring and fails two M1 tests. Tests that summon a wither belong in batch `endgame` (runs after `m1`).
 
 Still open in GAPS (endgame): `EndStoneBlock` (movement modifier, kiln overlay), `NetherBrickBlock` (drops loose nether bricks, mortar), `SugarCaneBlockBase` (no growth in the End, slows walkers), `BloodWoodLogBlockItem`, `DormantSoulforgeBlockItem`, `NetherrackBlockItem`, `FlintAndSteelItem` (1 in 4 start chance), `BarkItem`, `NetherBrickItem`, `NetherSludgeItem`, `UnfiredNetherBrickItem`. Needs a playtest: ender chest screens and sounds, pile flight, wall skull look.
+
+## Follow-up (fifth PR): the small Nether and End rows
+
+Result (ran): `tools/run_gametests.sh` All 426 required tests passed, `audit_features.py --check` current, GAPS has no `missing` End Game rows left.
+
+| BTW class | What | Where |
+| --- | --- | --- |
+| FlintAndSteelItem | One use in four starts anything; every use costs 0.01 exhaustion (times the difficulty cost multiplier) and 1 durability. The other three uses play the sound, damage the tool and are cancelled. The cooking thread's campfire lighting goes through the same right click, so it follows the rule. GameTest runs 400 uses (about 75 percent blocked). BTW also scares nearby animals on an attempt; not ported. | `endgame/NetherMisc` |
+| NetherrackBlockItem | Netherrack placed by an entity outside an ultra warm dimension becomes `btcf:falling_netherrack`. | `endgame/NetherMisc` |
+| SugarCaneBlockBase | No growth in the End (`CropGrowEvent.Pre`), walkers on the ground inside a cane block keep 0.8 of their horizontal speed. The 3 block height cap and age 15 growth equal vanilla. | `endgame/NetherMisc` |
+| NetherBrickBlock | Loot table `minecraft:nether_bricks` drops the loose nether brick block with the right tool, nothing otherwise (the wrong tool part is inferred). | `tools/gen_vanilla_block_rules.py` |
+| EndStoneBlock | BTW only sets a movement modifier of 1.0 (none) and the kiln overlay; vanilla end stone is kept (row set to ported-differently). | |
+| BloodWoodLogBlockItem | Blood wood logs are not campfire fuel (still furnace fuel). | `heat/entity/CampfireBlockEntity` |
+| DormantSoulforgeBlockItem | Crafting the soulforge plays an anvil landing (0.3, pitch 0.9 to 1.0). | `endgame/NetherStarCrafting` |
+| Ender chest | An explosion that destroys a chest spills its own inventory. | `endgame/enderchest/EnderChests` |
+| BarkItem, NetherBrickItem, NetherSludgeItem | Already done by the item spec: bark per wood with burn time 25, a plain nether brick, sludge in the mortar tag. The audit now counts them as generic classes. | `tools/audit_features.py` |
+
+Still open: `UnfiredNetherBrickItem` (places as unfired pottery subtype 7, and plays a slime sound when crafted; the unfired pottery block is not subtyped in the port), animals fleeing from flint and steel attempts, the pick efficiency level of netherrack. Needs a playtest: all sounds.

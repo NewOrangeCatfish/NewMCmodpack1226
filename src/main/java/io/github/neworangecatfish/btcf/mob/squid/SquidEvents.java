@@ -436,6 +436,9 @@ public final class SquidEvents {
             return;
         }
         level.levelEvent(2001, squid.blockPosition(), net.minecraft.world.level.block.Block.getId(net.minecraft.world.level.block.Blocks.SOUL_SAND.defaultBlockState()));
+        // achievement hook (docs/advancement-events.md): credit the players around the squid
+        io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.fireNear(level, squid.blockPosition(), 32.0,
+                "squid_transforms_into_ghast", java.util.Map.of());
         squid.discard();
         ghast.setPersistenceRequired();
         level.addFreshEntity(ghast);

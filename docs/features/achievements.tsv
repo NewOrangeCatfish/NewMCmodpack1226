@@ -33,13 +33,13 @@ done	Achievements	achievement.btw.craft_oven	Oven Fired	Construct a Brick Oven o
 done	Achievements	achievement.btw.mine_iron_ore	Chunked	Obtain a Chunk of Iron Ore
 done	Achievements	achievement.btw.smelt_iron	Is That All?	Smelt an Iron Chunk
 done	Achievements	achievement.btw.craft_iron_chisel	My First Iron Tool	Obtain an iron chisel
-wip	Achievements	achievement.btw.make_work_stump	Benchmarking	Create a Work Stump by using an Iron Chisel on a Tree Stump
+needs-playtest	Achievements	achievement.btw.make_work_stump	Benchmarking	Create a Work Stump by using an Iron Chisel on a Tree Stump
 done	Achievements	achievement.btw.find_stone_brick	A Squared One	Use an Iron Chisel to carve out stone
 done	Achievements	achievement.btw.craft_stone_pickaxe	Time to Mine	Obtain a Stone Pickaxe
 done	Achievements	achievement.btw.craft_iron_ingot	Acquire Hardware	Obtain an Iron Ingot
 done	Achievements	achievement.btw.mine_diamond_ore	Diamonds!	Mine some Diamonds
 done	Achievements	achievement.btw.mine_redstone_ore	Sparky!	Mine some Redstone
-wip	Achievements	achievement.btw.power_the_cake	You Know You Want To	Power the Cake
+needs-playtest	Achievements	achievement.btw.power_the_cake	You Know You Want To	Power the Cake
 done	Achievements	achievement.btw.craft_compass	Recovery	Obtain a Compass to find your original Spawn Point
 done	Iron Age Tab	achievement.btw.iron_age	The Iron Age	Obtain an Iron Ingot
 needs-playtest	Iron Age Tab	achievement.btw.equip_iron_armor	Suit Up	Protect yourself with a piece of Iron Armor
@@ -57,7 +57,7 @@ done	Iron Age Tab	achievement.btw.craft_hand_crank	Cranky Business	Obtain a Hand
 done	Iron Age Tab	achievement.btw.grind_hemp_fibers	High Fiber Content	Grind Hemp in a Millstone
 done	Iron Age Tab	achievement.btw.craft_sail	Chasing the Wind	Obtain a Sail from Fabric
 done	Iron Age Tab	achievement.btw.craft_windmill	You Spin My Head Right Round	Obtain a Windmill
-wip	Iron Age Tab	achievement.btw.boat_with_sail	The High Seas	Use a Sail to travel faster in a Boat
+needs-playtest	Iron Age Tab	achievement.btw.boat_with_sail	The High Seas	Use a Sail to travel faster in a Boat
 done	Iron Age Tab	achievement.btw.craft_cauldron	Don't Mind the Bones in the Soup	Obtain a Cauldron
 done	Iron Age Tab	achievement.btw.find_dung	Gross!	Find a piece of Dung from a Wolf
 done	Iron Age Tab	achievement.btw.craft_tanned_leather	Getting That Summer Tan	Make a piece of Tanned Leather
@@ -90,7 +90,7 @@ done	Iron Age Tab	achievement.btw.craft_urn	Prepared to Contain	Cook an unfired 
 done	Iron Age Tab	achievement.btw.craft_soul_urn	Bottles Up!	Place an Urn below a powered hopper to capture filtered Souls
 done	Iron Age Tab	achievement.btw.craft_water_wheel	Water Power	Obtain a Water Wheel
 done	Iron Age Tab	achievement.btw.craft_dynamite	With a Laser Beam!	Obtain Dynamite
-wip	Iron Age Tab	achievement.btw.redneck_fishing	Yeehaw!	Throw Dynamite into a Lake to get Fish
+needs-playtest	Iron Age Tab	achievement.btw.redneck_fishing	Yeehaw!	Throw Dynamite into a Lake to get Fish
 skip	Iron Age Tab	achievement.btw.blew_up_with_blasting_oil	Blasted Away	Blow yourself up with Blasting Oil. Oops!
 done	Automation Tab	achievement.btw.craft_piston	Pushover	Obtain a Piston
 needs-playtest	Automation Tab	achievement.btw.make_packed_earth	Solid Floating Dirt!	Use a Piston to pack 2 Loose Dirt Blocks into a Packed Earth Block
