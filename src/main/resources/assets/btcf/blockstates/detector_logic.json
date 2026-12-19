@@ -1,7 +1,28 @@
 {
- "variants": {
-  "": {
-   "model": "btcf:block/detector_logic"
+  "variants": {
+    "beam=false,entity=false,lit=false": {
+      "model": "btcf:block/detector_logic"
+    },
+    "beam=false,entity=false,lit=true": {
+      "model": "btcf:block/detector_logic"
+    },
+    "beam=false,entity=true,lit=false": {
+      "model": "btcf:block/detector_logic"
+    },
+    "beam=false,entity=true,lit=true": {
+      "model": "btcf:block/detector_logic"
+    },
+    "beam=true,entity=false,lit=false": {
+      "model": "btcf:block/detector_logic"
+    },
+    "beam=true,entity=false,lit=true": {
+      "model": "btcf:block/detector_logic"
+    },
+    "beam=true,entity=true,lit=false": {
+      "model": "btcf:block/detector_logic"
+    },
+    "beam=true,entity=true,lit=true": {
+      "model": "btcf:block/detector_logic"
+    }
   }
- }
 }

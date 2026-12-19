@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "btcf:block/light_block"
+    },
+    "lit=true": {
+      "model": "btcf:block/light_block_lit"
+    }
+  }
+}
