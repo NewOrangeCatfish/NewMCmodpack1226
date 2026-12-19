@@ -517,6 +517,21 @@ CLASS_RULES = [
 # BTW tile entity and container classes whose counterpart exists under another name: BTW class -> (our class, owner).
 # Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
 PORTED_AS = {
+    "btw.block.tileentity.CementTileEntity": ("CementBlock", "cement", "ported-differently", "dry time and spread distance are block state properties (dist, dry) of CementBlock"),
+    "btw.block.tileentity.FiniteTorchTileEntity": ("FiniteTorch", "torch", "ported-differently", "two scheduled ticks (sputter, burn out) replace the burn counter; see torch/FiniteTorch"),
+    "btw.block.tileentity.UnfiredBrickTileEntity": ("CrudeBrickBlockEntity", "brick"),
+    "btw.inventory.container.WorkbenchContainer": ("PlacedRegistry", "machines", "ported-differently", "vanilla CraftingMenu serves the crafting table and the work stump"),
+    "btw.inventory.container.ItemRenameContainer": ("PlacedRegistry", "machines", "ported-differently", "vanilla AnvilMenu renames and repairs; BTW's rename-only screen is not reproduced"),
+    "btw.inventory.slot.SlotHopperFilter": ("MachineMenu", "machines", "ported-differently", "the hopper menu has a one-item filter slot; which items it accepts is not limited (BTW: tag Filtering.hopperFilters)"),
+    "btw.block.tileentity.dispenser.BTWDispenserBehaviorManager": ("PlacedRegistry", "machines", "ported-differently", "each thread registers its own DispenserBlock behaviour; arrows are in ArrowDispensers"),
+    "btw.block.tileentity.dispenser.BroadheadArrowDispenserBehavior": ("ArrowDispensers", "machines"),
+    "btw.block.tileentity.dispenser.RottedArrowDispenserBehavior": ("ArrowDispensers", "machines"),
+    "btw.block.tileentity.dispenser.DynamiteDispenserBehavior": ("EndgameRegistry", "endgame"),
+    "btw.block.tileentity.PlacedToolTileEntity": ("PlacedToolBlockEntity", "machines"),
+    "btw.block.tileentity.VaseTileEntity": ("VaseBlockEntity", "machines"),
+    "btw.item.blockitems.AnvilBlockItem": ("CraftedSounds", "machines", "ported-differently", "crafting sound only; the place sound is not done"),
+    "btw.item.blockitems.MillstoneBlockItem": ("CraftedSounds", "machines"),
+    "btw.item.blockitems.FreshPumpkinBlockItem": ("CraftedSounds", "machines", "ported-differently", "sound plays for the carved pumpkin result; the stack size 16 comes from the spec item"),
     "btw.block.tileentity.HamperTileEntity": ("HamperBlockEntity", "storage"),
     "btw.block.tileentity.WickerBasketTileEntity": ("StorageBlockEntity", "storage"),
     "btw.block.tileentity.BarkBoxTileEntity": ("StorageBlockEntity", "storage"),

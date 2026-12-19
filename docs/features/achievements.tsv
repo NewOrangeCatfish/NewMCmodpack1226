@@ -19,7 +19,7 @@ needs-playtest	Achievements	achievement.btw.craft_wool_knit	Soft and Warm	Put th
 needs-playtest	Achievements	achievement.btw.equip_wool_armor	Getting Out of the Cold	Wear some clothes made from Wool Knit
 done	Achievements	achievement.btw.craft_sharp_stone	Sharpen Your Stone	Obtain a Sharp Stone
 done	Achievements	achievement.btw.find_string	A Sticky Situation	Get some String from a Spider
-wip	Achievements	achievement.btw.place_tool	Stickin It In	Place a tool in a suitable block to store it by using ctrl right click
+needs-playtest	Achievements	achievement.btw.place_tool	Stickin It In	Place a tool in a suitable block to store it by using ctrl right click
 done	Achievements	achievement.btw.craft_bedroll	A Good Nights' Rest	Obtain a Bedroll to pass the time at night
 done	Achievements	achievement.btw.craft_stone_shovel	Everyday I'm Shovelin'	Obtain a Stone Shovel
 done	Achievements	achievement.btw.craft_wet_bricks	Moulding the Future	Mould a clay ball into a crude clay brick
