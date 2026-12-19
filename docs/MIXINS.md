@@ -26,6 +26,7 @@ Set up in the cooking thread (round 3). Evidence tags: (ran) measured, (read) re
 - `SpreadingSnowyDirtBlockMixin` (tail of `randomTick`): grass and mycelium spread onto btcf loose dirt (`flora/GrassSpread`).
 - `SnowLayerBlockMixin` (`randomTick` HEAD, cancellable): snow melts one layer at a time and piles up with a steepness limit (`snow/SnowRework`).
 - `FallingBlockEntityMixin` (`tick` HEAD and TAIL): a falling block crushes small flowers in its way; a landed vanilla melon runs the gourd landing rule (`farm/GourdBlock.landed`).
+- `LavaFluidMixin` (`LavaFluid.randomTick` HEAD): lava lights unlit torches next to it (`torch/TorchPairs`).
 
 ## Rules for new mixins
 - Constructor targets (`<init>`) need no refmap entry and work everywhere.

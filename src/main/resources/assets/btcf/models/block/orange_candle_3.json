@@ -1,0 +1,104 @@
+{
+ "textures": {
+  "t": "btcf:block/orange_candle",
+  "particle": "btcf:block/orange_candle"
+ },
+ "elements": [
+  {
+   "from": [
+    9,
+    0,
+    7
+   ],
+   "to": [
+    11,
+    6,
+    9
+   ],
+   "faces": {
+    "down": {
+     "texture": "#t"
+    },
+    "up": {
+     "texture": "#t"
+    },
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    0,
+    6
+   ],
+   "to": [
+    8,
+    5,
+    8
+   ],
+   "faces": {
+    "down": {
+     "texture": "#t"
+    },
+    "up": {
+     "texture": "#t"
+    },
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    0,
+    9
+   ],
+   "to": [
+    9,
+    3,
+    11
+   ],
+   "faces": {
+    "down": {
+     "texture": "#t"
+    },
+    "up": {
+     "texture": "#t"
+    },
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

@@ -558,6 +558,16 @@ CLASS_RULES = [
 # BTW tile entity and container classes whose counterpart exists under another name: BTW class -> (our class, owner).
 # Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
 PORTED_AS = {
+    "btw.block.blocks.TorchBlockBase": ("TorchPairs", "blocks", "ported-differently", "vanilla TorchBlock and WallTorchBlock replace BTW's orientation metadata and placement code; the four torches are paired in torch/TorchPairs"),
+    "btw.block.blocks.TorchBlockBurningBase": ("InfiniteTorchBlock", "blocks", "ported-differently", "water next to a burning infinite torch makes it drop the unlit torch (InfiniteTorchBlock); flame and smoke particles are vanilla's; lighting items on fire is not ported"),
+    "btw.block.blocks.TorchBlockUnlitBase": ("TorchEvents", "blocks", "ported-differently", "flint and steel or a fire charge lights an unlit torch, lava lights it (LavaFluidMixin), falling blocks crush it; fire spreading onto it is not ported"),
+    "btw.block.blocks.LadderBlockBase": ("BtcfBlocks", "blocks", "ported-differently", "vanilla LadderBlock: attaches to a solid face, climbing is vanilla; BTW's hardness 0.4 and ladder drop come from the spec and loot table"),
+    "btw.block.blocks.LavaBlockStationary": ("LavaFluidMixin", "blocks", "ported-differently", "vanilla lava with a mixin: it lights unlit torches in contact; BTW's own fire-start attempts around lava and the damage flag are not ported (vanilla lava already burns things)"),
+    "btw.block.blocks.LavaBlockFlowing": ("LavaFluidMixin", "blocks", "ported-differently", "vanilla lava; only the path-finding weight of lava (mobs thread) is BTW-specific and is not ported"),
+    "btw.block.blocks.LavaReceiverBlock": ("LavaReceiverBlock", "blocks"),
+    "btw.block.blocks.BucketBlock": ("PlacedBucketBlock", "blocks", "ported-differently", "base class of the placed bucket blocks; one PlacedBucketBlock class serves all five contents (bucket thread)"),
+    "btw.block.blocks.BucketBlockFull": ("PlacedBucketBlock", "blocks", "ported-differently", "base class of the full placed buckets; PlacedBucketBlock (bucket thread)"),
+    "btw.block.blocks.BedBlockBase": ("BedrollBlock", "blocks", "ported-differently", "the vanilla BedBlock stays and the bedroll extends it (bedroll thread); BTW's blocksHealing flag is not ported"),
     "btw.item.items.FishingRodItemBaited": ("BaitedHooks", "fishing", "ported-differently", "a mixin on FishingHook plus event handlers; the rod itself is a FishingRodItem"),
     "btw.block.blocks.SnowCoverBlock": ("SnowRework", "blocks", "ported-differently", "vanilla snow layers with a mixin (SnowLayerBlockMixin): melts one layer at a time, piles up to 8 layers with the steepness limit; deep snow slows, shovel peels a layer (SnowEvents). Collision boxes on resting ground cover and fire spread are not ported"),
     "btw.block.blocks.GourdBlock": ("GourdBlock", "blocks"),
