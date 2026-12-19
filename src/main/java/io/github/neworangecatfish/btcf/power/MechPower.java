@@ -23,11 +23,26 @@ public final class MechPower {
         return n.getBlock() instanceof AxleBlock axle && axle.axisOf(n) == side.getAxis() && axle.levelOf(n) > 0;
     }
 
-    /** True when an axle that points at the machine, on a side the machine accepts, carries power. */
+    /**
+     * An extra source of shaft power next to a machine. Create installs one (a running Create shaft that points at the machine
+     * powers it), nothing else does, so without Create this is null and the BTW axles are the only source.
+     */
+    @FunctionalInterface
+    public interface ShaftSource {
+        /** Does a running shaft on the {@code side} face of the machine at {@code pos} point at it? */
+        boolean powers(LevelAccessor level, BlockPos pos, Direction side);
+    }
+
+    public static volatile ShaftSource shaftSource = null;
+
+    /** True when an axle (or an installed {@link ShaftSource}) that points at the machine, on a side the machine accepts, carries power. */
     public static boolean isPoweredByAxle(LevelAccessor level, BlockPos pos, BlockState state) {
         if (!(state.getBlock() instanceof MechanicalConsumer c)) return false;
+        ShaftSource extra = shaftSource;
         for (Direction d : Direction.values()) {
-            if (c.acceptsAxleFrom(state, d) && isPoweredByAxleToSide(level, pos, d)) return true;
+            if (!c.acceptsAxleFrom(state, d)) continue;
+            if (isPoweredByAxleToSide(level, pos, d)) return true;
+            if (extra != null && extra.powers(level, pos, d)) return true;
         }
         return false;
     }
