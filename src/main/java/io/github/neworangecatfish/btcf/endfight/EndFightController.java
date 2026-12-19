@@ -176,6 +176,26 @@ public final class EndFightController {
         }
     }
 
+    /** The three dragons share one side: Ice and Fire lists the Ender Dragon, and each other, as targets (ran: they lost HP to each other). */
+    @SubscribeEvent
+    public static void noInfighting(net.minecraftforge.event.entity.living.LivingChangeTargetEvent e) {
+        if (e.getNewTarget() != null && elementOf(e.getEntity()) != null && elementOf(e.getNewTarget()) != null) {
+            e.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void noFriendlyFire(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
+        if (elementOf(e.getEntity()) == null) {
+            return;
+        }
+        Entity by = e.getSource().getEntity();
+        Entity direct = e.getSource().getDirectEntity();
+        if ((by != null && elementOf(by) != null) || (direct != null && elementOf(direct) != null)) {
+            e.setCanceled(true);
+        }
+    }
+
     /** A trial dragon that was in an unloaded chunk during a reset (or from an older trial) must not come back. */
     @SubscribeEvent
     public static void onJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
