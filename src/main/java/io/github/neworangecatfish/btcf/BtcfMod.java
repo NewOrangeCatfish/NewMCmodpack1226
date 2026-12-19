@@ -34,6 +34,7 @@ public class BtcfMod {
         io.github.neworangecatfish.btcf.item.ItemSetup.init(); // progressive crafting items (override hooks)
         io.github.neworangecatfish.btcf.item.PrimitiveItems.init(); // clubs, fire starters (item override hooks)
         io.github.neworangecatfish.btcf.flora.FloraSetup.init(); // saplings, flaming ladder
+        io.github.neworangecatfish.btcf.brick.BrickRegistry.register(bus); // sun-baked bricks (placed crude and fired brick blocks)
         io.github.neworangecatfish.btcf.item.ToolRegistry.register(); // steel tools, bows, special arrows, shears
         EndgameRegistry.register(bus); // before BtcfRegistries: installs the block and item override hooks
         BtcfRegistries.register(bus); // BTW blocks and items from the spec (registry package)

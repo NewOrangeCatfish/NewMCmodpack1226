@@ -110,7 +110,7 @@ PR flora (thread `port-blocks-items`, saplings, flaming ladders): `flora/` packa
 
 PR 58 (merged into `dev`, merge commit `c2b3b80`, saplings and flaming ladders) and PR 61 (merged, `32c774b`, hemp shears and re-tilling difficulty switches): 220 JUnit and 235 GameTests all passed (ran, on `dev` with everything merged). Weeds, planters and grazing are still open (see `docs/threads/port-blocks-items.md`).
 
-PR weeds-planters (thread `port-blocks-items`): weeds with crop overlay, soil planters, wet and dry farmland tops, grazing on crops. 222 JUnit and 258 GameTests passed (ran). Not played in a client, so the weed overlay look is unchecked (unknown).
+PR 72 (merged into `dev`, merge commit `0967b5e`; thread `port-blocks-items`): weeds with crop overlay, soil planters, wet and dry farmland tops, grazing on crops. 222 JUnit and 258 GameTests passed (ran). Not played in a client, so the weed overlay look is unchecked (unknown).
 
 ## Food values and death drops (thread `port-food-death`, branch `claude/project-thread-ncmpxo`)
 

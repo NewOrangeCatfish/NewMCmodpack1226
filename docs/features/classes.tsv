@@ -587,7 +587,7 @@ done	btw.item.items	ArmorItemSteel	tools-weapons-armor
 done	btw.item.items	ArmorItemTanned	tools-weapons-armor
 done	btw.item.items	ArmorItemWool	tools-weapons-armor
 missing	btw.item.items	ArrowItem	tools-weapons-armor
-done	btw.item.items	AxeItemSteel	tools-weapons-armor
+needs-playtest	btw.item.items	AxeItemSteel	tools-weapons-armor
 missing	btw.item.items	BandageItem	tools-weapons-armor
 wip	btw.item.items	BarkItem	other
 done	btw.item.items	BattleAxeItem	tools-weapons-armor
@@ -623,7 +623,7 @@ wip	btw.item.items	CookedMysteryMeatItem	farming-food
 done	btw.item.items	CookedWolfChopItem	farming-food
 wip	btw.item.items	CorpseEyeItem	other
 wip	btw.item.items	CreeperOysterItem	mobs-world
-wip	btw.item.items	CrudeUnfiredBrickItem	building-aesthetic
+done	btw.item.items	CrudeUnfiredBrickItem	building-aesthetic
 wip	btw.item.items	CuredFoodItem	farming-food
 wip	btw.item.items	DirtPileItem	building-aesthetic
 missing	btw.item.items	DoorItem	building-aesthetic

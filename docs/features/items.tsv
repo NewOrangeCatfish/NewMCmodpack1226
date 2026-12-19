@@ -63,7 +63,7 @@ needs-playtest	BTW Items	item.fcItemDynamite.name	Dynamite	tools-weapons-armor
 wip	BTW Items	item.fcItemHarnessBreeding.name	Breeding Harness	other
 done	BTW Items	item.fcItemDustSoul.name	Soul Dust	nether-end-magic
 done	BTW Items	item.fcItemMattock.name	Mattock	tools-weapons-armor
-done	BTW Items	item.fcItemHatchetRefined.name	Refined Axe	tools-weapons-armor
+needs-playtest	BTW Items	item.fcItemHatchetRefined.name	Refined Axe	tools-weapons-armor
 wip	BTW Items	item.fcItemNetherSludge.name	Nether Sludge	nether-end-magic
 wip	BTW Items	item.fcItemBrickNether.name	Nether Brick	nether-end-magic
 wip	BTW Items	item.fcItemTuningFork.name	Tuning Fork	other
@@ -190,7 +190,7 @@ needs-playtest	BTW Items	item.fcItemWheatSeeds.name	Wheat Seeds	farming-food
 done	BTW Items	item.fcItemBreadDough.name	Bread Dough	farming-food
 wip	BTW Items	item.fcItemStraw.name	Straw	farming-food
 done	BTW Items	item.fcItemBrickUnfired.name	Wet Brick	building-aesthetic
-wip	BTW Items	item.fcItemBrickCrudeUnfired.name	Wet Crude Brick	building-aesthetic
+done	BTW Items	item.fcItemBrickCrudeUnfired.name	Wet Crude Brick	building-aesthetic
 wip	BTW Items	item.fcItemBrickNetherUnfired.name	Wet Nether Brick	nether-end-magic
 wip	BTW Items	item.fcItemChiselDiamond.name	Diamond Chisel	tools-weapons-armor
 done	BTW Items	item.fcItemShearsDiamond.name	Diamond Shears	tools-weapons-armor

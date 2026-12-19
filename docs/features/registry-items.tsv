@@ -62,7 +62,7 @@ needs-playtest	dynamite	net.minecraft.class_1069
 wip	breedingHarness	net.minecraft.class_1069
 done	soulDust	net.minecraft.class_1069
 done	mattock	net.minecraft.class_1069
-done	steelAxe	net.minecraft.class_1069
+needs-playtest	steelAxe	net.minecraft.class_1069
 wip	netherSludge	net.minecraft.class_1069
 wip	netherBrick	net.minecraft.class_1069
 wip	tuningFork	net.minecraft.class_1069
@@ -189,7 +189,7 @@ needs-playtest	wheatSeeds	net.minecraft.class_1069
 done	breadDough	net.minecraft.class_1069
 wip	straw	net.minecraft.class_1069
 done	unfiredBrick	net.minecraft.class_1069
-wip	unfiredCrudeBrick	net.minecraft.class_1069
+done	unfiredCrudeBrick	net.minecraft.class_1069
 wip	unfiredNetherBrick	net.minecraft.class_1069
 done	diamondShears	net.minecraft.class_1069
 done	sugarCaneRoots	net.minecraft.class_1069
