@@ -64,3 +64,20 @@ Pure logic with JUnit (`HeatMathTest`, 15 tests): fire factor, cook ticks, explo
 - (ran) Mixin is set up, see `docs/MIXINS.md`. The vanilla furnace time is now a mixin on the `AbstractCookingRecipe` constructor; the reflection reload listener is gone. The per-recipe BTW shift needed no extra code: all shifted recipes are this mod's own recipes and carry `400 << shift` from the recipe generator (unfired bricks 1600, ore chunks 3200, checked by `vanillaFurnaceRecipesTake400Ticks`).
 - (read, ran) Mortar has no item of its own in BTW: clay ball, slime ball and nether sludge (tag `btcf:mortar`) turn a loose masonry block or the loose oven into its mortared block (`MortarApplication`: right click and dispenser). 30 loose-to-mortared pairs; the loose stairs of mid and deep strata (`loose_cobbled_deepslate_stairs` etc.) are paired with the mid and deep strata stairs by inference. Properties such as facing, half and slab type are copied. GameTest `mortarTurnsLooseBlocksIntoMortaredOnes`.
 - Not done: the particle event 2274 of BTW (a slime place sound stands in), double slab and other part blocks (`brick_siding` etc.) are not mortarable in BTW either.
+
+## Round 4: refmap, vanilla-changes sweep
+- (ran) Refmap: see `docs/MIXINS.md`; `verifyMixinJar` runs in `build`. Production jar not started (EULA); SRG correctness is shown by refmap content only.
+- (read, ran) Done: tool tiers (wood 10 uses, stone 50, iron 500, diamond 1561, gold 32, speeds and damage from `data/items.json`), armor durability and enchantability, fuel values (oak 400, spruce 300, birch 500, jungle 200, blaze rod 12800, bow 50), block hardness and resistance (planks, fence gates, logs, chests, bookshelf, crafting table, jukebox, furnace, quartz, sandstone, stone and stone bricks, pistons), harvest levels (planks/gates/chests/bookshelf/stone/deepslate iron, sandstone and enchanting table diamond), wrong-tool parts (saw dust, bark, sticks, books, sand/gravel/dirt/soul sand piles, stone pieces), correct-tool stone drop `btcf:loose_cobblestone`, dirt family drop `btcf:loose_dirt`. GameTests in `VanillaChangesGameTests`, JUnit `VanillaMaterialsTest`, `VanillaFuelTest`, `VanillaBlockRulesDataTest`. Wooden planks bad-break uncertainties (axe-effective flag assumed) are inferred.
+- Skipped, with reason:
+  - Mining speed with haste/fatigue, mining exhaustion, hunger, death drops, food: core rules and food threads.
+  - Mobs, villagers, trades, spawn rules: mobs thread. Strata, structures, ores, worldgen: worldgen thread. Recipes and tags: recipes thread.
+  - Sword cobweb and plant speed: equal to vanilla 1.20.1.
+  - Non-BTW woods (acacia, dark oak, cherry...), other vanilla blocks BTW does not patch: left vanilla.
+  - Steel tool material, mattock, battle axe, diamond shears, chisel item behaviour: items thread (not a vanilla change).
+  - Bow rewrite, enchanting bookshelf count, infernal enchanter: End Game thread / not decoded.
+  - Dirt-dug-by-hand neighbour disturbance, falling loose blocks, hemp and sapling behaviours: blocks drops thread (PR 48).
+  - Mid strata and deepslate drops: Decision 4 (no mid piece item); deepslate only gets the harvest tag.
+  - Clay conditional drops (needs difficulty parameter), silk touch changes, local chat, secondary explosions, beacon respawn: separate owners or no data.
+  - Vanilla fuel for logs, wool, saplings, flowers: BTW values live in undecoded patched code (unknown).
+  - Client, UI, MCPatcher, EMI, Ears items: not ported by design.
+- Known flaky on dev (also without this branch): `hungrywildwolfhuntsapig` (failed 4 of 4 runs here, including clean dev), `skeletonwalkstoaspiderandmountsit`, and the three power tests above.

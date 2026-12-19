@@ -14,7 +14,8 @@ import net.minecraftforge.fml.common.Mod;
 public final class HeatEvents {
     private HeatEvents() {}
 
-    @SubscribeEvent
+    // setBurnTime cancels the event, so the doubling must also take cancelled events (vanilla and btcf values come from earlier listeners)
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOW, receiveCanceled = true)
     public static void onFurnaceFuel(FurnaceFuelBurnTimeEvent event) {
         // A null recipe type is our own query for the raw vanilla value (campfire, oven): leave it alone.
         if (event.getRecipeType() == null || event.getBurnTime() <= 0) return;
