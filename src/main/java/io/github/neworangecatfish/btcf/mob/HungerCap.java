@@ -23,6 +23,8 @@ public final class HungerCap {
     public boolean initialized;
     /** Hunger level whose speed modifier is currently applied, -1 = none applied yet (so a loaded animal gets it re-applied). */
     public int appliedLevel = -1;
+    /** Level last sent to clients for the skin (a hunting wild wolf shows the starving skin), -1 = none sent yet. Not saved. */
+    public int visualLevel = -1;
 
     CompoundTag save() {
         CompoundTag t = new CompoundTag();

@@ -13,7 +13,8 @@
   }
  ],
  "result": {
-  "item": "btcf:sinew_extracting_beef"
+  "item": "btcf:sinew_extracting_beef",
+  "nbt": "{Damage:599}"
  },
  "btcf": {
   "source": "CraftingRecipeList.addAlternateVanillaRecipes"

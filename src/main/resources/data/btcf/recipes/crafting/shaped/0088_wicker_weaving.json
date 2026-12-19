@@ -11,7 +11,8 @@
   }
  },
  "result": {
-  "item": "btcf:wicker_weaving"
+  "item": "btcf:wicker_weaving",
+  "nbt": "{Damage:299}"
  },
  "btcf": {
   "source": "CraftingRecipeList.addWickerRecipes"
