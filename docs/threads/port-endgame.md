@@ -100,7 +100,7 @@ Result (ran): `tools/run_gametests.sh` All 426 required tests passed, `audit_fea
 
 | BTW class | What | Where |
 | --- | --- | --- |
-| FlintAndSteelItem | One use in four starts anything; every use costs 0.01 exhaustion (times the difficulty cost multiplier) and 1 durability. The other three uses play the sound, damage the tool and are cancelled. The cooking thread's campfire lighting goes through the same right click, so it follows the rule. GameTest runs 400 uses (about 75 percent blocked). BTW also scares nearby animals on an attempt; not ported. | `endgame/NetherMisc` |
+| FlintAndSteelItem | One use in four starts anything; every use costs 0.01 exhaustion (times the difficulty cost multiplier) and 1 durability. The other three uses play the sound, damage the tool and are cancelled. The cooking thread's campfire lighting goes through the same right click, so it follows the rule. GameTest runs 400 uses (about 75 percent blocked).  | `endgame/NetherMisc` |
 | NetherrackBlockItem | Netherrack placed by an entity outside an ultra warm dimension becomes `btcf:falling_netherrack`. | `endgame/NetherMisc` |
 | SugarCaneBlockBase | No growth in the End (`CropGrowEvent.Pre`), walkers on the ground inside a cane block keep 0.8 of their horizontal speed. The 3 block height cap and age 15 growth equal vanilla. | `endgame/NetherMisc` |
 | NetherBrickBlock | Loot table `minecraft:nether_bricks` drops the loose nether brick block with the right tool, nothing otherwise (the wrong tool part is inferred). | `tools/gen_vanilla_block_rules.py` |
@@ -111,3 +111,22 @@ Result (ran): `tools/run_gametests.sh` All 426 required tests passed, `audit_fea
 | BarkItem, NetherBrickItem, NetherSludgeItem | Already done by the item spec: bark per wood with burn time 25, a plain nether brick, sludge in the mortar tag. The audit now counts them as generic classes. | `tools/audit_features.py` |
 
 Still open: `UnfiredNetherBrickItem` (places as unfired pottery subtype 7, and plays a slime sound when crafted; the unfired pottery block is not subtyped in the port), animals fleeing from flint and steel attempts, the pick efficiency level of netherrack. Needs a playtest: all sounds.
+
+## Sixth PR: wet pottery and leftovers (2026-12-19)
+
+New package `pottery` (behaviour for spec blocks, nothing re-registered). BTW read: `UnfiredPotteryBlock`, `UnfiredClayBlock`, `UnfiredNetherBrickItem`, `TurntableRecipeList`, `KilnRecipeList`.
+
+| BTW | What the port does | Where |
+| --- | --- | --- |
+| UnfiredClayBlock | `btcf:unfired_clay` needs a sturdy floor (not leaves), breaks and drops 9 clay balls when broken or when the floor goes. | `pottery/UnfiredPotteryBlock`, `tools/gen_drops.py` |
+| UnfiredPotteryBlock subtypes 0 to 4 | `unfired_crucible`, `unfired_planter` (full box), `unfired_vase` (10 wide, full height), `unfired_urn` (6 wide, 10 high), `unfired_mould` (6 wide, 2 high). Same floor rule, drop themselves. The models are plain boxes (BTW draws a hollow crucible, ribbed urn: not copied). | `pottery/PotteryRegistry` |
+| subtypes 5 to 8 | `unfired_crude_brick_placed` (wet clay brick, drops the wet brick item) and `unfired_nether_brick_placed` (drops nether sludge). They lie along X or Z like the sun-dried brick (`BrickShape`) and a turntable turns them a quarter turn. The items `unfired_brick` and `unfired_nether_brick` place them (the sun-dried `unfired_crude_brick` is the brick thread's). | `pottery/UnfiredBrickBlock` |
+| turntable chain | From the recipe generator (read, unchanged): clay block, crucible, planter, vase, urn, wet brick, gone, 8 turns each, ejecting 1, 2, 2, 2, 1, 1 clay (9 in all, a GameTest checks it). | `data/btcf/recipes/turntable` |
+| kiln | From the recipe generator: crucible, planter, vase, urn, wet brick, wet nether brick, multiplier 4. A GameTest fires an urn on the real kiln. | `data/btcf/recipes/kiln` |
+| UnfiredNetherBrickItem | Item places the block, slime sound when crafted (0.25, pitch 0.7). | `placed/CraftedSounds` |
+| FireStarterItem.notifyNearbyAnimalsOfAttempt | Every flint and steel attempt makes animals within 6 blocks flee the player (they get the player as last attacker, so the vanilla panic goal runs). BTW keeps it for 150 ticks, vanilla forgets after 100. | `endgame/NetherMisc.startleNearbyAnimals` |
+| NetherrackBlock.getEfficientToolLevel 2 | A pickaxe below tool level 2 (wood, gold, stone) digs netherrack at hand speed; the tool's speed is divided out in `PlayerEvent.BreakSpeed`. | `endgame/NetherMisc.netherrackSpeed` |
+
+(ran) Build green, 455 of 455 GameTests (7 in batch `pottery`, 2 in `endgame2`), audit, recipe and vanilla rule checks up to date. Asset generator: `tools/gen_registry.py` now writes box models and axis block states for the wet pottery (`gen_drops.UNFIRED_BOXES`, `UNFIRED_BRICKS`); the `unfired_crude_brick.png` and `unfired_brick.png` textures stay (brick and item threads use them) but the placed wet bricks use `unfired_pottery` and `nether_sludge`, as BTW does.
+
+Not done: the uncooked cake, cookies, pie and bread blocks (BTW subtypes 9 to 14, placeholders `uncooked_*_block`), a hollow crucible look. Note: a run of `gen_registry.py` also rewrites `placed_tool.json` and drops the two brick textures; restore them from git before committing (not caused by this change).

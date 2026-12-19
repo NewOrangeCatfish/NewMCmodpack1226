@@ -7,7 +7,14 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "btcf:unfired_crude_brick_placed"
+     "name": "btcf:unfired_brick",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": 1,
+       "add": false
+      }
+     ]
     }
    ],
    "conditions": [
