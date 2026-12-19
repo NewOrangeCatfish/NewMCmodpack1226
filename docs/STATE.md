@@ -264,3 +264,5 @@ Missing class rows (recipes thread, 2026-12-19): corpse eye item, floating item 
 Placed stone clusters (upper, deep, white stone) with item placement, hand pickup, turntable turn and per corner drops; `get_infused_skull` achievement now tested. 624 of 624 GameTests, build green (ran). Details in `docs/threads/port-endgame.md`.
 
 Cluster follow-up (endgame thread, 2026-12-19): deepslate cluster block (BTW mid strata), dispenser pickup of a whole cluster, one-piece conversion by hand. Details in `docs/threads/port-endgame.md`.
+
+Last missing rows (recipes thread, 2026-12-19): vanilla armor weights, bone stack 16, campfire/oven/storage renderers, 20 more class rows classified; missing rows now 5 (fat player model, bat model, vessel XP texture, stone shovel rule). Puddle test rewritten. Client code not seen in a client.

@@ -117,8 +117,32 @@ public class OvenBlockEntity extends BaseContainerBlockEntity {
         total = tag.getInt("Total");
     }
 
+    /** The input stack last sent to clients (the renderer draws the item being cooked). */
+    private ItemStack sentInput = ItemStack.EMPTY;
+
+    private void syncInput() {
+        if (level == null || level.isClientSide || ItemStack.matches(items.get(INPUT), sentInput)) return;
+        sentInput = items.get(INPUT).copy();
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        ContainerHelper.saveAllItems(tag, items);
+        return tag;
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, OvenBlockEntity be) {
-        if (level instanceof ServerLevel sl) be.tickOnce(sl, pos);
+        if (level instanceof ServerLevel sl) {
+            be.tickOnce(sl, pos);
+            be.syncInput();
+        }
     }
 
     /** One tick; public for GameTests. */

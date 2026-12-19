@@ -261,7 +261,7 @@ done	sugarCane	net.minecraft.class_197
 done	sugarCaneRoots	net.minecraft.class_197
 done	carrotCrop	net.minecraft.class_197
 done	floweringCarrotCrop	net.minecraft.class_197
-missing	structureVoid	net.minecraft.class_197
+ported-differently	structureVoid	net.minecraft.class_197
 wip	plainCandle	net.minecraft.class_197
 ported-differently	coloredCandle	net.minecraft.class_197[]
 done	infestedStone	btw.block.blocks.SilverfishBlock

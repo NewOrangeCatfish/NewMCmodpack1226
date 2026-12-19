@@ -206,7 +206,7 @@ done	BTW Blocks	tile.fcBlockSilverfishWhiteStoneBrick.name	Infested White Stone 
 done	BTW Blocks	tile.fcBlockSilverfishWhiteStoneBrickMossy.name	Infested Mossy White Stone Bricks	farming-food
 done	BTW Blocks	tile.fcBlockSilverfishWhiteStoneBrickCracked.name	Infested Cracked White Stone Bricks	farming-food
 done	BTW Blocks	tile.fcBlockSilverfishWhiteStoneBrickChiseled.name	Infested Chiseled White Stone Bricks	farming-food
-missing	BTW Blocks	tile.fcBlockClay.name	Clay Ore	materials-metals
+skip	BTW Blocks	tile.fcBlockClay.name	Clay Ore	materials-metals
 done	BTW Blocks	tile.fcBlockGrassSlab.name	Grass Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockBedroll.name	Bedroll	building-aesthetic
 done	BTW Blocks	tile.fcBlockBedrollOld.name	Old Bedroll	building-aesthetic

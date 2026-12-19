@@ -29,6 +29,7 @@
     "FishingHookMixin",
     "ItemEntityMixin",
     "EyeOfEnderAccessor",
+    "ItemAccessor",
     "MushroomBlockMixin"
   ],
   "client": [

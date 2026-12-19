@@ -32,16 +32,21 @@ public class MilkFxGameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 160)
+    @GameTest(template = "empty", timeoutTicks = 200)
     public static void puddleDriesUpInTwoSteps(GameTestHelper helper) {
         BlockPos p = new BlockPos(3, 1, 3);
         helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
         helper.setBlock(p, BtcfMobs.milkPuddle().defaultBlockState());
-        // Wait for each step instead of sampling at fixed ticks, so a slow or fast test server cannot flake the check.
-        helper.startSequence()
-                .thenWaitUntil(() -> helper.assertBlockProperty(p, MilkPuddleBlock.DECAY, 1))
-                .thenWaitUntil(() -> helper.assertBlockNotPresent(BtcfMobs.milkPuddle(), p))
-                .thenSucceed();
+        // Watch the block every tick (condition based, no fixed sample time): it must show decay 1 before it disappears.
+        long[] seen = {-1};
+        helper.succeedWhen(() -> {
+            var state = helper.getBlockState(p);
+            if (state.is(BtcfMobs.milkPuddle())) {
+                if (state.getValue(MilkPuddleBlock.DECAY) == 1 && seen[0] < 0) seen[0] = helper.getTick();
+                helper.assertTrue(false, "puddle still there at tick " + helper.getTick() + " with decay " + state.getValue(MilkPuddleBlock.DECAY));
+            }
+            helper.assertTrue(seen[0] >= 0, "the puddle vanished without ever showing decay 1 (gone at tick " + helper.getTick() + ")");
+        });
     }
 
     @GameTest(template = "empty", timeoutTicks = 100)

@@ -14,6 +14,12 @@ public final class HeatClient {
     private HeatClient() {}
 
     @SubscribeEvent
+    public static void onRenderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(HeatRegistry.CAMPFIRE_BE.get(), c -> new CampfireRenderer());
+        event.registerBlockEntityRenderer(HeatRegistry.OVEN_BE.get(), c -> new OvenRenderer());
+    }
+
+    @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             MenuScreens.register(HeatRegistry.VESSEL_MENU.get(), VesselScreen::new);
