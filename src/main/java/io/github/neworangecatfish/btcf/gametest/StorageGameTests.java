@@ -82,10 +82,10 @@ public class StorageGameTests {
         h.assertTrue(be.comparatorSignal() == 0, "empty hamper gives 0");
         for (int i = 0; i < 9; i++) be.setItem(i, new ItemStack(Items.STONE, 64));
         h.assertTrue(be.comparatorSignal() == 15, "full hamper gives 15");
-        // the menu is a one-row chest menu on the hamper itself (the mock player is no ServerPlayer, so no screen opens)
+        // the menu is BTW's 3 by 3 hamper menu on the hamper itself (the mock player is no ServerPlayer, so no screen opens)
         Player p = player(h, ItemStack.EMPTY);
         var menu = be.createMenu(1, p.getInventory(), p);
-        h.assertTrue(menu instanceof net.minecraft.world.inventory.ChestMenu m && m.getContainer() == be && m.getRowCount() == 1, "one-row menu on the hamper");
+        h.assertTrue(menu instanceof io.github.neworangecatfish.btcf.gui.HamperMenu m && m.container() == be, "3 by 3 menu on the hamper");
         h.assertTrue(HamperBlock.canOpen(h.getLevel(), h.absolutePos(AT)), "open air above: it opens");
         h.setBlock(AT.above(), Blocks.STONE);
         h.assertTrue(!HamperBlock.canOpen(h.getLevel(), h.absolutePos(AT)), "a solid block above keeps it shut");

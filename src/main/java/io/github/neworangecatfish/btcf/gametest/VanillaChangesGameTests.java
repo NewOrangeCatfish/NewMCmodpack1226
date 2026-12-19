@@ -405,4 +405,41 @@ public class VanillaChangesGameTests {
         h.assertTrue(h.getBlockState(rel.above()).is(net.minecraft.world.level.block.Blocks.OAK_LOG), "the rest of the trunk is plain log");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void burntStumpsBecomeCharredAndCharredStumpsWearOff(GameTestHelper h) {
+        var rel = new net.minecraft.core.BlockPos(1, 1, 1);
+        var chewed = io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("jungle_chewed_log");
+        var state = chewed.defaultBlockState().setValue(io.github.neworangecatfish.btcf.log.ChewedLogBlock.STUMP, true)
+                .setValue(io.github.neworangecatfish.btcf.log.ChewedLogBlock.DAMAGE, 2);
+        h.setBlock(rel, state);
+        state.onCaughtFire(h.getLevel(), h.absolutePos(rel), net.minecraft.core.Direction.UP, null);
+        var charred = io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("charred_stump");
+        var s = h.getBlockState(rel);
+        h.assertTrue(s.getBlock() == charred && s.getValue(io.github.neworangecatfish.btcf.log.CharredStumpBlock.DAMAGE) == 2, "a burnt chewed stump is a charred stump of the same damage, got " + s);
+        // an ordinary chewed log is not charred
+        h.setBlock(rel.above(), chewed.defaultBlockState());
+        chewed.defaultBlockState().onCaughtFire(h.getLevel(), h.absolutePos(rel.above()), net.minecraft.core.Direction.UP, null);
+        h.assertTrue(h.getBlockState(rel.above()).getBlock() == chewed, "only stumps char");
+        // every break takes a step until damage 3, then the stump breaks away without drops
+        h.assertTrue(breakWith(h, rel, ItemStack.EMPTY), "break 1 is a step");
+        h.assertTrue(h.getBlockState(rel).getValue(io.github.neworangecatfish.btcf.log.CharredStumpBlock.DAMAGE) == 3, "damage 3");
+        h.assertTrue(!breakWith(h, rel, new ItemStack(Items.IRON_PICKAXE)), "at damage 3 the break goes through");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void workStumpKeepsItsWoodAndChewsIntoThatWood(GameTestHelper h) {
+        var rel = new net.minecraft.core.BlockPos(1, 1, 1);
+        var stump = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "spruce_stump"));
+        h.setBlock(rel, stump);
+        h.assertTrue(breakWith(h, rel, new ItemStack(btcf("diamond_chisel"))), "diamond chisel converts the stump");
+        var s = h.getBlockState(rel);
+        h.assertTrue(s.getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("work_stump") && s.getValue(io.github.neworangecatfish.btcf.log.WorkStumpBlock.WOOD) == 1, "a spruce work stump, got " + s);
+        h.assertTrue(breakWith(h, rel, new ItemStack(btcf("iron_chisel"))), "iron chisel finishes it");
+        h.assertTrue(h.getBlockState(rel).getValue(io.github.neworangecatfish.btcf.log.WorkStumpBlock.FINISHED) && h.getBlockState(rel).getValue(io.github.neworangecatfish.btcf.log.WorkStumpBlock.WOOD) == 1, "finished, still spruce");
+        h.assertTrue(breakWith(h, rel, ItemStack.EMPTY), "hand chews it");
+        h.assertTrue(h.getBlockState(rel).getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("spruce_chewed_log"), "a spruce chewed stump, got " + h.getBlockState(rel));
+        h.succeed();
+    }
 }

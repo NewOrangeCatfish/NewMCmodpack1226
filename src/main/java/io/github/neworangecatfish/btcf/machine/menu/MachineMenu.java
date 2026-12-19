@@ -27,8 +27,9 @@ public class MachineMenu extends AbstractContainerMenu {
         this.kind = kind;
         this.container = container;
         container.startOpen(inv.player);
-        for (int i = 0; i < kind.size; i++) {
-            addSlot(new MachineSlot(container, i, kind.slotX(i), kind.slotY(i), kind.slotLimit.applyAsInt(i)));
+        int[] shown = kind.displayed();
+        for (int d = 0; d < shown.length; d++) {
+            addSlot(new MachineSlot(container, shown[d], kind.slotX(d), kind.slotY(d), kind.slotLimit.applyAsInt(shown[d])));
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
@@ -55,8 +56,8 @@ public class MachineMenu extends AbstractContainerMenu {
         if (slot != null && slot.hasItem()) {
             ItemStack stack = slot.getItem();
             moved = stack.copy();
-            if (index < kind.size) {
-                if (!moveItemStackTo(stack, kind.size, slots.size(), true)) {
+            if (index < kind.displayedCount()) {
+                if (!moveItemStackTo(stack, kind.displayedCount(), slots.size(), true)) {
                     return ItemStack.EMPTY;
                 }
             } else if (!moveItemStackTo(stack, 0, firstFilterSlot(), false)) {
@@ -71,9 +72,9 @@ public class MachineMenu extends AbstractContainerMenu {
         return moved;
     }
 
-    /** Shift-click never fills the hopper filter slot (the last one). */
+    /** Shift-click never fills the hopper filter slot (the last shown one). */
     private int firstFilterSlot() {
-        return kind == MachineMenuKind.HOPPER ? kind.size - 1 : kind.size;
+        return kind.filterMenuIndex() >= 0 ? kind.filterMenuIndex() : kind.displayedCount();
     }
 
     @Override

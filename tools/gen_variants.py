@@ -96,6 +96,9 @@ def block_variants():
     for n in ("uncooked_bread_block", "uncooked_cake_block", "uncooked_cookies_block", "uncooked_pumpkin_pie_block"):
         v.append(V(n, "unfiredPottery", ("uncooked_pastry", "uncooked_pumpkin_pie_top") if "pie" in n else "uncooked_pastry"))
 
+    # sparse mycelium: mycelium that has not grown in (BTW mycelium metadata 1); spreads onto loose dirt, grows into mycelium
+    v.append(V("sparse_mycelium", "myceliumSlab", ("minecraft:mycelium_side", "sparse_mycelium", "minecraft:dirt"), kind="full"))
+
     # companion cube slab, dirt/sand/gravel slabs the recipes name
     v.append(V("companion_slab", "dirtSlab", "minecraft:white_wool", kind="slab"))
     v.append(V("dirt_slab_packed", "dirtSlab", "packed_earth", kind="slab"))
