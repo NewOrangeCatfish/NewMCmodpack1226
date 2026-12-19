@@ -6,7 +6,9 @@
   "refmap": "btcf.refmap.json",
   "mixins": [
     "AbstractCookingRecipeMixin",
-    "SmeltingRecipeCanaryMixin"
+    "SmeltingRecipeCanaryMixin",
+    "TiersMixin",
+    "ArmorMaterialsMixin"
   ],
   "client": [],
   "injectors": {
