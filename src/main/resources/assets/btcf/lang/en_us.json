@@ -1298,5 +1298,10 @@
   "status.hunger.hungry": "Hungry",
   "status.hunger.peckish": "Peckish",
   "status.hunger.starving": "Starving",
-  "status.invalid": "Invalid"
+  "status.invalid": "Invalid",
+  "block.btcf.stone_hand_crank": "Stone Hand Crank",
+  "block.btcf.andesite_hand_crank": "Andesite Hand Crank",
+  "block.btcf.kinetic_dynamo": "Kinetic Dynamo",
+  "tooltip.btcf.dynamo.rate": "Generating %s FE/t (%s%% efficiency)",
+  "tooltip.btcf.dynamo.buffer": "Buffer %s / %s FE"
 }

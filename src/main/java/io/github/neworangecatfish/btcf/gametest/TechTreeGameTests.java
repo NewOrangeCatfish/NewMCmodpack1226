@@ -90,4 +90,64 @@ public class TechTreeGameTests {
         }
         helper.succeed();
     }
+
+    /**
+     * Without Create (the only case a headless test can run, no mod jar loads in the dev runtime): the Create side is
+     * invisible. The hand cranks and dynamo are not registered, the hopper, turntable and pulley are the plain BTW classes
+     * with the plain BTW block entities, the Create pack is not selected, and the BTW saw and hand crank recipes and the saw
+     * advancement are untouched.
+     */
+    @GameTest(template = "empty")
+    public static void createSideIsInvisibleWithoutCreate(GameTestHelper helper) {
+        if (io.github.neworangecatfish.btcf.create.CreateCompat.loaded()) {
+            helper.fail("this test is for runs without Create");
+            return;
+        }
+        for (String name : List.of("stone_hand_crank", "andesite_hand_crank", "kinetic_dynamo")) {
+            if (net.minecraftforge.registries.ForgeRegistries.BLOCKS.containsKey(new ResourceLocation(BtcfInfo.MOD_ID, name))) {
+                helper.fail(name + " is registered without Create");
+                return;
+            }
+        }
+        if (io.github.neworangecatfish.btcf.machine.MachineRegistry.TURNTABLE.get().getClass() != io.github.neworangecatfish.btcf.machine.block.TurntableBlock.class
+                || io.github.neworangecatfish.btcf.machine.MachineRegistry.HOPPER.get().getClass() != io.github.neworangecatfish.btcf.machine.block.MechanicalHopperBlock.class
+                || io.github.neworangecatfish.btcf.power.PowerRegistry.PULLEY.get().getClass() != io.github.neworangecatfish.btcf.power.PulleyBlock.class) {
+            helper.fail("a machine block is not the plain BTW class");
+            return;
+        }
+        var pos = helper.absolutePos(new net.minecraft.core.BlockPos(1, 1, 1));
+        var turntable = io.github.neworangecatfish.btcf.machine.MachineRegistry.TURNTABLE_BE.get()
+                .create(pos, io.github.neworangecatfish.btcf.machine.MachineRegistry.TURNTABLE.get().defaultBlockState());
+        var hopper = io.github.neworangecatfish.btcf.machine.MachineRegistry.HOPPER_BE.get()
+                .create(pos, io.github.neworangecatfish.btcf.machine.MachineRegistry.HOPPER.get().defaultBlockState());
+        var pulley = io.github.neworangecatfish.btcf.power.PowerRegistry.PULLEY_ENTITY_TYPE.get()
+                .create(pos, io.github.neworangecatfish.btcf.power.PowerRegistry.PULLEY.get().defaultBlockState());
+        if (!(turntable instanceof io.github.neworangecatfish.btcf.machine.entity.TurntableBlockEntity)
+                || !(hopper instanceof io.github.neworangecatfish.btcf.machine.entity.MechanicalHopperBlockEntity)
+                || !(pulley instanceof io.github.neworangecatfish.btcf.power.PulleyBlockEntity)) {
+            helper.fail("a machine block entity is not the plain BTW class: " + turntable + " " + hopper + " " + pulley);
+            return;
+        }
+        if (helper.getLevel().getServer().getPackRepository().getSelectedIds().contains(TechTreePack.CREATE_PACK_ID)) {
+            helper.fail("the Create pack is selected without Create");
+            return;
+        }
+        var recipes = helper.getLevel().getServer().getRecipeManager();
+        for (String id : List.of("crafting/shaped/0140_hand_crank", "crafting/shaped/0173_saw")) {
+            if (recipes.byKey(new ResourceLocation(BtcfInfo.MOD_ID, id)).isEmpty()) {
+                helper.fail("BTW recipe " + id + " is missing without Create");
+                return;
+            }
+        }
+        var sawAdvancement = helper.getLevel().getServer().getAdvancements().getAdvancement(new ResourceLocation(BtcfInfo.MOD_ID, "iron_age/craft_saw"));
+        if (sawAdvancement == null || !sawAdvancement.getCriteria().containsKey("unlock")) {
+            helper.fail("saw advancement missing");
+            return;
+        }
+        if (!sawAdvancement.getDisplay().getIcon().is(io.github.neworangecatfish.btcf.machine.MachineRegistry.SAW.get().asItem())) {
+            helper.fail("the saw advancement icon changed without Create");
+            return;
+        }
+        helper.succeed();
+    }
 }

@@ -72,6 +72,25 @@ repositories {
         forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
     }
+    // Create (compile only, never bundled): modmaven.dev serves the 1.20.1 builds. The jarjar'd libraries (Ponder, Flywheel,
+    // Registrate) sit inside the "all" jar and are unpacked by the extractCreateLibs task below.
+    exclusiveContent {
+        forRepository { maven { name = 'ModMaven'; url = 'https://modmaven.dev' } }
+        filter { includeGroup 'com.simibubi.create' }
+    }
+}
+
+configurations {
+    // the raw (SRG named) Create jar, only to read the libraries inside it
+    createRaw { canBeConsumed = false; canBeResolved = true }
+}
+
+// Unpacks Create's jarjar'd libraries (Ponder, Flywheel, Registrate, MixinExtras) for compile only. Their class names are all javac needs.
+tasks.register('extractCreateLibs', Sync) {
+    from(zipTree(configurations.createRaw.singleFile)) { include 'META-INF/jarjar/*.jar'; eachFile { it.path = it.name } }
+    includeEmptyDirs = false
+    into layout.buildDirectory.dir('createlibs')
+    doLast { println 'extractCreateLibs: ' + destinationDir.list().sort().join(', ') }
 }
 
 dependencies {
@@ -84,6 +103,10 @@ dependencies {
     // Not on the dev runtime classpath: JEI 15.75 needs a second mod (mezz_config) and the headless GameTest run failed
     // without it (ran). To see JEI in a dev client, put the JEI and mezz_config jars into run/mods by hand.
     compileOnly renamer.dependency('maven.modrinth:jei:8v3RFqan')
+    // Create 6.0.x for 1.20.1, compile only: btcf.create.* is the only code that touches it and loads only behind ModList.isLoaded.
+    createRaw 'com.simibubi.create:create-1.20.1:6.0.6-205:all@jar'
+    compileOnly fileTree(layout.buildDirectory.dir('createlibs')) { include '*.jar'; builtBy tasks.named('extractCreateLibs') }
+    compileOnly renamer.dependency('com.simibubi.create:create-1.20.1:6.0.6-205:all')
     // Mixin annotation processor: writes btcf.refmap.json (Mojang names to SRG names) so method-target mixins work in the built jar
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
@@ -133,6 +156,9 @@ tasks.named('processResources', ProcessResources) {
     }
     from('techtree/pack/btcf_techtree_tinkers') {
         into 'btcf_techtree_tinkers'
+    }
+    from('techtree/pack/btcf_techtree_create') {
+        into 'btcf_techtree_create'
     }
 
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {

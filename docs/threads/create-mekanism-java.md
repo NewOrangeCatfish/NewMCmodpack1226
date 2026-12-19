@@ -1,0 +1,51 @@
+# Create and Mekanism Java (thread "Build Create and Mekanism Java")
+
+Branch `claude/create-mekanism-java`, from `claude/modpack-tech-tree` (draft PR 199). Brief: `docs/handoff/techtree-java.md`, part 2. Tags: (ran) measured, (read) read from a file, (inferred) reasoning, (unknown) not checked.
+
+## What was built
+
+All Create code is in `io.github.neworangecatfish.btcf.create` (`kinetic` and `client`). btcf alone never loads it. (ran) JUnit `onlyTheCreatePackageImportsCreate` and `outsideCodeReachesCreateOnlyThroughTheTwoEntryClasses` fail if code outside `create/` names a Create class; GameTest `createSideIsInvisibleWithoutCreate` checks the plain BTW classes, no Create blocks, no Create pack.
+
+| Piece | Where | Behaviour |
+| --- | --- | --- |
+| Stone Hand Crank `btcf:stone_hand_crank` | `BtcfCrankBlock` (a Create `HandCrankBlock`), `BtcfCrankBlockEntity` | 16 RPM, capacity 4 per RPM (64 SU), food exhaustion 0.5 (BTW wiki). Recipe is the BTW hand crank recipe (2 sticks, gear, 2 stone bricks). |
+| Andesite Hand Crank `btcf:andesite_hand_crank` | same classes | 32 RPM, capacity 8 per RPM (256 SU), Create's hunger cost. Recipe is Create's (3 planks, andesite alloy). |
+| Kinetic Dynamo `btcf:kinetic_dynamo` | `KineticDynamoBlock`, `KineticDynamoBlockEntity` | Encased-shaft style block, impact 4 per RPM. Forge Energy out = SU x efficiency x 0.4. Default 20 percent, config `btcf-create.toml` `dynamo-efficiency-percent` 5 to 50. 64 RPM = 256 SU = 20.5 FE a tick = one basic Mekanism machine (0.4 is Mekanism's J to FE). Buffer 4000 FE, pushes to all 6 neighbours, output only. Recipe: brass casing, shaft, electron tube and a second `btcf:energy_core_blueprint` (needs Mekanism too, the blueprint recipe is Mekanism gated). |
+| BTW hopper, turntable, pulley on Create | `KineticHopperBlock`, `KineticTurntableBlock`, `KineticPulleyBlock`, hosts `HopperHost`, `TurntableHost`, `PulleyHost` | Same ids and recipes. Registries (`MachineRegistry`, `PowerRegistry`) build the Create variant when Create is loaded. Turntable takes a shaft from below. Hopper and pulley take a shaft through either horizontal pair (new `axis` state, set when placed). On at 4 RPM or more, off when stopped or overstressed. Impact per RPM: turntable 1, hopper 2, pulley 4. BTW axles and BTW hand cranks no longer drive these three. |
+| BTW saw out | `btcf_techtree_create` pack | Recipe `btcf:crafting/shaped/0173_saw` off, saw hidden from the creative tab. Advancement `btcf:iron_age/craft_saw` now watches `create:mechanical_saw` (children keep their `requires`). The block and item stay registered (placed saws, the stoked crucible melting a saw, villager trade). |
+| BTW hand crank recipe off | same pack | The stone hand crank has that recipe now. `btcf:hand_crank` stays registered for old worlds and still powers BTW bellows and vessels. Advancement `craft_hand_crank` accepts either crank. Create's own hand crank recipe is off (the andesite crank replaces it). |
+
+## How the hosted machines work (read before touching them)
+
+The BTW machines keep their tested block entities (`TurntableBlockEntity`, `MechanicalHopperBlockEntity`, `PulleyBlockEntity`). Create needs a block entity that extends its `KineticBlockEntity`, so `KineticHostBlockEntity` extends that and carries the BTW entity as `inner`: it forwards level, block state, the server tick, save and load (the inner tag is merged into the host tag, so a world moves between "with Create" and "without Create" with its contents) and capabilities. The inner entity is never added to the level. Code that looked for the BTW entity at a position now goes through `BlockEntityHost.unwrap` (hopper block, pulley block, moving platform, hopper chaining). Power: `power.ExternalPowered` is a new interface, `power.MechPower.isPowered` asks it first, so the existing POWERED state, scheduled ticks and `PoweredEntityBlock` need no change. The host asks the block to re-read power in `onSpeedChanged`. The BE type registry ids (`btcf:turntable`, `btcf:hopper`, `btcf:pulley`) are the same with and without Create, only the factory differs.
+
+## Build
+
+`build.gradle`: Create 6.0.6-205 from modmaven.dev, `compileOnly` through the renamer (the jar is SRG named), plus the libraries inside its jar (Flywheel, Ponder, Registrate) unpacked by the `extractCreateLibs` task. The pack uses Create 6.0.8 (Modrinth), modmaven's newest 1.20.1 build is 6.0.6, so the code was compiled against 6.0.6 and the Kinetic API is unchanged between patch releases (unknown, not diffed). `mods.toml` has an optional dependency `create [6.0,7)`, ordered after Create. Create's licence is custom, so it is never bundled.
+
+## Evidence
+
+- (ran) `./gradlew build` green with 384 JUnit tests (23 new in `CreateNumbersTest`, `CreatePackTest`), `verifyMixinJar` ok, `tools/run_gametests.sh` "All 749 required tests passed" (no Create on the runtime classpath).
+- (ran) The Create classes compile against the real Create 6.0.6 classes (every override and the Flywheel visual calls resolve).
+- (unknown) **Nothing ran with Create loaded.** Create's mixins fail in our dev runtime (ran earlier), so class loading, registration with Create present, the host save format, shaft connections, rendering, stress numbers and the recipes are untested. Everything here is `needs-playtest`.
+
+## Owner playtest list (Forge 1.20.1, btcf jar plus Create 6.0.8, optionally Mekanism)
+
+1. The game starts and btcf shows no errors in `latest.log` (class loading of the Kinetic classes, the three registry swaps).
+2. Craft and place a stone hand crank (BTW recipe) next to a shaft. Click it: network turns at 16 RPM. Hunger drops by 0.5 per click. Look at the handle and shaft rendering.
+3. Andesite hand crank: 32 RPM, Create's hunger.
+4. Turntable on top of a shaft end (shaft pointing up into it): spins at 4 RPM or more, turns a block above, switch still cycles on a right click, clay turntable recipe still works. Hopper: place with a shaft on a side, filter slot menu opens, items fall out while turning, vanilla hopper above and below still hands items on. Pulley: rope slots open, platform rises when turning and sinks when stopped.
+5. Overstress: put a pulley (impact 4) on a stone crank (capacity 4) with a hopper: the network overstresses and the machines stop.
+6. Dynamo: goggles show FE rate and buffer, a Mekanism machine next to it runs at 64 RPM. Change the config efficiency and check the rate.
+7. Craft the saw advancement with `create:mechanical_saw`; the BTW saw recipe is gone and the saw is missing from the creative tab; the saw advancement children (chest, hopper, turntable) still unlock.
+8. Remove Create and load the same world: hoppers, turntables and pulleys come back as plain BTW machines with their contents.
+
+## Not done, and choices to confirm
+
+- The three hosted machines show no rotating shaft of their own (the BTW models are kept). Add a half-shaft renderer if wanted.
+- No wrench rotation support for the hopper and pulley axis, no Create goggle stats for them beyond Create's default.
+- Hand crank sound is off for our cranks. Mineable tags for the new blocks are not added (they break by hand).
+- The BTW axle network still exists for bellows, vessels and the other BTW machines. Converting those is a separate decision.
+- Villagers can still sell a BTW saw (trade data), it still works if placed.
+- Mekanism: no Java needed beyond the dynamo (FE is Mekanism's native input). The blueprint gate, infuser recipe and advancements are the tech tree pack from before.
+- Tech tree work is not merged into `dev` without the owner's approval.

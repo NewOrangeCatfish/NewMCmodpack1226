@@ -15,6 +15,8 @@ Facts already found: stone is `tconstruct:rock#stone` (variants use `#`), flint 
 
 ## Thread 2: Create and Mekanism
 
+Done on branch `claude/create-mekanism-java` (items 1 to 3 and the saw part of 2; `docs/threads/create-mekanism-java.md`). Playtest pending.
+
 1. **Hand cranks**: two items, "Stone Hand Crank" (BTW recipe, the existing `btcf:hand_crank` recipe) and "Andesite Hand Crank" (Create's). Different RPM and stress units. A Create kinetic block entity. The owner dropped the BTW-wind-to-SU coupler: Create's own windmill and water wheel are the power, with the BTW-themed recipes already in the pack (water wheel with rope, windmill bearing with a BTW gear, belt and sail with hemp).
 2. **Move BTW machines onto Create** (owner answered yes): hopper, turntable and pulley. The saw and mill stone recipes are already mirrored to `create:cutting` and `create:milling` (55 and 19 files). The BTW saw is removed when Create is loaded only after the BTW achievement `CRAFT_SAW` (it unlocks planks) is rewired to the Create saw.
 3. **Kinetic dynamo**: SU in, Forge Energy out, default efficiency 20 percent (config 5 to 50). One water wheel (about 256 SU) should run one basic Mekanism machine (about 20 FE per tick). The Energy Core Blueprint (`btcf:energy_core_blueprint`, already registered, recipe in the pack) is consumed by the metallurgic infuser recipe. The owner wants a second blueprint in the dynamo recipe, and Mekanism ores left as they are.
