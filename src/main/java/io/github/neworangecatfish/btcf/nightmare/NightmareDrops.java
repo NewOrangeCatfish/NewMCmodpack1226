@@ -45,6 +45,35 @@ public final class NightmareDrops {
         return looting > 0 ? n + random.nextInt(looting + 1) : n;
     }
 
+    /** Ender Flesh one eclipsed Shadow Zombie gives: up to 2 rolls (plus looting), each kept two times in three. */
+    public static int enderFleshCount(RandomSource random, int looting) {
+        int rolls = random.nextInt(3);
+        if (looting > 0) {
+            rolls += random.nextInt(looting + 1);
+        }
+        int n = 0;
+        for (int i = 0; i < rolls; i++) {
+            if (random.nextInt(3) != 0) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    /** Darksun fragments one eclipsed Shadow Zombie gives: 1 in 8 per looting roll, and a coin flip stops after a hit. */
+    public static int darksunCount(RandomSource random, int looting) {
+        int n = 0;
+        for (int i = 0; i < looting * 2 + 1; i++) {
+            if (random.nextInt(8) == 0) {
+                n++;
+                if (random.nextBoolean()) {
+                    break;
+                }
+            }
+        }
+        return n;
+    }
+
     @SubscribeEvent
     public static void onDrops(LivingDropsEvent e) {
         Entity mob = e.getEntity();
@@ -55,6 +84,16 @@ public final class NightmareDrops {
             int n = bloodOrbCount(mob, mob.level().random, e.getLootingLevel());
             if (n > 0) {
                 e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(), new ItemStack(NightmareItems.BLOOD_ORB.get(), n)));
+            }
+        }
+        if (mob instanceof io.github.neworangecatfish.btcf.mob.ShadowZombie sz && NightmareMobs.isEclipsed(sz)) {
+            int flesh = enderFleshCount(mob.level().random, e.getLootingLevel());
+            int sun = darksunCount(mob.level().random, e.getLootingLevel());
+            if (flesh > 0) {
+                e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(), new ItemStack(NightmareItems.CHARRED_FLESH.get(), flesh)));
+            }
+            if (sun > 0) {
+                e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(), new ItemStack(NightmareItems.DARKSUN_FRAGMENT.get(), sun)));
             }
         }
         if (mob instanceof ObsidianCreeper) {

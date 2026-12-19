@@ -1052,4 +1052,61 @@ public class NightmareGameTests {
         helper.assertTrue(!io.github.neworangecatfish.btcf.nightmare.EndRules.huntsPlayer(p), "spectacles: left alone");
         helper.succeed();
     }
+
+    private static java.util.List<net.minecraft.world.item.ItemStack> contents(net.minecraft.world.item.Item... items) {
+        java.util.List<net.minecraft.world.item.ItemStack> l = new java.util.ArrayList<>();
+        for (net.minecraft.world.item.Item i : items) {
+            l.add(new net.minecraft.world.item.ItemStack(i));
+        }
+        return l;
+    }
+
+    @GameTest(template = "empty")
+    public static void nightmareChangesThreeCrucibleRecipes(GameTestHelper helper) {
+        var slag = io.github.neworangecatfish.btcf.registry.BtcfItems.get("ender_slag");
+        var flux = io.github.neworangecatfish.btcf.registry.BtcfItems.get("soul_flux");
+        var urn = io.github.neworangecatfish.btcf.registry.BtcfItems.get("soul_urn");
+        var dust = io.github.neworangecatfish.btcf.registry.BtcfItems.get("coal_dust");
+        var ocular = io.github.neworangecatfish.btcf.registry.BtcfItems.get("ocular_of_ender");
+        var spectacles = io.github.neworangecatfish.btcf.registry.BtcfItems.get("ender_spectacles");
+        var steel = io.github.neworangecatfish.btcf.registry.BtcfItems.get("soulforged_steel_ingot");
+        var sys = io.github.neworangecatfish.btcf.recipe.BulkSystem.STOKED_CRUCIBLE;
+        var level = helper.getLevel();
+        var fluxSet = contents(net.minecraft.world.item.Items.IRON_INGOT, dust, urn, flux);
+        var slagSet = contents(net.minecraft.world.item.Items.IRON_INGOT, dust, urn, slag);
+        // BTW: flux makes steel, slag does not, ocular 5 nuggets, spectacles 11
+        NightmareState.forceEnabled(false);
+        helper.assertTrue(io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes.findVessel(level, sys, fluxSet).isPresent(), "BTW: flux makes steel");
+        helper.assertTrue(io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes.findVessel(level, sys, slagSet).isEmpty(), "BTW: slag does not make steel");
+        var o = io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes.findVessel(level, sys, contents(ocular)).orElseThrow();
+        helper.assertTrue(o.outputs().get(0).getCount() == 5, "BTW ocular melts to 5 nuggets");
+        // Nightmare
+        NightmareState.forceEnabled(true);
+        helper.assertTrue(io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes.findVessel(level, sys, fluxSet).isEmpty(), "Nightmare: flux no longer makes steel");
+        var st = io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes.findVessel(level, sys, slagSet);
+        helper.assertTrue(st.isPresent() && st.get().outputs().get(0).getItem() == steel, "Nightmare: slag makes steel");
+        o = io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes.findVessel(level, sys, contents(ocular)).orElseThrow();
+        helper.assertTrue(o.outputs().get(0).getCount() == 3, "Nightmare ocular melts to 3 nuggets");
+        var sp = io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes.findVessel(level, sys, contents(spectacles)).orElseThrow();
+        helper.assertTrue(sp.outputs().get(0).getCount() == 5, "Nightmare spectacles melt to 5 nuggets");
+        NightmareState.forceEnabled(null);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void eclipseDropCountsStayInRange(GameTestHelper helper) {
+        net.minecraft.util.RandomSource r = net.minecraft.util.RandomSource.create(7);
+        int most = 0;
+        for (int i = 0; i < 400; i++) {
+            int f = io.github.neworangecatfish.btcf.nightmare.NightmareDrops.enderFleshCount(r, 0);
+            helper.assertTrue(f >= 0 && f <= 2, "ender flesh 0..2 without looting, got " + f);
+            most = Math.max(most, f);
+            int fl = io.github.neworangecatfish.btcf.nightmare.NightmareDrops.enderFleshCount(r, 2);
+            helper.assertTrue(fl >= 0 && fl <= 4, "ender flesh 0..4 with looting 2, got " + fl);
+            int d = io.github.neworangecatfish.btcf.nightmare.NightmareDrops.darksunCount(r, 0);
+            helper.assertTrue(d >= 0 && d <= 1, "darksun 0..1 without looting, got " + d);
+        }
+        helper.assertTrue(most == 2, "the top roll shows up in 400 tries");
+        helper.succeed();
+    }
 }

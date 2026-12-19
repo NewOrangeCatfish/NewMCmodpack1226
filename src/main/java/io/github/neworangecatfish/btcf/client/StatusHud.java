@@ -34,6 +34,11 @@ public final class StatusHud {
     private static volatile int stage;
     private static volatile boolean bloodMoon;
 
+    /** Whether the server this client is on runs Nightmare Mode (synced by the HUD packet, so it works on remote servers). */
+    public static boolean nightmareOn() {
+        return nightmare;
+    }
+
     public static void setNightmare(boolean on, int st, boolean blood) {
         nightmare = on;
         stage = st;
