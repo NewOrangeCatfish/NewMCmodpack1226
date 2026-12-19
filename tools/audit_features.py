@@ -550,6 +550,7 @@ CLASS_RULES = [
 # BTW tile entity and container classes whose counterpart exists under another name: BTW class -> (our class, owner).
 # Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
 PORTED_AS = {
+    "btw.item.items.FishingRodItemBaited": ("BaitedHooks", "fishing", "ported-differently", "a mixin on FishingHook plus event handlers; the rod itself is a FishingRodItem"),
     "btw.block.blocks.SnowCoverBlock": ("SnowRework", "blocks", "ported-differently", "vanilla snow layers with a mixin (SnowLayerBlockMixin): melts one layer at a time, piles up to 8 layers with the steepness limit; deep snow slows, shovel peels a layer (SnowEvents). Collision boxes on resting ground cover and fire spread are not ported"),
     "btw.block.blocks.GourdBlock": ("GourdBlock", "blocks"),
     "btw.block.blocks.MelonBlock": ("MelonFall", "blocks", "ported-differently", "the vanilla melon block falls through MelonFall (events) and a FallingBlockEntity mixin runs the gourd landing rule; arrows burst it (GourdEvents)"),
