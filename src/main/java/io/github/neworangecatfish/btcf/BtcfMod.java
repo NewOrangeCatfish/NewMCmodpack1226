@@ -41,6 +41,7 @@ public class BtcfMod {
         io.github.neworangecatfish.btcf.flora.FloraSetup.init(); // saplings, flaming ladder
         io.github.neworangecatfish.btcf.log.LogChewing.register(); // chewed logs, log spikes, work stump
         io.github.neworangecatfish.btcf.brick.BrickRegistry.register(bus); // sun-baked bricks (placed crude and fired brick blocks)
+        io.github.neworangecatfish.btcf.placedtool.PlacedToolRegistry.register(bus); // placed tool block, block entity, tool_placed event
         io.github.neworangecatfish.btcf.item.ToolRegistry.register(); // steel tools, bows, special arrows, shears
         EndgameRegistry.register(bus); // before BtcfRegistries: installs the block and item override hooks
         BtcfRegistries.register(bus); // BTW blocks and items from the spec (registry package)

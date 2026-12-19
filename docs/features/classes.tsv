@@ -176,7 +176,7 @@ missing	btw.block.blocks	PillarBlock	building-aesthetic
 done	btw.block.blocks	PistonShovelBlock	machines-processing
 wip	btw.block.blocks	PlacedShaftBlock	other
 wip	btw.block.blocks	PlacedStoneBlock	building-aesthetic
-wip	btw.block.blocks	PlacedToolBlock	other
+done	btw.block.blocks	PlacedToolBlock	other
 wip	btw.block.blocks	PlanterBlock	other
 missing	btw.block.blocks	PlanterBlockBase	other
 done	btw.block.blocks	PlanterBlockSoil	other

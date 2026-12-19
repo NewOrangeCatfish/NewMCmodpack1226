@@ -19,7 +19,7 @@ needs-playtest	Achievements	achievement.btw.craft_wool_knit	Soft and Warm	Put th
 needs-playtest	Achievements	achievement.btw.equip_wool_armor	Getting Out of the Cold	Wear some clothes made from Wool Knit
 done	Achievements	achievement.btw.craft_sharp_stone	Sharpen Your Stone	Obtain a Sharp Stone
 done	Achievements	achievement.btw.find_string	A Sticky Situation	Get some String from a Spider
-wip	Achievements	achievement.btw.place_tool	Stickin It In	Place a tool in a suitable block to store it by using ctrl right click
+needs-playtest	Achievements	achievement.btw.place_tool	Stickin It In	Place a tool in a suitable block to store it by using ctrl right click
 done	Achievements	achievement.btw.craft_bedroll	A Good Nights' Rest	Obtain a Bedroll to pass the time at night
 done	Achievements	achievement.btw.craft_stone_shovel	Everyday I'm Shovelin'	Obtain a Stone Shovel
 done	Achievements	achievement.btw.craft_wet_bricks	Moulding the Future	Mould a clay ball into a crude clay brick
@@ -66,7 +66,7 @@ done	Iron Age Tab	achievement.btw.craft_chest	Look At All That Space	Obtain a Ch
 done	Iron Age Tab	achievement.btw.find_creeper_oysters	Deez Nuts	Snip an Oyster off a Creeper
 done	Iron Age Tab	achievement.btw.find_diamonds	Diamonds!	Mine some Diamonds
 done	Iron Age Tab	achievement.btw.craft_diamond_ingot	Shiny!	Obtain a Diamond Ingot
-wip	Iron Age Tab	achievement.btw.listen_to_music	Time to Raise Hell	Listen to a music disc
+needs-playtest	Iron Age Tab	achievement.btw.listen_to_music	Time to Raise Hell	Listen to a music disc
 skip	Iron Age Tab	achievement.btw.craft_diamond_pick	Digging Deep	Obtain a Diamond Pickaxe
 needs-playtest	Iron Age Tab	achievement.btw.equip_diamond_armor	Cover Me With Diamonds	Equip a piece of Diamond Armor
 done	Iron Age Tab	achievement.btw.find_obsidian	Ice Bucket Challenge	Obtain a block of Obsidian
