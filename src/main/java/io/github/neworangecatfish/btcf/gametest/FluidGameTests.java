@@ -33,12 +33,24 @@ public class FluidGameTests {
         stack.useOn(new UseOnContext(h.getLevel(), p, InteractionHand.MAIN_HAND, stack, hit));
     }
 
+    /** Stone floor and a wall around a 3x3 pit, so cement cannot run into the neighbouring test areas. */
+    private static void pit(GameTestHelper h) {
+        for (int x = 0; x <= 4; x++) {
+            for (int z = 0; z <= 4; z++) {
+                h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+                if (x == 0 || x == 4 || z == 0 || z == 4) {
+                    for (int y = 2; y <= 6; y++) h.setBlock(new BlockPos(x, y, z), Blocks.STONE);
+                }
+            }
+        }
+    }
+
     /** The bucket pours a source on the floor, leaves an empty bucket; the cement then spreads to the sides and dries to stone. */
-    @GameTest(template = ARENA, timeoutTicks = 900)
+    @GameTest(batch = "fluids", template = ARENA, timeoutTicks = 900)
     public static void cementSpreadsAndDriesToStone(GameTestHelper h) {
         BlockPos floor = new BlockPos(2, 1, 2);
         BlockPos source = floor.above();
-        for (int x = 0; x <= 4; x++) for (int z = 0; z <= 4; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        pit(h);
         Player p = h.makeMockPlayer();
         use(h, p, new ItemStack(BtcfItems.get("cement_bucket")), floor);
         h.assertBlock(source, b -> b == BtcfBlocks.get("cement"), "cement source is placed");
@@ -54,10 +66,10 @@ public class FluidGameTests {
     }
 
     /** With open air below, cement pours down. */
-    @GameTest(template = ARENA, timeoutTicks = 200)
+    @GameTest(batch = "fluids", template = ARENA, timeoutTicks = 200)
     public static void cementPoursDown(GameTestHelper h) {
         BlockPos top = new BlockPos(2, 3, 2);
-        h.setBlock(new BlockPos(2, 1, 2), Blocks.STONE);
+        pit(h);
         h.setBlock(top, ((CementBlock) BtcfBlocks.get("cement")).source());
         h.startSequence()
                 .thenWaitUntil(() -> h.assertBlock(top.below(), b -> b == BtcfBlocks.get("cement"), "cement flows into the air below"))
@@ -65,7 +77,7 @@ public class FluidGameTests {
     }
 
     /** Pouring chocolate milk makes the fluid; the bucket becomes empty. */
-    @GameTest(template = ARENA)
+    @GameTest(batch = "fluids", template = ARENA)
     public static void chocolateMilkBucketPoursFluid(GameTestHelper h) {
         BlockPos floor = new BlockPos(2, 1, 2);
         h.setBlock(floor, Blocks.STONE);
@@ -78,7 +90,7 @@ public class FluidGameTests {
     }
 
     /** Milk fluid blocks exist for the mobs thread (cow squirting, dispensers) and flow. */
-    @GameTest(template = ARENA, timeoutTicks = 100)
+    @GameTest(batch = "fluids", template = ARENA, timeoutTicks = 100)
     public static void milkFluidFlows(GameTestHelper h) {
         BlockPos at = new BlockPos(2, 1, 2);
         h.setBlock(new BlockPos(2, 0, 2), Blocks.STONE);
