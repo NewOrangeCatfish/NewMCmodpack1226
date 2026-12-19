@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.snow;
 
+import io.github.neworangecatfish.btcf.misc.BuildPermission;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -44,6 +45,7 @@ public final class SnowEvents {
         BlockPos pos = event.getPos();
         BlockState s = level.getBlockState(pos);
         if (!s.is(Blocks.SNOW)) return;
+        if (!BuildPermission.mayUse(player, pos, event.getFace(), stack)) return;
         if (!level.isClientSide) {
             int layers = s.getValue(SnowLayerBlock.LAYERS);
             if (layers > 1) level.setBlockAndUpdate(pos, s.setValue(SnowLayerBlock.LAYERS, layers - 1));

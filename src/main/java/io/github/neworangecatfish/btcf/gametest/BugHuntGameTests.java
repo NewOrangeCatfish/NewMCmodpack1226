@@ -233,4 +233,43 @@ public class BugHuntGameTests {
         h.assertTrue(table != net.minecraft.world.level.storage.loot.LootTable.EMPTY, "beacon has a loot table");
         h.succeed();
     }
+
+    // ---- batch 2 ----
+
+    @GameTest(template = "empty", batch = BATCH)
+    public static void adventureAndSpectatorPlayersMayNotUseItemsOnBlocks(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        BlockPos pos = h.absolutePos(new BlockPos(2, 1, 2));
+        ItemStack stack = new ItemStack(Items.POTATO);
+        h.assertTrue(io.github.neworangecatfish.btcf.misc.BuildPermission.mayUse(p, pos, net.minecraft.core.Direction.UP, stack), "survival may");
+        p.setGameMode(GameType.ADVENTURE);
+        h.assertFalse(io.github.neworangecatfish.btcf.misc.BuildPermission.mayUse(p, pos, net.minecraft.core.Direction.UP, stack), "adventure may not");
+        p.setGameMode(GameType.SPECTATOR);
+        h.assertFalse(io.github.neworangecatfish.btcf.misc.BuildPermission.mayUse(p, pos, net.minecraft.core.Direction.UP, stack), "spectator may not");
+        finish(h, p);
+    }
+
+    @GameTest(template = "empty", batch = BATCH)
+    public static void litDynamiteSendsItsFuseToTheClient(GameTestHelper h) {
+        var d = new io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity(h.getLevel(), h.absoluteVec(new Vec3(2.5, 3, 2.5)).x,
+                h.absoluteVec(new Vec3(2.5, 3, 2.5)).y, h.absoluteVec(new Vec3(2.5, 3, 2.5)).z);
+        d.light();
+        h.getLevel().addFreshEntity(d);
+        h.runAfterDelay(5, () -> {
+            h.assertTrue(d.isLit() && d.syncedFuse() == d.fuse() && d.fuse() < 100, "synced fuse " + d.syncedFuse() + " matches " + d.fuse());
+            d.discard();
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH)
+    public static void knitWoolFollowsBtwDyeOrder(GameTestHelper h) {
+        // BTW numbers wool pieces and knit wool in dye order (0 black ... 15 white): the loom turns knit 0 into carpet 15 (black)
+        Item knit = ForgeRegistries.ITEMS.getValue(new ResourceLocation(BtcfInfo.MOD_ID, "black_knit_wool"));
+        var found = io.github.neworangecatfish.btcf.recipe.BtcfRecipes.findBulk(h.getLevel(), io.github.neworangecatfish.btcf.recipe.BulkSystem.LOOM,
+                List.of(new ItemStack(knit, 2)));
+        boolean ok = found.isPresent() && found.get().outputs().stream().anyMatch(o -> o.is(Items.BLACK_CARPET));
+        h.assertTrue(ok, "black knit wool looms into a black carpet");
+        h.succeed();
+    }
 }

@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 33,
+ "inputs": [
+  {
+   "tag": "btcf:dyes/brown"
+  },
+  {
+   "item": "btcf:white_wool_piece",
+   "count": 32
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:brown_wool_piece",
+   "count": 32
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

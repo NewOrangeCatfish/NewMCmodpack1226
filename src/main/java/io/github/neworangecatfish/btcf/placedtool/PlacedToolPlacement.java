@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.placedtool;
 
+import io.github.neworangecatfish.btcf.misc.BuildPermission;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi;
 import io.github.neworangecatfish.btcf.item.ChiselItem;
@@ -36,6 +37,7 @@ public final class PlacedToolPlacement {
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
         if (!player.isShiftKeyDown() || !isPlaceable(stack) || event.getFace() == null) return;
+        if (!BuildPermission.mayUse(player, event.getPos(), event.getFace(), stack)) return;
         InteractionResult r = place(player, stack, event.getLevel(), event.getPos(), event.getFace());
         if (r.consumesAction()) {
             event.setCancellationResult(r);

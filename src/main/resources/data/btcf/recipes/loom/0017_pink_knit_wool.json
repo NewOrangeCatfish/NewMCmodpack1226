@@ -1,0 +1,17 @@
+{
+ "type": "btcf:loom",
+ "order": 17,
+ "inputs": [
+  {
+   "item": "btcf:pink_wool_piece"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:pink_knit_wool"
+  }
+ ],
+ "btcf": {
+  "source": "LoomRecipeList.addRecipes"
+ }
+}

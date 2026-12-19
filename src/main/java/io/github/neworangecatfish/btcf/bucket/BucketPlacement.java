@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.bucket;
 
+import io.github.neworangecatfish.btcf.misc.BuildPermission;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -31,6 +32,7 @@ public final class BucketPlacement {
 
     @SubscribeEvent
     public static void onRightClick(PlayerInteractEvent.RightClickBlock event) {
+        if (contentOf(event.getItemStack()) != null && !BuildPermission.mayUse(event.getEntity(), event.getPos(), event.getFace(), event.getItemStack())) return;
         InteractionResult r = handle(event.getEntity(), event.getHand(), event.getItemStack(), event.getHitVec());
         if (r.consumesAction()) {
             event.setCancellationResult(r);
