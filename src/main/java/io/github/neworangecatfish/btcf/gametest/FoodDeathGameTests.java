@@ -123,6 +123,22 @@ public class FoodDeathGameTests {
     }
 
     @GameTest(template = "empty", batch = "food")
+    public static void drinkableBucketsGiveTheirPointsWithoutTimesThree(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        BtcfPlayerData d = BtcfPlayerData.get(p);
+        d.hunger.setFood(10);
+        d.hunger.setSaturation(0f);
+        ItemStack choc = new ItemStack(item("btcf:milk_chocolate_bucket"));
+        ItemStack left = choc.getItem().finishUsingItem(choc, h.getLevel(), p);
+        h.assertTrue(left.is(Items.BUCKET), "an empty bucket is left");
+        h.assertTrue(d.hunger.food() == 19, "chocolate milk 9 points (was 27), got " + d.hunger.food());
+        ItemStack milk = new ItemStack(Items.MILK_BUCKET);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingEntityUseItemEvent.Finish(p, milk, 0, new ItemStack(Items.BUCKET)));
+        h.assertTrue(d.hunger.food() == 25, "milk 6 points, got " + d.hunger.food());
+        finish(h, p);
+    }
+
+    @GameTest(template = "empty", batch = "food")
     public static void eatingTableFoodGivesItsPoints(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         BtcfPlayerData d = BtcfPlayerData.get(p);

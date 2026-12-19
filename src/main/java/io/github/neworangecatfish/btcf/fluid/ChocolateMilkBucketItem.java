@@ -60,7 +60,7 @@ public class ChocolateMilkBucketItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (!level.isClientSide) {
             entity.removeAllEffects();
-            if (entity instanceof Player p) p.getFoodData().eat(9, 0.25F);
+            if (entity instanceof Player p) FoodRules.drink(p, FoodRules.CHOCOLATE_MILK_POINTS, FoodRules.DRINK_SATURATION);
         }
         if (entity instanceof Player p && p.getAbilities().instabuild) return stack;
         return new ItemStack(Items.BUCKET);
