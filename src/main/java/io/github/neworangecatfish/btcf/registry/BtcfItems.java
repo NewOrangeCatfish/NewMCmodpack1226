@@ -25,9 +25,15 @@ import java.util.Map;
 public final class BtcfItems {
     private static final Map<String, RegistryObject<Item>> ITEMS = new LinkedHashMap<>();
     private static final Map<String, Integer> BURN_TIMES = new HashMap<>();
+    private static final Map<String, java.util.function.Function<Item.Properties, Item>> OVERRIDES = new HashMap<>();
     private static boolean done;
 
     private BtcfItems() {}
+
+    /** Replace the Item class of one spec item (same idea as {@link BtcfBlocks#overrideFactory}); call from the mod constructor. */
+    public static void overrideFactory(String name, java.util.function.Function<Item.Properties, Item> factory) {
+        OVERRIDES.put(name, factory);
+    }
 
     static synchronized void init() {
         if (done) return;
@@ -78,6 +84,8 @@ public final class BtcfItems {
     }
 
     private static Item create(ItemSpec i) {
+        var o = OVERRIDES.get(i.name);
+        if (o != null) return o.apply(props(i, 0));
         return switch (i.kind) {
             case "block_item" -> blockItem(i.block, props(i, 0));
             case "food" -> new Item(food(i));

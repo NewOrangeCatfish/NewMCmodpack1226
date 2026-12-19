@@ -1,0 +1,172 @@
+package io.github.neworangecatfish.btcf.gametest;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.farm.BtcfCropBlock;
+import io.github.neworangecatfish.btcf.farm.BtcfFarmlandBlock;
+import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.registries.ForgeRegistries;
+
+/** Farmland, crops (wheat, hemp), seeds drops and falling loose blocks. Headless: `tools/run_gametests.sh`. */
+@GameTestHolder(BtcfInfo.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class FarmGameTests {
+    private static final BlockPos SOIL = new BlockPos(2, 1, 2);
+    private static final BlockPos CROP = SOIL.above();
+
+    private static BlockState wetFarmland() {
+        return BtcfBlocks.get("farmland").defaultBlockState().setValue(BtcfFarmlandBlock.HYDRATED, true);
+    }
+
+    private static void floor(GameTestHelper h) {
+        h.setBlock(SOIL.below(), Blocks.STONE); // loose dirt falls when nothing holds it
+        // sky light depends on the time of day the server last computed, so light the crop with a block instead
+        h.setBlock(CROP.east(), Blocks.LIGHT.defaultBlockState());
+    }
+
+    private static void tick(GameTestHelper h, BlockPos rel, int times) {
+        ServerLevel level = h.getLevel();
+        BlockPos abs = h.absolutePos(rel);
+        for (int i = 0; i < times; i++) {
+            BlockState st = level.getBlockState(abs);
+            st.randomTick(level, abs, level.random);
+        }
+    }
+
+    private static int drops(GameTestHelper h, BlockState st, String item) {
+        int n = 0;
+        for (ItemStack d : Block.getDrops(st, h.getLevel(), h.absolutePos(BlockPos.ZERO), null, null, ItemStack.EMPTY)) {
+            var key = ForgeRegistries.ITEMS.getKey(d.getItem());
+            if (key != null && key.toString().equals(item)) n += d.getCount();
+        }
+        return n;
+    }
+
+    @GameTest(template = "empty")
+    public static void wheatGrowsOncePerDayOnWetFarmland(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        long oldTime = level.getDayTime();
+        level.setDayTime(6000);
+        floor(h);
+        h.setBlock(SOIL, wetFarmland());
+        h.setBlock(CROP, BtcfBlocks.get("wheat_crop").defaultBlockState());
+        h.runAfterDelay(5, () -> { // the light block needs a tick to light the crop
+            tick(h, CROP, 400);
+            int age = h.getBlockState(CROP).getValue(BtcfCropBlock.AGE);
+            h.assertTrue(age == 1, "grows exactly one stage in a day, age " + age);
+            level.setDayTime(16000);
+            tick(h, CROP, 1);
+            h.assertTrue(!h.getBlockState(CROP).getValue(BtcfCropBlock.GROWN_TODAY), "night resets the flag");
+            level.setDayTime(30000); // next morning
+            tick(h, CROP, 400);
+            age = h.getBlockState(CROP).getValue(BtcfCropBlock.AGE);
+            level.setDayTime(oldTime);
+            h.assertTrue(age == 2, "next day one more stage, age " + age);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void cropsDoNotGrowOnDryFarmland(GameTestHelper h) {
+        h.getLevel().setDayTime(6000);
+        floor(h);
+        h.setBlock(SOIL, BtcfBlocks.get("farmland").defaultBlockState());
+        h.setBlock(CROP, BtcfBlocks.get("wheat_crop").defaultBlockState());
+        tick(h, CROP, 300);
+        h.assertTrue(h.getBlockState(CROP).getValue(BtcfCropBlock.AGE) == 0, "dry farmland: no growth");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void wheatGrowsATopBlockAtTheLastStage(GameTestHelper h) {
+        h.getLevel().setDayTime(6000);
+        floor(h);
+        h.setBlock(SOIL, wetFarmland());
+        h.setBlock(CROP, BtcfBlocks.get("wheat_crop").defaultBlockState().setValue(BtcfCropBlock.AGE, 6));
+        h.runAfterDelay(5, () -> { // the light block needs a tick to light the crop
+            tick(h, CROP, 400);
+            h.assertTrue(h.getBlockState(CROP).getValue(BtcfCropBlock.AGE) == 7, "wheat reached stage 7");
+            h.assertTrue(h.getBlockState(CROP.above()).is(BtcfBlocks.get("wheat_crop_top")), "top block placed above");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void hempRootsGrowATopBlock(GameTestHelper h) {
+        h.getLevel().setDayTime(6000);
+        floor(h);
+        h.setBlock(SOIL, wetFarmland());
+        h.setBlock(CROP, BtcfBlocks.get("hemp_roots").defaultBlockState().setValue(BtcfCropBlock.AGE, 7));
+        h.runAfterDelay(5, () -> { // the light block needs a tick to light the crop
+            tick(h, CROP, 600);
+            h.assertTrue(h.getBlockState(CROP.above()).is(BtcfBlocks.get("hemp_crop")), "hemp top above fully grown roots");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void farmlandWetNearWaterThenReverts(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, BtcfBlocks.get("farmland").defaultBlockState());
+        h.setBlock(SOIL.east(2), Blocks.WATER);
+        tick(h, SOIL, 1);
+        h.assertTrue(h.getBlockState(SOIL).getValue(BtcfFarmlandBlock.HYDRATED), "water within range wets the farmland");
+        h.setBlock(SOIL.east(2), Blocks.AIR);
+        tick(h, SOIL, 1);
+        h.assertTrue(!h.getBlockState(SOIL).getValue(BtcfFarmlandBlock.HYDRATED), "without water it dries");
+        tick(h, SOIL, 300);
+        h.assertTrue(h.getBlockState(SOIL).is(BtcfBlocks.get("loose_dirt")), "dry farmland with no crop reverts to loose dirt");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void cropsNeedFarmland(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, Blocks.DIRT);
+        h.assertTrue(!BtcfBlocks.get("wheat_crop").defaultBlockState().canSurvive(h.getLevel(), h.absolutePos(CROP)), "wheat does not survive on dirt");
+        floor(h);
+        h.setBlock(SOIL, wetFarmland());
+        h.assertTrue(BtcfBlocks.get("wheat_crop").defaultBlockState().canSurvive(h.getLevel(), h.absolutePos(CROP)), "wheat survives on farmland");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void cropDrops(GameTestHelper h) {
+        Block wheat = BtcfBlocks.get("wheat_crop");
+        h.assertTrue(drops(h, wheat.defaultBlockState(), "btcf:straw") == 0, "young wheat drops nothing");
+        h.assertTrue(drops(h, wheat.defaultBlockState().setValue(BtcfCropBlock.AGE, 7), "btcf:straw") == 1, "grown wheat drops straw");
+        Block top = BtcfBlocks.get("wheat_crop_top");
+        h.assertTrue(drops(h, top.defaultBlockState().setValue(BtcfCropBlock.AGE, 3), "btcf:wheat") == 1, "grown wheat top drops wheat");
+        h.assertTrue(drops(h, top.defaultBlockState().setValue(BtcfCropBlock.AGE, 2), "btcf:wheat") == 0, "young wheat top drops nothing");
+        h.assertTrue(drops(h, BtcfBlocks.get("hemp_roots").defaultBlockState().setValue(BtcfCropBlock.AGE, 7), "btcf:hemp_seeds") == 1, "grown hemp roots drop seeds");
+        h.assertTrue(drops(h, BtcfBlocks.get("hemp_crop").defaultBlockState(), "btcf:hemp") == 1, "hemp top drops hemp");
+        h.assertTrue(drops(h, BtcfBlocks.get("carrot_crop").defaultBlockState().setValue(BtcfCropBlock.AGE, 7), "btcf:carrot") == 1, "grown carrot drops a carrot");
+        h.assertTrue(drops(h, BtcfBlocks.get("flowering_carrot_crop").defaultBlockState().setValue(BtcfCropBlock.AGE, 7), "btcf:carrot_seeds") == 2, "flowering carrot drops 2 seeds");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void looseBlocksFall(GameTestHelper h) {
+        h.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
+        h.setBlock(new BlockPos(3, 4, 3), BtcfBlocks.get("loose_dirt"));
+        h.succeedWhenBlockPresent(BtcfBlocks.get("loose_dirt"), new BlockPos(3, 2, 3));
+    }
+
+    @GameTest(template = "empty")
+    public static void hoeNeedsNothingFromVanillaFarmland(GameTestHelper h) {
+        // a solid block on top of btcf farmland turns it back into loose dirt
+        floor(h);
+        h.setBlock(SOIL, wetFarmland());
+        h.setBlock(CROP, Blocks.STONE);
+        h.succeedWhen(() -> h.assertBlock(SOIL, b -> b == BtcfBlocks.get("loose_dirt"), () -> "farmland under stone becomes loose dirt"));
+    }
+}
