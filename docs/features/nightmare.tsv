@@ -76,7 +76,7 @@ missing	nm074	NM	item	Empty planter and potion recipes added; vine trap and carp
 missing	nm075	NM	item	Arrows cannot be duplicated via Infinity bow and crucible smelting	1.1.6	(read) NM changelogs	T3	
 missing	nm076	NM	achievements	100+ Nightmare Mode achievements in 5 tabs (Getting Started about 40, Iron Age about 70, Automation about 60, End Game about 50, Extras)	owner says use these; names (unknown)	(read) wiki Achievements	T4	wiki page partly read; per-achievement list needs a second read
 missing	nm077	NM	trade	Nightmare Merchant and Wandering Trader trades; Fast Villagers config resets trades 4 times a day		(read) wiki Trading (not read), configs	T4	
-missing	nm078	NM	config	Challenge config: More Variants	off	(read) wiki Configurations	T5	
+wip	nm078	NM	config	Challenge config: More Variants	server config nightmare.more-variants (default false, as in the add-on) gates jungle/supercritical/lightning skeletons and Nitro/Gel creepers	(ran) GameTest moreVariantsGatesNitroAndGelSpawns; (read) NM NightmareMode config	T5	
 missing	nm079	NM	config	Challenge config: Evolved Mobs	off	(read) wiki Configurations	T5	
 missing	nm080	NM	config	Challenge config: Buffed Squids	off	(read) wiki Configurations	T5	
 missing	nm081	NM	config	Challenge config: NITE	off; 3 hearts and shanks	(read) wiki Configurations	T5	

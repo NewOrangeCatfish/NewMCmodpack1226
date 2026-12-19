@@ -40,6 +40,7 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_ENABLED;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_BLOODMARE;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_DEATH_EXPLOSION;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_MORE_VARIANTS;
     private static final ForgeConfigSpec.BooleanValue ENABLE_LOCAL_CHAT;
     private static final ForgeConfigSpec.IntValue LOCAL_CHAT_RANGE;
 
@@ -92,6 +93,8 @@ public final class BtcfConfig {
                 .define("bloodmare", false);
         NIGHTMARE_DEATH_EXPLOSION = s.comment("Nightmare Mode: a dying player is struck by lightning and the spot explodes (power 3, fire) one tick later, destroying the dropped items.")
                 .define("death-explosion", true);
+        NIGHTMARE_MORE_VARIANTS = s.comment("Nightmare Mode challenge More Variants (off in the add-on too): jungle, supercritical and lightning skeletons, Nitro and Gel creepers.")
+                .define("more-variants", false);
         s.pop();
         SERVER_SPEC = s.build();
     }
@@ -128,6 +131,7 @@ public final class BtcfConfig {
     public static int maxPlayersPerHardcoreSpawnLocation() { return read(MAX_PLAYERS_PER_HARDCORE_SPAWN_LOCATION, () -> 4); }
     public static boolean nightmareEnabled() { return read(NIGHTMARE_ENABLED, () -> false); }
     public static boolean nightmareDeathExplosion() { return read(NIGHTMARE_DEATH_EXPLOSION, () -> true); }
+    public static boolean nightmareMoreVariants() { return read(NIGHTMARE_MORE_VARIANTS, () -> false); }
     public static boolean nightmareBloodmare() { return read(NIGHTMARE_BLOODMARE, () -> false); }
     public static boolean enableLocalChat() { return read(ENABLE_LOCAL_CHAT, () -> false); }
     public static int localChatRange() { return read(LOCAL_CHAT_RANGE, () -> 128); }

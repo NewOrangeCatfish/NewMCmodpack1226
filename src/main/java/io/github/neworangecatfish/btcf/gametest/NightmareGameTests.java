@@ -37,6 +37,7 @@ public class NightmareGameTests {
     private static void off() {
         NightmareState.witherSwapEnabled = true;
         NightmareState.skeletonVariantsEnabled = true;
+        NightmareState.forceMoreVariants(null);
         NightmareState.forceEnabled(null);
         NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
     }
@@ -667,6 +668,23 @@ public class NightmareGameTests {
             NightmareEvents.setGoldenAppleStack(64);
         }
         helper.assertTrue(new ItemStack(Items.GOLDEN_APPLE).getMaxStackSize() == 64, "golden apple stacks to 64 again");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void moreVariantsGatesNitroAndGelSpawns(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            var level = helper.getLevel();
+            BlockPos p = helper.absolutePos(POS);
+            NightmareState.forceMoreVariants(false);
+            helper.assertTrue(!io.github.neworangecatfish.btcf.mob.NitroCreeper.checkSpawnRules(io.github.neworangecatfish.btcf.mob.BtcfMobs.NITRO_CREEPER.get(),
+                    level, net.minecraft.world.entity.MobSpawnType.NATURAL, p, level.getRandom()), "nitro creeper needs More Variants");
+            helper.assertTrue(!io.github.neworangecatfish.btcf.mob.GelCreeper.checkSpawnRules(io.github.neworangecatfish.btcf.mob.BtcfMobs.GEL_CREEPER.get(),
+                    level, net.minecraft.world.entity.MobSpawnType.NATURAL, p, level.getRandom()), "gel creeper needs More Variants");
+        } finally {
+            off();
+        }
         helper.succeed();
     }
 }
