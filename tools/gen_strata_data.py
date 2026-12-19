@@ -15,8 +15,8 @@ MOD = "btcf"
 ORES = [
     ("coal", ["coal_ore", "deepslate_coal_ore"], "coal", "ore_drops", None),
     ("copper", ["copper_ore", "deepslate_copper_ore"], "raw_copper", "copper", "needs_stone_tool"),
-    ("iron", ["iron_ore", "deepslate_iron_ore"], "raw_iron", "ore_drops", "needs_stone_tool"),
-    ("gold", ["gold_ore", "deepslate_gold_ore"], "raw_gold", "ore_drops", "needs_iron_tool"),
+    ("iron", ["iron_ore", "deepslate_iron_ore"], "btcf:iron_ore_chunk", "ore_drops", "needs_stone_tool"),
+    ("gold", ["gold_ore", "deepslate_gold_ore"], "btcf:gold_ore_chunk", "ore_drops", "needs_iron_tool"),
     ("redstone", ["redstone_ore", "deepslate_redstone_ore"], "redstone", "redstone", "needs_iron_tool"),
     ("lapis", ["lapis_ore", "deepslate_lapis_ore"], "lapis_lazuli", "lapis", "needs_stone_tool"),
     ("diamond", ["diamond_ore", "deepslate_diamond_ore"], "diamond", "ore_drops", "needs_iron_tool"),
@@ -64,7 +64,14 @@ def loot(block_id, drop, kind):
     return {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0, "entries": [{
         "type": "minecraft:alternatives", "children": [
             {"type": "minecraft:item", "conditions": [silk(block_id)], "name": f"{MOD}:{block_id}"},
-            {"type": "minecraft:item", "functions": fns, "name": f"minecraft:{drop}"}]}]}]}
+            {"type": "minecraft:item", "functions": fns, "name": drop if ":" in drop else f"minecraft:{drop}"}]}]}]}
+
+
+def loot_vanilla(block_id, drop, kind):
+    """Same table as `loot`, but the silk touch entry gives the vanilla block."""
+    t = loot(block_id, drop, kind)
+    t["pools"][0]["entries"][0]["children"][0]["name"] = f"minecraft:{block_id}"
+    return t
 
 
 def main():
@@ -75,6 +82,13 @@ def main():
     rules.append({"from": "#minecraft:base_stone_overworld", "to": {"Name": f"{MOD}:deep_strata_stone"}})
     dump(RES / f"data/{MOD}/worldgen/configured_feature/strata_deep.json",
          {"type": f"{MOD}:strata", "config": {"rules": rules, "top_y": -40, "top_random": 2}})
+
+    # BTW ore rule: iron and gold ore drop ore chunks (IronOreBlock/GoldOreBlock.method_398), also the vanilla ore blocks the
+    # first two strata layers keep (a mining charge uses the same loot table)
+    for name, froms, drop, kind, _ in ORES:
+        if ":" in drop:
+            for v in froms:
+                dump(RES / f"data/minecraft/loot_tables/blocks/{v}.json", loot_vanilla(v, drop, kind))
 
     lang_path = RES / f"assets/{MOD}/lang/en_us.json"
     lang = json.loads(lang_path.read_text()) if lang_path.exists() else {}

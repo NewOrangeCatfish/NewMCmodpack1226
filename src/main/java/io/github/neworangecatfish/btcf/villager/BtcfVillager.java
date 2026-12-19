@@ -258,6 +258,7 @@ public class BtcfVillager extends Villager {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        LooseMilk.check(this);
         if (getVillagerData().getProfession() == VillagerProfession.NONE && !isBaby()) {
             assignProfession();
         }

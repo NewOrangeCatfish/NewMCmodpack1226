@@ -38,6 +38,13 @@ public class LensBlock extends Block {
         builder.add(FACING, LIT);
     }
 
+    /** Turntables turn this block around the vertical axis (up and down facings stay). */
+    @SuppressWarnings("deprecation")
+    @Override
+    public BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(FACING, context.getNearestLookingDirection().getOpposite());

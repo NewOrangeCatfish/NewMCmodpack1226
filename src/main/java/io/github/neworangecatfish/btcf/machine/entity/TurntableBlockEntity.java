@@ -6,15 +6,29 @@ import io.github.neworangecatfish.btcf.machine.block.PoweredEntityBlock;
 import io.github.neworangecatfish.btcf.recipe.BtcfRecipes;
 import io.github.neworangecatfish.btcf.recipe.TurntableRecipe;
 import io.github.neworangecatfish.btcf.machine.block.TurntableBlock;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock;
+import net.minecraft.world.level.block.LadderBlock;
+import net.minecraft.world.level.block.RedstoneWallTorchBlock;
+import net.minecraft.world.level.block.WallBannerBlock;
+import net.minecraft.world.level.block.WallSignBlock;
+import net.minecraft.world.level.block.WallSkullBlock;
+import net.minecraft.world.level.block.WallTorchBlock;
+import net.minecraft.world.level.block.state.properties.AttachFace;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -67,7 +81,11 @@ public class TurntableBlockEntity extends BlockEntity {
         }
     }
 
-    /** One turn. Public for tests. */
+    /**
+     * One turn. Public for tests. Like BTW: the block above turns if it can (its state changes under a quarter turn),
+     * the blocks hung on its sides swing round it, and only a block that transmits the turn upwards (stairs, platforms,
+     * saws, lenses, companion cubes...) passes it on to the second block.
+     */
     public void turn(Level level, BlockPos pos) {
         boolean reverse = level.hasNeighborSignal(pos);
         Rotation rotation = reverse ? Rotation.COUNTERCLOCKWISE_90 : Rotation.CLOCKWISE_90;
@@ -78,13 +96,64 @@ public class TurntableBlockEntity extends BlockEntity {
                 break;
             }
             BlockState rotated = s.rotate(level, p, rotation);
-            if (rotated != s) {
-                level.setBlock(p, rotated, 3);
+            if (rotated == s) {
+                break; // cannot turn: it stays, and so does everything above it
+            }
+            level.setBlock(p, rotated, 3);
+            swingAttachedBlocks(level, p, rotation);
+            if (!s.is(MachineTags.TURNTABLE_TRANSMITS_UP)) {
+                break;
             }
         }
         level.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.2F, 0.6F);
         advanceRecipe(level, pos);
         setChanged();
+    }
+
+    /** True for a block hung on the side of another one (wall torch, ladder, wall sign, wall button or lever). */
+    public static boolean isHungOnSide(BlockState state, Direction side) {
+        if (state.is(MachineTags.TURNTABLE_SWINGS)) {
+            return state.hasProperty(BlockStateProperties.HORIZONTAL_FACING) && state.getValue(BlockStateProperties.HORIZONTAL_FACING) == side;
+        }
+        Block b = state.getBlock();
+        if (b instanceof WallTorchBlock || b instanceof RedstoneWallTorchBlock || b instanceof LadderBlock || b instanceof WallSignBlock
+                || b instanceof WallBannerBlock || b instanceof WallSkullBlock) {
+            return state.hasProperty(BlockStateProperties.HORIZONTAL_FACING) && state.getValue(BlockStateProperties.HORIZONTAL_FACING) == side;
+        }
+        if (b instanceof FaceAttachedHorizontalDirectionalBlock && state.hasProperty(BlockStateProperties.ATTACH_FACE)) {
+            return state.getValue(BlockStateProperties.ATTACH_FACE) == AttachFace.WALL
+                    && state.getValue(FaceAttachedHorizontalDirectionalBlock.FACING) == side;
+        }
+        return false;
+    }
+
+    /**
+     * Moves the blocks hung on the four sides of {@code center} one quarter turn round it. All of them are lifted off
+     * first, then put down again; one whose new place is taken (or cannot hold it) drops as an item where it was.
+     */
+    public static void swingAttachedBlocks(Level level, BlockPos center, Rotation rotation) {
+        record Moving(BlockPos from, BlockState state, BlockPos to, BlockState turned) {}
+        List<Moving> moving = new ArrayList<>();
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            BlockPos from = center.relative(side);
+            BlockState hung = level.getBlockState(from);
+            if (hung.isAir() || !isHungOnSide(hung, side)) {
+                continue;
+            }
+            Direction to = rotation.rotate(side);
+            moving.add(new Moving(from, hung, center.relative(to), hung.rotate(level, from, rotation)));
+        }
+        for (Moving m : moving) {
+            level.setBlock(m.from, Blocks.AIR.defaultBlockState(), 2 | 16);
+        }
+        for (Moving m : moving) {
+            BlockState there = level.getBlockState(m.to);
+            if ((there.isAir() || there.canBeReplaced()) && m.turned.canSurvive(level, m.to)) {
+                level.setBlock(m.to, m.turned, 3);
+            } else if (level instanceof ServerLevel sl) {
+                Block.dropResources(m.state, sl, m.from);
+            }
+        }
     }
 
     private void advanceRecipe(Level level, BlockPos pos) {

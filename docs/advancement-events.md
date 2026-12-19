@@ -14,7 +14,7 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 | `cure_villager` | A zombie villager is cured. Hook in BTW: ZombieEntity. | - | - | 1: cure_villager | **done (hooked in code)** |
 | `dimension_travel` | The player arrives in another dimension. Hook in BTW: ServerPlayerEntity. | `dimension` | - | 3: enter_nether, enter_end, enter_end_root | **done (hooked in code)** |
 | `ender_dragon_killed` | The ender dragon dies and its portal opens. Hook in BTW: EndPortalBlock. | - | - | 1: killed_dragon | **done (hooked in code)** |
-| `entity_eaten_by_block_dispenser` | A block dispenser feeds an entity to something that eats it. Hook in BTW: BlockDispenserBlock (BTW). | `airborne`, `entity`, `fully_possessed` | - | 2: make_companion_cube, shear_possessed_sheep_with_block_dispenser | **needs a hook** from the feature thread |
+| `entity_eaten_by_block_dispenser` | A block dispenser feeds an entity to something that eats it. Hook in BTW: BlockDispenserBlock (BTW). | `airborne`, `entity`, `fully_possessed` | - | 2: make_companion_cube, shear_possessed_sheep_with_block_dispenser | **done (hooked in code)** |
 | `entity_interacted` | The player right-clicks an entity, with the held item recorded. Hook in BTW: PlayerEntity (interact with entity). | `entity`, `fully_possessed`, `sheared` | yes | 1: lead_possessed_sheep | **done (hooked in code)** |
 | `entity_killed` | The player kills an entity, with the held item recorded. Hook in BTW: PlayerEntity (on killed other). | `entity` | yes | 1: killed_skeleton_with_club | **done (hooked in code)** |
 | `equip_armor` | The player puts an item into an armor slot. Hook in BTW: PlayerEntity and the armor slot class. | - | yes | 4: equip_wool_armor, equip_iron_armor, equip_diamond_armor, equip_steel_armor | **done (hooked in code)** |
@@ -38,8 +38,8 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 | `stoke_fire` | Fire is stoked into a stoked fire block. Hook in BTW: StokedFireBlock (BTW). | - | - | 1: stoke_fire | **done (hooked in code)** |
 | `summon_wither` | A wither is built. Hook in BTW: UrnEntity (BTW). | - | - | 1: summon_wither | **done (hooked in code)** |
 | `tool_placed` | The player stores a tool in a block (ctrl right click, BTW's place-tool). Replaces BTW's ItemUsedEvent test. | - | - | 1: place_tool | **done (hooked in code)** |
-| `toss_the_milk` | The player throws milk at a villager. Hook in BTW: VillagerEntity. | - | - | 1: toss_the_milk | **needs a hook** from the feature thread |
+| `toss_the_milk` | The player throws milk at a villager. Hook in BTW: VillagerEntity. | - | - | 1: toss_the_milk | **done (hooked in code)** |
 | `use_locator_pile` | The player uses a locator pile item (stack recorded). Hook in BTW: LocatorPileItem (BTW). | - | yes | 2: use_emerald_pile, use_diamond_pile | **done (hooked in code)** |
 | `villager_trade` | The player trades with a villager (BTW EntityInteractedEvent with a villager); `profession` and trade `level`. | `level`, `profession` | - | 10: traded_with_butcher, max_level_butcher, traded_with_priest, max_level_priest, ... | **done (hooked in code)** |
 
-Totals: 37 event names (item_obtained included), 2 need a hook still.
+Totals: 37 event names (item_obtained included), 0 need a hook still.

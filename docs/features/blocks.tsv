@@ -247,7 +247,7 @@ wip	BTW Blocks	tile.fcBlockWhiteStoneBrick.cracked.name	Cracked White Stone Bric
 wip	BTW Blocks	tile.fcBlockWhiteStoneBrick.chiseled.name	Chiseled White Stone Bricks	tools-weapons-armor
 done	BTW Blocks	tile.fcBlockWhiteStoneBrickStairs.name	White Stone Brick Stairs	building-aesthetic
 done	BTW Blocks	tile.fcBlockWhiteStoneBrickSlab.name	White Stone Brick Slab	building-aesthetic
-wip	BTW Complex Blocks	tile.fcBlockCompanionCube.cube.name	Companion Cube	other
+needs-playtest	BTW Complex Blocks	tile.fcBlockCompanionCube.cube.name	Companion Cube	other
 done	BTW Complex Blocks	tile.fcBlockCompanionCube.slab.name	Companion Slab	building-aesthetic
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.name	Aesthetic Opaque	other
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.wicker.name	Old Block of Wicker	machines-processing

@@ -23,7 +23,8 @@
     "SpreadingSnowyDirtBlockMixin",
     "SnowLayerBlockMixin",
     "FallingBlockEntityMixin",
-    "LavaFluidMixin"
+    "LavaFluidMixin",
+    "FishingHookMixin"
   ],
   "client": [
     "WolfModelMixin"
