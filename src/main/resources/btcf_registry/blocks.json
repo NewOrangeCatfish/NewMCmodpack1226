@@ -2683,6 +2683,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": false,
+   "no_drops": true,
    "texture_resolved": "minecraft:block/ladder"
   },
   {
@@ -4781,7 +4782,10 @@
    "variants_todo": [
     "mature"
    ],
-   "texture_resolved": "btcf:block/oak_sapling_3"
+   "texture_resolved": "btcf:block/oak_sapling_3",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "spruce_sapling",
@@ -4810,7 +4814,10 @@
    "variants_todo": [
     "mature"
    ],
-   "texture_resolved": "btcf:block/spruce_sapling_3"
+   "texture_resolved": "btcf:block/spruce_sapling_3",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "birch_sapling",
@@ -4839,7 +4846,10 @@
    "variants_todo": [
     "mature"
    ],
-   "texture_resolved": "btcf:block/birch_sapling_3"
+   "texture_resolved": "btcf:block/birch_sapling_3",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "jungle_sapling",
@@ -4868,7 +4878,10 @@
    "variants_todo": [
     "mature"
    ],
-   "texture_resolved": "btcf:block/jungle_sapling_3"
+   "texture_resolved": "btcf:block/jungle_sapling_3",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "loom",

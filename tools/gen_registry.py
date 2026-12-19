@@ -321,9 +321,8 @@ def crop_loot(n):
     c = GD.CROPS.get(n)
     cond = [{"condition": "minecraft:survives_explosion"}]
     if c:
-        cond.append({"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {"age": str(c["full"])}})
-        if c["full"] < 7:  # the block never reaches age 7, so the growth stops at "full" and ages above it do not exist
-            cond[-1]["properties"] = {"age": str(c["full"])}
+        if not c.get("always"):
+            cond.append({"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {"age": str(c["full"])}})
     drops = (c or GD.SINGLE_PLANTS[n])["drops"]
     pools = []
     for item, count, chance in drops:
@@ -588,7 +587,7 @@ def expand_block_variants(out, by_rec, by_name):
             sp["bad_break"] = [{"item": i, "count": c} for i, c in bb]
         if sp["name"] in GD.FIXED:
             sp["fixed_drops"] = [{"item": i, "count": c} for i, c in GD.FIXED[sp["name"]]]
-        if sp["name"].startswith(GD.NOTHING_PREFIX):
+        if sp["name"].startswith(GD.NOTHING_PREFIX) or sp["name"] in GD.NOTHING:
             sp["no_drops"] = True
     names = [sp["name"] for sp in kept + extras]
     dup = sorted({n for n in names if names.count(n) > 1})
