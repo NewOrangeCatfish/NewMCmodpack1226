@@ -8,6 +8,8 @@ param(
     [string]$GameDir = "",        # playtest game folder (default %APPDATA%\btcf-playtest)
     [string]$JavaExe = "",        # force a java executable
     [switch]$NoJei,               # do not download JEI
+    [int]$WindowWidth = 1600,     # game window size written into the launcher profile (vanilla default is a small 854x480)
+    [int]$WindowHeight = 900,
     [switch]$NoPause,             # do not wait for Enter (tests)
     [string]$ForgeMavenBase = "https://maven.minecraftforge.net"
 )
@@ -221,6 +223,7 @@ try {
         lastUsed      = $now
         lastVersionId = $FORGE_ID
         name          = $PROFILE_NAME
+        resolution    = [ordered]@{ width = $WindowWidth; height = $WindowHeight }
         type          = 'custom'
     }
     $json.profiles | Add-Member -NotePropertyName $PROFILE_KEY -NotePropertyValue ([pscustomobject]$prof) -Force
