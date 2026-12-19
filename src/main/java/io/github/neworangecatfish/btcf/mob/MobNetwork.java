@@ -33,6 +33,17 @@ public final class MobNetwork {
         }
     }
 
+    /** Whether a cow holds milk, so the client draws its udder. */
+    public record Milk(int entityId, boolean got) {
+        void encode(FriendlyByteBuf buf) {
+            buf.writeVarInt(entityId).writeBoolean(got);
+        }
+
+        static Milk decode(FriendlyByteBuf buf) {
+            return new Milk(buf.readVarInt(), buf.readBoolean());
+        }
+    }
+
     /** A squid tentacle attack: the tick it is at and the world point the tip aims for, so the client can draw the arm. */
     public record Tentacle(int entityId, int tick, double x, double y, double z) {
         void encode(FriendlyByteBuf buf) {
@@ -66,6 +77,20 @@ public final class MobNetwork {
                     ctx.get().setPacketHandled(true);
                 })
                 .add();
+        channel.messageBuilder(Milk.class, 2, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(Milk::encode)
+                .decoder(Milk::decode)
+                .consumerMainThread((msg, ctx) -> {
+                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.neworangecatfish.btcf.client.CowUdder.set(msg.entityId(), msg.got()));
+                    ctx.get().setPacketHandled(true);
+                })
+                .add();
+    }
+
+    public static void sendMilk(Entity cow, boolean got) {
+        if (channel != null && !cow.level().isClientSide()) {
+            channel.send(PacketDistributor.TRACKING_ENTITY.with(() -> cow), new Milk(cow.getId(), got));
+        }
     }
 
     public static void sendTentacle(Entity squid, int tick, net.minecraft.world.phys.Vec3 tip) {
@@ -93,9 +118,13 @@ public final class MobNetwork {
         @SubscribeEvent
         public static void startTracking(PlayerEvent.StartTracking event) {
             if (channel != null && event.getEntity() instanceof ServerPlayer player) {
+                if (event.getTarget() instanceof net.minecraft.world.entity.animal.Cow cow && CowMilk.gotMilk(cow)) {
+                    channel.send(PacketDistributor.PLAYER.with(() -> player), new Milk(cow.getId(), true));
+                }
                 AnimalEvents.cap(event.getTarget()).ifPresent(c -> {
-                    if (c.hunger.level() > 0) {
-                        channel.send(PacketDistributor.PLAYER.with(() -> player), new HungerLevel(event.getTarget().getId(), c.hunger.level()));
+                    int shown = Math.max(c.visualLevel, c.hunger.level());
+                    if (shown > 0) {
+                        channel.send(PacketDistributor.PLAYER.with(() -> player), new HungerLevel(event.getTarget().getId(), shown));
                     }
                 });
             }

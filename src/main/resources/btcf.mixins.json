@@ -10,7 +10,13 @@
     "TiersMixin",
     "ArmorMaterialsMixin",
     "BlockStateBaseMixin",
-    "BlockMixin"
+    "BlockMixin",
+    "EnchantmentHelperMixin",
+    "EnchantmentTableBlockMixin",
+    "ItemMixin",
+    "ProjectileWeaponItemMixin",
+    "PlayerMixin",
+    "BowItemMixin"
   ],
   "client": [],
   "injectors": {

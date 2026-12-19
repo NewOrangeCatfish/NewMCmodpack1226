@@ -88,7 +88,7 @@ done	whiteStoneSidingAndCorner	net.minecraft.class_197
 done	whiteStoneMouldingAndDecorative	net.minecraft.class_197
 wip	stakeString	net.minecraft.class_197
 wip	stake	net.minecraft.class_197
-wip	screwPump	net.minecraft.class_197
+done	screwPump	net.minecraft.class_197
 done	spruceWoodSidingAndCorner	net.minecraft.class_197
 done	spruceWoodMouldingAndDecorative	net.minecraft.class_197
 done	birchWoodSidingAndCorner	net.minecraft.class_197
@@ -316,7 +316,7 @@ wip	oakSapling	net.minecraft.class_197
 wip	spruceSapling	net.minecraft.class_197
 wip	birchSapling	net.minecraft.class_197
 wip	jungleSapling	net.minecraft.class_197
-wip	loom	btw.block.blocks.LoomBlock
+done	loom	btw.block.blocks.LoomBlock
 done	looseSparseGrass	net.minecraft.class_197
 done	looseSparseGrassSlab	net.minecraft.class_197
 done	charcoalBlock	net.minecraft.class_197
