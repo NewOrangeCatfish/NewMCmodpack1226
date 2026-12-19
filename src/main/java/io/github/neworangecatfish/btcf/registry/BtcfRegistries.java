@@ -31,6 +31,12 @@ public final class BtcfRegistries {
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, BtcfInfo.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, BtcfInfo.MOD_ID);
 
+    public static final DeferredRegister<net.minecraft.world.level.storage.loot.predicates.LootItemConditionType> LOOT_CONDITIONS =
+            DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, BtcfInfo.MOD_ID);
+    static {
+        LOOT_CONDITIONS.register("correct_tool", () -> io.github.neworangecatfish.btcf.loot.CorrectToolCondition.TYPE);
+    }
+
     private static final Logger LOGGER = LogUtils.getLogger();
 
     private BtcfRegistries() {}
@@ -45,6 +51,7 @@ public final class BtcfRegistries {
         ITEMS.register(bus);
         SOUND_EVENTS.register(bus);
         CREATIVE_TABS.register(bus);
+        LOOT_CONDITIONS.register(bus);
         bus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
             BtcfTiers.registerSorting();
             LOGGER.info("{} blocks got BTW fire chances", BtcfFlammability.apply());
