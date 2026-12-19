@@ -49,6 +49,7 @@ public class BtcfMod {
         io.github.neworangecatfish.btcf.locator.LocatorItems.init(); // emerald, diamond and soul sand piles
         io.github.neworangecatfish.btcf.item.PrimitiveItems.init(); // clubs, fire starters (item override hooks)
         io.github.neworangecatfish.btcf.extras.ExtrasItems.init(); // stump remover, mould, tuning fork, candle
+        io.github.neworangecatfish.btcf.groth.GrothSetup.init(); // nether groth and its spores
         io.github.neworangecatfish.btcf.flora.FloraSetup.init(); // saplings, flaming ladder
         io.github.neworangecatfish.btcf.log.LogChewing.register();
         io.github.neworangecatfish.btcf.log.LogRegistry.register(bus); // stump logs // chewed logs, log spikes, work stump

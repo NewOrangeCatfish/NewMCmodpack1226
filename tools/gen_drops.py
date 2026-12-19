@@ -61,7 +61,7 @@ FIXED = {
 }
 
 NOTHING_PREFIX = "infested_"
-NOTHING = {"flaming_ladder", "milk_fluid", "chocolate_milk_fluid"}  # BTW LadderBlockFlaming and the milk puddles drop nothing
+NOTHING = {"flaming_ladder", "milk_fluid", "chocolate_milk_fluid", "nether_groth"}  # BTW LadderBlockFlaming and the milk puddles drop nothing
 
 
 def bad_break_for(name, spec):

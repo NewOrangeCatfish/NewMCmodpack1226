@@ -928,6 +928,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": false,
+   "no_drops": true,
    "texture_resolved": "btcf:block/nether_groth"
   },
   {
