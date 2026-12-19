@@ -24,6 +24,11 @@ public class GelCreeper extends NightmareCreeper {
         return Creeper.createAttributes();
     }
 
+    public static boolean checkSpawnRules(EntityType<? extends net.minecraft.world.entity.monster.Monster> type, net.minecraft.world.level.ServerLevelAccessor level,
+                                          net.minecraft.world.entity.MobSpawnType reason, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource random) {
+        return io.github.neworangecatfish.btcf.nightmare.NightmareState.moreVariants() && nightmareSpawn(type, level, reason, pos, random);
+    }
+
     @Override
     public int chargeMode() {
         return -1;

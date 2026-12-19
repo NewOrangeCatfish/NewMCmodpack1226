@@ -55,6 +55,11 @@ public final class SkeletonVariants {
         for (int i = 0; i < draws.length; i++) {
             draws[i] = skeleton.getRandom().nextDouble();
         }
+        if (!NightmareState.moreVariants()) {
+            draws[3] = 1.0; // jungle, supercritical and lightning need the challenge config More Variants
+            draws[4] = 1.0;
+            draws[5] = 1.0;
+        }
         SkeletonVariant v = SkeletonVariant.pick(p, bm ? 1.5 : 1.0, level.dimension() == Level.NETHER, biome.is(BiomeTags.IS_JUNGLE),
                 biome.is(Biomes.DESERT), level.isRaining(), level.isThundering(), draws);
         set(skeleton, v);
