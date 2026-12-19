@@ -59,6 +59,11 @@ public final class BtcfClientMobs {
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(BtcfMobs.DIRE_WOLF.get(), DireWolfRenderer::new);
         event.registerEntityRenderer(BtcfMobs.JUNGLE_SPIDER.get(), ctx -> new SpiderRenderer<JungleSpider>(ctx) {
+            {
+                // BTW JungleSpiderEntity.doEyesGlow is false: no glowing eyes
+                this.layers.removeIf(l -> l instanceof net.minecraft.client.renderer.entity.layers.SpiderEyesLayer);
+            }
+
             @Override
             protected void scale(JungleSpider spider, PoseStack stack, float partial) {
                 stack.scale(0.5F, 0.5F, 0.5F);
@@ -70,7 +75,7 @@ public final class BtcfClientMobs {
             }
         });
         event.registerEntityRenderer(BtcfVillagers.VILLAGER.get(), BtcfVillagerRenderer::new);
-        event.registerEntityRenderer(BtcfMobs.SPIDER_WEB.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        event.registerEntityRenderer(BtcfMobs.SPIDER_WEB.get(), SpiderWebRenderer::new);
     }
 
     static final class DireWolfRenderer extends MobRenderer<DireWolf, DireWolfModel> {

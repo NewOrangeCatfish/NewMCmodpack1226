@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * What an animal can graze on, from BTW CE: grass (turns to dirt), flowers (any animal), gourds (pumpkins, melons: pigs only) and
- * mycelium (mooshrooms only). BTW's dense and sparse grass stages have no 1.20.1 block, so grass goes straight to dirt.
+ * mycelium (cows and mooshrooms: a cow that eats it becomes a mooshroom). BTW's dense and sparse grass stages have no 1.20.1 block, so grass goes straight to dirt.
  */
 public final class Grazing {
     private Grazing() {}
@@ -28,7 +28,7 @@ public final class Grazing {
         if (b.is(Blocks.GRASS_BLOCK)) {
             return below;
         }
-        if (b.is(Blocks.MYCELIUM) && animal instanceof net.minecraft.world.entity.animal.MushroomCow) {
+        if (b.is(Blocks.MYCELIUM) && animal instanceof net.minecraft.world.entity.animal.Cow) {
             return below;
         }
         return null;
@@ -53,8 +53,19 @@ public final class Grazing {
             level.destroyBlock(pos, true); // drops as when broken (only a grown crop gives anything), re-tilling rule applies
         } else if (s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.MYCELIUM)) {
             level.setBlock(pos, Blocks.DIRT.defaultBlockState(), 2);
+            if (s.is(Blocks.MYCELIUM) && animal instanceof net.minecraft.world.entity.animal.Cow cow
+                    && !(animal instanceof net.minecraft.world.entity.animal.MushroomCow)) {
+                convertToMooshroom(cow);
+            }
         } else {
             level.removeBlock(pos, false);
+        }
+    }
+
+    /** BTW CowEntity.convertToMooshroom: a cow that grazes mycelium turns into a mooshroom (health, age and name kept). */
+    public static void convertToMooshroom(net.minecraft.world.entity.animal.Cow cow) {
+        if (cow.level() instanceof net.minecraft.server.level.ServerLevel level && cow.isAlive()) {
+            cow.convertTo(net.minecraft.world.entity.EntityType.MOOSHROOM, true);
         }
     }
 }

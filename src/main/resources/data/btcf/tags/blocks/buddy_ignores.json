@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "btcf:buddy_block",
+    "minecraft:redstone_wire",
+    "btcf:detector_logic"
+  ]
+}

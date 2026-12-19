@@ -1,7 +1,10 @@
 {
- "variants": {
-  "": {
-   "model": "btcf:block/millstone"
+  "variants": {
+    "powered=false": {
+      "model": "btcf:block/millstone"
+    },
+    "powered=true": {
+      "model": "btcf:block/millstone_powered"
+    }
   }
- }
 }

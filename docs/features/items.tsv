@@ -160,9 +160,9 @@ wip	BTW Items	item.fcItemStone.deepslate.name	Loose Deepslate Rock	building-aest
 wip	BTW Items	item.fcItemStone.blackstone.name	Loose Blackstone Rock	building-aesthetic
 wip	BTW Items	item.fcItemWhiteStone.name	Loose White Stone Rock	building-aesthetic
 wip	BTW Items	item.fcItemChiselStone.name	Sharp Stone	tools-weapons-armor
-wip	BTW Items	item.fcItemClub.name	Wood Club	tools-weapons-armor
-wip	BTW Items	item.fcItemFireStarterSticks.name	Fire Plough	other
-wip	BTW Items	item.fcItemFireStarterBow.name	Bow Drill	tools-weapons-armor
+done	BTW Items	item.fcItemClub.name	Wood Club	tools-weapons-armor
+done	BTW Items	item.fcItemFireStarterSticks.name	Fire Plough	other
+done	BTW Items	item.fcItemFireStarterBow.name	Bow Drill	tools-weapons-armor
 wip	BTW Items	item.fcItemChunkIronOre.name	Chunk of Iron Ore	materials-metals
 done	BTW Items	item.fcItemPileIronOre.name	Pile of Iron Ore	materials-metals
 wip	BTW Items	item.fcItemChiselIron.name	Iron Chisel	tools-weapons-armor
@@ -170,23 +170,23 @@ wip	BTW Items	item.fcItemChunkGoldOre.name	Chunk of Gold Ore	materials-metals
 done	BTW Items	item.fcItemPileGoldOre.name	Pile of Gold Ore	materials-metals
 wip	BTW Items	item.fcItemWickerPiece.name	Wicker	farming-food
 wip	BTW Items	item.fcItemKnittingNeedles.name	Knitting Needles	other
-wip	BTW Items	item.fcItemKnitting.name	Knitting	other
+done	BTW Items	item.fcItemKnitting.name	Knitting	other
 wip	BTW Items	item.fcItemWoolKnit.name	Wool Knit	materials-metals
-wip	BTW Items	item.fcItemClubBone.name	Bone Club	tools-weapons-armor
+done	BTW Items	item.fcItemClubBone.name	Bone Club	tools-weapons-armor
 wip	BTW Items	item.fcItemMeatCured.name	Cured Meat	farming-food
 done	BTW Items	item.fcItemMetalFragment.name	Metal Fragment	other
 done	BTW Items	item.fcItemPileClay.name	Pile of Clay	materials-metals
 done	BTW Items	item.fcItemMeatBurned.name	Burned Meat	farming-food
 done	BTW Items	item.fcItemChickenFeed.name	Chicken Feed	farming-food
 done	BTW Items	item.fcItemFishHookBone.name	Bone Fish Hook	farming-food
-wip	BTW Items	item.fcItemCarvingBone.name	Unfinished Fish Hook	farming-food
+done	BTW Items	item.fcItemCarvingBone.name	Unfinished Fish Hook	farming-food
 wip	BTW Items	item.fcItemBrickStone.stone.name	Stone Brick	building-aesthetic
 wip	BTW Items	item.fcItemBrickStone.deepslate.name	Deepslate Brick	building-aesthetic
 wip	BTW Items	item.fcItemBrickStone.blackstone.name	Blackstone Brick	building-aesthetic
 wip	BTW Items	item.fcItemBrickWhiteStone.name	White Stone Brick	building-aesthetic
-wip	BTW Items	item.fcItemWickerWeaving.name	Wicker Weaving	other
+done	BTW Items	item.fcItemWickerWeaving.name	Wicker Weaving	other
 wip	BTW Items	item.fcItemWheat.name	Wheat	farming-food
-wip	BTW Items	item.fcItemWheatSeeds.name	Wheat Seeds	farming-food
+needs-playtest	BTW Items	item.fcItemWheatSeeds.name	Wheat Seeds	farming-food
 done	BTW Items	item.fcItemBreadDough.name	Bread Dough	farming-food
 wip	BTW Items	item.fcItemStraw.name	Straw	farming-food
 done	BTW Items	item.fcItemBrickUnfired.name	Wet Brick	building-aesthetic
@@ -202,10 +202,10 @@ wip	BTW Items	item.fcItemMelonMashed.name	Mashed Melon	farming-food
 wip	BTW Items	item.fcItemBedroll.name	Bedroll	building-aesthetic
 wip	BTW Items	item.fcItemCorpseEye.name	Corpse Eye	other
 done	BTW Items	item.fcItemTangledWeb.name	Tangled Web	other
-wip	BTW Items	item.fcItemWebUntangling.name	Web Untangling	other
+done	BTW Items	item.fcItemWebUntangling.name	Web Untangling	other
 done	BTW Items	item.fcItemSinew.name	Sinew	other
-wip	BTW Items	item.fcItemSinewExtractingBeef.name	Sinew Extracting	farming-food
-wip	BTW Items	item.fcItemSinewExtractingWolf.name	Sinew Extracting	mobs-world
+done	BTW Items	item.fcItemSinewExtractingBeef.name	Sinew Extracting	farming-food
+done	BTW Items	item.fcItemSinewExtractingWolf.name	Sinew Extracting	mobs-world
 done	BTW Items	item.fcItemRawCheval.name	Raw Cheval	farming-food
 done	BTW Items	item.fcItemCookedCheval.name	Cooked Cheval	farming-food
 wip	BTW Complex Items	item.fcItemBark.name	Bark	other

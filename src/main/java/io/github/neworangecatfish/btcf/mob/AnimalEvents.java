@@ -112,6 +112,9 @@ public final class AnimalEvents {
         if (!c.initialized) {
             c.initialized = true;
             h.initWithVariance(species.grazeGain(), animal.getRandom()::nextInt);
+            if (animal instanceof net.minecraft.world.entity.animal.Cow cow) {
+                CowMilk.init(cow);
+            }
         }
         AnimalHunger.Event ev = h.tick(animal.isBaby());
         if (MobRules.animalsStarveToDeath()) {
@@ -124,10 +127,20 @@ public final class AnimalEvents {
         if (!animal.isBaby() && animal.getHealth() < animal.getMaxHealth() && h.tickHealing()) {
             animal.heal(1.0F);
         }
+        if (animal instanceof net.minecraft.world.entity.animal.Cow cow) {
+            if (c.appliedLevel >= 0 && h.level() > c.appliedLevel) {
+                CowMilk.onFamished(cow);
+            }
+            CowMilk.tick(cow, h);
+        }
         if (c.appliedLevel != h.level()) {
             applySpeed(animal, h.level());
             c.appliedLevel = h.level();
-            MobNetwork.sendToTrackers(animal, h.level());
+        }
+        int visual = visualLevel(animal, h.level());
+        if (c.visualLevel != visual) {
+            c.visualLevel = visual;
+            MobNetwork.sendToTrackers(animal, visual);
         }
         if ((animal.tickCount + animal.getId()) % 15 == 0) {
             eatLooseFood(animal, c, species);
@@ -135,6 +148,14 @@ public final class AnimalEvents {
         if (animal instanceof Wolf wolf && c.infection >= 0 && --c.infection < 0) {
             transformToDire(wolf);
         }
+    }
+
+    /** BTW WolfRenderer: a wild wolf that is starving or has a target wears the starving wild skin. */
+    public static int visualLevel(Animal animal, int hungerLevel) {
+        if (animal instanceof Wolf w && !w.isTame() && w.getTarget() != null) {
+            return AnimalHunger.MAX_LEVEL;
+        }
+        return hungerLevel;
     }
 
     private static void applySpeed(Animal animal, int level) {
@@ -261,6 +282,7 @@ public final class AnimalEvents {
         }
         ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
         headDrop(event, e, key);
+        batWing(event, e);
         MobDropManager.Rule rule = key == null ? null : MobDropManager.INSTANCE.rule(key);
         if (rule == null || (e instanceof AgeableMob m && m.isBaby())) {
             return;
@@ -279,6 +301,19 @@ public final class AnimalEvents {
     public static boolean isChoppingBlock(net.minecraft.world.damagesource.DamageSource source) {
         return source.typeHolder().unwrapKey()
                 .map(k -> k.location().equals(io.github.neworangecatfish.btcf.death.PlayerDeathDrops.CHOPPING_BLOCK)).orElse(false);
+    }
+
+    /** BTW bat: one wing, and a second one when rand(4) - looting is 0 or less (the data rule only holds the first). */
+    private static void batWing(LivingDropsEvent event, LivingEntity e) {
+        if (e instanceof net.minecraft.world.entity.ambient.Bat && !e.isBaby() && e.level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBLOOT)
+                && BatRules.secondWing(e.getRandom()::nextInt, event.getLootingLevel())) {
+            Item wing = itemOrNull("btcf:bat_wing");
+            if (wing != null) {
+                ItemEntity ie = new ItemEntity(e.level(), e.getX(), e.getY(), e.getZ(), new ItemStack(wing));
+                ie.setDefaultPickUpDelay();
+                event.getDrops().add(ie);
+            }
+        }
     }
 
     private static void headDrop(LivingDropsEvent event, LivingEntity e, ResourceLocation key) {

@@ -53,7 +53,7 @@ public class FarmGameTests {
         return n;
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "daytime1")
     public static void wheatGrowsOncePerDayOnWetFarmland(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         long savedTime = level.getDayTime();
@@ -77,7 +77,7 @@ public class FarmGameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "daytime2")
     public static void cropsDoNotGrowOnDryFarmland(GameTestHelper h) {
         long savedTime = h.getLevel().getDayTime();
         h.getLevel().setDayTime(6000);
@@ -90,7 +90,7 @@ public class FarmGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "daytime3")
     public static void wheatGrowsATopBlockAtTheLastStage(GameTestHelper h) {
         long savedTime = h.getLevel().getDayTime();
         h.getLevel().setDayTime(6000);
@@ -106,7 +106,7 @@ public class FarmGameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "daytime4")
     public static void hempRootsGrowATopBlock(GameTestHelper h) {
         long savedTime = h.getLevel().getDayTime();
         h.getLevel().setDayTime(6000);
