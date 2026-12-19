@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/craft_planks",
   "display": {
     "icon": {
-      "item": "minecraft:barrel"
+      "item": "btcf:hamper"
     },
     "title": {
       "translate": "advancements.btcf.iron_age.craft_hamper.title"

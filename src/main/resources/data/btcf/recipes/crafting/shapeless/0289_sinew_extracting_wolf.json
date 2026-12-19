@@ -13,7 +13,8 @@
   }
  ],
  "result": {
-  "item": "btcf:sinew_extracting_wolf"
+  "item": "btcf:sinew_extracting_wolf",
+  "nbt": "{Damage:599}"
  },
  "btcf": {
   "source": "CraftingRecipeList.addAlternateVanillaRecipes"

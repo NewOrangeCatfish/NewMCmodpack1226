@@ -184,8 +184,16 @@ def block_status(b):
     return "done", ""
 
 
+GAMETEST_TEXT = "".join(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(ROOT, "src", "main", "java", "**", "gametest", "*.java"), recursive=True))
+
+
 def item_status(i):
     rec = rec_i.get(i.get("bw") or "")
+    if i["name"] in OVERRIDDEN:
+        # an owner thread wrote the item class through the override hook; a GameTest naming the item makes it done
+        if '"%s"' % i["name"] in GAMETEST_TEXT:
+            return "done", ""
+        return "needs-playtest", "item class written through the override hook, no GameTest names it"
     cls = (rec or {}).get("class", "")
     if i.get("todo"):
         return "wip", "spec todo"
