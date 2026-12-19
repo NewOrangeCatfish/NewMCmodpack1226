@@ -53,7 +53,7 @@ done	BTW Blocks	tile.fcBlockVase.name	Vase	building-aesthetic
 done	BTW Blocks	tile.fcBlockDetectorRailWood.name	Detector Rail	machines-processing
 done	BTW Blocks	tile.fcBlockDetectorRailSoulforgedSteel.name	Detector Rail	nether-end-magic
 done	BTW Blocks	tile.fcBlockRottenFlesh.name	Block of Flesh	machines-processing
-wip	BTW Blocks	tile.fcBlockSoulforgeDormant.name	Dormant Soulforge	nether-end-magic
+done	BTW Blocks	tile.fcBlockSoulforgeDormant.name	Dormant Soulforge	nether-end-magic
 done	BTW Blocks	tile.fcBlockSmoothstoneStairs.stone.name	Stone Stairs	building-aesthetic
 ported-differently	BTW Blocks	tile.fcBlockSmoothstoneStairs.deepslate.name	Deepslate Stairs	building-aesthetic
 done	BTW Blocks	tile.fcBlockSmoothstoneStairs.blackstone.name	Blackstone Stairs	building-aesthetic
@@ -61,10 +61,10 @@ done	BTW Blocks	tile.fcBlockRottenFleshSlab.name	Flesh Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockBoneSlab.name	Bone Slab	materials-metals
 wip	BTW Blocks	tile.fcBlockPumpkinFresh.name	Pumpkin	machines-processing
 done	BTW Blocks	tile.fcBlockWoodBloodStairs.name	Blood Wood Stairs	nether-end-magic
-wip	BTW Blocks	tile.fcBlockLogDamaged.name	Chewed Oak Log	building-aesthetic
-wip	BTW Blocks	tile.fcBlockLogDamagedSpruce.name	Chewed Spruce Log	building-aesthetic
-wip	BTW Blocks	tile.fcBlockLogDamagedBirch.name	Chewed Birch Log	building-aesthetic
-wip	BTW Blocks	tile.fcBlockLogDamagedJungle.name	Chewed Jungle Log	building-aesthetic
+done	BTW Blocks	tile.fcBlockLogDamaged.name	Chewed Oak Log	building-aesthetic
+done	BTW Blocks	tile.fcBlockLogDamagedSpruce.name	Chewed Spruce Log	building-aesthetic
+done	BTW Blocks	tile.fcBlockLogDamagedBirch.name	Chewed Birch Log	building-aesthetic
+done	BTW Blocks	tile.fcBlockLogDamagedJungle.name	Chewed Jungle Log	building-aesthetic
 done	BTW Blocks	tile.fcBlockGrassSparseLoose.name	Sparse Loose Grass Block	building-aesthetic
 done	BTW Blocks	tile.fcBlockDirtLoose.name	Loose Dirt	building-aesthetic
 done	BTW Blocks	tile.fcBlockDirtLooseSlab.name	Loose Dirt Slab	building-aesthetic

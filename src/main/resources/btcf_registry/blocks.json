@@ -2451,6 +2451,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
+   "no_drops": true,
    "texture_resolved": "btcf:block/smouldering_log"
   },
   {
@@ -2474,6 +2475,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
+   "no_drops": true,
    "texture_resolved": "btcf:block/wood_cinders"
   },
   {

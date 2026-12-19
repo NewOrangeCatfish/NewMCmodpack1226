@@ -7,12 +7,48 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "btcf:spruce_chewed_log"
+     "name": "btcf:saw_dust",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": 1,
+       "add": false
+      }
+     ]
     }
    ],
    "conditions": [
     {
      "condition": "minecraft:survives_explosion"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "bonus_rolls": 0,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "btcf:saw_dust",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": 1,
+       "add": false
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    },
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "btcf:spruce_chewed_log",
+     "properties": {
+      "stump": "true"
+     }
     }
    ]
   }

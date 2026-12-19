@@ -263,5 +263,6 @@ public final class LogChewing {
         BtcfBlocks.overrideFactory("smoldering_log", SmolderingLogBlock::new);
         BtcfBlocks.overrideFactory("wood_cinders", WoodCindersBlock::new);
         BtcfBlocks.overrideFactory("ash_cover_block", AshCoverBlock::new);
+        io.github.neworangecatfish.btcf.heat.block.DormantSoulforgeBlock.register();
     }
 }

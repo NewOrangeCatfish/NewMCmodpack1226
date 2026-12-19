@@ -50,6 +50,22 @@ public class CampfireBlockEntity extends BlockEntity {
     public void setHeld(ItemStack s) { held = s; cookTicks = 0; burnTicks = 0; setChanged(); }
 
     /** Right click: lighter lights it, fuel feeds it, a cookable item is put on it, an empty hand takes it back. */
+    /**
+     * BTW {@code getCanBeFedDirectlyIntoCampfire} / {@code getCampfireBurnTime}: logs (LogBlockItem returns 0, BloodWoodLogBlockItem
+     * too) and the half-made wicker piece, wicker weaving, knitting and knitting needles are no campfire fuel, whatever their
+     * furnace burn time is. (read)
+     */
+    public static boolean canBeFedDirectly(ItemStack in) {
+        net.minecraft.resources.ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(in.getItem());
+        if (id == null) return true;
+        String path = id.getPath();
+        if (id.getNamespace().equals("minecraft")) {
+            return !(path.equals("oak_log") || path.equals("spruce_log") || path.equals("birch_log") || path.equals("jungle_log"));
+        }
+        return !(path.equals("blood_wood_log") || path.equals("wicker_pane") || path.equals("wicker_weaving")
+                || path.equals("knitting") || path.equals("knitting_needles"));
+    }
+
     public boolean interact(Player player, InteractionHand hand) {
         ItemStack in = player.getItemInHand(hand);
         if ((in.is(Items.FLINT_AND_STEEL) || in.is(Items.FIRE_CHARGE)) && !fire.lit()) {
@@ -57,8 +73,7 @@ public class CampfireBlockEntity extends BlockEntity {
             if (in.is(Items.FLINT_AND_STEEL)) in.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand)); else in.shrink(1);
             return true;
         }
-        // BTW BloodWoodLogBlockItem.getCampfireBurnTime: blood wood logs are no campfire fuel
-        int vanilla = in.is(io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("blood_wood_log").asItem()) ? 0 : ForgeHooks.getBurnTime(in, null);
+        int vanilla = canBeFedDirectly(in) ? ForgeHooks.getBurnTime(in, null) : 0;
         if (vanilla > 0) {
             addFuel(vanilla);
             in.shrink(1);

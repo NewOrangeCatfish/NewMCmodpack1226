@@ -1,6 +1,40 @@
 {
- "parent": "minecraft:block/cube_all",
  "textures": {
-  "all": "btcf:block/dormant_soulforge"
- }
+  "all": "btcf:block/dormant_soulforge",
+  "particle": "btcf:block/dormant_soulforge"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    0
+   ],
+   "to": [
+    13,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#all"
+    },
+    "up": {
+     "texture": "#all"
+    },
+    "north": {
+     "texture": "#all"
+    },
+    "south": {
+     "texture": "#all"
+    },
+    "west": {
+     "texture": "#all"
+    },
+    "east": {
+     "texture": "#all"
+    }
+   }
+  }
+ ]
 }
