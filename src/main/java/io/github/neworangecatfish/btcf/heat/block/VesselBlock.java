@@ -47,6 +47,17 @@ public abstract class VesselBlock extends BaseEntityBlock implements MechanicalC
         return defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, ctx.getHorizontalDirection().getOpposite());
     }
 
+    /** BTW VesselBlock.spawnParticles: white smoke over a vessel that sits on fire and is not mechanically powered. */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource rand) {
+        BlockState under = level.getBlockState(pos.below());
+        if (!io.github.neworangecatfish.btcf.power.MechPower.isPowered(level, pos, state)
+                && (under.is(net.minecraft.world.level.block.Blocks.FIRE) || StokedFireBlock.isStokedFire(level, pos.below()))) {
+            level.addParticle(io.github.neworangecatfish.btcf.fx.BtcfParticles.WHITE_SMOKE.get(), pos.getX() + rand.nextFloat(),
+                    pos.getY() + rand.nextFloat() * 0.5 + 1.0, pos.getZ() + rand.nextFloat(), 0, 0, 0);
+        }
+    }
+
     /** Vessels take axles and hand cranks from the 4 horizontal sides (data/power.json "vessel"). */
     @Override
     public boolean acceptsAxleFrom(BlockState state, Direction side) {

@@ -574,4 +574,81 @@ public class EndgameFollowupGameTests {
         h.assertTrue(!io.github.neworangecatfish.btcf.endgame.soul.SoulStructures.attempt(h.getLevel(), h.absolutePos(mid.offset(0, -2, 0))), "plain wither skulls do not build a wither");
         h.succeed();
     }
+
+    @GameTest(template = "arena", batch = B)
+    public static void wallInfusedSkullDropsTheItem(GameTestHelper h) {
+        BlockPos wall = new BlockPos(6, 2, 6);
+        h.setBlock(wall, EndgameRegistry.INFUSED_WALL_SKULL.get());
+        var drops = net.minecraft.world.level.block.Block.getDrops(h.getBlockState(wall), h.getLevel(), h.absolutePos(wall), null);
+        h.assertTrue(drops.size() == 1 && drops.get(0).is(EndgameRegistry.INFUSED_SKULL_ITEM.get()), "the wall skull drops the infused skull item");
+        h.succeed();
+    }
+
+    // ---------------------------------------------------------------- ender chests
+
+    @GameTest(template = "endgame_arena", batch = B)
+    public static void enderChestInventoryDependsOnTheAntennaLevel(GameTestHelper h) {
+        var ender = BtcfBlocks.get("ender_block");
+        BlockPos beacon = new BlockPos(4, 4, 4);
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) h.setBlock(beacon.offset(x, -1, z), ender);
+        h.setBlock(beacon, EndgameRegistry.BEACON.get());
+        io.github.neworangecatfish.btcf.endgame.beacon.BtcfBeaconBlockEntity.forceSky(h.getLevel(), h.absolutePos(beacon), true);
+        var be = (io.github.neworangecatfish.btcf.endgame.beacon.BtcfBeaconBlockEntity) h.getBlockEntity(beacon);
+        be.updatePowerState(h.getLevel());
+        h.assertTrue(be.getLevels() == 1, "level 1 ender antenna, was " + be.getLevels());
+        BlockPos chest = beacon.east();
+        h.setBlock(chest, Blocks.ENDER_CHEST);
+        h.assertTrue(io.github.neworangecatfish.btcf.endgame.enderchest.EnderChests.antennaLevel(h.getLevel(), h.absolutePos(chest)) == 1, "chest on the ring sees level 1");
+        BlockPos far = new BlockPos(8, 4, 8);
+        h.setBlock(far.below(), ender);
+        h.setBlock(far, Blocks.ENDER_CHEST);
+        h.assertTrue(io.github.neworangecatfish.btcf.endgame.enderchest.EnderChests.antennaLevel(h.getLevel(), h.absolutePos(far)) == 0, "no beacon in reach: level 0");
+        BlockPos plain = new BlockPos(2, 2, 8);
+        h.setBlock(plain, Blocks.ENDER_CHEST);
+        h.assertTrue(io.github.neworangecatfish.btcf.endgame.enderchest.EnderChests.antennaLevel(h.getLevel(), h.absolutePos(plain)) == 0, "no ender block below: level 0");
+        var store = io.github.neworangecatfish.btcf.endgame.enderchest.EnderStore.get(h.getLevel().getServer());
+        var low = store.container(io.github.neworangecatfish.btcf.endgame.enderchest.EnderStore.keyFor(1, h.getLevel(), h.absolutePos(chest)));
+        var farLow = store.container(io.github.neworangecatfish.btcf.endgame.enderchest.EnderStore.keyFor(1, h.getLevel(), h.absolutePos(far)));
+        h.assertTrue(low == farLow, "level 1 shares one inventory per dimension");
+        var own = store.container(io.github.neworangecatfish.btcf.endgame.enderchest.EnderStore.keyFor(0, h.getLevel(), h.absolutePos(far)));
+        var own2 = store.container(io.github.neworangecatfish.btcf.endgame.enderchest.EnderStore.keyFor(0, h.getLevel(), h.absolutePos(plain)));
+        h.assertTrue(own != own2 && own != low, "level 0 chests have their own inventory");
+        own.setItem(0, new ItemStack(Items.DIAMOND, 3));
+        var saved = io.github.neworangecatfish.btcf.endgame.enderchest.EnderStore.load(store.save(new net.minecraft.nbt.CompoundTag()));
+        h.assertTrue(saved.container(io.github.neworangecatfish.btcf.endgame.enderchest.EnderStore.keyFor(0, h.getLevel(), h.absolutePos(far))).getItem(0).getCount() == 3, "contents survive saving");
+        store.remove(io.github.neworangecatfish.btcf.endgame.enderchest.EnderStore.keyFor(0, h.getLevel(), h.absolutePos(far)));
+        store.remove(io.github.neworangecatfish.btcf.endgame.enderchest.EnderStore.keyFor(0, h.getLevel(), h.absolutePos(plain)));
+        h.succeed();
+    }
+
+    // ---------------------------------------------------------------- soul sand pile
+
+    @GameTest(template = "arena", batch = B)
+    public static void spawnLocationListKeepsPointsOnceAndFindsTheClosest(GameTestHelper h) {
+        var store = io.github.neworangecatfish.btcf.endgame.pile.SpawnLocations.get(h.getLevel().getServer());
+        BlockPos near = h.absolutePos(new BlockPos(1, 1, 1)).offset(60, 0, 0);
+        BlockPos far = h.absolutePos(new BlockPos(1, 1, 1)).offset(-3000, 0, 40);
+        store.addIfNew(near);
+        store.addIfNew(far);
+        store.addIfNew(near);
+        h.assertTrue(store.points().stream().filter(p -> p.equals(near)).count() == 1, "a point is stored once");
+        BlockPos from = h.absolutePos(new BlockPos(2, 1, 2));
+        h.assertTrue(near.equals(store.closest(from.getX(), from.getZ())), "closest by horizontal distance");
+        var back = io.github.neworangecatfish.btcf.endgame.pile.SpawnLocations.load(store.save(new net.minecraft.nbt.CompoundTag()));
+        h.assertTrue(back.points().contains(near) && back.points().contains(far), "points survive saving");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", batch = B)
+    public static void netherrackIsSofterToBreakThanVanillaAndNetherStarCraftingIsDetected(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 1, 2);
+        h.setBlock(at, Blocks.NETHERRACK);
+        float hardness = h.getBlockState(at).getDestroySpeed(h.getLevel(), h.absolutePos(at));
+        h.assertTrue(Math.abs(hardness - 0.6F) < 1e-4, "BTW netherrack hardness 0.6, was " + hardness);
+        net.minecraft.world.SimpleContainer grid = new net.minecraft.world.SimpleContainer(9);
+        h.assertTrue(!io.github.neworangecatfish.btcf.endgame.NetherStarCrafting.usesNetherStar(grid), "empty grid");
+        grid.setItem(4, new ItemStack(Items.NETHER_STAR));
+        h.assertTrue(io.github.neworangecatfish.btcf.endgame.NetherStarCrafting.usesNetherStar(grid), "nether star in the grid");
+        h.succeed();
+    }
 }

@@ -1,6 +1,5 @@
 package io.github.neworangecatfish.btcf.bucket;
 
-import io.github.neworangecatfish.btcf.fluid.BtcfFluids;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import io.github.neworangecatfish.btcf.registry.BtcfItems;
 import java.util.List;
@@ -39,7 +38,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * empty upright bucket fills when water, milk or chocolate milk flows into it from above. Breaking one drops the
  * bucket item. One class for the five registry blocks, the content is a constructor argument.
  * Not done: the tilted collision model (all facings use the upright box), the spill with a lava pillow (obsidian or
- * cobblestone here) and falling milk entities (the milk fluid is a block here, see {@link #tryFill}). (inferred)
+ * cobblestone here) and falling milk entities (milk is a puddle block here, see {@link #tryFill}). (inferred)
  */
 public class PlacedBucketBlock extends FallingBlock implements LiquidBlockContainer {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
@@ -132,8 +131,8 @@ public class PlacedBucketBlock extends FallingBlock implements LiquidBlockContai
                     level.setBlockAndUpdate(target, Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 6));
                 }
             }
-            case MILK -> level.setBlockAndUpdate(target, BtcfFluids.MILK_SOURCE.get().defaultFluidState().createLegacyBlock());
-            case CHOCOLATE -> level.setBlockAndUpdate(target, BtcfFluids.CHOCOLATE_MILK_SOURCE.get().defaultFluidState().createLegacyBlock());
+            case MILK -> level.setBlockAndUpdate(target, BtcfBlocks.get("milk_fluid").defaultBlockState());
+            case CHOCOLATE -> level.setBlockAndUpdate(target, BtcfBlocks.get("chocolate_milk_fluid").defaultBlockState());
             case CEMENT -> {
                 level.playSound(null, target, SoundEvents.GHAST_AMBIENT, SoundSource.BLOCKS, 0.5F, 2.0F);
                 level.setBlockAndUpdate(target, ((io.github.neworangecatfish.btcf.cement.CementBlock) BtcfBlocks.get("cement")).source());
@@ -149,8 +148,6 @@ public class PlacedBucketBlock extends FallingBlock implements LiquidBlockContai
 
     private static Content contentOf(Fluid fluid) {
         if (fluid.isSame(Fluids.WATER)) return Content.WATER;
-        if (fluid.isSame(BtcfFluids.MILK_SOURCE.get())) return Content.MILK;
-        if (fluid.isSame(BtcfFluids.CHOCOLATE_MILK_SOURCE.get())) return Content.CHOCOLATE;
         return null;
     }
 
@@ -169,16 +166,17 @@ public class PlacedBucketBlock extends FallingBlock implements LiquidBlockContai
     }
 
     /**
-     * Fill an empty upright placed bucket at {@code pos} with a fluid (the cow squirt and dispenser hook for other
-     * threads; BTW's empty bucket combines with a falling milk entity). Returns true when it filled.
+     * Fill an empty upright placed bucket at {@code pos} with milk or chocolate milk. Called by the milk puddle block
+     * when a puddle lands on or is placed over an empty bucket (BTW: the empty bucket takes the falling milk entity).
+     * Returns true when it filled.
      */
-    public static boolean tryFill(Level level, BlockPos pos, Fluid fluid) {
+    public static boolean tryFill(Level level, BlockPos pos, Content filling) {
         BlockState s = level.getBlockState(pos);
-        Content c = contentOf(fluid);
-        if (c == null || !(s.getBlock() instanceof PlacedBucketBlock b) || b.content != Content.EMPTY || s.getValue(FACING) != Direction.UP) {
+        if (filling == Content.EMPTY || filling == Content.CEMENT
+                || !(s.getBlock() instanceof PlacedBucketBlock b) || b.content != Content.EMPTY || s.getValue(FACING) != Direction.UP) {
             return false;
         }
-        level.setBlock(pos, block(c).defaultBlockState().setValue(FACING, Direction.UP), 3);
+        level.setBlock(pos, block(filling).defaultBlockState().setValue(FACING, Direction.UP), 3);
         return true;
     }
 

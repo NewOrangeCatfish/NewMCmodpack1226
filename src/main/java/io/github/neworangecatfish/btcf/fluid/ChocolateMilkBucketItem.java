@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * BTW chocolate milk bucket (BucketItemMilkChocolate, read): used on a block it is placed as a bucket block (tilted on a
- * wall it spills chocolate milk), used in the air it is drunk (hunger 9 and 0.25 saturation like BTW's constructor, which clears all status effects) and leaves an
+ * wall it spills a chocolate milk puddle), used in the air it is drunk (hunger 9 and 0.25 saturation like BTW's constructor, which clears all status effects) and leaves an
  * empty bucket. Drinking is refused while the Hunger effect is active (food rule, {@link FoodRules#refusesToConsume}).
  */
 public class ChocolateMilkBucketItem extends Item {

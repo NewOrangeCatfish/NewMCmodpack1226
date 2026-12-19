@@ -116,7 +116,7 @@ needs-playtest	BTW Blocks	tile.fcBlockFurnaceBrick.name	Brick Oven	machines-proc
 done	BTW Blocks	tile.fcBlockTorchFiniteIdle.name	Crude Torch	other
 wip	BTW Blocks	tile.fcBlockTorchFiniteBurning.name	Burning Crude Torch	other
 done	BTW Blocks	tile.fcBlockStoneRough.name	Rough Stone	building-aesthetic
-wip	BTW Blocks	tile.fcBlockWorkStump.name	Work Stump	other
+done	BTW Blocks	tile.fcBlockWorkStump.name	Work Stump	other
 done	BTW Blocks	tile.fcBlockBasketWicker.name	Wicker Basket	building-aesthetic
 done	BTW Blocks	tile.fcBlockLogSpike.name	Oak Log Spike	building-aesthetic
 done	BTW Blocks	tile.fcBlockLogSpikeSpruce.name	Spruce Log Spike	building-aesthetic
@@ -144,7 +144,7 @@ done	BTW Blocks	tile.fcBlockSnowSolid.name	Snow	other
 done	BTW Blocks	tile.fcBlockSnowSolidSlab.name	Snow Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockLadder.name	Ladder	building-aesthetic
 done	BTW Blocks	tile.fcBlockLadderOnFire.name	Flaming Ladder	building-aesthetic
-wip	BTW Blocks	tile.fcBlockShovel.name	Piston Shovel	machines-processing
+done	BTW Blocks	tile.fcBlockShovel.name	Piston Shovel	machines-processing
 done	BTW Blocks	tile.fcBlockHamper.name	Hamper	other
 done	BTW Blocks	tile.fcBlockCreeperOysters.name	Block of Oysters	machines-processing
 done	BTW Blocks	tile.fcBlockCreeperOystersSlab.name	Oyster Slab	building-aesthetic
@@ -152,7 +152,7 @@ done	BTW Blocks	tile.fcBlockTorchNetherBurning.name	Burning Torch	nether-end-mag
 done	BTW Blocks	tile.fcBlockRedstoneClutch.name	Redstone Clutch	building-aesthetic
 done	BTW Blocks	tile.fcBlockSpikeIron.name	Iron Spike	materials-metals
 wip	BTW Blocks	tile.fcBlockLightningRod.name	Lightning Rod	other
-wip	BTW Blocks	tile.fcBlockToolPlaced.name	Placed Tool	other
+done	BTW Blocks	tile.fcBlockToolPlaced.name	Placed Tool	other
 wip	BTW Blocks	tile.fcBlockStake.name	Stake	other
 wip	BTW Blocks	tile.fcBlockStoneBrickLoose.stone.name	Loose Stone Bricks	building-aesthetic
 wip	BTW Blocks	tile.fcBlockStoneBrickLoose.deepslate.name	Loose Deepslate Bricks	building-aesthetic

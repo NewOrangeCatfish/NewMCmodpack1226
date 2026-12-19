@@ -3,7 +3,6 @@ package io.github.neworangecatfish.btcf.gametest;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.bucket.PlacedBucketBlock;
 import io.github.neworangecatfish.btcf.cement.CementBlock;
-import io.github.neworangecatfish.btcf.fluid.BtcfFluids;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import io.github.neworangecatfish.btcf.registry.BtcfItems;
 import net.minecraft.core.BlockPos;
@@ -15,7 +14,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -109,7 +107,7 @@ public class FluidGameTests {
                 .thenSucceed();
     }
 
-    /** Chocolate milk bucket tilted on a wall pours chocolate milk; upright it stays full. */
+    /** Chocolate milk bucket tilted on a wall pours a chocolate milk puddle; upright it stays full. */
     @GameTest(batch = "fluids", template = ARENA, timeoutTicks = 100)
     public static void tiltedChocolateMilkBucketPoursFluid(GameTestHelper h) {
         pit(h);
@@ -117,8 +115,7 @@ public class FluidGameTests {
         Player p = h.makeMockPlayer();
         use(h, p, new ItemStack(BtcfItems.get("milk_chocolate_bucket")), new BlockPos(1, 2, 2), Direction.EAST);
         h.startSequence()
-                .thenWaitUntil(() -> h.assertTrue(h.getLevel().getFluidState(h.absolutePos(new BlockPos(3, 2, 2))).getType()
-                        == BtcfFluids.CHOCOLATE_MILK_SOURCE.get(), "chocolate milk was poured in front"))
+                .thenWaitUntil(() -> h.assertBlock(new BlockPos(3, 2, 2), b -> b == BtcfBlocks.get("chocolate_milk_fluid"), "chocolate milk was poured in front"))
                 .thenExecute(() -> h.assertBlock(new BlockPos(2, 2, 2), b -> b == placed("placed_bucket"), "the bucket is empty"))
                 .thenSucceed();
     }
@@ -135,9 +132,9 @@ public class FluidGameTests {
                 .thenExecute(() -> {
                     BlockPos b2 = new BlockPos(3, 2, 3);
                     h.setBlock(b2, ((PlacedBucketBlock) placed("placed_bucket")).defaultBlockState());
-                    h.assertTrue(PlacedBucketBlock.tryFill(h.getLevel(), h.absolutePos(b2), BtcfFluids.MILK_SOURCE.get()), "tryFill takes milk");
+                    h.assertTrue(PlacedBucketBlock.tryFill(h.getLevel(), h.absolutePos(b2), PlacedBucketBlock.Content.MILK), "tryFill takes milk");
                     h.assertBlock(b2, b -> b == placed("placed_milk_bucket"), "the bucket holds milk");
-                    h.assertTrue(!PlacedBucketBlock.tryFill(h.getLevel(), h.absolutePos(b2), Fluids.LAVA), "a full bucket takes nothing");
+                    h.assertTrue(!PlacedBucketBlock.tryFill(h.getLevel(), h.absolutePos(b2), PlacedBucketBlock.Content.CHOCOLATE), "a full bucket takes nothing");
                 })
                 .thenSucceed();
     }
@@ -153,16 +150,16 @@ public class FluidGameTests {
         h.succeed();
     }
 
-    /** Milk fluid blocks exist for the mobs thread (cow squirting, dispensers) and flow. */
-    @GameTest(batch = "fluids", template = ARENA, timeoutTicks = 100)
-    public static void milkFluidFlows(GameTestHelper h) {
-        BlockPos at = new BlockPos(2, 1, 2);
-        h.setBlock(new BlockPos(2, 0, 2), Blocks.STONE);
-        h.getLevel().setBlock(h.absolutePos(at), BtcfFluids.MILK_SOURCE.get().defaultFluidState().createLegacyBlock(), 3);
+    /** A milk puddle over an empty upright bucket fills it and is used up (BTW: the bucket takes the falling milk). */
+    @GameTest(batch = "fluids", template = ARENA, timeoutTicks = 200)
+    public static void milkPuddleFillsAnEmptyBucket(GameTestHelper h) {
+        pit(h);
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at, ((PlacedBucketBlock) placed("placed_bucket")).defaultBlockState());
+        h.setBlock(new BlockPos(2, 3, 2), BtcfBlocks.get("milk_fluid"));
         h.startSequence()
-                .thenWaitUntil(() -> h.assertTrue(
-                        h.getLevel().getFluidState(h.absolutePos(at.east())).getType() == BtcfFluids.MILK_FLOWING.get(),
-                        "milk flows to the side"))
+                .thenWaitUntil(() -> h.assertBlock(at, b -> b == placed("placed_milk_bucket"), "the bucket took the milk"))
+                .thenExecute(() -> h.assertBlock(new BlockPos(2, 3, 2), b -> b == Blocks.AIR, "the puddle is used up"))
                 .thenSucceed();
     }
 }
