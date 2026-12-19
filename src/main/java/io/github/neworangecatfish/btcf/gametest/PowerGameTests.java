@@ -68,7 +68,7 @@ public class PowerGameTests {
 
     // The GameTest arena is generated deep underground, so the real sky and rain checks can never pass there.
     // Each test fixes the weather answers of its own mill (MillEntity.forceWeatherForTests); the real checks
-    // are PowerWalk.openSky and PowerWalk.stormRainOn and are covered by the playtest list.
+    // are PowerWalk.openSky and PowerWalk.stormRainOn; realSkyAndStormChecksAboveGround tests them at the surface.
     private static void fixWeather(MillEntity m, boolean storm) {
         m.forceWeatherForTests(true, storm);
     }
@@ -431,6 +431,39 @@ public class PowerGameTests {
         h.assertTrue(!be.getItems().isItemValid(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STICK)), "sticks are refused");
         h.assertTrue(be.takeRope(10) && be.getRope() == 246, "takes 10 out");
         h.assertTrue(!be.takeRope(1000), "cannot take more than it holds");
+        h.succeed();
+    }
+
+    /**
+     * The real sky and storm queries, above ground. The arena is underground, so the mill tests force the weather;
+     * this test asks {@link io.github.neworangecatfish.btcf.power.PowerWalk} directly at the surface of the same
+     * column and under a temporary roof, with the weather passed in so the world's weather is never changed.
+     */
+    @GameTest(template = ARENA, timeoutTicks = 50)
+    public static void realSkyAndStormChecksAboveGround(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos inArena = h.absolutePos(new BlockPos(3, 3, 3));
+        int surfaceY = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, inArena.getX(), inArena.getZ());
+        BlockPos surface = new BlockPos(inArena.getX(), surfaceY, inArena.getZ());
+        h.assertTrue(surfaceY > inArena.getY() + 4, "the arena is below the surface: surface " + surfaceY + ", arena " + inArena.getY());
+        h.assertTrue(!io.github.neworangecatfish.btcf.power.PowerWalk.openSky(level, inArena), "no open sky inside the underground arena");
+        h.assertTrue(io.github.neworangecatfish.btcf.power.PowerWalk.openSky(level, surface), "open sky at the surface " + surface);
+        boolean rainBiome = level.getBiome(surface).value().getPrecipitationAt(surface) == net.minecraft.world.level.biome.Biome.Precipitation.RAIN;
+        h.assertTrue(io.github.neworangecatfish.btcf.power.PowerWalk.stormRainOn(level, surface, true, true) == rainBiome,
+                "a thunderstorm counts at the surface exactly when the biome has rain (biome rain: " + rainBiome + ")");
+        h.assertTrue(!io.github.neworangecatfish.btcf.power.PowerWalk.stormRainOn(level, surface, true, false), "rain without thunder is no storm");
+        h.assertTrue(!io.github.neworangecatfish.btcf.power.PowerWalk.stormRainOn(level, surface, false, true), "thunder without rain is no storm");
+        h.assertTrue(!io.github.neworangecatfish.btcf.power.PowerWalk.stormRainOn(level, inArena, true, true), "no storm underground");
+        BlockPos roof = surface.above(3);
+        BlockState before = level.getBlockState(roof);
+        level.setBlock(roof, Blocks.STONE.defaultBlockState(), 2);
+        try {
+            h.assertTrue(!io.github.neworangecatfish.btcf.power.PowerWalk.openSky(level, surface), "a roof closes the sky");
+            h.assertTrue(!io.github.neworangecatfish.btcf.power.PowerWalk.stormRainOn(level, surface, true, true), "no storm under a roof");
+        } finally {
+            level.setBlock(roof, before, 2);
+        }
+        h.assertTrue(io.github.neworangecatfish.btcf.power.PowerWalk.openSky(level, surface), "open again after the roof is gone");
         h.succeed();
     }
 }

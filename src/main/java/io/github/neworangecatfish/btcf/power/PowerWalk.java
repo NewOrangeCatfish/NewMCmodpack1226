@@ -73,7 +73,15 @@ public final class PowerWalk {
 
     /** A thunderstorm with rain falling on the column of {@code pos}. */
     public static boolean stormRainOn(Level level, BlockPos pos) {
-        if (!level.isRaining() || !level.isThundering() || !openSky(level, pos)) return false;
+        return stormRainOn(level, pos, level.isRaining(), level.isThundering());
+    }
+
+    /**
+     * Same check with the weather passed in, so a test can ask "what if it stormed here" without touching the
+     * global weather of the test world.
+     */
+    public static boolean stormRainOn(Level level, BlockPos pos, boolean raining, boolean thundering) {
+        if (!raining || !thundering || !openSky(level, pos)) return false;
         return level.getBiome(pos).value().getPrecipitationAt(pos) == Biome.Precipitation.RAIN;
     }
 
