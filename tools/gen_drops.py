@@ -92,7 +92,8 @@ CROPS = {
 SINGLE_PLANTS = {"hemp_crop": {"tex": "hemp_top", "drops": [("hemp", 1, None), ("hemp_seeds", 1, 0.5)]}}
 
 # farmland drops loose dirt with the right tool (BTW), dirt piles otherwise
-DROP_ITEM_OVERRIDE = {"farmland": "loose_dirt", "fertilized_farmland": "loose_dirt", "legacy_fertilized_farmland": "loose_dirt"}
+DROP_ITEM_OVERRIDE = {"farmland": "loose_dirt", "fertilized_farmland": "loose_dirt", "legacy_fertilized_farmland": "loose_dirt",
+                      "sparse_mycelium": "minecraft:dirt"}  # BTW sparse mycelium drops plain dirt
 
 # saplings (BTW SaplingBlock): 8 growth stages shown with 4 textures, always drop themselves (also when young)
 _SAPLING_STAGE_TEX = [0, 0, 0, 1, 1, 2, 2, 3]

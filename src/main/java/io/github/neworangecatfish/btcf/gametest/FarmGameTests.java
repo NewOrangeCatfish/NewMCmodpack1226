@@ -552,4 +552,71 @@ public class FarmGameTests {
         h.assertBlock(at, b -> b == BtcfBlocks.get("loose_dirt"), "buried sparse grass dies back");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void snowMeltsOneLayerAtATimeInLight(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, snow(3));
+        h.setBlock(at.east(), Blocks.LIGHT.defaultBlockState());
+        h.runAfterDelay(5, () -> {
+            var level = h.getLevel();
+            var abs = h.absolutePos(at);
+            if (!io.github.neworangecatfish.btcf.snow.SnowRework.randomTick(level, abs, level.getBlockState(abs))) h.fail("melt should handle the tick");
+            h.assertBlockState(at, st -> st.getValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS) == 2, () -> "3 layers melt to 2");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void fastArrowBurstsAMelonIntoMashedMelon(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, Blocks.MELON);
+        var level = h.getLevel();
+        var arrow = new net.minecraft.world.entity.projectile.Arrow(level, h.absolutePos(at).getX() + 0.5, h.absolutePos(at).getY() + 1.5, h.absolutePos(at).getZ() + 0.5);
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(at)), net.minecraft.core.Direction.UP, h.absolutePos(at), false);
+        arrow.setDeltaMovement(0, -3.0, 0);
+        new io.github.neworangecatfish.btcf.farm.GourdEvents().onArrow(new net.minecraftforge.event.entity.ProjectileImpactEvent(arrow, hit));
+        h.assertBlock(at, b -> b == Blocks.AIR, "a fast arrow bursts the melon");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void fallingBlockCrushesAFlower(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, Blocks.DANDELION);
+        var level = h.getLevel();
+        var sand = net.minecraft.world.entity.item.FallingBlockEntity.fall(level, h.absolutePos(at.above(3)), Blocks.SAND.defaultBlockState());
+        h.runAfterDelay(40, () -> {
+            h.assertBlock(at, b -> b == Blocks.SAND, "the sand landed where the flower was, the flower is gone");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void myceliumSpreadsSparseAndMatures(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        for (int x = 0; x < 5; x++) for (int z = 0; z < 5; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        h.setBlock(at, BtcfBlocks.get("loose_dirt"));
+        var level = h.getLevel();
+        var sparse = BtcfBlocks.get("sparse_mycelium").defaultBlockState();
+        if (!io.github.neworangecatfish.btcf.flora.GrassSpread.spreadInto(level, h.absolutePos(at), sparse)) h.fail("loose dirt should take mycelium");
+        h.assertBlock(at, b -> b == sparse.getBlock(), "loose dirt became sparse mycelium");
+        // buried: back to plain dirt
+        h.setBlock(at.above(), Blocks.STONE);
+        io.github.neworangecatfish.btcf.flora.GrassSpread.tickSparseMycelium(level, h.absolutePos(at), level.random);
+        h.assertBlock(at, b -> b == Blocks.DIRT, "buried sparse mycelium dies back to dirt");
+        // open: eventually grows in
+        h.setBlock(at.above(), Blocks.AIR);
+        h.setBlock(at, sparse);
+        boolean grew = false;
+        for (int i = 0; i < 200 && !grew; i++) {
+            io.github.neworangecatfish.btcf.flora.GrassSpread.tickSparseMycelium(level, h.absolutePos(at), level.random);
+            grew = level.getBlockState(h.absolutePos(at)).is(Blocks.MYCELIUM);
+        }
+        if (!grew) h.fail("sparse mycelium should grow into mycelium within 200 ticks (1 in 4 each)");
+        h.succeed();
+    }
 }
