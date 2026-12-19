@@ -348,6 +348,7 @@ public final class NightmareEvents {
             w.dragonDefeated = true;
             w.setDirty();
         }
+        io.github.neworangecatfish.btcf.worldgen_gate.DragonGate.markDefeated();
     }
 
     public static boolean applyCap(NightmareStage stage) {
