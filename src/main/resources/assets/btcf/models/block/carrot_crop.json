@@ -1,6 +1,3 @@
 {
- "parent": "minecraft:block/cross",
- "textures": {
-  "cross": "btcf:block/carrots_3"
- }
+ "parent": "btcf:block/carrot_crop_7"
 }
