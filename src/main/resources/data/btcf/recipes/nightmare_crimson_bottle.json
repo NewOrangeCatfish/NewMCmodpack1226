@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "HSH",
+  "BEB",
+  "HBH"
+ ],
+ "key": {
+  "H": {
+   "item": "btcf:hellfire_dust"
+  },
+  "S": {
+   "item": "btcf:soul_flux"
+  },
+  "B": {
+   "item": "btcf:nm_blood_orb"
+  },
+  "E": {
+   "item": "minecraft:experience_bottle"
+  }
+ },
+ "result": {
+  "item": "btcf:nm_crimson_bottle"
+ }
+}
