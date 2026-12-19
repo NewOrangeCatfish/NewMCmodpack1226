@@ -4,7 +4,7 @@ import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.spawn.WorldProgressData;
 import io.github.neworangecatfish.btcf.techtree.TechTreeItems;
 import io.github.neworangecatfish.btcf.techtree.TechTreePack;
-import io.github.neworangecatfish.btcf.worldgen_gate.DragonDefeatedFilter;
+import io.github.neworangecatfish.btcf.worldgen_gate.DragonGate;
 import java.util.Map;
 import java.util.TreeMap;
 import net.minecraft.core.BlockPos;
@@ -138,19 +138,32 @@ public class TechTreeRulesGameTests {
     }
 
     @GameTest(template = "empty")
-    public static void dragonLairFilterFollowsTheDragonKill(GameTestHelper h) {
-        var server = h.getLevel().getServer();
-        WorldProgressData w = WorldProgressData.get(server);
-        boolean before = w.dragonDefeated;
+    public static void dragonLairPlacementFollowsTheDragonKill(GameTestHelper h) {
+        var level = h.getLevel();
+        h.assertTrue(BuiltInRegistries.STRUCTURE_PLACEMENT.containsKey(new ResourceLocation("btcf", "dragon_defeated_spread")), "placement type registered");
+        // the pack JSON, with the mod's real field names, decodes into our placement
+        com.google.gson.JsonObject j = new com.google.gson.JsonObject();
+        j.addProperty("type", "btcf:dragon_defeated_spread");
+        j.addProperty("salt", 9821379);
+        j.addProperty("spacing", 4);
+        j.addProperty("separation", 2);
+        var ops = net.minecraft.resources.RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE, level.registryAccess());
+        var parsed = net.minecraft.world.level.levelgen.structure.placement.StructurePlacement.CODEC.parse(ops, j);
+        var placement = parsed.result().orElse(null);
+        h.assertTrue(placement instanceof io.github.neworangecatfish.btcf.worldgen_gate.DragonLairPlacement, "decodes to DragonLairPlacement: " + parsed);
+        var gen = level.getChunkSource().getGeneratorState();
+        int found = 0, foundBefore = 0;
+        Boolean saved = DragonGate.forced;
         try {
-            w.dragonDefeated = false;
-            h.assertTrue(!DragonDefeatedFilter.defeated(h.getLevel()), "no lair before the dragon is dead");
-            w.dragonDefeated = true;
-            h.assertTrue(DragonDefeatedFilter.defeated(h.getLevel()), "lairs allowed after the dragon is dead");
+            DragonGate.forced = false;
+            for (int x = 0; x < 40; x++) for (int z = 0; z < 40; z++) if (placement.isStructureChunk(gen, x, z)) foundBefore++;
+            DragonGate.forced = true;
+            for (int x = 0; x < 40; x++) for (int z = 0; z < 40; z++) if (placement.isStructureChunk(gen, x, z)) found++;
         } finally {
-            w.dragonDefeated = before;
+            DragonGate.forced = saved;
         }
-        h.assertTrue(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE.containsKey(new ResourceLocation("btcf", "dragon_defeated")), "placement type registered");
+        h.assertTrue(foundBefore == 0, "no lair chunk before the dragon is dead, saw " + foundBefore);
+        h.assertTrue(found > 0, "lair chunks appear after the dragon is dead");
         h.succeed();
     }
 
