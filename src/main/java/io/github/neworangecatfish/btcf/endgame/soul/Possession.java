@@ -44,6 +44,8 @@ public final class Possession {
 
     public static final double SOUL_RANGE = 16.0;
     public static final int NETHER_EXPOSURE_CHANCE = 1000;
+    /** A nether portal block: 1 in 10 per random tick, overworld only. */
+    public static final int PORTAL_CHANCE = 10;
     public static final int BASE_TIME = 2400;
     public static final int TIME_SPREAD = 2400;
 

@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.Blocks;
  * What a soul does when it lands on a golem or wither build (BTW UrnEntity.attemptToCreateGolemOrWither). Golem and wither
  * bodies are NOT built by placing the head: the head waits until a soul urn hits the build.
  * Snow golem: head on two snow blocks. Iron golem: head on two iron blocks plus one iron block on each side of the
- * middle one. Wither: a row of three wither skeleton skulls on a row of three bone blocks with a fourth bone block under
+ * middle one. Wither: a row of three infused skulls (BTW skull type 5) on a row of three bone blocks with a fourth bone block under
  * the middle one (overworld only). Block sets are tags, so data packs can add blocks.
  */
 public final class SoulStructures {
@@ -38,7 +38,7 @@ public final class SoulStructures {
     }
 
     private static boolean isWitherHead(Level l, BlockPos p) {
-        return l.getBlockState(p).is(Blocks.WITHER_SKELETON_SKULL);
+        return l.getBlockState(p).is(io.github.neworangecatfish.btcf.endgame.EndgameRegistry.INFUSED_SKULL.get());
     }
 
     /** Scan from the hit block up to two blocks, then the sideways iron golem case. Returns true when a build was turned into a mob. */

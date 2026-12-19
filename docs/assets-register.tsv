@@ -676,3 +676,6 @@ src/main/resources/assets/btcf/textures/block/crude_brick_cook_overlay_4.png	CC 
 src/main/resources/assets/btcf/textures/block/crude_brick_cook_overlay_5.png	CC BY 4.0	assets/btw/textures/blocks/unfired_brick_cook_overlay_5.png	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/block/crude_brick_cook_overlay_6.png	CC BY 4.0	assets/btw/textures/blocks/unfired_brick_cook_overlay_6.png	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/block/crude_brick_cook_overlay_7.png	CC BY 4.0	assets/btw/textures/blocks/unfired_brick_cook_overlay_7.png	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/entity/wolf/possessed_eyes.png	CC BY 4.0	assets/btw/textures/entity/mob/wolf/wolf_possessed_eyes.png	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/entity/infused_skull.png	CC BY 4.0	assets/btw/textures/entity/infused_skull.png	none (file copied)
+src/main/resources/assets/btcf/textures/item/infused_skull.png	CC BY 4.0	assets/btw/textures/items/infused_skull.png	none (file copied, folder renamed)
