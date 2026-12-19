@@ -56,3 +56,11 @@ Branch `claude/port-recipes` (from `dev`). Tags: (ran) measured, (read) read fro
 
 - `tools/audit_features.py` sets the status of all 2,447 rows in `docs/features/*.tsv` from committed evidence and writes `docs/GAPS.md` (missing and wip rows by milestone, suggested owner). Totals: done 1,082, needs-playtest 120, wip 638, missing 469, ported-differently 129, skip 9. Owner and milestone are keyword heuristics. (inferred)
 - JEI crafting-grid extensions for the four custom grid types; recipe book categories in the generator (see `docs/recipes.md`).
+
+## Follow-up 4: advancement ids and audit closing
+
+- `tools/gen_advancements.py` now maps BTW refs to the ids other threads registered under a different name (`btcf_registry/external.json`: unlitCampfire to `campfire`, idleLooseOven to `loose_oven`, windMill to `windmill`, windMillBlade to `sail`), plus `tools/advancement_ids.json` (chest to `minecraft:chest`). Runed Skull is `minecraft:wither_skeleton_skull` (Item.SKULL metadata 1, inferred); Nether Plant keeps only the spores (the metadata-2 vegetation variant has no item). Infused Skull (metadata 5) has no 1.20.1 item yet and stays wip. The lang file writer used indent 1 while the committed file has 2; fixed so it no longer rewrites the shared file.
+- New `assets/minecraft/lang/en_us.json` carries BTW's vanilla renames (Cistern, Powder Keg, Dead Weight, Runed Skull, Cream of Mushroom, Ancient Manuscript, Damp Firework, Venom Sac, Cocoa Powder, Raw and Cooked Fish, Iron Shears). Keys checked against the 1.20.1 vanilla lang (ran).
+- `tools/audit_features.py` fixes: rows once set to `missing` are recomputed; blocks whose drop rule is generated (`tools/gen_drops.py` loot tables) are no longer wip; two lang keys without a BTW translation_key are aliased.
+- Tests: `FeatureAuditTest` also checks the overlay file and that every btcf item an advancement asks for is registered (only `infused_skull` is allowed pending).
+- New totals over 2,447 rows: done 1,220, needs-playtest 134, wip 505, missing 450, ported-differently 129, skip 9.

@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/craft_turntable",
   "display": {
     "icon": {
-      "item": "minecraft:leather"
+      "item": "btcf:bellows"
     },
     "title": {
       "translate": "advancements.btcf.iron_age.craft_bellows.title"

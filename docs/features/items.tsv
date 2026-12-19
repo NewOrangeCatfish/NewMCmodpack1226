@@ -214,18 +214,18 @@ wip	BTW Complex Items	item.fcItemBark.spruce.name	Spruce Bark	other
 wip	BTW Complex Items	item.fcItemBark.birch.name	Birch Bark	other
 wip	BTW Complex Items	item.fcItemBark.jungle.name	Jungle Bark	other
 wip	BTW Complex Items	item.fcItemBark.bloodwood.name	Blood Bark	nether-end-magic
-missing	Vanilla Items Renamed	item.cauldron.name	Cistern	machines-processing
-missing	Vanilla Items Renamed	item.mushroomStew.name	Cream of Mushroom	farming-food
-missing	Vanilla Items Renamed	item.enchantedBook.name	Ancient Manuscript	nether-end-magic
-missing	Vanilla Items Renamed	item.fireworks.name	Damp Firework	other
+done	Vanilla Items Renamed	item.cauldron.name	Cistern	machines-processing
+done	Vanilla Items Renamed	item.mushroomStew.name	Cream of Mushroom	farming-food
+done	Vanilla Items Renamed	item.enchantedBook.name	Ancient Manuscript	nether-end-magic
+done	Vanilla Items Renamed	item.fireworks.name	Damp Firework	other
 done	Vanilla Items Renamed	item.stick.name	Shaft	other
-missing	Vanilla Items Renamed	item.fermentedSpiderEye.name	Venom Sac	mobs-world
-missing	Vanilla Items Renamed	item.dyePowder.brown.name	Cocoa Powder	farming-food
-missing	Vanilla Items Renamed	item.skull.wither.name	Runed Skull	nether-end-magic
+done	Vanilla Items Renamed	item.fermentedSpiderEye.name	Venom Sac	mobs-world
+done	Vanilla Items Renamed	item.dyePowder.brown.name	Cocoa Powder	farming-food
+done	Vanilla Items Renamed	item.skull.wither.name	Runed Skull	nether-end-magic
 missing	Vanilla Items Renamed	item.skull.infused.name	Infused Skull	nether-end-magic
 missing	Vanilla Items Renamed	item.wheat.name	Old Wheat	farming-food
 missing	Vanilla Items Renamed	item.seeds.name	Old Seeds	farming-food
 missing	Vanilla Items Renamed	item.carrots.name	Old Carrot	farming-food
-missing	Vanilla Items Renamed	item.fishRaw.name	Raw Fish	farming-food
-missing	Vanilla Items Renamed	item.fishCooked.name	Cooked Fish	farming-food
-missing	Vanilla Items Renamed	item.shears.name	Iron Shears	tools-weapons-armor
+done	Vanilla Items Renamed	item.fishRaw.name	Raw Fish	farming-food
+done	Vanilla Items Renamed	item.fishCooked.name	Cooked Fish	farming-food
+done	Vanilla Items Renamed	item.shears.name	Iron Shears	tools-weapons-armor

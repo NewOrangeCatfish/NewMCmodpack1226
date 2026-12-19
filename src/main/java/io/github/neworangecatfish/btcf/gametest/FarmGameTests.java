@@ -175,4 +175,70 @@ public class FarmGameTests {
         h.setBlock(CROP, Blocks.STONE);
         h.succeedWhen(() -> h.assertBlock(SOIL, b -> b == BtcfBlocks.get("loose_dirt"), () -> "farmland under stone becomes loose dirt"));
     }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void saplingGrowsThroughStagesIntoATree(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, Blocks.DIRT);
+        h.setBlock(CROP, BtcfBlocks.get("oak_sapling").defaultBlockState());
+        h.runAfterDelay(5, () -> {
+            ServerLevel level = h.getLevel();
+            long savedTime = level.getDayTime();
+            level.setDayTime(6000);
+            BlockPos abs = h.absolutePos(CROP);
+            tick(h, CROP, 300);
+            int age = h.getBlockState(CROP).getValue(io.github.neworangecatfish.btcf.flora.BtcfSaplingBlock.AGE);
+            level.setDayTime(savedTime);
+            h.assertTrue(age == 1, "a sapling grows one stage a day, age " + age);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void grownSaplingMakesATree(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, Blocks.DIRT);
+        h.setBlock(CROP, BtcfBlocks.get("oak_sapling").defaultBlockState().setValue(io.github.neworangecatfish.btcf.flora.BtcfSaplingBlock.AGE, 7));
+        h.runAfterDelay(5, () -> {
+            ServerLevel level = h.getLevel();
+            long savedTime = level.getDayTime();
+            level.setDayTime(6000);
+            tick(h, CROP, 300);
+            level.setDayTime(savedTime);
+            BlockPos abs = h.absolutePos(CROP);
+            boolean log = false;
+            for (int dy = 0; dy < 8; dy++) log |= level.getBlockState(abs.above(dy)).is(net.minecraft.tags.BlockTags.LOGS);
+            h.assertTrue(log, "a fully grown sapling grows a tree");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void saplingsNeedDirtAndDropThemselves(GameTestHelper h) {
+        h.setBlock(SOIL, Blocks.STONE);
+        h.assertTrue(!BtcfBlocks.get("oak_sapling").defaultBlockState().canSurvive(h.getLevel(), h.absolutePos(CROP)), "no sapling on stone");
+        h.setBlock(SOIL, Blocks.DIRT);
+        h.assertTrue(BtcfBlocks.get("oak_sapling").defaultBlockState().canSurvive(h.getLevel(), h.absolutePos(CROP)), "sapling on dirt");
+        h.assertTrue(drops(h, BtcfBlocks.get("oak_sapling").defaultBlockState(), "btcf:oak_sapling") == 1, "young sapling drops itself");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 500)
+    public static void flamingLadderBurnsAndSpreadsUp(GameTestHelper h) {
+        BlockPos wall = new BlockPos(2, 1, 2);
+        BlockPos low = wall.north(); // ladders on the north face of the wall block, they face north
+        h.setBlock(wall, Blocks.STONE);
+        h.setBlock(wall.above(), Blocks.STONE);
+        var ladder = BtcfBlocks.get("ladder").defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING, net.minecraft.core.Direction.NORTH);
+        h.setBlock(low, ladder);
+        h.setBlock(low.above(), ladder);
+        h.assertTrue(io.github.neworangecatfish.btcf.flora.FlamingLadderBlock.ignite(h.getLevel(), h.absolutePos(low)), "ignite turns a ladder into a flaming one");
+        h.assertTrue(h.getBlockState(low).is(BtcfBlocks.get("flaming_ladder")), "flaming ladder placed");
+        h.assertTrue(drops(h, h.getBlockState(low), "btcf:flaming_ladder") == 0 && drops(h, h.getBlockState(low), "btcf:ladder") == 0, "a flaming ladder drops nothing");
+        // it burns down within 4 steps of at most 89 ticks and lights the ladder above on the last one
+        h.succeedWhen(() -> {
+            h.assertTrue(h.getBlockState(low).isAir(), "the ladder burned away");
+            h.assertTrue(h.getBlockState(low.above()).is(BtcfBlocks.get("flaming_ladder")) || h.getBlockState(low.above()).isAir(), "the fire went up");
+        });
+    }
 }

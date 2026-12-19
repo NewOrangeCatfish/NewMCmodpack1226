@@ -95,7 +95,7 @@ skip	Iron Age Tab	achievement.btw.blew_up_with_blasting_oil	Blasted Away	Blow yo
 done	Automation Tab	achievement.btw.craft_piston	Pushover	Obtain a Piston
 wip	Automation Tab	achievement.btw.make_packed_earth	Solid Floating Dirt!	Use a Piston to pack 2 Loose Dirt Blocks into a Packed Earth Block
 wip	Automation Tab	achievement.btw.use_piston_shovel	Shoveling It In	Use a Piston Shovel to pick up a block
-wip	Automation Tab	achievement.btw.craft_nether_plant	It's... Alive!	Create new life
+done	Automation Tab	achievement.btw.craft_nether_plant	It's... Alive!	Create new life
 wip	Automation Tab	achievement.btw.fertilize_nether_plant	Nourishing Souls	Fertilize your new creation with a Soul Urn
 wip	Automation Tab	achievement.btw.anger_pigmen_with_plants	It Stinks and They Don't Like It	Anger a zombie pigman by planting Nether Groth or Blood Wood
 needs-playtest	Automation Tab	achievement.btw.cure_villager	Zombie Doctor	Put the soul back into a Zombie Villager
@@ -113,7 +113,7 @@ needs-playtest	Automation Tab	achievement.btw.max_level_blacksmith	Master Blacks
 needs-playtest	Automation Tab	achievement.btw.traded_with_farmer	Apprentice Farmer	Trade with a Farmer
 needs-playtest	Automation Tab	achievement.btw.max_level_farmer	Master Farmer	Get a Farmer to the maximum level
 wip	Automation Tab	achievement.btw.toss_the_milk	Toss the Milk	Toss the Milk
-wip	Automation Tab	achievement.btw.get_runed_skull	Spooky Scary Skeleton	Get a Runed Skull
+done	Automation Tab	achievement.btw.get_runed_skull	Spooky Scary Skeleton	Get a Runed Skull
 wip	Automation Tab	achievement.btw.get_infused_skull	Now With Glowing Eyes!	Turn a Runed Skull into an Infused Skull
 needs-playtest	Automation Tab	achievement.btw.summon_wither	Withering Heights	Summon the Wither
 done	Automation Tab	achievement.btw.killed_wither	Withered Away	Defeat the Wither
