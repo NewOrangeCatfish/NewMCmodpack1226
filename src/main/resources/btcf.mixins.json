@@ -17,7 +17,9 @@
     "ItemMixin",
     "ProjectileWeaponItemMixin",
     "PlayerMixin",
-    "BowItemMixin"
+    "BowItemMixin",
+    "SwordBlockMixin",
+    "TreeFeatureMixin"
   ],
   "client": [
     "WolfModelMixin"

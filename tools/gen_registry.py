@@ -1249,6 +1249,11 @@ def main():
     keep.update(en)
     wj(lp, dict(sorted(keep.items())))
 
+    # ---- hand-modelled blocks: chewed logs and log spikes get element models and rotated blockstates (tools/gen_log_models.py)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gen_log_models
+    gen_log_models.main()
+
     # ---- sounds
     sdirs = sorted({b["sound"]["btcf"] for b in blocks if "btcf" in b["sound"]})
     sbase = os.path.join(JAR, "assets", "btw", "sound", "block")
