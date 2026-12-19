@@ -65,8 +65,11 @@ public class MillItem extends Item {
         return InteractionResult.CONSUME;
     }
 
-    private static InteractionResult fail(Player player, String key) {
-        if (player != null) player.displayClientMessage(Component.translatable("message.btcf.mill." + key), true);
+    /** The message is per mill kind (BTW has its own text for the windmill and the water wheel). */
+    private InteractionResult fail(Player player, String key) {
+        if (player != null) {
+            player.displayClientMessage(Component.translatable("message.btcf.mill." + kind.name().toLowerCase() + "." + key), true);
+        }
         return InteractionResult.FAIL;
     }
 }

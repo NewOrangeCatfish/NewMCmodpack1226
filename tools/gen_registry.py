@@ -1018,6 +1018,25 @@ def main():
                            for f in ("down", "up", "north", "south", "west", "east")}}]})
             wj(bs, {"variants": cv})
             wj(os.path.join(ms, n + ".json"), {"parent": "btcf:block/cement_16_wet"})
+        elif n == "nether_groth":
+            # BTW NetherGrothBlock: height level 0..7, box height (level + 1) / 16, the mature top (level 7) has its own texture
+            for tname in ("nether_groth", "nether_groth_top", "nether_groth_bottom", "nether_groth_top_mature"):
+                if tname not in tex.blocks:
+                    raise SystemExit("nether groth: no BTW texture " + tname)
+                tex.copy_blocks.add(tname)
+            gv = {}
+            for lvl in range(8):
+                top = "btcf:block/nether_groth_top_mature" if lvl == 7 else "btcf:block/nether_groth_top"
+                wj(os.path.join(ms, "nether_groth_h%d.json" % lvl), {"textures": {
+                    "side": "btcf:block/nether_groth", "top": top, "bottom": "btcf:block/nether_groth_bottom",
+                    "particle": "btcf:block/nether_groth"},
+                    "elements": [{"from": [0, 0, 0], "to": [16, lvl + 1, 16], "faces": {
+                        "down": {"texture": "#bottom", "cullface": "down"}, "up": {"texture": "#top"},
+                        "north": {"texture": "#side"}, "south": {"texture": "#side"},
+                        "west": {"texture": "#side"}, "east": {"texture": "#side"}}}]})
+                gv["height=%d" % lvl] = {"model": "btcf:block/nether_groth_h%d" % lvl}
+            wj(os.path.join(ms, n + ".json"), {"parent": "btcf:block/nether_groth_h7"})
+            wj(bs, {"variants": gv})
         elif n in GD_PLACED_BUCKETS:
             # BTW bucket blocks: a small bucket, open top shows the contents (btw bucket, bucket_top, contents)
             contents = GD_PLACED_BUCKETS[n]
@@ -1034,6 +1053,20 @@ def main():
             wj(bs, {"variants": {"facing=up": m, "facing=down": {**m, "x": 180}, "facing=north": {**m, "x": 90},
                                  "facing=east": {**m, "x": 90, "y": 90}, "facing=south": {**m, "x": 90, "y": 180},
                                  "facing=west": {**m, "x": 90, "y": 270}}})
+        elif n in GD.UNFIRED_BOXES or n in GD.UNFIRED_BRICKS:
+            # wet pottery (package pottery): one box, or a brick lying along X or Z
+            def _box(name, lo, hi):
+                wj(os.path.join(ms, name + ".json"), {"textures": {"all": faces["side"], "particle": faces["side"]},
+                   "elements": [{"from": list(lo), "to": list(hi), "faces": {
+                       d: {"texture": "#all"} for d in ("down", "up", "north", "south", "west", "east")}}]})
+            if n in GD.UNFIRED_BOXES:
+                _box(n, *GD.UNFIRED_BOXES[n])
+                wj(bs, {"variants": {"": {"model": "btcf:block/" + n}}})
+            else:
+                _box(n + "_x", (2, 0, 5), (14, 4, 11))
+                _box(n + "_z", (5, 0, 2), (11, 4, 14))
+                wj(os.path.join(ms, n + ".json"), {"parent": "btcf:block/%s_x" % n})
+                wj(bs, {"variants": {"axis=x": {"model": "btcf:block/%s_x" % n}, "axis=z": {"model": "btcf:block/%s_z" % n}}})
         elif n in GD.HYDRATED:
             dry, wet, side, bottom = GD.HYDRATED[n]
             def _ref(t):

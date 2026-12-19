@@ -50,6 +50,7 @@ public class BtcfMod {
         io.github.neworangecatfish.btcf.locator.LocatorItems.init(); // emerald, diamond and soul sand piles
         io.github.neworangecatfish.btcf.item.PrimitiveItems.init(); // clubs, fire starters (item override hooks)
         io.github.neworangecatfish.btcf.extras.ExtrasItems.init(); // stump remover, mould, tuning fork, candle
+        io.github.neworangecatfish.btcf.groth.GrothSetup.init(); // nether groth and its spores
         io.github.neworangecatfish.btcf.flora.FloraSetup.init(); // saplings, flaming ladder
         io.github.neworangecatfish.btcf.log.LogChewing.register();
         io.github.neworangecatfish.btcf.log.LogRegistry.register(bus); // stump logs // chewed logs, log spikes, work stump
@@ -58,6 +59,7 @@ public class BtcfMod {
         io.github.neworangecatfish.btcf.orechunk.OreChunkRegistry.register(bus); // placeable iron and gold ore chunks
         io.github.neworangecatfish.btcf.placedtool.PlacedToolRegistry.register(bus); // placed tool block, block entity, tool_placed event
         io.github.neworangecatfish.btcf.item.ToolRegistry.register(); // steel tools, bows, special arrows, shears
+        io.github.neworangecatfish.btcf.pottery.PotteryRegistry.register(); // wet pottery blocks and wet brick items
         EndgameRegistry.register(bus); // before BtcfRegistries: installs the block and item override hooks
         BtcfRegistries.register(bus); // BTW blocks and items from the spec (registry package)
         PowerRegistry.register(bus);

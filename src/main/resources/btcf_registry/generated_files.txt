@@ -873,6 +873,14 @@ src/main/resources/assets/btcf/models/block/nether_brick_siding.json
 src/main/resources/assets/btcf/models/block/nether_brick_table.json
 src/main/resources/assets/btcf/models/block/nether_brick_wall.json
 src/main/resources/assets/btcf/models/block/nether_groth.json
+src/main/resources/assets/btcf/models/block/nether_groth_h0.json
+src/main/resources/assets/btcf/models/block/nether_groth_h1.json
+src/main/resources/assets/btcf/models/block/nether_groth_h2.json
+src/main/resources/assets/btcf/models/block/nether_groth_h3.json
+src/main/resources/assets/btcf/models/block/nether_groth_h4.json
+src/main/resources/assets/btcf/models/block/nether_groth_h5.json
+src/main/resources/assets/btcf/models/block/nether_groth_h6.json
+src/main/resources/assets/btcf/models/block/nether_groth_h7.json
 src/main/resources/assets/btcf/models/block/nether_sludge_block.json
 src/main/resources/assets/btcf/models/block/nethercoal_block.json
 src/main/resources/assets/btcf/models/block/netherrack_with_growth.json
@@ -1051,8 +1059,12 @@ src/main/resources/assets/btcf/models/block/uncooked_pumpkin_pie_block.json
 src/main/resources/assets/btcf/models/block/unfired_clay.json
 src/main/resources/assets/btcf/models/block/unfired_crucible.json
 src/main/resources/assets/btcf/models/block/unfired_crude_brick_placed.json
+src/main/resources/assets/btcf/models/block/unfired_crude_brick_placed_x.json
+src/main/resources/assets/btcf/models/block/unfired_crude_brick_placed_z.json
 src/main/resources/assets/btcf/models/block/unfired_mould.json
 src/main/resources/assets/btcf/models/block/unfired_nether_brick_placed.json
+src/main/resources/assets/btcf/models/block/unfired_nether_brick_placed_x.json
+src/main/resources/assets/btcf/models/block/unfired_nether_brick_placed_z.json
 src/main/resources/assets/btcf/models/block/unfired_planter.json
 src/main/resources/assets/btcf/models/block/unfired_pottery.json
 src/main/resources/assets/btcf/models/block/unfired_urn.json
@@ -2162,6 +2174,7 @@ src/main/resources/assets/btcf/textures/block/mycelium_slab.png
 src/main/resources/assets/btcf/textures/block/nether_groth.png
 src/main/resources/assets/btcf/textures/block/nether_groth_bottom.png
 src/main/resources/assets/btcf/textures/block/nether_groth_top.png
+src/main/resources/assets/btcf/textures/block/nether_groth_top_mature.png
 src/main/resources/assets/btcf/textures/block/nether_sludge.png
 src/main/resources/assets/btcf/textures/block/nether_torch.png
 src/main/resources/assets/btcf/textures/block/nether_torch_lit.png
@@ -2233,8 +2246,6 @@ src/main/resources/assets/btcf/textures/block/thatch_side.png
 src/main/resources/assets/btcf/textures/block/thatch_top.png
 src/main/resources/assets/btcf/textures/block/uncooked_pastry.png
 src/main/resources/assets/btcf/textures/block/uncooked_pumpkin_pie_top.png
-src/main/resources/assets/btcf/textures/block/unfired_brick.png
-src/main/resources/assets/btcf/textures/block/unfired_crude_brick.png
 src/main/resources/assets/btcf/textures/block/unfired_pottery.png
 src/main/resources/assets/btcf/textures/block/vine_trap.png
 src/main/resources/assets/btcf/textures/block/weeds_0.png

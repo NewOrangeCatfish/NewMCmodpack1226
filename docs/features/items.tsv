@@ -69,7 +69,7 @@ done	BTW Items	item.fcItemBrickNether.name	Nether Brick	nether-end-magic
 done	BTW Items	item.fcItemTuningFork.name	Tuning Fork	other
 needs-playtest	BTW Items	item.fcItemScrollArcane.name	Arcane Scroll	nether-end-magic
 wip	BTW Items	item.fcItemCandle.name	Candle	building-aesthetic
-wip	BTW Items	item.fcItemSporesNetherGroth.name	Nether Groth Spores	nether-end-magic
+done	BTW Items	item.fcItemSporesNetherGroth.name	Nether Groth Spores	nether-end-magic
 done	BTW Items	item.fcItemMould.name	Mould	other
 wip	BTW Items	item.fcItemCanvas.name	Canvas	other
 done	BTW Items	item.fcItemKibble.name	Kibble	farming-food
@@ -191,7 +191,7 @@ done	BTW Items	item.fcItemBreadDough.name	Bread Dough	farming-food
 wip	BTW Items	item.fcItemStraw.name	Straw	farming-food
 done	BTW Items	item.fcItemBrickUnfired.name	Wet Brick	building-aesthetic
 done	BTW Items	item.fcItemBrickCrudeUnfired.name	Wet Crude Brick	building-aesthetic
-wip	BTW Items	item.fcItemBrickNetherUnfired.name	Wet Nether Brick	nether-end-magic
+done	BTW Items	item.fcItemBrickNetherUnfired.name	Wet Nether Brick	nether-end-magic
 wip	BTW Items	item.fcItemChiselDiamond.name	Diamond Chisel	tools-weapons-armor
 done	BTW Items	item.fcItemShearsDiamond.name	Diamond Shears	tools-weapons-armor
 done	BTW Items	item.fcItemReedRoots.name	Sugar Cane Roots	farming-food
@@ -222,10 +222,10 @@ done	Vanilla Items Renamed	item.stick.name	Shaft	other
 done	Vanilla Items Renamed	item.fermentedSpiderEye.name	Venom Sac	mobs-world
 done	Vanilla Items Renamed	item.dyePowder.brown.name	Cocoa Powder	farming-food
 done	Vanilla Items Renamed	item.skull.wither.name	Runed Skull	nether-end-magic
-missing	Vanilla Items Renamed	item.skull.infused.name	Infused Skull	nether-end-magic
-missing	Vanilla Items Renamed	item.wheat.name	Old Wheat	farming-food
-missing	Vanilla Items Renamed	item.seeds.name	Old Seeds	farming-food
-missing	Vanilla Items Renamed	item.carrots.name	Old Carrot	farming-food
+done	Vanilla Items Renamed	item.skull.infused.name	Infused Skull	nether-end-magic
+skip	Vanilla Items Renamed	item.wheat.name	Old Wheat	farming-food
+skip	Vanilla Items Renamed	item.seeds.name	Old Seeds	farming-food
+skip	Vanilla Items Renamed	item.carrots.name	Old Carrot	farming-food
 done	Vanilla Items Renamed	item.fishRaw.name	Raw Fish	farming-food
 done	Vanilla Items Renamed	item.fishCooked.name	Cooked Fish	farming-food
 done	Vanilla Items Renamed	item.shears.name	Iron Shears	tools-weapons-armor
