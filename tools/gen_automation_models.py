@@ -78,7 +78,21 @@ def shaft():
        {"variants": {"facing=" + f: dict({"model": "btcf:block/placed_shaft"}, **ROT[OPP[f]]) for f in ROT}})
 
 
+def companion():
+    """Cube with the BTW front texture on the facing side (north in the model)."""
+    full = {f: {"uv": [0, 0, 16, 16], "texture": "#side"} for f in ("down", "up", "south", "west", "east")}
+    full["north"] = {"uv": [0, 0, 16, 16], "texture": "#front"}
+    wj(os.path.join(RES, "models", "block", "companion_cube.json"),
+       {"textures": {"side": "btcf:block/companion_cube", "front": "btcf:block/companion_cube_front",
+                     "particle": "btcf:block/companion_cube"},
+        "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": full}]})
+    rots = {"north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
+    wj(os.path.join(RES, "blockstates", "companion_cube.json"),
+       {"variants": {"facing=" + f: dict({"model": "btcf:block/companion_cube"}, **r) for f, r in rots.items()}})
+
+
 def main():
+    companion()
     spikes()
     stake()
     shaft()
