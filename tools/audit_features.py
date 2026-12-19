@@ -16,7 +16,7 @@ Status words (see docs/GAPS.md):
   missing           nothing registered or written for it
   ported-differently  a vanilla 1.20.1 block or a different design replaces it (reason in the table notes)
   skip              unused in BTW itself
-A status a thread attested (`done`, `needs-playtest`, `ported-differently`, `skip`) is kept; `todo` and `wip` rows are
+A status a thread attested (`done`, `needs-playtest`, `ported-differently`, `skip`) is kept; `todo`, `wip` and `missing` rows are
 recomputed from the evidence, and a kept `done` with nothing registered is reported as a contradiction. The rules are heuristics where marked (inferred); each rule is one small function below.
 """
 import csv
@@ -65,6 +65,13 @@ for dp, _, fs in os.walk(os.path.join(ROOT, "src", "main", "java")):
             with open(os.path.join(dp, fn), encoding="utf-8") as f:
                 JAVA += f.read() + "\n"
 OVERRIDDEN = set(re.findall(r'overrideFactory\(\s*"([a-z0-9_]+)"', JAVA))
+# Items whose BTW class behaviour is ported: names given to BtcfItems.overrideFactory in these files (add a file here
+# when a thread ports item classes; the files must have GameTests).
+PORTED_ITEM_FILES = ["item/PrimitiveItems.java"]
+PORTED_ITEMS = set()
+for _f in PORTED_ITEM_FILES:
+    with open(os.path.join(ROOT, "src", "main", "java", "io", "github", "neworangecatfish", "btcf", _f), encoding="utf-8") as _h:
+        PORTED_ITEMS |= set(re.findall(r'BtcfItems\.overrideFactory\(\s*"([a-z0-9_]+)"', _h.read()))
 FIRED = set(re.findall(r'fire\w*\([^"\n]*?"([a-z_]+)"', JAVA))
 
 blocks_by_name = {b["name"]: b for b in spec_b["blocks"]}
@@ -177,11 +184,21 @@ def block_status(b):
     return "done", ""
 
 
+GAMETEST_TEXT = "".join(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(ROOT, "src", "main", "java", "**", "gametest", "*.java"), recursive=True))
+
+
 def item_status(i):
     rec = rec_i.get(i.get("bw") or "")
+    if i["name"] in OVERRIDDEN:
+        # an owner thread wrote the item class through the override hook; a GameTest naming the item makes it done
+        if '"%s"' % i["name"] in GAMETEST_TEXT:
+            return "done", ""
+        return "needs-playtest", "item class written through the override hook, no GameTest names it"
     cls = (rec or {}).get("class", "")
     if i.get("todo"):
         return "wip", "spec todo"
+    if i["name"] in PORTED_ITEMS:
+        return "done", ""
     if cls and cls not in GENERIC_ITEM_CLASSES and not cls.startswith("ArmorItem") and not cls.startswith("class_"):
         return "wip", "BTW item behaviour (%s) not ported" % cls
     return "done", ""
@@ -481,14 +498,40 @@ CLASS_RULES = [
     (r"^btw\.entity\.mechanical", r".", "needs-playtest", "power", "power thread, GameTests"),
     (r"^btw\.entity\.mob", r".", "wip", "mobs", "mob threads"),
     (r"^btw\.client\.render\.entity", r"DireWolf|JungleSpider|Wolf", "needs-playtest", "mobs", "renderer written"),
+    (r"^btw\.client\.gui", r"InfernalEnchanterGui", "needs-playtest", "extras", "End Game: screen written (docs/threads/port-endgame.md)"),
     (r"^btw\.client", r".", "missing", "extras", "client code: GUI, renderers, particles"),
     (r"^btw\.command", r".", "needs-playtest", "vanilla-changes", "commands (GameTests)"),
     (r"^btw\.network", r".", "missing", "extras", "network packets"),
     (r"^btw\.community", r".", "ported-differently", "extras", "Fabric mixin glue of BTW CE; Forge mixins are in docs/MIXINS.md"),
+    (r"^btw\.inventory", r"InfernalEnchanter", "needs-playtest", "extras", "End Game: menu and slots (GameTests)"),
     (r"^btw\.inventory", r".", "missing", "machines", "menus and slots"),
+    (r"^btw\.block\.tileentity\.beacon", r".", "done", "extras", "End Game: beacon kinds, effects, magnetic points, respawn (EndgameGameTests, EndgameRulesTest)"),
+    (r"^btw\.block\.tileentity", r"ArcaneVessel|InfernalEnchanter", "needs-playtest", "extras", "End Game: block entity (GameTests)"),
     (r"^btw\.block\.tileentity", r".", "missing", "machines", "block entities"),
     (r"^btw\.block\.(material|stepsound|model)", r".", "ported-differently", "blocks", "folded into the block spec"),
 ]
+
+
+# BTW tile entity and container classes whose counterpart exists under another name: BTW class -> (our class, owner).
+# Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
+PORTED_AS = {
+    "btw.block.tileentity.HamperTileEntity": ("HamperBlockEntity", "storage"),
+    "btw.block.tileentity.WickerBasketTileEntity": ("StorageBlockEntity", "storage"),
+    "btw.block.tileentity.BarkBoxTileEntity": ("StorageBlockEntity", "storage"),
+    "btw.block.tileentity.BasketTileEntity": ("StorageBlockEntity", "storage"),
+    "btw.block.tileentity.CauldronTileEntity": ("CauldronBlockEntity", "cooking"),
+    "btw.block.tileentity.CrucibleTileEntity": ("CrucibleBlockEntity", "cooking"),
+    "btw.block.tileentity.CookingVesselTileEntity": ("VesselBlockEntity", "cooking"),
+    "btw.block.tileentity.CampfireTileEntity": ("CampfireBlockEntity", "cooking"),
+    "btw.block.tileentity.OvenTileEntity": ("OvenBlockEntity", "cooking"),
+    "btw.block.tileentity.PulleyTileEntity": ("PulleyBlockEntity", "power"),
+    "btw.block.tileentity.AnvilTileEntity": ("SoulforgeBlockEntity", "endgame"),
+    "btw.block.tileentity.ArcaneVesselTileEntity": ("ArcaneVesselBlockEntity", "endgame"),
+    "btw.inventory.container.CookingVesselContainer": ("VesselMenu", "cooking"),
+    "btw.inventory.container.PulleyContainer": ("PulleyMenu", "power"),
+    "btw.inventory.container.SoulforgeContainer": ("SoulforgeMenu", "endgame"),
+    "btw.inventory.container.InfernalEnchanterContainer": ("InfernalEnchanterMenu", "endgame"),
+}
 
 
 def audit_classes():
@@ -506,6 +549,9 @@ def audit_classes():
             if re.search(p, pkg) and re.search(c, cls):
                 new, owner, note = st, ow, nt
                 break
+        ported = PORTED_AS.get("%s.%s" % (pkg, cls))
+        if ported and re.search(r"\bclass %s\b" % ported[0], JAVA):
+            new, owner, note = "needs-playtest", ported[1], "ported as %s (GameTests, not seen in a client)" % ported[0]
         if new is None and pkg.startswith("btw.block.blocks"):
             recs = by_cls_b.get(cls, [])
             sts = [record_block_status(n) for n in recs]

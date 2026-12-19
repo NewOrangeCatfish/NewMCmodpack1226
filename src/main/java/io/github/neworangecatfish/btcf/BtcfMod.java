@@ -4,8 +4,10 @@ import com.mojang.logging.LogUtils;
 import io.github.neworangecatfish.btcf.config.BtcfConfig;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyRecipeConditions;
 import io.github.neworangecatfish.btcf.endgame.EndgameRegistry;
+import io.github.neworangecatfish.btcf.storage.StorageRegistry;
 import io.github.neworangecatfish.btcf.net.BtcfNetwork;
 import io.github.neworangecatfish.btcf.heat.HeatRegistry;
+import io.github.neworangecatfish.btcf.machine.MachineRegistry;
 import io.github.neworangecatfish.btcf.mob.BtcfMobs;
 import io.github.neworangecatfish.btcf.power.PowerRegistry;
 import io.github.neworangecatfish.btcf.registry.BtcfRegistries;
@@ -25,7 +27,10 @@ public class BtcfMod {
         BtcfNetwork.register();
         DifficultyRecipeConditions.registerAll();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
+        StorageRegistry.register(bus); // hamper, baskets, bark boxes: override hooks and block entity types
         io.github.neworangecatfish.btcf.farm.FarmSetup.init(); // crops, farmland, seeds (override hooks, before the registry event)
+        io.github.neworangecatfish.btcf.item.ItemSetup.init(); // progressive crafting items (override hooks)
+        io.github.neworangecatfish.btcf.item.PrimitiveItems.init(); // clubs, fire starters (item override hooks)
         io.github.neworangecatfish.btcf.flora.FloraSetup.init(); // saplings, flaming ladder
         io.github.neworangecatfish.btcf.item.ToolRegistry.register(); // steel tools, bows, special arrows, shears
         EndgameRegistry.register(bus); // before BtcfRegistries: installs the block and item override hooks
@@ -34,6 +39,7 @@ public class BtcfMod {
         HeatRegistry.register(bus);
         BtcfMobs.register(bus);
         BtcfVillagers.register(bus);
+        MachineRegistry.register(bus);
         LOGGER.info("{} loaded", BtcfInfo.MOD_ID);
     }
 }

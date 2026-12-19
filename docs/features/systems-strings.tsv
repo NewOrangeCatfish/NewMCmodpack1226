@@ -22,12 +22,12 @@ missing	Chat Messages	item.fcItemWaterWheel.notEnoughRoom	Not enough room to pla
 missing	Chat Messages	message.windMill.placementObstructed	Windmill placement is obstructed by something, or by you
 missing	Chat Messages	message.windMill.notEnoughRoom	Not enough room to place a Windmill (They are friggin HUGE!)
 missing	Chat Messages	item.fcItemWindMillVertical.tooFewAxles	Too few vertical Axles in column to place a Vertical Windmill here
-missing	Chat Messages	tile.beacon.playerBound	You have been bound to this beacon
+done	Chat Messages	tile.beacon.playerBound	You have been bound to this beacon
 missing	Chat Messages	tile.beacon.invalid	Your respawn location was invalid
-missing	Chat Messages	tile.beacon.notPresent	The beacon to which you were bound is no longer present
-missing	Chat Messages	tile.beacon.tooFar	The beacon to which you are bound was too far away
-missing	Chat Messages	tile.beacon.obstructed	The beacon to which you are bound was obstructed
-missing	Chat Messages	tile.beacon.wrongDimension	The beacon to which you were bound was in a different dimension
+done	Chat Messages	tile.beacon.notPresent	The beacon to which you were bound is no longer present
+done	Chat Messages	tile.beacon.tooFar	The beacon to which you are bound was too far away
+done	Chat Messages	tile.beacon.obstructed	The beacon to which you are bound was obstructed
+done	Chat Messages	tile.beacon.wrongDimension	The beacon to which you were bound was in a different dimension
 missing	Chat Messages	tile.beacon.unbound	The connection to your beacon has been severed
 missing	Chat Messages	tile.beacon.unknown	Your respawn failed for an unknown reason
 missing	Chat Messages	tile.bed.sleepImpossible	You are too troubled to rest here
@@ -40,7 +40,7 @@ missing	Chat Messages	message.worldSpawn.failed	Could not create a valid world s
 missing	Chat Messages	chat.type.local	[Local] <%s> %s
 done	Chat Messages	chat.type.global	[Global] <%s> %s
 missing	Death Messages	death.attack.fcSaw	%1$s rests in pieces
-missing	Death Messages	death.attack.fcChoppingBlock	%1$s was put on the chopping block
+done	Death Messages	death.attack.fcChoppingBlock	%1$s was put on the chopping block
 missing	Death Messages	death.attack.fcGroth	%1$s became one with the Groth
 missing	Death Messages	death.attack.fcGrothSpores	%1$s succumbed to the Groth menace
 missing	Death Messages	death.attack.fcMelon	%1$s was smothered in melons

@@ -58,6 +58,10 @@ def slug(s):
     return re.sub(r"[^a-z0-9_]+", "_", s.lower()).strip("_")[:48] or "recipe"
 
 
+# progressive crafting items count their damage down; BTW's recipe list creates them at max damage - 1
+PROGRESS_DAMAGE = {"btcf:bone_carving": 599, "btcf:web_untangling": 599, "btcf:sinew_extracting_beef": 599,
+                   "btcf:sinew_extracting_wolf": 599, "btcf:wicker_weaving": 299}
+
 # recipe book categories, by result item id (inferred from the name; the book only groups tabs)
 _EQUIP = ("pickaxe", "axe", "shovel", "hoe", "sword", "helmet", "chestplate", "leggings", "boots", "bow",
           "shears", "fishing_rod", "flint_and_steel", "club", "mattock", "chisel", "armor", "cap", "tunic",
@@ -130,6 +134,8 @@ class Gen:
             out["count"] = c
         if "nbt" in ref:
             out["nbt"] = ref["nbt"]
+        elif ref["id"] in PROGRESS_DAMAGE:
+            out["nbt"] = "{Damage:%d}" % PROGRESS_DAMAGE[ref["id"]]   # BTW recipes create these at max damage - 1
         return out
 
     def custom_ing(self, r):

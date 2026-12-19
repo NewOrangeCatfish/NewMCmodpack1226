@@ -64,3 +64,10 @@ Branch `claude/port-recipes` (from `dev`). Tags: (ran) measured, (read) read fro
 - `tools/audit_features.py` fixes: rows once set to `missing` are recomputed; blocks whose drop rule is generated (`tools/gen_drops.py` loot tables) are no longer wip; two lang keys without a BTW translation_key are aliased.
 - Tests: `FeatureAuditTest` also checks the overlay file and that every btcf item an advancement asks for is registered (only `infused_skull` is allowed pending).
 - New totals over 2,447 rows: done 1,220, needs-playtest 134, wip 505, missing 450, ported-differently 129, skip 9.
+
+## Follow-up 5: progressive crafting items
+
+- `item/ProgressiveCraftingItem` (bone carving, web untangling, sinew extracting beef and wolf, wicker weaving, knitting), hooked in by `item/ItemSetup` through `BtcfItems.overrideFactory`. Hold use: every 4 ticks the damage counts down by 1 plus the difficulty parameter `ProgressiveCraftingAdditionalProgressPerTick`; at 0 the held stack becomes the result (fish hook, string, sinew, wicker pane) and knitting hands out the closest knit wool and leaves the needles. Written from BTW CE's `ProgressiveCraftingItem` (read). Recipes create these items at damage max-1 (599, wicker 299), as BTW does: the generator adds `{Damage:N}` to those results.
+- 5 GameTests in `ItemGameTests` (step counts match the formula, results, knit wool colour). Sounds are vanilla stand-ins (inferred); particles and the client hold animation are not done.
+- Audit: an item with an override hook counts as `done` when a GameTest names it, else `needs-playtest`. Totals now: done 1,238, needs-playtest 143, wip 479, missing 449, ported-differently 129, skip 9.
+- Not done here (owner suggestions in `docs/GAPS.md`): infused skull (BTW skull type 5, made from a soul urn, soul flux and a runed skull; no item exists yet, endgame), cement and chocolate milk buckets (need fluids), piles, dung, soap, stump remover and the other BTW item classes.

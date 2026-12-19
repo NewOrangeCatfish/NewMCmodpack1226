@@ -18,6 +18,10 @@ public final class MobRules {
     public static boolean squidsAttackDryPlayers() { return squidsAttackDryPlayers; }
     public static void setSquidsAttackDryPlayers(boolean v) { squidsAttackDryPlayers = v; }
 
+    private static volatile boolean incorrectMilkingStartlesCows;       // ShouldIncorrectMilkingStartleCows, default false
+    public static boolean incorrectMilkingStartlesCows() { return incorrectMilkingStartlesCows; }
+    public static void setIncorrectMilkingStartlesCows(boolean v) { incorrectMilkingStartlesCows = v; }
+
     public static boolean animalsStarveToDeath() { return true; }          // ShouldAnimalsStarveToDeath, default true
     public static boolean burningAnimalsDropCookedMeat() { return false; } // ShouldBurningAnimalsDropCookedMeat, default false
     public static boolean jungleSpidersNeutral() { return false; }         // AreJungleSpidersNeutral, default false
