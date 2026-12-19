@@ -36,6 +36,7 @@ public class NightmareGameTests {
 
     private static void off() {
         NightmareState.witherSwapEnabled = true;
+        NightmareState.skeletonVariantsEnabled = true;
         NightmareState.forceEnabled(null);
         NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
     }
@@ -58,6 +59,7 @@ public class NightmareGameTests {
         try {
             NightmareState.forceEnabled(true);
             NightmareState.witherSwapEnabled = false;
+            NightmareState.skeletonVariantsEnabled = false;
             NightmareState.force(NightmareStage.POST_WITHER, false, false);
             Mob z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
             near(helper, 32.0, z.getMaxHealth(), "zombie health post-wither");
@@ -493,11 +495,61 @@ public class NightmareGameTests {
         try {
             NightmareState.forceEnabled(true);
             NightmareState.witherSwapEnabled = false;
+            NightmareState.skeletonVariantsEnabled = false;
             NightmareState.force(NightmareStage.POST_DRAGON, false, false);
             Mob sk = helper.spawnWithNoFreeWill(EntityType.SKELETON, POS);
             near(helper, 0.305, sk.getAttributeValue(Attributes.MOVEMENT_SPEED), "skeleton speed at stage 3");
             Mob ws = helper.spawnWithNoFreeWill(EntityType.WITHER_SKELETON, POS);
             near(helper, 0.3, ws.getAttributeValue(Attributes.MOVEMENT_SPEED), "wither skeleton speed");
+        } finally {
+            off();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void iceSkeletonArrowSlowsWhatItHits(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            net.minecraft.world.entity.monster.Skeleton sk = helper.spawnWithNoFreeWill(EntityType.SKELETON, POS);
+            io.github.neworangecatfish.btcf.nightmare.SkeletonVariants.set(sk, io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant.ICE);
+            Mob victim = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 1, 2));
+            io.github.neworangecatfish.btcf.nightmare.SkeletonVariants.arrowHit(sk, io.github.neworangecatfish.btcf.nightmare.SkeletonVariants.of(sk), victim);
+            helper.assertTrue(victim.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "ice arrow slows");
+            helper.assertTrue(victim.hasEffect(net.minecraft.world.effect.MobEffects.DIG_SLOWDOWN), "ice arrow weakens digging");
+        } finally {
+            off();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void enderAndLightningSkeletonStats(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.witherSwapEnabled = false;
+            NightmareState.skeletonVariantsEnabled = false;
+            NightmareState.force(NightmareStage.POST_DRAGON, false, false);
+            net.minecraft.world.entity.monster.Skeleton sk = helper.spawnWithNoFreeWill(EntityType.SKELETON, POS);
+            io.github.neworangecatfish.btcf.nightmare.SkeletonVariants.applyStats(sk, io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant.ENDER, 3);
+            near(helper, 42.0, sk.getMaxHealth(), "ender skeleton health at stage 3");
+            near(helper, 8.0, sk.getAttributeValue(Attributes.ARMOR), "ender skeleton armour");
+            io.github.neworangecatfish.btcf.nightmare.SkeletonVariants.applyStats(sk, io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant.LIGHTNING, 3);
+            near(helper, 6.0, sk.getMaxHealth(), "lightning skeleton health");
+        } finally {
+            off();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void everySkeletonIgnoresFireDamageInNightmare(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            Mob sk = helper.spawnWithNoFreeWill(EntityType.SKELETON, POS);
+            float before = sk.getHealth();
+            sk.hurt(sk.damageSources().onFire(), 4.0F);
+            helper.assertTrue(sk.getHealth() == before, "fire damage is cancelled for skeletons, health " + sk.getHealth() + " of " + before);
         } finally {
             off();
         }

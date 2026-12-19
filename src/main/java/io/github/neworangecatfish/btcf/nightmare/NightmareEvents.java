@@ -29,6 +29,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraftforge.event.TickEvent;
+import io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
@@ -212,7 +213,13 @@ public final class NightmareEvents {
             NightmareMobs.replaceWithWitherSkeleton((net.minecraft.world.entity.monster.Skeleton) mob, sl);
             return;
         }
+        SkeletonVariant variant = mob.getType() == EntityType.SKELETON && NightmareState.skeletonVariantsEnabled
+                ? SkeletonVariants.assign((net.minecraft.world.entity.monster.Skeleton) mob, NightmareState.stage().progress(), NightmareState.bloodMoon())
+                : SkeletonVariant.NONE;
         NightmareMobs.apply(mob, NightmareState.stage().progress(), NightmareState.bloodMoon());
+        if (variant != SkeletonVariant.NONE) {
+            SkeletonVariants.applyStats((net.minecraft.world.entity.monster.Skeleton) mob, variant, NightmareState.stage().progress());
+        }
         if (mob instanceof Mob m) {
             NightmareMobs.applyXp(m, NightmareState.stage().progress(), NightmareState.bloodMoon());
         }
