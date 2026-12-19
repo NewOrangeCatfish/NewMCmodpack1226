@@ -4,6 +4,7 @@ import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.core.nightmare.NightmareRules;
 import io.github.neworangecatfish.btcf.core.nightmare.NightmareStage;
 import io.github.neworangecatfish.btcf.nightmare.NightmareEvents;
+import io.github.neworangecatfish.btcf.nightmare.NightmareMobs;
 import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import io.github.neworangecatfish.btcf.spawn.WorldProgressData;
 import net.minecraft.core.BlockPos;
@@ -12,6 +13,16 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.ai.goal.SwellGoal;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -150,6 +161,153 @@ public class NightmareGameTests {
         } finally {
             w.netherReached = n;
             level.setDayTime(before);
+            off();
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void creeperStartsItsFuseFartherAwayInNightmare(GameTestHelper helper) {
+        try {
+            Player target = helper.makeMockPlayer();
+            Creeper c = helper.spawn(EntityType.CREEPER, new BlockPos(0, 1, 0));
+            target.setPos(c.getX() + 5.0, c.getY(), c.getZ());
+            c.setTarget(target);
+            SwellGoal goal = (SwellGoal) c.goalSelector.getAvailableGoals().stream()
+                    .map(w -> w.getGoal()).filter(g -> g instanceof SwellGoal).findFirst().orElseThrow();
+            NightmareState.forceEnabled(false);
+            helper.assertTrue(!goal.canUse(), "vanilla: 5 blocks is too far to swell");
+            NightmareState.forceEnabled(true);
+            NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
+            helper.assertTrue(goal.canUse(), "nightmare: 5 blocks starts the fuse (range 6)");
+            NightmareState.force(NightmareStage.HARDMODE, false, false);
+            target.setPos(c.getX() + 8.0, c.getY(), c.getZ());
+            helper.assertTrue(goal.canUse(), "hardmode: 8 blocks starts the fuse (range 9)");
+            target.setPos(c.getX() + 10.0, c.getY(), c.getZ());
+            helper.assertTrue(!goal.canUse(), "hardmode: 10 blocks is too far");
+            helper.succeed();
+        } finally {
+            off();
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void creeperBlastRadiusFollowsTheStage(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            Creeper c = helper.spawnWithNoFreeWill(EntityType.CREEPER, POS);
+            NightmareState.force(NightmareStage.HARDMODE, false, false);
+            float normal = c.isPowered() ? 7.2F : 3.6F;
+            near(helper, normal, NightmareMobs.blastRadius(c), "hardmode blast");
+            NightmareState.force(NightmareStage.POST_DRAGON, true, false);
+            near(helper, c.isPowered() ? 8.9 : 4.45, NightmareMobs.blastRadius(c), "post-dragon Blood Moon blast");
+            helper.succeed();
+        } finally {
+            off();
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void creeperRulesExplosionDamageDrowningFireShears(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.force(NightmareStage.HARDMODE, false, false);
+            Creeper c = helper.spawnWithNoFreeWill(EntityType.CREEPER, POS);
+            LivingHurtEvent hurt = new LivingHurtEvent(c, helper.getLevel().damageSources().explosion(null, null), 10.0F);
+            NightmareEvents.onHurt(hurt);
+            near(helper, 2.0, hurt.getAmount(), "explosion damage is a fifth");
+            NightmareState.force(NightmareStage.HARDMODE, true, false);
+            LivingAttackEvent drown = new LivingAttackEvent(c, helper.getLevel().damageSources().drown(), 2.0F);
+            NightmareEvents.onAttack(drown);
+            helper.assertTrue(drown.isCanceled(), "no drowning on a Blood Moon");
+            NightmareState.force(NightmareStage.HARDMODE, false, false);
+            LivingAttackEvent fire = new LivingAttackEvent(c, helper.getLevel().damageSources().inFire(), 1.0F);
+            NightmareEvents.onAttack(fire);
+            helper.assertTrue(c.isIgnited(), "fire primes the creeper");
+            Creeper d = helper.spawnWithNoFreeWill(EntityType.CREEPER, POS);
+            NightmareEvents.shearExplode(d);
+            helper.assertTrue(d.isRemoved(), "a sheared creeper is gone");
+            helper.succeed();
+        } finally {
+            off();
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void playerDeathStrikesLightningAndExplodesTheDrops(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            net.minecraft.world.phys.Vec3 at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 2.0, 2.5));
+            ItemEntity item = new ItemEntity(helper.getLevel(), at.x, at.y, at.z, new ItemStack(Items.DIRT));
+            helper.getLevel().addFreshEntity(item);
+            int before = NightmareEvents.pendingCount();
+            NightmareEvents.smite(helper.getLevel(), at.x, at.y, at.z);
+            helper.assertTrue(NightmareEvents.pendingCount() == before + 1, "an explosion is queued");
+            helper.assertTrue(!helper.getLevel().getEntitiesOfClass(LightningBolt.class, item.getBoundingBox().inflate(4)).isEmpty(), "lightning struck");
+            NightmareEvents.runPending(Long.MAX_VALUE);
+            helper.assertTrue(NightmareEvents.pendingCount() == 0, "queue drained");
+            helper.assertTrue(item.isRemoved() || item.getItem().isEmpty(), "the dropped item was destroyed by the explosion");
+            helper.succeed();
+        } finally {
+            off();
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void bloodMoonMobsGiveMoreExperience(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.force(NightmareStage.POST_WITHER, true, false);
+            Mob z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
+            helper.assertTrue(z.getExperienceReward() == 40, "post-wither Blood Moon zombie gives 40, was " + z.getExperienceReward());
+            NightmareState.force(NightmareStage.HARDMODE, true, false);
+            helper.assertTrue(helper.spawnWithNoFreeWill(EntityType.SKELETON, POS).getExperienceReward() == 20, "hardmode Blood Moon gives 20");
+            helper.succeed();
+        } finally {
+            off();
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void skeletonsCanBecomeWitherSkeletons(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            var rnd = net.minecraft.util.RandomSource.create(42);
+            int bloodMoon = 0;
+            int afterWither = 0;
+            int hardmode = 0;
+            for (int i = 0; i < 4000; i++) {
+                if (NightmareMobs.shouldBeWitherSkeleton(rnd, 1, true)) bloodMoon++;
+                if (NightmareMobs.shouldBeWitherSkeleton(rnd, 2, false)) afterWither++;
+                if (NightmareMobs.shouldBeWitherSkeleton(rnd, 1, false)) hardmode++;
+            }
+            helper.assertTrue(bloodMoon > 180 && bloodMoon < 330, "blood moon about 1 in 16, was " + bloodMoon + " of 4000");
+            helper.assertTrue(afterWither > 320 && afterWither < 480, "after the wither about 1 in 10, was " + afterWither + " of 4000");
+            helper.assertTrue(hardmode == 0, "never in plain hardmode");
+            net.minecraft.world.entity.monster.Skeleton sk = helper.spawnWithNoFreeWill(EntityType.SKELETON, POS);
+            var w = NightmareMobs.replaceWithWitherSkeleton(sk, helper.getLevel());
+            helper.assertTrue(sk.isRemoved(), "the skeleton is gone");
+            helper.assertTrue(w.isAlive() && Math.abs(w.getX() - sk.getX()) < 1e-6, "the wither skeleton stands where it stood");
+            helper.succeed();
+        } finally {
+            off();
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void creeperSpeedAndSpiderInvisibilityOdds(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.force(NightmareStage.POST_DRAGON, false, false);
+            int fast = 0;
+            int hidden = 0;
+            for (int i = 0; i < 120; i++) {
+                if (helper.spawnWithNoFreeWill(EntityType.CREEPER, POS).hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED)) fast++;
+                if (helper.spawnWithNoFreeWill(EntityType.SPIDER, POS).hasEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY)) hidden++;
+            }
+            helper.assertTrue(fast > 30 && fast < 90, "post-dragon creepers: speed in about 1 of 2, was " + fast + " of 120");
+            helper.assertTrue(hidden >= 1 && hidden < 30, "post-dragon spiders: invisible about 1 in 17, was " + hidden + " of 120");
+            helper.succeed();
+        } finally {
             off();
         }
     }

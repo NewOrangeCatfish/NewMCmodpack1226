@@ -21,4 +21,4 @@ Status snapshot (ran, `docs/REVIEW.md` and `docs/GAPS.md` on `dev`, 2026-12-19):
 - There is **no `.jar` release**. Nothing was published (owner rule). You build the jar yourself, or use the Windows playtest zip the owner shares. See install page.
 - Stone strata are stone, **vanilla deepslate**, then a third BTW-style layer under y -40.
 - Ids are `btcf:snake_case`, one id per metadata variant. Old 1.6.4 saves cannot be loaded.
-- Nightmare Mode is a switch in the server config, **off by default**. Only its first slice exists.
+- Nightmare Mode is a switch in the server config, **off by default**. Only its first two slices exist (stages, mob cap, Blood Moon clock, scaled stats, death explosion, creeper rules).

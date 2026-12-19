@@ -34,8 +34,9 @@ The 14 BTW CE options are kept with BTW's names. **Important (read, ran `grep` o
 | `server.local-chat-range` | 128 | Yes (blocks) |
 | `nightmare.enabled` | false | Yes, see [04-nightmare-mode.md](04-nightmare-mode.md) |
 | `nightmare.bloodmare` | false | Yes (needs `nightmare.enabled`) |
+| `nightmare.death-explosion` | true | Yes: with Nightmare Mode on, a dying player is always struck by lightning; this option decides whether the spot also explodes (power 3, fire) one tick later and destroys the dropped items. Set false to keep your drops |
 
-Wired later? Re-run `grep -rn "BtcfConfig\.<name>()" src/main/java` to check an option. This table is a snapshot of `dev` at `72aa6d30`. (ran)
+Wired later? Re-run `grep -rn "BtcfConfig\.<name>()" src/main/java` to check an option. This table is a snapshot of `dev` after the Nightmare slice 2 merge. (ran)
 
 ## Difficulty modes
 
