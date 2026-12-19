@@ -7,7 +7,7 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "btcf:legacy_fertilized_farmland"
+     "name": "btcf:loose_dirt"
     }
    ],
    "conditions": [
