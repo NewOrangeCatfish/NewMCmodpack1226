@@ -188,7 +188,7 @@ wip	upperStrataPlacedStone	net.minecraft.class_197
 ported-differently	midStrataPlacedStone	net.minecraft.class_197
 wip	deepStrataPlacedStone	net.minecraft.class_197
 wip	whiteStonePlacedStone	net.minecraft.class_197
-wip	workStump	net.minecraft.class_197
+done	workStump	net.minecraft.class_197
 done	wickerBasket	btw.block.blocks.WickerBasketBlock
 done	oakLogSpike	btw.block.blocks.LogSpikeBlock
 done	spruceLogSpike	btw.block.blocks.LogSpikeBlock
@@ -215,7 +215,7 @@ done	solidSnow	btw.block.blocks.SolidSnowBlock
 done	solidSnowSlab	btw.block.blocks.SolidSnowSlabBlock
 done	ladder	btw.block.blocks.LadderBlock
 done	flamingLadder	btw.block.blocks.LadderBlockFlaming
-wip	pistonShovel	btw.block.blocks.PistonShovelBlock
+done	pistonShovel	btw.block.blocks.PistonShovelBlock
 done	hamper	btw.block.blocks.HamperBlock
 done	creeperOysterBlock	btw.block.blocks.CreeperOysterBlock
 done	creeperOysterSlab	btw.block.blocks.CreeperOysterSlabBlock

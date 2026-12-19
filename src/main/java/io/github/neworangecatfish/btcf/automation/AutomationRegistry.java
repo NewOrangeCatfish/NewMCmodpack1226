@@ -5,6 +5,7 @@ import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -35,6 +36,8 @@ public final class AutomationRegistry {
         BtcfBlocks.overrideFactory("loom", LoomBlock::new);
         BtcfBlocks.overrideFactory("screw_pump", ScrewPumpBlock::new);
         BtcfBlocks.overrideFactory("mining_charge", MiningChargeBlock::new);
+        BtcfBlocks.overrideFactory("piston_shovel", PistonShovelBlock::new);
+        MinecraftForge.EVENT_BUS.addListener(PistonShovel::onPistonPre);
         BLOCK_ENTITIES.register(bus);
         ENTITIES.register(bus);
     }

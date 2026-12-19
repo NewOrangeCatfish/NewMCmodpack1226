@@ -173,7 +173,7 @@ needs-playtest	btw.block.blocks	OvenBlockBurning	machines-processing
 needs-playtest	btw.block.blocks	OvenBlockIdle	machines-processing
 missing	btw.block.blocks	PaneBlock	other
 missing	btw.block.blocks	PillarBlock	building-aesthetic
-wip	btw.block.blocks	PistonShovelBlock	machines-processing
+done	btw.block.blocks	PistonShovelBlock	machines-processing
 wip	btw.block.blocks	PlacedShaftBlock	other
 wip	btw.block.blocks	PlacedStoneBlock	building-aesthetic
 wip	btw.block.blocks	PlacedToolBlock	other
@@ -257,7 +257,7 @@ missing	btw.block.blocks	WoodSlabBlock	building-aesthetic
 done	btw.block.blocks	WoodStairsBlock	building-aesthetic
 missing	btw.block.blocks	WoolBlock	materials-metals
 done	btw.block.blocks	WoolSlabBlock	materials-metals
-wip	btw.block.blocks	WorkStumpBlock	other
+done	btw.block.blocks	WorkStumpBlock	other
 done	btw.block.blocks.legacy	LegacyCandleBlock	building-aesthetic
 done	btw.block.blocks.legacy	LegacyCornerBlock	building-aesthetic
 missing	btw.block.blocks.legacy	LegacyFarmlandBlockBase	farming-food
@@ -334,8 +334,8 @@ missing	btw.block.tileentity.dispenser	DynamiteDispenserBehavior	machines-proces
 needs-playtest	btw.block.tileentity.dispenser	MortarApplicationDispenserBehavior	machines-processing
 missing	btw.block.tileentity.dispenser	RottedArrowDispenserBehavior	machines-processing
 needs-playtest	btw.block.tileentity.dispenser	SoulUrnDispenserBehavior	nether-end-magic
-wip	btw.client	SoundMapping	other
-wip	btw.client.fx	BTWEffectManager	other
+missing	btw.client	SoundMapping	other
+missing	btw.client.fx	BTWEffectManager	other
 needs-playtest	btw.client.fx.particles	CindersFX	other
 needs-playtest	btw.client.fx.particles	SmallFlameFX	other
 needs-playtest	btw.client.fx.particles	WhiteCloudFX	other
