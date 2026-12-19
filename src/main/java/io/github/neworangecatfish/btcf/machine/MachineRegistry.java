@@ -89,6 +89,10 @@ public final class MachineRegistry {
 
     public static final RegistryObject<BlockEntityType<MillstoneBlockEntity>> MILLSTONE_BE = BLOCK_ENTITIES.register("millstone",
             () -> BlockEntityType.Builder.of(MillstoneBlockEntity::new, MILLSTONE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<io.github.neworangecatfish.btcf.torch.FiniteTorchBlockEntity>> FINITE_TORCH_BE = BLOCK_ENTITIES.register("finite_torch",
+            () -> BlockEntityType.Builder.of(io.github.neworangecatfish.btcf.torch.FiniteTorchBlockEntity::new,
+                    io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("finite_burning_torch"),
+                    io.github.neworangecatfish.btcf.registry.BtcfBlocks.wallTorch("finite_burning_torch")).build(null));
     public static final RegistryObject<BlockEntityType<TurntableBlockEntity>> TURNTABLE_BE = BLOCK_ENTITIES.register("turntable",
             () -> BlockEntityType.Builder.of(TurntableBlockEntity::new, TURNTABLE.get()).build(null));
     public static final RegistryObject<BlockEntityType<MechanicalHopperBlockEntity>> HOPPER_BE = BLOCK_ENTITIES.register("hopper",
