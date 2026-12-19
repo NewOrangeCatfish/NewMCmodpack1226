@@ -19,6 +19,9 @@ public final class FloraSetup {
         BtcfBlocks.overrideFactory("sparse_mycelium", SparseMyceliumBlock::new);
         io.github.neworangecatfish.btcf.infested.InfestedSetup.init();
         BtcfBlocks.overrideFactory("flaming_ladder", FlamingLadderBlock::new);
+        BtcfBlocks.overrideFactory("infinite_burning_torch", io.github.neworangecatfish.btcf.torch.InfiniteTorchBlock.Standing::new);
+        BtcfBlocks.overrideWallFactory("infinite_burning_torch", io.github.neworangecatfish.btcf.torch.InfiniteTorchBlock.Wall::new);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new io.github.neworangecatfish.btcf.torch.TorchEvents());
         BtcfBlocks.overrideFactory("finite_burning_torch", io.github.neworangecatfish.btcf.torch.FiniteTorchBlock::new);
         BtcfBlocks.overrideWallFactory("finite_burning_torch", io.github.neworangecatfish.btcf.torch.FiniteWallTorchBlock::new);
     }

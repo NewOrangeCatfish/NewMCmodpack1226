@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** BTW flowers can be crushed by a falling block (FlowerBlock.canBeCrushedByFallingEntity): they break and drop before the block lands. */
+/** BTW flowers and unlit torches can be crushed by a falling block (canBeCrushedByFallingEntity): they break and drop before the block lands. */
 @Mixin(FallingBlockEntity.class)
 public abstract class FallingBlockEntityMixin {
     /** Fall distance seen at the start of the last tick (the move of the landing tick resets it). */
@@ -47,6 +47,6 @@ public abstract class FallingBlockEntityMixin {
         if (level.isClientSide) return;
         BlockPos pos = self.blockPosition();
         BlockState s = level.getBlockState(pos);
-        if (s.is(BlockTags.SMALL_FLOWERS)) level.destroyBlock(pos, true);
+        if (s.is(BlockTags.SMALL_FLOWERS) || io.github.neworangecatfish.btcf.torch.TorchPairs.isUnlit(s)) level.destroyBlock(pos, true);
     }
 }
