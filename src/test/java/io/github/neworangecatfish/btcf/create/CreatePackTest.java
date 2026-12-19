@@ -65,6 +65,7 @@ class CreatePackTest {
             }
         }
         assertEquals(6, recipes);
+        assertTrue(Files.exists(PACK.resolve("data/btcf/loot_tables/blocks/kinetic_dynamo.json")));
     }
 
     @Test
@@ -130,7 +131,8 @@ class CreatePackTest {
             assertTrue(Files.exists(RES.resolve("assets/btcf/blockstates/" + name + ".json")), name + " blockstate");
             assertTrue(Files.exists(RES.resolve("assets/btcf/models/block/" + name + ".json")), name + " model");
             assertTrue(Files.exists(RES.resolve("assets/btcf/models/item/" + name + ".json")), name + " item model");
-            assertTrue(Files.exists(RES.resolve("data/btcf/loot_tables/blocks/" + name + ".json")), name + " loot");
+            assertTrue(Files.exists(PACK.resolve("data/btcf/loot_tables/blocks/" + name + ".json")), name + " loot (in the Create pack)");
+            assertFalse(Files.exists(RES.resolve("data/btcf/loot_tables/blocks/" + name + ".json")), name + " loot must not be in the main data");
             assertTrue(lang.has("block.btcf." + name), name + " lang");
         }
         // cranks: 6 facings x waterlogged

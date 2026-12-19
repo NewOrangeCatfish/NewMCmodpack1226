@@ -44,9 +44,9 @@ def crank(name, textures):
     if textures:
         item["textures"] = {k: v for k, v in textures.items() if k != "particle"}
     put(f"assets/btcf/models/item/{name}.json", item)
-    put(f"data/btcf/loot_tables/blocks/{name}.json", loot(name))
 
 
+# Loot tables of these blocks live in the Create pack (tools/gen_create_pack.py): without Create the items do not exist and the table fails to parse.
 def loot(name):
     return {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
             "entries": [{"type": "minecraft:item", "name": f"btcf:{name}"}],
@@ -66,7 +66,6 @@ put("assets/btcf/models/block/kinetic_dynamo.json", {"parent": "create:block/enc
     "textures": {"casing": "create:block/brass_casing", "opening": "create:block/gearbox"}})
 put("assets/btcf/models/item/kinetic_dynamo.json", {"parent": "create:block/encased_shaft/item",
     "textures": {"casing": "create:block/brass_casing", "opening": "create:block/gearbox"}})
-put("data/btcf/loot_tables/blocks/kinetic_dynamo.json", loot("kinetic_dynamo"))
 
 lang_path = os.path.join(RES, "assets/btcf/lang/en_us.json")
 lang = json.load(open(lang_path, encoding="utf-8"))

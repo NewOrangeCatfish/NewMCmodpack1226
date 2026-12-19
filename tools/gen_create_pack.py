@@ -35,6 +35,11 @@ put("data/btcf/recipes/crafting/shaped/0140_hand_crank.json", {"conditions": FAL
 put("data/btcf/recipes/crafting/shaped/0173_saw.json", {"conditions": FALSE})  # the Create saw replaces the BTW saw
 put("data/create/recipes/crafting/kinetics/hand_crank.json", {"conditions": FALSE})  # replaced by the andesite hand crank (same recipe)
 
+# loot tables of the Create blocks (the items exist only with Create, so a table in the main data would fail to parse without it)
+for name in ("stone_hand_crank", "andesite_hand_crank", "kinetic_dynamo"):
+    put(f"data/btcf/loot_tables/blocks/{name}.json", {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+        "entries": [{"type": "minecraft:item", "name": f"btcf:{name}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+
 # the BTW hand crank recipe, now giving the stone hand crank
 crank = load_src("data/btcf/recipes/crafting/shaped/0140_hand_crank.json")
 crank["result"] = {"item": "btcf:stone_hand_crank"}
