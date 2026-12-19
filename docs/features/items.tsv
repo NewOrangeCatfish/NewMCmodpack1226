@@ -135,9 +135,9 @@ wip	BTW Items	item.fcItemPileSand.name	Pile of Sand	building-aesthetic
 wip	BTW Items	item.fcItemPileGravel.name	Pile of Gravel	other
 done	BTW Items	item.fcItemBatWing.name	Bat Wing	mobs-world
 done	BTW Items	item.fcItemDungGolden.name	Golden Dung	materials-metals
-wip	BTW Items	item.fcItemPileSoulSand.name	Pile of Soul Sand	nether-end-magic
-wip	BTW Items	item.fcItemPileEmerald.name	Pile of Emerald Dust	materials-metals
-wip	BTW Items	item.fcItemPileDiamond.name	Pile of Diamond Dust	materials-metals
+done	BTW Items	item.fcItemPileSoulSand.name	Pile of Soul Sand	nether-end-magic
+done	BTW Items	item.fcItemPileEmerald.name	Pile of Emerald Dust	materials-metals
+done	BTW Items	item.fcItemPileDiamond.name	Pile of Diamond Dust	materials-metals
 done	BTW Items	item.fcItemRedstoneLatch.name	Redstone Latch	building-aesthetic
 done	BTW Items	item.fcItemNuggetSteel.name	Soulforged Steel Nugget	nether-end-magic
 wip	BTW Items	item.fcItemWool.name	Wool	materials-metals
