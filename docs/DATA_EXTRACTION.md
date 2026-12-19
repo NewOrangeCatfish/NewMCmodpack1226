@@ -36,6 +36,7 @@ The name lists in `docs/features/` say what exists. They do not hold recipes, co
 | E9 | power classes | `data/power.json`, `docs/power-rules.md` | Sources, transmission, consumers, what blocks or breaks a network |
 | tags | BTWTags members | `data/tags.json` (`tools/extract_tags.py`, needs `work/src`) | 276 item tags with their members; the recipe generator writes them as `btcf:` tags |
 | E10 | `BTWAchievements` and unlock hooks | `data/achievements.json` | Tab, prerequisites, unlock condition per achievement; settles the tab-count mismatch in `docs/FEATURES.md` |
+| food | `FoodItem`, `HungerManager`, `CakeBlock`, `Item.<clinit>`, `ServerPlayerEntity` death drops (patch stubs), `data/items.json` | `data/food.json`, `data/death-drops.json` (`tools/extract_food.py`, needs `work/`; `--check` compares), then `tools/gen_food_rules.py` writes `rules/food_values.json` | Food points on the 0 to 60 scale for 43 BTW and 25 vanilla foods, cake, death drop numbers |
 
 A port thread for a system (milestones M1 to M7 in `docs/FEATURES.md`) starts only after the matching extraction data is merged or at least on a branch it can read.
 
