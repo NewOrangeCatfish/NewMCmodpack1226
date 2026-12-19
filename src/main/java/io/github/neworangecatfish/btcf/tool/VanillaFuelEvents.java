@@ -17,6 +17,6 @@ public final class VanillaFuelEvents {
         var key = BuiltInRegistries.ITEM.getKey(e.getItemStack().getItem());
         if (!"minecraft".equals(key.getNamespace())) return;
         int t = VanillaFuel.burnTime(key.getPath());
-        if (t >= 0) e.setBurnTime(t);
+        if (t >= 0) e.setBurnTime(t); // 0 switches the vanilla fuel off
     }
 }

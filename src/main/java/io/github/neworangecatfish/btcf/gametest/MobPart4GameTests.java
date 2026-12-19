@@ -3,6 +3,12 @@ package io.github.neworangecatfish.btcf.gametest;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.death.PlayerDeathDrops;
 import io.github.neworangecatfish.btcf.mob.AnimalEvents;
+import io.github.neworangecatfish.btcf.mob.AnimalHunger;
+import io.github.neworangecatfish.btcf.mob.AnimalSpecies;
+import io.github.neworangecatfish.btcf.mob.BatRules;
+import io.github.neworangecatfish.btcf.mob.CowMilk;
+import io.github.neworangecatfish.btcf.mob.WitchSpawnEvents;
+import io.github.neworangecatfish.btcf.mob.ai.Grazing;
 import io.github.neworangecatfish.btcf.mob.SpiderWebProjectile;
 import io.github.neworangecatfish.btcf.mob.WitchSpawnRule;
 import io.github.neworangecatfish.btcf.mob.ai.PanicOnHeadCrabGoal;
@@ -20,7 +26,12 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.monster.CaveSpider;
 import net.minecraft.world.entity.monster.Spider;
+import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Squid;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -153,10 +164,10 @@ public class MobPart4GameTests {
         helper.assertTrue(!WitchSpawnRule.canSpawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(3, 1, 1))), "not over bedrock");
         helper.assertTrue(!WitchSpawnRule.canSpawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(5, 1, 1))), "not under a solid block");
         helper.assertTrue(!WitchSpawnRule.canSpawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(1, 0, 1))), "not inside stone");
-        helper.setBlock(new BlockPos(7, 0, 1), Blocks.OAK_LEAVES);
-        helper.assertTrue(WitchSpawnRule.canSpawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(7, 1, 1))), "over leaves is fine");
-        helper.setBlock(new BlockPos(7, 1, 1), Blocks.OAK_LEAVES);
-        helper.assertTrue(!WitchSpawnRule.canSpawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(7, 1, 1))), "not in leaves");
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.OAK_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true));
+        helper.assertTrue(WitchSpawnRule.canSpawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(3, 1, 3))), "over leaves is fine: below " + helper.getBlockState(new BlockPos(3, 0, 3)) + " at " + helper.getBlockState(new BlockPos(3, 1, 3)) + " above " + helper.getBlockState(new BlockPos(3, 2, 3)));
+        helper.setBlock(new BlockPos(3, 1, 3), Blocks.OAK_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true));
+        helper.assertTrue(!WitchSpawnRule.canSpawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(3, 1, 3))), "not in leaves");
         helper.succeed();
     }
 
@@ -168,5 +179,97 @@ public class MobPart4GameTests {
             helper.assertTrue(n == 2, "standing and sitting howl goals, found " + n);
             helper.succeed();
         });
+    }
+
+    // ------------------------------------------------------------------ part 5: cow milk, bat, witch, mycelium
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void cowBucketOnlyGivesMilkWhenTheCowHoldsIt(GameTestHelper helper) {
+        Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 1, 2));
+        cow.setNoAi(true);
+        Player player = helper.makeMockPlayer();
+        helper.runAfterDelay(3, () -> {
+            CowMilk.setGotMilk(cow, false);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract(player, InteractionHand.MAIN_HAND, cow));
+            helper.assertTrue(player.getMainHandItem().is(Items.BUCKET), "no milk in the udder: the bucket stays empty");
+            CowMilk.setGotMilk(cow, true);
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract(player, InteractionHand.MAIN_HAND, cow));
+            helper.assertTrue(player.getMainHandItem().is(Items.MILK_BUCKET), "a cow holding milk fills the bucket");
+            helper.assertTrue(!CowMilk.gotMilk(cow), "the milk is gone");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void hurtCowSquirtsItsMilkButMooshroomDoesNot(GameTestHelper helper) {
+        Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 1, 2));
+        net.minecraft.world.entity.animal.MushroomCow moo = helper.spawnWithNoFreeWill(EntityType.MOOSHROOM, new BlockPos(4, 1, 2));
+        Player player = helper.makeMockPlayer();
+        helper.runAfterDelay(3, () -> {
+            CowMilk.setGotMilk(cow, true);
+            CowMilk.setGotMilk(moo, true);
+            cow.hurt(helper.getLevel().damageSources().playerAttack(player), 1.0F);
+            moo.hurt(helper.getLevel().damageSources().playerAttack(player), 1.0F);
+            helper.assertTrue(!CowMilk.gotMilk(cow), "the hurt cow squirted its milk");
+            helper.assertTrue(CowMilk.gotMilk(moo), "a mooshroom keeps it");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void fullyFedCowCollectsMilkAndHungryOneLosesIt(GameTestHelper helper) {
+        Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 1, 2));
+        cow.setNoAi(true);
+        helper.runAfterDelay(3, () -> {
+            AnimalHunger h = new AnimalHunger();
+            CowMilk.setGotMilk(cow, false);
+            CowMilk.setCount(cow, CowMilk.MILK_PERIOD - 1);
+            helper.assertTrue(CowMilk.tick(cow, h), "a fully fed adult collects");
+            helper.assertTrue(CowMilk.gotMilk(cow) && CowMilk.count(cow) == 0, "24000 ticks later it holds milk");
+            helper.assertTrue(!CowMilk.tick(cow, h), "a cow that holds milk collects no more");
+            CowMilk.onFamished(cow);
+            helper.assertTrue(!CowMilk.gotMilk(cow) && CowMilk.count(cow) == 0, "famished empties the udder");
+            h.load(1, 20000, AnimalHunger.HEALING_PERIOD);
+            helper.assertTrue(!CowMilk.tick(cow, h), "a hungry cow collects nothing");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void cowThatGrazesMyceliumBecomesAMooshroom(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(2, 0, 2), Blocks.MYCELIUM);
+        Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 1, 2));
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(Grazing.target(cow, AnimalSpecies.COW, cow.blockPosition()) != null, "a cow may graze mycelium");
+            Grazing.consume(cow, helper.absolutePos(new BlockPos(2, 0, 2)));
+            helper.assertTrue(cow.isRemoved(), "the cow was replaced, removed " + cow.isRemoved() + " alive " + cow.isAlive());
+            var moos = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.animal.MushroomCow.class,
+                    new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(2, 1, 2))).inflate(6));
+            helper.assertTrue(!moos.isEmpty(), "a mooshroom stands where the cow was");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void batDropsOneWingAndSometimesTwo(GameTestHelper helper) {
+        helper.assertTrue(BatRules.secondWing(b -> 0, 0), "roll 0 gives the second wing");
+        helper.assertTrue(!BatRules.secondWing(b -> 1, 0), "roll 1 does not");
+        helper.assertTrue(BatRules.secondWing(b -> 1, 1), "looting 1 turns a roll of 1 into a second wing");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void witchSpawnEventsOnlyGovernNaturalAndWorldgenSpawns(GameTestHelper helper) {
+        helper.assertTrue(WitchSpawnEvents.governed(net.minecraft.world.entity.MobSpawnType.NATURAL), "natural");
+        helper.assertTrue(WitchSpawnEvents.governed(net.minecraft.world.entity.MobSpawnType.CHUNK_GENERATION), "chunk generation");
+        helper.assertTrue(!WitchSpawnEvents.governed(net.minecraft.world.entity.MobSpawnType.SPAWN_EGG), "egg");
+        helper.assertTrue(!WitchSpawnEvents.governed(net.minecraft.world.entity.MobSpawnType.STRUCTURE), "structure");
+        Wolf wolfA = helper.spawnWithNoFreeWill(EntityType.WOLF, new BlockPos(1, 1, 1));
+        Wolf wolfB = helper.spawnWithNoFreeWill(EntityType.WOLF, new BlockPos(3, 1, 1));
+        wolfA.setTarget(helper.spawnWithNoFreeWill(EntityType.RABBIT, new BlockPos(5, 1, 1)));
+        helper.assertTrue(io.github.neworangecatfish.btcf.mob.AnimalEvents.visualLevel(wolfA, 0) == 2, "a hunting wild wolf shows the starving skin");
+        helper.assertTrue(io.github.neworangecatfish.btcf.mob.AnimalEvents.visualLevel(wolfB, 0) == 0, "an idle fed wolf does not");
+        helper.succeed();
     }
 }
