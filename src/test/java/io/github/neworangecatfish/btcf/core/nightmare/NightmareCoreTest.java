@@ -321,4 +321,14 @@ class NightmareCoreTest {
         assertEquals(24000L, NightmareRules.crimsonBottleTime(0L, true));
         assertEquals(2, NightmareRules.BANDAGE_STACK);
     }
+
+    @Test
+    void startAndGraceFollowTheSource() {
+        assertEquals(18000L, NightmareRules.startTime(false));
+        assertEquals(24000L, NightmareRules.startTime(true));
+        assertEquals(20100L, NightmareRules.graceEnd(false, false));
+        assertEquals(26400L, NightmareRules.graceEnd(true, true));
+        assertTrue(NightmareRules.isTotalEclipse(6000L));
+        assertFalse(NightmareRules.isTotalEclipse(18000L));
+    }
 }

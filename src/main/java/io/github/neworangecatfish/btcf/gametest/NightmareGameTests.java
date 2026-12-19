@@ -39,6 +39,7 @@ public class NightmareGameTests {
         NightmareState.skeletonVariantsEnabled = true;
         NightmareState.forceMoreVariants(null);
         NightmareState.forceChallenges(null, null);
+        NightmareState.forceQol(null, null, null);
         NightmareState.forceEnabled(null);
         NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
     }
@@ -874,6 +875,36 @@ public class NightmareGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void startKitsGraceAndTotalEclipse(GameTestHelper helper) {
+        off();
+        NightmareState.forceEnabled(true);
+        NightmareState.forceQol(true, true, true);
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.NightmareEvents.giveStartKit(p), "the first call gives the kit");
+        helper.assertTrue(!io.github.neworangecatfish.btcf.nightmare.NightmareEvents.giveStartKit(p), "the kit is given only once");
+        var inv = p.getInventory();
+        helper.assertTrue(inv.contains(new ItemStack(net.minecraft.world.item.Items.STONE_AXE)), "perfect start gives a stone axe");
+        helper.assertTrue(inv.contains(new ItemStack(net.minecraft.world.item.Items.LEATHER_BOOTS)), "extra armor gives leather boots");
+        var server = helper.getLevel().getServer();
+        long old = server.overworld().getDayTime();
+        boolean rule = server.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING);
+        io.github.neworangecatfish.btcf.nightmare.NightmareEvents.graceActive = true;
+        server.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false, server);
+        server.overworld().setDayTime(24000L + 100L);
+        boolean tooEarly = io.github.neworangecatfish.btcf.nightmare.NightmareEvents.endGraceIfDue(server);
+        server.overworld().setDayTime(24000L + 2200L);
+        boolean due = io.github.neworangecatfish.btcf.nightmare.NightmareEvents.endGraceIfDue(server);
+        boolean spawning = server.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING);
+        server.overworld().setDayTime(old);
+        server.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(rule, server);
+        io.github.neworangecatfish.btcf.nightmare.NightmareEvents.graceActive = false;
+        off();
+        helper.assertTrue(!tooEarly, "grace not over at tick 100 of the night");
+        helper.assertTrue(due && spawning, "grace over after 2100 ticks, mob spawning back on");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void ghastScalesAndRages(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
@@ -934,9 +965,9 @@ public class NightmareGameTests {
         ItemStack chest = new ItemStack(io.github.neworangecatfish.btcf.nightmare.NightmareItems.BLOOD_CHESTPLATE.get());
         helper.assertTrue(chest.getMaxDamage() == 1200, "blood chestplate has 1200 durability, was " + chest.getMaxDamage());
         helper.assertTrue(((net.minecraft.world.item.ArmorItem) chest.getItem()).getDefense() == 4, "blood chestplate gives 4 defence");
-        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare/blood_sword")).isEmpty(), "blood tools have no vanilla-style recipe (owner: they join the Tinkers chain)");
-        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare/blood_chestplate")).isPresent(), "blood chestplate recipe loaded");
-        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare/blood_ingot")).isPresent(), "blood ingot recipe loaded");
+        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_sword")).isEmpty(), "blood tools have no vanilla-style recipe (owner: they join the Tinkers chain)");
+        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_chestplate")).isPresent(), "blood chestplate recipe loaded");
+        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_ingot")).isPresent(), "blood ingot recipe loaded");
         helper.succeed();
     }
 }
