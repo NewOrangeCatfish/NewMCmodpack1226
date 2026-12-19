@@ -19,7 +19,7 @@ From public text only: Modrinth page, README, GitHub release notes (M.E.A. 0.1.0
 
 - Already on dev, usable as the base (read, code on dev): `WorldProgressData` (Nether, Wither, End flags, only used by the hardcore spawn ring), gloom ladder, difficulty modes, hardcore spawn, BTW mob AI (dire wolf, squid hunt, zombie barricade break behind a flag, skeleton mount), death drops, vessel, beacons, advancements engine with 150 BTW achievements.
 - Not on dev: every row marked `missing` in the table. In short: stage scaling of mob stats, mob cap by stage, spawn at night, Blood Moon, eclipse, every-night gloom after the Wither, death lightning and item explosion, all MEA and NM mob AI changes, about 30 new mobs, 12 new items and blocks, the Nightmare achievements, 23 configs.
-- Counts by tier: T1 engine and stages 9 rows, T2 mob rules 36, T3 new mobs and items 46, T4 events, trades, achievements, T5 configs 23.
+- Counts by tier: T1 engine and stages 8 rows, T2 mob rules 36, T3 new mobs and items 46, T4 events, trades, achievements 5, T5 configs 23.
 
 ## Proposed order (config-selectable, off by default)
 
