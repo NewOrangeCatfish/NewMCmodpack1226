@@ -134,6 +134,28 @@ public final class FoodRules {
         return key != null && DRINKS.contains(key.toString());
     }
 
+    /** BTW BucketItemDrinkable: milk restores 6 points and 0.25 saturation, chocolate milk 9 (added as points, not times 3). */
+    public static final int MILK_POINTS = 6;
+    public static final int CHOCOLATE_MILK_POINTS = 9;
+    public static final float DRINK_SATURATION = 0.25F;
+
+    /** Adds BTW hunger points directly (a drinkable bucket, unlike a FoodItem, does not multiply by 3). */
+    public static void drink(Player p, int points, float saturation) {
+        if (p.getFoodData() instanceof BtcfFoodData bf) {
+            bf.model().eat(points, saturation);
+        } else {
+            p.getFoodData().eat(points / 3, saturation);
+        }
+    }
+
+    /** The vanilla milk bucket clears the effects by itself; BTW's BucketItemMilk also feeds (BucketItemDrinkable.onFinishUse). */
+    @SubscribeEvent
+    public static void drankMilk(LivingEntityUseItemEvent.Finish e) {
+        if (e.getEntity() instanceof ServerPlayer p && e.getItem().is(net.minecraft.world.item.Items.MILK_BUCKET)) {
+            drink(p, MILK_POINTS, DRINK_SATURATION);
+        }
+    }
+
     @SubscribeEvent
     public static void start(LivingEntityUseItemEvent.Start e) {
         if (e.getEntity() instanceof Player p && refusesToConsume(p, e.getItem())) {

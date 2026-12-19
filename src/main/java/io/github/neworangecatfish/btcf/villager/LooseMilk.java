@@ -11,10 +11,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 
 /**
- * BTW VillagerEntity.checkForLooseMilk (read from the patch): every tick a living villager looks at the dropped items within
- * one block; an item whose container item is the empty bucket (a milk bucket) with no pickup delay is eaten and the empty
- * bucket is tossed back the way the villager looks. Effect 2265, and every player nearby gets the `toss_the_milk` event.
- * Not read: the extra-data rule `profession 2 and trade level 5` of the effect; only possessed villagers send 1 here.
+ * BTW VillagerEntity.checkForLooseMilk (re-read from the patch bytecode): every tick a living villager looks at the dropped
+ * items within one block; a milk bucket (item id == MILK_BUCKET, no pickup delay) is removed and a fresh milk bucket is
+ * tossed out of the villager's head the way it looks (it refuses the milk: "toss the milk"). Both item references in the
+ * bytecode are the same constant, so the item is thrown back, not eaten. Effect 2265, and every player nearby gets the
+ * `toss_the_milk` event. Not read: the extra-data rule `profession 2 and trade level 5` of the effect; only possessed
+ * villagers send 1 here. The thrown bucket falls back within a block and is tossed again after its pickup delay.
  */
 public final class LooseMilk {
     private LooseMilk() {}
@@ -22,14 +24,14 @@ public final class LooseMilk {
     public static final double NEARBY_PLAYER_RADIUS = 16.0; // inferred: BTW's nearby-player radius was not read
 
     public static boolean isMilk(ItemStack stack) {
-        return stack.hasCraftingRemainingItem() && stack.getCraftingRemainingItem().is(Items.BUCKET);
+        return stack.is(Items.MILK_BUCKET);
     }
 
     public static void check(Villager villager) {
         if (!(villager.level() instanceof ServerLevel level) || !villager.isAlive()) return;
         for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, villager.getBoundingBox().inflate(1.0).move(0, 0.0, 0), i -> !i.hasPickUpDelay() && !i.isRemoved() && isMilk(i.getItem()))) {
             item.discard();
-            ItemEntity bucket = new ItemEntity(level, villager.getX(), villager.getY() - 0.3 + villager.getEyeHeight(), villager.getZ(), new ItemStack(Items.BUCKET));
+            ItemEntity bucket = new ItemEntity(level, villager.getX(), villager.getY() - 0.3 + villager.getEyeHeight(), villager.getZ(), new ItemStack(Items.MILK_BUCKET));
             double f = 0.2;
             double yaw = Math.toRadians(villager.getYRot());
             double pitch = Math.toRadians(villager.getXRot());

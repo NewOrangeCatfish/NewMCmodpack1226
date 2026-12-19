@@ -558,6 +558,17 @@ CLASS_RULES = [
 # BTW tile entity and container classes whose counterpart exists under another name: BTW class -> (our class, owner).
 # Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
 PORTED_AS = {
+    "btw.block.blocks.OvenBlock": ("OvenBlock", "cooking"),
+    "btw.block.blocks.CarrotBlockBase": ("BtcfCropBlock", "blocks"),
+    "btw.block.blocks.FarmlandBlockBase": ("BtcfFarmlandBlock", "blocks"),
+    "btw.block.blocks.PlanterBlockBase": ("PlanterBlock", "blocks"),
+    "btw.block.blocks.PotatoBlock": ("FarmSetup", "blocks", "ported-differently", "vanilla potato crop with BTW's drops (nothing until grown, 1 potato and 1 in 3 a second) as a loot table; daily growth is not applied to potatoes"),
+    "btw.item.items.BucketItemMilk": ("FoodRules", "cooking", "ported-differently", "vanilla milk bucket; the BTW hunger points (6, 0.25) are added in FoodRules.drankMilk, chocolate milk (9) in ChocolateMilkBucketItem"),
+    "btw.item.items.EggItem": ("FoodRules", "cooking", "ported-differently", "vanilla egg (also stacks to 16 and is thrown); dispenser throw belongs to the block dispenser"),
+    "btw.item.items.MushroomSoupItem": ("FoodRules", "cooking", "ported-differently", "vanilla mushroom stew already leaves the bowl; the BTW points come from FoodTable"),
+    "btw.item.FoodValues": ("FoodTable", "cooking", "ported-differently", "data/food.json read by core/food/FoodTable"),
+    "btw.item.blockitems.PlanterBlockItem": ("PlanterBlock", "blocks", "ported-differently", "BTW's metadata item (old planter names) is not needed: every planter is its own block and item"),
+    "btw.item.blockitems.SaplingBlockItem": ("BtcfSaplingBlock", "blocks", "ported-differently", "BTW's metadata item (mature sapling name) is not needed: saplings are their own blocks"),
     "btw.block.blocks.TorchBlockBase": ("TorchPairs", "blocks", "ported-differently", "vanilla TorchBlock and WallTorchBlock replace BTW's orientation metadata and placement code; the four torches are paired in torch/TorchPairs"),
     "btw.block.blocks.TorchBlockBurningBase": ("InfiniteTorchBlock", "blocks", "ported-differently", "water next to a burning infinite torch makes it drop the unlit torch (InfiniteTorchBlock); flame and smoke particles are vanilla's; lighting items on fire is not ported"),
     "btw.block.blocks.TorchBlockUnlitBase": ("TorchEvents", "blocks", "ported-differently", "flint and steel or a fire charge lights an unlit torch, lava lights it (LavaFluidMixin), falling blocks crush it; fire spreading onto it is not ported"),
