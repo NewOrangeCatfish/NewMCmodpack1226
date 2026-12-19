@@ -37,12 +37,33 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * facing is tilted, so a full bucket spills into the block in front of it and becomes an empty placed bucket. An
  * empty upright bucket fills when water, milk or chocolate milk flows into it from above. Breaking one drops the
  * bucket item. One class for the five registry blocks, the content is a constructor argument.
- * Not done: the tilted collision model (all facings use the upright box), the spill with a lava pillow (obsidian or
+ * Not done: the spill with a lava pillow (obsidian or
  * cobblestone here) and falling milk entities (milk is a puddle block here, see {@link #tryFill}). (inferred)
  */
 public class PlacedBucketBlock extends FallingBlock implements LiquidBlockContainer {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
-    private static final VoxelShape SHAPE = net.minecraft.world.level.block.Block.box(4.5, 1, 4.5, 11.5, 8, 11.5);
+    /**
+     * Collision per facing: the upright box rotated like the blockstate model (a tilted bucket hangs on the wall behind
+     * it with its bottom at the wall and its mouth at the block centre).
+     */
+    private static final VoxelShape SHAPE_UP = net.minecraft.world.level.block.Block.box(4.5, 1, 4.5, 11.5, 8, 11.5);
+    private static final VoxelShape SHAPE_DOWN = net.minecraft.world.level.block.Block.box(4.5, 8, 4.5, 11.5, 15, 11.5);
+    private static final VoxelShape SHAPE_NORTH = net.minecraft.world.level.block.Block.box(4.5, 4.5, 8, 11.5, 11.5, 15);
+    private static final VoxelShape SHAPE_SOUTH = net.minecraft.world.level.block.Block.box(4.5, 4.5, 1, 11.5, 11.5, 8);
+    private static final VoxelShape SHAPE_EAST = net.minecraft.world.level.block.Block.box(1, 4.5, 4.5, 8, 11.5, 11.5);
+    private static final VoxelShape SHAPE_WEST = net.minecraft.world.level.block.Block.box(8, 4.5, 4.5, 15, 11.5, 11.5);
+
+    /** The collision and outline box of a placed bucket with this facing. */
+    public static VoxelShape shapeFor(Direction facing) {
+        return switch (facing) {
+            case UP -> SHAPE_UP;
+            case DOWN -> SHAPE_DOWN;
+            case NORTH -> SHAPE_NORTH;
+            case SOUTH -> SHAPE_SOUTH;
+            case EAST -> SHAPE_EAST;
+            case WEST -> SHAPE_WEST;
+        };
+    }
 
     /** What a placed bucket holds. */
     public enum Content { EMPTY, WATER, MILK, CEMENT, CHOCOLATE }
@@ -88,7 +109,7 @@ public class PlacedBucketBlock extends FallingBlock implements LiquidBlockContai
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return SHAPE;
+        return shapeFor(state.getValue(FACING));
     }
 
     @Override

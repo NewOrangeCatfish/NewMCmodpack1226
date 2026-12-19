@@ -200,3 +200,5 @@ Infused wall skull, ender chest antenna inventories, soul sand pile with a spawn
 
 Flint and steel 1 in 4, falling netherrack outside the Nether, sugar cane in the End and slowdown, nether bricks drop loose blocks, blood wood log no campfire fuel, soulforge craft sound, ender chest explosion drops. 426 of 426 GameTests (ran). No `missing` End Game rows left in GAPS; open: unfired nether brick item. Details in `docs/threads/port-endgame.md`.
 Round 6 (cooking thread): vanilla sword blocking, bow pull scaled by status effects, 5 durability for chiselling a stump, stump logs left by every grown tree (`TreeFeatureMixin`, `btcf:*_stump`), BTW-box models for chewed logs and spikes (`tools/gen_log_models.py`). (ran) 16 mixin classes verified in the jar, all 405 GameTests passed. Looks of the new models need a playtest (unknown).
+
+Buckets follow-up (recipes thread, 2026-12-19): sneak + right click with an empty, water or milk bucket places the placed-bucket block (vanilla scooping stays), tilted buckets have their own collision box, legacy "Old" rows and legacy classes are `skip` in the audit, mill messages use BTW text. (ran GameTests; not seen in a client)

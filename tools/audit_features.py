@@ -329,6 +329,10 @@ def set_status(table, rows, idx_status, new, note, name, owner, group_note=None)
         GAPS.append((milestone_for(owner, name), owner, table, name, final, note))
 
 
+LEGACY_NOTE = ("legacy block or item BTW keeps only to convert saves from before its 1.0 rewrite (its name starts with "
+               "Old, or its class is in a legacy package); a new mod has no old saves (inferred)")
+
+
 def audit_blocks():
     head, rows = read_tsv("blocks.tsv")
     for r in rows:
@@ -362,6 +366,8 @@ def audit_blocks():
             new, note = "missing", "lang rename of a vanilla block: our lang has no block.minecraft.* overrides"
         if not found and not note:
             note = "no block registered"
+        if new == "missing" and disp.startswith("Old "):
+            new, note = "skip", LEGACY_NOTE
         set_status("blocks", r, 0, new, note, disp, owner)
     OUT["blocks.tsv"] = (head, rows)
 
@@ -387,6 +393,10 @@ def audit_items():
                 new, note = "done", "block item"
             elif section.startswith("Vanilla") and disp in MC_LANG_OVERLAY:
                 new, note = "done", "vanilla item renamed by assets/minecraft/lang/en_us.json"
+        if new == "missing" and disp.startswith("Old "):
+            new, note = "skip", LEGACY_NOTE
+        if new == "missing" and disp == "Infused Skull" and "INFUSED_SKULL" in JAVA and "infused_skull" in JAVA:
+            new, note = "done", "registered by the endgame thread (EndgameRegistry.INFUSED_SKULL); recipe and block GameTests"
         set_status("items", r, 0, new, note, disp, owner)
     OUT["items.tsv"] = (head, rows)
 
@@ -624,6 +634,8 @@ def audit_classes():
             owner = owner_for(snake(cls), group, "", pkg)
         elif new is None:
             new, note, owner = "missing", "no counterpart yet", owner_for(snake(cls), group, "", pkg)
+        if new == "missing" and ".legacy" in pkg:
+            new, note = "skip", LEGACY_NOTE
         set_status("classes", r, 0, new, note, "%s.%s" % (pkg, cls), owner)
     OUT["classes.tsv"] = (head, rows)
 
