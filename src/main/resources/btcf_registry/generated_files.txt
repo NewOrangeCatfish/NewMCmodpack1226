@@ -304,6 +304,7 @@ src/main/resources/assets/btcf/blockstates/planter_soil.json
 src/main/resources/assets/btcf/blockstates/planter_soil_fertilized.json
 src/main/resources/assets/btcf/blockstates/planter_soul_sand.json
 src/main/resources/assets/btcf/blockstates/planter_with_soil.json
+src/main/resources/assets/btcf/blockstates/potato_crop.json
 src/main/resources/assets/btcf/blockstates/purple_candle.json
 src/main/resources/assets/btcf/blockstates/purple_vase.json
 src/main/resources/assets/btcf/blockstates/purple_wool_slab.json
@@ -1081,6 +1082,15 @@ src/main/resources/assets/btcf/models/block/planter_soul_sand.json
 src/main/resources/assets/btcf/models/block/planter_with_soil.json
 src/main/resources/assets/btcf/models/block/planter_with_soil_dry.json
 src/main/resources/assets/btcf/models/block/planter_with_soil_wet.json
+src/main/resources/assets/btcf/models/block/potato_crop.json
+src/main/resources/assets/btcf/models/block/potato_crop_0.json
+src/main/resources/assets/btcf/models/block/potato_crop_1.json
+src/main/resources/assets/btcf/models/block/potato_crop_2.json
+src/main/resources/assets/btcf/models/block/potato_crop_3.json
+src/main/resources/assets/btcf/models/block/potato_crop_4.json
+src/main/resources/assets/btcf/models/block/potato_crop_5.json
+src/main/resources/assets/btcf/models/block/potato_crop_6.json
+src/main/resources/assets/btcf/models/block/potato_crop_7.json
 src/main/resources/assets/btcf/models/block/purple_candle.json
 src/main/resources/assets/btcf/models/block/purple_candle_1.json
 src/main/resources/assets/btcf/models/block/purple_candle_1_lit.json
@@ -1831,6 +1841,7 @@ src/main/resources/assets/btcf/models/item/plate_leggings.json
 src/main/resources/assets/btcf/models/item/pointy_stick.json
 src/main/resources/assets/btcf/models/item/pork_dinner.json
 src/main/resources/assets/btcf/models/item/potash.json
+src/main/resources/assets/btcf/models/item/potato_crop.json
 src/main/resources/assets/btcf/models/item/purple_candle.json
 src/main/resources/assets/btcf/models/item/purple_knit_wool.json
 src/main/resources/assets/btcf/models/item/purple_vase.json
@@ -2439,6 +2450,10 @@ src/main/resources/assets/btcf/textures/block/planter_top_dry_fertilized.png
 src/main/resources/assets/btcf/textures/block/planter_top_soulsand.png
 src/main/resources/assets/btcf/textures/block/planter_top_wet.png
 src/main/resources/assets/btcf/textures/block/planter_top_wet_fertilized.png
+src/main/resources/assets/btcf/textures/block/potatoes_0.png
+src/main/resources/assets/btcf/textures/block/potatoes_1.png
+src/main/resources/assets/btcf/textures/block/potatoes_2.png
+src/main/resources/assets/btcf/textures/block/potatoes_3.png
 src/main/resources/assets/btcf/textures/block/purple_candle.png
 src/main/resources/assets/btcf/textures/block/purple_candle_lit.png
 src/main/resources/assets/btcf/textures/block/purple_vase.png
@@ -3052,6 +3067,7 @@ src/main/resources/data/btcf/loot_tables/blocks/planter_soil.json
 src/main/resources/data/btcf/loot_tables/blocks/planter_soil_fertilized.json
 src/main/resources/data/btcf/loot_tables/blocks/planter_soul_sand.json
 src/main/resources/data/btcf/loot_tables/blocks/planter_with_soil.json
+src/main/resources/data/btcf/loot_tables/blocks/potato_crop.json
 src/main/resources/data/btcf/loot_tables/blocks/purple_candle.json
 src/main/resources/data/btcf/loot_tables/blocks/purple_vase.json
 src/main/resources/data/btcf/loot_tables/blocks/purple_wool_slab.json

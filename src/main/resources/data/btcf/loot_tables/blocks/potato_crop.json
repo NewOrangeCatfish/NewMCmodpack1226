@@ -1,0 +1,67 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "bonus_rolls": 0,
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    },
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "btcf:potato_crop",
+     "properties": {
+      "age": "7"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:potato",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": 1,
+       "add": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "bonus_rolls": 0,
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    },
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "btcf:potato_crop",
+     "properties": {
+      "age": "7"
+     }
+    },
+    {
+     "condition": "minecraft:random_chance",
+     "chance": 0.3333333
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:potato",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": 1,
+       "add": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
