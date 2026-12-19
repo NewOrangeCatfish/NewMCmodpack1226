@@ -173,4 +173,25 @@ class NightmareCoreTest {
         assertEquals(0.35, MobScaling.endermanSpeed(0, false), 1e-9);
         assertEquals(0.42, MobScaling.endermanSpeed(2, true), 1e-9);
     }
+
+    @Test
+    void bloodZombieNumbers() {
+        assertEquals(18, MobScaling.bloodZombieHealth(0));
+        assertEquals(36, MobScaling.bloodZombieHealth(3));
+        assertEquals(0.0, NightmareRules.bloodZombieSpawnChance(2, true, 0, 39.0), 1e-9);
+        assertEquals(0.0, NightmareRules.bloodZombieSpawnChance(2, false, 0, 60.0), 1e-9);
+        assertEquals(0.9, NightmareRules.bloodZombieSpawnChance(2, true, 0, 60.0), 1e-9);
+        assertEquals(0.7, NightmareRules.bloodZombieSpawnChance(0, false, 4, 60.0), 1e-9);
+        assertEquals(0.7 * 0.15, NightmareRules.bloodZombieSpawnChance(0, false, 4, 45.0), 1e-9);
+        assertEquals(0.9 * 0.15, NightmareRules.bloodZombieSpawnChance(2, true, 0, 70.0), 1e-9);
+    }
+
+    @Test
+    void fireCreeperNumbers() {
+        assertEquals(25, NightmareRules.FIRE_CREEPER_FUSE);
+        assertEquals(24.0, NightmareRules.fireCreeperFollowRange(0), 1e-9);
+        assertEquals(36.0, NightmareRules.fireCreeperFollowRange(1), 1e-9);
+        assertEquals(50, NightmareRules.fireballCooldown(0));
+        assertEquals(79, NightmareRules.fireballCooldown(29));
+    }
 }

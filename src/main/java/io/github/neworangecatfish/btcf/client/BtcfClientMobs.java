@@ -47,6 +47,7 @@ public final class BtcfClientMobs {
     private BtcfClientMobs() {}
 
     static final ResourceLocation JUNGLE_SPIDER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/jungle_spider/jungle_spider.png");
+    static final ResourceLocation FIRE_CREEPER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/fire_creeper/fire_creeper.png");
     public static final ModelLayerLocation DIRE_WOLF_LAYER = new ModelLayerLocation(new ResourceLocation(BtcfInfo.MOD_ID, "dire_wolf"), "main");
 
     @SubscribeEvent
@@ -74,6 +75,13 @@ public final class BtcfClientMobs {
                 return JUNGLE_SPIDER_TEXTURE;
             }
         });
+        event.registerEntityRenderer(BtcfMobs.FIRE_CREEPER.get(), ctx -> new net.minecraft.client.renderer.entity.CreeperRenderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(net.minecraft.world.entity.monster.Creeper creeper) {
+                return FIRE_CREEPER_TEXTURE;
+            }
+        });
+        event.registerEntityRenderer(BtcfMobs.BLOOD_ZOMBIE.get(), net.minecraft.client.renderer.entity.ZombieRenderer::new);
         event.registerEntityRenderer(BtcfVillagers.VILLAGER.get(), BtcfVillagerRenderer::new);
         event.registerEntityRenderer(BtcfMobs.SPIDER_WEB.get(), SpiderWebRenderer::new);
     }

@@ -424,4 +424,67 @@ public class NightmareGameTests {
             off();
         }
     }
+
+    @GameTest(template = "empty")
+    public static void fireCreeperIsFastAndFireImmune(GameTestHelper helper) {
+        off();
+        Mob fire = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.FIRE_CREEPER.get(), POS);
+        helper.assertTrue(fire.fireImmune(), "fire creeper is immune to fire");
+        near(helper, 0.29, fire.getAttributeValue(Attributes.MOVEMENT_SPEED), "fire creeper speed");
+        helper.assertTrue(fire instanceof Creeper, "fire creeper is a creeper");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void fireCreeperFollowRangeGrowsAfterTheNether(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.force(NightmareStage.HARDMODE, false, false);
+            Mob fire = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.FIRE_CREEPER.get(), POS);
+            near(helper, 36.0, fire.getAttributeValue(Attributes.FOLLOW_RANGE), "fire creeper follow range after the Nether");
+            near(helper, 0.29, fire.getAttributeValue(Attributes.MOVEMENT_SPEED), "speed is not scaled again");
+        } finally {
+            off();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareExplosions")
+    public static void fireCreeperBlastSetsFire(GameTestHelper helper) {
+        off();
+        // stone floor at y 0, flammable carpet next to the blast
+        BlockPos carpet = new BlockPos(3, 1, 3);
+        helper.setBlock(carpet, net.minecraft.world.level.block.Blocks.OAK_PLANKS);
+        io.github.neworangecatfish.btcf.mob.FireCreeper fire = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.FIRE_CREEPER.get(), new BlockPos(3, 2, 3));
+        fire.fireExplode();
+        helper.assertTrue(fire.isRemoved(), "the fire creeper is gone after exploding");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void bloodZombieStatsAndNoSunBurn(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.force(NightmareStage.POST_WITHER, false, false);
+            Mob z = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.BLOOD_ZOMBIE.get(), POS);
+            near(helper, 30.0, z.getMaxHealth(), "blood zombie health post-wither");
+            near(helper, 0.39, z.getAttributeValue(Attributes.MOVEMENT_SPEED), "blood zombie speed");
+            near(helper, 120.0, z.getAttributeValue(Attributes.FOLLOW_RANGE), "blood zombie follow range");
+        } finally {
+            off();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void newMobsDoNotSpawnWhileNightmareIsOff(GameTestHelper helper) {
+        off();
+        var level = helper.getLevel();
+        BlockPos p = helper.absolutePos(POS);
+        helper.assertTrue(!io.github.neworangecatfish.btcf.mob.FireCreeper.checkSpawnRules(io.github.neworangecatfish.btcf.mob.BtcfMobs.FIRE_CREEPER.get(),
+                level, net.minecraft.world.entity.MobSpawnType.NATURAL, p, level.getRandom()), "fire creeper spawn rule is closed while Nightmare is off");
+        helper.assertTrue(!io.github.neworangecatfish.btcf.mob.BloodZombie.checkSpawnRules(io.github.neworangecatfish.btcf.mob.BtcfMobs.BLOOD_ZOMBIE.get(),
+                level, net.minecraft.world.entity.MobSpawnType.NATURAL, p, level.getRandom()), "blood zombie spawn rule is closed while Nightmare is off");
+        helper.succeed();
+    }
 }

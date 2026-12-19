@@ -36,6 +36,8 @@ public final class MobModEvents {
     public static void newAttributes(EntityAttributeCreationEvent event) {
         event.put(BtcfMobs.DIRE_WOLF.get(), DireWolf.createAttributes().build());
         event.put(BtcfMobs.JUNGLE_SPIDER.get(), JungleSpider.createAttributes().build());
+        event.put(BtcfMobs.FIRE_CREEPER.get(), FireCreeper.createAttributes().build());
+        event.put(BtcfMobs.BLOOD_ZOMBIE.get(), BloodZombie.createAttributes().build());
     }
 
     /** Applies data/btcf attribute values (btcf_data/mob_attributes.json, from data/mobs.json) to the vanilla mobs BTW changes. */
@@ -81,6 +83,10 @@ public final class MobModEvents {
         event.register(BtcfMobs.JUNGLE_SPIDER.get(), SpawnPlacements.Type.NO_RESTRICTIONS, // ON_GROUND would reject leaves (isValidSpawn) before our rule runs
                  Heightmap.Types.MOTION_BLOCKING,
                 JungleSpider::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(BtcfMobs.FIRE_CREEPER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                FireCreeper::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(BtcfMobs.BLOOD_ZOMBIE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                BloodZombie::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 
     @SubscribeEvent
