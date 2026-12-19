@@ -26,7 +26,7 @@ public class SquidHuntGoal extends Goal {
     @Override
     public void tick() {
         SquidState s = SquidEvents.state(squid);
-        LivingEntity t = s.target;
+        LivingEntity t = s == null ? null : s.target;
         if (t == null) {
             return;   // SquidEvents clears the target on tick; vanilla still ticks running goals on odd ticks
         }

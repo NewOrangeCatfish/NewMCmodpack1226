@@ -8,7 +8,6 @@ import io.github.neworangecatfish.btcf.heat.entity.OvenBlockEntity;
 import io.github.neworangecatfish.btcf.heat.menu.SoulforgeMenu;
 import io.github.neworangecatfish.btcf.heat.recipe.GridRecipe;
 import io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes;
-import io.github.neworangecatfish.btcf.item.ArrowItems;
 import io.github.neworangecatfish.btcf.mob.JungleSpider;
 import io.github.neworangecatfish.btcf.mob.squid.SquidHuntGoal;
 import io.github.neworangecatfish.btcf.player.BtcfFoodData;
@@ -161,7 +160,7 @@ public class BugHuntGameTests {
         OvenBlockEntity after = (OvenBlockEntity) h.getBlockEntity(pos);
         h.assertTrue(after.getItem(OvenBlockEntity.INPUT).getCount() == 3, "contents kept in the oven");
         h.runAfterDelay(2, () -> {
-            var drops = h.getLevel().getEntitiesOfClass(ItemEntity.class, h.getBounds().inflate(1));
+            var drops = h.getLevel().getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(pos)).inflate(6));
             h.assertTrue(drops.isEmpty(), "no copy of the contents on the ground: " + drops.size());
             h.succeed();
         });
@@ -174,7 +173,7 @@ public class BugHuntGameTests {
         OvenBlockEntity be = (OvenBlockEntity) h.getBlockEntity(pos);
         h.assertTrue(be.canPlaceItem(OvenBlockEntity.INPUT, new ItemStack(Items.BEEF)), "input takes food");
         h.assertFalse(be.canPlaceItem(OvenBlockEntity.OUTPUT, new ItemStack(Items.BEEF)), "output takes nothing from a hopper");
-        h.assertFalse(be.canPlaceItem(OvenBlockEntity.FUEL, new ItemStack(Items.DIRT)), "fuel slot refuses non fuel");
+        h.assertFalse(be.canPlaceItem(OvenBlockEntity.FUEL, new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(BtcfInfo.MOD_ID, "wicker_pane")))), "fuel slot refuses the half made wicker piece");
         h.assertTrue(be.canTakeItem(be, OvenBlockEntity.OUTPUT, new ItemStack(Items.BEEF)), "output can be taken");
         h.assertFalse(be.canTakeItem(be, OvenBlockEntity.INPUT, new ItemStack(Items.BEEF)), "input cannot be taken");
         h.succeed();
@@ -209,7 +208,7 @@ public class BugHuntGameTests {
     public static void aShotBroadheadArrowIsPickedUpAsABroadheadArrow(GameTestHelper h) throws ReflectiveOperationException {
         ServerPlayer p = survivalPlayer(h);
         Item broadhead = ForgeRegistries.ITEMS.getValue(new ResourceLocation(BtcfInfo.MOD_ID, "broadhead_arrow"));
-        Arrow arrow = (Arrow) new ArrowItems.Broadhead(new Item.Properties()).createArrow(h.getLevel(), new ItemStack(broadhead), p);
+        Arrow arrow = (Arrow) ((net.minecraft.world.item.ArrowItem) broadhead).createArrow(h.getLevel(), new ItemStack(broadhead), p);
         arrow.pickup = AbstractArrow.Pickup.ALLOWED;
         var inGround = ObfuscationReflectionHelper.findField(AbstractArrow.class, "f_36703_");
         inGround.set(arrow, true);

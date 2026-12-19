@@ -116,7 +116,7 @@ public class DynamiteEntity extends Entity implements ItemSupplier {
         } else if (state.is(Blocks.FIRE) || state.is(Blocks.SOUL_FIRE)) {
             fuse = FUSE_TICKS;
             level().playSound(null, getX(), getY(), getZ(), SoundEvents.TNT_PRIMED, SoundSource.NEUTRAL, 1.0F, 1.0F);
-        } else if (onGround() && getDeltaMovement().horizontalDistanceSqr() < 0.0001 && !level().isClientSide   // y never settles below ~0.013 (bounce/gravity fixed point)) {
+        } else if (onGround() && getDeltaMovement().horizontalDistanceSqr() < 0.0001 && !level().isClientSide) {
             level().addFreshEntity(new ItemEntity(level(), getX(), getY(), getZ(), new ItemStack(EndgameRegistry.dynamite())));
             discard();
             return;
