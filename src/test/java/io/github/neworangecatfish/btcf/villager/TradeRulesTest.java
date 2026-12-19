@@ -24,6 +24,18 @@ class TradeRulesTest {
     }
 
     @Test
+    void clientXpFillsTheVanillaBarAtBtwThresholds() {
+        assertEquals(0, TradeRules.clientXp(1, 0));
+        assertEquals(10, TradeRules.clientXp(1, 5));
+        assertEquals(10, TradeRules.clientXp(2, 0));
+        assertEquals(70, TradeRules.clientXp(2, 7));
+        assertEquals(150, TradeRules.clientXp(3, 10));
+        assertEquals(250, TradeRules.clientXp(4, 15));
+        assertEquals(300, TradeRules.clientXp(5, 300));
+        assertEquals(10, TradeRules.clientXp(1, 99), "overflow stays at the level's top");
+    }
+
+    @Test
     void xpTableMatchesData() {
         assertArrayEquals(new int[] {0, 5, 7, 10, 15, 20}, TradeRules.XP_NEEDED);
         assertEquals(15, TradeRules.xpNeeded(4));

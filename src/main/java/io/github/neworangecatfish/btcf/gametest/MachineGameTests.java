@@ -891,7 +891,9 @@ public class MachineGameTests {
         });
     }
 
-    @GameTest(template = HALL, timeoutTicks = 200)
+    // Own batch: the beam is 128 blocks long and crosses the arenas of neighbouring tests. Tests of one batch run in
+    // parallel, so another test's blocks could cut the beam (or the beam could fill their air): flaky (ran). Batches run one after another.
+    @GameTest(template = HALL, timeoutTicks = 200, batch = "lens128")
     public static void lensBeamReaches128BlocksAndNoFurther(GameTestHelper helper) {
         BlockPos lens = new BlockPos(1, 1, 1);
         helper.setBlock(lens, MachineRegistry.LENS.get().defaultBlockState().setValue(LensBlock.FACING, Direction.SOUTH));

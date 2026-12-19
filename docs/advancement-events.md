@@ -4,7 +4,7 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 
 | Event | Meaning | Facts used | Item condition | Used by | Fired by |
 |---|---|---|---|---|---|
-| `anger_pigmen_with_plants` | Nether plants or spores anger zombie pigmen. Hook in BTW: NetherGrothSporesItem and AestheticVegetationBlockItem (BTW). | - | - | 1: anger_pigmen_with_plants | **needs a hook** from the feature thread |
+| `anger_pigmen_with_plants` | Nether plants or spores anger zombie pigmen. Hook in BTW: NetherGrothSporesItem and AestheticVegetationBlockItem (BTW). | - | - | 1: anger_pigmen_with_plants | **done (hooked in code)** |
 | `bait_fishing_rod` | The player baits a fishing rod. Hook in BTW: FishingRodItem. | - | - | 1: bait_fishing_rod | **done (hooked in code)** |
 | `beacon` | A beacon starts working for the player. Hook in BTW: BeaconBlockEntity. | `effect`, `level` | - | 1: max_steel_beacon | **done (hooked in code)** |
 | `block_converted` | A block is converted by a tool (for example a chisel or hoe style conversion). Hook in BTW: ServerPlayerInteractionManager. | `block`, `finished` | - | 1: make_work_stump | **done (hooked in code)** |
@@ -18,7 +18,7 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 | `entity_interacted` | The player right-clicks an entity, with the held item recorded. Hook in BTW: PlayerEntity (interact with entity). | `entity`, `fully_possessed`, `sheared` | yes | 1: lead_possessed_sheep | **done (hooked in code)** |
 | `entity_killed` | The player kills an entity, with the held item recorded. Hook in BTW: PlayerEntity (on killed other). | `entity` | yes | 1: killed_skeleton_with_club | **done (hooked in code)** |
 | `equip_armor` | The player puts an item into an armor slot. Hook in BTW: PlayerEntity and the armor slot class. | - | yes | 4: equip_wool_armor, equip_iron_armor, equip_diamond_armor, equip_steel_armor | **done (hooked in code)** |
-| `fertilize_nether_plant` | The player fertilises a Nether plant. Hook in BTW: NetherGrothBlock (BTW). | - | - | 1: fertilize_nether_plant | **needs a hook** from the feature thread |
+| `fertilize_nether_plant` | The player fertilises a Nether plant. Hook in BTW: NetherGrothBlock (BTW). | - | - | 1: fertilize_nether_plant | **done (hooked in code)** |
 | `infernal_enchant` | The player enchants an item at the infernal enchanter. Hook in BTW: InfernalEnchanterContainer (BTW). | `max_power` | - | 2: use_infernal_enchanter, max_infernal_enchant | **done (hooked in code)** |
 | `item_eaten` | The player finishes eating a food item. Hook in BTW: ItemStack (finish use of food). | - | yes | 2: craft_bone_hook, craft_wool_knit | **done (hooked in code)** |
 | `item_obtained` | An item stack enters the player's inventory (pickup, crafting, cooking). Done here by a scan every 20 ticks. | - | yes | 87: find_reeds, craft_wicker, find_bones, craft_bone_club, ... | **done (hooked in code)** |
@@ -28,7 +28,7 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 | `piston_pack` | A piston packs a block (packing recipe). Hook in BTW: PistonBlockEntity. | `block` | - | 1: make_packed_earth | **done (hooked in code)** |
 | `piston_shovel` | A piston shovels a block. Hook in BTW: PistonBlock. | - | - | 1: use_piston_shovel | **done (hooked in code)** |
 | `player_death` | The player dies. Hook in BTW: ServerPlayerEntity. | `source` | - | 1: exploded_with_blasting_oil | **done (hooked in code)** |
-| `poke_companion` | The player pokes a companion cube. Hook in BTW: CompanionCubeBlock (BTW). | - | - | 1: poke_companion | **needs a hook** from the feature thread |
+| `poke_companion` | The player pokes a companion cube. Hook in BTW: CompanionCubeBlock (BTW). | - | - | 1: poke_companion | **done (hooked in code)** |
 | `possession` | A mob becomes possessed by a soul, or a possessed mob is used. Hook in BTW: PathAwareEntity and WolfEntity. | `entity`, `source` | - | 10: possess_entity, possess_entity_with_death, possess_wolf, possess_squid_with_wolf, ... | **done (hooked in code)** |
 | `power_cake` | A cake is powered or eaten in the special way the achievement names. Hook in BTW: CakeBlock. | - | - | 1: power_the_cake | **done (hooked in code)** |
 | `redneck_fishing` | Fishing done the joke way the achievement names. Hook in BTW: BTW fishing code. | - | - | 1: redneck_fishing | **done (hooked in code)** |
@@ -42,4 +42,4 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 | `use_locator_pile` | The player uses a locator pile item (stack recorded). Hook in BTW: LocatorPileItem (BTW). | - | yes | 2: use_emerald_pile, use_diamond_pile | **done (hooked in code)** |
 | `villager_trade` | The player trades with a villager (BTW EntityInteractedEvent with a villager); `profession` and trade `level`. | `level`, `profession` | - | 10: traded_with_butcher, max_level_butcher, traded_with_priest, max_level_priest, ... | **done (hooked in code)** |
 
-Totals: 37 event names (item_obtained included), 5 need a hook still.
+Totals: 37 event names (item_obtained included), 2 need a hook still.

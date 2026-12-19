@@ -15,6 +15,17 @@ public class DifficultyData extends SavedData {
         this.modeId = DifficultyModes.get().defaultMode().id();
     }
 
+    /** A brand-new world: the mode picked on the create-world screen, else the default. */
+    public static DifficultyData create() {
+        DifficultyData d = new DifficultyData();
+        String picked = io.github.neworangecatfish.btcf.core.difficulty.WorldCreationChoice.consume(System.nanoTime());
+        if (picked != null) {
+            d.modeId = DifficultyModes.get().byIdOrDefault(picked).id();
+            d.setDirty();
+        }
+        return d;
+    }
+
     public static DifficultyData load(CompoundTag tag) {
         DifficultyData d = new DifficultyData();
         d.modeId = DifficultyModes.get().byIdOrDefault(tag.getString("Difficulty")).id();
@@ -28,7 +39,7 @@ public class DifficultyData extends SavedData {
     }
 
     public static DifficultyData get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(DifficultyData::load, DifficultyData::new, NAME);
+        return server.overworld().getDataStorage().computeIfAbsent(DifficultyData::load, DifficultyData::create, NAME);
     }
 
     public static DifficultyMode current(MinecraftServer server) {
@@ -36,6 +47,10 @@ public class DifficultyData extends SavedData {
             return DifficultyModes.get().defaultMode();
         }
         return DifficultyModes.get().byIdOrDefault(get(server).modeId);
+    }
+
+    public DifficultyMode mode() {
+        return DifficultyModes.get().byIdOrDefault(modeId);
     }
 
     public void set(DifficultyMode mode) {

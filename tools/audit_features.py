@@ -67,7 +67,7 @@ for dp, _, fs in os.walk(os.path.join(ROOT, "src", "main", "java")):
 OVERRIDDEN = set(re.findall(r'overrideFactory\(\s*"([a-z0-9_]+)"', JAVA))
 # Items whose BTW class behaviour is ported: names given to BtcfItems.overrideFactory in these files (add a file here
 # when a thread ports item classes; the files must have GameTests).
-PORTED_ITEM_FILES = ["item/PrimitiveItems.java", "endgame/EndgameRegistry.java", "locator/LocatorItems.java", "bedroll/BedrollRegistry.java"]
+PORTED_ITEM_FILES = ["item/PrimitiveItems.java", "endgame/EndgameRegistry.java", "locator/LocatorItems.java", "bedroll/BedrollRegistry.java", "orechunk/OreChunkRegistry.java"]
 PORTED_ITEMS = set()
 for _f in PORTED_ITEM_FILES:
     with open(os.path.join(ROOT, "src", "main", "java", "io", "github", "neworangecatfish", "btcf", _f), encoding="utf-8") as _h:
@@ -156,8 +156,10 @@ VANILLA_SAME = {"Stone", "Ice", "Nether Portal", "Cobblestone", "Mossy Cobblesto
                 "Chiseled Deepslate Bricks", "Blackstone", "Natural Ice"}
 # BTW strata blocks that vanilla 1.20.1 has (the recipes already use them, tools/recipes/idmap.py MID_STRATA_TO_DEEPSLATE)
 VANILLA_EQUIV = {"Cobblestone Stairs", "Stone Brick Stairs", "Cobbled Deepslate Stairs", "Deepslate Brick Stairs",
-                 "Deepslate Stairs", "Deepslate Wall"}
+                 "Deepslate Stairs", "Deepslate Wall", "Infested Deepslate"}
 UMBRELLA = {"Moulding And Decorative", "Siding And Corner"}
+LEGACY_NOTE = ("skip: legacy-world conversion. BTW kept its old block and item ids only so that worlds from older BTW versions load; "
+               "a new 1.20.1 mod has no such worlds, and the current versions of these things are ported")
 
 
 def drop_rule_ported(name):
@@ -342,7 +344,9 @@ def audit_blocks():
         owner = owner_for(disp, group, section)
         new, note, found = "missing", "", False
         cands = [b for v in display_variants(disp, section) for b in disp_blocks.get(norm(v), [])]
-        if disp in UMBRELLA:
+        if disp.startswith("Old ") and not cands:
+            new, note, found = "skip", LEGACY_NOTE, True
+        elif disp in UMBRELLA:
             new, note, found = "ported-differently", "umbrella lang name of a metadata block; each part has its own row", True
         elif disp in VANILLA_EQUIV:
             new, note, found = "ported-differently", "vanilla 1.20.1 block (deepslate or stone family) is used instead", True
@@ -381,7 +385,9 @@ def audit_items():
         owner = owner_for(disp, group, section)
         new, note = "missing", "no item registered"
         cands = disp_items.get(norm(disp), [])
-        if cands:
+        if disp.startswith("Old ") and not cands:
+            new, note = "skip", LEGACY_NOTE
+        elif cands:
             s = worst([item_status(i) for i in cands])
             new, note = s
         else:
@@ -444,6 +450,12 @@ def audit_achievements():
     OUT["achievements.tsv"] = (head, rows)
 
 
+# BTW strings whose behaviour vanilla 1.20.1 already has under its own text (inferred; the BTW setworldspawn command
+# reads the same arguments as vanilla's), and strings no BTW code uses (read: no reference in the decompiled source)
+STRING_VANILLA_EQUIV = {"commands.setworldspawn.usage", "commands.setworldspawn.success", "entity.WitherSkeleton.name"}
+STRING_UNUSED = {"command.time.currentWorldTime", "command.time.totalWorldTime"}
+
+
 def audit_strings():
     head, rows = read_tsv("systems-strings.tsv")
     texts = {norm(v) for v in lang.values()}
@@ -453,8 +465,12 @@ def audit_strings():
         owner = "vanilla-changes" if section in ("Potions", "Death", "Attributes") else "extras"
         if re.search(r"hunger|health|fat|status|gloom|difficulty|spawn", key, re.I):
             owner = "vanilla-changes"
-        set_status("systems-strings", r, 0, "done" if present else "missing",
-                   "" if present else "string not in our lang file", "%s (%s)" % (text[:50], key), owner)
+        new, note = ("done", "") if present else ("missing", "string not in our lang file")
+        if new == "missing" and key in STRING_VANILLA_EQUIV:
+            new, note = "ported-differently", "vanilla 1.20.1 has this command or name under its own text"
+        elif new == "missing" and key in STRING_UNUSED:
+            new, note = "skip", "unused lang key in BTW (no reference in the decompiled source)"
+        set_status("systems-strings", r, 0, new, note, "%s (%s)" % (text[:50], key), owner)
     OUT["systems-strings.tsv"] = (head, rows)
 
 
@@ -465,6 +481,9 @@ def audit_registry_blocks():
         if field in rec_b or field in ext_blocks or field in skipped_bw or field in merged_bw:
             new, note, _ = record_block_status(field)
             owner = owner_for(snake(field), "", "")
+        elif typ.endswith("class_200"):
+            new, note = "ported-differently", "step sound: one SoundType per BTW sound folder (BtcfSounds, sounds.json, sound events block.<dir>.break/step/place)"
+            owner = "blocks"
         elif typ.endswith("class_63") or typ.endswith("class_143") or typ.endswith("class_197[]") or typ == "boolean[]":
             new, note = "ported-differently", "material, step sound or array: folded into the block spec (stats, sound, tool tier)"
             owner = "blocks"
@@ -505,6 +524,8 @@ def audit_registry_achievements():
 
 # class rules: (package regex, class regex) -> (status, owner, note); first match wins
 CLASS_RULES = [
+    (r"^btw\.(block|item)\.(blocks|items|blockitems)\.legacy", r".", "skip", "vanilla-changes", "legacy-world conversion: " + "kept by BTW only to load worlds of older versions, a new mod has none"),
+    (r"^btw\.block\.blocks$", r"^Old", "skip", "vanilla-changes", "legacy-world conversion: kept by BTW only to load worlds of older versions, a new mod has none"),
     (r"^btw\.crafting\.(manager|recipe)", r".", "done", "machines", "recipe types, serializers and lookup API (PR 18 and follow-ups)"),
     (r"^btw\.world\.feature\.trees", r".", "wip", "worldgen", "tree growers: not ported, vanilla trees"),
     (r"^btw\.world", r".", "wip", "worldgen", "strata and ore generation ported (WorldgenGameTests); rest not"),
@@ -529,6 +550,30 @@ CLASS_RULES = [
 # BTW tile entity and container classes whose counterpart exists under another name: BTW class -> (our class, owner).
 # Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
 PORTED_AS = {
+    "btw.block.blocks.SnowCoverBlock": ("SnowRework", "blocks", "ported-differently", "vanilla snow layers with a mixin (SnowLayerBlockMixin): melts one layer at a time, piles up to 8 layers with the steepness limit; deep snow slows, shovel peels a layer (SnowEvents). Collision boxes on resting ground cover and fire spread are not ported"),
+    "btw.block.blocks.GourdBlock": ("GourdBlock", "blocks"),
+    "btw.block.blocks.MelonBlock": ("MelonFall", "blocks", "ported-differently", "the vanilla melon block falls through MelonFall (events) and a FallingBlockEntity mixin runs the gourd landing rule; arrows burst it (GourdEvents)"),
+    "btw.block.blocks.MyceliumBlock": ("GrassSpread", "blocks", "ported-differently", "SpreadingSnowyDirtBlockMixin: mycelium spreads onto loose dirt as btcf:sparse_mycelium. Grazing and the hoe on sparse mycelium are not ported"),
+    "btw.block.blocks.FlowerBlock": ("FallingBlockEntityMixin", "blocks", "ported-differently", "flowers are crushed by falling blocks (mixin); pigs and cows already graze them (mobs thread)"),
+    "btw.block.blocks.StairsBlockBase": ("BtcfBlocks", "blocks", "ported-differently", "vanilla StairBlock shapes and placement replace BTW's collision code; stair drops are in the loot tables"),
+    "btw.block.blocks.BlackStoneStairsBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla stairs"),
+    "btw.block.blocks.BrickStairsBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla stairs"),
+    "btw.block.blocks.NetherBrickStairsBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla stairs"),
+    "btw.block.blocks.SandstoneStairsBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla stairs"),
+    "btw.block.blocks.WoodSlabBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla SlabBlock shapes; BTW's hardness, wrong-tool sawdust and burn time come from the spec and loot tables (gen_drops WOOD_PART_SAWDUST)"),
+    "btw.block.blocks.WallBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla WallBlock connections replace BTW's wall box code"),
+    "btw.block.blocks.FenceBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla FenceBlock connections replace BTW's fence model code"),
+    "btw.block.blocks.FenceBlockWood": ("BtcfBlocks", "blocks", "ported-differently", "vanilla FenceBlock"),
+    "btw.block.blocks.PaneBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla IronBarsBlock/pane connections replace BTW's pane box code"),
+    "btw.block.blocks.OreChunkBlock": ("OreChunkBlock", "orechunk"),
+    "btw.block.blocks.OreChunkBlockIron": ("OreChunkBlock", "orechunk"),
+    "btw.block.blocks.OreChunkBlockGold": ("OreChunkBlock", "orechunk"),
+    "btw.item.items.OreChunkItemIron": ("OreChunkRegistry", "orechunk", "ported-differently", "a vanilla BlockItem set by an item override"),
+    "btw.item.items.OreChunkItemGold": ("OreChunkRegistry", "orechunk", "ported-differently", "a vanilla BlockItem set by an item override"),
+    "btw.item.items.CocoaBeanItem": ("PrimitiveItems", "cooking", "ported-differently", "a vanilla ItemNameBlockItem for the cocoa block; BTW's dispenser placement is not done"),
+    "btw.item.items.ChiselItemIron": ("ChiselItem", "blocks", "ported-differently", "one ChiselItem class with a harvest level; crafting use and sounds in CraftingExtras"),
+    "btw.item.items.ChiselItemDiamond": ("ChiselItem", "blocks", "ported-differently", "one ChiselItem class with a harvest level; crafting use and sounds in CraftingExtras"),
+    "btw.item.items.CuredFoodItem": ("CraftingExtras", "cooking", "ported-differently", "stack size 32 from the spec item; the craft sound in CraftingExtras"),
     "btw.block.blocks.BedrollBlock": ("BedrollBlock", "bedroll"),
     "btw.client.render.tileentity.PlacedToolRenderer": ("PlacedToolRenderer", "placedtool"),
     "btw.entity.LocatorPileEntity": ("PileFlight", "locator", "ported-differently", "no entity: the flight is simulated on the server (PileFlight) and drawn as particles by PileTracers"),
@@ -537,7 +582,7 @@ PORTED_AS = {
     "btw.block.tileentity.CementTileEntity": ("CementBlock", "cement", "ported-differently", "dry time and spread distance are block state properties (dist, dry) of CementBlock"),
     "btw.block.tileentity.FiniteTorchTileEntity": ("FiniteTorch", "torch", "ported-differently", "two scheduled ticks (sputter, burn out) replace the burn counter; see torch/FiniteTorch"),
     "btw.block.tileentity.UnfiredBrickTileEntity": ("CrudeBrickBlockEntity", "brick"),
-    "btw.block.blocks.UnfiredPotteryBlock": ("UnfiredPotteryBlock", "pottery", "ported-differently", "one block per subtype (crucible, planter, vase, urn, mould, wet brick, wet nether brick) with BTW box shapes and plain box models; the uncooked food subtypes are not ported here"),
+    "btw.block.blocks.UnfiredPotteryBlock": ("UnfiredPotteryBlock", "pottery", "ported-differently", "one block per subtype (crucible, planter, vase, urn, mould, wet brick, wet nether brick) (and the uncooked cake, cookies, pie and bread) with BTW box shapes and element models"),
     "btw.item.blockitems.UnfiredPotteryBlockItem": ("PotteryRegistry", "pottery", "ported-differently", "every subtype is its own block item; the wet brick items place their block"),
     "btw.item.items.UnfiredNetherBrickItem": ("PotteryRegistry", "pottery"),
     "btw.inventory.container.WorkbenchContainer": ("PlacedRegistry", "machines", "ported-differently", "vanilla CraftingMenu serves the crafting table and the work stump"),

@@ -141,7 +141,7 @@ done	BTW Items	item.fcItemPileDiamond.name	Pile of Diamond Dust	materials-metals
 done	BTW Items	item.fcItemRedstoneLatch.name	Redstone Latch	building-aesthetic
 done	BTW Items	item.fcItemNuggetSteel.name	Soulforged Steel Nugget	nether-end-magic
 wip	BTW Items	item.fcItemWool.name	Wool	materials-metals
-wip	BTW Items	item.fcItemCocoaBeans.name	Cocoa Beans	farming-food
+done	BTW Items	item.fcItemCocoaBeans.name	Cocoa Beans	farming-food
 done	BTW Items	item.fcItemChocolate.name	Chocolate	farming-food
 done	BTW Items	item.fcItemBucketChocolateMilk.name	Chocolate Milk	farming-food
 done	BTW Items	item.fcItemSoulFlux.name	Soul Flux	nether-end-magic
@@ -163,10 +163,10 @@ wip	BTW Items	item.fcItemChiselStone.name	Sharp Stone	tools-weapons-armor
 done	BTW Items	item.fcItemClub.name	Wood Club	tools-weapons-armor
 done	BTW Items	item.fcItemFireStarterSticks.name	Fire Plough	other
 done	BTW Items	item.fcItemFireStarterBow.name	Bow Drill	tools-weapons-armor
-wip	BTW Items	item.fcItemChunkIronOre.name	Chunk of Iron Ore	materials-metals
+done	BTW Items	item.fcItemChunkIronOre.name	Chunk of Iron Ore	materials-metals
 done	BTW Items	item.fcItemPileIronOre.name	Pile of Iron Ore	materials-metals
 done	BTW Items	item.fcItemChiselIron.name	Iron Chisel	tools-weapons-armor
-wip	BTW Items	item.fcItemChunkGoldOre.name	Chunk of Gold Ore	materials-metals
+done	BTW Items	item.fcItemChunkGoldOre.name	Chunk of Gold Ore	materials-metals
 done	BTW Items	item.fcItemPileGoldOre.name	Pile of Gold Ore	materials-metals
 wip	BTW Items	item.fcItemWickerPiece.name	Wicker	farming-food
 wip	BTW Items	item.fcItemKnittingNeedles.name	Knitting Needles	other

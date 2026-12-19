@@ -1,6 +1,3 @@
 {
- "parent": "minecraft:block/cube_all",
- "textures": {
-  "all": "btcf:block/uncooked_pastry"
- }
+ "parent": "btcf:block/uncooked_bread_block_x"
 }

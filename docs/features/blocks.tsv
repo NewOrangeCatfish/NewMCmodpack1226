@@ -87,7 +87,7 @@ done	BTW Blocks	tile.fcBlockWheatCropTop.name	Wheat	farming-food
 done	BTW Blocks	tile.fcBlockReedRoots.name	Sugar Cane Roots	farming-food
 done	BTW Blocks	tile.fcBlockCarrots.name	Carrots	farming-food
 done	BTW Blocks	tile.fcBlockCarrotFlowers.name	Carrots	farming-food
-wip	BTW Blocks	tile.fcBlockShaft.name	Shaft	other
+done	BTW Blocks	tile.fcBlockShaft.name	Shaft	other
 wip	BTW Blocks	tile.fcBlockCandle_plain.name	Plain Candle	building-aesthetic
 wip	BTW Blocks	tile.fcBlockCandle_black.name	Black Candle	building-aesthetic
 wip	BTW Blocks	tile.fcBlockCandle_red.name	Red Candle	building-aesthetic
@@ -188,12 +188,12 @@ done	BTW Blocks	tile.fcBlockSilverfishStoneBrick.stone.name	Infested Stone Brick
 done	BTW Blocks	tile.fcBlockSilverfishStoneBrickMossy.stone.name	Infested Mossy Stone Bricks	farming-food
 done	BTW Blocks	tile.fcBlockSilverfishStoneCracked.stone.name	Infested Cracked Stone Bricks	farming-food
 done	BTW Blocks	tile.fcBlockSilverfishStoneChiseled.stone.name	Infested Chiseled Stone Bricks	farming-food
-missing	BTW Blocks	tile.fcBlockSilverfishStone.deepslate.name	Infested Deepslate	farming-food
-missing	BTW Blocks	tile.fcBlockSilverfishCobblestone.deepslate.name	Infested Cobbled Deepslate	farming-food
-missing	BTW Blocks	tile.fcBlockSilverfishStoneBrick.deepslate.name	Infested Deepslate Bricks	farming-food
-missing	BTW Blocks	tile.fcBlockSilverfishStoneBrickMossy.deepslate.name	Infested Mossy Deepslate Bricks	farming-food
-missing	BTW Blocks	tile.fcBlockSilverfishStoneCracked.deepslate.name	Infested Cracked Deepslate Bricks	farming-food
-missing	BTW Blocks	tile.fcBlockSilverfishStoneChiseled.deepslate.name	Infested Chiseled Deepslate Bricks	farming-food
+ported-differently	BTW Blocks	tile.fcBlockSilverfishStone.deepslate.name	Infested Deepslate	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishCobblestone.deepslate.name	Infested Cobbled Deepslate	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishStoneBrick.deepslate.name	Infested Deepslate Bricks	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishStoneBrickMossy.deepslate.name	Infested Mossy Deepslate Bricks	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishStoneCracked.deepslate.name	Infested Cracked Deepslate Bricks	farming-food
+done	BTW Blocks	tile.fcBlockSilverfishStoneChiseled.deepslate.name	Infested Chiseled Deepslate Bricks	farming-food
 done	BTW Blocks	tile.fcBlockSilverfishStone.blackstone.name	Infested Blackstone	farming-food
 done	BTW Blocks	tile.fcBlockSilverfishCobblestone.blackstone.name	Infested Cobbled Blackstone	farming-food
 done	BTW Blocks	tile.fcBlockSilverfishStoneBrick.blackstone.name	Infested Blackstone Bricks	farming-food
@@ -267,12 +267,12 @@ done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.enderblock.name	Ender Block	
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.bone.name	Block of Bone	machines-processing
 wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.name	Aesthetic Non Opaque	other
 wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.urn.name	Urn	other
-wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.column.name	Old Column	building-aesthetic
-wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.pedestal.name	Old Pedestal	other
-wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.table.name	Old Table	building-aesthetic
-wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.wickerslab.name	Old Wicker Slab	building-aesthetic
+skip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.column.name	Old Column	building-aesthetic
+skip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.pedestal.name	Old Pedestal	other
+skip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.table.name	Old Table	building-aesthetic
+skip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.wickerslab.name	Old Wicker Slab	building-aesthetic
 wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.whitecobbleslab.name	White Cobble Slab	building-aesthetic
-wip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.lightningrod.name	Old Soulforged Rod	nether-end-magic
+skip	BTW Complex Blocks	tile.fcBlockAestheticNonOpaque.lightningrod.name	Old Soulforged Rod	nether-end-magic
 done	BTW Complex Blocks	tile.fcBlockAestheticVegetation.name	Aesthetic Vegetation	other
 done	BTW Complex Blocks	tile.fcBlockAestheticVegetation.vinetrap.name	Vine Trap	other
 done	BTW Complex Blocks	tile.fcBlockAestheticVegetation.bloodwoodsapling.name	Blood Wood Sapling	nether-end-magic
@@ -445,7 +445,7 @@ needs-playtest	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight3.name	
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.packed.name	Packed Earth	other
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.dung.name	Block of Dung	machines-processing
 wip	BTW Complex Blocks	tile.fcBlockSlabDirt.name	Dirt Slab	building-aesthetic
-wip	BTW Complex Blocks	tile.fcBlockSlabDirt.grass.name	Old Grass Slab	building-aesthetic
+skip	BTW Complex Blocks	tile.fcBlockSlabDirt.grass.name	Old Grass Slab	building-aesthetic
 wip	BTW Complex Blocks	tile.fcBlockSlabDirt.packed.name	Packed Earth Slab	building-aesthetic
 wip	BTW Complex Blocks	tile.fcBlockSlabFalling.name	Gravel Slab	building-aesthetic
 done	BTW Complex Blocks	tile.fcBlockSlabFalling.sand.name	Sand Slab	building-aesthetic
