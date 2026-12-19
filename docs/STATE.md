@@ -319,3 +319,4 @@ Left open (not fixed, from the audits): the loom carpet recipes look colour inve
 - Nightmare slice 13 (Shadow Zombie, `mob/ShadowZombie`, NM skin): (ran) 727 GameTests pass. Wandering teleports and eclipse effects not ported. Row nm022 `wip`.
 - Nightmare slice 14 (Dung Creeper, `mob/DungCreeper`, needs `nightmare.more-variants`): (ran) 728 GameTests pass. Void Creeper (black hole entity) and Creeper Ghast still open. Row nm034 `wip`.
 - Nightmare slice 15 (ghast: health 20+8 per stage, power 3 on a Blood Moon, 100 tick rage after a player hit; `nightmare/GhastRules`, `GhastAccessor`): (ran) 729 GameTests pass. Enderman stats were already in slice 4. Row nm057 `wip`.
+- Nightmare slice 16 (challenge configs `nightmare.evolved-mobs` and `nightmare.unkillable-mobs`, both default false): (ran) 731 GameTests pass. Rows nm079, nm089 `wip`. Fixed a flaky Blood Moon xp test (random wither skeleton swap).

@@ -28,7 +28,7 @@ public final class SpiderRules {
     private SpiderRules() {}
 
     public static boolean shouldBeJungleSpider(RandomSource random, int p) {
-        return p >= 1 && random.nextInt(6) == 0;
+        return (p >= 1 || NightmareState.evolvedMobs()) && random.nextInt(6) == 0;
     }
 
     public static JungleSpider replaceWithJungleSpider(Spider spider, ServerLevel level) {

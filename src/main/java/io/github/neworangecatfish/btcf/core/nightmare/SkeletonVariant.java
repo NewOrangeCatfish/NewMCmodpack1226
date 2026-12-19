@@ -9,12 +9,20 @@ public enum SkeletonVariant {
 
     /** Ender skeleton: from the Wither on, 0.13 plus 0.07 per stage away from 2. */
     public static double enderChance(int p, double bm) {
-        return p >= 2 ? (0.13 + Math.abs(p - 2) * 0.07) * bm : 0.0;
+        return enderChance(p, bm, false);
+    }
+
+    public static double enderChance(int p, double bm, boolean evolved) {
+        return p >= 2 || evolved ? (0.13 + Math.abs(p - 2) * 0.07) * bm : 0.0;
     }
 
     /** Fire skeleton: from the Nether on (never in the Nether), 0.09 plus 0.02 per stage away from 1. */
     public static double fireChance(int p, double bm, boolean nether) {
-        return p >= 1 && !nether ? (0.09 + Math.abs(p - 1) * 0.02) * bm : 0.0;
+        return fireChance(p, bm, nether, false);
+    }
+
+    public static double fireChance(int p, double bm, boolean nether, boolean evolved) {
+        return (p >= 1 || evolved) && !nether ? (0.09 + Math.abs(p - 1) * 0.02) * bm : 0.0;
     }
 
     public static double iceChance(int p, double bm) {
@@ -42,10 +50,15 @@ public enum SkeletonVariant {
      */
     public static SkeletonVariant pick(int p, double bm, boolean nether, boolean jungle, boolean desert, boolean raining,
                                        boolean thundering, double[] draws) {
-        if (draws[0] < enderChance(p, bm)) {
+        return pick(p, bm, nether, jungle, desert, raining, thundering, draws, false);
+    }
+
+    public static SkeletonVariant pick(int p, double bm, boolean nether, boolean jungle, boolean desert, boolean raining,
+                                       boolean thundering, double[] draws, boolean evolved) {
+        if (draws[0] < enderChance(p, bm, evolved)) {
             return ENDER;
         }
-        if (draws[1] < fireChance(p, bm, nether)) {
+        if (draws[1] < fireChance(p, bm, nether, evolved)) {
             return FIRE;
         }
         if (draws[2] < iceChance(p, bm)) {
