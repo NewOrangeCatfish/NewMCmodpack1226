@@ -26,8 +26,21 @@ public final class EndDarknessClient {
         return enabled && inEnd && !nightVision;
     }
 
+    /** Alpha and red of the Blood Moon tint. */
+    public static final int BLOOD_TINT = 0x38A00000;
+
+    public static boolean tint(boolean bloodMoon, boolean overworld) {
+        return bloodMoon && overworld;
+    }
+
     @SubscribeEvent
     public static void overlays(RegisterGuiOverlaysEvent e) {
+        e.registerAbove(VanillaGuiOverlay.VIGNETTE.id(), "nightmare_blood_moon_tint", (gui, g, partial, w, h) -> {
+            LocalPlayer p = Minecraft.getInstance().player;
+            if (p != null && tint(io.github.neworangecatfish.btcf.client.StatusHud.bloodMoonOn(), p.level().dimension() == Level.OVERWORLD)) {
+                g.fill(0, 0, w, h, BLOOD_TINT);
+            }
+        });
         e.registerAbove(VanillaGuiOverlay.VIGNETTE.id(), "nightmare_end_dark", (gui, g, partial, w, h) -> {
             LocalPlayer p = Minecraft.getInstance().player;
             if (p == null || p.isSpectator()) {

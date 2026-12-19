@@ -50,6 +50,8 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_MOB_REGEN;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_PERFECT_START;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_EXTRA_ARMOR;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_DARK_STORMY_NIGHT;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_NO_HIT;
     private static final ForgeConfigSpec.BooleanValue ENABLE_LOCAL_CHAT;
     private static final ForgeConfigSpec.IntValue LOCAL_CHAT_RANGE;
 
@@ -122,6 +124,10 @@ public final class BtcfConfig {
                 .define("perfect-start", false);
         NIGHTMARE_EXTRA_ARMOR = s.comment("Nightmare Mode QoL Extra Armor: each new player gets leather boots and a wool jacket, britches and tuque.")
                 .define("extra-armor", false);
+        NIGHTMARE_DARK_STORMY_NIGHT = s.comment("Nightmare Mode challenge Dark Stormy Night: rain may fall in the first 140000 ticks. Off: Nightmare Mode keeps the sky dry until then (not on worlds with cheats on).")
+                .define("dark-stormy-night", false);
+        NIGHTMARE_NO_HIT = s.comment("Nightmare Mode challenge NoHit: every player has half a heart, so any hit kills.")
+                .define("no-hit", false);
         s.pop();
         SERVER_SPEC = s.build();
     }
@@ -167,6 +173,8 @@ public final class BtcfConfig {
     public static boolean nightmareMobRegen() { return read(NIGHTMARE_MOB_REGEN, () -> true); }
     public static boolean nightmareTotalEclipse() { return read(NIGHTMARE_TOTAL_ECLIPSE, () -> false); }
     public static boolean nightmarePerfectStart() { return read(NIGHTMARE_PERFECT_START, () -> false); }
+    public static boolean nightmareDarkStormyNight() { return read(NIGHTMARE_DARK_STORMY_NIGHT, () -> false); }
+    public static boolean nightmareNoHit() { return read(NIGHTMARE_NO_HIT, () -> false); }
     public static boolean nightmareExtraArmor() { return read(NIGHTMARE_EXTRA_ARMOR, () -> false); }
     public static boolean nightmareBloodmare() { return read(NIGHTMARE_BLOODMARE, () -> false); }
     public static boolean enableLocalChat() { return read(ENABLE_LOCAL_CHAT, () -> false); }

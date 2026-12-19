@@ -386,4 +386,13 @@ class NightmareCoreTest {
         assertEquals(java.util.List.of("nm_hardmode", "nm_survive_hell"), AdvancementEvents.eventsFor(false, false, false, false, false, false, true, false, 1));
         assertEquals(java.util.List.of(), AdvancementEvents.eventsFor(false, true, false, true, false, true, false, true, 0));
     }
+
+    @Test
+    void skyIsDryEarlyUnlessStormyOrCheats() {
+        assertEquals(false, NightmareRules.rainAllowed(false, false, 100000L));
+        assertEquals(true, NightmareRules.rainAllowed(true, false, 100000L));
+        assertEquals(true, NightmareRules.rainAllowed(false, true, 100000L));
+        assertEquals(true, NightmareRules.rainAllowed(false, false, 140000L));
+        assertEquals(1.0, NightmareRules.NO_HIT_MAX_HEALTH, 1e-9);
+    }
 }
