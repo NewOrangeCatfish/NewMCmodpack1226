@@ -281,6 +281,31 @@ public class MachineGameTests {
         helper.succeed();
     }
 
+    /** BTW: a blade facing a chopping block deals 3 times the damage with the chopping block damage source, and cleans it dirty. */
+    @GameTest(template = ROOM)
+    public static void sawBladeOnChoppingBlockDealsTripleDamageAndDirtiesIt(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(4, 1, 4);
+        floor(helper);
+        BlockState state = MachineRegistry.SAW.get().defaultBlockState().setValue(SawBlock.FACING, Direction.NORTH);
+        helper.setBlock(pos, state);
+        var clean = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(new net.minecraft.resources.ResourceLocation("btcf", "chopping_block"));
+        var dirty = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(new net.minecraft.resources.ResourceLocation("btcf", "chopping_block_dirty"));
+        helper.setBlock(new BlockPos(4, 1, 3), clean);
+        BlockPos abs = helper.absolutePos(pos);
+        ServerLevel level = helper.getLevel();
+        net.minecraft.world.entity.animal.IronGolem golem = helper.spawn(EntityType.IRON_GOLEM, new BlockPos(1, 1, 1));
+        golem.setNoAi(true);
+        golem.setPos(abs.getX() + 0.5, abs.getY() + 0.5, abs.getZ() + 0.1);
+        float before = golem.getHealth();
+        MachineRegistry.SAW.get().entityInside(state.setValue(PoweredEntityBlock.POWERED, true), level, abs, golem);
+        helper.assertTrue(golem.getHealth() == before - 12.0F, "triple damage, health " + golem.getHealth());
+        helper.assertTrue(golem.getLastDamageSource() != null
+                && golem.getLastDamageSource().typeHolder().is(io.github.neworangecatfish.btcf.machine.MachineTags.CHOPPING_BLOCK_DAMAGE),
+                "damage source is btcf:chopping_block");
+        helper.assertBlockPresent(dirty, new BlockPos(4, 1, 3));
+        helper.succeed();
+    }
+
     @GameTest(template = ROOM)
     public static void sawBreaksOnOverpower(GameTestHelper helper) {
         MachineTestSupport.clean(helper);

@@ -22,6 +22,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -100,9 +101,22 @@ public class SawBlock extends MechanicalConsumerBlock {
             return;
         }
         if (living.getBoundingBox().intersects(bladeBox(pos, state.getValue(FACING)))) {
+            // BTW: a blade facing a chopping block hurts three times as much, with the chopping block damage source
+            // (head drops key on it), and a clean chopping block turns dirty.
+            BlockPos front = pos.relative(state.getValue(FACING));
+            BlockState frontState = level.getBlockState(front);
+            boolean clean = frontState.is(MachineTags.CHOPPING_BLOCK_CLEAN);
+            boolean chopping = clean || frontState.is(MachineTags.CHOPPING_BLOCK_DIRTY);
             DamageSource source = new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                    .getHolderOrThrow(MachineTags.SAW_DAMAGE));
-            living.hurt(source, BLADE_DAMAGE);
+                    .getHolderOrThrow(chopping ? MachineTags.CHOPPING_BLOCK_DAMAGE : MachineTags.SAW_DAMAGE));
+            if (chopping && clean) {
+                net.minecraft.world.level.block.Block dirty = net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                        .get(new net.minecraft.resources.ResourceLocation("btcf", "chopping_block_dirty"));
+                if (dirty != Blocks.AIR) {
+                    level.setBlock(front, dirty.defaultBlockState(), 3);
+                }
+            }
+            living.hurt(source, chopping ? BLADE_DAMAGE * 3 : BLADE_DAMAGE);
         }
     }
 

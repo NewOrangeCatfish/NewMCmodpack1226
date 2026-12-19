@@ -223,6 +223,8 @@ def tag(path, values):
 
 tag("tags/blocks/saw_drops_as_item", ["#minecraft:leaves"])
 tag("tags/blocks/breaks_saw", [])
+tag("tags/blocks/saw_chopping_block_clean", ["btcf:chopping_block"])
+tag("tags/blocks/saw_chopping_block_dirty", ["btcf:chopping_block_dirty"])
 tag("tags/blocks/block_dispenser_collects", ["#minecraft:sand", "minecraft:gravel", "minecraft:dirt", "minecraft:coarse_dirt"])
 tag("tags/blocks/buddy_ignores", ["btcf:buddy_block", "minecraft:redstone_wire", "btcf:detector_logic"])
 tag("tags/blocks/turntable_ignores", ["btcf:detector_logic"])

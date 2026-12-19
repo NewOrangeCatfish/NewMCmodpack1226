@@ -27,6 +27,13 @@ public final class MachineTags {
     public static final ResourceKey<DamageType> SAW_DAMAGE =
             ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(BtcfInfo.MOD_ID, "saw"));
 
+    /** The damage type BTW uses when a saw cuts a mob on a chopping block (defined by the mobs port, head drops key on it). */
+    public static final ResourceKey<DamageType> CHOPPING_BLOCK_DAMAGE =
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(BtcfInfo.MOD_ID, "chopping_block"));
+    /** The clean and the dirty chopping block (BTW aestheticOpaque 13 and 12). */
+    public static final TagKey<Block> CHOPPING_BLOCK_CLEAN = block("saw_chopping_block_clean");
+    public static final TagKey<Block> CHOPPING_BLOCK_DIRTY = block("saw_chopping_block_dirty");
+
     private static TagKey<Block> block(String name) {
         return TagKey.create(Registries.BLOCK, new ResourceLocation(BtcfInfo.MOD_ID, name));
     }
