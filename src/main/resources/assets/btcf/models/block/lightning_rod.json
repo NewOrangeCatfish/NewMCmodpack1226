@@ -1,6 +1,3 @@
 {
- "parent": "minecraft:block/cube_all",
- "textures": {
-  "all": "btcf:block/lightning_rod"
- }
+ "parent": "btcf:block/lightning_rod_center"
 }

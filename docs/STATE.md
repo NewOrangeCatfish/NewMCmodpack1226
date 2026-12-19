@@ -128,6 +128,8 @@ Snow rework (blocks thread, PR snow): snow piles to 7 layers, deep snow slows, s
 
 Grass/mycelium spread onto loose dirt (blocks thread, PR grass-spread): SpreadingSnowyDirtBlockMixin + flora/GrassSpread + LooseSparseGrassBlock. (ran) 274 JUnit, 424 GameTests green, mixin applies at boot. Sparse mycelium not ported.
 
+Snow steepness/melt, sparse mycelium, melon arrow burst, flower crushing (blocks thread, PR snow-extras): two mixins (SnowLayerBlockMixin, FallingBlockEntityMixin), btcf:sparse_mycelium. (ran) 280 JUnit, 441 GameTests green. Melon does not fall.
+
 ## Food values and death drops (thread `port-food-death`, branch `claude/project-thread-ncmpxo`)
 
 Merged into `dev` after merging `dev` into the branch: build with 183 JUnit tests and `tools/run_gametests.sh` "All 162 required tests passed" (14 new) (ran, on `dev` at `acda34d` merged in). Delivers: `data/food.json` (43 BTW foods, 25 vanilla foods BTW redefines, cake) and `data/death-drops.json` with `tools/extract_food.py` and `tools/gen_food_rules.py`; BTW food points on the 0 to 60 scale (hunger_healed x 3, except mushroom, cocoa, seed foods and high resolution foods), saturation only from the excess over 60 (this fixes the M1 reading, `HungerModel.eat`), `FoodProperties` of 68 items replaced at setup, food poisoning blocks eating, milk and cake, BTW cake (4 points, 6 slices), player death drops (mystery meat by fat level, head 1 in 40 or sure with the battleaxe). Hooks for later threads: `PlayerDeathDrops.boundBeacon`, `headCrabbedSquid`, damage type id `btcf:chopping_block`. Not done: ambient looting, per damage exhaustion, wolf and zombie food flags read by the mob side, client food preview. Rows in the feature tsv not flipped. Decision 5 in `docs/DECISIONS.md`, details in `docs/threads/port-food-death.md`.
@@ -199,6 +201,8 @@ Buckets (recipes thread): placed bucket blocks with spill and fill rules, cement
 
 Infused wall skull, ender chest antenna inventories, soul sand pile with a spawn point list, netherrack hardness, nether star crafting sound. 380 of 380 GameTests (ran). GitHub CI does not start (account payments failed, not code). Open: end stone, nether brick, sugar cane classes, three block items, flint and steel, bark and nether brick items. Lesson: a test that summons a Wither in batch `endgame2` breaks two M1 hardcore spawn tests. Details in `docs/threads/port-endgame.md`. (ran)
 
+## Extras thread update (2026-12-19)
+- Extras A1 merged (PR 82: stump remover, mould, tuning fork, candle item, breeding harness). A2 piles dropped (already on dev, PR 83). B: squid_transforms_into_ghast fired, HOOKED table fixed, mill placement and four death messages. Details and what is left: `docs/threads/port-extras.md`. (ran: 273 JUnit, 424 GameTests)
 ## End Game fifth follow-up (endgame thread, 2026-12-19)
 
 Flint and steel 1 in 4, falling netherrack outside the Nether, sugar cane in the End and slowdown, nether bricks drop loose blocks, blood wood log no campfire fuel, soulforge craft sound, ender chest explosion drops. 426 of 426 GameTests (ran). No `missing` End Game rows left in GAPS; open: unfired nether brick item. Details in `docs/threads/port-endgame.md`.
