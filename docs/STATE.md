@@ -98,6 +98,9 @@ Merged into `dev` as PR 69 after merging `dev` into the branch; `./gradlew build
 ## M7 client polish part 2 (thread `port-mobs`, branch `claude/m7-client-2`, PRs 92 and 105 merged into `dev`)
 - Milk puddles follow BTW (no flowing fluid), all BTW effect ids have client code, candle flames, millstone grind effect, BTW art screens for hopper, millstone, hamper, anvil crafting grid and rename. 280 JUnit, 456 GameTests passed (ran). Looks and sounds need a playtest (unknown). Still open: workbench secondary output indicator, trading and lock screens. Report: `docs/threads/port-m7-client.md`.
 
+## M7 client polish part 3 (thread `port-mobs`, branch `claude/m7-client-3`)
+- Anvil 3 by 3 grid verified against BTW source (opens `WorkbenchContainer`, not when covered), covered rule added. Secondary crafting outputs (generated `crafting_secondary.json`, give-back, "+" indicator), trade bar xp scaled to BTW thresholds, difficulty lock (`/difficulty lock`, BTW confirm text, locked world refuses mode changes). Report: `docs/threads/port-m7-client.md`. Ran: build 290 JUnit, 478 GameTests. Looks unknown: needs playtest.
+
 ## Blocks, items and art port (thread `port-blocks-items`, branch `claude/project-thread-9f98zp`)
 
 Merged into `dev`: PR 28 (merge commit `2f15406`, 2026-12-18 23:1x UTC) and PR 35 (merge commit `ab8d325`, 23:3x UTC), each after `dev` was merged into the branch and `./gradlew build` plus `tools/run_gametests.sh` passed (PR 28: 108 JUnit, 106 GameTests; PR 35: 171 JUnit, 142 GameTests) (ran). GitHub CI was still queued at merge time (unknown result).
