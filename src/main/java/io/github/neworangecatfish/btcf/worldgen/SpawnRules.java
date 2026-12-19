@@ -35,6 +35,9 @@ public final class SpawnRules {
         if (event.getMobCategory() != MobCategory.MONSTER || !(event.getLevel() instanceof ServerLevel level)) {
             return;
         }
+        if (level.dimension() == net.minecraft.world.level.Level.NETHER) {
+            GhastSpawns.boost(event, io.github.neworangecatfish.btcf.config.BtcfConfig.increaseGhastSpawns());
+        }
         boolean swamp = level.getBiome(event.getPos()).is(Biomes.SWAMP);
         boolean fortress = level.dimension() == net.minecraft.world.level.Level.NETHER
                 && level.structureManager().getStructureWithPieceAt(event.getPos(), BuiltinStructures.FORTRESS).isValid();

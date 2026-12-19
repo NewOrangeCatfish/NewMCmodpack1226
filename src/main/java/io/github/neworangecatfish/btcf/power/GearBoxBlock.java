@@ -69,7 +69,8 @@ public class GearBoxBlock extends Block implements MechanicalConsumer {
         if (level.isClientSide) return;
         boolean want = wantOn(level, pos, state);
         if (want != state.getValue(ON) && !level.getBlockTicks().hasScheduledTick(pos, this)) {
-            level.scheduleTick(pos, this, want ? PowerRules.GEAR_BOX_ON_DELAY : PowerRules.GEAR_BOX_OFF_DELAY);
+            level.scheduleTick(pos, this, want ? PowerRules.GEAR_BOX_ON_DELAY
+                    : PowerRules.gearBoxOffDelay(io.github.neworangecatfish.btcf.config.BtcfConfig.disableGearBoxPowerDrain()));
         }
     }
 
