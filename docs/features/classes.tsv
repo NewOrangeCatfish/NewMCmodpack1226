@@ -168,7 +168,7 @@ missing	btw.block.blocks	OreChunkStorageBlock	materials-metals
 done	btw.block.blocks	OreChunkStorageBlockGold	materials-metals
 done	btw.block.blocks	OreChunkStorageBlockIron	materials-metals
 done	btw.block.blocks	OreStorageBlock	materials-metals
-missing	btw.block.blocks	OvenBlock	machines-processing
+needs-playtest	btw.block.blocks	OvenBlock	machines-processing
 needs-playtest	btw.block.blocks	OvenBlockBurning	machines-processing
 needs-playtest	btw.block.blocks	OvenBlockIdle	machines-processing
 ported-differently	btw.block.blocks	PaneBlock	other
@@ -182,7 +182,7 @@ ported-differently	btw.block.blocks	PlanterBlockBase	other
 done	btw.block.blocks	PlanterBlockSoil	other
 missing	btw.block.blocks	PlantsBlock	other
 needs-playtest	btw.block.blocks	PlatformBlock	machines-processing
-missing	btw.block.blocks	PotatoBlock	farming-food
+ported-differently	btw.block.blocks	PotatoBlock	farming-food
 done	btw.block.blocks	PressurePlateBlock	tools-weapons-armor
 missing	btw.block.blocks	PressurePlateBlockStone	tools-weapons-armor
 missing	btw.block.blocks	PressurePlateBlockWood	tools-weapons-armor
@@ -521,7 +521,7 @@ missing	btw.item	BTWItemIDs	other
 missing	btw.item	BTWItems	other
 missing	btw.item	BTWTags	other
 needs-playtest	btw.item	Filtering	machines-processing
-missing	btw.item	FoodValues	farming-food
+ported-differently	btw.item	FoodValues	farming-food
 missing	btw.item	ItemTemplate	tools-weapons-armor
 wip	btw.item	WhiteStoneBrickItem	building-aesthetic
 wip	btw.item	WhiteStoneItem	building-aesthetic
@@ -553,9 +553,9 @@ missing	btw.item.blockitems	MouldingAndDecorativeBlockItem	building-aesthetic
 missing	btw.item.blockitems	MouldingBlockItem	building-aesthetic
 missing	btw.item.blockitems	MyceliumSlabBlockItem	building-aesthetic
 needs-playtest	btw.item.blockitems	NetherrackBlockItem	nether-end-magic
-missing	btw.item.blockitems	PlanterBlockItem	other
+ported-differently	btw.item.blockitems	PlanterBlockItem	other
 missing	btw.item.blockitems	SandAndGravelSlabBlockItem	building-aesthetic
-missing	btw.item.blockitems	SaplingBlockItem	farming-food
+ported-differently	btw.item.blockitems	SaplingBlockItem	farming-food
 missing	btw.item.blockitems	SidingAndCornerBlockItem	building-aesthetic
 missing	btw.item.blockitems	SlabWithMetadataBlockItem	building-aesthetic
 missing	btw.item.blockitems	SnowBlockItem	other
@@ -603,11 +603,11 @@ missing	btw.item.items	BucketItemDrinkable	tools-weapons-armor
 missing	btw.item.items	BucketItemEmpty	tools-weapons-armor
 missing	btw.item.items	BucketItemFull	tools-weapons-armor
 missing	btw.item.items	BucketItemLava	tools-weapons-armor
-missing	btw.item.items	BucketItemMilk	farming-food
+ported-differently	btw.item.items	BucketItemMilk	farming-food
 done	btw.item.items	BucketItemMilkChocolate	farming-food
 missing	btw.item.items	BucketItemWater	tools-weapons-armor
 done	btw.item.items	CandleItem	building-aesthetic
-wip	btw.item.items	CanvasItem	other
+done	btw.item.items	CanvasItem	other
 missing	btw.item.items	ChiselItem	tools-weapons-armor
 ported-differently	btw.item.items	ChiselItemDiamond	tools-weapons-armor
 done	btw.item.items	ChiselItemIron	tools-weapons-armor
@@ -630,7 +630,7 @@ missing	btw.item.items	DoorItem	building-aesthetic
 missing	btw.item.items	DoorItemWood	building-aesthetic
 done	btw.item.items	DungItem	other
 needs-playtest	btw.item.items	DynamiteItem	tools-weapons-armor
-missing	btw.item.items	EggItem	farming-food
+ported-differently	btw.item.items	EggItem	farming-food
 ported-differently	btw.item.items	FishingRodItemBaited	farming-food
 needs-playtest	btw.item.items	FlintAndSteelItem	materials-metals
 missing	btw.item.items	FlintItem	other
@@ -647,7 +647,7 @@ done	btw.item.items	MattockItem	tools-weapons-armor
 missing	btw.item.items	MortarItem	other
 done	btw.item.items	MouldItem	other
 done	btw.item.items	MushroomItem	farming-food
-missing	btw.item.items	MushroomSoupItem	farming-food
+ported-differently	btw.item.items	MushroomSoupItem	farming-food
 wip	btw.item.items	MysteriousGlandItem	other
 done	btw.item.items	NetherBrickItem	nether-end-magic
 done	btw.item.items	NetherGrothSporesItem	nether-end-magic

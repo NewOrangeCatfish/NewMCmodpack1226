@@ -133,13 +133,18 @@ M4 "missing" is now 0 (ran: `docs/GAPS.md` has no M4 missing section; it was 16 
 - **Cobblestone family** (this PR): cobblestone and cobbled deepslate drop the loose block of their strata (deep strata too); mossy cobblestone needs an iron pickaxe and
   gives 6 stone pieces on a bad break (mid and deep strata too, piece id for mid strata inferred); nether quartz ore hardness 1.0 (read). Rules come from
   `tools/gen_vanilla_block_rules.py` and `tools/gen_drops.py`. (ran: 3 GameTests in `CobblestoneGameTests`)
-- `toss_the_milk` already fires on dev (Extras), nothing to do.
+- **Rough stone chipping** (round 5b): `automation/RoughStoneBlock` has BTW's 0..15 damage. A chisel used on it takes a step: up to step 8 every second step throws a
+  stone piece; an odd step up to 5 with an iron chisel or better jumps three steps and throws a stone brick piece; step 12 throws a gravel pile; step 15 is used up. Breaking
+  it drops 8 - damage/2 pieces, then gravel piles. Deep strata needs a diamond chisel (BTW strata level + 1). Upper and deep strata only: the mid strata has no rough stone block
+  (deepslate stands in). Chisel wear (1 use) and removing the block at step 15 are inferred; no cracked textures per step yet (needs-playtest). (ran: 5 GameTests)
+- **Mid strata piece id checked**: BTW's piece is the stone item with the strata as damage, and `tools/recipes/idmap.py` maps `mid_strata_stone_piece` to `deepslate_piece`, so
+  mossy cobbled deepslate gives 6 `deepslate_piece` (was `stone_piece`, now fixed). (read)
+- `toss_the_milk` and `entity_eaten_by_block_dispenser` already fire on dev (Extras, machines PR 136), nothing to do.
 - Audit: `BasketBlock`, `CobblestoneBlock`, `MossyCobblestoneBlock`, `NetherQuartzOreBlock` mapped. The other M5/M6 `missing` class rows are client, model or id-table
   classes with no behaviour of their own (buttons, plates, arrows and pillar are vanilla-equivalent); no more rows with real behaviour that no other thread owns were found. (read)
 
 ### Not done, and why
 
-- Advancement hooks `entity_eaten_by_block_dispenser` and `toss_the_milk`: BTW fires them from patched vanilla code that is not in the CE sources, so the trigger
-  condition is not known. `fertilize_nether_plant`, `anger_pigmen_with_plants` and `boat_with_sail` were wired by other threads. `poke_companion` is mine, done. (unknown)
+- Advancement hooks `entity_eaten_by_block_dispenser` and `toss_the_milk` were landed by other threads (see round 5). `fertilize_nether_plant`, `anger_pigmen_with_plants` and `boat_with_sail` were wired by other threads. `poke_companion` is mine, done. (unknown)
 - The mining charge TNT flash overlay, loom and pump differences listed above, a real client look at the new models. (unknown)
 - All of it is `needs-playtest` for look and feel: no client was ever run.

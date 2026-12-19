@@ -413,9 +413,11 @@ public class FarmGameTests {
         var burning = BtcfBlocks.get("finite_burning_torch").defaultBlockState();
         h.setBlock(CROP, burning);
         BlockPos abs = h.absolutePos(CROP);
-        // run the two scheduled steps by hand instead of waiting a day
+        // set the burn counter by hand instead of waiting a day: 600 ticks left sputter, none left is out
+        io.github.neworangecatfish.btcf.torch.FiniteTorch.setRemaining(h.getLevel(), abs, 600);
         h.getLevel().getBlockState(abs).tick(h.getLevel(), abs, h.getLevel().random);
         h.assertTrue(h.getBlockState(CROP).getValue(io.github.neworangecatfish.btcf.torch.FiniteTorch.SPUTTERING), "the torch sputters before it goes out");
+        io.github.neworangecatfish.btcf.torch.FiniteTorch.setRemaining(h.getLevel(), abs, 0);
         h.getLevel().getBlockState(abs).tick(h.getLevel(), abs, h.getLevel().random);
         h.assertTrue(h.getBlockState(CROP).is(BtcfBlocks.get("finite_unlit_torch")), "then it is the unlit torch");
         h.assertTrue(io.github.neworangecatfish.btcf.torch.FiniteTorch.light(h.getLevel(), abs) && h.getBlockState(CROP).is(BtcfBlocks.get("finite_burning_torch")), "lighting makes it burn again");
@@ -620,18 +622,18 @@ public class FarmGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", timeoutTicks = 200)
     public static void melonWithNothingUnderItFalls(GameTestHelper h) {
         BlockPos at = new BlockPos(2, 5, 2);
         BlockPos floor = new BlockPos(2, 1, 2);
         h.setBlock(floor, Blocks.STONE);
         h.setBlock(at, Blocks.MELON);
         io.github.neworangecatfish.btcf.farm.MelonFall.check(h.getLevel(), h.absolutePos(at));
-        h.runAfterDelay(40, () -> {
+        // wait for the landing instead of a fixed delay: a loaded server can take longer than 40 ticks (it failed once)
+        h.succeedWhen(() -> {
             h.assertBlock(at, b -> b == Blocks.AIR, "the melon left its place");
-            // it landed on the floor (4 blocks fall: never bursts) and is a melon again
+            // it landed on the floor (3 blocks fall: never bursts) and is a melon again
             h.assertBlock(floor.above(), b -> b == Blocks.MELON, "the melon landed on the floor");
-            h.succeed();
         });
     }
 

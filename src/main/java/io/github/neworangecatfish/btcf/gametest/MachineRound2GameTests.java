@@ -373,4 +373,91 @@ public class MachineRound2GameTests {
             helper.succeed();
         });
     }
+
+    // ---------------------------------------------------------------- finite torch burn counter
+
+    @GameTest(template = ROOM, timeoutTicks = 100)
+    public static void finiteTorchCountsDownAndItsItemKeepsTheTimeFromADispenser(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(2, 1, 4);
+        BlockPos front = new BlockPos(3, 1, 4);
+        BlockPos redstone = new BlockPos(2, 1, 3);
+        floor(helper);
+        BlockDispenserBlockEntity be = dispenser(helper, pos, Direction.EAST);
+        helper.setBlock(front, BtcfBlocks.get("finite_burning_torch"));
+        io.github.neworangecatfish.btcf.torch.FiniteTorch.setRemaining(helper.getLevel(), helper.absolutePos(front), 5000);
+        helper.setBlock(redstone, Blocks.REDSTONE_BLOCK);
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertBlockProperty(pos, BlockDispenserBlock.TRIGGERED, true))
+                .thenExecute(() -> helper.setBlock(redstone, Blocks.AIR))
+                .thenWaitUntil(() -> helper.assertTrue(countInside(be, BtcfItems.get("finite_burning_torch")) == 1, "the torch is inside"))
+                .thenExecute(() -> {
+                    ItemStack torch = ItemStack.EMPTY;
+                    for (int i = 0; i < be.getContainerSize(); i++) {
+                        if (be.getItem(i).is(BtcfItems.get("finite_burning_torch"))) torch = be.getItem(i);
+                    }
+                    long left = torch.getTag().getLong("outTime") - io.github.neworangecatfish.btcf.torch.FiniteTorch.clock(helper.getLevel());
+                    helper.assertTrue(left > 4000 && left <= 5000, "the item keeps the burn time, left " + left);
+                })
+                .thenSucceed();
+    }
+
+    @GameTest(template = ROOM, timeoutTicks = 60)
+    public static void finiteTorchPlacedFromAnItemResumesItsBurnTime(GameTestHelper helper) {
+        floor(helper);
+        BlockPos at = new BlockPos(3, 1, 3);
+        var level = helper.getLevel();
+        long now = io.github.neworangecatfish.btcf.torch.FiniteTorch.clock(level);
+        helper.setBlock(at, BtcfBlocks.get("finite_burning_torch"));
+        ItemStack worn = new ItemStack(BtcfItems.get("finite_burning_torch"));
+        worn.getOrCreateTag().putLong("outTime", now + 3000);
+        io.github.neworangecatfish.btcf.torch.FiniteTorch.placedBy(level, helper.absolutePos(at), worn);
+        int left = io.github.neworangecatfish.btcf.torch.FiniteTorch.remaining(level, helper.absolutePos(at));
+        helper.assertTrue(left > 2900 && left <= 3000, "a worn torch resumes, left " + left);
+        // an expired or absurd time gives a full day (BTW)
+        ItemStack bad = new ItemStack(BtcfItems.get("finite_burning_torch"));
+        bad.getOrCreateTag().putLong("outTime", now - 50);
+        io.github.neworangecatfish.btcf.torch.FiniteTorch.placedBy(level, helper.absolutePos(at), bad);
+        left = io.github.neworangecatfish.btcf.torch.FiniteTorch.remaining(level, helper.absolutePos(at));
+        helper.assertTrue(left > 23900, "an invalid time gives a full day, left " + left);
+        helper.succeed();
+    }
+
+    @GameTest(template = ROOM, timeoutTicks = 60)
+    public static void brokenFiniteTorchDropsItWithItsBurnTimeAndASpentOneDropsNothing(GameTestHelper helper) {
+        floor(helper);
+        BlockPos at = new BlockPos(3, 1, 3);
+        var level = helper.getLevel();
+        helper.setBlock(at, BtcfBlocks.get("finite_burning_torch"));
+        io.github.neworangecatfish.btcf.torch.FiniteTorch.setRemaining(level, helper.absolutePos(at), 7000);
+        level.destroyBlock(helper.absolutePos(at), true);
+        var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                new net.minecraft.world.phys.AABB(helper.absolutePos(at)).inflate(1.5));
+        helper.assertTrue(drops.size() == 1 && drops.get(0).getItem().hasTag() && drops.get(0).getItem().getTag().contains("outTime"),
+                "the dropped torch carries its burn time, drops " + drops.size());
+        drops.forEach(net.minecraft.world.entity.Entity::discard);
+        helper.setBlock(at, BtcfBlocks.get("finite_burning_torch"));
+        io.github.neworangecatfish.btcf.torch.FiniteTorch.setRemaining(level, helper.absolutePos(at), 0);
+        level.destroyBlock(helper.absolutePos(at), true);
+        helper.assertTrue(level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                new net.minecraft.world.phys.AABB(helper.absolutePos(at)).inflate(1.5)).isEmpty(), "a spent torch drops nothing");
+        helper.succeed();
+    }
+
+    @GameTest(template = ROOM, timeoutTicks = 260)
+    public static void millstoneGrindsACompanionCubeIntoStringButNotASlabIntoString(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(4, 1, 4);
+        floor(helper);
+        helper.setBlock(pos, MachineRegistry.MILLSTONE.get());
+        io.github.neworangecatfish.btcf.machine.entity.MillstoneBlockEntity be =
+                (io.github.neworangecatfish.btcf.machine.entity.MillstoneBlockEntity) helper.getBlockEntity(pos);
+        be.setItem(0, new ItemStack(BtcfItems.get("companion_cube")));
+        helper.assertTrue(be.containsWholeCompanionCube(), "a companion cube in the stone is a whole cube");
+        power(helper, pos, true);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(be.getItem(0).isEmpty(), "the cube is ground"))
+                .thenExecute(() -> {
+                    helper.assertTrue(countItems(helper, Items.STRING, pos, 3) > 0, "the cube leaves string");
+                    be.setItem(0, new ItemStack(BtcfItems.get("companion_slab")));
+                    helper.assertTrue(!be.containsWholeCompanionCube(), "a slab is not a whole cube");
+                }).thenSucceed();
+    }
 }

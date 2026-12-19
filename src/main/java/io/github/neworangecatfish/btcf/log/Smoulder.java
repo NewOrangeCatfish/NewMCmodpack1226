@@ -33,6 +33,15 @@ public final class Smoulder {
         return humid ? chance / 2 : chance;
     }
 
+    /**
+     * BTW {@code SmolderingLogBlock.onFinishedFalling}: {@code d = ceil(fall - 5)}; the log explodes when {@code d >= 0}, it did not
+     * land in water and {@code roll} (a random 0..4) is below {@code d}. A fall of 10 or more always explodes.
+     */
+    public static boolean landingExplodes(int fallDistance, int roll, boolean inWater) {
+        int d = fallDistance - 5;
+        return d >= 0 && !inWater && roll < d;
+    }
+
     public static boolean hasWaterToSidesOrTop(Level level, BlockPos pos) {
         for (Direction d : Direction.values()) {
             if (d != Direction.DOWN && level.getFluidState(pos.relative(d)).is(FluidTags.WATER)) return true;

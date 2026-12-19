@@ -206,7 +206,7 @@ public class GrothGameTests {
     }
 
     @GameTest(template = "arena", batch = B)
-    public static void aVillagerEatsLooseMilkAndTossesTheBucketBack(GameTestHelper h) {
+    public static void aVillagerTossesLooseMilkBack(GameTestHelper h) {
         MinecraftServer s = h.getLevel().getServer();
         ServerPlayer p = player(h, new BlockPos(1, 1, 1));
         award(p, s, "btcf:automation/cure_villager");
@@ -227,7 +227,9 @@ public class GrothGameTests {
         h.assertTrue(milk.isRemoved(), "the milk is gone");
         h.assertTrue(!dirt.isRemoved(), "dirt is left alone");
         var items = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, villager.getBoundingBox().inflate(3));
-        h.assertTrue(items.stream().anyMatch(e -> e.getItem().is(net.minecraft.world.item.Items.BUCKET)), "an empty bucket was tossed back");
+        h.assertTrue(items.stream().noneMatch(e -> e.getItem().is(net.minecraft.world.item.Items.BUCKET)), "no empty bucket: the milk is thrown, not drunk");
+        h.assertTrue(items.stream().anyMatch(e -> e != milk && e.getItem().is(net.minecraft.world.item.Items.MILK_BUCKET) && e.hasPickUpDelay()),
+                "a fresh milk bucket was tossed out with a pickup delay");
         h.assertTrue(done(p, s, "btcf:automation/toss_the_milk"), "advancement unlocked");
         items.forEach(net.minecraft.world.entity.Entity::discard);
         h.succeed();

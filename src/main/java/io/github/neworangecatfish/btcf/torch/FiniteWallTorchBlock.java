@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 
 /** Wall version of {@link FiniteTorchBlock}. */
-public class FiniteWallTorchBlock extends WallTorchBlock {
+public class FiniteWallTorchBlock extends WallTorchBlock implements net.minecraft.world.level.block.EntityBlock {
     public FiniteWallTorchBlock(Properties properties) {
         super(properties.randomTicks(), ParticleTypes.FLAME);
         registerDefaultState(defaultBlockState().setValue(FiniteTorch.SPUTTERING, false));
@@ -21,6 +21,22 @@ public class FiniteWallTorchBlock extends WallTorchBlock {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(FiniteTorch.SPUTTERING);
+    }
+
+    @Override
+    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new FiniteTorchBlockEntity(pos, state);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.LivingEntity placer, net.minecraft.world.item.ItemStack stack) {
+        FiniteTorch.placedBy(level, pos, stack);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public java.util.List<net.minecraft.world.item.ItemStack> getDrops(BlockState state, net.minecraft.world.level.storage.loot.LootParams.Builder builder) {
+        return FiniteTorch.drops(super.getDrops(state, builder), builder);
     }
 
     @Override
