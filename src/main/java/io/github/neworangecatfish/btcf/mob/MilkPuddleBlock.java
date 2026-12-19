@@ -52,6 +52,6 @@ public class MilkPuddleBlock extends FallingBlock {
 
     @Override
     public void onPlace(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState old, boolean moving) {
-        level.scheduleTick(pos, this, DECAY_TICK_RATE);
+        level.scheduleTick(pos, this, isFree(level.getBlockState(pos.below())) ? 2 : DECAY_TICK_RATE);
     }
 }
