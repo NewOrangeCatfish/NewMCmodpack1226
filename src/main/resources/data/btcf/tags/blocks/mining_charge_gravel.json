@@ -1,0 +1,11 @@
+{
+ "values": [
+  "minecraft:cobblestone",
+  "minecraft:cobbled_deepslate",
+  "btcf:deep_strata_cobblestone",
+  "btcf:loose_cobblestone",
+  "btcf:loose_cobbled_deepslate",
+  "btcf:loose_deep_strata_cobblestone",
+  "btcf:white_cobblestone"
+ ]
+}

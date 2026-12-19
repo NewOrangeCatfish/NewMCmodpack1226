@@ -277,6 +277,25 @@ public class AutomationGameTests {
         h.succeed();
     }
 
+    private static int itemsInArena(GameTestHelper h, net.minecraft.world.item.Item item) {
+        return h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                new net.minecraft.world.phys.AABB(h.absolutePos(BlockPos.ZERO), h.absolutePos(new BlockPos(7, 7, 7)))).stream()
+                .filter(e -> e.getItem().is(item)).mapToInt(e -> e.getItem().getCount()).sum();
+    }
+
+    @GameTest(template = "arena")
+    public static void chargeTurnsCobblestoneIntoGravelAndLeavesOtherDropsAlone(GameTestHelper h) {
+        h.setBlock(new BlockPos(3, 3, 2), Blocks.COBBLESTONE);
+        h.setBlock(new BlockPos(3, 3, 3), BtcfBlocks.get("loose_cobblestone"));
+        h.setBlock(new BlockPos(2, 3, 2), Blocks.IRON_ORE);
+        MiningChargeEntity.explode(h.getLevel(), h.absoluteVec(new Vec3(3.5, 3.5, 1.5)), Direction.SOUTH);
+        h.assertTrue(h.getBlockState(new BlockPos(3, 3, 2)).isAir() && h.getBlockState(new BlockPos(3, 3, 3)).isAir(), "both cobbles destroyed");
+        h.assertTrue(itemsInArena(h, Items.GRAVEL) == 2, "two gravel, " + itemsInArena(h, Items.GRAVEL));
+        h.assertTrue(itemsInArena(h, Items.COBBLESTONE) == 0, "no cobblestone items");
+        h.assertTrue(itemsInArena(h, Items.RAW_IRON) > 0, "the ore still drops its loot");
+        h.succeed();
+    }
+
     @GameTest(template = "arena")
     public static void chargeAgainstObsidianBlastsTheFreeSide(GameTestHelper h) {
         // anchored to obsidian: the centre falls back to the charge's own cell
