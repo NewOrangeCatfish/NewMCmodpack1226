@@ -180,3 +180,5 @@ Fluids (recipes thread): shared fluid base `fluid/BtcfFluids` (milk, chocolate m
 ## End Game third follow-up (endgame thread, 2026-12-19)
 
 Possessed wolf head spin and glowing eyes (client mixin + packet), nether portal soul hook (mixin), dynamite (entity, item, dispenser), steel axe block pose, soul flux glint, infused skull (block, item, recipe, wither head). Build green, 340 of 340 GameTests, audit up to date. Open: soul sand pile, bark, nether brick item rows, block classes (end stone, ender chest, netherrack, sugar cane), steel axe damage reduction. Needs playtest: all client parts. Details in `docs/threads/port-endgame.md`. (ran)
+
+Buckets (recipes thread): placed bucket blocks with spill and fill rules, cement flow rule, render height and drying texture. Vanilla water, milk and empty buckets are not taken over yet (owner decision). 8 fluid GameTests. (ran; not seen in a client)

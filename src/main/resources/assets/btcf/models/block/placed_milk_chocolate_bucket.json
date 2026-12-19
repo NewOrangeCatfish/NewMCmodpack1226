@@ -1,6 +1,41 @@
 {
- "parent": "minecraft:block/cube_all",
  "textures": {
-  "all": "btcf:block/chocolate_milk"
- }
+  "side": "btcf:block/bucket",
+  "top": "btcf:block/chocolate_milk",
+  "particle": "btcf:block/bucket"
+ },
+ "elements": [
+  {
+   "from": [
+    4.5,
+    1,
+    4.5
+   ],
+   "to": [
+    11.5,
+    8,
+    11.5
+   ],
+   "faces": {
+    "down": {
+     "texture": "#side"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    }
+   }
+  }
+ ]
 }

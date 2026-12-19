@@ -34,6 +34,16 @@ public class BtcfMod {
         io.github.neworangecatfish.btcf.fluid.BtcfFluids.register(bus); // milk and chocolate milk fluids, their block and bucket hooks
         io.github.neworangecatfish.btcf.registry.BtcfBlocks.overrideFactory("cement", io.github.neworangecatfish.btcf.cement.CementBlock::new);
         io.github.neworangecatfish.btcf.registry.BtcfItems.overrideFactory("cement_bucket", io.github.neworangecatfish.btcf.cement.CementBucketItem::new);
+        for (var c : io.github.neworangecatfish.btcf.bucket.PlacedBucketBlock.Content.values()) {
+            String name = switch (c) {
+                case EMPTY -> "placed_bucket";
+                case WATER -> "placed_water_bucket";
+                case MILK -> "placed_milk_bucket";
+                case CEMENT -> "placed_cement_bucket";
+                case CHOCOLATE -> "placed_milk_chocolate_bucket";
+            };
+            io.github.neworangecatfish.btcf.registry.BtcfBlocks.overrideFactory(name, p -> new io.github.neworangecatfish.btcf.bucket.PlacedBucketBlock(p, c));
+        }
         io.github.neworangecatfish.btcf.item.ItemSetup.init(); // progressive crafting items (override hooks)
         io.github.neworangecatfish.btcf.locator.LocatorItems.init(); // emerald, diamond and soul sand piles
         io.github.neworangecatfish.btcf.item.PrimitiveItems.init(); // clubs, fire starters (item override hooks)
