@@ -290,6 +290,58 @@ public class MachineRound2GameTests {
         });
     }
 
+    /** Puts {@code front} in front of an east facing dispenser, drops the power and waits for the pulse to be handled. */
+    private static BlockDispenserBlockEntity takeFront(GameTestHelper helper, BlockState front, java.util.function.Consumer<BlockDispenserBlockEntity> check) {
+        BlockPos pos = new BlockPos(2, 1, 4);
+        BlockPos redstone = new BlockPos(2, 1, 3);
+        floor(helper);
+        BlockDispenserBlockEntity be = dispenser(helper, pos, Direction.EAST);
+        helper.setBlock(new BlockPos(3, 1, 4), front);
+        helper.setBlock(redstone, Blocks.REDSTONE_BLOCK);
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertBlockProperty(pos, BlockDispenserBlock.TRIGGERED, true))
+                .thenExecute(() -> helper.setBlock(redstone, Blocks.AIR))
+                .thenWaitUntil(() -> helper.assertBlockProperty(pos, BlockDispenserBlock.TRIGGERED, false))
+                .thenExecute(() -> check.accept(be))
+                .thenSucceed();
+        return be;
+    }
+
+    @GameTest(template = ROOM, timeoutTicks = 100)
+    public static void blockDispenserTakesAWorkStumpAsALog(GameTestHelper helper) {
+        BlockState stump = BtcfBlocks.get("work_stump").defaultBlockState()
+                .setValue(io.github.neworangecatfish.btcf.log.WorkStumpBlock.WOOD, 1); // spruce
+        takeFront(helper, stump, be -> {
+            helper.assertTrue(countInside(be, Items.SPRUCE_LOG) == 1, "a spruce log is inside");
+            helper.assertTrue(helper.getBlockState(new BlockPos(3, 1, 4)).isAir(), "the stump is gone");
+        });
+    }
+
+    @GameTest(template = ROOM, timeoutTicks = 100)
+    public static void blockDispenserTakesAWallTorchAsTheTorchItem(GameTestHelper helper) {
+        BlockState torch = BtcfBlocks.wallTorch("finite_burning_torch").defaultBlockState()
+                .setValue(net.minecraft.world.level.block.WallTorchBlock.FACING, Direction.EAST);
+        takeFront(helper, torch, be -> {
+            helper.assertTrue(countInside(be, BtcfItems.get("finite_burning_torch")) == 1, "the crude torch item is inside");
+            helper.assertTrue(helper.getBlockState(new BlockPos(3, 1, 4)).isAir(), "the torch is gone");
+        });
+    }
+
+    @GameTest(template = ROOM, timeoutTicks = 100)
+    public static void blockDispenserLeavesDeepRoughStone(GameTestHelper helper) {
+        takeFront(helper, BtcfBlocks.get("deep_strata_rough_stone").defaultBlockState(), be -> {
+            helper.assertBlockPresent(BtcfBlocks.get("deep_strata_rough_stone"), new BlockPos(3, 1, 4));
+            helper.assertTrue(be.isEmpty(), "nothing was taken");
+        });
+    }
+
+    @GameTest(template = ROOM, timeoutTicks = 100)
+    public static void blockDispenserTakesAChewedLog(GameTestHelper helper) {
+        takeFront(helper, BtcfBlocks.get("oak_chewed_log").defaultBlockState(), be -> {
+            helper.assertTrue(countInside(be, BtcfItems.get("oak_chewed_log")) == 1, "the chewed log is inside");
+        });
+    }
+
     @GameTest(template = ROOM, timeoutTicks = 100)
     public static void blockDispenserTakesAChickenIntoAnEgg(GameTestHelper helper) {
         BlockPos pos = new BlockPos(2, 1, 4);

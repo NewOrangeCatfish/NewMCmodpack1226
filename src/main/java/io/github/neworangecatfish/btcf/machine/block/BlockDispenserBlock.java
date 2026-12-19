@@ -117,10 +117,12 @@ public class BlockDispenserBlock extends BaseEntityBlock {
             int slot = be.pickSlot();
             if (slot >= 0 && DispenserRules.dispenseMiningCharge(level, pos, facing, be, slot)) {
                 be.advancePast(slot);
+                DispenserRules.smoke(level, pos, facing);
                 return true;
             }
             if (slot >= 0 && DispenserRules.throwItem(level, pos, be, slot)) {
                 be.advancePast(slot);
+                DispenserRules.smoke(level, pos, facing);
                 return true;
             }
             if (slot >= 0 && be.getItem(slot).getItem() instanceof BlockItem blockItem) {
@@ -130,12 +132,16 @@ public class BlockDispenserBlock extends BaseEntityBlock {
                 if (result.consumesAction()) {
                     be.getItem(slot).shrink(1);
                     be.advancePast(slot);
-                    level.playSound(null, pos, SoundEvents.DISPENSER_LAUNCH, SoundSource.BLOCKS, 0.6F, 1.2F);
+                    // BTW effect 2236: the placed block's own place sound at pitch 0.8, then the smoke of effect 2241
+                    BlockState placed = level.getBlockState(target);
+                    level.playSound(null, target, placed.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0F, 0.8F);
+                    DispenserRules.smoke(level, pos, facing);
                     return true;
                 }
             }
         }
-        level.playSound(null, pos, SoundEvents.DISPENSER_FAIL, SoundSource.BLOCKS, 1.0F, 1.0F);
+        // BTW effect 2238: a quiet, low click
+        level.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.1F, 0.5F);
         return false;
     }
 

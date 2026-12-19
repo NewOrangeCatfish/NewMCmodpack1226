@@ -2,7 +2,7 @@ status	lang_section	lang_key	text
 done	Potions	potion.fcFortune	Fortune
 done	Potions	potion.fcLooting	Looting
 done	Potions	potion.fcTrueSight	True Sight
-missing	Potions	potion.hunger	Food Poisoning
+done	Potions	potion.hunger	Food Poisoning
 done	Container	container.fcFurnaceBrick	Brick Oven
 done	Container	container.fcHamper	Hamper
 done	Container	container.fcMillStone	Millstone
@@ -14,8 +14,8 @@ done	Entities	entity.addonVillagerBlacksmith.name	Blacksmith
 done	Entities	entity.addonVillagerButcher.name	Butcher
 done	Entities	entity.addonVillagerLibrarian.name	Librarian
 done	Entities	entity.addonVillagerPriest.name	Priest
-missing	KeyBindings	key.special	Alternative Use
-missing	KeyBindings	key.achievements	Achievements
+ported-differently	KeyBindings	key.special	Alternative Use
+ported-differently	KeyBindings	key.achievements	Achievements
 missing	Chat Messages	message.warning	[WARNING]: %1$s
 done	Chat Messages	item.fcItemWaterWheel.placementObstructed	Water Wheel placement is obstructed by something, or by you
 done	Chat Messages	item.fcItemWaterWheel.notEnoughRoom	Not enough room to place Water Wheel
@@ -30,14 +30,14 @@ done	Chat Messages	tile.beacon.obstructed	The beacon to which you are bound was 
 done	Chat Messages	tile.beacon.wrongDimension	The beacon to which you were bound was in a different dimension
 missing	Chat Messages	tile.beacon.unbound	The connection to your beacon has been severed
 missing	Chat Messages	tile.beacon.unknown	Your respawn failed for an unknown reason
-missing	Chat Messages	tile.bed.sleepImpossible	You are too troubled to rest here
-missing	Chat Messages	tile.fcBlockHandCrank.playerExhausted	You're too exhausted for manual labor
+done	Chat Messages	tile.bed.sleepImpossible	You are too troubled to rest here
+done	Chat Messages	tile.fcBlockHandCrank.playerExhausted	You're too exhausted for manual labor
 missing	Chat Messages	item.enchantedBook.languageUnfamiliar	The language of this text is unfamiliar to you
 done	Chat Messages	message.death.newSpawn	You have been cast to the winds...
 done	Chat Messages	message.death.newSpawnNearPlayers	You have been cast to the winds, but someone seems to be near...
 done	Chat Messages	message.death.oldSpawn	This area feels familiar...
 missing	Chat Messages	message.worldSpawn.failed	Could not create a valid world spawn. Create a new world with a different seed, or continue at your own risk.
-missing	Chat Messages	chat.type.local	[Local] <%s> %s
+done	Chat Messages	chat.type.local	[Local] <%s> %s
 done	Chat Messages	chat.type.global	[Global] <%s> %s
 done	Death Messages	death.attack.fcSaw	%1$s rests in pieces
 done	Death Messages	death.attack.fcChoppingBlock	%1$s was put on the chopping block
@@ -110,10 +110,10 @@ done	Menu strings	difficulty.btw.classic.name	Classic
 done	Menu strings	difficulty.btw.classic.description	The old-school BTW experience.
 done	Menu strings	difficulty.btw.classic.description2	Returns BTW to its tech roots.
 done	Menu strings	difficulty.btw.classic.description3	Provides little survival challenge.
-missing	Attributes	attribute.name.generic.armor	Armor
-missing	Attributes	attribute.name.generic.armorWeight	Armor Weight
-missing	Attributes	attribute.name.generic.hungerCost	Hunger Cost
-missing	Attributes	attribute.name.generic.hungerCost.tiny	Tiny
-missing	Attributes	attribute.name.generic.hungerCost.small	Small
-missing	Attributes	attribute.name.generic.hungerCost.medium	Medium
-missing	Attributes	attribute.name.generic.hungerCost.large	Large
+ported-differently	Attributes	attribute.name.generic.armor	Armor
+done	Attributes	attribute.name.generic.armorWeight	Armor Weight
+done	Attributes	attribute.name.generic.hungerCost	Hunger Cost
+done	Attributes	attribute.name.generic.hungerCost.tiny	Tiny
+done	Attributes	attribute.name.generic.hungerCost.small	Small
+done	Attributes	attribute.name.generic.hungerCost.medium	Medium
+done	Attributes	attribute.name.generic.hungerCost.large	Large

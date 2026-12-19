@@ -899,19 +899,20 @@ public class MachineGameTests {
 
     // Own batch: the beam is 128 blocks long and crosses the arenas of neighbouring tests. Tests of one batch run in
     // parallel, so another test's blocks could cut the beam (or the beam could fill their air): flaky (ran). Batches run one after another.
-    @GameTest(template = HALL, timeoutTicks = 100, batch = "lens128")
+    @GameTest(template = HALL, timeoutTicks = 200, batch = "lens128")
     public static void lensBeamReaches128BlocksAndNoFurther(GameTestHelper helper) {
         BlockPos lens = new BlockPos(1, 1, 1);
         helper.setBlock(lens, MachineRegistry.LENS.get().defaultBlockState().setValue(LensBlock.FACING, Direction.SOUTH));
-        helper.runAfterDelay(30, () -> {
-            helper.assertBlockPresent(MachineRegistry.DETECTOR_LOGIC.get(), new BlockPos(1, 1, 1 + 128));
-            helper.assertTrue(helper.getBlockState(new BlockPos(1, 1, 1 + 129)).isAir(), "beam range is 128");
-            helper.setBlock(lens, Blocks.AIR);
-        });
-        helper.runAfterDelay(40, () -> {
-            helper.assertTrue(helper.getBlockState(new BlockPos(1, 1, 1 + 128)).isAir(), "beam goes with the lens");
-            helper.succeed();
-        });
+        // Polling steps instead of fixed delays: the beam is 128 blocks long across about nine chunks, and one run in four
+        // the fixed 30 and 40 tick checks saw the old state (flake hunt, 2026-12-19).
+        helper.startSequence()
+                .thenWaitUntil(() -> {
+                    helper.assertBlockPresent(MachineRegistry.DETECTOR_LOGIC.get(), new BlockPos(1, 1, 1 + 128));
+                    helper.assertTrue(helper.getBlockState(new BlockPos(1, 1, 1 + 129)).isAir(), "beam range is 128");
+                })
+                .thenExecute(() -> helper.setBlock(lens, Blocks.AIR))
+                .thenWaitUntil(() -> helper.assertTrue(helper.getBlockState(new BlockPos(1, 1, 1 + 128)).isAir(), "beam goes with the lens"))
+                .thenSucceed();
     }
 
     @GameTest(template = ROOM, timeoutTicks = 100)

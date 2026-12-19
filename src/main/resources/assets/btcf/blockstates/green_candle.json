@@ -1,7 +1,28 @@
 {
  "variants": {
-  "": {
-   "model": "btcf:block/green_candle"
+  "count=1,lit=false": {
+   "model": "btcf:block/green_candle_1"
+  },
+  "count=1,lit=true": {
+   "model": "btcf:block/green_candle_1_lit"
+  },
+  "count=2,lit=false": {
+   "model": "btcf:block/green_candle_2"
+  },
+  "count=2,lit=true": {
+   "model": "btcf:block/green_candle_2_lit"
+  },
+  "count=3,lit=false": {
+   "model": "btcf:block/green_candle_3"
+  },
+  "count=3,lit=true": {
+   "model": "btcf:block/green_candle_3_lit"
+  },
+  "count=4,lit=false": {
+   "model": "btcf:block/green_candle_4"
+  },
+  "count=4,lit=true": {
+   "model": "btcf:block/green_candle_4_lit"
   }
  }
 }
