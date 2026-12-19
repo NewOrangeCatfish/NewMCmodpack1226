@@ -39,7 +39,8 @@
     "MobSunBurnMixin",
     "CreeperMixin",
     "SwellGoalMixin",
-    "NaturalSpawnerMixin"
+    "NaturalSpawnerMixin",
+    "EndDragonFightMixin"
   ],
   "client": [
     "WolfModelMixin",
