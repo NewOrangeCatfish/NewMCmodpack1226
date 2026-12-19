@@ -1,0 +1,37 @@
+{
+ "parent": "btcf:iron_age/stoke_fire",
+ "display": {
+  "icon": {
+   "item": "create:water_wheel"
+  },
+  "title": {
+   "translate": "advancements.btcf.iron_age.craft_water_wheel.title"
+  },
+  "description": {
+   "translate": "advancements.btcf.iron_age.craft_water_wheel.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "create:water_wheel",
+     "create:large_water_wheel"
+    ],
+    "requires": [
+     "btcf:iron_age/stoke_fire"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

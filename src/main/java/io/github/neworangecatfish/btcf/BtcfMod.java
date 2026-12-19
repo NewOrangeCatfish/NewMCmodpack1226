@@ -73,7 +73,11 @@ public class BtcfMod {
         BtcfVillagers.register(bus);
         MachineRegistry.register(bus);
         io.github.neworangecatfish.btcf.techtree.TechTreeItems.register(bus);
+        io.github.neworangecatfish.btcf.tinkers.TinkersCompat.register(bus); // shovel head, shovel, casts (only when Tinkers' Construct is loaded)
         bus.addListener(io.github.neworangecatfish.btcf.techtree.TechTreePack::addPack); // modpack tech tree data pack (needs Create, Tinkers, Mekanism or Ice and Fire to do anything)
+        if (io.github.neworangecatfish.btcf.create.CreateCompat.loaded()) {
+            io.github.neworangecatfish.btcf.create.kinetic.CreateBootstrap.register(bus); // Create powered hopper, turntable, pulley; hand cranks; kinetic dynamo
+        }
         LOGGER.info("{} loaded", BtcfInfo.MOD_ID);
     }
 }

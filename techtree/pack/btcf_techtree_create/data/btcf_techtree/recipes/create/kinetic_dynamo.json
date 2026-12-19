@@ -1,0 +1,31 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "create:brass_casing"
+  },
+  {
+   "item": "create:shaft"
+  },
+  {
+   "item": "create:electron_tube"
+  },
+  {
+   "item": "btcf:energy_core_blueprint"
+  }
+ ],
+ "result": {
+  "item": "btcf:kinetic_dynamo"
+ }
+}

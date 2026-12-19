@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.machine.block;
 
 import io.github.neworangecatfish.btcf.machine.MachineRegistry;
+import io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost;
 import io.github.neworangecatfish.btcf.machine.entity.MechanicalHopperBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -95,14 +96,16 @@ public class MechanicalHopperBlock extends PoweredEntityBlock {
     @SuppressWarnings("deprecation")
     @Override
     public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
-        return level.getBlockEntity(pos) instanceof MechanicalHopperBlockEntity be ? be.comparatorSignal() : 0;
+        MechanicalHopperBlockEntity be = BlockEntityHost.unwrap(level.getBlockEntity(pos), MechanicalHopperBlockEntity.class);
+        return be != null ? be.comparatorSignal() : 0;
     }
 
     @SuppressWarnings("deprecation")
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock())) {
-            if (level.getBlockEntity(pos) instanceof MechanicalHopperBlockEntity be) {
+            MechanicalHopperBlockEntity be = BlockEntityHost.unwrap(level.getBlockEntity(pos), MechanicalHopperBlockEntity.class);
+            if (be != null) {
                 Containers.dropContents(level, pos, be);
                 level.updateNeighbourForOutputSignal(pos, this);
             }

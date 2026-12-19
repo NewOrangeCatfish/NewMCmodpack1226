@@ -166,6 +166,27 @@ public class PowerGameTests {
                 .thenSucceed();
     }
 
+    /**
+     * The Create hook: a MechPower.ShaftSource installed by Create turns a machine on, and a machine that only knows
+     * the BTW axles still works without it. Own batch, because the hook is global.
+     */
+    @GameTest(template = ARENA, timeoutTicks = 200, batch = "btcf_shaft_source")
+    public static void extraShaftSourcePowersAConsumer(GameTestHelper h) {
+        BlockPos machine = new BlockPos(3, 1, 1);
+        BlockPos shaft = new BlockPos(2, 1, 1);
+        h.setBlock(machine, PowerRegistry.MECHANICAL_INDICATOR.get());
+        var old = io.github.neworangecatfish.btcf.power.MechPower.shaftSource;
+        // a pretend shaft: a gold block on the side counts as a running shaft pointing at the machine
+        io.github.neworangecatfish.btcf.power.MechPower.shaftSource = (level, pos, side) -> level.getBlockState(pos.relative(side)).is(Blocks.GOLD_BLOCK);
+        h.setBlock(shaft, Blocks.GOLD_BLOCK);
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(h.getBlockState(machine).getValue(MechanicalConsumerBlock.POWERED), "powered through the extra source"))
+                .thenExecute(() -> h.setBlock(shaft, Blocks.AIR))
+                .thenWaitUntil(() -> h.assertTrue(!h.getBlockState(machine).getValue(MechanicalConsumerBlock.POWERED), "off again"))
+                .thenExecute(() -> io.github.neworangecatfish.btcf.power.MechPower.shaftSource = old)
+                .thenSucceed();
+    }
+
     /** An axle that does not point at the machine gives it nothing (checked every tick for 40 ticks). */
     @GameTest(template = ARENA, timeoutTicks = 100)
     public static void axleMustPointAtMachine(GameTestHelper h) {

@@ -191,7 +191,46 @@ public class RegistryGameTests {
         helper.assertTrue(Math.abs(s.minY - 0.5) < 1e-6 && Math.abs(s.maxY - 1.0) < 1e-6, "siding facing up is the top half: " + s);
         BlockState column = BtcfBlocks.get("oak_column").defaultBlockState();
         var c = column.getShape(level, BlockPos.ZERO).bounds();
-        helper.assertTrue(Math.abs(c.getXsize() - 0.5) < 1e-6 && Math.abs(c.getYsize() - 1.0) < 1e-6, "column is 8 wide and full height: " + c);
+        helper.assertTrue(Math.abs(c.getXsize() - 0.625) < 1e-6 && Math.abs(c.getYsize() - 1.0) < 1e-6, "column is 10 wide and full height: " + c);
+        helper.succeed();
+    }
+
+    /** BTW shapes of the decorative parts: fence arms connect and reach 1.5 high, a hanging pedestal is narrow at the bottom, bench and table heights. */
+    @GameTest(template = "empty", batch = "part_decor")
+    public static void partDecor(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos a = helper.absolutePos(new BlockPos(1, 1, 1));
+        BlockPos b = a.east();
+        level.setBlock(a, BtcfBlocks.get("oak_wall").defaultBlockState(), 3);
+        level.setBlock(b, BtcfBlocks.get("oak_wall").defaultBlockState(), 3);
+        BlockState sa = level.getBlockState(a);
+        helper.assertTrue(sa.getValue(io.github.neworangecatfish.btcf.block.PartBlock.Fence4.EAST), "oak_wall connects to a neighbouring decorative wall");
+        helper.assertFalse(sa.getValue(io.github.neworangecatfish.btcf.block.PartBlock.Fence4.NORTH), "no connection toward air");
+        var col = sa.getCollisionShape(level, a).bounds();
+        helper.assertTrue(Math.abs(col.maxY - 1.5) < 1e-6 && Math.abs(col.maxX - 1.0) < 1e-6 && Math.abs(col.minX - 0.375) < 1e-6, "fence collision: " + col);
+        var vis = sa.getShape(level, a).bounds();
+        helper.assertTrue(Math.abs(vis.maxY - 1.0) < 1e-6, "fence outline is one block tall: " + vis);
+        var stone = BtcfBlocks.get("stone_wall").defaultBlockState().getShape(level, a).bounds();
+        helper.assertTrue(Math.abs(stone.getXsize() - 0.5) < 1e-6, "stone decorative wall post is 8 wide: " + stone);
+        BlockState top = BtcfBlocks.get("oak_pedestal").defaultBlockState()
+                .setValue(io.github.neworangecatfish.btcf.block.PartBlock.Half2.HALF, net.minecraft.world.level.block.state.properties.Half.TOP);
+        var corner = net.minecraft.world.phys.shapes.Shapes.box(0, 0, 0, 0.1, 0.1, 0.1);
+        helper.assertTrue(net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty(BtcfBlocks.get("oak_pedestal").defaultBlockState().getShape(level, a), corner,
+                net.minecraft.world.phys.shapes.BooleanOp.AND), "standing pedestal has its wide base at the bottom");
+        helper.assertFalse(net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty(top.getShape(level, a), corner,
+                net.minecraft.world.phys.shapes.BooleanOp.AND), "hanging pedestal is narrow at the bottom");
+        var bench = BtcfBlocks.get("oak_bench").defaultBlockState().getShape(level, a).bounds();
+        helper.assertTrue(Math.abs(bench.maxY - 0.5) < 1e-6 && Math.abs(bench.minY) < 1e-6, "bench is 8 high with a leg: " + bench);
+        var table = BtcfBlocks.get("oak_table").defaultBlockState().getShape(level, a).bounds();
+        helper.assertTrue(Math.abs(table.maxY - 1.0) < 1e-6, "table is full height: " + table);
+        BlockState vm = BtcfBlocks.get("oak_moulding").defaultBlockState()
+                .setValue(io.github.neworangecatfish.btcf.block.PartBlock.Edge12.EDGE, io.github.neworangecatfish.btcf.block.PartBlock.Edge.VERTICAL)
+                .setValue(io.github.neworangecatfish.btcf.block.PartBlock.Edge12.FACING, net.minecraft.core.Direction.EAST);
+        var vb = vm.getShape(level, a).bounds();
+        helper.assertTrue(Math.abs(vb.getYsize() - 1.0) < 1e-6 && Math.abs(vb.getXsize() - 0.5) < 1e-6 && Math.abs(vb.minX - 0.5) < 1e-6 && Math.abs(vb.maxZ - 0.5) < 1e-6,
+                "vertical moulding on the north-east edge: " + vb);
+        level.removeBlock(a, false);
+        level.removeBlock(b, false);
         helper.succeed();
     }
 

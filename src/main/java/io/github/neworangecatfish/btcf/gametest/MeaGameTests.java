@@ -1,0 +1,169 @@
+package io.github.neworangecatfish.btcf.gametest;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.mea.MeaMobs;
+import io.github.neworangecatfish.btcf.mea.MeaState;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.Ghast;
+import net.minecraft.world.entity.monster.MagmaCube;
+import net.minecraft.world.entity.monster.Silverfish;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.ZombifiedPiglin;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+/** Headless tests of the Mobs Enhancement Addon rules (config off by default; the event test forces it on and restores). */
+@GameTestHolder(BtcfInfo.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class MeaGameTests {
+    private static final BlockPos POS = new BlockPos(2, 1, 2);
+
+    private static void near(GameTestHelper h, double expected, double actual, String what) {
+        h.assertTrue(Math.abs(expected - actual) < 1e-4, what + ": expected " + expected + " but was " + actual);
+    }
+
+    /** MEA is off here, so spawns are untouched until MeaMobs.apply is called with a level. */
+    @GameTest(template = "empty", batch = "meaStats")
+    public static void meaMobStatsFollowTheLevel(GameTestHelper helper) {
+        helper.assertTrue(!MeaState.enabled(), "mea.enabled defaults to false");
+        Mob z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
+        near(helper, 20.0, z.getMaxHealth(), "zombie health untouched when off");
+        MeaMobs.apply(z, 0);
+        near(helper, 16.0, z.getMaxHealth(), "zombie level 0");
+        near(helper, 16.0, z.getHealth(), "zombie starts full");
+        MeaMobs.apply(z, 2);
+        near(helper, 24.0, z.getMaxHealth(), "zombie level 2");
+        Mob sk = helper.spawnWithNoFreeWill(EntityType.SKELETON, POS.east());
+        MeaMobs.apply(sk, 0);
+        near(helper, 12.0, sk.getMaxHealth(), "skeleton level 0");
+        Mob witch = helper.spawnWithNoFreeWill(EntityType.WITCH, POS.south());
+        MeaMobs.apply(witch, 1);
+        near(helper, 28.0, witch.getMaxHealth(), "witch level 1");
+        Mob sp = helper.spawnWithNoFreeWill(EntityType.SPIDER, POS.west());
+        MeaMobs.apply(sp, 0);
+        near(helper, 16.0, sp.getMaxHealth(), "spider level 0");
+        Mob cave = helper.spawnWithNoFreeWill(EntityType.CAVE_SPIDER, POS.north());
+        MeaMobs.apply(cave, 1);
+        near(helper, 12.0, cave.getMaxHealth(), "cave spider is not changed");
+        Creeper cr = helper.spawnWithNoFreeWill(EntityType.CREEPER, POS.above());
+        MeaMobs.apply(cr, 1);
+        near(helper, 20.0, cr.getMaxHealth(), "creeper level 1");
+        Ghast g = helper.spawnWithNoFreeWill(EntityType.GHAST, new BlockPos(4, 2, 4));
+        MeaMobs.apply(g, 2);
+        near(helper, 16.0, g.getMaxHealth(), "ghast level 2");
+        Mob fish = helper.spawnWithNoFreeWill(EntityType.SILVERFISH, new BlockPos(5, 1, 5));
+        MeaMobs.apply(fish, 1);
+        near(helper, 12.0, fish.getMaxHealth(), "silverfish level 1");
+        Mob pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(6, 1, 6));
+        helper.assertTrue(!MeaMobs.apply(pig, 3), "a pig is not a changed kind");
+        helper.succeed();
+    }
+
+    /** One sequential test: MEA is forced on, every event rule is checked, and the switch is restored at the end. */
+    @GameTest(template = "empty", batch = "meaEvents")
+    public static void meaEventRulesWork(GameTestHelper helper) {
+        MeaState.forceEnabled(true);
+        MeaState.forceLevel(2);
+        try {
+            // a mob spawned now joins with MEA stats
+            Zombie z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
+            near(helper, 24.0, z.getMaxHealth(), "a joining zombie gets the level 2 health");
+
+            // silverfish splits when a hit leaves it alive
+            Silverfish fish = helper.spawnWithNoFreeWill(EntityType.SILVERFISH, POS.east());
+            fish.hurt(helper.getLevel().damageSources().mobAttack(z), 2.0F);
+            helper.assertTrue(fish.isRemoved(), "the hit silverfish is gone");
+            long halves = helper.getLevel().getEntitiesOfClass(Silverfish.class, new net.minecraft.world.phys.AABB(helper.absolutePos(POS)).inflate(8)).size();
+            helper.assertTrue(halves == 2, "two silverfish took its place, found " + halves);
+
+            // a creeper hit by an explosion starts its fuse and takes no damage
+            Creeper cr = helper.spawnWithNoFreeWill(EntityType.CREEPER, POS.south());
+            float before = cr.getHealth();
+            cr.hurt(helper.getLevel().damageSources().explosion(null, null), 4.0F);
+            helper.assertTrue(cr.isIgnited(), "explosion damage lit the creeper");
+            helper.assertTrue(cr.getHealth() == before, "and did no damage");
+
+            // a ghast is only hurt by fireballs and magic
+            Ghast g = helper.spawnWithNoFreeWill(EntityType.GHAST, new BlockPos(5, 3, 5));
+            float gh = g.getHealth();
+            g.hurt(helper.getLevel().damageSources().generic(), 4.0F);
+            helper.assertTrue(g.getHealth() == gh, "a plain hit does nothing to a ghast");
+            g.hurt(helper.getLevel().damageSources().magic(), 4.0F);
+            helper.assertTrue(g.getHealth() < gh, "magic hurts a ghast");
+
+            // a size 1 magma cube melts to lava
+            MagmaCube cube = helper.spawnWithNoFreeWill(EntityType.MAGMA_CUBE, new BlockPos(1, 1, 5));
+            cube.setSize(1, true);
+            BlockPos at = cube.blockPosition();
+            cube.kill();
+            helper.assertTrue(helper.getLevel().getBlockState(at).is(Blocks.LAVA), "lava where the small cube died");
+
+            // a piglin 5 blocks from a player is angry at level 2 (radius 6) but not at level 1 (1.5)
+            ZombifiedPiglin piglin = helper.spawnWithNoFreeWill(EntityType.ZOMBIFIED_PIGLIN, new BlockPos(1, 1, 1));
+            Player player = helper.makeMockPlayer();
+            player.setPos(piglin.getX() + 5, piglin.getY(), piglin.getZ());
+            player.getAbilities().instabuild = false;
+            helper.assertTrue(!io.github.neworangecatfish.btcf.mea.MeaEventsAccess.angerAt(piglin, player, io.github.neworangecatfish.btcf.core.mea.MeaRules.pigmanAngerRadius(1)),
+                    "level 1: a player 5 blocks away is ignored");
+            helper.assertTrue(piglin.getTarget() == null, "and not targeted");
+            helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaEventsAccess.angerAt(piglin, player, io.github.neworangecatfish.btcf.core.mea.MeaRules.pigmanAngerRadius(2)),
+                    "level 2: 5 blocks is inside the radius of 6");
+            helper.assertTrue(piglin.getTarget() == player, "level 2: the player is the target");
+        } finally {
+            MeaState.forceEnabled(null);
+            MeaState.forceLevel(null);
+        }
+        helper.succeed();
+    }
+
+    /** MEA off: the sight helpers are plain functions, so they run without the switch. */
+    @GameTest(template = "empty", batch = "meaSenses")
+    public static void meaSightSeesThroughGlassButNotStone(GameTestHelper helper) {
+        for (int y = 1; y <= 4; y++) {
+            for (int z = 0; z <= 6; z++) {
+                helper.setBlock(new BlockPos(3, y, z), Blocks.GLASS);
+            }
+        }
+        Mob zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 3));
+        Mob cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(5, 1, 3));
+        helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaSenses.anyPointVisible(zombie, cow), "a wall of glass does not hide the cow");
+        for (int y = 1; y <= 4; y++) {
+            for (int z = 0; z <= 6; z++) {
+                helper.setBlock(new BlockPos(3, y, z), Blocks.STONE);
+            }
+        }
+        helper.assertTrue(!io.github.neworangecatfish.btcf.mea.MeaSenses.anyPointVisible(zombie, cow), "a wall of stone does");
+        // top of the cow shows over a one block high wall
+        for (int y = 2; y <= 4; y++) {
+            for (int z = 0; z <= 6; z++) {
+                helper.setBlock(new BlockPos(3, y, z), Blocks.AIR);
+            }
+        }
+        helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaSenses.anyPointVisible(zombie, cow), "the cow is seen over a low wall");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "meaSenses2")
+    public static void meaViewConeIgnoresWhatIsBehind(GameTestHelper helper) {
+        Mob zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 3));
+        Mob cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(6, 1, 3));
+        // yaw -90 looks along +x in 1.20.1, towards the cow
+        zombie.setYRot(-90.0F);
+        zombie.setYHeadRot(-90.0F);
+        helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaSenses.inCone(zombie, cow), "the cow is in front");
+        zombie.setYHeadRot(90.0F);
+        helper.assertTrue(!io.github.neworangecatfish.btcf.mea.MeaSenses.inCone(zombie, cow), "and not when the zombie looks the other way");
+        cow.setPos(zombie.getX() + 2.0, zombie.getY(), zombie.getZ());
+        helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaSenses.inCone(zombie, cow), "but 2 blocks behind is still sensed");
+        helper.succeed();
+    }
+}

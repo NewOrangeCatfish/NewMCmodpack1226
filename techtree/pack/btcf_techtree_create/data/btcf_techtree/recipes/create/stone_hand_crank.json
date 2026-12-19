@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "  Y",
+  " Y ",
+  "#X#"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:bricks/stone"
+  },
+  "X": {
+   "item": "btcf:gear"
+  },
+  "Y": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "btcf:stone_hand_crank"
+ },
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gear"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:bricks/stone"
+   }
+  }
+ ]
+}

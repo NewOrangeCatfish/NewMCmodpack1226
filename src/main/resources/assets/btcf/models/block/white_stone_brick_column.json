@@ -1,21 +1,22 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
-  "particle": "btcf:block/white_stone_brick",
-  "side": "btcf:block/white_stone_brick",
+  "particle": "btcf:block/white_stone_brick_column",
+  "side": "btcf:block/white_stone_brick_column",
   "top": "btcf:block/white_stone_brick",
   "bottom": "btcf:block/white_stone_brick"
  },
  "elements": [
   {
    "from": [
-    4,
+    3,
     0,
-    4
+    3
    ],
    "to": [
-    12,
+    13,
     16,
-    12
+    13
    ],
    "faces": {
     "down": {

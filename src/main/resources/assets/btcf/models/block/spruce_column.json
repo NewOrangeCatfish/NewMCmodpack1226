@@ -1,21 +1,22 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
-  "particle": "minecraft:block/spruce_planks",
-  "side": "minecraft:block/spruce_planks",
+  "particle": "btcf:block/spruce_column",
+  "side": "btcf:block/spruce_column",
   "top": "minecraft:block/spruce_planks",
   "bottom": "minecraft:block/spruce_planks"
  },
  "elements": [
   {
    "from": [
-    4,
+    3,
     0,
-    4
+    3
    ],
    "to": [
-    12,
+    13,
     16,
-    12
+    13
    ],
    "faces": {
     "down": {

@@ -1,0 +1,25 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC",
+  "  A"
+ ],
+ "key": {
+  "A": {
+   "item": "create:andesite_alloy"
+  },
+  "C": {
+   "tag": "minecraft:planks"
+  }
+ },
+ "result": {
+  "item": "btcf:andesite_hand_crank"
+ }
+}

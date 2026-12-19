@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/hand_crank/item",
+  "textures": {
+    "0": "minecraft:block/stone",
+    "1": "minecraft:block/stone"
+  }
+}

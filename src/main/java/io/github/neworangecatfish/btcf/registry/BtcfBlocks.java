@@ -113,7 +113,7 @@ public final class BtcfBlocks {
         Function<BlockBehaviour.Properties, Block> o = OVERRIDES.get(s.name);
         if (o != null) return o.apply(p);
         return switch (s.kind) {
-            case "part" -> PartBlock.create(s.orient, p, s.boxes);
+            case "part" -> PartBlock.create(s.orient, p, s.boxes, s.arms);
             case "slab" -> new SlabBlock(p);
             case "stairs" -> new StairBlock(baseState(s), p);
             case "wall" -> new WallBlock(p);

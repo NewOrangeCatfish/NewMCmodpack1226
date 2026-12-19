@@ -68,11 +68,18 @@ class PartBlocksTest {
                 }
             }
             JsonObject bs = JsonParser.parseString(Files.readString(ASSETS.resolve("blockstates/" + b.name + ".json"))).getAsJsonObject();
+            if (b.orient.equals("fence4")) {
+                assertEquals(5, bs.getAsJsonArray("multipart").size(), b.name + " post plus four arms");
+                assertNotNull(b.arms, b.name);
+                continue;
+            }
             int variants = bs.getAsJsonObject("variants").size();
             int want = switch (b.orient) {
                 case "dir6" -> 6;
                 case "quad8" -> 8;
+                case "edge12" -> 12;
                 case "horiz4" -> 4;
+                case "half2" -> 2;
                 default -> 1;
             };
             assertEquals(want, variants, b.name + " variants for " + b.orient);
@@ -100,5 +107,70 @@ class PartBlocksTest {
             assertFalse(names.contains(w + "_wall"), w + "_wall");
         }
         assertTrue(Pattern.matches("[a-z_]+", "oak_wall"));
+    }
+
+    /** Shapes read from BTW CE (pixels): column 10 square, pedestal 12 + 2 + 2, table top 2 px with a 14 px leg, bench top at 6 to 8. */
+    @Test
+    void shapesMatchBtw() {
+        for (var b : RegistrySpec.blocks().blocks) {
+            if (!b.kind.equals("part")) continue;
+            switch (b.shape) {
+                case "column" -> box(new double[]{3, 0, 3, 13, 16, 13}, b.boxes[0], b.name);
+                case "pedestal" -> {
+                    box(new double[]{0, 0, 0, 16, 12, 16}, b.boxes[0], b.name);
+                    box(new double[]{1, 12, 1, 15, 14, 15}, b.boxes[1], b.name);
+                    box(new double[]{2, 14, 2, 14, 16, 14}, b.boxes[2], b.name);
+                }
+                case "table" -> {
+                    box(new double[]{0, 14, 0, 16, 16, 16}, b.boxes[0], b.name);
+                    assertEquals(14, b.boxes[1][4], b.name);
+                    assertEquals(0, b.boxes[1][1], b.name);
+                }
+                case "bench" -> {
+                    box(new double[]{0, 6, 0, 16, 8, 16}, b.boxes[0], b.name);
+                    assertEquals(6, b.boxes[1][4], b.name);
+                }
+                case "wall" -> {
+                    assertEquals("fence4", b.orient, b.name);
+                    assertEquals(b.style.equals("wood") ? 6 : 4, b.boxes[0][0], b.name);
+                }
+                default -> { }
+            }
+        }
+    }
+
+    /** Headless resource check: every part model has the block parent (inventory transforms), defines every texture role its faces use and every file it names exists. */
+    @Test
+    void partModelsResolve() throws IOException {
+        Pattern ref = Pattern.compile("#(\\w+)");
+        int models = 0;
+        for (var b : RegistrySpec.blocks().blocks) {
+            if (!b.kind.equals("part")) continue;
+            java.util.List<String> names = new java.util.ArrayList<>(java.util.List.of(b.name));
+            if (b.shape.equals("wall")) { names.add(b.name + "_post"); names.add(b.name + "_arm"); }
+            if (b.shape.equals("moulding")) names.add(b.name + "_vertical");
+            if (java.util.Set.of("siding", "corner", "moulding").contains(b.shape)) names.add(b.name + "_inv");
+            for (String n : names) {
+                Path f = ASSETS.resolve("models/block/" + n + ".json");
+                assertTrue(Files.exists(f), "model " + n);
+                models++;
+                JsonObject m = JsonParser.parseString(Files.readString(f)).getAsJsonObject();
+                assertEquals("minecraft:block/block", m.get("parent").getAsString(), n + " needs the block parent for display transforms");
+                JsonObject tex = m.getAsJsonObject("textures");
+                for (var e : tex.entrySet()) {
+                    String t = e.getValue().getAsString();
+                    if (t.startsWith("btcf:")) assertTrue(Files.exists(ASSETS.resolve("textures/" + t.substring(5) + ".png")), n + " texture " + t);
+                }
+                for (var el : m.getAsJsonArray("elements")) {
+                    var fm = ref.matcher(el.toString());
+                    while (fm.find()) assertTrue(tex.has(fm.group(1)), n + " uses undefined texture role #" + fm.group(1));
+                }
+            }
+            JsonObject item = JsonParser.parseString(Files.readString(ASSETS.resolve("models/item/" + b.name + ".json"))).getAsJsonObject();
+            String parent = item.get("parent").getAsString();
+            assertTrue(parent.startsWith("btcf:block/"), b.name + " item parent " + parent);
+            assertTrue(Files.exists(ASSETS.resolve("models/block/" + parent.substring("btcf:block/".length()) + ".json")), b.name + " item parent exists");
+        }
+        assertTrue(models >= 134, "checked " + models);
     }
 }
