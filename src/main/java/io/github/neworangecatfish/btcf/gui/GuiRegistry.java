@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.gui;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -82,7 +83,10 @@ public final class GuiRegistry {
         }
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
-        if (!level.isClientSide && event.getEntity() instanceof ServerPlayer player) {
+        // BTW AnvilBlock.onActivated: nothing opens while a block with a large solid centre sits on top of the anvil
+        BlockPos above = pos.above();
+        boolean covered = level.getBlockState(above).isFaceSturdy(level, above, net.minecraft.core.Direction.DOWN);
+        if (!covered && !level.isClientSide && event.getEntity() instanceof ServerPlayer player) {
             player.openMenu(new SimpleMenuProvider((id, inv, p) -> new AnvilCraftingMenu(id, inv, ContainerLevelAccess.create(level, pos)),
                     Component.translatable(ANVIL_TITLE_KEY)));
         }

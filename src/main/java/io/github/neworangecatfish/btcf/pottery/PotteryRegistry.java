@@ -2,6 +2,7 @@ package io.github.neworangecatfish.btcf.pottery;
 
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import io.github.neworangecatfish.btcf.registry.BtcfItems;
+import io.github.neworangecatfish.btcf.brick.BrickShape;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -25,6 +26,16 @@ public final class PotteryRegistry {
         BtcfBlocks.overrideFactory("unfired_mould", p -> new UnfiredPotteryBlock(p, Block.box(5, 0, 5, 11, 2, 11)));
         BtcfBlocks.overrideFactory("unfired_crude_brick_placed", p -> new UnfiredBrickBlock(p, () -> BtcfItems.get("unfired_brick")));
         BtcfBlocks.overrideFactory("unfired_nether_brick_placed", p -> new UnfiredBrickBlock(p, () -> BtcfItems.get("unfired_nether_brick")));
+        // uncooked food (BTW unfiredPottery subtypes 9 to 14): shapes in 16ths
+        BtcfBlocks.overrideFactory("uncooked_cake_block", p -> new UnfiredPotteryBlock(p, Block.box(1, 0, 1, 15, 8, 15), () -> BtcfItems.get("unbaked_cake")));
+        BtcfBlocks.overrideFactory("uncooked_pumpkin_pie_block", p -> new UnfiredPotteryBlock(p, Block.box(2, 0, 2, 14, 4, 14), () -> BtcfItems.get("unbaked_pumpkin_pie")));
+        BtcfBlocks.overrideFactory("uncooked_bread_block", p -> new UnfiredBrickBlock(p, () -> BtcfItems.get("bread_dough"), BrickShape.ALONG_X, BrickShape.ALONG_Z));
+        BtcfBlocks.overrideFactory("uncooked_cookies_block", p -> new UnfiredBrickBlock(p, () -> BtcfItems.get("unbaked_cookies"),
+                Block.box(1, 0, 5, 15, 1, 11), Block.box(5, 0, 1, 11, 1, 15)));
+        BtcfItems.overrideFactory("unbaked_cake", p -> new BlockItem(BtcfBlocks.get("uncooked_cake_block"), p));
+        BtcfItems.overrideFactory("unbaked_pumpkin_pie", p -> new BlockItem(BtcfBlocks.get("uncooked_pumpkin_pie_block"), p));
+        BtcfItems.overrideFactory("bread_dough", p -> new BlockItem(BtcfBlocks.get("uncooked_bread_block"), p));
+        BtcfItems.overrideFactory("unbaked_cookies", p -> new BlockItem(BtcfBlocks.get("uncooked_cookies_block"), p));
         BtcfItems.overrideFactory("unfired_brick", p -> new BlockItem(BtcfBlocks.get("unfired_crude_brick_placed"), p));
         BtcfItems.overrideFactory("unfired_nether_brick", p -> new BlockItem(BtcfBlocks.get("unfired_nether_brick_placed"), p));
     }

@@ -130,3 +130,11 @@ New package `pottery` (behaviour for spec blocks, nothing re-registered). BTW re
 (ran) Build green, 455 of 455 GameTests (7 in batch `pottery`, 2 in `endgame2`), audit, recipe and vanilla rule checks up to date. Asset generator: `tools/gen_registry.py` now writes box models and axis block states for the wet pottery (`gen_drops.UNFIRED_BOXES`, `UNFIRED_BRICKS`); the `unfired_crude_brick.png` and `unfired_brick.png` textures stay (brick and item threads use them) but the placed wet bricks use `unfired_pottery` and `nether_sludge`, as BTW does.
 
 Not done: the uncooked cake, cookies, pie and bread blocks (BTW subtypes 9 to 14, placeholders `uncooked_*_block`), a hollow crucible look. Note: a run of `gen_registry.py` also rewrites `placed_tool.json` and drops the two brick textures; restore them from git before committing (not caused by this change).
+
+## Seventh PR: uncooked food, hollow pottery models, generator fixes (2026-12-19)
+
+| What | How | Where |
+| --- | --- | --- |
+| Uncooked cake, pumpkin pie, bread dough, cookies | Blocks `uncooked_cake_block` (14 x 8 x 14), `uncooked_pumpkin_pie_block` (12 x 4 x 12, pie top texture), `uncooked_bread_block` (loaf, along X or Z), `uncooked_cookies_block` (8 cookies, along X or Z). Same floor rule. Items `unbaked_cake`, `unbaked_pumpkin_pie`, `bread_dough`, `unbaked_cookies` place them; breaking gives the item back. Piston packing and kiln recipes already existed; a GameTest checks the kiln outputs (cake, pie, bread, 8 cookies). | `pottery/` |
+| Hollow models | Unfired crucible (9 boxes), planter (9 boxes), vase (5 boxes), urn (5 boxes) are element models with the BTW box coordinates (read from `UnfiredPotteryBlock.renderBlock`, `PlanterBlock.renderEmptyPlanterBlock`); selection and collision stay the BTW bounding boxes. Cookies are 8 small boxes. | `tools/gen_drops.py` (`UNFIRED_ELEMENTS`), `tools/gen_registry.py` |
+| Generator trap | `tools/gen_registry.py` now keeps rows of `docs/assets-register.tsv` that other generators wrote (while their file exists) and keeps the existing key order of the shared lang file (new keys sorted at the end). A run on a clean tree changes nothing. The `placed_tool.json` and brick texture problems came from an old generated-files list and are gone on current dev. | `tools/gen_registry.py` |

@@ -18,10 +18,22 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class UnfiredPotteryBlock extends Block {
     private final VoxelShape shape;
+    private final java.util.function.Supplier<net.minecraft.world.item.Item> pick;
 
     public UnfiredPotteryBlock(Properties properties, VoxelShape shape) {
+        this(properties, shape, null);
+    }
+
+    /** {@code pick}: the item a middle click gives when it is not the block's own item (uncooked food). */
+    public UnfiredPotteryBlock(Properties properties, VoxelShape shape, java.util.function.Supplier<net.minecraft.world.item.Item> pick) {
         super(shape == net.minecraft.world.phys.shapes.Shapes.block() ? properties : properties.noOcclusion());
         this.shape = shape;
+        this.pick = pick;
+    }
+
+    @Override
+    public net.minecraft.world.item.ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
+        return pick == null ? super.getCloneItemStack(level, pos, state) : new net.minecraft.world.item.ItemStack(pick.get());
     }
 
     @Override
