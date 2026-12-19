@@ -108,7 +108,7 @@ UNFIRED_AXIS_ELEMENTS = {
 }
 
 NOTHING_PREFIX = "infested_"
-NOTHING = {"flaming_ladder", "milk_fluid", "chocolate_milk_fluid", "charred_stump", "nether_groth", "ash_cover_block"}  # BTW LadderBlockFlaming, the milk puddles, charred stumps, ash and Groth drop nothing
+NOTHING = {"flaming_ladder", "milk_fluid", "chocolate_milk_fluid", "charred_stump", "nether_groth", "ash_cover_block", "smoldering_log", "wood_cinders"}  # BTW LadderBlockFlaming, the milk puddles, charred stumps, smouldering logs, cinders, ash and Groth drop nothing
 
 
 def bad_break_for(name, spec):
@@ -132,6 +132,8 @@ CROPS = {
     "wheat_crop_top": {"tex": _seq("wheat_top_%d", 4) + ["wheat_top_3"] * 4, "full": 3, "drops": [("wheat", 1, None)]},
     "carrot_crop": {"tex": ["carrots_%d" % (a >> 1 if a < 6 else (2 if a == 6 else 3)) for a in range(8)], "full": 7,
                     "drops": [("carrot", 1, None)]},
+    "potato_crop": {"tex": ["potatoes_%d" % (a >> 1 if a < 6 else (2 if a == 6 else 3)) for a in range(8)], "full": 7,
+                    "drops": [("minecraft:potato", 1, None), ("minecraft:potato", 1, 0.3333333)]},
     "flowering_carrot_crop": {"tex": ["carrot_flowers_%d" % (a >> 1 if a < 6 else (2 if a == 6 else 3)) for a in range(8)],
                               "full": 7, "drops": [("carrot_seeds", 2, None)]},
 }
@@ -152,7 +154,7 @@ for _t in ("oak", "spruce", "birch", "jungle"):
 # weeds: the weed level (0 to 7) is the block state; shown with 4 textures, drops nothing
 CROPS["weeds"] = {"prop": "weeds", "tex": ["weeds_%d" % i for i in (0, 0, 1, 1, 2, 2, 3, 3)], "full": 7, "always": True, "drops": []}
 # crops that show weeds over them (a multipart overlay with the weeds models, picked by the "weeds" state)
-WEEDY = {"hemp_roots", "wheat_crop", "carrot_crop", "flowering_carrot_crop"}
+WEEDY = {"hemp_roots", "wheat_crop", "carrot_crop", "flowering_carrot_crop", "potato_crop"}
 
 # blocks with a wet and a dry top (state "hydrated"): name -> (dry top, wet top, side, bottom); "minecraft:..." is a vanilla texture name
 HYDRATED = {
@@ -163,3 +165,19 @@ HYDRATED = {
     "planter_with_soil": ("planter_top_dry", "planter_top_wet", "planter", "planter"),
     "planter_soil_fertilized": ("planter_top_dry_fertilized", "planter_top_wet_fertilized", "planter", "planter"),
 }
+
+
+# placed stone clusters (BTW PlacedStoneBlock): block -> piece item. Up to four pieces, one per corner of the cell.
+PLACED_STONES = {"upper_strata_placed_stone": "stone_piece", "deepslate_placed_stone": "deepslate_piece",
+                 "deep_strata_placed_stone": "deep_strata_stone_piece", "white_stone_placed_stone": "white_stone"}
+# corner order = BTW mask bit 0..3: sw (x<.5, z>.5), se (x>.5, z>.5), ne (x>.5, z<.5), nw (x<.5, z<.5)
+PLACED_STONE_CORNERS = ["sw", "se", "ne", "nw"]
+# BTW PlacedStoneBlock.models: three variants chosen by position, one box per corner (fractions of a block)
+PLACED_STONE_MODELS = [
+    [(0.0625, 0, 0.5625, 0.4375, 0.1875, 0.9375), (0.5625, 0, 0.5625, 0.9375, 0.125, 0.9375),
+     (0.5625, 0, 0.0625, 0.9375, 0.1875, 0.4375), (0.0625, 0, 0.0625, 0.4375, 0.125, 0.4375)],
+    [(0.0625, 0, 0.5625, 0.5, 0.1875, 0.9375), (0.625, 0, 0.5625, 0.9375, 0.125, 0.9375),
+     (0.4375, 0, 0.0625, 0.9375, 0.1875, 0.4375), (0.0625, 0, 0.0625, 0.3125, 0.125, 0.4375)],
+    [(0.0625, 0, 0.5625, 0.4375, 0.125, 0.9375), (0.5625, 0, 0.5, 0.9375, 0.1875, 0.9375),
+     (0.5625, 0, 0.0625, 0.9375, 0.125, 0.375), (0.0625, 0, 0.0625, 0.4375, 0.1875, 0.4375)],
+]

@@ -138,3 +138,23 @@ Not done: the uncooked cake, cookies, pie and bread blocks (BTW subtypes 9 to 14
 | Uncooked cake, pumpkin pie, bread dough, cookies | Blocks `uncooked_cake_block` (14 x 8 x 14), `uncooked_pumpkin_pie_block` (12 x 4 x 12, pie top texture), `uncooked_bread_block` (loaf, along X or Z), `uncooked_cookies_block` (8 cookies, along X or Z). Same floor rule. Items `unbaked_cake`, `unbaked_pumpkin_pie`, `bread_dough`, `unbaked_cookies` place them; breaking gives the item back. Piston packing and kiln recipes already existed; a GameTest checks the kiln outputs (cake, pie, bread, 8 cookies). | `pottery/` |
 | Hollow models | Unfired crucible (9 boxes), planter (9 boxes), vase (5 boxes), urn (5 boxes) are element models with the BTW box coordinates (read from `UnfiredPotteryBlock.renderBlock`, `PlanterBlock.renderEmptyPlanterBlock`); selection and collision stay the BTW bounding boxes. Cookies are 8 small boxes. | `tools/gen_drops.py` (`UNFIRED_ELEMENTS`), `tools/gen_registry.py` |
 | Generator trap | `tools/gen_registry.py` now keeps rows of `docs/assets-register.tsv` that other generators wrote (while their file exists) and keeps the existing key order of the shared lang file (new keys sorted at the end). A run on a clean tree changes nothing. The `placed_tool.json` and brick texture problems came from an old generated-files list and are gone on current dev. | `tools/gen_registry.py` |
+
+## Eighth PR: placed stone clusters and the infused skull advancement (2026-12-19)
+
+| BTW | What the port does | Where |
+| --- | --- | --- |
+| PlacedStoneBlock, PlacedWhiteStoneBlock, ClusterBlock | Blocks `upper_strata_placed_stone`, `deep_strata_placed_stone`, `white_stone_placed_stone` hold up to four pieces, flags `sw se ne nw` (BTW mask bits 1, 2, 4, 8). Needs a sturdy floor, no collision. Breaking drops one piece per corner (loot tables per flag). | `cluster/PlacedStoneBlock`, `tools/gen_registry.py` |
+| ClusterBlockItem, StoneItem, WhiteStoneItem | The items `stone_piece`, `deep_strata_stone_piece`, `white_stone` are block items. The cluster block says it can be replaced by its own piece, so a click on or next to a cluster fills the corner under the click; a full cluster starts a new one above. An empty hand takes the piece under the click out. A turntable turns the corners. | `cluster/ClusterRegistry` |
+| models | Three look variants per corner chosen at random by the blockstate (BTW chooses by position; the selection box is the plain quarter cell, 3 sixteenths high). | `GD.PLACED_STONE_MODELS` |
+| StoneBrickItem, WhiteStoneBrickItem | Plain items already (one item per strata); the audit counts them as generic. | `tools/audit_features.py` |
+| get_infused_skull achievement | The item and the trigger already worked; the audit did not see Java-registered items. It now reads `ITEMS.register("name"` calls, and a GameTest awards the advancement with the skull and both prerequisites. | `AdvancementGameTests`, `tools/audit_features.py` |
+
+Needs a playtest: how the pieces look and the click corner feel.
+
+Follow-up in the same thread (ninth PR): the rest of the cluster.
+
+| BTW | What the port does | Where |
+| --- | --- | --- |
+| midStrataPlacedStone | New block `btcf:deepslate_placed_stone` (Decision 4 renames the mid strata to deepslate; `tools/recipes/idmap.py` maps `mid_strata_placed_stone` to it, texture is the BTW mid strata stone). Its piece is the existing `deepslate_piece`. | `tools/recipes/idmap.py`, `cluster/ClusterRegistry` |
+| getStackRetrievedByBlockDispenser | A block dispenser takes all pieces of a cluster in one stack. | `machine/DispenserRules.retrieved` |
+| convertBlock (survivalTryHarvestBlock) | A tool that cannot harvest the cluster (hand, shovel) takes one piece per break, highest corner first (mask 8, nw), the tool loses 1 durability; a pickaxe breaks the whole cluster; a single piece breaks as usual. | `cluster/ClusterEvents` |

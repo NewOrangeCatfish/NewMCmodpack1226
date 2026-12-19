@@ -86,6 +86,12 @@ skipped_bw = {s["bw"]: s["reason"] for s in spec_b.get("skipped_vanilla_override
 merged_bw = {s["bw"]: s["reason"] for s in spec_b.get("merged_double_slabs", [])}
 dropped_bw = set(spec_b.get("dropped_records_decision_4", []))
 items_by_name = {i["name"]: i for i in spec_i["items"]}
+# items other threads register in Java ({@code ITEMS.register("name", ...)}); the spec does not list them
+JAVA_ITEMS = set()
+for _root, _d, _fs in os.walk(os.path.join(ROOT, "src", "main", "java")):
+    for _f in _fs:
+        if _f.endswith(".java"):
+            JAVA_ITEMS.update(re.findall(r'ITEMS\.register\("([a-z0-9_]+)"', open(os.path.join(_root, _f), encoding="utf8").read()))
 items_by_bw = defaultdict(list)
 for i in spec_i["items"]:
     if i.get("bw"):
@@ -120,7 +126,7 @@ for n, r in rec_i.items():
         tk_to_irecs[tk].append(n)
 
 SPECIAL_DROPS = {"dropComponentItemsOnBadBreak", "explode", "dropSeeds", "convertBlock", "getTorchStack"}
-GENERIC_ITEM_CLASSES = {"class_1069", "FoodItem", "PlaceAsBlockItem", "SoupItem", "SeedItem", "MushroomItem", "FoulFoodItem",
+GENERIC_ITEM_CLASSES = {"StoneBrickItem", "WhiteStoneBrickItem", "class_1069", "FoodItem", "PlaceAsBlockItem", "SoupItem", "SeedItem", "MushroomItem", "FoulFoodItem",
                         "RawWolfChopItem", "CookedWolfChopItem", "PickaxeItemSteel", "ShovelItemSteel", "HoeItemSteel",
                         "SwordItemSteel", "BattleAxeItem",
                         # plain materials: the BTW classes only set the name and texture (read)
@@ -431,7 +437,7 @@ def audit_achievements():
                 ids = [i for i in cond.get("items", [])] + [i for i in cond.get("item", [])] if isinstance(cond.get("item"), list) else cond.get("items", [])
                 names = [x.split(":")[-1] for x in cond.get("items", [])] + ([cond["item"].split(":")[-1]] if isinstance(cond.get("item"), str) else [])
                 tags_ok = True
-                if names and not all(n in items_by_name or n in blocks_by_name or n in ext_block_ids or
+                if names and not all(n in items_by_name or n in JAVA_ITEMS or n in blocks_by_name or n in ext_block_ids or
                                      n in {e["id"] for e in ext["items"]} or re.match(r"[a-z_]+$", n) and ("minecraft:" in json.dumps(cond)) for n in names):
                     new, note = "wip", "item not registered yet: " + ", ".join(n for n in names if n not in items_by_name)
             elif trig == "btcf:event":
@@ -564,7 +570,7 @@ CLASS_RULES = [
 # Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
 PORTED_AS = {
     "btw.block.blocks.OvenBlock": ("OvenBlock", "cooking"),
-    "btw.block.blocks.PotatoBlock": ("FarmSetup", "blocks", "ported-differently", "vanilla potato crop with BTW's drops (nothing until grown, 1 potato and 1 in 3 a second) as a loot table; daily growth is not applied to potatoes"),
+    "btw.block.blocks.PotatoBlock": ("BtcfCropBlock", "blocks", "ported-differently", "btcf:potato_crop is a BtcfCropBlock (once-a-day growth like the carrot); the vanilla potato item plants it on btcf farmland (PotatoPlanting); nothing drops until ripe, then 1 potato plus a 1 in 3 second one"),
     "btw.item.items.BucketItemMilk": ("FoodRules", "cooking", "ported-differently", "vanilla milk bucket; the BTW hunger points (6, 0.25) are added in FoodRules.drankMilk, chocolate milk (9) in ChocolateMilkBucketItem"),
     "btw.item.items.EggItem": ("FoodRules", "cooking", "ported-differently", "vanilla egg (also stacks to 16 and is thrown); dispenser throw belongs to the block dispenser"),
     "btw.item.items.MushroomSoupItem": ("FoodRules", "cooking", "ported-differently", "vanilla mushroom stew already leaves the bowl; the BTW points come from FoodTable"),
@@ -586,8 +592,8 @@ PORTED_AS = {
     "btw.block.blocks.SaplingBlock": ("BtcfSaplingBlock", "blocks", "ported-differently", "BtcfSaplingBlock with vanilla tree growers; the blood wood sapling is BloodWoodSaplingBlock (soul sand, Nether, 1 in 14 per random tick)"),
     "btw.block.blocks.BedrockBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla bedrock (unbreakable, wither immune); nothing spawns on it (BedrockSpawnEvents)"),
     "btw.block.blocks.StructureVoidBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla bedrock stands in; BTW uses it as an unbreakable marker block"),
-    "btw.block.blocks.BloodWoodLogBlock": ("BloodWoodLogBlock", "blocks", "ported-differently", "grow and can_grow block states replace the metadata; BTW's growth odds, the two-neighbour limit and the leaf wrap are ported; leaf decay is vanilla's (blood wood log is in the logs tag)"),
-    "btw.block.blocks.MushroomBlockBrown": ("MushroomBlockMixin", "blocks", "ported-differently", "a mixin on vanilla mushrooms: on mycelium, 1 in 50 per random tick in the overworld grows a huge mushroom; BTW's dark-only spreading is not ported (vanilla spreading stays)"),
+    "btw.block.blocks.BloodWoodLogBlock": ("BloodWoodLogBlock", "blocks", "ported-differently", "grow and can_grow block states replace the metadata; BTW's growth odds, the two-neighbour limit and the leaf wrap are ported; soul fertilizing the sapling is BloodWoodSaplingBlock.fertilizeWithSoul (urn hit); leaf decay is vanilla's (blood wood log is in the logs tag)"),
+    "btw.block.blocks.MushroomBlockBrown": ("MushroomBlockMixin", "blocks", "ported-differently", "a mixin replaces the brown mushroom random tick (overworld only): 1 in 50 grows a huge mushroom on mycelium, else 1 in 25 spreads from and into mycelium or full darkness with at most 5 within 4 blocks; the red mushroom stays vanilla"),
     "btw.block.blocks.PressurePlateBlockWood": ("BtcfBlocks", "blocks", "ported-differently", "vanilla wooden plates with the planks rule from tools/gen_vanilla_block_rules.py: harvest level 2 and 2 sawdust for the wrong tool"),
     "btw.block.blocks.PressurePlateBlockStone": ("BtcfBlocks", "blocks", "ported-differently", "vanilla stone plate; pickaxes are already the effective tool"),
     "btw.block.blocks.ButtonBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla buttons; wood buttons are axe blocks and stone buttons pickaxe blocks in vanilla tags"),
@@ -657,6 +663,11 @@ PORTED_AS = {
     "btw.block.tileentity.CementTileEntity": ("CementBlock", "cement", "ported-differently", "dry time and spread distance are block state properties (dist, dry) of CementBlock"),
     "btw.block.tileentity.FiniteTorchTileEntity": ("FiniteTorch", "torch", "ported-differently", "two scheduled ticks (sputter, burn out) replace the burn counter; see torch/FiniteTorch"),
     "btw.block.tileentity.UnfiredBrickTileEntity": ("CrudeBrickBlockEntity", "brick"),
+    "btw.block.blocks.PlacedStoneBlock": ("PlacedStoneBlock", "cluster"),
+    "btw.block.PlacedWhiteStoneBlock": ("PlacedStoneBlock", "cluster"),
+    "btw.item.items.ClusterBlockItem": ("ClusterRegistry", "cluster", "ported-differently", "the piece items are plain block items; the cluster block says it can be replaced by its own piece, so placing on or next to it fills a corner"),
+    "btw.item.items.StoneItem": ("ClusterRegistry", "cluster"),
+    "btw.item.WhiteStoneItem": ("ClusterRegistry", "cluster"),
     "btw.block.blocks.UnfiredPotteryBlock": ("UnfiredPotteryBlock", "pottery", "ported-differently", "one block per subtype (crucible, planter, vase, urn, mould, wet brick, wet nether brick) (and the uncooked cake, cookies, pie and bread) with BTW box shapes and element models"),
     "btw.item.blockitems.UnfiredPotteryBlockItem": ("PotteryRegistry", "pottery", "ported-differently", "every subtype is its own block item; the wet brick items place their block"),
     "btw.item.items.UnfiredNetherBrickItem": ("PotteryRegistry", "pottery"),

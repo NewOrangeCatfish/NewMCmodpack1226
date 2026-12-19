@@ -55,12 +55,11 @@
   "infestedMidStrataStone",
   "infestedMidStrataStoneBrick",
   "midStrataCobblestoneStairs",
-  "midStrataPlacedStone",
   "midStrataRoughStone",
   "midStrataStoneBrickStairs",
   "midStrataStoneStairs"
  ],
- "count": 441,
+ "count": 443,
  "blocks": [
   {
    "name": "sand_and_gravel_slab",
@@ -1993,6 +1992,31 @@
    "texture_resolved": "minecraft:block/stone"
   },
   {
+   "name": "deepslate_placed_stone",
+   "bw": "midStrataPlacedStone",
+   "id16": 1175,
+   "kind": "full",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": true,
+   "sound": {
+    "btcf": "stone",
+    "volume": 1.0,
+    "pitch": 1.0
+   },
+   "tool": "pickaxe",
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Deepslate Placed Stone",
+   "tab": null,
+   "hidden": true,
+   "flammable": null,
+   "drops_todo": true,
+   "texture_resolved": "btcf:block/stone_strata_2"
+  },
+  {
    "name": "deep_strata_placed_stone",
    "bw": "deepStrataPlacedStone",
    "id16": 1176,
@@ -2427,6 +2451,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
+   "no_drops": true,
    "texture_resolved": "btcf:block/smouldering_log"
   },
   {
@@ -2450,6 +2475,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
+   "no_drops": true,
    "texture_resolved": "btcf:block/wood_cinders"
   },
   {
@@ -2497,6 +2523,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": false,
+   "no_drops": true,
    "texture_resolved": "btcf:block/ash"
   },
   {
@@ -6575,6 +6602,36 @@
    "drops_todo": true,
    "extra": true,
    "texture_resolved": "minecraft:block/mycelium_side"
+  },
+  {
+   "name": "potato_crop",
+   "bw": null,
+   "id16": 1095,
+   "kind": "plant",
+   "hardness": 0.0,
+   "resistance": 0.0,
+   "light": 0,
+   "opaque": false,
+   "sound": {
+    "vanilla": "CROP"
+   },
+   "tool": null,
+   "chisel": false,
+   "level": null,
+   "random_ticks": false,
+   "display": "Potato Crop",
+   "tab": null,
+   "hidden": true,
+   "flammable": [
+    30,
+    60
+   ],
+   "drops_todo": true,
+   "extra": true,
+   "texture_resolved": "btcf:block/potatoes_0",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "infested_cobbled_deepslate",

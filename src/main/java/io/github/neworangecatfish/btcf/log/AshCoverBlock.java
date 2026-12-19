@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -27,7 +26,7 @@ public class AshCoverBlock extends Block {
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 2, 16);
 
     public AshCoverBlock(Properties p) {
-        super(p);
+        super(p.replaceable());
     }
 
     @Override
@@ -52,13 +51,16 @@ public class AshCoverBlock extends Block {
     }
 
     @Override
-    public boolean canBeReplaced(BlockState s, BlockPlaceContext ctx) {
+    public boolean isRandomlyTicking(BlockState s) {
         return true;
     }
 
+    /** BTW plays "townaura" (the mycelium spores) over ash one tick in ten. */
     @Override
-    public boolean isRandomlyTicking(BlockState s) {
-        return true;
+    public void animateTick(BlockState s, Level level, BlockPos pos, RandomSource random) {
+        if (random.nextInt(10) == 0) {
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.MYCELIUM, pos.getX() + random.nextFloat(), pos.getY() + 0.15D + random.nextFloat() * 0.5D, pos.getZ() + random.nextFloat(), 0.0D, 0.0D, 0.0D);
+        }
     }
 
     @Override

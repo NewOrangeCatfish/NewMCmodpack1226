@@ -114,7 +114,7 @@ needs-playtest	Automation Tab	achievement.btw.traded_with_farmer	Apprentice Farm
 needs-playtest	Automation Tab	achievement.btw.max_level_farmer	Master Farmer	Get a Farmer to the maximum level
 needs-playtest	Automation Tab	achievement.btw.toss_the_milk	Toss the Milk	Toss the Milk
 done	Automation Tab	achievement.btw.get_runed_skull	Spooky Scary Skeleton	Get a Runed Skull
-wip	Automation Tab	achievement.btw.get_infused_skull	Now With Glowing Eyes!	Turn a Runed Skull into an Infused Skull
+done	Automation Tab	achievement.btw.get_infused_skull	Now With Glowing Eyes!	Turn a Runed Skull into an Infused Skull
 needs-playtest	Automation Tab	achievement.btw.summon_wither	Withering Heights	Summon the Wither
 done	Automation Tab	achievement.btw.killed_wither	Withered Away	Defeat the Wither
 done	Automation Tab	achievement.btw.crafted_beacon	Bring Home the Beacon	Obtain a Beacon

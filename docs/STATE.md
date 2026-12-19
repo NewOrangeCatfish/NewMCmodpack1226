@@ -140,7 +140,7 @@ Torches and lava (blocks thread, PR torch-lava): infinite torch extinguished by 
 
 Blocks thread, lava glow (PR lava-glow): the 8 loose stone blocks show BTW's glow overlay when `lava_cracks` is set (models from `tools/gen_lava_models.py`, blockstates switch on the state); water classes and 24 more block classes are audit rows (`ported-differently`). Left unported: potato growth, mushroom spread, wood button and plate tool rules, candle, ground cover. 569 GameTests pass (ran); the overlay is not seen in a client (unknown).
 
-Blocks thread, small block rules (PR small-blocks): wooden pressure plate tool rule, BTW potato loot, no spawns on bedrock, huge brown mushrooms on mycelium (mixin), ash cover layer, blood wood sapling and growing logs. 594 GameTests pass (ran). Not ported: once-a-day vanilla potato growth, dark-only mushroom spread, soul fertilize on the blood wood sapling.
+Blocks thread, small block rules (PR small-blocks): wooden pressure plate tool rule, BTW potato loot, no spawns on bedrock, huge brown mushrooms on mycelium (mixin), ash cover layer, blood wood sapling and growing logs. 594 GameTests pass (ran). Follow-up in the same PR series: btcf:potato_crop with once-a-day growth, dark-only brown mushroom spread, soul fertilizing of the blood wood sapling.
 
 ## Food values and death drops (thread `port-food-death`, branch `claude/project-thread-ncmpxo`)
 
@@ -236,6 +236,7 @@ Round 5 (gaps-m4, PR 137, 143, cobblestone PR): fcSaw death text, carved pumpkin
 Round 7 (cooking thread): stump leftovers merged (PR 103: work stump per wood, charred stump, fire spread, hitboxes follow joins). Review for client/server separation: new `SideSeparationTest` (constant-pool scan of all classes, mixin client list, client-only event subscribers) passes on dev, packets and mixin lists read ok, no data errors in the GameTest server log. Real production server boot not done (EULA). (ran)
 Round 8 (cooking thread): smouldering logs and wood cinders (fire eats a log -> smouldering log -> cinders; stumps keep their flag and end as charred stumps), `block_converted` for every log conversion, flake hunt (4 runs on dev, one flaky test `lensbeamreaches128blocksandnofurther` now polls). (ran) 510 GameTests passed. Round 7 bug fixed: stump burn replacement set in `onCaughtFire` was overwritten by the fire. Details in `docs/threads/port-cooking.md`.
 Round 9 (cooking thread): ash cover block (floor support, no collision, rain), cinders scatter ash on landing, smouldering logs explode on hard landings (BTW formula), lightning turns trunks into smouldering logs (jungle safe), glowing ember overlay model. (ran) GameTests incl. 5 new, 595 passed. Client look unchecked. Details in `docs/threads/port-cooking.md`.
+Round 10 (cooking thread): ash particle, fire spreads into ash (`FireBlockMixin` redirect), dormant soulforge block (facing, 10/16 thick), chewed log loot tables, brown mushroom spread mixin, logs and half-made wicker no longer campfire fuel. (ran) 610 GameTests passed, audit `--check` ok. Details in `docs/threads/port-cooking.md`.
 
 Create-world difficulty (recipes thread, 2026-12-19): Difficulty button on the create-world screen hands the picked BTW mode to the new world (`WorldCreationChoice`, `DifficultyData.create`), `/difficulty` prints its usage on a bad mode, audit strings classified. `docs/REVIEW.md` added for the owner's morning review. (ran JUnit and GameTests; button not seen in a client)
 
@@ -256,3 +257,9 @@ Last string rows (recipes thread, 2026-12-19): death-screen label rule corrected
 - Not done in the Extras area: bed (vanilla beds stay, recipes use them; BTW's bad-break drops of a bed not ported), the bedroll blocksHealing rule, candles on a soulforge, Blood Wood saplings, soap and screw pump (no BTW behaviour / other owner), boat_with_sail and redneck_fishing (Getting Started gaps thread), dispenser eating and poke_companion (machines thread). Nothing seen in a client.
 
 Missing class rows (recipes thread, 2026-12-19): corpse eye item, floating item and blood wood sapling item rules (`ItemEntityMixin`), 143 class rows classified with evidence in `tools/audit_features.py`; missing rows 174 to 33. 315 JUnit and 623 GameTests green; corpse eye flight not seen in a client.
+
+## End Game eighth follow-up (endgame thread, 2026-12-19)
+
+Placed stone clusters (upper, deep, white stone) with item placement, hand pickup, turntable turn and per corner drops; `get_infused_skull` achievement now tested. 624 of 624 GameTests, build green (ran). Details in `docs/threads/port-endgame.md`.
+
+Cluster follow-up (endgame thread, 2026-12-19): deepslate cluster block (BTW mid strata), dispenser pickup of a whole cluster, one-piece conversion by hand. Details in `docs/threads/port-endgame.md`.

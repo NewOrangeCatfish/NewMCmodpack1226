@@ -42,7 +42,7 @@ class RegistrySpecTest {
         RegistrySpec.external().blocks.stream().filter(x -> x.bw != null).forEach(x -> records.add(x.bw));
         // Decision 4: BTW's mid-strata records are not registered (the middle layer is vanilla deepslate)
         var dropped = json(ROOT.resolve("src/main/resources/btcf_registry/blocks.json")).getAsJsonArray("dropped_records_decision_4");
-        assertEquals(11, dropped.size(), "dropped mid-strata records");
+        assertEquals(10, dropped.size(), "dropped mid-strata records (midStrataPlacedStone became btcf:deepslate_placed_stone)");
         dropped.forEach(x -> records.add(x.getAsString()));
         assertEquals(data, records.size(),
                 "every BTW block record is registered, skipped (vanilla override), merged (double slab) or owned by another thread");

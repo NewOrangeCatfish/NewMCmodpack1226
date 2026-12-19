@@ -24,6 +24,7 @@ public final class FarmSetup {
         BtcfBlocks.overrideFactory("wheat_crop_top", p -> new BtcfCropBlock(p, BtcfCropBlock.Kind.WHEAT_TOP));
         BtcfBlocks.overrideFactory("carrot_crop", p -> new BtcfCropBlock(p, BtcfCropBlock.Kind.CARROT));
         BtcfBlocks.overrideFactory("flowering_carrot_crop", p -> new BtcfCropBlock(p, BtcfCropBlock.Kind.CARROT));
+        BtcfBlocks.overrideFactory("potato_crop", p -> new BtcfCropBlock(p, BtcfCropBlock.Kind.POTATO));
         BtcfBlocks.overrideFactory("hemp_roots", p -> new BtcfCropBlock(p, BtcfCropBlock.Kind.HEMP_ROOTS));
         BtcfBlocks.overrideFactory("hemp_crop", HempTopBlock::new);
         BtcfBlocks.overrideFactory("weeds", BtcfWeedsBlock::new);
@@ -43,6 +44,7 @@ public final class FarmSetup {
         MinecraftForge.EVENT_BUS.register(new io.github.neworangecatfish.btcf.snow.SnowEvents());
         MinecraftForge.EVENT_BUS.register(new FarmSetup());
         MinecraftForge.EVENT_BUS.register(new Fertilizer());
+        MinecraftForge.EVENT_BUS.register(new PotatoPlanting());
     }
 
     /** Hoes make btcf farmland instead of vanilla farmland. */

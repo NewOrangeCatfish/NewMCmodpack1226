@@ -51,6 +51,16 @@ public class BloodWoodSaplingBlock extends BushBlock {
         if (level.dimension() == Level.NETHER && random.nextInt(14) == 0) growTree(level, pos, random);
     }
 
+    /** BTW attemptToAffectBlockWithSoul: a soul (urn hit) grows the sapling at once, in any dimension; fires fertilize_nether_plant. */
+    public static boolean fertilizeWithSoul(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof BloodWoodSaplingBlock sapling)) return false;
+        io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.fireNear(level, pos, 16.0, "fertilize_nether_plant",
+                io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.facts("block", "btcf:blood_wood_sapling"));
+        sapling.growTree(level, pos, level.random);
+        return true;
+    }
+
     /** BTW attemptToGrowBloodwoodSapling. */
     public boolean growTree(ServerLevel level, BlockPos pos, RandomSource random) {
         for (int i = 1; i < TRUNK_HEIGHT; i++) {

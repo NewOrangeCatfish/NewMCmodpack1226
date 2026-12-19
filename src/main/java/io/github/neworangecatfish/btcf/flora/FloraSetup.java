@@ -20,7 +20,6 @@ public final class FloraSetup {
         BtcfBlocks.overrideFactory("loose_sparse_grass", LooseSparseGrassBlock::new);
         BtcfBlocks.overrideFactory("sparse_mycelium", SparseMyceliumBlock::new);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new io.github.neworangecatfish.btcf.misc.BedrockSpawnEvents());
-        BtcfBlocks.overrideFactory("ash_cover_block", io.github.neworangecatfish.btcf.misc.AshCoverBlock::new);
         io.github.neworangecatfish.btcf.infested.InfestedSetup.init();
         io.github.neworangecatfish.btcf.lava.LavaSetup.init();
         BtcfBlocks.overrideFactory("flaming_ladder", FlamingLadderBlock::new);
