@@ -13,6 +13,7 @@ public final class ItemSetup {
         BtcfItems.overrideFactory("sinew_extracting_wolf", p -> new ProgressiveCraftingItem(p, ProgressiveCraftingItem.Kind.SLIME, "sinew"));
         BtcfItems.overrideFactory("wicker_weaving", p -> new ProgressiveCraftingItem(p, ProgressiveCraftingItem.Kind.WICKER, "wicker_pane"));
         BtcfItems.overrideFactory("dung", DungItem::new);
+        BtcfItems.overrideFactory("corpse_eye", CorpseEyeItem::new);
         BtcfItems.overrideFactory("knitting", ProgressiveCraftingItem.Knitting::new);
     }
 }

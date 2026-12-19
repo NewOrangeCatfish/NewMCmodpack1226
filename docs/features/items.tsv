@@ -200,7 +200,7 @@ done	BTW Items	item.fcItemCarrotSeeds.name	Carrot Seeds	farming-food
 done	BTW Items	item.fcItemDiamondPlate.name	Diamond Armor Plate	tools-weapons-armor
 wip	BTW Items	item.fcItemMelonMashed.name	Mashed Melon	farming-food
 done	BTW Items	item.fcItemBedroll.name	Bedroll	building-aesthetic
-wip	BTW Items	item.fcItemCorpseEye.name	Corpse Eye	other
+done	BTW Items	item.fcItemCorpseEye.name	Corpse Eye	other
 done	BTW Items	item.fcItemTangledWeb.name	Tangled Web	other
 done	BTW Items	item.fcItemWebUntangling.name	Web Untangling	other
 done	BTW Items	item.fcItemSinew.name	Sinew	other
