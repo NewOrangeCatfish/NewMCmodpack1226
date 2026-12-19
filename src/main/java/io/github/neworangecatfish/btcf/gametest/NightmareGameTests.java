@@ -1124,4 +1124,37 @@ public class NightmareGameTests {
         helper.assertTrue(Math.abs(calm.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).getBaseValue() - 0.23) < 1e-6, "no Hell, vanilla speed 0.23");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void nightmareAdvancementsLoadWithRealParentsAndItems(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        var ids = new java.util.ArrayList<net.minecraft.resources.ResourceLocation>();
+        server.getResourceManager().listResources("advancements", rl -> rl.getNamespace().equals("btcf_nightmare") && rl.getPath().endsWith(".json"))
+                .keySet().forEach(rl -> ids.add(new net.minecraft.resources.ResourceLocation(rl.getNamespace(),
+                        rl.getPath().substring("advancements/".length(), rl.getPath().length() - ".json".length()))));
+        helper.assertTrue(ids.size() == 109, "109 Nightmare advancement files, found " + ids.size());
+        for (var id : ids) {
+            var adv = server.getAdvancements().getAdvancement(id);
+            helper.assertTrue(adv != null, "loaded: " + id);
+            helper.assertTrue(adv.getParent() != null, "has a parent: " + id);
+            var crit = adv.getCriteria().get("unlock");
+            helper.assertTrue(crit != null, "has the unlock criterion: " + id);
+            var json = crit.serializeToJson().getAsJsonObject();
+            helper.assertTrue(json != null, "serialises: " + id);
+            var conds = json.has("conditions") ? json.getAsJsonObject("conditions") : null;
+            if (conds != null && conds.has("items")) {
+                for (var el : conds.getAsJsonArray("items")) {
+                    var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(el.getAsString()));
+                    helper.assertTrue(item != null && item != net.minecraft.world.item.Items.AIR, id + " names a real item " + el.getAsString());
+                }
+            }
+            if (conds != null && conds.has("requires")) {
+                for (var el : conds.getAsJsonArray("requires")) {
+                    helper.assertTrue(server.getAdvancements().getAdvancement(new net.minecraft.resources.ResourceLocation(el.getAsString())) != null,
+                            id + " requires a real advancement " + el.getAsString());
+                }
+            }
+        }
+        helper.succeed();
+    }
 }

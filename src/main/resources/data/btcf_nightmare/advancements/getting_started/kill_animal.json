@@ -1,0 +1,34 @@
+{
+  "parent": "btcf:getting_started/craft_wooden_club",
+  "display": {
+    "icon": {
+      "item": "btcf:bone_club"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.getting_started.kill_animal.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.getting_started.kill_animal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_kill_animal",
+        "requires": [
+          "btcf:getting_started/craft_wooden_club"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

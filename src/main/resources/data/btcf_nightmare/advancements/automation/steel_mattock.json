@@ -1,0 +1,37 @@
+{
+  "parent": "btcf_nightmare:automation/steel_shovel",
+  "display": {
+    "icon": {
+      "item": "btcf:mattock"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.automation.steel_mattock.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.automation.steel_mattock.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:mattock"
+        ],
+        "requires": [
+          "btcf_nightmare:automation/steel_shovel",
+          "btcf_nightmare:automation/steel_pickaxe"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

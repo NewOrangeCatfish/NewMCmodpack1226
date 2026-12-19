@@ -1,0 +1,36 @@
+{
+  "parent": "btcf_nightmare:iron_age/blood_ingot",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_blood_axe"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.iron_age.blood_axe.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.iron_age.blood_axe.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_blood_axe"
+        ],
+        "requires": [
+          "btcf_nightmare:iron_age/blood_ingot"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

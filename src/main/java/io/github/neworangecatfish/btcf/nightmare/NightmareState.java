@@ -17,6 +17,7 @@ public final class NightmareState {
     private static volatile boolean bloodMoon;
     private static volatile boolean eclipse;
     private static volatile boolean hell;
+    private static volatile boolean night;
     private static volatile Boolean forcedEnabled;
     /** Tests switch the random skeleton to wither skeleton swap off so a spawned skeleton stays the entity they hold. */
     public static volatile boolean witherSwapEnabled = true;
@@ -130,6 +131,9 @@ public final class NightmareState {
         boolean changed = next != stage;
         stage = next;
         long t = overworld.getDayTime();
+        boolean wasBlood = bloodMoon;
+        boolean wasEclipse = eclipse;
+        boolean wasNight = night;
         bloodMoon = NightmareRules.isBloodMoon(next, overworld.dimension() == Level.OVERWORLD, t, overworld.getMoonPhase(), BtcfConfig.nightmareBloodmare());
         eclipse = totalEclipse() ? NightmareRules.isTotalEclipse(t) : NightmareRules.isEclipse(next, t);
         boolean wasHell = hell;
@@ -141,7 +145,9 @@ public final class NightmareState {
         if (hell && overworld.getLevelData().isRaining()) {
             overworld.setWeatherParameters(12000, 0, false, false); // Hell clears the rain
         }
+        night = NightmareRules.isNight(t);
         bloodMoonWeather(overworld);
+        NightmareAdvancements.fire(server, io.github.neworangecatfish.btcf.core.nightmare.AdvancementEvents.eventsFor(wasNight, night, wasBlood, bloodMoon, wasEclipse, eclipse, wasHell, hell, next.progress()));
         return changed;
     }
 

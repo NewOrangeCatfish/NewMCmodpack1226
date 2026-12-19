@@ -1,0 +1,35 @@
+{
+  "parent": "btcf_nightmare:end_game/kill_bloodwither",
+  "display": {
+    "icon": {
+      "item": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.rifle_rpg.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.rifle_rpg.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_rifle_rpg",
+        "requires": [
+          "btcf_nightmare:end_game/kill_bloodwither",
+          "btcf_nightmare:end_game/nightmare_merchant_level_5"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

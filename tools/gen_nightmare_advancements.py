@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Generate the Nightmare Mode achievements as 1.20.1 advancements from data/nightmare/achievements.tsv.
+
+Usage (repo root):
+  python3 -I tools/gen_nightmare_advancements.py            write everything
+  python3 -I tools/gen_nightmare_advancements.py --check    fail if the committed files differ from a fresh run
+
+Inputs : data/nightmare/achievements.tsv (names, descriptions, tabs, parents from Nightmare Mode 1.1.6 by elmi2305, MIT),
+         data/achievements.json (BTW CE ids, so a parent that is a BTW achievement resolves), the hand table UNLOCK below.
+Outputs: src/main/resources/data/btcf_nightmare/advancements/<tab>/<id>.json, the lang keys advancements.btcf_nightmare.*
+         in src/main/resources/assets/btcf/lang/en_us.json (other keys stay), docs/nightmare-advancements.md.
+Each advancement hangs under the existing tab root (btcf:<tab>/root), so the tabs are the BTW tabs; a parent that is a BTW
+achievement or another Nightmare one is also listed in "requires" (BTW rule: no achievement before all its parents).
+"""
+import json, re, sys, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+TSV = ROOT / "data/nightmare/achievements.tsv"
+BTW = ROOT / "data/achievements.json"
+OUT = ROOT / "src/main/resources/data/btcf_nightmare/advancements"
+LANG = ROOT / "src/main/resources/assets/btcf/lang/en_us.json"
+DOC = ROOT / "docs/nightmare-advancements.md"
+NS = "btcf_nightmare"
+TABS = {"TAB_GETTING_STARTED": "getting_started", "TAB_IRON_AGE": "iron_age", "TAB_AUTOMATION": "automation",
+        "TAB_END_GAME": "end_game", "TAB_EXTRAS": "extras"}
+
+I = lambda *items: {"items": [("btcf:" + i if ":" not in i else i) for i in items]}
+K = lambda ent: {"event": "entity_killed", "facts": {"entity": ent}}
+E = lambda name: {"event": name}
+# key -> (icon, unlock). Missing key: icon minecraft:paper, event nm_<key> that no code fires yet.
+# Fired by NightmareAdvancements: nm_morning_second_day, nm_hardmode, nm_first_bloodmoon, nm_wither_bloodmoon, nm_first_eclipse, nm_survive_hell.
+UNLOCK = {
+    "MORNING_SECOND_DAY": ("minecraft:clock", E("nm_morning_second_day")),
+    "CRAFT_OVEN_FAST": ("btcf:oven", None),
+    "HIT_BURNING_SKELETON": ("minecraft:bow", None),
+    "KILL_ANIMAL": ("btcf:bone_club", None),
+    "CRAFT_IRON_NEEDLES": ("btcf:knitting_needles", None),
+    "CRAFT_BANDAGE": ("btcf:nm_bandage", I("nm_bandage")),
+    "MAKE_SKY_BASE": ("minecraft:feather", None),
+    "EAT_RAW_FOOD": ("minecraft:beef", None),
+    "SNOWBALL_MOB": ("minecraft:snowball", None),
+    "SNOWBALL_MOB_KILL": ("minecraft:snowball", None),
+    "KILL_SQUID": ("minecraft:ink_sac", None),
+    "COOK_SQUID": ("minecraft:cooked_cod", None),
+    "KILL_BLOODZOMBIE": ("btcf:blood_zombie_spawn_egg", K("btcf:blood_zombie")),
+    "KILL_WITHER_STRATA_3": ("minecraft:wither_skeleton_skull", None),
+    "MINE_LAVA_PILLOW": ("minecraft:lava_bucket", None),
+    "IRON_ZOMBIE": ("minecraft:iron_helmet", None),
+    "CRAFT_LADDER": ("btcf:ladder", I("ladder")),
+    "CRAFT_ROAD": ("minecraft:gravel", None),
+    "CRAFT_STONE_LADDER": ("btcf:ladder", None),
+    "KILL_WANDERING_TRADER": ("minecraft:emerald", K("minecraft:wandering_trader")),
+    "CRAFT_PLANTER": ("btcf:planter", I("planter")),
+    "GET_FRIED_CALAMARI": ("minecraft:cooked_cod", None),
+    "GET_IRON_SWORD": ("minecraft:iron_sword", I("minecraft:iron_sword")),
+    "CRAFT_IRON_LADDER": ("minecraft:iron_bars", None),
+    "HARDMODE": ("minecraft:netherrack", E("nm_hardmode")),
+    "FIRST_BLOODMOON": ("btcf:nm_blood_orb", E("nm_first_bloodmoon")),
+    "BLOOD_ORB": ("btcf:nm_blood_orb", I("nm_blood_orb")),
+    "BLOOD_INGOT": ("btcf:nm_blood_ingot", I("nm_blood_ingot")),
+    "BLOOD_SWORD": ("btcf:nm_blood_sword", I("nm_blood_sword")),
+    "BLOOD_PICK": ("btcf:nm_blood_pickaxe", I("nm_blood_pickaxe")),
+    "BLOOD_AXE": ("btcf:nm_blood_axe", I("nm_blood_axe")),
+    "BLOOD_SHOVEL": ("btcf:nm_blood_shovel", I("nm_blood_shovel")),
+    "BLOOD_HOE": ("btcf:nm_blood_hoe", I("nm_blood_hoe")),
+    "SHADOW_JUMP_SCARE": ("btcf:shadow_zombie_spawn_egg", None),
+    "BLOOD_CHEST": ("minecraft:chest", None),
+    "KILL_TERRENCE": ("minecraft:skeleton_skull", None),
+    "SLEEP_NETHER": ("minecraft:red_bed", None),
+    "EQUIP_BLOOD_ARMOR": ("btcf:nm_blood_chestplate", None),
+    "CRAFT_FABRIC": ("btcf:fabric", I("fabric")),
+    "CRAFT_BED": ("btcf:bed", I("bed")),
+    "FILTER_BRIMSTONE": ("btcf:brimstone", I("brimstone")),
+    "CRAFT_GUNPOWDER": ("minecraft:gunpowder", I("minecraft:gunpowder")),
+    "CRAFT_TNT": ("minecraft:tnt", None),
+    "GET_GROUND_NETHERRACK": ("btcf:ground_netherrack", I("ground_netherrack")),
+    "CRAFT_HELLFORGE": ("minecraft:blast_furnace", None),
+    "CRAFT_REFINED_DIAMOND": ("btcf:nm_refined_diamond_ingot", I("nm_refined_diamond_ingot")),
+    "CRAFT_IRON_ROD": ("minecraft:fishing_rod", None),
+    "CRAFT_CHAIN_ARMOR": ("minecraft:chainmail_chestplate", None),
+    "ALCHEMY_DUST": ("minecraft:glowstone_dust", None),
+    "ANCIENT_SAND": ("minecraft:sand", None),
+    "MINE_STEEL": ("btcf:soulforged_steel_ingot", None),
+    "WITHER_BLOODMOON": ("btcf:nm_blood_orb", E("nm_wither_bloodmoon")),
+    "CRAFT_CORPSE_EYE": ("btcf:corpse_eye", I("corpse_eye")),
+    "CRAFT_ASPHALT": ("minecraft:black_concrete", None),
+    "CRAFT_STEEL_LOCKER": ("minecraft:iron_block", None),
+    "CRAFT_STEEL_INGOT": ("btcf:soulforged_steel_ingot", I("soulforged_steel_ingot")),
+    "STEEL_SWORD": ("btcf:steel_sword", I("steel_sword")),
+    "STEEL_AXE": ("btcf:steel_axe", I("steel_axe")),
+    "STEEL_BATTLEAXE": ("btcf:battleaxe", I("battleaxe")),
+    "STEEL_PICKAXE": ("btcf:steel_pickaxe", I("steel_pickaxe")),
+    "STEEL_SHOVEL": ("btcf:steel_shovel", I("steel_shovel")),
+    "STEEL_MATTOCK": ("btcf:mattock", I("mattock")),
+    "STEEL_HOE": ("btcf:steel_hoe", I("steel_hoe")),
+    "DUNG_APPLE": ("minecraft:apple", None),
+    "VILLAGER_VESSEL": ("btcf:dragon_vessel", None),
+    "FIRST_ECLIPSE": ("btcf:nm_darksun_fragment", E("nm_first_eclipse")),
+    "GET_ECLIPSE_SHARD": ("btcf:nm_darksun_fragment", I("nm_darksun_fragment")),
+    "GET_MAGIC_FEATHER": ("btcf:nm_magic_feather", I("nm_magic_feather")),
+    "KILL_ECLIPSE_ANIMAL": ("minecraft:beef", None),
+    "ECLIPSE_SHADOW_ZOMBIE": ("btcf:shadow_zombie_spawn_egg", None),
+    "SURVIVE_HELL": ("btcf:nm_hell_gem", E("nm_survive_hell")),
+}
+DEFAULT_ICON = {"TAB_GETTING_STARTED": "minecraft:paper", "TAB_IRON_AGE": "minecraft:iron_ingot", "TAB_AUTOMATION": "minecraft:redstone",
+                "TAB_END_GAME": "minecraft:ender_eye", "TAB_EXTRAS": "minecraft:nether_star"}
+
+
+def read_rows():
+    raw = [l for l in TSV.read_text().split("\n") if l and not l.startswith("#")]
+    merged = []
+    for l in raw:
+        if "\t" in l and not l.startswith(" "):
+            merged.append(l)
+        elif merged:
+            merged[-1] += " " + l.strip()  # a parents list that spans lines (BEACON_ALL)
+    rows = {}
+    for l in merged[1:]:
+        c = l.split("\t") + [""] * 8
+        const = c[0]
+        if not c[2] or not const:
+            continue  # CRAFT_BASKET_NM: no name, a duplicate of the BTW basket achievement
+        parents = [p for p in re.split(r"[,\s]+", c[6].strip()) if p]
+        rows[const] = {"const": const, "name": c[2], "desc": c[3] or "???", "tab": c[5], "parents": parents, "flags": c[7].split()}
+    return rows
+
+
+def adv_id(const):
+    return const.lower()
+
+
+def build():
+    rows = read_rows()
+    btw = {a["id"]: a["tab"] for a in json.load(open(BTW))["achievements"]}
+    files, lang, fired, unfired = {}, {}, [], []
+    for const, r in rows.items():
+        tab = TABS[r["tab"]]
+        pids = []
+        for p in r["parents"]:
+            if p in rows:
+                pids.append(f"{NS}:{TABS[rows[p]['tab']]}/{adv_id(p)}")
+            elif p.lower() in btw:
+                pids.append(f"btcf:{btw[p.lower()]}/{p.lower()}")
+        parent = pids[0] if pids else f"btcf:{tab}/root"
+        icon, unlock = UNLOCK.get(const, (DEFAULT_ICON[r["tab"]], None))
+        if unlock is None:
+            ev = "nm_" + const.lower()
+            unlock = E(ev)
+            unfired.append(const)
+        elif unlock.get("event", "").startswith("nm_"):
+            fired.append(const)
+        cond = {"trigger": "btcf:item_obtained" if "items" in unlock else "btcf:event", "conditions": {}}
+        if "items" in unlock:
+            cond["conditions"]["items"] = unlock["items"]
+        else:
+            cond["conditions"]["event"] = unlock["event"]
+            if "facts" in unlock:
+                cond["conditions"]["facts"] = unlock["facts"]
+        if pids:
+            cond["conditions"]["requires"] = pids
+        key = f"advancements.{NS}.{tab}.{adv_id(const)}"
+        lang[key + ".title"] = r["name"]
+        lang[key + ".description"] = r["desc"]
+        special = "special" in r["flags"]
+        files[f"{tab}/{adv_id(const)}.json"] = {
+            "parent": parent,
+            "display": {"icon": {"item": icon}, "title": {"translate": key + ".title"}, "description": {"translate": key + ".description"},
+                        "frame": "challenge" if special else "task", "show_toast": True, "announce_to_chat": True, "hidden": "secret" in r["flags"]},
+            "criteria": {"unlock": cond},
+            "requirements": [["unlock"]],
+        }
+    return files, lang, rows, fired, unfired
+
+
+def doc(rows, fired, unfired):
+    lines = ["# Nightmare Mode advancements (generated by tools/gen_nightmare_advancements.py, do not edit)", "",
+             f"{len(rows)} advancements in namespace `{NS}`, hung under the BTW tab roots. Names and descriptions from Nightmare Mode 1.1.6 (MIT).", "",
+             f"- Fired by code now ({len(fired)}): " + ", ".join(f"`{c.lower()}`" for c in fired),
+             f"- Unlocked by an item or a kill now: {len(rows) - len(fired) - len(unfired)}",
+             f"- Waiting for a hook ({len(unfired)}), event `nm_<id>`: the feature or the event is not ported yet.", "", "| Id | Event |", "|---|---|"]
+    lines += [f"| `{c.lower()}` | `nm_{c.lower()}` |" for c in unfired]
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    files, lang, rows, fired, unfired = build()
+    check = "--check" in sys.argv
+    texts = {OUT / k: json.dumps(v, indent=2) + "\n" for k, v in files.items()}
+    cur = json.load(open(LANG))
+    mine = lambda k: k.startswith(f"advancements.{NS}.")
+    new = {k: v for k, v in cur.items() if not mine(k)}
+    new.update(lang)
+    texts[LANG] = json.dumps(new, indent=2, ensure_ascii=False) + "\n"
+    texts[DOC] = doc(rows, fired, unfired)
+    bad = [str(p) for p, t in texts.items() if not p.exists() or p.read_text() != t]
+    stale = [str(p) for p in OUT.rglob("*.json") if p not in texts] if OUT.exists() else []
+    if check:
+        if bad or stale:
+            print("STALE:", bad[:5], stale[:5]); sys.exit(1)
+        print(f"nightmare advancements are up to date: {len(files)} files")
+        return
+    for p in stale:
+        pathlib.Path(p).unlink()
+    for p, t in texts.items():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(t)
+    print(f"wrote {len(files)} advancements; fired {len(fired)}, unfired {len(unfired)}")
+
+
+main()

@@ -1,0 +1,37 @@
+{
+  "parent": "btcf_nightmare:automation/steel_axe",
+  "display": {
+    "icon": {
+      "item": "btcf:battleaxe"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.automation.steel_battleaxe.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.automation.steel_battleaxe.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:battleaxe"
+        ],
+        "requires": [
+          "btcf_nightmare:automation/steel_axe",
+          "btcf_nightmare:automation/steel_sword"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

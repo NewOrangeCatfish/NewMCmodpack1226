@@ -1,0 +1,36 @@
+{
+  "parent": "btcf_nightmare:iron_age/blood_ingot",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_blood_sword"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.iron_age.blood_sword.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.iron_age.blood_sword.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_blood_sword"
+        ],
+        "requires": [
+          "btcf_nightmare:iron_age/blood_ingot"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}
