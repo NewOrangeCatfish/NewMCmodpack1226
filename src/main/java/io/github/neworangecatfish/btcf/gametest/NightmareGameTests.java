@@ -1230,4 +1230,92 @@ public class NightmareGameTests {
         worm.discard();
         helper.succeed();
     }
+
+    @GameTest(template = "empty", batch = "nightmareToggleSquids")
+    public static void buffedSquidsAlwaysSwim(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            io.github.neworangecatfish.btcf.nightmare.NightmareToggles.force(false, null, null, null);
+            net.minecraft.world.entity.animal.Squid squid = helper.spawnWithNoFreeWill(EntityType.SQUID, new BlockPos(2, 2, 2));
+            helper.assertTrue(!squid.isInWater(), "off: a squid in the air is not in water");
+            io.github.neworangecatfish.btcf.nightmare.NightmareToggles.force(true, null, null, null);
+            helper.assertTrue(squid.isInWater(), "on: it counts as in water");
+            Mob cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(4, 1, 4));
+            helper.assertTrue(!cow.isInWater(), "other mobs are untouched");
+        } finally {
+            io.github.neworangecatfish.btcf.nightmare.NightmareToggles.force(null, null, null, null);
+            off();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareToggleSkybases")
+    public static void noSkybasesLetsHangingWoodFall(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            io.github.neworangecatfish.btcf.nightmare.NightmareToggles.force(null, null, true, null);
+            BlockPos high = new BlockPos(2, 4, 2);
+            helper.setBlock(high, net.minecraft.world.level.block.Blocks.OAK_LOG);
+            BlockPos abs = helper.absolutePos(high);
+            boolean fell = io.github.neworangecatfish.btcf.nightmare.NightmareToggles.checkFall(helper.getLevel(), abs);
+            helper.assertTrue(fell, "a log with air below falls");
+            long falling = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.FallingBlockEntity.class,
+                    new net.minecraft.world.phys.AABB(abs).inflate(2)).size();
+            helper.assertTrue(falling == 1, "one falling block was made, found " + falling);
+            helper.assertTrue(!io.github.neworangecatfish.btcf.nightmare.NightmareToggles.checkFall(helper.getLevel(), abs.below(3)), "air does not fall");
+            helper.setBlock(new BlockPos(5, 1, 5), net.minecraft.world.level.block.Blocks.STONE);
+            helper.setBlock(new BlockPos(5, 2, 5), net.minecraft.world.level.block.Blocks.OAK_PLANKS);
+            helper.assertTrue(!io.github.neworangecatfish.btcf.nightmare.NightmareToggles.checkFall(helper.getLevel(), helper.absolutePos(new BlockPos(5, 2, 5))),
+                    "planks resting on stone stay");
+        } finally {
+            io.github.neworangecatfish.btcf.nightmare.NightmareToggles.force(null, null, null, null);
+            off();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareToggleMagic")
+    public static void magicMonstersOnlyLetWitchesSpawn(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            io.github.neworangecatfish.btcf.nightmare.NightmareToggles.force(null, true, null, null);
+            Mob zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+            Mob witch = helper.spawnWithNoFreeWill(EntityType.WITCH, new BlockPos(4, 1, 4));
+            var z = new net.minecraftforge.event.entity.living.MobSpawnEvent.PositionCheck(zombie, helper.getLevel(), net.minecraft.world.entity.MobSpawnType.NATURAL, null);
+            io.github.neworangecatfish.btcf.nightmare.NightmareToggles.spawnGate(z);
+            helper.assertTrue(z.getResult() == net.minecraftforge.eventbus.api.Event.Result.DENY, "a natural zombie is denied");
+            var w = new net.minecraftforge.event.entity.living.MobSpawnEvent.PositionCheck(witch, helper.getLevel(), net.minecraft.world.entity.MobSpawnType.NATURAL, null);
+            io.github.neworangecatfish.btcf.nightmare.NightmareToggles.spawnGate(w);
+            helper.assertTrue(w.getResult() == net.minecraftforge.eventbus.api.Event.Result.DEFAULT, "a natural witch is allowed");
+            var spawner = new net.minecraftforge.event.entity.living.MobSpawnEvent.PositionCheck(zombie, helper.getLevel(), net.minecraft.world.entity.MobSpawnType.SPAWNER, null);
+            io.github.neworangecatfish.btcf.nightmare.NightmareToggles.spawnGate(spawner);
+            helper.assertTrue(spawner.getResult() == net.minecraftforge.eventbus.api.Event.Result.DEFAULT, "a spawner zombie is left alone");
+            io.github.neworangecatfish.btcf.nightmare.NightmareToggles.force(null, false, null, null);
+            var off = new net.minecraftforge.event.entity.living.MobSpawnEvent.PositionCheck(zombie, helper.getLevel(), net.minecraft.world.entity.MobSpawnType.NATURAL, null);
+            io.github.neworangecatfish.btcf.nightmare.NightmareToggles.spawnGate(off);
+            helper.assertTrue(off.getResult() == net.minecraftforge.eventbus.api.Event.Result.DEFAULT, "off: zombies spawn as before");
+        } finally {
+            io.github.neworangecatfish.btcf.nightmare.NightmareToggles.force(null, null, null, null);
+            off();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareToggleRealTime")
+    public static void realTimeSlowsTheClock(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel().getServer().overworld();
+        long before = level.getDayTime();
+        try {
+            level.setDayTime(1000L);
+            for (int i = 0; i < 72; i++) {
+                level.setDayTime(level.getDayTime() + 1L); // what vanilla adds each tick
+                io.github.neworangecatfish.btcf.nightmare.NightmareToggles.tickRealTime(level);
+            }
+            long moved = level.getDayTime() - 1000L;
+            helper.assertTrue(moved == 2L, "72 ticks moved the clock by 2, was " + moved);
+        } finally {
+            level.setDayTime(before);
+        }
+        helper.succeed();
+    }
 }

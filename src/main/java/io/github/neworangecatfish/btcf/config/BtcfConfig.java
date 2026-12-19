@@ -59,6 +59,10 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_DARK_STORMY_NIGHT;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_NO_HIT;
     private static final ForgeConfigSpec.BooleanValue MEA_ENABLED;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_BUFFED_SQUIDS;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_MAGIC_MONSTERS;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_NO_SKYBASES;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_REAL_TIME;
     private static final ForgeConfigSpec.BooleanValue ENABLE_LOCAL_CHAT;
     private static final ForgeConfigSpec.IntValue LOCAL_CHAT_RANGE;
 
@@ -135,6 +139,14 @@ public final class BtcfConfig {
                 .define("dark-stormy-night", false);
         NIGHTMARE_NO_HIT = s.comment("Nightmare Mode challenge NoHit: every player has half a heart, so any hit kills.")
                 .define("no-hit", false);
+        NIGHTMARE_BUFFED_SQUIDS = s.comment("Nightmare Mode challenge Buffed Squids: squids swim as if everything around them were water, also on land.")
+                .define("buffed-squids", false);
+        NIGHTMARE_MAGIC_MONSTERS = s.comment("Nightmare Mode challenge Magic Monsters: only witches spawn naturally (more of them in the Nether and the End).")
+                .define("magic-monsters", false);
+        NIGHTMARE_NO_SKYBASES = s.comment("Nightmare Mode challenge No Skybases: logs, planks, slabs, stairs and wooden trapdoors fall like sand when nothing is below them.")
+                .define("no-skybases", false);
+        NIGHTMARE_REAL_TIME = s.comment("Nightmare Mode challenge Real Time: the day runs 36 times slower (a full day lasts 12 real hours). Hardmode starts after 47600 ticks of world time and the endgame after 96000.")
+                .define("real-time", false);
         s.pop();
         s.push("mea");
         MEA_ENABLED = s.comment("Mobs Enhancement Addon rules (after M.E.A. by Pot_Tx, MIT): lower base health that rises with the Nether and Wither, tool reach, smarter creepers, skeletons, spiders, ghasts, silverfish and magma cubes. Off by default.")
@@ -200,6 +212,10 @@ public final class BtcfConfig {
     public static boolean nightmarePerfectStart() { return read(NIGHTMARE_PERFECT_START, () -> false); }
     public static boolean nightmareDarkStormyNight() { return read(NIGHTMARE_DARK_STORMY_NIGHT, () -> false); }
     public static boolean meaEnabled() { return read(MEA_ENABLED, () -> false); }
+    public static boolean nightmareBuffedSquids() { return read(NIGHTMARE_BUFFED_SQUIDS, () -> false); }
+    public static boolean nightmareMagicMonsters() { return read(NIGHTMARE_MAGIC_MONSTERS, () -> false); }
+    public static boolean nightmareNoSkybases() { return read(NIGHTMARE_NO_SKYBASES, () -> false); }
+    public static boolean nightmareRealTime() { return read(NIGHTMARE_REAL_TIME, () -> false); }
     public static boolean nightmareNoHit() { return read(NIGHTMARE_NO_HIT, () -> false); }
     public static boolean nightmareExtraArmor() { return read(NIGHTMARE_EXTRA_ARMOR, () -> false); }
     public static boolean nightmareBloodmare() { return read(NIGHTMARE_BLOODMARE, () -> false); }

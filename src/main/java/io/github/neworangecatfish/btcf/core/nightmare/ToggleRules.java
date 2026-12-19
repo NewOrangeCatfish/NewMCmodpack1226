@@ -1,0 +1,36 @@
+package io.github.neworangecatfish.btcf.core.nightmare;
+
+/**
+ * Numbers of the Nightmare Mode challenge toggles Real Time, Magic Monsters and No Skybases (read from Nightmare Mode 1.1.6 by
+ * elmi2305, MIT; new code).
+ */
+public final class ToggleRules {
+    private ToggleRules() {
+    }
+
+    /** Real Time: the clock moves on only every 36th tick, so a day lasts 36 times longer (12 real hours). */
+    public static final int REAL_TIME_DIVISOR = 36;
+    /** World time after which Real Time starts hardmode and the endgame. */
+    public static final long REAL_TIME_HARDMODE = 47600L;
+    public static final long REAL_TIME_ENDGAME = 96000L;
+    /** No Skybases: wood blocks check for a fall 4 ticks after a neighbour changed. */
+    public static final int FALL_DELAY_TICKS = 4;
+    /** Magic Monsters: spawn weights of the added witches (the overworld keeps the vanilla entry). */
+    public static final int WITCH_NETHER_WEIGHT = 40;
+    public static final int WITCH_END_WEIGHT = 4;
+
+    /** True on the ticks where the clock keeps its step (1 in 36); on the others the extra tick is taken back. */
+    public static boolean clockAdvances(int subTick) {
+        return subTick % REAL_TIME_DIVISOR == 0;
+    }
+
+    /** Which progress milestone Real Time has reached at the given world time: 0 none, 1 hardmode, 2 endgame. */
+    public static int realTimeMilestone(long worldTime) {
+        return worldTime > REAL_TIME_ENDGAME ? 2 : worldTime > REAL_TIME_HARDMODE ? 1 : 0;
+    }
+
+    /** Magic Monsters lets only witches spawn naturally among the hostile mobs. */
+    public static boolean magicDenies(boolean isMonster, boolean isWitch) {
+        return isMonster && !isWitch;
+    }
+}

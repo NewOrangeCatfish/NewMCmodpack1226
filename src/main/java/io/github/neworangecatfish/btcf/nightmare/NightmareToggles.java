@@ -1,0 +1,178 @@
+package io.github.neworangecatfish.btcf.nightmare;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.config.BtcfConfig;
+import io.github.neworangecatfish.btcf.core.nightmare.ToggleRules;
+import io.github.neworangecatfish.btcf.spawn.WorldProgressData;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.item.FallingBlockEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.FallingBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Nightmare Mode challenge toggles that change the world rules: Buffed Squids, Magic Monsters, No Skybases and Real Time. Each one
+ * needs {@code nightmare.enabled} and its own switch (new code, numbers in {@link ToggleRules}).
+ */
+@Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID)
+public final class NightmareToggles {
+    private static Boolean forceSquids;
+    private static Boolean forceMagic;
+    private static Boolean forceSkybases;
+    private static Boolean forceRealTime;
+    private static final List<Pending> PENDING = new ArrayList<>();
+    private static int subTick;
+
+    private record Pending(ServerLevel level, BlockPos pos, long due) {}
+
+    private NightmareToggles() {}
+
+    public static boolean buffedSquids() {
+        return NightmareState.enabled() && (forceSquids != null ? forceSquids : BtcfConfig.nightmareBuffedSquids());
+    }
+
+    public static boolean magicMonsters() {
+        return NightmareState.enabled() && (forceMagic != null ? forceMagic : BtcfConfig.nightmareMagicMonsters());
+    }
+
+    public static boolean noSkybases() {
+        return NightmareState.enabled() && (forceSkybases != null ? forceSkybases : BtcfConfig.nightmareNoSkybases());
+    }
+
+    public static boolean realTime() {
+        return NightmareState.enabled() && (forceRealTime != null ? forceRealTime : BtcfConfig.nightmareRealTime());
+    }
+
+    /** Test hooks. */
+    public static void force(Boolean squids, Boolean magic, Boolean skybases, Boolean realTime) {
+        forceSquids = squids;
+        forceMagic = magic;
+        forceSkybases = skybases;
+        forceRealTime = realTime;
+    }
+
+    // ---- Magic Monsters ----
+
+    /** Only witches spawn naturally among the hostile mobs; the Nether and End witch entries only work while the toggle is on. */
+    @SubscribeEvent
+    public static void spawnGate(MobSpawnEvent.PositionCheck e) {
+        if (e.getSpawnType() != MobSpawnType.NATURAL && e.getSpawnType() != MobSpawnType.CHUNK_GENERATION) {
+            return;
+        }
+        EntityType<?> type = e.getEntity().getType();
+        boolean witch = type == EntityType.WITCH;
+        if (magicMonsters()) {
+            if (ToggleRules.magicDenies(type.getCategory() == MobCategory.MONSTER, witch)) {
+                e.setResult(Event.Result.DENY);
+            }
+        } else if (witch && e.getLevel().getLevel().dimension() != Level.OVERWORLD) {
+            e.setResult(Event.Result.DENY);
+        }
+    }
+
+    // ---- No Skybases ----
+
+    public static boolean isSkybaseBlock(BlockState state) {
+        return state.is(BlockTags.LOGS) || state.is(BlockTags.PLANKS) || state.is(BlockTags.WOODEN_SLABS)
+                || state.is(BlockTags.WOODEN_STAIRS) || state.is(BlockTags.WOODEN_TRAPDOORS);
+    }
+
+    @SubscribeEvent
+    public static void onNeighbour(BlockEvent.NeighborNotifyEvent e) {
+        if (!noSkybases() || !(e.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        long due = level.getGameTime() + ToggleRules.FALL_DELAY_TICKS;
+        queue(level, e.getPos(), due);
+        for (net.minecraft.core.Direction d : e.getNotifiedSides()) {
+            queue(level, e.getPos().relative(d), due);
+        }
+    }
+
+    private static void queue(ServerLevel level, BlockPos pos, long due) {
+        if (isSkybaseBlock(level.getBlockState(pos))) {
+            PENDING.add(new Pending(level, pos.immutable(), due));
+        }
+    }
+
+    /** Lets a wood block fall when nothing holds it; returns true if it did. */
+    public static boolean checkFall(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (!isSkybaseBlock(state) || pos.getY() < level.getMinBuildHeight()
+                || !FallingBlock.isFree(level.getBlockState(pos.below()))) {
+            return false;
+        }
+        FallingBlockEntity.fall(level, pos, state);
+        return true;
+    }
+
+    // ---- Real Time ----
+
+    @SubscribeEvent
+    public static void onServerTick(TickEvent.ServerTickEvent e) {
+        if (e.phase != TickEvent.Phase.END) {
+            return;
+        }
+        if (!PENDING.isEmpty()) {
+            List<Pending> due = new ArrayList<>();
+            PENDING.removeIf(p -> {
+                if (p.level().getGameTime() >= p.due()) {
+                    due.add(p);
+                    return true;
+                }
+                return false;
+            });
+            due.forEach(p -> checkFall(p.level(), p.pos()));
+        }
+        if (realTime()) {
+            tickRealTime(e.getServer().overworld());
+        }
+    }
+
+    /** Takes back 35 of every 36 clock steps and starts hardmode and the endgame at their world times. */
+    public static void tickRealTime(ServerLevel overworld) {
+        subTick++;
+        boolean cycle = overworld.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DAYLIGHT);
+        if (cycle && !ToggleRules.clockAdvances(subTick)) {
+            overworld.setDayTime(overworld.getDayTime() - 1L);
+        }
+        int milestone = ToggleRules.realTimeMilestone(overworld.getDayTime());
+        if (milestone > 0) {
+            WorldProgressData w = WorldProgressData.get(overworld.getServer());
+            if (milestone == 2 && !w.witherSummoned) {
+                w.witherSummoned = true;
+                w.setDirty();
+                announce(overworld, "The endgame begins.");
+            } else if (milestone >= 1 && !w.netherReached) {
+                w.netherReached = true;
+                w.setDirty();
+                announce(overworld, "Hardmode begins.");
+            }
+        }
+    }
+
+    private static void announce(ServerLevel level, String text) {
+        for (ServerPlayer p : level.getServer().getPlayerList().getPlayers()) {
+            p.sendSystemMessage(Component.literal(text).withStyle(net.minecraft.ChatFormatting.DARK_RED));
+            p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0));
+        }
+    }
+}
