@@ -444,4 +444,79 @@ public class EndFightGameTests {
         }
         }).thenSucceed();
     }
+
+    @GameTest(template = "empty", batch = "endfight11")
+    public static void specialAttacksHurtAndConvergenceIsBlockedByObsidian(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        helper.startSequence().thenWaitUntil(() -> {
+            forceArena(end, true);
+            helper.assertTrue(arenaReady(end), "arena chunks tick");
+        }).thenExecute(() -> {
+        List<Entity> made = new ArrayList<>();
+        List<net.minecraft.core.BlockPos> placed = new ArrayList<>();
+        try {
+            net.minecraft.world.phys.Vec3 spot = new net.minecraft.world.phys.Vec3(0.5, 100, 0.5);
+            net.minecraft.world.entity.animal.Sheep victim = net.minecraft.world.entity.EntityType.SHEEP.create(end);
+            victim.setNoAi(true);
+            victim.moveTo(spot.x, spot.y, spot.z);
+            end.addFreshEntity(victim);
+            made.add(victim);
+            net.minecraft.world.entity.animal.Sheep dragon = net.minecraft.world.entity.EntityType.SHEEP.create(end);
+            dragon.moveTo(spot.x + 20, spot.y, spot.z);
+            end.addFreshEntity(dragon);
+            made.add(dragon);
+            List<Entity> src = List.of(dragon);
+            io.github.neworangecatfish.btcf.endfight.ElementalAttacks.execute(end, io.github.neworangecatfish.btcf.core.endfight.Attack.FROST_NOVA, src, victim, spot, List.of(spot), List.of(victim));
+            helper.assertTrue(victim.getHealth() < victim.getMaxHealth(), "Frost Nova hurts");
+            helper.assertTrue(victim.getTicksFrozen() > 0, "Frost Nova freezes");
+            victim.setHealth(victim.getMaxHealth());
+            float hp = victim.getHealth();
+            io.github.neworangecatfish.btcf.endfight.ElementalAttacks.execute(end, io.github.neworangecatfish.btcf.core.endfight.Attack.CONVERGENCE, src, victim, spot, List.of(spot), List.of(victim));
+            helper.assertTrue(victim.getHealth() < hp, "an open Convergence beam hurts");
+            // a wall of obsidian between the dragon and the target takes the beam
+            victim.setHealth(victim.getMaxHealth());
+            hp = victim.getHealth();
+            for (int dy = -2; dy <= 3; dy++) {
+                for (int dz = -2; dz <= 2; dz++) {
+                    net.minecraft.core.BlockPos q = net.minecraft.core.BlockPos.containing(spot.x + 8, spot.y + dy, spot.z + dz);
+                    if (end.getBlockState(q).isAir()) {
+                        end.setBlock(q, net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultBlockState(), 2);
+                        placed.add(q);
+                    }
+                }
+            }
+            io.github.neworangecatfish.btcf.endfight.ElementalAttacks.execute(end, io.github.neworangecatfish.btcf.core.endfight.Attack.CONVERGENCE, src, victim, spot, List.of(spot), List.of(victim));
+            helper.assertTrue(victim.getHealth() == hp, "obsidian cover absorbs the beam");
+        } finally {
+            made.forEach(Entity::discard);
+            placed.forEach(q -> end.setBlock(q, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2));
+            forceArena(end, false);
+        }
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty", batch = "endfight12", timeoutTicks = 600)
+    public static void livingDragonsStartAttacksOnTheirOwn(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        EndFightMachine before = enter(end);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(arenaReady(end), "arena chunks tick")).thenExecute(() -> {
+        try {
+            Player player = helper.makeMockPlayer();
+            player.moveTo(0.5, 70, 0.5);
+            List<Player> players = List.of(player);
+            EndFightController.step(end, players);
+            helper.assertTrue(trialEntities(end).size() == 3, "three dragons spawned");
+            boolean started = false;
+            for (int i = 0; i < 16 && !started; i++) {
+                EndFightController.step(end, players);
+                started = io.github.neworangecatfish.btcf.endfight.ElementalAttacks.pendingCount() > 0;
+            }
+            helper.assertTrue(started, "an attack began within 16 seconds");
+            helper.getLevel().players().remove(player);
+        } finally {
+            io.github.neworangecatfish.btcf.endfight.ElementalAttacks.clear();
+            leave(end, before);
+        }
+        }).thenSucceed();
+    }
 }

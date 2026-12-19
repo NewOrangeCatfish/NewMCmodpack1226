@@ -7,6 +7,7 @@ import io.github.neworangecatfish.btcf.core.endfight.EndFightMachine;
 import io.github.neworangecatfish.btcf.core.endfight.EndFightMachine.Command;
 import io.github.neworangecatfish.btcf.core.endfight.EndFightPhase;
 import io.github.neworangecatfish.btcf.spawn.WorldProgressData;
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -64,6 +65,8 @@ public final class EndFightController {
     private static volatile Boolean forcedEnabled;
     private static volatile Function<Element, ResourceLocation> roster =
             e -> new ResourceLocation("iceandfire", e.entityPath());
+    private static io.github.neworangecatfish.btcf.core.endfight.AttackScheduler scheduler =
+            new io.github.neworangecatfish.btcf.core.endfight.AttackScheduler(b -> java.util.concurrent.ThreadLocalRandom.current().nextInt(b));
     private static final Map<Element, ServerBossEvent> BARS = new EnumMap<>(Element.class);
 
     private EndFightController() {}
@@ -226,12 +229,16 @@ public final class EndFightController {
         }
         if (available && data.machine().phase() == EndFightPhase.ELEMENTAL) {
             drive(end, data, players);
+            attacks(end, data, players);
+        } else if (ElementalAttacks.pendingCount() > 0) {
+            ElementalAttacks.clear();
         }
     }
 
     private static void run(ServerLevel end, EndFightData data, Command c, List<? extends Player> players) {
         switch (c) {
             case SPAWN_MISSING -> {
+                resetAttacks();
                 for (Element el : Element.values()) {
                     if (!data.machine().isDead(el) && livingTrialDragon(end, data, el) == null) {
                         Entity spawned = spawn(end, el, players.size(), centerOf(players));
@@ -262,6 +269,7 @@ public final class EndFightController {
                 }
                 data.dragons().clear();
                 clearBeams(end);
+                resetAttacks();
             }
         }
     }
@@ -305,6 +313,53 @@ public final class EndFightController {
                     }
                 }
             }
+        }
+    }
+
+    /** Starts new attacks from the scheduler and runs the pending ones. Called once per step while the trial is on. */
+    private static void attacks(ServerLevel end, EndFightData data, List<? extends Player> players) {
+        ElementalAttacks.tickPending();
+        int alive = 0;
+        for (Element el : Element.values()) {
+            if (livingTrialDragon(end, data, el) != null) {
+                alive |= el.bit();
+            }
+        }
+        List<LivingEntity> targets = new ArrayList<>();
+        for (Player p : players) {
+            if (p.isAlive() && !p.isSpectator() && !(p instanceof ServerPlayer sp && sp.isCreative())) {
+                targets.add(p);
+            }
+        }
+        if (targets.isEmpty()) {
+            return;
+        }
+        for (var start : scheduler.step(alive)) {
+            List<Entity> sources = new ArrayList<>();
+            if (start.source() == null) {
+                for (Element el : Element.values()) {
+                    Entity d = livingTrialDragon(end, data, el);
+                    if (d != null) {
+                        sources.add(d);
+                    }
+                }
+            } else {
+                Entity d = livingTrialDragon(end, data, start.source());
+                if (d != null) {
+                    sources.add(d);
+                }
+            }
+            if (sources.isEmpty()) {
+                continue;
+            }
+            Entity from = sources.get(0);
+            LivingEntity target = targets.get(0);
+            for (LivingEntity t : targets) {
+                if (t.distanceToSqr(from) < target.distanceToSqr(from)) {
+                    target = t;
+                }
+            }
+            ElementalAttacks.begin(end, start.attack(), sources, target, targets);
         }
     }
 
@@ -402,6 +457,12 @@ public final class EndFightController {
             }
         }
         return placed;
+    }
+
+    /** Fresh attack timers (a new trial, tests). */
+    public static void resetAttacks() {
+        scheduler = new io.github.neworangecatfish.btcf.core.endfight.AttackScheduler(b -> java.util.concurrent.ThreadLocalRandom.current().nextInt(b));
+        ElementalAttacks.clear();
     }
 
     /** Removes the trial boss bars (used by the operator command). */

@@ -159,3 +159,15 @@ Still open: special attacks, advancements, `DragonXp` extension, Convergence, dr
 - Every trial dragon has the scoreboard tag `btcf_trial`: `/kill @e[tag=btcf_trial]`. Operator command `/endfight status|skip|reset`: `skip` releases the Ender Dragon at once, `reset` restarts the trial.
 - Found on dev: the tech tree pack (`techtree/pack/btcf_techtree/data/iceandfire/worldgen/placed_feature/*_dragon_{cave,roost}.json`) points at configured features that do not exist in Ice and Fire CE 1.2.7, so a world with Ice and Fire 1.2.7 fails to load its registries. Reported to the coordinator; the tech tree thread owns the fix. The playtest zip is built with those 6 files left out until then.
 - Not done: the adjusted vanilla dragon (fireballs with riders, charges, lightning on crystal break, boss bar behaviour) from `docs/NIGHTMARE_DATA.md`.
+
+## 12. Special attacks (ran 2026-12-19)
+`core/endfight/AttackScheduler` (pure, 6 JUnit tests) decides when each living dragon starts an attack: first attack after 10 s, then every 8 to 14 s, from its own element's attacks plus those of every dead element (Enrage); Convergence every 45 s (first after 30 s) only while all three live, and it silences the others for 7 s. `endfight/ElementalAttacks` runs the effects after a telegraph of 2 s (Convergence 5 s): particles and a sound at the place the target stood, so moving dodges it.
+| Attack | Effect (first guesses for the balance pass, inferred) |
+|---|---|
+| Ember Rain | 4 large fireballs (power 1) spread around the target |
+| Scorched Ring | fire blocks on a ring of radius 4, entities on the ring burn 6 s and take 4 |
+| Frost Nova | within 7 blocks: 6 freeze damage, frozen ticks, slowness II 5 s |
+| Glacier Spikes | 5 spots on a line to the target: 8 damage and a knock-up |
+| Chain Lightning | 3 visual bolts at the target and two random marks, 7 damage within 3 blocks, 4 to any other player within 6 blocks of a hit one |
+| Convergence | each dragon fires a beam at the spot, 14 damage within 2 blocks unless a block is in the line (obsidian cover works, tested) |
+Tests: `specialAttacksHurtAndConvergenceIsBlockedByObsidian`, `livingDragonsStartAttacksOnTheirOwn` (stand-ins) and the real-dragon run (no exception, 780 GameTests pass with Ice and Fire). The numbers are untested by a human.

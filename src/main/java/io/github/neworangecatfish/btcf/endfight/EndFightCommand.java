@@ -70,5 +70,6 @@ public final class EndFightCommand {
         }
         data.dragons().clear();
         EndFightController.clearBars();
+        EndFightController.resetAttacks();
     }
 }
