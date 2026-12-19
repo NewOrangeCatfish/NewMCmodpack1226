@@ -93,7 +93,7 @@ Merged into `dev` as PR 56 after merging `dev` into the branch; `./gradlew build
 Merged into `dev` as PR 69 after merging `dev` into the branch; `./gradlew build` 236 JUnit and `tools/run_gametests.sh` 329 GameTests passed (ran). Cow milk (24000 ticks, bucket only with milk, squirts when hurt, empty when famished), udder overlay, cow to mooshroom on mycelium, bat second wing, spider web sprite, jungle spider without glowing eyes, wild wolf starving skin while hunting, witch spawn rule wired into spawning (natural and chunk generation). Report: `docs/threads/port-mobs-5.md`. Visuals need a playtest. Rows stay `wip`.
 
 ## M7 client polish (thread `port-mobs`, branch `claude/m7-client-polish`)
-- Milk puddle block and piston squirt, BTW effect system (`fx/`), 92 BTW CE sounds, 4 BTW particles, dispenser screen with BTW art. 254 JUnit, 366 GameTests passed twice (ran). Visuals and sounds need a playtest (unknown). Report: `docs/threads/port-m7-client.md`.
+- Merged into `dev` as PR 89. Milk puddle block (`btcf:milk_puddle`) and piston squirt, BTW effect system (`fx/`), 92 BTW CE sounds, 4 BTW particles, dispenser screen with BTW art. 254 JUnit, 366 GameTests passed twice (ran). Visuals and sounds need a playtest (unknown). Report: `docs/threads/port-m7-client.md`.
 
 ## Blocks, items and art port (thread `port-blocks-items`, branch `claude/project-thread-9f98zp`)
 
