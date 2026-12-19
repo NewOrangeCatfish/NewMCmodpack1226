@@ -16,7 +16,7 @@ Status words (see docs/GAPS.md):
   missing           nothing registered or written for it
   ported-differently  a vanilla 1.20.1 block or a different design replaces it (reason in the table notes)
   skip              unused in BTW itself
-A status a thread attested (`done`, `needs-playtest`, `ported-differently`, `skip`) is kept; `todo` and `wip` rows are
+A status a thread attested (`done`, `needs-playtest`, `ported-differently`, `skip`) is kept; `todo`, `wip` and `missing` rows are
 recomputed from the evidence, and a kept `done` with nothing registered is reported as a contradiction. The rules are heuristics where marked (inferred); each rule is one small function below.
 """
 import csv
@@ -63,6 +63,14 @@ for dp, _, fs in os.walk(os.path.join(ROOT, "src", "main", "java")):
             with open(os.path.join(dp, fn), encoding="utf-8") as f:
                 JAVA += f.read() + "\n"
 OVERRIDDEN = set(re.findall(r'overrideFactory\(\s*"([a-z0-9_]+)"', JAVA))
+GAMETEST_TEXT = ""
+for dp, _, fs in os.walk(os.path.join(ROOT, "src", "main", "java")):
+    for fn in fs:
+        if fn.endswith(".java") and "gametest" in dp:
+            with open(os.path.join(dp, fn), encoding="utf-8") as f:
+                GAMETEST_TEXT += f.read() + "\n"
+# blocks with their own class whose registry name appears in a GameTest (a test of the block, not proof of every rule)
+TESTED_BEHAVIOUR = {n for n in OVERRIDDEN if '"%s"' % n in GAMETEST_TEXT}
 FIRED = set(re.findall(r'fire\w*\([^"\n]*?"([a-z_]+)"', JAVA))
 
 blocks_by_name = {b["name"]: b for b in spec_b["blocks"]}
@@ -150,7 +158,12 @@ def block_status(b):
     drops = (rec or {}).get("drops") or {}
     if b["kind"] == "machine" and b["name"] not in OVERRIDDEN:
         return "wip", "placeholder machine block (plain full block)"
-    if SPECIAL_DROPS & set(drops):
+    special = SPECIAL_DROPS & set(drops)
+    if b.get("bad_break") and b["name"] in TESTED_BEHAVIOUR:
+        # tools/gen_drops.py writes the wrong-tool component drops of this block into its loot table (BAD_BREAK); the block
+        # has its own class (overrideFactory) and a GameTest that names it, so the component drops count as ported
+        special -= {"dropComponentItemsOnBadBreak"}
+    if special:
         return "wip", "BTW drop rule not ported"
     if b.get("variants_todo"):
         return "wip", "metadata subtypes not expanded"
@@ -279,7 +292,7 @@ OUT = OrderedDict()
 
 def set_status(table, rows, idx_status, new, note, name, owner, group_note=None):
     old = rows[idx_status]
-    final = old if old not in ("todo", "wip") else new
+    final = old if old not in ("todo", "wip", "missing") else new
     if old == "done" and new == "missing":
         CONTRA.append("%s: %s is `done` but nothing is registered for it" % (table, name))
     rows[idx_status] = final
@@ -467,6 +480,28 @@ CLASS_RULES = [
 ]
 
 
+# BTW tile entity and container classes whose counterpart exists under another name: BTW class -> (our class, owner).
+# Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
+PORTED_AS = {
+    "btw.block.tileentity.HamperTileEntity": ("HamperBlockEntity", "storage"),
+    "btw.block.tileentity.WickerBasketTileEntity": ("StorageBlockEntity", "storage"),
+    "btw.block.tileentity.BarkBoxTileEntity": ("StorageBlockEntity", "storage"),
+    "btw.block.tileentity.BasketTileEntity": ("StorageBlockEntity", "storage"),
+    "btw.block.tileentity.CauldronTileEntity": ("CauldronBlockEntity", "cooking"),
+    "btw.block.tileentity.CrucibleTileEntity": ("CrucibleBlockEntity", "cooking"),
+    "btw.block.tileentity.CookingVesselTileEntity": ("VesselBlockEntity", "cooking"),
+    "btw.block.tileentity.CampfireTileEntity": ("CampfireBlockEntity", "cooking"),
+    "btw.block.tileentity.OvenTileEntity": ("OvenBlockEntity", "cooking"),
+    "btw.block.tileentity.PulleyTileEntity": ("PulleyBlockEntity", "power"),
+    "btw.block.tileentity.AnvilTileEntity": ("SoulforgeBlockEntity", "endgame"),
+    "btw.block.tileentity.ArcaneVesselTileEntity": ("ArcaneVesselBlockEntity", "endgame"),
+    "btw.inventory.container.CookingVesselContainer": ("VesselMenu", "cooking"),
+    "btw.inventory.container.PulleyContainer": ("PulleyMenu", "power"),
+    "btw.inventory.container.SoulforgeContainer": ("SoulforgeMenu", "endgame"),
+    "btw.inventory.container.InfernalEnchanterContainer": ("InfernalEnchanterMenu", "endgame"),
+}
+
+
 def audit_classes():
     head, rows = read_tsv("classes.tsv")
     # block and item classes inherit the status of the records that use them
@@ -482,6 +517,9 @@ def audit_classes():
             if re.search(p, pkg) and re.search(c, cls):
                 new, owner, note = st, ow, nt
                 break
+        ported = PORTED_AS.get("%s.%s" % (pkg, cls))
+        if ported and re.search(r"\bclass %s\b" % ported[0], JAVA):
+            new, owner, note = "needs-playtest", ported[1], "ported as %s (GameTests, not seen in a client)" % ported[0]
         if new is None and pkg.startswith("btw.block.blocks"):
             recs = by_cls_b.get(cls, [])
             sts = [record_block_status(n) for n in recs]

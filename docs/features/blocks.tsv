@@ -117,7 +117,7 @@ done	BTW Blocks	tile.fcBlockTorchFiniteIdle.name	Crude Torch	other
 wip	BTW Blocks	tile.fcBlockTorchFiniteBurning.name	Burning Crude Torch	other
 wip	BTW Blocks	tile.fcBlockStoneRough.name	Rough Stone	building-aesthetic
 wip	BTW Blocks	tile.fcBlockWorkStump.name	Work Stump	other
-wip	BTW Blocks	tile.fcBlockBasketWicker.name	Wicker Basket	building-aesthetic
+done	BTW Blocks	tile.fcBlockBasketWicker.name	Wicker Basket	building-aesthetic
 done	BTW Blocks	tile.fcBlockLogSpike.name	Oak Log Spike	building-aesthetic
 done	BTW Blocks	tile.fcBlockLogSpikeSpruce.name	Spruce Log Spike	building-aesthetic
 done	BTW Blocks	tile.fcBlockLogSpikeBirch.name	Birch Log Spike	building-aesthetic
@@ -127,7 +127,7 @@ done	BTW Blocks	tile.fcBlockUnfiredClay.name	Block of Clay	machines-processing
 done	BTW Blocks	tile.fcBlockNetherSludge.name	Block of Nether Sludge	nether-end-magic
 wip	BTW Blocks	tile.fcBlockMyceliumSlab.name	Mycelium Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockBrickLooseStairs.name	Loose Brick Stairs	building-aesthetic
-wip	BTW Blocks	tile.fcBlockBoxBark.name	Bark Box	other
+done	BTW Blocks	tile.fcBlockBoxBark.name	Bark Box	other
 done	BTW Blocks	tile.fcBlockCobblestoneLooseStairs.stone.name	Loose Cobblestone Stairs	building-aesthetic
 done	BTW Blocks	tile.fcBlockCobblestoneLooseStairs.deepslate.name	Loose Cobbled Deepslate Stairs	building-aesthetic
 done	BTW Blocks	tile.fcBlockCobblestoneLooseStairs.blackstone.name	Loose Cobbled Blackstone Stairs	building-aesthetic
@@ -145,7 +145,7 @@ done	BTW Blocks	tile.fcBlockSnowSolidSlab.name	Snow Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockLadder.name	Ladder	building-aesthetic
 done	BTW Blocks	tile.fcBlockLadderOnFire.name	Flaming Ladder	building-aesthetic
 wip	BTW Blocks	tile.fcBlockShovel.name	Piston Shovel	machines-processing
-wip	BTW Blocks	tile.fcBlockHamper.name	Hamper	other
+done	BTW Blocks	tile.fcBlockHamper.name	Hamper	other
 done	BTW Blocks	tile.fcBlockCreeperOysters.name	Block of Oysters	machines-processing
 done	BTW Blocks	tile.fcBlockCreeperOystersSlab.name	Oyster Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockTorchNetherBurning.name	Burning Torch	nether-end-magic
