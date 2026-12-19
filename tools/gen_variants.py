@@ -91,8 +91,8 @@ def block_variants():
     # unfired pottery and uncooked food placed in the world
     for n in ("unfired_crucible", "unfired_planter", "unfired_urn", "unfired_vase", "unfired_mould"):
         v.append(V(n, "unfiredPottery", "unfired_pottery"))
-    v.append(V("unfired_crude_brick_placed", "unfiredPottery", "unfired_crude_brick"))
-    v.append(V("unfired_nether_brick_placed", "unfiredPottery", "unfired_brick"))
+    v.append(V("unfired_crude_brick_placed", "unfiredPottery", "unfired_pottery"))
+    v.append(V("unfired_nether_brick_placed", "unfiredPottery", "nether_sludge"))
     for n in ("uncooked_bread_block", "uncooked_cake_block", "uncooked_cookies_block", "uncooked_pumpkin_pie_block"):
         v.append(V(n, "unfiredPottery", ("uncooked_pastry", "uncooked_pumpkin_pie_top") if "pie" in n else "uncooked_pastry"))
 

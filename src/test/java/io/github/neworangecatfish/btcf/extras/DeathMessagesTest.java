@@ -38,8 +38,14 @@ class DeathMessagesTest {
     @Test
     void mill_placement_messages_exist() throws IOException {
         JsonObject lang = json("/assets/btcf/lang/en_us.json");
-        for (String k : new String[] {"not_enough_room", "needs_vertical_axle", "already_there"}) {
-            assertTrue(lang.has("message.btcf.mill." + k), k);
+        // MillItem builds message.btcf.mill.<kind>.<key>; the water wheel never asks for a vertical axle
+        for (String kind : new String[] {"wind", "water", "vertical_wind"}) {
+            for (String k : new String[] {"not_enough_room", "already_there"}) {
+                assertTrue(lang.has("message.btcf.mill." + kind + "." + k), kind + "." + k);
+            }
+        }
+        for (String kind : new String[] {"wind", "vertical_wind"}) {
+            assertTrue(lang.has("message.btcf.mill." + kind + ".needs_vertical_axle"), kind + ".needs_vertical_axle");
         }
     }
 }

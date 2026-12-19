@@ -191,7 +191,7 @@ done	BTW Items	item.fcItemBreadDough.name	Bread Dough	farming-food
 wip	BTW Items	item.fcItemStraw.name	Straw	farming-food
 done	BTW Items	item.fcItemBrickUnfired.name	Wet Brick	building-aesthetic
 done	BTW Items	item.fcItemBrickCrudeUnfired.name	Wet Crude Brick	building-aesthetic
-wip	BTW Items	item.fcItemBrickNetherUnfired.name	Wet Nether Brick	nether-end-magic
+done	BTW Items	item.fcItemBrickNetherUnfired.name	Wet Nether Brick	nether-end-magic
 wip	BTW Items	item.fcItemChiselDiamond.name	Diamond Chisel	tools-weapons-armor
 done	BTW Items	item.fcItemShearsDiamond.name	Diamond Shears	tools-weapons-armor
 done	BTW Items	item.fcItemReedRoots.name	Sugar Cane Roots	farming-food
@@ -199,7 +199,7 @@ wip	BTW Items	item.fcItemCarrot.name	Carrot	farming-food
 done	BTW Items	item.fcItemCarrotSeeds.name	Carrot Seeds	farming-food
 done	BTW Items	item.fcItemDiamondPlate.name	Diamond Armor Plate	tools-weapons-armor
 wip	BTW Items	item.fcItemMelonMashed.name	Mashed Melon	farming-food
-wip	BTW Items	item.fcItemBedroll.name	Bedroll	building-aesthetic
+done	BTW Items	item.fcItemBedroll.name	Bedroll	building-aesthetic
 wip	BTW Items	item.fcItemCorpseEye.name	Corpse Eye	other
 done	BTW Items	item.fcItemTangledWeb.name	Tangled Web	other
 done	BTW Items	item.fcItemWebUntangling.name	Web Untangling	other
@@ -222,7 +222,7 @@ done	Vanilla Items Renamed	item.stick.name	Shaft	other
 done	Vanilla Items Renamed	item.fermentedSpiderEye.name	Venom Sac	mobs-world
 done	Vanilla Items Renamed	item.dyePowder.brown.name	Cocoa Powder	farming-food
 done	Vanilla Items Renamed	item.skull.wither.name	Runed Skull	nether-end-magic
-missing	Vanilla Items Renamed	item.skull.infused.name	Infused Skull	nether-end-magic
+done	Vanilla Items Renamed	item.skull.infused.name	Infused Skull	nether-end-magic
 skip	Vanilla Items Renamed	item.wheat.name	Old Wheat	farming-food
 skip	Vanilla Items Renamed	item.seeds.name	Old Seeds	farming-food
 skip	Vanilla Items Renamed	item.carrots.name	Old Carrot	farming-food

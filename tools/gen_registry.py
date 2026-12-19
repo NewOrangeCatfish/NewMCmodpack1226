@@ -125,12 +125,14 @@ EXTERNAL_BLOCKS = {
     "buddyBlock": "machine", "lightBlockOff": "machine", "lightBlockOn": "machine",
     # sun-baked crude bricks (package brick): own classes, block entity, models, loot tables
     "placedUnfiredCrudeBrick": "brick", "placedBrick": "brick",
+    # bedroll (package bedroll): own class, models, block state, loot table
+    "bedroll": "bedroll",
 }
 # external block registry ids that differ from snake(BTW name)
 EXTERNAL_REG = {"axlePowerSource": "powered_axle", "ropeBlock": "rope", "unlitCampfire": "campfire", "smallCampfire": "campfire",
                 "mediumCampfire": "campfire", "largeCampfire": "campfire", "idleOven": "oven", "burningOven": "oven",
                 "idleLooseOven": "loose_oven", "burningLooseOven": "loose_oven",
-                "glowingDetectorLogic": "detector_logic", "lightBlockOff": "light_block", "lightBlockOn": "light_block"}
+                "bedroll": "bedroll_block", "glowingDetectorLogic": "detector_logic", "lightBlockOff": "light_block", "lightBlockOn": "light_block"}
 # ids of variant blocks that other threads already register (worldgen: deep strata stone and the deep ores)
 VARIANT_EXTERNAL = {"deep_strata_stone": "worldgen"}
 EXTERNAL_ITEMS = {"gear": "power", "waterWheel": "power", "windMill": "power", "verticalWindMill": "power",
@@ -1030,6 +1032,20 @@ def main():
             wj(bs, {"variants": {"facing=up": m, "facing=down": {**m, "x": 180}, "facing=north": {**m, "x": 90},
                                  "facing=east": {**m, "x": 90, "y": 90}, "facing=south": {**m, "x": 90, "y": 180},
                                  "facing=west": {**m, "x": 90, "y": 270}}})
+        elif n in GD.UNFIRED_BOXES or n in GD.UNFIRED_BRICKS:
+            # wet pottery (package pottery): one box, or a brick lying along X or Z
+            def _box(name, lo, hi):
+                wj(os.path.join(ms, name + ".json"), {"textures": {"all": faces["side"], "particle": faces["side"]},
+                   "elements": [{"from": list(lo), "to": list(hi), "faces": {
+                       d: {"texture": "#all"} for d in ("down", "up", "north", "south", "west", "east")}}]})
+            if n in GD.UNFIRED_BOXES:
+                _box(n, *GD.UNFIRED_BOXES[n])
+                wj(bs, {"variants": {"": {"model": "btcf:block/" + n}}})
+            else:
+                _box(n + "_x", (2, 0, 5), (14, 4, 11))
+                _box(n + "_z", (5, 0, 2), (11, 4, 14))
+                wj(os.path.join(ms, n + ".json"), {"parent": "btcf:block/%s_x" % n})
+                wj(bs, {"variants": {"axis=x": {"model": "btcf:block/%s_x" % n}, "axis=z": {"model": "btcf:block/%s_z" % n}}})
         elif n in GD.HYDRATED:
             dry, wet, side, bottom = GD.HYDRATED[n]
             def _ref(t):
@@ -1253,6 +1269,8 @@ def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import gen_log_models
     gen_log_models.main()
+    import gen_automation_models
+    gen_automation_models.main()
 
     # ---- sounds
     sdirs = sorted({b["sound"]["btcf"] for b in blocks if "btcf" in b["sound"]})

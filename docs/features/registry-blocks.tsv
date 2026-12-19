@@ -231,7 +231,7 @@ done	milkFluid	btw.block.blocks.MilkBlock
 done	chocolateMilkFluid	btw.block.blocks.ChocolateMilkBlock
 needs-playtest	gearBox	btw.block.blocks.GearBoxBlock
 done	ironSpike	btw.block.blocks.MetalSpikeBlock
-wip	lightningRod	btw.block.blocks.LightningRodBlock
+done	lightningRod	btw.block.blocks.LightningRodBlock
 done	ironOreChunk	btw.block.blocks.OreChunkBlockIron
 done	goldOreChunk	btw.block.blocks.OreChunkBlockGold
 wip	looseStoneBrick	net.minecraft.class_197

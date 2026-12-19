@@ -1,7 +1,44 @@
 {
- "variants": {
-  "": {
-   "model": "btcf:block/lightning_rod"
+ "multipart": [
+  {
+   "apply": {
+    "model": "btcf:block/lightning_rod_center"
+   }
+  },
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "btcf:block/lightning_rod_strut"
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "btcf:block/lightning_rod_strut",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "btcf:block/lightning_rod_strut",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "btcf:block/lightning_rod_strut",
+    "y": 270
+   }
   }
- }
+ ]
 }

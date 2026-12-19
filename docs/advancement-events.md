@@ -8,7 +8,7 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 | `bait_fishing_rod` | The player baits a fishing rod. Hook in BTW: FishingRodItem. | - | - | 1: bait_fishing_rod | **done (hooked in code)** |
 | `beacon` | A beacon starts working for the player. Hook in BTW: BeaconBlockEntity. | `effect`, `level` | - | 1: max_steel_beacon | **done (hooked in code)** |
 | `block_converted` | A block is converted by a tool (for example a chisel or hoe style conversion). Hook in BTW: ServerPlayerInteractionManager. | `block`, `finished` | - | 1: make_work_stump | **done (hooked in code)** |
-| `boat_with_sail` | A boat with a sail moves under wind power. Hook in BTW: BoatEntity. | - | - | 1: boat_with_sail | **needs a hook** from the feature thread |
+| `boat_with_sail` | A boat with a sail moves under wind power. Hook in BTW: BoatEntity. | - | - | 1: boat_with_sail | **done (hooked in code)** |
 | `chicken_explodes` | A chicken explodes. Hook in BTW: ChickenEntity. | - | - | 1: possessed_chicken_explodes | **done (hooked in code)** |
 | `cow_mutant_birth` | A cow gives birth to a mutant. Hook in BTW: CowEntity. | - | - | 1: cow_mutant_birth | **done (hooked in code)** |
 | `cure_villager` | A zombie villager is cured. Hook in BTW: ZombieEntity. | - | - | 1: cure_villager | **done (hooked in code)** |
@@ -30,8 +30,8 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 | `player_death` | The player dies. Hook in BTW: ServerPlayerEntity. | `source` | - | 1: exploded_with_blasting_oil | **done (hooked in code)** |
 | `poke_companion` | The player pokes a companion cube. Hook in BTW: CompanionCubeBlock (BTW). | - | - | 1: poke_companion | **needs a hook** from the feature thread |
 | `possession` | A mob becomes possessed by a soul, or a possessed mob is used. Hook in BTW: PathAwareEntity and WolfEntity. | `entity`, `source` | - | 10: possess_entity, possess_entity_with_death, possess_wolf, possess_squid_with_wolf, ... | **done (hooked in code)** |
-| `power_cake` | A cake is powered or eaten in the special way the achievement names. Hook in BTW: CakeBlock. | - | - | 1: power_the_cake | **needs a hook** from the feature thread |
-| `redneck_fishing` | Fishing done the joke way the achievement names. Hook in BTW: BTW fishing code. | - | - | 1: redneck_fishing | **needs a hook** from the feature thread |
+| `power_cake` | A cake is powered or eaten in the special way the achievement names. Hook in BTW: CakeBlock. | - | - | 1: power_the_cake | **done (hooked in code)** |
+| `redneck_fishing` | Fishing done the joke way the achievement names. Hook in BTW: BTW fishing code. | - | - | 1: redneck_fishing | **done (hooked in code)** |
 | `sheep_dive_bomb` | A sheep dive-bombs. Hook in BTW: SheepEntity. | - | - | 1: sheep_dive_bomb | **done (hooked in code)** |
 | `squid_transforms_into_ghast` | A squid turns into a ghast. Hook in BTW: BTWSquidEntity (BTW). | - | - | 1: squid_transforms_into_ghast | **done (hooked in code)** |
 | `steel_beacon_respawn` | The player respawns at a steel beacon. Hook in BTW: PlayerManager. | `cross_dimension` | - | 1: steel_beacon_respawn_across_dimensions | **done (hooked in code)** |
@@ -42,4 +42,4 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 | `use_locator_pile` | The player uses a locator pile item (stack recorded). Hook in BTW: LocatorPileItem (BTW). | - | yes | 2: use_emerald_pile, use_diamond_pile | **done (hooked in code)** |
 | `villager_trade` | The player trades with a villager (BTW EntityInteractedEvent with a villager); `profession` and trade `level`. | `level`, `profession` | - | 10: traded_with_butcher, max_level_butcher, traded_with_priest, max_level_priest, ... | **done (hooked in code)** |
 
-Totals: 37 event names (item_obtained included), 8 need a hook still.
+Totals: 37 event names (item_obtained included), 5 need a hook still.

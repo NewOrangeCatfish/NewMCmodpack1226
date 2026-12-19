@@ -11,11 +11,16 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -25,7 +30,8 @@ import net.minecraftforge.fml.common.Mod;
 /**
  * Small BTW changes to vanilla blocks and items in the Nether and the End:
  * <ul>
- * <li>flint and steel (BTW FlintAndSteelItem): only 1 use in 4 starts anything, every use costs 0.01 exhaustion and 1 durability;</li>
+ * <li>flint and steel (BTW FlintAndSteelItem): only 1 use in 4 starts anything, every use costs 0.01 exhaustion and 1 durability and startles animals within 6 blocks;</li>
+ * <li>netherrack: a pickaxe below tool level 2 digs it at hand speed;</li>
  * <li>netherrack (NetherrackBlockItem): outside the Nether a placed netherrack is the falling kind;</li>
  * <li>sugar cane (SugarCaneBlockBase): does not grow in the End, slows a walker to 0.8.</li>
  * </ul>
@@ -37,17 +43,48 @@ public final class NetherMisc {
     public static final int FLINT_CHANCE = 4;
     public static final float FLINT_EXHAUSTION = 0.01F;
     public static final float CANE_SLOWDOWN = 0.8F;
+    public static final double STARTLE_RANGE = 6.0;
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void flintAndSteel(PlayerInteractEvent.RightClickBlock e) {
         if (e.getLevel().isClientSide || !e.getItemStack().is(Items.FLINT_AND_STEEL) || !(e.getEntity() instanceof ServerPlayer p)) return;
         double mult = DifficultyData.current(p.server).getDouble(DifficultyMode.HUNGER_INTENSIVE_ACTION_COST_MULTIPLIER);
         p.causeFoodExhaustion((float) (FLINT_EXHAUSTION * mult));
+        startleNearbyAnimals(p);
         if (e.getLevel().random.nextInt(FLINT_CHANCE) == 0) return; // this use starts: vanilla lights and takes its durability
         e.getLevel().playSound(null, e.getPos(), SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 1.0F, e.getLevel().random.nextFloat() * 0.4F + 0.8F);
         e.getItemStack().hurtAndBreak(1, p, x -> x.broadcastBreakEvent(e.getHand()));
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
+    }
+
+    /**
+     * BTW FireStarterItem.notifyNearbyAnimalsOfAttempt: every attempt startles the animals within 6 blocks, they flee the
+     * player for 150 ticks (BTW onNearbyPlayerStartles sets the revenge target). Here the player becomes their last
+     * attacker, so the vanilla panic goal runs; vanilla forgets it after 100 ticks, not 150.
+     */
+    public static void startleNearbyAnimals(Player p) {
+        for (Animal a : p.level().getEntitiesOfClass(Animal.class, p.getBoundingBox().inflate(STARTLE_RANGE))) {
+            if (a.isAlive()) a.setLastHurtByMob(p);
+        }
+    }
+
+    /**
+     * BTW NetherrackBlock.getEfficientToolLevel is 2: a pickaxe only digs it quickly from tool level 2 (iron) up. A softer
+     * pickaxe (wood, gold 0, stone 1) digs at hand speed. The tool's own speed is divided out.
+     */
+    public static final int NETHERRACK_PICK_LEVEL = 2;
+
+    public static float netherrackSpeed(float speed, ItemStack tool, BlockState state) {
+        if (!state.is(Blocks.NETHERRACK) && !state.is(BtcfBlocks.get("falling_netherrack"))) return speed;
+        if (!(tool.getItem() instanceof PickaxeItem pick) || pick.getTier().getLevel() >= NETHERRACK_PICK_LEVEL) return speed;
+        float toolSpeed = tool.getDestroySpeed(state);
+        return toolSpeed > 1.0F ? speed / toolSpeed : speed;
+    }
+
+    @SubscribeEvent
+    public static void netherrackDigSpeed(PlayerEvent.BreakSpeed e) {
+        e.setNewSpeed(netherrackSpeed(e.getNewSpeed(), e.getEntity().getMainHandItem(), e.getState()));
     }
 
     /** BTW NetherrackBlockItem.getBlockIDToPlace: the falling netherrack unless the dimension vaporizes water (the Nether). */

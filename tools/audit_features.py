@@ -67,7 +67,7 @@ for dp, _, fs in os.walk(os.path.join(ROOT, "src", "main", "java")):
 OVERRIDDEN = set(re.findall(r'overrideFactory\(\s*"([a-z0-9_]+)"', JAVA))
 # Items whose BTW class behaviour is ported: names given to BtcfItems.overrideFactory in these files (add a file here
 # when a thread ports item classes; the files must have GameTests).
-PORTED_ITEM_FILES = ["item/PrimitiveItems.java", "endgame/EndgameRegistry.java", "locator/LocatorItems.java"]
+PORTED_ITEM_FILES = ["item/PrimitiveItems.java", "endgame/EndgameRegistry.java", "locator/LocatorItems.java", "bedroll/BedrollRegistry.java"]
 PORTED_ITEMS = set()
 for _f in PORTED_ITEM_FILES:
     with open(os.path.join(ROOT, "src", "main", "java", "io", "github", "neworangecatfish", "btcf", _f), encoding="utf-8") as _h:
@@ -331,6 +331,10 @@ def set_status(table, rows, idx_status, new, note, name, owner, group_note=None)
         GAPS.append((milestone_for(owner, name), owner, table, name, final, note))
 
 
+LEGACY_NOTE = ("legacy block or item BTW keeps only to convert saves from before its 1.0 rewrite (its name starts with "
+               "Old, or its class is in a legacy package); a new mod has no old saves (inferred)")
+
+
 def audit_blocks():
     head, rows = read_tsv("blocks.tsv")
     for r in rows:
@@ -366,6 +370,8 @@ def audit_blocks():
             new, note = "missing", "lang rename of a vanilla block: our lang has no block.minecraft.* overrides"
         if not found and not note:
             note = "no block registered"
+        if new == "missing" and disp.startswith("Old "):
+            new, note = "skip", LEGACY_NOTE
         set_status("blocks", r, 0, new, note, disp, owner)
     OUT["blocks.tsv"] = (head, rows)
 
@@ -393,6 +399,10 @@ def audit_items():
                 new, note = "done", "block item"
             elif section.startswith("Vanilla") and disp in MC_LANG_OVERLAY:
                 new, note = "done", "vanilla item renamed by assets/minecraft/lang/en_us.json"
+        if new == "missing" and disp.startswith("Old "):
+            new, note = "skip", LEGACY_NOTE
+        if new == "missing" and disp == "Infused Skull" and "INFUSED_SKULL" in JAVA and "infused_skull" in JAVA:
+            new, note = "done", "registered by the endgame thread (EndgameRegistry.INFUSED_SKULL); recipe and block GameTests"
         set_status("items", r, 0, new, note, disp, owner)
     OUT["items.tsv"] = (head, rows)
 
@@ -545,9 +555,17 @@ PORTED_AS = {
     "btw.block.blocks.FenceBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla FenceBlock connections replace BTW's fence model code"),
     "btw.block.blocks.FenceBlockWood": ("BtcfBlocks", "blocks", "ported-differently", "vanilla FenceBlock"),
     "btw.block.blocks.PaneBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla IronBarsBlock/pane connections replace BTW's pane box code"),
+    "btw.block.blocks.BedrollBlock": ("BedrollBlock", "bedroll"),
+    "btw.client.render.tileentity.PlacedToolRenderer": ("PlacedToolRenderer", "placedtool"),
+    "btw.entity.LocatorPileEntity": ("PileFlight", "locator", "ported-differently", "no entity: the flight is simulated on the server (PileFlight) and drawn as particles by PileTracers"),
+    "btw.entity.SoulSandEntity": ("PileFlight", "locator", "ported-differently", "no entity: the flight is simulated on the server (PileFlight) and drawn as particles by PileTracers"),
+    "btw.item.items.BrickItem": ("BrickPlacement", "brick", "ported-differently", "the vanilla brick item cannot change class; a right click handler places the brick block"),
     "btw.block.tileentity.CementTileEntity": ("CementBlock", "cement", "ported-differently", "dry time and spread distance are block state properties (dist, dry) of CementBlock"),
     "btw.block.tileentity.FiniteTorchTileEntity": ("FiniteTorch", "torch", "ported-differently", "two scheduled ticks (sputter, burn out) replace the burn counter; see torch/FiniteTorch"),
     "btw.block.tileentity.UnfiredBrickTileEntity": ("CrudeBrickBlockEntity", "brick"),
+    "btw.block.blocks.UnfiredPotteryBlock": ("UnfiredPotteryBlock", "pottery", "ported-differently", "one block per subtype (crucible, planter, vase, urn, mould, wet brick, wet nether brick) with BTW box shapes and plain box models; the uncooked food subtypes are not ported here"),
+    "btw.item.blockitems.UnfiredPotteryBlockItem": ("PotteryRegistry", "pottery", "ported-differently", "every subtype is its own block item; the wet brick items place their block"),
+    "btw.item.items.UnfiredNetherBrickItem": ("PotteryRegistry", "pottery"),
     "btw.inventory.container.WorkbenchContainer": ("PlacedRegistry", "machines", "ported-differently", "vanilla CraftingMenu serves the crafting table and the work stump"),
     "btw.inventory.container.ItemRenameContainer": ("PlacedRegistry", "machines", "ported-differently", "vanilla AnvilMenu renames and repairs; BTW's rename-only screen is not reproduced"),
     "btw.inventory.slot.SlotHopperFilter": ("HopperFilters", "machines", "ported-differently", "MechanicalHopperBlockEntity.mayPlaceByPlayer allows only items of the hopper_filters tag in the filter slot"),
@@ -593,7 +611,7 @@ PORTED_AS = {
     "btw.block.blocks.EndStoneBlock": ("VanillaBlockRules", "endgame", "ported-differently", "BTW sets only the movement modifier (1.0 = none) and the kiln cooking overlay; the vanilla end stone is kept"),
     "btw.item.blockitems.BloodWoodLogBlockItem": ("CampfireBlockEntity", "endgame"),
     "btw.item.items.NetherQuartzItem": ("EndgameRegistry", "endgame", "ported-differently", "BTW only sets the texture of the quartz item; the vanilla item is kept"),
-    "btw.block.blocks.NetherrackBlock": ("VanillaBlockRules", "endgame", "ported-differently", "vanilla netherrack with BTW hardness 0.6 (btcf_data/vanilla_blocks.json); the pick efficiency level is not ported"),
+    "btw.block.blocks.NetherrackBlock": ("VanillaBlockRules", "endgame", "ported-differently", "vanilla netherrack with BTW hardness 0.6 (btcf_data/vanilla_blocks.json); the pick efficiency level 2 is NetherMisc.netherrackSpeed (BreakSpeed)"),
     "btw.entity.MiningChargeExplosion": ("BlastShape", "automation"),
     "btw.block.tileentity.CauldronTileEntity": ("CauldronBlockEntity", "cooking"),
     "btw.block.tileentity.CrucibleTileEntity": ("CrucibleBlockEntity", "cooking"),
@@ -651,6 +669,8 @@ def audit_classes():
             owner = owner_for(snake(cls), group, "", pkg)
         elif new is None:
             new, note, owner = "missing", "no counterpart yet", owner_for(snake(cls), group, "", pkg)
+        if new == "missing" and ".legacy" in pkg:
+            new, note = "skip", LEGACY_NOTE
         set_status("classes", r, 0, new, note, "%s.%s" % (pkg, cls), owner)
     OUT["classes.tsv"] = (head, rows)
 
