@@ -60,7 +60,7 @@
   "midStrataStoneBrickStairs",
   "midStrataStoneStairs"
  ],
- "count": 439,
+ "count": 438,
  "blocks": [
   {
    "name": "sand_and_gravel_slab",
@@ -2472,6 +2472,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
+   "no_drops": true,
    "texture_resolved": "btcf:block/charred_stump"
   },
   {
@@ -4162,32 +4163,6 @@
    "tab": null,
    "hidden": true,
    "flammable": null,
-   "drops_todo": false,
-   "texture_resolved": "minecraft:block/white_wool"
-  },
-  {
-   "name": "bedroll_block",
-   "bw": "bedroll",
-   "id16": 1178,
-   "kind": "full",
-   "hardness": 0.1,
-   "resistance": 0.1,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "WOOL"
-   },
-   "tool": null,
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Bedroll",
-   "tab": null,
-   "hidden": true,
-   "flammable": [
-    30,
-    60
-   ],
    "drops_todo": false,
    "texture_resolved": "minecraft:block/white_wool"
   },
