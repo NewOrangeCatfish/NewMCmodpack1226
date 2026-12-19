@@ -25,3 +25,8 @@ Branch `claude/mobs-part5`, base `dev`. Continues `port-mobs.md` to `-4`. Source
 ## Test evidence (ran)
 
 See the PR description and STATE.md.
+
+## Herbivore food check (later, coordinator ask)
+- Straw: already in `btcf_data/animal_foods.json` (herbivore list, 1600 raw) since part 2, times the species multiplier (cow, horse 3200, sheep 4800). BTW `StrawItem.setHerbivoreFoodValue(1600)` and `BTWTags.lowQualityHerbivoreFoods = straw` (read). Pigs and chickens do not eat it.
+- Wicker: BTW has no herbivore value for wicker (`WickerPieceItem` and the wicker blocks only set buoyancy, burn time and campfire rules) (read), so cows and sheep get nothing from it.
+- New GameTest `strawIsLowQualityHerbivoreFood` (ran, passed): straw values per species, wicker gives 0, straw is in the `btcf:herbivore_foods/low_quality` tag. Build 315 JUnit, 636 GameTests passed.
