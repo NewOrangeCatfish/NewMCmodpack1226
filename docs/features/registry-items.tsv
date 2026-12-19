@@ -41,9 +41,9 @@ done	plateHelmet	net.minecraft.class_1069
 done	plateBreastplate	net.minecraft.class_1069
 done	plateLeggings	net.minecraft.class_1069
 done	plateBoots	net.minecraft.class_1069
-wip	compositeBow	net.minecraft.class_1069
+done	compositeBow	net.minecraft.class_1069
 done	broadheadArrowHead	net.minecraft.class_1069
-wip	broadheadArrow	net.minecraft.class_1069
+done	broadheadArrow	net.minecraft.class_1069
 done	coalDust	net.minecraft.class_1069
 done	padding	net.minecraft.class_1069
 done	filament	net.minecraft.class_1069
@@ -61,8 +61,8 @@ done	gimpBoots	net.minecraft.class_1069
 wip	dynamite	net.minecraft.class_1069
 wip	breedingHarness	net.minecraft.class_1069
 done	soulDust	net.minecraft.class_1069
-wip	mattock	net.minecraft.class_1069
-wip	steelAxe	net.minecraft.class_1069
+done	mattock	net.minecraft.class_1069
+needs-playtest	steelAxe	net.minecraft.class_1069
 wip	netherSludge	net.minecraft.class_1069
 wip	netherBrick	net.minecraft.class_1069
 wip	tuningFork	net.minecraft.class_1069
@@ -75,7 +75,7 @@ done	kibble	net.minecraft.class_1069
 done	rawEgg	net.minecraft.class_1069
 done	friedEgg	net.minecraft.class_1069
 done	screw	net.minecraft.class_1069
-wip	rottenArrow	net.minecraft.class_1069
+needs-playtest	rottenArrow	net.minecraft.class_1069
 done	ocularOfEnder	net.minecraft.class_1069
 done	enderSpectacles	net.minecraft.class_1069
 done	stake	net.minecraft.class_1069
@@ -165,7 +165,7 @@ done	firePlough	net.minecraft.class_1069
 done	bowDrill	net.minecraft.class_1069
 wip	ironOreChunk	net.minecraft.class_1069
 done	ironOrePile	net.minecraft.class_1069
-wip	ironChisel	net.minecraft.class_1069
+done	ironChisel	net.minecraft.class_1069
 wip	diamondChisel	net.minecraft.class_1069
 wip	goldOreChunk	net.minecraft.class_1069
 done	goldOrePile	net.minecraft.class_1069
@@ -191,7 +191,7 @@ wip	straw	net.minecraft.class_1069
 done	unfiredBrick	net.minecraft.class_1069
 wip	unfiredCrudeBrick	net.minecraft.class_1069
 wip	unfiredNetherBrick	net.minecraft.class_1069
-wip	diamondShears	net.minecraft.class_1069
+done	diamondShears	net.minecraft.class_1069
 done	sugarCaneRoots	net.minecraft.class_1069
 wip	carrot	net.minecraft.class_1069
 done	carrotSeeds	net.minecraft.class_1069
