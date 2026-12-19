@@ -754,3 +754,4 @@ src/main/resources/assets/btcf/textures/item/nm_crimson_bottle.png	MIT (Nightmar
 src/main/resources/assets/btcf/textures/item/nm_star_of_the_blood_god.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmStarOfTheBloodGod.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/entity/obsidian_fish/obsidian_fish.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/nmObsidianFish.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/entity/mush_worm/mush_worm.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/nmMushWorm.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/entity/glitch_creeper/glitch_creeper.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/creeperGlitch.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
