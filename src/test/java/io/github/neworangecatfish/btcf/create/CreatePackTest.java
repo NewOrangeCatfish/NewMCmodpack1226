@@ -92,6 +92,15 @@ class CreatePackTest {
     }
 
     @Test
+    void butcherBuysTheCreateSawInsteadOfTheBtwSaw() throws IOException {
+        String text = Files.readString(PACK.resolve("data/btcf/btcf_trades/butcher.json"));
+        assertTrue(text.contains("create:mechanical_saw"));
+        assertFalse(text.contains("btcf:saw"));
+        assertEquals(Files.readString(RES.resolve("data/btcf/btcf_trades/butcher.json")).replace("btcf:saw", "create:mechanical_saw").replaceAll("\\s+", ""),
+                text.replaceAll("\\s+", ""), "only the saw changed");
+    }
+
+    @Test
     void crankAdvancementAcceptsBothCranks() throws IOException {
         JsonObject adv = json(PACK.resolve("data/btcf/advancements/getting_started/craft_hand_crank.json"));
         JsonArray items = adv.getAsJsonObject("criteria").getAsJsonObject("unlock").getAsJsonObject("conditions").getAsJsonArray("items");

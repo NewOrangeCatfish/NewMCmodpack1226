@@ -76,6 +76,25 @@ adv["display"]["icon"] = {"item": "btcf:stone_hand_crank"}
 adv["criteria"]["unlock"]["conditions"]["items"] = ["btcf:stone_hand_crank", "btcf:hand_crank"]
 put("data/btcf/advancements/getting_started/craft_hand_crank.json", adv)
 
+# the butcher buys a saw for 2 emeralds: with Create he buys the Create saw instead (the BTW saw can no longer be crafted)
+trades = load_src("data/btcf/btcf_trades/butcher.json")
+changed = 0
+def swap(o):
+    global changed
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if v == "btcf:saw":
+                o[k] = "create:mechanical_saw"
+                changed += 1
+            else:
+                swap(v)
+    elif isinstance(o, list):
+        for v in o:
+            swap(v)
+swap(trades)
+assert changed == 1, changed
+put("data/btcf/btcf_trades/butcher.json", trades)
+
 
 def main():
     stale = []
