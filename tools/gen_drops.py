@@ -58,7 +58,20 @@ FIXED = {
     "upper_strata_rough_stone": [("stone_piece", 8)],
     "deep_strata_rough_stone": [("deep_strata_stone_piece", 8)],
     "rough_white_stone": [("white_stone", 8)],
+    # wet pottery (BTW UnfiredClayBlock drops 9 clay; UnfiredPotteryBlock subtype 5/6 drops the wet brick, 7/8 nether sludge)
+    "unfired_clay": [("minecraft:clay_ball", 9)],
+    "unfired_crude_brick_placed": [("unfired_brick", 1)],
+    "unfired_nether_brick_placed": [("nether_sludge", 1)],
 }
+
+# wet pottery shapes in 16ths (BTW UnfiredPotteryBlock bounds): from, to
+UNFIRED_BOXES = {
+    "unfired_vase": ((3, 0, 3), (13, 16, 13)),
+    "unfired_urn": ((5, 0, 5), (11, 10, 11)),
+    "unfired_mould": ((5, 0, 5), (11, 2, 11)),
+}
+# wet bricks lie along X or Z (shared with the crude brick, package brick)
+UNFIRED_BRICKS = {"unfired_crude_brick_placed", "unfired_nether_brick_placed"}
 
 NOTHING_PREFIX = "infested_"
 NOTHING = {"flaming_ladder", "milk_fluid", "chocolate_milk_fluid"}  # BTW LadderBlockFlaming and the milk puddles drop nothing

@@ -1,0 +1,40 @@
+{
+ "textures": {
+  "all": "btcf:block/nether_sludge",
+  "particle": "btcf:block/nether_sludge"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    2
+   ],
+   "to": [
+    11,
+    4,
+    14
+   ],
+   "faces": {
+    "down": {
+     "texture": "#all"
+    },
+    "up": {
+     "texture": "#all"
+    },
+    "north": {
+     "texture": "#all"
+    },
+    "south": {
+     "texture": "#all"
+    },
+    "west": {
+     "texture": "#all"
+    },
+    "east": {
+     "texture": "#all"
+    }
+   }
+  }
+ ]
+}

@@ -191,7 +191,7 @@ done	BTW Items	item.fcItemBreadDough.name	Bread Dough	farming-food
 wip	BTW Items	item.fcItemStraw.name	Straw	farming-food
 done	BTW Items	item.fcItemBrickUnfired.name	Wet Brick	building-aesthetic
 done	BTW Items	item.fcItemBrickCrudeUnfired.name	Wet Crude Brick	building-aesthetic
-wip	BTW Items	item.fcItemBrickNetherUnfired.name	Wet Nether Brick	nether-end-magic
+done	BTW Items	item.fcItemBrickNetherUnfired.name	Wet Nether Brick	nether-end-magic
 wip	BTW Items	item.fcItemChiselDiamond.name	Diamond Chisel	tools-weapons-armor
 done	BTW Items	item.fcItemShearsDiamond.name	Diamond Shears	tools-weapons-armor
 done	BTW Items	item.fcItemReedRoots.name	Sugar Cane Roots	farming-food

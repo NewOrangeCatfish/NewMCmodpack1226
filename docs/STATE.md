@@ -200,3 +200,7 @@ Infused wall skull, ender chest antenna inventories, soul sand pile with a spawn
 
 Flint and steel 1 in 4, falling netherrack outside the Nether, sugar cane in the End and slowdown, nether bricks drop loose blocks, blood wood log no campfire fuel, soulforge craft sound, ender chest explosion drops. 426 of 426 GameTests (ran). No `missing` End Game rows left in GAPS; open: unfired nether brick item. Details in `docs/threads/port-endgame.md`.
 Round 6 (cooking thread): vanilla sword blocking, bow pull scaled by status effects, 5 durability for chiselling a stump, stump logs left by every grown tree (`TreeFeatureMixin`, `btcf:*_stump`), BTW-box models for chewed logs and spikes (`tools/gen_log_models.py`). (ran) 16 mixin classes verified in the jar, all 405 GameTests passed. Looks of the new models need a playtest (unknown).
+
+## End Game sixth follow-up (endgame thread, 2026-12-19)
+
+Wet pottery system (package `pottery`): unfired clay block, crucible, planter, vase, urn, mould, wet brick, wet nether brick blocks with floor rule, shapes, drops and block states; wet brick items place them; turntable chain and kiln firing verified with real recipes. Flint and steel attempts startle animals within 6 blocks, netherrack needs an iron pickaxe to be dug quickly. 455 of 455 GameTests, build green (ran). Open: uncooked food blocks (subtypes 9 to 14). Details in `docs/threads/port-endgame.md`.
