@@ -527,7 +527,7 @@ PORTED_AS = {
     "btw.block.tileentity.CementTileEntity": ("CementBlock", "cement", "ported-differently", "dry time and spread distance are block state properties (dist, dry) of CementBlock"),
     "btw.block.tileentity.FiniteTorchTileEntity": ("FiniteTorch", "torch", "ported-differently", "two scheduled ticks (sputter, burn out) replace the burn counter; see torch/FiniteTorch"),
     "btw.block.tileentity.UnfiredBrickTileEntity": ("CrudeBrickBlockEntity", "brick"),
-    "btw.block.blocks.UnfiredPotteryBlock": ("UnfiredPotteryBlock", "pottery", "ported-differently", "one block per subtype (crucible, planter, vase, urn, mould, wet brick, wet nether brick) with BTW box shapes and plain box models; the uncooked food subtypes are not ported here"),
+    "btw.block.blocks.UnfiredPotteryBlock": ("UnfiredPotteryBlock", "pottery", "ported-differently", "one block per subtype (crucible, planter, vase, urn, mould, wet brick, wet nether brick) (and the uncooked cake, cookies, pie and bread) with BTW box shapes and element models"),
     "btw.item.blockitems.UnfiredPotteryBlockItem": ("PotteryRegistry", "pottery", "ported-differently", "every subtype is its own block item; the wet brick items place their block"),
     "btw.item.items.UnfiredNetherBrickItem": ("PotteryRegistry", "pottery"),
     "btw.inventory.container.WorkbenchContainer": ("PlacedRegistry", "machines", "ported-differently", "vanilla CraftingMenu serves the crafting table and the work stump"),

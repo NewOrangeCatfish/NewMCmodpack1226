@@ -62,16 +62,48 @@ FIXED = {
     "unfired_clay": [("minecraft:clay_ball", 9)],
     "unfired_crude_brick_placed": [("unfired_brick", 1)],
     "unfired_nether_brick_placed": [("nether_sludge", 1)],
+    # uncooked food drops its item (BTW UnfiredPotteryBlock.idDropped)
+    "uncooked_cake_block": [("unbaked_cake", 1)],
+    "uncooked_pumpkin_pie_block": [("unbaked_pumpkin_pie", 1)],
+    "uncooked_bread_block": [("bread_dough", 1)],
+    "uncooked_cookies_block": [("unbaked_cookies", 1)],
 }
 
-# wet pottery shapes in 16ths (BTW UnfiredPotteryBlock bounds): from, to
-UNFIRED_BOXES = {
-    "unfired_vase": ((3, 0, 3), (13, 16, 13)),
-    "unfired_urn": ((5, 0, 5), (11, 10, 11)),
-    "unfired_mould": ((5, 0, 5), (11, 2, 11)),
+# wet pottery and uncooked food models (BTW UnfiredPotteryBlock.renderBlock boxes, read; fractions of a block in the source).
+def _b(*f):
+    return tuple(round(v * 16, 3) for v in f)
+
+
+_CRUCIBLE = [_b(0.0625, 0, 0.0625, 0.1875, 1, 0.8125), _b(0.0625, 0, 0.8125, 0.8125, 1, 0.9375), _b(0.8125, 0, 0.1875, 0.9375, 1, 0.9375),
+             _b(0.1875, 0, 0.0625, 0.9375, 1, 0.1875), _b(0.1875, 0, 0.1875, 0.8125, 0.125, 0.8125), _b(0, 0.125, 0, 0.125, 0.875, 0.875),
+             _b(0, 0.125, 0.875, 0.875, 0.875, 1), _b(0.875, 0.125, 0.125, 1, 0.875, 1), _b(0.125, 0.125, 0, 1, 0.875, 0.125)]
+_PLANTER = [_b(0.125, 0, 0.125, 0.25, 0.6875, 0.75), _b(0.125, 0, 0.75, 0.75, 0.6875, 0.875), _b(0.75, 0, 0.25, 0.875, 0.6875, 0.875),
+            _b(0.25, 0, 0.125, 0.875, 0.6875, 0.25), _b(0.25, 0, 0.25, 0.75, 0.125, 0.75), _b(0, 0.6875, 0, 0.125, 1, 0.875),
+            _b(0, 0.6875, 0.875, 0.875, 1, 1), _b(0.875, 0.6875, 0.125, 1, 1, 1), _b(0.125, 0.6875, 0, 1, 1, 0.125)]
+_VASE = [_b(0.25, 0, 0.25, 0.75, 0.0625, 0.75), _b(0.1875, 0.0625, 0.1875, 0.8125, 0.4375, 0.8125), _b(0.25, 0.4375, 0.25, 0.75, 0.5, 0.75),
+         _b(0.375, 0.5, 0.375, 0.625, 0.9375, 0.625), _b(0.3125, 0.9375, 0.3125, 0.6875, 1, 0.6875)]
+_URN = [_b(0.375, 0, 0.375, 0.625, 0.0625, 0.625), _b(0.3125, 0.0625, 0.3125, 0.6875, 0.4375, 0.6875), _b(0.375, 0.4375, 0.375, 0.625, 0.5, 0.625),
+        _b(0.3125, 0.5, 0.3125, 0.6875, 0.5625, 0.6875), _b(0.375, 0.5625, 0.375, 0.625, 0.625, 0.625)]
+UNFIRED_ELEMENTS = {
+    "unfired_crucible": _CRUCIBLE, "unfired_planter": _PLANTER, "unfired_vase": _VASE, "unfired_urn": _URN,
+    "unfired_mould": [_b(0.3125, 0, 0.3125, 0.6875, 0.125, 0.6875)],
+    "uncooked_cake_block": [_b(0.0625, 0, 0.0625, 0.9375, 0.5, 0.9375)],
+    "uncooked_pumpkin_pie_block": [_b(0.125, 0, 0.125, 0.875, 0.25, 0.875)],
 }
-# wet bricks lie along X or Z (shared with the crude brick, package brick)
-UNFIRED_BRICKS = {"unfired_crude_brick_placed", "unfired_nether_brick_placed"}
+
+
+def _cookies(i_aligned):
+    ni, nk, sx, sz = (4, 2, 0.125, 0.375) if i_aligned else (2, 4, 0.375, 0.125)
+    return [_b(sx + a * 0.25 - 0.0625, 0, sz + k * 0.25 - 0.0625, sx + a * 0.25 + 0.0625, 0.0625, sz + k * 0.25 + 0.0625)
+            for a in range(ni) for k in range(nk)]
+
+
+# lying along X or Z: name -> (boxes along X, boxes along Z). Wet bricks and bread dough: 12 x 4 x 6 sixteenths.
+_BRICK_X, _BRICK_Z = [_b(0.125, 0, 0.3125, 0.875, 0.25, 0.6875)], [_b(0.3125, 0, 0.125, 0.6875, 0.25, 0.875)]
+UNFIRED_AXIS_ELEMENTS = {
+    "unfired_crude_brick_placed": (_BRICK_X, _BRICK_Z), "unfired_nether_brick_placed": (_BRICK_X, _BRICK_Z),
+    "uncooked_bread_block": (_BRICK_X, _BRICK_Z), "uncooked_cookies_block": (_cookies(True), _cookies(False)),
+}
 
 NOTHING_PREFIX = "infested_"
 NOTHING = {"flaming_ladder", "milk_fluid", "chocolate_milk_fluid", "charred_stump"}  # BTW LadderBlockFlaming and the milk puddles drop nothing

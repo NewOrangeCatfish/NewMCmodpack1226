@@ -7,7 +7,14 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "btcf:uncooked_pumpkin_pie_block"
+     "name": "btcf:unbaked_pumpkin_pie",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": 1,
+       "add": false
+      }
+     ]
     }
    ],
    "conditions": [

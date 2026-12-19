@@ -217,3 +217,7 @@ M4 missing classes 60 to 0 (PR 63, 68, 76, 77, 85, 95, 106 on dev): hamper, wick
 
 Round 7 (cooking thread): stump leftovers merged (PR 103: work stump per wood, charred stump, fire spread, hitboxes follow joins). Review for client/server separation: new `SideSeparationTest` (constant-pool scan of all classes, mixin client list, client-only event subscribers) passes on dev, packets and mixin lists read ok, no data errors in the GameTest server log. Real production server boot not done (EULA). (ran)
 
+
+## End Game seventh follow-up (endgame thread, 2026-12-19)
+
+Uncooked food blocks (cake, pie, bread, cookies) with items and shapes, hollow unfired crucible, planter, vase, urn models, `tools/gen_registry.py` no longer drops other generators' asset register rows or reorders the lang file. Details in `docs/threads/port-endgame.md`.
