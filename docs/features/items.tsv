@@ -180,10 +180,10 @@ done	BTW Items	item.fcItemMeatBurned.name	Burned Meat	farming-food
 done	BTW Items	item.fcItemChickenFeed.name	Chicken Feed	farming-food
 done	BTW Items	item.fcItemFishHookBone.name	Bone Fish Hook	farming-food
 done	BTW Items	item.fcItemCarvingBone.name	Unfinished Fish Hook	farming-food
-wip	BTW Items	item.fcItemBrickStone.stone.name	Stone Brick	building-aesthetic
-wip	BTW Items	item.fcItemBrickStone.deepslate.name	Deepslate Brick	building-aesthetic
-wip	BTW Items	item.fcItemBrickStone.blackstone.name	Blackstone Brick	building-aesthetic
-wip	BTW Items	item.fcItemBrickWhiteStone.name	White Stone Brick	building-aesthetic
+done	BTW Items	item.fcItemBrickStone.stone.name	Stone Brick	building-aesthetic
+done	BTW Items	item.fcItemBrickStone.deepslate.name	Deepslate Brick	building-aesthetic
+done	BTW Items	item.fcItemBrickStone.blackstone.name	Blackstone Brick	building-aesthetic
+done	BTW Items	item.fcItemBrickWhiteStone.name	White Stone Brick	building-aesthetic
 done	BTW Items	item.fcItemWickerWeaving.name	Wicker Weaving	other
 wip	BTW Items	item.fcItemWheat.name	Wheat	farming-food
 needs-playtest	BTW Items	item.fcItemWheatSeeds.name	Wheat Seeds	farming-food
