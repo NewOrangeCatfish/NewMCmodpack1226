@@ -15,6 +15,7 @@ public final class FloraSetup {
         BtcfBlocks.overrideFactory("spruce_sapling", p -> new BtcfSaplingBlock(p, new SpruceTreeGrower()));
         BtcfBlocks.overrideFactory("birch_sapling", p -> new BtcfSaplingBlock(p, new BirchTreeGrower()));
         BtcfBlocks.overrideFactory("jungle_sapling", p -> new BtcfSaplingBlock(p, new JungleTreeGrower()));
+        BtcfBlocks.overrideFactory("loose_sparse_grass", LooseSparseGrassBlock::new);
         BtcfBlocks.overrideFactory("flaming_ladder", FlamingLadderBlock::new);
         BtcfBlocks.overrideFactory("finite_burning_torch", io.github.neworangecatfish.btcf.torch.FiniteTorchBlock::new);
         BtcfBlocks.overrideWallFactory("finite_burning_torch", io.github.neworangecatfish.btcf.torch.FiniteWallTorchBlock::new);
