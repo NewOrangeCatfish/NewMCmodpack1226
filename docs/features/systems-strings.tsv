@@ -23,13 +23,13 @@ done	Chat Messages	message.windMill.placementObstructed	Windmill placement is ob
 done	Chat Messages	message.windMill.notEnoughRoom	Not enough room to place a Windmill (They are friggin HUGE!)
 done	Chat Messages	item.fcItemWindMillVertical.tooFewAxles	Too few vertical Axles in column to place a Vertical Windmill here
 done	Chat Messages	tile.beacon.playerBound	You have been bound to this beacon
-missing	Chat Messages	tile.beacon.invalid	Your respawn location was invalid
+ported-differently	Chat Messages	tile.beacon.invalid	Your respawn location was invalid
 done	Chat Messages	tile.beacon.notPresent	The beacon to which you were bound is no longer present
 done	Chat Messages	tile.beacon.tooFar	The beacon to which you are bound was too far away
 done	Chat Messages	tile.beacon.obstructed	The beacon to which you are bound was obstructed
 done	Chat Messages	tile.beacon.wrongDimension	The beacon to which you were bound was in a different dimension
-missing	Chat Messages	tile.beacon.unbound	The connection to your beacon has been severed
-missing	Chat Messages	tile.beacon.unknown	Your respawn failed for an unknown reason
+ported-differently	Chat Messages	tile.beacon.unbound	The connection to your beacon has been severed
+ported-differently	Chat Messages	tile.beacon.unknown	Your respawn failed for an unknown reason
 done	Chat Messages	tile.bed.sleepImpossible	You are too troubled to rest here
 done	Chat Messages	tile.fcBlockHandCrank.playerExhausted	You're too exhausted for manual labor
 missing	Chat Messages	item.enchantedBook.languageUnfamiliar	The language of this text is unfamiliar to you
@@ -88,8 +88,8 @@ ported-differently	Menu strings	selectWorld.gameMode.survivalClassic	Survival
 ported-differently	Menu strings	selectWorld.gameMode.survivalClassic.line1	Standard vanilla survival.
 ported-differently	Menu strings	selectWorld.gameMode.survivalClassic.line2	Respawn at the world spawn
 ported-differently	Menu strings	selectWorld.gameMode.survivalClassic.line3	point when you die.
-missing	Menu strings	deathScreen.respawnRandomly	Respawn Randomly
-missing	Menu strings	deathScreen.respawnNearby	Respawn Nearby
+done	Menu strings	deathScreen.respawnRandomly	Respawn Randomly
+done	Menu strings	deathScreen.respawnNearby	Respawn Nearby
 done	Menu strings	options.lock_difficulty	Lock World Difficulty
 done	Menu strings	options.lock_difficulty.warning	Are you sure you want to lock the difficulty of this world? You will never be able to change it again.
 done	Menu strings	options.borderlessFullscreen	Borderless Fullscreen

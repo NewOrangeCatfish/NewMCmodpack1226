@@ -43,4 +43,39 @@ public class ArmorWeightGameTests {
         h.assertTrue(!BedRules.refuses(h.getLevel()), "beds work in the overworld");
         h.succeed();
     }
+
+    /** Heavy armor (weight above 10) sinks in water; a bare or light player is left alone. */
+    @GameTest(batch = "armorweight", template = "power_arena")
+    public static void weightedPlayerCannotRiseInWater(GameTestHelper h) {
+        Player p = h.makeMockPlayer();
+        p.setDeltaMovement(0, 0.2, 0);
+        h.assertTrue(!io.github.neworangecatfish.btcf.player.WeightedSwimming.apply(p, true), "bare player is not touched");
+        p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(BtcfItems.get("plate_breastplate"))); // weight 14, above 10
+        p.setDeltaMovement(0, 0.2, 0);
+        h.assertTrue(!io.github.neworangecatfish.btcf.player.WeightedSwimming.apply(p, false), "out of water nothing happens");
+        h.assertTrue(io.github.neworangecatfish.btcf.player.WeightedSwimming.apply(p, true), "weighted player in water sinks");
+        h.assertTrue(p.getDeltaMovement().y <= io.github.neworangecatfish.btcf.player.WeightedSwimming.SINK_SPEED + 1e-9,
+                "no upward speed, got " + p.getDeltaMovement().y);
+        p.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
+        p.setItemSlot(EquipmentSlot.FEET, new ItemStack(BtcfItems.get("plate_boots"))); // weight 8, not above 10
+        p.setDeltaMovement(0, 0.2, 0);
+        h.assertTrue(!io.github.neworangecatfish.btcf.player.WeightedSwimming.apply(p, true), "light armor swims");
+        h.succeed();
+    }
+
+    /** The jump and block break exhaustion BTW adds goes through the armor hunger cost too. */
+    @GameTest(batch = "armorweight", template = "power_arena")
+    public static void plateArmorMultipliesJumpExhaustionToo(GameTestHelper h) {
+        Player p = h.makeMockPlayer();
+        p.getAbilities().invulnerable = false;
+        p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(BtcfItems.get("plate_helmet")));
+        p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(BtcfItems.get("plate_breastplate")));
+        p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(BtcfItems.get("plate_leggings")));
+        p.setItemSlot(EquipmentSlot.FEET, new ItemStack(BtcfItems.get("plate_boots")));
+        p.getFoodData().setExhaustion(0f);
+        p.causeFoodExhaustion(0.15F); // what PlayerRules.jump adds on top of vanilla's 0.05
+        float got = p.getFoodData().getExhaustionLevel();
+        h.assertTrue(Math.abs(got - 0.30F) < 1e-4, "0.15 doubled, got " + got);
+        h.succeed();
+    }
 }
