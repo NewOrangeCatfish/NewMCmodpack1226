@@ -1,11 +1,15 @@
 package io.github.neworangecatfish.btcf.player;
 
 import io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode;
+import io.github.neworangecatfish.btcf.core.food.FoodTable;
 import io.github.neworangecatfish.btcf.core.hunger.HungerModel;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
+import io.github.neworangecatfish.btcf.food.FoodRules;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.level.GameRules;
 
@@ -15,9 +19,6 @@ import net.minecraft.world.level.GameRules;
  * food level they see is the BTW level divided by 3 (rounded up). State lives in {@link BtcfPlayerData}.
  */
 public class BtcfFoodData extends FoodData {
-    /** Vanilla item saturation modifiers are on a 0.6-ish scale; BTW's per-item values (E4 data) are not mapped yet. */
-    private static final float VANILLA_SATURATION_SCALE = 2.0f;
-
     private final BtcfPlayerData data;
     private int lastFoodLevel = 20;
 
@@ -30,9 +31,24 @@ public class BtcfFoodData extends FoodData {
         return data.hunger;
     }
 
+    /**
+     * Foods with a BTW value (every BTW food, and the vanilla foods BTW redefines) use their own points and
+     * saturation; any other food (other mods, vanilla foods BTW has no entry for) gives vanilla nutrition times 3
+     * points and its own saturation modifier. Saturation only comes from food that does not fit (see HungerModel.eat).
+     */
+    @Override
+    public void eat(Item item, ItemStack stack) {
+        FoodTable.Food f = FoodRules.lookup(item);
+        if (f != null) {
+            data.hunger.eat(f.points(), f.saturation());
+            return;
+        }
+        super.eat(item, stack);
+    }
+
     @Override
     public void eat(int nutrition, float saturationModifier) {
-        data.hunger.eat(nutrition * HungerModel.POINTS_PER_SHANK, saturationModifier * VANILLA_SATURATION_SCALE);
+        data.hunger.eat(FoodTable.fallbackPoints(nutrition), saturationModifier);
     }
 
     @Override
