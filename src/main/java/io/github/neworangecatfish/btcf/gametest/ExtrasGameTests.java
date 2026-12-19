@@ -222,4 +222,39 @@ public class ExtrasGameTests {
             h.succeed();
         });
     }
+
+    @GameTest(template = "arena")
+    public static void canvasHangsOnAWallAndDropsItself(GameTestHelper h) {
+        for (int x = 0; x <= 6; x++) for (int y = 0; y <= 6; y++) h.setBlock(new BlockPos(x, y, 6), Blocks.STONE);
+        Player p = h.makeMockPlayer();
+        var item = BtcfItems.get("canvas");
+        h.assertTrue(item instanceof io.github.neworangecatfish.btcf.canvas.CanvasItem, "canvas item class");
+        // the top of a block takes no canvas
+        ItemStack stack = new ItemStack(item, 2);
+        p.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        BlockPos wall = h.absolutePos(new BlockPos(3, 3, 6));
+        var top = new UseOnContext(p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(wall), Direction.UP, wall, false));
+        h.assertTrue(!stack.useOn(top).consumesAction(), "not on the top of a block");
+        var side = new UseOnContext(p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(wall), Direction.NORTH, wall, false));
+        h.assertTrue(stack.useOn(side).consumesAction(), "hangs on the side of a wall");
+        h.assertTrue(stack.getCount() == 1, "one canvas used");
+        var canvases = h.getLevel().getEntitiesOfClass(io.github.neworangecatfish.btcf.canvas.CanvasEntity.class,
+                new net.minecraft.world.phys.AABB(wall).inflate(8));
+        h.assertTrue(canvases.size() == 1, "one canvas entity, got " + canvases.size());
+        var canvas = canvases.get(0);
+        h.assertTrue(canvas.getDirection() == Direction.NORTH, "faces north");
+        h.assertTrue(canvas.getWidth() >= 48 && canvas.getHeight() >= 48, "one of BTW's pictures: " + canvas.getWidth() + "x" + canvas.getHeight());
+        // breaking it drops the canvas item
+        canvas.dropItem(null);
+        var drops = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(wall).inflate(8));
+        h.assertTrue(drops.stream().anyMatch(e -> e.getItem().is(item)), "the canvas item drops");
+        canvas.discard();
+        drops.forEach(net.minecraft.world.entity.Entity::discard);
+        // too small a wall: no picture fits, nothing is hung
+        for (int x = 0; x <= 6; x++) for (int y = 0; y <= 6; y++) h.setBlock(new BlockPos(x, y, 6), x == 3 && y == 3 ? Blocks.STONE : Blocks.AIR);
+        ItemStack again = new ItemStack(item);
+        p.setItemInHand(InteractionHand.MAIN_HAND, again);
+        h.assertTrue(!again.useOn(side).consumesAction() && again.getCount() == 1, "no room for any picture on a one block wall");
+        h.succeed();
+    }
 }

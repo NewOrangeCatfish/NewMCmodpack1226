@@ -22,8 +22,8 @@ BAD_BREAK = {
     # stone
     "white_stone_block": [("white_stone", 5), ("gravel_pile", 1)],            # (read) 5 white stone, gravel count inferred
     "mossy_white_cobble": [("white_stone", 6)],                               # (read) x6
-    # (read) MossyCobblestoneBlock drops 6 stone pieces per strata; the mid strata piece id is inferred
-    "mossy_cobbled_deepslate": [("stone_piece", 6)], "deep_strata_mossy_cobblestone": [("deep_strata_stone_piece", 6)],
+    # (read) MossyCobblestoneBlock drops 6 stone pieces per strata; BTW piece = stone item with strata damage, mid strata = deepslate_piece (idmap)
+    "mossy_cobbled_deepslate": [("deepslate_piece", 6)], "deep_strata_mossy_cobblestone": [("deep_strata_stone_piece", 6)],
     "white_stone_slab": [("loose_white_cobble_slab", 1)],                      # (inferred) count
     "cobblestone_slab": [("loose_cobblestone_slab", 1)], "stone_slab": [("loose_cobblestone_slab", 1)],
     "stone_brick_slab": [("loose_stone_brick_slab", 1)],

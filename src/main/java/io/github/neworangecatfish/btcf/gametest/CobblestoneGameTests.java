@@ -59,7 +59,7 @@ public class CobblestoneGameTests {
         h.assertTrue(drops(h, Blocks.MOSSY_COBBLESTONE, stone).equals(Map.of("btcf:stone_piece", 6)), "stone pickaxe: " + drops(h, Blocks.MOSSY_COBBLESTONE, stone));
         var mid = btcf("mossy_cobbled_deepslate");
         h.assertTrue(drops(h, mid, iron).equals(Map.of("btcf:mossy_cobbled_deepslate", 1)), "mid iron: " + drops(h, mid, iron));
-        h.assertTrue(drops(h, mid, new ItemStack(Items.WOODEN_PICKAXE)).equals(Map.of("btcf:stone_piece", 6)), "mid wood: " + drops(h, mid, new ItemStack(Items.WOODEN_PICKAXE)));
+        h.assertTrue(drops(h, mid, new ItemStack(Items.WOODEN_PICKAXE)).equals(Map.of("btcf:deepslate_piece", 6)), "mid wood: " + drops(h, mid, new ItemStack(Items.WOODEN_PICKAXE)));
         var deep = btcf("deep_strata_mossy_cobblestone");
         h.assertTrue(drops(h, deep, new ItemStack(Items.WOODEN_PICKAXE)).equals(Map.of("btcf:deep_strata_stone_piece", 6)), "deep wood: " + drops(h, deep, new ItemStack(Items.WOODEN_PICKAXE)));
         h.succeed();
