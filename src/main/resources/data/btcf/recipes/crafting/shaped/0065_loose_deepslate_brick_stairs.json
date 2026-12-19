@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:deepslate_brick_piece"
+  }
+ },
+ "result": {
+  "item": "btcf:loose_deepslate_brick_stairs",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneBrickRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_brick_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_deepslate_brick_stairs"
+  }
+ ]
+}

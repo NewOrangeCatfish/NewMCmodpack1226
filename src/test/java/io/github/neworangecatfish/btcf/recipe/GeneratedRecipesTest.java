@@ -307,7 +307,7 @@ class GeneratedRecipesTest {
         }
     }
 
-    /** Decision 4: the middle strata layer is vanilla deepslate; no recipe may name a btcf mid-strata block. */
+    /** Decision 4: the middle strata layer is vanilla deepslate; no recipe may name a btcf mid-strata block, and none is dropped. */
     @Test
     void noRecipeNamesAMidStrataBlock() throws IOException {
         JsonObject m = manifest();
@@ -322,6 +322,6 @@ class GeneratedRecipesTest {
                 }
             }
         }
-        assertEquals(54, skipped, "recipes dropped because they need a mid-strata block with no deepslate equivalent");
+        assertEquals(0, skipped, "every mid-strata recipe maps to a vanilla deepslate block or a btcf deepslate block");
     }
 }
