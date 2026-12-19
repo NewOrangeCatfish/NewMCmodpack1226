@@ -74,7 +74,7 @@ UNFIRED_BOXES = {
 UNFIRED_BRICKS = {"unfired_crude_brick_placed", "unfired_nether_brick_placed"}
 
 NOTHING_PREFIX = "infested_"
-NOTHING = {"flaming_ladder", "milk_fluid", "chocolate_milk_fluid", "charred_stump"}  # BTW LadderBlockFlaming and the milk puddles drop nothing
+NOTHING = {"flaming_ladder", "milk_fluid", "chocolate_milk_fluid", "charred_stump", "nether_groth"}  # BTW LadderBlockFlaming, the milk puddles, charred stumps and Groth drop nothing
 
 
 def bad_break_for(name, spec):

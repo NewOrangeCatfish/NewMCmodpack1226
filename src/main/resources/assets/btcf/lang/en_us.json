@@ -853,6 +853,7 @@
  "block.btcf.yellow_candle": "Yellow Candle",
  "block.btcf.yellow_vase": "Yellow Vase",
  "block.btcf.yellow_wool_slab": "Yellow Wool Slab",
+ "btcf.stake_string.length": "Sounds like %s.",
  "chat.type.global": "[Global] <%s> %s",
  "command.serverLoc.current": "Current Location",
  "command.serverLoc.usage": "/loc",

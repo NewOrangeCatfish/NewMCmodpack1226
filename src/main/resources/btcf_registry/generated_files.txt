@@ -887,6 +887,14 @@ src/main/resources/assets/btcf/models/block/nether_brick_siding.json
 src/main/resources/assets/btcf/models/block/nether_brick_table.json
 src/main/resources/assets/btcf/models/block/nether_brick_wall.json
 src/main/resources/assets/btcf/models/block/nether_groth.json
+src/main/resources/assets/btcf/models/block/nether_groth_h0.json
+src/main/resources/assets/btcf/models/block/nether_groth_h1.json
+src/main/resources/assets/btcf/models/block/nether_groth_h2.json
+src/main/resources/assets/btcf/models/block/nether_groth_h3.json
+src/main/resources/assets/btcf/models/block/nether_groth_h4.json
+src/main/resources/assets/btcf/models/block/nether_groth_h5.json
+src/main/resources/assets/btcf/models/block/nether_groth_h6.json
+src/main/resources/assets/btcf/models/block/nether_groth_h7.json
 src/main/resources/assets/btcf/models/block/nether_sludge_block.json
 src/main/resources/assets/btcf/models/block/nethercoal_block.json
 src/main/resources/assets/btcf/models/block/netherrack_with_growth.json
@@ -2189,6 +2197,7 @@ src/main/resources/assets/btcf/textures/block/mycelium_slab.png
 src/main/resources/assets/btcf/textures/block/nether_groth.png
 src/main/resources/assets/btcf/textures/block/nether_groth_bottom.png
 src/main/resources/assets/btcf/textures/block/nether_groth_top.png
+src/main/resources/assets/btcf/textures/block/nether_groth_top_mature.png
 src/main/resources/assets/btcf/textures/block/nether_sludge.png
 src/main/resources/assets/btcf/textures/block/nether_torch.png
 src/main/resources/assets/btcf/textures/block/nether_torch_lit.png

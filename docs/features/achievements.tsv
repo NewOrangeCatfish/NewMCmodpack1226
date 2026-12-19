@@ -96,8 +96,8 @@ done	Automation Tab	achievement.btw.craft_piston	Pushover	Obtain a Piston
 needs-playtest	Automation Tab	achievement.btw.make_packed_earth	Solid Floating Dirt!	Use a Piston to pack 2 Loose Dirt Blocks into a Packed Earth Block
 needs-playtest	Automation Tab	achievement.btw.use_piston_shovel	Shoveling It In	Use a Piston Shovel to pick up a block
 done	Automation Tab	achievement.btw.craft_nether_plant	It's... Alive!	Create new life
-wip	Automation Tab	achievement.btw.fertilize_nether_plant	Nourishing Souls	Fertilize your new creation with a Soul Urn
-wip	Automation Tab	achievement.btw.anger_pigmen_with_plants	It Stinks and They Don't Like It	Anger a zombie pigman by planting Nether Groth or Blood Wood
+needs-playtest	Automation Tab	achievement.btw.fertilize_nether_plant	Nourishing Souls	Fertilize your new creation with a Soul Urn
+needs-playtest	Automation Tab	achievement.btw.anger_pigmen_with_plants	It Stinks and They Don't Like It	Anger a zombie pigman by planting Nether Groth or Blood Wood
 needs-playtest	Automation Tab	achievement.btw.cure_villager	Zombie Doctor	Put the soul back into a Zombie Villager
 needs-playtest	Automation Tab	achievement.btw.traded_with_butcher	Apprentice Butcher	Trade with a Butcher
 needs-playtest	Automation Tab	achievement.btw.max_level_butcher	Master Butcher	Get a Butcher to the maximum level
