@@ -24,15 +24,18 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public class WorkStumpBlock extends Block {
     public static final BooleanProperty FINISHED = BooleanProperty.create("finished");
+    /** Index into {@link LogChewing#WOODS}: oak, spruce, birch, jungle (BTW keeps it in the low metadata bits). */
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty WOOD =
+            net.minecraft.world.level.block.state.properties.IntegerProperty.create("wood", 0, 3);
 
     public WorkStumpBlock(Properties p) {
         super(p);
-        registerDefaultState(stateDefinition.any().setValue(FINISHED, true));
+        registerDefaultState(stateDefinition.any().setValue(FINISHED, true).setValue(WOOD, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(FINISHED);
+        b.add(FINISHED, WOOD);
     }
 
     @Override
@@ -56,5 +59,15 @@ public class WorkStumpBlock extends Block {
                 return player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64.0;
             }
         }, Component.translatable("container.crafting"));
+    }
+
+    @Override
+    public int getFlammability(BlockState s, BlockGetter level, BlockPos pos, net.minecraft.core.Direction face) {
+        return 5;
+    }
+
+    @Override
+    public int getFireSpreadSpeed(BlockState s, BlockGetter level, BlockPos pos, net.minecraft.core.Direction face) {
+        return 5;
     }
 }
