@@ -63,6 +63,62 @@
    "apply": {
     "model": "btcf:block/flowering_carrot_crop_7"
    }
+  },
+  {
+   "when": {
+    "weeds": "1"
+   },
+   "apply": {
+    "model": "btcf:block/weeds_1"
+   }
+  },
+  {
+   "when": {
+    "weeds": "2"
+   },
+   "apply": {
+    "model": "btcf:block/weeds_2"
+   }
+  },
+  {
+   "when": {
+    "weeds": "3"
+   },
+   "apply": {
+    "model": "btcf:block/weeds_3"
+   }
+  },
+  {
+   "when": {
+    "weeds": "4"
+   },
+   "apply": {
+    "model": "btcf:block/weeds_4"
+   }
+  },
+  {
+   "when": {
+    "weeds": "5"
+   },
+   "apply": {
+    "model": "btcf:block/weeds_5"
+   }
+  },
+  {
+   "when": {
+    "weeds": "6"
+   },
+   "apply": {
+    "model": "btcf:block/weeds_6"
+   }
+  },
+  {
+   "when": {
+    "weeds": "7"
+   },
+   "apply": {
+    "model": "btcf:block/weeds_7"
+   }
   }
  ]
 }
