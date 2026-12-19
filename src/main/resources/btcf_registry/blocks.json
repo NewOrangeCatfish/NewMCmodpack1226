@@ -60,7 +60,7 @@
   "midStrataStoneBrickStairs",
   "midStrataStoneStairs"
  ],
- "count": 452,
+ "count": 440,
  "blocks": [
   {
    "name": "sand_and_gravel_slab",
@@ -979,29 +979,6 @@
    "texture_resolved": "btcf:block/soulforged_steel_block"
   },
   {
-   "name": "glowing_detector_logic",
-   "bw": "glowingDetectorLogic",
-   "id16": 210,
-   "kind": "machine",
-   "hardness": 0.0,
-   "resistance": 0.0,
-   "light": 15,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": null,
-   "chisel": false,
-   "level": null,
-   "random_ticks": true,
-   "display": "Glowing Detector Logic",
-   "tab": null,
-   "hidden": true,
-   "flammable": null,
-   "drops_todo": false,
-   "texture_resolved": "minecraft:block/redstone_lamp_on"
-  },
-  {
    "name": "blood_wood_leaves",
    "bw": "bloodWoodLeaves",
    "id16": 211,
@@ -1130,167 +1107,6 @@
    "texture_resolved": "btcf:block/mining_charge"
   },
   {
-   "name": "buddy_block",
-   "bw": "buddyBlock",
-   "id16": 218,
-   "kind": "machine",
-   "hardness": 3.5,
-   "resistance": 3.5,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": null,
-   "chisel": false,
-   "level": null,
-   "random_ticks": true,
-   "display": "Buddy Block",
-   "tab": "mechanical",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": false,
-   "texture_resolved": "btcf:block/buddy_block"
-  },
-  {
-   "name": "light_block_off",
-   "bw": "lightBlockOff",
-   "id16": 222,
-   "kind": "full",
-   "hardness": 0.4,
-   "resistance": 0.4,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "GLASS"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": true,
-   "display": "Light Block",
-   "tab": "mechanical",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": false,
-   "texture_resolved": "btcf:block/light_block"
-  },
-  {
-   "name": "light_block_on",
-   "bw": "lightBlockOn",
-   "id16": 223,
-   "kind": "full",
-   "hardness": 0.4,
-   "resistance": 0.4,
-   "light": 15,
-   "opaque": true,
-   "sound": {
-    "vanilla": "GLASS"
-   },
-   "tool": "pickaxe",
-   "chisel": false,
-   "level": null,
-   "random_ticks": true,
-   "display": "Light Block",
-   "tab": null,
-   "hidden": true,
-   "flammable": null,
-   "drops_todo": false,
-   "texture_resolved": "btcf:block/light_block_lit"
-  },
-  {
-   "name": "hopper",
-   "bw": "hopper",
-   "id16": 225,
-   "kind": "machine",
-   "hardness": 2.0,
-   "resistance": 2.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "WOOD"
-   },
-   "tool": "axe",
-   "chisel": false,
-   "level": 2,
-   "random_ticks": true,
-   "display": "Hopper",
-   "tab": "mechanical",
-   "hidden": false,
-   "flammable": [
-    5,
-    20
-   ],
-   "drops_todo": true,
-   "bad_break": [
-    {
-     "item": "minecraft:stick",
-     "count": 2
-    },
-    {
-     "item": "saw_dust",
-     "count": 2
-    },
-    {
-     "item": "gear",
-     "count": 1
-    }
-   ],
-   "texture_resolved": "btcf:block/hopper"
-  },
-  {
-   "name": "saw",
-   "bw": "saw",
-   "id16": 226,
-   "kind": "machine",
-   "hardness": 2.0,
-   "resistance": 2.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "WOOD"
-   },
-   "tool": "axe",
-   "chisel": false,
-   "level": 2,
-   "random_ticks": true,
-   "display": "Saw",
-   "tab": "mechanical",
-   "hidden": false,
-   "flammable": [
-    5,
-    20
-   ],
-   "drops_todo": true,
-   "bad_break": [
-    {
-     "item": "gear",
-     "count": 1
-    },
-    {
-     "item": "minecraft:stick",
-     "count": 2
-    },
-    {
-     "item": "saw_dust",
-     "count": 3
-    },
-    {
-     "item": "minecraft:iron_ingot",
-     "count": 2
-    },
-    {
-     "item": "iron_nugget",
-     "count": 4
-    },
-    {
-     "item": "leather_strap",
-     "count": 3
-    }
-   ],
-   "texture_resolved": "btcf:block/saw"
-  },
-  {
    "name": "cement",
    "bw": "cement",
    "id16": 228,
@@ -1360,29 +1176,6 @@
    "flammable": null,
    "drops_todo": false,
    "texture_resolved": "btcf:block/placeholder"
-  },
-  {
-   "name": "block_dispenser",
-   "bw": "blockDispenser",
-   "id16": 233,
-   "kind": "machine",
-   "hardness": 3.5,
-   "resistance": 3.5,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": null,
-   "chisel": false,
-   "level": null,
-   "random_ticks": true,
-   "display": "Block Dispenser",
-   "tab": "mechanical",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": false,
-   "texture_resolved": "btcf:block/block_dispenser"
   },
   {
    "name": "wooden_detector_rail",
@@ -1463,75 +1256,6 @@
    "texture_resolved": "btcf:block/companion_cube"
   },
   {
-   "name": "detector_block",
-   "bw": "detectorBlock",
-   "id16": 238,
-   "kind": "machine",
-   "hardness": 3.5,
-   "resistance": 3.5,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": null,
-   "chisel": false,
-   "level": null,
-   "random_ticks": true,
-   "display": "Detector Block",
-   "tab": "mechanical",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": false,
-   "texture_resolved": "btcf:block/detector_block"
-  },
-  {
-   "name": "detector_logic",
-   "bw": "detectorLogic",
-   "id16": 239,
-   "kind": "machine",
-   "hardness": 0.0,
-   "resistance": 0.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": null,
-   "chisel": false,
-   "level": null,
-   "random_ticks": true,
-   "display": "Detector Logic",
-   "tab": null,
-   "hidden": true,
-   "flammable": null,
-   "drops_todo": false,
-   "texture_resolved": "minecraft:block/stone"
-  },
-  {
-   "name": "lens",
-   "bw": "lens",
-   "id16": 240,
-   "kind": "machine",
-   "hardness": 3.5,
-   "resistance": 3.5,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": null,
-   "chisel": false,
-   "level": null,
-   "random_ticks": true,
-   "display": "Lens",
-   "tab": "mechanical",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": false,
-   "texture_resolved": "btcf:block/lens"
-  },
-  {
    "name": "hemp_crop",
    "bw": "hempCrop",
    "id16": 241,
@@ -1558,29 +1282,6 @@
    "texture_resolved": "btcf:block/hemp_7"
   },
   {
-   "name": "millstone",
-   "bw": "millstone",
-   "id16": 243,
-   "kind": "machine",
-   "hardness": 3.5,
-   "resistance": 3.5,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": null,
-   "chisel": false,
-   "level": null,
-   "random_ticks": true,
-   "display": "Millstone",
-   "tab": "mechanical",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "texture_resolved": "btcf:block/millstone"
-  },
-  {
    "name": "legacy_stone_and_oak_siding",
    "bw": "legacyStoneAndOakSiding",
    "id16": 246,
@@ -1602,29 +1303,6 @@
    "flammable": null,
    "drops_todo": false,
    "texture_resolved": "btcf:block/placeholder"
-  },
-  {
-   "name": "turntable",
-   "bw": "turntable",
-   "id16": 249,
-   "kind": "machine",
-   "hardness": 2.0,
-   "resistance": 2.0,
-   "light": 0,
-   "opaque": true,
-   "sound": {
-    "vanilla": "STONE"
-   },
-   "tool": null,
-   "chisel": false,
-   "level": null,
-   "random_ticks": false,
-   "display": "Turntable",
-   "tab": "mechanical",
-   "hidden": false,
-   "flammable": null,
-   "drops_todo": true,
-   "texture_resolved": "btcf:block/turntable"
   },
   {
    "name": "unfired_pottery",

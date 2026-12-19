@@ -7,6 +7,7 @@ import io.github.neworangecatfish.btcf.endgame.EndgameRegistry;
 import io.github.neworangecatfish.btcf.storage.StorageRegistry;
 import io.github.neworangecatfish.btcf.net.BtcfNetwork;
 import io.github.neworangecatfish.btcf.heat.HeatRegistry;
+import io.github.neworangecatfish.btcf.machine.MachineRegistry;
 import io.github.neworangecatfish.btcf.mob.BtcfMobs;
 import io.github.neworangecatfish.btcf.power.PowerRegistry;
 import io.github.neworangecatfish.btcf.registry.BtcfRegistries;
@@ -35,6 +36,7 @@ public class BtcfMod {
         HeatRegistry.register(bus);
         BtcfMobs.register(bus);
         BtcfVillagers.register(bus);
+        MachineRegistry.register(bus);
         LOGGER.info("{} loaded", BtcfInfo.MOD_ID);
     }
 }
