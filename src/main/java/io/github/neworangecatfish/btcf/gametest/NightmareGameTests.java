@@ -487,4 +487,20 @@ public class NightmareGameTests {
                 level, net.minecraft.world.entity.MobSpawnType.NATURAL, p, level.getRandom()), "blood zombie spawn rule is closed while Nightmare is off");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void skeletonSpeedGrowsWithTheStage(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.witherSwapEnabled = false;
+            NightmareState.force(NightmareStage.POST_DRAGON, false, false);
+            Mob sk = helper.spawnWithNoFreeWill(EntityType.SKELETON, POS);
+            near(helper, 0.305, sk.getAttributeValue(Attributes.MOVEMENT_SPEED), "skeleton speed at stage 3");
+            Mob ws = helper.spawnWithNoFreeWill(EntityType.WITHER_SKELETON, POS);
+            near(helper, 0.3, ws.getAttributeValue(Attributes.MOVEMENT_SPEED), "wither skeleton speed");
+        } finally {
+            off();
+        }
+        helper.succeed();
+    }
 }

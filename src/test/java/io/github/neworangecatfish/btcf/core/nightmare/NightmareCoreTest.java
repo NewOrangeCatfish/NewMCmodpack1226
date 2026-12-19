@@ -194,4 +194,13 @@ class NightmareCoreTest {
         assertEquals(50, NightmareRules.fireballCooldown(0));
         assertEquals(79, NightmareRules.fireballCooldown(29));
     }
+
+    @Test
+    void skeletonSpeedAndSpread() {
+        assertEquals(0.29, MobScaling.skeletonSpeed(0, false), 1e-9);
+        assertEquals(0.305, MobScaling.skeletonSpeed(3, false), 1e-9);
+        assertEquals(0.3, MobScaling.skeletonSpeed(2, true), 1e-9);
+        assertEquals(8.0F, MobScaling.arrowSpread(0), 1e-6);
+        assertEquals(2.0F, MobScaling.arrowSpread(3), 1e-6);
+    }
 }
