@@ -37,6 +37,10 @@ public final class NightmareMobs {
         if (mob instanceof ZombifiedPiglin) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.pigmanHealth(p));
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.pigmanDamage(p));
+        } else if (mob instanceof io.github.neworangecatfish.btcf.mob.ShadowZombie) {
+            set(mob, Attributes.MAX_HEALTH, MobScaling.shadowZombieHealth(p, bm));
+            set(mob, Attributes.ATTACK_DAMAGE, MobScaling.shadowZombieDamage(p));
+            set(mob, Attributes.MOVEMENT_SPEED, MobScaling.shadowZombieSpeed(bm));
         } else if (mob instanceof io.github.neworangecatfish.btcf.mob.BloodZombie) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.bloodZombieHealth(p));
         } else if (mob instanceof Zombie) {

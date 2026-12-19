@@ -251,4 +251,16 @@ class NightmareCoreTest {
         assertEquals(13, MobScaling.stagedXp(12, 1));
         assertEquals(40, MobScaling.stagedXp(40, 0));
     }
+
+    @Test
+    void shadowZombieNumbers() {
+        assertEquals(26.0, MobScaling.shadowZombieHealth(0, false), 1e-9);
+        assertEquals(41.0, MobScaling.shadowZombieHealth(3, false), 1e-9);
+        assertEquals(52.0, MobScaling.shadowZombieHealth(3, true), 1e-9);
+        assertEquals(10.0, MobScaling.shadowZombieDamage(3), 1e-9);
+        assertEquals(0.29, MobScaling.shadowZombieSpeed(true), 1e-9);
+        assertEquals(1600.0, MobScaling.shadowTeleportRangeSq(true), 1e-9);
+        assertEquals(21, MobScaling.shadowTeleportCooldown(false, 0));
+        assertEquals(30, MobScaling.shadowTeleportCooldown(true, 19));
+    }
 }

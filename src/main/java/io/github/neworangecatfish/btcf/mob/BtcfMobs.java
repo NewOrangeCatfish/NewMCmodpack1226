@@ -39,6 +39,8 @@ public final class BtcfMobs {
             () -> EntityType.Builder.of(LightningCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(8).build("btcf:lightning_creeper"));
     public static final RegistryObject<EntityType<GelCreeper>> GEL_CREEPER = ENTITIES.register("gel_creeper",
             () -> EntityType.Builder.of(GelCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(8).build("btcf:gel_creeper"));
+    public static final RegistryObject<EntityType<ShadowZombie>> SHADOW_ZOMBIE = ENTITIES.register("shadow_zombie",
+            () -> EntityType.Builder.of(ShadowZombie::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8).fireImmune().build("btcf:shadow_zombie"));
     public static final RegistryObject<EntityType<SpiderWebProjectile>> SPIDER_WEB = ENTITIES.register("spider_web",
             () -> EntityType.Builder.<SpiderWebProjectile>of(SpiderWebProjectile::new, MobCategory.MISC).sized(0.25F, 0.25F)
                     .clientTrackingRange(4).updateInterval(10).build("btcf:spider_web"));
@@ -74,6 +76,9 @@ public final class BtcfMobs {
     public static final RegistryObject<Item> GEL_CREEPER_EGG = EGGS.register("gel_creeper_spawn_egg",
             () -> new ForgeSpawnEggItem(GEL_CREEPER, 0x3FA53F, 0xB6F5B6, new Item.Properties()));
 
+    public static final RegistryObject<Item> SHADOW_ZOMBIE_EGG = EGGS.register("shadow_zombie_spawn_egg",
+            () -> new ForgeSpawnEggItem(SHADOW_ZOMBIE, 0x101018, 0x6B3FA0, new Item.Properties()));
+
     public static void register(IEventBus bus) {
         ENTITIES.register(bus);
         BLOCKS.register(bus);
@@ -87,6 +92,7 @@ public final class BtcfMobs {
             event.accept(JUNGLE_SPIDER_EGG);
             event.accept(FIRE_CREEPER_EGG);
             event.accept(BLOOD_ZOMBIE_EGG);
+            event.accept(SHADOW_ZOMBIE_EGG);
             event.accept(NITRO_CREEPER_EGG);
             event.accept(OBSIDIAN_CREEPER_EGG);
             event.accept(LIGHTNING_CREEPER_EGG);

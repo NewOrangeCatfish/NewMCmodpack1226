@@ -687,4 +687,37 @@ public class NightmareGameTests {
         }
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void shadowZombieStatsAndImmunities(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.force(NightmareStage.POST_WITHER, false, false);
+            Mob sz = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.SHADOW_ZOMBIE.get(), POS);
+            near(helper, 36.0, sz.getMaxHealth(), "shadow zombie health at stage 2");
+            near(helper, 8.0, sz.getAttributeValue(Attributes.ATTACK_DAMAGE), "shadow zombie damage at stage 2");
+            helper.assertTrue(sz.fireImmune(), "shadow zombie is fire immune");
+            float before = sz.getHealth();
+            sz.hurt(sz.damageSources().fall(), 5.0F);
+            sz.hurt(sz.damageSources().inWall(), 5.0F);
+            helper.assertTrue(sz.getHealth() == before, "fall and wall damage are ignored");
+        } finally {
+            off();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void shadowZombieTeleportsNextToItsTarget(GameTestHelper helper) {
+        off();
+        io.github.neworangecatfish.btcf.mob.ShadowZombie sz = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.SHADOW_ZOMBIE.get(), new BlockPos(1, 1, 1));
+        Mob cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(3, 1, 3));
+        boolean moved = false;
+        for (int i = 0; i < 12 && !moved; i++) {
+            moved = sz.teleportNear(cow, 1);
+        }
+        helper.assertTrue(moved, "found a free cell next to the target");
+        helper.assertTrue(sz.distanceToSqr(cow) <= 36.0, "ended up within 6 blocks of the target, " + sz.distanceToSqr(cow));
+        helper.succeed();
+    }
 }
