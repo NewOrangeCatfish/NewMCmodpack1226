@@ -1,0 +1,35 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "I#I",
+  "ROR",
+  "INI"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:furnace"
+  },
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "O": {
+   "tag": "forge:ingots/osmium"
+  },
+  "R": {
+   "tag": "forge:dusts/redstone"
+  },
+  "N": {
+   "item": "minecraft:nether_star"
+  }
+ },
+ "result": {
+  "item": "mekanism:metallurgic_infuser"
+ }
+}

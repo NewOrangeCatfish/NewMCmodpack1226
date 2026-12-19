@@ -1,0 +1,42 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "parent": "btcf_techtree:iceandfire/dragonforge_brick",
+ "display": {
+  "icon": {
+   "item": "iceandfire:dragonsteel_fire_ingot"
+  },
+  "title": {
+   "text": "Dragonsteel"
+  },
+  "description": {
+   "text": "Forge dragonsteel from soulforged steel and dragon blood."
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "iceandfire:dragonsteel_fire_ingot"
+    ],
+    "requires": [
+     "btcf:end_game/killed_dragon"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

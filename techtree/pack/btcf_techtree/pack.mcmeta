@@ -1,0 +1,6 @@
+{
+ "pack": {
+  "pack_format": 15,
+  "description": "Better Than Catfish tech tree for Create, Tinkers' Construct, Mekanism and Ice and Fire. Every file loads only when its mod is present."
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "parent": "btcf_techtree:tconstruct/smeltery_controller",
+ "display": {
+  "icon": {
+   "item": "tconstruct:slimesteel_ingot"
+  },
+  "title": {
+   "text": "Slime Metal"
+  },
+  "description": {
+   "text": "Cast a slimesteel ingot."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "tconstruct:slimesteel_ingot"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

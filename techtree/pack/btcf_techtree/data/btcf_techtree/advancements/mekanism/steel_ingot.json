@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "parent": "btcf_techtree:mekanism/metallurgic_infuser",
+ "display": {
+  "icon": {
+   "item": "mekanism:ingot_steel"
+  },
+  "title": {
+   "text": "Industrial Steel"
+  },
+  "description": {
+   "text": "Make Mekanism steel."
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "mekanism:ingot_steel"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

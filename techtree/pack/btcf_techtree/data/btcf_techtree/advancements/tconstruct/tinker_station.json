@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "parent": "btcf_techtree:tconstruct/part_builder",
+ "display": {
+  "icon": {
+   "item": "tconstruct:tinker_station"
+  },
+  "title": {
+   "text": "Tinker Station"
+  },
+  "description": {
+   "text": "Craft a tinker station."
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "tconstruct:tinker_station"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

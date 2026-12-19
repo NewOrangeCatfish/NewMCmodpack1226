@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "parent": "btcf_techtree:create/andesite_casing",
+ "display": {
+  "icon": {
+   "item": "create:mechanical_press"
+  },
+  "title": {
+   "text": "Press On"
+  },
+  "description": {
+   "text": "Craft a mechanical press."
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "create:mechanical_press"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

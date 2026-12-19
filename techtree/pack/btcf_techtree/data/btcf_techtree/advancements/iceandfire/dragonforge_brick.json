@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "parent": "btcf_techtree:iceandfire/fire_dragon_blood",
+ "display": {
+  "icon": {
+   "item": "iceandfire:dragonforge_fire_brick"
+  },
+  "title": {
+   "text": "Dragonforge"
+  },
+  "description": {
+   "text": "Craft a dragonforge brick."
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "iceandfire:dragonforge_fire_brick"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

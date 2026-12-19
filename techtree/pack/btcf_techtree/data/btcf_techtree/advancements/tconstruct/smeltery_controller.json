@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "parent": "btcf_techtree:tconstruct/seared_melter",
+ "display": {
+  "icon": {
+   "item": "tconstruct:smeltery_controller"
+  },
+  "title": {
+   "text": "Smeltery"
+  },
+  "description": {
+   "text": "Get a smeltery controller."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "tconstruct:smeltery_controller"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

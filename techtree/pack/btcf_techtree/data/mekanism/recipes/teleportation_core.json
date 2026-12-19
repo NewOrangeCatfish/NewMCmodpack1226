@@ -1,0 +1,35 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#A#",
+  "IDI",
+  "#E#"
+ ],
+ "key": {
+  "#": {
+   "tag": "forge:gems/lapis"
+  },
+  "A": {
+   "tag": "mekanism:alloys/atomic"
+  },
+  "D": {
+   "tag": "forge:gems/diamond"
+  },
+  "I": {
+   "tag": "forge:ingots/gold"
+  },
+  "E": {
+   "item": "minecraft:ender_eye"
+  }
+ },
+ "result": {
+  "item": "mekanism:teleportation_core"
+ }
+}

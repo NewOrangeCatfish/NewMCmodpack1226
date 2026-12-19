@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "btcf:soulforged_steel_ingot",
+   "required": false
+  },
+  {
+   "id": "minecraft:dragon_breath",
+   "required": false
+  },
+  {
+   "id": "btcf:infernal_enchanter",
+   "required": false
+  }
+ ]
+}

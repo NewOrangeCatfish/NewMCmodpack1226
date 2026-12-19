@@ -1,0 +1,28 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:andesite"
+  },
+  {
+   "item": "minecraft:andesite"
+  },
+  {
+   "tag": "forge:nuggets/zinc"
+  },
+  {
+   "item": "btcf:gear"
+  }
+ ],
+ "result": {
+  "item": "create:andesite_alloy",
+  "count": 2
+ }
+}

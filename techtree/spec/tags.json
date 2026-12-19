@@ -1,0 +1,14 @@
+{
+ "comment": "Item tags merged into forge tags (replace false, required false). BTW steel counts as steel for Mekanism and Tinkers.",
+ "tags": {
+  "forge:ingots/steel": [
+   "btcf:soulforged_steel_ingot"
+  ],
+  "forge:nuggets/steel": [
+   "btcf:steel_nugget"
+  ],
+  "forge:storage_blocks/steel": [
+   "btcf:soulforged_steel_block"
+  ]
+ }
+}

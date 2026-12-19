@@ -1,0 +1,42 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "parent": "btcf_techtree:iceandfire/dragonbone",
+ "display": {
+  "icon": {
+   "item": "iceandfire:fire_dragon_blood"
+  },
+  "title": {
+   "text": "Fire Blood"
+  },
+  "description": {
+   "text": "Get fire dragon blood."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "iceandfire:fire_dragon_blood"
+    ],
+    "requires": [
+     "btcf:automation/killed_wither"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

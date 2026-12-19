@@ -1,0 +1,42 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "parent": "btcf_techtree:mekanism/atomic_disassembler",
+ "display": {
+  "icon": {
+   "item": "mekanism:ultimate_control_circuit"
+  },
+  "title": {
+   "text": "Ultimate Circuit"
+  },
+  "description": {
+   "text": "Craft an ultimate control circuit. It needs dragon breath."
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "mekanism:ultimate_control_circuit"
+    ],
+    "requires": [
+     "btcf:end_game/killed_dragon"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}
