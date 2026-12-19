@@ -1,6 +1,3 @@
 {
- "parent": "minecraft:block/cross",
- "textures": {
-  "cross": "btcf:block/purple_candle"
- }
+ "parent": "btcf:block/purple_candle_1"
 }
