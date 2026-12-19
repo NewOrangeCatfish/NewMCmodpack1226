@@ -30,6 +30,28 @@ public class ChiselItem extends Item {
         return harvestLevel;
     }
 
+    /**
+     * BTW isDamagedInCrafting / isConsumedInCrafting (read, ChiselItemIron and ChiselItemDiamond): an iron chisel in a
+     * recipe loses 1 use and stays, a diamond chisel stays untouched. The wood and stone chisels are used up like any
+     * ingredient (BTW overrides nothing for them).
+     */
+    @Override
+    public boolean hasCraftingRemainingItem(ItemStack stack) {
+        return harvestLevel >= 2;
+    }
+
+    @Override
+    public ItemStack getCraftingRemainingItem(ItemStack stack) {
+        if (harvestLevel < 2) return ItemStack.EMPTY;
+        ItemStack left = stack.copy();
+        left.setCount(1);
+        if (harvestLevel == 2) {
+            left.setDamageValue(left.getDamageValue() + 1);
+            if (left.getDamageValue() >= left.getMaxDamage()) return ItemStack.EMPTY;
+        }
+        return left;
+    }
+
     @Override
     public float getDestroySpeed(ItemStack stack, BlockState state) {
         return state.is(BtcfTags.MINEABLE_WITH_CHISEL) ? speed : 1.0F;

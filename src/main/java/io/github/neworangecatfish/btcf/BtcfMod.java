@@ -55,6 +55,7 @@ public class BtcfMod {
         io.github.neworangecatfish.btcf.log.LogRegistry.register(bus); // stump logs // chewed logs, log spikes, work stump
         io.github.neworangecatfish.btcf.brick.BrickRegistry.register(bus); // sun-baked bricks (placed crude and fired brick blocks)
         io.github.neworangecatfish.btcf.bedroll.BedrollRegistry.register(bus); // bedroll block and item
+        io.github.neworangecatfish.btcf.orechunk.OreChunkRegistry.register(bus); // placeable iron and gold ore chunks
         io.github.neworangecatfish.btcf.placedtool.PlacedToolRegistry.register(bus); // placed tool block, block entity, tool_placed event
         io.github.neworangecatfish.btcf.item.ToolRegistry.register(); // steel tools, bows, special arrows, shears
         EndgameRegistry.register(bus); // before BtcfRegistries: installs the block and item override hooks

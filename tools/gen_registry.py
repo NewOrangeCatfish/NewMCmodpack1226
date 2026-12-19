@@ -127,12 +127,14 @@ EXTERNAL_BLOCKS = {
     "placedUnfiredCrudeBrick": "brick", "placedBrick": "brick",
     # bedroll (package bedroll): own class, models, block state, loot table
     "bedroll": "bedroll",
+    # placeable ore chunks (package orechunk): own class, models, block states, loot tables
+    "ironOreChunk": "orechunk", "goldOreChunk": "orechunk",
 }
 # external block registry ids that differ from snake(BTW name)
 EXTERNAL_REG = {"axlePowerSource": "powered_axle", "ropeBlock": "rope", "unlitCampfire": "campfire", "smallCampfire": "campfire",
                 "mediumCampfire": "campfire", "largeCampfire": "campfire", "idleOven": "oven", "burningOven": "oven",
                 "idleLooseOven": "loose_oven", "burningLooseOven": "loose_oven",
-                "bedroll": "bedroll_block", "glowingDetectorLogic": "detector_logic", "lightBlockOff": "light_block", "lightBlockOn": "light_block"}
+                "bedroll": "bedroll_block", "ironOreChunk": "iron_ore_chunk_block", "goldOreChunk": "gold_ore_chunk_block", "glowingDetectorLogic": "detector_logic", "lightBlockOff": "light_block", "lightBlockOn": "light_block"}
 # ids of variant blocks that other threads already register (worldgen: deep strata stone and the deep ores)
 VARIANT_EXTERNAL = {"deep_strata_stone": "worldgen"}
 EXTERNAL_ITEMS = {"gear": "power", "waterWheel": "power", "windMill": "power", "verticalWindMill": "power",
