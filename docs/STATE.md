@@ -133,6 +133,8 @@ Grass/mycelium spread onto loose dirt (blocks thread, PR grass-spread): Spreadin
 
 Snow steepness/melt, sparse mycelium, melon arrow burst, flower crushing (blocks thread, PR snow-extras): two mixins (SnowLayerBlockMixin, FallingBlockEntityMixin), btcf:sparse_mycelium. (ran) 280 JUnit, 441 GameTests green. Melon does not fall.
 
+Infested blocks, melon fall, audit (blocks thread, PR infested-melon): silverfish out of 23 infested blocks incl. 5 new deepslate ones; vanilla melon falls (events + FallingBlockEntityMixin); step sounds, vanilla shape classes and legacy Old * rows closed in the audit. (ran) 289 JUnit, 471 GameTests green.
+
 ## Food values and death drops (thread `port-food-death`, branch `claude/project-thread-ncmpxo`)
 
 Merged into `dev` after merging `dev` into the branch: build with 183 JUnit tests and `tools/run_gametests.sh` "All 162 required tests passed" (14 new) (ran, on `dev` at `acda34d` merged in). Delivers: `data/food.json` (43 BTW foods, 25 vanilla foods BTW redefines, cake) and `data/death-drops.json` with `tools/extract_food.py` and `tools/gen_food_rules.py`; BTW food points on the 0 to 60 scale (hunger_healed x 3, except mushroom, cocoa, seed foods and high resolution foods), saturation only from the excess over 60 (this fixes the M1 reading, `HungerModel.eat`), `FoodProperties` of 68 items replaced at setup, food poisoning blocks eating, milk and cake, BTW cake (4 points, 6 slices), player death drops (mystery meat by fat level, head 1 in 40 or sure with the battleaxe). Hooks for later threads: `PlayerDeathDrops.boundBeacon`, `headCrabbedSquid`, damage type id `btcf:chopping_block`. Not done: ambient looting, per damage exhaustion, wolf and zombie food flags read by the mob side, client food preview. Rows in the feature tsv not flipped. Decision 5 in `docs/DECISIONS.md`, details in `docs/threads/port-food-death.md`.
@@ -222,6 +224,8 @@ Wet pottery system (package `pottery`): unfired clay block, crucible, planter, v
 M4 missing classes 60 to 0 (PR 63, 68, 76, 77, 85, 95, 106 on dev): hamper, wicker basket, bark boxes, loom, screw pump, mining charge, piston shovel (`PistonEvent.Pre`), `piston_pack` and `piston_shovel` advancement hooks, vase, broadhead and rotten arrow dispensers, crafted sounds, hopper filter size classes (`HopperFilters`, `tools/gen_hopper_filters.py`). 456 GameTests and 276 JUnit passed on the last run (ran). Not seen in a client. Open: stake string, spike and lightning rod shapes, placed shaft, companion cube slab/saw, ore chunk drops from mining charges, advancement hooks owned by other threads. Details and (inferred) notes: `docs/threads/gaps-m4.md`.
 
 Round 7 (cooking thread): stump leftovers merged (PR 103: work stump per wood, charred stump, fire spread, hitboxes follow joins). Review for client/server separation: new `SideSeparationTest` (constant-pool scan of all classes, mixin client list, client-only event subscribers) passes on dev, packets and mixin lists read ok, no data errors in the GameTest server log. Real production server boot not done (EULA). (ran)
+
+Create-world difficulty (recipes thread, 2026-12-19): Difficulty button on the create-world screen hands the picked BTW mode to the new world (`WorldCreationChoice`, `DifficultyData.create`), `/difficulty` prints its usage on a bad mode, audit strings classified. `docs/REVIEW.md` added for the owner's morning review. (ran JUnit and GameTests; button not seen in a client)
 
 
 ## End Game seventh follow-up (endgame thread, 2026-12-19)
