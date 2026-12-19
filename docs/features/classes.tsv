@@ -174,7 +174,7 @@ needs-playtest	btw.block.blocks	OvenBlockIdle	machines-processing
 ported-differently	btw.block.blocks	PaneBlock	other
 missing	btw.block.blocks	PillarBlock	building-aesthetic
 done	btw.block.blocks	PistonShovelBlock	machines-processing
-wip	btw.block.blocks	PlacedShaftBlock	other
+done	btw.block.blocks	PlacedShaftBlock	other
 wip	btw.block.blocks	PlacedStoneBlock	building-aesthetic
 done	btw.block.blocks	PlacedToolBlock	other
 wip	btw.block.blocks	PlanterBlock	other
@@ -344,12 +344,12 @@ needs-playtest	btw.client.gui	BlockDispenserGui	machines-processing
 missing	btw.client.gui	CookingVesselGui	machines-processing
 needs-playtest	btw.client.gui	CraftingGuiAnvil	machines-processing
 missing	btw.client.gui	CraftingGuiSoulforge	nether-end-magic
-missing	btw.client.gui	CraftingGuiWorkbench	other
+needs-playtest	btw.client.gui	CraftingGuiWorkbench	other
 needs-playtest	btw.client.gui	HamperGui	other
 needs-playtest	btw.client.gui	HopperGui	machines-processing
 needs-playtest	btw.client.gui	InfernalEnchanterGui	nether-end-magic
-missing	btw.client.gui	LockButton	other
-missing	btw.client.gui	LockGui	other
+needs-playtest	btw.client.gui	LockButton	other
+needs-playtest	btw.client.gui	LockGui	other
 missing	btw.client.gui	PulleyGui	mechanical-power
 needs-playtest	btw.client.gui	RenameItemGui	other
 missing	btw.client.network.packet.handler	BTWDifficultyPacketHandler	other

@@ -150,7 +150,7 @@ needs-playtest	crucible	net.minecraft.class_197
 wip	planter	net.minecraft.class_197
 done	vase	net.minecraft.class_197
 done	rottenFleshBlock	net.minecraft.class_197
-wip	placedShaft	net.minecraft.class_197
+done	placedShaft	net.minecraft.class_197
 wip	dormandSoulforge	net.minecraft.class_197
 done	stoneStairs	net.minecraft.class_197
 done	rottenFleshSlab	net.minecraft.class_197

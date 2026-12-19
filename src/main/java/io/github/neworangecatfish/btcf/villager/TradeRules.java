@@ -21,6 +21,22 @@ public final class TradeRules {
     /** One pool entry as the picker sees it. */
     public record Entry(String id, int level, double weight, boolean mandatory, boolean levelUp) {}
 
+    /**
+     * The experience the client is told so that the vanilla trade screen's progress bar (it uses vanilla's thresholds 10, 70, 150,
+     * 250 per level) fills at BTW's thresholds (5, 7, 10, 15, 20 per level): the same fraction of the level, on vanilla's scale.
+     */
+    public static int clientXp(int level, int xp) {
+        int[] vanillaMin = {0, 0, 10, 70, 150, 250};
+        int lvl = Math.max(1, Math.min(MAX_LEVEL, level));
+        if (lvl >= MAX_LEVEL) {
+            return xp;
+        }
+        int min = vanillaMin[lvl];
+        int max = vanillaMin[lvl + 1];
+        int need = xpNeeded(lvl);
+        return min + Math.min(xp, need) * (max - min) / need;
+    }
+
     public static int xpNeeded(int level) {
         return XP_NEEDED[Math.max(1, Math.min(MAX_LEVEL, level))];
     }

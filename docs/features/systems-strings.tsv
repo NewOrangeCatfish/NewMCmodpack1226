@@ -90,8 +90,8 @@ missing	Menu strings	selectWorld.gameMode.survivalClassic.line2	Respawn at the w
 missing	Menu strings	selectWorld.gameMode.survivalClassic.line3	point when you die.
 missing	Menu strings	deathScreen.respawnRandomly	Respawn Randomly
 missing	Menu strings	deathScreen.respawnNearby	Respawn Nearby
-missing	Menu strings	options.lock_difficulty	Lock World Difficulty
-missing	Menu strings	options.lock_difficulty.warning	Are you sure you want to lock the difficulty of this world? You will never be able to change it again.
+done	Menu strings	options.lock_difficulty	Lock World Difficulty
+done	Menu strings	options.lock_difficulty.warning	Are you sure you want to lock the difficulty of this world? You will never be able to change it again.
 missing	Menu strings	options.borderlessFullscreen	Borderless Fullscreen
 done	Menu strings	difficulty.btw.standard.name	Standard
 done	Menu strings	difficulty.btw.standard.description	The standard experience.
