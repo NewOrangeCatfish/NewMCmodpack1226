@@ -28,6 +28,9 @@ public final class MeaMobs {
 
     /** Returns true if the mob was one of the changed kinds. */
     public static boolean apply(LivingEntity mob, int level) {
+        if (mob instanceof net.minecraft.world.entity.Mob m) {
+            senses(m);
+        }
         if (mob instanceof Zombie z && mob.getType() == net.minecraft.world.entity.EntityType.ZOMBIE) {
             health(z, MeaRules.zombieHealth(level));
         } else if (mob instanceof Skeleton sk) {
@@ -64,6 +67,34 @@ public final class MeaMobs {
             return false;
         }
         return true;
+    }
+
+    /** One mob in 4 senses through walls (a creeper keeps it half the time); targeting ranges grow; the mob stops staring at players. */
+    static void senses(net.minecraft.world.entity.Mob mob) {
+        if (mob instanceof Zombie || mob instanceof Skeleton || mob instanceof Witch || mob instanceof Creeper) {
+            boolean xray = MeaRules.xray(mob.getRandom().nextInt(4));
+            if (xray && mob instanceof Creeper && mob.getRandom().nextInt(2) == 0) {
+                xray = false;
+            }
+            if (xray) {
+                mob.getPersistentData().putBoolean(MeaSenses.XRAY, true);
+            }
+            double range = mob instanceof Creeper ? MeaRules.creeperTargetRange() : mob instanceof Witch ? MeaRules.witchTargetRange()
+                    : mob instanceof Skeleton ? MeaRules.skeletonTargetRange() : 0.0;
+            var follow = mob.getAttribute(Attributes.FOLLOW_RANGE);
+            if (follow != null && range > follow.getBaseValue()) {
+                follow.setBaseValue(range);
+            }
+        }
+        if (mob instanceof Zombie || mob instanceof Skeleton || mob instanceof Witch || mob instanceof Creeper
+                || mob instanceof net.minecraft.world.entity.animal.Cow || mob instanceof net.minecraft.world.entity.animal.Pig
+                || mob instanceof net.minecraft.world.entity.animal.Sheep) {
+            for (var wrapped : new java.util.ArrayList<>(mob.goalSelector.getAvailableGoals())) {
+                if (wrapped.getGoal() instanceof net.minecraft.world.entity.ai.goal.LookAtPlayerGoal) {
+                    mob.goalSelector.removeGoal(wrapped.getGoal());
+                }
+            }
+        }
     }
 
     private static void health(LivingEntity mob, double value) {
