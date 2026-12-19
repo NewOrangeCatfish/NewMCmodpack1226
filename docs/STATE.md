@@ -162,3 +162,5 @@ Hosts reachable from the chat workspace (ran): maven.fabricmc.net, maven.minecra
 ## Feature audit (recipes thread, 2026-12-19)
 
 `tools/audit_features.py` set every row's status in `docs/features/*.tsv` and wrote `docs/GAPS.md` (done 1,082, needs-playtest 120, wip 638, missing 469, ported-differently 129, skip 9; heuristic, see the file). Also: JEI extensions for knitting, baiting, wool and conditional recipes, and recipe book categories. Then (second pass): advancement ids remapped, vanilla lang renames added, drop rules counted; totals now done 1,220, needs-playtest 134, wip 505, missing 450, ported-differently 129, skip 9. Next: owners work through `docs/GAPS.md` and re-run the audit. (ran build, GameTests; unknown JEI in a client)
+
+Items (recipes thread): progressive crafting items done with GameTests (bone carving, web untangling, sinew extracting, wicker weaving, knitting); audit totals done 1,238, needs-playtest 143, wip 479, missing 449. Remaining item behaviours are listed in `docs/GAPS.md`. (ran)
