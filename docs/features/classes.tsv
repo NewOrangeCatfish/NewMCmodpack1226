@@ -142,7 +142,7 @@ missing	btw.block.blocks	MelonBlock	farming-food
 done	btw.block.blocks	MetalSpikeBlock	other
 done	btw.block.blocks	MilkBlock	farming-food
 needs-playtest	btw.block.blocks	MillstoneBlock	machines-processing
-wip	btw.block.blocks	MiningChargeBlock	tools-weapons-armor
+done	btw.block.blocks	MiningChargeBlock	tools-weapons-armor
 missing	btw.block.blocks	MossyCobblestoneBlock	building-aesthetic
 done	btw.block.blocks	MossyWhiteCobbleBlock	other
 missing	btw.block.blocks	MushroomBlockBrown	farming-food
@@ -450,8 +450,8 @@ missing	btw.entity	CorpseEyeEntity	other
 missing	btw.entity	DynamiteEntity	tools-weapons-armor
 missing	btw.entity	InfiniteArrowEntity	tools-weapons-armor
 missing	btw.entity	LocatorPileEntity	other
-missing	btw.entity	MiningChargeEntity	tools-weapons-armor
-missing	btw.entity	MiningChargeExplosion	tools-weapons-armor
+needs-playtest	btw.entity	MiningChargeEntity	tools-weapons-armor
+needs-playtest	btw.entity	MiningChargeExplosion	tools-weapons-armor
 missing	btw.entity	RottenArrowEntity	tools-weapons-armor
 missing	btw.entity	SoulSandEntity	nether-end-magic
 missing	btw.entity	SpiderWebEntity	mobs-world

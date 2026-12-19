@@ -47,3 +47,20 @@ Evidence tags: (ran) measured, (read) read from a file, (inferred), (unknown).
   wrong items, right click, axle sides and real axle power; pump fill, jam and drain, power side, foreign source), JUnit
   `WaterSourceTest` (7).
 - Audit: `PORTED_AS` knows `LoomTileEntity`.
+
+## PR 3: mining charge
+
+- `MiningChargeBlock`, `MiningChargeEntity`, `BlastShape`, entity type `btcf:mining_charge`, client `ChargeRenderer` (BTW CE
+  MiningChargeBlock, MiningChargeEntity, MiningChargeExplosion, read). The block is stuck to the block it was placed on (FACING =
+  the anchor side; half-cell shape); it lights from flint and steel, a redstone signal (checked on a 1 tick scheduled tick),
+  fire (Forge `onCaughtFire`) or an explosion (fuse 1); it comes off as an item when its anchor goes. The lit charge burns
+  80 ticks, stays glued to its anchor, falls when it goes, then breaks the blocks of `BlastShape`: nothing if its own cell is hard;
+  otherwise the soft blocks of the 3x3x3 cube around the anchor block (own cell if the anchor is hard), plus the one block
+  two cells past the cube centre if the cell between is not hard. Blocks go through `Level.destroyBlock(pos, true)` so their loot
+  tables decide the drops. Everything within 6 blocks takes `(d*d+d)/2*8*6+1` damage and is pushed away (d = (1 - distance / 6) times
+  the exposure), items take at most 3, coal, redstone, dyes, flint and raw metals none.
+- "Hard" is a blast resistance of at least 60 (BTW compares raw resistance / 5 with 20; our resistances are raw * 0.6). (inferred)
+- Not done: BTW's per block hook `dropItemsOnDestroyedByMiningCharge` (ores dropping ore chunks and not the vanilla drop), the
+  TNT style flash overlay on the lit charge, and the turntable/toggle-facing hooks of the block.
+- Tests (ran): 6 GameTests (blast cube and extra block, obsidian plate, anchor on obsidian, fuse of 3 ticks blows a wall, redstone
+  / flint / explosion light it, loses its anchor, hurts a cow), JUnit `BlastShapeTest` (5).
