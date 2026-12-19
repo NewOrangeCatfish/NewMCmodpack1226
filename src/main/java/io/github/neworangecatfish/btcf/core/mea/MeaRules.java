@@ -131,4 +131,26 @@ public final class MeaRules {
     public static float silverfishHalfHealth(float health) {
         return (float) Math.ceil(health * 0.5);
     }
+
+    /** Target acquisition range in blocks: skeletons 24, creepers and witches 32 (zombies keep the vanilla 35). */
+    public static double skeletonTargetRange() {
+        return 24.0;
+    }
+
+    public static double creeperTargetRange() {
+        return 32.0;
+    }
+
+    public static double witchTargetRange() {
+        return 32.0;
+    }
+
+    /** A mob sees what is within 75 degrees of where it looks, or anything closer than 4 blocks (2 if the target sneaks). */
+    public static final double SIGHT_HALF_ANGLE = 75.0;
+    public static final double CLOSE_SENSE_RANGE = 4.0;
+
+    public static boolean inSightCone(double angleOffDegrees, double distSq, boolean targetSneaking) {
+        double close = targetSneaking ? CLOSE_SENSE_RANGE * 0.5 : CLOSE_SENSE_RANGE;
+        return distSq < close * close || Math.abs(angleOffDegrees) < SIGHT_HALF_ANGLE;
+    }
 }

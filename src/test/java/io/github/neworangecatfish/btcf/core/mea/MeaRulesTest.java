@@ -79,4 +79,14 @@ class MeaRulesTest {
         assertEquals(4.0F, MeaRules.silverfishHalfHealth(7));
         assertEquals(3.0F, MeaRules.silverfishHalfHealth(5.5F));
     }
+
+    @Test
+    void sightConeAndCloseSense() {
+        assertTrue(MeaRules.inSightCone(40, 100, false), "in front");
+        assertFalse(MeaRules.inSightCone(120, 100, false), "behind and far");
+        assertTrue(MeaRules.inSightCone(180, 9, false), "behind but inside 4 blocks");
+        assertFalse(MeaRules.inSightCone(180, 9, true), "a sneaking target is only sensed inside 2 blocks");
+        assertTrue(MeaRules.inSightCone(180, 3, true), "sneaking, 1.7 blocks");
+        assertEquals(32.0, MeaRules.creeperTargetRange());
+    }
 }

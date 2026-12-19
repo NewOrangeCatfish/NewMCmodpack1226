@@ -64,7 +64,7 @@ class CreatePackTest {
                 assertEquals(json(original).getAsJsonArray("requirements"), json(p).getAsJsonArray("requirements"), rel);
             }
         }
-        assertEquals(6, recipes);
+        assertEquals(14, recipes);
         assertTrue(Files.exists(PACK.resolve("data/btcf/loot_tables/blocks/kinetic_dynamo.json")));
     }
 
@@ -147,5 +147,50 @@ class CreatePackTest {
         // cranks: 6 facings x waterlogged
         assertEquals(12, json(RES.resolve("assets/btcf/blockstates/stone_hand_crank.json")).getAsJsonObject("variants").size());
         assertEquals(3, json(RES.resolve("assets/btcf/blockstates/kinetic_dynamo.json")).getAsJsonObject("variants").size());
+    }
+
+    @Test
+    void btwAxleNetworkRecipesAreSwitchedOff() throws IOException {
+        for (String n : List.of("0137_axle", "0138_gear_box", "0139_redstone_clutch", "0197_water_wheel", "0199_windmill", "0218_vertical_windmill")) {
+            assertTrue(Files.exists(RES.resolve("data/btcf/recipes/crafting/shaped/" + n + ".json")), n + " exists in the main data");
+            JsonObject o = json(PACK.resolve("data/btcf/recipes/crafting/shaped/" + n + ".json"));
+            assertEquals("forge:false", o.getAsJsonArray("conditions").get(0).getAsJsonObject().get("type").getAsString(), n);
+            assertEquals(1, o.size(), n);
+        }
+        // the sail disassembly recipes (windmill -> sail) stay, sails are also boat parts
+        assertFalse(Files.exists(PACK.resolve("data/btcf/recipes/crafting/shapeless/0178_sail.json")));
+    }
+
+    @Test
+    void createGearboxesNeedHempRopeAndConvertOneToOne() throws IOException {
+        for (String n : List.of("gearbox", "vertical_gearbox")) {
+            JsonObject r = json(PACK.resolve("data/create/recipes/crafting/kinetics/" + n + ".json"));
+            assertEquals("btcf:rope", r.getAsJsonObject("key").getAsJsonObject("R").get("item").getAsString(), n);
+            assertEquals("create:" + n, r.getAsJsonObject("result").get("item").getAsString());
+            // the rope letter is really used, twice
+            long ropes = r.getAsJsonArray("pattern").toString().chars().filter(c -> c == 'R').count();
+            assertEquals(2, ropes, n);
+            assertTrue(r.toString().contains("forge:mod_loaded"));
+        }
+        // Create's own 1 to 1 conversion recipes are not touched by this pack
+        assertFalse(Files.exists(PACK.resolve("data/create/recipes/crafting/kinetics/gearbox_from_conversion.json")));
+        assertFalse(Files.exists(PACK.resolve("data/create/recipes/crafting/kinetics/vertical_gearbox_from_conversion.json")));
+    }
+
+    @Test
+    void windmillAndWaterWheelAdvancementsWatchCreate() throws IOException {
+        for (String[] a : new String[][] {{"craft_windmill", "create:windmill_bearing"}, {"craft_water_wheel", "create:water_wheel"}}) {
+            JsonObject adv = json(PACK.resolve("data/btcf/advancements/iron_age/" + a[0] + ".json"));
+            JsonArray items = adv.getAsJsonObject("criteria").getAsJsonObject("unlock").getAsJsonObject("conditions").getAsJsonArray("items");
+            assertEquals(a[1], items.get(0).getAsString());
+            assertTrue(createIds().contains(a[1].substring(7)), a[1]);
+        }
+    }
+
+    @Test
+    void farmerBuysTheCreateWaterWheel() throws IOException {
+        String text = Files.readString(PACK.resolve("data/btcf/btcf_trades/farmer.json"));
+        assertTrue(text.contains("create:water_wheel"));
+        assertFalse(text.contains("btcf:water_wheel"));
     }
 }
