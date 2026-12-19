@@ -1192,5 +1192,6 @@
  "status.hunger.starving": "Starving",
  "status.invalid": "Invalid",
  "container.btcf.anvil_crafting": "Crafting",
- "container.btcf.rename": "Rename"
+ "container.btcf.rename": "Rename",
+ "btcf.stake_string.length": "Sounds like %s."
 }

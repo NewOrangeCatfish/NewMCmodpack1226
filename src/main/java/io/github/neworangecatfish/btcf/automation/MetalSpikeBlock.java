@@ -49,7 +49,7 @@ public class MetalSpikeBlock extends Block {
     private static final VoxelShape COLLIDE_NORTH = Block.box(6, 0, 0, 10, 16, 10);
 
     public MetalSpikeBlock(Properties p) {
-        super(p);
+        super(p.noOcclusion());
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.DOWN).setValue(NORTH, false).setValue(SOUTH, false)
                 .setValue(EAST, false).setValue(WEST, false));
     }

@@ -39,6 +39,8 @@ public final class AutomationRegistry {
         BtcfBlocks.overrideFactory("piston_shovel", PistonShovelBlock::new);
         BtcfBlocks.overrideFactory("iron_spike", MetalSpikeBlock::new);
         BtcfBlocks.overrideFactory("lightning_rod", MetalSpikeBlock::new);
+        BtcfBlocks.overrideFactory("stake_block", StakeBlock::new);
+        BtcfBlocks.overrideFactory("stake_string", StakeStringBlock::new);
         MinecraftForge.EVENT_BUS.addListener(PistonShovel::onPistonPre);
         BLOCK_ENTITIES.register(bus);
         ENTITIES.register(bus);
