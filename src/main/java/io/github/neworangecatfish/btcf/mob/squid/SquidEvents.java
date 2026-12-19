@@ -300,6 +300,7 @@ public final class SquidEvents {
         }
         if (primary && squid.level() instanceof ServerLevel level) {
             level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + 1.0, target.getZ(), 10, 0.3, 0.3, 0.3, 0.1);
+            io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.SQUID_TENTACLE_FLING, target.getX(), target.getY(), target.getZ(), 0);
         }
         Vec3 v = target.getDeltaMovement();
         double[] f = SquidRules.fling(v.x, v.y, v.z, target.getX() - squid.getX(), target.getZ() - squid.getZ(),

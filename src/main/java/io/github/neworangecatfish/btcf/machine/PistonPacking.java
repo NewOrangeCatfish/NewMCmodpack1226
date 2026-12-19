@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.machine;
 
+import io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi;
 import io.github.neworangecatfish.btcf.recipe.BtcfRecipes;
 import io.github.neworangecatfish.btcf.recipe.BulkRecipe;
 import io.github.neworangecatfish.btcf.recipe.ItemKey;
@@ -9,6 +10,7 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -18,6 +20,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.level.PistonEvent;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Piston packing (BTW CE). When a piston extends, the cell right in front of its head (the pocket) is checked. If the pocket
@@ -113,6 +116,11 @@ public final class PistonPacking {
             level.addFreshEntity(e);
         }
         level.playSound(null, pocket, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.5F, 1.5F);
+        if (level instanceof ServerLevel server) {
+            // BTW credits the players around the piston (no single acting player).
+            BtcfAdvancementApi.fireNear(server, pocket, 16.0, "piston_pack",
+                    BtcfAdvancementApi.facts("block", String.valueOf(ForgeRegistries.BLOCKS.getKey(out.get()))));
+        }
         return true;
     }
 }

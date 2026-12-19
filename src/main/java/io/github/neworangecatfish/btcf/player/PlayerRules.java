@@ -178,6 +178,7 @@ public final class PlayerRules {
         }
         if (g.bite() && p.isAlive()) {
             p.hurt(gloomSource(p.level()), 1.0f);
+            io.github.neworangecatfish.btcf.fx.BtcfFx.play(p.level(), io.github.neworangecatfish.btcf.fx.BtcfFx.GLOOM_BITES, p.getX(), p.getY(), p.getZ(), 0);
         }
 
         // ladders

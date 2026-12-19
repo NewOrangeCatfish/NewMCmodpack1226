@@ -58,3 +58,38 @@ Result (ran, on `dev` merged at the time): `./gradlew build` 202 JUnit tests pas
 | Other | `fully_possessed` fact on `entity_interacted`; `tools/gen_advancements.py` now expects `minecraft:squid` (the port uses the vanilla squid) and was regenerated (icons of 5 advancements now point at real items); rows in `docs/features/*.tsv` flipped: `done` for the beacon effect classes and the beacon chat strings, `needs-playtest` for the vessel, enchanter, urn, scroll, spectacles, blight | |
 
 Not done: possession rendering (wolf head spin and possessed eyes, sheep and cow looks), possession sounds as BTW's own, the nether portal random tick hook (needs a mixin or a portal block replacement; the API is there), the hopper block itself, mutant cow and horse look. Needs a playtest: all client parts.
+
+## Follow-up (third PR): possession rendering, nether portal hook, dynamite, steel axe, soul flux
+
+Read from the BTW source: `WolfEntityModel` (head spin), `NetherPortalBlock` patch, `DynamiteItem`, `DynamiteEntity`, `AxeItemSteel`, `SoulFluxItem`. (read)
+
+Result (ran): `./gradlew build` green (verifyMixinJar: 8 mixin classes, all SRG), JUnit incl. 3 new `ClientPossessionTest`; `tools/run_gametests.sh`: all 326 required tests pass. `tools/audit_features.py --check` is up to date.
+
+| Area | What | Where |
+| --- | --- | --- |
+| Wolf head spin | The server sends one `HeadSpin` packet (SimpleChannel `btcf:endgame`) to trackers when the 200 tick possession attempt starts. The client counts 125 ticks at 0.008 turn per tick. `WolfModelMixin` (client mixin, tail of `setupAnim`) adds the turn to the head `zRot`. | `endgame/net/EndgameNetwork`, `client/ClientPossession`, `mixin/WolfModelMixin` |
+| Possessed eyes | An `EyesLayer` on the wolf renderer, only while the spin runs, texture `possessed_eyes.png` from BTW CE (CC BY 4.0, in CREDITS.md and assets-register) | `client/EndgameClient` |
+| Nether portal | `NetherPortalBlockMixin` at the head of `randomTick`: in the overworld 1 in 10 ticks calls `Possession.attemptAroundBlock(level, pos, 1, 16, nether_portal)`. GameTest scripts the dice. | `mixin/NetherPortalBlockMixin` |
+| Dynamite | New entity `btcf:dynamite` (own physics: gravity 0.04, drag 0.98, bounce, 100 tick fuse, power 1.5 explosion that breaks blocks, lava or fire lights it, an unlit stick at rest becomes an item, a blast in a pool throws up fish 1 in 25). The item throws at speed 0.75, lights itself if the thrower carries a flint and steel (1 damage). Dispenser: unlit, speed 1.1, random 6. Client uses `ThrownItemRenderer`. | `endgame/explosive/` |
+| Steel axe | `UseAnim.BLOCK`, 72000 use time, sneak skips (BTW `AxeItemSteel`). Only the pose: the blocking damage reduction is not ported. | `endgame/SteelAxeItem` |
+| Soul flux | Glows like an enchanted item | `EndgameRegistry` |
+| Infused skull | New block and item `btcf:infused_skull` (BTW skull type 5, 8 by 8 by 8, facing, glows as an item, BTW CE entity texture for the block model). Shapeless recipe soul urn + soul flux + wither skeleton skull (`data/recipes_extra/btcf/infused_skull.json`). It is now the head of the wither build: plain wither skulls no longer count (BTW checks skull type 5). Wall variant and the skull entity look are not done. | `endgame/InfusedSkullBlock`, `soul/SoulStructures` |
+
+Still open in GAPS (endgame): `BarkItem`, `NetherBrickItem`, `NetherSludgeItem` (generic items, the mortar behaviour belongs to the blocks thread), `SoulSandPileItem` (needs the spawn location list and a flying soul sand entity), `UnfiredNetherBrickItem` (places as an unfired pottery subtype; crafting sound only), the vanilla block classes (end stone, ender chest, netherrack, nether brick, sugar cane) and the 4 placeholder machine blocks (soulforge and friends, cooking thread). Needs a playtest: wolf spin and eyes, dynamite look and flight, steel axe pose.
+
+## Follow-up (fourth PR): wall skull, ender chests, soul sand pile, small rows
+
+Result (ran): `tools/run_gametests.sh` All 380 required tests passed; `./gradlew build` run before the final merge; `tools/audit_features.py --check` current. GitHub CI is red on every branch because the account's payments failed (the runner never starts, annotation "recent account payments have failed"), so only local runs count.
+
+| Area | What | Where |
+| --- | --- | --- |
+| Infused wall skull | `btcf:infused_wall_skull`, placed on a wall by the same item (`StandingAndWallBlockItem`), drops the item, counts as a wither head | `endgame/InfusedWallSkullBlock` |
+| Ender chests | BTW antenna rule: an ender block under the chest and a beacon above it (L above, within L sideways, with at least L levels). Level 0 = this chest's own 27 slots, 1 = per dimension "low power", 2 = per dimension, 3 = whole world, 4 = the player's own vanilla ender chest. Stored in overworld saved data `btcf_ender_chests`; a solid block above blocks opening; breaking drops the chest's own contents (explosions do not yet). Sound `enderman.stare` at 0.25 x level. | `endgame/enderchest/` |
+| Soul sand pile | The locator thread already ported the item and the flying trail (`locator/SoulSandPileItem`), so my own copy was dropped. I added what it lacked: the overworld target. `SpawnLocations` (saved list of hardcore spawn points, filled by `HardcoreSpawn.record`) and a branch in the locator item that points at the nearest one; its overworld test now checks that. | `endgame/pile/SpawnLocations`, `locator/SoulSandPileItem` |
+| Netherrack | Hardness 0.6 (BTW) via `tools/gen_vanilla_block_rules.py` | `btcf_data/vanilla_blocks.json` |
+| Nether star | Crafting with a nether star plays the BTW cave sound | `endgame/NetherStarCrafting` |
+| Steel tools | Already done by the tools thread (`SteelTools`, `ToolBlocking` with the (1 + d) x 0.5 reduction); my duplicate `SteelAxeItem` was removed | |
+
+A GameTest lesson: batch `endgame2` runs before batch `m1`, and a Wither joining the world sets `WorldProgressData.witherSummoned` for good, which widens the hardcore spawn ring and fails two M1 tests. Tests that summon a wither belong in batch `endgame` (runs after `m1`).
+
+Still open in GAPS (endgame): `EndStoneBlock` (movement modifier, kiln overlay), `NetherBrickBlock` (drops loose nether bricks, mortar), `SugarCaneBlockBase` (no growth in the End, slows walkers), `BloodWoodLogBlockItem`, `DormantSoulforgeBlockItem`, `NetherrackBlockItem`, `FlintAndSteelItem` (1 in 4 start chance), `BarkItem`, `NetherBrickItem`, `NetherSludgeItem`, `UnfiredNetherBrickItem`. Needs a playtest: ender chest screens and sounds, pile flight, wall skull look.
