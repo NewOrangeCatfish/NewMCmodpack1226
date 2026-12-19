@@ -199,7 +199,7 @@ lang = {"block.btcf." + k: v for k, v in names.items()}
 lang.update({
     "container.btcf.millstone": "Millstone", "container.btcf.hopper": "Hopper", "container.btcf.block_dispenser": "Block Dispenser",
     "message.btcf.turntable_setting": "Turntable: %s ticks per turn",
-    "death.attack.btcf.saw": "%1$s was cut by a saw", "death.attack.btcf.saw.player": "%1$s was cut by a saw whilst fighting %2$s",
+    "death.attack.btcf.saw": "%1$s rests in pieces", "death.attack.btcf.saw.player": "%1$s rests in pieces whilst fighting %2$s",
 })
 lang_path = os.path.join(ASSETS, "lang/en_us.json")
 if os.path.exists(lang_path):  # shared file: merge, never overwrite other threads' keys

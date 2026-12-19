@@ -60,7 +60,7 @@ class FeatureAuditTest {
         JsonObject o = json(RES.resolve("assets/minecraft/lang/en_us.json"));
         assertTrue(o.size() >= 15, "overlay entries: " + o.size());
         for (var e : o.entrySet()) {
-            assertTrue(e.getKey().matches("(block|item)\\.minecraft\\.[a-z_]+"), "key " + e.getKey());
+            assertTrue(e.getKey().matches("(block|item)\\.minecraft\\.[a-z_]+|selectWorld\\.gameMode[a-z0-9_.]*"), "key " + e.getKey());
             assertTrue(!e.getValue().getAsString().isBlank(), "value of " + e.getKey());
         }
     }

@@ -4,8 +4,8 @@ Short version for the owner. `main` is still `fe2bfb3` (untouched). `dev` is abo
 
 ## 1. Health on `dev` (ran, 2026-12-19)
 
-- `./gradlew build`: 298 JUnit tests passed. `tools/run_gametests.sh`: 524 GameTests passed. (ran)
-- Generators are current: `tools/gen_registry.py --check` (436 blocks, 236 items), `generate_recipes.py --check` (1,905 files), `gen_advancements.py --check` (160 files), `audit_features.py --check`. (ran)
+- `./gradlew build`: 298 JUnit tests passed. `tools/run_gametests.sh`: 551 GameTests passed. (ran)
+- Generators are current: `tools/gen_registry.py --check` (441 blocks, 236 items), `generate_recipes.py --check` (1,905 files), `gen_advancements.py --check` (160 files), `audit_features.py --check`. (ran)
 - GitHub Actions: the `build` job never starts a step (red on every PR and on `dev`). Cause is the account billing, not code. Local build plus tests gated every merge. Fix the billing and CI turns green again. (inferred)
 - Nobody has opened a real client yet. Everything below is tested headless only. (unknown: looks, sounds, feel)
 
@@ -15,20 +15,20 @@ Short version for the owner. `main` is still `fe2bfb3` (untouched). `dev` is abo
 |---|---|---|
 | M0 skeleton | Forge 1.20.1 mod `btcf` (Better Than Catfish), MIT, mixins, GameTest harness, CREDITS for reused BTW CE art (CC BY 4.0) | `docs/MIXINS.md`, `CREDITS.md` |
 | M1 core rules | difficulty modes (Standard, Relaxed, Hostile, Classic) with `/difficulty`, hunger/fat/health ladders, gloom, hardcore spawn, `/loc`, `/global` | `docs/threads/M1-core.md` |
-| M2 Getting Started | 436 blocks and 236 items from BTW names with art, drops, farming (crops, weeds, planters, grazing), saplings, torches, snow, chewed logs, placed tools | `port-blocks-items.md` |
+| M2 Getting Started | 441 blocks and 236 items from BTW names with art, drops, farming (crops, weeds, planters, grazing), saplings, torches, snow, chewed logs, placed tools | `port-blocks-items.md` |
 | M3 Iron Age and cooking | hibachi, bellows, campfire, kiln, oven, cauldron, crucible, soulforge, food values, cake, vanilla tool tiers and fuel changes | `port-cooking.md` |
 | M4 Automation | axles, hand crank, windmill, water wheel, gear box, clutch, pulley and platform, mill stone, saw, turntable, hopper filters, block dispenser, detector, lens, piston packing, loom, screw pump | `port-power.md`, `port-machines.md`, `gaps-m4.md` |
 | M5 End Game | 13 beacons and respawn, infernal enchanter, arcane vessel, soul urn builds, possession, blight, dynamite, infused skull | `port-endgame.md` |
 | M6 Extras, mobs, world | mobs and villager trades, dire wolf, squid, jungle spider, worldgen with three strata layers (stone, vanilla deepslate, `btcf:deep_strata_stone`), cement and buckets | `port-mobs.md`, `port-worldgen.md`, `port-recipes.md` |
-| M7 polish | effect system, 92 sounds, particles, BTW art screens, create-world difficulty button | `port-m7-client.md` |
+| M7 polish | effect system, 92 sounds, particles, BTW art screens, create-world difficulty button, Borderless Fullscreen button, BTW Mode menu text | `port-m7-client.md` |
 | Recipes | 16 custom recipe types, 870 crafting and furnace recipes load, JEI plugin (optional) | `docs/recipes.md` |
 | Advancements | 155 advancements in 5 tabs, 14 config options | `docs/advancement-events.md` |
 
 ## 3. Audit totals (`docs/GAPS.md`)
 
-Over 2,447 feature rows: done 1,423, needs-playtest 267, wip 267, missing 292, ported-differently 157, skip 41. Missing rows are listed with a suggested owner in [GAPS.md](GAPS.md). `done` means a passing headless test, so none of it has been seen in a client. (ran)
+Over 2,447 feature rows: done 1,436, needs-playtest 272, wip 253, missing 227, ported-differently 207, skip 52. Missing rows are listed with a suggested owner in [GAPS.md](GAPS.md). `done` means a passing headless test, so none of it has been seen in a client. (ran)
 
-Biggest holes (read from GAPS.md): block step sounds, client GUI and packet classes, Groth block and its death messages, world-creation Mode menu (Hardcore or Classic respawn text), key bindings, ore and structure block classes.
+Biggest holes (read from GAPS.md): block step sounds, client GUI and packet classes, Groth block and its death messages, key bindings, a few chat messages (beacon, bed, hand crank), ore and structure block classes.
 
 ## 4. How to build and run
 
@@ -63,7 +63,7 @@ Make a new world first: on the create-world screen there is a **Difficulty** but
 
 ## 6. Known issues and flaky tests
 
-- Flaky GameTests (they pass on a rerun): `skeletonwalkstoaspiderandmountsit`, `blockdispensercollectsitemsandblockswhenpowerdrops`, `lensbeamlightsdetectoratadistance`, and the three power timing tests named in `docs/threads/port-cooking.md`. A test that spawns animals within 16 blocks of the mob squid test breaks it, so those tests run in their own batch (`fluids`, `items`, `endgame2`). (ran)
+- Flaky GameTests (they pass on a rerun): `skeletonwalkstoaspiderandmountsit`, `blockdispensercollectsitemsandblockswhenpowerdrops`, `lensbeamlightsdetectoratadistance`, `bricksbreakwithoutflooranddrop` (failed once on the first run, passed on rerun, no change), and the three power timing tests named in `docs/threads/port-cooking.md`. A test that spawns animals within 16 blocks of the mob squid test breaks it, so those tests run in their own batch (`fluids`, `items`, `endgame2`). (ran)
 - Vanilla water, milk and empty buckets are not taken over: sneak + right click places them, a plain click scoops and pours as in vanilla. (decision, `docs/threads/port-recipes.md`)
 - Legacy "Old ..." BTW blocks and legacy classes are marked `skip`: a new mod has no old saves. Flip a row in `docs/features/*.tsv` and re-run the audit if you want one built. (inferred)
 - Textures, sounds and particles reuse BTW CE assets with credit; a few particle sprites are vanilla stand-ins. (read)

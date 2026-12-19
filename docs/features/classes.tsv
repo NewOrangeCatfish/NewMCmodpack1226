@@ -187,7 +187,7 @@ done	btw.block.blocks	PressurePlateBlock	tools-weapons-armor
 missing	btw.block.blocks	PressurePlateBlockStone	tools-weapons-armor
 missing	btw.block.blocks	PressurePlateBlockWood	tools-weapons-armor
 needs-playtest	btw.block.blocks	PulleyBlock	mechanical-power
-wip	btw.block.blocks	PumpkinBlock	machines-processing
+needs-playtest	btw.block.blocks	PumpkinBlock	machines-processing
 needs-playtest	btw.block.blocks	RedstoneClutchBlock	building-aesthetic
 missing	btw.block.blocks	RedstoneOreBlock	materials-metals
 needs-playtest	btw.block.blocks	RopeBlock	materials-metals

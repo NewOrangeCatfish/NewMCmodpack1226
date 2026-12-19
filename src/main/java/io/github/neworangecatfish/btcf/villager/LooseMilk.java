@@ -1,56 +1,47 @@
 package io.github.neworangecatfish.btcf.villager;
 
-import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi;
-import java.util.Map;
+import io.github.neworangecatfish.btcf.endgame.soul.Possession;
+import io.github.neworangecatfish.btcf.fx.BtcfFx;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /**
- * BTW villagers do not keep milk: every tick a living villager looks for a loose milk bucket within 1 block (and
- * ready to be picked up), removes it and tosses a fresh one out of its head in the direction it faces, then fires the
- * {@code toss_the_milk} event for the players nearby (read from patched {@code VillagerEntity.checkForLooseMilk};
- * radius of {@code triggerEventForNearbyPlayers} taken as 16, as for the cake). The world event 2265 sound is not ported.
+ * BTW VillagerEntity.checkForLooseMilk (read from the patch): every tick a living villager looks at the dropped items within
+ * one block; an item whose container item is the empty bucket (a milk bucket) with no pickup delay is eaten and the empty
+ * bucket is tossed back the way the villager looks. Effect 2265, and every player nearby gets the `toss_the_milk` event.
+ * Not read: the extra-data rule `profession 2 and trade level 5` of the effect; only possessed villagers send 1 here.
  */
-@Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class LooseMilk {
     private LooseMilk() {}
 
-    public static final double RADIUS = 16.0;
+    public static final double NEARBY_PLAYER_RADIUS = 16.0; // inferred: BTW's nearby-player radius was not read
 
-    @SubscribeEvent
-    public static void onTick(LivingEvent.LivingTickEvent event) {
-        if (event.getEntity() instanceof Villager v && v.level() instanceof ServerLevel level && v.isAlive()) check(level, v);
+    public static boolean isMilk(ItemStack stack) {
+        return stack.hasCraftingRemainingItem() && stack.getCraftingRemainingItem().is(Items.BUCKET);
     }
 
-    /** Returns true if a milk bucket was tossed. */
-    public static boolean check(ServerLevel level, Villager v) {
-        boolean tossed = false;
-        for (ItemEntity loose : level.getEntitiesOfClass(ItemEntity.class, v.getBoundingBox().inflate(1.0))) {
-            if (loose.hasPickUpDelay() || loose.isRemoved() || !loose.getItem().is(Items.MILK_BUCKET)) continue;
-            loose.discard();
-            double yawRad = v.getYRot() / 180.0F * (float) Math.PI;
-            double pitchRad = v.getXRot() / 180.0F * (float) Math.PI;
-            ItemEntity out = new ItemEntity(level, v.getX(), v.getY() - 0.3 + v.getEyeHeight(), v.getZ(), new ItemStack(Items.MILK_BUCKET));
-            double speed = 0.2;
-            double vx = -Math.sin(yawRad) * Math.cos(pitchRad) * speed;
-            double vz = Math.cos(yawRad) * Math.cos(pitchRad) * speed;
-            double vy = -Math.sin(pitchRad) * speed + 0.2;
-            double scatter = 0.02 * v.getRandom().nextFloat();
-            double angle = v.getRandom().nextFloat() * (float) Math.PI * 2;
-            out.setDeltaMovement(vx + Math.cos(angle) * scatter, vy + 0.25, vz + Math.sin(angle) * scatter);
-            out.setPickUpDelay(10);
-            level.addFreshEntity(out);
-            BtcfAdvancementApi.fireNear(level, v.blockPosition(), RADIUS, "toss_the_milk", Map.of());
-            tossed = true;
+    public static void check(Villager villager) {
+        if (!(villager.level() instanceof ServerLevel level) || !villager.isAlive()) return;
+        for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, villager.getBoundingBox().inflate(1.0).move(0, 0.0, 0), i -> !i.hasPickUpDelay() && !i.isRemoved() && isMilk(i.getItem()))) {
+            item.discard();
+            ItemEntity bucket = new ItemEntity(level, villager.getX(), villager.getY() - 0.3 + villager.getEyeHeight(), villager.getZ(), new ItemStack(Items.BUCKET));
+            double f = 0.2;
+            double yaw = Math.toRadians(villager.getYRot());
+            double pitch = Math.toRadians(villager.getXRot());
+            double angle = level.random.nextFloat() * Math.PI * 2.0;
+            double spread = 0.02 * level.random.nextFloat();
+            bucket.setDeltaMovement(-Math.sin(yaw) * Math.cos(pitch) * f + Math.cos(angle) * spread,
+                    -Math.sin(pitch) * f + 0.2 + 0.25,
+                    Math.cos(yaw) * Math.cos(pitch) * f + Math.sin(angle) * spread);
+            bucket.setPickUpDelay(10);
+            level.addFreshEntity(bucket);
+            level.levelEvent(BtcfFx.TOSS_THE_MILK, villager.blockPosition(), Possession.isPossessed(villager) ? 1 : 0);
+            BtcfAdvancementApi.fireNear(level, villager.blockPosition(), NEARBY_PLAYER_RADIUS, "toss_the_milk", BtcfAdvancementApi.facts());
         }
-        return tossed;
     }
 }

@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.machine;
 
 import io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi;
+import io.github.neworangecatfish.btcf.automation.MiningChargeEntity;
 import io.github.neworangecatfish.btcf.endgame.soul.Possession;
 import io.github.neworangecatfish.btcf.machine.entity.BlockDispenserBlockEntity;
 import java.util.ArrayList;
@@ -75,6 +76,22 @@ public final class DispenserRules {
         return rest.isEmpty() || rest.getCount() < before;
     }
 
+    /**
+     * BTW MiningChargeBlockItem.onItemUsedByBlockDispenser: the charge does not become a block, it is lit as an entity
+     * in the cell in front, facing the way the dispenser faces. Returns true if the item in the slot was one.
+     */
+    public static boolean dispenseMiningCharge(ServerLevel level, BlockPos dispenserPos, Direction facing, BlockDispenserBlockEntity be, int slot) {
+        ItemStack stack = be.getItem(slot);
+        if (stack.isEmpty() || stack.getItem() != BuiltInRegistries.ITEM.get(new ResourceLocation("btcf", "mining_charge"))) {
+            return false;
+        }
+        MiningChargeEntity charge = new MiningChargeEntity(level, dispenserPos.relative(facing), facing, MiningChargeEntity.DEFAULT_FUSE);
+        level.addFreshEntity(charge);
+        level.playSound(null, dispenserPos, SoundEvents.TNT_PRIMED, SoundSource.BLOCKS, 1.0F, 1.0F);
+        stack.shrink(1);
+        return true;
+    }
+
     // ------------------------------------------------------------------ taking blocks back
 
     /** True if the dispenser deletes this block when it takes it (BTW isBlockDestroyedByBlockDispenser: the lava pillow). */
@@ -137,32 +154,63 @@ public final class DispenserRules {
     // ------------------------------------------------------------------ eating entities
 
     /**
-     * An entity in the target cell that the dispenser consumes. A wolf becomes a companion cube in the inventory, a
-     * sheep that can be sheared is sheared into the inventory. Returns true if something was consumed.
+     * An entity in the target cell that the dispenser consumes (BTW onBlockDispenserConsume, read from the patch):
+     * a wolf is removed and a companion cube goes into the inventory, with two strings spat out; a sheep that is not a
+     * lamb and not sheared is sheared into 2 wool of its colour, also with two strings spat out; a chicken is removed and
+     * an egg goes into the inventory. Whatever does not fit is spat out too. Returns true if something was consumed.
      */
     public static boolean consumeEntity(ServerLevel level, BlockPos dispenserPos, BlockPos target, BlockDispenserBlockEntity be) {
+        Direction facing = level.getBlockState(dispenserPos).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING);
         for (Entity e : level.getEntities((Entity) null, new AABB(target), x -> x.isAlive())) {
-            if (e instanceof Wolf wolf && wolf.getType() == net.minecraft.world.entity.EntityType.WOLF) {
-                Item cube = BuiltInRegistries.ITEM.get(new ResourceLocation("btcf", "companion_cube"));
-                if (cube != net.minecraft.world.item.Items.AIR && be.addItem(new ItemStack(cube)).isEmpty()) {
-                    fire(level, dispenserPos, e);
-                    level.playSound(null, target, SoundEvents.WOLF_WHINE, SoundSource.BLOCKS, 1.0F, 0.8F);
-                    wolf.discard();
-                    return true;
-                }
-            } else if (e instanceof Sheep sheep && sheep.readyForShearing()) {
-                DyeColor color = sheep.getColor();
-                ItemStack wool = new ItemStack(woolItem(color), 1 + level.random.nextInt(3));
-                if (be.roomFor(wool, 0, be.getContainerSize() - 1) >= wool.getCount()) {
-                    fire(level, dispenserPos, e);
-                    sheep.setSheared(true);
-                    be.addItem(wool);
-                    level.playSound(null, target, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0F, 1.0F);
-                    return true;
-                }
+            if (e instanceof Wolf) {
+                fire(level, dispenserPos, e);
+                level.playSound(null, target, SoundEvents.WOLF_WHINE, SoundSource.BLOCKS, 1.0F, 0.8F);
+                e.discard();
+                give(level, dispenserPos, facing, be, new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation("btcf", "companion_cube"))));
+                spit(level, dispenserPos, facing, new ItemStack(net.minecraft.world.item.Items.STRING, 2));
+                return true;
+            } else if (e instanceof Sheep sheep && !sheep.isBaby() && !sheep.isSheared()) {
+                fire(level, dispenserPos, e);
+                sheep.setSheared(true);
+                level.playSound(null, target, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0F, 1.0F);
+                give(level, dispenserPos, facing, be, new ItemStack(woolItem(sheep.getColor()), 2));
+                spit(level, dispenserPos, facing, new ItemStack(net.minecraft.world.item.Items.STRING, 2));
+                return true;
+            } else if (e instanceof net.minecraft.world.entity.animal.Chicken) {
+                fire(level, dispenserPos, e);
+                level.playSound(null, target, SoundEvents.CHICKEN_HURT, SoundSource.BLOCKS, 1.0F, 1.0F);
+                e.discard();
+                give(level, dispenserPos, facing, be, new ItemStack(net.minecraft.world.item.Items.EGG));
+                return true;
             }
         }
         return false;
+    }
+
+    /** Adds to the inventory, spits out what does not fit. */
+    private static void give(ServerLevel level, BlockPos dispenserPos, Direction facing, BlockDispenserBlockEntity be, ItemStack stack) {
+        if (stack.isEmpty()) {
+            return;
+        }
+        ItemStack rest = be.addItem(stack);
+        if (!rest.isEmpty()) {
+            spit(level, dispenserPos, facing, rest);
+        }
+    }
+
+    /** BTW spitOutItem: the item leaves the front face with a little speed and scatter. */
+    public static void spit(ServerLevel level, BlockPos dispenserPos, Direction facing, ItemStack stack) {
+        double x = dispenserPos.getX() + 0.5 + facing.getStepX() * 0.5;
+        double y = dispenserPos.getY() + 0.2 + facing.getStepY() * 0.5;
+        double z = dispenserPos.getZ() + 0.5 + facing.getStepZ() * 0.5;
+        double heading = facing.getAxis().isHorizontal() ? 0.1 : facing.getStepY();
+        double speed = level.random.nextDouble() * 0.1 + 0.2;
+        net.minecraft.world.entity.item.ItemEntity item = new net.minecraft.world.entity.item.ItemEntity(level, x, y, z, stack);
+        item.setDeltaMovement(
+                facing.getStepX() * speed + level.random.nextGaussian() * 0.045,
+                heading * speed + 0.2 + level.random.nextGaussian() * 0.045,
+                facing.getStepZ() * speed + level.random.nextGaussian() * 0.045);
+        level.addFreshEntity(item);
     }
 
     private static Item woolItem(DyeColor color) {
