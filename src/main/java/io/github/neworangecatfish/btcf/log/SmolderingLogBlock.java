@@ -4,7 +4,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -16,7 +19,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
  * BTW smouldering log: what a burnt log becomes. Burn level 0 to 3; it smoulders, lights flammable neighbours, rains out or
  * dissolves in water into cinders, and turns into cinders after level 3. It falls once it burns (level above 0) unless it is a
  * stump. Harvest level 1000: breaking it explodes it, except a stump, which a tool turns into a charred stump (see
- * {@link LogChewing}). (read from BTW SmolderingLogBlock; the ember overlay and the explosion on landing are not ported)
+ * {@link LogChewing}). A burning one that lands hard blows up ({@link Smoulder#landingExplodes}). (read from BTW SmolderingLogBlock)
  */
 public class SmolderingLogBlock extends FallingBlock {
     public static final IntegerProperty BURN = IntegerProperty.create("burn", 0, 3);
@@ -65,6 +68,17 @@ public class SmolderingLogBlock extends FallingBlock {
         } else if (random.nextInt(Smoulder.DECAY_CHANCE) == 0) {
             if (burn < 3) level.setBlock(pos, s.setValue(BURN, burn + 1), 3);
             else Smoulder.toCinders(level, pos, s.getValue(STUMP));
+        }
+    }
+
+    /** BTW {@code onFinishedFalling}: a hard landing (not into water) can explode the log, which then is not placed. */
+    @Override
+    public void onLand(Level level, BlockPos pos, BlockState landed, BlockState replaced, FallingBlockEntity entity) {
+        if (level.isClientSide) return;
+        int fell = entity.getStartPos().getY() - pos.getY();
+        if (Smoulder.landingExplodes(fell, level.random.nextInt(5), replaced.getFluidState().is(FluidTags.WATER))) {
+            level.setBlock(pos, replaced, 3);
+            level.explode(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 1.0F, true, Level.ExplosionInteraction.BLOCK);
         }
     }
 }

@@ -123,6 +123,12 @@ public final class DispenserRules {
      * unbreakable blocks, blocks it cannot pick up (cement), and crops that are not ripe (a ripe crop gives its harvest).
      */
     public static List<ItemStack> retrieved(ServerLevel level, BlockPos pos, BlockState state) {
+        if (state.getBlock() instanceof io.github.neworangecatfish.btcf.torch.FiniteTorchBlock
+                || state.getBlock() instanceof io.github.neworangecatfish.btcf.torch.FiniteWallTorchBlock) {
+            // BTW FiniteBurningTorchBlock.getStackRetrievedByBlockDispenser: the torch item with its remaining burn time (a spent torch: nothing)
+            ItemStack torch = io.github.neworangecatfish.btcf.torch.FiniteTorch.stackFor(level, pos, state);
+            return torch.isEmpty() ? null : new java.util.ArrayList<>(List.of(torch));
+        }
         if (state.isAir() || state.is(MachineTags.DISPENSER_KEEPS) || state.getDestroySpeed(level, pos) < 0
                 || !state.getFluidState().isEmpty() || level.getBlockEntity(pos) != null) {
             return null;
