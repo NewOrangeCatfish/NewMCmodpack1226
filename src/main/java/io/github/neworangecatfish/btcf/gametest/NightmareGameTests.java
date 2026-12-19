@@ -807,7 +807,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "nightmareExplosions")
     public static void spiderAndEndermanVariantsApplyTheirBites(GameTestHelper helper) {
         off();
         var cow = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(3, 2, 3));
@@ -931,6 +931,28 @@ public class NightmareGameTests {
         float after = plain.getHealth();
         off();
         helper.assertTrue(after > before, "a quiet monster regenerates, " + before + " -> " + after);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nightmareExplosions")
+    public static void eclipseDoublesAnimalHealthAndItEndsWithTheEclipse(GameTestHelper helper) {
+        off();
+        NightmareState.forceEnabled(true);
+        var cow = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(3, 2, 3));
+        var chicken = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.CHICKEN, new BlockPos(4, 2, 3));
+        double cowBase = cow.getMaxHealth();
+        double chickenBase = chicken.getMaxHealth();
+        boolean on = io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(cow, true) && io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(chicken, true);
+        double cowEclipse = cow.getMaxHealth();
+        double chickenEclipse = chicken.getMaxHealth();
+        boolean again = io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(cow, true);
+        boolean off = io.github.neworangecatfish.btcf.nightmare.EclipseEvents.syncAnimal(cow, false);
+        double cowAfter = cow.getMaxHealth();
+        off();
+        helper.assertTrue(on && !again && off, "sync changes state once each way");
+        helper.assertTrue(Math.abs(cowEclipse - cowBase * 2.5) < 1e-6, "cow health x2.5, " + cowBase + " -> " + cowEclipse);
+        helper.assertTrue(Math.abs(chickenEclipse - chickenBase * 4.0) < 1e-6, "chicken health x4, " + chickenBase + " -> " + chickenEclipse);
+        helper.assertTrue(Math.abs(cowAfter - cowBase) < 1e-6 && cow.getHealth() <= cowBase, "cow health returns after the eclipse");
         helper.succeed();
     }
 
