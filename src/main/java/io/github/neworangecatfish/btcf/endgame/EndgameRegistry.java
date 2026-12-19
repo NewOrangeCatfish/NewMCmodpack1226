@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.endgame;
 
+import io.github.neworangecatfish.btcf.endgame.beacon.BeaconEvents;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.endgame.beacon.BtcfBeaconBlock;
 import io.github.neworangecatfish.btcf.endgame.beacon.BtcfBeaconBlockEntity;
@@ -98,6 +99,8 @@ public final class EndgameRegistry {
     }
 
     private static void commonSetup(net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) {
+        // Dying with a working respawn beacon turns mystery meat into rotten flesh (BTW; hook from the food/death work).
+        io.github.neworangecatfish.btcf.death.PlayerDeathDrops.boundBeacon = BeaconEvents::hasWorkingBeacon;
         e.enqueueWork(() -> net.minecraft.world.level.block.DispenserBlock.registerBehavior(soulUrn(),
                 new net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior() {
                     @Override

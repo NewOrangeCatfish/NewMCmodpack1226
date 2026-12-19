@@ -575,6 +575,16 @@ def main():
     check = "--check" in sys.argv
     g = Gen()
     g.run()
+    # Hand-written recipes of other features (data/recipes_extra/<namespace>/<name>.json); they may not clash with generated ones.
+    extra_dir = os.path.join(ROOT, "data", "recipes_extra")
+    for ns in sorted(os.listdir(extra_dir)) if os.path.isdir(extra_dir) else []:
+        for fn in sorted(os.listdir(os.path.join(extra_dir, ns))):
+            rel = f"{ns}/recipes/{fn}"
+            if rel in g.files:
+                print("EXTRA RECIPE CLASH with a generated recipe:", rel)
+                sys.exit(1)
+            with open(os.path.join(extra_dir, ns, fn), encoding="utf-8") as f:
+                g.files[rel] = json.load(f, object_pairs_hook=OrderedDict)
     g.files["btcf/recipe_manifest.json"] = g.manifest()
     rendered = {rel: dumps(js) for rel, js in g.files.items()}
     managed = [os.path.join(OUT, "btcf", "recipes"), os.path.join(OUT, "minecraft", "recipes")]

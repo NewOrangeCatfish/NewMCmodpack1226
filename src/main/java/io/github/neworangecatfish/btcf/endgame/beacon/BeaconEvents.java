@@ -131,9 +131,15 @@ public final class BeaconEvents {
 
     // ---- respawn beacon ----
 
-    @SubscribeEvent
+    /** Runs before the death drops so {@link #hasWorkingBeacon} sees where the player died. */
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
     public static void death(LivingDeathEvent e) {
         if (e.getEntity() instanceof ServerPlayer p) RespawnBeacons.recordDeath(p, p.serverLevel());
+    }
+
+    /** True when the player is bound to a spawn anchor that would pull them back from where they stand. */
+    public static boolean hasWorkingBeacon(ServerPlayer p) {
+        return RespawnBeacons.validate(p, null) == BeaconRules.RespawnResult.VALID;
     }
 
     @SubscribeEvent

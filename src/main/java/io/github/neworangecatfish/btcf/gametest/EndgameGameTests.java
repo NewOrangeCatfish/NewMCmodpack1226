@@ -355,6 +355,34 @@ public class EndgameGameTests {
         h.succeed();
     }
 
+    @GameTest(template = "endgame_arena", batch = B)
+    public static void deathWithABoundBeaconDropsRottenFleshNotMysteryMeat(GameTestHelper h) {
+        BtcfBeaconBlockEntity be = pyramid(h, BtcfBlocks.get("soulforged_steel_block"), 2);
+        update(h, be);
+        ServerPlayer p = newPlayer(h);
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        BlockPos abs = h.absolutePos(BEACON);
+        io.github.neworangecatfish.btcf.player.BtcfPlayerData d = io.github.neworangecatfish.btcf.player.BtcfPlayerData.get(p);
+        if (d != null) d.lastAssignTime = 0;
+        p.moveTo(abs.getX() + 3.5, abs.getY(), abs.getZ() + 0.5);
+        h.assertTrue(!io.github.neworangecatfish.btcf.death.PlayerDeathDrops.boundBeacon.test(p), "unbound player has no beacon");
+        RespawnBeacons.bind(p, h.getLevel(), abs);
+        RespawnBeacons.recordDeath(p, h.getLevel());
+        h.assertTrue(io.github.neworangecatfish.btcf.death.PlayerDeathDrops.boundBeacon.test(p), "bound to a working steel beacon");
+        var area = new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(4);
+        for (var it : h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, area)) it.discard();
+        io.github.neworangecatfish.btcf.death.PlayerDeathDrops.drops(p, p.damageSources().generic(), 0, 199);
+        int rotten = 0, raw = 0;
+        for (var it : h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, area)) {
+            if (it.getItem().is(net.minecraft.world.item.Items.ROTTEN_FLESH)) rotten += it.getItem().getCount();
+            if (net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(it.getItem().getItem()).getPath().equals("raw_mystery_meat")) raw += it.getItem().getCount();
+        }
+        h.assertTrue(rotten >= 2 && raw == 0, "rotten flesh " + rotten + " raw mystery meat " + raw);
+        RespawnBeacons.clear(p);
+        h.assertTrue(!io.github.neworangecatfish.btcf.death.PlayerDeathDrops.boundBeacon.test(p), "cleared binding means no beacon");
+        h.succeed();
+    }
+
     // ---------------------------------------------------------------- infernal enchanter
 
     private static void bookshelves(GameTestHelper h, BlockPos center, int count) {
