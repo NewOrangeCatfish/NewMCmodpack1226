@@ -87,15 +87,15 @@ public class BrickGameTests {
         h.setBlock(new BlockPos(5, 2, 5), BrickRegistry.PLACED_BRICK.get().defaultBlockState());
         h.setBlock(floor, Blocks.AIR);
         h.setBlock(new BlockPos(5, 1, 5), Blocks.AIR);
-        h.runAfterDelay(3, () -> {
+        // waits on the blocks and the drops themselves (a fixed 3 ticks was flaky: the drop entity can arrive a tick later)
+        h.startSequence().thenWaitUntil(() -> {
             h.assertBlock(new BlockPos(3, 2, 3), b -> b == Blocks.AIR, () -> "crude brick falls off");
             h.assertBlock(new BlockPos(5, 2, 5), b -> b == Blocks.AIR, () -> "fired brick falls off");
             boolean clay = drops(h, new BlockPos(3, 2, 3)).stream().anyMatch(e -> e.getItem().is(Items.CLAY_BALL));
             boolean brick = drops(h, new BlockPos(5, 2, 5)).stream().anyMatch(e -> e.getItem().is(Items.BRICK));
             h.assertTrue(clay, "the unfired brick drops its clay");
             h.assertTrue(brick, "the fired brick drops a brick");
-            h.succeed();
-        });
+        }).thenSucceed();
     }
 
     @GameTest(template = "arena", batch = "brick")
