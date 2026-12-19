@@ -38,8 +38,8 @@ Feature threads fire these with `BtcfAdvancementApi.fire(ServerPlayer, "<event>"
 | `stoke_fire` | Fire is stoked into a stoked fire block. Hook in BTW: StokedFireBlock (BTW). | - | - | 1: stoke_fire | **done (hooked in code)** |
 | `summon_wither` | A wither is built. Hook in BTW: UrnEntity (BTW). | - | - | 1: summon_wither | **done (hooked in code)** |
 | `tool_placed` | The player stores a tool in a block (ctrl right click, BTW's place-tool). Replaces BTW's ItemUsedEvent test. | - | - | 1: place_tool | **done (hooked in code)** |
-| `toss_the_milk` | The player throws milk at a villager. Hook in BTW: VillagerEntity. | - | - | 1: toss_the_milk | **needs a hook** from the feature thread |
+| `toss_the_milk` | The player throws milk at a villager. Hook in BTW: VillagerEntity. | - | - | 1: toss_the_milk | **done (hooked in code)** |
 | `use_locator_pile` | The player uses a locator pile item (stack recorded). Hook in BTW: LocatorPileItem (BTW). | - | yes | 2: use_emerald_pile, use_diamond_pile | **done (hooked in code)** |
 | `villager_trade` | The player trades with a villager (BTW EntityInteractedEvent with a villager); `profession` and trade `level`. | `level`, `profession` | - | 10: traded_with_butcher, max_level_butcher, traded_with_priest, max_level_priest, ... | **done (hooked in code)** |
 
-Totals: 37 event names (item_obtained included), 1 need a hook still.
+Totals: 37 event names (item_obtained included), 0 need a hook still.

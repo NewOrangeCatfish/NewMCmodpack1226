@@ -22,7 +22,8 @@
     "TreeFeatureMixin",
     "SpreadingSnowyDirtBlockMixin",
     "SnowLayerBlockMixin",
-    "FallingBlockEntityMixin"
+    "FallingBlockEntityMixin",
+    "FishingHookMixin"
   ],
   "client": [
     "WolfModelMixin"

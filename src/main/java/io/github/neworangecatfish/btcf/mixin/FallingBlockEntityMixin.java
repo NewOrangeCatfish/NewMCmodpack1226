@@ -35,7 +35,7 @@ public abstract class FallingBlockEntityMixin {
         if (level.isClientSide || !self.isRemoved() || btcf$lastFall <= 0 || !self.getBlockState().is(Blocks.MELON)) return;
         BlockPos pos = self.blockPosition();
         if (level.getBlockState(pos).is(Blocks.MELON)) {
-            GourdBlock.landed(level, pos, btcf$lastFall, self, BtcfItems.get("mashed_melon"), 2, false);
+            GourdBlock.landed(level, pos, btcf$lastFall, GourdBlock.MELON_DAMAGE, BtcfItems.get("mashed_melon"), 2, false);
         }
         btcf$lastFall = 0;
     }
