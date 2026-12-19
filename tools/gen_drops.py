@@ -99,3 +99,18 @@ _SAPLING_STAGE_TEX = [0, 0, 0, 1, 1, 2, 2, 3]
 for _t in ("oak", "spruce", "birch", "jungle"):
     CROPS[_t + "_sapling"] = {"tex": ["%s_sapling_%d" % (_t, i) for i in _SAPLING_STAGE_TEX], "full": 7, "always": True,
                               "drops": [(_t + "_sapling", 1, None)]}
+
+# weeds: the weed level (0 to 7) is the block state; shown with 4 textures, drops nothing
+CROPS["weeds"] = {"prop": "weeds", "tex": ["weeds_%d" % i for i in (0, 0, 1, 1, 2, 2, 3, 3)], "full": 7, "always": True, "drops": []}
+# crops that show weeds over them (a multipart overlay with the weeds models, picked by the "weeds" state)
+WEEDY = {"hemp_roots", "wheat_crop", "carrot_crop", "flowering_carrot_crop"}
+
+# blocks with a wet and a dry top (state "hydrated"): name -> (dry top, wet top, side, bottom); "minecraft:..." is a vanilla texture name
+HYDRATED = {
+    "farmland": ("minecraft:block/farmland", "minecraft:block/farmland_moist", "minecraft:block/dirt", "minecraft:block/dirt"),
+    "fertilized_farmland": ("farmland_fertilized_dry", "farmland_fertilized_wet", "minecraft:block/dirt", "minecraft:block/dirt"),
+    "legacy_fertilized_farmland": ("farmland_fertilized_dry", "farmland_fertilized_wet", "minecraft:block/dirt", "minecraft:block/dirt"),
+    "planter_soil": ("planter_top_dry", "planter_top_wet", "planter", "planter"),
+    "planter_with_soil": ("planter_top_dry", "planter_top_wet", "planter", "planter"),
+    "planter_soil_fertilized": ("planter_top_dry_fertilized", "planter_top_wet_fertilized", "planter", "planter"),
+}

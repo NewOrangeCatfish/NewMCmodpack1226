@@ -4140,7 +4140,10 @@
     60
    ],
    "drops_todo": false,
-   "texture_resolved": "btcf:block/weeds_3"
+   "texture_resolved": "btcf:block/weeds_3",
+   "crop": {
+    "full": 7
+   }
   },
   {
    "name": "planter_with_soil",

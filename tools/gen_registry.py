@@ -317,7 +317,7 @@ def crop_loot(n):
     cond = [{"condition": "minecraft:survives_explosion"}]
     if c:
         if not c.get("always"):
-            cond.append({"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {"age": str(c["full"])}})
+            cond.append({"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {c.get("prop", "age"): str(c["full"])}})
     drops = (c or GD.SINGLE_PLANTS[n])["drops"]
     pools = []
     for item, count, chance in drops:
@@ -983,7 +983,21 @@ def main():
         bs = os.path.join(ASSETS, "blockstates", n + ".json")
         item_parent = "btcf:block/" + n
         item_generated = None
-        if k in ("full", "falling", "machine", "leaves"):
+        if n in GD.HYDRATED:
+            dry, wet, side, bottom = GD.HYDRATED[n]
+            def _ref(t):
+                if t.startswith("minecraft:"):
+                    return t
+                if t not in tex.blocks:
+                    raise SystemExit("hydrated block %s: no BTW texture %s" % (n, t))
+                tex.copy_blocks.add(t)
+                return "btcf:block/" + t
+            for st, top in (("dry", dry), ("wet", wet)):
+                wj(os.path.join(ms, "%s_%s.json" % (n, st)), {"parent": "minecraft:block/cube_bottom_top",
+                   "textures": {"top": _ref(top), "side": _ref(side), "bottom": _ref(bottom)}})
+            wj(os.path.join(ms, n + ".json"), {"parent": "btcf:block/%s_dry" % n})
+            wj(bs, {"variants": {"hydrated=false": {"model": "btcf:block/%s_dry" % n}, "hydrated=true": {"model": "btcf:block/%s_wet" % n}}})
+        elif k in ("full", "falling", "machine", "leaves"):
             wj(os.path.join(ms, n + ".json"), cube_model(faces))
             wj(bs, {"variants": {"": {"model": "btcf:block/" + n}}})
         elif k == "log":
@@ -1068,7 +1082,11 @@ def main():
                     raise SystemExit("crop %s: no BTW texture %s" % (n, t))
                 tex.copy_blocks.add(t)
                 wj(os.path.join(ms, "%s_%d.json" % (n, age)), {"parent": "minecraft:block/cross", "textures": {"cross": "btcf:block/" + t}})
-            wj(bs, {"multipart": [{"when": {"age": str(a)}, "apply": {"model": "btcf:block/%s_%d" % (n, a)}} for a in range(8)]})
+            prop = c.get("prop", "age")
+            parts = [{"when": {prop: str(a)}, "apply": {"model": "btcf:block/%s_%d" % (n, a)}} for a in range(8)]
+            if n in GD.WEEDY:  # weeds over the crop
+                parts += [{"when": {"weeds": str(w)}, "apply": {"model": "btcf:block/weeds_%d" % w}} for w in range(1, 8)]
+            wj(bs, {"multipart": parts})
             wj(os.path.join(ms, n + ".json"), {"parent": "btcf:block/%s_%d" % (n, c["full"])})
             item_generated = "btcf:block/" + c["tex"][-1]
             spec["crop"] = {"full": c["full"]}
