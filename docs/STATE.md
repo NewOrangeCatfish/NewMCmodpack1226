@@ -139,3 +139,8 @@ Hosts reachable from the chat workspace (ran): maven.fabricmc.net, maven.minecra
 - Finish M1 (running), then M2 onward. Port threads branch from `dev` and merge back into `dev` (never `main`).
 - Port milestones in order from `docs/FEATURES.md`, each starting from its data files: M1 core rules (E7, running), M2 Getting Started (blocks, items, recipes), M3 Iron Age, M4 Automation (machines, power), M5 End Game, M6 Extras, villagers, mobs, worldgen and the long tail, M7 polish.
 - Fold the M1 report into this file when it lands. Keep the merge log current.
+
+
+## Feature audit (recipes thread, 2026-12-19)
+
+`tools/audit_features.py` set every row's status in `docs/features/*.tsv` and wrote `docs/GAPS.md` (done 1,082, needs-playtest 120, wip 638, missing 469, ported-differently 129, skip 9; heuristic, see the file). Also: JEI extensions for knitting, baiting, wool and conditional recipes, and recipe book categories. Next: owners work through `docs/GAPS.md` and re-run the audit. (ran build, GameTests; unknown JEI in a client)
