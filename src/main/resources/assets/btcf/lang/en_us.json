@@ -892,6 +892,8 @@
   "death.attack.btcf_groth_spores": "%1$s succumbed to the Groth menace",
   "death.attack.btcf_melon": "%1$s was smothered in melons",
   "death.attack.btcf_pumpkin": "%1$s took wearing a pumpkin a bit too far",
+  "deathScreen.respawnNearby": "Respawn Nearby",
+  "deathScreen.respawnRandomly": "Respawn Randomly",
   "difficulty.btw.classic.description": "The old-school BTW experience.",
   "difficulty.btw.classic.description2": "Returns BTW to its tech roots.",
   "difficulty.btw.classic.description3": "Provides little survival challenge.",

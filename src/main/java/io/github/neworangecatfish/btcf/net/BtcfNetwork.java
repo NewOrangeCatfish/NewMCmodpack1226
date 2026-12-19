@@ -30,6 +30,17 @@ public final class BtcfNetwork {
         }
     }
 
+    /** The death screen label for the dying player (see {@code RespawnKind}). */
+    public record RespawnSync(int kind) {
+        void encode(FriendlyByteBuf buf) {
+            buf.writeByte(kind);
+        }
+
+        static RespawnSync decode(FriendlyByteBuf buf) {
+            return new RespawnSync(buf.readByte());
+        }
+    }
+
     public static synchronized void register() {
         if (registered) {
             return;
@@ -43,6 +54,18 @@ public final class BtcfNetwork {
                     ctx.get().setPacketHandled(true);
                 })
                 .add();
+        CHANNEL.messageBuilder(RespawnSync.class, 1, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(RespawnSync::encode)
+                .decoder(RespawnSync::decode)
+                .consumerMainThread((msg, ctx) -> {
+                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientStatusHandler.applyRespawn(msg));
+                    ctx.get().setPacketHandled(true);
+                })
+                .add();
+    }
+
+    public static void sendRespawnKind(ServerPlayer player, io.github.neworangecatfish.btcf.core.spawn.RespawnKind kind) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new RespawnSync(kind.ordinal()));
     }
 
     public static void sendStatus(ServerPlayer player, int[] levels) {

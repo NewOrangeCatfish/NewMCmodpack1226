@@ -4,6 +4,7 @@ import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.config.BtcfConfig;
 import io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode;
 import io.github.neworangecatfish.btcf.core.spawn.HardcoreSpawnMath;
+import io.github.neworangecatfish.btcf.core.spawn.RespawnKind;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
 import io.github.neworangecatfish.btcf.player.BtcfPlayerData;
 import java.util.ArrayList;
@@ -120,35 +121,16 @@ public final class HardcoreSpawn {
         }
 
         // 2. near other players who were cast out recently
-        if (mode.getBool(DifficultyMode.CAN_PLAYERS_SPAWN_TOGETHER)
-                && (!prog.netherReached || BtcfConfig.alwaysSpawnTogether())) {
-            BtcfPlayerData best = null;
-            List<BtcfPlayerData> recent = new ArrayList<>();
-            for (ServerPlayer o : server.getPlayerList().getPlayers()) {
-                BtcfPlayerData od = BtcfPlayerData.get(o);
-                if (o != p && od != null && od.hasSpawn && od.spawnDimension.equals(level.dimension().location().toString())
-                        && HardcoreSpawnMath.isSoftRespawn(now, od.lastAssignTime)) {
-                    recent.add(od);
-                    if (best == null || od.lastAssignTime > best.lastAssignTime) {
-                        best = od;
-                    }
-                }
-            }
-            if (best != null) {
-                final BtcfPlayerData anchor = best;
-                long sharing = recent.stream().filter(od -> Math.hypot(od.spawnX - anchor.spawnX, od.spawnZ - anchor.spawnZ)
-                        <= HardcoreSpawnMath.RAPID_RESPAWN_RADIUS).count();
-                if (sharing < BtcfConfig.maxPlayersPerHardcoreSpawnLocation()) {
-                    for (int i = 0; i < HardcoreSpawnMath.ATTEMPTS; i++) {
-                        double[] o = HardcoreSpawnMath.pointInRing(0, HardcoreSpawnMath.RAPID_RESPAWN_RADIUS, rng.nextDouble(), rng.nextDouble());
-                        BlockPos pos = surface(level, (int) Math.floor(anchor.spawnX + o[0]), (int) Math.floor(anchor.spawnZ + o[1]), minSurfaceY);
-                        if (pos != null) {
-                            record(d, level, now, pos);
-                            move(p, level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
-                            p.sendSystemMessage(Component.translatable("message.death.newSpawnNearPlayers"));
-                            return Outcome.TOGETHER;
-                        }
-                    }
+        BtcfPlayerData anchor = togetherAnchor(server, p, level, now, prog, mode);
+        if (anchor != null) {
+            for (int i = 0; i < HardcoreSpawnMath.ATTEMPTS; i++) {
+                double[] o = HardcoreSpawnMath.pointInRing(0, HardcoreSpawnMath.RAPID_RESPAWN_RADIUS, rng.nextDouble(), rng.nextDouble());
+                BlockPos pos = surface(level, (int) Math.floor(anchor.spawnX + o[0]), (int) Math.floor(anchor.spawnZ + o[1]), minSurfaceY);
+                if (pos != null) {
+                    record(d, level, now, pos);
+                    move(p, level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+                    p.sendSystemMessage(Component.translatable("message.death.newSpawnNearPlayers"));
+                    return Outcome.TOGETHER;
                 }
             }
         }
@@ -192,6 +174,59 @@ public final class HardcoreSpawn {
         d.hasSpawn = false;
         p.sendSystemMessage(Component.translatable("message.death.newSpawn"));
         return Outcome.FALLBACK;
+    }
+
+    /**
+     * The spawn data of the player a respawning player would be put next to, or null: the mode lets players spawn
+     * together, the Nether is not reached (or the config says always), and a recent spawn location has room.
+     */
+    private static BtcfPlayerData togetherAnchor(MinecraftServer server, ServerPlayer p, ServerLevel level, long now,
+            WorldProgressData prog, DifficultyMode mode) {
+        if (!(mode.getBool(DifficultyMode.CAN_PLAYERS_SPAWN_TOGETHER) && (!prog.netherReached || BtcfConfig.alwaysSpawnTogether()))) {
+            return null;
+        }
+        BtcfPlayerData best = null;
+        List<BtcfPlayerData> recent = new ArrayList<>();
+        for (ServerPlayer o : server.getPlayerList().getPlayers()) {
+            BtcfPlayerData od = BtcfPlayerData.get(o);
+            if (o != p && od != null && od.hasSpawn && od.spawnDimension.equals(level.dimension().location().toString())
+                    && HardcoreSpawnMath.isSoftRespawn(now, od.lastAssignTime)) {
+                recent.add(od);
+                if (best == null || od.lastAssignTime > best.lastAssignTime) {
+                    best = od;
+                }
+            }
+        }
+        if (best == null) {
+            return null;
+        }
+        final BtcfPlayerData anchor = best;
+        long sharing = recent.stream().filter(od -> Math.hypot(od.spawnX - anchor.spawnX, od.spawnZ - anchor.spawnZ)
+                <= HardcoreSpawnMath.RAPID_RESPAWN_RADIUS).count();
+        return sharing < BtcfConfig.maxPlayersPerHardcoreSpawnLocation() ? anchor : null;
+    }
+
+    /** What the death screen's respawn button should say for this player (BTW: Respawn, Respawn Randomly, Respawn Nearby). */
+    public static RespawnKind respawnKind(ServerPlayer p) {
+        MinecraftServer server = p.getServer();
+        BtcfPlayerData d = BtcfPlayerData.get(p);
+        if (server == null || d == null) {
+            return RespawnKind.NORMAL;
+        }
+        DifficultyMode mode = DifficultyData.current(server);
+        ServerLevel level = p.serverLevel();
+        long now = server.overworld().getGameTime();
+        boolean soft = d.hasSpawn && d.spawnDimension.equals(level.dimension().location().toString())
+                && HardcoreSpawnMath.isSoftRespawn(now, d.lastAssignTime);
+        boolean together = togetherAnchor(server, p, level, now, WorldProgressData.get(server), mode) != null;
+        return RespawnKind.decide(mode.getBool(DifficultyMode.SHOULD_PLAYERS_HARDCORE_SPAWN), p.getRespawnPosition() != null, soft, together);
+    }
+
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST, receiveCanceled = false)
+    public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p) {
+            io.github.neworangecatfish.btcf.net.BtcfNetwork.sendRespawnKind(p, respawnKind(p));
+        }
     }
 
     private static Outcome finish(ServerPlayer p, ServerLevel level, BtcfPlayerData d, long now, BlockPos pos) {
