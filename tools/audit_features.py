@@ -124,7 +124,9 @@ GENERIC_ITEM_CLASSES = {"class_1069", "FoodItem", "PlaceAsBlockItem", "SoupItem"
                         "RawWolfChopItem", "CookedWolfChopItem", "PickaxeItemSteel", "ShovelItemSteel", "HoeItemSteel",
                         "SwordItemSteel", "BattleAxeItem",
                         # plain materials: the BTW classes only set the name and texture (read)
-                        "DirtPileItem", "SandPileItem", "GravelPileItem"}
+                        "DirtPileItem", "SandPileItem", "GravelPileItem",
+                        # bark: one item per wood with burn time 25 from the item spec; nether brick: a plain item; nether sludge: member of the mortar tag
+                        "BarkItem", "NetherBrickItem", "NetherSludgeItem"}
 
 
 def display_variants(disp, section):
@@ -522,7 +524,8 @@ PORTED_AS = {
     "btw.block.tileentity.UnfiredBrickTileEntity": ("CrudeBrickBlockEntity", "brick"),
     "btw.inventory.container.WorkbenchContainer": ("PlacedRegistry", "machines", "ported-differently", "vanilla CraftingMenu serves the crafting table and the work stump"),
     "btw.inventory.container.ItemRenameContainer": ("PlacedRegistry", "machines", "ported-differently", "vanilla AnvilMenu renames and repairs; BTW's rename-only screen is not reproduced"),
-    "btw.inventory.slot.SlotHopperFilter": ("MachineMenu", "machines", "ported-differently", "the hopper menu has a one-item filter slot; which items it accepts is not limited (BTW: tag Filtering.hopperFilters)"),
+    "btw.inventory.slot.SlotHopperFilter": ("HopperFilters", "machines", "ported-differently", "MechanicalHopperBlockEntity.mayPlaceByPlayer allows only items of the hopper_filters tag in the filter slot"),
+    "btw.item.Filtering": ("HopperFilters", "machines"),
     "btw.block.tileentity.dispenser.BTWDispenserBehaviorManager": ("PlacedRegistry", "machines", "ported-differently", "each thread registers its own DispenserBlock behaviour; arrows are in ArrowDispensers"),
     "btw.block.tileentity.dispenser.BroadheadArrowDispenserBehavior": ("ArrowDispensers", "machines"),
     "btw.block.tileentity.dispenser.RottedArrowDispenserBehavior": ("ArrowDispensers", "machines"),
@@ -556,6 +559,13 @@ PORTED_AS = {
     "btw.block.blocks.EnderChestBlock": ("EnderChests", "endgame"),
     "btw.entity.DynamiteEntity": ("DynamiteEntity", "endgame"),
     "btw.item.items.NetherStarItem": ("NetherStarCrafting", "endgame"),
+    "btw.item.blockitems.DormantSoulforgeBlockItem": ("NetherStarCrafting", "endgame"),
+    "btw.item.items.FlintAndSteelItem": ("NetherMisc", "endgame"),
+    "btw.block.blocks.SugarCaneBlockBase": ("NetherMisc", "endgame"),
+    "btw.item.blockitems.NetherrackBlockItem": ("NetherMisc", "endgame"),
+    "btw.block.blocks.NetherBrickBlock": ("VanillaBlockRules", "endgame", "ported-differently", "vanilla nether bricks with a loot table that drops the loose block (tools/gen_vanilla_block_rules.py); mortar is applied by the cooking thread's MortarApplication"),
+    "btw.block.blocks.EndStoneBlock": ("VanillaBlockRules", "endgame", "ported-differently", "BTW sets only the movement modifier (1.0 = none) and the kiln cooking overlay; the vanilla end stone is kept"),
+    "btw.item.blockitems.BloodWoodLogBlockItem": ("CampfireBlockEntity", "endgame"),
     "btw.item.items.NetherQuartzItem": ("EndgameRegistry", "endgame", "ported-differently", "BTW only sets the texture of the quartz item; the vanilla item is kept"),
     "btw.block.blocks.NetherrackBlock": ("VanillaBlockRules", "endgame", "ported-differently", "vanilla netherrack with BTW hardness 0.6 (btcf_data/vanilla_blocks.json); the pick efficiency level is not ported"),
     "btw.entity.MiningChargeExplosion": ("BlastShape", "automation"),

@@ -1,8 +1,41 @@
 {
- "parent": "minecraft:block/cube_bottom_top",
  "textures": {
   "side": "btcf:block/bucket",
   "top": "btcf:block/bucket_top",
-  "bottom": "btcf:block/bucket_top"
- }
+  "particle": "btcf:block/bucket"
+ },
+ "elements": [
+  {
+   "from": [
+    4.5,
+    1,
+    4.5
+   ],
+   "to": [
+    11.5,
+    8,
+    11.5
+   ],
+   "faces": {
+    "down": {
+     "texture": "#side"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    }
+   }
+  }
+ ]
 }

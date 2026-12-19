@@ -529,6 +529,18 @@ src/main/resources/assets/btcf/models/block/carrot_crop_6.json
 src/main/resources/assets/btcf/models/block/carrot_crop_7.json
 src/main/resources/assets/btcf/models/block/carved_pumpkin.json
 src/main/resources/assets/btcf/models/block/cement.json
+src/main/resources/assets/btcf/models/block/cement_10_wet.json
+src/main/resources/assets/btcf/models/block/cement_11_wet.json
+src/main/resources/assets/btcf/models/block/cement_12_wet.json
+src/main/resources/assets/btcf/models/block/cement_13_wet.json
+src/main/resources/assets/btcf/models/block/cement_14_dry.json
+src/main/resources/assets/btcf/models/block/cement_14_wet.json
+src/main/resources/assets/btcf/models/block/cement_15_dry.json
+src/main/resources/assets/btcf/models/block/cement_15_wet.json
+src/main/resources/assets/btcf/models/block/cement_16_dry.json
+src/main/resources/assets/btcf/models/block/cement_16_wet.json
+src/main/resources/assets/btcf/models/block/cement_8_wet.json
+src/main/resources/assets/btcf/models/block/cement_9_wet.json
 src/main/resources/assets/btcf/models/block/charcoal_block.json
 src/main/resources/assets/btcf/models/block/charred_stump.json
 src/main/resources/assets/btcf/models/block/chocolate_milk_fluid.json
@@ -2066,6 +2078,7 @@ src/main/resources/assets/btcf/textures/block/carrots_1.png
 src/main/resources/assets/btcf/textures/block/carrots_2.png
 src/main/resources/assets/btcf/textures/block/carrots_3.png
 src/main/resources/assets/btcf/textures/block/cement.png
+src/main/resources/assets/btcf/textures/block/cement_drying.png
 src/main/resources/assets/btcf/textures/block/charcoal_block.png
 src/main/resources/assets/btcf/textures/block/charred_stump.png
 src/main/resources/assets/btcf/textures/block/chocolate_milk.png

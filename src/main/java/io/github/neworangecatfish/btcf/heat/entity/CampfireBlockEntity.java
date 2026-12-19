@@ -57,7 +57,8 @@ public class CampfireBlockEntity extends BlockEntity {
             if (in.is(Items.FLINT_AND_STEEL)) in.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand)); else in.shrink(1);
             return true;
         }
-        int vanilla = ForgeHooks.getBurnTime(in, null);
+        // BTW BloodWoodLogBlockItem.getCampfireBurnTime: blood wood logs are no campfire fuel
+        int vanilla = in.is(io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("blood_wood_log").asItem()) ? 0 : ForgeHooks.getBurnTime(in, null);
         if (vanilla > 0) {
             addFuel(vanilla);
             in.shrink(1);

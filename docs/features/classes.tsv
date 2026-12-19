@@ -68,7 +68,7 @@ wip	btw.block.blocks	DirtSlabBlock	building-aesthetic
 ported-differently	btw.block.blocks	DoorBlockWood	building-aesthetic
 wip	btw.block.blocks	DormantSoulforgeBlock	nether-end-magic
 missing	btw.block.blocks	EmeraldOreBlock	materials-metals
-missing	btw.block.blocks	EndStoneBlock	building-aesthetic
+ported-differently	btw.block.blocks	EndStoneBlock	building-aesthetic
 needs-playtest	btw.block.blocks	EnderChestBlock	nether-end-magic
 done	btw.block.blocks	FarmlandBlock	farming-food
 missing	btw.block.blocks	FarmlandBlockBase	farming-food
@@ -149,7 +149,7 @@ missing	btw.block.blocks	MushroomBlockBrown	farming-food
 done	btw.block.blocks	MushroomCapBlock	farming-food
 missing	btw.block.blocks	MyceliumBlock	other
 done	btw.block.blocks	MyceliumSlabBlock	building-aesthetic
-missing	btw.block.blocks	NetherBrickBlock	nether-end-magic
+ported-differently	btw.block.blocks	NetherBrickBlock	nether-end-magic
 done	btw.block.blocks	NetherBrickMouldingAndDecorativeBlock	nether-end-magic
 done	btw.block.blocks	NetherBrickSidingAndCornerAndDecorativeBlock	nether-end-magic
 missing	btw.block.blocks	NetherBrickStairsBlock	nether-end-magic
@@ -222,7 +222,7 @@ wip	btw.block.blocks	StoneBrickSlabBlock	building-aesthetic
 done	btw.block.blocks	StoneBrickStairsBlock	building-aesthetic
 missing	btw.block.blocks	StructureVoidBlock	other
 done	btw.block.blocks	SugarCaneBlock	nether-end-magic
-missing	btw.block.blocks	SugarCaneBlockBase	nether-end-magic
+needs-playtest	btw.block.blocks	SugarCaneBlockBase	nether-end-magic
 done	btw.block.blocks	SugarCaneBlockRoots	nether-end-magic
 missing	btw.block.blocks	TorchBlockBase	other
 missing	btw.block.blocks	TorchBlockBurningBase	other
@@ -520,7 +520,7 @@ ported-differently	btw.inventory.slot	SlotHopperFilter	machines-processing
 missing	btw.item	BTWItemIDs	other
 missing	btw.item	BTWItems	other
 missing	btw.item	BTWTags	other
-missing	btw.item	Filtering	machines-processing
+needs-playtest	btw.item	Filtering	machines-processing
 missing	btw.item	FoodValues	farming-food
 missing	btw.item	ItemTemplate	tools-weapons-armor
 wip	btw.item	WhiteStoneBrickItem	building-aesthetic
@@ -530,11 +530,11 @@ missing	btw.item.blockitems	AestheticNonOpaqueBlockItem	other
 missing	btw.item.blockitems	AestheticOpaqueBlockItem	other
 missing	btw.item.blockitems	AestheticVegetationBlockItem	other
 ported-differently	btw.item.blockitems	AnvilBlockItem	machines-processing
-missing	btw.item.blockitems	BloodWoodLogBlockItem	nether-end-magic
+needs-playtest	btw.item.blockitems	BloodWoodLogBlockItem	nether-end-magic
 missing	btw.item.blockitems	CompanionCubeBlockItem	other
 missing	btw.item.blockitems	DamageToMetadataBlockItem	other
 missing	btw.item.blockitems	DirtSlabBlockItem	building-aesthetic
-missing	btw.item.blockitems	DormantSoulforgeBlockItem	nether-end-magic
+needs-playtest	btw.item.blockitems	DormantSoulforgeBlockItem	nether-end-magic
 missing	btw.item.blockitems	FiniteBurningTorchBlockItem	other
 missing	btw.item.blockitems	FiniteUnlitTorchBlockItem	other
 ported-differently	btw.item.blockitems	FreshPumpkinBlockItem	machines-processing
@@ -552,7 +552,7 @@ missing	btw.item.blockitems	MiningChargeBlockItem	tools-weapons-armor
 missing	btw.item.blockitems	MouldingAndDecorativeBlockItem	building-aesthetic
 missing	btw.item.blockitems	MouldingBlockItem	building-aesthetic
 missing	btw.item.blockitems	MyceliumSlabBlockItem	building-aesthetic
-missing	btw.item.blockitems	NetherrackBlockItem	nether-end-magic
+needs-playtest	btw.item.blockitems	NetherrackBlockItem	nether-end-magic
 missing	btw.item.blockitems	PlanterBlockItem	other
 missing	btw.item.blockitems	SandAndGravelSlabBlockItem	building-aesthetic
 missing	btw.item.blockitems	SaplingBlockItem	farming-food
@@ -589,7 +589,7 @@ done	btw.item.items	ArmorItemWool	tools-weapons-armor
 missing	btw.item.items	ArrowItem	tools-weapons-armor
 needs-playtest	btw.item.items	AxeItemSteel	tools-weapons-armor
 missing	btw.item.items	BandageItem	tools-weapons-armor
-wip	btw.item.items	BarkItem	other
+done	btw.item.items	BarkItem	other
 done	btw.item.items	BattleAxeItem	tools-weapons-armor
 wip	btw.item.items	BedItem	building-aesthetic
 done	btw.item.items	BoneCarvingItem	materials-metals
@@ -632,7 +632,7 @@ done	btw.item.items	DungItem	other
 needs-playtest	btw.item.items	DynamiteItem	tools-weapons-armor
 missing	btw.item.items	EggItem	farming-food
 wip	btw.item.items	FishingRodItemBaited	farming-food
-missing	btw.item.items	FlintAndSteelItem	materials-metals
+needs-playtest	btw.item.items	FlintAndSteelItem	materials-metals
 missing	btw.item.items	FlintItem	other
 done	btw.item.items	FoodItem	farming-food
 done	btw.item.items	FoulFoodItem	farming-food
@@ -649,10 +649,10 @@ done	btw.item.items	MouldItem	other
 done	btw.item.items	MushroomItem	farming-food
 missing	btw.item.items	MushroomSoupItem	farming-food
 wip	btw.item.items	MysteriousGlandItem	other
-wip	btw.item.items	NetherBrickItem	nether-end-magic
+done	btw.item.items	NetherBrickItem	nether-end-magic
 wip	btw.item.items	NetherGrothSporesItem	nether-end-magic
 ported-differently	btw.item.items	NetherQuartzItem	nether-end-magic
-wip	btw.item.items	NetherSludgeItem	nether-end-magic
+done	btw.item.items	NetherSludgeItem	nether-end-magic
 needs-playtest	btw.item.items	NetherStarItem	nether-end-magic
 wip	btw.item.items	OreChunkItemGold	materials-metals
 wip	btw.item.items	OreChunkItemIron	materials-metals
