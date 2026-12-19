@@ -642,7 +642,7 @@ wip	btw.item.items	HighResolutionFoodItem	farming-food
 done	btw.item.items	HoeItemSteel	tools-weapons-armor
 done	btw.item.items	KnittingItem	other
 wip	btw.item.items	KnittingNeedlesItem	other
-wip	btw.item.items	LocatorPileItem	other
+done	btw.item.items	LocatorPileItem	other
 done	btw.item.items	MattockItem	tools-weapons-armor
 missing	btw.item.items	MortarItem	other
 wip	btw.item.items	MouldItem	other
@@ -673,7 +673,7 @@ done	btw.item.items	SinewExtractingItem	other
 missing	btw.item.items	SlimeballItem	materials-metals
 wip	btw.item.items	SoapItem	other
 wip	btw.item.items	SoulFluxItem	nether-end-magic
-wip	btw.item.items	SoulSandPileItem	nether-end-magic
+done	btw.item.items	SoulSandPileItem	nether-end-magic
 needs-playtest	btw.item.items	SoulUrnItem	nether-end-magic
 done	btw.item.items	SoupItem	farming-food
 wip	btw.item.items	StoneBrickItem	building-aesthetic
