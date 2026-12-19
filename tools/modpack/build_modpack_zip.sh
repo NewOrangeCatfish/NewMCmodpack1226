@@ -1,11 +1,11 @@
 #!/bin/bash
 # Builds the one-click Windows playtest pack: build/modpack/btcf-playtest-<version>.zip
 #
-#   tools/modpack/build_modpack_zip.sh             builds the mod first (./gradlew assemble) unless build/libs has the jar
+#   tools/modpack/build_modpack_zip.sh             (zip name carries the git short hash) builds the mod first (./gradlew assemble) unless build/libs has the jar
 #   tools/modpack/build_modpack_zip.sh --no-build  use the jar already in build/libs
 #
-# The zip holds: Install-BetterThanCatfish.bat (the one click), install.ps1 (does the work), README.txt and
-# mods/btcf-<version>.jar (our own jar). It holds NO Minecraft, Forge or JEI file: install.ps1 downloads Forge from
+# The zip holds: Install-BetterThanCatfish.bat (the one click), install.ps1 (does the work), README.txt,
+# defaultconfigs/btcf-server.toml (Nightmare Mode on for new worlds) and mods/btcf-<version>.jar (our own jar). It holds NO Minecraft, Forge or JEI file: install.ps1 downloads Forge from
 # maven.minecraftforge.net and JEI from Modrinth on the player's machine, and the official launcher downloads Minecraft.
 # It never accepts the Minecraft EULA (the launcher shows it when the player logs in).
 set -euo pipefail
@@ -22,10 +22,11 @@ fi
 # The renamed production jar must be the one with the SRG refmap, not the -unobfuscated dev jar.
 unzip -p "$JAR" btcf.refmap.json >/dev/null 2>&1 || { echo "$JAR has no btcf.refmap.json: not the production jar"; exit 1; }
 
-NAME="btcf-playtest-${VER}"
+NAME="btcf-playtest-${VER}-$(git rev-parse --short HEAD)"
 OUT="build/modpack/${NAME}"
 rm -rf build/modpack
-mkdir -p "$OUT/mods"
+mkdir -p "$OUT/mods" "$OUT/defaultconfigs"
+cp tools/modpack/btcf-server.toml "$OUT/defaultconfigs/"
 cp "$JAR" "$OUT/mods/"
 # Windows wants CRLF in .bat and .ps1; sources in the repo stay LF.
 sed 's/$/\r/' tools/modpack/Install-BetterThanCatfish.bat > "$OUT/Install-BetterThanCatfish.bat"

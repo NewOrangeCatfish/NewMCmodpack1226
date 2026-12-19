@@ -1,0 +1,5 @@
+# Playtest default for NEW worlds (Forge copies defaultconfigs/btcf-server.toml into <world>/serverconfig/ when a world is created).
+# Nightmare Mode ON for the playtest. To turn it off: set enabled = false here before creating a world,
+# or edit <world>/serverconfig/btcf-server.toml of an existing world (close the world first).
+[nightmare]
+	enabled = true

@@ -165,6 +165,12 @@ try {
     if ($jars.Count -eq 0) { throw "No mod jar found in $(Join-Path $here 'mods'). Was the zip extracted completely?" }
     foreach ($j in $jars) { Copy-Item -Force $j.FullName $mods; Say "Mod installed: $($j.Name)" }
 
+    # 4b. Playtest defaults: Nightmare Mode on for NEW worlds (Forge copies defaultconfigs into each new world).
+    $defCfg = Join-Path $GameDir 'defaultconfigs'
+    New-Item -ItemType Directory -Force -Path $defCfg | Out-Null
+    $srcCfg = Join-Path (Join-Path $here 'defaultconfigs') 'btcf-server.toml'
+    if (Test-Path $srcCfg) { Copy-Item -Force $srcCfg $defCfg; Say 'Nightmare Mode is ON for new worlds (defaultconfigs\btcf-server.toml).' }
+
     # 5. JEI (optional, from Modrinth, hash checked). Failure is not fatal.
     if (-not $NoJei) {
         try {
