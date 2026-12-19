@@ -946,6 +946,10 @@ def main():
     # Decision 4: the middle strata layer is vanilla deepslate, so BTW's mid-strata blocks and pieces are not registered
     all_bw = {b["bw"] for b in blocks if b["bw"]}
     blocks = apply_decision_4(blocks, TEX_OF, REC_OF)
+    for sp in blocks:  # blocks renamed by decision 4 (mossy cobbled deepslate) get their drop rule under the new name
+        bb = GD.bad_break_for(sp["name"], sp)
+        if bb and not sp.get("bad_break"):
+            sp["bad_break"] = [{"item": i, "count": c} for i, c in bb]
     dropped_records = sorted(all_bw - {b["bw"] for b in blocks if b["bw"]})
     bmap = {b["bw"]: b["name"] for b in blocks}
     items = apply_decision_4(build_items(ij, bj, lang, bmap, block_item_of), ITEM_TEX_OF)

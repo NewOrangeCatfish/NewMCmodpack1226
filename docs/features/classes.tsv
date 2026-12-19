@@ -154,7 +154,7 @@ done	btw.block.blocks	NetherBrickMouldingAndDecorativeBlock	nether-end-magic
 done	btw.block.blocks	NetherBrickSidingAndCornerAndDecorativeBlock	nether-end-magic
 ported-differently	btw.block.blocks	NetherBrickStairsBlock	nether-end-magic
 done	btw.block.blocks	NetherGrothBlock	nether-end-magic
-missing	btw.block.blocks	NetherQuartzOreBlock	nether-end-magic
+ported-differently	btw.block.blocks	NetherQuartzOreBlock	nether-end-magic
 done	btw.block.blocks	NetherSludgeBlock	nether-end-magic
 ported-differently	btw.block.blocks	NetherrackBlock	nether-end-magic
 done	btw.block.blocks	NetherrackBlockFalling	nether-end-magic
