@@ -102,11 +102,15 @@ public final class PowerRegistry {
     }
 
     private static void onCreativeTab(BuildCreativeModeTabContentsEvent e) {
+        // With Create the BTW axle network is replaced (recipes off, hidden here; the blocks stay registered for old worlds).
+        boolean create = io.github.neworangecatfish.btcf.create.CreateCompat.loaded();
         if (e.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
-            e.accept(AXLE_ITEM);
-            e.accept(GEAR_BOX_ITEM);
-            e.accept(REDSTONE_CLUTCH_ITEM);
-            e.accept(HAND_CRANK_ITEM);
+            if (!create) {
+                e.accept(AXLE_ITEM);
+                e.accept(GEAR_BOX_ITEM);
+                e.accept(REDSTONE_CLUTCH_ITEM);
+                e.accept(HAND_CRANK_ITEM);
+            }
             e.accept(MECHANICAL_INDICATOR_ITEM);
             e.accept(PULLEY_ITEM);
             e.accept(ANCHOR_ITEM);
@@ -118,9 +122,11 @@ public final class PowerRegistry {
             e.accept(HEMP_FIBERS);
             e.accept(SAW_DUST);
         } else if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            e.accept(WINDMILL);
-            e.accept(VERTICAL_WINDMILL);
-            e.accept(WATER_WHEEL);
+            if (!create) {
+                e.accept(WINDMILL);
+                e.accept(VERTICAL_WINDMILL);
+                e.accept(WATER_WHEEL);
+            }
         }
     }
 }
