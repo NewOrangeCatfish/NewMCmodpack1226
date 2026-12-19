@@ -4,8 +4,8 @@ Short version for the owner. `main` is still `fe2bfb3` (untouched). `dev` is abo
 
 ## 1. Health on `dev` (ran, 2026-12-19)
 
-- `./gradlew build`: 297 JUnit tests passed. `tools/run_gametests.sh`: 507 GameTests passed. (ran)
-- Generators are current: `tools/gen_registry.py --check` (438 blocks, 236 items), `generate_recipes.py --check` (1,905 files), `gen_advancements.py --check` (160 files), `audit_features.py --check`. (ran)
+- `./gradlew build`: 298 JUnit tests passed. `tools/run_gametests.sh`: 524 GameTests passed. (ran)
+- Generators are current: `tools/gen_registry.py --check` (436 blocks, 236 items), `generate_recipes.py --check` (1,905 files), `gen_advancements.py --check` (160 files), `audit_features.py --check`. (ran)
 - GitHub Actions: the `build` job never starts a step (red on every PR and on `dev`). Cause is the account billing, not code. Local build plus tests gated every merge. Fix the billing and CI turns green again. (inferred)
 - Nobody has opened a real client yet. Everything below is tested headless only. (unknown: looks, sounds, feel)
 
@@ -15,7 +15,7 @@ Short version for the owner. `main` is still `fe2bfb3` (untouched). `dev` is abo
 |---|---|---|
 | M0 skeleton | Forge 1.20.1 mod `btcf` (Better Than Catfish), MIT, mixins, GameTest harness, CREDITS for reused BTW CE art (CC BY 4.0) | `docs/MIXINS.md`, `CREDITS.md` |
 | M1 core rules | difficulty modes (Standard, Relaxed, Hostile, Classic) with `/difficulty`, hunger/fat/health ladders, gloom, hardcore spawn, `/loc`, `/global` | `docs/threads/M1-core.md` |
-| M2 Getting Started | 438 blocks and 236 items from BTW names with art, drops, farming (crops, weeds, planters, grazing), saplings, torches, snow, chewed logs, placed tools | `port-blocks-items.md` |
+| M2 Getting Started | 436 blocks and 236 items from BTW names with art, drops, farming (crops, weeds, planters, grazing), saplings, torches, snow, chewed logs, placed tools | `port-blocks-items.md` |
 | M3 Iron Age and cooking | hibachi, bellows, campfire, kiln, oven, cauldron, crucible, soulforge, food values, cake, vanilla tool tiers and fuel changes | `port-cooking.md` |
 | M4 Automation | axles, hand crank, windmill, water wheel, gear box, clutch, pulley and platform, mill stone, saw, turntable, hopper filters, block dispenser, detector, lens, piston packing, loom, screw pump | `port-power.md`, `port-machines.md`, `gaps-m4.md` |
 | M5 End Game | 13 beacons and respawn, infernal enchanter, arcane vessel, soul urn builds, possession, blight, dynamite, infused skull | `port-endgame.md` |
@@ -26,7 +26,7 @@ Short version for the owner. `main` is still `fe2bfb3` (untouched). `dev` is abo
 
 ## 3. Audit totals (`docs/GAPS.md`)
 
-Over 2,447 feature rows: done 1,412, needs-playtest 263, wip 281, missing 298, ported-differently 152, skip 41. Missing rows are listed with a suggested owner in [GAPS.md](GAPS.md). `done` means a passing headless test, so none of it has been seen in a client. (ran)
+Over 2,447 feature rows: done 1,423, needs-playtest 267, wip 267, missing 292, ported-differently 157, skip 41. Missing rows are listed with a suggested owner in [GAPS.md](GAPS.md). `done` means a passing headless test, so none of it has been seen in a client. (ran)
 
 Biggest holes (read from GAPS.md): block step sounds, client GUI and packet classes, Groth block and its death messages, world-creation Mode menu (Hardcore or Classic respawn text), key bindings, ore and structure block classes.
 
