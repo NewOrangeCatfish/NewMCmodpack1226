@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "btcf:block/planter_top_dry_fertilized",
+  "side": "btcf:block/planter",
+  "bottom": "btcf:block/planter"
+ }
+}

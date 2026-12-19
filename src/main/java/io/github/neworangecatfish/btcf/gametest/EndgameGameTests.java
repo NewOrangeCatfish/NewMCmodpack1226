@@ -300,6 +300,8 @@ public class EndgameGameTests {
         BeaconLocations.Point p = loc.at(h.absolutePos(BEACON));
         h.assertTrue(p != null && p.fieldLevel() == 2, "iron level 1 has field level 2");
         BlockPos c = h.absolutePos(BEACON);
+        // beacons of other tests in the same world add their own field, so measure this one alone
+        for (BeaconLocations.Point other : new java.util.ArrayList<>(loc.points())) if (!other.pos.equals(c)) loc.remove(other.pos);
         double s = loc.magneticStrengthAt(c.getX() + 0.5 + 10, c.getZ() + 0.5);
         h.assertTrue(s > 0 && Math.abs(s - 0.08) < 0.02, "field level 2 at 10 blocks, got " + s);
         h.assertTrue(loc.magneticStrengthAt(c.getX() + 0.5 + 25, c.getZ() + 0.5) < 0, "out of its 20 block range");
@@ -556,7 +558,7 @@ public class EndgameGameTests {
         BlockPos mid = new BlockPos(3, 3, 3);
         for (int dz = -1; dz <= 1; dz++) {
             h.setBlock(mid.offset(0, -1, dz), Blocks.BONE_BLOCK);
-            h.setBlock(mid.offset(0, 0, dz), Blocks.WITHER_SKELETON_SKULL);
+            h.setBlock(mid.offset(0, 0, dz), EndgameRegistry.INFUSED_SKULL.get());
         }
         h.setBlock(mid.offset(0, -2, 0), Blocks.BONE_BLOCK);
         h.assertTrue(!SoulStructures.attempt(h.getLevel(), h.absolutePos(mid.offset(0, 0, 5))), "nothing to build away from the pattern");

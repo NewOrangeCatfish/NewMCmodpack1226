@@ -145,6 +145,7 @@ public final class PossessionBehaviours {
         int countdown = tag.getInt(ATTEMPT_TAG);
         if (countdown > 0) {
             if (countdown == ATTEMPT_TICKS) {
+                io.github.neworangecatfish.btcf.endgame.net.EndgameNetwork.headSpin(w);
                 level.playSound(null, w.blockPosition(), SoundEvents.PORTAL_AMBIENT, SoundSource.NEUTRAL, 3.0F, level.random.nextFloat() * 0.1F + 0.75F);
             }
             countdown--;

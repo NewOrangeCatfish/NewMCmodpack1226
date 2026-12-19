@@ -74,10 +74,10 @@ needs-playtest	Iron Age Tab	achievement.btw.enter_nether	We Need to Go Deeper	Tr
 done	Iron Age Tab	achievement.btw.craft_hopper	Hop on It	Obtain a Hopper
 done	Iron Age Tab	achievement.btw.make_hellfire_dust	Free Range Souls	Filter Ground Netherrack into Hellfire Dust
 done	Iron Age Tab	achievement.btw.find_blaze_rod	Into Fire	Relieve a Blaze of its Rod
-wip	Iron Age Tab	achievement.btw.locate_fortress_with_pile	Whispers of the Fortress	Use a Pile of Soul Sand to locate a nearby Fortress in the nether
-wip	Iron Age Tab	achievement.btw.locate_fortress_bounds_with_pile	Scorched Domain	Use a Pile of Soul Sand to visualize a Fortress' spawning area
-wip	Iron Age Tab	achievement.btw.use_emerald_pile	Trail of Trades	Use a Pile of Emerald Dust to Locate nearby Villages in the overworld
-wip	Iron Age Tab	achievement.btw.use_diamond_pile	Trail of Treasures	Use a Pile of Diamond Dust to Locate nearby Temples and Witch huts in the overworld
+needs-playtest	Iron Age Tab	achievement.btw.locate_fortress_with_pile	Whispers of the Fortress	Use a Pile of Soul Sand to locate a nearby Fortress in the nether
+needs-playtest	Iron Age Tab	achievement.btw.locate_fortress_bounds_with_pile	Scorched Domain	Use a Pile of Soul Sand to visualize a Fortress' spawning area
+needs-playtest	Iron Age Tab	achievement.btw.use_emerald_pile	Trail of Trades	Use a Pile of Emerald Dust to Locate nearby Villages in the overworld
+needs-playtest	Iron Age Tab	achievement.btw.use_diamond_pile	Trail of Treasures	Use a Pile of Diamond Dust to Locate nearby Temples and Witch huts in the overworld
 done	Iron Age Tab	achievement.btw.craft_nether_coal	Better Torches	Obtain some Nethercoal
 done	Iron Age Tab	achievement.btw.craft_hibachi	Fire on Demand	Obtain a Hibachi
 done	Iron Age Tab	achievement.btw.craft_turntable	Getting Dizzy	Obtain a Turntable

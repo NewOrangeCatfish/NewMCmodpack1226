@@ -282,4 +282,153 @@ public class FarmGameTests {
         DifficultyData.get(server).set(DifficultyModes.get().byId("btw:standard"));
         h.succeed();
     }
+
+    private static int weeds(GameTestHelper h) {
+        return h.getBlockState(SOIL).getValue(BtcfFarmlandBlock.WEEDS);
+    }
+
+    @GameTest(template = "empty", batch = "farm_modes", timeoutTicks = 300)
+    public static void weedsGrowOnEmptyFarmlandAtNight(GameTestHelper h) {
+        var server = h.getLevel().getServer();
+        DifficultyData.get(server).set(DifficultyModes.get().byId("btw:standard"));
+        floor(h);
+        h.setBlock(SOIL, wetFarmland());
+        h.setBlock(SOIL.east(2), Blocks.WATER); // keeps the farmland wet, dry farmland reverts to loose dirt
+        h.runAfterDelay(2, () -> {
+            var oldSky = BtcfFarmlandBlock.skyTest;
+            BtcfFarmlandBlock.skyTest = (l, p) -> true; // the arena sits under other test structures, so the sky is faked
+            long savedTime = h.getLevel().getDayTime();
+            h.getLevel().setDayTime(16000);
+            tick(h, SOIL, 2000);
+            h.assertTrue(weeds(h) == 1, "night: weeds start at level 1, level " + weeds(h)); 
+            h.assertTrue(h.getBlockState(CROP).is(BtcfBlocks.get("weeds")), "a weeds block stands on the farmland");
+            h.getLevel().setDayTime(6000);
+            tick(h, SOIL, 1);
+            h.assertTrue(weeds(h) == 2, "daylight: level 1 grows to 2, level " + weeds(h));
+            h.assertTrue(h.getBlockState(CROP).getValue(io.github.neworangecatfish.btcf.farm.BtcfWeedsBlock.WEEDS) == 2, "the weeds block follows the level");
+            io.github.neworangecatfish.btcf.farm.BtcfFarmlandBlock.setWeeds(h.getLevel(), h.absolutePos(SOIL), 0);
+            h.assertTrue(weeds(h) == 0 && h.getBlockState(CROP).isAir(), "clearing the weeds removes the block");
+            h.getLevel().setDayTime(savedTime);
+            BtcfFarmlandBlock.skyTest = oldSky;
+            DifficultyData.get(server).set(DifficultyModes.get().byId("btw:standard"));
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void weedsStopCropGrowthAndShowOnTheCrop(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, wetFarmland().setValue(BtcfFarmlandBlock.WEEDS, 3));
+        h.setBlock(CROP, BtcfBlocks.get("wheat_crop").defaultBlockState());
+        io.github.neworangecatfish.btcf.farm.BtcfFarmlandBlock.setWeeds(h.getLevel(), h.absolutePos(SOIL), 3);
+        h.assertTrue(h.getBlockState(CROP).getValue(BtcfCropBlock.WEEDS) == 3, "the crop shows the weed level of its farmland");
+        h.runAfterDelay(5, () -> {
+            long savedTime = h.getLevel().getDayTime();
+            h.getLevel().setDayTime(6000);
+            tick(h, CROP, 400);
+            h.getLevel().setDayTime(savedTime);
+            h.assertTrue(h.getBlockState(CROP).getValue(BtcfCropBlock.AGE) == 0, "weeds block crop growth");
+            // pulling the weeds by using the crop frees it
+            h.getLevel().getBlockState(h.absolutePos(CROP)).use(h.getLevel(), h.makeMockPlayer(), net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(CROP)), net.minecraft.core.Direction.UP, h.absolutePos(CROP), false));
+            h.assertTrue(weeds(h) == 0 && h.getBlockState(CROP).getValue(BtcfCropBlock.WEEDS) == 0, "using the crop pulls the weeds");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void soilPlanterIsWetNextToWaterAndHoldsCrops(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, BtcfBlocks.get("planter_soil_fertilized"));
+        h.setBlock(SOIL.east(), Blocks.WATER);
+        tick(h, SOIL, 1);
+        h.assertTrue(h.getBlockState(SOIL).getValue(io.github.neworangecatfish.btcf.farm.SoilPlanterBlock.HYDRATED), "water beside the planter wets it");
+        h.assertTrue(io.github.neworangecatfish.btcf.farm.CropSoil.canHoldCrops(h.getBlockState(SOIL))
+                && io.github.neworangecatfish.btcf.farm.CropSoil.isFertilized(h.getBlockState(SOIL)), "crops grow in it and it is fertilized");
+        h.setBlock(CROP, BtcfBlocks.get("carrot_crop").defaultBlockState().setValue(BtcfCropBlock.AGE, 6));
+        h.runAfterDelay(5, () -> {
+            long savedTime = h.getLevel().getDayTime();
+            h.getLevel().setDayTime(6000);
+            tick(h, CROP, 400);
+            h.getLevel().setDayTime(savedTime);
+            h.assertTrue(h.getBlockState(CROP).getValue(BtcfCropBlock.AGE) == 7, "the carrot grows in the planter");
+            h.assertTrue(h.getBlockState(SOIL).is(BtcfBlocks.get("planter_soil")), "fertilized planter soil is used up at the last stage");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void animalsGrazeOnCrops(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, wetFarmland());
+        h.setBlock(CROP, BtcfBlocks.get("wheat_crop").defaultBlockState().setValue(BtcfCropBlock.AGE, 3));
+        var cow = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, CROP);
+        var target = io.github.neworangecatfish.btcf.mob.ai.Grazing.target(cow, io.github.neworangecatfish.btcf.mob.AnimalSpecies.COW, h.absolutePos(CROP));
+        h.assertTrue(target != null && target.equals(h.absolutePos(CROP)), "a cow standing in a crop eats it");
+        io.github.neworangecatfish.btcf.mob.ai.Grazing.consume(cow, target);
+        h.assertTrue(h.getBlockState(CROP).isAir(), "the eaten crop is gone");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void boneMealFertilizesFarmlandAndPlantersAndIsUsedUp(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, wetFarmland().setValue(BtcfFarmlandBlock.WEEDS, 2));
+        var stack = new ItemStack(net.minecraft.world.item.Items.BONE_MEAL, 2);
+        h.assertTrue(io.github.neworangecatfish.btcf.farm.Fertilizer.apply(h.getLevel(), h.absolutePos(SOIL), stack, false), "bone meal fertilizes farmland");
+        h.assertTrue(h.getBlockState(SOIL).is(BtcfBlocks.get("fertilized_farmland")) && h.getBlockState(SOIL).getValue(BtcfFarmlandBlock.HYDRATED)
+                && weeds(h) == 2 && stack.getCount() == 1, "fertilized farmland keeps wetness and weeds, one bone meal used");
+        h.assertTrue(!io.github.neworangecatfish.btcf.farm.Fertilizer.apply(h.getLevel(), h.absolutePos(SOIL), stack, false), "already fertilized");
+        // a plant that reaches its last stage uses the fertilizer up
+        h.setBlock(CROP, BtcfBlocks.get("carrot_crop").defaultBlockState().setValue(BtcfCropBlock.AGE, 6));
+        h.setBlock(SOIL, BtcfBlocks.get("fertilized_farmland").defaultBlockState().setValue(BtcfFarmlandBlock.HYDRATED, true));
+        h.setBlock(SOIL.east(2), Blocks.WATER);
+        h.runAfterDelay(5, () -> {
+            long savedTime = h.getLevel().getDayTime();
+            h.getLevel().setDayTime(6000);
+            tick(h, CROP, 400);
+            h.getLevel().setDayTime(savedTime);
+            h.assertTrue(h.getBlockState(CROP).getValue(BtcfCropBlock.AGE) == 7, "carrot is grown");
+            h.assertTrue(h.getBlockState(SOIL).is(BtcfBlocks.get("farmland")), "fertilized farmland is plain farmland after the last stage");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void netherWartGrowsOnlyInSoulSandPlanters(GameTestHelper h) {
+        var wart = Blocks.NETHER_WART.defaultBlockState();
+        h.setBlock(SOIL, BtcfBlocks.get("planter_soul_sand"));
+        h.assertTrue(wart.canSurvive(h.getLevel(), h.absolutePos(CROP)), "nether wart survives in a soul sand planter");
+        h.setBlock(SOIL, BtcfBlocks.get("planter"));
+        h.assertTrue(!wart.canSurvive(h.getLevel(), h.absolutePos(CROP)), "nothing grows in an empty planter");
+        h.setBlock(SOIL, BtcfBlocks.get("planter_soil"));
+        h.assertTrue(!wart.canSurvive(h.getLevel(), h.absolutePos(CROP)), "no nether wart in a soil planter");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 500)
+    public static void finiteTorchSputtersThenGoesOut(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, Blocks.STONE);
+        var burning = BtcfBlocks.get("finite_burning_torch").defaultBlockState();
+        h.setBlock(CROP, burning);
+        BlockPos abs = h.absolutePos(CROP);
+        // run the two scheduled steps by hand instead of waiting a day
+        h.getLevel().getBlockState(abs).tick(h.getLevel(), abs, h.getLevel().random);
+        h.assertTrue(h.getBlockState(CROP).getValue(io.github.neworangecatfish.btcf.torch.FiniteTorch.SPUTTERING), "the torch sputters before it goes out");
+        h.getLevel().getBlockState(abs).tick(h.getLevel(), abs, h.getLevel().random);
+        h.assertTrue(h.getBlockState(CROP).is(BtcfBlocks.get("finite_unlit_torch")), "then it is the unlit torch");
+        h.assertTrue(io.github.neworangecatfish.btcf.torch.FiniteTorch.light(h.getLevel(), abs) && h.getBlockState(CROP).is(BtcfBlocks.get("finite_burning_torch")), "lighting makes it burn again");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void finiteTorchHasAScheduledBurnOut(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, Blocks.STONE);
+        h.setBlock(CROP, BtcfBlocks.get("finite_burning_torch"));
+        BlockPos abs = h.absolutePos(CROP);
+        h.assertTrue(h.getLevel().getBlockTicks().hasScheduledTick(abs, BtcfBlocks.get("finite_burning_torch")), "placing a crude torch schedules its burn out");
+        h.succeed();
+    }
 }
