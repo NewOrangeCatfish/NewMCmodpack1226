@@ -347,7 +347,7 @@ def loot_table(spec, n, drop_item, k):
     if n in GD.CROPS or n in GD.SINGLE_PLANTS:
         return crop_loot(n)
     drop_item = GD.DROP_ITEM_OVERRIDE.get(n, drop_item)
-    own = {"type": "minecraft:item", "name": "btcf:" + drop_item}
+    own = {"type": "minecraft:item", "name": drop_item if ":" in drop_item else "btcf:" + drop_item}
     if k == "slab":
         own["functions"] = [{"function": "minecraft:set_count", "count": 2, "add": False,
             "conditions": [{"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {"type": "double"}}]}]
