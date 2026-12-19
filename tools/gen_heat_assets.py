@@ -18,6 +18,7 @@ BLOCK_TEX = {n: n for n in [
     "crucible", "crucible_top", "crucible_bottom", "crucible_contents",
     "loose_brick", *[f"kiln_cooking_overlay_{i}" for i in range(1, 8)],
     "oven", "oven_top", "oven_front", "oven_front_lit",
+    "oven_mortared", "oven_top_mortared", "oven_front_mortared", "oven_front_lit_mortared",
     "campfire", "campfire_side", "campfire_flame", "campfire_spit", "campfire_support", "burned_campfire",
     "soulforge_front", "soulforge_side", "soulforge_top",
     "stoked_fire_base_0", "stoked_fire_base_1",
@@ -126,14 +127,16 @@ for c in range(16):
 w("blockstates/kiln.json", {"variants": kv})
 w("models/item/kiln.json", {"parent": "btcf:block/kiln"})
 
-# ---- oven
-for name, front in (("oven", "oven_front"), ("oven_lit", "oven_front_lit")):
-    w(f"models/block/{name}.json", {"parent": "minecraft:block/orientable",
-       "textures": {"top": tex("oven_top"), "side": tex("oven"), "front": tex(front)}})
-w("blockstates/oven.json", {"variants": {
-   f"facing={f},lit={l}": {"model": "btcf:block/" + ("oven_lit" if l == "true" else "oven"), "y": y}
-   for f, y in DIRS for l in ("false", "true")}})
-w("models/item/oven.json", {"parent": "btcf:block/oven"})
+# ---- oven: btcf:oven is the mortared brick oven, btcf:loose_oven the loose one (plain textures)
+for reg, suffix in (("oven", "_mortared"), ("loose_oven", "")):
+    for lit in ("", "_lit"):
+        front = "oven_front_lit" if lit else "oven_front"
+        w(f"models/block/{reg}{lit}.json", {"parent": "minecraft:block/orientable",
+           "textures": {"top": tex("oven_top" + suffix), "side": tex("oven" + suffix), "front": tex(front + suffix)}})
+    w(f"blockstates/{reg}.json", {"variants": {
+       f"facing={f},lit={l}": {"model": "btcf:block/" + reg + ("_lit" if l == "true" else ""), "y": y}
+       for f, y in DIRS for l in ("false", "true")}})
+    w(f"models/item/{reg}.json", {"parent": f"btcf:block/{reg}"})
 
 # ---- soulforge: 10/16 thick across its facing (north/south facing: thin in x), side faces use the big face texture
 w("models/block/soulforge.json", {

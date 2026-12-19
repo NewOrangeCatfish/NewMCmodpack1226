@@ -81,7 +81,7 @@ EXTERNAL_BLOCKS = {
 # external block registry ids that differ from snake(BTW name)
 EXTERNAL_REG = {"axlePowerSource": "powered_axle", "ropeBlock": "rope", "unlitCampfire": "campfire", "smallCampfire": "campfire",
                 "mediumCampfire": "campfire", "largeCampfire": "campfire", "idleOven": "oven", "burningOven": "oven",
-                "idleLooseOven": "oven", "burningLooseOven": "oven",
+                "idleLooseOven": "loose_oven", "burningLooseOven": "loose_oven",
                 "glowingDetectorLogic": "detector_logic", "lightBlockOff": "light_block", "lightBlockOn": "light_block"}
 # ids of variant blocks that other threads already register (worldgen: deep strata stone and the deep ores)
 VARIANT_EXTERNAL = {"deep_strata_stone": "worldgen"}

@@ -436,6 +436,23 @@ public class HeatGameTests {
     }
 
     @GameTest(template = "arena")
+    public static void looseOvenBecomesMortaredOvenAndKeepsContents(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 1, 3);
+        h.setBlock(pos.below(), net.minecraft.world.level.block.Blocks.STONE);
+        h.setBlock(pos, HeatRegistry.LOOSE_OVEN.get());
+        OvenBlockEntity be = (OvenBlockEntity) h.getBlockEntity(pos);
+        be.setItem(OvenBlockEntity.INPUT, new ItemStack(Items.BEEF, 3));
+        be.setFuel(777);
+        net.minecraft.world.level.block.state.BlockState st = h.getBlockState(pos);
+        h.assertTrue(!((io.github.neworangecatfish.btcf.heat.block.OvenBlock) st.getBlock()).isMortared(), "loose oven is not mortared");
+        h.assertTrue(((io.github.neworangecatfish.btcf.heat.block.OvenBlock) st.getBlock()).applyMortar(h.getLevel(), h.absolutePos(pos)), "mortar applies");
+        h.assertBlockPresent(HeatRegistry.OVEN.get(), pos);
+        OvenBlockEntity after = (OvenBlockEntity) h.getBlockEntity(pos);
+        h.assertTrue(after.getItem(OvenBlockEntity.INPUT).getCount() == 3 && after.fuel() == 777, "contents and fuel kept");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
     public static void ovenFuelReserveDoesNotBurnUntilLit(GameTestHelper h) {
         BlockPos pos = new BlockPos(3, 1, 3);
         h.setBlock(pos, HeatRegistry.OVEN.get());

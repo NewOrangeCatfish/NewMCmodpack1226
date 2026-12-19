@@ -33,8 +33,14 @@ public class OvenBlock extends BaseEntityBlock {
     public static final net.minecraft.world.level.block.state.properties.DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
-    public OvenBlock(Properties props) {
+    /** BTW has a loose oven (from loose brick slabs, needs a solid floor) and the mortared brick oven it becomes. */
+    private final boolean mortared;
+
+    public OvenBlock(Properties props) { this(props, true); }
+
+    public OvenBlock(Properties props, boolean mortared) {
         super(props);
+        this.mortared = mortared;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
     }
 
@@ -81,6 +87,35 @@ public class OvenBlock extends BaseEntityBlock {
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof OvenBlockEntity be) Containers.dropContents(level, pos, be);
         super.onRemove(state, level, pos, newState, moving);
+    }
+
+    public boolean isMortared() { return mortared; }
+
+    /** A loose oven needs a solid top face below (BTW canPlaceBlockAt); the mortared one does not. */
+    @Override
+    public boolean canSurvive(BlockState state, net.minecraft.world.level.LevelReader level, BlockPos pos) {
+        return mortared || net.minecraft.world.level.block.Block.canSupportCenter(level, pos.below(), Direction.UP)
+                || level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
+    }
+
+    @Override
+    public BlockState updateShape(BlockState state, Direction dir, BlockState neighbor, net.minecraft.world.level.LevelAccessor level,
+                                  BlockPos pos, BlockPos neighborPos) {
+        if (!mortared && dir == Direction.DOWN && !canSurvive(state, level, pos)) return net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        return super.updateShape(state, dir, neighbor, level, pos, neighborPos);
+    }
+
+    /**
+     * Mortar was applied to a loose oven: it becomes the mortared brick oven and keeps its fuel, contents, facing and
+     * fire (BTW OvenBlock.onMortarApplied / OvenTileEntity.applyMortar). Returns false when it already is mortared.
+     */
+    public boolean applyMortar(Level level, BlockPos pos) {
+        BlockState st = level.getBlockState(pos);
+        if (mortared || !st.is(this)) return false;
+        net.minecraft.nbt.CompoundTag data = level.getBlockEntity(pos) != null ? level.getBlockEntity(pos).saveWithoutMetadata() : null;
+        level.setBlock(pos, HeatRegistry.OVEN.get().defaultBlockState().setValue(FACING, st.getValue(FACING)).setValue(LIT, st.getValue(LIT)), 3);
+        if (data != null && level.getBlockEntity(pos) != null) level.getBlockEntity(pos).load(data);
+        return true;
     }
 
     @Override
