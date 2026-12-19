@@ -39,6 +39,13 @@ public final class BtcfBlocks {
         OVERRIDES.put(name, factory);
     }
 
+    private static final Map<String, Function<BlockBehaviour.Properties, Block>> WALL_OVERRIDES = new LinkedHashMap<>();
+
+    /** Same as {@link #overrideFactory} for the wall twin ({@code name_wall}) of a torch block. */
+    public static void overrideWallFactory(String name, Function<BlockBehaviour.Properties, Block> factory) {
+        WALL_OVERRIDES.put(name, factory);
+    }
+
     static synchronized void init() {
         if (done) return;
         done = true;
@@ -126,6 +133,8 @@ public final class BtcfBlocks {
 
     private static Block createWallTorch(BlockSpec s) {
         BlockBehaviour.Properties p = properties(s);
+        Function<BlockBehaviour.Properties, Block> o = WALL_OVERRIDES.get(s.name);
+        if (o != null) return o.apply(p);
         return s.name.contains("unlit") ? new UnlitWallTorchBlock(p) : new WallTorchBlock(p, ParticleTypes.FLAME);
     }
 

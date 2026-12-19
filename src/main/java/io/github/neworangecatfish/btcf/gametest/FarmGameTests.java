@@ -405,4 +405,30 @@ public class FarmGameTests {
         h.assertTrue(!wart.canSurvive(h.getLevel(), h.absolutePos(CROP)), "no nether wart in a soil planter");
         h.succeed();
     }
+
+    @GameTest(template = "empty", timeoutTicks = 500)
+    public static void finiteTorchSputtersThenGoesOut(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, Blocks.STONE);
+        var burning = BtcfBlocks.get("finite_burning_torch").defaultBlockState();
+        h.setBlock(CROP, burning);
+        BlockPos abs = h.absolutePos(CROP);
+        // run the two scheduled steps by hand instead of waiting a day
+        h.getLevel().getBlockState(abs).tick(h.getLevel(), abs, h.getLevel().random);
+        h.assertTrue(h.getBlockState(CROP).getValue(io.github.neworangecatfish.btcf.torch.FiniteTorch.SPUTTERING), "the torch sputters before it goes out");
+        h.getLevel().getBlockState(abs).tick(h.getLevel(), abs, h.getLevel().random);
+        h.assertTrue(h.getBlockState(CROP).is(BtcfBlocks.get("finite_unlit_torch")), "then it is the unlit torch");
+        h.assertTrue(io.github.neworangecatfish.btcf.torch.FiniteTorch.light(h.getLevel(), abs) && h.getBlockState(CROP).is(BtcfBlocks.get("finite_burning_torch")), "lighting makes it burn again");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void finiteTorchHasAScheduledBurnOut(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, Blocks.STONE);
+        h.setBlock(CROP, BtcfBlocks.get("finite_burning_torch"));
+        BlockPos abs = h.absolutePos(CROP);
+        h.assertTrue(h.getLevel().getBlockTicks().hasScheduledTick(abs, BtcfBlocks.get("finite_burning_torch")), "placing a crude torch schedules its burn out");
+        h.succeed();
+    }
 }
