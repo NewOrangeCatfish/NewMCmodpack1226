@@ -624,7 +624,7 @@ public class EndgameFollowupGameTests {
     // ---------------------------------------------------------------- soul sand pile
 
     @GameTest(template = "arena", batch = B)
-    public static void soulSandPilePointsToTheNearestHardcoreSpawn(GameTestHelper h) {
+    public static void spawnLocationListKeepsPointsOnceAndFindsTheClosest(GameTestHelper h) {
         var store = io.github.neworangecatfish.btcf.endgame.pile.SpawnLocations.get(h.getLevel().getServer());
         BlockPos near = h.absolutePos(new BlockPos(1, 1, 1)).offset(60, 0, 0);
         BlockPos far = h.absolutePos(new BlockPos(1, 1, 1)).offset(-3000, 0, 40);
@@ -632,24 +632,10 @@ public class EndgameFollowupGameTests {
         store.addIfNew(far);
         store.addIfNew(near);
         h.assertTrue(store.points().stream().filter(p -> p.equals(near)).count() == 1, "a point is stored once");
-        ServerPlayer p = EndgameGameTests.newPlayer(h);
-        p.moveTo(h.absolutePos(new BlockPos(2, 1, 2)).getX() + 0.5, h.absolutePos(new BlockPos(2, 1, 2)).getY(), h.absolutePos(new BlockPos(2, 1, 2)).getZ() + 0.5);
-        h.assertTrue(near.equals(store.closest(p.getX(), p.getZ())), "closest by horizontal distance");
-        ItemStack pile = new ItemStack(BtcfItems.get("soul_sand_pile"), 2);
-        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, pile);
-        pile.getItem().use(h.getLevel(), p, net.minecraft.world.InteractionHand.MAIN_HAND);
-        h.assertTrue(pile.getCount() == 1, "one pile used");
-        var flying = h.getLevel().getEntitiesOfClass(io.github.neworangecatfish.btcf.endgame.pile.SoulSandPileEntity.class, new AABB(p.blockPosition()).inflate(5));
-        h.assertTrue(flying.size() == 1, "one flying soul sand, was " + flying.size());
-        var e = flying.get(0);
-        h.assertTrue(Math.abs(e.targetX() - (p.getX() + 6.0)) < 0.5, "aims 6 blocks toward the spawn point, was " + e.targetX());
-        h.assertTrue(p.getCooldowns().isOnCooldown(pile.getItem()), "120 tick cooldown");
-        double x0 = e.getX();
-        for (int i = 0; i < io.github.neworangecatfish.btcf.endgame.pile.SoulSandPileEntity.LIFETIME + 2 && e.isAlive(); i++) {
-            e.tick();
-            if (i == 10) h.assertTrue(e.getX() > x0, "drifts toward the target");
-        }
-        h.assertTrue(!e.isAlive(), "gone after 80 ticks");
+        BlockPos from = h.absolutePos(new BlockPos(2, 1, 2));
+        h.assertTrue(near.equals(store.closest(from.getX(), from.getZ())), "closest by horizontal distance");
+        var back = io.github.neworangecatfish.btcf.endgame.pile.SpawnLocations.load(store.save(new net.minecraft.nbt.CompoundTag()));
+        h.assertTrue(back.points().contains(near) && back.points().contains(far), "points survive saving");
         h.succeed();
     }
 

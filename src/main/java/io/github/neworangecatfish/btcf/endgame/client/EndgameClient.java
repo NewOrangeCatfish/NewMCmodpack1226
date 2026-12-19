@@ -58,7 +58,6 @@ public final class EndgameClient {
             MenuScreens.register(EndgameRegistry.INFERNAL_MENU.get(), InfernalEnchanterScreen::new);
             EntityRenderers.register(EndgameRegistry.URN.get(), ThrownItemRenderer::new);
             EntityRenderers.register(EndgameRegistry.DYNAMITE.get(), ThrownItemRenderer::new);
-            EntityRenderers.register(EndgameRegistry.PILE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
             BlockEntityRenderers.register(EndgameRegistry.BEACON_BE.get(), BeaconBeamRenderer::new);
         });
     }

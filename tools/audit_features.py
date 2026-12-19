@@ -540,7 +540,6 @@ PORTED_AS = {
     "btw.entity.MiningChargeEntity": ("MiningChargeEntity", "automation"),
     "btw.block.blocks.EnderChestBlock": ("EnderChests", "endgame"),
     "btw.entity.DynamiteEntity": ("DynamiteEntity", "endgame"),
-    "btw.entity.SoulSandEntity": ("SoulSandPileEntity", "endgame"),
     "btw.item.items.NetherStarItem": ("NetherStarCrafting", "endgame"),
     "btw.item.items.NetherQuartzItem": ("EndgameRegistry", "endgame", "ported-differently", "BTW only sets the texture of the quartz item; the vanilla item is kept"),
     "btw.block.blocks.NetherrackBlock": ("VanillaBlockRules", "endgame", "ported-differently", "vanilla netherrack with BTW hardness 0.6 (btcf_data/vanilla_blocks.json); the pick efficiency level is not ported"),

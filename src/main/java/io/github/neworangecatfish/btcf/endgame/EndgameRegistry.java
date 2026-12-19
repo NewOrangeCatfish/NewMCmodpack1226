@@ -94,11 +94,6 @@ public final class EndgameRegistry {
                     io.github.neworangecatfish.btcf.endgame.explosive.DynamiteEntity::new, MobCategory.MISC)
                     .sized(0.25F, 0.4F).fireImmune().clientTrackingRange(4).updateInterval(10).build(BtcfInfo.MOD_ID + ":dynamite"));
 
-    public static final RegistryObject<EntityType<io.github.neworangecatfish.btcf.endgame.pile.SoulSandPileEntity>> PILE = ENTITIES.register("soul_sand_pile",
-            () -> EntityType.Builder.<io.github.neworangecatfish.btcf.endgame.pile.SoulSandPileEntity>of(
-                    io.github.neworangecatfish.btcf.endgame.pile.SoulSandPileEntity::new, MobCategory.MISC)
-                    .sized(0.25F, 0.25F).fireImmune().clientTrackingRange(4).updateInterval(4).build(BtcfInfo.MOD_ID + ":soul_sand_pile"));
-
     public static Item dynamite() {
         return BtcfItems.get("dynamite");
     }
@@ -121,7 +116,6 @@ public final class EndgameRegistry {
         BtcfItems.overrideFactory("soul_urn", SoulUrnItem::new);
         BtcfItems.overrideFactory("arcane_scroll", ArcaneScrollItem::new);
         BtcfItems.overrideFactory("dynamite", io.github.neworangecatfish.btcf.endgame.explosive.DynamiteItem::new);
-        BtcfItems.overrideFactory("soul_sand_pile", io.github.neworangecatfish.btcf.endgame.pile.SoulSandPileItem::new);
         // BTW SoulFluxItem: glows like an enchanted item.
         BtcfItems.overrideFactory("soul_flux", p -> new Item(p) {
             @Override
