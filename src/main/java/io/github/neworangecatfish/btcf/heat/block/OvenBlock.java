@@ -113,6 +113,8 @@ public class OvenBlock extends BaseEntityBlock {
         BlockState st = level.getBlockState(pos);
         if (mortared || !st.is(this)) return false;
         net.minecraft.nbt.CompoundTag data = level.getBlockEntity(pos) != null ? level.getBlockEntity(pos).saveWithoutMetadata() : null;
+        // Emptied before the swap: onRemove of the loose oven would otherwise drop the contents that load() puts back (dupe).
+        if (data != null && level.getBlockEntity(pos) instanceof OvenBlockEntity old) old.clearContent();
         level.setBlock(pos, HeatRegistry.OVEN.get().defaultBlockState().setValue(FACING, st.getValue(FACING)).setValue(LIT, st.getValue(LIT)), 3);
         if (data != null && level.getBlockEntity(pos) != null) level.getBlockEntity(pos).load(data);
         return true;

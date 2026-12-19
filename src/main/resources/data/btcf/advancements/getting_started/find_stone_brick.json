@@ -20,7 +20,7 @@
       "trigger": "btcf:item_obtained",
       "conditions": {
         "tags": [
-          "btcf:stone_brick_items"
+          "btcf:bricks/stone"
         ],
         "requires": [
           "btcf:getting_started/craft_iron_chisel"

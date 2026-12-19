@@ -29,6 +29,7 @@ public final class ArrowItems {
     private ArrowItems() {}
 
     public static final String ROTTEN_TAG = "btcf_rotten";
+    public static final String BROADHEAD_TAG = "btcf_broadhead";
     private static final String SLOWED_TAG = "btcf_rotten_slowed";
     public static final float ROTTEN_SPEED = 0.55F;
     public static final float BROADHEAD_DAMAGE = 1.5F;
@@ -56,6 +57,7 @@ public final class ArrowItems {
         public AbstractArrow createArrow(Level level, ItemStack stack, LivingEntity shooter) {
             Arrow arrow = new Arrow(level, shooter);
             arrow.setBaseDamage(arrow.getBaseDamage() * BROADHEAD_DAMAGE);
+            arrow.addTag(BROADHEAD_TAG);
             return arrow;
         }
     }

@@ -22,7 +22,7 @@
         "event": "equip_armor",
         "item": {
           "tags": [
-            "btcf:wool_armor"
+            "btcf:armor/wool"
           ]
         },
         "requires": [

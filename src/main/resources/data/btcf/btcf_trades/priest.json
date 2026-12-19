@@ -636,10 +636,9 @@
      "level_up": false,
      "mode": "villager_buys",
      "input": {
-      "item": "btcf:aesthetic_opaque",
+      "item": "btcf:bone_block",
       "min": 8,
-      "max": 12,
-      "btw_meta": 15
+      "max": 12
      },
      "output": {
       "item": "minecraft:emerald",
@@ -711,7 +710,7 @@
      "level_up": false,
      "mode": "villager_buys",
      "input": {
-      "item": "btcf:candle_black",
+      "item": "btcf:black_candle",
       "min": 12,
       "max": 16
      },
@@ -730,7 +729,7 @@
      "level_up": false,
      "mode": "villager_buys",
      "input": {
-      "item": "btcf:candle_white",
+      "item": "btcf:white_candle",
       "min": 12,
       "max": 16
      },
@@ -749,7 +748,7 @@
      "level_up": false,
      "mode": "villager_buys",
      "input": {
-      "item": "btcf:candle_red",
+      "item": "btcf:red_candle",
       "min": 12,
       "max": 16
      },
@@ -768,7 +767,7 @@
      "level_up": false,
      "mode": "villager_buys",
      "input": {
-      "item": "btcf:candle_yellow",
+      "item": "btcf:yellow_candle",
       "min": 12,
       "max": 16
      },
@@ -787,7 +786,7 @@
      "level_up": false,
      "mode": "villager_buys",
      "input": {
-      "item": "btcf:candle_blue",
+      "item": "btcf:blue_candle",
       "min": 12,
       "max": 16
      },
@@ -806,7 +805,7 @@
      "level_up": false,
      "mode": "villager_buys",
      "input": {
-      "item": "btcf:candle_green",
+      "item": "btcf:green_candle",
       "min": 12,
       "max": 16
      },

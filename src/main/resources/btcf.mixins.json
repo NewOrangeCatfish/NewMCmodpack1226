@@ -30,7 +30,8 @@
     "ItemEntityMixin",
     "EyeOfEnderAccessor",
     "ItemAccessor",
-    "MushroomBlockMixin"
+    "MushroomBlockMixin",
+    "ArrowPickupMixin"
   ],
   "client": [
     "WolfModelMixin",

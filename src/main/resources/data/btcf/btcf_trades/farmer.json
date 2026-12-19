@@ -118,7 +118,7 @@
    "level_up": false,
    "mode": "villager_buys",
    "input": {
-    "item": "btcf:wool_knit_brown",
+    "item": "btcf:brown_knit_wool",
     "min": 16,
     "max": 24
    },

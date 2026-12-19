@@ -104,6 +104,14 @@ public abstract class MillEntity extends Entity {
     protected abstract void overpower(ServerLevel level, BlockPos c);
 
     @Override
+    public void onSyncedDataUpdated(net.minecraft.network.syncher.EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (AXIS.equals(key)) {
+            setBoundingBox(makeBoundingBox());   // the client gets the axis after the spawn: its hit box must follow
+        }
+    }
+
+    @Override
     protected AABB makeBoundingBox() {
         float[] s = boxSize();
         float w = s[0], h = s[1], d = s[2];
