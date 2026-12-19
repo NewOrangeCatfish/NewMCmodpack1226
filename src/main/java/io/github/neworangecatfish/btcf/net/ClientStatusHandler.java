@@ -19,6 +19,10 @@ final class ClientStatusHandler {
         }
     }
 
+    static void applyHud(BtcfNetwork.HudSync msg) {
+        io.github.neworangecatfish.btcf.client.StatusHud.setNightmare(msg.nightmare(), msg.stage(), msg.bloodMoon());
+    }
+
     /** The fat level of a player in range (drawn by HumanoidModelFatMixin). */
     static void applyFat(BtcfNetwork.FatSync msg) {
         io.github.neworangecatfish.btcf.client.ClientFat.set(msg.entityId(), msg.level());

@@ -291,6 +291,9 @@ public final class NightmareEvents {
         if (mob instanceof net.minecraft.world.entity.monster.Zombie z && !(mob instanceof io.github.neworangecatfish.btcf.mob.ShadowZombie)) {
             z.goalSelector.addGoal(3, new LungeGoal(z));
         }
+        if (mob instanceof Creeper creeper) {
+            creeper.goalSelector.addGoal(3, new CreeperLeapGoal(creeper));
+        }
         if (e.loadedFromDisk()) {
             return;
         }

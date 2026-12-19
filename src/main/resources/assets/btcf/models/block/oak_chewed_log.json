@@ -1,7 +1,7 @@
 {
  "parent": "minecraft:block/cube_bottom_top",
  "textures": {
-  "side": "btcf:block/oak_stump",
+  "side": "btcf:block/oak_chipped_log",
   "top": "btcf:block/oak_stump_top",
   "bottom": "btcf:block/oak_stump_top"
  }

@@ -32,6 +32,9 @@ public final class BtcfConfig {
     // client
     private static final ForgeConfigSpec.BooleanValue USE_HARDCORE_HEARTS_IN_SURVIVAL;
     private static final ForgeConfigSpec.IntValue NAUSEA_STRENGTH;
+    private static final ForgeConfigSpec.BooleanValue SHOW_STATUS_WORDS;
+    private static final ForgeConfigSpec.BooleanValue SHOW_DATE_TIMER;
+    private static final ForgeConfigSpec.BooleanValue SHOW_REAL_TIMER;
     // server
     private static final ForgeConfigSpec.IntValue ENABLE_HARDCORE_PLAYER_NAMES;
     private static final ForgeConfigSpec.BooleanValue INITIAL_SPAWN_IS_HARDCORE;
@@ -73,6 +76,12 @@ public final class BtcfConfig {
                 .define("use-hardcore-hearts-in-survival", true);
         NAUSEA_STRENGTH = cl.comment("Strength of the nausea screen wobble, 0 = off, 3 = vanilla, 10 about 3.3 times (BTW client.nausea-strength; range and scale inferred).")
                 .defineInRange("nausea-strength", 3, 0, 10);
+        SHOW_STATUS_WORDS = cl.comment("Show the status words (Peckish, Hurt, Dread, Plump...) right above the hotbar like BTW.")
+                .define("show-status-words", true);
+        SHOW_DATE_TIMER = cl.comment("Show the day or night number and the game clock (and the Blood Moon countdown on a Nightmare Mode world) above the hotbar.")
+                .define("show-date-timer", true);
+        SHOW_REAL_TIMER = cl.comment("Also show the real time played (days:hours:minutes:seconds) under the date.")
+                .define("show-real-timer", false);
         cl.pop();
         CLIENT_SPEC = cl.build();
 
@@ -140,6 +149,9 @@ public final class BtcfConfig {
     public static boolean enableSnowRework() { return read(ENABLE_SNOW_REWORK, () -> false); }
     public static boolean useHardcoreHeartsInSurvival() { return read(USE_HARDCORE_HEARTS_IN_SURVIVAL, () -> true); }
     public static int nauseaStrength() { return read(NAUSEA_STRENGTH, () -> 3); }
+    public static boolean showStatusWords() { return read(SHOW_STATUS_WORDS, () -> true); }
+    public static boolean showDateTimer() { return read(SHOW_DATE_TIMER, () -> true); }
+    public static boolean showRealTimer() { return read(SHOW_REAL_TIMER, () -> false); }
     public static int enableHardcorePlayerNames() { return read(ENABLE_HARDCORE_PLAYER_NAMES, () -> 2); }
     public static boolean initialSpawnIsHardcore() { return read(INITIAL_SPAWN_IS_HARDCORE, () -> false); }
     public static boolean alwaysSpawnTogether() { return read(ALWAYS_SPAWN_TOGETHER, () -> false); }

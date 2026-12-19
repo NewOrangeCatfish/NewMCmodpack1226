@@ -127,6 +127,20 @@ public final class NightmareRules {
         return 20 + draw0to19;
     }
 
+    /** Creeper leap: closer than this (squared) a creeper just walks up, farther than the max it keeps walking. (inferred from the pig leap, NM numbers unread) */
+    public static final double CREEPER_LEAP_MIN_SQ = 2.0 * 2.0;
+    public static final double CREEPER_LEAP_MAX_SQ = 7.0 * 7.0;
+    public static final double CREEPER_LEAP_HORIZONTAL = 0.45;
+    public static final double CREEPER_LEAP_UP = 0.42;
+
+    public static boolean canCreeperLeap(double distanceSq, boolean onGround, boolean seesTarget) {
+        return onGround && seesTarget && distanceSq >= CREEPER_LEAP_MIN_SQ && distanceSq <= CREEPER_LEAP_MAX_SQ;
+    }
+
+    public static int creeperLeapCooldown(int draw0to19) {
+        return 30 + draw0to19;
+    }
+
     /**
      * Chance that a natural Blood Zombie spawn attempt goes through: only on a Blood Moon or a new moon (phase 4), 0.7 plus 0.1 per
      * stage, and 85 percent less below y 51 or above y 69. Needs y 40 or more.
