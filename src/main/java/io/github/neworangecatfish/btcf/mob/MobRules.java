@@ -7,6 +7,17 @@ package io.github.neworangecatfish.btcf.mob;
 public final class MobRules {
     private MobRules() {}
 
+    private static volatile boolean skeletonsSeekSpiderMounts;       // ShouldSkeletonsSeekSpiderMounts, default false
+    private static volatile boolean zombiesBreakBlocks;              // CanZombiesBreakBlocks (zombie advanced AI), default false
+    private static volatile boolean squidsAttackDryPlayers = true;   // ShouldSquidsAttackDryPlayers, default true
+
+    public static boolean skeletonsSeekSpiderMounts() { return skeletonsSeekSpiderMounts; }
+    public static void setSkeletonsSeekSpiderMounts(boolean v) { skeletonsSeekSpiderMounts = v; }
+    public static boolean zombiesBreakBlocks() { return zombiesBreakBlocks; }
+    public static void setZombiesBreakBlocks(boolean v) { zombiesBreakBlocks = v; }
+    public static boolean squidsAttackDryPlayers() { return squidsAttackDryPlayers; }
+    public static void setSquidsAttackDryPlayers(boolean v) { squidsAttackDryPlayers = v; }
+
     public static boolean animalsStarveToDeath() { return true; }          // ShouldAnimalsStarveToDeath, default true
     public static boolean burningAnimalsDropCookedMeat() { return false; } // ShouldBurningAnimalsDropCookedMeat, default false
     public static boolean jungleSpidersNeutral() { return false; }         // AreJungleSpidersNeutral, default false

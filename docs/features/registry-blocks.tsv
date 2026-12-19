@@ -45,7 +45,7 @@ missing	terracottaStepSound	net.minecraft.class_200
 missing	vineStepSound	net.minecraft.class_200
 missing	waterPlantsStepSound	net.minecraft.class_200
 wip	sandAndGravelSlab	net.minecraft.class_197
-wip	dragonVessel	net.minecraft.class_197
+done	dragonVessel	net.minecraft.class_197
 needs-playtest	axlePowerSource	net.minecraft.class_197
 done	quartzSidingAndCorner	net.minecraft.class_197
 done	quartzMouldingAndDecorative	net.minecraft.class_197
@@ -101,7 +101,7 @@ wip	legacyFertilizedFarmland	net.minecraft.class_197
 ported-differently	woolSlabTop	net.minecraft.class_197
 wip	dirtSlab	btw.block.blocks.DirtSlabBlock
 done	netherGroth	net.minecraft.class_197
-wip	infernalEnchanter	net.minecraft.class_197
+done	infernalEnchanter	net.minecraft.class_197
 done	soulforgedSteelBlock	net.minecraft.class_197
 wip	glowingDetectorLogic	net.minecraft.class_197
 done	bloodWoodLeaves	net.minecraft.class_197

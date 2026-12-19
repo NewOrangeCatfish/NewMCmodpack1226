@@ -127,29 +127,29 @@ done	End Game Tab	achievement.btw.craft_steel	Tougher Than Diamonds	Obtain a Sou
 done	End Game Tab	achievement.btw.craft_steel_combo_tool	Refined Tools!	Obtain a Mattock or a Battleaxe to save inventory space
 needs-playtest	End Game Tab	achievement.btw.equip_steel_armor	Cover Me in Souls	Equip a piece of Plate Armor
 done	End Game Tab	achievement.btw.craft_infernal_enchanter	Dark Rituals	Obtain an Infernal Enchanter
-wip	End Game Tab	achievement.btw.use_infernal_enchanter	Scroll Apprentice	Use an Arcane Scroll at an Infernal Enchanter
-wip	End Game Tab	achievement.btw.max_infernal_enchant	Scroll Master	Enchant an item to maximum power using the Infernal Enchanter
-wip	End Game Tab	achievement.btw.max_steel_beacon	Endgame	Construct a tier 4 Steel Beacon
-wip	End Game Tab	achievement.btw.steel_beacon_respawn_across_dimensions	Across the 2nd Dimension	Respawn at a Steel Beacon in a different dimension than you died
+needs-playtest	End Game Tab	achievement.btw.use_infernal_enchanter	Scroll Apprentice	Use an Arcane Scroll at an Infernal Enchanter
+needs-playtest	End Game Tab	achievement.btw.max_infernal_enchant	Scroll Master	Enchant an item to maximum power using the Infernal Enchanter
+needs-playtest	End Game Tab	achievement.btw.max_steel_beacon	Endgame	Construct a tier 4 Steel Beacon
+needs-playtest	End Game Tab	achievement.btw.steel_beacon_respawn_across_dimensions	Across the 2nd Dimension	Respawn at a Steel Beacon in a different dimension than you died
 done	End Game Tab	achievement.btw.get_bootsies	Better Than Socks	Obtain a pair of Bootsies
 skip	End Game Tab	achievement.btw.eatOysters	Spicy Snack	
 skip	End Game Tab	achievement.btw.eatOysters.name	Eat some Creeper Oysters	
 skip	End Game Tab	achievement.btw.cleanFarmer	Don't Drop it!	Sell soap to a dirty Farmer to clean him up
 skip	End Game Tab	achievement.btw.milkBucket	MilkBucket%	Drink a bucket of milk
 skip	End Game Tab	achievement.btw.eatMysteryMeat	Soylent Green	"You tell everybody. Listen to me Hatcher! You've gotta tell 'em!"
-wip	Extras Tab	achievement.btw.possess_entity	Souls Just Want a Home	Possess an animal (or Villager, we don't judge) with a soul of the damned
-wip	Extras Tab	achievement.btw.possess_entity_with_death	Host Hopping	Kill a possessed animal and have its soul find a new host
-wip	Extras Tab	achievement.btw.possess_chicken	Wait For It...	Possess a Chicken
+needs-playtest	Extras Tab	achievement.btw.possess_entity	Souls Just Want a Home	Possess an animal (or Villager, we don't judge) with a soul of the damned
+needs-playtest	Extras Tab	achievement.btw.possess_entity_with_death	Host Hopping	Kill a possessed animal and have its soul find a new host
+needs-playtest	Extras Tab	achievement.btw.possess_chicken	Wait For It...	Possess a Chicken
 wip	Extras Tab	achievement.btw.possessed_chicken_explodes	Kaboom!	Detonate a Chicken into far too many feathers
-wip	Extras Tab	achievement.btw.possess_cow	This Milk Tastes Funny...	Possess a Cow
+needs-playtest	Extras Tab	achievement.btw.possess_cow	This Milk Tastes Funny...	Possess a Cow
 wip	Extras Tab	achievement.btw.cow_mutant_birth	Lovecraft Would Be Proud	Birth a mutant from a possessed Cow
-wip	Extras Tab	achievement.btw.possess_wolf	Is Its Head Supposed to Do That?	Possess a Wolf
-wip	Extras Tab	achievement.btw.possess_squid_with_wolf	Now You're Thinking With Souls	Possess a Squid using a Wolf... hopefully that was on purpose!
+needs-playtest	Extras Tab	achievement.btw.possess_wolf	Is Its Head Supposed to Do That?	Possess a Wolf
+needs-playtest	Extras Tab	achievement.btw.possess_squid_with_wolf	Now You're Thinking With Souls	Possess a Squid using a Wolf... hopefully that was on purpose!
 wip	Extras Tab	achievement.btw.squid_transforms_into_ghast	These Ones Aren't Happy	Transform a Squid into a Ghast by possessing it
-wip	Extras Tab	achievement.btw.possess_sheep	Lighter Than Air	Possess a Sheep
+needs-playtest	Extras Tab	achievement.btw.possess_sheep	Lighter Than Air	Possess a Sheep
 wip	Extras Tab	achievement.btw.shear_possessed_sheep_with_block_dispenser	The Mechanical Shearing Marvel	Shear a possessed Sheep with a Block Dispenser while it is floating
 needs-playtest	Extras Tab	achievement.btw.lead_possessed_sheep	Balloon Man	Lead a floating Sheep
 wip	Extras Tab	achievement.btw.sheep_dive_bomb	Nature is Healing	Witness a Sheep donate its possessing soul
-wip	Extras Tab	achievement.btw.possess_pig	Oinking Mad	Possess a Pig
-wip	Extras Tab	achievement.btw.possess_horse	Off to the Glue Factory	Possess a Horse
-wip	Extras Tab	achievement.btw.possess_villager	That's Wicked	Possess a Villager
+needs-playtest	Extras Tab	achievement.btw.possess_pig	Oinking Mad	Possess a Pig
+needs-playtest	Extras Tab	achievement.btw.possess_horse	Off to the Glue Factory	Possess a Horse
+needs-playtest	Extras Tab	achievement.btw.possess_villager	That's Wicked	Possess a Villager

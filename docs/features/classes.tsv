@@ -11,7 +11,7 @@ done	btw.block.blocks	AestheticOpaqueEarthBlock	other
 done	btw.block.blocks	AestheticVegetationBlock	other
 needs-playtest	btw.block.blocks	AnchorBlock	machines-processing
 missing	btw.block.blocks	AnvilBlock	machines-processing
-wip	btw.block.blocks	ArcaneVesselBlock	nether-end-magic
+done	btw.block.blocks	ArcaneVesselBlock	nether-end-magic
 done	btw.block.blocks	AshGroundCoverBlock	materials-metals
 needs-playtest	btw.block.blocks	AxleBlock	mechanical-power
 needs-playtest	btw.block.blocks	AxlePowerSourceBlock	mechanical-power
@@ -91,7 +91,7 @@ wip	btw.block.blocks	HempCropBlock	farming-food
 wip	btw.block.blocks	HempCropBlockRoots	farming-food
 needs-playtest	btw.block.blocks	HibachiBlock	other
 wip	btw.block.blocks	HopperBlock	machines-processing
-wip	btw.block.blocks	InfernalEnchanterBlock	nether-end-magic
+done	btw.block.blocks	InfernalEnchanterBlock	nether-end-magic
 done	btw.block.blocks	InfiniteBurningTorchBlock	other
 done	btw.block.blocks	InfiniteUnlitTorchBlock	other
 missing	btw.block.blocks	IronBarsBlock	materials-metals

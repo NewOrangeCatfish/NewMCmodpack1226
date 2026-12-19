@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.mob.ai;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.mob.MobRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -24,7 +25,7 @@ import java.util.EnumSet;
 /**
  * Zombies and dire wolves break soft barricade blocks (tag btcf:zombie_barricades) that block their path, as BTW's
  * ZombieBreakBarricadeBehavior does: stuck against the block, the next path node (or the block towards the target when the path
- * is idle) is a barricade within 1.5 blocks, then 240 ticks of work with a crack shown from 0 to 10, a hit sound about once a
+ * is idle, only when the difficulty parameter CanZombiesBreakBlocks is on, default off) is a barricade within 1.5 blocks, then 240 ticks of work with a crack shown from 0 to 10, a hit sound about once a
  * second, and the block breaks and drops. Moving more than 2 blocks away stops the work.
  */
 public class BreakBarricadeGoal extends Goal {
@@ -47,7 +48,7 @@ public class BreakBarricadeGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (!mob.horizontalCollision && !(mob.getTarget() != null && mob.getNavigation().isDone())) {
+        if (!mob.horizontalCollision && !(MobRules.zombiesBreakBlocks() && mob.getTarget() != null && mob.getNavigation().isDone())) {
             return false;
         }
         pos = findBarricade();
@@ -69,7 +70,7 @@ public class BreakBarricadeGoal extends Goal {
                 }
             }
         }
-        if (mob.getTarget() != null && (path == null || path.isDone())) {
+        if (MobRules.zombiesBreakBlocks() && mob.getTarget() != null && (path == null || path.isDone())) {
             Vec3 from = mob.getEyePosition();
             Vec3 to = mob.getTarget().getEyePosition();
             BlockHitResult hit = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mob));
@@ -91,6 +92,11 @@ public class BreakBarricadeGoal extends Goal {
     public boolean canContinueToUse() {
         return pos != null && isBarricade(mob.level().getBlockState(pos)) && mob.distanceToSqr(Vec3.atCenterOf(pos)) <= 4.0 + 1.0
                 && progress < BREAK_TICKS;
+    }
+
+    @Override
+    public boolean requiresUpdateEveryTick() {
+        return true;
     }
 
     @Override

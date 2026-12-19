@@ -1,10 +1,10 @@
 status	lang_section	lang_key	display_name	group_heuristic
-wip	BTW Blocks	tile.fcBlockArcaneVessel.name	Vessel of the Dragon	nether-end-magic
+done	BTW Blocks	tile.fcBlockArcaneVessel.name	Vessel of the Dragon	nether-end-magic
 wip	BTW Blocks	tile.fcBlockScrewPump.name	Screw Pump	mechanical-power
 wip	BTW Blocks	tile.FCBlockFarmlandFertilized.name	Farmland	farming-food
 done	BTW Blocks	tile.fcBlockWoolSlab.name	Wool Slab	materials-metals
 done	BTW Blocks	tile.fcBlockGroth.name	Nether Groth	nether-end-magic
-wip	BTW Blocks	tile.fcBlockInfernalEnchanter.name	Infernal Enchanter	nether-end-magic
+done	BTW Blocks	tile.fcBlockInfernalEnchanter.name	Infernal Enchanter	nether-end-magic
 done	BTW Blocks	tile.fcBlockSoulforgedSteel.name	Block of Soulforged Steel	nether-end-magic
 wip	BTW Blocks	tile.fcBlockDetectorLogicGlowing.name	Glowing Detector Logic	machines-processing
 done	BTW Blocks	tile.fcBlockBloodWoodLeaves.name	Blood Leaves	nether-end-magic

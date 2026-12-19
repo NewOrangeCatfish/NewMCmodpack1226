@@ -127,6 +127,7 @@ public final class AnimalEvents {
         if (c.appliedLevel != h.level()) {
             applySpeed(animal, h.level());
             c.appliedLevel = h.level();
+            MobNetwork.sendToTrackers(animal, h.level());
         }
         if ((animal.tickCount + animal.getId()) % 15 == 0) {
             eatLooseFood(animal, c, species);

@@ -1,0 +1,406 @@
+package io.github.neworangecatfish.btcf.mob.squid;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.mob.MobRules;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.Squid;
+import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Ghast;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.Map;
+import java.util.WeakHashMap;
+
+/**
+ * BTW squid behaviour on the vanilla squid, from BTWSquidEntity (BTW CE 3.1.1, CC BY 4.0):
+ * aggression in the dark, the tentacle attack (range 6, 100 tick cooldown, 20 ticks, flings what it hits), head crabbing on wolves
+ * and zombies, and possession (persistent, fall-proof, leaps, may turn into a ghast). Server side only: the vanilla squid model has no
+ * tentacle arm, so the attack is seen as bubbles, sound and the target being flung. Needs a playtest.
+ */
+@Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+public final class SquidEvents {
+    private SquidEvents() {}
+
+    private static final Map<Squid, SquidState> STATES = new WeakHashMap<>();
+
+    public static SquidState state(Squid squid) {
+        synchronized (STATES) {
+            return STATES.get(squid);
+        }
+    }
+
+    private static SquidState stateOrCreate(Squid squid) {
+        synchronized (STATES) {
+            return STATES.computeIfAbsent(squid, s -> new SquidState());
+        }
+    }
+
+    private static boolean isBtwSquid(Entity e) {
+        return e.getType() == EntityType.SQUID;
+    }
+
+    public static boolean isPossessed(Squid squid) {
+        return squid.getPersistentData().getBoolean(SquidState.POSSESSED_TAG);
+    }
+
+    public static boolean isHeadCrab(Squid squid) {
+        return squid.getVehicle() instanceof LivingEntity;
+    }
+
+    /** Possesses a squid: it becomes persistent and starts leaping. Counted against the cap of 50 possessed squids per level. */
+    public static boolean possess(Squid squid) {
+        if (!(squid.level() instanceof ServerLevel level) || !squid.isAlive() || isPossessed(squid)) {
+            return false;
+        }
+        long count = 0;
+        for (Entity e : level.getAllEntities()) {
+            if (e instanceof Squid s && s != squid && isPossessed(s) && s.isAlive()) {
+                count++;
+            }
+        }
+        if (count >= SquidRules.POSSESSION_CAP) {
+            return false;
+        }
+        squid.getPersistentData().putBoolean(SquidState.POSSESSED_TAG, true);
+        squid.setPersistenceRequired();
+        return true;
+    }
+
+    /** Hooks the death thread's drop rule: a player with a squid on the head drops differently (PlayerDeathDrops.headCrabbedSquid). */
+    @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+    public static final class Setup {
+        @SubscribeEvent
+        public static void common(net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent event) {
+            event.enqueueWork(() -> io.github.neworangecatfish.btcf.death.PlayerDeathDrops.headCrabbedSquid =
+                    p -> p.getPassengers().stream().anyMatch(e -> e instanceof Squid));
+        }
+    }
+
+    @SubscribeEvent
+    public static void join(EntityJoinLevelEvent event) {
+        if (!event.getLevel().isClientSide() && event.getEntity() instanceof Squid squid && isBtwSquid(squid)) {
+            squid.goalSelector.addGoal(5, new SquidHuntGoal(squid));
+        }
+    }
+
+    /** A possessed mob that carries a head crab dies: the squid takes the soul (BTW onPossessedRidingEntityDeath). */
+    @SubscribeEvent
+    public static void death(LivingDeathEvent event) {
+        LivingEntity dead = event.getEntity();
+        if (dead.level().isClientSide() || !dead.getPersistentData().getBoolean(SquidState.POSSESSED_TAG)) {
+            return;
+        }
+        for (Entity p : dead.getPassengers()) {
+            if (p instanceof Squid s && isBtwSquid(s)) {
+                possess(s);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void tick(LivingEvent.LivingTickEvent event) {
+        if (!(event.getEntity() instanceof Squid squid) || squid.level().isClientSide() || !isBtwSquid(squid) || !squid.isAlive()) {
+            return;
+        }
+        SquidState s = stateOrCreate(squid);
+        s.tentacleCooldown--;
+        updateTentacle(squid, s);
+        if (s.leapCountdown > 0) {
+            s.leapCountdown--;
+        }
+        if (isPossessed(squid)) {
+            possessedTick(squid, s);
+        }
+        checkForHeadCrab(squid, s);
+        if (isHeadCrab(squid)) {
+            headCrabTick(squid, s);
+        } else {
+            huntTick(squid, s);
+        }
+    }
+
+    // ------------------------------------------------------------------ target choice
+
+    private static void huntTick(Squid squid, SquidState s) {
+        boolean night = !squid.level().isDay();
+        boolean dark = night || squid.level().getMaxLocalRawBrightness(squid.blockPosition()) <= 1;
+        if (s.target == null) {
+            if (dark) {
+                s.target = findTarget(squid, SquidRules.AGGRESSION_RANGE);
+            }
+        } else if (!s.target.isAlive() || squid.distanceTo(s.target) > SquidRules.AGGRESSION_RANGE
+                || (s.target instanceof Player p && (p.isCreative() || p.isSpectator()))) {
+            s.target = null;
+        } else if (squid.getRandom().nextInt(400) == 0) {
+            s.target = findTarget(squid, SquidRules.AGGRESSION_RANGE);
+        }
+        LivingEntity t = s.target;
+        if (t != null && squid.isInWater() && (!t.isInWater() || t.isPassenger()) && s.tentacleTick < 0 && s.tentacleCooldown <= 0
+                && squid.getRandom().nextInt(20) == 0) {
+            attemptTentacle(squid, s, t);
+        }
+    }
+
+    private static LivingEntity findTarget(Squid squid, double range) {
+        Player best = null;
+        double bestD = range * range;
+        boolean night = !squid.level().isDay();
+        for (Player p : squid.level().players()) {
+            if (p.isCreative() || p.isSpectator() || !p.isAlive() || p.isPassenger()) {
+                continue;
+            }
+            double d = p.distanceToSqr(squid);
+            if (d >= bestD) {
+                continue;
+            }
+            boolean dark = p.level().getMaxLocalRawBrightness(p.blockPosition()) <= 1;
+            if (SquidRules.validPlayerTarget(night, MobRules.squidsAttackDryPlayers(), squid.hasLineOfSight(p), dark, p.isInWater())) {
+                best = p;
+                bestD = d;
+            }
+        }
+        return best;
+    }
+
+    /** Whole water blocks above the squid up to a limit; -1 when not in water. */
+    public static float depthBeneathSurface(Squid squid, float max) {
+        BlockPos pos = squid.blockPosition();
+        var level = squid.level();
+        boolean in = level.getFluidState(pos).is(FluidTags.WATER) || level.getFluidState(pos.above()).is(FluidTags.WATER);
+        if (!in) {
+            return -1.0F;
+        }
+        float depth = (float) (squid.getY() - pos.getY());
+        for (int i = 1; depth < max; i++) {
+            if (!level.getFluidState(pos.above(i)).is(FluidTags.WATER)) {
+                break;
+            }
+            depth++;
+        }
+        return depth;
+    }
+
+    // ------------------------------------------------------------------ tentacle attack
+
+    private static void attemptTentacle(Squid squid, SquidState s, LivingEntity t) {
+        Vec3 from = squid.position().add(0, squid.getBbHeight() / 2.0, 0);
+        Vec3 to = t.position().add(0, t.getBbHeight() / 2.0, 0);
+        if (from.distanceToSqr(to) >= SquidRules.TENTACLE_RANGE * SquidRules.TENTACLE_RANGE) {
+            return;
+        }
+        if (!squid.hasLineOfSight(t)) {
+            return;
+        }
+        launchTentacle(squid, s, to.subtract(from).normalize());
+    }
+
+    public static void launchTentacle(Squid squid, SquidState s, Vec3 unit) {
+        s.tentacleTick = 0;
+        s.tentacleCooldown = SquidRules.TENTACLE_COOLDOWN;
+        Vec3 center = squid.position().add(0, squid.getBbHeight() / 2.0, 0);
+        s.tentacleTip = center.add(unit.scale(SquidRules.TENTACLE_RANGE));
+        if (squid.level() instanceof ServerLevel level) {
+            level.playSound(null, squid.blockPosition(), SoundEvents.CROSSBOW_SHOOT, SoundSource.HOSTILE, 1.0F, 0.5F);
+            level.playSound(null, squid.blockPosition(), SoundEvents.SLIME_ATTACK, SoundSource.HOSTILE, 1.0F, 0.5F);
+            if (squid.isInWater()) {
+                level.sendParticles(ParticleTypes.BUBBLE, squid.getX(), squid.getY() + 0.5, squid.getZ(), 150, 1.0, 0.5, 1.0, 0.0);
+                level.sendParticles(ParticleTypes.SPLASH, squid.getX(), squid.getY() + squid.getBbHeight(), squid.getZ(), 10, 1.0, 0.0, 1.0, 0.0);
+            }
+        }
+    }
+
+    public static Vec3 tentacleTip(Squid squid, SquidState s, int tick) {
+        Vec3 center = squid.position().add(0, squid.getBbHeight() / 2.0, 0);
+        return center.add(s.tentacleTip.subtract(center).scale(SquidRules.tipFraction(tick)));
+    }
+
+    private static void updateTentacle(Squid squid, SquidState s) {
+        if (s.tentacleTick < 0) {
+            return;
+        }
+        s.tentacleTick++;
+        if (s.tentacleTick >= SquidRules.TENTACLE_DURATION) {
+            s.tentacleTick = -1;
+            return;
+        }
+        if (s.tentacleTick > SquidRules.TENTACLE_TURN) {
+            return;
+        }
+        Vec3 tip = tentacleTip(squid, s, s.tentacleTick);
+        AABB box = new AABB(tip.x - 0.1, tip.y - 0.1, tip.z - 0.1, tip.x + 0.1, tip.y + 0.1, tip.z + 0.1);
+        for (LivingEntity e : squid.level().getEntitiesOfClass(LivingEntity.class, box)) {
+            if (e instanceof Squid || e == squid.getVehicle()) {
+                continue;
+            }
+            s.tentacleTick = SquidRules.retractTick(s.tentacleTick);
+            fling(squid, e, true);
+            break;
+        }
+    }
+
+    private static void fling(Squid squid, Entity target, boolean primary) {
+        Entity mount = target.getVehicle();
+        if (mount != null) {
+            target.stopRiding();
+        }
+        if (primary && squid.level() instanceof ServerLevel level) {
+            level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + 1.0, target.getZ(), 10, 0.3, 0.3, 0.3, 0.1);
+        }
+        Vec3 v = target.getDeltaMovement();
+        double[] f = SquidRules.fling(v.x, v.y, v.z, target.getX() - squid.getX(), target.getZ() - squid.getZ(),
+                squid.getRandom().nextDouble(), squid.getRandom().nextDouble());
+        if (target instanceof Player p && p.isBlocking()) {
+            ItemStack held = p.getUseItem();
+            if (!held.isEmpty()) {
+                ItemEntity drop = new ItemEntity(p.level(), p.getX(), p.getY() + 1.0, p.getZ(), held.copy());
+                drop.setDeltaMovement(f[0], v.y + 0.5, f[2]);
+                drop.setPickUpDelay(10);
+                p.level().addFreshEntity(drop);
+                held.setCount(0);
+                p.stopUsingItem();
+            }
+        } else {
+            target.setDeltaMovement(f[0], f[1], f[2]);
+            target.hurtMarked = true;
+        }
+        if (target instanceof net.minecraft.world.entity.animal.Animal animal) {
+            animal.hurt(squid.damageSources().mobAttack(squid), 0.0F); // BTW: a zero damage hit that angers animals
+        }
+        if (mount != null) {
+            fling(squid, mount, false);
+        }
+    }
+
+    // ------------------------------------------------------------------ head crab
+
+    private static void checkForHeadCrab(Squid squid, SquidState s) {
+        if (squid.getVehicle() != null) {
+            s.noReCrab = squid.getVehicle();
+            s.reCrabCountdown = SquidRules.RE_CRAB_TICKS;
+            return;
+        }
+        if (squid.getDeltaMovement().y >= 0.5) {
+            return;
+        }
+        if (s.reCrabCountdown > 0) {
+            s.reCrabCountdown--;
+        } else {
+            s.noReCrab = null;
+        }
+        boolean inWater = squid.isInWater();
+        double r = inWater ? 0.25 : 0.5;
+        for (LivingEntity e : squid.level().getEntitiesOfClass(LivingEntity.class, squid.getBoundingBox().inflate(r))) {
+            if (canBeHeadCrabbed(e, inWater) && e != s.noReCrab && squid.hasLineOfSight(e)) {
+                squid.startRiding(e);
+                squid.playSound(SoundEvents.SLIME_ATTACK, 1.0F, 1.0F + (squid.getRandom().nextFloat() - squid.getRandom().nextFloat()) * 0.2F);
+                s.headCrabCounter = SquidRules.HEAD_CRAB_DELAY;
+                return;
+            }
+        }
+    }
+
+    /** Wolves and zombies, on land only (a squid in water does not crab), grown and not already carrying something. */
+    public static boolean canBeHeadCrabbed(LivingEntity e, boolean squidInWater) {
+        return (e instanceof Wolf || e instanceof Zombie) && !squidInWater && !e.isVehicle() && e.isAlive() && !e.isBaby();
+    }
+
+    private static void headCrabTick(Squid squid, SquidState s) {
+        Entity vehicle = squid.getVehicle();
+        if (vehicle == null) {
+            return;
+        }
+        if (--s.headCrabCounter <= 0) {
+            if (!(vehicle instanceof Zombie)) {
+                vehicle.hurt(squid.damageSources().mobAttack(squid), 1.0F);
+            }
+            s.headCrabCounter = SquidRules.HEAD_CRAB_PERIOD;
+        }
+        LivingEntity shared = vehicle instanceof Mob m && m.getTarget() != squid ? m.getTarget() : null;
+        s.target = shared;
+        if (shared != null && s.tentacleTick < 0 && s.tentacleCooldown <= 0 && squid.getRandom().nextInt(20) == 0) {
+            attemptTentacle(squid, s, shared);
+        }
+        if (isPossessed(squid) && s.leapCountdown <= 0 && !squid.isInWater() && squid.getRandom().nextInt(100) == 0) {
+            squid.stopRiding();
+            possessedLeap(squid, s);
+        }
+    }
+
+    // ------------------------------------------------------------------ possession
+
+    public static void possessedLeap(Squid squid, SquidState s) {
+        Vec3 v = squid.getDeltaMovement();
+        squid.setDeltaMovement(v.x, 1.0, v.z);
+        squid.hurtMarked = true;
+        s.leapCountdown = SquidRules.LEAP_COOLDOWN;
+        s.ghastRoll = squid.getRandom().nextFloat();
+        if (squid.isInWater()) {
+            s.leapPropulsion = SquidRules.LEAP_PROPULSION;
+            squid.playSound(SoundEvents.PLAYER_SPLASH, 1.0F, squid.getRandom().nextFloat() * 0.1F + 0.5F);
+        } else {
+            s.leapPropulsion = 0;
+            squid.playSound(SoundEvents.SLIME_ATTACK, 1.0F, squid.getRandom().nextFloat() * 0.1F + 0.5F);
+        }
+    }
+
+    private static void possessedTick(Squid squid, SquidState s) {
+        if (!squid.isInWater() && squid.getAirSupply() % 100 == 0) {
+            squid.setAirSupply(300);
+        }
+        if (s.leapPropulsion > 0) {
+            if (squid.isInWater()) {
+                Vec3 v = squid.getDeltaMovement();
+                squid.setDeltaMovement(v.x, 1.0, v.z);
+            }
+            s.leapPropulsion--;
+        }
+        if (s.target == null && squid.isInWater() && s.leapCountdown <= 0 && depthBeneathSurface(squid, 4.0F) < SquidRules.ATTACK_DEPTH
+                && squid.getRandom().nextInt(50) == 0) {
+            possessedLeap(squid, s);
+        }
+        if (squid.getVehicle() == null && !squid.isInWater() && !squid.onGround()) {
+            if (s.ghastRoll <= SquidRules.GHAST_CHANCE && squid.getDeltaMovement().y <= 0.0) {
+                convertToGhast(squid);
+            }
+        } else if (!squid.isInWater() || squid.getDeltaMovement().y <= 0.0) {
+            s.ghastRoll = 1.0F;
+        }
+    }
+
+    private static void convertToGhast(Squid squid) {
+        if (!(squid.level() instanceof ServerLevel level)) {
+            return;
+        }
+        Ghast ghast = EntityType.GHAST.create(level);
+        if (ghast == null) {
+            return;
+        }
+        ghast.moveTo(squid.getX(), squid.getY(), squid.getZ(), squid.getYRot(), 0.0F);
+        if (!level.noCollision(ghast) || level.containsAnyLiquid(ghast.getBoundingBox())) {
+            return;
+        }
+        level.levelEvent(2001, squid.blockPosition(), net.minecraft.world.level.block.Block.getId(net.minecraft.world.level.block.Blocks.SOUL_SAND.defaultBlockState()));
+        squid.discard();
+        ghast.setPersistenceRequired();
+        level.addFreshEntity(ghast);
+    }
+}
