@@ -65,6 +65,7 @@ public final class NightmareMobs {
             }
         } else if (mob instanceof Spider spider) {
             boolean jungle = spider instanceof io.github.neworangecatfish.btcf.mob.JungleSpider;
+            set(mob, Attributes.FOLLOW_RANGE, MobScaling.spiderFollowRange(p));
             set(mob, Attributes.MAX_HEALTH, jungle ? MobScaling.jungleSpiderHealth(p, bm) : MobScaling.spiderHealth(p, bm));
             if (p > 0 && !(spider instanceof CaveSpider) && !jungle) {
                 set(mob, Attributes.ATTACK_DAMAGE, MobScaling.spiderDamage(p, bm));

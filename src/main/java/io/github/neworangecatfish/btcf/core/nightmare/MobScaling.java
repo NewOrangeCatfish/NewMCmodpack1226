@@ -148,6 +148,21 @@ public final class MobScaling {
     /** Spider speed 0.85 against the 1.6.4 vanilla 0.8, hardmode and later. */
     public static final double SPIDER_SPEED_FACTOR = 0.85 / 0.8;
 
+    /** Chance a spider bite poisons: 0.4 plus 0.2 per stage. */
+    public static double spiderVenomChance(int p) {
+        return 0.4 + p * 0.2;
+    }
+
+    /** Spider hunt range: 16 blocks plus 4 per stage. */
+    public static double spiderFollowRange(int p) {
+        return 16.0 + p * 4.0;
+    }
+
+    /** Venom ticks and amplifier: poison I for 50 ticks up to hardmode, poison II for 40 ticks and hunger for 80 after. */
+    public static final int VENOM_EARLY_TICKS = 50;
+    public static final int VENOM_LATE_TICKS = 40;
+    public static final int VENOM_HUNGER_TICKS = 80;
+
     public static double jungleSpiderHealth(int p, boolean bloodMoon) {
         return (12.0 + p * 6) * (bloodMoon ? 1.25 : 1.0);
     }

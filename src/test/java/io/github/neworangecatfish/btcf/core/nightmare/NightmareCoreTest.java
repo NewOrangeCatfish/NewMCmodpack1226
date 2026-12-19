@@ -225,4 +225,12 @@ class NightmareCoreTest {
         assertEquals(SkeletonVariant.ICE, SkeletonVariant.pick(0, 1.0, false, false, false, false, false, ender));
         assertEquals(42.0, SkeletonVariant.enderHealth(3), 1e-9);
     }
+
+    @Test
+    void spiderVenomAndRange() {
+        assertEquals(0.4, MobScaling.spiderVenomChance(0), 1e-9);
+        assertEquals(1.0, MobScaling.spiderVenomChance(3), 1e-9);
+        assertEquals(16.0, MobScaling.spiderFollowRange(0), 1e-9);
+        assertEquals(28.0, MobScaling.spiderFollowRange(3), 1e-9);
+    }
 }

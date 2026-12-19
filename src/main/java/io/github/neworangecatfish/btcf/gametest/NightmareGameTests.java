@@ -84,6 +84,7 @@ public class NightmareGameTests {
     public static void creeperSpiderPigmanScale(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
+            NightmareState.witherSwapEnabled = false;
             NightmareState.force(NightmareStage.HARDMODE, false, false);
             near(helper, 26.0, helper.spawnWithNoFreeWill(EntityType.CREEPER, POS).getMaxHealth(), "creeper hardmode");
             Mob sp = helper.spawnWithNoFreeWill(EntityType.SPIDER, POS);
@@ -301,6 +302,7 @@ public class NightmareGameTests {
     public static void creeperSpeedAndSpiderInvisibilityOdds(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
+            NightmareState.witherSwapEnabled = false;
             NightmareState.force(NightmareStage.POST_DRAGON, false, false);
             int fast = 0;
             int hidden = 0;
@@ -550,6 +552,25 @@ public class NightmareGameTests {
             float before = sk.getHealth();
             sk.hurt(sk.damageSources().onFire(), 4.0F);
             helper.assertTrue(sk.getHealth() == before, "fire damage is cancelled for skeletons, health " + sk.getHealth() + " of " + before);
+        } finally {
+            off();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void spiderBiteVenomByStage(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.witherSwapEnabled = false;
+            NightmareState.force(NightmareStage.POST_WITHER, false, false);
+            Mob spider = helper.spawnWithNoFreeWill(EntityType.SPIDER, POS);
+            Mob victim = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 1, 2));
+            io.github.neworangecatfish.btcf.nightmare.SpiderRules.venom(spider, victim, 2, true);
+            var poison = victim.getEffect(net.minecraft.world.effect.MobEffects.POISON);
+            helper.assertTrue(poison != null && poison.getAmplifier() == 1 && poison.getDuration() <= 40, "poison II for 40 ticks at stage 2");
+            helper.assertTrue(victim.hasEffect(net.minecraft.world.effect.MobEffects.HUNGER), "hunger from stage 2");
+            near(helper, 24.0, spider.getAttributeValue(Attributes.FOLLOW_RANGE), "spider follow range 16 + 4 per stage");
         } finally {
             off();
         }

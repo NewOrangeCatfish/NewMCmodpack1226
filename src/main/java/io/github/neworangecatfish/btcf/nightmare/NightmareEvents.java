@@ -213,6 +213,12 @@ public final class NightmareEvents {
             NightmareMobs.replaceWithWitherSkeleton((net.minecraft.world.entity.monster.Skeleton) mob, sl);
             return;
         }
+        if (NightmareState.witherSwapEnabled && mob.getType() == EntityType.SPIDER && e.getLevel() instanceof ServerLevel sl
+                && SpiderRules.shouldBeJungleSpider(mob.getRandom(), NightmareState.stage().progress())) {
+            e.setCanceled(true);
+            SpiderRules.replaceWithJungleSpider((net.minecraft.world.entity.monster.Spider) mob, sl);
+            return;
+        }
         SkeletonVariant variant = mob.getType() == EntityType.SKELETON && NightmareState.skeletonVariantsEnabled
                 ? SkeletonVariants.assign((net.minecraft.world.entity.monster.Skeleton) mob, NightmareState.stage().progress(), NightmareState.bloodMoon())
                 : SkeletonVariant.NONE;
