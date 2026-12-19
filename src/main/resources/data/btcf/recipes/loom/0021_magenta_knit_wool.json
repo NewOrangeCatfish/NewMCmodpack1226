@@ -1,0 +1,17 @@
+{
+ "type": "btcf:loom",
+ "order": 21,
+ "inputs": [
+  {
+   "item": "btcf:magenta_wool_piece"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:magenta_knit_wool"
+  }
+ ],
+ "btcf": {
+  "source": "LoomRecipeList.addRecipes"
+ }
+}

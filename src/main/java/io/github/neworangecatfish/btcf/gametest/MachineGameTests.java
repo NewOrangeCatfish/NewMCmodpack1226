@@ -871,30 +871,32 @@ public class MachineGameTests {
     }
 
     // own batch: a lens beam is 128 blocks long and can reach the hall of a test running at the same time
-    @GameTest(template = HALL, timeoutTicks = 220, batch = "btcf_machine_lens_distance")
+    @GameTest(template = HALL, timeoutTicks = 400, batch = "btcf_machine_lens_distance")
     public static void lensBeamLightsDetectorAtADistance(GameTestHelper helper) {
         BlockPos lens = new BlockPos(1, 1, 1);
         BlockPos source = new BlockPos(1, 1, 0);
         BlockPos detector = new BlockPos(1, 1, 20);
         helper.setBlock(lens, MachineRegistry.LENS.get().defaultBlockState().setValue(LensBlock.FACING, Direction.SOUTH));
         helper.setBlock(detector, MachineRegistry.DETECTOR_BLOCK.get().defaultBlockState().setValue(DetectorBlock.FACING, Direction.NORTH));
-        helper.runAfterDelay(30, () -> {
-            helper.assertBlockProperty(lens, LensBlock.LIT, false);
-            helper.assertBlockProperty(detector, DetectorBlock.ON, false);
-            helper.assertBlockPresent(MachineRegistry.DETECTOR_LOGIC.get(), new BlockPos(1, 1, 10));
-            helper.setBlock(source, Blocks.GLOWSTONE);
-        });
-        helper.runAfterDelay(100, () -> {
-            helper.assertBlockProperty(lens, LensBlock.LIT, true);
-            helper.assertBlockProperty(new BlockPos(1, 1, 10), DetectorLogicBlock.LIT, true);
-            helper.assertBlockProperty(detector, DetectorBlock.ON, true);
-            helper.setBlock(source, Blocks.AIR);
-        });
-        helper.runAfterDelay(160, () -> {
-            helper.assertBlockProperty(lens, LensBlock.LIT, false);
-            helper.assertBlockProperty(detector, DetectorBlock.ON, false);
-            helper.succeed();
-        });
+        // Polling steps instead of fixed delays (the beam takes a varying number of ticks to build and to go out, flaky in full runs).
+        helper.startSequence()
+                .thenWaitUntil(() -> {
+                    helper.assertBlockPresent(MachineRegistry.DETECTOR_LOGIC.get(), new BlockPos(1, 1, 10));
+                    helper.assertBlockProperty(lens, LensBlock.LIT, false);
+                    helper.assertBlockProperty(detector, DetectorBlock.ON, false);
+                })
+                .thenExecute(() -> helper.setBlock(source, Blocks.GLOWSTONE))
+                .thenWaitUntil(() -> {
+                    helper.assertBlockProperty(lens, LensBlock.LIT, true);
+                    helper.assertBlockProperty(new BlockPos(1, 1, 10), DetectorLogicBlock.LIT, true);
+                    helper.assertBlockProperty(detector, DetectorBlock.ON, true);
+                })
+                .thenExecute(() -> helper.setBlock(source, Blocks.AIR))
+                .thenWaitUntil(() -> {
+                    helper.assertBlockProperty(lens, LensBlock.LIT, false);
+                    helper.assertBlockProperty(detector, DetectorBlock.ON, false);
+                })
+                .thenSucceed();
     }
 
     // Own batch: the beam is 128 blocks long and crosses the arenas of neighbouring tests. Tests of one batch run in

@@ -29,63 +29,63 @@
     "btcf:cauldron/0018_black_wool",
     "btcf:cauldron/0019_black_wool_slab",
     "btcf:cauldron/0020_black_carpet",
-    "btcf:cauldron/0021_white_wool_piece",
+    "btcf:cauldron/0021_black_wool_piece",
     "btcf:cauldron/0022_red_wool",
     "btcf:cauldron/0023_red_wool_slab",
     "btcf:cauldron/0024_red_carpet",
-    "btcf:cauldron/0025_orange_wool_piece",
+    "btcf:cauldron/0025_red_wool_piece",
     "btcf:cauldron/0026_green_wool",
     "btcf:cauldron/0027_green_wool_slab",
     "btcf:cauldron/0028_green_carpet",
-    "btcf:cauldron/0029_magenta_wool_piece",
+    "btcf:cauldron/0029_green_wool_piece",
     "btcf:cauldron/0030_brown_wool",
     "btcf:cauldron/0031_brown_wool_slab",
     "btcf:cauldron/0032_brown_carpet",
-    "btcf:cauldron/0033_light_blue_wool_piece",
+    "btcf:cauldron/0033_brown_wool_piece",
     "btcf:cauldron/0034_blue_wool",
     "btcf:cauldron/0035_blue_wool_slab",
     "btcf:cauldron/0036_blue_carpet",
-    "btcf:cauldron/0037_yellow_wool_piece",
+    "btcf:cauldron/0037_blue_wool_piece",
     "btcf:cauldron/0038_purple_wool",
     "btcf:cauldron/0039_purple_wool_slab",
     "btcf:cauldron/0040_purple_carpet",
-    "btcf:cauldron/0041_lime_wool_piece",
+    "btcf:cauldron/0041_purple_wool_piece",
     "btcf:cauldron/0042_cyan_wool",
     "btcf:cauldron/0043_cyan_wool_slab",
     "btcf:cauldron/0044_cyan_carpet",
-    "btcf:cauldron/0045_pink_wool_piece",
+    "btcf:cauldron/0045_cyan_wool_piece",
     "btcf:cauldron/0046_light_gray_wool",
     "btcf:cauldron/0047_light_gray_wool_slab",
     "btcf:cauldron/0048_light_gray_carpet",
-    "btcf:cauldron/0049_gray_wool_piece",
+    "btcf:cauldron/0049_light_gray_wool_piece",
     "btcf:cauldron/0050_gray_wool",
     "btcf:cauldron/0051_gray_wool_slab",
     "btcf:cauldron/0052_gray_carpet",
-    "btcf:cauldron/0053_light_gray_wool_piece",
+    "btcf:cauldron/0053_gray_wool_piece",
     "btcf:cauldron/0054_pink_wool",
     "btcf:cauldron/0055_pink_wool_slab",
     "btcf:cauldron/0056_pink_carpet",
-    "btcf:cauldron/0057_cyan_wool_piece",
+    "btcf:cauldron/0057_pink_wool_piece",
     "btcf:cauldron/0058_lime_wool",
     "btcf:cauldron/0059_lime_wool_slab",
     "btcf:cauldron/0060_lime_carpet",
-    "btcf:cauldron/0061_purple_wool_piece",
+    "btcf:cauldron/0061_lime_wool_piece",
     "btcf:cauldron/0062_yellow_wool",
     "btcf:cauldron/0063_yellow_wool_slab",
     "btcf:cauldron/0064_yellow_carpet",
-    "btcf:cauldron/0065_blue_wool_piece",
+    "btcf:cauldron/0065_yellow_wool_piece",
     "btcf:cauldron/0066_light_blue_wool",
     "btcf:cauldron/0067_light_blue_wool_slab",
     "btcf:cauldron/0068_light_blue_carpet",
-    "btcf:cauldron/0069_brown_wool_piece",
+    "btcf:cauldron/0069_light_blue_wool_piece",
     "btcf:cauldron/0070_magenta_wool",
     "btcf:cauldron/0071_magenta_wool_slab",
     "btcf:cauldron/0072_magenta_carpet",
-    "btcf:cauldron/0073_green_wool_piece",
+    "btcf:cauldron/0073_magenta_wool_piece",
     "btcf:cauldron/0074_orange_wool",
     "btcf:cauldron/0075_orange_wool_slab",
     "btcf:cauldron/0076_orange_carpet",
-    "btcf:cauldron/0077_red_wool_piece",
+    "btcf:cauldron/0077_orange_wool_piece",
     "btcf:cauldron/0078_black_terracotta",
     "btcf:cauldron/0079_red_terracotta",
     "btcf:cauldron/0080_green_terracotta",
@@ -107,8 +107,8 @@
     "btcf:cauldron/0096_white_wool",
     "btcf:cauldron/0097_white_wool_slab",
     "btcf:cauldron/0098_white_carpet",
-    "btcf:cauldron/0099_black_knit_wool",
-    "btcf:cauldron/0100_black_wool_piece",
+    "btcf:cauldron/0099_white_knit_wool",
+    "btcf:cauldron/0100_white_wool_piece",
     "btcf:cauldron/0101_green_dye",
     "btcf:cauldron/0102_cement_bucket",
     "btcf:cauldron/0103_hard_boiled_egg",
@@ -354,22 +354,22 @@
     "btcf:loom/0005_rope",
     "btcf:loom/0006_padding",
     "btcf:loom/0007_vine_trap",
-    "btcf:loom/0008_white_knit_wool",
-    "btcf:loom/0009_orange_knit_wool",
-    "btcf:loom/0010_magenta_knit_wool",
-    "btcf:loom/0011_light_blue_knit_wool",
-    "btcf:loom/0012_yellow_knit_wool",
-    "btcf:loom/0013_lime_knit_wool",
-    "btcf:loom/0014_pink_knit_wool",
-    "btcf:loom/0015_gray_knit_wool",
-    "btcf:loom/0016_light_gray_knit_wool",
-    "btcf:loom/0017_cyan_knit_wool",
-    "btcf:loom/0018_purple_knit_wool",
-    "btcf:loom/0019_blue_knit_wool",
-    "btcf:loom/0020_brown_knit_wool",
-    "btcf:loom/0021_green_knit_wool",
-    "btcf:loom/0022_red_knit_wool",
-    "btcf:loom/0023_black_knit_wool",
+    "btcf:loom/0008_black_knit_wool",
+    "btcf:loom/0009_red_knit_wool",
+    "btcf:loom/0010_green_knit_wool",
+    "btcf:loom/0011_brown_knit_wool",
+    "btcf:loom/0012_blue_knit_wool",
+    "btcf:loom/0013_purple_knit_wool",
+    "btcf:loom/0014_cyan_knit_wool",
+    "btcf:loom/0015_light_gray_knit_wool",
+    "btcf:loom/0016_gray_knit_wool",
+    "btcf:loom/0017_pink_knit_wool",
+    "btcf:loom/0018_lime_knit_wool",
+    "btcf:loom/0019_yellow_knit_wool",
+    "btcf:loom/0020_light_blue_knit_wool",
+    "btcf:loom/0021_magenta_knit_wool",
+    "btcf:loom/0022_orange_knit_wool",
+    "btcf:loom/0023_white_knit_wool",
     "btcf:loom/0024_black_carpet",
     "btcf:loom/0025_red_carpet",
     "btcf:loom/0026_green_carpet",
@@ -4597,49 +4597,49 @@
     "btcf:crafting/shapeless/0216_stump_remover",
     "btcf:crafting/shapeless/0217_corpse_eye",
     "btcf:crafting/shapeless/0218_name_tag",
-    "btcf:crafting/shapeless/0219_white_wool_piece",
+    "btcf:crafting/shapeless/0219_black_wool_piece",
     "btcf:crafting/shapeless/0220_black_vase",
     "btcf:crafting/shapeless/0221_black_wool_slab",
-    "btcf:crafting/shapeless/0222_orange_wool_piece",
+    "btcf:crafting/shapeless/0222_red_wool_piece",
     "btcf:crafting/shapeless/0223_red_vase",
     "btcf:crafting/shapeless/0224_red_wool_slab",
-    "btcf:crafting/shapeless/0225_magenta_wool_piece",
+    "btcf:crafting/shapeless/0225_green_wool_piece",
     "btcf:crafting/shapeless/0226_green_vase",
     "btcf:crafting/shapeless/0227_green_wool_slab",
-    "btcf:crafting/shapeless/0228_light_blue_wool_piece",
+    "btcf:crafting/shapeless/0228_brown_wool_piece",
     "btcf:crafting/shapeless/0229_brown_vase",
     "btcf:crafting/shapeless/0230_brown_wool_slab",
-    "btcf:crafting/shapeless/0231_yellow_wool_piece",
+    "btcf:crafting/shapeless/0231_blue_wool_piece",
     "btcf:crafting/shapeless/0232_blue_vase",
     "btcf:crafting/shapeless/0233_blue_wool_slab",
-    "btcf:crafting/shapeless/0234_lime_wool_piece",
+    "btcf:crafting/shapeless/0234_purple_wool_piece",
     "btcf:crafting/shapeless/0235_purple_vase",
     "btcf:crafting/shapeless/0236_purple_wool_slab",
-    "btcf:crafting/shapeless/0237_pink_wool_piece",
+    "btcf:crafting/shapeless/0237_cyan_wool_piece",
     "btcf:crafting/shapeless/0238_cyan_vase",
     "btcf:crafting/shapeless/0239_cyan_wool_slab",
-    "btcf:crafting/shapeless/0240_gray_wool_piece",
+    "btcf:crafting/shapeless/0240_light_gray_wool_piece",
     "btcf:crafting/shapeless/0241_light_gray_vase",
     "btcf:crafting/shapeless/0242_light_gray_wool_slab",
-    "btcf:crafting/shapeless/0243_light_gray_wool_piece",
+    "btcf:crafting/shapeless/0243_gray_wool_piece",
     "btcf:crafting/shapeless/0244_gray_vase",
     "btcf:crafting/shapeless/0245_gray_wool_slab",
-    "btcf:crafting/shapeless/0246_cyan_wool_piece",
+    "btcf:crafting/shapeless/0246_pink_wool_piece",
     "btcf:crafting/shapeless/0247_pink_vase",
     "btcf:crafting/shapeless/0248_pink_wool_slab",
-    "btcf:crafting/shapeless/0249_purple_wool_piece",
+    "btcf:crafting/shapeless/0249_lime_wool_piece",
     "btcf:crafting/shapeless/0250_lime_vase",
     "btcf:crafting/shapeless/0251_lime_wool_slab",
-    "btcf:crafting/shapeless/0252_blue_wool_piece",
+    "btcf:crafting/shapeless/0252_yellow_wool_piece",
     "btcf:crafting/shapeless/0253_yellow_vase",
     "btcf:crafting/shapeless/0254_yellow_wool_slab",
-    "btcf:crafting/shapeless/0255_brown_wool_piece",
+    "btcf:crafting/shapeless/0255_light_blue_wool_piece",
     "btcf:crafting/shapeless/0256_light_blue_vase",
     "btcf:crafting/shapeless/0257_light_blue_wool_slab",
-    "btcf:crafting/shapeless/0258_green_wool_piece",
+    "btcf:crafting/shapeless/0258_magenta_wool_piece",
     "btcf:crafting/shapeless/0259_magenta_vase",
     "btcf:crafting/shapeless/0260_magenta_wool_slab",
-    "btcf:crafting/shapeless/0261_red_wool_piece",
+    "btcf:crafting/shapeless/0261_orange_wool_piece",
     "btcf:crafting/shapeless/0262_orange_vase",
     "btcf:crafting/shapeless/0263_orange_wool_slab",
     "btcf:crafting/shapeless/0264_white_candle",
@@ -6302,7 +6302,7 @@
       "btcf:leathers/raw"
      ]
     },
-    "btcf:crafting/shapeless/0219_white_wool_piece": {
+    "btcf:crafting/shapeless/0219_black_wool_piece": {
      "items": [
       "btcf:black_wool_piece",
       "btcf:white_wool_piece"
@@ -6329,10 +6329,10 @@
       "btcf:dyes/black"
      ]
     },
-    "btcf:crafting/shapeless/0222_orange_wool_piece": {
+    "btcf:crafting/shapeless/0222_red_wool_piece": {
      "items": [
-      "btcf:black_wool_piece",
-      "btcf:orange_wool_piece"
+      "btcf:red_wool_piece",
+      "btcf:white_wool_piece"
      ],
      "tags": [
       "btcf:dyes/red"
@@ -6356,10 +6356,10 @@
       "btcf:dyes/red"
      ]
     },
-    "btcf:crafting/shapeless/0225_magenta_wool_piece": {
+    "btcf:crafting/shapeless/0225_green_wool_piece": {
      "items": [
-      "btcf:black_wool_piece",
-      "btcf:magenta_wool_piece"
+      "btcf:green_wool_piece",
+      "btcf:white_wool_piece"
      ],
      "tags": [
       "btcf:dyes/green"
@@ -6383,10 +6383,10 @@
       "btcf:dyes/green"
      ]
     },
-    "btcf:crafting/shapeless/0228_light_blue_wool_piece": {
+    "btcf:crafting/shapeless/0228_brown_wool_piece": {
      "items": [
-      "btcf:black_wool_piece",
-      "btcf:light_blue_wool_piece"
+      "btcf:brown_wool_piece",
+      "btcf:white_wool_piece"
      ],
      "tags": [
       "btcf:dyes/brown"
@@ -6410,10 +6410,10 @@
       "btcf:dyes/brown"
      ]
     },
-    "btcf:crafting/shapeless/0231_yellow_wool_piece": {
+    "btcf:crafting/shapeless/0231_blue_wool_piece": {
      "items": [
-      "btcf:black_wool_piece",
-      "btcf:yellow_wool_piece"
+      "btcf:blue_wool_piece",
+      "btcf:white_wool_piece"
      ],
      "tags": [
       "btcf:dyes/blue"
@@ -6437,10 +6437,10 @@
       "btcf:dyes/blue"
      ]
     },
-    "btcf:crafting/shapeless/0234_lime_wool_piece": {
+    "btcf:crafting/shapeless/0234_purple_wool_piece": {
      "items": [
-      "btcf:black_wool_piece",
-      "btcf:lime_wool_piece"
+      "btcf:purple_wool_piece",
+      "btcf:white_wool_piece"
      ],
      "tags": [
       "btcf:dyes/purple"
@@ -6464,10 +6464,10 @@
       "btcf:dyes/purple"
      ]
     },
-    "btcf:crafting/shapeless/0237_pink_wool_piece": {
+    "btcf:crafting/shapeless/0237_cyan_wool_piece": {
      "items": [
-      "btcf:black_wool_piece",
-      "btcf:pink_wool_piece"
+      "btcf:cyan_wool_piece",
+      "btcf:white_wool_piece"
      ],
      "tags": [
       "btcf:dyes/cyan"
@@ -6491,10 +6491,10 @@
       "btcf:dyes/cyan"
      ]
     },
-    "btcf:crafting/shapeless/0240_gray_wool_piece": {
+    "btcf:crafting/shapeless/0240_light_gray_wool_piece": {
      "items": [
-      "btcf:black_wool_piece",
-      "btcf:gray_wool_piece"
+      "btcf:light_gray_wool_piece",
+      "btcf:white_wool_piece"
      ],
      "tags": [
       "btcf:dyes/light_gray"
@@ -6518,10 +6518,10 @@
       "btcf:dyes/light_gray"
      ]
     },
-    "btcf:crafting/shapeless/0243_light_gray_wool_piece": {
+    "btcf:crafting/shapeless/0243_gray_wool_piece": {
      "items": [
-      "btcf:black_wool_piece",
-      "btcf:light_gray_wool_piece"
+      "btcf:gray_wool_piece",
+      "btcf:white_wool_piece"
      ],
      "tags": [
       "btcf:dyes/gray"
@@ -6545,10 +6545,10 @@
       "btcf:dyes/gray"
      ]
     },
-    "btcf:crafting/shapeless/0246_cyan_wool_piece": {
+    "btcf:crafting/shapeless/0246_pink_wool_piece": {
      "items": [
-      "btcf:black_wool_piece",
-      "btcf:cyan_wool_piece"
+      "btcf:pink_wool_piece",
+      "btcf:white_wool_piece"
      ],
      "tags": [
       "btcf:dyes/pink"
@@ -6572,10 +6572,10 @@
       "btcf:dyes/pink"
      ]
     },
-    "btcf:crafting/shapeless/0249_purple_wool_piece": {
+    "btcf:crafting/shapeless/0249_lime_wool_piece": {
      "items": [
-      "btcf:black_wool_piece",
-      "btcf:purple_wool_piece"
+      "btcf:lime_wool_piece",
+      "btcf:white_wool_piece"
      ],
      "tags": [
       "btcf:dyes/lime"
@@ -6599,10 +6599,10 @@
       "btcf:dyes/lime"
      ]
     },
-    "btcf:crafting/shapeless/0252_blue_wool_piece": {
+    "btcf:crafting/shapeless/0252_yellow_wool_piece": {
      "items": [
-      "btcf:black_wool_piece",
-      "btcf:blue_wool_piece"
+      "btcf:white_wool_piece",
+      "btcf:yellow_wool_piece"
      ],
      "tags": [
       "btcf:dyes/yellow"
@@ -6626,10 +6626,10 @@
       "btcf:dyes/yellow"
      ]
     },
-    "btcf:crafting/shapeless/0255_brown_wool_piece": {
+    "btcf:crafting/shapeless/0255_light_blue_wool_piece": {
      "items": [
-      "btcf:black_wool_piece",
-      "btcf:brown_wool_piece"
+      "btcf:light_blue_wool_piece",
+      "btcf:white_wool_piece"
      ],
      "tags": [
       "btcf:dyes/light_blue"
@@ -6653,10 +6653,10 @@
       "btcf:dyes/light_blue"
      ]
     },
-    "btcf:crafting/shapeless/0258_green_wool_piece": {
+    "btcf:crafting/shapeless/0258_magenta_wool_piece": {
      "items": [
-      "btcf:black_wool_piece",
-      "btcf:green_wool_piece"
+      "btcf:magenta_wool_piece",
+      "btcf:white_wool_piece"
      ],
      "tags": [
       "btcf:dyes/magenta"
@@ -6680,10 +6680,10 @@
       "btcf:dyes/magenta"
      ]
     },
-    "btcf:crafting/shapeless/0261_red_wool_piece": {
+    "btcf:crafting/shapeless/0261_orange_wool_piece": {
      "items": [
-      "btcf:black_wool_piece",
-      "btcf:red_wool_piece"
+      "btcf:orange_wool_piece",
+      "btcf:white_wool_piece"
      ],
      "tags": [
       "btcf:dyes/orange"
@@ -8323,9 +8323,9 @@
   "btcf:birch_siding": 18,
   "btcf:birch_wall": 1,
   "btcf:black_candle": 3,
-  "btcf:black_knit_wool": 9,
+  "btcf:black_knit_wool": 8,
   "btcf:black_vase": 3,
-  "btcf:black_wool_piece": 35,
+  "btcf:black_wool_piece": 7,
   "btcf:black_wool_slab": 8,
   "btcf:blasting_oil": 2,
   "btcf:blight_level_0": 1,
@@ -8869,7 +8869,7 @@
   "btcf:white_cobblestone": 7,
   "btcf:white_cobblestone_slab": 4,
   "btcf:white_cobblestone_wall": 6,
-  "btcf:white_knit_wool": 8,
+  "btcf:white_knit_wool": 9,
   "btcf:white_stone": 21,
   "btcf:white_stone_bench": 3,
   "btcf:white_stone_block": 9,
@@ -8897,7 +8897,7 @@
   "btcf:white_stone_stairs": 7,
   "btcf:white_stone_table": 3,
   "btcf:white_stone_wall": 5,
-  "btcf:white_wool_piece": 7,
+  "btcf:white_wool_piece": 35,
   "btcf:white_wool_slab": 36,
   "btcf:wicker_basket": 2,
   "btcf:wicker_block": 14,

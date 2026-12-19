@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "tag": "btcf:dyes/magenta"
+  },
+  {
+   "item": "btcf:white_wool_piece"
+  }
+ ],
+ "result": {
+  "item": "btcf:magenta_wool_piece"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addDyeRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:magenta_wool_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_wool_piece"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:dyes/magenta"
+   }
+  }
+ ]
+}
