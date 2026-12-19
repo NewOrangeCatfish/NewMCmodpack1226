@@ -20,8 +20,7 @@
       "trigger": "btcf:item_obtained",
       "conditions": {
         "items": [
-          "btcf:nether_groth_spores",
-          "btcf:nether_plant"
+          "btcf:nether_groth_spores"
         ],
         "requires": [
           "btcf:automation/craft_soul_urn_root"

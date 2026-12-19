@@ -20,7 +20,7 @@
       "trigger": "btcf:item_obtained",
       "conditions": {
         "items": [
-          "btcf:runed_skull"
+          "minecraft:wither_skeleton_skull"
         ],
         "requires": [
           "btcf:automation/traded_with_butcher"
