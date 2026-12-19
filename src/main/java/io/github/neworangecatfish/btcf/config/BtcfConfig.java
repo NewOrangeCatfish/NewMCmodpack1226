@@ -43,6 +43,10 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_MORE_VARIANTS;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_EVOLVED_MOBS;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_UNKILLABLE_MOBS;
+    private static final ForgeConfigSpec.BooleanValue ENDFIGHT_ELEMENTAL_ENABLED;
+    private static final ForgeConfigSpec.DoubleValue ENDFIGHT_HEALTH_MULTIPLIER;
+    private static final ForgeConfigSpec.DoubleValue ENDFIGHT_PER_PLAYER_SCALE;
+    private static final ForgeConfigSpec.BooleanValue ENDFIGHT_KEEP_LOOT;
     private static final ForgeConfigSpec.BooleanValue ENABLE_LOCAL_CHAT;
     private static final ForgeConfigSpec.IntValue LOCAL_CHAT_RANGE;
 
@@ -102,6 +106,16 @@ public final class BtcfConfig {
         NIGHTMARE_UNKILLABLE_MOBS = s.comment("Nightmare Mode challenge Unkillable Mobs: monsters cannot take melee damage from players.")
                 .define("unkillable-mobs", false);
         s.pop();
+        s.push("endfight");
+        ENDFIGHT_ELEMENTAL_ENABLED = s.comment("Elemental Trial (docs/END_FIGHT.md): before the Ender Dragon, the fire, ice and lightning dragons of Ice and Fire must be killed. Needs Ice and Fire; without it the vanilla dragon spawns as usual. Off by default.")
+                .define("elemental-trial", false);
+        ENDFIGHT_HEALTH_MULTIPLIER = s.comment("Elemental Trial: health multiplier of each elemental dragon (Ice and Fire stage 5 has 500).")
+                .defineInRange("health-multiplier", 1.0, 0.1, 20.0);
+        ENDFIGHT_PER_PLAYER_SCALE = s.comment("Elemental Trial: extra health per additional player in the End, as a fraction of the base (0.5 = +50 percent each).")
+                .defineInRange("per-player-scale", 0.5, 0.0, 5.0);
+        ENDFIGHT_KEEP_LOOT = s.comment("Elemental Trial: elemental dragons keep Ice and Fire's own loot (scales, blood, heart, skull). Off: they drop nothing but experience.")
+                .define("keep-dragon-loot", false);
+        s.pop();
         SERVER_SPEC = s.build();
     }
 
@@ -141,6 +155,10 @@ public final class BtcfConfig {
     public static boolean nightmareEvolvedMobs() { return read(NIGHTMARE_EVOLVED_MOBS, () -> false); }
     public static boolean nightmareUnkillableMobs() { return read(NIGHTMARE_UNKILLABLE_MOBS, () -> false); }
     public static boolean nightmareBloodmare() { return read(NIGHTMARE_BLOODMARE, () -> false); }
+    public static boolean endfightElementalTrial() { return read(ENDFIGHT_ELEMENTAL_ENABLED, () -> false); }
+    public static double endfightHealthMultiplier() { return read(ENDFIGHT_HEALTH_MULTIPLIER, () -> 1.0); }
+    public static double endfightPerPlayerScale() { return read(ENDFIGHT_PER_PLAYER_SCALE, () -> 0.5); }
+    public static boolean endfightKeepDragonLoot() { return read(ENDFIGHT_KEEP_LOOT, () -> false); }
     public static boolean enableLocalChat() { return read(ENABLE_LOCAL_CHAT, () -> false); }
     public static int localChatRange() { return read(LOCAL_CHAT_RANGE, () -> 128); }
 }

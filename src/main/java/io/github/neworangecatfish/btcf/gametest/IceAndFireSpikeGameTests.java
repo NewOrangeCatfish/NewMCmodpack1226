@@ -205,4 +205,60 @@ public class IceAndFireSpikeGameTests {
             helper.succeed();
         });
     }
+
+    /** The real controller with the real dragons in the End; the target is a mock player standing at 0,70,0 (it is not in the End level, only its position counts). */
+    @GameTest(template = "empty", batch = "iafTrial", timeoutTicks = 1500)
+    public static void iafTrialControllerDrivesRealDragons(GameTestHelper helper) {
+        if (!iafLoaded()) {
+            helper.succeed();
+            return;
+        }
+        ServerLevel end = helper.getLevel().getServer().getLevel(Level.END);
+        for (int x = -5; x <= 5; x++) {
+            for (int z = -5; z <= 5; z++) {
+                end.setChunkForced(x, z, true);
+                end.getChunk(x, z);
+            }
+        }
+        io.github.neworangecatfish.btcf.endfight.EndFightData data = io.github.neworangecatfish.btcf.endfight.EndFightData.get(end.getServer());
+        io.github.neworangecatfish.btcf.core.endfight.EndFightMachine before = data.machine();
+        data.setMachine(new io.github.neworangecatfish.btcf.core.endfight.EndFightMachine());
+        data.setCheckedLegacy(true);
+        io.github.neworangecatfish.btcf.endfight.EndFightController.forceEnabled(true);
+        net.minecraft.world.entity.player.Player player = helper.makeMockPlayer();
+        player.moveTo(0.5, 70, 0.5);
+        List<net.minecraft.world.entity.player.Player> players = List.of(player);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(end.isPositionEntityTicking(new BlockPos(8, 90, 8)) && end.isPositionEntityTicking(new BlockPos(-40, 90, 8)), "arena chunks tick")).thenExecute(() -> {
+            io.github.neworangecatfish.btcf.endfight.EndFightController.step(end, players);
+            LOG.info("IAFSPIKE trial: phase {} tracked {}", data.machine().phase(), data.dragons());
+            for (int t = 20; t <= 1200; t += 20) {
+                final int tick = t;
+                helper.runAfterDelay(t, () -> {
+                    io.github.neworangecatfish.btcf.endfight.EndFightController.step(end, players);
+                    if (tick % 100 == 0) {
+                        StringBuilder sb = new StringBuilder("IAFSPIKE trial t=" + tick + " player hp=" + player.getHealth());
+                        data.dragons().forEach((el, id) -> {
+                            Entity d = end.getEntity(id);
+                            if (d instanceof LivingEntity l) {
+                                CompoundTag n = d.saveWithoutId(new CompoundTag());
+                                sb.append(String.format(" | %s dist=%.0f y=%.0f tgt=%s sleep=%b fly=%b fire=%b hp=%.0f/%.0f", el, d.distanceTo(player), d.getY(),
+                                        d instanceof Mob m && m.getTarget() != null, n.getBoolean("Sleeping"), n.getBoolean("Flying"), n.getBoolean("FireBreathing"), l.getHealth(), l.getMaxHealth()));
+                            } else {
+                                sb.append(" | " + el + " missing");
+                            }
+                        });
+                        LOG.info(sb.toString());
+                    }
+                });
+            }
+        }).thenIdle(1250).thenExecute(() -> {
+            for (Entity e : new ArrayList<>(data.dragons().values().stream().map(end::getEntity).filter(java.util.Objects::nonNull).toList())) {
+                e.discard();
+            }
+            data.dragons().clear();
+            data.setMachine(before);
+            io.github.neworangecatfish.btcf.endfight.EndFightController.forceEnabled(null);
+            helper.getLevel().players().remove(player);
+        }).thenSucceed();
+    }
 }

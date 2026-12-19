@@ -181,7 +181,9 @@ public final class PlayerRules {
             }
             return;
         }
-        ServerPlayer sp = (ServerPlayer) p;
+        if (!(p instanceof ServerPlayer sp)) {
+            return; // GameTest mock players are plain Players
+        }
         DifficultyMode mode = DifficultyData.current(sp.getServer());
         boolean creative = p.getAbilities().invulnerable;
 

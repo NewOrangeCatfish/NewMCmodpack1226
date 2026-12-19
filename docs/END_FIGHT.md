@@ -131,3 +131,21 @@ The suite result of the runs: 664 of 664 passed in the run with the spawn and de
 Ice and Fire source (read, `IAFEnvoy/IceAndFire-CE`, branch `1.20.1`, version 1.3.3, which is newer than the 1.2.7 jar tested; cloned into the gitignored `work/iaf-src`, nothing copied): stage is days of age (25, 50, 75, 100, wild age clamps at 128); `updateAttributes` sets base values and only touches its own armor modifier UUID, so our modifier is safe; death runs `updatePostDeath` (model dead, death stages, removal after `ageInDays / 5` stages); targeting is `DragonAITarget` (players, checks size and line of sight) and `DragonAITargetNonTamed` (entity tag targets); `IafDragonLogic` makes a dragon go to its roost and sit when it is not "time to wake" and has no target.
 
 Not done and still (unknown): a dragon actually flying at and hurting a player in the End; whether the 1.3.3 source behaves like the 1.2.7 jar; the `EndDragonFight` mixin target name (needs the Mojang-named dev jar when PR 2 starts); the original Ice and Fire 2.1.13.
+
+## 11. Implemented core (PR 170, ran 2026-12-19)
+
+What is in the code now (`endfight/`, `core/endfight/`, `mixin/EndDragonFightMixin`):
+- Phase machine `EndFightMachine` (NOT_STARTED, ELEMENTAL, INTERLUDE, EMPEROR, DONE), saved data `btcf_endfight`, 8 JUnit tests.
+- Gate: mixin cancels `EndDragonFight.findOrCreateDragon` and hides the vanilla boss bar while the machine holds the vanilla dragon (Mojang names checked with javap). The trial only runs when `endfight.elemental-trial` is true AND all three Ice and Fire types are registered. Otherwise nothing changes (vanilla dragon spawns as today).
+- Controller `EndFightController`: spawns the 3 dragons by registry id on a ring of radius 40 around the players in the End, sets `AgeTicks` (stage 5) and `AgingDisabled`, applies a health modifier (config `health-multiplier` times `1 + per-player-scale * (players - 1)`), re-targets the nearest survival player every 20 ticks, leashes strays beyond 160 blocks, three coloured boss bars. Kills persist; with no player in the End for 3000 ticks the living dragons are removed and respawned next time. Dragon drops are cancelled unless `endfight.keep-dragon-loot` (default false, owner dislikes Ice and Fire loot).
+- Config (server): `endfight.elemental-trial` false, `health-multiplier` 1.0, `per-player-scale` 0.5, `keep-dragon-loot` false.
+- A world that already killed the dragon (`WorldProgressData.dragonDefeated` or vanilla "previously killed") is marked DONE, so the trial never runs there.
+
+Findings (ran):
+- Forced chunks at the edge of a forced area do not entity-tick and entities added there vanish silently. In the real End the same holds for chunks no player keeps loaded, so the spawn ring is centred on the players, never on the island centre; `spawn` verifies the entity exists and returns null otherwise.
+- Real dragons (`-PwithIaf`, `iafTrialControllerDrivesRealDragons`): all 3 spawn, FIRE and ICE fly in within 100 to 200 ticks, the mock player went from 20 HP to 0, so they do hurt a target. The lightning dragon needs longer to start (it first sat 42 blocks away, later flew). Dragons also lose HP to each other (`dragon_targets` tag), which the controller does not stop yet.
+- Tests: 6 stand-in GameTests (allays in the real End level) plus the real-dragon test; full suite with Ice and Fire: 742 pass. Fixed on the way: `PlayerRules.tick` cast every player to `ServerPlayer`, which crashed on GameTest mock players.
+
+From the Nightmare thread (`docs/NIGHTMARE_DATA.md`, "End fight"): NM's dragon fires a large fireball every 25 ticks with riders (20% wither skeleton, 20% invisible charged creeper, 10% dire wolf, 10% TNT, 3% witch), a charge that ignores hits, and a damage cap of `20 + excess / 6`. That belongs to the adjusted vanilla dragon (EMPEROR phase), not to the trial.
+
+Still open: special attacks, advancements, `DragonXp` extension, Convergence, dragon-vs-dragon friendly fire, anti-cheese (owner decisions in section 8), and a human playtest.

@@ -38,7 +38,8 @@
     "AbstractSkeletonMixin",
     "CreeperMixin",
     "SwellGoalMixin",
-    "NaturalSpawnerMixin"
+    "NaturalSpawnerMixin",
+    "EndDragonFightMixin"
   ],
   "client": [
     "WolfModelMixin",

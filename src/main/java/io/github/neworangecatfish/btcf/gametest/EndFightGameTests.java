@@ -1,0 +1,275 @@
+package io.github.neworangecatfish.btcf.gametest;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.core.endfight.Element;
+import io.github.neworangecatfish.btcf.core.endfight.EndFightMachine;
+import io.github.neworangecatfish.btcf.core.endfight.EndFightPhase;
+import io.github.neworangecatfish.btcf.endfight.EndFightController;
+import io.github.neworangecatfish.btcf.endfight.EndFightData;
+import io.github.neworangecatfish.btcf.endfight.EndFightGate;
+import io.github.neworangecatfish.btcf.spawn.WorldProgressData;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Elemental Trial (docs/END_FIGHT.md) with allays as stand-ins for the three Ice and Fire dragons, in the real End
+ * level. They share the End level and the world data, so each test has its own batch (batches run one after the other).
+ * The real dragons are checked by {@link IceAndFireSpikeGameTests} (needs the optional jars).
+ */
+@GameTestHolder(BtcfInfo.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class EndFightGameTests {
+    private static final ResourceLocation STAND_IN = new ResourceLocation("minecraft", "allay");
+
+    /** Puts the shared world data and the controller into a known state; {@link #leave} restores them. */
+    private static EndFightMachine enter(ServerLevel end) {
+        EndFightData data = EndFightData.get(end.getServer());
+        EndFightMachine before = data.machine();
+        data.setMachine(new EndFightMachine());
+        data.setCheckedLegacy(true);
+        data.dragons().clear();
+        EndFightController.forceEnabled(true);
+        EndFightController.useRoster(e -> STAND_IN);
+        forceArena(end, true);
+        return before;
+    }
+
+    private static void leave(ServerLevel end, EndFightMachine before) {
+        EndFightData data = EndFightData.get(end.getServer());
+        for (Entity e : trialEntities(end)) {
+            e.discard();
+        }
+        data.dragons().clear();
+        data.setMachine(before);
+        EndFightController.forceEnabled(null);
+        EndFightController.resetRoster();
+        // the arena chunks stay forced: unloading them while the next test spawns into them lost entities (ran)
+    }
+
+    /** The ring (radius 40) is centred on the mock players at 0,70,0. Forced chunks tick only away from the edge of the forced area, so force 5 chunks out and wait for 3. */
+    private static void forceArena(ServerLevel end, boolean on) {
+        for (int x = -5; x <= 5; x++) {
+            for (int z = -5; z <= 5; z++) {
+                end.setChunkForced(x, z, on);
+                if (on) {
+                    end.getChunk(x, z);
+                }
+            }
+        }
+    }
+
+    /** Every ring chunk accepts entities (a freshly forced chunk needs a few ticks; an entity added earlier is not found). */
+    private static boolean arenaReady(ServerLevel end) {
+        for (int x = -3; x <= 3; x++) {
+            for (int z = -3; z <= 3; z++) {
+                if (!end.isPositionEntityTicking(new net.minecraft.core.BlockPos(x * 16 + 8, 90, z * 16 + 8))) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private static List<Entity> trialEntities(ServerLevel end) {
+        List<Entity> out = new ArrayList<>();
+        for (Entity e : end.getAllEntities()) {
+            if (EndFightController.elementOf(e) != null && e.isAlive()) {
+                out.add(e);
+            }
+        }
+        return out;
+    }
+
+    private static String notTicking(ServerLevel end) {
+        List<String> out = new ArrayList<>();
+        for (int x = -4; x <= 4; x++) {
+            for (int z = -4; z <= 4; z++) {
+                if (!end.isPositionEntityTicking(new net.minecraft.core.BlockPos(x * 16 + 8, 95, z * 16 + 8))) {
+                    out.add(x + "," + z);
+                }
+            }
+        }
+        return out.toString();
+    }
+
+    private static String diagAllays(ServerLevel end) {
+        List<String> out = new ArrayList<>();
+        for (Entity e : end.getAllEntities()) {
+            if (e.getType() == net.minecraft.world.entity.EntityType.ALLAY) {
+                out.add(e.blockPosition() + (e.isAlive() ? "" : " dead") + " tag=" + e.getPersistentData().getString("btcf_trial_element"));
+            }
+        }
+        return out.toString();
+    }
+
+    private static ServerLevel end(GameTestHelper h) {
+        return h.getLevel().getServer().getLevel(Level.END);
+    }
+
+    @GameTest(template = "empty", batch = "endfight1")
+    public static void trialSpawnsThreeDragonsAndEndsWhenTheyAreDead(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        EndFightMachine before = enter(end);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(arenaReady(end), "arena chunks tick")).thenExecute(() -> {
+        try {
+            EndFightData data = EndFightData.get(end.getServer());
+            Player player = helper.makeMockPlayer();
+            player.moveTo(0.5, 70, 0.5);
+            List<Player> players = List.of(player);
+            EndFightController.step(end, players);
+            helper.assertTrue(data.machine().phase() == EndFightPhase.ELEMENTAL, "first player starts the trial");
+            List<Entity> trial = trialEntities(end);
+            helper.assertTrue(trial.size() == 3, "three trial dragons spawned, got " + trial.size() + " " + trial.stream().map(e -> EndFightController.elementOf(e) + "@" + e.blockPosition()).toList() + " tracked=" + data.dragons() + " allays=" + diagAllays(end) + " notTicking=" + notTicking(end) + " byUuid=" + data.dragons().values().stream().map(u -> { Entity x = end.getEntity(u); return x == null ? "null" : x.getType() + " removed=" + x.getRemovalReason() + " alive=" + x.isAlive(); }).toList());
+            for (Element el : Element.values()) {
+                helper.assertTrue(trial.stream().anyMatch(e -> EndFightController.elementOf(e) == el), "a " + el + " dragon exists");
+            }
+            for (Entity e : trial) {
+                helper.assertTrue(e instanceof Mob m && m.isPersistenceRequired(), "dragons do not despawn");
+            }
+            helper.assertTrue(EndFightGate.holdsVanillaDragon(end), "vanilla dragon is held while the trial runs");
+            EndFightController.step(end, players);
+            for (Entity e : trialEntities(end)) {
+                helper.assertTrue(((Mob) e).getTarget() == player, "dragons are told to attack the nearest player");
+            }
+            DamageSource kill = end.damageSources().genericKill();
+            List<Entity> now = trialEntities(end);
+            now.get(0).hurt(kill, Float.MAX_VALUE);
+            now.get(1).hurt(kill, Float.MAX_VALUE);
+            helper.assertTrue(data.machine().phase() == EndFightPhase.ELEMENTAL, "two kills do not end the trial");
+            helper.assertTrue(Element.count(data.machine().killedMask()) == 2, "two kills counted");
+            now.get(2).hurt(kill, Float.MAX_VALUE);
+            helper.assertTrue(data.machine().phase() == EndFightPhase.INTERLUDE, "third kill starts the interlude");
+            helper.assertTrue(EndFightGate.holdsVanillaDragon(end), "vanilla dragon still held during the interlude");
+            for (int i = 0; i < EndFightMachine.INTERLUDE_TICKS / EndFightMachine.STEP; i++) {
+                EndFightController.step(end, players);
+            }
+            helper.assertTrue(data.machine().phase() == EndFightPhase.EMPEROR, "interlude ends with the Ender Dragon released");
+            helper.assertTrue(!EndFightGate.holdsVanillaDragon(end), "gate is open in the EMPEROR phase");
+            helper.getLevel().players().remove(player);
+        } finally {
+            leave(end, before);
+        }
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty", batch = "endfight2")
+    public static void emptyEndResetsTheTrialButKeepsKills(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        EndFightMachine before = enter(end);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(arenaReady(end), "arena chunks tick")).thenExecute(() -> {
+        try {
+            EndFightData data = EndFightData.get(end.getServer());
+            Player player = helper.makeMockPlayer();
+            player.moveTo(0.5, 70, 0.5);
+            EndFightController.step(end, List.of(player));
+            Entity first = trialEntities(end).get(0);
+            Element killed = EndFightController.elementOf(first);
+            first.hurt(end.damageSources().genericKill(), Float.MAX_VALUE);
+            for (int i = 0; i < EndFightMachine.EMPTY_RESET_TICKS / EndFightMachine.STEP; i++) {
+                EndFightController.step(end, List.of());
+            }
+            helper.assertTrue(data.machine().phase() == EndFightPhase.NOT_STARTED, "phase is reset");
+            helper.assertTrue(data.machine().isDead(killed), "the kill is remembered");
+            helper.assertTrue(trialEntities(end).isEmpty(), "living dragons were removed, got " + trialEntities(end).size());
+            EndFightController.step(end, List.of(player));
+            helper.assertTrue(trialEntities(end).size() == 2, "only the two living elements come back, got " + trialEntities(end).stream().map(e -> EndFightController.elementOf(e) + "@" + e.blockPosition()).toList() + " killed=" + killed + " mask=" + data.machine().killedMask() + " phase=" + data.machine().phase());
+            helper.assertTrue(trialEntities(end).stream().noneMatch(e -> EndFightController.elementOf(e) == killed), "the dead element does not respawn");
+            helper.getLevel().players().remove(player);
+        } finally {
+            leave(end, before);
+        }
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty", batch = "endfight3")
+    public static void gateIsOffWhenTheTrialIsOffOrTheModIsMissing(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        EndFightMachine before = enter(end);
+        try {
+            helper.assertTrue(EndFightGate.holdsVanillaDragon(end), "trial on and available: held");
+            EndFightController.forceEnabled(false);
+            helper.assertTrue(!EndFightGate.holdsVanillaDragon(end), "trial switched off: vanilla behaviour");
+            EndFightController.forceEnabled(true);
+            EndFightController.useRoster(e -> new ResourceLocation("iceandfire_missing_for_test", e.entityPath()));
+            helper.assertTrue(!EndFightController.available(), "missing mod: trial not available");
+            helper.assertTrue(!EndFightGate.holdsVanillaDragon(end), "missing mod: vanilla behaviour");
+            helper.assertTrue(!EndFightGate.holdsVanillaDragon(helper.getLevel()), "only the End is gated");
+        } finally {
+            leave(end, before);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "endfight4")
+    public static void worldThatAlreadyKilledTheDragonIsDone(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        EndFightMachine before = enter(end);
+        WorldProgressData w = WorldProgressData.get(end.getServer());
+        boolean old = w.dragonDefeated;
+        try {
+            EndFightData data = EndFightData.get(end.getServer());
+            data.setCheckedLegacy(false);
+            w.dragonDefeated = true;
+            Player player = helper.makeMockPlayer();
+            player.moveTo(0.5, 70, 0.5);
+            EndFightController.step(end, List.of(player));
+            helper.assertTrue(data.machine().phase() == EndFightPhase.DONE, "dragon already killed: trial is done");
+            helper.assertTrue(trialEntities(end).isEmpty(), "nothing spawned");
+            helper.assertTrue(!EndFightGate.holdsVanillaDragon(end), "vanilla respawn by crystals still works");
+            helper.getLevel().players().remove(player);
+        } finally {
+            w.dragonDefeated = old;
+            leave(end, before);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "endfight5")
+    public static void trialDragonsDropNoLootUnlessConfigured(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        EndFightMachine before = enter(end);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(arenaReady(end), "arena chunks tick")).thenExecute(() -> {
+        try {
+            Player player = helper.makeMockPlayer();
+            player.moveTo(0.5, 70, 0.5);
+            EndFightController.step(end, List.of(player));
+            Entity dragon = trialEntities(end).get(0);
+            List<ItemEntity> drops = new ArrayList<>();
+            drops.add(new ItemEntity(end, 0, 100, 0, new ItemStack(Items.DIAMOND)));
+            LivingDropsEvent e = new LivingDropsEvent((LivingEntity) dragon, end.damageSources().generic(), drops, 0, false);
+            EndFightController.onDrops(e);
+            helper.assertTrue(e.isCanceled(), "trial dragon loot is cancelled by default");
+            Entity other = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new net.minecraft.core.BlockPos(0, 1, 0));
+            LivingDropsEvent e2 = new LivingDropsEvent((LivingEntity) other, end.damageSources().generic(), new ArrayList<>(), 0, false);
+            EndFightController.onDrops(e2);
+            helper.assertTrue(!e2.isCanceled(), "other mobs keep their loot");
+            helper.getLevel().players().remove(player);
+        } finally {
+            leave(end, before);
+        }
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty", batch = "endfight6")
+    public static void healthGrowsWithPlayersInTheEnd(GameTestHelper helper) {
+        helper.assertTrue(Math.abs(EndFightController.healthFactor(1) - 1.0) < 1e-9, "one player: base health");
+        helper.assertTrue(Math.abs(EndFightController.healthFactor(3) - 2.0) < 1e-9, "three players: +50 percent each extra");
+        helper.succeed();
+    }
+}

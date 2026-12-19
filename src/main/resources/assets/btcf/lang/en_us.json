@@ -1280,5 +1280,11 @@
   "status.hunger.hungry": "Hungry",
   "status.hunger.peckish": "Peckish",
   "status.hunger.starving": "Starving",
-  "status.invalid": "Invalid"
+  "status.invalid": "Invalid",
+  "btcf.endfight.awake": "The elements wake.",
+  "btcf.endfight.interlude": "The elements are spent. Something older stirs.",
+  "btcf.endfight.emperor": "The Ender Dragon descends.",
+  "btcf.endfight.bar.fire": "Fire Dragon",
+  "btcf.endfight.bar.ice": "Ice Dragon",
+  "btcf.endfight.bar.lightning": "Lightning Dragon"
 }

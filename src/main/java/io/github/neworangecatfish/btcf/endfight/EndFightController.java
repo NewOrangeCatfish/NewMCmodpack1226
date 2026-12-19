@@ -1,0 +1,381 @@
+package io.github.neworangecatfish.btcf.endfight;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.config.BtcfConfig;
+import io.github.neworangecatfish.btcf.core.endfight.Element;
+import io.github.neworangecatfish.btcf.core.endfight.EndFightMachine;
+import io.github.neworangecatfish.btcf.core.endfight.EndFightMachine.Command;
+import io.github.neworangecatfish.btcf.core.endfight.EndFightPhase;
+import io.github.neworangecatfish.btcf.spawn.WorldProgressData;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Function;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
+
+/**
+ * The Elemental Trial (docs/END_FIGHT.md): before the Ender Dragon, fire, ice and lightning dragons of Ice and Fire fight
+ * the players at once. Ice and Fire is reached by registry id only (no compile dependency); without it the trial is not
+ * available and vanilla's dragon spawns as usual. The state machine is {@link EndFightMachine}; this class does the work.
+ */
+@Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID)
+public final class EndFightController {
+    /** Persistent-data key on a trial dragon: the {@link Element} name. */
+    public static final String TAG = "btcf_trial_element";
+    private static final java.util.UUID HEALTH_MODIFIER = UUID.fromString("5b3f7f64-0b0e-4a43-9d6e-3a9a0e1c1001");
+    /** Ice and Fire stage 5 starts at age day 100; 125 days is the middle of the stage (ran: 500 max health). */
+    private static final int STAGE_FIVE_AGE_TICKS = 125 * 24000;
+    private static final double RING_RADIUS = 40;
+    private static final double RING_MIN_Y = 70;
+    private static final double RING_MAX_Y = 120;
+    private static final double LEASH_RADIUS = 160;
+
+    private static volatile Boolean forcedEnabled;
+    private static volatile Function<Element, ResourceLocation> roster =
+            e -> new ResourceLocation("iceandfire", e.entityPath());
+    private static final Map<Element, ServerBossEvent> BARS = new EnumMap<>(Element.class);
+
+    private EndFightController() {}
+
+    // ---- availability and test hooks ----
+
+    public static boolean enabled() {
+        Boolean f = forcedEnabled;
+        return f != null ? f : BtcfConfig.endfightElementalTrial();
+    }
+
+    /** The trial is on and the mod that provides all three dragons is loaded. */
+    public static boolean available() {
+        if (!enabled()) {
+            return false;
+        }
+        for (Element e : Element.values()) {
+            if (!ForgeRegistries.ENTITY_TYPES.containsKey(roster.apply(e))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void forceEnabled(Boolean v) {
+        forcedEnabled = v;
+    }
+
+    /** Tests replace the dragons by cheap stand-in entities. */
+    public static void useRoster(Function<Element, ResourceLocation> r) {
+        roster = r;
+    }
+
+    public static void resetRoster() {
+        roster = e -> new ResourceLocation("iceandfire", e.entityPath());
+    }
+
+    // ---- events ----
+
+    @SubscribeEvent
+    public static void onServerTick(TickEvent.ServerTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || e.getServer() == null || e.getServer().getTickCount() % EndFightMachine.STEP != 0) {
+            return;
+        }
+        ServerLevel end = e.getServer().getLevel(Level.END);
+        if (end != null) {
+            step(end, end.players());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onDeath(LivingDeathEvent e) {
+        Entity dead = e.getEntity();
+        if (dead.level().isClientSide || !(dead.level() instanceof ServerLevel level) || level.getServer() == null) {
+            return;
+        }
+        if (dead instanceof EnderDragon) {
+            EndFightData data = EndFightData.get(level.getServer());
+            if (data.machine().phase() != EndFightPhase.DONE) {
+                data.machine().emperorKilled();
+                data.setDirty();
+            }
+            return;
+        }
+        Element el = elementOf(dead);
+        if (el == null) {
+            return;
+        }
+        EndFightData data = EndFightData.get(level.getServer());
+        Command c = data.machine().killed(el);
+        data.dragons().remove(el);
+        removeBar(el);
+        data.setDirty();
+        if (c != null) {
+            run(level, data, c, List.of());
+        }
+    }
+
+    /** A trial dragon that was in an unloaded chunk during a reset (or from an older trial) must not come back. */
+    @SubscribeEvent
+    public static void onJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
+        if (e.getLevel().isClientSide() || !e.loadedFromDisk() || !(e.getLevel() instanceof ServerLevel level) || level.getServer() == null) {
+            return;
+        }
+        Element el = elementOf(e.getEntity());
+        if (el == null) {
+            return;
+        }
+        EndFightData data = EndFightData.get(level.getServer());
+        if (!e.getEntity().getUUID().equals(data.dragons().get(el))) {
+            e.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onDrops(LivingDropsEvent e) {
+        if (elementOf(e.getEntity()) != null && !BtcfConfig.endfightKeepDragonLoot()) {
+            e.setCanceled(true);
+        }
+    }
+
+    public static Element elementOf(Entity entity) {
+        CompoundTag data = entity.getPersistentData();
+        return data.contains(TAG) ? Element.byName(data.getString(TAG)) : null;
+    }
+
+    // ---- the step ----
+
+    /** One step (every 20 ticks) for the End level. Public for the GameTests. */
+    public static void step(ServerLevel end, List<? extends Player> players) {
+        MinecraftServer server = end.getServer();
+        EndFightData data = EndFightData.get(server);
+        if (!data.checkedLegacy()) {
+            data.setCheckedLegacy(true);
+            boolean killedBefore = WorldProgressData.get(server).dragonDefeated
+                    || (end.getDragonFight() != null && end.getDragonFight().hasPreviouslyKilledDragon());
+            if (killedBefore) {
+                data.machine().markDone();
+                data.setDirty();
+            }
+        }
+        boolean available = available();
+        List<Command> commands = data.machine().tick(available, players.size());
+        if (!commands.isEmpty()) {
+            data.setDirty();
+        }
+        for (Command c : commands) {
+            run(end, data, c, players);
+        }
+        if (available && data.machine().phase() == EndFightPhase.ELEMENTAL) {
+            drive(end, data, players);
+        }
+    }
+
+    private static void run(ServerLevel end, EndFightData data, Command c, List<? extends Player> players) {
+        switch (c) {
+            case SPAWN_MISSING -> {
+                for (Element el : Element.values()) {
+                    if (!data.machine().isDead(el) && livingTrialDragon(end, data, el) == null) {
+                        Entity spawned = spawn(end, el, players.size(), centerOf(players));
+                        if (spawned != null) {
+                            data.dragons().put(el, spawned.getUUID());
+                        }
+                    }
+                }
+                tell(end, "btcf.endfight.awake");
+                end.playSound(null, 0, 100, 0, SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 8.0F, 0.8F);
+            }
+            case START_INTERLUDE -> {
+                tell(end, "btcf.endfight.interlude");
+                end.playSound(null, 0, 100, 0, SoundEvents.ENDER_DRAGON_DEATH, SoundSource.HOSTILE, 8.0F, 1.0F);
+            }
+            case RELEASE_EMPEROR -> tell(end, "btcf.endfight.emperor");
+            case RESET_TRIAL -> {
+                for (Element el : Element.values()) {
+                    Entity living = livingTrialDragon(end, data, el);
+                    if (living != null) {
+                        living.discard();
+                    }
+                    removeBar(el);
+                }
+                data.dragons().clear();
+            }
+        }
+    }
+
+    private static Entity livingTrialDragon(ServerLevel end, EndFightData data, Element el) {
+        UUID id = data.dragons().get(el);
+        Entity e = id == null ? null : end.getEntity(id);
+        return e != null && e.isAlive() ? e : null;
+    }
+
+    /** Keep the dragons on the players, inside the arena and on a boss bar. */
+    private static void drive(ServerLevel end, EndFightData data, List<? extends Player> players) {
+        for (Element el : Element.values()) {
+            Entity living = livingTrialDragon(end, data, el);
+            if (living == null) {
+                removeBar(el);
+                continue;
+            }
+            if (living instanceof Mob mob) {
+                Player nearest = nearest(players, mob);
+                if (nearest != null && mob.getTarget() != nearest) {
+                    mob.setTarget(nearest);
+                }
+                if (mob.position().horizontalDistanceSqr() > LEASH_RADIUS * LEASH_RADIUS) {
+                    Vec3 p = ringPoint(el, centerOf(players));
+                    mob.teleportTo(p.x, p.y, p.z);
+                }
+            }
+            if (living instanceof LivingEntity l) {
+                ServerBossEvent bar = BARS.computeIfAbsent(el, EndFightController::newBar);
+                bar.setProgress(Math.max(0f, Math.min(1f, l.getHealth() / l.getMaxHealth())));
+                for (Player p : players) {
+                    if (p instanceof ServerPlayer sp) {
+                        bar.addPlayer(sp);
+                    }
+                }
+                for (ServerPlayer sp : List.copyOf(bar.getPlayers())) {
+                    if (!players.contains(sp)) {
+                        bar.removePlayer(sp);
+                    }
+                }
+            }
+        }
+    }
+
+    private static Player nearest(List<? extends Player> players, Entity from) {
+        Player best = null;
+        double bestD = Double.MAX_VALUE;
+        for (Player p : players) {
+            if (!p.isAlive() || p.isSpectator() || (p instanceof ServerPlayer sp && sp.isCreative())) {
+                continue;
+            }
+            double d = from.distanceToSqr(p);
+            if (d < bestD) {
+                bestD = d;
+                best = p;
+            }
+        }
+        return best;
+    }
+
+    private static ServerBossEvent newBar(Element el) {
+        BossEvent.BossBarColor color = switch (el) {
+            case FIRE -> BossEvent.BossBarColor.RED;
+            case ICE -> BossEvent.BossBarColor.BLUE;
+            case LIGHTNING -> BossEvent.BossBarColor.YELLOW;
+        };
+        return new ServerBossEvent(Component.translatable("btcf.endfight.bar." + el.name().toLowerCase()), color,
+                BossEvent.BossBarOverlay.PROGRESS);
+    }
+
+    private static void removeBar(Element el) {
+        ServerBossEvent bar = BARS.remove(el);
+        if (bar != null) {
+            bar.removeAllPlayers();
+        }
+    }
+
+    private static void tell(ServerLevel end, String key) {
+        for (ServerPlayer p : end.players()) {
+            p.sendSystemMessage(Component.translatable(key));
+        }
+    }
+
+    // ---- spawning ----
+
+    /**
+     * A point of the spawn ring around {@code center}. The ring follows the players because the level only accepts
+     * entities in chunks that tick, which is the area around a player (ran: ring points 55 blocks from the island
+     * centre were lost when no player was near).
+     */
+    public static Vec3 ringPoint(Element el, Vec3 center) {
+        double a = el.ordinal() * (2 * Math.PI / Element.values().length);
+        double y = Math.max(RING_MIN_Y, Math.min(RING_MAX_Y, center.y + 30));
+        return new Vec3(center.x + RING_RADIUS * Math.cos(a), y, center.z + RING_RADIUS * Math.sin(a));
+    }
+
+    /** Middle of the players, or the island centre when there are none. */
+    public static Vec3 centerOf(List<? extends Player> players) {
+        if (players.isEmpty()) {
+            return new Vec3(0, 64, 0);
+        }
+        double x = 0, y = 0, z = 0;
+        for (Player p : players) {
+            x += p.getX();
+            y += p.getY();
+            z += p.getZ();
+        }
+        return new Vec3(x / players.size(), y / players.size(), z / players.size());
+    }
+
+    /** Creates one trial dragon: stage 5, persistent, health scaled by config and player count. Returns null if the type is missing. */
+    public static Entity spawn(ServerLevel end, Element el, int playersInEnd, Vec3 center) {
+        ResourceLocation id = roster.apply(el);
+        if (!ForgeRegistries.ENTITY_TYPES.containsKey(id)) {
+            return null;
+        }
+        EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(id);
+        Entity dragon = type.create(end);
+        if (dragon == null) {
+            return null;
+        }
+        CompoundTag tag = dragon.saveWithoutId(new CompoundTag());
+        tag.putInt("AgeTicks", STAGE_FIVE_AGE_TICKS);
+        tag.putBoolean("AgingDisabled", true);
+        dragon.load(tag);
+        Vec3 p = ringPoint(el, center);
+        dragon.moveTo(p.x, p.y, p.z, (float) (el.ordinal() * 120.0), 0);
+        dragon.getPersistentData().putString(TAG, el.name());
+        if (dragon instanceof Mob mob) {
+            mob.setPersistenceRequired();
+        }
+        if (dragon instanceof LivingEntity living) {
+            double factor = healthFactor(playersInEnd);
+            AttributeInstance hp = living.getAttribute(Attributes.MAX_HEALTH);
+            if (hp != null && factor != 1.0) {
+                hp.removeModifier(HEALTH_MODIFIER);
+                hp.addPermanentModifier(new AttributeModifier(HEALTH_MODIFIER, "btcf_trial_health", factor - 1.0,
+                        AttributeModifier.Operation.MULTIPLY_TOTAL));
+            }
+            living.setHealth(living.getMaxHealth());
+        }
+        end.getChunkAt(net.minecraft.core.BlockPos.containing(p.x, p.y, p.z));
+        boolean added = end.addFreshEntity(dragon) && end.getEntity(dragon.getUUID()) != null;
+        if (!added) {
+            com.mojang.logging.LogUtils.getLogger().warn("btcf endfight: could not add {} at {}", id, p);
+            return null;
+        }
+        return dragon;
+    }
+
+    /** Config multiplier times a bonus for each player beyond the first. */
+    public static double healthFactor(int playersInEnd) {
+        int extra = Math.max(0, playersInEnd - 1);
+        return BtcfConfig.endfightHealthMultiplier() * (1.0 + BtcfConfig.endfightPerPlayerScale() * extra);
+    }
+}
