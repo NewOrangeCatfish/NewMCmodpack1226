@@ -10,3 +10,13 @@ Branch `claude/project-thread-eycs9h`, small PRs into `dev`. Rows owned by the b
 - Advancement item ids: `unlit_campfire`, `idle_loose_oven`, `wind_mill`, `wind_mill_blade`, `chest` now point at `btcf:campfire`, `btcf:loose_oven`, `btcf:windmill`, `btcf:sail`, `minecraft:chest` (`tools/advancement_ids.json`). Achievements craft_campfire, craft_oven, craft_sail, craft_windmill, craft_chest can unlock now. Regenerated five stale advancement files from dev.
 - Tests (ran): `FireStarterChanceTest` 6 JUnit, `PrimitiveGameTests` 6 GameTests (club stats, club durability costs, plough lights campfire, fresh drill never lights in 10 tries, stone is ignored, oven needs fuel). Full run: 212 JUnit, 219 GameTests passed.
 - Needs a playtest: item models (handheld), sounds and particles of the fire starters.
+
+## PR 2: sun-baked bricks (Getting Started: craft_wet_bricks, dry_bricks)
+
+- New package `brick`. `placed_unfired_crude_brick` and `placed_brick` are now external blocks (`EXTERNAL_BLOCKS` in `tools/gen_registry.py`, owner `brick`), registered by `BrickRegistry` with their own classes, block entity, models, block states and loot tables (`tools/gen_brick_assets.py`, needs `work/`, copies BTW CE textures, credit in `docs/assets-register.tsv`).
+- `CrudeBrickBlock` + `CrudeBrickBlockEntity` (read: BTW CE UnfiredBrickBlock and UnfiredBrickTileEntity): needs a sturdy floor (not leaves); counts one per tick of full sky light (sky light minus the night, rain and thunder darkening is 15) with no snow layer on top; 11900 ticks and it becomes `placed_brick`; when not sunny, rain on it removes 10 per tick; drying stage 0 to 7 shown as an overlay texture; walking creatures (not bats) crush it when the difficulty parameter `ShouldCrudeClayBricksBeTrampled` is on; drops a clay ball.
+- `FiredBrickBlock`: drops a brick, needs a sturdy floor. `BrickPlacement` lets the vanilla brick item place it (BTW BrickItem); it skips blocks that react to a right click (hand-made list) unless the player sneaks.
+- `unfired_crude_brick` item places the crude brick block (item override).
+- Inferred, not read: which way a brick lies when placed on a top face (we use the player's looking axis; BTW's exact rule is unknown). Not done: the kiln check for a placed brick above a kiln (the kiln thread's recipes handle `unfired_crude_brick_placed`, a different block), unfired nether brick, pottery.
+- Tests (ran): `BrickRulesTest` 3 JUnit, `BrickGameTests` 7 GameTests (drying and bake, shade, stone roof is not sunny, no floor drops clay and brick, trampling follows the mode, item places the block, brick item placement, axis from a side click). 235 JUnit, 328 GameTests passed.
+- Needs a playtest: models (box shapes, overlay look), sounds.
