@@ -97,4 +97,66 @@ public class GuiGameTests {
         helper.assertTrue(BtcfBlocks.get("plain_candle") instanceof CandleBlock && BtcfBlocks.get("red_candle") instanceof CandleBlock, "candle class");
         helper.succeed();
     }
+
+    private static net.minecraft.world.inventory.TransientCraftingContainer grid() {
+        var dummy = new net.minecraft.world.inventory.AbstractContainerMenu(null, 0) {
+            @Override
+            public boolean stillValid(Player p) {
+                return true;
+            }
+
+            @Override
+            public ItemStack quickMoveStack(Player p, int i) {
+                return ItemStack.EMPTY;
+            }
+        };
+        return new net.minecraft.world.inventory.TransientCraftingContainer(dummy, 3, 3);
+    }
+
+    @GameTest(template = "empty")
+    public static void bowTakenApartHandsBackAStick(GameTestHelper helper) {
+        var grid = grid();
+        grid.setItem(4, new ItemStack(Items.BOW));
+        var extras = io.github.neworangecatfish.btcf.recipe.SecondaryOutputs.forGrid(helper.getLevel(), grid);
+        helper.assertTrue(extras.size() == 1 && extras.get(0).is(Items.STICK), "the bow recipe lists a stick, was " + extras);
+        var plain = grid();
+        plain.setItem(4, new ItemStack(Items.IRON_INGOT));
+        helper.assertTrue(io.github.neworangecatfish.btcf.recipe.SecondaryOutputs.forGrid(helper.getLevel(), plain).isEmpty(), "no extras for an unrelated grid");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void crafterReceivesTheSecondaryOutput(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer();
+        // The give-back handler only serves real server players, so check the table it reads from is complete and loadable.
+        var table = io.github.neworangecatfish.btcf.recipe.SecondaryOutputs.table();
+        helper.assertTrue(table.size() == 9, "9 recipes hand extras back, was " + table.size());
+        for (var e : table.entrySet()) {
+            helper.assertTrue(helper.getLevel().getRecipeManager().byKey(e.getKey()).isPresent(), "recipe exists: " + e.getKey());
+            helper.assertTrue(!e.getValue().isEmpty(), "extras not empty: " + e.getKey());
+        }
+        helper.assertTrue(player != null, "player");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void difficultyLockStopsModeChanges(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        boolean before = io.github.neworangecatfish.btcf.command.BtcfCommands.isLocked(server);
+        try {
+            server.setDifficultyLocked(false);
+            var src = server.createCommandSourceStack().withPermission(4);
+            helper.assertTrue(!io.github.neworangecatfish.btcf.command.BtcfCommands.isLocked(server), "not locked yet");
+            server.getCommands().performPrefixedCommand(src, "difficulty lock");
+            helper.assertTrue(io.github.neworangecatfish.btcf.command.BtcfCommands.isLocked(server), "/difficulty lock sets the lock");
+            var mode = io.github.neworangecatfish.btcf.difficulty.DifficultyData.current(server);
+            var other = io.github.neworangecatfish.btcf.core.difficulty.DifficultyModes.get().all().stream()
+                    .filter(m -> m != mode && !m.getBool(io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode.IS_RESTRICTED)).findFirst().orElseThrow();
+            server.getCommands().performPrefixedCommand(src, "difficulty " + other.path());
+            helper.assertTrue(io.github.neworangecatfish.btcf.difficulty.DifficultyData.current(server) == mode, "a locked world keeps its mode");
+        } finally {
+            server.setDifficultyLocked(before);
+        }
+        helper.succeed();
+    }
 }

@@ -444,6 +444,12 @@ def audit_achievements():
     OUT["achievements.tsv"] = (head, rows)
 
 
+# BTW strings whose behaviour vanilla 1.20.1 already has under its own text (inferred; the BTW setworldspawn command
+# reads the same arguments as vanilla's), and strings no BTW code uses (read: no reference in the decompiled source)
+STRING_VANILLA_EQUIV = {"commands.setworldspawn.usage", "commands.setworldspawn.success", "entity.WitherSkeleton.name"}
+STRING_UNUSED = {"command.time.currentWorldTime", "command.time.totalWorldTime"}
+
+
 def audit_strings():
     head, rows = read_tsv("systems-strings.tsv")
     texts = {norm(v) for v in lang.values()}
@@ -453,8 +459,12 @@ def audit_strings():
         owner = "vanilla-changes" if section in ("Potions", "Death", "Attributes") else "extras"
         if re.search(r"hunger|health|fat|status|gloom|difficulty|spawn", key, re.I):
             owner = "vanilla-changes"
-        set_status("systems-strings", r, 0, "done" if present else "missing",
-                   "" if present else "string not in our lang file", "%s (%s)" % (text[:50], key), owner)
+        new, note = ("done", "") if present else ("missing", "string not in our lang file")
+        if new == "missing" and key in STRING_VANILLA_EQUIV:
+            new, note = "ported-differently", "vanilla 1.20.1 has this command or name under its own text"
+        elif new == "missing" and key in STRING_UNUSED:
+            new, note = "skip", "unused lang key in BTW (no reference in the decompiled source)"
+        set_status("systems-strings", r, 0, new, note, "%s (%s)" % (text[:50], key), owner)
     OUT["systems-strings.tsv"] = (head, rows)
 
 

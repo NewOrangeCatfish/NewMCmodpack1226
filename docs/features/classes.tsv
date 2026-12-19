@@ -344,12 +344,12 @@ needs-playtest	btw.client.gui	BlockDispenserGui	machines-processing
 missing	btw.client.gui	CookingVesselGui	machines-processing
 needs-playtest	btw.client.gui	CraftingGuiAnvil	machines-processing
 missing	btw.client.gui	CraftingGuiSoulforge	nether-end-magic
-missing	btw.client.gui	CraftingGuiWorkbench	other
+needs-playtest	btw.client.gui	CraftingGuiWorkbench	other
 needs-playtest	btw.client.gui	HamperGui	other
 needs-playtest	btw.client.gui	HopperGui	machines-processing
 needs-playtest	btw.client.gui	InfernalEnchanterGui	nether-end-magic
-missing	btw.client.gui	LockButton	other
-missing	btw.client.gui	LockGui	other
+needs-playtest	btw.client.gui	LockButton	other
+needs-playtest	btw.client.gui	LockGui	other
 missing	btw.client.gui	PulleyGui	mechanical-power
 needs-playtest	btw.client.gui	RenameItemGui	other
 missing	btw.client.network.packet.handler	BTWDifficultyPacketHandler	other
