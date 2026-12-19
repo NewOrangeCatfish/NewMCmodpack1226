@@ -35,6 +35,29 @@ public final class MobScaling {
     /** Golden apples stack to 1 in Nightmare Mode (vanilla 64). */
     public static final int GOLDEN_APPLE_STACK = 1;
 
+    /** Shadow Zombie: health 26 + 5 per stage (Blood Moon 28 + 8 per stage), damage 4 + 2 per stage, speed 0.26 (0.29 on a Blood Moon). */
+    public static double shadowZombieHealth(int p, boolean bloodMoon) {
+        return bloodMoon ? 28 + p * 8 : 26 + p * 5;
+    }
+
+    public static double shadowZombieDamage(int p) {
+        return 4.0 + p * 2;
+    }
+
+    public static double shadowZombieSpeed(boolean bloodMoon) {
+        return bloodMoon ? 0.29 : 0.26;
+    }
+
+    /** Squared range in which a shadow zombie teleports next to its target: 400, times 4 on a Blood Moon. */
+    public static double shadowTeleportRangeSq(boolean bloodMoon) {
+        return bloodMoon ? 1600.0 : 400.0;
+    }
+
+    /** Ticks between teleports: 20 (10 on a Blood Moon) plus 1 to 20. */
+    public static int shadowTeleportCooldown(boolean bloodMoon, int draw0to19) {
+        return (bloodMoon ? 10 : 20) + draw0to19 + 1;
+    }
+
     public static double zombieArmor(int p, boolean bloodMoon) {
         return 2.0 + p * (bloodMoon ? 1.5 : 1.0);
     }

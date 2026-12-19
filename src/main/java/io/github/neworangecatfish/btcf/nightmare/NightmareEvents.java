@@ -216,7 +216,7 @@ public final class NightmareEvents {
         if (e.getLevel().isClientSide || !(e.getEntity() instanceof LivingEntity mob) || !NightmareState.enabled()) {
             return;
         }
-        if (mob instanceof net.minecraft.world.entity.monster.Zombie z) {
+        if (mob instanceof net.minecraft.world.entity.monster.Zombie z && !(mob instanceof io.github.neworangecatfish.btcf.mob.ShadowZombie)) {
             z.goalSelector.addGoal(3, new LungeGoal(z));
         }
         if (e.loadedFromDisk()) {
