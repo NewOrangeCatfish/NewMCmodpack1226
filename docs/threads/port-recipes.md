@@ -49,3 +49,10 @@ Branch `claude/port-recipes` (from `dev`). Tags: (ran) measured, (read) read fro
 ## Follow-up 2: deepslate and the registry (PRs 41 and the next one)
 
 (ran) Build 184 JUnit tests passed; `tools/run_gametests.sh` "All 162 required tests passed". Decision 4: mid strata ids in recipes map to vanilla deepslate where it has the block, otherwise to new btcf deepslate blocks that the registry generator registers (see `docs/recipes.md`). Nothing is dropped: 551 custom recipes, 870 vanilla-typed, 1,423 recipe files, all 870 load. Registry: 452 blocks, 236 items. `skeletonwalkstoaspiderandmountsit` (mob thread) fails in about half the runs, also on a clean `dev` checkout: flaky on `dev`, not caused by this change. PR 41 first dropped 54 recipes; this follow-up brings them back.
+
+## Follow-up 3: feature audit, JEI extensions, recipe book categories
+
+(ran) `./gradlew build` 184 JUnit tests plus `FeatureAuditTest`; `tools/run_gametests.sh` 164 GameTests passed; the three `--check` tools are up to date.
+
+- `tools/audit_features.py` sets the status of all 2,447 rows in `docs/features/*.tsv` from committed evidence and writes `docs/GAPS.md` (missing and wip rows by milestone, suggested owner). Totals: done 1,082, needs-playtest 120, wip 638, missing 469, ported-differently 129, skip 9. Owner and milestone are keyword heuristics. (inferred)
+- JEI crafting-grid extensions for the four custom grid types; recipe book categories in the generator (see `docs/recipes.md`).

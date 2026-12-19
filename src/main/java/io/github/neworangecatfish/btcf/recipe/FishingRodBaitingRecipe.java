@@ -33,6 +33,14 @@ public final class FishingRodBaitingRecipe implements CraftingRecipe, JsonGridSe
         this.result = ItemRef.fromJson(GsonHelper.getAsJsonObject(json, "result"));
     }
 
+    public ItemRef rod() {
+        return rod;
+    }
+
+    public ItemRef bait() {
+        return bait;
+    }
+
     @Override
     public boolean matches(CraftingContainer c, Level level) {
         int rods = 0;
