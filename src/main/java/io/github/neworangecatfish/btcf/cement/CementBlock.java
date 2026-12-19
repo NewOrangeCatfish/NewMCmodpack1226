@@ -22,8 +22,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * are closer to a source than it is takes the smaller distance and starts drying again.
  * BTW keeps distance and dry time in a tile entity; here they are block state properties (221 states), so no block
  * entity is needed. Written new; the rules above are BTW CE's.
- * Not done: the render height by distance, the second texture for partly dry cement, and the exact BTW rule for which
- * blocks stop flow ({@code getPreventsFluidFlow}): here every block that cannot be replaced stops it. (inferred)
+ * The model height follows BTW's render height (see tools/gen_registry.py) and cement from 8 of 12 dry time uses the
+ * drying texture. The collision box stays half height (BTW getBoundingBox).
  */
 public class CementBlock extends Block {
     public static final int MAX_SPREAD = 16;
@@ -144,6 +144,7 @@ public class CementBlock extends Block {
     }
 
     private void place(Level level, BlockPos p, int dist) {
+        if (!level.getBlockState(p).isAir()) level.destroyBlock(p, true); // BTW drops what cement washes away
         level.setBlock(p, defaultBlockState().setValue(DIST, dist).setValue(DRY, 0), 3);
     }
 
@@ -152,8 +153,18 @@ public class CementBlock extends Block {
         return !level.getBlockState(p).is(this) && !blocksFlow(level, p);
     }
 
+    /**
+     * BTW getPreventsFluidFlow: the vanilla 1.6.4 rule (solid blocks, doors, signs and ladders stop a fluid) except
+     * for placed buckets, baskets and sugar cane, which BTW lets fluids run through. Other blocks (flowers, grass,
+     * snow, water) do not stop cement and are replaced by it. (read for the three exceptions, inferred for the base rule)
+     */
     private boolean blocksFlow(Level level, BlockPos p) {
         BlockState s = level.getBlockState(p);
-        return !s.isAir() && !s.is(this) && !s.canBeReplaced();
+        if (s.isAir() || s.is(this)) return false;
+        if (s.getBlock() instanceof io.github.neworangecatfish.btcf.bucket.PlacedBucketBlock || s.is(Blocks.SUGAR_CANE)) return false;
+        var key = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(s.getBlock());
+        if (key != null && key.getNamespace().equals("btcf") && key.getPath().contains("basket")) return false;
+        return s.blocksMotion() || s.is(net.minecraft.tags.BlockTags.DOORS) || s.is(net.minecraft.tags.BlockTags.ALL_SIGNS)
+                || s.is(net.minecraft.tags.BlockTags.CLIMBABLE);
     }
 }

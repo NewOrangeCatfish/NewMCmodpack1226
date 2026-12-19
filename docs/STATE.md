@@ -93,7 +93,7 @@ Merged into `dev` as PR 56 after merging `dev` into the branch; `./gradlew build
 Merged into `dev` as PR 69 after merging `dev` into the branch; `./gradlew build` 236 JUnit and `tools/run_gametests.sh` 329 GameTests passed (ran). Cow milk (24000 ticks, bucket only with milk, squirts when hurt, empty when famished), udder overlay, cow to mooshroom on mycelium, bat second wing, spider web sprite, jungle spider without glowing eyes, wild wolf starving skin while hunting, witch spawn rule wired into spawning (natural and chunk generation). Report: `docs/threads/port-mobs-5.md`. Visuals need a playtest. Rows stay `wip`.
 
 ## M7 client polish (thread `port-mobs`, branch `claude/m7-client-polish`)
-- Merged into `dev` as PR 89. Milk puddle block (`btcf:milk_puddle`) and piston squirt, BTW effect system (`fx/`), 92 BTW CE sounds, 4 BTW particles, dispenser screen with BTW art. 254 JUnit, 366 GameTests passed twice (ran). Visuals and sounds need a playtest (unknown). Report: `docs/threads/port-m7-client.md`.
+- Merged into `dev` as PR 89. Milk puddle block (`btcf:milk_fluid`) and piston squirt, BTW effect system (`fx/`), 92 BTW CE sounds, 4 BTW particles, dispenser screen with BTW art. 254 JUnit, 366 GameTests passed twice (ran). Visuals and sounds need a playtest (unknown). Report: `docs/threads/port-m7-client.md`.
 
 ## Blocks, items and art port (thread `port-blocks-items`, branch `claude/project-thread-9f98zp`)
 
@@ -120,6 +120,10 @@ PR planters-fertilizer (thread `port-blocks-items`): empty and soul sand planter
 Finite torches (blocks thread, PR finite-torches): burning finite torch lasts 24000 ticks, sputters, goes out, rain puts it out; hook `BtcfBlocks.overrideWallFactory`. (ran) 263 JUnit, 387 GameTests green. (unknown) no client playtest.
 
 Gourds (blocks thread, PR gourds): fresh and carved pumpkins burst into 4 seeds after long falls and fast arrows; melon not ported. (ran) 265 JUnit, 396 GameTests green; (unknown) no client playtest, falls tested through the landing hook.
+
+Snow rework (blocks thread, PR snow): snow piles to 7 layers, deep snow slows, shovel peels a layer, snowball drops by layers; no mixin. Steepness and layer-by-layer melting not ported. (ran) 274 JUnit, 413 GameTests green.
+
+Grass/mycelium spread onto loose dirt (blocks thread, PR grass-spread): SpreadingSnowyDirtBlockMixin + flora/GrassSpread + LooseSparseGrassBlock. (ran) 274 JUnit, 424 GameTests green, mixin applies at boot. Sparse mycelium not ported.
 
 ## Food values and death drops (thread `port-food-death`, branch `claude/project-thread-ncmpxo`)
 
@@ -181,7 +185,18 @@ Hosts reachable from the chat workspace (ran): maven.fabricmc.net, maven.minecra
 `tools/audit_features.py` set every row's status in `docs/features/*.tsv` and wrote `docs/GAPS.md` (done 1,082, needs-playtest 120, wip 638, missing 469, ported-differently 129, skip 9; heuristic, see the file). Also: JEI extensions for knitting, baiting, wool and conditional recipes, and recipe book categories. Then (second pass): advancement ids remapped, vanilla lang renames added, drop rules counted; totals now done 1,220, needs-playtest 134, wip 505, missing 450, ported-differently 129, skip 9. Next: owners work through `docs/GAPS.md` and re-run the audit. (ran build, GameTests; unknown JEI in a client)
 Items (recipes thread): progressive crafting items done with GameTests (bone carving, web untangling, sinew extracting, wicker weaving, knitting); audit totals done 1,238, needs-playtest 143, wip 479, missing 449. Remaining item behaviours are listed in `docs/GAPS.md`. (ran)
 
-Fluids (recipes thread): shared fluid base `fluid/BtcfFluids` (milk, chocolate milk), cement block with BTW's spread and dry rules, cement and chocolate milk buckets; 4 GameTests. Mobs thread can place milk through `BtcfFluids.MILK_SOURCE`. (ran; not seen in a client)
+Fluids (recipes thread): cement block with BTW's spread and dry rules, cement and chocolate milk buckets; 4 GameTests. (ran; not seen in a client)
 ## End Game third follow-up (endgame thread, 2026-12-19)
 
 Possessed wolf head spin and glowing eyes (client mixin + packet), nether portal soul hook (mixin), dynamite (entity, item, dispenser), steel axe block pose, soul flux glint, infused skull (block, item, recipe, wither head). Build green, 340 of 340 GameTests, audit up to date. Open: soul sand pile, bark, nether brick item rows, block classes (end stone, ender chest, netherrack, sugar cane), steel axe damage reduction. Needs playtest: all client parts. Details in `docs/threads/port-endgame.md`. (ran)
+
+Buckets (recipes thread): placed bucket blocks with spill and fill rules, cement flow rule, render height and drying texture. Vanilla water, milk and empty buckets are not taken over yet (owner decision). 8 fluid GameTests. A milk puddle over an empty upright bucket fills it. (ran; not seen in a client)
+
+## End Game fourth follow-up (endgame thread, 2026-12-19)
+
+Infused wall skull, ender chest antenna inventories, soul sand pile with a spawn point list, netherrack hardness, nether star crafting sound. 380 of 380 GameTests (ran). GitHub CI does not start (account payments failed, not code). Open: end stone, nether brick, sugar cane classes, three block items, flint and steel, bark and nether brick items. Lesson: a test that summons a Wither in batch `endgame2` breaks two M1 hardcore spawn tests. Details in `docs/threads/port-endgame.md`. (ran)
+
+## End Game fifth follow-up (endgame thread, 2026-12-19)
+
+Flint and steel 1 in 4, falling netherrack outside the Nether, sugar cane in the End and slowdown, nether bricks drop loose blocks, blood wood log no campfire fuel, soulforge craft sound, ender chest explosion drops. 426 of 426 GameTests (ran). No `missing` End Game rows left in GAPS; open: unfired nether brick item. Details in `docs/threads/port-endgame.md`.
+Round 6 (cooking thread): vanilla sword blocking, bow pull scaled by status effects, 5 durability for chiselling a stump, stump logs left by every grown tree (`TreeFeatureMixin`, `btcf:*_stump`), BTW-box models for chewed logs and spikes (`tools/gen_log_models.py`). (ran) 16 mixin classes verified in the jar, all 405 GameTests passed. Looks of the new models need a playtest (unknown).

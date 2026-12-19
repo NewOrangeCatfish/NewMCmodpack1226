@@ -36,8 +36,23 @@ public class MilkPuddleBlock extends FallingBlock {
         return SHAPE;
     }
 
+    /** BTW: an empty bucket under a puddle takes it (the falling milk entity fills it). True when the puddle was used up. */
+    private boolean fillBucketBelow(net.minecraft.world.level.Level level, BlockPos pos) {
+        var content = this == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("chocolate_milk_fluid")
+                ? io.github.neworangecatfish.btcf.bucket.PlacedBucketBlock.Content.CHOCOLATE
+                : io.github.neworangecatfish.btcf.bucket.PlacedBucketBlock.Content.MILK;
+        if (io.github.neworangecatfish.btcf.bucket.PlacedBucketBlock.tryFill(level, pos.below(), content)) {
+            level.removeBlock(pos, false);
+            return true;
+        }
+        return false;
+    }
+
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (fillBucketBelow(level, pos)) {
+            return;
+        }
         if (isFree(level.getBlockState(pos.below())) && pos.getY() >= level.getMinBuildHeight()) {
             super.tick(state, level, pos, random);
             return;

@@ -18,8 +18,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * BTW chocolate milk bucket (BucketItemMilkChocolate, read): used on a block it pours chocolate milk there, used in the
- * air it is drunk (hunger 9 and 0.25 saturation like BTW's constructor, which clears all status effects) and leaves an
+ * BTW chocolate milk bucket (BucketItemMilkChocolate, read): used on a block it is placed as a bucket block (tilted on a
+ * wall it spills a chocolate milk puddle), used in the air it is drunk (hunger 9 and 0.25 saturation like BTW's constructor, which clears all status effects) and leaves an
  * empty bucket. Drinking is refused while the Hunger effect is active (food rule, {@link FoodRules#refusesToConsume}).
  */
 public class ChocolateMilkBucketItem extends Item {
@@ -29,21 +29,11 @@ public class ChocolateMilkBucketItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
-        Level level = ctx.getLevel();
-        BlockPos pos = ctx.getClickedPos();
-        BlockState clicked = level.getBlockState(pos);
-        BlockPos target = clicked.canBeReplaced() && !clicked.liquid() ? pos : pos.relative(ctx.getClickedFace());
-        BlockState at = level.getBlockState(target);
-        if (!at.isAir() && !at.canBeReplaced()) return InteractionResult.PASS;
-        if (!level.isClientSide) {
-            level.setBlock(target, BtcfFluids.CHOCOLATE_MILK_SOURCE.get().defaultFluidState().createLegacyBlock(), 11);
-            level.playSound(null, target, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
-            Player player = ctx.getPlayer();
-            if (player != null && !player.getAbilities().instabuild) {
-                player.setItemInHand(ctx.getHand(), new ItemStack(Items.BUCKET));
-            }
+        if (!io.github.neworangecatfish.btcf.bucket.PlacedBucketBlock.placeFromItem(ctx,
+                io.github.neworangecatfish.btcf.bucket.PlacedBucketBlock.Content.CHOCOLATE)) {
+            return InteractionResult.PASS;
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.sidedSuccess(ctx.getLevel().isClientSide);
     }
 
     @Override
