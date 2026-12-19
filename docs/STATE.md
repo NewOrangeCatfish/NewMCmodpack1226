@@ -199,6 +199,8 @@ Buckets (recipes thread): placed bucket blocks with spill and fill rules, cement
 
 Infused wall skull, ender chest antenna inventories, soul sand pile with a spawn point list, netherrack hardness, nether star crafting sound. 380 of 380 GameTests (ran). GitHub CI does not start (account payments failed, not code). Open: end stone, nether brick, sugar cane classes, three block items, flint and steel, bark and nether brick items. Lesson: a test that summons a Wither in batch `endgame2` breaks two M1 hardcore spawn tests. Details in `docs/threads/port-endgame.md`. (ran)
 
+## Extras thread update (2026-12-19)
+- Extras A1 merged (PR 82: stump remover, mould, tuning fork, candle item, breeding harness). A2 piles dropped (already on dev, PR 83). B: squid_transforms_into_ghast fired, HOOKED table fixed, mill placement and four death messages. Details and what is left: `docs/threads/port-extras.md`. (ran: 273 JUnit, 424 GameTests)
 ## End Game fifth follow-up (endgame thread, 2026-12-19)
 
 Flint and steel 1 in 4, falling netherrack outside the Nether, sugar cane in the End and slowdown, nether bricks drop loose blocks, blood wood log no campfire fuel, soulforge craft sound, ender chest explosion drops. 426 of 426 GameTests (ran). No `missing` End Game rows left in GAPS; open: unfired nether brick item. Details in `docs/threads/port-endgame.md`.
