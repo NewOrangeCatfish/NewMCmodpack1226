@@ -1516,5 +1516,7 @@
   "advancements.btcf_nightmare.end_game.sinner.title": "Highway To Hell",
   "advancements.btcf_nightmare.end_game.sinner.description": "Commit all 7 Deadly Sins",
   "advancements.btcf_nightmare.extras.survive_hell.title": "Day of Reckoning",
-  "advancements.btcf_nightmare.extras.survive_hell.description": "Survive Hell and earn a Hell Gem"
+  "advancements.btcf_nightmare.extras.survive_hell.description": "Survive Hell and earn a Hell Gem",
+  "entity.btcf.obsidian_fish": "Obsidian Fish",
+  "item.btcf.obsidian_fish_spawn_egg": "Obsidian Fish Spawn Egg"
 }

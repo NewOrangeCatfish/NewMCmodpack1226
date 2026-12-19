@@ -52,6 +52,7 @@ public final class BtcfClientMobs {
     static final ResourceLocation FIRE_SPIDER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/fire_spider/fire_spider.png");
     static final ResourceLocation BLACK_WIDOW_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/black_widow/black_widow.png");
     static final ResourceLocation RADIOACTIVE_ENDERMAN_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/radioactive_enderman/radioactive_enderman.png");
+    static final ResourceLocation OBSIDIAN_FISH_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/obsidian_fish/obsidian_fish.png");
     static final ResourceLocation STONE_ZOMBIE_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/stone_zombie/stone_zombie.png");
     static final ResourceLocation FIRE_CREEPER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/fire_creeper/fire_creeper.png");
     static final ResourceLocation SHADOW_ZOMBIE_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/shadow_zombie/shadow_zombie.png");
@@ -134,6 +135,12 @@ public final class BtcfClientMobs {
             @Override
             public ResourceLocation getTextureLocation(net.minecraft.world.entity.monster.Zombie e) {
                 return STONE_ZOMBIE_TEXTURE;
+            }
+        });
+        event.registerEntityRenderer(BtcfMobs.OBSIDIAN_FISH.get(), ctx -> new net.minecraft.client.renderer.entity.SilverfishRenderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(net.minecraft.world.entity.monster.Silverfish e) {
+                return OBSIDIAN_FISH_TEXTURE;
             }
         });
         event.registerEntityRenderer(BtcfMobs.BLACK_HOLE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
