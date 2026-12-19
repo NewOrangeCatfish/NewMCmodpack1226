@@ -76,23 +76,23 @@ skip	Commands	command.time.totalWorldTime	Total Overworld Time
 ported-differently	Commands	commands.setworldspawn.usage	/setworldspawn OR /setworldspawn <x> <y> <z>
 ported-differently	Commands	commands.setworldspawn.success	Set the world spawn point to (%d, %d, %d)
 done	Menu strings	selectWorld.difficulty	Difficulty
-missing	Menu strings	selectWorld.gameMode	Mode:
-missing	Menu strings	selectWorld.gameMode.survival	Hardcore Survival
-missing	Menu strings	selectWorld.gameMode.survival.line1	Respawn in a random area
-missing	Menu strings	selectWorld.gameMode.survival.line2	when you die. Get a compass
-missing	Menu strings	selectWorld.gameMode.survival.line3	to make it back to spawn.
-missing	Menu strings	selectWorld.gameMode.creative.line1	Unlimited resources, free
-missing	Menu strings	selectWorld.gameMode.creative.line2	flying, and destroy blocks
-missing	Menu strings	selectWorld.gameMode.creative.line3	instantly.
-missing	Menu strings	selectWorld.gameMode.survivalClassic	Survival
-missing	Menu strings	selectWorld.gameMode.survivalClassic.line1	Standard vanilla survival.
-missing	Menu strings	selectWorld.gameMode.survivalClassic.line2	Respawn at the world spawn
-missing	Menu strings	selectWorld.gameMode.survivalClassic.line3	point when you die.
+done	Menu strings	selectWorld.gameMode	Mode:
+ported-differently	Menu strings	selectWorld.gameMode.survival	Hardcore Survival
+done	Menu strings	selectWorld.gameMode.survival.line1	Respawn in a random area
+done	Menu strings	selectWorld.gameMode.survival.line2	when you die. Get a compass
+done	Menu strings	selectWorld.gameMode.survival.line3	to make it back to spawn.
+done	Menu strings	selectWorld.gameMode.creative.line1	Unlimited resources, free
+done	Menu strings	selectWorld.gameMode.creative.line2	flying, and destroy blocks
+done	Menu strings	selectWorld.gameMode.creative.line3	instantly.
+ported-differently	Menu strings	selectWorld.gameMode.survivalClassic	Survival
+ported-differently	Menu strings	selectWorld.gameMode.survivalClassic.line1	Standard vanilla survival.
+ported-differently	Menu strings	selectWorld.gameMode.survivalClassic.line2	Respawn at the world spawn
+ported-differently	Menu strings	selectWorld.gameMode.survivalClassic.line3	point when you die.
 missing	Menu strings	deathScreen.respawnRandomly	Respawn Randomly
 missing	Menu strings	deathScreen.respawnNearby	Respawn Nearby
 done	Menu strings	options.lock_difficulty	Lock World Difficulty
 done	Menu strings	options.lock_difficulty.warning	Are you sure you want to lock the difficulty of this world? You will never be able to change it again.
-missing	Menu strings	options.borderlessFullscreen	Borderless Fullscreen
+done	Menu strings	options.borderlessFullscreen	Borderless Fullscreen
 done	Menu strings	difficulty.btw.standard.name	Standard
 done	Menu strings	difficulty.btw.standard.description	The standard experience.
 done	Menu strings	difficulty.btw.standard.description2	Recommended for those looking

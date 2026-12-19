@@ -108,3 +108,9 @@ Branch `claude/port-recipes` (from `dev`). Tags: (ran) measured, (read) read fro
 - `/difficulty` with an unknown mode now also prints `commands.difficulty.usage`. BTW's `/setworldspawn` takes the same arguments as vanilla's, so it stays vanilla (`ported-differently`); the two `command.time.*` strings are not used by BTW code (`skip`).
 - Not done: the Mode menu strings (Hardcore Survival or Survival classic, Creative lines), lock-difficulty screen and the Borderless Fullscreen option.
 - `docs/REVIEW.md` is the owner's morning review (what `dev` adds, totals, playtest checklist, known issues, how to build).
+
+## Follow-up 11 (recipes thread, 2026-12-19): Mode menu text, borderless fullscreen, recipe check
+
+- `tools/generate_recipes.py --check` ignored single files outside the managed folders, so `crafting_secondary.json` (added by the M7 client thread) always read as out of date. The check now compares those files too. (ran: passes, and fails when the file is edited)
+- Mode menu: BTW's description lines for Survival (random respawn, "Get a compass to make it back to spawn") and Creative, and the "Mode:" label, replace the vanilla texts in `assets/minecraft/lang/en_us.json` (`selectWorld.gameMode`, `.survival.info`, `.creative.info` and the old `.line1..3` keys). The name "Hardcore Survival" and the classic Survival entry are not ported: vanilla 1.20.1 keeps its Survival and permadeath Hardcore names, and BTW's classic respawn is the Classic difficulty mode. (inferred: BTW code never reads these keys)
+- Borderless Fullscreen: a button at the bottom left of the video settings screen (`client/BorderlessFullscreen`) removes the window border and stretches the window over the primary monitor, and restores it. Not saved between runs, disabled while real fullscreen is on. (unknown: GLFW calls not run headless; needs a playtest)

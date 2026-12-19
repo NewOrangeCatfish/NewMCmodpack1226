@@ -452,13 +452,18 @@ def audit_achievements():
 
 # BTW strings whose behaviour vanilla 1.20.1 already has under its own text (inferred; the BTW setworldspawn command
 # reads the same arguments as vanilla's), and strings no BTW code uses (read: no reference in the decompiled source)
-STRING_VANILLA_EQUIV = {"commands.setworldspawn.usage", "commands.setworldspawn.success", "entity.WitherSkeleton.name"}
+STRING_VANILLA_EQUIV = {"commands.setworldspawn.usage", "commands.setworldspawn.success", "entity.WitherSkeleton.name",
+                        # vanilla 1.20.1 keeps its own Survival and Hardcore (permadeath) names; BTW's text is in
+                        # assets/minecraft/lang for the description lines, and classic respawn is the Classic difficulty mode
+                        "selectWorld.gameMode.survival", "selectWorld.gameMode.survivalClassic",
+                        "selectWorld.gameMode.survivalClassic.line1", "selectWorld.gameMode.survivalClassic.line2",
+                        "selectWorld.gameMode.survivalClassic.line3"}
 STRING_UNUSED = {"command.time.currentWorldTime", "command.time.totalWorldTime"}
 
 
 def audit_strings():
     head, rows = read_tsv("systems-strings.tsv")
-    texts = {norm(v) for v in lang.values()}
+    texts = {norm(v) for v in lang.values()} | {norm(v) for v in MC_LANG_OVERLAY}
     for r in rows:
         status, section, key, text = r[:4]
         present = norm(text) in texts or key in lang
@@ -467,7 +472,7 @@ def audit_strings():
             owner = "vanilla-changes"
         new, note = ("done", "") if present else ("missing", "string not in our lang file")
         if new == "missing" and key in STRING_VANILLA_EQUIV:
-            new, note = "ported-differently", "vanilla 1.20.1 has this command or name under its own text"
+            new, note = "ported-differently", "vanilla 1.20.1 has this command, name or menu entry under its own text (see STRING_VANILLA_EQUIV)"
         elif new == "missing" and key in STRING_UNUSED:
             new, note = "skip", "unused lang key in BTW (no reference in the decompiled source)"
         set_status("systems-strings", r, 0, new, note, "%s (%s)" % (text[:50], key), owner)
