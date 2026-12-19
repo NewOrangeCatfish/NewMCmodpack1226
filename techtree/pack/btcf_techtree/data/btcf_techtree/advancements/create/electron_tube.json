@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "parent": "btcf_techtree:create/brass_casing",
+ "display": {
+  "icon": {
+   "item": "create:electron_tube"
+  },
+  "title": {
+   "text": "Tube Time"
+  },
+  "description": {
+   "text": "Craft an electron tube. It needs hellfire dust."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "create:electron_tube"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

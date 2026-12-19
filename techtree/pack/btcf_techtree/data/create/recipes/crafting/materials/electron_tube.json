@@ -1,0 +1,29 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "L",
+  "N",
+  "H"
+ ],
+ "key": {
+  "L": {
+   "item": "create:polished_rose_quartz"
+  },
+  "N": {
+   "tag": "forge:plates/iron"
+  },
+  "H": {
+   "item": "btcf:hellfire_dust"
+  }
+ },
+ "result": {
+  "item": "create:electron_tube"
+ }
+}

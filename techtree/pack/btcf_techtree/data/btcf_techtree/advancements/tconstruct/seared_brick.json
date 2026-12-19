@@ -1,0 +1,42 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "parent": "btcf_techtree:tconstruct/grout",
+ "display": {
+  "icon": {
+   "item": "tconstruct:seared_brick"
+  },
+  "title": {
+   "text": "Seared"
+  },
+  "description": {
+   "text": "Cook a seared brick in a stoked crucible."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "tconstruct:seared_brick"
+    ],
+    "requires": [
+     "btcf:iron_age/craft_crucible"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

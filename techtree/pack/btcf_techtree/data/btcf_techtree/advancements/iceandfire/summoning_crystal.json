@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "parent": "btcf_techtree:iceandfire/dragonsteel_fire_ingot",
+ "display": {
+  "icon": {
+   "item": "iceandfire:summoning_crystal_fire"
+  },
+  "title": {
+   "text": "Call a Dragon"
+  },
+  "description": {
+   "text": "Craft a summoning crystal. It needs dragon breath."
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "iceandfire:summoning_crystal_fire"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

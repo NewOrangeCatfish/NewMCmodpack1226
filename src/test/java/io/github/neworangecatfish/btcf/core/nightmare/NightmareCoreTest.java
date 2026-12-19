@@ -99,4 +99,50 @@ class NightmareCoreTest {
         assertEquals(4.0, MobScaling.zombieDamage(1));
         assertEquals(10.0, MobScaling.spiderDamage(3, false));
     }
+
+    @Test
+    void creeperRules() {
+        assertEquals(3.375, MobScaling.creeperBlastRadius(0, false));
+        assertEquals(3.6, MobScaling.creeperBlastRadius(1, false));
+        assertEquals(4.2, MobScaling.creeperBlastRadius(2, false));
+        assertEquals(4.2, MobScaling.creeperBlastRadius(3, false));
+        assertEquals(4.45, MobScaling.creeperBlastRadius(3, true), 1e-9);
+        assertEquals(36, MobScaling.creeperBreachRangeSq(0, false));
+        assertEquals(81, MobScaling.creeperBreachRangeSq(1, false));
+        assertEquals(363, MobScaling.creeperBreachRangeSq(2, true));
+        assertEquals(0.0, MobScaling.creeperChargeChance(0));
+        assertEquals(0.15, MobScaling.creeperChargeChance(1), 1e-9);
+        assertEquals(0.21, MobScaling.creeperChargeChance(3), 1e-9);
+        assertEquals(3.0, MobScaling.shearedCreeperPower(false, false));
+        assertEquals(10.0, MobScaling.shearedCreeperPower(true, true), 1e-9);
+        assertEquals(5, MobScaling.bloodMoonXp(3, false));
+        assertEquals(20, MobScaling.bloodMoonXp(1, true));
+        assertEquals(40, MobScaling.bloodMoonXp(2, true));
+    }
+
+    @Test
+    void spawnOdds() {
+        assertEquals(8, MobScaling.creeperSpeedOdds(0));
+        assertEquals(6, MobScaling.creeperSpeedOdds(1));
+        assertEquals(2, MobScaling.creeperSpeedOdds(3));
+        assertEquals(20, MobScaling.spiderInvisibleOdds(0));
+        assertEquals(17, MobScaling.spiderInvisibleOdds(3));
+        assertEquals(0, MobScaling.witherSkeletonOdds(1, false));
+        assertEquals(10, MobScaling.witherSkeletonOdds(2, false));
+        assertEquals(16, MobScaling.witherSkeletonOdds(0, true));
+    }
+
+    @Test
+    void gloomNightsAndPigmen() {
+        assertTrue(NightmareRules.isGloomNight(NightmareStage.POST_WITHER, 18000, false));
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.POST_WITHER, 6000, false));
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.POST_WITHER, 18000, true), "not on a Blood Moon");
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.HARDMODE, 18000, false));
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.POST_DRAGON, 18000, false));
+        assertEquals(8.0, NightmareRules.pigmanAggroRange(0, false));
+        assertEquals(4.0, NightmareRules.pigmanAggroRange(1, false));
+        assertEquals(2.0, NightmareRules.pigmanAggroRange(2, false));
+        assertEquals(0.5, NightmareRules.pigmanAggroRange(4, false));
+        assertEquals(30.0, NightmareRules.pigmanAggroRange(4, true));
+    }
 }

@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "parent": "btcf_techtree:mekanism/steel_ingot",
+ "display": {
+  "icon": {
+   "item": "mekanism:steel_casing"
+  },
+  "title": {
+   "text": "Steel Casing"
+  },
+  "description": {
+   "text": "Craft a steel casing."
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "mekanism:steel_casing"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

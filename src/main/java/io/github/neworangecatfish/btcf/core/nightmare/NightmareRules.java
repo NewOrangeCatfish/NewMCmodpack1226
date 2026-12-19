@@ -60,4 +60,23 @@ public final class NightmareRules {
         int nextDay = currentDay + (15 - (currentDay % 16) + 9) % 16;
         return nextDay * 24000L + 18000L;
     }
+
+    /**
+     * Gloom night: after the Wither and before the dragon every night is dark in the gloom sense (sky light counts as 0),
+     * except a Blood Moon. Block light still lights a spot.
+     */
+    public static boolean isGloomNight(NightmareStage stage, long dayTime, boolean bloodMoon) {
+        return stage == NightmareStage.POST_WITHER && isNight(dayTime) && !bloodMoon;
+    }
+
+    /** Distance squared a Blood Moon lets a mob spawn near a player (5 blocks; normally 24). */
+    public static final double BLOOD_MOON_SPAWN_EXCLUSION_SQ = 25.0;
+
+    /** Zombified piglin notice range: 8 blocks, halved for each gold armour piece the player wears; 30 on a Blood Moon. */
+    public static double pigmanAggroRange(int goldPieces, boolean bloodMoon) {
+        if (bloodMoon) {
+            return 30.0;
+        }
+        return 8.0 / (1 << Math.min(Math.max(goldPieces, 0), 4));
+    }
 }

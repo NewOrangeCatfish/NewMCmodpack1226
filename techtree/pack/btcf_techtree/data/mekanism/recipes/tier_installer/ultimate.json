@@ -1,0 +1,32 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ACA",
+  "IPI",
+  "ACA"
+ ],
+ "key": {
+  "A": {
+   "tag": "mekanism:alloys/atomic"
+  },
+  "C": {
+   "tag": "forge:circuits/ultimate"
+  },
+  "I": {
+   "tag": "forge:gems/diamond"
+  },
+  "P": {
+   "item": "minecraft:dragon_breath"
+  }
+ },
+ "result": {
+  "item": "mekanism:ultimate_tier_installer"
+ }
+}

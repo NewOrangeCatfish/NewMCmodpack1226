@@ -5,7 +5,25 @@ import io.github.neworangecatfish.btcf.core.nightmare.NightmareRules;
 import io.github.neworangecatfish.btcf.core.nightmare.NightmareStage;
 import io.github.neworangecatfish.btcf.spawn.WorldProgressData;
 import io.github.neworangecatfish.btcf.worldgen.SpawnCaps;
+import io.github.neworangecatfish.btcf.config.BtcfConfig;
+import io.github.neworangecatfish.btcf.core.nightmare.MobScaling;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.item.ShearsItem;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
@@ -48,9 +66,110 @@ public final class NightmareEvents {
         overworld.setDayTime(NightmareRules.START_TIME);
     }
 
+    /** A death explosion waiting for the tick after the player's items were dropped. */
+    private record Pending(ServerLevel level, double x, double y, double z, long dueTick) {}
+
+    private static final List<Pending> PENDING = new ArrayList<>();
+
+    public static int pendingCount() {
+        synchronized (PENDING) {
+            return PENDING.size();
+        }
+    }
+
+    /** Runs every queued death explosion that is due at {@code nowTick}. */
+    public static void runPending(long nowTick) {
+        List<Pending> due = new ArrayList<>();
+        synchronized (PENDING) {
+            PENDING.removeIf(p -> {
+                if (p.dueTick() <= nowTick) {
+                    due.add(p);
+                    return true;
+                }
+                return false;
+            });
+        }
+        for (Pending p : due) {
+            p.level().explode(null, p.x(), p.y(), p.z(), 3.0F, true, Level.ExplosionInteraction.TNT);
+        }
+    }
+
+    /**
+     * Nightmare Mode death rule: lightning at the spot, and one tick later (after the items have dropped) an explosion of
+     * power 3 with fire, which destroys the dropped items.
+     */
+    public static void smite(ServerPlayer player) {
+        smite(player.serverLevel(), player.getX(), player.getY(), player.getZ());
+    }
+
+    public static void smite(ServerLevel level, double x, double y, double z) {
+        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+        if (bolt != null) {
+            bolt.moveTo(x, y - 0.5, z);
+            level.addFreshEntity(bolt);
+        }
+        if (BtcfConfig.nightmareDeathExplosion()) {
+            synchronized (PENDING) {
+                PENDING.add(new Pending(level, x, y, z, level.getServer().getTickCount() + 1));
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerDeath(LivingDeathEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && NightmareState.enabled()) {
+            smite(p);
+        }
+    }
+
+    /** Creepers take a fifth of explosion damage. */
+    @SubscribeEvent
+    public static void onHurt(LivingHurtEvent e) {
+        if (NightmareState.enabled() && e.getEntity() instanceof Creeper && e.getSource().is(DamageTypeTags.IS_EXPLOSION)) {
+            e.setAmount((float) (e.getAmount() * MobScaling.CREEPER_EXPLOSION_DAMAGE_FACTOR));
+        }
+    }
+
+    /** Creepers cannot drown on a Blood Moon; fire primes a creeper outside the Nether (not on a Blood Moon, not fire resistant). */
+    @SubscribeEvent
+    public static void onAttack(LivingAttackEvent e) {
+        if (!NightmareState.enabled() || !(e.getEntity() instanceof Creeper creeper) || creeper.level().isClientSide) {
+            return;
+        }
+        if (NightmareState.bloodMoon() && e.getSource().is(DamageTypes.DROWN)) {
+            e.setCanceled(true);
+        } else if (e.getSource().is(DamageTypeTags.IS_FIRE) && creeper.level().dimension() != Level.NETHER
+                && !NightmareState.bloodMoon() && !creeper.hasEffect(MobEffects.FIRE_RESISTANCE)) {
+            creeper.ignite();
+        }
+    }
+
+    /** Shears set a creeper off at once: power 3, charged 8, times 1.25 on a Blood Moon; the creeper is gone. */
+    @SubscribeEvent
+    public static void onShearCreeper(PlayerInteractEvent.EntityInteract e) {
+        if (NightmareState.enabled() && e.getTarget() instanceof Creeper creeper && !e.getLevel().isClientSide
+                && e.getItemStack().getItem() instanceof ShearsItem) {
+            shearExplode(creeper);
+            e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            e.setCanceled(true);
+        }
+    }
+
+    public static void shearExplode(Creeper creeper) {
+        boolean grief = creeper.level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING);
+        creeper.level().explode(creeper, creeper.getX(), creeper.getEyeY(), creeper.getZ(),
+                (float) MobScaling.shearedCreeperPower(creeper.isPowered(), NightmareState.bloodMoon()),
+                grief ? Level.ExplosionInteraction.MOB : Level.ExplosionInteraction.NONE);
+        creeper.discard();
+    }
+
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || e.getServer() == null || e.getServer().getTickCount() % 32 != 0) {
+        if (e.phase != TickEvent.Phase.END || e.getServer() == null) {
+            return;
+        }
+        runPending(e.getServer().getTickCount());
+        if (e.getServer().getTickCount() % 32 != 0) {
             return;
         }
         if (!NightmareState.enabled()) {
@@ -70,7 +189,29 @@ public final class NightmareEvents {
                 || !NightmareState.enabled()) {
             return;
         }
+        if (mob.getType() == EntityType.SKELETON && e.getLevel() instanceof ServerLevel sl
+                && NightmareMobs.shouldBeWitherSkeleton(mob.getRandom(), NightmareState.stage().progress(), NightmareState.bloodMoon())) {
+            e.setCanceled(true);
+            NightmareMobs.replaceWithWitherSkeleton((net.minecraft.world.entity.monster.Skeleton) mob, sl);
+            return;
+        }
         NightmareMobs.apply(mob, NightmareState.stage().progress(), NightmareState.bloodMoon());
+        if (mob instanceof Mob m) {
+            NightmareMobs.applyXp(m, NightmareState.stage().progress(), NightmareState.bloodMoon());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingTick(net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent e) {
+        if (!(e.getEntity() instanceof net.minecraft.world.entity.monster.ZombifiedPiglin piglin) || piglin.level().isClientSide
+                || (piglin.tickCount + piglin.getId()) % 20 != 0 || !NightmareState.enabled()) {
+            return;
+        }
+        boolean bm = NightmareState.bloodMoon();
+        net.minecraft.world.entity.player.Player nearest = piglin.level().getNearestPlayer(piglin, bm ? 30.0 : 8.0);
+        if (nearest != null) {
+            NightmareMobs.pigmanConsider(piglin, nearest, bm);
+        }
     }
 
     @SubscribeEvent

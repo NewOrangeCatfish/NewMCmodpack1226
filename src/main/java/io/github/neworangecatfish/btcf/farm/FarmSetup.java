@@ -40,7 +40,9 @@ public final class FarmSetup {
         BtcfItems.overrideFactory("carrot", p -> new ItemNameBlockItem(BtcfBlocks.get("carrot_crop"), p));
         BtcfItems.overrideFactory("carrot_seeds", p -> new ItemNameBlockItem(BtcfBlocks.get("carrot_crop"), p));
         BtcfBlocks.overrideFactory("fresh_pumpkin", p -> new GourdBlock(p, () -> net.minecraft.world.item.Items.PUMPKIN_SEEDS, 4));
-        BtcfBlocks.overrideFactory("carved_pumpkin", p -> new CarvedPumpkinBlock(p, () -> net.minecraft.world.item.Items.PUMPKIN_SEEDS, 4));
+        // BTW CarvedPumpkinBlock.itemToDropOnExplode is null: a carved pumpkin bursts into nothing; the jack o'lantern bursts into one candle
+        BtcfBlocks.overrideFactory("carved_pumpkin", p -> new CarvedPumpkinBlock(p, () -> net.minecraft.world.item.Items.PUMPKIN_SEEDS, 0));
+        BtcfBlocks.overrideFactory("jack_o_lantern", p -> new JackOLanternBlock(p, () -> BtcfItems.get("candle"), 1));
         MinecraftForge.EVENT_BUS.register(new GourdEvents());
         MinecraftForge.EVENT_BUS.register(new MelonFall());
         MinecraftForge.EVENT_BUS.register(new io.github.neworangecatfish.btcf.snow.SnowEvents());

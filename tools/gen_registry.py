@@ -758,7 +758,7 @@ def build_items(ij, bj, lang, block_name_map, block_item_of):
         elif isinstance(bt, dict) and isinstance(bt.get("burnTime"), int):
             spec["burn"] = bt["burnTime"]
         kind = "item"
-        if n in block_item_of:
+        if n in block_item_of and n != "urn":  # the urn item places btcf:urn_block through an override (BTW: a subtype of aestheticNonOpaque)
             kind = "block_item"
             spec["block"] = block_name_map.get(block_item_of[n])
         if x.get("tool"):

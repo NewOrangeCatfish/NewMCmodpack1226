@@ -151,6 +151,15 @@ public final class PlayerRules {
             return false;
         }
         BlockPos feet = p.blockPosition();
+        if (io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()
+                && p.level().dimension() == Level.OVERWORLD
+                && io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.isGloomNight(
+                        io.github.neworangecatfish.btcf.nightmare.NightmareState.stage(), p.level().getDayTime(),
+                        io.github.neworangecatfish.btcf.nightmare.NightmareState.bloodMoon())) {
+            // Nightmare Mode: a gloom night counts only light from blocks, the sky gives none
+            net.minecraft.world.level.LightLayer block = net.minecraft.world.level.LightLayer.BLOCK;
+            return Math.max(p.level().getBrightness(block, feet), p.level().getBrightness(block, feet.above())) == 0;
+        }
         int light = Math.max(p.level().getMaxLocalRawBrightness(feet), p.level().getMaxLocalRawBrightness(feet.above()));
         return light == 0;
     }

@@ -1,0 +1,42 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "parent": "btcf_techtree:create/steam_engine",
+ "display": {
+  "icon": {
+   "item": "create:track"
+  },
+  "title": {
+   "text": "Rails of Steel"
+  },
+  "description": {
+   "text": "Craft train track."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "create:track"
+    ],
+    "requires": [
+     "btcf:automation/killed_wither"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

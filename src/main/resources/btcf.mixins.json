@@ -31,7 +31,12 @@
     "EyeOfEnderAccessor",
     "ItemAccessor",
     "MushroomBlockMixin",
-    "ArrowPickupMixin"
+    "ArrowPickupMixin",
+    "CreeperAccessor",
+    "MobXpAccessor",
+    "CreeperMixin",
+    "SwellGoalMixin",
+    "NaturalSpawnerMixin"
   ],
   "client": [
     "WolfModelMixin",

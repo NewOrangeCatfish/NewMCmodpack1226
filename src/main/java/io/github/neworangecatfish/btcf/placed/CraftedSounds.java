@@ -27,11 +27,33 @@ public final class CraftedSounds {
         return last == null || last != gameTime;
     }
 
+    private static final java.util.Map<java.util.UUID, Long> OYSTER_TICK = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** True the first time a player uses creeper oysters in a craft in a game tick (BTW onUsedInCrafting: timesCraftedThisTick is 0). */
+    public static boolean oysterSoundDue(java.util.UUID player, long gameTime) {
+        Long last = OYSTER_TICK.put(player, gameTime);
+        return last == null || last != gameTime;
+    }
+
+    /** True when the crafting grid holds creeper oysters. */
+    public static boolean usesOysters(net.minecraft.world.Container grid) {
+        Item oysters = ForgeRegistries.ITEMS.getValue(new ResourceLocation("btcf", "creeper_oysters"));
+        for (int i = 0; i < grid.getContainerSize(); i++) {
+            if (grid.getItem(i).getItem() == oysters) return true;
+        }
+        return false;
+    }
+
     @SubscribeEvent
     public static void onCrafted(PlayerEvent.ItemCraftedEvent e) {
         Player p = e.getEntity();
         if (p.level().isClientSide) {
             return;
+        }
+        if (usesOysters(e.getInventory()) && oysterSoundDue(p.getUUID(), p.level().getGameTime())) {
+            // BTW CreeperOysterItem.onUsedInCrafting: slime attack, 0.5 volume, pitch 0.7 plus or minus 0.1
+            var rr = p.getRandom();
+            p.level().playSound(null, p.blockPosition(), SoundEvents.SLIME_ATTACK, SoundSource.PLAYERS, 0.5F, (rr.nextFloat() - rr.nextFloat()) * 0.1F + 0.7F);
         }
         Item out = e.getCrafting().getItem();
         var r = p.getRandom();

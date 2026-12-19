@@ -1,0 +1,20 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "type": "iceandfire:dragonforge",
+ "dragon_type": "lightning",
+ "cook_time": 1000,
+ "input": {
+  "item": "btcf:soulforged_steel_ingot"
+ },
+ "blood": {
+  "item": "iceandfire:lightning_dragon_blood"
+ },
+ "result": {
+  "item": "iceandfire:dragonsteel_lightning_ingot"
+ }
+}

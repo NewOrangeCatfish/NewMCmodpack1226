@@ -1,0 +1,42 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "parent": "btcf:automation/killed_wither",
+ "display": {
+  "icon": {
+   "item": "mekanism:ingot_osmium"
+  },
+  "title": {
+   "text": "Osmium"
+  },
+  "description": {
+   "text": "Smelt an osmium ingot."
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "mekanism:ingot_osmium"
+    ],
+    "requires": [
+     "btcf:automation/killed_wither"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}
