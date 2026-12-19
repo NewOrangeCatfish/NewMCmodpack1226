@@ -752,5 +752,12 @@ src/main/resources/assets/btcf/textures/entity/stone_zombie/stone_zombie.png	MIT
 src/main/resources/assets/btcf/textures/item/nm_bandage.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmBandage.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/item/nm_crimson_bottle.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmBloodBottle.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/item/nm_star_of_the_blood_god.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmStarOfTheBloodGod.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/item/tool/shovel/head.png	MIT (own art, tools/gen_tinkers_assets.py)	none (drawn here)	new art for the Tinkers shovel head
+src/main/resources/assets/btcf/textures/item/tool/shovel/head_broken.png	MIT (own art, tools/gen_tinkers_assets.py)	none (drawn here)	new art for the Tinkers shovel head
+src/main/resources/assets/btcf/textures/gui/tinker_pattern/shovel_head.png	MIT (own art, tools/gen_tinkers_assets.py)	none (drawn here)	new art for the Tinkers shovel head
+src/main/resources/assets/btcf/textures/item/cast/shovel_head.png	MIT (own art, tools/gen_tinkers_assets.py)	none (drawn here)	new art for the Tinkers shovel head
+src/main/resources/assets/btcf/textures/item/sand_cast/shovel_head.png	MIT (own art, tools/gen_tinkers_assets.py)	none (drawn here)	new art for the Tinkers shovel head
+src/main/resources/assets/btcf/textures/item/red_sand_cast/shovel_head.png	MIT (own art, tools/gen_tinkers_assets.py)	none (drawn here)	new art for the Tinkers shovel head
+src/main/resources/assets/btcf/textures/item/dragon_bone_club.png	CC BY 4.0	src/main/resources/assets/btcf/textures/item/bone_club.png (from BTW CE 3.1.1)	recoloured to a cooler dragon bone tone by tools/gen_tinkers_assets.py
 src/main/resources/assets/btcf/textures/entity/obsidian_fish/obsidian_fish.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/nmObsidianFish.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/entity/mush_worm/mush_worm.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/nmMushWorm.png (Nightmare Mode 1.1.6)	none (file copied, renamed)

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "btcf:item/sand_cast/shovel_head"
+  }
+}

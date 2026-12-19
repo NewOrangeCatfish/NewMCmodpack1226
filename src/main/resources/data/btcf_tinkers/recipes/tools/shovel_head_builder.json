@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "tconstruct:part_builder",
+  "cost": 2,
+  "pattern": "btcf:shovel_head",
+  "pattern_item": [
+    {
+      "tag": "tconstruct:patterns/default"
+    },
+    {
+      "item": "btcf:shovel_head_cast"
+    }
+  ],
+  "result": {
+    "item": "btcf:shovel_head"
+  }
+}
