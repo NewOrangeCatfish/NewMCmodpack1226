@@ -99,14 +99,14 @@ Rows are counted once per table, so one block can appear three times (block row,
 | blocks | placeholder machine block (plain full block) | 3 |
 | cooking | BTW item behaviour  not ported | 33 |
 | cooking | BTW drop rule not ported | 13 |
-| cooking | placeholder machine block (plain full block) | 11 |
-| cooking | metadata subtypes not expanded | 4 |
+| cooking | placeholder machine block (plain full block) | 8 |
+| cooking | metadata subtypes not expanded | 7 |
 | cooking | no hook fires event `tool_placed` | 1 |
 | cooking | no hook fires event `block_converted` | 1 |
 | cooking | no hook fires event `power_cake` | 1 |
 | endgame | BTW item behaviour  not ported | 13 |
-| endgame | placeholder machine block (plain full block) | 4 |
-| endgame | metadata subtypes not expanded | 1 |
+| endgame | placeholder machine block (plain full block) | 3 |
+| endgame | metadata subtypes not expanded | 2 |
 | extras | BTW item behaviour  not ported | 76 |
 | extras | placeholder machine block (plain full block) | 20 |
 | extras | BTW drop rule not ported | 12 |

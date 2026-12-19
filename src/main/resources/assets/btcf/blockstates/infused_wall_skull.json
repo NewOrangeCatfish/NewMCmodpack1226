@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "btcf:block/infused_wall_skull"
+  },
+  "facing=east": {
+   "model": "btcf:block/infused_wall_skull",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "btcf:block/infused_wall_skull",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "btcf:block/infused_wall_skull",
+   "y": 270
+  }
+ }
+}

@@ -558,7 +558,7 @@ public class EndgameGameTests {
         BlockPos mid = new BlockPos(3, 3, 3);
         for (int dz = -1; dz <= 1; dz++) {
             h.setBlock(mid.offset(0, -1, dz), Blocks.BONE_BLOCK);
-            h.setBlock(mid.offset(0, 0, dz), EndgameRegistry.INFUSED_SKULL.get());
+            h.setBlock(mid.offset(0, 0, dz), dz == 0 ? EndgameRegistry.INFUSED_WALL_SKULL.get() : EndgameRegistry.INFUSED_SKULL.get()); // the middle one hangs on a wall
         }
         h.setBlock(mid.offset(0, -2, 0), Blocks.BONE_BLOCK);
         h.assertTrue(!SoulStructures.attempt(h.getLevel(), h.absolutePos(mid.offset(0, 0, 5))), "nothing to build away from the pattern");
