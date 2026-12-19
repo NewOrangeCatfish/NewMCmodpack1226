@@ -64,3 +64,20 @@ Evidence tags: (ran) measured, (read) read from a file, (inferred), (unknown).
   TNT style flash overlay on the lit charge, and the turntable/toggle-facing hooks of the block.
 - Tests (ran): 6 GameTests (blast cube and extra block, obsidian plate, anchor on obsidian, fuse of 3 ticks blows a wall, redstone
   / flint / explosion light it, loses its anchor, hurts a cow), JUnit `BlastShapeTest` (5).
+
+## Audit mapping and what is left in M4
+
+- `PORTED_AS` in `tools/audit_features.py` now maps the BTW tile entity, container and dispenser classes that other threads ported under
+  other names (millstone, turntable, hopper, block dispenser, menus, soulforge, vessels, heat entities, mortar and urn dispensing).
+  M4 "missing" went from 60 to 16 classes (ran: GAPS.md header counts).
+- Still missing in M4 and not done here (each needs more than a small PR, or belongs to another thread):
+  - **Piston shovel** (`piston_shovel` block, `canBePistonShoveled` blocks, `piston_shovel` advancement): BTW patches the piston
+    block entity; it needs a hook into `PistonStructureResolver` (mixin) or a pre-extend event that eats the block in front of
+    the shovel. (inferred: an event-only version is possible, a mixin is cleaner.) Owner: powered machines thread, next to piston packing.
+  - **Advancement hooks** for Automation: `piston_pack` (PistonPacking has no player; BTW credits the nearest one),
+    `entity_eaten_by_block_dispenser`, `poke_companion`, `fertilize_nether_plant`, `toss_the_milk`, `boat_with_sail`. Each lives in
+    a file another thread owns; add `BtcfAdvancementApi.fire` there.
+  - **Cement** (liquid cement flow, drying, `CementTileEntity`), **placed tool**, **vase**, **unfired brick** and **finite torch** block
+    entities (pottery and Getting Started), the **work stump**, **stakes**, **placed shaft**, **companion cube** slab and saw rules,
+    **lightning rod** spike shape, `BroadheadArrow`, `RottedArrow` and `Dynamite` dispenser behaviours (the items are wip).
+  - `dropItemsOnDestroyedByMiningCharge` (ores).

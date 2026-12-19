@@ -520,6 +520,21 @@ PORTED_AS = {
     "btw.block.tileentity.BarkBoxTileEntity": ("StorageBlockEntity", "storage"),
     "btw.block.tileentity.BasketTileEntity": ("StorageBlockEntity", "storage"),
     "btw.block.tileentity.LoomTileEntity": ("LoomBlockEntity", "automation"),
+    "btw.block.tileentity.MillstoneTileEntity": ("MillstoneBlockEntity", "machines"),
+    "btw.block.tileentity.TurntableTileEntity": ("TurntableBlockEntity", "machines"),
+    "btw.block.tileentity.HopperTileEntity": ("MechanicalHopperBlockEntity", "machines"),
+    "btw.block.tileentity.dispenser.BlockDispenserTileEntity": ("BlockDispenserBlockEntity", "machines"),
+    "btw.inventory.container.BlockDispenserContainer": ("MachineMenu", "machines"),
+    "btw.inventory.container.HopperContainer": ("MachineMenu", "machines"),
+    "btw.inventory.container.HamperContainer": ("HamperBlockEntity", "storage", "ported-differently", "replaced by the vanilla one-row chest menu on HamperBlockEntity"),
+    "btw.block.tileentity.dispenser.SoulUrnDispenserBehavior": ("EndgameRegistry", "endgame"),
+    "btw.block.tileentity.dispenser.MortarApplicationDispenserBehavior": ("MortarApplication", "cooking"),
+    "btw.block.blocks.AnvilBlock": ("SoulforgeBlock", "endgame"),
+    "btw.block.blocks.VesselBlock": ("VesselBlock", "cooking"),
+    "btw.block.blocks.CookingVesselBlock": ("VesselBlock", "cooking"),
+    "btw.inventory.container.InventoryContainer": ("HamperBlockEntity", "machines", "ported-differently", "base class of BTW 1.6.4 container wrappers; vanilla 1.20.1 AbstractContainerMenu replaces it"),
+    "btw.inventory.container.PlayerContainer": ("HamperBlockEntity", "machines", "ported-differently", "vanilla InventoryMenu replaces it"),
+    "btw.inventory.BTWContainers": ("StorageRegistry", "machines", "ported-differently", "menu ids are Forge MenuType registrations in each thread registry"),
     "btw.entity.MiningChargeEntity": ("MiningChargeEntity", "automation"),
     "btw.entity.MiningChargeExplosion": ("BlastShape", "automation"),
     "btw.block.tileentity.CauldronTileEntity": ("CauldronBlockEntity", "cooking"),
@@ -554,7 +569,10 @@ def audit_classes():
                 break
         ported = PORTED_AS.get("%s.%s" % (pkg, cls))
         if ported and re.search(r"\bclass %s\b" % ported[0], JAVA):
-            new, owner, note = "needs-playtest", ported[1], "ported as %s (GameTests, not seen in a client)" % ported[0]
+            if len(ported) > 2:
+                new, owner, note = ported[2], ported[1], ported[3]
+            else:
+                new, owner, note = "needs-playtest", ported[1], "ported as %s (GameTests, not seen in a client)" % ported[0]
         if new is None and pkg.startswith("btw.block.blocks"):
             recs = by_cls_b.get(cls, [])
             sts = [record_block_status(n) for n in recs]
