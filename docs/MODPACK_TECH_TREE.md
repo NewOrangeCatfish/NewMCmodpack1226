@@ -1,0 +1,70 @@
+# MODPACK_TECH_TREE: Create, Tinkers' Construct, Mekanism and Ice and Fire inside the BTW ladder
+
+Owner ask (2026-12-19): weave Tinkers' Construct, Create, Mekanism and Ice and Fire dragons into the Better Than Wolves / Nightmare progression, with stage gates, recipe changes and advancements, keeping the existing Nightmare advancements. Tags: (ran) measured here, (read) read from a file, (inferred) reasoning, (unknown) not checked.
+
+## What was built
+
+- A data pack, no code logic: `techtree/pack/btcf_techtree` (generated from `techtree/spec/*.json` by `tools/gen_techtree.py`). 21 recipe changes (17 replaced, 2 switched off, 2 added), 65 advancements, 3 item tags, 6 era key tags. Gate table: `techtree/GATES.md`. (ran)
+- `techtree/pack/btcf_techtree` is copied into the btcf jar and registered by `techtree.TechTreePack` as a required built-in data pack on top of every other mod's data. Every recipe and advancement in it has a `forge:mod_loaded` condition, so **btcf alone loads none of it**. (ran: GameTest `packLoadsExactlyWhenItsModIsInstalled` checks all 97 files against the loaded recipes and advancements with none of the four mods present; JUnit `TechTreePackTest`)
+- No jars, assets or code of the other mods are committed. `techtree/ids/<mod>.txt` holds item and block names only (counts: Create 740, Tinkers 905, Mekanism 397, Ice and Fire 554).
+- Versions the ids and recipes were read from (jars from Modrinth, kept in gitignored `work/`): Create 6.0.8 (mc1.20.1), Tinkers' Construct 3.12.1.231 with Mantle 1.11.128, Mekanism 10.4.16.80, Ice and Fire 2.1.13-1.20.1-beta-5 with Citadel 2.6.3. (ran)
+
+## What a data pack can and cannot do
+
+- Can: change what a recipe needs, switch recipes off, add recipes (also BTW's own types, here `btcf:stoked_crucible`), merge item tags, add advancements.
+- Cannot: lock a recipe behind an advancement or a world stage (a recipe is either there or not), connect Create's stress network or Mekanism's energy to BTW's axles (that is a bridge; the owner rule says none), change the mods' ore generation or dragon spawn rates (those are mod configs, see "Open").
+- So the gate is **item based**: the first recipe of each system asks for a BTW item that can only be had at that era. That is how BTW itself gates things. (inferred)
+
+## The ladder
+
+Era entry is the existing btcf advancement that opens it; Nightmare stage is `NightmareStage` in `core/nightmare` (dragon killed = 3, wither summoned or End reached = 2, Nether reached = 1). Order was read from the achievement tree: soulforge comes after the Wither, steel comes after the Dragon. (read: `advancements/automation/convert_soulforge.json`, `end_game/craft_steel.json`)
+
+| Era | Name | Opens with | NM stage | Create | Tinkers' Construct | Mekanism | Ice and Fire |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T0 | Stone Age | `getting_started/root` | 0 | nothing | nothing | nothing | bestiary, troll and hippogryph hides are natural drops only |
+| T1 | Iron Age | `iron_age/craft_crucible` | 0 | andesite alloy (needs a BTW gear), shafts, cogs, press, millstone, mixer | pattern, stations, part builder, tools of wood and stone; seared bricks cook in the stoked crucible, melter, smeltery | none | silver, bestiary |
+| T2 | Nether Age | `iron_age/enter_nether` | 1 | blaze burner, brass, brass casing; electron tube needs hellfire dust; steam engine needs a hibachi | scorched bricks in the stoked crucible, foundry, cobalt, manyullyn, slime metals | none | dragon skeletons give dragonbone, dragonbone sword needs wither bones |
+| T3 | Wither Age | `automation/killed_wither` | 2 | precision mechanism, trains | hepatizon, excavator | **opens**: metallurgic infuser needs a nether star; steel, casing, enrichment, crusher, jetpack | dragon blood, dragonforge bricks, flute |
+| T4 | End Age | `automation/enter_end` | 2 | stock ticker needs an eye of ender | none new | elite installer, teleportation core and teleporter, digital miner, disassembler (eye of ender) | none new |
+| T5 | Dragon Age | `end_game/killed_dragon` | 3 | mechanical arm needs soulforged steel | BTW steel melts and casts into Tinkers steel | ultimate circuit and installer need dragon breath (Meka suit, QIO) | dragonsteel needs soulforged steel plus blood; summoning crystals need dragon breath |
+
+Why this order (decision, no vote needed): Tinkers first because its smeltery is the natural partner of the BTW crucible and its Nether metals are Nether gated by the world; Create second because it is cheap and visual, and BTW already teaches rotation; Mekanism after the Wither because it is the biggest power jump; dragons last because a Nightmare dragon fight is the End game. (inferred)
+
+## Per mod
+
+### Create (6.0.8)
+- Gates (6): andesite alloy x2 (+ BTW gear, yields 2), electron tube (+ hellfire dust), steam engine (+ hibachi), stock ticker (+ eye of ender), mechanical arm (+ soulforged steel).
+- Left alone on purpose: the basin mixing recipe for andesite alloy (it needs a mixer, which needs alloy, so it cannot be a first step), brass (needs a blaze burner, so Nether by nature), all casings (in-world applications).
+- Two rotation systems run side by side and do not connect. Treat Create as the factory floor and BTW axles as the base machines. (inferred)
+
+### Tinkers' Construct (3.12.1.231)
+- Gates (2 plus 2 off): seared brick and scorched brick are cooked in the BTW stoked crucible, not a furnace.
+- BTW steel is added to `forge:ingots/steel`, `forge:nuggets/steel`, `forge:storage_blocks/steel`, so the smeltery melts it into molten steel and Tinkers steel can be cast from it. There is no steel alloy recipe in Tinkers, so this is the only way to Tinkers steel. (read)
+- Nether metals (cobalt, scorched, manyullyn) are gated by the Nether itself; no recipe change needed.
+
+### Mekanism (10.4.16.80)
+- Gates (6): infuser (nether star), elite installer and teleportation core (eye of ender), ultimate installer and ultimate circuit (dragon breath).
+- The infuser makes iron plus carbon steel, so Mekanism does not need BTW steel to run. BTW steel still counts as steel in its recipes through the tag. (read: infuser recipe has no steel)
+- Mekanism energy and BTW power stay separate.
+
+### Ice and Fire (2.1.13)
+- Gates (6): the three dragonsteel forge recipes take soulforged steel instead of iron; the three summoning crystals need dragon breath.
+- Dragon armor, horns, flutes and the dread land are left as the mod has them.
+
+## Advancements
+
+65 advancements in `btcf_techtree:<mod>/<name>` (Create 17, Tinkers 18, Mekanism 17, Ice and Fire 13). They hang under the **existing** btcf advancements, so the Nightmare tabs grow new branches (Iron Age, Automation, End Game, Getting Started) and nothing existing is changed or removed. Each one uses the btcf trigger `btcf:item_obtained` with BTW's prerequisite rule (`requires`), so a late item cannot be earned early. Titles are plain text, English only (the pack is data only; lang files would have to live in btcf's own assets). (ran: JUnit checks every parent and `requires` id exists)
+
+## Open (needs the owner or a playtest)
+
+1. **Nothing was run with the four mods installed.** The headless GameTest server cannot load them: Create's and Citadel's mixins fail in the dev runtime (ran, tried with the renamer and with jars in `run/mods`). What was checked instead: every id exists in the real jars, every replaced recipe has the same type family and result as the original, and with none of the mods the pack loads nothing. Whether the mods accept our recipes and the advancements show up is `needs-playtest`: drop the btcf jar and the four mods into one Forge 1.20.1 client and check recipes in JEI and the advancement screen. (ran, unknown)
+2. **Dragons spawn from day one.** Ice and Fire roosts and caves are world generation from its own config; a data pack cannot switch them by stage. Options: leave them (a roost is a landmark players avoid), or set `generateDragonRoostChance` and the cave chance in the Ice and Fire server config higher. A stage-aware rule would need btcf code (a Forge condition or spawn hook reading `WorldProgressData`). Recommendation: leave, playtest, then decide. (inferred)
+3. **Numbers are not balanced.** Nether star for an infuser and dragon breath per ultimate circuit are costs chosen by reasoning, not by play.
+4. **Dragon breath** has to be obtainable in the port (bottle plus dragon breath in the End). Not checked. (unknown)
+5. **Tool tiers**: btcf changes vanilla tool tiers (`TiersMixin`); Tinkers tools use vanilla tiers, so they will feel BTW-like. Not checked in game. (unknown)
+6. **Licences**: Create's licence is custom (not on the SPDX list), Tinkers and Mekanism are MIT, Ice and Fire is LGPL-3.0 (read: Modrinth). We ship only names and our own recipe files, no mod assets or code. A modpack that includes the mod jars must follow each licence; check Create's before publishing.
+7. Config recommendations for the mods (spawn rates, griefing) are not shipped: the config keys were not verified.
+
+## How to change it
+
+Edit `techtree/spec/gates.json`, `advancements.json`, `eras.json` or `tags.json`, then run `python3 -I tools/gen_techtree.py`. `--check` fails on stale output or an unknown id, and (when the jars are unpacked in `work/scan`) compares each replaced recipe with the original. `--snapshot` rebuilds `techtree/ids/`. The build copies the pack into the jar.

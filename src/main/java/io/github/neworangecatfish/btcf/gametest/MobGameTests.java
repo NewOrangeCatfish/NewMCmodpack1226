@@ -211,6 +211,7 @@ public class MobGameTests {
     @GameTest(template = "empty")
     public static void wolfThatEatsRottenFleshBecomesADireWolf(GameTestHelper helper) {
         Wolf wolf = helper.spawnWithNoFreeWill(EntityType.WOLF, POS);
+        wolf.setInvulnerable(true);   // starving wolves take starve damage and could die before the infection ends
         HungerCap cap = AnimalEvents.cap(wolf).orElseThrow();
         cap.hunger.load(2, 20000, AnimalHunger.HEALING_PERIOD); // a wolf only picks rotten flesh off the ground when starving
         cap.initialized = true;
@@ -222,6 +223,10 @@ public class MobGameTests {
             cap.infection = 3; // do not wait 12000 ticks
         });
         helper.runAfterDelay(40, () -> {
+            if (helper.getLevel().getEntitiesOfClass(io.github.neworangecatfish.btcf.mob.DireWolf.class,
+                    new net.minecraft.world.phys.AABB(helper.absolutePos(POS)).inflate(12)).isEmpty()) {
+                helper.fail("no dire wolf near the arena: wolf alive=" + wolf.isAlive() + " health=" + wolf.getHealth() + " infection=" + cap.infection);
+            }
             helper.assertEntityPresent(BtcfMobs.DIRE_WOLF.get());
             helper.assertTrue(!wolf.isAlive(), "the wolf is gone");
             helper.succeed();

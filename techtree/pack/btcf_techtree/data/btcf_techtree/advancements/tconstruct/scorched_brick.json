@@ -1,0 +1,42 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "parent": "btcf:iron_age/enter_nether",
+ "display": {
+  "icon": {
+   "item": "tconstruct:scorched_brick"
+  },
+  "title": {
+   "text": "Scorched"
+  },
+  "description": {
+   "text": "Cook a scorched brick in a stoked crucible."
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "tconstruct:scorched_brick"
+    ],
+    "requires": [
+     "btcf:iron_age/enter_nether"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

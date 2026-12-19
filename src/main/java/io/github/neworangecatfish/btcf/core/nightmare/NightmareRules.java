@@ -60,4 +60,85 @@ public final class NightmareRules {
         int nextDay = currentDay + (15 - (currentDay % 16) + 9) % 16;
         return nextDay * 24000L + 18000L;
     }
+
+    /**
+     * Gloom night: after the Wither and before the dragon every night is dark in the gloom sense (sky light counts as 0),
+     * except a Blood Moon. Block light still lights a spot.
+     */
+    public static boolean isGloomNight(NightmareStage stage, long dayTime, boolean bloodMoon) {
+        return stage == NightmareStage.POST_WITHER && isNight(dayTime) && !bloodMoon;
+    }
+
+    /** Distance squared a Blood Moon lets a mob spawn near a player (5 blocks; normally 24). */
+    public static final double BLOOD_MOON_SPAWN_EXCLUSION_SQ = 25.0;
+
+    /** Zombified piglin notice range: 8 blocks, halved for each gold armour piece the player wears; 30 on a Blood Moon. */
+    public static double pigmanAggroRange(int goldPieces, boolean bloodMoon) {
+        if (bloodMoon) {
+            return 30.0;
+        }
+        return 8.0 / (1 << Math.min(Math.max(goldPieces, 0), 4));
+    }
+
+    /** Squared distance inside which a zombie lunges (30, about 5.4 blocks). */
+    public static final double LUNGE_RANGE_SQ = 30.0;
+
+    /**
+     * Zombie lunge: a hardmode zombie with an empty hand, a path and its feet on the ground jumps at a player within range.
+     * The cooldown between lunges is 20 to 39 ticks.
+     */
+    public static boolean canLunge(double distanceSq, boolean onGround, boolean holdingItem, boolean hasPath) {
+        return distanceSq <= LUNGE_RANGE_SQ && onGround && !holdingItem && hasPath;
+    }
+
+    public static int lungeCooldown(int draw0to19) {
+        return 20 + draw0to19;
+    }
+
+    /**
+     * Chance that a natural Blood Zombie spawn attempt goes through: only on a Blood Moon or a new moon (phase 4), 0.7 plus 0.1 per
+     * stage, and 85 percent less below y 51 or above y 69. Needs y 40 or more.
+     */
+    public static double bloodZombieSpawnChance(int p, boolean bloodMoon, int moonPhase, double y) {
+        if (y < 40) {
+            return 0.0;
+        }
+        double chance = (bloodMoon || moonPhase == 4) ? 0.7 + p * 0.1 : 0.0;
+        if (y <= 50 || y >= 70) {
+            chance *= 0.15;
+        }
+        return chance;
+    }
+
+    /** Fire Creeper: fuse 25 ticks, small fireballs on a Blood Moon from farther than 8 blocks, one hit in 8 drops a fire charge. */
+    public static final int FIRE_CREEPER_FUSE = 25;
+    public static final double FIRE_CREEPER_FIREBALL_RANGE_SQ = 64.0;
+
+    public static int fireballCooldown(int draw0to29) {
+        return 50 + draw0to29;
+    }
+
+    /** Fire Creeper follow range: 24, plus 12 once the Nether was reached. */
+    public static double fireCreeperFollowRange(int p) {
+        return 24.0 + (p >= 1 ? 12 : 0);
+    }
+
+    /** Lightning Creeper fuse: 90 ticks minus 10 per stage. */
+    public static int lightningCreeperFuse(int p) {
+        return 90 - p * 10;
+    }
+
+    /** Obsidian Creeper: health (24 + 6 per stage, 1.25 times on a Blood Moon), armour 6 + 2 per stage, speed 0.18. */
+    public static double obsidianCreeperHealth(int p, boolean bloodMoon) {
+        return (24 + p * 6) * (bloodMoon ? 1.25 : 1.0);
+    }
+
+    public static double obsidianCreeperArmor(int p) {
+        return 6 + p * 2;
+    }
+
+    public static final double OBSIDIAN_CREEPER_SPEED = 0.18;
+    public static final double NITRO_BLAST_FACTOR = 2.8; // radius 6 against 3, times 1.4
+    public static final double OBSIDIAN_BLAST_FACTOR = 1.5;
+    public static final double GEL_CREEPER_HEALTH = 4.0;
 }

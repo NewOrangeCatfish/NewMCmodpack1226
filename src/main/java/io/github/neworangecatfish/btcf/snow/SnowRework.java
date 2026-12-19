@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.snow;
 
+import io.github.neworangecatfish.btcf.config.BtcfConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -13,8 +14,14 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class SnowRework {
     private SnowRework() {}
 
-    /** @return true when the vanilla random tick (melt the whole block) must not run. */
+    /** @return true when the vanilla random tick (melt the whole block) must not run. Does nothing unless config {@code general.enable-snow-rework} is on. */
     public static boolean randomTick(ServerLevel level, BlockPos pos, BlockState state) {
+        if (!BtcfConfig.enableSnowRework()) return false;
+        return reworkTick(level, pos, state);
+    }
+
+    /** The rework itself, without the config check (tests call it directly). */
+    public static boolean reworkTick(ServerLevel level, BlockPos pos, BlockState state) {
         if (!state.is(Blocks.SNOW)) return false;
         int layers = state.getValue(SnowLayerBlock.LAYERS);
         if (level.getBrightness(LightLayer.BLOCK, pos) > 11) {

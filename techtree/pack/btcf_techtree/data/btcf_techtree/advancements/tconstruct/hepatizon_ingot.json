@@ -1,0 +1,42 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "parent": "btcf_techtree:tconstruct/manyullyn_ingot",
+ "display": {
+  "icon": {
+   "item": "tconstruct:hepatizon_ingot"
+  },
+  "title": {
+   "text": "Hepatizon"
+  },
+  "description": {
+   "text": "Alloy hepatizon."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "tconstruct:hepatizon_ingot"
+    ],
+    "requires": [
+     "btcf:automation/killed_wither"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 65,
+ "inputs": [
+  {
+   "tag": "btcf:dyes/yellow"
+  },
+  {
+   "item": "btcf:white_wool_piece",
+   "count": 32
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:yellow_wool_piece",
+   "count": 32
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

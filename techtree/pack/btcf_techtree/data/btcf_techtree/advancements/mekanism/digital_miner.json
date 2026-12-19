@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "parent": "btcf_techtree:mekanism/teleporter",
+ "display": {
+  "icon": {
+   "item": "mekanism:digital_miner"
+  },
+  "title": {
+   "text": "Digital Miner"
+  },
+  "description": {
+   "text": "Craft a digital miner."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "mekanism:digital_miner"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

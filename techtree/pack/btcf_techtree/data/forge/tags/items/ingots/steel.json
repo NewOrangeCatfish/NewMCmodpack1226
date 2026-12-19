@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "btcf:soulforged_steel_ingot",
+   "required": false
+  }
+ ]
+}

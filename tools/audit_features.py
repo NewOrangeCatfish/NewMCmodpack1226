@@ -194,6 +194,9 @@ def block_status(b):
     """Status of one registered spec block."""
     rec = rec_b.get(b.get("bw") or "")
     drops = (rec or {}).get("drops") or {}
+    ev = BLOCK_EVIDENCE.get(b["name"]) or next((v for rx, v in BLOCK_EVIDENCE_RX if rx.match(b["name"])), None)
+    if ev:
+        return evidence(ev)
     if b["kind"] == "machine" and b["name"] not in OVERRIDDEN:
         return "wip", "placeholder machine block (plain full block)"
     if SPECIAL_DROPS & set(drops) and not drop_rule_ported(b["name"]):
@@ -204,6 +207,82 @@ def block_status(b):
 
 
 GAMETEST_TEXT = "".join(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(ROOT, "src", "main", "java", "**", "gametest", "*.java"), recursive=True))
+TEST_TEXT = GAMETEST_TEXT + "".join(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(ROOT, "src", "test", "java", "**", "*.java"), recursive=True))
+
+
+def evidence(ev):
+    """(status, note, [test method names]) -> (status, note). The row only gets that status while every named test
+    method still exists in a GameTest or JUnit source; a renamed or deleted test sends the row back to wip. (read)"""
+    status, note, tests = ev
+    gone = [t for t in tests if not re.search(r"\bvoid %s\(" % re.escape(t), TEST_TEXT)]
+    if gone:
+        return "wip", "evidence test missing: " + ", ".join(gone)
+    return status, note
+
+
+# Blocks whose BTW metadata subtypes are each their own registered block and whose rules are covered by a test.
+# Key: our spec block name. The tests are named by method. (read: the test sources)
+_FAMILY = ("done", "every BTW subtype is its own registered block (tools/gen_variants.py); a GameTest places each one and checks hardness, drops and the family rules",
+           ["everyBtwSubtypeOfAPackedBlockIsItsOwnRegisteredBlock"])
+_SAPLING = ("done", "BtcfSaplingBlock plus BtcfTreeGrower: BTW trunk heights and tree mixes (data/btcf/worldgen/configured_feature/sapling); leaf shapes are vanilla's (inferred)",
+            ["saplingsNeedDirtAndDropThemselves", "grownSaplingMakesATree", "saplingGrowsThroughStagesIntoATree",
+             "saplingTreeHeightsAreBtwsMinAndMaxAndNothingOutside", "aFullGrownOakSaplingGrowsATrunkOfBtwHeight"])
+BLOCK_EVIDENCE = {
+    "sand_and_gravel_slab": ("done", "FallingSlabBlock: falls as a slab, joins into a double slab, drops 3 gravel piles without a shovel",
+                             ["aSandSlabWithNothingUnderItFallsAndKeepsBeingASlab", "twoGravelSlabsJoinIntoADoubleSlab",
+                              "sandAndGravelSlabsDropPilesWithoutAShovel", "everyBtwSubtypeOfAPackedBlockIsItsOwnRegisteredBlock"]),
+    "loose_white_cobble": _FAMILY, "white_cobble_wall": _FAMILY, "white_stone_brick_block": _FAMILY, "white_stone_stairs": _FAMILY,
+    "dirt_slab": _FAMILY, "loose_cobblestone": _FAMILY, "loose_cobblestone_slab": _FAMILY, "loose_stone_brick": _FAMILY,
+    "loose_stone_brick_slab": _FAMILY, "cobblestone_slab": _FAMILY, "stone_brick_slab": _FAMILY, "stone_slab": _FAMILY,
+    "planter": ("done", "every planter kind is its own block (soil, fertilized soil, soul sand); soil and nether wart rules are tested",
+                ["everyBtwSubtypeOfAPackedBlockIsItsOwnRegisteredBlock", "soilPlanterIsWetNextToWaterAndHoldsCrops", "netherWartGrowsOnlyInSoulSandPlanters"]),
+    "companion_cube": ("done", "CompanionCubeBlock: faces the placer, sideways saw halves it, millstone makes string",
+                       ["aCubeFacesThePlayerThatPlacesIt", "aSidewaysSawHalvesTheCube", "aVerticalSawGivesTwoSlabsAndNoBlock"]),
+    "aesthetic_non_opaque": ("ported-differently", "umbrella record: BTW packs many non opaque blocks in one id; each one is its own spec block here (the placeholder block stays unused)", []),
+    "unfired_pottery": ("ported-differently", "umbrella record: every unfired pottery subtype is its own block with its own shape (pottery/UnfiredPotteryBlock, UrnBlock)", []),
+    "oak_sapling": _SAPLING, "spruce_sapling": _SAPLING, "birch_sapling": _SAPLING, "jungle_sapling": _SAPLING,
+    "fresh_pumpkin": ("done", "GourdBlock: bursts after a long fall or a fast arrow, not after a short fall",
+                      ["gourdBurstsAfterALongFall", "gourdSurvivesAShortFall", "fastArrowBurstsAGourdSlowOneDoesNot"]),
+    "carved_pumpkin": ("done", "faces the placer; bursts into nothing (BTW CarvedPumpkinBlock has no burst item)",
+                       ["aCarvedPumpkinFacesThePlayer", "aCarvedPumpkinBurstsIntoNothingAndAJackOLanternIntoOneCandle"]),
+    "jack_o_lantern": ("done", "JackOLanternBlock: bursts into 1 candle, water puts it out into a carved pumpkin and returns the candle",
+                       ["aCarvedPumpkinBurstsIntoNothingAndAJackOLanternIntoOneCandle", "waterPutsAJackOLanternOutAndReturnsTheCandle"]),
+    "finite_burning_torch": ("done", "FiniteTorch: sputters then goes out on scheduled ticks, a broken one drops the item with its burn time",
+                             ["finiteTorchSputtersThenGoesOut", "finiteTorchHasAScheduledBurnOut",
+                              "brokenFiniteTorchDropsItWithItsBurnTimeAndASpentOneDropsNothing"]),
+    "plain_candle": ("done", "CandleBlock clusters, lights and drops; the item places a plain candle", ["candlesClusterLightAndDrop", "candleItemPlacesAPlainCandle"]),
+}
+# the 16 colours of candles are the same class with a colour in the name
+BLOCK_EVIDENCE_RX = [(re.compile(r"^[a-z_]+_candle$"), ("done", "CandleBlock clusters, lights and drops (one block per colour)",
+                                                        ["candlesClusterLightAndDrop", "candlesAreCandleBlocks"]))]
+
+# BTW item classes (by class name) and single items (by spec name) whose behaviour is covered by a test.
+_WOOL = ("done", "wool pieces and knit wool: one item per colour, craft colours follow the grid (WoolColorsTest), burn times from the item data",
+         ["woolShapedRecipesTakeTheGridColour", "knittingMakesAColouredKnittingItem", "dataItemsKeepTheirBtwBurnTimesAndFoodEffects"])
+_STONE = ("done", "a plain piece item; placing it builds the corner cluster (ClusterRegistry)",
+          ["piecesFillTheFourCornersOfACell", "cornerChoiceFollowsTheClick", "anEmptyHandTakesTheCornerPieceAndBreakingDropsEachPiece"])
+_CHISEL = ("done", "ChiselItem: wood and stone chisels wear down, the diamond one never does, iron loses one use per craft",
+           ["diamondChiselIsNeverUsedUpAndWoodAndStoneAre", "ironChiselLosesOneUseInACraftAndBreaksAtTheEnd"])
+ITEM_CLASS_EVIDENCE = {
+    "SoapItem": ("done", "plain item: BTW's class only names it and sets burn time and the recipes; data items keep their values",
+                 ["dataItemsKeepTheirBtwBurnTimesAndFoodEffects"]),
+    "MysteriousGlandItem": ("done", "plain item (squid drop and librarian trade); data items keep their values",
+                            ["dataItemsKeepTheirBtwBurnTimesAndFoodEffects"]),
+    "CreeperOysterItem": ("done", "plain item with the squelch when crafted, once per craft tick (CraftedSounds)", ["creeperOystersSquelchOncePerCraftTick"]),
+    "StrawItem": ("done", "low quality herbivore food only", ["strawIsLowQualityHerbivoreFood"]),
+    "WheatItem": ("done", "the harvested wheat feeds herbivores and pigs (btcf_data/animal_foods.json)", ["theHarvestedWheatItemFeedsHerbivoresAndPigs"]),
+    "KnittingNeedlesItem": ("done", "knitting gives knit wool and keeps the needles", ["knittingGivesKnitWoolAndNeedles"]),
+    "WoolItem": _WOOL, "WoolKnitItem": _WOOL,
+    "ChiselItemWood": _CHISEL, "ChiselItemStone": _CHISEL, "ChiselItemDiamond": _CHISEL,
+    "StoneItem": _STONE, "WhiteStoneItem": _STONE,
+    "BreedingHarnessItem": ("done", "holds animals and drops on death", ["breedingHarnessHoldsAnimalsAndDropsOnDeath"]),
+    "AncientProphecyItem": ("ported-differently", "no caller in BTW CE (read): the item is registered, hidden, and nothing else uses it", []),
+    "LegacySlatsItem": ("ported-differently", "legacy conversion item: only old worlds hold it; recipes convert it to the current panes", []),
+    "LegacyGrateItem": ("ported-differently", "legacy conversion item: only old worlds hold it; recipes convert it to the current panes", []),
+    "LegacyWickerPaneItem": ("ported-differently", "legacy conversion item: only old worlds hold it; recipes convert it to the current panes", []),
+    "LegacyCandleItem": ("ported-differently", "legacy conversion item: only old worlds hold it; recipes convert it to the current candles", []),
+}
+ITEM_EVIDENCE = {}
 
 
 def item_status(i):
@@ -216,6 +295,10 @@ def item_status(i):
     cls = (rec or {}).get("class", "")
     if i.get("todo"):
         return "wip", "spec todo"
+    if i["name"] in ITEM_EVIDENCE:
+        return evidence(ITEM_EVIDENCE[i["name"]])
+    if cls in ITEM_CLASS_EVIDENCE:
+        return evidence(ITEM_CLASS_EVIDENCE[cls])
     if i["name"] in PORTED_ITEMS:
         return "done", ""
     if cls and cls not in GENERIC_ITEM_CLASSES and not cls.startswith("ArmorItem") and not cls.startswith("class_"):
@@ -698,6 +781,43 @@ PORTED_AS = {
     "btw.block.tileentity.dispenser.DynamiteDispenserBehavior": ("EndgameRegistry", "endgame"),
     "btw.block.tileentity.PlacedToolTileEntity": ("PlacedToolBlockEntity", "blocks"),
     "btw.block.tileentity.VaseTileEntity": ("VaseBlockEntity", "machines"),
+    # mobs and AI behaviours (docs/threads/port-mobs*.md): one goal or event class per BTW behaviour, GameTests in MobAiGameTests and the mob tests
+    "btw.entity.mob.BTWSquidEntity": ("SquidEvents", "mobs"),
+    "btw.entity.mob.DireWolfEntity": ("DireWolf", "mobs"),
+    "btw.entity.mob.JungleSpiderEntity": ("JungleSpider", "mobs"),
+    "btw.entity.mob.BTWCaveSpiderEntity": ("SpiderWebGoal", "mobs"),
+    "btw.entity.mob.WitchSpawnBehavior": ("WitchSpawnRule", "mobs"),
+    "btw.entity.mob.behavior.DireWolfHowlBehavior": ("DireWolfHowlGoal", "mobs"),
+    "btw.entity.mob.behavior.SittingWolfHowlBehavior": ("WolfHowlGoal", "mobs"),
+    "btw.entity.mob.behavior.WolfHowlBehavior": ("WolfHowlGoal", "mobs"),
+    "btw.entity.mob.behavior.SkeletonMountBehavior": ("SkeletonMountGoal", "mobs"),
+    "btw.entity.mob.behavior.VillagerBreedBehavior": ("VillagerBreedGoal", "mobs"),
+    "btw.entity.mob.behavior.WildWolfTargetIfHungryBehavior": ("WildWolfTargetGoal", "mobs"),
+    "btw.entity.mob.behavior.WildWolfTargetIfStarvingBehavior": ("WildWolfTargetGoal", "mobs"),
+    "btw.entity.mob.behavior.WildWolfTargetIfStarvingOrHostileBehavior": ("WildWolfTargetGoal", "mobs"),
+    "btw.entity.mob.behavior.ZombieBreakBarricadeBehavior": ("BreakBarricadeGoal", "mobs"),
+    "btw.entity.mob.behavior.ZombieBreakBarricadeBehaviorHostile": ("BreakBarricadeGoal", "mobs"),
+    "btw.entity.mob.behavior.ZombieSecondaryAttackBehavior": ("ZombieSecondaryTargetGoal", "mobs"),
+    "btw.entity.mob.behavior.SkeletonArrowAttackBehavior": ("BowRules", "mobs", "ported-differently", "skeletons keep the vanilla ranged bow attack goal; the BTW arrow rules (broadhead, rotten, composite bow, bow pull) are ported in item/BowRules and item/ArrowItems"),
+    "btw.entity.mob.villager.TradeList": ("TradeManager", "mobs", "ported-differently", "trades are data (villager/TradeData, data files) read by TradeManager instead of a Java list class"),
+    # world: tree growers, bonus basket, saved data
+    "btw.world.feature.BonusBasketGenerator": ("BonusBasketFeature", "worldgen"),
+    "btw.world.feature.trees.grower.StandardTreeGrower": ("BtcfTreeGrower", "worldgen", "ported-differently", "BtcfTreeGrower.oak (9 to 1 oak and big oak) with the BTW trunk heights as datapack features (data/btcf/worldgen/configured_feature/sapling, tools/gen_tree_features.py); leaf shapes are vanilla's (inferred)"),
+    "btw.world.feature.trees.grower.BigTreeGrower": ("BtcfTreeGrower", "worldgen", "ported-differently", "the big oak choice of BtcfTreeGrower.oak (trunk 5 to 16)"),
+    "btw.world.feature.trees.grower.JungleTreeGrower": ("BtcfTreeGrower", "worldgen", "ported-differently", "BtcfTreeGrower.jungle: the small jungle tree, or the big one when four saplings stand in a 2x2 (GameTest theBigJungleTreeNeedsFourSaplings)"),
+    "btw.world.feature.trees.grower.TaigaTreeGrower": ("BtcfTreeGrower", "worldgen", "ported-differently", "BtcfTreeGrower.spruce taiga half (trunk 6 to 9)"),
+    "btw.world.feature.trees.grower.TaigaPineTreeGrower": ("BtcfTreeGrower", "worldgen", "ported-differently", "BtcfTreeGrower.spruce pine half (trunk 7 to 11)"),
+    "btw.world.feature.trees.grower.TreeGrowerForest": ("BtcfTreeGrower", "worldgen", "ported-differently", "BtcfTreeGrower.birch (trunk 5 to 7)"),
+    "btw.world.feature.trees.grower.BushGrower": ("BtcfTreeGrower", "worldgen", "ported-differently", "BTW's bush grower serves the unplanted bush sapling only; the bush is not a block in 1.20.1 and worldgen uses vanilla bushes"),
+    "btw.world.feature.trees.grower.SwampTreeGrower": ("BtcfTreeGrower", "worldgen", "ported-differently", "no sapling grows a swamp tree in BTW CE (read: used by biome generation only); swamps use the vanilla swamp oak feature"),
+    "btw.world.feature.trees.grower.TreeGrowers": ("BtcfTreeGrower", "worldgen", "ported-differently", "BTW's lookup table from sapling to grower: here each sapling block is built with its BtcfTreeGrower (FloraSetup)"),
+    "btw.world.feature.trees.BigTreeGenerator": ("BtcfTreeGrower", "worldgen", "ported-differently", "datapack feature btcf:sapling/big_oak (fancy trunk 5 to 16)"),
+    "btw.world.feature.trees.JungleTreeGenerator": ("BtcfTreeGrower", "worldgen", "ported-differently", "datapack features btcf:sapling/jungle and big_jungle (mega trunk 10 to 30)"),
+    "btw.world.feature.trees.TreeUtils": ("BtcfTreeGrower", "worldgen", "ported-differently", "helper methods of BTW's hand written tree code; vanilla tree features replace it"),
+    "btw.world.structure.NetherBridgeMapGen": ("SpawnRules", "worldgen", "ported-differently", "BTW only changes the fortress spawn list (skeletons instead of pigmen, no blaze change); SpawnRules rewrites it (GameTest swampWitchAndFortressSkeletonRowsAreRewritten)"),
+    "btw.world.BTWDifficulties": ("DifficultyModes", "extras", "ported-differently", "difficulty modes are DifficultyModes plus the saved mode (DifficultyData)"),
+    "btw.world.BTWWorldData": ("WorldProgressData", "extras", "ported-differently", "each world data entry is its own SavedData: progress flags (WorldProgressData), ender chests (EnderStore), beacon and magnetic points (BeaconLocations), spawn locations (SpawnLocations)"),
+    "btw.world.AnvilSaveHandlerBTW": ("WorldProgressData", "extras", "ported-differently", "BTW redirects a shared save folder for its 1.6.4 launcher; 1.20.1 has no such save handler and the world data lives in the level's SavedData"),
     "btw.item.blockitems.AnvilBlockItem": ("CraftedSounds", "machines", "ported-differently", "crafting sound only; the place sound is not done"),
     "btw.item.blockitems.MillstoneBlockItem": ("CraftedSounds", "machines"),
     "btw.item.blockitems.FreshPumpkinBlockItem": ("CraftedSounds", "machines", "ported-differently", "sound plays for the carved pumpkin result; the stack size 16 comes from the spec item"),

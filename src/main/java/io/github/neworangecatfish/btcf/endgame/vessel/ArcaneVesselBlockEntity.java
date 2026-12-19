@@ -76,11 +76,20 @@ public class ArcaneVesselBlockEntity extends BlockEntity {
         int room = MAX_XP - totalXp();
         if (room <= 0) return false;
         int value = orb.getValue();
-        int add = Math.min(room, value);
-        if (add >= value) {
+        // Orbs that merged carry a count (private field, saved as "Count"): the whole pile is worth value * count.
+        net.minecraft.nbt.CompoundTag orbTag = orb.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+        int count = Math.max(1, orbTag.getInt("Count"));
+        int total = value * count;
+        int add = Math.min(room, total);
+        if (count > 1 && add < total) {
+            add = (add / value) * value;   // only whole orbs of the pile go in
+            if (add <= 0) return false;
+            orbTag.putInt("Count", count - add / value);
+            orb.load(orbTag);
+        } else if (add >= total) {
             orb.discard();
         } else {
-            setOrbValue(orb, value - add);
+            setOrbValue(orb, total - add);
         }
         if (dragonOrb) dragonXp += add; else regularXp += add;
         changed();

@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.farm;
 
+import io.github.neworangecatfish.btcf.misc.BuildPermission;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
@@ -61,6 +62,7 @@ public final class Fertilizer {
 
     @SubscribeEvent
     public void onUse(PlayerInteractEvent.RightClickBlock event) {
+        if (!BuildPermission.mayUse(event.getEntity(), event.getPos(), event.getFace(), event.getItemStack())) return;
         if (apply(event.getLevel(), event.getPos(), event.getItemStack(), event.getEntity().isCreative())) {
             event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
             event.setCanceled(true);

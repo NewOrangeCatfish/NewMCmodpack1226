@@ -294,10 +294,28 @@ public class BtcfVillager extends Villager {
     @Override
     public void setVillagerData(VillagerData data) {
         // called from the Villager constructor before our fields exist
+        if (tradeIds != null && data.getProfession() == VillagerProfession.NONE && !isBaby()
+                && BtcfVillagers.nameOf(getVillagerData().getProfession()) != null) {
+            // Vanilla's core brain package (ResetProfession) wipes the profession of a villager with no job site, no xp
+            // and level 1 on every tick. BTW villagers never have a job site, so ignore that reset and its brain refresh.
+            skipBrainRefresh = true;
+            return;
+        }
         if (tradeIds != null && data.getProfession() != getVillagerData().getProfession()) {
             tradeIds.clear();
         }
         super.setVillagerData(data);
+    }
+
+    private boolean skipBrainRefresh;
+
+    @Override
+    public void refreshBrain(net.minecraft.server.level.ServerLevel level) {
+        if (skipBrainRefresh) {
+            skipBrainRefresh = false;
+            return;
+        }
+        super.refreshBrain(level);
     }
 
     @Override

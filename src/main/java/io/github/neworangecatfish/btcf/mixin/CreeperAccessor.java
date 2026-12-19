@@ -12,4 +12,8 @@ public interface CreeperAccessor {
     static EntityDataAccessor<Boolean> btcf$dataIsPowered() {
         throw new AssertionError();
     }
+
+    /** Fuse length in ticks (vanilla 30). */
+    @org.spongepowered.asm.mixin.gen.Accessor("maxSwell")
+    void btcf$setMaxSwell(int ticks);
 }

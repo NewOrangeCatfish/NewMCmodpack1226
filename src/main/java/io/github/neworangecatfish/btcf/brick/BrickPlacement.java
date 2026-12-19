@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.brick;
 
+import io.github.neworangecatfish.btcf.misc.BuildPermission;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -40,6 +41,7 @@ public final class BrickPlacement {
         ItemStack stack = event.getItemStack();
         if (!stack.is(Items.BRICK)) return;
         Player player = event.getEntity();
+        if (!BuildPermission.mayUse(player, event.getPos(), event.getFace(), stack)) return;
         Level level = event.getLevel();
         BlockState clicked = level.getBlockState(event.getPos());
         if (!player.isShiftKeyDown() && reactsToUse(clicked)) return;

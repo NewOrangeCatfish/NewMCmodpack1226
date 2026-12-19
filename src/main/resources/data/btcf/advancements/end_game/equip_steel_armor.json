@@ -22,7 +22,7 @@
         "event": "equip_armor",
         "item": {
           "tags": [
-            "btcf:steel_armor"
+            "btcf:armor/steel"
           ]
         },
         "requires": [

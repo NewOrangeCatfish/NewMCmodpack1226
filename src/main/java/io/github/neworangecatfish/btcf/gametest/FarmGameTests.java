@@ -564,7 +564,7 @@ public class FarmGameTests {
         h.runAfterDelay(5, () -> {
             var level = h.getLevel();
             var abs = h.absolutePos(at);
-            if (!io.github.neworangecatfish.btcf.snow.SnowRework.randomTick(level, abs, level.getBlockState(abs))) h.fail("melt should handle the tick");
+            if (!io.github.neworangecatfish.btcf.snow.SnowRework.reworkTick(level, abs, level.getBlockState(abs))) h.fail("melt should handle the tick");
             h.assertBlockState(at, st -> st.getValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS) == 2, () -> "3 layers melt to 2");
             h.succeed();
         });

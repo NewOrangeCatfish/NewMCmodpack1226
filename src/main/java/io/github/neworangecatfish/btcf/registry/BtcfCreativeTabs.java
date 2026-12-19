@@ -21,6 +21,28 @@ public final class BtcfCreativeTabs {
 
     private BtcfCreativeTabs() {}
 
+    /**
+     * Items registered by feature code (power, heat, End Game, worldgen) rather than from the spec: they have no spec tab, so
+     * nothing listed them in any creative tab. Names that are not registered are skipped. tab name -> item names.
+     */
+    private static final Map<String, List<String>> EXTERNAL = Map.of(
+            "mechanical", List.of("hand_crank", "axle", "gear_box", "redstone_clutch", "gear", "windmill", "vertical_windmill",
+                    "water_wheel", "pulley", "anchor", "platform", "rope", "mechanical_indicator", "hibachi", "bellows", "campfire",
+                    "kiln", "loose_brick", "oven", "loose_oven", "cauldron", "crucible", "soulforge"),
+            "transport", List.of("sail"),
+            "building", List.of("deep_strata_coal_ore", "deep_strata_copper_ore", "deep_strata_diamond_ore", "deep_strata_emerald_ore",
+                    "deep_strata_gold_ore", "deep_strata_iron_ore", "deep_strata_lapis_ore", "deep_strata_redstone_ore"),
+            "materials", List.of("hemp_fibers", "saw_dust"),
+            "misc", List.of("beacon", "infused_skull"));
+
+    private static void acceptExternal(String tab, net.minecraft.world.item.CreativeModeTab.Output output) {
+        for (String n : EXTERNAL.getOrDefault(tab, List.of())) {
+            net.minecraft.world.item.Item item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                    new net.minecraft.resources.ResourceLocation(io.github.neworangecatfish.btcf.BtcfInfo.MOD_ID, n));
+            if (item != null && item != net.minecraft.world.item.Items.AIR) output.accept(item);
+        }
+    }
+
     /** Item names in a tab, blocks first. Pure spec data, so tests can call it. */
     public static synchronized Map<String, List<String>> content() {
         if (CONTENT.isEmpty()) {
@@ -44,10 +66,17 @@ public final class BtcfCreativeTabs {
                     .title(Component.translatable("itemGroup.btcf." + tab))
                     .icon(() -> {
                         List<String> names = content().get(tab);
-                        return names.isEmpty() ? ItemStack.EMPTY : new ItemStack(BtcfItems.get(names.get(0)));
+                        if (!names.isEmpty()) return new ItemStack(BtcfItems.get(names.get(0)));
+                        for (String n : EXTERNAL.getOrDefault(tab, List.of())) {
+                            net.minecraft.world.item.Item item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                                    new net.minecraft.resources.ResourceLocation(io.github.neworangecatfish.btcf.BtcfInfo.MOD_ID, n));
+                            if (item != null && item != net.minecraft.world.item.Items.AIR) return new ItemStack(item);
+                        }
+                        return ItemStack.EMPTY;
                     })
                     .displayItems((params, output) -> {
                         for (String n : content().get(tab)) output.accept(BtcfItems.get(n));
+                        acceptExternal(tab, output);
                     })
                     .build());
         }

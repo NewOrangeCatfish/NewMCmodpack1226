@@ -31,15 +31,20 @@
     "EyeOfEnderAccessor",
     "ItemAccessor",
     "MushroomBlockMixin",
+    "ArrowPickupMixin",
     "CreeperAccessor",
+    "GhastAccessor",
     "MobXpAccessor",
+    "AbstractSkeletonMixin",
     "CreeperMixin",
-    "SwellGoalMixin"
+    "SwellGoalMixin",
+    "NaturalSpawnerMixin"
   ],
   "client": [
     "WolfModelMixin",
     "HumanoidModelFatMixin",
-    "HumanoidArmorLayerFatMixin"
+    "HumanoidArmorLayerFatMixin",
+    "GuiHeartsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

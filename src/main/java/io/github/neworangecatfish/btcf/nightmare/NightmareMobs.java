@@ -37,6 +37,12 @@ public final class NightmareMobs {
         if (mob instanceof ZombifiedPiglin) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.pigmanHealth(p));
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.pigmanDamage(p));
+        } else if (mob instanceof io.github.neworangecatfish.btcf.mob.ShadowZombie) {
+            set(mob, Attributes.MAX_HEALTH, MobScaling.shadowZombieHealth(p, bm));
+            set(mob, Attributes.ATTACK_DAMAGE, MobScaling.shadowZombieDamage(p));
+            set(mob, Attributes.MOVEMENT_SPEED, MobScaling.shadowZombieSpeed(bm));
+        } else if (mob instanceof io.github.neworangecatfish.btcf.mob.BloodZombie) {
+            set(mob, Attributes.MAX_HEALTH, MobScaling.bloodZombieHealth(p));
         } else if (mob instanceof Zombie) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.zombieHealth(p, bm));
             set(mob, Attributes.ARMOR, MobScaling.zombieArmor(p, bm));
@@ -44,19 +50,34 @@ public final class NightmareMobs {
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.zombieDamage(p));
         } else if (mob instanceof WitherSkeleton) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.witherSkeletonHealth(p));
+            set(mob, Attributes.MOVEMENT_SPEED, MobScaling.skeletonSpeed(p, true));
             set(mob, Attributes.FOLLOW_RANGE, MobScaling.skeletonFollowRange(p, bm));
         } else if (mob instanceof Skeleton) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.skeletonHealth(p, bm));
+            set(mob, Attributes.MOVEMENT_SPEED, MobScaling.skeletonSpeed(p, false));
             set(mob, Attributes.FOLLOW_RANGE, MobScaling.skeletonFollowRange(p, bm));
         } else if (mob instanceof Creeper) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.creeperHealth(p, bm));
-            scale(mob, Attributes.MOVEMENT_SPEED, MobScaling.CREEPER_SPEED_FACTOR);
-            maybeCharge((Creeper) mob, p, bm);
+            if (mob instanceof io.github.neworangecatfish.btcf.mob.FireCreeper) {
+                set(mob, Attributes.FOLLOW_RANGE, io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.fireCreeperFollowRange(p));
+            } else if (!(mob instanceof io.github.neworangecatfish.btcf.mob.NightmareCreeper)) {
+                scale(mob, Attributes.MOVEMENT_SPEED, MobScaling.CREEPER_SPEED_FACTOR);
+            }
+            int chargeMode = mob instanceof io.github.neworangecatfish.btcf.mob.NightmareCreeper nc ? nc.chargeMode() : 0;
+            if (chargeMode == 1) {
+                ((Creeper) mob).getEntityData().set(CreeperAccessor.btcf$dataIsPowered(), true);
+            } else if (chargeMode == 0) {
+                maybeCharge((Creeper) mob, p, bm);
+            }
             if (mob.getRandom().nextInt(MobScaling.creeperSpeedOdds(p)) == 0) {
                 mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, MobEffectInstance.INFINITE_DURATION, 0, false, false));
             }
+            if (mob instanceof io.github.neworangecatfish.btcf.mob.NightmareCreeper nc) {
+                nc.applyNightmareStats(p, bm);
+            }
         } else if (mob instanceof Spider spider) {
             boolean jungle = spider instanceof io.github.neworangecatfish.btcf.mob.JungleSpider;
+            set(mob, Attributes.FOLLOW_RANGE, MobScaling.spiderFollowRange(p));
             set(mob, Attributes.MAX_HEALTH, jungle ? MobScaling.jungleSpiderHealth(p, bm) : MobScaling.spiderHealth(p, bm));
             if (p > 0 && !(spider instanceof CaveSpider) && !jungle) {
                 set(mob, Attributes.ATTACK_DAMAGE, MobScaling.spiderDamage(p, bm));
@@ -65,8 +86,17 @@ public final class NightmareMobs {
             if (!jungle && mob.getRandom().nextInt(MobScaling.spiderInvisibleOdds(p)) == 0) {
                 mob.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, MobEffectInstance.INFINITE_DURATION, 0, false, false));
             }
+        } else if (mob instanceof net.minecraft.world.entity.monster.Witch) {
+            set(mob, Attributes.MAX_HEALTH, MobScaling.witchHealth(p, bm));
+            set(mob, Attributes.FOLLOW_RANGE, MobScaling.WITCH_FOLLOW_RANGE);
+            scale(mob, Attributes.MOVEMENT_SPEED, MobScaling.WITCH_SPEED_FACTOR);
+        } else if (mob instanceof net.minecraft.world.entity.monster.Ghast ghast) {
+            set(mob, Attributes.MAX_HEALTH, MobScaling.ghastHealth(p));
+            GhastRules.applySpawn(ghast, bm);
         } else if (mob instanceof EnderMan) {
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.endermanDamage(p, bm));
+            set(mob, Attributes.MAX_HEALTH, MobScaling.endermanHealth(p));
+            set(mob, Attributes.MOVEMENT_SPEED, MobScaling.endermanSpeed(p, bm));
         } else {
             return false;
         }
@@ -125,7 +155,14 @@ public final class NightmareMobs {
     public static void applyXp(Mob mob, int p, boolean bm) {
         if (mob instanceof Monster && bm) {
             ((MobXpAccessor) mob).btcf$setXpReward(MobScaling.bloodMoonXp(p, true));
+        } else if (mob instanceof Monster) {
+            MobXpAccessor acc = (MobXpAccessor) mob;
+            acc.btcf$setXpReward(MobScaling.stagedXp(acc.btcf$getXpReward(), p));
         }
+    }
+
+    public static void setBase(LivingEntity mob, Attribute attribute, double value) {
+        set(mob, attribute, value);
     }
 
     private static void set(LivingEntity mob, Attribute attribute, double value) {
@@ -140,5 +177,75 @@ public final class NightmareMobs {
         if (inst != null) {
             inst.setBaseValue(inst.getBaseValue() * factor);
         }
+    }
+
+    /** Number of gold armour pieces a player wears. */
+    public static int goldArmorPieces(net.minecraft.world.entity.player.Player player) {
+        int n = 0;
+        for (net.minecraft.world.item.ItemStack stack : player.getArmorSlots()) {
+            if (stack.getItem() instanceof net.minecraft.world.item.ArmorItem armor
+                    && armor.getMaterial() == net.minecraft.world.item.ArmorMaterials.GOLD) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    /**
+     * Zombified piglins notice a player within 8 blocks (30 on a Blood Moon); every gold armour piece halves that range.
+     * Returns true if the piglin turned on the player.
+     */
+    public static boolean pigmanConsider(ZombifiedPiglin piglin, net.minecraft.world.entity.player.Player player, boolean bm) {
+        if (piglin.getTarget() != null || player.getAbilities().invulnerable || player.isSpectator()) {
+            return false;
+        }
+        double range = io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.pigmanAggroRange(goldArmorPieces(player), bm);
+        if (player.distanceToSqr(piglin) > range * range) {
+            return false;
+        }
+        piglin.setTarget(player);
+        piglin.setPersistentAngerTarget(player.getUUID());
+        piglin.startPersistentAngerTimer();
+        return true;
+    }
+
+    /**
+     * Can the sun finish this zombie? A grown plain zombie with an empty head slot that stands in daylight under open sky,
+     * out of water and rain, and takes lethal fire damage.
+     */
+    public static boolean sunConvertible(Zombie zombie, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        if (!(zombie.getType() == EntityType.ZOMBIE) || zombie.isBaby() || zombie.isInWaterOrRain() || zombie.fireImmune()
+                || !source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE) || zombie.getHealth() > amount
+                || !zombie.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty()) {
+            return false;
+        }
+        Level level = zombie.level();
+        return level.isDay() && level.canSeeSky(net.minecraft.core.BlockPos.containing(zombie.getX(), zombie.getEyeY() + 0.5, zombie.getZ()));
+    }
+
+    /**
+     * A zombie killed by the sun gets up as a skeleton (a wither skeleton from hardmode on) with its gear and target, and
+     * a one in ten zombie head. Returns the new skeleton.
+     */
+    public static net.minecraft.world.entity.monster.AbstractSkeleton sunConvert(Zombie zombie, ServerLevel level, int p) {
+        EntityType<? extends net.minecraft.world.entity.monster.AbstractSkeleton> type =
+                p >= 1 ? EntityType.WITHER_SKELETON : EntityType.SKELETON;
+        net.minecraft.world.entity.monster.AbstractSkeleton skeleton = type.create(level);
+        skeleton.moveTo(zombie.getX(), zombie.getY(), zombie.getZ(), zombie.getYRot(), zombie.getXRot());
+        for (net.minecraft.world.entity.EquipmentSlot slot : net.minecraft.world.entity.EquipmentSlot.values()) {
+            skeleton.setItemSlot(slot, zombie.getItemBySlot(slot).copy());
+            skeleton.setDropChance(slot, 0.0F);
+        }
+        if (skeleton.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty() && zombie.getRandom().nextInt(10) == 0) {
+            skeleton.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ZOMBIE_HEAD));
+        }
+        if (zombie.getTarget() != null) {
+            skeleton.setTarget(zombie.getTarget());
+        }
+        level.addFreshEntity(skeleton);
+        set(skeleton, Attributes.FOLLOW_RANGE, 30.0);
+        skeleton.setHealth((float) MobScaling.sunSkeletonHealth(skeleton.getMaxHealth(), p, zombie.getRandom().nextInt(7)));
+        zombie.discard();
+        return skeleton;
     }
 }

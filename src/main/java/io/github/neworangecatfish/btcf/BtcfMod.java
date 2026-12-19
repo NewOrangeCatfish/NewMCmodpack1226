@@ -67,9 +67,11 @@ public class BtcfMod {
         PowerRegistry.register(bus);
         HeatRegistry.register(bus);
         BtcfMobs.register(bus);
+        io.github.neworangecatfish.btcf.nightmare.NightmareItems.register(bus); // Nightmare Mode material items
         io.github.neworangecatfish.btcf.fx.BtcfParticles.register(bus);
         BtcfVillagers.register(bus);
         MachineRegistry.register(bus);
+        bus.addListener(io.github.neworangecatfish.btcf.techtree.TechTreePack::addPack); // modpack tech tree data pack (needs Create, Tinkers, Mekanism or Ice and Fire to do anything)
         LOGGER.info("{} loaded", BtcfInfo.MOD_ID);
     }
 }

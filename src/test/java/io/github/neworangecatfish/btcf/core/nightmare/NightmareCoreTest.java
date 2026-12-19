@@ -131,4 +131,144 @@ class NightmareCoreTest {
         assertEquals(10, MobScaling.witherSkeletonOdds(2, false));
         assertEquals(16, MobScaling.witherSkeletonOdds(0, true));
     }
+
+    @Test
+    void gloomNightsAndPigmen() {
+        assertTrue(NightmareRules.isGloomNight(NightmareStage.POST_WITHER, 18000, false));
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.POST_WITHER, 6000, false));
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.POST_WITHER, 18000, true), "not on a Blood Moon");
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.HARDMODE, 18000, false));
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.POST_DRAGON, 18000, false));
+        assertEquals(8.0, NightmareRules.pigmanAggroRange(0, false));
+        assertEquals(4.0, NightmareRules.pigmanAggroRange(1, false));
+        assertEquals(2.0, NightmareRules.pigmanAggroRange(2, false));
+        assertEquals(0.5, NightmareRules.pigmanAggroRange(4, false));
+        assertEquals(30.0, NightmareRules.pigmanAggroRange(4, true));
+    }
+
+    @Test
+    void lungeWitchAndSunSkeleton() {
+        assertTrue(NightmareRules.canLunge(25, true, false, true));
+        assertFalse(NightmareRules.canLunge(31, true, false, true), "out of range");
+        assertFalse(NightmareRules.canLunge(25, false, false, true), "in the air");
+        assertFalse(NightmareRules.canLunge(25, true, true, true), "holding an item");
+        assertFalse(NightmareRules.canLunge(25, true, false, false), "no path");
+        assertEquals(20, NightmareRules.lungeCooldown(0));
+        assertEquals(39, NightmareRules.lungeCooldown(19));
+        assertEquals(20.0, MobScaling.witchHealth(0, false));
+        assertEquals(32.0, MobScaling.witchHealth(3, false));
+        assertEquals(48.0, MobScaling.witchHealth(3, true));
+        assertEquals(18.0, MobScaling.sunSkeletonHealth(20, 0, 0));
+        assertEquals(12.0, MobScaling.sunSkeletonHealth(20, 0, 6));
+        assertEquals(20.0, MobScaling.sunSkeletonHealth(20, 3, 0), "capped at the maximum");
+        assertEquals(1.0, MobScaling.sunSkeletonHealth(3, 0, 6), "never below 1");
+    }
+
+    @Test
+    void endermanLadder() {
+        assertEquals(7.0, MobScaling.endermanDamage(0, false));
+        assertEquals(13.0, MobScaling.endermanDamage(3, false));
+        assertEquals(40, MobScaling.endermanHealth(0));
+        assertEquals(100, MobScaling.endermanHealth(3));
+        assertEquals(0.35, MobScaling.endermanSpeed(0, false), 1e-9);
+        assertEquals(0.42, MobScaling.endermanSpeed(2, true), 1e-9);
+    }
+
+    @Test
+    void bloodZombieNumbers() {
+        assertEquals(18, MobScaling.bloodZombieHealth(0));
+        assertEquals(36, MobScaling.bloodZombieHealth(3));
+        assertEquals(0.0, NightmareRules.bloodZombieSpawnChance(2, true, 0, 39.0), 1e-9);
+        assertEquals(0.0, NightmareRules.bloodZombieSpawnChance(2, false, 0, 60.0), 1e-9);
+        assertEquals(0.9, NightmareRules.bloodZombieSpawnChance(2, true, 0, 60.0), 1e-9);
+        assertEquals(0.7, NightmareRules.bloodZombieSpawnChance(0, false, 4, 60.0), 1e-9);
+        assertEquals(0.7 * 0.15, NightmareRules.bloodZombieSpawnChance(0, false, 4, 45.0), 1e-9);
+        assertEquals(0.9 * 0.15, NightmareRules.bloodZombieSpawnChance(2, true, 0, 70.0), 1e-9);
+    }
+
+    @Test
+    void fireCreeperNumbers() {
+        assertEquals(25, NightmareRules.FIRE_CREEPER_FUSE);
+        assertEquals(24.0, NightmareRules.fireCreeperFollowRange(0), 1e-9);
+        assertEquals(36.0, NightmareRules.fireCreeperFollowRange(1), 1e-9);
+        assertEquals(50, NightmareRules.fireballCooldown(0));
+        assertEquals(79, NightmareRules.fireballCooldown(29));
+    }
+
+    @Test
+    void skeletonSpeedAndSpread() {
+        assertEquals(0.29, MobScaling.skeletonSpeed(0, false), 1e-9);
+        assertEquals(0.305, MobScaling.skeletonSpeed(3, false), 1e-9);
+        assertEquals(0.3, MobScaling.skeletonSpeed(2, true), 1e-9);
+        assertEquals(8.0F, MobScaling.arrowSpread(0), 1e-6);
+        assertEquals(2.0F, MobScaling.arrowSpread(3), 1e-6);
+    }
+
+    @Test
+    void skeletonVariantChances() {
+        assertEquals(0.0, SkeletonVariant.enderChance(1, 1.0), 1e-9);
+        assertEquals(0.13, SkeletonVariant.enderChance(2, 1.0), 1e-9);
+        assertEquals(0.20, SkeletonVariant.enderChance(3, 1.0), 1e-9);
+        assertEquals(0.0, SkeletonVariant.fireChance(0, 1.0, false), 1e-9);
+        assertEquals(0.0, SkeletonVariant.fireChance(2, 1.0, true), 1e-9);
+        assertEquals(0.09, SkeletonVariant.fireChance(1, 1.0, false), 1e-9);
+        assertEquals(0.07, SkeletonVariant.iceChance(0, 1.0), 1e-9);
+        assertEquals(0.34, SkeletonVariant.jungleChance(0, 1.0, true), 1e-9);
+        assertEquals(0.0, SkeletonVariant.lightningChance(3, 1.0, false, false), 1e-9);
+        assertEquals(0.44, SkeletonVariant.lightningChance(3, 1.0, true, true), 1e-9);
+        double[] none = {0.99, 0.99, 0.99, 0.99, 0.99, 0.99};
+        assertEquals(SkeletonVariant.NONE, SkeletonVariant.pick(3, 1.0, false, false, false, true, true, none));
+        double[] fire = {0.99, 0.0, 0.99, 0.99, 0.99, 0.99};
+        assertEquals(SkeletonVariant.FIRE, SkeletonVariant.pick(1, 1.0, false, false, false, false, false, fire));
+        double[] ender = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+        assertEquals(SkeletonVariant.ENDER, SkeletonVariant.pick(2, 1.0, false, false, false, false, false, ender));
+        assertEquals(SkeletonVariant.ICE, SkeletonVariant.pick(0, 1.0, false, false, false, false, false, ender));
+        assertEquals(42.0, SkeletonVariant.enderHealth(3), 1e-9);
+    }
+
+    @Test
+    void spiderVenomAndRange() {
+        assertEquals(0.4, MobScaling.spiderVenomChance(0), 1e-9);
+        assertEquals(1.0, MobScaling.spiderVenomChance(3), 1e-9);
+        assertEquals(16.0, MobScaling.spiderFollowRange(0), 1e-9);
+        assertEquals(28.0, MobScaling.spiderFollowRange(3), 1e-9);
+    }
+
+    @Test
+    void creeperVariantNumbers() {
+        assertEquals(90, NightmareRules.lightningCreeperFuse(0));
+        assertEquals(60, NightmareRules.lightningCreeperFuse(3));
+        assertEquals(24.0, NightmareRules.obsidianCreeperHealth(0, false), 1e-9);
+        assertEquals(45.0, NightmareRules.obsidianCreeperHealth(2, true), 1e-9);
+        assertEquals(12.0, NightmareRules.obsidianCreeperArmor(3), 1e-9);
+    }
+
+    @Test
+    void stagedXp() {
+        assertEquals(5, MobScaling.stagedXp(5, 0));
+        assertEquals(10, MobScaling.stagedXp(5, 2));
+        assertEquals(13, MobScaling.stagedXp(5, 3));
+        assertEquals(13, MobScaling.stagedXp(12, 1));
+        assertEquals(40, MobScaling.stagedXp(40, 0));
+    }
+
+    @Test
+    void shadowZombieNumbers() {
+        assertEquals(26.0, MobScaling.shadowZombieHealth(0, false), 1e-9);
+        assertEquals(41.0, MobScaling.shadowZombieHealth(3, false), 1e-9);
+        assertEquals(52.0, MobScaling.shadowZombieHealth(3, true), 1e-9);
+        assertEquals(10.0, MobScaling.shadowZombieDamage(3), 1e-9);
+        assertEquals(0.29, MobScaling.shadowZombieSpeed(true), 1e-9);
+        assertEquals(1600.0, MobScaling.shadowTeleportRangeSq(true), 1e-9);
+        assertEquals(21, MobScaling.shadowTeleportCooldown(false, 0));
+        assertEquals(30, MobScaling.shadowTeleportCooldown(true, 19));
+    }
+
+    @Test
+    void ghastNumbers() {
+        assertEquals(20.0, MobScaling.ghastHealth(0), 1e-9);
+        assertEquals(44.0, MobScaling.ghastHealth(3), 1e-9);
+        assertEquals(1, MobScaling.ghastExplosionPower(false));
+        assertEquals(3, MobScaling.ghastExplosionPower(true));
+    }
 }
