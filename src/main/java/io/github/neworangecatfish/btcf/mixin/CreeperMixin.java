@@ -4,7 +4,9 @@ import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import net.minecraft.world.entity.monster.Creeper;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** Nightmare Mode: creeper blast radius grows with the world stage (3.375, 3.6, 4.2, plus 0.25 on a Blood Moon). */
 @Mixin(Creeper.class)
@@ -17,5 +19,14 @@ public abstract class CreeperMixin {
             return original;
         }
         return io.github.neworangecatfish.btcf.nightmare.NightmareMobs.blastRadius((Creeper) (Object) this);
+    }
+
+    /** The Fire Creeper blows up with fire instead of the vanilla blast. */
+    @Inject(method = "explodeCreeper", at = @At("HEAD"), cancellable = true)
+    private void btcf$fireBlast(CallbackInfo ci) {
+        if ((Object) this instanceof io.github.neworangecatfish.btcf.mob.FireCreeper fire) {
+            fire.fireExplode();
+            ci.cancel();
+        }
     }
 }

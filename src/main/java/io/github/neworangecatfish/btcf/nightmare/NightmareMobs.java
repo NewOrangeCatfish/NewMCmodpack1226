@@ -37,6 +37,8 @@ public final class NightmareMobs {
         if (mob instanceof ZombifiedPiglin) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.pigmanHealth(p));
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.pigmanDamage(p));
+        } else if (mob instanceof io.github.neworangecatfish.btcf.mob.BloodZombie) {
+            set(mob, Attributes.MAX_HEALTH, MobScaling.bloodZombieHealth(p));
         } else if (mob instanceof Zombie) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.zombieHealth(p, bm));
             set(mob, Attributes.ARMOR, MobScaling.zombieArmor(p, bm));
@@ -50,7 +52,11 @@ public final class NightmareMobs {
             set(mob, Attributes.FOLLOW_RANGE, MobScaling.skeletonFollowRange(p, bm));
         } else if (mob instanceof Creeper) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.creeperHealth(p, bm));
-            scale(mob, Attributes.MOVEMENT_SPEED, MobScaling.CREEPER_SPEED_FACTOR);
+            if (mob instanceof io.github.neworangecatfish.btcf.mob.FireCreeper) {
+                set(mob, Attributes.FOLLOW_RANGE, io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.fireCreeperFollowRange(p));
+            } else {
+                scale(mob, Attributes.MOVEMENT_SPEED, MobScaling.CREEPER_SPEED_FACTOR);
+            }
             maybeCharge((Creeper) mob, p, bm);
             if (mob.getRandom().nextInt(MobScaling.creeperSpeedOdds(p)) == 0) {
                 mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, MobEffectInstance.INFINITE_DURATION, 0, false, false));

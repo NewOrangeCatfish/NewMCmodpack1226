@@ -94,4 +94,32 @@ public final class NightmareRules {
     public static int lungeCooldown(int draw0to19) {
         return 20 + draw0to19;
     }
+
+    /**
+     * Chance that a natural Blood Zombie spawn attempt goes through: only on a Blood Moon or a new moon (phase 4), 0.7 plus 0.1 per
+     * stage, and 85 percent less below y 51 or above y 69. Needs y 40 or more.
+     */
+    public static double bloodZombieSpawnChance(int p, boolean bloodMoon, int moonPhase, double y) {
+        if (y < 40) {
+            return 0.0;
+        }
+        double chance = (bloodMoon || moonPhase == 4) ? 0.7 + p * 0.1 : 0.0;
+        if (y <= 50 || y >= 70) {
+            chance *= 0.15;
+        }
+        return chance;
+    }
+
+    /** Fire Creeper: fuse 25 ticks, small fireballs on a Blood Moon from farther than 8 blocks, one hit in 8 drops a fire charge. */
+    public static final int FIRE_CREEPER_FUSE = 25;
+    public static final double FIRE_CREEPER_FIREBALL_RANGE_SQ = 64.0;
+
+    public static int fireballCooldown(int draw0to29) {
+        return 50 + draw0to29;
+    }
+
+    /** Fire Creeper follow range: 24, plus 12 once the Nether was reached. */
+    public static double fireCreeperFollowRange(int p) {
+        return 24.0 + (p >= 1 ? 12 : 0);
+    }
 }

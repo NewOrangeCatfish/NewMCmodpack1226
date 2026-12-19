@@ -12,6 +12,11 @@ public final class MobScaling {
         return (bloodMoon ? 24 : 20) + p * (bloodMoon ? 8 : 6);
     }
 
+    /** Blood Zombie: 18 health plus 6 per stage (the Blood Moon bonus does not apply). */
+    public static double bloodZombieHealth(int p) {
+        return 18 + p * 6;
+    }
+
     public static double zombieArmor(int p, boolean bloodMoon) {
         return 2.0 + p * (bloodMoon ? 1.5 : 1.0);
     }
