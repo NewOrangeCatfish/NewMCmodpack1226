@@ -227,7 +227,7 @@ public final class AnimalEvents {
         dire.moveTo(wolf.getX(), wolf.getY(), wolf.getZ(), wolf.getYRot(), wolf.getXRot());
         wolf.discard();
         level.addFreshEntity(dire);
-        level.playSound(null, dire.blockPosition(), SoundEvents.WOLF_GROWL, SoundSource.HOSTILE, 1.0F, 0.6F);
+        io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.WOLF_TO_DIRE_WOLF, dire.getX(), dire.getY(), dire.getZ(), 0);
     }
 
     // ------------------------------------------------------------------ hand feeding

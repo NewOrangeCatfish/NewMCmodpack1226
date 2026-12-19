@@ -92,6 +92,9 @@ Merged into `dev` as PR 56 after merging `dev` into the branch; `./gradlew build
 
 Merged into `dev` as PR 69 after merging `dev` into the branch; `./gradlew build` 236 JUnit and `tools/run_gametests.sh` 329 GameTests passed (ran). Cow milk (24000 ticks, bucket only with milk, squirts when hurt, empty when famished), udder overlay, cow to mooshroom on mycelium, bat second wing, spider web sprite, jungle spider without glowing eyes, wild wolf starving skin while hunting, witch spawn rule wired into spawning (natural and chunk generation). Report: `docs/threads/port-mobs-5.md`. Visuals need a playtest. Rows stay `wip`.
 
+## M7 client polish (thread `port-mobs`, branch `claude/m7-client-polish`)
+- Merged into `dev` as PR 89. Milk puddle block (`btcf:milk_puddle`) and piston squirt, BTW effect system (`fx/`), 92 BTW CE sounds, 4 BTW particles, dispenser screen with BTW art. 254 JUnit, 366 GameTests passed twice (ran). Visuals and sounds need a playtest (unknown). Report: `docs/threads/port-m7-client.md`.
+
 ## Blocks, items and art port (thread `port-blocks-items`, branch `claude/project-thread-9f98zp`)
 
 Merged into `dev`: PR 28 (merge commit `2f15406`, 2026-12-18 23:1x UTC) and PR 35 (merge commit `ab8d325`, 23:3x UTC), each after `dev` was merged into the branch and `./gradlew build` plus `tools/run_gametests.sh` passed (PR 28: 108 JUnit, 106 GameTests; PR 35: 171 JUnit, 142 GameTests) (ran). GitHub CI was still queued at merge time (unknown result).
@@ -115,6 +118,8 @@ PR 72 (merged into `dev`, merge commit `0967b5e`; thread `port-blocks-items`): w
 PR planters-fertilizer (thread `port-blocks-items`): empty and soul sand planters (nether wart), bone meal fertilizer for farmland and soil planters. 247 JUnit and 357 GameTests passed (ran). Not played in a client (unknown).
 
 Finite torches (blocks thread, PR finite-torches): burning finite torch lasts 24000 ticks, sputters, goes out, rain puts it out; hook `BtcfBlocks.overrideWallFactory`. (ran) 263 JUnit, 387 GameTests green. (unknown) no client playtest.
+
+Gourds (blocks thread, PR gourds): fresh and carved pumpkins burst into 4 seeds after long falls and fast arrows; melon not ported. (ran) 265 JUnit, 396 GameTests green; (unknown) no client playtest, falls tested through the landing hook.
 
 ## Food values and death drops (thread `port-food-death`, branch `claude/project-thread-ncmpxo`)
 

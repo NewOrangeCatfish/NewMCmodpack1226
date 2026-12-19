@@ -79,7 +79,7 @@ public final class CowMilk {
         if (n >= MILK_PERIOD) {
             setGotMilk(cow, true);
             setCount(cow, 0);
-            cow.level().levelEvent(2253, cow.blockPosition().above(), 0);
+            io.github.neworangecatfish.btcf.fx.BtcfFx.play(cow.level(), io.github.neworangecatfish.btcf.fx.BtcfFx.COW_REGEN_MILK, cow.blockPosition().above(), 0);
         } else {
             setCount(cow, n);
         }
@@ -93,11 +93,39 @@ public final class CowMilk {
         setCount(cow, 0);
     }
 
+    /**
+     * BTW CowEntity.squirtMilk: the milk goes into a placed empty bucket at the cow's feet (making it a bucket of milk), or onto
+     * the ground as a milk puddle when that block is free.
+     */
+    public static void spill(Cow cow) {
+        if (!(cow.level() instanceof ServerLevel level)) {
+            return;
+        }
+        net.minecraft.core.BlockPos pos = cow.blockPosition();
+        net.minecraft.world.level.block.state.BlockState at = level.getBlockState(pos);
+        net.minecraft.world.level.block.Block bucket = net.minecraftforge.registries.ForgeRegistries.BLOCKS
+                .getValue(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "placed_bucket"));
+        net.minecraft.world.level.block.Block milkBucket = net.minecraftforge.registries.ForgeRegistries.BLOCKS
+                .getValue(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "placed_milk_bucket"));
+        if (bucket != null && at.is(bucket) && milkBucket != null) {
+            level.setBlockAndUpdate(pos, milkBucket.defaultBlockState());
+        } else if (at.isAir() || (at.canBeReplaced() && at.getFluidState().isEmpty())) {
+            level.setBlockAndUpdate(pos, BtcfMobs.MILK_PUDDLE.get().defaultBlockState());
+        }
+    }
+
+    /** What happens when a cow with milk is pushed down by a piston: the milk squirts out (BTW moveEntityByPiston, direction down). */
+    public static void pistonSquirt(Cow cow) {
+        if (gotMilk(cow) && !(cow instanceof MushroomCow)) {
+            squirt(cow);
+        }
+    }
+
     public static void squirt(Cow cow) {
         setGotMilk(cow, false);
+        spill(cow);
         if (cow.level() instanceof ServerLevel level) {
-            level.playSound(null, cow.blockPosition(), SoundEvents.COW_MILK, SoundSource.NEUTRAL, 1.0F, 1.6F);
-            level.sendParticles(ParticleTypes.SPLASH, cow.getX(), cow.getY() + 0.8, cow.getZ(), 20, 0.4, 0.3, 0.4, 0.1);
+            io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.COW_MILKING, cow.getX(), cow.getY() + 0.5, cow.getZ(), 0);
         }
     }
 
@@ -133,6 +161,18 @@ public final class CowMilk {
             if (!player.getInventory().add(milk)) {
                 player.drop(milk, false);
             }
+        }
+    }
+
+    @SubscribeEvent
+    public static void piston(net.minecraftforge.event.level.PistonEvent.Pre event) {
+        if (event.getPistonMoveType() != net.minecraftforge.event.level.PistonEvent.PistonMoveType.EXTEND
+                || event.getDirection() != net.minecraft.core.Direction.DOWN || !(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        net.minecraft.core.BlockPos target = event.getPos().below();
+        for (Cow cow : level.getEntitiesOfClass(Cow.class, new net.minecraft.world.phys.AABB(target))) {
+            pistonSquirt(cow);
         }
     }
 
