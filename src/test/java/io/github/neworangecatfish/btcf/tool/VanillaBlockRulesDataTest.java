@@ -14,11 +14,11 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
-/** Every btcf item a vanilla-block loot table drops must exist (registry spec, or the power package's saw_dust). */
+/** Every btcf item a vanilla-block loot table drops must exist (registry spec, or the power package's saw_dust and the heat package's loose_brick). */
 class VanillaBlockRulesDataTest {
     @Test
     void lootTablesNameRealItems() throws IOException {
-        Set<String> known = new HashSet<>(Set.of("saw_dust", "hemp_fibers", "rope"));
+        Set<String> known = new HashSet<>(Set.of("saw_dust", "hemp_fibers", "rope", "loose_brick"));
         for (String f : new String[]{"items", "blocks"}) {
             JsonObject o = JsonParser.parseString(Files.readString(Path.of("src/main/resources/btcf_registry/" + f + ".json"))).getAsJsonObject();
             for (var e : o.getAsJsonArray(f)) known.add(e.getAsJsonObject().get("name").getAsString());

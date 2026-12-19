@@ -38,8 +38,8 @@ done	btw.block.blocks	BucketBlockMilk	farming-food
 done	btw.block.blocks	BucketBlockWater	tools-weapons-armor
 needs-playtest	btw.block.blocks	BuddyBlock	machines-processing
 missing	btw.block.blocks	ButtonBlock	other
-missing	btw.block.blocks	ButtonBlockStone	building-aesthetic
-missing	btw.block.blocks	ButtonBlockWood	building-aesthetic
+ported-differently	btw.block.blocks	ButtonBlockStone	building-aesthetic
+ported-differently	btw.block.blocks	ButtonBlockWood	building-aesthetic
 needs-playtest	btw.block.blocks	CampfireBlock	machines-processing
 wip	btw.block.blocks	CandleBlock	building-aesthetic
 done	btw.block.blocks	CarrotBlock	farming-food
@@ -607,7 +607,7 @@ ported-differently	btw.item.items	BucketItemMilk	farming-food
 done	btw.item.items	BucketItemMilkChocolate	farming-food
 missing	btw.item.items	BucketItemWater	tools-weapons-armor
 done	btw.item.items	CandleItem	building-aesthetic
-wip	btw.item.items	CanvasItem	other
+done	btw.item.items	CanvasItem	other
 missing	btw.item.items	ChiselItem	tools-weapons-armor
 ported-differently	btw.item.items	ChiselItemDiamond	tools-weapons-armor
 done	btw.item.items	ChiselItemIron	tools-weapons-armor
