@@ -1298,5 +1298,22 @@
   "status.hunger.hungry": "Hungry",
   "status.hunger.peckish": "Peckish",
   "status.hunger.starving": "Starving",
-  "status.invalid": "Invalid"
+  "status.invalid": "Invalid",
+  "item.btcf.shovel": "Shovel",
+  "item.btcf.shovel.description": "A Tinkers shovel: shovel head, tool rod and binding. Digs dirt, sand and gravel and makes paths.",
+  "item.btcf.shovel_head": "Shovel Head",
+  "item.btcf.shovel_head_cast": "Shovel Head Gold Cast",
+  "item.btcf.shovel_head_sand_cast": "Shovel Head Sand Cast",
+  "item.btcf.shovel_head_red_sand_cast": "Shovel Head Red Sand Cast",
+  "pattern.btcf.shovel_head": "Shovel Head",
+  "item.btcf.dragon_bone_club": "Dragon Bone Club",
+  "material.btcf.nm_blood": "Nightmare Blood",
+  "material.btcf.nm_blood.flavor": "It is still warm.",
+  "material.btcf.nm_blood.encyclopedia": "Made from blood ingots: 1200 durability, diamond mining level and mining speed 8, the stats of the old blood tools.",
+  "material.btcf.dragon_bone": "Dragon Bone",
+  "material.btcf.dragon_bone.flavor": "It outlived the dragon.",
+  "material.btcf.dragon_bone.encyclopedia": "A better bone: more durable and harder hitting than bone. Increases melee damage by 0.5 and grants 1 armor pierce per level for 4 seconds.",
+  "material.btcf.dragon_bone.encyclopedia.ranged": "Arrows apply 1 armor pierce per level for 4 seconds.",
+  "material.btcf.dragon_bone.encyclopedia.armor": "Has a 15% chance when hit for attackers receive 1 armor pierce per level for 4 seconds (or 8 seconds if blocking).",
+  "material.btcf.dragon_bone.encyclopedia.ammo": "Causes the arrow to pierce through the first target it hits, while thrown projectiles disable shields."
 }
