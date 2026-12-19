@@ -99,8 +99,17 @@ def carved_pumpkin():
                      for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
 
 
+def jack_o_lantern():
+    """Vanilla's orientable jack o'lantern model, facing like the carved pumpkin."""
+    wj(os.path.join(RES, "models", "block", "jack_o_lantern.json"), {"parent": "minecraft:block/jack_o_lantern"})
+    wj(os.path.join(RES, "blockstates", "jack_o_lantern.json"),
+       {"variants": {"facing=" + f: dict({"model": "btcf:block/jack_o_lantern"}, **({"y": y} if y else {}))
+                     for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
+
+
 def main():
     carved_pumpkin()
+    jack_o_lantern()
     companion()
     spikes()
     stake()
