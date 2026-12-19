@@ -1,0 +1,110 @@
+# END_FIGHT: triple elemental dragon fight before the Ender Dragon (design, no code yet)
+
+Owner idea (2026-12-19): the End fight felt lackluster. New "stage 6": the player fights Ice and Fire's fire, ice and lightning dragons at the same time, with special attacks. When all three are dead, our adjusted BTW Ender Dragon spawns. Tags: (ran) measured, (read) read from a file or page, (inferred) reasoning, (unknown) not checked.
+
+This is a read-only investigation. No game code was changed. Sources: this repo on `dev` at `72aa6d30` (read), the Ice and Fire CE 1.2.7 Forge jar from Modrinth (read, class and member names and data files only, nothing copied, jar not kept), the public Modrinth and CurseForge pages (read), the MIT Nightmare Mode source in `work/nm-src` (read, owner approved on 2026-12-19, see `docs/NIGHTMARE.md`).
+
+## 1. Verdict
+
+Doable. Recommended shape: **an End fight phase machine in new code, not a new `NightmareStage` value**, with Ice and Fire reached only through the entity registry, NBT and vanilla attribute and event APIs (no compile dependency on it). About 6 draft PRs, the first three need no Ice and Fire jar to test.
+
+## 2. What exists on dev (read)
+
+- `core/nightmare/NightmareStage` has four values (`PRE_HARDMODE` 0, `HARDMODE` 1, `POST_WITHER` 2, `POST_DRAGON` 3). `progress()` indexes arrays: `NightmareRules.MOB_CAP` has 4 entries and the `MobScaling` formulas take 0..3 (Nightmare Mode's own numbers). Inserting a fifth value would shift every number or need a new row in each table.
+- `NightmareStage.of(netherReached, witherSummonedOrEndReached, dragonKilled)` and `NightmareState.stageOf` read `WorldProgressData` (`netherReached`, `witherSummoned`, `endReached`, `dragonDefeated`). `HardcoreSpawn` sets `endReached` on the first End arrival.
+- `NightmareEvents.onDeath` sets `dragonDefeated` when a vanilla `EnderDragon` dies. Ice and Fire dragons are not `EnderDragon` (they extend `TamableAnimal`, see section 4), so this keeps meaning "final dragon dead" with no change.
+- `VanillaEventHooks.onDragonDeath` fires the BTW event `ender_dragon_killed` (achievement "Free the End"). `DragonXp` marks orbs from a dying `EnderDragon` as dragon orbs for the Vessel.
+- Nothing on dev changes the vanilla dragon itself (no class matches in `endgame/`, `mob/`, `worldgen/`). BTW CE only has a dimension-switch grace period on it (read: `docs/vanilla-changes/mobs.md`). Nightmare Mode's dragon changes are still `missing` in `docs/features/nightmare.tsv` (nm042 The Twins, nm114 MEA dragon).
+- Mixins work (`docs/MIXINS.md`, refmap and `verifyMixinJar` ran green), so touching `EndDragonFight` is possible.
+- There is no Ice and Fire reference anywhere in code or data. `docs/DECISIONS.md` only lists it among the MooMods pack mods that have a 1.20.1 Forge build.
+
+## 3. Nightmare Mode's version of this fight (read, MIT source)
+
+NM calls it The Twins: the End is generated with a **second** vanilla dragon (`BiomeEndDecoratorMixin`), the portal and the dragon-defeated flag only happen on the second kill (`EntityDragonMixin`, static `BlockEndPortal.bossDefeated`). Other NM dragon changes: max health 200 times a configurable multiplier, damage per hit capped at `20 + (d - 20) / 6`, body parts take a quarter damage, explosions a third; it charges at the player (breaks obsidian while charging, no knockback taken); it fires a fireball every 25 or 40 ticks with a rider (skeleton 20 percent, invisible creeper 20, dire wolf 10, primed TNT 10, witch 3); nearby endermen become shadow zombies when it dies; arena blocks `specialObsidian` and `cryingObsidian` are immune to its block breaking.
+
+Our idea replaces the "second dragon" with three Ice and Fire dragons first. Decision 1 below covers dropping nm042.
+
+## 4. Ice and Fire facts that matter (CE 1.2.7, read)
+
+- Two forks share mod id `iceandfire`: **Ice and Fire CE** (IAFEnvoy, Modrinth `VpmCsizY`, 1.20.1 Forge, LGPL-3.0, versions up to 1.2.7 of 2026-07-18, requires the libraries Uranus and Jupiter) and the original **Ice and Fire: Dragons** (Alexthe666, CurseForge 264231, LGPL-3.0, last 1.20.1 build 2.1.13 beta 5 of 2024-08-15). Which one the MooMods pack uses is (unknown).
+- Entity ids from the lang file: `iceandfire:fire_dragon`, `iceandfire:ice_dragon`, `iceandfire:lightning_dragon` (the original uses the same names (inferred)). All extend `EntityDragonBase` extends `TamableAnimal`. They are multipart entities with `IafDragonLogic`.
+- Stages 1 to 5 by age; stage 5 is 404 to 500 HP (wiki); stage 4 and 5 normally spawn only in caves.
+- NBT keys seen in the class (read): `Stage`, `AgeTicks`, `AgingDisabled`, `Variant` (colour), `Gender`, `HasHomePosition`, `HomeAreaX/Y/Z`, `Hunger`, `Sleeping`, `Command`, `TamedDragon`, `Flying`, `Hovering`. Public methods: `getDragonStage`, `getAgeInDays/setAgeInDays`, `growDragon`, `updateAttributes`, `isBreathingFire`, `setBreathingFire`, `setFlying`, `setVariant`, `setGender`, `homePos`, `hasHomePosition`.
+- Built-in attacks: air `SCORCH_STREAM`, `HOVER_BLAST`, `TACKLE`; ground `BITE`, `SHAKE_PREY`, `TAIL_WHIP`, `WING_BLAST`, `FIRE`. The lightning dragon marks a lightning target (`setHasLightningTarget`, `setLightningTargetVec`). Per-element damage config: `attackDamageFire/Ice/Lightning`; global `maxHealth`, `griefing`, `canDespawn`, `sleep`, `explosiveBreath`, `dragonFlightSpeedMod`.
+- Data: entity tag `iceandfire:dragon_targets` **contains `minecraft:ender_dragon`, `minecraft:wither` and `minecraft:player`**: a wild dragon hunts the vanilla Ender Dragon, so the two must never coexist. Block tag `iceandfire:dragon_block_break_blacklist` (chests, beacon, spawner) can be extended from our data pack to protect arena blocks (tags merge). Damage types `iceandfire:dragon_fire`, `dragon_ice`, `dragon_lightning`.
+- Events: CE's API is its own event objects (`IafEvents.ON_DRAGON_FIRE_BLOCK`, `ON_DRAGON_DAMAGE_BLOCK`, `ON_GRIEF_BREAK_BLOCK`) on the Uranus bus, not the Forge bus. They need the CE classes at compile time, so **do not use them**. Forge events on the entities (`LivingDeathEvent`, `LivingHurtEvent`, `EntityJoinLevelEvent`, `MobSpawnEvent.FinalizeSpawn`, `LivingChangeTargetEvent`) work on any `LivingEntity`, so they are the integration surface.
+- Licence: LGPL-3.0 for both. We link nothing and bundle nothing; we only call into it by registry id and NBT, and the pack ships the jar as a separate mod, so the licence puts no duty on our MIT code (inferred, not legal advice). No Ice and Fire art or sounds are copied.
+- Not checked (unknown): that a dragon spawned by `EntityType.create` plus NBT behaves in the End void, that its death fires `LivingDeathEvent` once (the class has `DeathStage` and `ModelDead`, so it may linger as a corpse), that an attribute modifier survives `updateAttributes()`, that tags and NBT match the original fork.
+
+## 5. Design
+
+### 5.1 Name and state
+Owner's "stage 6" becomes the **Elemental Trial**, a phase of the End fight. Keep `NightmareStage` as is. New pure class `core/endfight/EndFightPhase`: `NOT_STARTED -> ELEMENTAL -> INTERLUDE -> EMPEROR (vanilla dragon, adjusted) -> DONE`. New saved data `EndFightData` (`btcf_endfight`): phase, which of the three types are dead (kills persist), and the fight tick counter. It does not touch `WorldProgressData`. Pure logic gets JUnit; wiring gets GameTests.
+
+### 5.2 Gate the vanilla dragon
+Vanilla's `EndDragonFight` (inferred from vanilla 1.20.1, Mojang code not read here) spawns the dragon from `findOrCreateDragon` when the arena is loaded, a player is in the End and no dragon is known. Plan: one mixin on that method that cancels it while phase is not `EMPEROR`, plus an invoker to call it when the interlude ends. Fallback without a mixin: cancel `EntityJoinLevelEvent` for `EnderDragon`, but vanilla retries every 1200 ticks and writes the UUID of a dragon that never joined, so the mixin is cleaner.
+End portal, egg, crystals and pillars stay vanilla, so the final dragon fight keeps the crystal-heal mechanic.
+
+### 5.3 Spawn and drive the three dragons (`endfight/elemental/`)
+- Trigger: first tick a player is in the End with phase `NOT_STARTED` and the arena loaded. Spawn the types not yet dead, at three points on a ring (radius 55, y 85 to 105, 120 degrees apart), stage 5, `Stage` and `AgeTicks` from NBT, `AgingDisabled`, `setPersistenceRequired`, home position at the island centre, target the nearest player. Message "The elements are awake" and a title.
+- Health: base value is global in Ice and Fire, so apply a multiplicative attribute modifier per dragon (scaled by player count, default 1.0 for one player) and set health to max. Damage cap per hit like NM (`20 + (d - 20) / 6`) via `LivingHurtEvent`, config-gated.
+- Immunities: each dragon is immune to its own element (Ice and Fire does this itself, read: `isInvulnerableTo` is overridden on the lightning dragon). Players need the matching counters: ice and lightning dragons are hurt by fire, fire dragon by frost or by steel and enchants. Document the matrix in the guide.
+- Leash: dragons that leave a 160 block radius are pulled back; with no player in the End for 3000 ticks the living ones despawn and phase returns to `NOT_STARTED`. Kills persist, wounds do not.
+- Boss bar: one bar per dragon (three `ServerBossEvent` with the element colour), removed on death.
+- Griefing: data-pack additions to the block break blacklist (bedrock, end portal, obsidian pillars are optional); our own scripted attacks never break blocks.
+
+### 5.4 Special attacks (our own, `endfight/elemental/attacks/`)
+Scheduler in pure code (`AttackScheduler`: cooldowns, telegraph length, who may fire, deterministic with a `RandomSource`), execution in Forge wiring. Every attack has a 40 to 60 tick visible telegraph (particles and sound) so it is dodgeable.
+| Attack | Element | What it does | Counter |
+|---|---|---|---|
+| Ember Rain | fire | volley of large fireballs aimed at where the player will be, 3 to 5 | keep moving, take cover |
+| Scorched Ring | fire | ring of fire around the player after a telegraph, 6 seconds | leave the ring |
+| Frost Nova | ice | expanding ring, slowness and freeze ticks on hit | jump over it (ring is flat) |
+| Glacier Spikes | ice | spikes erupt under player positions in a line | sidestep after the telegraph |
+| Chain Lightning | lightning | bolts at marked positions, arc to a second player within 6 blocks | spread out, do not stand in water or on tall metal |
+| Convergence | all three, only while all three live | all three mark the same player, a 5 second wind-up, three beams cross at the spot, huge damage | hide behind an obsidian pillar (they absorb it) |
+| Enrage | the survivors | when one dragon dies the others gain its attack and 20 percent speed; with one left it uses all three elements | kill order is a choice |
+Numbers (damage, radius, cooldown 8 to 14 seconds, Convergence every 45 seconds) are (inferred) first guesses for the balance pass; none are measured.
+
+### 5.5 Interlude and the final dragon
+When the last of the three dies: phase `INTERLUDE` for 200 ticks (storm effect via `BtcfFx`, roar, message, drops shower), then `EMPEROR`: spawn the vanilla dragon through the invoker. The adjusted dragon comes from the Nightmare list: health 200 times a multiplier, damage cap, charge, minion fireballs, shadow zombies on death (nm042, nm114, nm059-style rows). These are a separate PR set owned by the Nightmare thread; this design only needs the phase to read a flag `EndFightData.phase == EMPEROR`. Final death sets `DONE` and the existing `dragonDefeated` flag (no code change there).
+
+### 5.6 Rewards and advancements
+- Elemental drops come from Ice and Fire's own loot tables (scales, blood, hearts, skulls), which feeds the tech-tree thread. Dragon XP of the three goes to the Vessel the same way as the Ender Dragon's (extend `DragonXp.nearDeath` to the three types) (decision 5).
+- New advancements in the End Game tab, fired through `BtcfAdvancementApi.fire`: `elemental_dragon_killed` (fact `element`), `elemental_trio_slain`, `convergence_survived`, `elemental_no_death`. `tools/gen_advancements.py` builds advancements from `data/achievements.json` only (150 BTW entries), so it needs an `extras` list input first.
+
+### 5.7 Config
+`endfight.elemental.enabled` (default false), `endfight.elemental.healthMultiplier` (1.0), `endfight.elemental.perPlayerScale` (0.5), `endfight.elemental.damageCap` (true), `endfight.elemental.convergence` (true), `endfight.elemental.requireIceAndFire` (see decision 3).
+
+## 6. Code changes by PR (all in new packages unless noted)
+
+| # | PR | Touches | Test |
+|---|---|---|---|
+| 1 | Phase machine, saved data, config, `EndFightPhase`, `AttackScheduler` | new `core/endfight/`, new `endfight/EndFightData`, one line in `BtcfConfig` | JUnit |
+| 2 | Vanilla dragon gate (mixin on `EndDragonFight`, invoker, interlude, hand-off flag) | new `mixin/EndDragonFightMixin`, entry in `btcf.mixins.json` | GameTest: vanilla dragon absent until phase `EMPEROR`; reaches `EMPEROR` |
+| 3 | Elemental controller with stand-in entities (registry id to adapter map, tests use vanilla mobs as stand-ins), kill tracking, leash, boss bars, persistence | new `endfight/elemental/` | GameTest with stand-ins: three spawn, kills persist, despawn on empty End |
+| 4 | Ice and Fire adapter: spawn by id, NBT, attribute modifier, home, target, damage cap, immunities | new `endfight/iaf/` | GameTest only if the jar is on the run classpath (see 7); else needs-playtest |
+| 5 | Attacks (table in 5.4) with `BtcfFx` effects | new `endfight/elemental/attacks/` | JUnit scheduler; GameTest per attack on a stand-in target |
+| 6 | Advancements, lang, `DragonXp` extension, docs, `STATE.md` | `tools/gen_advancements.py`, `DragonXp` | existing wiring tests |
+No edits to `nightmare/` or `core/nightmare/` are needed. The only shared files touched are `BtcfConfig`, `btcf.mixins.json`, the lang file and `gen_advancements.py` (union-merge the lang file as in the notes).
+
+## 7. Testing without a human
+- Stand-in adapters (PR 3) let GameTests cover everything except Ice and Fire's own AI.
+- Optional runtime check: add the CE jar plus Uranus and Jupiter as a `runtimeOnly` Modrinth dependency in a separate run configuration. (unknown) whether the headless GameTest server boots with it (JEI needed another library last time). Results of the real fight are `needs-playtest` either way.
+- Feature rows stay `needs-playtest` until the owner plays it.
+
+## 8. Open decisions (recommendation first)
+1. **Drop NM's "Twins" (nm042, two vanilla dragons) in favour of this fight?** Recommend yes: keep one adjusted vanilla dragon as the finale, drop the second one.
+2. **Stage naming.** Recommend: Elemental Trial as an End fight phase, `NightmareStage` unchanged (4 values keep NM's numbers). Alternative: add a real fifth world stage, which forces a new column in every mob table.
+3. **If Ice and Fire is missing:** recommend the trial is skipped and the vanilla dragon spawns as today (so the mod works alone). Alternative: ship three simple own flying mobs as stand-ins (large extra work).
+4. **Which fork:** recommend target CE 1.2.7 first (on Modrinth, actively maintained, libraries Uranus and Jupiter), keep the code on registry ids and NBT so the original 2.1.13 also works if its ids match (unverified). Needs the owner to say which one the pack ships.
+5. **XP and loot:** recommend the three dragons' XP goes to the Vessel like the Ender Dragon's, loot stays Ice and Fire's.
+6. **Multiplayer scaling:** recommend per-player health scale 0.5; owner may want solo-only tuning.
+7. **Anti-cheese:** recommend leash plus "wounds reset, kills persist"; owner may prefer all-or-nothing.
+8. **May we read the Ice and Fire source** (LGPL, public) for exact AI and NBT behaviour? `CLAUDE.md` says never read another repo; this investigation read only the published jar's member names and data files. Reading source needs the owner's yes, like the Nightmare Mode source had.
+
+## 9. Not done and risks
+- No code, no test, no jar run. Everything about the live behaviour of Ice and Fire dragons in the End void is (unknown) until PR 4's spike.
+- The mixin target name in `EndDragonFight` is from memory of vanilla (inferred) and must be confirmed with the Mojang-named dev jar when PR 2 starts.
+- Dragon corpse and death-event behaviour could force tracking by `DeathStage` instead of `LivingDeathEvent`.
+- The Ice and Fire CE 1.2.x line moves fast (four releases in 2026); pin a tested version in `docs/DECISIONS.md` when PR 4 lands.
