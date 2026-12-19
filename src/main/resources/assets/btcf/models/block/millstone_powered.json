@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "btcf:block/millstone_top_powered",
+    "bottom": "btcf:block/millstone_bottom_powered",
+    "side": "btcf:block/millstone_powered",
+    "particle": "btcf:block/millstone"
+  }
+}

@@ -1,7 +1,28 @@
 {
- "variants": {
-  "": {
-   "model": "btcf:block/turntable"
+  "variants": {
+    "powered=false,setting=0": {
+      "model": "btcf:block/turntable"
+    },
+    "powered=false,setting=1": {
+      "model": "btcf:block/turntable"
+    },
+    "powered=false,setting=2": {
+      "model": "btcf:block/turntable"
+    },
+    "powered=false,setting=3": {
+      "model": "btcf:block/turntable"
+    },
+    "powered=true,setting=0": {
+      "model": "btcf:block/turntable"
+    },
+    "powered=true,setting=1": {
+      "model": "btcf:block/turntable"
+    },
+    "powered=true,setting=2": {
+      "model": "btcf:block/turntable"
+    },
+    "powered=true,setting=3": {
+      "model": "btcf:block/turntable"
+    }
   }
- }
 }
