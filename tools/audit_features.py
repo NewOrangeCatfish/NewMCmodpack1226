@@ -156,8 +156,10 @@ VANILLA_SAME = {"Stone", "Ice", "Nether Portal", "Cobblestone", "Mossy Cobblesto
                 "Chiseled Deepslate Bricks", "Blackstone", "Natural Ice"}
 # BTW strata blocks that vanilla 1.20.1 has (the recipes already use them, tools/recipes/idmap.py MID_STRATA_TO_DEEPSLATE)
 VANILLA_EQUIV = {"Cobblestone Stairs", "Stone Brick Stairs", "Cobbled Deepslate Stairs", "Deepslate Brick Stairs",
-                 "Deepslate Stairs", "Deepslate Wall"}
+                 "Deepslate Stairs", "Deepslate Wall", "Infested Deepslate"}
 UMBRELLA = {"Moulding And Decorative", "Siding And Corner"}
+LEGACY_NOTE = ("skip: legacy-world conversion. BTW kept its old block and item ids only so that worlds from older BTW versions load; "
+               "a new 1.20.1 mod has no such worlds, and the current versions of these things are ported")
 
 
 def drop_rule_ported(name):
@@ -342,7 +344,9 @@ def audit_blocks():
         owner = owner_for(disp, group, section)
         new, note, found = "missing", "", False
         cands = [b for v in display_variants(disp, section) for b in disp_blocks.get(norm(v), [])]
-        if disp in UMBRELLA:
+        if disp.startswith("Old ") and not cands:
+            new, note, found = "skip", LEGACY_NOTE, True
+        elif disp in UMBRELLA:
             new, note, found = "ported-differently", "umbrella lang name of a metadata block; each part has its own row", True
         elif disp in VANILLA_EQUIV:
             new, note, found = "ported-differently", "vanilla 1.20.1 block (deepslate or stone family) is used instead", True
@@ -381,7 +385,9 @@ def audit_items():
         owner = owner_for(disp, group, section)
         new, note = "missing", "no item registered"
         cands = disp_items.get(norm(disp), [])
-        if cands:
+        if disp.startswith("Old ") and not cands:
+            new, note = "skip", LEGACY_NOTE
+        elif cands:
             s = worst([item_status(i) for i in cands])
             new, note = s
         else:
@@ -475,6 +481,9 @@ def audit_registry_blocks():
         if field in rec_b or field in ext_blocks or field in skipped_bw or field in merged_bw:
             new, note, _ = record_block_status(field)
             owner = owner_for(snake(field), "", "")
+        elif typ.endswith("class_200"):
+            new, note = "ported-differently", "step sound: one SoundType per BTW sound folder (BtcfSounds, sounds.json, sound events block.<dir>.break/step/place)"
+            owner = "blocks"
         elif typ.endswith("class_63") or typ.endswith("class_143") or typ.endswith("class_197[]") or typ == "boolean[]":
             new, note = "ported-differently", "material, step sound or array: folded into the block spec (stats, sound, tool tier)"
             owner = "blocks"
@@ -515,6 +524,8 @@ def audit_registry_achievements():
 
 # class rules: (package regex, class regex) -> (status, owner, note); first match wins
 CLASS_RULES = [
+    (r"^btw\.(block|item)\.(blocks|items|blockitems)\.legacy", r".", "skip", "vanilla-changes", "legacy-world conversion: " + "kept by BTW only to load worlds of older versions, a new mod has none"),
+    (r"^btw\.block\.blocks$", r"^Old", "skip", "vanilla-changes", "legacy-world conversion: kept by BTW only to load worlds of older versions, a new mod has none"),
     (r"^btw\.crafting\.(manager|recipe)", r".", "done", "machines", "recipe types, serializers and lookup API (PR 18 and follow-ups)"),
     (r"^btw\.world\.feature\.trees", r".", "wip", "worldgen", "tree growers: not ported, vanilla trees"),
     (r"^btw\.world", r".", "wip", "worldgen", "strata and ore generation ported (WorldgenGameTests); rest not"),
@@ -539,6 +550,21 @@ CLASS_RULES = [
 # BTW tile entity and container classes whose counterpart exists under another name: BTW class -> (our class, owner).
 # Status is needs-playtest when "class <ours>" is in src/main/java (the owner thread has GameTests), otherwise the rule is skipped.
 PORTED_AS = {
+    "btw.block.blocks.SnowCoverBlock": ("SnowRework", "blocks", "ported-differently", "vanilla snow layers with a mixin (SnowLayerBlockMixin): melts one layer at a time, piles up to 8 layers with the steepness limit; deep snow slows, shovel peels a layer (SnowEvents). Collision boxes on resting ground cover and fire spread are not ported"),
+    "btw.block.blocks.GourdBlock": ("GourdBlock", "blocks"),
+    "btw.block.blocks.MelonBlock": ("MelonFall", "blocks", "ported-differently", "the vanilla melon block falls through MelonFall (events) and a FallingBlockEntity mixin runs the gourd landing rule; arrows burst it (GourdEvents)"),
+    "btw.block.blocks.MyceliumBlock": ("GrassSpread", "blocks", "ported-differently", "SpreadingSnowyDirtBlockMixin: mycelium spreads onto loose dirt as btcf:sparse_mycelium. Grazing and the hoe on sparse mycelium are not ported"),
+    "btw.block.blocks.FlowerBlock": ("FallingBlockEntityMixin", "blocks", "ported-differently", "flowers are crushed by falling blocks (mixin); pigs and cows already graze them (mobs thread)"),
+    "btw.block.blocks.StairsBlockBase": ("BtcfBlocks", "blocks", "ported-differently", "vanilla StairBlock shapes and placement replace BTW's collision code; stair drops are in the loot tables"),
+    "btw.block.blocks.BlackStoneStairsBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla stairs"),
+    "btw.block.blocks.BrickStairsBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla stairs"),
+    "btw.block.blocks.NetherBrickStairsBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla stairs"),
+    "btw.block.blocks.SandstoneStairsBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla stairs"),
+    "btw.block.blocks.WoodSlabBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla SlabBlock shapes; BTW's hardness, wrong-tool sawdust and burn time come from the spec and loot tables (gen_drops WOOD_PART_SAWDUST)"),
+    "btw.block.blocks.WallBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla WallBlock connections replace BTW's wall box code"),
+    "btw.block.blocks.FenceBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla FenceBlock connections replace BTW's fence model code"),
+    "btw.block.blocks.FenceBlockWood": ("BtcfBlocks", "blocks", "ported-differently", "vanilla FenceBlock"),
+    "btw.block.blocks.PaneBlock": ("BtcfBlocks", "blocks", "ported-differently", "vanilla IronBarsBlock/pane connections replace BTW's pane box code"),
     "btw.block.blocks.OreChunkBlock": ("OreChunkBlock", "orechunk"),
     "btw.block.blocks.OreChunkBlockIron": ("OreChunkBlock", "orechunk"),
     "btw.block.blocks.OreChunkBlockGold": ("OreChunkBlock", "orechunk"),

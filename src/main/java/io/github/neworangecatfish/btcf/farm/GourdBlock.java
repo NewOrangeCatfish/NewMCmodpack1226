@@ -11,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -38,15 +37,10 @@ public class GourdBlock extends FallingBlock {
     }
 
     public GourdBlock(Properties props, Supplier<Item> burstItem, int burstCount) {
-        this(props, burstItem, burstCount, PUMPKIN_DAMAGE);
-    }
-
-    public GourdBlock(Properties props, Supplier<Item> burstItem, int burstCount,
-            net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> damageType) {
         super(props);
         this.burstItem = burstItem;
         this.burstCount = burstCount;
-        this.damageType = damageType;
+        this.damageType = PUMPKIN_DAMAGE;
     }
 
     /** Chance out of 10 that a gourd bursts after falling this far (pure rule, JUnit tested). */
@@ -57,12 +51,21 @@ public class GourdBlock extends FallingBlock {
     @Override
     public void onLand(Level level, BlockPos pos, BlockState state, BlockState replaced, FallingBlockEntity entity) {
         if (level.isClientSide) return;
-        float fall = entity.fallDistance;
+        boolean water = replaced.getFluidState().is(net.minecraft.tags.FluidTags.WATER);
+        landed(level, pos, entity.fallDistance, damageType, burstItem.get(), burstCount, water);
+    }
+
+    /**
+     * The landing rule shared by gourds and the vanilla melon: things under the block take 1 damage after a fall over 1 block,
+     * and the block bursts into {@code count} of the item with chance floor(fall - 5) in 10, never into water.
+     */
+    public static void landed(Level level, BlockPos pos, float fall,
+            net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> damageType, Item item, int count, boolean water) {
+        if (level.isClientSide) return;
         crush(level, pos, fall, damageType);
-        FluidState fluid = replaced.getFluidState();
-        boolean water = fluid.is(net.minecraft.tags.FluidTags.WATER) || level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER);
+        water = water || level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER);
         if (!water && level.random.nextInt(10) < burstChanceTenths(fall)) {
-            burst(level, pos);
+            burst(level, pos, item, count);
         } else {
             level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F);
         }

@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:stairs",
+    "btcf:saw",
+    "btcf:lens",
+    "btcf:light_block",
+    "btcf:companion_cube",
+    {
+      "id": "btcf:platform",
+      "required": false
+    },
+    {
+      "id": "btcf:soulforge",
+      "required": false
+    },
+    {
+      "id": "btcf:unfired_clay",
+      "required": false
+    },
+    {
+      "id": "btcf:nether_sludge_block",
+      "required": false
+    }
+  ]
+}

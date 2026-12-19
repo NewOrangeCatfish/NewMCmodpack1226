@@ -1,0 +1,35 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:egg",
+    "minecraft:snowball",
+    "minecraft:arrow",
+    "minecraft:spectral_arrow",
+    "minecraft:tipped_arrow",
+    "minecraft:splash_potion",
+    "minecraft:lingering_potion",
+    "minecraft:experience_bottle",
+    "minecraft:fire_charge",
+    "minecraft:ender_pearl",
+    {
+      "id": "btcf:soul_urn",
+      "required": false
+    },
+    {
+      "id": "btcf:dynamite",
+      "required": false
+    },
+    {
+      "id": "btcf:broadhead_arrow",
+      "required": false
+    },
+    {
+      "id": "btcf:rotten_arrow",
+      "required": false
+    },
+    {
+      "id": "btcf:nether_sludge",
+      "required": false
+    }
+  ]
+}
