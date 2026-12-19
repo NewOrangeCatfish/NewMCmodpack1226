@@ -256,4 +256,67 @@ public class VanillaChangesGameTests {
         h.assertTrue(net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentCost(rnd, 2, 30, new ItemStack(Items.BOW)) == 0, "bows cannot be enchanted at the table");
         h.succeed();
     }
+
+    // ---- round 5b: log chewing ----
+
+    private static net.minecraft.world.entity.player.Player chewPlayer(GameTestHelper h, ItemStack tool) {
+        var player = h.makeMockPlayer();
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, tool);
+        return player;
+    }
+
+    private static boolean breakWith(GameTestHelper h, net.minecraft.core.BlockPos rel, ItemStack tool) {
+        var player = chewPlayer(h, tool);
+        var pos = h.absolutePos(rel);
+        var ev = new net.minecraftforge.event.level.BlockEvent.BreakEvent(h.getLevel(), pos, h.getLevel().getBlockState(pos), player);
+        io.github.neworangecatfish.btcf.log.LogChewing.onBreak(ev);
+        return ev.isCanceled();
+    }
+
+    @GameTest(template = "empty")
+    public static void logsHitWithoutAnAxeBecomeChewedLogs(GameTestHelper h) {
+        var rel = new net.minecraft.core.BlockPos(1, 1, 1);
+        h.setBlock(rel, net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState().setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, net.minecraft.core.Direction.Axis.X));
+        h.assertTrue(breakWith(h, rel, ItemStack.EMPTY), "breaking a log by hand is cancelled");
+        var s = h.getBlockState(rel);
+        h.assertTrue(s.getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("oak_chewed_log"), "it is a chewed oak log now");
+        h.assertTrue(s.getValue(io.github.neworangecatfish.btcf.log.ChewedLogBlock.AXIS) == net.minecraft.core.Direction.Axis.X && s.getValue(io.github.neworangecatfish.btcf.log.ChewedLogBlock.DAMAGE) == 0, "axis kept, damage 0");
+        var drops = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(rel)).inflate(2));
+        h.assertTrue(drops.stream().anyMatch(d -> d.getItem().getItem() == btcf("oak_bark")), "a bark was ejected");
+        h.setBlock(new net.minecraft.core.BlockPos(2, 1, 1), net.minecraft.world.level.block.Blocks.BIRCH_LOG);
+        h.assertTrue(!breakWith(h, new net.minecraft.core.BlockPos(2, 1, 1), new ItemStack(Items.IRON_AXE)), "an axe fells the log normally");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void chewedLogLosesOneStepPerBreakAndEndsAsSpike(GameTestHelper h) {
+        var rel = new net.minecraft.core.BlockPos(1, 1, 1);
+        var chewed = io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("spruce_chewed_log");
+        h.setBlock(rel, chewed.defaultBlockState());
+        h.setBlock(rel.below(), net.minecraft.world.level.block.Blocks.SPRUCE_LOG); // joined below, open above
+        for (int step = 1; step <= 3; step++) {
+            h.assertTrue(breakWith(h, rel, ItemStack.EMPTY), "chewed log break is converted");
+            if (step < 3) {
+                h.assertTrue(h.getBlockState(rel).getValue(io.github.neworangecatfish.btcf.log.ChewedLogBlock.DAMAGE) == step, "damage " + step);
+            }
+        }
+        var s = h.getBlockState(rel);
+        h.assertTrue(s.getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("spruce_log_spike"), "damage 3 with one open end is a spike, got " + s.getBlock());
+        h.assertTrue(s.getValue(io.github.neworangecatfish.btcf.log.LogSpikeBlock.FACING) == net.minecraft.core.Direction.UP, "spike points at the open end");
+        h.assertTrue(breakWith(h, rel, ItemStack.EMPTY) && h.getBlockState(rel).isAir(), "the spike breaks into saw dust");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void workStumpFinishesWithAnIronChisel(GameTestHelper h) {
+        var rel = new net.minecraft.core.BlockPos(1, 1, 1);
+        var stump = io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("work_stump");
+        h.setBlock(rel, stump.defaultBlockState().setValue(io.github.neworangecatfish.btcf.log.WorkStumpBlock.FINISHED, false));
+        h.assertTrue(breakWith(h, rel, new ItemStack(btcf("iron_chisel"))), "chisel break is converted");
+        h.assertTrue(h.getBlockState(rel).getValue(io.github.neworangecatfish.btcf.log.WorkStumpBlock.FINISHED), "iron chisel finishes the work stump");
+        h.assertTrue(breakWith(h, rel, ItemStack.EMPTY), "hand break is converted");
+        var s = h.getBlockState(rel);
+        h.assertTrue(s.getBlock() == io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("oak_chewed_log") && s.getValue(io.github.neworangecatfish.btcf.log.ChewedLogBlock.STUMP), "a finished stump broken by hand is a chewed stump");
+        h.succeed();
+    }
 }
