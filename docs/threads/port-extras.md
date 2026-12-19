@@ -28,3 +28,8 @@ Adding tests moves the other tests to new places in the GameTest grid, and tests
 - **Soul**: a soul urn hitting a Groth below full height makes it full height and fires `fertilize_nether_plant` (`UrnEntity.onHit` calls `NetherGrothBlock.fertilizeWithSoul`).
 - Not ported: the townaura particles. Seeds and mushrooms destroyed: BTW checked item class `class_1065` which I took for seeds (inferred).
 - Tests (ran): 7 GameTests in `GrothGameTests`, 2 JUnit in `GrothRulesTest`; 283 JUnit and 464 GameTests passed.
+
+## Pumpkin damage message and toss_the_milk (2026-12-19)
+- **Gourd fall damage** (`GourdBlock.crush`): a pumpkin that falls more than a block now hurts with damage type `btcf:pumpkin` ("took wearing a pumpkin a bit too far") instead of the vanilla falling-block source, same 1 damage. The melon type `btcf:melon` exists in the constructor and `crush`, but a melon does not fall (the melon is the vanilla block, a falling melon needs a mixin: cooking thread). Test `aFallingGourdHurtsWithItsOwnDeathMessage`. (ran)
+- **toss_the_milk** (`villager/LooseMilk`, called every tick from `BtcfVillager.customServerAiStep`): a living villager eats dropped milk buckets (items whose crafting remainder is the empty bucket, no pickup delay) within 1 block, tosses an empty bucket the way it looks, plays effect 2265 (client effect existed) and fires the event for players within 16 blocks (radius inferred). Test `aVillagerEatsLooseMilkAndTossesTheBucketBack`. (read: patched VillagerEntity.checkForLooseMilk)
+- **power_cake** was already hooked on dev.

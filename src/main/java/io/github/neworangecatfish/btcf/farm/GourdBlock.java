@@ -26,11 +26,27 @@ public class GourdBlock extends FallingBlock {
     public static final double ARROW_SPEED_SQUARED_TO_EXPLODE = 1.1;
     private final Supplier<Item> burstItem;
     private final int burstCount;
+    private final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> damageType;
+
+    /** BTW damage sources fcPumpkin ("took wearing a pumpkin a bit too far") and fcMelon ("was smothered in melons"). */
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> PUMPKIN_DAMAGE = damageKey("pumpkin");
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> MELON_DAMAGE = damageKey("melon");
+
+    private static net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> damageKey(String path) {
+        return net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE,
+                new net.minecraft.resources.ResourceLocation(io.github.neworangecatfish.btcf.BtcfInfo.MOD_ID, path));
+    }
 
     public GourdBlock(Properties props, Supplier<Item> burstItem, int burstCount) {
+        this(props, burstItem, burstCount, PUMPKIN_DAMAGE);
+    }
+
+    public GourdBlock(Properties props, Supplier<Item> burstItem, int burstCount,
+            net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> damageType) {
         super(props);
         this.burstItem = burstItem;
         this.burstCount = burstCount;
+        this.damageType = damageType;
     }
 
     /** Chance out of 10 that a gourd bursts after falling this far (pure rule, JUnit tested). */
@@ -42,18 +58,22 @@ public class GourdBlock extends FallingBlock {
     public void onLand(Level level, BlockPos pos, BlockState state, BlockState replaced, FallingBlockEntity entity) {
         if (level.isClientSide) return;
         float fall = entity.fallDistance;
-        int dmg = (int) Math.floor(fall - 1.0F);
-        if (dmg > 0) {
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos))) {
-                e.hurt(level.damageSources().fallingBlock(entity), 1.0F);
-            }
-        }
+        crush(level, pos, fall, damageType);
         FluidState fluid = replaced.getFluidState();
         boolean water = fluid.is(net.minecraft.tags.FluidTags.WATER) || level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER);
         if (!water && level.random.nextInt(10) < burstChanceTenths(fall)) {
             burst(level, pos);
         } else {
             level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F);
+        }
+    }
+
+    /** A gourd that fell more than a block hurts (1) every living thing in the cell it lands in, with its own death message. */
+    public static void crush(Level level, BlockPos pos, float fallDistance,
+            net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> type) {
+        if ((int) Math.floor(fallDistance - 1.0F) <= 0) return;
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos))) {
+            e.hurt(io.github.neworangecatfish.btcf.groth.GrothDamage.source(level, type), 1.0F);
         }
     }
 
