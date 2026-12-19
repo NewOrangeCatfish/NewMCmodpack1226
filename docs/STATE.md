@@ -213,3 +213,6 @@ Buckets follow-up (recipes thread, 2026-12-19): sneak + right click with an empt
 ## Automation gaps (gaps-m4 thread, 2026-12-19)
 
 M4 missing classes 60 to 0 (PR 63, 68, 76, 77, 85, 95, 106 on dev): hamper, wicker basket, bark boxes, loom, screw pump, mining charge, piston shovel (`PistonEvent.Pre`), `piston_pack` and `piston_shovel` advancement hooks, vase, broadhead and rotten arrow dispensers, crafted sounds, hopper filter size classes (`HopperFilters`, `tools/gen_hopper_filters.py`). 456 GameTests and 276 JUnit passed on the last run (ran). Not seen in a client. Open: stake string, spike and lightning rod shapes, placed shaft, companion cube slab/saw, ore chunk drops from mining charges, advancement hooks owned by other threads. Details and (inferred) notes: `docs/threads/gaps-m4.md`.
+
+Round 7 (cooking thread): stump leftovers merged (PR 103: work stump per wood, charred stump, fire spread, hitboxes follow joins). Review for client/server separation: new `SideSeparationTest` (constant-pool scan of all classes, mixin client list, client-only event subscribers) passes on dev, packets and mixin lists read ok, no data errors in the GameTest server log. Real production server boot not done (EULA). (ran)
+
