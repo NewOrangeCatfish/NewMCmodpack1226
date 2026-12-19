@@ -2,7 +2,6 @@ package io.github.neworangecatfish.btcf.gametest;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.cement.CementBlock;
-import io.github.neworangecatfish.btcf.fluid.BtcfFluids;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import io.github.neworangecatfish.btcf.registry.BtcfItems;
 import net.minecraft.core.BlockPos;
@@ -76,29 +75,16 @@ public class FluidGameTests {
                 .thenSucceed();
     }
 
-    /** Pouring chocolate milk makes the fluid; the bucket becomes empty. */
+    /** Pouring chocolate milk makes a puddle (BTW ChocolateMilkBlock); the bucket becomes empty. */
     @GameTest(batch = "fluids", template = ARENA)
-    public static void chocolateMilkBucketPoursFluid(GameTestHelper h) {
+    public static void chocolateMilkBucketPoursPuddle(GameTestHelper h) {
         BlockPos floor = new BlockPos(2, 1, 2);
         h.setBlock(floor, Blocks.STONE);
         Player p = h.makeMockPlayer();
         use(h, p, new ItemStack(BtcfItems.get("milk_chocolate_bucket")), floor);
-        h.assertTrue(h.getLevel().getFluidState(h.absolutePos(floor.above())).getType() == BtcfFluids.CHOCOLATE_MILK_SOURCE.get(),
-                "chocolate milk source placed");
+        h.assertTrue(h.getLevel().getBlockState(h.absolutePos(floor.above())).is(BtcfBlocks.get("chocolate_milk_fluid")),
+                "chocolate milk puddle placed");
         h.assertTrue(p.getItemInHand(InteractionHand.MAIN_HAND).is(Items.BUCKET), "an empty bucket is left");
         h.succeed();
-    }
-
-    /** Milk fluid blocks exist for the mobs thread (cow squirting, dispensers) and flow. */
-    @GameTest(batch = "fluids", template = ARENA, timeoutTicks = 100)
-    public static void milkFluidFlows(GameTestHelper h) {
-        BlockPos at = new BlockPos(2, 1, 2);
-        h.setBlock(new BlockPos(2, 0, 2), Blocks.STONE);
-        h.getLevel().setBlock(h.absolutePos(at), BtcfFluids.MILK_SOURCE.get().defaultFluidState().createLegacyBlock(), 3);
-        h.startSequence()
-                .thenWaitUntil(() -> h.assertTrue(
-                        h.getLevel().getFluidState(h.absolutePos(at.east())).getType() == BtcfFluids.MILK_FLOWING.get(),
-                        "milk flows to the side"))
-                .thenSucceed();
     }
 }

@@ -151,6 +151,12 @@
    "level": null,
    "wrongToolDrops": true
   },
+  "minecraft:netherrack": {
+   "hardness": 0.6,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": false
+  },
   "minecraft:oak_fence_gate": {
    "hardness": 1.5,
    "resistance": null,

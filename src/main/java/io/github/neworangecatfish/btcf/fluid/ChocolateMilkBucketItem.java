@@ -18,7 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * BTW chocolate milk bucket (BucketItemMilkChocolate, read): used on a block it pours chocolate milk there, used in the
+ * BTW chocolate milk bucket (BucketItemMilkChocolate, read): used on a block it pours a chocolate milk puddle there, used in the
  * air it is drunk (hunger 9 and 0.25 saturation like BTW's constructor, which clears all status effects) and leaves an
  * empty bucket. Drinking is refused while the Hunger effect is active (food rule, {@link FoodRules#refusesToConsume}).
  */
@@ -36,7 +36,7 @@ public class ChocolateMilkBucketItem extends Item {
         BlockState at = level.getBlockState(target);
         if (!at.isAir() && !at.canBeReplaced()) return InteractionResult.PASS;
         if (!level.isClientSide) {
-            level.setBlock(target, BtcfFluids.CHOCOLATE_MILK_SOURCE.get().defaultFluidState().createLegacyBlock(), 11);
+            level.setBlock(target, io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("chocolate_milk_fluid").defaultBlockState(), 11);
             level.playSound(null, target, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
             Player player = ctx.getPlayer();
             if (player != null && !player.getAbilities().instabuild) {
