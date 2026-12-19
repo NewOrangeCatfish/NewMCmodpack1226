@@ -144,9 +144,23 @@ public class DynamiteEntity extends Entity implements ItemSupplier {
             for (int dx = -2; dx <= 2; dx++) for (int dy = 0; dy <= 4; dy++) for (int dz = -2; dz <= 2; dz++) {
                 BlockPos p = c.offset(dx, dy, dz);
                 if (waterAround(level, p) && level.getRandom().nextInt(REDNECK_FISH_CHANCE) == 0) {
-                    level.addFreshEntity(new ItemEntity(level, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, new ItemStack(Items.COD)));
+                    level.addFreshEntity(new ItemEntity(level, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, redneckFish(level)));
+                    // BTW fires RedneckFishingEvent for players within 16 blocks of the blast, once per fish
+                    if (level instanceof net.minecraft.server.level.ServerLevel sl) {
+                        io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.fireNear(sl, c, 16.0, "redneck_fishing", java.util.Map.of());
+                    }
                 }
             }
+        }
+
+        /** BTW spawnRedneckFish: raw fish, but in modes with ShouldRedneckFishingBurnFish 3 of 4 are burned meat. */
+        static ItemStack redneckFish(Level level) {
+            boolean burn = level.getServer() != null
+                    && io.github.neworangecatfish.btcf.difficulty.DifficultyData.current(level.getServer()).getBool("ShouldRedneckFishingBurnFish");
+            if (burn && level.getRandom().nextFloat() < 0.75F) {
+                return new ItemStack(io.github.neworangecatfish.btcf.registry.BtcfItems.get("burned_meat"));
+            }
+            return new ItemStack(Items.COD);
         }
 
         /** BTW isValidBlockForRedneckFishing: the 3 by 2 by 3 box below and around is all water. */
@@ -156,6 +170,11 @@ public class DynamiteEntity extends Entity implements ItemSupplier {
             }
             return true;
         }
+    }
+
+    /** The fishing trick of a blast centred in water (also called by the tests). */
+    public static void redneckFishing(Level level, BlockPos centre) {
+        ServerLevelHelper.redneckFishing(level, centre);
     }
 
     public static Item item() {
