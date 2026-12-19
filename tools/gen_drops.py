@@ -165,3 +165,19 @@ HYDRATED = {
     "planter_with_soil": ("planter_top_dry", "planter_top_wet", "planter", "planter"),
     "planter_soil_fertilized": ("planter_top_dry_fertilized", "planter_top_wet_fertilized", "planter", "planter"),
 }
+
+
+# placed stone clusters (BTW PlacedStoneBlock): block -> piece item. Up to four pieces, one per corner of the cell.
+PLACED_STONES = {"upper_strata_placed_stone": "stone_piece", "deep_strata_placed_stone": "deep_strata_stone_piece",
+                 "white_stone_placed_stone": "white_stone"}
+# corner order = BTW mask bit 0..3: sw (x<.5, z>.5), se (x>.5, z>.5), ne (x>.5, z<.5), nw (x<.5, z<.5)
+PLACED_STONE_CORNERS = ["sw", "se", "ne", "nw"]
+# BTW PlacedStoneBlock.models: three variants chosen by position, one box per corner (fractions of a block)
+PLACED_STONE_MODELS = [
+    [(0.0625, 0, 0.5625, 0.4375, 0.1875, 0.9375), (0.5625, 0, 0.5625, 0.9375, 0.125, 0.9375),
+     (0.5625, 0, 0.0625, 0.9375, 0.1875, 0.4375), (0.0625, 0, 0.0625, 0.4375, 0.125, 0.4375)],
+    [(0.0625, 0, 0.5625, 0.5, 0.1875, 0.9375), (0.625, 0, 0.5625, 0.9375, 0.125, 0.9375),
+     (0.4375, 0, 0.0625, 0.9375, 0.1875, 0.4375), (0.0625, 0, 0.0625, 0.3125, 0.125, 0.4375)],
+    [(0.0625, 0, 0.5625, 0.4375, 0.125, 0.9375), (0.5625, 0, 0.5, 0.9375, 0.1875, 0.9375),
+     (0.5625, 0, 0.0625, 0.9375, 0.125, 0.375), (0.0625, 0, 0.0625, 0.4375, 0.1875, 0.4375)],
+]

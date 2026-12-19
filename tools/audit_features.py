@@ -86,6 +86,12 @@ skipped_bw = {s["bw"]: s["reason"] for s in spec_b.get("skipped_vanilla_override
 merged_bw = {s["bw"]: s["reason"] for s in spec_b.get("merged_double_slabs", [])}
 dropped_bw = set(spec_b.get("dropped_records_decision_4", []))
 items_by_name = {i["name"]: i for i in spec_i["items"]}
+# items other threads register in Java ({@code ITEMS.register("name", ...)}); the spec does not list them
+JAVA_ITEMS = set()
+for _root, _d, _fs in os.walk(os.path.join(ROOT, "src", "main", "java")):
+    for _f in _fs:
+        if _f.endswith(".java"):
+            JAVA_ITEMS.update(re.findall(r'ITEMS\.register\("([a-z0-9_]+)"', open(os.path.join(_root, _f), encoding="utf8").read()))
 items_by_bw = defaultdict(list)
 for i in spec_i["items"]:
     if i.get("bw"):
@@ -120,7 +126,7 @@ for n, r in rec_i.items():
         tk_to_irecs[tk].append(n)
 
 SPECIAL_DROPS = {"dropComponentItemsOnBadBreak", "explode", "dropSeeds", "convertBlock", "getTorchStack"}
-GENERIC_ITEM_CLASSES = {"class_1069", "FoodItem", "PlaceAsBlockItem", "SoupItem", "SeedItem", "MushroomItem", "FoulFoodItem",
+GENERIC_ITEM_CLASSES = {"StoneBrickItem", "WhiteStoneBrickItem", "class_1069", "FoodItem", "PlaceAsBlockItem", "SoupItem", "SeedItem", "MushroomItem", "FoulFoodItem",
                         "RawWolfChopItem", "CookedWolfChopItem", "PickaxeItemSteel", "ShovelItemSteel", "HoeItemSteel",
                         "SwordItemSteel", "BattleAxeItem",
                         # plain materials: the BTW classes only set the name and texture (read)
@@ -431,7 +437,7 @@ def audit_achievements():
                 ids = [i for i in cond.get("items", [])] + [i for i in cond.get("item", [])] if isinstance(cond.get("item"), list) else cond.get("items", [])
                 names = [x.split(":")[-1] for x in cond.get("items", [])] + ([cond["item"].split(":")[-1]] if isinstance(cond.get("item"), str) else [])
                 tags_ok = True
-                if names and not all(n in items_by_name or n in blocks_by_name or n in ext_block_ids or
+                if names and not all(n in items_by_name or n in JAVA_ITEMS or n in blocks_by_name or n in ext_block_ids or
                                      n in {e["id"] for e in ext["items"]} or re.match(r"[a-z_]+$", n) and ("minecraft:" in json.dumps(cond)) for n in names):
                     new, note = "wip", "item not registered yet: " + ", ".join(n for n in names if n not in items_by_name)
             elif trig == "btcf:event":
@@ -657,6 +663,11 @@ PORTED_AS = {
     "btw.block.tileentity.CementTileEntity": ("CementBlock", "cement", "ported-differently", "dry time and spread distance are block state properties (dist, dry) of CementBlock"),
     "btw.block.tileentity.FiniteTorchTileEntity": ("FiniteTorch", "torch", "ported-differently", "two scheduled ticks (sputter, burn out) replace the burn counter; see torch/FiniteTorch"),
     "btw.block.tileentity.UnfiredBrickTileEntity": ("CrudeBrickBlockEntity", "brick"),
+    "btw.block.blocks.PlacedStoneBlock": ("PlacedStoneBlock", "cluster"),
+    "btw.block.PlacedWhiteStoneBlock": ("PlacedStoneBlock", "cluster"),
+    "btw.item.items.ClusterBlockItem": ("ClusterRegistry", "cluster", "ported-differently", "the piece items are plain block items; the cluster block says it can be replaced by its own piece, so placing on or next to it fills a corner"),
+    "btw.item.items.StoneItem": ("ClusterRegistry", "cluster"),
+    "btw.item.WhiteStoneItem": ("ClusterRegistry", "cluster"),
     "btw.block.blocks.UnfiredPotteryBlock": ("UnfiredPotteryBlock", "pottery", "ported-differently", "one block per subtype (crucible, planter, vase, urn, mould, wet brick, wet nether brick) (and the uncooked cake, cookies, pie and bread) with BTW box shapes and element models"),
     "btw.item.blockitems.UnfiredPotteryBlockItem": ("PotteryRegistry", "pottery", "ported-differently", "every subtype is its own block item; the wet brick items place their block"),
     "btw.item.items.UnfiredNetherBrickItem": ("PotteryRegistry", "pottery"),

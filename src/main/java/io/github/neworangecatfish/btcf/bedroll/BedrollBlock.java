@@ -18,10 +18,19 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * BTW BedrollBlock (a BedBlockBase, read): a bed two blocks long and 1/8 high, white wool, that drops the bedroll
  * item from the foot half only. Sleeping, the night skip, wake up position and "occupied" come from vanilla
  * {@link BedBlock}. It has no block entity (no colour, no bed renderer), so it is drawn from a normal model.
- * {@code blocksHealing()} in BTW is not ported (what reads it is in the patched player code, not checked).
+ * BTW blocksHealing(): a player asleep in a bedroll gets no natural health regeneration ({@link #blocksHealing}, read from
+ * the patched FoodStats update).
  */
 public class BedrollBlock extends BedBlock {
     private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 2.0, 16.0);
+
+    /**
+     * BTW FoodStats.update: while asleep the natural regeneration only heals in a bed that does not block healing. A sleeper in
+     * a block that is not a bed gets nothing either; in 1.20.1 only beds can be slept in, so that case is the bedroll.
+     */
+    public static boolean blocksHealing(BlockState bed) {
+        return !(bed.getBlock() instanceof BedBlock) || bed.getBlock() instanceof BedrollBlock;
+    }
 
     public BedrollBlock(Properties props) {
         super(DyeColor.WHITE, props);
