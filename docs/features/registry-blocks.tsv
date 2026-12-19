@@ -202,7 +202,7 @@ ported-differently	web	net.minecraft.class_197
 done	unfiredClay	net.minecraft.class_197
 done	netherSludge	net.minecraft.class_197
 done	myceliumSlab	btw.block.blocks.MyceliumSlabBlock
-wip	placedTool	btw.block.blocks.PlacedToolBlock
+done	placedTool	btw.block.blocks.PlacedToolBlock
 done	looseBrickStairs	net.minecraft.class_197
 done	looseCobblestoneStairs	net.minecraft.class_197
 done	smolderingLog	btw.block.blocks.SmolderingLogBlock
