@@ -7007,6 +7007,12 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
+   "bad_break": [
+    {
+     "item": "stone_piece",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/cobblestone_mossy_strata_2"
   },
   {
@@ -7209,6 +7215,12 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
+   "bad_break": [
+    {
+     "item": "deep_strata_stone_piece",
+     "count": 6
+    }
+   ],
    "texture_resolved": "btcf:block/cobblestone_mossy_strata_3"
   },
   {
