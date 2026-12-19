@@ -47,6 +47,7 @@ public final class MobModEvents {
         event.put(BtcfMobs.RADIOACTIVE_ENDERMAN.get(), RadioactiveEnderman.createAttributes().build());
         event.put(BtcfMobs.STONE_ZOMBIE.get(), StoneZombie.createAttributes().build());
         event.put(BtcfMobs.OBSIDIAN_FISH.get(), ObsidianFish.createAttributes().build());
+        event.put(BtcfMobs.MUSH_WORM.get(), MushWorm.createAttributes().build());
         event.put(BtcfMobs.NITRO_CREEPER.get(), NitroCreeper.createAttributes().build());
         event.put(BtcfMobs.OBSIDIAN_CREEPER.get(), ObsidianCreeper.createAttributes().build());
         event.put(BtcfMobs.LIGHTNING_CREEPER.get(), LightningCreeper.createAttributes().build());
@@ -114,6 +115,9 @@ public final class MobModEvents {
                 BlackWidow::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BtcfMobs.RADIOACTIVE_ENDERMAN.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 RadioactiveEnderman::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(BtcfMobs.MUSH_WORM.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, level, reason, pos, random) -> reason == net.minecraft.world.entity.MobSpawnType.SPAWN_EGG || reason == net.minecraft.world.entity.MobSpawnType.COMMAND,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BtcfMobs.OBSIDIAN_FISH.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, reason, pos, random) -> reason == net.minecraft.world.entity.MobSpawnType.SPAWN_EGG || reason == net.minecraft.world.entity.MobSpawnType.COMMAND,
                 SpawnPlacementRegisterEvent.Operation.REPLACE);
