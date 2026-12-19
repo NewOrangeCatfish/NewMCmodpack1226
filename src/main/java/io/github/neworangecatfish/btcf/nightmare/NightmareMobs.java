@@ -90,6 +90,9 @@ public final class NightmareMobs {
             set(mob, Attributes.MAX_HEALTH, MobScaling.witchHealth(p, bm));
             set(mob, Attributes.FOLLOW_RANGE, MobScaling.WITCH_FOLLOW_RANGE);
             scale(mob, Attributes.MOVEMENT_SPEED, MobScaling.WITCH_SPEED_FACTOR);
+        } else if (mob instanceof net.minecraft.world.entity.monster.Ghast ghast) {
+            set(mob, Attributes.MAX_HEALTH, MobScaling.ghastHealth(p));
+            GhastRules.applySpawn(ghast, bm);
         } else if (mob instanceof EnderMan) {
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.endermanDamage(p, bm));
             set(mob, Attributes.MAX_HEALTH, MobScaling.endermanHealth(p));

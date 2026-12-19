@@ -263,4 +263,12 @@ class NightmareCoreTest {
         assertEquals(21, MobScaling.shadowTeleportCooldown(false, 0));
         assertEquals(30, MobScaling.shadowTeleportCooldown(true, 19));
     }
+
+    @Test
+    void ghastNumbers() {
+        assertEquals(20.0, MobScaling.ghastHealth(0), 1e-9);
+        assertEquals(44.0, MobScaling.ghastHealth(3), 1e-9);
+        assertEquals(1, MobScaling.ghastExplosionPower(false));
+        assertEquals(3, MobScaling.ghastExplosionPower(true));
+    }
 }

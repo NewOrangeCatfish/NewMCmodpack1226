@@ -732,4 +732,28 @@ public class NightmareGameTests {
         helper.assertTrue(dung >= 1, "dung items were thrown, found " + dung);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void ghastScalesAndRages(GameTestHelper helper) {
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.force(NightmareStage.POST_WITHER, true, false);
+            net.minecraft.world.entity.monster.Ghast g = helper.spawnWithNoFreeWill(EntityType.GHAST, new BlockPos(3, 3, 3));
+            near(helper, 36.0, g.getMaxHealth(), "ghast health at stage 2");
+            helper.assertTrue(g.getExplosionPower() == 3, "blood moon ghast power 3, was " + g.getExplosionPower());
+            Player p = helper.makeMockPlayer();
+            io.github.neworangecatfish.btcf.nightmare.GhastRules.startRage(g);
+            int shots = 0;
+            for (int i = 0; i < 100; i++) {
+                if (io.github.neworangecatfish.btcf.nightmare.GhastRules.rageStep(g, p)) {
+                    shots++;
+                }
+            }
+            helper.assertTrue(shots == 25, "25 fireballs in a 100 tick rage, was " + shots);
+            helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.GhastRules.rage(g) == 0, "rage ended");
+        } finally {
+            off();
+        }
+        helper.succeed();
+    }
 }
