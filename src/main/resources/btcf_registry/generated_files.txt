@@ -2,7 +2,6 @@ src/main/resources/assets/btcf/blockstates/aesthetic_non_opaque.json
 src/main/resources/assets/btcf/blockstates/ash_cover_block.json
 src/main/resources/assets/btcf/blockstates/barrel.json
 src/main/resources/assets/btcf/blockstates/bed.json
-src/main/resources/assets/btcf/blockstates/bedroll_block.json
 src/main/resources/assets/btcf/blockstates/birch_bark_box.json
 src/main/resources/assets/btcf/blockstates/birch_bench.json
 src/main/resources/assets/btcf/blockstates/birch_chewed_log.json
@@ -445,7 +444,6 @@ src/main/resources/assets/btcf/models/block/aesthetic_non_opaque.json
 src/main/resources/assets/btcf/models/block/ash_cover_block.json
 src/main/resources/assets/btcf/models/block/barrel.json
 src/main/resources/assets/btcf/models/block/bed.json
-src/main/resources/assets/btcf/models/block/bedroll_block.json
 src/main/resources/assets/btcf/models/block/birch_bark_box.json
 src/main/resources/assets/btcf/models/block/birch_bench.json
 src/main/resources/assets/btcf/models/block/birch_chewed_log.json
@@ -879,6 +877,14 @@ src/main/resources/assets/btcf/models/block/nether_brick_siding.json
 src/main/resources/assets/btcf/models/block/nether_brick_table.json
 src/main/resources/assets/btcf/models/block/nether_brick_wall.json
 src/main/resources/assets/btcf/models/block/nether_groth.json
+src/main/resources/assets/btcf/models/block/nether_groth_h0.json
+src/main/resources/assets/btcf/models/block/nether_groth_h1.json
+src/main/resources/assets/btcf/models/block/nether_groth_h2.json
+src/main/resources/assets/btcf/models/block/nether_groth_h3.json
+src/main/resources/assets/btcf/models/block/nether_groth_h4.json
+src/main/resources/assets/btcf/models/block/nether_groth_h5.json
+src/main/resources/assets/btcf/models/block/nether_groth_h6.json
+src/main/resources/assets/btcf/models/block/nether_groth_h7.json
 src/main/resources/assets/btcf/models/block/nether_sludge_block.json
 src/main/resources/assets/btcf/models/block/nethercoal_block.json
 src/main/resources/assets/btcf/models/block/netherrack_with_growth.json
@@ -1057,8 +1063,12 @@ src/main/resources/assets/btcf/models/block/uncooked_pumpkin_pie_block.json
 src/main/resources/assets/btcf/models/block/unfired_clay.json
 src/main/resources/assets/btcf/models/block/unfired_crucible.json
 src/main/resources/assets/btcf/models/block/unfired_crude_brick_placed.json
+src/main/resources/assets/btcf/models/block/unfired_crude_brick_placed_x.json
+src/main/resources/assets/btcf/models/block/unfired_crude_brick_placed_z.json
 src/main/resources/assets/btcf/models/block/unfired_mould.json
 src/main/resources/assets/btcf/models/block/unfired_nether_brick_placed.json
+src/main/resources/assets/btcf/models/block/unfired_nether_brick_placed_x.json
+src/main/resources/assets/btcf/models/block/unfired_nether_brick_placed_z.json
 src/main/resources/assets/btcf/models/block/unfired_planter.json
 src/main/resources/assets/btcf/models/block/unfired_pottery.json
 src/main/resources/assets/btcf/models/block/unfired_urn.json
@@ -1178,7 +1188,6 @@ src/main/resources/assets/btcf/models/item/bat_wing.json
 src/main/resources/assets/btcf/models/item/battleaxe.json
 src/main/resources/assets/btcf/models/item/bed.json
 src/main/resources/assets/btcf/models/item/bedroll.json
-src/main/resources/assets/btcf/models/item/bedroll_block.json
 src/main/resources/assets/btcf/models/item/belt.json
 src/main/resources/assets/btcf/models/item/birch_bark.json
 src/main/resources/assets/btcf/models/item/birch_bark_box.json
@@ -2173,6 +2182,7 @@ src/main/resources/assets/btcf/textures/block/mycelium_slab.png
 src/main/resources/assets/btcf/textures/block/nether_groth.png
 src/main/resources/assets/btcf/textures/block/nether_groth_bottom.png
 src/main/resources/assets/btcf/textures/block/nether_groth_top.png
+src/main/resources/assets/btcf/textures/block/nether_groth_top_mature.png
 src/main/resources/assets/btcf/textures/block/nether_sludge.png
 src/main/resources/assets/btcf/textures/block/nether_torch.png
 src/main/resources/assets/btcf/textures/block/nether_torch_lit.png
@@ -2244,8 +2254,6 @@ src/main/resources/assets/btcf/textures/block/thatch_side.png
 src/main/resources/assets/btcf/textures/block/thatch_top.png
 src/main/resources/assets/btcf/textures/block/uncooked_pastry.png
 src/main/resources/assets/btcf/textures/block/uncooked_pumpkin_pie_top.png
-src/main/resources/assets/btcf/textures/block/unfired_brick.png
-src/main/resources/assets/btcf/textures/block/unfired_crude_brick.png
 src/main/resources/assets/btcf/textures/block/unfired_pottery.png
 src/main/resources/assets/btcf/textures/block/vine_trap.png
 src/main/resources/assets/btcf/textures/block/weeds_0.png
@@ -2510,7 +2518,6 @@ src/main/resources/data/btcf/loot_tables/blocks/aesthetic_non_opaque.json
 src/main/resources/data/btcf/loot_tables/blocks/ash_cover_block.json
 src/main/resources/data/btcf/loot_tables/blocks/barrel.json
 src/main/resources/data/btcf/loot_tables/blocks/bed.json
-src/main/resources/data/btcf/loot_tables/blocks/bedroll_block.json
 src/main/resources/data/btcf/loot_tables/blocks/birch_bark_box.json
 src/main/resources/data/btcf/loot_tables/blocks/birch_bench.json
 src/main/resources/data/btcf/loot_tables/blocks/birch_chewed_log.json

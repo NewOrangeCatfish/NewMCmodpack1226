@@ -1,39 +1,6 @@
 {
  "variants": {
-  "facing=north,orient=floor": {
-   "model": "btcf:block/placed_tool"
-  },
-  "facing=north,orient=ceiling": {
-   "model": "btcf:block/placed_tool"
-  },
-  "facing=north,orient=wall": {
-   "model": "btcf:block/placed_tool"
-  },
-  "facing=east,orient=floor": {
-   "model": "btcf:block/placed_tool"
-  },
-  "facing=east,orient=ceiling": {
-   "model": "btcf:block/placed_tool"
-  },
-  "facing=east,orient=wall": {
-   "model": "btcf:block/placed_tool"
-  },
-  "facing=south,orient=floor": {
-   "model": "btcf:block/placed_tool"
-  },
-  "facing=south,orient=ceiling": {
-   "model": "btcf:block/placed_tool"
-  },
-  "facing=south,orient=wall": {
-   "model": "btcf:block/placed_tool"
-  },
-  "facing=west,orient=floor": {
-   "model": "btcf:block/placed_tool"
-  },
-  "facing=west,orient=ceiling": {
-   "model": "btcf:block/placed_tool"
-  },
-  "facing=west,orient=wall": {
+  "": {
    "model": "btcf:block/placed_tool"
   }
  }
