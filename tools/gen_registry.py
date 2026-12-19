@@ -127,12 +127,14 @@ EXTERNAL_BLOCKS = {
     "placedUnfiredCrudeBrick": "brick", "placedBrick": "brick",
     # bedroll (package bedroll): own class, models, block state, loot table
     "bedroll": "bedroll",
+    # placeable ore chunks (package orechunk): own class, models, block states, loot tables
+    "ironOreChunk": "orechunk", "goldOreChunk": "orechunk",
 }
 # external block registry ids that differ from snake(BTW name)
 EXTERNAL_REG = {"axlePowerSource": "powered_axle", "ropeBlock": "rope", "unlitCampfire": "campfire", "smallCampfire": "campfire",
                 "mediumCampfire": "campfire", "largeCampfire": "campfire", "idleOven": "oven", "burningOven": "oven",
                 "idleLooseOven": "loose_oven", "burningLooseOven": "loose_oven",
-                "bedroll": "bedroll_block", "glowingDetectorLogic": "detector_logic", "lightBlockOff": "light_block", "lightBlockOn": "light_block"}
+                "bedroll": "bedroll_block", "ironOreChunk": "iron_ore_chunk_block", "goldOreChunk": "gold_ore_chunk_block", "glowingDetectorLogic": "detector_logic", "lightBlockOff": "light_block", "lightBlockOn": "light_block"}
 # ids of variant blocks that other threads already register (worldgen: deep strata stone and the deep ores)
 VARIANT_EXTERNAL = {"deep_strata_stone": "worldgen"}
 EXTERNAL_ITEMS = {"gear": "power", "waterWheel": "power", "windMill": "power", "verticalWindMill": "power",
@@ -1051,18 +1053,19 @@ def main():
             wj(bs, {"variants": {"facing=up": m, "facing=down": {**m, "x": 180}, "facing=north": {**m, "x": 90},
                                  "facing=east": {**m, "x": 90, "y": 90}, "facing=south": {**m, "x": 90, "y": 180},
                                  "facing=west": {**m, "x": 90, "y": 270}}})
-        elif n in GD.UNFIRED_BOXES or n in GD.UNFIRED_BRICKS:
-            # wet pottery (package pottery): one box, or a brick lying along X or Z
-            def _box(name, lo, hi):
-                wj(os.path.join(ms, name + ".json"), {"textures": {"all": faces["side"], "particle": faces["side"]},
-                   "elements": [{"from": list(lo), "to": list(hi), "faces": {
-                       d: {"texture": "#all"} for d in ("down", "up", "north", "south", "west", "east")}}]})
-            if n in GD.UNFIRED_BOXES:
-                _box(n, *GD.UNFIRED_BOXES[n])
+        elif n in GD.UNFIRED_ELEMENTS or n in GD.UNFIRED_AXIS_ELEMENTS:
+            # wet pottery and uncooked food (package pottery): element models, bricks and loaves also per axis
+            def _model(name, boxes):
+                wj(os.path.join(ms, name + ".json"), {"textures": {"all": faces["side"], "top": faces["top"], "particle": faces["side"]},
+                   "elements": [{"from": list(lo[:3]), "to": list(lo[3:]), "faces": {
+                       d: {"texture": "#top" if d == "up" else "#all"} for d in ("down", "up", "north", "south", "west", "east")}} for lo in boxes]})
+            if n in GD.UNFIRED_ELEMENTS:
+                _model(n, GD.UNFIRED_ELEMENTS[n])
                 wj(bs, {"variants": {"": {"model": "btcf:block/" + n}}})
             else:
-                _box(n + "_x", (2, 0, 5), (14, 4, 11))
-                _box(n + "_z", (5, 0, 2), (11, 4, 14))
+                bx, bz = GD.UNFIRED_AXIS_ELEMENTS[n]
+                _model(n + "_x", bx)
+                _model(n + "_z", bz)
                 wj(os.path.join(ms, n + ".json"), {"parent": "btcf:block/%s_x" % n})
                 wj(bs, {"variants": {"axis=x": {"model": "btcf:block/%s_x" % n}, "axis=z": {"model": "btcf:block/%s_z" % n}}})
         elif n in GD.HYDRATED:
@@ -1282,7 +1285,10 @@ def main():
     keep = {k: v for k, v in old.items() if not (k.split(".")[0] in ("block", "item") and k.startswith(("block.btcf.", "item.btcf."))
                                                 and k.split(".", 2)[2] in mine_names) and not k.startswith("itemGroup.btcf.")}
     keep.update(en)
-    wj(lp, dict(sorted(keep.items())))
+    # keep the file's existing key order (other threads append keys at the end); only new keys are added, sorted
+    ordered = {k: keep[k] for k in old if k in keep}
+    ordered.update(sorted((k, v) for k, v in keep.items() if k not in ordered))
+    wj(lp, ordered)
 
     # ---- hand-modelled blocks: chewed logs and log spikes get element models and rotated blockstates (tools/gen_log_models.py)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -1332,10 +1338,21 @@ def main():
                     cp(src, dst)
                     reg_rows.append(("assets/btcf/textures/%s/%s%s" % (dstsub, t, ext),
                                      lic.get((sub, t + ".png"), "CC BY 4.0"), "assets/btw/textures/%s/%s%s" % (sub, t, ext)))
-    with open(os.path.join(ROOT, "docs", "assets-register.tsv"), "w", encoding="utf8", newline="\n") as f:
+    # rows other generators wrote (tools/gen_brick_assets.py, tools/gen_*_assets.py, hand additions) stay while their file exists
+    reg_path = os.path.join(ROOT, "docs", "assets-register.tsv")
+    ours = {"src/main/resources/" + p for p, _, _ in reg_rows}
+    kept_rows = []
+    if os.path.exists(reg_path):
+        for line in open(reg_path, encoding="utf8").read().splitlines()[1:]:
+            cols = line.split("\t")
+            if len(cols) == 4 and cols[0] not in ours and not cols[0].endswith("textures/block/placeholder.png") \
+                    and os.path.exists(os.path.join(ROOT, cols[0])):
+                kept_rows.append(cols)
+    with open(reg_path, "w", encoding="utf8", newline="\n") as f:
         f.write("path_in_repo\tlicence\tsource_in_btw_ce_3.1.1_jar\tchanges\n")
-        for p, l, s in sorted(reg_rows):
-            f.write("src/main/resources/%s\t%s\t%s\tnone (file copied, folder renamed)\n" % (p, l, s))
+        rows = [("src/main/resources/%s" % p, l, s, "none (file copied, folder renamed)") for p, l, s in reg_rows] + [tuple(c) for c in kept_rows]
+        for r in sorted(rows):
+            f.write("\t".join(r) + "\n")
         f.write("src/main/resources/assets/btcf/textures/block/placeholder.png\tMIT (ours)\tgenerated by tools/gen_registry.py\tn/a\n")
 
     meta = {"generated_by": "tools/gen_registry.py", "source": "data/blocks.json, data/items.json",

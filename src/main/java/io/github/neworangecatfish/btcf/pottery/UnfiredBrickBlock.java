@@ -14,15 +14,23 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A wet brick or wet nether brick lying on a block (BTW UnfiredPotteryBlock subtypes 5, 6 and 7, 8). It lies along X or Z
- * like the placed crude brick ({@link BrickShape}); a turntable turns it a quarter turn. Unlike the sun-dried crude brick
- * it does not bake in daylight: it goes into the kiln.
+ * A wet brick, wet nether brick, bread dough loaf or tray of cookies lying on a block (BTW UnfiredPotteryBlock subtypes
+ * 5, 6, 7, 8, 10, 11, 13, 14). It lies along X or Z like the placed crude brick ({@link BrickShape}); a turntable turns
+ * it a quarter turn. Unlike the sun-dried crude brick it does not bake in daylight: it goes into the kiln.
  */
 public class UnfiredBrickBlock extends UnfiredPotteryBlock {
     private final java.util.function.Supplier<net.minecraft.world.item.Item> pick;
+    private final VoxelShape alongX;
+    private final VoxelShape alongZ;
 
     public UnfiredBrickBlock(Properties properties, java.util.function.Supplier<net.minecraft.world.item.Item> pick) {
-        super(properties, BrickShape.ALONG_X);
+        this(properties, pick, BrickShape.ALONG_X, BrickShape.ALONG_Z);
+    }
+
+    public UnfiredBrickBlock(Properties properties, java.util.function.Supplier<net.minecraft.world.item.Item> pick, VoxelShape alongX, VoxelShape alongZ) {
+        super(properties, alongX);
+        this.alongX = alongX;
+        this.alongZ = alongZ;
         this.pick = pick;
         registerDefaultState(stateDefinition.any().setValue(BrickShape.AXIS, Direction.Axis.X));
     }
@@ -39,7 +47,7 @@ public class UnfiredBrickBlock extends UnfiredPotteryBlock {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return BrickShape.shape(state.getValue(BrickShape.AXIS));
+        return state.getValue(BrickShape.AXIS) == Direction.Axis.X ? alongX : alongZ;
     }
 
     @Override

@@ -204,6 +204,19 @@ public class BtcfVillager extends Villager {
         return key != null && key.toString().equals("btcf:diamond_ingot");
     }
 
+    /** Same as the vanilla trade screen, but the experience is scaled so the bar fills at BTW's thresholds ({@link TradeRules#clientXp}). */
+    @Override
+    public void openTradingScreen(Player player, net.minecraft.network.chat.Component title, int level) {
+        var menu = player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                (id, inv, p) -> new net.minecraft.world.inventory.MerchantMenu(id, inv, this), title));
+        if (menu.isPresent()) {
+            var offers = getOffers();
+            if (!offers.isEmpty()) {
+                player.sendMerchantOffers(menu.getAsInt(), offers, level, TradeRules.clientXp(level, getVillagerXp()), showProgressBar(), canRestock());
+            }
+        }
+    }
+
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);

@@ -14,5 +14,10 @@ Branch `claude/project-thread-6g1ps5`, every change merged into `dev` by its own
 - Two generators wrote the same tag files (`gen_advancements.py` and `extract_tags.py`). Fixed: advancements generator skips tags it has no members for.
 - The shared `en_us.json` is edited by many threads (indent 1, hand-merged). `gen_advancements.py` now updates only its own keys in place.
 
-## Still open (events needing a hook, owner = the feature thread)
-anger_pigmen_with_plants, bait_fishing_rod, beacon, block_converted, boat_with_sail, chicken_explodes, cow_mutant_birth, entity_eaten_by_block_dispenser, fertilize_nether_plant, infernal_enchant, listen_to_music, locate_fortress_bounds_with_pile, locate_fortress_with_pile, piston_pack, piston_shovel, poke_companion, possession, power_cake, redneck_fishing, sheep_dive_bomb, squid_transforms_into_ghast, steel_beacon_respawn, tool_placed, toss_the_milk, use_locator_pile. Most need features that are not ported yet.
+## Later cycles (2026-12-19)
+- PR 67: hungry-wolf GameTest keeps only the pig goal (animals of neighbouring arenas were targeted), farm day-time tests in own batches.
+- PR 101: `squid_transforms_into_ghast`, `block_converted` (work stump); generator scans main code for fired events.
+- Last check at `7d95529d`: build ok, 506 GameTests pass. 34 of 37 events fire.
+
+## Still open
+`entity_eaten_by_block_dispenser`, `poke_companion`, `toss_the_milk`: features not ported (possession, companion cube, milk throwing). Known flake: `blockDispenserCollectsItemsAndBlocksWhenPowerDrops` (fixed delays).
