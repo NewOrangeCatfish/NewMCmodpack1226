@@ -24,6 +24,16 @@ class CreateNumbersTest {
     }
 
     @Test
+    void waterWheelCapBreaksTheWheelAfterTheLimit() {
+        assertEquals(10, CreateNumbers.WATER_WHEELS_DEFAULT);
+        assertFalse(CreateNumbers.waterWheelsOverLimit(10, 10), "the tenth wheel is fine");
+        assertTrue(CreateNumbers.waterWheelsOverLimit(11, 10), "the eleventh breaks");
+        assertEquals(1, CreateNumbers.clampWheelCap(-5));
+        assertEquals(100, CreateNumbers.clampWheelCap(5000));
+        assertEquals(7, CreateNumbers.clampWheelCap(7));
+    }
+
+    @Test
     void dynamosOnOneNetworkFollowAFallingCurve() {
         assertEquals(1.0, CreateNumbers.dynamoNetworkShare(0), 1e-12);
         assertEquals(1.0, CreateNumbers.dynamoNetworkShare(1), 1e-12);

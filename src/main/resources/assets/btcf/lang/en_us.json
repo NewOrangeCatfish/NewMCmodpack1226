@@ -1617,5 +1617,6 @@
   "key.categories.btcf": "Better Than Catfish",
   "btcf.guide.slot_hint": "Guide book slot: put any instruction book here",
   "btcf.guide.empty_slot": "The guide slot is empty",
-  "btcf.guide.contents": "Contents"
+  "btcf.guide.contents": "Contents",
+  "message.btcf.water_wheel_limit": "Too many water wheels on one Create network (at most %s). The last block broke."
 }

@@ -53,7 +53,7 @@ public final class NightmareToggles {
     }
 
     public static boolean fastVillagers() {
-        return NightmareState.enabled() && BtcfConfig.nightmareFastVillagers();
+        return BtcfConfig.nightmareFastVillagers(); // owner 2026-12-20: not tied to Nightmare Mode
     }
 
     public static boolean magicMonsters() {

@@ -54,7 +54,7 @@ public class FarmGameTests {
     }
 
     @GameTest(template = "empty", batch = "daytime1")
-    public static void wheatGrowsOncePerDayOnWetFarmland(GameTestHelper h) {
+    public static void wheatGrowsAFewStagesPerDayOnWetFarmland(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         long savedTime = level.getDayTime();
         level.setDayTime(6000);
@@ -62,17 +62,23 @@ public class FarmGameTests {
         h.setBlock(SOIL, wetFarmland());
         h.setBlock(CROP, BtcfBlocks.get("wheat_crop").defaultBlockState());
         h.runAfterDelay(5, () -> { // the light block needs a tick to light the crop
-            tick(h, CROP, 400);
+            // owner 2026-12-20: food crops grow about twice as fast (flag set on 2 rolls in 5), so the stages a day are random
+            for (int i = 0; i < 400 && !h.getBlockState(CROP).getValue(BtcfCropBlock.GROWN_TODAY)
+                    && h.getBlockState(CROP).getValue(BtcfCropBlock.AGE) < 7; i++) tick(h, CROP, 1);
             int age = h.getBlockState(CROP).getValue(BtcfCropBlock.AGE);
-            h.assertTrue(age == 1, "grows exactly one stage in a day, age " + age);
+            h.assertTrue(age >= 1, "grows at least one stage in a day, age " + age);
+            if (h.getBlockState(CROP).getValue(BtcfCropBlock.GROWN_TODAY)) {
+                tick(h, CROP, 400);
+                h.assertTrue(h.getBlockState(CROP).getValue(BtcfCropBlock.AGE) == age, "the flag stops the crop for the rest of the day");
+            }
             level.setDayTime(16000);
             tick(h, CROP, 1);
             h.assertTrue(!h.getBlockState(CROP).getValue(BtcfCropBlock.GROWN_TODAY), "night resets the flag");
             level.setDayTime(30000); // next morning
             tick(h, CROP, 400);
-            age = h.getBlockState(CROP).getValue(BtcfCropBlock.AGE);
+            int next = h.getBlockState(CROP).getValue(BtcfCropBlock.AGE);
             level.setDayTime(savedTime);
-            h.assertTrue(age == 2, "next day one more stage, age " + age);
+            h.assertTrue(age == 7 || next > age, "next day it grows again, age " + age + " then " + next);
             h.succeed();
         });
     }
