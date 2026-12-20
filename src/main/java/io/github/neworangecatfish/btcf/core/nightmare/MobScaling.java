@@ -172,6 +172,11 @@ public final class MobScaling {
         return Math.max(1, 12 - p * 3);
     }
 
+    /** On a Blood Moon in the Nether a new skeleton is a Fire Skeleton one time in 4 and a wither skeleton otherwise (roll 0 to 3). */
+    public static boolean bloodMoonNetherSkeletonIsFire(int roll4) {
+        return roll4 == 0;
+    }
+
     public static double witchHealth(int p, boolean bloodMoon) {
         return (20.0 + p * 4) * (bloodMoon ? 1.5 : 1.0);
     }
