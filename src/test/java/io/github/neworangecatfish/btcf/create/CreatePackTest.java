@@ -64,8 +64,8 @@ class CreatePackTest {
                 assertEquals(json(original).getAsJsonArray("requirements"), json(p).getAsJsonArray("requirements"), rel);
             }
         }
-        // 14 own recipes + 1 mill stone recipe off + 19 create:milling + 5 Create milling recipes off (same input as ours)
-        assertEquals(39, recipes);
+        // 14 own recipes + 1 mill stone recipe off + 19 create:milling + 7 Create milling recipes off (same input as ours, incl. coal and charcoal)
+        assertEquals(41, recipes);
         assertTrue(Files.exists(PACK.resolve("data/btcf/loot_tables/blocks/kinetic_dynamo.json")));
     }
 

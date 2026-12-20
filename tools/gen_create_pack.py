@@ -106,6 +106,10 @@ for fn in sorted(os.listdir(mill_dir)):
     if ing.get("item") in CREATE_MILLING_SAME_INPUT:
         put(f"data/create/recipes/milling/{CREATE_MILLING_SAME_INPUT[ing['item']]}.json", {"conditions": FALSE})
 assert n_mill == 19, n_mill
+# BTW coal dust grinds the whole minecraft:coals tag; Create's own coal and charcoal milling recipes take the same input, so they are
+# switched off too (a second recipe for one input makes the result depend on load order).
+for name in ("coal", "charcoal"):
+    put(f"data/create/recipes/milling/{name}.json", {"conditions": FALSE})
 
 # advancements rewired to the Create side. A condition that fails would delete the advancement, but this pack only exists with Create.
 saw = load_src("data/btcf/advancements/iron_age/craft_saw.json")

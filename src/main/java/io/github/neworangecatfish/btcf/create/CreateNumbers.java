@@ -38,6 +38,22 @@ public final class CreateNumbers {
     /** Most FE a dynamo hands to one neighbour per tick. */
     public static final int DYNAMO_PUSH_FE = 1000;
 
+    /**
+     * Anti water wheel spam: the dynamos on one Create network share a falling curve. The first counts in full, every further one counts
+     * 75 percent of the one before, so a network of any size gives at most 4 dynamos' worth (about 2.7 with 4 dynamos, 3.8 with 10). Stress is
+     * still taken in full, so extra dynamos only waste it. (Owner 2026-12-20: no spamming wheels for endless power.)
+     */
+    public static final double DYNAMO_FALLOFF = 0.75;
+
+    /** Share of its own output that each of {@code count} dynamos on one network keeps (1.0 for a lone dynamo). */
+    public static double dynamoNetworkShare(int count) {
+        if (count <= 1) {
+            return 1.0;
+        }
+        double total = (1.0 - Math.pow(DYNAMO_FALLOFF, count)) / (1.0 - DYNAMO_FALLOFF);
+        return total / count;
+    }
+
     public static int clampEfficiency(int percent) {
         return Math.max(EFFICIENCY_MIN, Math.min(EFFICIENCY_MAX, percent));
     }
@@ -47,7 +63,7 @@ public final class CreateNumbers {
         return DYNAMO_IMPACT * Math.abs(rpm);
     }
 
-    /** FE per tick (fractional) at this speed and efficiency percent. */
+    /** FE per tick (fractional) at this speed and efficiency percent, for a dynamo that is alone on its network. */
     public static double dynamoFePerTick(float rpm, int efficiencyPercent) {
         return dynamoSu(rpm) * clampEfficiency(efficiencyPercent) / 100.0 * FE_PER_SU;
     }

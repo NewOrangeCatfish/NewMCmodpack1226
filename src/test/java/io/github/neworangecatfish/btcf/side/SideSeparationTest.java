@@ -28,7 +28,7 @@ class SideSeparationTest {
     /** Classes allowed to mention client code, because they only do so inside {@code DistExecutor} lambdas or a client-only mixin. */
     private static final Set<String> DIST_EXECUTOR_SITES = Set.of(
             "net/BtcfNetwork", "net/ClientStatusHandler", "guide/GuideNetwork", "guide/GuideBookItem", "mob/MobNetwork", "fx/BtcfFx", "endgame/net/EndgameNetwork", "nightmare/glitch/GlitchNetwork", "mixin/WolfModelMixin", "mixin/CreativeModeInventoryScreenMixin", "mixin/QuadrupedModelKickMixin",
-            "mixin/HumanoidModelFatMixin", "mixin/HumanoidArmorLayerFatMixin", "mixin/GuiHeartsMixin", "mixin/LightTextureMixin", "mixin/TitleScreenMixin", "mixin/LevelSkyDarkenMixin", "mixin/TimerMixin", "mixin/ClientLevelSkyMixin",
+            "mixin/HumanoidModelFatMixin", "mixin/HumanoidArmorLayerFatMixin", "mixin/GuiHeartsMixin", "mixin/LightTextureMixin", "mixin/TitleScreenMixin", "mixin/LevelSkyDarkenMixin", "mixin/TimerMixin", "mixin/ClientLevelSkyMixin", "mixin/InventoryScreenGuideMixin", "mixin/RecipeBookComponentAccessor",
             "mixin/AdvancementsScreenMixin", "mixin/AdvancementTabMixin", "mixin/AdvancementWidgetMixin",
             "create/kinetic/CreateBootstrap" /* names create/client only behind FMLEnvironment.dist == CLIENT */);
 

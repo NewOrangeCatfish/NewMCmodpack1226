@@ -22,13 +22,15 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * Kinetic dynamo: takes {@link CreateNumbers#DYNAMO_IMPACT} stress per RPM from the Create network and turns a share of it
- * (config, 5 to 50 percent, default 20) into Forge Energy, which Mekanism machines and every other FE mod accept. The
+ * (config, 5 to 50 percent, default 50) into Forge Energy, which Mekanism machines and every other FE mod accept. The
  * energy is pushed to the six neighbours every tick and can also be pulled through the capability. Output only.
  */
 public class KineticDynamoBlockEntity extends KineticBlockEntity {
     private int energy;
     /** Fraction of an FE not yet handed to the buffer (the rate is rarely a whole number). */
     private double carry;
+    /** Dynamos on this block's Create network, counted every 20 ticks ({@link CreateNumbers#dynamoNetworkShare}). */
+    private int networkDynamos = 1;
     private final IEnergyStorage storage = new OutputOnly();
     private final LazyOptional<IEnergyStorage> storageCap = LazyOptional.of(() -> storage);
 
@@ -46,7 +48,7 @@ public class KineticDynamoBlockEntity extends KineticBlockEntity {
 
     /** FE a tick at the current speed (0 when stopped or overstressed). */
     public double fePerTick() {
-        return CreateNumbers.dynamoFePerTick(getSpeed(), CreateConfig.dynamoEfficiencyPercent());
+        return CreateNumbers.dynamoFePerTick(getSpeed(), CreateConfig.dynamoEfficiencyPercent()) * CreateNumbers.dynamoNetworkShare(networkDynamos);
     }
 
     @Override
@@ -55,6 +57,9 @@ public class KineticDynamoBlockEntity extends KineticBlockEntity {
         Level level = getLevel();
         if (level == null || level.isClientSide) {
             return;
+        }
+        if (level.getGameTime() % 20 == (worldPosition.asLong() & 15)) {
+            networkDynamos = countNetworkDynamos();
         }
         double rate = fePerTick();
         if (rate > 0) {
@@ -68,6 +73,20 @@ public class KineticDynamoBlockEntity extends KineticBlockEntity {
         if (energy > 0) {
             push(level);
         }
+    }
+
+    private int countNetworkDynamos() {
+        if (!hasNetwork()) {
+            return 1;
+        }
+        var network = getOrCreateNetwork();
+        int n = 0;
+        for (KineticBlockEntity member : network.members.keySet()) {
+            if (member instanceof KineticDynamoBlockEntity) {
+                n++;
+            }
+        }
+        return Math.max(1, n);
     }
 
     private void push(Level level) {

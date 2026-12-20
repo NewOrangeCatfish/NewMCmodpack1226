@@ -15,6 +15,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.ZombifiedPiglin;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -105,7 +106,7 @@ public class HellAndTimeGameTests {
         HellEvents.huntFrom(pig, player);
         helper.assertTrue(pig.getTarget() == player, "the piglin targets the player");
         helper.assertTrue(pig.getRemainingPersistentAngerTime() >= HellRules.ANGER_TICKS - 1, "angry for a minute");
-        helper.assertTrue(pig.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE).getBaseValue() >= HellRules.HUNT_RANGE, "follow range 50");
+        helper.assertTrue(pig.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE).getValue() >= HellRules.HUNT_RANGE, "follow range 50");
         helper.succeed();
     }
 
@@ -202,6 +203,31 @@ public class HellAndTimeGameTests {
         level.tickNonPassenger(item);
         helper.assertTrue(item.tickCount == before + 1, "a normal world ticks it");
         item.discard();
+        helper.succeed();
+    }
+
+    /** A frozen world must still send block changes to players: the broadcast step of the chunk tick may not be skipped. */
+    @GameTest(template = "empty", batch = "motFreezeBroadcast")
+    public static void frozenWorldStillBroadcastsBlockChanges(GameTestHelper helper) throws Exception {
+        var level = helper.getLevel();
+        var abs = helper.absolutePos(POS);
+        var chunkSource = level.getChunkSource();
+        var getHolder = chunkSource.chunkMap.getClass().getDeclaredMethod("getVisibleChunkIfPresent", long.class);
+        getHolder.setAccessible(true);
+        var holderField = net.minecraft.server.level.ChunkHolder.class.getDeclaredField("hasChangedSections");
+        holderField.setAccessible(true);
+        var holder = (net.minecraft.server.level.ChunkHolder) getHolder.invoke(chunkSource.chunkMap, new net.minecraft.world.level.ChunkPos(abs).toLong());
+        helper.assertTrue(holder != null, "the test chunk has a holder");
+        MasterOfTime.forceFrozenForTest(true);
+        try {
+            level.setBlock(abs, Blocks.STONE.defaultBlockState(), 3);
+            helper.assertTrue((boolean) holderField.get(holder), "the block change is waiting to be sent");
+            chunkSource.tick(() -> true, true);
+            helper.assertTrue(!(boolean) holderField.get(holder), "a frozen chunk tick still broadcast it");
+        } finally {
+            MasterOfTime.forceFrozenForTest(false);
+            level.setBlock(abs, Blocks.AIR.defaultBlockState(), 3);
+        }
         helper.succeed();
     }
 

@@ -173,7 +173,7 @@ public final class BtcfConfig {
         NIGHTMARE_BUFFED_SQUIDS = s.comment("Nightmare Mode challenge Buffed Squids: squids swim as if everything around them were water, also on land.")
                 .define("buffed-squids", false);
         NIGHTMARE_FAST_VILLAGERS = s.comment("Nightmare Mode quality of life Fast Villagers: villagers restock their trades four times a day (every 6000 ticks) instead of once. On by default in this pack.")
-                .define("fast-villagers", true);
+                .define("fast-villagers-on", true);
         NIGHTMARE_MAGIC_MONSTERS = s.comment("Nightmare Mode challenge Magic Monsters: only witches spawn naturally (more of them in the Nether and the End).")
                 .define("magic-monsters", false);
         NIGHTMARE_NO_SKYBASES = s.comment("Nightmare Mode challenge No Skybases: logs, planks, slabs, stairs and wooden trapdoors fall like sand when nothing is below them.")
