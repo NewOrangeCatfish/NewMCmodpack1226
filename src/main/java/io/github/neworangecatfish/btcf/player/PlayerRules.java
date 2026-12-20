@@ -144,7 +144,13 @@ public final class PlayerRules {
 
     /** The dark test: light level 0 at the feet or head block, daylight counted. */
     public static boolean isInGloom(Player p, DifficultyMode mode) {
-        if (p.getAbilities().invulnerable || p.isSpectator() || p.hasEffect(MobEffects.NIGHT_VISION)) {
+        if (p.getAbilities().invulnerable || p.isSpectator()) {
+            return false;
+        }
+        if (io.github.neworangecatfish.btcf.mea.MeaState.enabled() && io.github.neworangecatfish.btcf.mea.MeaSenses.nearEnd(p)) {
+            return true; // Mobs Enhancement Addon: End creatures bring gloom, also to players with night vision
+        }
+        if (p.hasEffect(MobEffects.NIGHT_VISION)) {
             return false;
         }
         boolean nightmareEnd = io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.endGloom(
@@ -194,7 +200,11 @@ public final class PlayerRules {
         boolean creative = p.getAbilities().invulnerable;
 
         // gloom
-        GloomModel.Result g = d.gloom.tick(isInGloom(p, mode), p.getRandom().nextDouble());
+        boolean inGloom = isInGloom(p, mode);
+        GloomModel.Result g = d.gloom.tick(inGloom, p.getRandom().nextDouble());
+        if (inGloom && io.github.neworangecatfish.btcf.mea.MeaState.enabled() && io.github.neworangecatfish.btcf.mea.MeaSenses.nearEnd(p)) {
+            d.gloom.addCounter(io.github.neworangecatfish.btcf.core.mea.MeaRules.GLOOM_EXTRA_COUNTER);
+        }
         if (g.nausea()) {
             p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, GloomModel.NAUSEA_DURATION, 0, false, false, false));
         }

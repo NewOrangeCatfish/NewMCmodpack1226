@@ -239,6 +239,17 @@ public final class MeaRules {
 
     public static final int WITHER_SUMMON_COUNT = 3;
 
+    /** Gloom near the End's creatures: a dragon within 8 blocks, an Enderman within 4, or an Enderman stared at (within 64 blocks) puts the player in gloom, and the gloom counter climbs 3 extra ticks a tick. */
+    public static final double GLOOM_DRAGON_RANGE = 8.0;
+    public static final double GLOOM_ENDERMAN_RANGE = 4.0;
+    public static final double GLOOM_STARE_RANGE = 64.0;
+    public static final int GLOOM_EXTRA_COUNTER = 3;
+
+    /** The look direction points at a target {@code distance} blocks away closely enough (a cone that narrows with distance). */
+    public static boolean staringAt(double lookDot, double distance) {
+        return distance > 0.0 && lookDot > 1.0 - 0.025 / distance;
+    }
+
     /** Below half health a Wither with a target dashes at it: aims for 25 ticks, then flies 1.25 blocks a tick for 15 ticks, smashing blocks and hitting what it touches. */
     public static final int DASH_TICKS = 40;
     public static final int DASH_FLIGHT_START = 15;

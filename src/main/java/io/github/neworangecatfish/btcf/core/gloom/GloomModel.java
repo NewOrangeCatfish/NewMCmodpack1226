@@ -33,6 +33,13 @@ public final class GloomModel {
         this.counter = Math.max(0, counter);
     }
 
+    /** Extra counter ticks while the player is in gloom (Mobs Enhancement Addon: End creatures make gloom build faster). */
+    public void addCounter(int extra) {
+        if (level > 0) {
+            counter += extra;
+        }
+    }
+
     public static double biteChance(int counter) {
         return BITE_MIN + BITE_SCALE * Math.min(counter / (double) TICKS_PER_LEVEL, 1.0);
     }

@@ -228,6 +228,30 @@ public class MeaGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = "meaGloom")
+    public static void endermenBringGloomWhenCloseOrStaredAt(GameTestHelper helper) {
+        net.minecraft.world.entity.player.Player player = helper.makeMockPlayer();
+        helper.getLevel().getEntities(null, new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(0, 0, 0)), helper.absolutePos(new BlockPos(7, 6, 7)))).forEach(e -> {
+            if (e != player && !(e instanceof net.minecraft.world.entity.player.Player)) {
+                e.discard();
+            }
+        });
+        net.minecraft.world.phys.Vec3 at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5));
+        player.setPos(at.x, at.y, at.z);
+        player.setYRot(0.0F); // looks to +z
+        player.setXRot(0.0F);
+        helper.assertTrue(!io.github.neworangecatfish.btcf.mea.MeaSenses.nearEnd(player), "no gloom with no Enderman");
+        net.minecraft.world.entity.monster.EnderMan close = helper.spawn(EntityType.ENDERMAN, new BlockPos(1, 2, 4));
+        close.setNoAi(true);
+        helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaSenses.nearEnd(player), "an Enderman within 4 blocks is gloom");
+        close.discard();
+        net.minecraft.world.entity.monster.EnderMan far = helper.spawn(EntityType.ENDERMAN, new BlockPos(6, 2, 6));
+        far.setNoAi(true);
+        helper.assertTrue(!io.github.neworangecatfish.btcf.mea.MeaSenses.nearEnd(player), "a far Enderman off to the side is not");
+        far.discard();
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "meaStats")
     public static void spawnerCurseHitsClosePlayersOnly(GameTestHelper helper) {
         Player near = helper.makeMockPlayer();

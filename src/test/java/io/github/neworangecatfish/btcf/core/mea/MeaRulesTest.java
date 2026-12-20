@@ -154,4 +154,22 @@ class MeaRulesTest {
         assertEquals(80, MeaRules.dashDelay(70.0, 0));
         assertEquals(40 + 39, MeaRules.dashDelay(300.0, 39));
     }
+
+    @Test
+    void staringConeNarrowsWithDistance() {
+        assertTrue(MeaRules.staringAt(1.0, 40.0));
+        assertTrue(MeaRules.staringAt(0.99, 2.0));
+        assertFalse(MeaRules.staringAt(0.99, 20.0));
+        assertFalse(MeaRules.staringAt(1.0, 0.0));
+    }
+
+    @Test
+    void endCreaturesAddGloomCounter() {
+        io.github.neworangecatfish.btcf.core.gloom.GloomModel g = new io.github.neworangecatfish.btcf.core.gloom.GloomModel();
+        g.addCounter(3);
+        assertEquals(0, g.counter(), "no gloom yet, no extra counter");
+        g.tick(true, 0.99);
+        g.addCounter(MeaRules.GLOOM_EXTRA_COUNTER);
+        assertEquals(3, g.counter());
+    }
 }
