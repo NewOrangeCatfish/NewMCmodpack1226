@@ -1611,5 +1611,11 @@
   "key.btcf.master_of_time.up": "Speed the world up",
   "key.btcf.master_of_time.down": "Slow the world down",
   "key.btcf.master_of_time.freeze": "Freeze or thaw the world",
-  "key.btcf.master_of_time.step": "Run one tick of a frozen world"
+  "key.btcf.master_of_time.step": "Run one tick of a frozen world",
+  "item.btcf.starter_guide": "The Catfish Guide",
+  "key.btcf.open_guide": "Open the guide book",
+  "key.categories.btcf": "Better Than Catfish",
+  "btcf.guide.slot_hint": "Guide book slot: put any instruction book here",
+  "btcf.guide.empty_slot": "The guide slot is empty",
+  "btcf.guide.contents": "Contents"
 }

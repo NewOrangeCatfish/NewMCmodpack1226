@@ -55,9 +55,11 @@
     "ServerLevelFreezeMixin",
     "ServerChunkCacheFreezeMixin",
     "LevelTicksFreezeMixin",
-    "LevelBlockEntitiesFreezeMixin"
+    "LevelBlockEntitiesFreezeMixin",
+    "InventoryMenuMixin"
   ],
   "client": [
+    "CreativeModeInventoryScreenMixin",
     "WolfModelMixin",
     "QuadrupedModelKickMixin",
     "HumanoidModelFatMixin",
