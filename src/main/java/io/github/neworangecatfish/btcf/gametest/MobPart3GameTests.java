@@ -191,7 +191,7 @@ public class MobPart3GameTests {
     public static void zombieSecondaryRuleForSquids(GameTestHelper helper) {
         Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
         Squid dry = helper.spawnWithNoFreeWill(EntityType.SQUID, new BlockPos(4, 1, 4));
-        helper.assertTrue(ZombieSecondaryTargetGoal.isValidSecondaryTarget(zombie, dry) == !dry.isInWater(), "a squid is a target only out of water");
+        helper.assertTrue(!ZombieSecondaryTargetGoal.isValidSecondaryTarget(zombie, dry), "a squid is never a zombie target (owner playtest 2)");
         helper.assertTrue(ZombieSecondaryTargetGoal.isValidSecondaryTarget(zombie, helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 1, 3))), "pigs are targets");
         helper.assertTrue(ZombieSecondaryTargetGoal.isValidSecondaryTarget(zombie, helper.spawnWithNoFreeWill(EntityType.SHEEP, new BlockPos(2, 1, 3))), "sheep are targets");
         helper.assertTrue(!ZombieSecondaryTargetGoal.isValidSecondaryTarget(zombie, helper.spawnWithNoFreeWill(EntityType.CHICKEN, new BlockPos(2, 1, 4))), "chickens are not");

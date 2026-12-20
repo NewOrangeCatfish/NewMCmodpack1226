@@ -18,6 +18,7 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "src/main/resources")
 WOODS = ["oak", "spruce", "birch", "jungle"]
+MODERN = ["acacia", "dark_oak", "mangrove", "cherry"]
 
 
 def mc(n):
@@ -37,15 +38,29 @@ def rule(i, hardness=None, resistance=None, level=None, drop=None, bad=None):
     R[i] = dict(hardness=hardness, resistance=resistance, level=level, drop=drop, bad=bad)
 
 
-for w in WOODS:
+for w in WOODS + MODERN:
+    # MODERN woods (1.7 to 1.20 additions) have no BTW rule: they follow oak so that no new wood is a shortcut around the log chewing
+    # and sawing progression (owner playtest 2: acacia dropped a full log by hand and crafted into planks). Their bark items are ours.
     rule(mc(w + "_planks"), hardness=1.0, level=2, drop="self", bad=[(bt("saw_dust"), 2)])
     rule(mc(w + "_fence_gate"), hardness=1.5, level=2, drop="self", bad=[(bt("saw_dust"), 2)])
     for pre in ("", "stripped_"):
         for suf in ("_log", "_wood"):
             rule(mc(pre + w + suf), hardness=1.25, drop="self", bad=[(bt("saw_dust"), 6), (bt(w + "_bark"), 1)])
+# Nether stems and bamboo: no bark and no chewing, the same planks and log hardness, the wrong tool gives saw dust only
+for w, parts in (("crimson", ("stem", "hyphae")), ("warped", ("stem", "hyphae")), ("bamboo", ("block",))):
+    rule(mc(w + "_planks"), hardness=1.0, level=2, drop="self", bad=[(bt("saw_dust"), 2)])
+    rule(mc(w + "_fence_gate"), hardness=1.5, level=2, drop="self", bad=[(bt("saw_dust"), 2)])
+    for pre in ("", "stripped_"):
+        for part in parts:
+            rule(mc(pre + w + "_" + part), hardness=1.25, drop="self", bad=[(bt("saw_dust"), 6)])
+rule(mc("bamboo_mosaic"), hardness=1.0, level=2, drop="self", bad=[(bt("saw_dust"), 2)])
 # BTW PressurePlateBlockWood: harvest level 2 like planks, sawdust x2 for the wrong tool (hardness 0.5 is the vanilla value)
 for w in ("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "crimson", "warped"):
     rule(mc(w + "_pressure_plate"), level=2, drop="self", bad=[(bt("saw_dust"), 2)])
+# Owner playtest 2: the vanilla pumpkin (world generation, stems) and its carved forms are chopped with an axe; by hand they drop nothing.
+# Shears still carve a pumpkin into a carved pumpkin and seeds (vanilla block interaction).
+for g in ("pumpkin", "carved_pumpkin", "jack_o_lantern"):
+    rule(mc(g), drop="self", bad=[])
 rule(mc("chest"), hardness=1.5, level=2, drop="self", bad=[(bt("saw_dust"), 6), (mc("stick"), 2)])
 rule(mc("trapped_chest"), hardness=1.5, level=2, drop="self", bad=[(bt("saw_dust"), 6), (mc("stick"), 2)])
 rule(mc("bookshelf"), level=2, drop=mc("book") + "*3", bad=[(bt("saw_dust"), 2), (mc("book"), 3)])
@@ -77,6 +92,10 @@ rule(mc("deepslate"), level=2)  # BTW mid strata stone (decision 4: vanilla deep
 rule(mc("dirt"), drop=bt("loose_dirt"), bad=[(bt("dirt_pile"), 6)])
 rule(mc("grass_block"), drop=bt("loose_dirt"), bad=[(bt("dirt_pile"), 6)])
 rule(mc("mycelium"), drop=bt("loose_dirt"), bad=[(bt("dirt_pile"), 6)])
+# 1.7 to 1.20 dirt kinds: by hand each used to give a whole dirt block (podzol, coarse dirt, rooted dirt, path), a BTW dirt shortcut.
+for d in ("podzol", "coarse_dirt", "rooted_dirt", "dirt_path"):
+    rule(mc(d), drop=bt("loose_dirt"), bad=[(bt("dirt_pile"), 6)])
+rule(mc("red_sand"), drop="self", bad=[(bt("sand_pile"), 6)])
 rule(mc("gravel"), drop=(mc("flint"), 0.1, mc("gravel")), bad=[(bt("gravel_pile"), 6)])
 rule(mc("sand"), drop="self", bad=[(bt("sand_pile"), 6)])
 rule(mc("soul_sand"), drop="self", bad=[(bt("soul_sand_pile"), 3)])

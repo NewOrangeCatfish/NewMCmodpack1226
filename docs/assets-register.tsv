@@ -793,3 +793,4 @@ src/main/resources/assets/btcf/textures/entity/skeleton_variant/supercritical.pn
 src/main/resources/assets/btcf/textures/entity/skeleton_variant/lightning.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/skeletonLightning.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/entity/skeleton_variant/drowned.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/skeletonDrowned.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/entity/skeleton_variant/melted.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/skeletonMelted.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/block/clay_ore.png	CC BY 4.0	assets/btw/textures/blocks/clay_ore.png	none (file copied, folder renamed); used by assets/minecraft/models/block/clay.json so the vanilla clay block looks like BTW dirty clay

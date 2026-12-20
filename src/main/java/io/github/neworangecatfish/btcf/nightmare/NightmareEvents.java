@@ -226,13 +226,12 @@ public final class NightmareEvents {
         }
     }
 
-    /** A zombie the sun would kill gets up as a skeleton half the time (hostile rule: 1 in 2). */
+    /** A zombie the sun would kill always gets up as a skeleton (owner playtest 2: zombies just died; NM only does it half the time). */
     @SubscribeEvent
     public static void onZombieSunDeath(LivingHurtEvent e) {
         if (NightmareState.enabled() && e.getEntity() instanceof net.minecraft.world.entity.monster.Zombie zombie
                 && zombie.level() instanceof ServerLevel level
-                && NightmareMobs.sunConvertible(zombie, e.getSource(), e.getAmount())
-                && zombie.getRandom().nextInt(2) == 0) {
+                && NightmareMobs.sunConvertible(zombie, e.getSource(), e.getAmount())) {
             e.setCanceled(true);
             NightmareMobs.sunConvert(zombie, level, NightmareState.stage().progress());
         }
@@ -313,8 +312,8 @@ public final class NightmareEvents {
         if (mob instanceof net.minecraft.world.entity.monster.Zombie z && !(mob instanceof io.github.neworangecatfish.btcf.mob.ShadowZombie)) {
             z.goalSelector.addGoal(3, new LungeGoal(z));
         }
-        if (mob instanceof Creeper creeper) {
-            creeper.goalSelector.addGoal(3, new CreeperLeapGoal(creeper));
+        if (mob instanceof net.minecraft.world.entity.monster.Spider spider) {
+            spider.targetSelector.addGoal(4, new SpiderChickenGoal(spider));
         }
         if (e.loadedFromDisk()) {
             return;

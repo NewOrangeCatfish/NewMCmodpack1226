@@ -1568,5 +1568,21 @@
   "advancements.btcf_nightmare.end_game.sinner.title": "Highway To Hell",
   "advancements.btcf_nightmare.end_game.sinner.description": "Commit all 7 Deadly Sins",
   "advancements.btcf_nightmare.extras.survive_hell.title": "Day of Reckoning",
-  "advancements.btcf_nightmare.extras.survive_hell.description": "Survive Hell and earn a Hell Gem"
+  "advancements.btcf_nightmare.extras.survive_hell.description": "Survive Hell and earn a Hell Gem",
+  "block.btcf.acacia_chewed_log": "Chewed Acacia Log",
+  "block.btcf.acacia_log_spike": "Acacia Log Spike",
+  "block.btcf.acacia_stump": "Acacia Stump",
+  "item.btcf.acacia_bark": "Acacia Bark",
+  "block.btcf.dark_oak_chewed_log": "Chewed Dark Oak Log",
+  "block.btcf.dark_oak_log_spike": "Dark Oak Log Spike",
+  "block.btcf.dark_oak_stump": "Dark Oak Stump",
+  "item.btcf.dark_oak_bark": "Dark Oak Bark",
+  "block.btcf.mangrove_chewed_log": "Chewed Mangrove Log",
+  "block.btcf.mangrove_log_spike": "Mangrove Log Spike",
+  "block.btcf.mangrove_stump": "Mangrove Stump",
+  "item.btcf.mangrove_bark": "Mangrove Bark",
+  "block.btcf.cherry_chewed_log": "Chewed Cherry Log",
+  "block.btcf.cherry_log_spike": "Cherry Log Spike",
+  "block.btcf.cherry_stump": "Cherry Stump",
+  "item.btcf.cherry_bark": "Cherry Bark"
 }

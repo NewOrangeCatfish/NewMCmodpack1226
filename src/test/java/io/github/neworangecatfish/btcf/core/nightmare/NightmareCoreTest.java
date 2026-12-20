@@ -168,6 +168,28 @@ class NightmareCoreTest {
     }
 
     @Test
+    void creeperJumpIsDueOnlyEightTicksBeforeTheBlast() {
+        assertTrue(NightmareRules.creeperJumpDue(22, 30, 1), "vanilla fuse 30: hop at 22");
+        assertFalse(NightmareRules.creeperJumpDue(21, 30, 1));
+        assertFalse(NightmareRules.creeperJumpDue(23, 30, 1));
+        assertFalse(NightmareRules.creeperJumpDue(22, 30, -1), "not while the fuse shrinks");
+        assertTrue(NightmareRules.creeperJumpDue(12, 20, 1), "M.E.A. fuse 20");
+        assertTrue(NightmareRules.creeperJumpDue(1, 5, 1), "a very short fuse still hops once");
+        assertEquals(0.54, NightmareRules.CREEPER_JUMP_HORIZONTAL, 1e-9, "three times NM's 0.18");
+        assertEquals(0.8, NightmareRules.LUNGE_HORIZONTAL, 1e-9, "four times NM's 0.2");
+    }
+
+    @Test
+    void spiderWebDelayFollowsNm() {
+        assertEquals(10, NightmareRules.spiderWebDelay(0, 0.05));
+        assertEquals(16000, NightmareRules.spiderWebDelay(0, 0.5));
+        assertEquals(13000, NightmareRules.spiderWebDelay(1, 0.5));
+        assertEquals(10000, NightmareRules.spiderWebDelay(2, 0.99));
+        assertEquals(7000, NightmareRules.spiderWebDelay(3, 0.99));
+        assertEquals(7000, NightmareRules.spiderWebDelay(9, 0.99), "stage is capped at 3");
+    }
+
+    @Test
     void lungeWitchAndSunSkeleton() {
         assertTrue(NightmareRules.canLunge(25, true, false, true));
         assertFalse(NightmareRules.canLunge(31, true, false, true), "out of range");

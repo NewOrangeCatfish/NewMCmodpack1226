@@ -5,6 +5,10 @@
   "btcf:spruce_stump",
   "btcf:birch_stump",
   "btcf:jungle_stump",
-  "btcf:blood_wood_log"
+  "btcf:blood_wood_log",
+  "btcf:acacia_stump",
+  "btcf:dark_oak_stump",
+  "btcf:mangrove_stump",
+  "btcf:cherry_stump"
  ]
 }

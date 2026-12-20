@@ -2,6 +2,16 @@
 
 Current state only. Last updated 2026-12-19, 00:30 local (integration thread: PRs merged into `dev`, renamed to `btcf`). Tags: (ran) tested, (read) read from a doc or page, (inferred) reasoning, (unknown) not checked.
 
+## Mob fixes from owner playtest 2 (thread "Fix Nightmare mob behaviour from playtest", 2026-12-20)
+
+- (ran: `./gradlew build` 486 JUnit pass, `verifyMixinJar` ok, `tools/run_gametests.sh` "866 tests passed") Creeper hop now only 8 ticks before the blast (`CreeperMixin` -> `nightmare/CreeperJump`, rule `NightmareRules.creeperJumpDue`), horizontal 0.54 (3x NM), up 0.6; `CreeperLeapGoal` (hop on sight) is gone. Zombie lunge 0.8 sideways (4x NM's 0.2, `NightmareRules.LUNGE_HORIZONTAL`). (read) NM's own vectors are never normalised (1.6 `Vec3.normalize()` returns a copy), so NM's real hop grows with distance; ours is a fixed length.
+- Sun-killed zombies: the hook `NightmareEvents.onZombieSunDeath` now always converts (NM only does it half the time, so the owner probably saw the other half). New GameTest drives the real `LivingHurtEvent` path at y 200 in daylight (waits 3 ticks, `isDay()` only refreshes on the next level tick).
+- Squids: zombies no longer target squids (`ZombieSecondaryTargetGoal`); squids hunt free adult zombies (`SquidEvents.findSecondaryTarget`) and a zombie wading in water now takes a squid on its head (`canBeHeadCrabbed`). (unknown) whether a squid really ends up on a zombie head in a live game: needs a playtest.
+- Spiders: Nightmare web wait is 10 ticks 1 time in 10, else 16000 - 3000 per stage (`NightmareRules.spiderWebDelay`, `SpiderWebGoal.delayAfterSpit`); every spider hunts chickens within 16 blocks when no player is in range (`nightmare/SpiderChickenGoal`). Tangled web + sharp stone -> web untangling tool -> 2 string already worked (`ItemGameTests.webUntanglingBecomesString`). Invisible spiders already exist: 1 in (20 - stage) (NM source), about 5 percent, not 1 percent; one constant in `MobScaling.spiderInvisibleOdds`.
+- Cow kick is 7 damage (3.5 hearts, `KickBack.COW_DAMAGE`; horse stays 3), and every kick sends `MobNetwork.Kick` so clients swing both hind legs back for 10 ticks (`client/ClientKick`, `mixin/QuadrupedModelKickMixin`, cows only). (unknown) how it looks: the client was never launched.
+- Creeper drops confirmed (read `btcf_mob_drops/creeper.json`, ran GameTest `killedCreepersDropNitreAndOysters`): nitre (`btcf:nitre`, the owner's "niter") and creeper oysters 1 time in 3 (or a looting roll). Oysters go into diamond ingots (`0210_diamond_ingot.json`). So a single creeper without oysters is normal.
+- Not touched: End fight, blocks and textures, advancements, HUD (other threads).
+
 ## Handover (2026-12-20 01:45 local, Nightmare/M.E.A. thread; read this first)
 
 - State of `dev` (ran, 2026-12-19 23:45Z): no open pull requests; my branch `claude/project-thread-p7m6au` merged with dev builds green, 421 JUnit and 793 GameTests pass locally. `main` is untouched and stays the owner's to merge.
@@ -35,6 +45,15 @@ Current state only. Last updated 2026-12-19, 00:30 local (integration thread: PR
 ## Overnight summary (thread "Write the overnight morning summary", 2026-12-20 06:30 local)
 
 (read) `docs/OVERNIGHT_SUMMARY.md` lists what PRs 199 to 247 did, what needs the owner's opinion, review and playtest, and the known flaky tests. No PR was open at 04:30Z; `main` untouched. Newest playtest zip (`9aec4443`, 22:56Z) lacks the Bloodwither, NITE/Cancer/Horde, Glitch Creeper, part models and Create round 2: build a new zip first. CI state of the last `dev` commit is (unknown), the run list could not be read from the cloud workspace.
+
+## Modern woods, clay and pumpkin rules (thread "Make 1.20 blocks follow BTW rules", 2026-12-20)
+
+- (ran) Acacia, dark oak, mangrove and cherry now follow the oak rules: an axe fells the log, anything else chews it (chewed log, spike, stump base, own bark item and textures), planks only by saw or axe chopping. Crimson, warped and bamboo: planks only by saw or axe, saw dust by hand. The 7 vanilla `<wood>_planks` recipes are off. Generator `tools/gen_modern_woods.py` (textures are our recolours of the BTW oak art, models, loot, tags, lang, extra recipes), Java in `log/LogChewing` (ALL_WOODS, MODERN_WOODS) and `log/LogRegistry`. Work stumps, smouldering logs and siding stay for the four BTW woods.
+- (ran) Vanilla clay uses BTW's `clay_ore` texture (dirt with clay spots) through `assets/minecraft/models/block/clay.json`; hand-dug clay is unchanged (1 clay + 4 dirt piles).
+- (ran) Pumpkins drop only to an axe; shears carve a fresh pumpkin (`farm/FreshPumpkinBlock`) into a carved pumpkin plus 4 seeds; grid carving is gone (`NO_HAND_CARVING` in `generate_recipes.py`).
+- (ran) Audit `docs/POST_1_6_AUDIT.md`: 12 vanilla recipes off (`tools/gen_post16_gates.py`), podzol, coarse dirt, rooted dirt, dirt path and red sand follow the dirt and sand rules. Open items are listed there (post-1.6 foods, fences and doors of new woods, mobs).
+- (ran) 487 JUnit and 863 GameTests pass (4 new GameTests in `ModernWoodGameTests`, own batch `modern_woods`; `WoodTexturesTest` checks every wood has its own textures). `RecipeGameTests` counts now 565 (14 hand-written saw and chopping recipes of `data/recipes_extra`). The four `--check` tools are green.
+- (unknown) Nothing was seen in a real client: the new textures, the dirty clay look and the shears carving need the owner's playtest. The "oak shows spruce texture" report was not reproduced.
 
 ## End fight playtest 2 fixes (thread "Fix End fight playtest 2 bugs", 2026-12-20)
 

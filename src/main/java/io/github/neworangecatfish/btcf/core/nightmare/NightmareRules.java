@@ -147,19 +147,38 @@ public final class NightmareRules {
         return 20 + draw0to19;
     }
 
-    /** Creeper leap: closer than this (squared) a creeper just walks up, farther than the max it keeps walking. (inferred from the pig leap, NM numbers unread) */
-    public static final double CREEPER_LEAP_MIN_SQ = 2.0 * 2.0;
-    public static final double CREEPER_LEAP_MAX_SQ = 7.0 * 7.0;
-    public static final double CREEPER_LEAP_HORIZONTAL = 0.45;
-    public static final double CREEPER_LEAP_UP = 0.42;
+    /** Zombie lunge speed toward the target: NM 0.2, four times that after the owner's playtest 2 (the hop was far too short). */
+    public static final double LUNGE_HORIZONTAL = 0.8;
+    public static final double LUNGE_UP = 0.34;
 
-    public static boolean canCreeperLeap(double distanceSq, boolean onGround, boolean seesTarget) {
-        return onGround && seesTarget && distanceSq >= CREEPER_LEAP_MIN_SQ && distanceSq <= CREEPER_LEAP_MAX_SQ;
+    /**
+     * Creeper jump: NM hops 8 ticks before the blast (horizontal 0.18, up 0.38). Owner playtest 2: it hopped on sight, and the hop
+     * was too weak, so it only happens in the last 8 ticks of the fuse and the horizontal part is three times NM's.
+     */
+    public static final int CREEPER_JUMP_TICKS_BEFORE_BLAST = 8;
+    public static final double CREEPER_JUMP_HORIZONTAL = 0.54;
+    public static final double CREEPER_JUMP_UP = 0.6;
+    /** The jump aims at a player within this many blocks (NM: closest vulnerable player within 6). */
+    public static final double CREEPER_JUMP_RANGE = 6.0;
+
+    /** True on the one tick when a swelling creeper is exactly {@link #CREEPER_JUMP_TICKS_BEFORE_BLAST} ticks from its blast. */
+    public static boolean creeperJumpDue(int swell, int maxSwell, int swellDir) {
+        return swellDir > 0 && swell == Math.max(1, maxSwell - CREEPER_JUMP_TICKS_BEFORE_BLAST);
     }
 
-    public static int creeperLeapCooldown(int draw0to19) {
-        return 30 + draw0to19;
+    /**
+     * Ticks a spider waits before it can spit a web again (NM: 1 in 10 spits come back after 10 ticks, otherwise
+     * 16000 minus 3000 per world stage; the unmodded wait is 24000). {@code draw} is a number from 0 (inclusive) to 1.
+     */
+    public static int spiderWebDelay(int progress, double draw) {
+        if (draw < 0.1) {
+            return 10;
+        }
+        return 16000 - 3000 * Math.max(0, Math.min(progress, 3));
     }
+
+    /** Blocks around a spider in which it hunts chickens (NM rain spider: 16 wide, 4 up and down). */
+    public static final double SPIDER_CHICKEN_RANGE = 16.0;
 
     /**
      * Chance that a natural Blood Zombie spawn attempt goes through: only on a Blood Moon or a new moon (phase 4), 0.7 plus 0.1 per

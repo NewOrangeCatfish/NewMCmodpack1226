@@ -66,6 +66,17 @@ public final class MobNetwork {
         }
     }
 
+    /** An animal kicks: clients swing its hind legs back for {@code ClientKick.TICKS} ticks. */
+    public record Kick(int entityId) {
+        void encode(FriendlyByteBuf buf) {
+            buf.writeVarInt(entityId);
+        }
+
+        static Kick decode(FriendlyByteBuf buf) {
+            return new Kick(buf.readVarInt());
+        }
+    }
+
     /** Called once from the common setup. */
     static synchronized void register() {
         if (channel != null) {
@@ -104,11 +115,25 @@ public final class MobNetwork {
                     ctx.get().setPacketHandled(true);
                 })
                 .add();
+        channel.messageBuilder(Kick.class, 4, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(Kick::encode)
+                .decoder(Kick::decode)
+                .consumerMainThread((msg, ctx) -> {
+                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.neworangecatfish.btcf.client.ClientKick.start(msg.entityId()));
+                    ctx.get().setPacketHandled(true);
+                })
+                .add();
     }
 
     public static void sendSkeletonVariant(Entity skeleton, int variant) {
         if (channel != null && !skeleton.level().isClientSide()) {
             channel.send(PacketDistributor.TRACKING_ENTITY.with(() -> skeleton), new SkeletonVariantMsg(skeleton.getId(), variant));
+        }
+    }
+
+    public static void sendKick(Entity animal) {
+        if (channel != null && !animal.level().isClientSide()) {
+            channel.send(PacketDistributor.TRACKING_ENTITY.with(() -> animal), new Kick(animal.getId()));
         }
     }
 

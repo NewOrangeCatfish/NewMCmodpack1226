@@ -1,0 +1,28 @@
+{
+ "type": "btcf:saw",
+ "order": 0,
+ "input": {
+  "blocks": [
+   "minecraft:acacia_log"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:acacia_planks",
+   "count": 4
+  },
+  {
+   "item": "btcf:saw_dust",
+   "count": 2
+  },
+  {
+   "item": "btcf:acacia_bark"
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "gen_modern_woods.py (oak rows of SawRecipeList.addRecipes)"
+ }
+}
