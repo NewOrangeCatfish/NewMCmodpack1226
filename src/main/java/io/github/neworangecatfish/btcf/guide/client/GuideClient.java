@@ -7,7 +7,9 @@ import io.github.neworangecatfish.btcf.guide.GuideNetwork;
 import io.github.neworangecatfish.btcf.guide.GuideSlot;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import io.github.neworangecatfish.btcf.mixin.RecipeBookComponentAccessor;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
@@ -84,10 +86,18 @@ public final class GuideClient {
         /** The key also works while the inventory screen is open (no game tick handles keys then). */
         @SubscribeEvent
         public static void inventoryKey(ScreenEvent.KeyPressed.Pre e) {
-            if (e.getScreen() instanceof InventoryScreen && OPEN_KEY.matches(e.getKeyCode(), e.getScanCode())) {
+            if (e.getScreen() instanceof InventoryScreen screen && OPEN_KEY.matches(e.getKeyCode(), e.getScanCode()) && !typing(screen)) {
                 GuideNetwork.sendRequest();
                 e.setCanceled(true);
             }
+        }
+
+        /** True while a text box has the keyboard (the recipe book search): then G is a letter, not the guide key. */
+        private static boolean typing(InventoryScreen screen) {
+            if (screen.getFocused() instanceof EditBox box && box.isFocused()) {
+                return true;
+            }
+            return screen.getRecipeBookComponent() instanceof RecipeBookComponentAccessor book && book.btcf$searchBox() != null && book.btcf$searchBox().isFocused();
         }
 
         /** The tab and frame behind the guide slot, drawn after the inventory background and before the slots. */
@@ -100,7 +110,7 @@ public final class GuideClient {
             int x = screen.getGuiLeft() + GuideSlot.X;
             int y = screen.getGuiTop() + GuideSlot.Y;
             // tab: black outline, grey body running 3 pixels into the panel so its left border disappears behind it
-            g.fill(x - 6, y - 5, x + 25, y + 23, 0xFF000000);
+            g.fill(x - 6, y - 5, x + 25, y + 23, 0xFF000000); // same box as GuideSlot.overTab
             g.fill(x - 5, y - 4, x + 25, y + 22, 0xFFC6C6C6);
             // slot frame like a vanilla slot: dark top and left, white bottom and right, grey inside
             g.fill(x - 1, y - 1, x + 17, y + 17, 0xFF373737);

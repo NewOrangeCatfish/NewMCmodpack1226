@@ -12,8 +12,8 @@ public final class CreateConfig {
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
         DYNAMO_EFFICIENCY = b.comment("Kinetic dynamo efficiency in percent: how much of the stress it takes comes out as Forge Energy.",
-                "256 stress units (one water wheel) at 50 percent (the default and the cap) give about 51 FE a tick, two basic Mekanism machines. An older config file that says 20 keeps 20.")
-                .defineInRange("dynamo-efficiency-percent", CreateNumbers.EFFICIENCY_DEFAULT, CreateNumbers.EFFICIENCY_MIN, CreateNumbers.EFFICIENCY_MAX);
+                "256 stress units (one water wheel) at 50 percent (the default and the cap) give about 51 FE a tick, two basic Mekanism machines. (The key got a new name when the default went from 20 to 50, so old files do not keep 20.) Several dynamos on one Create network share a falling curve, see CreateNumbers.")
+                .defineInRange("dynamo-efficiency-percent-v2", CreateNumbers.EFFICIENCY_DEFAULT, CreateNumbers.EFFICIENCY_MIN, CreateNumbers.EFFICIENCY_MAX);
         SPEC = b.build();
     }
 

@@ -24,6 +24,22 @@ class CreateNumbersTest {
     }
 
     @Test
+    void dynamosOnOneNetworkFollowAFallingCurve() {
+        assertEquals(1.0, CreateNumbers.dynamoNetworkShare(0), 1e-12);
+        assertEquals(1.0, CreateNumbers.dynamoNetworkShare(1), 1e-12);
+        assertEquals(1.75 / 2, CreateNumbers.dynamoNetworkShare(2), 1e-12);
+        double previousTotal = 1.0;
+        for (int n = 2; n <= 60; n++) {
+            double total = CreateNumbers.dynamoNetworkShare(n) * n;
+            assertTrue(total > previousTotal, "more dynamos still give a little more at " + n);
+            assertTrue(total < 4.0, "a network never passes 4 dynamos' worth, got " + total + " at " + n);
+            previousTotal = total;
+        }
+        assertEquals(2.734375, CreateNumbers.dynamoNetworkShare(4) * 4, 1e-9);
+        assertTrue(CreateNumbers.dynamoNetworkShare(10) * 10 < 4.0);
+    }
+
+    @Test
     void reverseRotationGeneratesTheSame() {
         assertEquals(CreateNumbers.dynamoFePerTick(64, 20), CreateNumbers.dynamoFePerTick(-64, 20), 1e-12);
         assertEquals(0.0, CreateNumbers.dynamoFePerTick(0, 20), 0.0);

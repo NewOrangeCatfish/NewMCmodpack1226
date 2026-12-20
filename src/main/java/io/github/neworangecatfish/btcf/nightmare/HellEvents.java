@@ -32,7 +32,7 @@ import net.minecraftforge.fml.common.Mod;
  * The Hell event of Nightmare Mode and its achievement Day of Reckoning (rules read from Nightmare Mode 1.1.6 by elmi2305, MIT; new code,
  * numbers in {@link HellRules}). The night itself, its announcement and the cleared rain are in {@link NightmareState}; zombified piglins
  * come from the biome modifier {@code zombified_piglin_hell}. Here: most hostile spawns become zombified piglins (a few magma cubes and
- * ghasts), piglins hunt from 50 blocks, a kill by a player drops a Hell Gem one time in 50, and holding the gem on day 100 or later
+ * ghasts), overworld piglins hunt from 50 blocks (a transient follow range modifier, the Nether is untouched), a kill by a player drops a Hell Gem one time in 50, and holding the gem on day 100 or later
  * gives the advancement. Not ported: the Hell mob wander and despawn tweaks, magma cubes splitting on jumps, the piglin Hell skin,
  * spawning in lit places.
  */
@@ -114,11 +114,21 @@ public final class HellEvents {
         return true;
     }
 
-    /** Hell piglins see far: follow range 50 (the path they may walk to a target). */
+    private static final java.util.UUID FOLLOW_RANGE_ID = java.util.UUID.fromString("5c1f3a7e-0b0d-4d8e-9a53-6b1e2f9d4c10");
+
+    /**
+     * Overworld Hell piglins see far: follow range 50 (the path they may walk to a target). It is a transient modifier, so nothing is
+     * saved to disk and a piglin that walks through a portal or outlives the event goes back to its normal range; the Nether is never touched.
+     */
     static void prepare(ZombifiedPiglin piglin) {
         var range = piglin.getAttribute(Attributes.FOLLOW_RANGE);
-        if (range != null && range.getBaseValue() < HellRules.HUNT_RANGE) {
-            range.setBaseValue(HellRules.HUNT_RANGE);
+        if (range == null || piglin.level().dimension() != Level.OVERWORLD || range.getModifier(FOLLOW_RANGE_ID) != null) {
+            return;
+        }
+        double missing = HellRules.HUNT_RANGE - range.getBaseValue();
+        if (missing > 0) {
+            range.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(FOLLOW_RANGE_ID, "btcf hell hunt range", missing,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION));
         }
     }
 
@@ -126,7 +136,8 @@ public final class HellEvents {
     @SubscribeEvent
     public static void hunt(net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent e) {
         if (!(e.getEntity() instanceof ZombifiedPiglin piglin) || piglin.level().isClientSide
-                || (piglin.tickCount + piglin.getId()) % HellRules.HUNT_PERIOD != 0 || !active()) {
+                || (piglin.tickCount + piglin.getId()) % HellRules.HUNT_PERIOD != 0 || !active()
+                || piglin.level().dimension() != Level.OVERWORLD) {
             return;
         }
         prepare(piglin);
