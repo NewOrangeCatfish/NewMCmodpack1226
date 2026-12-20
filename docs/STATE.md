@@ -18,6 +18,11 @@ Current state only. Last updated 2026-12-19, 00:30 local (integration thread: PR
 
 (read) `docs/OVERNIGHT_SUMMARY.md` lists what PRs 199 to 247 did, what needs the owner's opinion, review and playtest, and the known flaky tests. No PR was open at 04:30Z; `main` untouched. Newest playtest zip (`9aec4443`, 22:56Z) lacks the Bloodwither, NITE/Cancer/Horde, Glitch Creeper, part models and Create round 2: build a new zip first. CI state of the last `dev` commit is (unknown), the run list could not be read from the cloud workspace.
 
+## Classic title screen (thread "Restore classic BTW title screen", 2026-12-20)
+- Owner dislikes Ice and Fire CE's bestiary-book main menu. Ice and Fire stays (End fight). (read) Its menu is a mixin on `TitleScreen` gated by Jupiter config `client.customMainMenu` (`config/iceandfire/iaf-client.json`, format `{"client": {"customMainMenu": false}}`), read from the jar.
+- (ran: `./gradlew build`, 483 JUnit pass, `verifyMixinJar` ok) New `client/ClassicTitle` switches that flag off by reflection each time the title screen opens (no compile dependency on Ice and Fire), and `mixin/TitleScreenMixin` replaces the rotating panorama with the old tiled dirt background (the game's own `options_background.png` at quarter brightness, nothing shipped). Client config `classic-title-screen` (default true) turns both off. `install.ps1 -IceAndFire` also writes `iaf-client.json` with the menu off.
+- (unknown) Looks and the reflection switch were never seen in a real client: owner playtest. If the dirt look is wrong, set `classic-title-screen = false` in `btcf-client.toml`.
+
 ## Bloodwither boss (thread "Port the Bloodwither boss", 2026-12-20)
 
 - (ran) `nightmare/bloodwither/` ports the NM Bloodwither, Wither Minion and Falling Chicken, plus a `btcf:nm_blood_bones` block for the ritual; 14 JUnit and 21 GameTests (each its own batch; they put `WorldProgressData` flags and the monster cap back, because adding a Wither marks the world as having one and a summon marks the End as reached). Rows nm025 to nm027 are `needs-playtest`. Details and what is not ported: `docs/NIGHTMARE.md` (Bloodwither section). Edits outside the package: one line each in `BtcfMod` (registry) and `SoulStructures.wither` (ritual hook), guards in `WitherEvents` so the Nightmare Wither rules skip it.
