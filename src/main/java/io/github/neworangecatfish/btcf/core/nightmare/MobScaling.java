@@ -164,6 +164,19 @@ public final class MobScaling {
         return p >= 2 ? 10 : 0;
     }
 
+    /** Highest Y (exclusive) where a new overworld skeleton may be a wither skeleton under Nightmare (BTW's 50 lowered to 30). */
+    public static final double UNDERGROUND_WITHER_MAX_Y = 30.0;
+
+    /** One in this many new underground overworld skeletons is a wither skeleton: 12, 9, 6, 3 by stage. */
+    public static int undergroundWitherOdds(int p) {
+        return Math.max(1, 12 - p * 3);
+    }
+
+    /** On a Blood Moon in the Nether a new skeleton is a Fire Skeleton one time in 4 and a wither skeleton otherwise (roll 0 to 3). */
+    public static boolean bloodMoonNetherSkeletonIsFire(int roll4) {
+        return roll4 == 0;
+    }
+
     public static double witchHealth(int p, boolean bloodMoon) {
         return (20.0 + p * 4) * (bloodMoon ? 1.5 : 1.0);
     }

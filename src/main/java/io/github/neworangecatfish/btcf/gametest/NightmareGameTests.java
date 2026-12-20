@@ -890,6 +890,35 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = "nightmareAnvil")
+    public static void anvilRepairsCostLessInNightmare(GameTestHelper helper) {
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        int[] costs = new int[2];
+        for (int i = 0; i < 2; i++) {
+            NightmareState.forceEnabled(i == 1);
+            try {
+                ItemStack a1 = new ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE);
+                ItemStack a2 = new ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE);
+                a1.setDamageValue(100);
+                a2.setDamageValue(100);
+                a1.setRepairCost(7);
+                a2.setRepairCost(7);
+                net.minecraft.world.inventory.AnvilMenu menu = new net.minecraft.world.inventory.AnvilMenu(0, p.getInventory());
+                menu.getSlot(0).set(a1);
+                menu.getSlot(1).set(a2);
+                costs[i] = menu.getCost();
+                helper.assertTrue(!menu.getSlot(2).getItem().isEmpty(), "the anvil made a result (Nightmare " + (i == 1) + ")");
+                if (i == 1) {
+                    helper.assertTrue(menu.getSlot(2).getItem().getBaseRepairCost() == 14, "the new stored cost doubles with no +1, got " + menu.getSlot(2).getItem().getBaseRepairCost());
+                }
+            } finally {
+                NightmareState.forceEnabled(null);
+            }
+        }
+        helper.assertTrue(costs[1] < costs[0], "the repair is cheaper in Nightmare: " + costs[1] + " against " + costs[0]);
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "nightmareBottle")
     public static void bandageHealsAndCrimsonBottleMovesTheClock(GameTestHelper helper) {
         off();
@@ -1347,6 +1376,30 @@ public class NightmareGameTests {
             helper.assertTrue(moved == 2L, "72 ticks moved the clock by 2, was " + moved);
         } finally {
             level.setDayTime(before);
+        }
+        helper.succeed();
+    }
+
+    /** An angry Faux Villager turns into an Imposter with an iron axe, and its neighbours within 8 blocks turn with it. */
+    @GameTest(template = "empty", batch = "nightmareFaux")
+    public static void fauxVillagersTurnIntoImpostersTogether(GameTestHelper helper) {
+        net.minecraft.world.entity.player.Player player = helper.makeMockPlayer();
+        io.github.neworangecatfish.btcf.mob.FauxVillager first = helper.spawn(io.github.neworangecatfish.btcf.mob.BtcfMobs.FAUX_VILLAGER.get(), new BlockPos(2, 2, 2));
+        io.github.neworangecatfish.btcf.mob.FauxVillager second = helper.spawn(io.github.neworangecatfish.btcf.mob.BtcfMobs.FAUX_VILLAGER.get(), new BlockPos(5, 2, 5));
+        first.setAnger(1499);
+        helper.assertTrue(first.anger() == 1499, "the anger counter is set");
+        first.turn(player);
+        helper.assertTrue(first.isRemoved() && second.isRemoved(), "both Faux Villagers are gone");
+        net.minecraft.world.phys.AABB area = new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(0, 0, 0)), helper.absolutePos(new BlockPos(8, 6, 8)));
+        java.util.List<io.github.neworangecatfish.btcf.mob.ZombieImposter> imposters = helper.getLevel()
+                .getEntitiesOfClass(io.github.neworangecatfish.btcf.mob.ZombieImposter.class, area);
+        helper.assertTrue(imposters.size() == 2, "two Imposters stand there, found " + imposters.size());
+        for (io.github.neworangecatfish.btcf.mob.ZombieImposter imposter : imposters) {
+            helper.assertTrue(imposter.getMainHandItem().is(net.minecraft.world.item.Items.IRON_AXE), "it holds an iron axe");
+            helper.assertTrue(imposter.getTarget() == player, "it targets the player");
+            helper.assertTrue(imposter.getMaxHealth() == 20.0F, "stage 0 health 20, was " + imposter.getMaxHealth());
+            helper.assertTrue(imposter.fireImmune(), "it ignores fire");
+            imposter.discard();
         }
         helper.succeed();
     }

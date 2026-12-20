@@ -42,6 +42,13 @@ class ToggleRulesTest {
     }
 
     @Test
+    void anvilCostsAreCheaperInNightmare() {
+        assertEquals(7, ToggleRules.anvilBaseCost(false, 7));
+        assertEquals(3, ToggleRules.anvilBaseCost(true, 7));
+        assertEquals(14, ToggleRules.anvilNextCost(7));
+    }
+
+    @Test
     void babyZombiesNeedMoreVariants() {
         assertTrue(ToggleRules.babyZombie(true, 0));
         assertFalse(ToggleRules.babyZombie(true, 5));

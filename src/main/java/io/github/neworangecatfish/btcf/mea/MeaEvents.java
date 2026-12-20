@@ -70,12 +70,28 @@ public final class MeaEvents {
             aimAhead(potion, witch, 0.75, 8.0F, false);
             return;
         }
+        if (!e.loadedFromDisk() && io.github.neworangecatfish.btcf.nightmare.NightmareState.undergroundWitherEnabled
+                && e.getLevel() instanceof net.minecraft.server.level.ServerLevel sl
+                && swapDeepSkeleton(e.getEntity(), sl, sl.random.nextInt(4))) {
+            e.setCanceled(true);
+            return;
+        }
         if (e.getEntity() instanceof net.minecraft.world.entity.Mob m) {
             MeaMobs.behaviours(m);
         }
         if (e.getEntity() instanceof LivingEntity mob && !e.loadedFromDisk()) {
             MeaMobs.apply(mob, MeaState.level());
         }
+    }
+
+    /** After the first Nether portal a new overworld skeleton below Y 32 is replaced by a wither skeleton when the roll (0 to 3) is 0. */
+    public static boolean swapDeepSkeleton(net.minecraft.world.entity.Entity entity, net.minecraft.server.level.ServerLevel level, int roll4) {
+        if (entity.getType() != net.minecraft.world.entity.EntityType.SKELETON || level.dimension() != net.minecraft.world.level.Level.OVERWORLD
+                || !MeaRules.lowSkeletonIsWither(MeaState.level(), entity.getY(), roll4)) {
+            return false;
+        }
+        io.github.neworangecatfish.btcf.nightmare.NightmareMobs.replaceWithWitherSkeleton((Skeleton) entity, level);
+        return true;
     }
 
     /** Each shot costs the skeleton's bow one use; a broken bow leaves the skeleton empty handed. */

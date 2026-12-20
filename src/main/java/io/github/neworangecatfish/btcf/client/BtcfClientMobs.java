@@ -56,6 +56,8 @@ public final class BtcfClientMobs {
     static final ResourceLocation OBSIDIAN_FISH_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/obsidian_fish/obsidian_fish.png");
     static final ResourceLocation STONE_ZOMBIE_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/stone_zombie/stone_zombie.png");
     static final ResourceLocation FIRE_CREEPER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/fire_creeper/fire_creeper.png");
+    static final ResourceLocation ZOMBIE_IMPOSTER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/zombie_imposter/zombie_imposter.png");
+    static final ResourceLocation FAUX_VILLAGER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/faux_villager/faux_villager.png");
     static final ResourceLocation SHADOW_ZOMBIE_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/shadow_zombie/shadow_zombie.png");
     public static final ModelLayerLocation DIRE_WOLF_LAYER = new ModelLayerLocation(new ResourceLocation(BtcfInfo.MOD_ID, "dire_wolf"), "main");
 
@@ -97,6 +99,13 @@ public final class BtcfClientMobs {
                 return SHADOW_ZOMBIE_TEXTURE;
             }
         });
+        event.registerEntityRenderer(BtcfMobs.ZOMBIE_IMPOSTER.get(), ctx -> new net.minecraft.client.renderer.entity.ZombieRenderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(net.minecraft.world.entity.monster.Zombie zombie) {
+                return ZOMBIE_IMPOSTER_TEXTURE;
+            }
+        });
+        event.registerEntityRenderer(BtcfMobs.FAUX_VILLAGER.get(), FauxVillagerRenderer::new);
         event.registerEntityRenderer(BtcfMobs.NITRO_CREEPER.get(), net.minecraft.client.renderer.entity.CreeperRenderer::new);
         event.registerEntityRenderer(BtcfMobs.OBSIDIAN_CREEPER.get(), net.minecraft.client.renderer.entity.CreeperRenderer::new);
         event.registerEntityRenderer(BtcfMobs.LIGHTNING_CREEPER.get(), net.minecraft.client.renderer.entity.CreeperRenderer::new);
@@ -229,6 +238,18 @@ public final class BtcfClientMobs {
         @Override
         public void renderToBuffer(PoseStack stack, VertexConsumer buffer, int light, int overlay, float r, float g, float b, float a) {
             root.render(stack, buffer, light, overlay, r, g, b, a);
+        }
+    }
+
+    /** Faux Villager: the villager model with the Nightmare Mode skin. */
+    static final class FauxVillagerRenderer extends MobRenderer<io.github.neworangecatfish.btcf.mob.FauxVillager, VillagerModel<io.github.neworangecatfish.btcf.mob.FauxVillager>> {
+        FauxVillagerRenderer(EntityRendererProvider.Context ctx) {
+            super(ctx, new VillagerModel<>(ctx.bakeLayer(ModelLayers.VILLAGER)), 0.5F);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(io.github.neworangecatfish.btcf.mob.FauxVillager villager) {
+            return FAUX_VILLAGER_TEXTURE;
         }
     }
 

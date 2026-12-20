@@ -81,6 +81,10 @@ public final class BtcfWorldgen {
                 h.register(WorldgenIds.deepOre(ore), item);
             });
         });
+        event.register(Registries.PLACEMENT_MODIFIER_TYPE, h -> {
+            MeaEnabledFilter.TYPE = () -> MeaEnabledFilter.CODEC;
+            h.register(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "mea_enabled"), MeaEnabledFilter.TYPE);
+        });
         event.register(Registries.FEATURE, h -> {
             STRATA_FEATURE = new StrataFeature();
             EXPOSED_ORE_FEATURE = new ExposedOreFeature();
