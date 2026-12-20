@@ -63,6 +63,17 @@ public final class BtcfNetwork {
         }
     }
 
+    /** Whether the server runs the challenge Cancer Mode (the client then draws the rainbow sky and warped mobs). */
+    public record CancerSync(boolean on) {
+        void encode(FriendlyByteBuf buf) {
+            buf.writeBoolean(on);
+        }
+
+        static CancerSync decode(FriendlyByteBuf buf) {
+            return new CancerSync(buf.readBoolean());
+        }
+    }
+
     public static synchronized void register() {
         if (registered) {
             return;
@@ -100,6 +111,14 @@ public final class BtcfNetwork {
                     ctx.get().setPacketHandled(true);
                 })
                 .add();
+        CHANNEL.messageBuilder(CancerSync.class, 4, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(CancerSync::encode)
+                .decoder(CancerSync::decode)
+                .consumerMainThread((msg, ctx) -> {
+                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientStatusHandler.applyCancer(msg));
+                    ctx.get().setPacketHandled(true);
+                })
+                .add();
     }
 
     public static void sendFat(ServerPlayer player, int level) {
@@ -126,6 +145,13 @@ public final class BtcfNetwork {
             return;
         }
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new HudSync(nightmare, stage, bloodMoon));
+    }
+
+    public static void sendCancer(ServerPlayer player, boolean on) {
+        if (player.connection == null) {
+            return;
+        }
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new CancerSync(on));
     }
 
     public static void sendStatus(ServerPlayer player, int[] levels) {

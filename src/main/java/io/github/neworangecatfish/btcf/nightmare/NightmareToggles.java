@@ -38,6 +38,9 @@ public final class NightmareToggles {
     private static Boolean forceMagic;
     private static Boolean forceSkybases;
     private static Boolean forceRealTime;
+    private static Boolean forceNite;
+    private static Boolean forceCancer;
+    private static Boolean forceHorde;
     private static final List<Pending> PENDING = new ArrayList<>();
     private static int subTick;
 
@@ -63,6 +66,28 @@ public final class NightmareToggles {
 
     public static boolean realTime() {
         return NightmareState.enabled() && (forceRealTime != null ? forceRealTime : BtcfConfig.nightmareRealTime());
+    }
+
+    /** Challenge NITE: hearts and shanks grow with the experience level, mobs grow with world time. */
+    public static boolean nite() {
+        return forceNite != null ? forceNite : NightmareState.enabled() && BtcfConfig.nightmareNite();
+    }
+
+    /** Challenge Cancer Mode: the April Fools chaos rules. */
+    public static boolean cancer() {
+        return forceCancer != null ? forceCancer : NightmareState.enabled() && BtcfConfig.nightmareCancerMode();
+    }
+
+    /** Challenge Horde Mode: every hostile mob knows where the nearest player is. */
+    public static boolean horde() {
+        return forceHorde != null ? forceHorde : NightmareState.enabled() && BtcfConfig.nightmareHordeMode();
+    }
+
+    /** Test hooks for NITE, Cancer Mode and Horde Mode (null = read the config; a forced value works without Nightmare Mode being on, so tests need not touch the global switch). */
+    public static void forceModes(Boolean nite, Boolean cancer, Boolean horde) {
+        forceNite = nite;
+        forceCancer = cancer;
+        forceHorde = horde;
     }
 
     /** Test hooks. */
