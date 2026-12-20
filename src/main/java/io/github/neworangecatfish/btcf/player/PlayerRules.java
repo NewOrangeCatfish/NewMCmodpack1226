@@ -166,7 +166,7 @@ public final class PlayerRules {
         if (io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()
                 && p.level().dimension() == Level.OVERWORLD
                 && io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.isGloomNight(
-                        io.github.neworangecatfish.btcf.nightmare.NightmareState.stage(), p.level().getDayTime(),
+                        io.github.neworangecatfish.btcf.nightmare.NightmareState.stage(), p.level().getDayTime(), p.level().getMoonPhase(),
                         io.github.neworangecatfish.btcf.nightmare.NightmareState.bloodMoon())) {
             // Nightmare Mode: a gloom night counts only light from blocks, the sky gives none
             net.minecraft.world.level.LightLayer block = net.minecraft.world.level.LightLayer.BLOCK;

@@ -1,0 +1,20 @@
+{
+ "forge:conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "placement": {
+  "type": "btcf:dragon_defeated_spread",
+  "salt": 7407930,
+  "separation": 8,
+  "spacing": 12
+ },
+ "structures": [
+  {
+   "structure": "iceandfire:pixie_village",
+   "weight": 1
+  }
+ ]
+}

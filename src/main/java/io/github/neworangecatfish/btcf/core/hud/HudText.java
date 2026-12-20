@@ -57,7 +57,12 @@ public final class HudText {
         return stage != NightmareStage.PRE_HARDMODE;
     }
 
-    /** Lines of the date block, top to bottom. */
+    /** Whether the red Blood Moon line shows: Nightmare Mode on and the world past the first stage (the portal was lit). */
+    public static boolean showBloodMoon(boolean nightmare, int stage) {
+        return nightmare && stage > NightmareStage.PRE_HARDMODE.progress();
+    }
+
+    /** Lines of the date block, top to bottom. {@code nightmare} here means "show the Blood Moon line" (see {@link #showBloodMoon}). */
     public static List<String> dateLines(long dayTime, boolean nightmare, boolean bloodMoonActive, boolean realTimer, long playTicks) {
         List<String> out = new ArrayList<>();
         if (nightmare) {

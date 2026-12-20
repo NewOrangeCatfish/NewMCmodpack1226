@@ -1,0 +1,20 @@
+{
+ "forge:conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "placement": {
+  "type": "btcf:dragon_defeated_spread",
+  "salt": 7407930,
+  "separation": 6,
+  "spacing": 10
+ },
+ "structures": [
+  {
+   "structure": "iceandfire:cyclops_cave",
+   "weight": 1
+  }
+ ]
+}

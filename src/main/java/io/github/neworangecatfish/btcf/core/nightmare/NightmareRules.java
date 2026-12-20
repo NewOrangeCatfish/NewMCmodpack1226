@@ -106,12 +106,19 @@ public final class NightmareRules {
         return nextDay * 24000L + 18000L;
     }
 
+    /** Vanilla moon phase of the new moon (the dark one). */
+    public static final int NEW_MOON_PHASE = 4;
+
     /**
-     * Gloom night: after the Wither and before the dragon every night is dark in the gloom sense (sky light counts as 0),
-     * except a Blood Moon. Block light still lights a spot.
+     * Gloom night: the sky gives no light, only light from blocks counts. It happens on every new moon night from the hardmode
+     * on (the moon gives no light), and on every night after the Wither and before the dragon. Never on a Blood Moon.
+     * Owner playtest 2 (2026-12-20): "gloom nights by moon phase, the moon doesn't give any light".
      */
-    public static boolean isGloomNight(NightmareStage stage, long dayTime, boolean bloodMoon) {
-        return stage == NightmareStage.POST_WITHER && isNight(dayTime) && !bloodMoon;
+    public static boolean isGloomNight(NightmareStage stage, long dayTime, int moonPhase, boolean bloodMoon) {
+        if (!isNight(dayTime) || bloodMoon || stage == NightmareStage.PRE_HARDMODE) {
+            return false;
+        }
+        return stage == NightmareStage.POST_WITHER || moonPhase == NEW_MOON_PHASE;
     }
 
     /** Distance squared a Blood Moon lets a mob spawn near a player (5 blocks; normally 24). */

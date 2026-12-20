@@ -1,9 +1,13 @@
 package io.github.neworangecatfish.btcf.mixin;
 
 import io.github.neworangecatfish.btcf.tool.VanillaBlockRules;
+import io.github.neworangecatfish.btcf.world.PassableLeaves;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -25,5 +29,23 @@ public abstract class BlockStateBaseMixin {
     private void btcf$wrongToolDrops(CallbackInfoReturnable<Boolean> cir) {
         VanillaBlockRules.Rule r = VanillaBlockRules.of(((BlockBehaviour.BlockStateBase) (Object) this).getBlock());
         if (r != null && r.wrongToolDrops()) cir.setReturnValue(false);
+    }
+
+    /** BTW: leaves have no collision (see {@link PassableLeaves}). The full descriptor picks the 3-argument overload. */
+    @Inject(method = "getCollisionShape(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;",
+            at = @At("HEAD"), cancellable = true)
+    private void btcf$passableLeaves(BlockGetter level, BlockPos pos, CollisionContext context, CallbackInfoReturnable<VoxelShape> cir) {
+        if (PassableLeaves.passable((BlockBehaviour.BlockStateBase) (Object) this, context)) {
+            cir.setReturnValue(Shapes.empty());
+        }
+    }
+
+    /** The 2-argument overload reads a cached shape, so it needs the same rule (no entity: nobody is a jungle spider). */
+    @Inject(method = "getCollisionShape(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/shapes/VoxelShape;",
+            at = @At("HEAD"), cancellable = true)
+    private void btcf$passableLeavesCached(BlockGetter level, BlockPos pos, CallbackInfoReturnable<VoxelShape> cir) {
+        if (PassableLeaves.passable((BlockBehaviour.BlockStateBase) (Object) this, CollisionContext.empty())) {
+            cir.setReturnValue(Shapes.empty());
+        }
     }
 }

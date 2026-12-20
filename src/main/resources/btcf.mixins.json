@@ -61,7 +61,8 @@
     "TitleScreenMixin",
     "AdvancementsScreenMixin",
     "AdvancementTabMixin",
-    "AdvancementWidgetMixin"
+    "AdvancementWidgetMixin",
+    "LevelSkyDarkenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

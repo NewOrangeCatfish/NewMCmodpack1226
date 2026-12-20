@@ -148,11 +148,18 @@ class NightmareCoreTest {
 
     @Test
     void gloomNightsAndPigmen() {
-        assertTrue(NightmareRules.isGloomNight(NightmareStage.POST_WITHER, 18000, false));
-        assertFalse(NightmareRules.isGloomNight(NightmareStage.POST_WITHER, 6000, false));
-        assertFalse(NightmareRules.isGloomNight(NightmareStage.POST_WITHER, 18000, true), "not on a Blood Moon");
-        assertFalse(NightmareRules.isGloomNight(NightmareStage.HARDMODE, 18000, false));
-        assertFalse(NightmareRules.isGloomNight(NightmareStage.POST_DRAGON, 18000, false));
+        assertTrue(NightmareRules.isGloomNight(NightmareStage.POST_WITHER, 18000, 0, false));
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.POST_WITHER, 6000, 0, false));
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.POST_WITHER, 18000, 0, true), "not on a Blood Moon");
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.HARDMODE, 18000, 0, false), "a full moon night is not gloomy");
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.POST_DRAGON, 18000, 0, false));
+        // new moon nights (phase 4): the moon gives no light, from the hardmode on
+        assertTrue(NightmareRules.isGloomNight(NightmareStage.HARDMODE, 18000, 4, false));
+        assertTrue(NightmareRules.isGloomNight(NightmareStage.POST_DRAGON, 18000, 4, false));
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.PRE_HARDMODE, 18000, 4, false), "not before the portal is lit");
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.HARDMODE, 6000, 4, false), "not by day");
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.HARDMODE, 18000, 4, true), "not on a Blood Moon");
+        assertFalse(NightmareRules.isGloomNight(NightmareStage.HARDMODE, 18000, 3, false));
         assertEquals(8.0, NightmareRules.pigmanAggroRange(0, false));
         assertEquals(4.0, NightmareRules.pigmanAggroRange(1, false));
         assertEquals(2.0, NightmareRules.pigmanAggroRange(2, false));

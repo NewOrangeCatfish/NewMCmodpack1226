@@ -1,7 +1,9 @@
 package io.github.neworangecatfish.btcf.core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.neworangecatfish.btcf.core.hud.HudText;
 import java.util.List;
@@ -38,6 +40,14 @@ class HudTextTest {
     void dateLinesStackTopToBottom() {
         assertEquals(List.of("Blood Moon in 8 Days", "Day 1", "07:25"), HudText.dateLines(1417, true, false, false, 0));
         assertEquals(List.of("Day 1", "07:25", "00:01:02:03"), HudText.dateLines(1417, false, false, true, (3600L + 120 + 3) * 20));
+    }
+
+    @Test
+    void bloodMoonLineWaitsForTheHardmode() {
+        assertFalse(HudText.showBloodMoon(true, 0), "no Blood Moon line before the portal is lit");
+        assertTrue(HudText.showBloodMoon(true, 1));
+        assertTrue(HudText.showBloodMoon(true, 3));
+        assertFalse(HudText.showBloodMoon(false, 3), "not without Nightmare Mode");
     }
 
     @Test

@@ -1,0 +1,21 @@
+{
+ "forge:conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "feature": "iceandfire:spawn_dragon_skeleton_ice",
+ "placement": [
+  {
+   "type": "btcf:dragon_defeated"
+  },
+  {
+   "type": "minecraft:heightmap",
+   "heightmap": "WORLD_SURFACE_WG"
+  },
+  {
+   "type": "minecraft:biome"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "forge:conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "placement": {
+  "type": "btcf:dragon_defeated_spread",
+  "salt": 9810327,
+  "separation": 14,
+  "spacing": 20
+ },
+ "structures": [
+  {
+   "structure": "iceandfire:siren_island",
+   "weight": 1
+  }
+ ]
+}
