@@ -59,6 +59,71 @@ public final class EndRules {
         return n;
     }
 
+    /** One Shadow Zombie in this many that spawns in the End carries an End crystal (inferred: the add-on's "crystalhead" numbers are not known). */
+    public static final int CRYSTAL_HEAD_ODDS = 6;
+
+    public static boolean endermenGone(net.minecraft.server.MinecraftServer server) {
+        var m = io.github.neworangecatfish.btcf.endfight.EndFightData.get(server).machine();
+        return NightmareRules.endermenGone(NightmareState.enabled(), m.killedMask(), m.phase(),
+                io.github.neworangecatfish.btcf.spawn.WorldProgressData.get(server).dragonDefeated);
+    }
+
+    /** Puts an End crystal on a zombie's head (it rides it). Returns the crystal, or null when it could not be added. */
+    public static net.minecraft.world.entity.boss.enderdragon.EndCrystal mountCrystal(ServerLevel level, net.minecraft.world.entity.Mob zombie) {
+        var crystal = EntityType.END_CRYSTAL.create(level);
+        if (crystal == null) {
+            return null;
+        }
+        crystal.moveTo(zombie.getX(), zombie.getY() + zombie.getBbHeight(), zombie.getZ(), 0, 0);
+        crystal.setShowBottom(false);
+        if (!level.addFreshEntity(crystal)) {
+            return null;
+        }
+        if (!crystal.startRiding(zombie, true)) {
+            crystal.discard();
+            return null;
+        }
+        return crystal;
+    }
+
+    /** Shadow Zombies that appear in the End sometimes wear a crystal, which heals dragons near it and blows up near a player. */
+    @SubscribeEvent
+    public static void crystalHeadJoin(EntityJoinLevelEvent e) {
+        if (!(e.getEntity() instanceof ShadowZombie z) || e.getLevel().isClientSide || e.loadedFromDisk()
+                || e.getLevel().dimension() != Level.END || !NightmareState.enabled() || !(e.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        if (level.random.nextInt(CRYSTAL_HEAD_ODDS) == 0) {
+            level.getServer().execute(() -> { // the zombie is not in the level yet while its join event runs
+                if (z.isAlive() && z.level() == level && z.getPassengers().isEmpty()) {
+                    mountCrystal(level, z);
+                }
+            });
+        }
+    }
+
+    /** The crystal does not outlive its zombie. */
+    @SubscribeEvent
+    public static void crystalHeadDies(LivingDeathEvent e) {
+        if (e.getEntity() instanceof ShadowZombie z && !z.level().isClientSide) {
+            for (net.minecraft.world.entity.Entity p : List.copyOf(z.getPassengers())) {
+                if (p instanceof net.minecraft.world.entity.boss.enderdragon.EndCrystal) {
+                    p.discard();
+                }
+            }
+        }
+    }
+
+    /** Natural Enderman spawns stop in the End once {@link #endermenGone}. */
+    @SubscribeEvent
+    public static void endermanGate(MobSpawnEvent.PositionCheck e) {
+        if (e.getEntity().getType() == EntityType.ENDERMAN && e.getLevel().getLevel().dimension() == Level.END
+                && (e.getSpawnType() == MobSpawnType.NATURAL || e.getSpawnType() == MobSpawnType.CHUNK_GENERATION)
+                && e.getLevel().getLevel().getServer() != null && endermenGone(e.getLevel().getLevel().getServer())) {
+            e.setResult(Event.Result.DENY);
+        }
+    }
+
     /** True while an Enderman in the End is allowed to hunt this player on sight (no Ender Spectacles on the head). */
     public static boolean huntsPlayer(Player p) {
         return !SoulforgedArmor.wearingEnderSpectacles(p) && !p.isSpectator();

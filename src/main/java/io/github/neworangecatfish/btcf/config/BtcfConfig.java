@@ -185,7 +185,7 @@ public final class BtcfConfig {
                 .defineInRange("per-player-scale", 0.5, 0.0, 5.0);
         ENDFIGHT_KEEP_LOOT = s.comment("Elemental Trial: elemental dragons keep Ice and Fire's own loot (scales, blood, heart, skull). Off: they drop nothing but experience.")
                 .define("keep-dragon-loot", false);
-        ENDFIGHT_EXTRA_CRYSTALS = s.comment("Elemental Trial: End crystals added at random places (x and z within 100 blocks, height 70 to 100) when the Ender Dragon is released, on top of the 10 on the pillars (Nightmare Mode has about 20 in total). 0 = none.")
+        ENDFIGHT_EXTRA_CRYSTALS = s.comment("End crystal towers added at random places (24 to 96 blocks from the centre, height 70 to 100, each an obsidian tower with a crystal on top) on top of the 10 vanilla pillars, once, when a player first reaches the End with the Elemental Trial or Nightmare rules on (Nightmare Mode has about 20 crystals in total). 0 = none.")
                 .defineInRange("extra-crystals", 10, 0, 40);
         ENDFIGHT_EMPEROR_RULES = s.comment("Nightmare-style Ender Dragon (docs/NIGHTMARE_DATA.md): a fireball every 25 ticks with a rider (wither skeleton, charged creeper, dire wolf, TNT, witch), hits above 20 count a sixth of the excess, and breaking an End crystal by hand or arrow strikes you with lightning. On whenever Nightmare Mode is on; this switch turns it on without Nightmare Mode.")
                 .define("emperor-rules", false);

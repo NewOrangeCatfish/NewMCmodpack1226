@@ -2,7 +2,6 @@ package io.github.neworangecatfish.btcf.endfight;
 
 import com.mojang.brigadier.CommandDispatcher;
 import io.github.neworangecatfish.btcf.BtcfInfo;
-import io.github.neworangecatfish.btcf.config.BtcfConfig;
 import io.github.neworangecatfish.btcf.core.endfight.Element;
 import io.github.neworangecatfish.btcf.core.endfight.EndFightMachine;
 import io.github.neworangecatfish.btcf.core.endfight.EndFightPhase;
@@ -43,10 +42,14 @@ public final class EndFightCommand {
                     data.setMachine(EndFightMachine.restore(EndFightPhase.EMPEROR, Element.ALL, 0, 0));
                     data.setDirty();
                     ServerLevel end = server.getLevel(Level.END);
+                    String done = "";
                     if (end != null) {
-                        EndFightController.spawnExtraCrystals(end, BtcfConfig.endfightExtraCrystals());
+                        int towers = EndFightController.placeAllTowers(end);
+                        boolean dragon = EndFightGate.releaseEmperor(end);
+                        done = " Dragon " + (dragon ? "released" : "NOT created (check the log)") + ", " + towers + " new crystal towers.";
                     }
-                    ctx.getSource().sendSuccess(() -> Component.literal("Trial skipped: the Ender Dragon is released (it spawns within a few seconds while you are in the End)."), true);
+                    String msg = "Trial skipped: the Ender Dragon is released." + done;
+                    ctx.getSource().sendSuccess(() -> Component.literal(msg), true);
                     return 1;
                 }))
                 .then(Commands.literal("reset").executes(ctx -> {
