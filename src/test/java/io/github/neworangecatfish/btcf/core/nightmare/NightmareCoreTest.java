@@ -137,6 +137,11 @@ class NightmareCoreTest {
         assertTrue(ToggleRules.mooshroomMilkable(false));
         assertFalse(ToggleRules.mooshroomMilkable(true));
         assertEquals(30.0, MobScaling.MOOSHROOM_HEALTH);
+        assertEquals(20.0 - 0 - 2 + 0, SkeletonVariant.convertedHealth(20.0, 0, 0));
+        assertEquals(20.0, SkeletonVariant.convertedHealth(20.0, 0, 3)); // capped at the maximum
+        assertEquals(10.0, SkeletonVariant.convertedHealth(18.0, 6, 0)); // 18 - 6 - 2
+        assertEquals(1, SkeletonVariant.meltedBurnSeconds(0, 1));
+        assertEquals(8, SkeletonVariant.meltedBurnSeconds(3, 0));
         assertTrue(MobScaling.bloodMoonNetherSkeletonIsFire(0));
         assertFalse(MobScaling.bloodMoonNetherSkeletonIsFire(3));
     }

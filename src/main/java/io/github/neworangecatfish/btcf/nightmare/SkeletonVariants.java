@@ -48,6 +48,10 @@ public final class SkeletonVariants {
 
     /** Rolls the variant of a new plain skeleton, stores it and returns it (call before {@code NightmareMobs.apply}). */
     public static SkeletonVariant assign(Skeleton skeleton, int p, boolean bm) {
+        SkeletonVariant existing = of(skeleton);
+        if (existing == SkeletonVariant.DROWNED || existing == SkeletonVariant.MELTED) {
+            return existing; // a zombie turned into this skeleton, keep what it is
+        }
         Level level = skeleton.level();
         BlockPos pos = skeleton.blockPosition();
         var biome = level.getBiome(pos);
@@ -85,9 +89,74 @@ public final class SkeletonVariants {
                 NightmareMobs.setBase(skeleton, Attributes.MAX_HEALTH, SkeletonVariant.LIGHTNING_HEALTH);
                 NightmareMobs.setBase(skeleton, Attributes.FOLLOW_RANGE, SkeletonVariant.LIGHTNING_FOLLOW_RANGE);
             }
+            case MELTED -> {
+                NightmareMobs.setBase(skeleton, Attributes.MAX_HEALTH, SkeletonVariant.MELTED_HEALTH);
+                NightmareMobs.setBase(skeleton, Attributes.MOVEMENT_SPEED, SkeletonVariant.MELTED_SPEED);
+                NightmareMobs.setBase(skeleton, Attributes.FOLLOW_RANGE, SkeletonVariant.MELTED_FOLLOW_RANGE);
+            }
             default -> { }
         }
         skeleton.setHealth(skeleton.getMaxHealth());
+    }
+
+    /** True for the two skeletons that a dying zombie turns into (their tag is set before they join the level). */
+    public static boolean isConverted(net.minecraft.world.entity.Entity skeleton) {
+        SkeletonVariant v = of(skeleton);
+        return v == SkeletonVariant.DROWNED || v == SkeletonVariant.MELTED;
+    }
+
+    /**
+     * A plain zombie that would die of drowning or lava turns into a skeleton instead (Nightmare Mode): a drowned skeleton that
+     * cannot drown, or a melted one that sets its attackers alight. It keeps its gear and its target.
+     */
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGH)
+    public static void zombieSinks(LivingHurtEvent e) {
+        if (!NightmareState.enabled() || e.getEntity().getType() != EntityType.ZOMBIE || e.getEntity().level().isClientSide
+                || e.getAmount() < e.getEntity().getHealth()) {
+            return;
+        }
+        boolean lava = e.getSource().is(net.minecraft.world.damagesource.DamageTypes.LAVA);
+        if (lava || e.getSource().is(net.minecraft.world.damagesource.DamageTypes.DROWN)) {
+            e.setCanceled(true);
+            transformZombie((net.minecraft.world.entity.monster.Zombie) e.getEntity(), lava);
+        }
+    }
+
+    /** Replaces {@code zombie} by a drowned (or melted, if {@code lava}) skeleton in the same place. Returns it, or null if it could not be made. */
+    public static Skeleton transformZombie(net.minecraft.world.entity.monster.Zombie zombie, boolean lava) {
+        if (!(zombie.level() instanceof ServerLevel level)) {
+            return null;
+        }
+        Skeleton skeleton = EntityType.SKELETON.create(level);
+        if (skeleton == null) {
+            return null;
+        }
+        SkeletonVariant v = lava ? SkeletonVariant.MELTED : SkeletonVariant.DROWNED;
+        int p = NightmareState.stage().progress();
+        skeleton.moveTo(zombie.getX(), zombie.getY(), zombie.getZ(), zombie.getYRot(), zombie.getXRot());
+        set(skeleton, v);
+        applyStats(skeleton, v, p);
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            skeleton.setItemSlot(slot, zombie.getItemBySlot(slot));
+            skeleton.setDropChance(slot, 0.085F); // vanilla default; Mob.getEquipmentDropChance is protected
+        }
+        NightmareMobs.setBase(skeleton, Attributes.FOLLOW_RANGE, v == SkeletonVariant.MELTED ? SkeletonVariant.MELTED_FOLLOW_RANGE : SkeletonVariant.CONVERTED_FOLLOW_RANGE);
+        if (zombie.getTarget() != null) {
+            skeleton.setTarget(zombie.getTarget());
+        }
+        level.addFreshEntity(skeleton);
+        skeleton.setHealth((float) SkeletonVariant.convertedHealth(skeleton.getMaxHealth(), zombie.getRandom().nextInt(7), p));
+        zombie.discard();
+        return skeleton;
+    }
+
+    /** A melted skeleton sets whoever hits it on fire (1 time in 2). */
+    @SubscribeEvent
+    public static void meltedBurns(LivingHurtEvent e) {
+        if (e.getEntity() instanceof Skeleton s && !s.level().isClientSide && NightmareState.enabled() && of(s) == SkeletonVariant.MELTED
+                && e.getSource().getEntity() instanceof LivingEntity attacker && s.getRandom().nextBoolean()) {
+            attacker.setSecondsOnFire(SkeletonVariant.meltedBurnSeconds(NightmareState.stage().progress(), s.getRandom().nextInt(3)));
+        }
     }
 
     /** Fire skeletons burn all the time unless in water; every skeleton ignores fire damage. */
@@ -102,7 +171,8 @@ public final class SkeletonVariants {
     @SubscribeEvent
     public static void onAttack(LivingAttackEvent e) {
         if (e.getEntity() instanceof AbstractSkeleton s && !s.level().isClientSide && NightmareState.enabled()
-                && e.getSource().is(DamageTypeTags.IS_FIRE)) {
+                && (e.getSource().is(DamageTypeTags.IS_FIRE)
+                    || of(s) == SkeletonVariant.DROWNED && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.DROWN))) {
             e.setCanceled(true);
         }
     }
