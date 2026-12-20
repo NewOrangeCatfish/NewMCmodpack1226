@@ -220,7 +220,7 @@ data/mekanism/recipes/processing/uranium/slurry/dirty/from_ore.json
 data/mekanism/recipes/processing/uranium/slurry/dirty/from_raw_block.json
 data/mekanism/recipes/processing/uranium/slurry/dirty/from_raw_ore.json
 data/tconstruct/recipes/smeltery/casting/scorched/foundry_controller.json
-data/tconstruct/recipes/smeltery/casting/seared/smeltery_controller.json
+data/tconstruct/recipes/smeltery/melting/fuel/lava.json
 data/tconstruct/recipes/smeltery/melting/metal/gold/ore_dense.json
 data/tconstruct/recipes/smeltery/melting/metal/gold/ore_singular.json
 data/tconstruct/recipes/smeltery/melting/metal/gold/raw.json
@@ -233,10 +233,7 @@ data/tconstruct/recipes/smeltery/melting/metal/iron/raw_block.json
 data/tconstruct/recipes/smeltery/scorched/fuel_tank.json
 data/tconstruct/recipes/smeltery/scorched/ingot_tank.json
 data/tconstruct/recipes/smeltery/scorched/proxy_tank.json
-data/tconstruct/recipes/smeltery/seared/fuel_tank.json
-data/tconstruct/recipes/smeltery/seared/ingot_tank.json
 data/tconstruct/recipes/smeltery/seared/melter.json
-data/tconstruct/recipes/smeltery/seared/seared_casting_tank.json
 data/tconstruct/recipes/tables/pattern.json
 data/tconstruct/recipes/tools/materials/cactus.json
 data/tconstruct/recipes/tools/materials/copper/block.json
