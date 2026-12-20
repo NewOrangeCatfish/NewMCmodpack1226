@@ -82,14 +82,14 @@ public final class GlitchClient {
 
     private static void garble(GuiGraphics g, Font font, int w, int h, Random r) {
         for (int i = 0; i < 18; i++) {
-            int y = r.nextInt(h);
+            int y = r.nextInt(Math.max(1, h));
             int bandHeight = 1 + r.nextInt(Math.max(2, h / 12));
-            int x = r.nextInt(w / 2);
+            int x = r.nextInt(Math.max(1, w / 2));
             int color = (0x50 + r.nextInt(0x60)) << 24 | r.nextInt(0x1000000);
-            g.fill(x, y, x + w / 4 + r.nextInt(w / 2), y + bandHeight, color);
+            g.fill(x, y, x + w / 4 + r.nextInt(Math.max(1, w / 2)), y + bandHeight, color);
         }
         for (int i = 0; i < 10; i++) {
-            g.drawString(font, GlitchText.garbage(r, 8 + r.nextInt(24)), r.nextInt(w - 40), r.nextInt(h - 10), 0xFF000000 | r.nextInt(0x1000000), false);
+            g.drawString(font, GlitchText.garbage(r, 8 + r.nextInt(24)), r.nextInt(Math.max(1, w - 40)), r.nextInt(Math.max(1, h - 10)), 0xFF000000 | r.nextInt(0x1000000), false);
         }
         if (r.nextInt(4) == 0) {
             g.fill(0, 0, w, h, 0x40000000 | r.nextInt(0x1000000));
