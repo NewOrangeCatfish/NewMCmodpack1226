@@ -42,6 +42,8 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.IntValue ENABLE_HARDCORE_PLAYER_NAMES;
     private static final ForgeConfigSpec.BooleanValue INITIAL_SPAWN_IS_HARDCORE;
     private static final ForgeConfigSpec.BooleanValue ALWAYS_SPAWN_TOGETHER;
+    private static final ForgeConfigSpec.IntValue HARDMODE_WARNING_DAYS;
+    private static final ForgeConfigSpec.BooleanValue GIVE_STARTER_GUIDE;
     private static final ForgeConfigSpec.IntValue MAX_PLAYERS_PER_HARDCORE_SPAWN_LOCATION;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_ENABLED;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_BLOODMARE;
@@ -125,6 +127,10 @@ public final class BtcfConfig {
                 .define("always-spawn-together", false);
         MAX_PLAYERS_PER_HARDCORE_SPAWN_LOCATION = s.comment("Most players that share one hardcore spawn location (BTW server.max-players-per-hardcore-spawn-location).")
                 .defineInRange("max-players-per-hardcore-spawn-location", 4, 1, 1000);
+        HARDMODE_WARNING_DAYS = s.comment("Days between lighting the first Nether portal and the start of the hardmode (stage 1, Blood Moons, new moon gloom). The world warns in chat at once and the HUD counts the days down. 0 = the hardmode begins the moment the portal is lit. Owner rule 2026-12-20: 3.")
+                .defineInRange("hardmode-warning-days", 3, 0, 30);
+        GIVE_STARTER_GUIDE = s.comment("Each player gets the starter guide book once, in the guide slot next to the inventory (not in a normal inventory slot).")
+                .define("give-starter-guide", true);
         ENABLE_LOCAL_CHAT = s.comment("Chat is local by default, /global sends to everyone (BTW server.enable-local-chat).")
                 .define("enable-local-chat", false);
         LOCAL_CHAT_RANGE = s.comment("Local chat range in blocks (BTW server.local-chat-range).")
@@ -227,6 +233,8 @@ public final class BtcfConfig {
     public static boolean showRealTimer() { return read(SHOW_REAL_TIMER, () -> false); }
     public static int enableHardcorePlayerNames() { return read(ENABLE_HARDCORE_PLAYER_NAMES, () -> 2); }
     public static boolean initialSpawnIsHardcore() { return read(INITIAL_SPAWN_IS_HARDCORE, () -> false); }
+    public static int hardmodeWarningDays() { return read(HARDMODE_WARNING_DAYS, () -> 3); }
+    public static boolean giveStarterGuide() { return read(GIVE_STARTER_GUIDE, () -> true); }
     public static boolean alwaysSpawnTogether() { return read(ALWAYS_SPAWN_TOGETHER, () -> false); }
     public static int maxPlayersPerHardcoreSpawnLocation() { return read(MAX_PLAYERS_PER_HARDCORE_SPAWN_LOCATION, () -> 4); }
     public static boolean nightmareEnabled() { return read(NIGHTMARE_ENABLED, () -> false); }

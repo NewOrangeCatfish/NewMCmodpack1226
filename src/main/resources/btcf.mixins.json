@@ -49,9 +49,11 @@
     "AnvilMenuMixin",
     "EndDragonFightMixin",
     "ServerAdvancementManagerMixin",
-    "AdvancementVisibilityMixin"
+    "AdvancementVisibilityMixin",
+    "InventoryMenuMixin"
   ],
   "client": [
+    "CreativeModeInventoryScreenMixin",
     "WolfModelMixin",
     "QuadrupedModelKickMixin",
     "HumanoidModelFatMixin",

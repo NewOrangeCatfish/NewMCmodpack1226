@@ -32,6 +32,8 @@ The 14 BTW CE options are kept with BTW's names. **Important (read, ran `grep` o
 | `server.max-players-per-hardcore-spawn-location` | 4 | Yes |
 | `server.enable-local-chat` | false | Yes: `/g` and `/global` are gated by it; local range applies |
 | `server.local-chat-range` | 128 | Yes (blocks) |
+| `server.hardmode-warning-days` | 3 (0 to 30) | Yes: days between lighting the first Nether portal and the start of the hardmode; 0 = at once. Chat warning when lit and at 2 and 1 days left, a red HUD line counts the days |
+| `server.give-starter-guide` | true | Yes: each player gets the starter guide book once, into the guide slot |
 | `nightmare.enabled` | false | Yes, see [04-nightmare-mode.md](04-nightmare-mode.md) |
 | `nightmare.bloodmare` | false | Yes (needs `nightmare.enabled`) |
 | `nightmare.death-explosion` | true | Yes: with Nightmare Mode on, a dying player is always struck by lightning; this option decides whether the spot also explodes (power 3, fire) one tick later and destroys the dropped items. Set false to keep your drops |
@@ -71,3 +73,7 @@ Tested with GameTests: show, set, partial match, locked, vanilla names, `/loc`, 
 - Hunger bar is 0 to 60 (3 per shank). Saturation ("fat") only comes from food that does not fit the bar. Food poisoning blocks eating, milk and cake.
 - Hardcore spawn: after death you respawn far away ("Respawn Randomly"), or "Respawn Nearby" within 10800 ticks of your last spawn assignment. Mystery meat drops from a dying player.
 - Vanilla armor has weight and hunger cost; plate armor sinks you in water above weight 10. (read: REVIEW)
+
+## The guide book and guide slot
+
+Each player gets "The Catfish Guide" once, at the first login. It is not in a normal slot: the inventory screen has a **guide slot** left of the panel (next to the armor slots). It takes any book of the item tag `btcf:guide_books` (our book and Tinkers' Construct's books, when installed), is not dropped on death, and **G** (Controls: "Open the guide book", rebindable) opens the book from anywhere, also with the inventory open. A lost book is crafted from a book and a stick. (ran: GameTests `GuideGameTests`; the screen and the slot look were not seen in a real client)
