@@ -319,8 +319,22 @@ public final class NightmareEvents {
         if (e.loadedFromDisk()) {
             return;
         }
+        boolean fireSkeleton = false;
+        if (NightmareState.witherSwapEnabled && mob.getType() == EntityType.SKELETON && e.getLevel() instanceof ServerLevel nether
+                && nether.dimension() == net.minecraft.world.level.Level.NETHER && NightmareState.bloodMoon()) {
+            // the Blood Moon Skeleton of the Nether: 3 in 4 wither skeleton, 1 in 4 Fire Skeleton
+            if (io.github.neworangecatfish.btcf.core.nightmare.MobScaling.bloodMoonNetherSkeletonIsFire(mob.getRandom().nextInt(4))) {
+                fireSkeleton = true;
+            } else {
+                e.setCanceled(true);
+                NightmareMobs.replaceWithWitherSkeleton((net.minecraft.world.entity.monster.Skeleton) mob, nether);
+                return;
+            }
+        }
         if (NightmareState.witherSwapEnabled && mob.getType() == EntityType.SKELETON && e.getLevel() instanceof ServerLevel sl
-                && NightmareMobs.shouldBeWitherSkeleton(mob.getRandom(), NightmareState.stage().progress(), NightmareState.bloodMoon())) {
+                && (NightmareMobs.shouldBeWitherSkeleton(mob.getRandom(), NightmareState.stage().progress(), NightmareState.bloodMoon())
+                    || NightmareState.undergroundWitherEnabled && NightmareMobs.shouldBeUndergroundWither(mob.getRandom(), NightmareState.stage().progress(), mob.getY(),
+                        sl.dimension() == net.minecraft.world.level.Level.OVERWORLD))) {
             e.setCanceled(true);
             NightmareMobs.replaceWithWitherSkeleton((net.minecraft.world.entity.monster.Skeleton) mob, sl);
             return;
@@ -334,6 +348,10 @@ public final class NightmareEvents {
         SkeletonVariant variant = mob.getType() == EntityType.SKELETON && NightmareState.skeletonVariantsEnabled
                 ? SkeletonVariants.assign((net.minecraft.world.entity.monster.Skeleton) mob, NightmareState.stage().progress(), NightmareState.bloodMoon())
                 : SkeletonVariant.NONE;
+        if (fireSkeleton) {
+            variant = SkeletonVariant.FIRE;
+            SkeletonVariants.set(mob, variant);
+        }
         NightmareMobs.apply(mob, NightmareState.stage().progress(), NightmareState.bloodMoon());
         if (mob.getType() == EntityType.ZOMBIE && mob instanceof net.minecraft.world.entity.monster.Zombie baby
                 && io.github.neworangecatfish.btcf.core.nightmare.ToggleRules.babyZombie(NightmareState.moreVariants(), mob.getRandom().nextInt(32))) {

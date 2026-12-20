@@ -46,6 +46,9 @@ public final class NightmareMobs {
             set(mob, Attributes.MAX_HEALTH, MobScaling.shadowZombieHealth(p, bm));
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.shadowZombieDamage(p));
             set(mob, Attributes.MOVEMENT_SPEED, MobScaling.shadowZombieSpeed(bm));
+        } else if (mob instanceof io.github.neworangecatfish.btcf.mob.ZombieImposter) {
+            // an Imposter gets its stats from the Faux Villager that made it (ZombieImposter.applyStage)
+            mob.getPersistentData();
         } else if (mob instanceof io.github.neworangecatfish.btcf.mob.StoneZombie) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.stoneZombieHealth(p, bm, NightmareState.eclipse()));
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.zombieDamage(p));
@@ -193,6 +196,11 @@ public final class NightmareMobs {
     public static boolean shouldBeWitherSkeleton(net.minecraft.util.RandomSource random, int p, boolean bm) {
         int odds = MobScaling.witherSkeletonOdds(p, bm);
         return odds > 0 && random.nextInt(odds) == 0;
+    }
+
+    /** True if a new overworld skeleton at height {@code y} should be a wither skeleton because it is deep underground. */
+    public static boolean shouldBeUndergroundWither(net.minecraft.util.RandomSource random, int p, double y, boolean overworld) {
+        return overworld && y < MobScaling.UNDERGROUND_WITHER_MAX_Y && random.nextInt(MobScaling.undergroundWitherOdds(p)) == 0;
     }
 
     /** Spawns a wither skeleton where {@code skeleton} stands and removes the skeleton. */

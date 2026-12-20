@@ -121,14 +121,14 @@ public final class BeaconEffects {
 
     /** Dice order: roll (chance out of 1200), x offset, z offset, height. Returns the mob that spawned, or null. */
     public static Mob enderAntenna(ServerLevel level, BeaconLocations.Point p, RandomSource rnd) {
-        return enderAntenna(level, p, rnd, true);
+        return enderAntenna(level, p, rnd, -1);
     }
 
-    /** As above; {@code checkCap} false skips the monster cap (a test that runs beside many others cannot know how many monsters live). */
-    public static Mob enderAntenna(ServerLevel level, BeaconLocations.Point p, RandomSource rnd, boolean checkCap) {
+    /** Same, with the monster count given (tests pass 0 so that mobs of other running tests do not hit the cap); negative = count the level. */
+    public static Mob enderAntenna(ServerLevel level, BeaconLocations.Point p, RandomSource rnd, int monsters) {
         int chance = BeaconRules.ENDER_SPAWN_CHANCE[p.level];
         if (rnd.nextInt(BeaconRules.ENDER_SPAWN_ROLL) >= chance) return null;
-        if (checkCap && countMonsters(level) >= MONSTER_CAP + (MONSTER_CAP >> 2)) return null;
+        if ((monsters >= 0 ? monsters : countMonsters(level)) >= MONSTER_CAP + (MONSTER_CAP >> 2)) return null;
         int range = BeaconRules.ENDER_SPAWN_RANGE[p.level];
         int x = p.pos.getX() + rnd.nextInt(range * 2 + 1) - range;
         int z = p.pos.getZ() + rnd.nextInt(range * 2 + 1) - range;
