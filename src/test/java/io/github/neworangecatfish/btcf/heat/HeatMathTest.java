@@ -44,23 +44,26 @@ class HeatMathTest {
 
     @Test
     void furnaceAndOven() {
-        assertEquals(400, HeatMath.furnaceCookTime(0));
-        assertEquals(1600, HeatMath.furnaceCookTime(2));
-        assertEquals(3200, HeatMath.furnaceCookTime(3));
-        assertEquals(1600, HeatMath.ovenCookTime(0));
-        assertEquals(6400, HeatMath.ovenCookTime(2));
-        assertEquals(12800, HeatMath.ovenCookTime(3));
-        assertEquals(3200, HeatMath.furnaceBurnTime(1600));
-        assertEquals(12800, HeatMath.ovenBurnTime(1600));
+        // grind cut: cook times and burn times are half of BTW's, so items per fuel are unchanged
+        assertEquals(200, HeatMath.furnaceCookTime(0));
+        assertEquals(800, HeatMath.furnaceCookTime(2));
+        assertEquals(1600, HeatMath.furnaceCookTime(3));
+        assertEquals(800, HeatMath.ovenCookTime(0));
+        assertEquals(3200, HeatMath.ovenCookTime(2));
+        assertEquals(6400, HeatMath.ovenCookTime(3));
+        assertEquals(1600, HeatMath.furnaceBurnTime(1600));
+        assertEquals(6400, HeatMath.ovenBurnTime(1600));
+        // one oak log (1600 raw, BTW 3200) still smelts exactly one ore chunk
+        assertEquals(HeatMath.furnaceCookTime(3), HeatMath.furnaceBurnTime(1600));
     }
 
     @Test
     void ovenFuelIntake() {
-        assertEquals(1, HeatMath.ovenFuelItemsToTake(0, 12800, 64)); // room 14200 holds one coal
-        assertEquals(0, HeatMath.ovenFuelItemsToTake(8000, 12800, 64)); // level 5: no
-        assertEquals(1, HeatMath.ovenFuelItemsToTake(3000, 20000, 64)); // too big, but level 2 or less: one item
-        assertEquals(0, HeatMath.ovenFuelItemsToTake(3300, 20000, 64)); // level 3: no
-        assertEquals(2, HeatMath.ovenFuelItemsToTake(0, 3200, 2)); // limited by the stack
+        assertEquals(1, HeatMath.ovenFuelItemsToTake(0, 6400, 64)); // room 7100 holds one coal
+        assertEquals(0, HeatMath.ovenFuelItemsToTake(4000, 6400, 64)); // level 5: no
+        assertEquals(1, HeatMath.ovenFuelItemsToTake(1500, 10000, 64)); // too big, but level 2 or less: one item
+        assertEquals(0, HeatMath.ovenFuelItemsToTake(1700, 10000, 64)); // level 3: no
+        assertEquals(2, HeatMath.ovenFuelItemsToTake(0, 1600, 2)); // limited by the stack
     }
 
     @Test

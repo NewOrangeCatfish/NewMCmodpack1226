@@ -44,7 +44,8 @@ public final class HeatMath {
     // ---- kiln ----
     public static final int KILN_STEPS = 16;
     public static final int KILN_MULT_CLAY = 4;
-    public static final int KILN_MULT_ORE = 8;
+    /** BTW has 8; halved on purpose (grind cut, owner 2026-12-20). */
+    public static final int KILN_MULT_ORE = 4;
 
     /** Ticks between kiln steps: 120 * (8 - n) / 8 + 40, n = stoked fire blocks in the ring (0..8). 160 down to 40. */
     public static int kilnStepTicks(int stokedRing) {
@@ -58,15 +59,16 @@ public final class HeatMath {
     }
 
     // ---- furnace changes and brick oven ----
-    public static final int FURNACE_BURN_MULT = 2;
+    /** BTW has 2 (fuel burns twice as long); 1 here because cook times are halved too, so items per fuel stay as in BTW. */
+    public static final int FURNACE_BURN_MULT = 1;
     public static final int OVEN_BURN_MULT = 4;
     public static final int OVEN_COOK_MULT = 4;
-    public static final int OVEN_MAX_FUEL = 14200;
-    public static final int OVEN_FUEL_VISUAL_STEP = 1600;
+    public static final int OVEN_MAX_FUEL = 7100; // BTW 14200, halved with the burn times
+    public static final int OVEN_FUEL_VISUAL_STEP = 800; // BTW 1600, halved with the burn times
 
-    /** Furnace cook time: 400 shifted left by the recipe's shift (0 default, 2 bricks, 3 ore chunks). */
+    /** Furnace cook time: 200 (BTW 400, halved on purpose) shifted left by the recipe's shift (0 default, 2 bricks, 3 ore chunks). */
     public static int furnaceCookTime(int shift) {
-        return 400 << shift;
+        return 200 << shift;
     }
 
     public static int furnaceBurnTime(int vanillaBurn) {

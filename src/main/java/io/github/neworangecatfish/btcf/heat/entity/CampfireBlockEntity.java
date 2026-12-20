@@ -27,7 +27,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Campfire logic (data/machines.json "campfire"): burn countdown, fuel x8 x2, large fire burns twice as fast, one
- * held item that cooks in 4800 ticks at medium or large, burns after 1200 ticks at large, 5% fire spread per tick at
+ * held item that cooks in 2400 ticks (BTW 4800, halved) at medium or large, burns after 1200 ticks at large, 5% fire spread per tick at
  * medium and above, 1% rain extinguish per tick.
  */
 public class CampfireBlockEntity extends BlockEntity {

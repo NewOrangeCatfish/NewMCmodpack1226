@@ -44,7 +44,8 @@ TYPE = {"kiln": "btcf:kiln", "saw": "btcf:saw", "turntable": "btcf:turntable", "
 # custom grid classes: BTW class -> (btcf type, colour mode)
 WOOL_SHAPED_MODE = {"WoolArmorRecipe": "armor", "WoolBlockRecipe": "block"}
 TYPE.update(BULK)
-FURNACE_BASE_COOK = 400      # BTW furnace: 400 << shift (read, data/machines.json furnace_vanilla_changes)
+FURNACE_BASE_COOK = 200      # BTW furnace is 400 << shift (read, data/machines.json furnace_vanilla_changes); halved on purpose (grind cut, owner 2026-12-20): 200 << shift
+KILN_GRIND_DIVISOR = 2       # kiln recipes with multiplier 8 (ore, ore chunks, logs) take half as long (multiplier 4)
 CAMPFIRE_COOK = 4800         # BTW campfire cook_ticks (read, data/machines.json campfire)
 # Owner playtest 2 (2026-12-20): a carved pumpkin is made only with shears (seeds drop), never by hand in the grid.
 NO_HAND_CARVING = {"btw:carvedPumpkin"}
@@ -302,12 +303,16 @@ class Gen:
     def sys_millstone(self, system, rows):
         self.sys_bulk(system, rows)
 
+    @staticmethod
+    def kiln_mult(m):
+        return m // KILN_GRIND_DIVISOR if m >= 8 else m
+
     def sys_kiln(self, system, rows):
         for n, row in enumerate(rows):
             body = OrderedDict(type="btcf:kiln", order=n,
                                input=self.block_ref(row["input_block"], row["metas"]),
                                outputs=[self.custom_stack(o) for o in row["outputs"]],
-                               cook_time_multiplier=row.get("cook_time_multiplier", 1), btcf=self.meta(row))
+                               cook_time_multiplier=self.kiln_mult(row.get("cook_time_multiplier", 1)), btcf=self.meta(row))
             self.emit(system, n, row, body)
 
     def sys_saw(self, system, rows):

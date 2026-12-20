@@ -11,7 +11,7 @@ public final class CampfireState {
     public static final int BLAZE_ABOVE = 4800;
     public static final int BLAZE_BELOW = 2400;
     public static final int SMOULDER_TICKS = 6000;
-    public static final int COOK_TICKS = 4800;
+    public static final int COOK_TICKS = 2400; // BTW 4800, halved on purpose (grind cut, owner 2026-12-20)
     public static final int FOOD_BURN_TICKS = 1200;
 
     private boolean lit;

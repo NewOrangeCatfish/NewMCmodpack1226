@@ -10,10 +10,12 @@ class BrickRulesTest {
     void stageFollowsTheCounter() {
         assertEquals(0, CrudeBrickBlockEntity.stage(0));
         assertEquals(1, CrudeBrickBlockEntity.stage(1));
-        assertEquals(1, CrudeBrickBlockEntity.stage(1699));
-        assertEquals(2, CrudeBrickBlockEntity.stage(1700));
-        assertEquals(4, CrudeBrickBlockEntity.stage(5950));
-        assertEquals(7, CrudeBrickBlockEntity.stage(11899));
+        // drying time is half of BTW's (grind cut): 5950 ticks
+        assertEquals(5950, CrudeBrickBlockEntity.TIME_TO_COOK);
+        assertEquals(1, CrudeBrickBlockEntity.stage(849));
+        assertEquals(2, CrudeBrickBlockEntity.stage(850));
+        assertEquals(4, CrudeBrickBlockEntity.stage(2975));
+        assertEquals(7, CrudeBrickBlockEntity.stage(5949));
         assertEquals(7, CrudeBrickBlockEntity.stage(20000), "clamped");
     }
 

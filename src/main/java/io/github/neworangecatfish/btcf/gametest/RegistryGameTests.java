@@ -158,11 +158,11 @@ public class RegistryGameTests {
 
     @GameTest(template = "empty")
     public static void fuelAndFire(GameTestHelper helper) {
-        // BTW nethercoal burns 3200 (data/items.json furnace_burn_time); every furnace doubles it (heat package), campfire and oven ask raw
+        // BTW nethercoal burns 3200 (data/items.json furnace_burn_time); BTW furnaces double it, here x1 (heat package), campfire and oven ask raw
         int raw = ForgeHooks.getBurnTime(new ItemStack(BtcfItems.get("nethercoal")), null);
         helper.assertTrue(raw == 3200, "nethercoal raw burn time " + raw);
         int burn = ForgeHooks.getBurnTime(new ItemStack(BtcfItems.get("nethercoal")), RecipeType.SMELTING);
-        helper.assertTrue(burn == 6400, "nethercoal burn time in a furnace " + burn);
+        helper.assertTrue(burn == 3200, "nethercoal burn time in a furnace (BTW doubled it, halved again with the cook times) " + burn);
         helper.assertTrue(ForgeHooks.getBurnTime(new ItemStack(Items.STONE), RecipeType.SMELTING) == 0, "vanilla stone does not burn");
         long flammable = RegistrySpec.blocks().blocks.stream().filter(b -> b.flammable != null).count();
         helper.assertTrue(flammable > 0, "spec has flammable blocks");

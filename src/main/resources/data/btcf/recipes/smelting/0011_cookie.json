@@ -9,7 +9,7 @@
   "count": 8
  },
  "experience": 0.0,
- "cookingtime": 400,
+ "cookingtime": 200,
  "btcf": {
   "source": "SmeltingRecipeList.addSmeltingRecipes"
  },

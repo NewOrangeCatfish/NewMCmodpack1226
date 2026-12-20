@@ -11,7 +11,7 @@
    "item": "minecraft:gold_ingot"
   }
  ],
- "cook_time_multiplier": 8,
+ "cook_time_multiplier": 4,
  "btcf": {
   "source": "KilnRecipeList.addRecipes"
  }
