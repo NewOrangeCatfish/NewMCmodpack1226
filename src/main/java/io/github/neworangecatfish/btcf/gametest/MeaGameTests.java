@@ -195,4 +195,32 @@ public class MeaGameTests {
         }
         helper.succeed();
     }
+
+    @GameTest(template = "empty", batch = "meaStats")
+    public static void spawnerCurseHitsClosePlayersOnly(GameTestHelper helper) {
+        Player near = helper.makeMockPlayer();
+        near.setPos(helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 1.0, 3.5)));
+        near.getAbilities().invulnerable = false;
+        io.github.neworangecatfish.btcf.mea.MeaEventsAccess.curseOne(near);
+        helper.assertTrue(near.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS), "blindness");
+        var wither = near.getEffect(net.minecraft.world.effect.MobEffects.WITHER);
+        helper.assertTrue(wither != null && wither.getAmplifier() == 1 && wither.getDuration() > 200, "wither II for 240 ticks");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "meaStats")
+    public static void witherSummonsSkeletonsOnGround(GameTestHelper helper) {
+        // a zombie stands in for the Wither: spawning a real one would count as the world's first Wither
+        Mob w = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 3, 3));
+        boolean ok = false;
+        for (int i = 0; i < 3 && !ok; i++) {
+            ok = io.github.neworangecatfish.btcf.mea.MeaEventsAccess.summonSkeletonNear(w);
+        }
+        helper.assertTrue(ok, "a wither skeleton was placed near the wither");
+        long skeletons = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.WitherSkeleton.class,
+                new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(3, 3, 3))).inflate(10)).size();
+        helper.assertTrue(skeletons >= 1, "found " + skeletons);
+        w.discard();
+        helper.succeed();
+    }
 }

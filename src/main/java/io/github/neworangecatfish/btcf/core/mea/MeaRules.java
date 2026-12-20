@@ -195,4 +195,34 @@ public final class MeaRules {
     /** A torch-breaking skeleton looks for torches within about 12 blocks every 40 ticks and acts on 1 in 4 of those checks. */
     public static final int TORCH_SCAN_RADIUS = 12;
     public static final int TORCH_SCAN_INTERVAL = 40;
+
+    /** Breaking a spawner curses players within 6 blocks sideways, 7 below and 5 above: blindness 60 ticks, wither II 240 ticks. */
+    public static final double SPAWNER_CURSE_HORIZONTAL = 6.0;
+    public static final double SPAWNER_CURSE_DOWN = 7.0;
+    public static final double SPAWNER_CURSE_UP = 5.0;
+    public static final int SPAWNER_BLINDNESS_TICKS = 60;
+    public static final int SPAWNER_WITHER_TICKS = 240;
+    public static final int SPAWNER_WITHER_AMPLIFIER = 1;
+
+    /** An enderman fighting a target that stays 2.5 to 8 blocks away moves it after 120 ticks; closer than 16 resets the count. */
+    public static final int ENDERMAN_TELEPORT_DELAY = 120;
+
+    /** 0 = keep counting, 1 = reset the count (target close or far but near enough), 2 = ready to teleport the target. */
+    public static int endermanCount(double distSq, int counter) {
+        if (distSq > 6.0 && distSq < 64.0) {
+            return counter >= ENDERMAN_TELEPORT_DELAY ? 2 : 0;
+        }
+        return distSq < 256.0 ? 1 : 0;
+    }
+
+    /** A Wither above half health with a target summons wither skeletons every 160 to 239 ticks. */
+    public static int witherSummonDelay(int roll80) {
+        return 160 + roll80;
+    }
+
+    public static boolean witherMaySummon(float health, float maxHealth, boolean hasTarget, int invulnerableTicks) {
+        return hasTarget && invulnerableTicks <= 0 && health > maxHealth / 2.0F;
+    }
+
+    public static final int WITHER_SUMMON_COUNT = 3;
 }

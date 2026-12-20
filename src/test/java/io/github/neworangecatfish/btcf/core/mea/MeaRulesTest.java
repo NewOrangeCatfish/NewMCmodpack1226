@@ -102,4 +102,18 @@ class MeaRulesTest {
         assertEquals(-1.0, MeaRules.interceptTime(16, 0, 0, 2.0, 0, 0, 1.6), 1e-9);
         assertEquals(6.0F, MeaRules.arrowSpread(1));
     }
+
+    @Test
+    void endermanAndWitherCounters() {
+        assertEquals(0, MeaRules.endermanCount(25.0, 60));
+        assertEquals(2, MeaRules.endermanCount(25.0, 120));
+        assertEquals(1, MeaRules.endermanCount(4.0, 100));
+        assertEquals(1, MeaRules.endermanCount(100.0, 100));
+        assertEquals(0, MeaRules.endermanCount(400.0, 100));
+        assertTrue(MeaRules.witherMaySummon(200, 300, true, 0));
+        assertFalse(MeaRules.witherMaySummon(100, 300, true, 0));
+        assertFalse(MeaRules.witherMaySummon(200, 300, false, 0));
+        assertFalse(MeaRules.witherMaySummon(200, 300, true, 50));
+        assertEquals(160, MeaRules.witherSummonDelay(0));
+    }
 }
