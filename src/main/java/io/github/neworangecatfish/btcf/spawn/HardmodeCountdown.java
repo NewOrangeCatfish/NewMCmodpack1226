@@ -27,9 +27,13 @@ public final class HardmodeCountdown {
         start(server, BtcfConfig.hardmodeWarningDays());
     }
 
-    /** Test seam: the same with an explicit number of days. */
+    /** The same with an explicit number of days. */
     public static void start(MinecraftServer server, int graceDays) {
-        WorldProgressData w = WorldProgressData.get(server);
+        start(server, WorldProgressData.get(server), graceDays, server.overworld().getDayTime());
+    }
+
+    /** Test seam: works on any progress object (tests pass a private one, so they never touch the world's real flags). */
+    public static void start(MinecraftServer server, WorldProgressData w, int graceDays, long dayTime) {
         if (w.netherReached || w.hardmodeAt >= 0) {
             return;
         }
@@ -37,7 +41,7 @@ public final class HardmodeCountdown {
             begin(server, w);
             return;
         }
-        w.hardmodeAt = HardmodeRules.startAt(server.overworld().getDayTime(), graceDays);
+        w.hardmodeAt = HardmodeRules.startAt(dayTime, graceDays);
         w.hardmodeWarned = graceDays;
         w.setDirty();
         announce(server, HardmodeRules.warning(graceDays));

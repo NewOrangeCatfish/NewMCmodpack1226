@@ -113,57 +113,33 @@ public class GuideGameTests {
         finish(h, old, fresh);
     }
 
+    /** These two use a private WorldProgressData: the real one is shared with tests that force the hardmode flag in parallel. */
     @GameTest(template = "empty", batch = "hardmodeCountdown")
     public static void theHardmodeBeginsThreeDaysAfterTheFirstPortal(GameTestHelper h) {
         var server = h.getLevel().getServer();
-        WorldProgressData w = WorldProgressData.get(server);
-        boolean nether = w.netherReached;
-        long at = w.hardmodeAt;
-        int warned = w.hardmodeWarned;
-        try {
-            w.netherReached = false;
-            w.hardmodeAt = -1;
-            w.hardmodeWarned = 0;
-            long now = server.overworld().getDayTime();
-            HardmodeCountdown.start(server, 3);
-            h.assertTrue(!w.netherReached, "not started at once");
-            h.assertTrue(w.hardmodeAt == now + 72000L, "starts 72000 ticks later, got " + (w.hardmodeAt - now));
-            h.assertTrue(HardmodeCountdown.daysLeft(server) == 3, "3 days left on the HUD, got " + HardmodeCountdown.daysLeft(server));
-            long lit = w.hardmodeAt;
-            HardmodeCountdown.start(server, 3);
-            h.assertTrue(w.hardmodeAt == lit, "a second portal does not restart the countdown");
-            HardmodeCountdown.check(server, w, now + 24000L + 5);
-            h.assertTrue(!w.netherReached && w.hardmodeWarned == 2, "after one day: still waiting, warned for 2 days");
-            HardmodeCountdown.check(server, w, now + 71999L);
-            h.assertTrue(!w.netherReached && w.hardmodeWarned == 1, "one tick before the end: still waiting, last day warned");
-            HardmodeCountdown.check(server, w, now + 72000L);
-            h.assertTrue(w.netherReached, "the hardmode has begun after 3 days");
-            h.assertTrue(HardmodeCountdown.daysLeft(server) == 0, "no countdown any more");
-            h.succeed();
-        } finally {
-            w.netherReached = nether;
-            w.hardmodeAt = at;
-            w.hardmodeWarned = warned;
-            w.setDirty();
-        }
+        WorldProgressData w = new WorldProgressData();
+        long now = 5000L;
+        HardmodeCountdown.start(server, w, 3, now);
+        h.assertTrue(!w.netherReached, "not started at once");
+        h.assertTrue(w.hardmodeAt == now + 72000L, "starts 72000 ticks later, got " + (w.hardmodeAt - now));
+        h.assertTrue(w.hardmodeWarned == 3, "3 days announced");
+        long lit = w.hardmodeAt;
+        HardmodeCountdown.start(server, w, 3, now + 10);
+        h.assertTrue(w.hardmodeAt == lit, "a second portal does not restart the countdown");
+        HardmodeCountdown.check(server, w, now + 24000L + 5);
+        h.assertTrue(!w.netherReached && w.hardmodeWarned == 2, "after one day: still waiting, warned for 2 days");
+        HardmodeCountdown.check(server, w, now + 71999L);
+        h.assertTrue(!w.netherReached && w.hardmodeWarned == 1, "one tick before the end: still waiting, last day warned");
+        HardmodeCountdown.check(server, w, now + 72000L);
+        h.assertTrue(w.netherReached, "the hardmode has begun after 3 days");
+        h.succeed();
     }
 
     @GameTest(template = "empty", batch = "hardmodeZero")
     public static void zeroGraceDaysStartTheHardmodeAtOnce(GameTestHelper h) {
-        var server = h.getLevel().getServer();
-        WorldProgressData w = WorldProgressData.get(server);
-        boolean nether = w.netherReached;
-        long at = w.hardmodeAt;
-        try {
-            w.netherReached = false;
-            w.hardmodeAt = -1;
-            HardmodeCountdown.start(server, 0);
-            h.assertTrue(w.netherReached, "0 days: the old behaviour, the hardmode starts when the portal is lit");
-            h.succeed();
-        } finally {
-            w.netherReached = nether;
-            w.hardmodeAt = at;
-            w.setDirty();
-        }
+        WorldProgressData w = new WorldProgressData();
+        HardmodeCountdown.start(h.getLevel().getServer(), w, 0, 1234L);
+        h.assertTrue(w.netherReached, "0 days: the old behaviour, the hardmode starts when the portal is lit");
+        h.succeed();
     }
 }
