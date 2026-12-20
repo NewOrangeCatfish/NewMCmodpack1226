@@ -39,13 +39,14 @@ public final class CreateNumbers {
     public static final int DYNAMO_PUSH_FE = 1000;
 
     /**
-     * Anti water wheel spam: the dynamos on one Create network share a falling curve. The first counts in full, every further one counts
-     * 75 percent of the one before, so a network of any size gives at most 4 dynamos' worth (about 2.7 with 4 dynamos, 3.8 with 10). Stress is
-     * still taken in full, so extra dynamos only waste it. (Owner 2026-12-20: no spamming wheels for endless power.)
+     * Anti water wheel spam: all running dynamos of the WORLD (every network, every dimension, see {@link DynamoWorldCap}) share a falling
+     * curve. The first counts in full, every further one counts 75 percent of the one before, so a world of any size gives at most 4 dynamos'
+     * worth (about 2.7 with 4 dynamos, 3.8 with 10). Stress is still taken in full, so extra dynamos only waste it. (Owner 2026-12-20: no
+     * spamming wheels for endless power, and no dodging the cap with separate networks.)
      */
     public static final double DYNAMO_FALLOFF = 0.75;
 
-    /** Share of its own output that each of {@code count} dynamos on one network keeps (1.0 for a lone dynamo). */
+    /** Share of its own output that each of {@code count} dynamos in the world keeps (1.0 for a lone dynamo). */
     public static double dynamoNetworkShare(int count) {
         if (count <= 1) {
             return 1.0;

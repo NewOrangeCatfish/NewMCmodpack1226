@@ -97,7 +97,7 @@
     "Create's hopper, turntable and pulley are wired to BTW's rules.",
     "# Mekanism",
     "Mekanism needs an energy core blueprint for its metallurgic infuser, which you only get after the Wither. Its energy is separate from axle power.",
-    "The Gloom Lamp (Mekanism parts) runs on Forge Energy: light 15, never burns out, no gloom and no hostile spawns within 16 blocks. Mekanism speed upgrades widen it, energy upgrades cut its draw."
+    "The Gloom Lamp (Mekanism parts) runs on Forge Energy: light 15, never burns out, no gloom within 16 blocks, and no hostile spawns in the 3x3 blocks around it (the rest of the area stays dangerous). Mekanism speed upgrades widen the gloom ward, energy upgrades cut its draw."
    ]
   },
   {

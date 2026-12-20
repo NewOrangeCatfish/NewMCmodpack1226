@@ -33,6 +33,16 @@ class GloomLampRulesTest {
     }
 
     @Test
+    void spawnsAreBlockedOnlyInAThreeByThreeCubeWhateverTheUpgrades() {
+        assertTrue(GloomLampRules.blocksSpawnAt(0, 0, 0));
+        assertTrue(GloomLampRules.blocksSpawnAt(1, -1, 1));
+        assertFalse(GloomLampRules.blocksSpawnAt(2, 0, 0));
+        assertFalse(GloomLampRules.blocksSpawnAt(0, 2, 0));
+        assertFalse(GloomLampRules.blocksSpawnAt(0, 0, -2));
+        assertTrue(GloomLampRules.SPAWN_BLOCK_REACH < GloomLampRules.BASE_RADIUS);
+    }
+
+    @Test
     void insideIsASphere() {
         assertTrue(GloomLampRules.inside(16, 0, 0, 16));
         assertFalse(GloomLampRules.inside(16.1, 0, 0, 16));
