@@ -761,6 +761,7 @@ src/main/resources/assets/btcf/textures/item/red_sand_cast/shovel_head.png	MIT (
 src/main/resources/assets/btcf/textures/item/dragon_bone_club.png	CC BY 4.0	src/main/resources/assets/btcf/textures/item/bone_club.png (from BTW CE 3.1.1)	recoloured to a cooler dragon bone tone by tools/gen_tinkers_assets.py
 src/main/resources/assets/btcf/textures/entity/obsidian_fish/obsidian_fish.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/nmObsidianFish.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/entity/mush_worm/mush_worm.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/nmMushWorm.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/entity/glitch_creeper/glitch_creeper.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/creeperGlitch.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/block/birch_column.png	CC BY 4.0	assets/btw/textures/blocks/birch_column.png	none (file copied, folder renamed)
 src/main/resources/assets/btcf/textures/block/blood_wood_column.png	MIT, copyright (c) 2022 Kitteh6660 (Variant Crafting Tables)	assets/btw/textures/blocks/blood_wood_column.png	none (file copied, folder renamed)
 src/main/resources/assets/btcf/textures/block/brick_column.png	CC BY 4.0	assets/btw/textures/blocks/brick_column.png	none (file copied, folder renamed)
