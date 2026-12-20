@@ -14,7 +14,8 @@ import net.minecraftforge.fml.common.Mod;
 /**
  * Cows and horses kick back (BTW patches both with kick behaviour; the data lists "kicks" for CowEntity and HorseBaseEntity,
  * the numbers were not read). An adult cow or horse that a player hits from at most 3 blocks kicks that player once per
- * second: 2 damage from a cow, 3 from a horse, and a shove away from the animal. The animal also panics as in vanilla
+ * second: 7 damage (3.5 hearts, owner playtest 2: "3 or 4 hearts") from a cow, 3 from a horse, and a shove away from the animal.
+ * A cow kick also tells the clients, which swing the cow's hind legs back (client/ClientKick). The animal also panics as in vanilla
  * (PanicGoal fires on the hurt). Damage and cooldown are inferred and need a playtest.
  */
 @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -23,7 +24,7 @@ public final class KickBack {
 
     public static final double RANGE_SQ = 3.0 * 3.0;
     public static final int COOLDOWN_TICKS = 20;
-    public static final float COW_DAMAGE = 2.0F;
+    public static final float COW_DAMAGE = 7.0F;
     public static final float HORSE_DAMAGE = 3.0F;
     private static final String LAST_KICK = "btcf_last_kick";
 
@@ -57,6 +58,7 @@ public final class KickBack {
         double dx = player.getX() - animal.getX();
         double dz = player.getZ() - animal.getZ();
         player.knockback(0.6, -dx, -dz);
+        MobNetwork.sendKick(animal);
         return true;
     }
 

@@ -16,4 +16,13 @@ public interface CreeperAccessor {
     /** Fuse length in ticks (vanilla 30). */
     @org.spongepowered.asm.mixin.gen.Accessor("maxSwell")
     void btcf$setMaxSwell(int ticks);
+
+    @org.spongepowered.asm.mixin.gen.Accessor("maxSwell")
+    int btcf$getMaxSwell();
+
+    @org.spongepowered.asm.mixin.gen.Accessor("swell")
+    int btcf$getSwell();
+
+    @org.spongepowered.asm.mixin.gen.Accessor("swell")
+    void btcf$setSwell(int ticks);
 }

@@ -184,7 +184,12 @@ public final class SquidEvents {
         return best;
     }
 
-    /** Closest animal or villager that passes {@link SquidRules#validSecondaryTarget}. */
+    /** Owner playtest 2: squids go for adult zombies that carry nothing (to ride their heads), instead of zombies hunting squids. */
+    public static boolean isCrabbableZombie(LivingEntity e) {
+        return e instanceof Zombie && !e.isBaby() && !e.isVehicle();
+    }
+
+    /** Closest animal, villager or free zombie that passes {@link SquidRules#validSecondaryTarget}. */
     public static LivingEntity findSecondaryTarget(Squid squid, double range) {
         return findSecondaryTarget(squid, range, !squid.level().isDay());
     }
@@ -194,7 +199,7 @@ public final class SquidEvents {
         double bestD = range * range;
         Vec3 from = squid.position().add(0, squid.getBbHeight() / 2.0, 0);
         for (LivingEntity e : squid.level().getEntitiesOfClass(LivingEntity.class, squid.getBoundingBox().inflate(range))) {
-            if (!(e instanceof net.minecraft.world.entity.animal.Animal || e instanceof net.minecraft.world.entity.npc.Villager)
+            if (!(e instanceof net.minecraft.world.entity.animal.Animal || e instanceof net.minecraft.world.entity.npc.Villager || isCrabbableZombie(e))
                     || e instanceof Squid || !e.isAlive()) {
                 continue;
             }
@@ -357,7 +362,8 @@ public final class SquidEvents {
 
     /** Wolves and zombies, on land only (a squid in water does not crab), grown and not already carrying something. */
     public static boolean canBeHeadCrabbed(LivingEntity e, boolean squidInWater) {
-        return (e instanceof Wolf || e instanceof Zombie) && !squidInWater && !e.isVehicle() && e.isAlive() && !e.isBaby();
+        boolean wet = e instanceof Zombie && e.isInWater();   // a zombie wading in water gets the squid on its head too (owner playtest 2)
+        return (e instanceof Wolf || e instanceof Zombie) && (!squidInWater || wet) && !e.isVehicle() && e.isAlive() && !e.isBaby();
     }
 
     private static void headCrabTick(Squid squid, SquidState s) {

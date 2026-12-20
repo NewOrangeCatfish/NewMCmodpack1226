@@ -11,6 +11,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /** Nightmare Mode: creeper blast radius grows with the world stage (3.375, 3.6, 4.2, plus 0.25 on a Blood Moon). */
 @Mixin(Creeper.class)
 public abstract class CreeperMixin {
+    @org.spongepowered.asm.mixin.Shadow private int swell;
+    @org.spongepowered.asm.mixin.Shadow private int maxSwell;
+
+    @org.spongepowered.asm.mixin.Shadow public abstract int getSwellDir();
+
+    /** Nightmare Mode: the creeper hops at the player 8 ticks before it blows up (not on sight). See CreeperJump. */
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void btcf$jumpBeforeBlast(CallbackInfo ci) {
+        io.github.neworangecatfish.btcf.nightmare.CreeperJump.onTick((Creeper) (Object) this, swell, maxSwell, getSwellDir());
+    }
+
     @ModifyArg(method = "explodeCreeper", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;explode(Lnet/minecraft/world/entity/Entity;DDDFLnet/minecraft/world/level/Level$ExplosionInteraction;)Lnet/minecraft/world/level/Explosion;"),
             index = 4)

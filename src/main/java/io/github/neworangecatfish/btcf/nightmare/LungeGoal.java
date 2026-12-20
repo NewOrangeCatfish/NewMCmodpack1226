@@ -9,7 +9,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Nightmare Mode zombie lunge: close to a player and with an empty hand, the zombie hops toward the player every 20 to 39
- * ticks (horizontal 0.2, up 0.34). Idea and numbers from Nightmare Mode (elmi2305, MIT), new code.
+ * ticks (horizontal 0.8 = four times NM's 0.2 after owner playtest 2, up 0.34). Idea from Nightmare Mode (elmi2305, MIT), new code.
  */
 public class LungeGoal extends Goal {
     private final Zombie zombie;
@@ -62,7 +62,7 @@ public class LungeGoal extends Goal {
         } else {
             flat = flat.normalize();
         }
-        zombie.setDeltaMovement(flat.x * 0.2, 0.34, flat.z * 0.2);
+        zombie.setDeltaMovement(flat.x * NightmareRules.LUNGE_HORIZONTAL, NightmareRules.LUNGE_UP, flat.z * NightmareRules.LUNGE_HORIZONTAL);
         zombie.hasImpulse = true;
     }
 }

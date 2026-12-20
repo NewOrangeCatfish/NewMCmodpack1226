@@ -401,7 +401,7 @@ public class NightmareGameTests {
             io.github.neworangecatfish.btcf.nightmare.LungeGoal goal = new io.github.neworangecatfish.btcf.nightmare.LungeGoal(z);
             goal.lunge();
             near(helper, 0.34, z.getDeltaMovement().y, "lunge goes up");
-            near(helper, 0.2, z.getDeltaMovement().x, "lunge goes toward the target (+x)");
+            near(helper, 0.8, z.getDeltaMovement().x, "lunge goes toward the target (+x), four times NM's 0.2");
             Mob witch = helper.spawnWithNoFreeWill(EntityType.WITCH, POS);
             near(helper, 28.0, witch.getMaxHealth(), "witch health post-wither");
             near(helper, 40.0, witch.getAttributeValue(Attributes.FOLLOW_RANGE), "witch follow range");
