@@ -13,8 +13,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:hemp",
-    "min": 16,
-    "max": 24
+    "min": 8,
+    "max": 12
    },
    "output": {
     "item": "minecraft:emerald",
@@ -32,8 +32,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:red_mushroom",
-    "min": 10,
-    "max": 16
+    "min": 5,
+    "max": 8
    },
    "output": {
     "item": "minecraft:emerald",
@@ -51,8 +51,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:cactus",
-    "min": 32,
-    "max": 64
+    "min": 16,
+    "max": 32
    },
    "output": {
     "item": "minecraft:emerald",
@@ -141,8 +141,8 @@
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 4
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:iron_sword",
@@ -169,8 +169,8 @@
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 4
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:iron_axe",
@@ -197,8 +197,8 @@
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 4
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:iron_pickaxe",
@@ -225,8 +225,8 @@
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 4
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:diamond_sword",
@@ -253,8 +253,8 @@
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 4
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:diamond_axe",
@@ -281,8 +281,8 @@
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 4
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:diamond_pickaxe",
@@ -320,8 +320,8 @@
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 4
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:iron_helmet",
@@ -348,8 +348,8 @@
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 4
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:iron_chestplate",
@@ -376,8 +376,8 @@
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 4
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:iron_leggings",
@@ -404,8 +404,8 @@
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 4
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:iron_boots",
@@ -432,8 +432,8 @@
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 4
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:diamond_helmet",
@@ -460,8 +460,8 @@
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 4
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:diamond_chestplate",
@@ -488,8 +488,8 @@
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 4
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:diamond_leggings",
@@ -516,8 +516,8 @@
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 4
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:diamond_boots",
@@ -569,8 +569,8 @@
      "mode": "villager_buys",
      "input": {
       "item": "minecraft:skeleton_skull",
-      "min": 6,
-      "max": 12
+      "min": 3,
+      "max": 6
      },
      "output": {
       "item": "minecraft:emerald",
@@ -588,8 +588,8 @@
      "mode": "villager_buys",
      "input": {
       "item": "minecraft:zombie_head",
-      "min": 6,
-      "max": 12
+      "min": 3,
+      "max": 6
      },
      "output": {
       "item": "minecraft:emerald",
@@ -607,8 +607,8 @@
      "mode": "villager_buys",
      "input": {
       "item": "minecraft:creeper_head",
-      "min": 6,
-      "max": 12
+      "min": 3,
+      "max": 6
      },
      "output": {
       "item": "minecraft:emerald",
@@ -637,8 +637,8 @@
      "mode": "villager_buys",
      "input": {
       "item": "btcf:bone_block",
-      "min": 8,
-      "max": 12
+      "min": 4,
+      "max": 6
      },
      "output": {
       "item": "minecraft:emerald",
@@ -656,8 +656,8 @@
      "mode": "villager_buys",
      "input": {
       "item": "btcf:rotten_flesh_block",
-      "min": 8,
-      "max": 12
+      "min": 4,
+      "max": 6
      },
      "output": {
       "item": "minecraft:emerald",
@@ -682,8 +682,8 @@
    },
    "input2": {
     "item": "minecraft:emerald",
-    "min": 6,
-    "max": 8
+    "min": 3,
+    "max": 4
    },
    "output": {
     "item": "minecraft:dragon_head",
@@ -711,8 +711,8 @@
      "mode": "villager_buys",
      "input": {
       "item": "btcf:black_candle",
-      "min": 12,
-      "max": 16
+      "min": 6,
+      "max": 8
      },
      "output": {
       "item": "minecraft:emerald",
@@ -730,8 +730,8 @@
      "mode": "villager_buys",
      "input": {
       "item": "btcf:white_candle",
-      "min": 12,
-      "max": 16
+      "min": 6,
+      "max": 8
      },
      "output": {
       "item": "minecraft:emerald",
@@ -749,8 +749,8 @@
      "mode": "villager_buys",
      "input": {
       "item": "btcf:red_candle",
-      "min": 12,
-      "max": 16
+      "min": 6,
+      "max": 8
      },
      "output": {
       "item": "minecraft:emerald",
@@ -768,8 +768,8 @@
      "mode": "villager_buys",
      "input": {
       "item": "btcf:yellow_candle",
-      "min": 12,
-      "max": 16
+      "min": 6,
+      "max": 8
      },
      "output": {
       "item": "minecraft:emerald",
@@ -787,8 +787,8 @@
      "mode": "villager_buys",
      "input": {
       "item": "btcf:blue_candle",
-      "min": 12,
-      "max": 16
+      "min": 6,
+      "max": 8
      },
      "output": {
       "item": "minecraft:emerald",
@@ -806,8 +806,8 @@
      "mode": "villager_buys",
      "input": {
       "item": "btcf:green_candle",
-      "min": 12,
-      "max": 16
+      "min": 6,
+      "max": 8
      },
      "output": {
       "item": "minecraft:emerald",
@@ -827,8 +827,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:soul_urn",
-    "min": 2,
-    "max": 3
+    "min": 1,
+    "max": 2
    },
    "output": {
     "item": "minecraft:emerald",
@@ -889,8 +889,8 @@
    },
    "input2": {
     "item": "minecraft:emerald",
-    "min": 6,
-    "max": 8
+    "min": 3,
+    "max": 4
    },
    "output": {
     "item": "minecraft:dragon_head",
@@ -914,8 +914,8 @@
    },
    "input2": {
     "item": "minecraft:emerald",
-    "min": 48,
-    "max": 64
+    "min": 24,
+    "max": 32
    },
    "output": {
     "item": "btcf:arcane_scroll",

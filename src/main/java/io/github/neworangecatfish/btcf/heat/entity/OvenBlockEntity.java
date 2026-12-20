@@ -25,8 +25,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.ForgeHooks;
 
 /**
- * Brick oven: a furnace that keeps a fuel reserve (up to 14200 ticks) that does not burn until the oven is lit by
- * hand, burns fuel at 2 x 4 times the vanilla value and cooks at 400 << shift times 4 ticks per item.
+ * Brick oven: a furnace that keeps a fuel reserve (up to 7100 ticks, BTW 14200: halved) that does not burn until the oven is lit by
+ * hand, burns fuel at 4 times the vanilla value (BTW 2 x 4, halved) and cooks at 200 << shift times 4 (BTW 400) ticks per item.
  * Slots: 0 input, 1 fuel, 2 output. (data/machines.json "brick_oven")
  */
 public class OvenBlockEntity extends BaseContainerBlockEntity {

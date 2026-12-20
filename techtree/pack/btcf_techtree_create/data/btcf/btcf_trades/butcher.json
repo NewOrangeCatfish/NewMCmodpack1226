@@ -13,8 +13,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:arrow",
-    "min": 16,
-    "max": 24
+    "min": 8,
+    "max": 12
    },
    "output": {
     "item": "minecraft:emerald",
@@ -32,8 +32,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:rope",
-    "min": 16,
-    "max": 24
+    "min": 8,
+    "max": 12
    },
    "output": {
     "item": "minecraft:emerald",
@@ -252,8 +252,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:flour",
-    "min": 16,
-    "max": 24
+    "min": 8,
+    "max": 12
    },
    "output": {
     "item": "minecraft:emerald",
@@ -271,8 +271,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:dung",
-    "min": 10,
-    "max": 16
+    "min": 5,
+    "max": 8
    },
    "output": {
     "item": "minecraft:emerald",
@@ -290,8 +290,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:spruce_bark",
-    "min": 48,
-    "max": 64
+    "min": 24,
+    "max": 32
    },
    "output": {
     "item": "minecraft:emerald",
@@ -309,8 +309,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:leather",
-    "min": 4,
-    "max": 6
+    "min": 2,
+    "max": 3
    },
    "output": {
     "item": "minecraft:emerald",
@@ -434,8 +434,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:potato",
-    "min": 10,
-    "max": 16
+    "min": 5,
+    "max": 8
    },
    "output": {
     "item": "minecraft:emerald",
@@ -453,8 +453,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:carrot",
-    "min": 10,
-    "max": 16
+    "min": 5,
+    "max": 8
    },
    "output": {
     "item": "minecraft:emerald",
@@ -472,8 +472,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:cooked_wolf_chop",
-    "min": 2,
-    "max": 3
+    "min": 1,
+    "max": 2
    },
    "output": {
     "item": "minecraft:emerald",
@@ -673,8 +673,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:cooked_mystery_meat",
-    "min": 2,
-    "max": 3
+    "min": 1,
+    "max": 2
    },
    "output": {
     "item": "minecraft:emerald",
@@ -777,8 +777,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 3,
-      "max": 4
+      "min": 2,
+      "max": 2
      },
      "output": {
       "item": "btcf:tanned_leather_helmet",
@@ -796,8 +796,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 6,
-      "max": 8
+      "min": 3,
+      "max": 4
      },
      "output": {
       "item": "btcf:tanned_leather_chest",
@@ -815,8 +815,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 4,
-      "max": 6
+      "min": 2,
+      "max": 3
      },
      "output": {
       "item": "btcf:tanned_leather_leggings",
@@ -834,8 +834,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 3
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "btcf:tanned_leather_boots",
@@ -879,8 +879,8 @@
    },
    "input2": {
     "item": "minecraft:emerald",
-    "min": 6,
-    "max": 8
+    "min": 3,
+    "max": 4
    },
    "output": {
     "item": "minecraft:wither_skeleton_skull",
@@ -898,8 +898,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:dynamite",
-    "min": 4,
-    "max": 6
+    "min": 2,
+    "max": 3
    },
    "output": {
     "item": "minecraft:emerald",
@@ -956,8 +956,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:broadhead_arrow",
-    "min": 6,
-    "max": 10
+    "min": 3,
+    "max": 5
    },
    "output": {
     "item": "minecraft:emerald",
@@ -1005,8 +1005,8 @@
    },
    "input2": {
     "item": "minecraft:emerald",
-    "min": 48,
-    "max": 64
+    "min": 24,
+    "max": 32
    },
    "output": {
     "item": "btcf:arcane_scroll",

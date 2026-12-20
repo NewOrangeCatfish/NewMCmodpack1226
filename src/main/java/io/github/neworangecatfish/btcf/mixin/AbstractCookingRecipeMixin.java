@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 /**
- * BTW furnace change: smelting takes 400 << shift ticks instead of 200. Recipes of this mod carry their own shifted time
- * from the recipe generator (bricks 1600, ore chunks 3200); this lifts the vanilla-namespace smelting recipes that are
+ * BTW furnace change: smelting takes 200 << shift ticks (BTW 400 << shift, halved on purpose). Recipes of this mod carry their own shifted time
+ * from the recipe generator (bricks 800, ore chunks 1600; BTW had twice that); this lifts the vanilla-namespace smelting recipes that are
  * still at the vanilla default of 200 to 400 (shift 0). Targets the constructor, so no method names are needed and no
  * refmap is involved.
  */

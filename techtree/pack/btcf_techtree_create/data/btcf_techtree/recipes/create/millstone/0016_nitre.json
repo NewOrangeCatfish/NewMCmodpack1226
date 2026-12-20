@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:milling",
+ "ingredients": [
+  {
+   "item": "minecraft:creeper_head"
+  }
+ ],
+ "processingTime": 100,
+ "results": [
+  {
+   "item": "btcf:nitre",
+   "count": 2
+  }
+ ]
+}

@@ -29,11 +29,11 @@ public final class CreateNumbers {
 
     /** Kinetic dynamo: impact at 1 RPM. 64 RPM gives 256 SU. */
     public static final double DYNAMO_IMPACT = 4.0;
-    /** Mekanism counts 1 J as 0.4 FE. One SU of work per tick is treated as 1 J, so 256 SU at 20 percent is 20.5 FE a tick, one basic Mekanism machine. */
+    /** Mekanism counts 1 J as 0.4 FE. One SU of work per tick is treated as 1 J, so 256 SU at 50 percent is 51 FE a tick. */
     public static final double FE_PER_SU = 0.4;
     public static final int EFFICIENCY_MIN = 5;
     public static final int EFFICIENCY_MAX = 50;
-    public static final int EFFICIENCY_DEFAULT = 20;
+    public static final int EFFICIENCY_DEFAULT = 50; // was 20; raised to the cap on purpose (owner 2026-12-20). Spamming wheels is limited by stress and the cap, not by a harsh converter
     public static final int DYNAMO_BUFFER_FE = 4000;
     /** Most FE a dynamo hands to one neighbour per tick. */
     public static final int DYNAMO_PUSH_FE = 1000;

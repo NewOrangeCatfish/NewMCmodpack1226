@@ -129,6 +129,16 @@ def stack(slot):
     return d
 
 
+def halve(s):
+    """Grind cut (owner 2026-12-20): every trade input (and the arcane scroll cost) is half of BTW's, rounded up, at least 1."""
+    if s is None:
+        return s
+    s = dict(s)
+    for k in ("min", "max"):
+        s[k] = max(1, (s[k] + 1) // 2)
+    return s
+
+
 def convert_trade(t):
     out = {
         "id": t["name"].split(":")[-1],
@@ -149,12 +159,12 @@ def convert_trade(t):
         if base["item"] is None:
             raise SystemExit("unmapped enchant item %r" % inp["name"])
         out["input"] = base
-        out["input2"] = stack(inp2)
+        out["input2"] = halve(stack(inp2))
         out["output"] = {"item": base["item"], "min": 1, "max": 1, "enchant_random": [10, 19]}
         return out
-    out["input"] = stack(inp)
+    out["input"] = halve(stack(inp))
     if inp2:
-        out["input2"] = stack(inp2)
+        out["input2"] = halve(stack(inp2))
     out["output"] = stack(outp)
     if t.get("effect"):
         out["effect"] = True

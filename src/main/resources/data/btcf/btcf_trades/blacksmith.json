@@ -13,8 +13,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:coal",
-    "min": 16,
-    "max": 24
+    "min": 8,
+    "max": 12
    },
    "output": {
     "item": "minecraft:emerald",
@@ -32,8 +32,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:birch_log",
-    "min": 32,
-    "max": 48
+    "min": 16,
+    "max": 24
    },
    "output": {
     "item": "minecraft:emerald",
@@ -51,8 +51,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:iron_nugget",
-    "min": 18,
-    "max": 27
+    "min": 9,
+    "max": 14
    },
    "output": {
     "item": "minecraft:emerald",
@@ -108,8 +108,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:hibachi",
-    "min": 2,
-    "max": 3
+    "min": 1,
+    "max": 2
    },
    "output": {
     "item": "minecraft:emerald",
@@ -127,8 +127,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:gold_nugget",
-    "min": 18,
-    "max": 27
+    "min": 9,
+    "max": 14
    },
    "output": {
     "item": "minecraft:emerald",
@@ -146,8 +146,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:charcoal",
-    "min": 16,
-    "max": 24
+    "min": 8,
+    "max": 12
    },
    "output": {
     "item": "minecraft:emerald",
@@ -165,8 +165,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:iron_ingot",
-    "min": 4,
-    "max": 6
+    "min": 2,
+    "max": 3
    },
    "output": {
     "item": "minecraft:emerald",
@@ -193,8 +193,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 5,
-      "max": 8
+      "min": 3,
+      "max": 4
      },
      "output": {
       "item": "minecraft:iron_helmet",
@@ -212,8 +212,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 8,
-      "max": 12
+      "min": 4,
+      "max": 6
      },
      "output": {
       "item": "minecraft:iron_chestplate",
@@ -231,8 +231,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 7,
-      "max": 11
+      "min": 4,
+      "max": 6
      },
      "output": {
       "item": "minecraft:iron_leggings",
@@ -250,8 +250,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 4,
-      "max": 6
+      "min": 2,
+      "max": 3
      },
      "output": {
       "item": "minecraft:iron_boots",
@@ -269,8 +269,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 3
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:iron_sword",
@@ -288,8 +288,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 3
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:iron_axe",
@@ -307,8 +307,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 3,
-      "max": 5
+      "min": 2,
+      "max": 3
      },
      "output": {
       "item": "minecraft:iron_pickaxe",
@@ -327,7 +327,7 @@
      "input": {
       "item": "minecraft:emerald",
       "min": 1,
-      "max": 2
+      "max": 1
      },
      "output": {
       "item": "minecraft:iron_shovel",
@@ -346,7 +346,7 @@
      "input": {
       "item": "minecraft:emerald",
       "min": 1,
-      "max": 2
+      "max": 1
      },
      "output": {
       "item": "minecraft:iron_hoe",
@@ -385,8 +385,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:nethercoal",
-    "min": 16,
-    "max": 24
+    "min": 8,
+    "max": 12
    },
    "output": {
     "item": "minecraft:emerald",
@@ -404,8 +404,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:creeper_oysters",
-    "min": 12,
-    "max": 16
+    "min": 6,
+    "max": 8
    },
    "output": {
     "item": "minecraft:emerald",
@@ -423,8 +423,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:diamond",
-    "min": 2,
-    "max": 3
+    "min": 1,
+    "max": 2
    },
    "output": {
     "item": "minecraft:emerald",
@@ -442,8 +442,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:padding",
-    "min": 4,
-    "max": 6
+    "min": 2,
+    "max": 3
    },
    "output": {
     "item": "minecraft:emerald",
@@ -461,8 +461,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:leather_strap",
-    "min": 8,
-    "max": 12
+    "min": 4,
+    "max": 6
    },
    "output": {
     "item": "minecraft:emerald",
@@ -489,8 +489,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 5,
-      "max": 8
+      "min": 3,
+      "max": 4
      },
      "output": {
       "item": "minecraft:chainmail_helmet",
@@ -508,8 +508,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 8,
-      "max": 12
+      "min": 4,
+      "max": 6
      },
      "output": {
       "item": "minecraft:chainmail_chestplate",
@@ -527,8 +527,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 7,
-      "max": 11
+      "min": 4,
+      "max": 6
      },
      "output": {
       "item": "minecraft:chainmail_leggings",
@@ -546,8 +546,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 4,
-      "max": 6
+      "min": 2,
+      "max": 3
      },
      "output": {
       "item": "minecraft:chainmail_boots",
@@ -586,8 +586,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:soul_urn",
-    "min": 2,
-    "max": 3
+    "min": 1,
+    "max": 2
    },
    "output": {
     "item": "minecraft:emerald",
@@ -605,8 +605,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:haft",
-    "min": 4,
-    "max": 8
+    "min": 2,
+    "max": 4
    },
    "output": {
     "item": "minecraft:emerald",
@@ -624,8 +624,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:mining_charge",
-    "min": 4,
-    "max": 6
+    "min": 2,
+    "max": 3
    },
    "output": {
     "item": "minecraft:emerald",
@@ -652,8 +652,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 10,
-      "max": 15
+      "min": 5,
+      "max": 8
      },
      "output": {
       "item": "minecraft:diamond_helmet",
@@ -671,8 +671,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 16,
-      "max": 24
+      "min": 8,
+      "max": 12
      },
      "output": {
       "item": "minecraft:diamond_chestplate",
@@ -690,8 +690,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 14,
-      "max": 21
+      "min": 7,
+      "max": 11
      },
      "output": {
       "item": "minecraft:diamond_leggings",
@@ -709,8 +709,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 8,
-      "max": 12
+      "min": 4,
+      "max": 6
      },
      "output": {
       "item": "minecraft:diamond_boots",
@@ -728,8 +728,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 4,
-      "max": 6
+      "min": 2,
+      "max": 3
      },
      "output": {
       "item": "minecraft:diamond_sword",
@@ -747,8 +747,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 4,
-      "max": 6
+      "min": 2,
+      "max": 3
      },
      "output": {
       "item": "minecraft:diamond_axe",
@@ -766,8 +766,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 6,
-      "max": 9
+      "min": 3,
+      "max": 5
      },
      "output": {
       "item": "minecraft:diamond_pickaxe",
@@ -785,8 +785,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 3
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:diamond_shovel",
@@ -804,8 +804,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 2,
-      "max": 3
+      "min": 1,
+      "max": 2
      },
      "output": {
       "item": "minecraft:diamond_hoe",
@@ -825,8 +825,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:soulforged_steel_ingot",
-    "min": 8,
-    "max": 8
+    "min": 4,
+    "max": 4
    },
    "output": {
     "item": "minecraft:emerald",
@@ -844,8 +844,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:soul_flux",
-    "min": 16,
-    "max": 24
+    "min": 8,
+    "max": 12
    },
    "output": {
     "item": "minecraft:emerald",
@@ -872,8 +872,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 12,
-      "max": 18
+      "min": 6,
+      "max": 9
      },
      "output": {
       "item": "btcf:steel_sword",
@@ -891,8 +891,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 8,
-      "max": 12
+      "min": 4,
+      "max": 6
      },
      "output": {
       "item": "btcf:steel_axe",
@@ -910,8 +910,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 12,
-      "max": 18
+      "min": 6,
+      "max": 9
      },
      "output": {
       "item": "btcf:steel_pickaxe",
@@ -929,8 +929,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 4,
-      "max": 8
+      "min": 2,
+      "max": 4
      },
      "output": {
       "item": "btcf:steel_shovel",
@@ -948,8 +948,8 @@
      "mode": "villager_sells",
      "input": {
       "item": "minecraft:emerald",
-      "min": 8,
-      "max": 12
+      "min": 4,
+      "max": 6
      },
      "output": {
       "item": "btcf:steel_hoe",
@@ -974,8 +974,8 @@
    },
    "input2": {
     "item": "minecraft:emerald",
-    "min": 48,
-    "max": 64
+    "min": 24,
+    "max": 32
    },
    "output": {
     "item": "btcf:arcane_scroll",

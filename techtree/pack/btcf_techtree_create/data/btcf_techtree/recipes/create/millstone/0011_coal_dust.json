@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:milling",
+ "ingredients": [
+  {
+   "tag": "minecraft:coals"
+  }
+ ],
+ "processingTime": 100,
+ "results": [
+  {
+   "item": "btcf:coal_dust",
+   "count": 2
+  }
+ ]
+}

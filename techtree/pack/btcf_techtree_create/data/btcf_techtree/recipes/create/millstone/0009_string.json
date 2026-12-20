@@ -1,0 +1,28 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:milling",
+ "ingredients": [
+  {
+   "item": "btcf:companion_cube"
+  }
+ ],
+ "processingTime": 100,
+ "results": [
+  {
+   "item": "minecraft:string",
+   "count": 10
+  },
+  {
+   "item": "minecraft:red_dye",
+   "count": 3
+  },
+  {
+   "item": "btcf:raw_wolf_chop"
+  }
+ ]
+}

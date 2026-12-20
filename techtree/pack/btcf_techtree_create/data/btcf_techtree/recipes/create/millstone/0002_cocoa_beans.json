@@ -1,0 +1,20 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:milling",
+ "ingredients": [
+  {
+   "item": "btcf:cocoa_beans"
+  }
+ ],
+ "processingTime": 100,
+ "results": [
+  {
+   "item": "minecraft:cocoa_beans"
+  }
+ ]
+}
