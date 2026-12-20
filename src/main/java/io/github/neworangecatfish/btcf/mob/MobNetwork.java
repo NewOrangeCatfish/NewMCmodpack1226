@@ -55,6 +55,17 @@ public final class MobNetwork {
         }
     }
 
+    /** The Nightmare Mode variant of a skeleton (ordinal of SkeletonVariant, 0 for none), so the client can draw its skin. */
+    public record SkeletonVariantMsg(int entityId, int variant) {
+        void encode(FriendlyByteBuf buf) {
+            buf.writeVarInt(entityId).writeByte(variant);
+        }
+
+        static SkeletonVariantMsg decode(FriendlyByteBuf buf) {
+            return new SkeletonVariantMsg(buf.readVarInt(), buf.readByte());
+        }
+    }
+
     /** Called once from the common setup. */
     static synchronized void register() {
         if (channel != null) {
@@ -85,6 +96,20 @@ public final class MobNetwork {
                     ctx.get().setPacketHandled(true);
                 })
                 .add();
+        channel.messageBuilder(SkeletonVariantMsg.class, 3, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(SkeletonVariantMsg::encode)
+                .decoder(SkeletonVariantMsg::decode)
+                .consumerMainThread((msg, ctx) -> {
+                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.neworangecatfish.btcf.client.SkeletonSkins.set(msg.entityId(), msg.variant()));
+                    ctx.get().setPacketHandled(true);
+                })
+                .add();
+    }
+
+    public static void sendSkeletonVariant(Entity skeleton, int variant) {
+        if (channel != null && !skeleton.level().isClientSide()) {
+            channel.send(PacketDistributor.TRACKING_ENTITY.with(() -> skeleton), new SkeletonVariantMsg(skeleton.getId(), variant));
+        }
     }
 
     public static void sendMilk(Entity cow, boolean got) {
@@ -120,6 +145,12 @@ public final class MobNetwork {
             if (channel != null && event.getEntity() instanceof ServerPlayer player) {
                 if (event.getTarget() instanceof net.minecraft.world.entity.animal.Cow cow && CowMilk.gotMilk(cow)) {
                     channel.send(PacketDistributor.PLAYER.with(() -> player), new Milk(cow.getId(), true));
+                }
+                if (event.getTarget() instanceof net.minecraft.world.entity.monster.Skeleton) {
+                    int variant = io.github.neworangecatfish.btcf.nightmare.SkeletonVariants.of(event.getTarget()).ordinal();
+                    if (variant > 0) {
+                        channel.send(PacketDistributor.PLAYER.with(() -> player), new SkeletonVariantMsg(event.getTarget().getId(), variant));
+                    }
                 }
                 AnimalEvents.cap(event.getTarget()).ifPresent(c -> {
                     int shown = Math.max(c.visualLevel, c.hunger.level());
