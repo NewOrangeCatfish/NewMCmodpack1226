@@ -246,7 +246,37 @@ class V2:
             # "forge:conditions" on a datapack registry entry skips the file when Ice and Fire is absent
             o = {"forge:conditions": mod_loaded(I), **o}
             self.put(self.main, f"data/{I}/{rel}", o, True)
-            self.row("T5", mod, f"iceandfire:{rel[:-5]}", "data", f"Dragon {kind}s generate only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread). Dragon skeletons still generate.")
+            self.row("T5", mod, f"iceandfire:{rel[:-5]}", "data", f"Dragon {kind}s generate only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread).")
+        # Playtest 2 (owner): Ice and Fire creatures were flying over the first night. The other creature structures and the
+        # spawn features wait for the dragon too. Natural spawns of its entities are refused in code (worldgen_gate/IceAndFireSpawnGate).
+        for name in ("cyclops_cave", "hydra_cave", "gorgon_temple", "siren_island", "pixie_village", "graveyard", "mausoleum"):
+            rel = f"worldgen/structure_set/{name}.json"
+            o = self.original(I, rel)
+            if o is None:
+                if self.have_scan(I):
+                    self.problems.append(f"iceandfire:{rel}: no such structure set in the mod jar")
+                continue
+            o = json.loads(json.dumps(o))
+            if o["placement"].get("type") != "minecraft:random_spread":
+                self.problems.append(f"iceandfire:{rel}: placement is {o['placement'].get('type')}, expected minecraft:random_spread")
+                continue
+            o["placement"]["type"] = "btcf:dragon_defeated_spread"
+            o = {"forge:conditions": mod_loaded(I), **o}
+            self.put(self.main, f"data/{I}/{rel}", o, True)
+            self.row("T5", mod, f"iceandfire:{rel[:-5]}", "data", f"{name.replace('_', ' ').capitalize()} generates only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread).")
+        for name in ("spawn_death_worm", "spawn_dragon_skeleton_fire", "spawn_dragon_skeleton_ice", "spawn_dragon_skeleton_lightning",
+                     "spawn_hippocampus", "spawn_sea_serpent", "spawn_stymphalian_bird", "spawn_wandering_cyclops"):
+            rel = f"worldgen/placed_feature/{name}.json"
+            o = self.original(I, rel)
+            if o is None:
+                if self.have_scan(I):
+                    self.problems.append(f"iceandfire:{rel}: no such placed feature in the mod jar")
+                continue
+            o = json.loads(json.dumps(o))
+            o["placement"] = [{"type": "btcf:dragon_defeated"}] + o["placement"]
+            o = {"forge:conditions": mod_loaded(I), **o}
+            self.put(self.main, f"data/{I}/{rel}", o, True)
+            self.row("T5", mod, f"iceandfire:{rel[:-5]}", "data", f"{name.replace('_', ' ').capitalize()} happens only after the Ender Dragon has been killed (placement modifier btcf:dragon_defeated first).")
 
     def create_theme(self):
         C, mod = "create", "create"

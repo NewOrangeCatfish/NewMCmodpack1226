@@ -28,7 +28,7 @@ class SideSeparationTest {
     /** Classes allowed to mention client code, because they only do so inside {@code DistExecutor} lambdas or a client-only mixin. */
     private static final Set<String> DIST_EXECUTOR_SITES = Set.of(
             "net/BtcfNetwork", "net/ClientStatusHandler", "mob/MobNetwork", "fx/BtcfFx", "endgame/net/EndgameNetwork", "nightmare/glitch/GlitchNetwork", "mixin/WolfModelMixin",
-            "mixin/HumanoidModelFatMixin", "mixin/HumanoidArmorLayerFatMixin", "mixin/GuiHeartsMixin", "mixin/LightTextureMixin", "mixin/TitleScreenMixin",
+            "mixin/HumanoidModelFatMixin", "mixin/HumanoidArmorLayerFatMixin", "mixin/GuiHeartsMixin", "mixin/LightTextureMixin", "mixin/TitleScreenMixin", "mixin/LevelSkyDarkenMixin",
             "create/kinetic/CreateBootstrap" /* names create/client only behind FMLEnvironment.dist == CLIENT */);
 
     private static final String ROOT = "io/github/neworangecatfish/btcf/";

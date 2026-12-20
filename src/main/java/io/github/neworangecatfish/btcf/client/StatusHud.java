@@ -44,6 +44,11 @@ public final class StatusHud {
         return nightmare && bloodMoon;
     }
 
+    /** World stage 0 to 3 as synced by the HUD packet. */
+    public static int stage() {
+        return stage;
+    }
+
     public static void setNightmare(boolean on, int st, boolean blood) {
         nightmare = on;
         stage = st;
@@ -78,9 +83,10 @@ public final class StatusHud {
         int redLines = 0;
         if (BtcfConfig.showDateTimer() && mc.level != null) {
             long t = mc.level.getDayTime();
-            List<String> date = HudText.dateLines(t, nightmare, bloodMoon, BtcfConfig.showRealTimer(),
+            boolean showBlood = HudText.showBloodMoon(nightmare, stage);
+            List<String> date = HudText.dateLines(t, showBlood, bloodMoon && showBlood, BtcfConfig.showRealTimer(),
                     mc.player.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)));
-            if (nightmare && date.size() > 0 && date.get(0).startsWith("Blood Moon")) {
+            if (showBlood && date.size() > 0 && date.get(0).startsWith("Blood Moon")) {
                 redLines = 1;
             }
             lines.addAll(date);
@@ -97,7 +103,9 @@ public final class StatusHud {
         var font = mc.font;
         int right = width / 2 + 91;
         int lineHeight = 10;
-        int bottom = height - gui.rightHeight; // just above the hunger bar row (and the air bubbles move up with rightHeight)
+        // The food overlay already ran and added its 10 pixel row to rightHeight, so the hunger row starts 10 pixels below it.
+        // Playtest 2: the old "height - rightHeight" left one empty row between the text and the hunger bar.
+        int bottom = height - gui.rightHeight + (gui.rightHeight > 39 ? 10 : 0);
         int y = bottom - lines.size() * lineHeight + 1;
         for (int i = 0; i < lines.size(); i++) {
             String s = lines.get(i);

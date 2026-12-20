@@ -1,0 +1,20 @@
+{
+ "forge:conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "placement": {
+  "type": "btcf:dragon_defeated_spread",
+  "salt": 44712661,
+  "separation": 14,
+  "spacing": 28
+ },
+ "structures": [
+  {
+   "structure": "iceandfire:graveyard",
+   "weight": 1
+  }
+ ]
+}

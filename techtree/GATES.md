@@ -225,8 +225,23 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T5 | Ice and Fire | `iceandfire:summoning_crystal_fire` | replace | Calling a dragon needs dragon breath on top of the original parts. |
 | T5 | Ice and Fire | `iceandfire:summoning_crystal_ice` | replace | Calling a dragon needs dragon breath on top of the original parts. |
 | T5 | Ice and Fire | `iceandfire:summoning_crystal_lightning` | replace | Calling a dragon needs dragon breath on top of the original parts. |
-| T5 | Ice and Fire | `iceandfire:worldgen/structure_set/dragon_cave` | data | Dragon caves generate only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread). Dragon skeletons still generate. |
-| T5 | Ice and Fire | `iceandfire:worldgen/structure_set/dragon_roost` | data | Dragon roosts generate only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread). Dragon skeletons still generate. |
+| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/spawn_death_worm` | data | Spawn death worm happens only after the Ender Dragon has been killed (placement modifier btcf:dragon_defeated first). |
+| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/spawn_dragon_skeleton_fire` | data | Spawn dragon skeleton fire happens only after the Ender Dragon has been killed (placement modifier btcf:dragon_defeated first). |
+| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/spawn_dragon_skeleton_ice` | data | Spawn dragon skeleton ice happens only after the Ender Dragon has been killed (placement modifier btcf:dragon_defeated first). |
+| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/spawn_dragon_skeleton_lightning` | data | Spawn dragon skeleton lightning happens only after the Ender Dragon has been killed (placement modifier btcf:dragon_defeated first). |
+| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/spawn_hippocampus` | data | Spawn hippocampus happens only after the Ender Dragon has been killed (placement modifier btcf:dragon_defeated first). |
+| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/spawn_sea_serpent` | data | Spawn sea serpent happens only after the Ender Dragon has been killed (placement modifier btcf:dragon_defeated first). |
+| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/spawn_stymphalian_bird` | data | Spawn stymphalian bird happens only after the Ender Dragon has been killed (placement modifier btcf:dragon_defeated first). |
+| T5 | Ice and Fire | `iceandfire:worldgen/placed_feature/spawn_wandering_cyclops` | data | Spawn wandering cyclops happens only after the Ender Dragon has been killed (placement modifier btcf:dragon_defeated first). |
+| T5 | Ice and Fire | `iceandfire:worldgen/structure_set/cyclops_cave` | data | Cyclops cave generates only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread). |
+| T5 | Ice and Fire | `iceandfire:worldgen/structure_set/dragon_cave` | data | Dragon caves generate only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread). |
+| T5 | Ice and Fire | `iceandfire:worldgen/structure_set/dragon_roost` | data | Dragon roosts generate only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread). |
+| T5 | Ice and Fire | `iceandfire:worldgen/structure_set/gorgon_temple` | data | Gorgon temple generates only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread). |
+| T5 | Ice and Fire | `iceandfire:worldgen/structure_set/graveyard` | data | Graveyard generates only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread). |
+| T5 | Ice and Fire | `iceandfire:worldgen/structure_set/hydra_cave` | data | Hydra cave generates only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread). |
+| T5 | Ice and Fire | `iceandfire:worldgen/structure_set/mausoleum` | data | Mausoleum generates only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread). |
+| T5 | Ice and Fire | `iceandfire:worldgen/structure_set/pixie_village` | data | Pixie village generates only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread). |
+| T5 | Ice and Fire | `iceandfire:worldgen/structure_set/siren_island` | data | Siren island generates only after the Ender Dragon has been killed (placement type btcf:dragon_defeated_spread). |
 | T5 | Mekanism | `mekanism:control_circuit/ultimate` | replace | Ultimate circuits (Meka suit, QIO, antimatter) need dragon breath. |
 | T5 | Mekanism | `mekanism:tier_installer/ultimate` | replace | Ultimate tier needs dragon breath. |
 

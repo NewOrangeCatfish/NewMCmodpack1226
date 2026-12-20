@@ -55,7 +55,8 @@
     "HumanoidArmorLayerFatMixin",
     "GuiHeartsMixin",
     "LightTextureMixin",
-    "TitleScreenMixin"
+    "TitleScreenMixin",
+    "LevelSkyDarkenMixin"
   ],
   "injectors": {
     "defaultRequire": 1
