@@ -47,6 +47,7 @@ public class EndFightGameTests {
         data.dragons().clear();
         EndFightController.forceEnabled(true);
         EndFightController.useRoster(e -> STAND_IN);
+        EndFightController.enableTowers(false); // towers have their own test; they would build pillars in the shared End
         forceArena(end, true);
         return before;
     }
@@ -57,7 +58,11 @@ public class EndFightGameTests {
             e.discard();
         }
         data.dragons().clear();
+        for (EnderDragon d : end.getDragons()) {
+            d.discard(); // the release of the Ender Dragon creates a real one
+        }
         data.setMachine(before);
+        EndFightController.enableTowers(true);
         EndFightController.forceEnabled(null);
         EndFightController.resetRoster();
         // Unforce again: 121 to 289 forced End chunks left ticking slowed every later test down (CI: four timing tests failed).
@@ -173,6 +178,7 @@ public class EndFightGameTests {
             }
             helper.assertTrue(data.machine().phase() == EndFightPhase.EMPEROR, "interlude ends with the Ender Dragon released");
             helper.assertTrue(!EndFightGate.holdsVanillaDragon(end), "gate is open in the EMPEROR phase");
+            helper.assertTrue(!end.getDragons().isEmpty(), "the release creates the Ender Dragon itself, it does not wait for vanilla");
             helper.getLevel().players().remove(player);
         } finally {
             leave(end, before);
@@ -423,26 +429,199 @@ public class EndFightGameTests {
         }).thenSucceed();
     }
 
-    @GameTest(template = "empty", batch = "endfight10")
-    public static void extraCrystalsAppearAtRandomPlaces(GameTestHelper helper) {
+    @GameTest(template = "empty", batch = "endfight10", timeoutTicks = 400)
+    public static void extraCrystalTowersStandWithACrystalOnTop(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        helper.startSequence().thenWaitUntil(() -> {
+            for (int x = -8; x <= 8; x++) {
+                for (int z = -8; z <= 8; z++) {
+                    end.setChunkForced(x, z, true);
+                    end.getChunk(x, z);
+                }
+            }
+            helper.assertTrue(end.isPositionEntityTicking(new net.minecraft.core.BlockPos(48, 90, 0)), "arena ticks");
+        }).thenExecute(() -> {
+        List<io.github.neworangecatfish.btcf.endfight.EndTowers.Tower> towers = io.github.neworangecatfish.btcf.endfight.EndTowers.place(end, 3);
+        try {
+            helper.assertTrue(towers.size() >= 2, "most of 3 towers were placed, got " + towers.size());
+            for (var t : towers) {
+                helper.assertTrue(end.getBlockState(new net.minecraft.core.BlockPos(t.x(), t.height(), t.z())).is(net.minecraft.world.level.block.Blocks.BEDROCK), "bedrock cap at " + t);
+                helper.assertTrue(end.getBlockState(new net.minecraft.core.BlockPos(t.x(), t.height() - 1, t.z())).is(net.minecraft.world.level.block.Blocks.OBSIDIAN), "obsidian below the cap at " + t);
+                helper.assertTrue(end.getBlockState(new net.minecraft.core.BlockPos(t.x(), t.height() - 30, t.z())).is(net.minecraft.world.level.block.Blocks.OBSIDIAN), "the tower goes down to the ground at " + t);
+                helper.assertTrue(!end.getEntitiesOfClass(net.minecraft.world.entity.boss.enderdragon.EndCrystal.class,
+                        new net.minecraft.world.phys.AABB(t.x(), t.height() + 1, t.z(), t.x() + 1, t.height() + 2, t.z() + 1)).isEmpty(), "a crystal on top of " + t);
+                helper.assertTrue(t.height() >= 70 && t.height() <= 100, "height 70 to 100: " + t.height());
+            }
+            if (towers.size() >= 2) {
+                var a = towers.get(0);
+                var b = towers.get(1);
+                helper.assertTrue(Math.hypot(a.x() - b.x(), a.z() - b.z()) >= io.github.neworangecatfish.btcf.endfight.EndTowers.MIN_GAP, "towers keep a gap");
+            }
+        } finally {
+            towers.forEach(t -> t.remove(end));
+            for (int x = -8; x <= 8; x++) {
+                for (int z = -8; z <= 8; z++) {
+                    end.setChunkForced(x, z, false);
+                }
+            }
+        }
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty", batch = "endfight15")
+    public static void dragonsThatLostTheirTrackingAreFoundAgainAndGetBars(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        EndFightMachine before = enter(end);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(arenaReady(end), "arena chunks tick")).thenExecute(() -> {
+        try {
+            EndFightData data = EndFightData.get(end.getServer());
+            Player player = helper.makeMockPlayer();
+            player.moveTo(0.5, 70, 0.5);
+            List<Player> players = List.of(player);
+            EndFightController.step(end, players);
+            helper.assertTrue(data.dragons().size() == 3, "three dragons tracked, got " + data.dragons());
+            // the playtest bug: dragons existed but nobody tracked them
+            data.dragons().clear();
+            EndFightController.clearBars();
+            EndFightController.step(end, players);
+            helper.assertTrue(data.dragons().size() == 3, "untracked dragons are taken over, got " + data.dragons());
+            helper.assertTrue(trialEntities(end).size() == 3, "no second set was spawned, got " + trialEntities(end).size());
+            helper.assertTrue(EndFightController.barCount() == 3, "one boss bar per dragon, got " + EndFightController.barCount());
+            // a spawn that did not take is retried after three steps
+            Entity gone = trialEntities(end).get(0);
+            Element goneEl = EndFightController.elementOf(gone);
+            data.dragons().remove(goneEl);
+            gone.discard();
+            EndFightController.step(end, players);
+            EndFightController.step(end, players);
+            helper.assertTrue(!data.dragons().containsKey(goneEl), "not yet");
+            EndFightController.step(end, players);
+            helper.assertTrue(data.dragons().containsKey(goneEl), "the missing dragon was spawned again");
+            helper.assertTrue(trialEntities(end).size() == 3, "three dragons again");
+            // a corpse that nobody counted is counted
+            LivingEntity corpse = (LivingEntity) trialEntities(end).get(0);
+            Element corpseEl = EndFightController.elementOf(corpse);
+            corpse.setHealth(0);
+            EndFightController.step(end, players);
+            helper.assertTrue(data.machine().isDead(corpseEl), "a dead dragon still in the level counts as killed");
+            EndFightController.clearBars();
+            helper.getLevel().players().remove(player);
+        } finally {
+            leave(end, before);
+        }
+        }).thenSucceed();
+    }
+
+    private static Object getField(Object o, String srg) throws Exception {
+        return net.minecraftforge.fml.util.ObfuscationReflectionHelper.findField(o.getClass(), srg).get(o);
+    }
+
+    @GameTest(template = "empty", batch = "endfight16", timeoutTicks = 400)
+    public static void releaseCreatesTheEnderDragonEvenIfVanillaThinksItIsKilled(GameTestHelper helper) {
         ServerLevel end = end(helper);
         helper.startSequence().thenWaitUntil(() -> {
             forceArena(end, true);
             helper.assertTrue(arenaReady(end), "arena chunks tick");
+            helper.assertTrue(end.isPositionEntityTicking(new net.minecraft.core.BlockPos(0, 128, 0)), "the dragon's start chunk ticks");
         }).thenExecute(() -> {
-        int before = end.getEntities(net.minecraft.world.entity.EntityType.END_CRYSTAL, c -> true).size();
-        int placed = EndFightController.spawnExtraCrystals(end, 6);
-        List<? extends net.minecraft.world.entity.boss.enderdragon.EndCrystal> all = end.getEntities(net.minecraft.world.entity.EntityType.END_CRYSTAL, c -> true);
+        var fight = end.getDragonFight();
+        helper.assertTrue(fight != null, "the End has a dragon fight");
         try {
-            helper.assertTrue(placed >= 4, "most of 6 extra crystals were placed, got " + placed);
-            helper.assertTrue(all.size() == before + placed, "they are in the world");
-            long heights = all.stream().map(c -> (int) c.getY() / 10).distinct().count();
-            helper.assertTrue(placed < 2 || heights >= 1, "heights vary");
+            Object oldKilled = getField(fight, "f_64068_");
+            Object oldUuid = getField(fight, "f_64070_");
+            try {
+                for (EnderDragon d : end.getDragons()) {
+                    d.discard();
+                }
+                setField(fight, "f_64068_", Boolean.TRUE); // a world where the dragon was killed before
+                setField(fight, "f_64070_", null);
+                helper.assertTrue(EndFightGate.releaseEmperor(end), "release reports a dragon");
+                helper.assertTrue(end.getDragons().size() == 1, "one Ender Dragon exists, got " + end.getDragons().size());
+                helper.assertTrue(Boolean.FALSE.equals(getField(fight, "f_64068_")), "the stale killed flag was cleared");
+                helper.assertTrue(end.getDragons().get(0).getUUID().equals(getField(fight, "f_64070_")), "the fight knows its dragon");
+                helper.assertTrue(EndFightGate.releaseEmperor(end) && end.getDragons().size() == 1, "a second release does not add another dragon");
+            } finally {
+                for (EnderDragon d : end.getDragons()) {
+                    d.discard();
+                }
+                setField(fight, "f_64068_", oldKilled);
+                setField(fight, "f_64070_", oldUuid);
+            }
+        } catch (Exception ex) {
+            throw new RuntimeException(ex);
         } finally {
             forceArena(end, false);
-            all.stream().filter(c -> c.getBeamTarget() == null && c.getY() >= 70 && c.getY() <= 100 && Math.abs(c.getX()) < 101 && !c.showsBottom()).forEach(Entity::discard);
+            unforceRadius(end, 8);
         }
         }).thenSucceed();
+    }
+
+    @GameTest(template = "empty", batch = "endfight17")
+    public static void elementalDeathTurnsEndermenIntoEnderZombies(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        EndFightMachine before = enter(end);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(arenaReady(end), "arena chunks tick")).thenExecute(() -> {
+        io.github.neworangecatfish.btcf.nightmare.NightmareState.forceEnabled(true);
+        List<Entity> made = new ArrayList<>();
+        try {
+            EndFightData data = EndFightData.get(end.getServer());
+            Player player = helper.makeMockPlayer();
+            player.moveTo(0.5, 70, 0.5);
+            List<Player> players = List.of(player);
+            EndFightController.step(end, players);
+            helper.assertTrue(!io.github.neworangecatfish.btcf.nightmare.EndRules.endermenGone(end.getServer()), "Endermen stay until a dragon dies");
+            net.minecraft.world.entity.monster.EnderMan man = net.minecraft.world.entity.EntityType.ENDERMAN.create(end);
+            man.moveTo(0.5, 70, 0.5, 0, 0);
+            end.addFreshEntity(man);
+            made.add(man);
+            Entity first = trialEntities(end).get(0);
+            first.hurt(end.damageSources().genericKill(), Float.MAX_VALUE);
+            helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.EndRules.endermenGone(end.getServer()), "after the first kill the End has no Endermen");
+            helper.assertTrue(!man.isAlive(), "the Enderman was replaced");
+            List<io.github.neworangecatfish.btcf.mob.ShadowZombie> zombies = end.getEntitiesOfClass(io.github.neworangecatfish.btcf.mob.ShadowZombie.class,
+                    new net.minecraft.world.phys.AABB(-10, 60, -10, 10, 80, 10));
+            made.addAll(zombies);
+            helper.assertTrue(zombies.size() == 1, "a Shadow Zombie (Ender zombie) took its place, got " + zombies.size());
+            helper.getLevel().players().remove(player);
+        } finally {
+            made.forEach(e -> {
+                e.getPassengers().forEach(Entity::discard);
+                e.discard();
+            });
+            io.github.neworangecatfish.btcf.nightmare.NightmareState.forceEnabled(null);
+            leave(end, before);
+        }
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty", batch = "endfight18")
+    public static void endGloomWorksForSurvivalPlayersAndNotForCreativeOrSpectacles(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        var mode = io.github.neworangecatfish.btcf.core.difficulty.DifficultyModes.get().defaultMode();
+        net.minecraftforge.common.util.FakePlayer p = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(end);
+        boolean oldInvulnerable = p.getAbilities().invulnerable;
+        try {
+            io.github.neworangecatfish.btcf.nightmare.NightmareState.forceEnabled(true);
+            p.setPos(0.5, 240, 0.5); // no light source up there, and the End has no sky light
+            p.getAbilities().invulnerable = false;
+            helper.assertTrue(io.github.neworangecatfish.btcf.player.PlayerRules.isInGloom(p, mode), "survival player in the dark End is in gloom");
+            p.getAbilities().invulnerable = true;
+            helper.assertTrue(!io.github.neworangecatfish.btcf.player.PlayerRules.isInGloom(p, mode), "creative players are exempt (BTW rule)");
+        } finally {
+            p.getAbilities().invulnerable = oldInvulnerable;
+            io.github.neworangecatfish.btcf.nightmare.NightmareState.forceEnabled(null);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "endfight19")
+    public static void crystalHeadZombieCarriesACrystalThatDiesWithIt(GameTestHelper helper) {
+        var zombie = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.SHADOW_ZOMBIE.get(), new net.minecraft.core.BlockPos(2, 1, 2));
+        var crystal = io.github.neworangecatfish.btcf.nightmare.EndRules.mountCrystal(helper.getLevel(), zombie);
+        helper.assertTrue(crystal != null && crystal.getVehicle() == zombie, "the crystal rides the zombie");
+        zombie.hurt(helper.getLevel().damageSources().genericKill(), Float.MAX_VALUE);
+        helper.assertTrue(crystal.isRemoved(), "the crystal does not outlive its zombie");
+        helper.succeed();
     }
 
     @GameTest(template = "empty", batch = "endfight11")

@@ -99,6 +99,10 @@ public class ShadowZombie extends Zombie {
         if (level.getLevel().dimension() == Level.NETHER && !NightmareState.bloodMoon()) {
             return false;
         }
+        if (level.getLevel().dimension() == Level.END
+                && (level.getLevel().getServer() == null || !io.github.neworangecatfish.btcf.nightmare.EndRules.endermenGone(level.getLevel().getServer()))) {
+            return false; // the End keeps its Endermen until a dragon of the End fight has died
+        }
         return Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
     }
 
