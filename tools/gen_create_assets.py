@@ -75,6 +75,7 @@ new = {
     "block.btcf.kinetic_dynamo": "Kinetic Dynamo",
     "tooltip.btcf.dynamo.rate": "Generating %s FE/t (%s%% efficiency)",
     "tooltip.btcf.dynamo.buffer": "Buffer %s / %s FE",
+    "message.btcf.water_wheel_limit": "Too many water wheels on one Create network (at most %s). The last block broke.",
 }
 if any(lang.get(k) != v for k, v in new.items()):
     changed.append("assets/btcf/lang/en_us.json")
