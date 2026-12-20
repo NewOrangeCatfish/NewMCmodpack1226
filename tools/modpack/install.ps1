@@ -269,11 +269,18 @@ try {
         $json | Add-Member -NotePropertyName 'profiles' -NotePropertyValue (New-Object PSObject) -Force
     }
     $now = (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss.000'Z'")
+    # Memory: Create + Mekanism + Tinkers (+ Ice and Fire) are heavy. Half of the PC's RAM, at least 3 GB, at most 6 GB; 4 GB if unknown.
+    $xmx = 4
+    try {
+        $ramGb = [math]::Floor((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
+        $xmx = [int][math]::Min(6, [math]::Max(3, [math]::Floor($ramGb / 2)))
+    } catch { }
+    Say "Game memory: -Xmx${xmx}G"
     $prof = [ordered]@{
         created       = $now
         gameDir       = $GameDir
         icon          = 'Furnace'
-        javaArgs      = '-Xmx4G -Xms1G'
+        javaArgs      = "-Xmx${xmx}G -Xms1G"
         lastUsed      = $now
         lastVersionId = $FORGE_ID
         name          = $PROFILE_NAME
