@@ -779,3 +779,4 @@ src/main/resources/assets/btcf/textures/block/stonebrick_column_strata_2.png	CC 
 src/main/resources/assets/btcf/textures/block/stonebrick_column_strata_3.png	CC BY 4.0	assets/btw/textures/blocks/stonebrick_column_strata_3.png	none (file copied, folder renamed)
 src/main/resources/assets/btcf/textures/block/white_stone_brick_column.png	CC BY 4.0	assets/btw/textures/blocks/white_stone_brick_column.png	none (file copied, folder renamed)
 src/main/resources/assets/btcf/textures/block/white_stone_column.png	CC BY 4.0	assets/btw/textures/blocks/white_stone_column.png	none (file copied, folder renamed)
+src/main/resources/assets/btcf/textures/entity/villager/merchant.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/nmVillager.png (Nightmare Mode 1.1.6)	none (file copied, renamed)

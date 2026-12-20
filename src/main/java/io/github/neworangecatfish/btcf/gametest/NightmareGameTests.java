@@ -868,6 +868,28 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = "nightmareMerchant")
+    public static void eclipseTurnsALibrarianIntoAMerchantThatHitsBack(GameTestHelper helper) {
+        io.github.neworangecatfish.btcf.villager.BtcfVillager v = helper.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.villager.BtcfVillagers.VILLAGER.get(), POS);
+        v.setVillagerData(v.getVillagerData().setProfession(io.github.neworangecatfish.btcf.villager.BtcfVillagers.PROFESSION.get("librarian").get()).setLevel(1));
+        io.github.neworangecatfish.btcf.nightmare.MerchantEvents.convert(v);
+        helper.assertTrue("merchant".equals(v.btcfProfessionName()), "now a merchant, is " + v.btcfProfessionName());
+        helper.assertTrue(v.getMaxHealth() == 800.0F && v.getHealth() == 800.0F, "800 health, has " + v.getHealth());
+        helper.assertTrue(!v.getOffers().isEmpty(), "it has trades to offer");
+        helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.MerchantEvents.isMerchant(v), "and counts as a merchant");
+        net.minecraft.world.entity.monster.Zombie attacker = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+        attacker.setNoAi(true);
+        float before = attacker.getHealth();
+        v.setHealth(100.0F);
+        net.minecraftforge.event.entity.living.LivingHurtEvent hurt = new net.minecraftforge.event.entity.living.LivingHurtEvent(v, helper.getLevel().damageSources().mobAttack(attacker), 10.0F);
+        io.github.neworangecatfish.btcf.nightmare.MerchantEvents.onHurt(hurt);
+        helper.assertTrue(attacker.getHealth() == before - 6.0F, "the attacker took 6, health " + attacker.getHealth());
+        helper.assertTrue(v.getHealth() == 130.0F, "the merchant healed three times the damage, health " + v.getHealth());
+        attacker.discard();
+        v.discard();
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "nightmareBottle")
     public static void bandageHealsAndCrimsonBottleMovesTheClock(GameTestHelper helper) {
         off();

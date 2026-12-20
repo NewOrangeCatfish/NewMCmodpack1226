@@ -25,6 +25,9 @@ public final class BtcfVillagers {
     private BtcfVillagers() {}
 
     public static final String[] PROFESSIONS = {"farmer", "librarian", "priest", "blacksmith", "butcher"};
+    /** Nightmare Mode: a librarian turns into this during an eclipse. Registered like the others, but never picked at random. */
+    public static final String MERCHANT = "merchant";
+    private static final String[] REGISTERED = {"farmer", "librarian", "priest", "blacksmith", "butcher", MERCHANT};
 
     public static final DeferredRegister<PoiType> POI = DeferredRegister.create(ForgeRegistries.POI_TYPES, BtcfInfo.MOD_ID);
     public static final DeferredRegister<VillagerProfession> PROFESSION_REGISTER =
@@ -38,8 +41,8 @@ public final class BtcfVillagers {
                     .build("btcf:villager"));
 
     static {
-        for (int i = 0; i < PROFESSIONS.length; i++) {
-            String name = PROFESSIONS[i];
+        for (int i = 0; i < REGISTERED.length; i++) {
+            String name = REGISTERED[i];
             // PoiType is a record: equal records cannot be registered twice, so each one gets a different ticket count.
             int tickets = i + 1;
             POI.register(name, () -> new PoiType(Set.of(), tickets, 1));
