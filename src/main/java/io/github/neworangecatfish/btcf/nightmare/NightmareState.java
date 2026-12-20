@@ -21,6 +21,8 @@ public final class NightmareState {
     private static volatile Boolean forcedEnabled;
     /** Tests switch the random skeleton to wither skeleton swap off so a spawned skeleton stays the entity they hold. */
     public static volatile boolean witherSwapEnabled = true;
+    /** Deep overworld skeletons may turn into wither skeletons (Nightmare and M.E.A.). GameTests switch it off, since their arena lies far below Y 30. */
+    public static volatile boolean undergroundWitherEnabled = true;
     /** Tests switch the random skeleton variant roll off. */
     public static volatile boolean skeletonVariantsEnabled = true;
     /** Radius of the last creeper blast Nightmare Mode set (read by tests). */
