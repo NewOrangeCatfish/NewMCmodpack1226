@@ -89,4 +89,17 @@ class MeaRulesTest {
         assertTrue(MeaRules.inSightCone(180, 3, true), "sneaking, 1.7 blocks");
         assertEquals(32.0, MeaRules.creeperTargetRange());
     }
+
+    @Test
+    void interceptTimeSolvesTheMovingTarget() {
+        // still target 16 blocks away, arrow speed 1.6: 10 ticks
+        assertEquals(10.0, MeaRules.interceptTime(16, 0, 0, 0, 0, 0, 1.6), 1e-9);
+        // target running away at 0.8 along x: 16 / (1.6 - 0.8) = 20
+        assertEquals(20.0, MeaRules.interceptTime(16, 0, 0, 0.8, 0, 0, 1.6), 1e-9);
+        // target running towards: 16 / (1.6 + 0.8) = 6.67
+        assertEquals(16.0 / 2.4, MeaRules.interceptTime(16, 0, 0, -0.8, 0, 0, 1.6), 1e-9);
+        // faster than the arrow and running away: no hit
+        assertEquals(-1.0, MeaRules.interceptTime(16, 0, 0, 2.0, 0, 0, 1.6), 1e-9);
+        assertEquals(6.0F, MeaRules.arrowSpread(1));
+    }
 }

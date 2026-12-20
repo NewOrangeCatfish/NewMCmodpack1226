@@ -166,4 +166,33 @@ public class MeaGameTests {
         helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaSenses.inCone(zombie, cow), "but 2 blocks behind is still sensed");
         helper.succeed();
     }
+
+    @GameTest(template = "empty", batch = "meaGoals")
+    public static void meaGoalsAreAddedAndTntIsFeared(GameTestHelper helper) {
+        MeaState.forceEnabled(true);
+        MeaState.forceLevel(1);
+        try {
+            net.minecraft.world.entity.monster.Skeleton sk = helper.spawn(EntityType.SKELETON, new BlockPos(1, 1, 1));
+            long fleeGoals = sk.goalSelector.getAvailableGoals().stream().filter(g -> g.getGoal() instanceof io.github.neworangecatfish.btcf.mea.MeaGoals.FleeFromExplosion).count();
+            helper.assertTrue(fleeGoals == 1, "a joining skeleton got one flee-from-blast goal, found " + fleeGoals);
+            boolean hasLook = sk.goalSelector.getAvailableGoals().stream().anyMatch(g -> g.getGoal() instanceof net.minecraft.world.entity.ai.goal.LookAtPlayerGoal);
+            helper.assertTrue(!hasLook, "and no look-at-player goal");
+            helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaGoals.nearestThreat(sk, 4.0) == null, "no threat near an idle skeleton");
+            net.minecraft.world.entity.item.PrimedTnt tnt = new net.minecraft.world.entity.item.PrimedTnt(helper.getLevel(),
+                    helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 1.0, 1.5)).x, helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 1.0, 1.5)).y,
+                    helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 1.0, 1.5)).z, null);
+            tnt.setFuse(200);
+            helper.getLevel().addFreshEntity(tnt);
+            helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaGoals.nearestThreat(sk, 4.0) == tnt, "primed TNT 2.5 blocks away is a threat");
+            tnt.discard();
+            net.minecraft.world.entity.animal.Pig pig = helper.spawn(EntityType.PIG, new BlockPos(5, 1, 5));
+            helper.assertTrue(pig.goalSelector.getAvailableGoals().stream().anyMatch(g -> g.getGoal() instanceof io.github.neworangecatfish.btcf.mea.MeaGoals.FleeFromExplosion), "pigs flee blasts too");
+            helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaGoals.isTorch(net.minecraft.world.level.block.Blocks.WALL_TORCH.defaultBlockState()), "a wall torch is a torch");
+            helper.assertTrue(!io.github.neworangecatfish.btcf.mea.MeaGoals.isTorch(net.minecraft.world.level.block.Blocks.STONE.defaultBlockState()), "stone is not");
+        } finally {
+            MeaState.forceEnabled(null);
+            MeaState.forceLevel(null);
+        }
+        helper.succeed();
+    }
 }

@@ -62,7 +62,16 @@ public final class MeaEvents {
         }
         if (e.getEntity() instanceof AbstractArrow arrow && arrow.getOwner() instanceof Skeleton sk && !e.loadedFromDisk()) {
             wearBow(sk);
+            aimAhead(arrow, sk, 1.6, MeaRules.arrowSpread(MeaState.level()), true);
             return;
+        }
+        if (e.getEntity() instanceof net.minecraft.world.entity.projectile.ThrownPotion potion
+                && potion.getOwner() instanceof net.minecraft.world.entity.monster.Witch witch && !e.loadedFromDisk()) {
+            aimAhead(potion, witch, 0.75, 8.0F, false);
+            return;
+        }
+        if (e.getEntity() instanceof net.minecraft.world.entity.Mob m) {
+            MeaMobs.behaviours(m);
         }
         if (e.getEntity() instanceof LivingEntity mob && !e.loadedFromDisk()) {
             MeaMobs.apply(mob, MeaState.level());
@@ -70,6 +79,31 @@ public final class MeaEvents {
     }
 
     /** Each shot costs the skeleton's bow one use; a broken bow leaves the skeleton empty handed. */
+    /** Points a freshly shot projectile at where the target will be when it arrives. */
+    static void aimAhead(net.minecraft.world.entity.projectile.Projectile shot, net.minecraft.world.entity.Mob shooter, double speed, float spread, boolean arc) {
+        LivingEntity target = shooter.getTarget();
+        if (target == null) {
+            return;
+        }
+        double mx = target.getX() - target.xo;
+        double my = target.getY() - target.yo;
+        double mz = target.getZ() - target.zo;
+        double tx = target.getX();
+        double ty = target.getY(0.3333333333333333);
+        double tz = target.getZ();
+        double t = MeaRules.interceptTime(tx - shot.getX(), ty - shot.getY(), tz - shot.getZ(), mx, my, mz, speed);
+        if (t > 0) {
+            tx += mx * t;
+            ty += my * t;
+            tz += mz * t;
+        }
+        double dx = tx - shot.getX();
+        double dy = ty - shot.getY();
+        double dz = tz - shot.getZ();
+        double horizontal = Math.sqrt(dx * dx + dz * dz);
+        shot.shoot(dx, dy + horizontal * 0.2, dz, (float) speed, spread);
+    }
+
     static void wearBow(Skeleton sk) {
         ItemStack bow = sk.getItemBySlot(EquipmentSlot.MAINHAND);
         if (bow.is(Items.BOW)) {

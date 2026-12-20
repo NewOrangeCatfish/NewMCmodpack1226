@@ -153,4 +153,46 @@ public final class MeaRules {
         double close = targetSneaking ? CLOSE_SENSE_RANGE * 0.5 : CLOSE_SENSE_RANGE;
         return distSq < close * close || Math.abs(angleOffDegrees) < SIGHT_HALF_ANGLE;
     }
+
+    /**
+     * Seconds-of-flight style intercept time: smallest positive t with |rel + motion * t| = speed * t, where rel is target minus
+     * shooter. Returns -1 when the target cannot be caught (it outruns the projectile).
+     */
+    public static double interceptTime(double relX, double relY, double relZ, double mx, double my, double mz, double speed) {
+        double a = mx * mx + my * my + mz * mz - speed * speed;
+        double b = 2.0 * (relX * mx + relY * my + relZ * mz);
+        double c = relX * relX + relY * relY + relZ * relZ;
+        if (Math.abs(a) < 1.0E-9) {
+            return b < 0 ? -c / b : -1.0;
+        }
+        double disc = b * b - 4.0 * a * c;
+        if (disc < 0) {
+            return -1.0;
+        }
+        double root = Math.sqrt(disc);
+        double t1 = (-b - root) / (2.0 * a);
+        double t2 = (-b + root) / (2.0 * a);
+        double best = -1.0;
+        for (double t : new double[] {t1, t2}) {
+            if (t > 0 && (best < 0 || t < best)) {
+                best = t;
+            }
+        }
+        return best;
+    }
+
+    /** Skeleton arrow inaccuracy: 8, 6, 4, then 2 once the End was reached (vanilla uses 14 minus 4 per difficulty). */
+    public static float arrowSpread(int level) {
+        return level > 2 ? 2.0F : level > 1 ? 4.0F : level > 0 ? 6.0F : 8.0F;
+    }
+
+    /** A skeleton runs from players when its health is 5 or less (24 blocks); skeletons, witches, villagers and pigs run from blasts. */
+    public static final int SKELETON_FLEE_HEALTH = 5;
+    public static final double SKELETON_FLEE_DISTANCE = 24.0;
+    public static final double BLAST_FLEE_DISTANCE = 4.0;
+    /** Primed TNT is feared from 1.5 times as far. */
+    public static final double TNT_FEAR_FACTOR = 1.5;
+    /** A torch-breaking skeleton looks for torches within about 12 blocks every 40 ticks and acts on 1 in 4 of those checks. */
+    public static final int TORCH_SCAN_RADIUS = 12;
+    public static final int TORCH_SCAN_INTERVAL = 40;
 }

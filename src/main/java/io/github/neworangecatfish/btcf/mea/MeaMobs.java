@@ -86,6 +86,23 @@ public final class MeaMobs {
                 follow.setBaseValue(range);
             }
         }
+    }
+
+    /** Goals and look behaviour; runs for every joining mob, also ones loaded from disk (goals are not saved). */
+    public static void behaviours(net.minecraft.world.entity.Mob mob) {
+        if (mob.goalSelector.getAvailableGoals().stream().anyMatch(g -> g.getGoal() instanceof MeaGoals.FleeFromExplosion)) {
+            return; // this instance already has them
+        }
+        if (mob instanceof net.minecraft.world.entity.PathfinderMob pm) {
+            if (mob instanceof net.minecraft.world.entity.monster.AbstractSkeleton) {
+                pm.goalSelector.addGoal(2, new MeaGoals.FleeFromExplosion(pm, 1.3, MeaRules.BLAST_FLEE_DISTANCE));
+                pm.goalSelector.addGoal(3, new MeaGoals.FleeFromWeakness(pm, 1.3, MeaRules.SKELETON_FLEE_DISTANCE, MeaRules.SKELETON_FLEE_HEALTH));
+                pm.goalSelector.addGoal(4, new MeaGoals.BreakTorch(pm));
+            } else if (mob instanceof Witch || mob instanceof net.minecraft.world.entity.npc.Villager
+                    || mob instanceof net.minecraft.world.entity.animal.Pig) {
+                pm.goalSelector.addGoal(1, new MeaGoals.FleeFromExplosion(pm, mob instanceof Witch ? 1.3 : 1.4, MeaRules.BLAST_FLEE_DISTANCE));
+            }
+        }
         if (mob instanceof Zombie || mob instanceof Skeleton || mob instanceof Witch || mob instanceof Creeper
                 || mob instanceof net.minecraft.world.entity.animal.Cow || mob instanceof net.minecraft.world.entity.animal.Pig
                 || mob instanceof net.minecraft.world.entity.animal.Sheep) {
