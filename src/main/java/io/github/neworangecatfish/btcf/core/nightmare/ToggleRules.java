@@ -45,6 +45,16 @@ public final class ToggleRules {
         return nether && isSpawner;
     }
 
+    /** Anvil: the cost already on an item counts half. */
+    public static int anvilBaseCost(boolean nightmare, int stored) {
+        return nightmare ? stored / 2 : stored;
+    }
+
+    /** Anvil: the stored cost doubles with no +1 (vanilla doubles and adds 1). */
+    public static int anvilNextCost(int cost) {
+        return (int) Math.min((long) cost * 2L, Integer.MAX_VALUE);
+    }
+
     public static boolean babyZombie(boolean moreVariants, int roll32) {
         return moreVariants && roll32 == 0;
     }

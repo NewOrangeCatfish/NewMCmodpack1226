@@ -45,6 +45,7 @@
     "TargetingConditionsMixin",
     "MeleeAttackGoalMixin",
     "NaturalSpawnerMixin",
+    "AnvilMenuMixin",
     "EndDragonFightMixin"
   ],
   "client": [

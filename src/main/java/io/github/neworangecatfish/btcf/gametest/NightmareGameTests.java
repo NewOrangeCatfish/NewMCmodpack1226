@@ -890,6 +890,35 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = "nightmareAnvil")
+    public static void anvilRepairsCostLessInNightmare(GameTestHelper helper) {
+        net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
+        int[] costs = new int[2];
+        for (int i = 0; i < 2; i++) {
+            NightmareState.forceEnabled(i == 1);
+            try {
+                ItemStack a1 = new ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE);
+                ItemStack a2 = new ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE);
+                a1.setDamageValue(100);
+                a2.setDamageValue(100);
+                a1.setRepairCost(7);
+                a2.setRepairCost(7);
+                net.minecraft.world.inventory.AnvilMenu menu = new net.minecraft.world.inventory.AnvilMenu(0, p.getInventory());
+                menu.getSlot(0).set(a1);
+                menu.getSlot(1).set(a2);
+                costs[i] = menu.getCost();
+                helper.assertTrue(!menu.getSlot(2).getItem().isEmpty(), "the anvil made a result (Nightmare " + (i == 1) + ")");
+                if (i == 1) {
+                    helper.assertTrue(menu.getSlot(2).getItem().getBaseRepairCost() == 14, "the new stored cost doubles with no +1, got " + menu.getSlot(2).getItem().getBaseRepairCost());
+                }
+            } finally {
+                NightmareState.forceEnabled(null);
+            }
+        }
+        helper.assertTrue(costs[1] < costs[0], "the repair is cheaper in Nightmare: " + costs[1] + " against " + costs[0]);
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "nightmareBottle")
     public static void bandageHealsAndCrimsonBottleMovesTheClock(GameTestHelper helper) {
         off();
