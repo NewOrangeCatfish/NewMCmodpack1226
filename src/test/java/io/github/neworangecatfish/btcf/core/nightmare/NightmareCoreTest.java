@@ -130,6 +130,10 @@ class NightmareCoreTest {
         assertEquals(0, MobScaling.witherSkeletonOdds(1, false));
         assertEquals(10, MobScaling.witherSkeletonOdds(2, false));
         assertEquals(16, MobScaling.witherSkeletonOdds(0, true));
+        assertEquals(12, MobScaling.undergroundWitherOdds(0));
+        assertEquals(9, MobScaling.undergroundWitherOdds(1));
+        assertEquals(3, MobScaling.undergroundWitherOdds(3));
+        assertEquals(30.0, MobScaling.UNDERGROUND_WITHER_MAX_Y);
     }
 
     @Test
