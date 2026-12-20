@@ -239,6 +239,20 @@ public final class MeaRules {
 
     public static final int WITHER_SUMMON_COUNT = 3;
 
+    /** Core slimes: 1 in 4 slimes smaller than size 4 spawn as a core. After 40 ticks a core calls ordinary slimes of its size from 12x6x12 blocks; with two of them next to it they merge into it and it doubles in size. */
+    public static final int SLIME_CORE_ODDS = 4;
+    public static final int SLIME_MERGE_COOLDOWN = 40;
+    public static final double SLIME_CALL_RANGE = 12.0;
+    public static final double SLIME_CALL_HEIGHT = 6.0;
+
+    public static boolean slimeMayBeCore(int size) {
+        return size < 4;
+    }
+
+    public static double slimeMergeRange(int size) {
+        return size == 1 ? 0.75 : 1.0;
+    }
+
     /** Gloom near the End's creatures: a dragon within 8 blocks, an Enderman within 4, or an Enderman stared at (within 64 blocks) puts the player in gloom, and the gloom counter climbs 3 extra ticks a tick. */
     public static final double GLOOM_DRAGON_RANGE = 8.0;
     public static final double GLOOM_ENDERMAN_RANGE = 4.0;
