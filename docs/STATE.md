@@ -2,6 +2,14 @@
 
 Current state only. Last updated 2026-12-19, 00:30 local (integration thread: PRs merged into `dev`, renamed to `btcf`). Tags: (ran) tested, (read) read from a doc or page, (inferred) reasoning, (unknown) not checked.
 
+## Tech tree in the BTW advancement tabs, installer pins (thread "Merge tech tree Java and add its advancements", 2026-12-20)
+
+- (read, `gh api`) PR 207 (Create/Mekanism Java) and PR 209 (Tinkers Java, via PR 219) were already merged into `dev` before this thread; nothing was left to merge. Code: `btcf.create`, `btcf.tinkers`, `techtree/`.
+- The 64 tech tree advancements (`btcf_techtree:create|tconstruct|mekanism|iceandfire/*`, built-in pack, each file conditional on its mod) already hung under BTW nodes, so they sit in the BTW tabs; they only lacked positions. `tools/gen_advancement_layout.py` now reads `techtree/pack/btcf_techtree/.../advancements` too and puts each node on the free cell next to its parent (after the Nightmare nodes, so no Nightmare position moved; only the hidden `getting_started/root` moved). One new extra line: Elite Tier Installer from Enter the End. Layout has 328 positions (was 264 plus 64).
+- (ran) `AdvancementLayoutTest` 3/3 pass (count now 328, no two nodes on one cell per tab); `gen_advancement_layout.py --check` ok. Positions for a mod that is not installed are just unused. The GameTest still counts 259 nodes because the mods are not present in the headless run.
+- (unknown) never seen in a real client with the mods: node look, line routing, crowding next to BTW nodes need an owner look. Tinkers tab roots: `tconstruct/pattern` hangs under `getting_started/root`, so it sits on the left strip of Getting Started.
+- Installer: `tools/modpack/install.ps1` now installs by default (pinned Modrinth version ids, sha512 checked) Mantle 1.11.128 (`WWRIIbP8`), Tinkers' Construct 3.12.1.231 (`Fv0zTUuh`), Create 6.0.8 (`8amzvn9x`), Mekanism 10.4.16.80 (`uxe1WQp4`). Switch `-NoTechTree` skips them. Ice and Fire shares the same pinned helper. (ran) pwsh parser: 0 errors; (unknown) a real Windows install run, and Create 6.0.8 / Mekanism with btcf in a real client (the code was compiled against Create 6.0.6). No zip built or posted, as asked.
+
 ## Mob fixes from owner playtest 2 (thread "Fix Nightmare mob behaviour from playtest", 2026-12-20)
 
 - (ran: `./gradlew build` 486 JUnit pass, `verifyMixinJar` ok, `tools/run_gametests.sh` "866 tests passed") Creeper hop now only 8 ticks before the blast (`CreeperMixin` -> `nightmare/CreeperJump`, rule `NightmareRules.creeperJumpDue`), horizontal 0.54 (3x NM), up 0.6; `CreeperLeapGoal` (hop on sight) is gone. Zombie lunge 0.8 sideways (4x NM's 0.2, `NightmareRules.LUNGE_HORIZONTAL`). (read) NM's own vectors are never normalised (1.6 `Vec3.normalize()` returns a copy), so NM's real hop grows with distance; ours is a fixed length.

@@ -8,6 +8,7 @@ param(
     [string]$GameDir = "",        # playtest game folder (default %APPDATA%\btcf-playtest)
     [string]$JavaExe = "",        # force a java executable
     [switch]$NoJei,               # do not download JEI
+    [switch]$NoTechTree,          # do not download Tinkers' Construct, Mantle, Create and Mekanism (the tech tree mods, on by default)
     [switch]$IceAndFire,          # also download Ice and Fire CE 1.2.7 + libraries (pinned Modrinth versions) and turn the End fight trial on
     [int]$WindowWidth = 1600,     # game window size written into the launcher profile (vanilla default is a small 854x480)
     [int]$WindowHeight = 900,
@@ -208,22 +209,37 @@ try {
         Say 'JEI skipped (-NoJei).'
     }
 
-    # 5b. Ice and Fire CE for the End fight trial (opt-in, pinned Modrinth version ids, hash checked). Failure is not fatal.
+    # 5b. Pinned Modrinth versions (hash checked, no "latest"): the tech tree mods by default, Ice and Fire CE on request.
+    #     Failure is not fatal. Pins are Modrinth VERSION ids (api.modrinth.com/v2/version/<id>).
+    function Install-PinnedMods($ids) {
+        foreach ($id in $ids) {
+            $ver = Invoke-RestMethod -UseBasicParsing -Uri "https://api.modrinth.com/v2/version/$id" -UserAgent $UA
+            $f = @($ver.files | Where-Object { $_.primary })[0]
+            if (-not $f) { $f = @($ver.files)[0] }
+            $dest = Join-Path $mods $f.filename
+            if (-not (Test-Path $dest)) {
+                Download $f.url $dest
+                $got = (Get-FileHash -Algorithm SHA512 $dest).Hash.ToLower()
+                if ($got -ne $f.hashes.sha512.ToLower()) { Remove-Item -Force $dest; throw "Checksum mismatch for $($f.filename)" }
+            }
+            Say "Mod installed: $($f.filename)"
+        }
+    }
+    if (-not $NoTechTree) {
+        try {
+            # Mantle 1.11.128 (Tinkers' library, first), Tinkers' Construct 3.12.1.231, Create 6.0.8 (bundles Flywheel/Ponder/Registrate), Mekanism 10.4.16.80
+            Install-PinnedMods @('WWRIIbP8', 'Fv0zTUuh', '8amzvn9x', 'uxe1WQp4')
+            Say 'Tech tree mods installed: Tinkers, Mantle, Create, Mekanism.'
+        } catch {
+            Warn "Tech tree mod download failed, continuing without them: $($_.Exception.Message)"
+        }
+    } else {
+        Say 'Tech tree mods skipped (-NoTechTree).'
+    }
+
     if ($IceAndFire) {
         try {
-            $pins = @('er2PNtdp', 'py0cld87', 'm0j5CMqc', 'XDxq18VI', '1MKTLiiG')  # Ice and Fire CE 1.2.7, Uranus, Jupiter, Cloth Config, Architectury
-            foreach ($id in $pins) {
-                $ver = Invoke-RestMethod -UseBasicParsing -Uri "https://api.modrinth.com/v2/version/$id" -UserAgent $UA
-                $f = @($ver.files | Where-Object { $_.primary })[0]
-                if (-not $f) { $f = @($ver.files)[0] }
-                $dest = Join-Path $mods $f.filename
-                if (-not (Test-Path $dest)) {
-                    Download $f.url $dest
-                    $got = (Get-FileHash -Algorithm SHA512 $dest).Hash.ToLower()
-                    if ($got -ne $f.hashes.sha512.ToLower()) { Remove-Item -Force $dest; throw "Checksum mismatch for $($f.filename)" }
-                }
-                Say "Mod installed: $($f.filename)"
-            }
+            Install-PinnedMods @('er2PNtdp', 'py0cld87', 'm0j5CMqc', 'XDxq18VI', '1MKTLiiG')  # Ice and Fire CE 1.2.7, Uranus, Jupiter, Cloth Config, Architectury
             $cfg = Join-Path $defCfg 'btcf-server.toml'
             if ((Test-Path $cfg) -and -not (Select-String -Path $cfg -Pattern '^\[endfight\]' -Quiet)) {
                 Add-Content -Path $cfg -Value "`r`n[endfight]`r`n`telemental-trial = true`r`n`temperor-rules = true`r`n"
