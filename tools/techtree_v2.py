@@ -72,6 +72,7 @@ class V2:
         self.iceandfire()
         self.create_theme()
         self.mekanism()
+        self.mekanism_ore_cap()
         self.create_machines()
 
     def tinkers_tools_only(self):
@@ -307,10 +308,54 @@ class V2:
                      "result": {"item": "btcf:energy_core_blueprint"}},
                     "mekanism", "T3", "add", "Blueprint: nether star, four BTW steel ingots, two redstone blocks and an eye of ender. Needs the Wither.")
 
+    # Mekanism ore chains: purifying (ore to clumps, 3x), injecting (ore to shards, 4x) and dissolution (ore to slurry, 5 crystals) are cut
+    # to 2 ingots per ore, the same as the enrichment chamber. (Owner 2026-12-20: no ore multiplying beyond 2x.)
+    ORE_CAP = 2
+    CRYSTAL_MB = 200  # slurry per crystal in Mekanism's crystallizer recipes
+
+    @staticmethod
+    def _ore_units(item_input):
+        """Ores one recipe eats: a raw ore block counts as 9 raw ores."""
+        tag = item_input.get("ingredient", {}).get("tag", "")
+        return item_input.get("amount", 1) * (9 if tag.startswith("forge:storage_blocks/raw_") else 1)
+
+    def mekanism_ore_cap(self):
+        mod = "mekanism"
+        if not self.have_scan(mod):
+            return
+        base = os.path.join(self.scan[mod][0], "data", mod, "recipes", "processing")
+        kinds = {"clump": "mekanism:purifying", "shard": "mekanism:injecting", "slurry/dirty": "mekanism:dissolution"}
+        for kind, rtype in kinds.items():
+            for f in sorted(glob.glob(os.path.join(base, "*", *kind.split("/"), "from_*.json"))):
+                rel = os.path.relpath(f, os.path.join(self.scan[mod][0], "data", mod, "recipes"))[:-5].replace(os.sep, "/")
+                if not re.search(r"from_(ore|raw_ore|raw_block)$", rel):
+                    continue
+                with open(f, encoding="utf-8") as fh:
+                    j = json.load(fh)
+                if j.get("type") != rtype:
+                    self.problems.append(f"mekanism:{rel}: type {j.get('type')}, expected {rtype}")
+                    continue
+                units = self._ore_units(j["itemInput"])
+                out = dict(j["output"])
+                if "count" in out:
+                    new = min(out["count"], self.ORE_CAP * units)
+                    if new == out["count"]:
+                        continue
+                    out["count"] = new
+                else:
+                    new = min(out["amount"], self.ORE_CAP * self.CRYSTAL_MB * units)
+                    if new == out["amount"]:
+                        continue
+                    out["amount"] = new
+                r = dict(j)
+                r["output"] = out
+                self.recipe(self.main, f"mekanism:{rel}", r, mod, "T3", "replace",
+                            f"Ore multiplying is capped at 2 ingots per ore: {units} ore(s) give at most {self.ORE_CAP * units} (chain {kind}).", True)
+
     def create_machines(self):
         """The BTW saw and mill stone recipes also run on the Create mechanical saw and millstone (the BTW machines stay)."""
         res = os.path.join(self.root, "src/main/resources/data/btcf/recipes")
-        cut = mill = skipped = 0
+        cut = skipped = 0
         for f in sorted(glob.glob(os.path.join(res, "saw", "*.json"))):
             j = json.load(open(f, encoding="utf-8"))
             blocks = j.get("input", {}).get("blocks", [])
@@ -323,16 +368,6 @@ class V2:
                          "results": [{k: v for k, v in o.items() if k in ("item", "count")} for o in j["outputs"]], "processingTime": 50},
                         "create", "T1", "add", "The BTW saw recipe on the Create mechanical saw.")
             cut += 1
-        for f in sorted(glob.glob(os.path.join(res, "mill_stone", "*.json"))):
-            j = json.load(open(f, encoding="utf-8"))
-            if len(j["inputs"]) != 1:
-                skipped += 1
-                continue
-            name = os.path.basename(f)[:-5]
-            ing = {k: v for k, v in j["inputs"][0].items() if k in ("item", "tag")}
-            self.recipe(self.main, f"btcf_techtree:create/milling/{name}",
-                        {"type": "create:milling", "ingredients": [ing],
-                         "results": [{k: v for k, v in o.items() if k in ("item", "count")} for o in j["outputs"]], "processingTime": 50},
-                        "create", "T1", "add", "The BTW mill stone recipe on the Create millstone.")
-            mill += 1
-        self.row("T1", "create", "btcf_techtree:create/{cutting,milling}", "summary", f"{cut} saw and {mill} mill stone recipes mirrored, {skipped} skipped (several inputs).")
+        # the mill stone recipes live in tools/gen_create_pack.py (merged to 4 result lines, processing time 100); mirroring them here
+        # as well gave every input two create:milling recipes, so the result depended on load order
+        self.row("T1", "create", "btcf_techtree:create/cutting", "summary", f"{cut} saw recipes mirrored, {skipped} skipped (several inputs). Mill stone recipes: see gen_create_pack.py.")

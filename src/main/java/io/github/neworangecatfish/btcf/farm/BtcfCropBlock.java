@@ -136,7 +136,7 @@ public class BtcfCropBlock extends BushBlock {
         level.setBlock(pos, state.setValue(AGE, next)
                 .setValue(GROWN_TODAY, kind == Kind.HEMP_ROOTS
                         ? CropRules.setsGrownFlagFast(fertilized, next, random.nextInt(CropRules.FAST_FLAG_ODDS))
-                        : CropRules.setsGrownFlag(fertilized, next, kind == Kind.WHEAT_TOP)), 2);
+                        : CropRules.setsGrownFlagFood(fertilized, next, kind == Kind.WHEAT_TOP, random.nextInt(CropRules.FOOD_FLAG_ROLLS))), 2);
         if (next >= fullAge) CropSoil.onFullyGrown(level, soilPos(pos));
     }
 

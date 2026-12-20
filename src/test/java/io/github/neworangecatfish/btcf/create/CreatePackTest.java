@@ -223,4 +223,38 @@ class CreatePackTest {
         assertTrue(text.contains("create:water_wheel"));
         assertFalse(text.contains("btcf:water_wheel"));
     }
+
+    /** The old second set of millstone recipes (btcf_techtree:create/milling) would give every input two recipes. */
+    @Test
+    void everyMillInputHasExactlyOneCreateMillingRecipe() throws IOException {
+        Path old = ROOT.resolve("techtree/pack/btcf_techtree/data/btcf_techtree/recipes/create/milling");
+        assertFalse(Files.exists(old), "the duplicate mill recipes are gone");
+        Set<String> inputs = new HashSet<>();
+        for (Path p : jsonFiles("data/btcf_techtree/recipes/create/millstone")) {
+            JsonObject o = json(p);
+            assertTrue(inputs.add(o.getAsJsonArray("ingredients").get(0).toString()), "second recipe for " + p.getFileName());
+        }
+        assertEquals(19, inputs.size());
+    }
+
+    /** Mekanism ore chains (purifying, injecting, dissolution) give at most 2 ingots per ore (owner 2026-12-20). */
+    @Test
+    void mekanismOreChainsAreCappedAtTwoTimes() throws IOException {
+        Path root = ROOT.resolve("techtree/pack/btcf_techtree/data/mekanism/recipes/processing");
+        int checked = 0;
+        try (Stream<Path> s = Files.walk(root)) {
+            for (Path p : s.filter(f -> f.toString().endsWith(".json")).collect(Collectors.toList())) {
+                JsonObject o = json(p);
+                JsonObject in = o.getAsJsonObject("itemInput");
+                String tag = in.getAsJsonObject("ingredient").get("tag").getAsString();
+                int units = (in.has("amount") ? in.get("amount").getAsInt() : 1) * (tag.startsWith("forge:storage_blocks/raw_") ? 9 : 1);
+                JsonObject out = o.getAsJsonObject("output");
+                double per = out.has("count") ? out.get("count").getAsInt() / (double) units : out.get("amount").getAsInt() / 200.0 / units;
+                assertTrue(per <= 2.0 + 1e-9, p + " multiplies " + per);
+                assertEquals("mekanism", o.getAsJsonArray("conditions").get(0).getAsJsonObject().get("modid").getAsString());
+                checked++;
+            }
+        }
+        assertEquals(49, checked);
+    }
 }
