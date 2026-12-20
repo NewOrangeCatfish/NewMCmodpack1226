@@ -2,6 +2,16 @@
 
 Current state only. Last updated 2026-12-19, 00:30 local (integration thread: PRs merged into `dev`, renamed to `btcf`). Tags: (ran) tested, (read) read from a doc or page, (inferred) reasoning, (unknown) not checked.
 
+## Mob fixes from owner playtest 2 (thread "Fix Nightmare mob behaviour from playtest", 2026-12-20)
+
+- (ran: `./gradlew build` 486 JUnit pass, `verifyMixinJar` ok, `tools/run_gametests.sh` "866 tests passed") Creeper hop now only 8 ticks before the blast (`CreeperMixin` -> `nightmare/CreeperJump`, rule `NightmareRules.creeperJumpDue`), horizontal 0.54 (3x NM), up 0.6; `CreeperLeapGoal` (hop on sight) is gone. Zombie lunge 0.8 sideways (4x NM's 0.2, `NightmareRules.LUNGE_HORIZONTAL`). (read) NM's own vectors are never normalised (1.6 `Vec3.normalize()` returns a copy), so NM's real hop grows with distance; ours is a fixed length.
+- Sun-killed zombies: the hook `NightmareEvents.onZombieSunDeath` now always converts (NM only does it half the time, so the owner probably saw the other half). New GameTest drives the real `LivingHurtEvent` path at y 200 in daylight (waits 3 ticks, `isDay()` only refreshes on the next level tick).
+- Squids: zombies no longer target squids (`ZombieSecondaryTargetGoal`); squids hunt free adult zombies (`SquidEvents.findSecondaryTarget`) and a zombie wading in water now takes a squid on its head (`canBeHeadCrabbed`). (unknown) whether a squid really ends up on a zombie head in a live game: needs a playtest.
+- Spiders: Nightmare web wait is 10 ticks 1 time in 10, else 16000 - 3000 per stage (`NightmareRules.spiderWebDelay`, `SpiderWebGoal.delayAfterSpit`); every spider hunts chickens within 16 blocks when no player is in range (`nightmare/SpiderChickenGoal`). Tangled web + sharp stone -> web untangling tool -> 2 string already worked (`ItemGameTests.webUntanglingBecomesString`). Invisible spiders already exist: 1 in (20 - stage) (NM source), about 5 percent, not 1 percent; one constant in `MobScaling.spiderInvisibleOdds`.
+- Cow kick is 7 damage (3.5 hearts, `KickBack.COW_DAMAGE`; horse stays 3), and every kick sends `MobNetwork.Kick` so clients swing both hind legs back for 10 ticks (`client/ClientKick`, `mixin/QuadrupedModelKickMixin`, cows only). (unknown) how it looks: the client was never launched.
+- Creeper drops confirmed (read `btcf_mob_drops/creeper.json`, ran GameTest `killedCreepersDropNitreAndOysters`): nitre (`btcf:nitre`, the owner's "niter") and creeper oysters 1 time in 3 (or a looting roll). Oysters go into diamond ingots (`0210_diamond_ingot.json`). So a single creeper without oysters is normal.
+- Not touched: End fight, blocks and textures, advancements, HUD (other threads).
+
 ## Handover (2026-12-20 01:45 local, Nightmare/M.E.A. thread; read this first)
 
 - State of `dev` (ran, 2026-12-19 23:45Z): no open pull requests; my branch `claude/project-thread-p7m6au` merged with dev builds green, 421 JUnit and 793 GameTests pass locally. `main` is untouched and stays the owner's to merge.

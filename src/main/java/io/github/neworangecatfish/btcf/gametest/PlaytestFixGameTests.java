@@ -3,7 +3,6 @@ package io.github.neworangecatfish.btcf.gametest;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.mob.DaylightHostility;
 import io.github.neworangecatfish.btcf.mob.KickBack;
-import io.github.neworangecatfish.btcf.nightmare.CreeperLeapGoal;
 import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -117,7 +116,7 @@ public class PlaytestFixGameTests {
         Cow cow = h.spawnWithNoFreeWill(EntityType.COW, POS);
         float before = p.getHealth();
         h.assertTrue(KickBack.kick(cow, p), "an adult cow kicks a player standing next to it");
-        h.assertTrue(Math.abs(before - p.getHealth() - KickBack.COW_DAMAGE) < 0.01F, "2 damage, health went " + before + " to " + p.getHealth());
+        h.assertTrue(Math.abs(before - p.getHealth() - KickBack.COW_DAMAGE) < 0.01F, "7 damage, health went " + before + " to " + p.getHealth());
         h.assertTrue(!KickBack.kick(cow, p), "no second kick inside the cooldown");
         cow.getPersistentData().remove("btcf_last_kick");
         cow.setBaby(true);
@@ -163,37 +162,5 @@ public class PlaytestFixGameTests {
                     drop(h, p);
                 })
                 .thenSucceed();
-    }
-
-    @GameTest(template = "empty", batch = "playtestFixNightmareCreeper", timeoutTicks = 300)
-    public static void realCreeperLeapsWithItsGoal(GameTestHelper h) {
-        NightmareState.forceEnabled(true);
-        var p = realPlayer(h, 5);
-        Creeper c = h.spawn(EntityType.CREEPER, POS);
-        c.setTarget(p);
-        double startY = c.getY();
-        h.startSequence()
-                .thenWaitUntil(() -> {
-                    c.setTarget(p);
-                    c.setSwellDir(-1); // never explode in the test
-                    h.assertTrue(c.getY() > startY + 0.15, "the creeper left the ground, y " + c.getY() + ", target " + c.getTarget()
-                            + ", goals " + c.goalSelector.getRunningGoals().map(g -> g.getGoal().getClass().getSimpleName()).toList());
-                })
-                .thenExecute(() -> {
-                    NightmareState.forceEnabled(null);
-                    drop(h, p);
-                })
-                .thenSucceed();
-    }
-
-    @GameTest(template = "empty")
-    public static void creeperLeapNumbers(GameTestHelper h) {
-        Creeper c = h.spawnWithNoFreeWill(EntityType.CREEPER, POS);
-        Player p = survivalPlayer(h, 4);
-        c.setTarget(p);
-        new CreeperLeapGoal(c).leap();
-        Vec3 v = c.getDeltaMovement();
-        h.assertTrue(Math.abs(v.y - 0.42) < 1e-6 && Math.abs(v.x - 0.45) < 1e-6, "hop toward +x, got " + v);
-        h.succeed();
     }
 }

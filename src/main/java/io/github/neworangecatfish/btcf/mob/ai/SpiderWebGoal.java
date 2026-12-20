@@ -62,8 +62,16 @@ public class SpiderWebGoal extends Goal {
         if (t != null && !spider.level().isClientSide()) {
             spider.level().addFreshEntity(SpiderWebProjectile.spit(spider, t));
             spider.level().playSound(null, spider.blockPosition(), SoundEvents.SNOWBALL_THROW, SoundSource.HOSTILE, 0.5F, 0.4F);
-            spider.getPersistentData().putInt(TAG, WEB_DELAY);
+            spider.getPersistentData().putInt(TAG, delayAfterSpit(spider));
         }
+    }
+
+    /** 24000 ticks as in BTW; under Nightmare Mode 10 ticks one time in ten, otherwise 16000 minus 3000 per world stage. */
+    public static int delayAfterSpit(Spider spider) {
+        return io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()
+                ? io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.spiderWebDelay(
+                        io.github.neworangecatfish.btcf.nightmare.NightmareState.stage().progress(), spider.getRandom().nextDouble())
+                : WEB_DELAY;
     }
 
     @Override
@@ -77,7 +85,7 @@ public class SpiderWebGoal extends Goal {
         public static void join(EntityJoinLevelEvent event) {
             if (!event.getLevel().isClientSide() && event.getEntity() instanceof Spider s) {
                 if (!s.getPersistentData().contains(TAG)) {
-                    s.getPersistentData().putInt(TAG, s instanceof net.minecraft.world.entity.monster.CaveSpider ? 0 : WEB_DELAY);
+                    s.getPersistentData().putInt(TAG, s instanceof net.minecraft.world.entity.monster.CaveSpider ? 0 : delayAfterSpit(s));
                 }
                 s.goalSelector.addGoal(3, new SpiderWebGoal(s));
             }

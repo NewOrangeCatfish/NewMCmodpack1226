@@ -53,6 +53,7 @@
   ],
   "client": [
     "WolfModelMixin",
+    "QuadrupedModelKickMixin",
     "HumanoidModelFatMixin",
     "HumanoidArmorLayerFatMixin",
     "GuiHeartsMixin",
