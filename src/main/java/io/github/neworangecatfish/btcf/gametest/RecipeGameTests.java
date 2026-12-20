@@ -51,6 +51,14 @@ public class RecipeGameTests {
         }
     }
 
+    /**
+     * Hand-written recipes of these types (data/recipes_extra, not in the manifest): the saw and the axe chopping of the 7 woods BTW
+     * 1.6.4 does not have (tools/gen_modern_woods.py): acacia, dark oak, mangrove, cherry, crimson, warped, bamboo.
+     */
+    private static int handWrittenExtras(String type) {
+        return type.equals("btcf:saw") || type.equals("btcf:log_chopping") ? 7 : 0;
+    }
+
     /** Every custom recipe of the manifest was loaded by its serializer: counts per type equal the manifest. */
     @GameTest(template = "empty")
     public static void everyCustomRecipeParses(GameTestHelper helper) {
@@ -65,11 +73,11 @@ public class RecipeGameTests {
             RecipeType<?> rt = BtcfRecipeTypes.all().get(new ResourceLocation(type));
             helper.assertTrue(rt != null, "no recipe type registered for " + type);
             long loaded = rm.getAllRecipesFor((RecipeType) rt).size();
-            int expected = s.get("generated").getAsInt();
+            int expected = s.get("generated").getAsInt() + handWrittenExtras(type);
             helper.assertTrue(loaded == expected, type + ": loaded " + loaded + " of " + expected + " recipes");
             total += expected;
         }
-        helper.assertTrue(total == 551, "expected 551 custom recipes, got " + total);
+        helper.assertTrue(total == 565, "expected 565 custom recipes, got " + total);
         helper.succeed();
     }
 
@@ -153,7 +161,7 @@ public class RecipeGameTests {
                 n++;
             }
         }
-        helper.assertTrue(n == 551, "round-tripped " + n);
+        helper.assertTrue(n == 565, "round-tripped " + n);
         helper.succeed();
     }
 

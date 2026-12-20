@@ -130,7 +130,7 @@ public class GuiGameTests {
         Player player = helper.makeMockPlayer();
         // The give-back handler only serves real server players, so check the table it reads from is complete and loadable.
         var table = io.github.neworangecatfish.btcf.recipe.SecondaryOutputs.table();
-        helper.assertTrue(table.size() == 9, "9 recipes hand extras back, was " + table.size());
+        helper.assertTrue(table.size() == 8, "8 recipes hand extras back, was " + table.size()); // the carved pumpkin (seeds) is shears only now
         for (var e : table.entrySet()) {
             helper.assertTrue(helper.getLevel().getRecipeManager().byKey(e.getKey()).isPresent(), "recipe exists: " + e.getKey());
             helper.assertTrue(!e.getValue().isEmpty(), "extras not empty: " + e.getKey());

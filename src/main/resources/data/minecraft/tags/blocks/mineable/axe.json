@@ -84,6 +84,18 @@
     "btcf:wicker_block",
     "btcf:wicker_pane_block",
     "btcf:wicker_slab",
-    "btcf:wood_cinders"
+    "btcf:wood_cinders",
+    "btcf:acacia_chewed_log",
+    "btcf:dark_oak_chewed_log",
+    "btcf:mangrove_chewed_log",
+    "btcf:cherry_chewed_log",
+    "btcf:acacia_log_spike",
+    "btcf:dark_oak_log_spike",
+    "btcf:mangrove_log_spike",
+    "btcf:cherry_log_spike",
+    "btcf:acacia_stump",
+    "btcf:dark_oak_stump",
+    "btcf:mangrove_stump",
+    "btcf:cherry_stump"
   ]
 }

@@ -4373,8 +4373,9 @@
   "shapeless-crafting": {
    "type": "minecraft:crafting_shapeless",
    "source_rows": 420,
-   "generated": 386,
+   "generated": 384,
    "skipped": {
+    "carving a pumpkin by hand (owner rule: shears only)": 2,
     "legacy world-format conversion, hidden in recipe viewers, meaningless in a new world format": 34
    },
    "ids": [
@@ -4580,7 +4581,6 @@
     "btcf:crafting/shapeless/0199_wolf_dinner",
     "btcf:crafting/shapeless/0200_raw_kebab",
     "btcf:crafting/shapeless/0201_raw_kebab",
-    "btcf:crafting/shapeless/0202_carved_pumpkin",
     "btcf:crafting/shapeless/0203_raw_mushroom_omelet",
     "btcf:crafting/shapeless/0204_raw_scrambled_eggs",
     "btcf:crafting/shapeless/0205_raw_scrambled_eggs",
@@ -4738,7 +4738,6 @@
     "btcf:crafting/shapeless/0357_jungle_moulding",
     "btcf:crafting/shapeless/0358_blood_wood_planks",
     "btcf:crafting/shapeless/0359_oak_moulding",
-    "btcf:crafting/shapeless/0360_carved_pumpkin",
     "btcf:crafting/shapeless/0361_jack_o_lantern",
     "btcf:crafting/shapeless/0362_stone",
     "btcf:crafting/shapeless/0363_stone_moulding",
@@ -6173,13 +6172,6 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shapeless/0202_carved_pumpkin": {
-     "items": [
-      "btcf:carved_pumpkin",
-      "btcf:fresh_pumpkin"
-     ],
-     "tags": []
-    },
     "btcf:crafting/shapeless/0203_raw_mushroom_omelet": {
      "items": [
       "btcf:brown_mushroom",
@@ -7336,12 +7328,6 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shapeless/0360_carved_pumpkin": {
-     "items": [
-      "btcf:carved_pumpkin"
-     ],
-     "tags": []
-    },
     "btcf:crafting/shapeless/0361_jack_o_lantern": {
      "items": [
       "btcf:jack_o_lantern"
@@ -8387,7 +8373,7 @@
   "btcf:canvas": 1,
   "btcf:carrot": 9,
   "btcf:carrot_seeds": 1,
-  "btcf:carved_pumpkin": 5,
+  "btcf:carved_pumpkin": 1,
   "btcf:cauldron": 6,
   "btcf:cement_bucket": 2,
   "btcf:charcoal_block": 3,
@@ -8506,7 +8492,7 @@
   "btcf:flint_block": 3,
   "btcf:flour": 24,
   "btcf:foul_food": 1,
-  "btcf:fresh_pumpkin": 5,
+  "btcf:fresh_pumpkin": 4,
   "btcf:fried_egg": 4,
   "btcf:fuse": 3,
   "btcf:gear": 18,
@@ -8993,10 +8979,10 @@
   "btcf:wools/colored": 1
  },
  "totals": {
-  "recipe_files": 1423,
+  "recipe_files": 1421,
   "tag_files": 276,
   "vanilla_overrides": 202,
   "source_rows": 1631,
-  "skipped_rows": 34
+  "skipped_rows": 36
  }
 }

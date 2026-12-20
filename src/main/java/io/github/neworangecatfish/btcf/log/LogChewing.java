@@ -30,13 +30,29 @@ import net.minecraftforge.fml.common.Mod;
 public final class LogChewing {
     private LogChewing() {}
 
+    /** The four woods BTW has (index 0..3: work stumps, smouldering logs, siding and moulding exist for these only). */
     public static final String[] WOODS = {"oak", "spruce", "birch", "jungle"};
+    /**
+     * The tree woods 1.7 to 1.20 added. BTW 1.6.4 has none of them, so they follow the oak rules (an axe fells them, anything else
+     * chews them and ejects bark, only saw and axe make planks). Index 4..7 in {@link #ALL_WOODS}.
+     */
+    public static final String[] MODERN_WOODS = {"acacia", "dark_oak", "mangrove", "cherry"};
+    public static final String[] ALL_WOODS = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry"};
+    /** The nether stems and bamboo: no bark, no chewing, but the same hardness and wrong-tool rule (saw dust only). */
+    public static final String[] NO_BARK_WOODS = {"crimson", "warped", "bamboo"};
 
-    /** Wood index 0..3 of a vanilla log, wood or stripped variant of oak, spruce, birch or jungle, else -1. */
+    /** A btcf log-system block (chewed log, log spike, stump) by name; the four BTW woods come from the spec, the rest from {@link LogRegistry}. */
+    public static Block logBlock(String name) {
+        Block b = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, name));
+        if (b == null || b == Blocks.AIR) throw new IllegalArgumentException("no btcf block " + name);
+        return b;
+    }
+
+    /** Index into {@link #ALL_WOODS} of a vanilla log, wood or stripped variant of a tree wood, else -1. */
     public static int woodOf(BlockState s) {
         if (!(s.getBlock() instanceof RotatedPillarBlock)) return -1;
-        for (int i = 0; i < WOODS.length; i++) {
-            String w = WOODS[i];
+        for (int i = 0; i < ALL_WOODS.length; i++) {
+            String w = ALL_WOODS[i];
             if (s.is(blockOf(w + "_log")) || s.is(blockOf("stripped_" + w + "_log")) || s.is(blockOf(w + "_wood")) || s.is(blockOf("stripped_" + w + "_wood")))
                 return i;
         }
@@ -44,7 +60,7 @@ public final class LogChewing {
     }
 
     public static Block vanillaLog(int wood) {
-        return blockOf(WOODS[wood] + "_log");
+        return blockOf(ALL_WOODS[wood] + "_log");
     }
 
     /**
@@ -80,7 +96,7 @@ public final class LogChewing {
     /** Wood index of an upright plain log (not stripped, not bark all round), else -1. */
     private static int plainLog(BlockState s) {
         if (!s.hasProperty(RotatedPillarBlock.AXIS) || s.getValue(RotatedPillarBlock.AXIS) != Direction.Axis.Y) return -1;
-        for (int i = 0; i < WOODS.length; i++) if (s.is(vanillaLog(i))) return i;
+        for (int i = 0; i < ALL_WOODS.length; i++) if (s.is(vanillaLog(i))) return i;
         return -1;
     }
 
@@ -165,23 +181,23 @@ public final class LogChewing {
 
     /** A stump hit by a tool that cannot harvest it: a chisel shapes a work stump, anything else chews it. */
     public static void stumpHit(Level level, BlockPos pos, int wood, ItemStack tool) {
-        if (isChiselLevel2(tool)) {
+        if (isChiselLevel2(tool) && wood < WOODS.length) { // work stumps exist for the four BTW woods only
             level.setBlock(pos, BtcfBlocks.get("work_stump").defaultBlockState().setValue(WorkStumpBlock.FINISHED, false)
                     .setValue(WorkStumpBlock.WOOD, wood), 3);
             level.playSound(null, pos, SoundType.WOOD.getHitSound(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
             return;
         }
-        level.setBlock(pos, BtcfBlocks.get(WOODS[wood] + "_chewed_log").defaultBlockState().setValue(ChewedLogBlock.STUMP, true), 3);
-        Block.popResource(level, pos, new ItemStack(item(WOODS[wood] + "_bark")));
+        level.setBlock(pos, logBlock(ALL_WOODS[wood] + "_chewed_log").defaultBlockState().setValue(ChewedLogBlock.STUMP, true), 3);
+        Block.popResource(level, pos, new ItemStack(item(ALL_WOODS[wood] + "_bark")));
         level.playSound(null, pos, SoundType.WOOD.getBreakSound(), net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 0.8F);
     }
 
     /** A log hit by a tool that does not harvest it becomes a chewed log of the same wood and axis and ejects its bark. */
     public static void chewLog(Level level, BlockPos pos, BlockState log, int wood) {
         Direction.Axis axis = log.hasProperty(RotatedPillarBlock.AXIS) ? log.getValue(RotatedPillarBlock.AXIS) : Direction.Axis.Y;
-        BlockState chewed = BtcfBlocks.get(WOODS[wood] + "_chewed_log").defaultBlockState().setValue(ChewedLogBlock.AXIS, axis);
+        BlockState chewed = logBlock(ALL_WOODS[wood] + "_chewed_log").defaultBlockState().setValue(ChewedLogBlock.AXIS, axis);
         level.setBlock(pos, chewed, 3);
-        Block.popResource(level, pos, new ItemStack(item(WOODS[wood] + "_bark")));
+        Block.popResource(level, pos, new ItemStack(item(ALL_WOODS[wood] + "_bark")));
         level.playSound(null, pos, SoundType.WOOD.getBreakSound(), net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 0.8F);
     }
 
@@ -222,7 +238,7 @@ public final class LogChewing {
         if (!ChewedLogRules.becomesSpike(3, false, posJoined, negJoined)) return false;
         Direction open = posJoined ? positive.getOpposite() : positive;
         String name = state.getBlock() == null ? "" : net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(state.getBlock()).getPath().replace("_chewed_log", "_log_spike");
-        level.setBlock(pos, BtcfBlocks.get(name).defaultBlockState().setValue(LogSpikeBlock.FACING, open), 3);
+        level.setBlock(pos, logBlock(name).defaultBlockState().setValue(LogSpikeBlock.FACING, open), 3);
         return true;
     }
 
@@ -237,7 +253,7 @@ public final class LogChewing {
             level.playSound(null, pos, SoundType.WOOD.getHitSound(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.2F);
             return;
         }
-        BlockState chewedStump = BtcfBlocks.get(WOODS[wood] + "_chewed_log").defaultBlockState().setValue(ChewedLogBlock.STUMP, true);
+        BlockState chewedStump = logBlock(WOODS[wood] + "_chewed_log").defaultBlockState().setValue(ChewedLogBlock.STUMP, true);
         level.setBlock(pos, chewedStump, 3);
         Block.popResource(level, pos, new ItemStack(item(WOODS[wood] + "_bark")));
         level.playSound(null, pos, SoundType.WOOD.getBreakSound(), net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 0.8F);

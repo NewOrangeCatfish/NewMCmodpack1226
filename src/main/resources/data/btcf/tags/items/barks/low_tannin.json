@@ -7,6 +7,10 @@
   {
    "id": "btcf:blood_wood_bark",
    "required": false
+  },
+  {
+   "id": "btcf:cherry_bark",
+   "required": false
   }
  ]
 }

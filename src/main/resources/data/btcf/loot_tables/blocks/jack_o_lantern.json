@@ -12,6 +12,9 @@
    ],
    "conditions": [
     {
+     "condition": "btcf:correct_tool"
+    },
+    {
      "condition": "minecraft:survives_explosion"
     }
    ]

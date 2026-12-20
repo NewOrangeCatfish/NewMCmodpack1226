@@ -1,0 +1,33 @@
+{
+ "type": "btcf:log_chopping",
+ "order": 1,
+ "input": {
+  "item": "minecraft:warped_stem"
+ },
+ "result": {
+  "item": "minecraft:warped_planks",
+  "count": 2
+ },
+ "secondary_outputs": [
+  {
+   "item": "btcf:saw_dust",
+   "count": 2
+  }
+ ],
+ "result_low_quality": {
+  "item": "minecraft:stick",
+  "count": 2
+ },
+ "secondary_outputs_low_quality": [
+  {
+   "item": "btcf:saw_dust",
+   "count": 4
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_until_achievement": "CRAFT_SAW"
+  },
+  "source": "gen_modern_woods.py (oak rows of CraftingRecipeList.addLogChoppingRecipes)"
+ }
+}

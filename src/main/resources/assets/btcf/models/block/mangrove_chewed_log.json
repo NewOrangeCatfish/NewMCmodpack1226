@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "btcf:block/mangrove_chipped_log",
+  "top": "btcf:block/mangrove_stump_top",
+  "bottom": "btcf:block/mangrove_stump_top"
+ }
+}
