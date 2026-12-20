@@ -2,6 +2,16 @@
 
 Current state only. Last updated 2026-12-20 (grind cut thread; earlier: integration thread merged PRs into `dev`, renamed to `btcf`). Tags: (ran) tested, (read) read from a doc or page, (inferred) reasoning, (unknown) not checked.
 
+## Creeper crash audit (thread "Check creepers for crashes", 2026-12-20)
+
+- Owner remembered a creeper that kept crashing. Audited every creeper on dev: vanilla with `CreeperMixin`/`SwellGoalMixin`/`CreeperJump`, Fire (Blood Moon fireballs), Nitro, Obsidian, Lightning, Gel, Dung, Void (+ Black Hole), Glitch (packet, client overlay), Creeper Ghast, shears, Hell swap, Cancer Mode creepers, End rules, loot and heads.
+- (ran) New `gametest/CreeperStressGameTests` (batch `creeperStress`, 7 tests): every creeper type is spawned, lit and ticked to its blast at all 5 stages with and without Blood Moon; again with eclipse + Hell + NITE + Cancer + Horde; saved and loaded from NBT; hit with 18 damage sources and 5 held items, sheared, killed by a player and by the void; 80 creepers through the Hell swap; Blood Moon Fire Creeper throws a fireball at a far target; the blast cloud carries no infinite effect. All 7 pass. No exception, kick or disconnect found.
+- (read) The only thing close to a kick was the original NM Glitch Creeper; ours (PR 225) sends one packet and never touches the connection or health. Every creeper type has attributes, a spawn placement, a renderer and its texture file; `verifyMixinJar` ok (68 mixin classes).
+- Hardening: `GlitchClient` overlay random bounds can no longer be 0 or negative on a tiny window (`nextInt(Math.max(1, ...))`), which would have thrown while drawing.
+- (ran) `./gradlew build` 523 JUnit pass; `tools/run_gametests.sh` "902 tests passed" (the zombie lunge test and `frozenWorldStillBroadcastsBlockChanges` each failed once in other runs and passed on rerun: flaky, not creeper related).
+- (unknown) Nothing ran in a real client or on a real dedicated server with players: the Glitch scare overlay, renderers and packets were never seen. If the owner still gets a crash, the crash report (`crash-reports/`) names the class; send it.
+- Trap: GameTest boxes sit inside terrain (tuff at y -34 blocked line of sight); put long-range tests high up (y +200) and search entities with a tall AABB.
+
 ## Review fixes for grind, guide and time code (thread "Fix bugs found in new grind and guide code", 2026-12-20)
 
 - **Freeze mixin** (`ServerChunkCacheFreezeMixin`): no longer cancels all of `tickChunks`. Three redirects skip only `NaturalSpawner.spawnForChunk`, `ServerLevel.tickChunk` (random ticks) and `tickCustomSpawners` while frozen, so the broadcast of block changes to players still runs. GameTest `frozenWorldStillBroadcastsBlockChanges`. (ran) JUnit all pass, `tools/run_gametests.sh` "All 895 required tests passed" (redirect targets resolve at boot). (unknown) no client playtest of the guide tab click, G key in the search box, or the Create dynamo curve (Create never ran headless).
