@@ -71,6 +71,9 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_CANCER_MODE;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_HORDE_MODE;
     private static final ForgeConfigSpec.BooleanValue CANCER_WARPED_RENDERING;
+    private static final ForgeConfigSpec.DoubleValue MOT_UP_SPEED;
+    private static final ForgeConfigSpec.DoubleValue MOT_DOWN_SPEED;
+    private static final ForgeConfigSpec.BooleanValue MOT_PLAYER_AFFECTED;
     private static final ForgeConfigSpec.BooleanValue ENABLE_LOCAL_CHAT;
     private static final ForgeConfigSpec.IntValue LOCAL_CHAT_RANGE;
 
@@ -106,6 +109,12 @@ public final class BtcfConfig {
                 .define("show-real-timer", false);
         CANCER_WARPED_RENDERING = cl.comment("Nightmare Mode Cancer Mode: mobs and players are drawn bent, flipped and wobbling for a few seconds at a time (the add-on's AprilFoolsWarpedRendering). Only does something while the server runs Cancer Mode.")
                 .define("cancer-warped-rendering", true);
+        MOT_UP_SPEED = cl.comment("Master of Time: the world speed the speed up key sets (default key G), as a multiplier of normal (1.01 to 250). Also set with /tickkeys up <value>.")
+                .defineInRange("master-of-time-up-speed", 10.0, 1.01, 250.0);
+        MOT_DOWN_SPEED = cl.comment("Master of Time: the world speed the slow down key sets (default key V), as a multiplier of normal (0.01 to 0.99). Also set with /tickkeys down <value>.")
+                .defineInRange("master-of-time-down-speed", 0.25, 0.01, 0.99);
+        MOT_PLAYER_AFFECTED = cl.comment("Master of Time: your own game speed follows the world speed (true, as in the add-on) or stays normal while the world speeds up or slows down. A frozen world never freezes you.")
+                .define("master-of-time-player-affected", true);
         FULL_BRIGHT = cl.comment("Nightmare Mode quality of life Full Bright: the light map always uses full gamma. It does not bypass gloom, which is a gameplay effect and not a light level.")
                 .define("full-bright", false);
         CLASSIC_TITLE_SCREEN = cl.comment("Old Minecraft / Better Than Wolves look for the title screen: tiled dirt background instead of the rotating panorama, and Ice and Fire's custom main menu (the book) is switched off.")
@@ -221,6 +230,12 @@ public final class BtcfConfig {
     public static int nauseaStrength() { return read(NAUSEA_STRENGTH, () -> 3); }
     public static boolean showStatusWords() { return read(SHOW_STATUS_WORDS, () -> true); }
     public static boolean showDateTimer() { return read(SHOW_DATE_TIMER, () -> true); }
+    public static float motUpSpeed() { return read(MOT_UP_SPEED, () -> 10.0).floatValue(); }
+    public static float motDownSpeed() { return read(MOT_DOWN_SPEED, () -> 0.25).floatValue(); }
+    public static boolean motPlayerAffected() { return read(MOT_PLAYER_AFFECTED, () -> true); }
+    public static void setMotUpSpeed(double v) { MOT_UP_SPEED.set(v); MOT_UP_SPEED.save(); }
+    public static void setMotDownSpeed(double v) { MOT_DOWN_SPEED.set(v); MOT_DOWN_SPEED.save(); }
+    public static void setMotPlayerAffected(boolean v) { MOT_PLAYER_AFFECTED.set(v); MOT_PLAYER_AFFECTED.save(); }
     public static boolean fullBright() { return read(FULL_BRIGHT, () -> false); }
     public static boolean classicTitleScreen() { return read(CLASSIC_TITLE_SCREEN, () -> true); }
     public static boolean advancementsBtwTabsOnly() { return read(ADVANCEMENTS_BTW_TABS_ONLY, () -> true); }

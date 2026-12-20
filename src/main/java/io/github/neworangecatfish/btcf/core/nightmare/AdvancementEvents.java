@@ -26,9 +26,7 @@ public final class AdvancementEvents {
         if (wasEclipse && !isEclipse) {
             out.add("nm_first_eclipse");
         }
-        if (wasHell && !isHell) {
-            out.add("nm_survive_hell");
-        }
+        // nm_survive_hell (Day of Reckoning) is not a flag flip: it fires when a player holds a Hell Gem (HellEvents, HellRules.reckoningDue).
         return out;
     }
 
