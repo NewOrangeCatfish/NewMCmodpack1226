@@ -409,4 +409,16 @@ class NightmareCoreTest {
         assertEquals(true, NightmareRules.rainAllowed(false, false, 140000L));
         assertEquals(1.0, NightmareRules.NO_HIT_MAX_HEALTH, 1e-9);
     }
+
+    @Test
+    void everySkeletonVariantHasASkin() {
+        for (SkeletonVariant v : SkeletonVariant.values()) {
+            if (v == SkeletonVariant.NONE) {
+                continue;
+            }
+            java.nio.file.Path skin = java.nio.file.Path.of("src/main/resources/assets/btcf/textures/entity/skeleton_variant/"
+                    + v.name().toLowerCase(java.util.Locale.ROOT) + ".png");
+            assertTrue(java.nio.file.Files.isRegularFile(skin), "skin file for " + v + " at " + skin);
+        }
+    }
 }
