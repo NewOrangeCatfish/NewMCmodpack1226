@@ -225,4 +225,41 @@ public final class MeaRules {
     }
 
     public static final int WITHER_SUMMON_COUNT = 3;
+
+    /** Ticks a zombie needs to break a block: hardness times 2560, divided by 15 when its tool is right for the block. */
+    public static int breakTicks(float hardness, boolean rightTool) {
+        return Math.max(1, (int) (hardness * 2560.0F / (rightTool ? 15.0F : 1.0F)));
+    }
+
+    /** Without a right tool a mob only breaks soft blocks (hardness above 0 up to 1.5). */
+    public static boolean softEnough(float hardness) {
+        return hardness > 0.0F && hardness <= 1.5F;
+    }
+
+    /** Pause in ticks between two block breaks. */
+    public static final int BREAK_COOLDOWN = 20;
+    /** Blaze fireballs explode (power 1, with fire) after the first Wither. */
+    public static boolean blazeFireballExplodes(int level) {
+        return level > 1;
+    }
+
+    /** Pigs hit for 3, cows for 4. A pig fights while it has more than 6 health; half the cows while above 4, the rest while above 15 (they run before). */
+    public static final double PIG_ATTACK = 3.0;
+    public static final double COW_ATTACK = 4.0;
+    public static final int PIG_FIGHT_ABOVE = 6;
+
+    public static int cowFightAbove(boolean aggressive) {
+        return aggressive ? 4 : 15;
+    }
+
+    /** An animal that stays against a player for 10 ticks (boxes 0.35 apart) turns on them. */
+    public static final int PUSH_TICKS = 10;
+    public static final double PUSH_MARGIN = 0.35;
+
+    /** A villager refuses to trade once a player has hit villagers 6 times (reputation under minus 5); each hit is minus 1. */
+    public static final int REPUTATION_REFUSE_BELOW = -5;
+
+    public static boolean refusesToTrade(int reputation) {
+        return reputation < REPUTATION_REFUSE_BELOW;
+    }
 }

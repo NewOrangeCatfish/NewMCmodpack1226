@@ -151,6 +151,18 @@ public final class MeaEvents {
         fish.discard();
     }
 
+    /** Blaze fireballs explode after the first Wither. */
+    @SubscribeEvent
+    public static void onBlazeFireball(ProjectileImpactEvent e) {
+        if (MeaState.enabled() && !e.getEntity().level().isClientSide && e.getEntity() instanceof net.minecraft.world.entity.projectile.SmallFireball ball
+                && ball.getOwner() instanceof net.minecraft.world.entity.monster.Blaze && MeaRules.blazeFireballExplodes(MeaState.level())
+                && !ball.isRemoved()) {
+            boolean grief = ball.level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING);
+            ball.level().explode(null, ball.getX(), ball.getY(), ball.getZ(), 1.0F, true,
+                    grief ? Level.ExplosionInteraction.MOB : Level.ExplosionInteraction.NONE);
+        }
+    }
+
     /** Arrows and thrown items fly through ghasts. */
     @SubscribeEvent
     public static void onImpact(ProjectileImpactEvent e) {
@@ -186,6 +198,10 @@ public final class MeaEvents {
     }
 
     static void tickMob(LivingEntity mob) {
+        if (mob instanceof net.minecraft.world.entity.animal.Animal animal) {
+            MeaAnimals.pushCheck(animal);
+            return;
+        }
         if (mob instanceof net.minecraft.world.entity.monster.EnderMan em && em.getTarget() != null) {
             endermanMoveTarget(em);
         } else if (mob instanceof net.minecraft.world.entity.boss.wither.WitherBoss wither) {

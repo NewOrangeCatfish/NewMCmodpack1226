@@ -116,4 +116,23 @@ class MeaRulesTest {
         assertFalse(MeaRules.witherMaySummon(200, 300, true, 50));
         assertEquals(160, MeaRules.witherSummonDelay(0));
     }
+
+    @Test
+    void blockBreakingTimes() {
+        assertEquals(85, MeaRules.breakTicks(0.5F, true));
+        assertEquals(1280, MeaRules.breakTicks(0.5F, false));
+        assertTrue(MeaRules.softEnough(1.5F));
+        assertFalse(MeaRules.softEnough(1.6F));
+        assertFalse(MeaRules.softEnough(-1.0F));
+        assertTrue(MeaRules.blazeFireballExplodes(2));
+        assertFalse(MeaRules.blazeFireballExplodes(1));
+    }
+
+    @Test
+    void animalsAndVillagers() {
+        assertEquals(4, MeaRules.cowFightAbove(true));
+        assertEquals(15, MeaRules.cowFightAbove(false));
+        assertFalse(MeaRules.refusesToTrade(-5));
+        assertTrue(MeaRules.refusesToTrade(-6));
+    }
 }
