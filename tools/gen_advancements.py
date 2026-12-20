@@ -123,13 +123,9 @@ ICON_FALLBACK = {
     "new ItemStack(Item.SKULL, 1, 1)": "minecraft:wither_skeleton_skull",
     "new ItemStack(Item.SKULL, 1, 5)": "minecraft:dragon_head",
 }
-TAB_BACKGROUND = {
-    "getting_started": "minecraft:textures/gui/advancements/backgrounds/stone.png",
-    "iron_age": "minecraft:textures/gui/advancements/backgrounds/adventure.png",
-    "automation": "minecraft:textures/gui/advancements/backgrounds/husbandry.png",
-    "end_game": "minecraft:textures/gui/advancements/backgrounds/end.png",
-    "extras": "minecraft:textures/gui/advancements/backgrounds/nether.png",
-}
+# Every tab uses the same dark stone tile (tools/gen_advancement_background.py), like BTW's achievement screen.
+TAB_BACKGROUND = {t: "btcf:textures/gui/advancements/backgrounds/btw_stone.png"
+                  for t in ("getting_started", "iron_age", "automation", "end_game", "extras")}
 TAB_TITLE = {"getting_started": "Getting Started", "iron_age": "The Iron Age", "automation": "Automation",
              "end_game": "End Game", "extras": "Extras"}
 TAB_BLURB = {"getting_started": "Survive the first days.", "iron_age": "From stone tools to the forge.",
@@ -308,9 +304,11 @@ def build():
                         "title": {"translate": f"advancements.btcf.{tid}.root.title"},
                         "description": {"translate": f"advancements.btcf.{tid}.root.description"},
                         "background": TAB_BACKGROUND[tid], "frame": "task", "show_toast": False,
-                        "announce_to_chat": False, "hidden": False},
-            "criteria": {"tick": {"trigger": "minecraft:tick"}},
-            "requirements": [["tick"]]}
+                        "announce_to_chat": False, "hidden": True},
+            # A tab root is only the tab itself: hidden and never done, so the screen draws no node for it
+            # (tools/gen_advancement_layout.py puts it under the first real node, client/AdvancementTabs hides its lines).
+            "criteria": {"never": {"trigger": "minecraft:impossible"}},
+            "requirements": [["never"]]}
         lang[f"advancements.btcf.{tid}.root.title"] = TAB_TITLE[tid]
         lang[f"advancements.btcf.{tid}.root.description"] = TAB_BLURB[tid]
     for a in ach:
