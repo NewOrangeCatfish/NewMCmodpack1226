@@ -39,7 +39,7 @@ public class VesselXpRenderer implements BlockEntityRenderer<ArcaneVesselBlockEn
 
     @Override
     public void render(ArcaneVesselBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        int level = ArcaneVesselBlockEntity.visualLevel(be.totalXp());
+        int level = ArcaneVesselBlockEntity.visualLevel(be.totalXp(), be.capacity());
         if (level <= 0 || be.getLevel() == null) {
             return;
         }
