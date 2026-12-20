@@ -1,0 +1,1060 @@
+{
+ "positions": {
+  "btcf:automation/anger_pigmen_with_plants": [
+   2,
+   2
+  ],
+  "btcf:automation/convert_eyes_of_ender": [
+   12,
+   3
+  ],
+  "btcf:automation/convert_soulforge": [
+   10,
+   0
+  ],
+  "btcf:automation/craft_nether_plant": [
+   1,
+   1
+  ],
+  "btcf:automation/craft_piston": [
+   1,
+   -1
+  ],
+  "btcf:automation/craft_soul_urn_root": [
+   0,
+   0
+  ],
+  "btcf:automation/crafted_beacon": [
+   10,
+   -1
+  ],
+  "btcf:automation/cure_villager": [
+   3,
+   0
+  ],
+  "btcf:automation/enter_end": [
+   13,
+   3
+  ],
+  "btcf:automation/fertilize_nether_plant": [
+   2,
+   1
+  ],
+  "btcf:automation/find_dormant_soulforge": [
+   9,
+   1
+  ],
+  "btcf:automation/get_infused_skull": [
+   7,
+   -1
+  ],
+  "btcf:automation/get_runed_skull": [
+   6,
+   -3
+  ],
+  "btcf:automation/killed_wither": [
+   9,
+   -1
+  ],
+  "btcf:automation/make_companion_cube": [
+   5,
+   2
+  ],
+  "btcf:automation/make_companion_slab": [
+   6,
+   2
+  ],
+  "btcf:automation/make_packed_earth": [
+   2,
+   -1
+  ],
+  "btcf:automation/max_level_blacksmith": [
+   5,
+   4
+  ],
+  "btcf:automation/max_level_butcher": [
+   5,
+   -4
+  ],
+  "btcf:automation/max_level_farmer": [
+   5,
+   5
+  ],
+  "btcf:automation/max_level_librarian": [
+   11,
+   3
+  ],
+  "btcf:automation/max_level_priest": [
+   5,
+   -2
+  ],
+  "btcf:automation/poke_companion": [
+   6,
+   1
+  ],
+  "btcf:automation/root": [
+   -3,
+   -4
+  ],
+  "btcf:automation/summon_wither": [
+   8,
+   -1
+  ],
+  "btcf:automation/toss_the_milk": [
+   4,
+   6
+  ],
+  "btcf:automation/traded_with_blacksmith": [
+   4,
+   4
+  ],
+  "btcf:automation/traded_with_butcher": [
+   4,
+   -4
+  ],
+  "btcf:automation/traded_with_farmer": [
+   4,
+   5
+  ],
+  "btcf:automation/traded_with_librarian": [
+   4,
+   3
+  ],
+  "btcf:automation/traded_with_priest": [
+   4,
+   -2
+  ],
+  "btcf:automation/use_piston_shovel": [
+   2,
+   -2
+  ],
+  "btcf:end_game/craft_infernal_enchanter": [
+   3,
+   1
+  ],
+  "btcf:end_game/craft_steel": [
+   2,
+   0
+  ],
+  "btcf:end_game/craft_steel_combo_tool": [
+   3,
+   -1
+  ],
+  "btcf:end_game/enter_end_root": [
+   0,
+   0
+  ],
+  "btcf:end_game/equip_steel_armor": [
+   3,
+   -2
+  ],
+  "btcf:end_game/get_bootsies": [
+   7,
+   1
+  ],
+  "btcf:end_game/killed_dragon": [
+   1,
+   0
+  ],
+  "btcf:end_game/max_infernal_enchant": [
+   5,
+   1
+  ],
+  "btcf:end_game/max_steel_beacon": [
+   6,
+   0
+  ],
+  "btcf:end_game/root": [
+   -3,
+   -2
+  ],
+  "btcf:end_game/steel_beacon_respawn_across_dimensions": [
+   7,
+   0
+  ],
+  "btcf:end_game/use_infernal_enchanter": [
+   4,
+   1
+  ],
+  "btcf:extras/cow_mutant_birth": [
+   2,
+   -4
+  ],
+  "btcf:extras/lead_possessed_sheep": [
+   2,
+   -6
+  ],
+  "btcf:extras/possess_chicken": [
+   1,
+   -3
+  ],
+  "btcf:extras/possess_cow": [
+   1,
+   -4
+  ],
+  "btcf:extras/possess_entity": [
+   0,
+   0
+  ],
+  "btcf:extras/possess_entity_with_death": [
+   1,
+   0
+  ],
+  "btcf:extras/possess_horse": [
+   1,
+   3
+  ],
+  "btcf:extras/possess_pig": [
+   1,
+   2
+  ],
+  "btcf:extras/possess_sheep": [
+   1,
+   -5
+  ],
+  "btcf:extras/possess_squid_with_wolf": [
+   2,
+   -2
+  ],
+  "btcf:extras/possess_villager": [
+   1,
+   4
+  ],
+  "btcf:extras/possess_wolf": [
+   1,
+   -2
+  ],
+  "btcf:extras/possessed_chicken_explodes": [
+   2,
+   -3
+  ],
+  "btcf:extras/root": [
+   -3,
+   -7
+  ],
+  "btcf:extras/shear_possessed_sheep_with_block_dispenser": [
+   2,
+   -5
+  ],
+  "btcf:extras/sheep_dive_bomb": [
+   2,
+   -7
+  ],
+  "btcf:extras/squid_transforms_into_ghast": [
+   3,
+   -2
+  ],
+  "btcf:getting_started/bait_fishing_rod": [
+   2,
+   4
+  ],
+  "btcf:getting_started/cook_food": [
+   4,
+   1
+  ],
+  "btcf:getting_started/craft_bark_box": [
+   7,
+   -1
+  ],
+  "btcf:getting_started/craft_basket": [
+   21,
+   -2
+  ],
+  "btcf:getting_started/craft_bedroll": [
+   7,
+   -3
+  ],
+  "btcf:getting_started/craft_bone_club": [
+   1,
+   3
+  ],
+  "btcf:getting_started/craft_bone_hook": [
+   1,
+   4
+  ],
+  "btcf:getting_started/craft_bow_drill": [
+   7,
+   -2
+  ],
+  "btcf:getting_started/craft_campfire": [
+   2,
+   1
+  ],
+  "btcf:getting_started/craft_compass": [
+   15,
+   5
+  ],
+  "btcf:getting_started/craft_fire_plough": [
+   1,
+   1
+  ],
+  "btcf:getting_started/craft_gear": [
+   15,
+   -1
+  ],
+  "btcf:getting_started/craft_hand_crank": [
+   17,
+   -3
+  ],
+  "btcf:getting_started/craft_iron_chisel": [
+   13,
+   2
+  ],
+  "btcf:getting_started/craft_iron_ingot": [
+   18,
+   2
+  ],
+  "btcf:getting_started/craft_knitting_needles": [
+   5,
+   -4
+  ],
+  "btcf:getting_started/craft_millstone": [
+   17,
+   -2
+  ],
+  "btcf:getting_started/craft_oven": [
+   10,
+   2
+  ],
+  "btcf:getting_started/craft_pointy_stick": [
+   3,
+   0
+  ],
+  "btcf:getting_started/craft_sharp_stone": [
+   5,
+   0
+  ],
+  "btcf:getting_started/craft_stone_axe": [
+   7,
+   1
+  ],
+  "btcf:getting_started/craft_stone_hoe": [
+   15,
+   1
+  ],
+  "btcf:getting_started/craft_stone_pickaxe": [
+   15,
+   2
+  ],
+  "btcf:getting_started/craft_stone_shovel": [
+   7,
+   2
+  ],
+  "btcf:getting_started/craft_wet_bricks": [
+   8,
+   2
+  ],
+  "btcf:getting_started/craft_wicker": [
+   20,
+   -3
+  ],
+  "btcf:getting_started/craft_wooden_club": [
+   1,
+   -1
+  ],
+  "btcf:getting_started/craft_wool_knit": [
+   6,
+   -4
+  ],
+  "btcf:getting_started/dry_bricks": [
+   9,
+   2
+  ],
+  "btcf:getting_started/equip_wool_armor": [
+   7,
+   -4
+  ],
+  "btcf:getting_started/find_bones": [
+   0,
+   3
+  ],
+  "btcf:getting_started/find_hemp_seeds": [
+   16,
+   1
+  ],
+  "btcf:getting_started/find_logs": [
+   8,
+   1
+  ],
+  "btcf:getting_started/find_reeds": [
+   19,
+   -3
+  ],
+  "btcf:getting_started/find_shaft": [
+   0,
+   0
+  ],
+  "btcf:getting_started/find_stone_brick": [
+   14,
+   4
+  ],
+  "btcf:getting_started/find_string": [
+   6,
+   0
+  ],
+  "btcf:getting_started/grind_hemp_fibers": [
+   20,
+   -1
+  ],
+  "btcf:getting_started/harvest_hemp": [
+   17,
+   0
+  ],
+  "btcf:getting_started/killed_skeleton_with_club": [
+   2,
+   3
+  ],
+  "btcf:getting_started/make_work_stump": [
+   14,
+   2
+  ],
+  "btcf:getting_started/mine_diamond_ore": [
+   18,
+   3
+  ],
+  "btcf:getting_started/mine_iron_ore": [
+   11,
+   4
+  ],
+  "btcf:getting_started/mine_redstone_ore": [
+   14,
+   5
+  ],
+  "btcf:getting_started/place_tool": [
+   7,
+   0
+  ],
+  "btcf:getting_started/power_the_cake": [
+   15,
+   6
+  ],
+  "btcf:getting_started/root": [
+   -3,
+   -4
+  ],
+  "btcf:getting_started/smelt_iron": [
+   12,
+   2
+  ],
+  "btcf:iron_age/boat_with_sail": [
+   5,
+   0
+  ],
+  "btcf:iron_age/craft_bellows": [
+   10,
+   1
+  ],
+  "btcf:iron_age/craft_cauldron": [
+   2,
+   2
+  ],
+  "btcf:iron_age/craft_chest": [
+   7,
+   0
+  ],
+  "btcf:iron_age/craft_crucible": [
+   13,
+   -2
+  ],
+  "btcf:iron_age/craft_diamond_ingot": [
+   3,
+   5
+  ],
+  "btcf:iron_age/craft_diamond_pickaxe": [
+   5,
+   4
+  ],
+  "btcf:iron_age/craft_dynamite": [
+   13,
+   3
+  ],
+  "btcf:iron_age/craft_hamper": [
+   3,
+   -1
+  ],
+  "btcf:iron_age/craft_hibachi": [
+   11,
+   4
+  ],
+  "btcf:iron_age/craft_hopper": [
+   7,
+   2
+  ],
+  "btcf:iron_age/craft_iron_axe": [
+   1,
+   -1
+  ],
+  "btcf:iron_age/craft_iron_hoe": [
+   1,
+   0
+  ],
+  "btcf:iron_age/craft_iron_pickaxe": [
+   1,
+   -2
+  ],
+  "btcf:iron_age/craft_iron_shears": [
+   1,
+   1
+  ],
+  "btcf:iron_age/craft_nether_coal": [
+   10,
+   3
+  ],
+  "btcf:iron_age/craft_planks": [
+   2,
+   -1
+  ],
+  "btcf:iron_age/craft_planter": [
+   13,
+   -1
+  ],
+  "btcf:iron_age/craft_sail": [
+   4,
+   1
+  ],
+  "btcf:iron_age/craft_saw": [
+   6,
+   2
+  ],
+  "btcf:iron_age/craft_soul_urn": [
+   15,
+   0
+  ],
+  "btcf:iron_age/craft_tanned_leather": [
+   4,
+   2
+  ],
+  "btcf:iron_age/craft_turntable": [
+   9,
+   1
+  ],
+  "btcf:iron_age/craft_urn": [
+   13,
+   0
+  ],
+  "btcf:iron_age/craft_water_wheel": [
+   13,
+   2
+  ],
+  "btcf:iron_age/craft_windmill": [
+   5,
+   1
+  ],
+  "btcf:iron_age/enter_nether": [
+   7,
+   4
+  ],
+  "btcf:iron_age/equip_diamond_armor": [
+   5,
+   5
+  ],
+  "btcf:iron_age/equip_iron_armor": [
+   1,
+   -3
+  ],
+  "btcf:iron_age/exploded_with_blasting_oil": [
+   13,
+   4
+  ],
+  "btcf:iron_age/find_blaze_rod": [
+   8,
+   4
+  ],
+  "btcf:iron_age/find_creeper_oysters": [
+   3,
+   4
+  ],
+  "btcf:iron_age/find_diamonds": [
+   3,
+   6
+  ],
+  "btcf:iron_age/find_dung": [
+   3,
+   3
+  ],
+  "btcf:iron_age/find_obsidian": [
+   6,
+   4
+  ],
+  "btcf:iron_age/iron_age": [
+   0,
+   0
+  ],
+  "btcf:iron_age/listen_to_music": [
+   5,
+   6
+  ],
+  "btcf:iron_age/locate_fortress_bounds_with_pile": [
+   9,
+   5
+  ],
+  "btcf:iron_age/locate_fortress_with_pile": [
+   8,
+   5
+  ],
+  "btcf:iron_age/make_hellfire_dust": [
+   9,
+   3
+  ],
+  "btcf:iron_age/redneck_fishing": [
+   14,
+   3
+  ],
+  "btcf:iron_age/root": [
+   -3,
+   -3
+  ],
+  "btcf:iron_age/spin_pottery": [
+   12,
+   -2
+  ],
+  "btcf:iron_age/stoke_fire": [
+   12,
+   1
+  ],
+  "btcf:iron_age/use_diamond_pile": [
+   14,
+   -2
+  ],
+  "btcf:iron_age/use_emerald_pile": [
+   14,
+   -3
+  ],
+  "btcf_nightmare:automation/craft_asphalt": [
+   1,
+   0
+  ],
+  "btcf_nightmare:automation/craft_corpse_eye": [
+   11,
+   -2
+  ],
+  "btcf_nightmare:automation/craft_steel_ingot": [
+   12,
+   -1
+  ],
+  "btcf_nightmare:automation/craft_steel_locker": [
+   13,
+   -1
+  ],
+  "btcf_nightmare:automation/dung_apple": [
+   6,
+   5
+  ],
+  "btcf_nightmare:automation/lust": [
+   -3,
+   -4
+  ],
+  "btcf_nightmare:automation/mine_steel": [
+   11,
+   -1
+  ],
+  "btcf_nightmare:automation/steel_axe": [
+   15,
+   -1
+  ],
+  "btcf_nightmare:automation/steel_battleaxe": [
+   16,
+   -1
+  ],
+  "btcf_nightmare:automation/steel_hoe": [
+   14,
+   0
+  ],
+  "btcf_nightmare:automation/steel_mattock": [
+   15,
+   -2
+  ],
+  "btcf_nightmare:automation/steel_pickaxe": [
+   13,
+   1
+  ],
+  "btcf_nightmare:automation/steel_shovel": [
+   14,
+   -2
+  ],
+  "btcf_nightmare:automation/steel_sword": [
+   13,
+   -3
+  ],
+  "btcf_nightmare:automation/villager_vessel": [
+   7,
+   2
+  ],
+  "btcf_nightmare:automation/wither_bloodmoon": [
+   10,
+   -2
+  ],
+  "btcf_nightmare:automation/wrath": [
+   -3,
+   -3
+  ],
+  "btcf_nightmare:end_game/beacon_all": [
+   11,
+   0
+  ],
+  "btcf_nightmare:end_game/beacon_diamond": [
+   12,
+   0
+  ],
+  "btcf_nightmare:end_game/beacon_dung": [
+   11,
+   1
+  ],
+  "btcf_nightmare:end_game/beacon_emerald": [
+   12,
+   -2
+  ],
+  "btcf_nightmare:end_game/beacon_ender_block": [
+   11,
+   -3
+  ],
+  "btcf_nightmare:end_game/beacon_glass": [
+   14,
+   -1
+  ],
+  "btcf_nightmare:end_game/beacon_glowstone": [
+   13,
+   0
+  ],
+  "btcf_nightmare:end_game/beacon_gold": [
+   9,
+   0
+  ],
+  "btcf_nightmare:end_game/beacon_hellfire": [
+   12,
+   1
+  ],
+  "btcf_nightmare:end_game/beacon_iron": [
+   10,
+   1
+  ],
+  "btcf_nightmare:end_game/beacon_lapis": [
+   11,
+   2
+  ],
+  "btcf_nightmare:end_game/beacon_spider": [
+   13,
+   -2
+  ],
+  "btcf_nightmare:end_game/eclipse_bow": [
+   5,
+   -1
+  ],
+  "btcf_nightmare:end_game/eclipse_cow_knockback": [
+   8,
+   1
+  ],
+  "btcf_nightmare:end_game/eclipse_cow_milk": [
+   6,
+   1
+  ],
+  "btcf_nightmare:end_game/eclipse_enderman": [
+   14,
+   3
+  ],
+  "btcf_nightmare:end_game/eclipse_ghast": [
+   15,
+   3
+  ],
+  "btcf_nightmare:end_game/eclipse_shadow_zombie": [
+   14,
+   4
+  ],
+  "btcf_nightmare:end_game/eclipse_squid": [
+   14,
+   2
+  ],
+  "btcf_nightmare:end_game/eclipse_witch": [
+   15,
+   2
+  ],
+  "btcf_nightmare:end_game/first_eclipse": [
+   3,
+   0
+  ],
+  "btcf_nightmare:end_game/get_eclipse_shard": [
+   4,
+   0
+  ],
+  "btcf_nightmare:end_game/get_magic_feather": [
+   6,
+   -1
+  ],
+  "btcf_nightmare:end_game/high_damage_arrow": [
+   7,
+   -1
+  ],
+  "btcf_nightmare:end_game/high_pierce_arrow": [
+   6,
+   -2
+  ],
+  "btcf_nightmare:end_game/kill_bloodwither": [
+   8,
+   -1
+  ],
+  "btcf_nightmare:end_game/kill_eclipse_animal": [
+   5,
+   0
+  ],
+  "btcf_nightmare:end_game/magic_arrow": [
+   7,
+   -2
+  ],
+  "btcf_nightmare:end_game/nightmare_merchant": [
+   4,
+   -1
+  ],
+  "btcf_nightmare:end_game/nightmare_merchant_level_2": [
+   5,
+   -2
+  ],
+  "btcf_nightmare:end_game/nightmare_merchant_level_3": [
+   6,
+   -3
+  ],
+  "btcf_nightmare:end_game/nightmare_merchant_level_4": [
+   7,
+   -3
+  ],
+  "btcf_nightmare:end_game/nightmare_merchant_level_5": [
+   8,
+   -3
+  ],
+  "btcf_nightmare:end_game/pride": [
+   -3,
+   -2
+  ],
+  "btcf_nightmare:end_game/ride_chicken": [
+   9,
+   -1
+  ],
+  "btcf_nightmare:end_game/rifle_rpg": [
+   10,
+   -1
+  ],
+  "btcf_nightmare:end_game/sinner": [
+   -3,
+   -1
+  ],
+  "btcf_nightmare:extras/survive_hell": [
+   -3,
+   -7
+  ],
+  "btcf_nightmare:getting_started/cook_squid": [
+   11,
+   2
+  ],
+  "btcf_nightmare:getting_started/craft_bandage": [
+   8,
+   0
+  ],
+  "btcf_nightmare:getting_started/craft_iron_needles": [
+   13,
+   3
+  ],
+  "btcf_nightmare:getting_started/craft_ladder": [
+   9,
+   0
+  ],
+  "btcf_nightmare:getting_started/craft_oven_fast": [
+   -2,
+   1
+  ],
+  "btcf_nightmare:getting_started/craft_road": [
+   16,
+   2
+  ],
+  "btcf_nightmare:getting_started/craft_stone_ladder": [
+   17,
+   2
+  ],
+  "btcf_nightmare:getting_started/eat_raw_food": [
+   4,
+   -1
+  ],
+  "btcf_nightmare:getting_started/gluttony": [
+   -3,
+   -4
+  ],
+  "btcf_nightmare:getting_started/greed": [
+   -3,
+   -3
+  ],
+  "btcf_nightmare:getting_started/hit_burning_skeleton": [
+   -1,
+   1
+  ],
+  "btcf_nightmare:getting_started/iron_zombie": [
+   -3,
+   -2
+  ],
+  "btcf_nightmare:getting_started/kill_animal": [
+   2,
+   -1
+  ],
+  "btcf_nightmare:getting_started/kill_bloodzombie": [
+   3,
+   -1
+  ],
+  "btcf_nightmare:getting_started/kill_squid": [
+   -3,
+   -1
+  ],
+  "btcf_nightmare:getting_started/kill_wandering_trader": [
+   -3,
+   0
+  ],
+  "btcf_nightmare:getting_started/kill_wither_strata_3": [
+   16,
+   3
+  ],
+  "btcf_nightmare:getting_started/make_sky_base": [
+   9,
+   1
+  ],
+  "btcf_nightmare:getting_started/mine_lava_pillow": [
+   17,
+   3
+  ],
+  "btcf_nightmare:getting_started/morning_second_day": [
+   -3,
+   1
+  ],
+  "btcf_nightmare:getting_started/snowball_mob": [
+   -2,
+   2
+  ],
+  "btcf_nightmare:getting_started/snowball_mob_kill": [
+   -1,
+   2
+  ],
+  "btcf_nightmare:iron_age/alchemy_dust": [
+   18,
+   -2
+  ],
+  "btcf_nightmare:iron_age/ancient_sand": [
+   15,
+   -2
+  ],
+  "btcf_nightmare:iron_age/blood_axe": [
+   12,
+   2
+  ],
+  "btcf_nightmare:iron_age/blood_chest": [
+   8,
+   0
+  ],
+  "btcf_nightmare:iron_age/blood_hoe": [
+   12,
+   3
+  ],
+  "btcf_nightmare:iron_age/blood_ingot": [
+   11,
+   2
+  ],
+  "btcf_nightmare:iron_age/blood_orb": [
+   10,
+   2
+  ],
+  "btcf_nightmare:iron_age/blood_pick": [
+   14,
+   2
+  ],
+  "btcf_nightmare:iron_age/blood_shovel": [
+   12,
+   4
+  ],
+  "btcf_nightmare:iron_age/blood_sword": [
+   13,
+   1
+  ],
+  "btcf_nightmare:iron_age/craft_bed": [
+   22,
+   -1
+  ],
+  "btcf_nightmare:iron_age/craft_chain_armor": [
+   2,
+   0
+  ],
+  "btcf_nightmare:iron_age/craft_fabric": [
+   21,
+   -1
+  ],
+  "btcf_nightmare:iron_age/craft_gunpowder": [
+   10,
+   5
+  ],
+  "btcf_nightmare:iron_age/craft_hellforge": [
+   11,
+   1
+  ],
+  "btcf_nightmare:iron_age/craft_iron_ladder": [
+   3,
+   0
+  ],
+  "btcf_nightmare:iron_age/craft_iron_rod": [
+   -1,
+   0
+  ],
+  "btcf_nightmare:iron_age/craft_planter": [
+   17,
+   1
+  ],
+  "btcf_nightmare:iron_age/craft_refined_diamond": [
+   4,
+   5
+  ],
+  "btcf_nightmare:iron_age/craft_tnt": [
+   11,
+   5
+  ],
+  "btcf_nightmare:iron_age/envy": [
+   -3,
+   -3
+  ],
+  "btcf_nightmare:iron_age/equip_blood_armor": [
+   12,
+   0
+  ],
+  "btcf_nightmare:iron_age/filter_brimstone": [
+   9,
+   4
+  ],
+  "btcf_nightmare:iron_age/first_bloodmoon": [
+   9,
+   2
+  ],
+  "btcf_nightmare:iron_age/get_fried_calamari": [
+   3,
+   2
+  ],
+  "btcf_nightmare:iron_age/get_ground_netherrack": [
+   12,
+   5
+  ],
+  "btcf_nightmare:iron_age/get_iron_sword": [
+   2,
+   1
+  ],
+  "btcf_nightmare:iron_age/hardmode": [
+   8,
+   3
+  ],
+  "btcf_nightmare:iron_age/kill_terrence": [
+   11,
+   3
+  ],
+  "btcf_nightmare:iron_age/shadow_jump_scare": [
+   7,
+   3
+  ],
+  "btcf_nightmare:iron_age/sleep_nether": [
+   10,
+   4
+  ],
+  "btcf_nightmare:iron_age/sloth": [
+   -3,
+   -2
+  ]
+ }
+}
