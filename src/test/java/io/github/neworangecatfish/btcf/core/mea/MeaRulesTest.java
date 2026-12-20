@@ -144,4 +144,14 @@ class MeaRulesTest {
         assertFalse(MeaRules.shouldKeepDistance(10f, 6, true, 49.0, 6.0, 10));
         assertFalse(MeaRules.shouldKeepDistance(10f, 6, true, 25.0, 6.0, 9));
     }
+
+    @Test
+    void witherDashesBelowHalfHealthWithATarget() {
+        assertTrue(MeaRules.witherMayDash(150f, 300f, true, 0));
+        assertFalse(MeaRules.witherMayDash(151f, 300f, true, 0));
+        assertFalse(MeaRules.witherMayDash(100f, 300f, false, 0));
+        assertFalse(MeaRules.witherMayDash(100f, 300f, true, 20));
+        assertEquals(80, MeaRules.dashDelay(70.0, 0));
+        assertEquals(40 + 39, MeaRules.dashDelay(300.0, 39));
+    }
 }

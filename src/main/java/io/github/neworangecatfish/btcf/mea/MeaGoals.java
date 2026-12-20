@@ -184,6 +184,105 @@ public final class MeaGoals {
         }
     }
 
+    /** A Wither below half health dashes at its target: aim, then a fast flight that smashes blocks and hits what it touches. */
+    public static final class WitherDash extends Goal {
+        private final net.minecraft.world.entity.boss.wither.WitherBoss wither;
+        private net.minecraft.world.entity.LivingEntity target;
+        private int cooldown;
+        private int process;
+        private Vec3 direction = Vec3.ZERO;
+
+        public WitherDash(net.minecraft.world.entity.boss.wither.WitherBoss wither) {
+            this.wither = wither;
+            this.cooldown = MeaRules.dashDelay(wither.getY(), wither.getRandom().nextInt(40));
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            var t = wither.getTarget();
+            if (!MeaRules.witherMayDash(wither.getHealth(), wither.getMaxHealth(), t != null, wither.getInvulnerableTicks())) {
+                return false;
+            }
+            if (--cooldown > 0) {
+                return false;
+            }
+            target = t;
+            return true;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return process > 0 && wither.isAlive();
+        }
+
+        @Override
+        public void start() {
+            process = MeaRules.DASH_TICKS;
+        }
+
+        @Override
+        public void stop() {
+            cooldown = MeaRules.dashDelay(wither.getY(), wither.getRandom().nextInt(40));
+            target = null;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            process--;
+            wither.getNavigation().stop();
+            if (target == null || !target.isAlive()) {
+                process = 0;
+                return;
+            }
+            if (process > MeaRules.DASH_FLIGHT_START) {
+                wither.getLookControl().setLookAt(target, 30.0F, 30.0F);
+            } else if (process == MeaRules.DASH_FLIGHT_START) {
+                wither.level().playSound(null, wither.blockPosition(), net.minecraft.sounds.SoundEvents.WITHER_AMBIENT,
+                        net.minecraft.sounds.SoundSource.HOSTILE, 2.0F, 2.0F);
+                Vec3 to = new Vec3(target.getX() - wither.getX(), target.getY(0.5) - wither.getY(0.5), target.getZ() - wither.getZ());
+                direction = to.lengthSqr() < 1.0E-6 ? Vec3.ZERO : to.normalize();
+            } else {
+                wither.setDeltaMovement(direction.scale(MeaRules.DASH_SPEED));
+                smash();
+            }
+        }
+
+        private void smash() {
+            var level = wither.level();
+            if (level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
+                BlockPos base = wither.blockPosition();
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dz = -1; dz <= 1; dz++) {
+                        for (int dy = 0; dy <= 3; dy++) {
+                            BlockPos pos = base.offset(dx, dy, dz);
+                            BlockState state = level.getBlockState(pos);
+                            if (!state.isAir() && state.getDestroySpeed(level, pos) >= 0.0F && !isSoulforgedSteel(state)) {
+                                level.destroyBlock(pos, true, wither);
+                            }
+                        }
+                    }
+                }
+            }
+            for (Entity e : level.getEntities(wither, wither.getBoundingBox().inflate(4.0))) {
+                double reach = wither.getBbWidth() + e.getBbWidth();
+                if (wither.distanceToSqr(e) <= reach * reach) {
+                    wither.doHurtTarget(e);
+                }
+            }
+        }
+
+        private static boolean isSoulforgedSteel(BlockState state) {
+            var key = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+            return key != null && key.getPath().contains("soulforged_steel");
+        }
+    }
+
     public static boolean isTorch(BlockState state) {
         var key = ForgeRegistries.BLOCKS.getKey(state.getBlock());
         return key != null && key.getPath().contains("torch");

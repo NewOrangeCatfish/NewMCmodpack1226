@@ -199,6 +199,35 @@ public class MeaGameTests {
         helper.succeed();
     }
 
+    /** The Wither is built but never added to the level, so it does not count as the world's first Wither. */
+    @GameTest(template = "empty", batch = "meaWitherDash")
+    public static void woundedWitherDashesThroughBlocks(GameTestHelper helper) {
+        net.minecraft.world.entity.boss.wither.WitherBoss wither =
+                new net.minecraft.world.entity.boss.wither.WitherBoss(EntityType.WITHER, helper.getLevel());
+        net.minecraft.world.phys.Vec3 at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 2.0, 3.5));
+        wither.setPos(at.x, at.y, at.z);
+        wither.setHealth(100.0F);
+        net.minecraft.world.entity.monster.Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(3, 1, 6));
+        wither.setTarget(zombie);
+        BlockPos wall = new BlockPos(wither.blockPosition().getX(), wither.blockPosition().getY() + 1, wither.blockPosition().getZ());
+        helper.getLevel().setBlock(wall, net.minecraft.world.level.block.Blocks.COBBLESTONE.defaultBlockState(), 3);
+        io.github.neworangecatfish.btcf.mea.MeaGoals.WitherDash dash = new io.github.neworangecatfish.btcf.mea.MeaGoals.WitherDash(wither);
+        int tries = 0;
+        while (!dash.canUse() && tries++ < 300) {
+            // the dash waits 80 to 119 ticks first
+        }
+        helper.assertTrue(tries < 300, "the dash starts after its delay");
+        dash.start();
+        for (int i = 0; i < 40; i++) {
+            dash.tick();
+        }
+        helper.assertTrue(wither.getDeltaMovement().length() > 1.0, "the Wither flew at 1.25 a tick, speed " + wither.getDeltaMovement().length());
+        helper.assertTrue(helper.getLevel().getBlockState(wall).isAir(), "and smashed the block in its way");
+        helper.assertTrue(!dash.canContinueToUse(), "then the dash is over");
+        zombie.discard();
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "meaStats")
     public static void spawnerCurseHitsClosePlayersOnly(GameTestHelper helper) {
         Player near = helper.makeMockPlayer();

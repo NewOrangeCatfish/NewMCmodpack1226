@@ -239,6 +239,19 @@ public final class MeaRules {
 
     public static final int WITHER_SUMMON_COUNT = 3;
 
+    /** Below half health a Wither with a target dashes at it: aims for 25 ticks, then flies 1.25 blocks a tick for 15 ticks, smashing blocks and hitting what it touches. */
+    public static final int DASH_TICKS = 40;
+    public static final int DASH_FLIGHT_START = 15;
+    public static final double DASH_SPEED = 1.25;
+
+    public static int dashDelay(double y, int roll40) {
+        return (y > 256.0 ? 40 : 80) + roll40;
+    }
+
+    public static boolean witherMayDash(float health, float maxHealth, boolean hasTarget, int invulnerableTicks) {
+        return hasTarget && invulnerableTicks <= 0 && health <= maxHealth / 2.0F;
+    }
+
     /** Ticks a zombie needs to break a block: hardness times 2560, divided by 15 when its tool is right for the block. */
     public static int breakTicks(float hardness, boolean rightTool) {
         return Math.max(1, (int) (hardness * 2560.0F / (rightTool ? 15.0F : 1.0F)));

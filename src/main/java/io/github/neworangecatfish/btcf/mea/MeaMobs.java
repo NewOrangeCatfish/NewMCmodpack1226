@@ -94,6 +94,9 @@ public final class MeaMobs {
             return; // this instance already has them
         }
         MeaAnimals.behaviours(mob);
+        if (mob instanceof net.minecraft.world.entity.boss.wither.WitherBoss wb) {
+            wb.goalSelector.addGoal(1, new MeaGoals.WitherDash(wb));
+        }
         if (mob instanceof Zombie z) {
             z.goalSelector.addGoal(1, new MeaGoals.BreakBlock(z));
         }
