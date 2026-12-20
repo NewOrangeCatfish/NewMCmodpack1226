@@ -223,4 +223,52 @@ public class MeaGameTests {
         w.discard();
         helper.succeed();
     }
+
+    @GameTest(template = "empty", batch = "meaStats")
+    public static void zombieFindsTheBlockInFrontOfIt(GameTestHelper helper) {
+        for (int y = 1; y <= 2; y++) {
+            helper.setBlock(new BlockPos(3, y, 3), Blocks.AIR);
+            helper.setBlock(new BlockPos(2, y, 3), Blocks.AIR);
+        }
+        Zombie z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 3));
+        z.setYHeadRot(-90.0F); // looks along +x
+        z.setYRot(-90.0F);
+        helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaGoals.findBreakable(z) == null, "air in front: nothing to break");
+        helper.setBlock(new BlockPos(3, 1, 3), Blocks.DIRT);
+        BlockPos found = io.github.neworangecatfish.btcf.mea.MeaGoals.findBreakable(z);
+        helper.assertTrue(found != null && found.equals(helper.absolutePos(new BlockPos(3, 1, 3))), "soft dirt in front is breakable");
+        helper.setBlock(new BlockPos(3, 1, 3), Blocks.OBSIDIAN);
+        helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaGoals.findBreakable(z) == null, "obsidian is not, bare handed");
+        z.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_PICKAXE));
+        helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaGoals.findBreakable(z) != null, "obsidian is, with a diamond pickaxe");
+        helper.setBlock(new BlockPos(3, 1, 3), Blocks.AIR);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "meaEvents2")
+    public static void pigsHitBackAndVillagersRememberHits(GameTestHelper helper) {
+        MeaState.forceEnabled(true);
+        MeaState.forceLevel(0);
+        try {
+            net.minecraft.world.entity.animal.Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(2, 1, 2));
+            net.minecraft.world.entity.animal.Pig mate = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(4, 1, 4));
+            near(helper, 3.0, pig.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE), "a pig has an attack of 3");
+            Mob zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(5, 1, 1));
+            pig.hurt(helper.getLevel().damageSources().mobAttack(zombie), 1.0F);
+            helper.assertTrue(pig.getTarget() == zombie, "the hit pig turns on the zombie");
+            helper.assertTrue(mate.getTarget() == zombie, "and so does the pig that sees it");
+            net.minecraft.world.entity.npc.Villager villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(1, 1, 5));
+            Player player = helper.makeMockPlayer();
+            for (int i = 0; i < 5; i++) {
+                io.github.neworangecatfish.btcf.mea.MeaAnimals.addReputation(villager, player, -1);
+            }
+            helper.assertTrue(!io.github.neworangecatfish.btcf.core.mea.MeaRules.refusesToTrade(io.github.neworangecatfish.btcf.mea.MeaAnimals.reputation(villager, player)), "5 hits: still trades");
+            io.github.neworangecatfish.btcf.mea.MeaAnimals.addReputation(villager, player, -1);
+            helper.assertTrue(io.github.neworangecatfish.btcf.core.mea.MeaRules.refusesToTrade(io.github.neworangecatfish.btcf.mea.MeaAnimals.reputation(villager, player)), "6 hits: refuses");
+        } finally {
+            MeaState.forceEnabled(null);
+            MeaState.forceLevel(null);
+        }
+        helper.succeed();
+    }
 }

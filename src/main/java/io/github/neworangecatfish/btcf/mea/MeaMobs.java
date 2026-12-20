@@ -93,6 +93,10 @@ public final class MeaMobs {
         if (mob.goalSelector.getAvailableGoals().stream().anyMatch(g -> g.getGoal() instanceof MeaGoals.FleeFromExplosion)) {
             return; // this instance already has them
         }
+        MeaAnimals.behaviours(mob);
+        if (mob instanceof Zombie z) {
+            z.goalSelector.addGoal(1, new MeaGoals.BreakBlock(z));
+        }
         if (mob instanceof net.minecraft.world.entity.PathfinderMob pm) {
             if (mob instanceof net.minecraft.world.entity.monster.AbstractSkeleton) {
                 pm.goalSelector.addGoal(2, new MeaGoals.FleeFromExplosion(pm, 1.3, MeaRules.BLAST_FLEE_DISTANCE));

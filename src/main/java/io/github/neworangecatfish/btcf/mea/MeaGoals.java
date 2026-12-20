@@ -205,4 +205,101 @@ public final class MeaGoals {
             mob.getNavigation().stop();
         }
     }
+
+    /** The block in front of the mob it may break: at head height first, then at its feet; null if none. */
+    public static BlockPos findBreakable(net.minecraft.world.entity.Mob mob) {
+        net.minecraft.core.Direction facing = net.minecraft.core.Direction.fromYRot(mob.getYHeadRot());
+        BlockPos feet = mob.blockPosition();
+        for (int dy : new int[] {1, 0}) {
+            BlockPos pos = feet.relative(facing).above(dy);
+            BlockState state = mob.level().getBlockState(pos);
+            if (state.isAir() || mob.level().getBlockEntity(pos) != null) {
+                continue;
+            }
+            float hardness = state.getDestroySpeed(mob.level(), pos);
+            net.minecraft.world.item.ItemStack tool = mob.getMainHandItem();
+            boolean right = !tool.isEmpty() && tool.isCorrectToolForDrops(state);
+            if (right || MeaRules.softEnough(hardness)) {
+                return pos;
+            }
+        }
+        return null;
+    }
+
+    /** A zombie (and a zombified piglin) with a target it cannot walk to breaks the block in front of it, as fast as its tool allows. */
+    public static final class BreakBlock extends Goal {
+        private final net.minecraft.world.entity.Mob mob;
+        private BlockPos pos;
+        private int time;
+        private int total;
+        private int progress = -1;
+        private int cooldown;
+        private boolean done;
+
+        public BreakBlock(net.minecraft.world.entity.Mob mob) {
+            this.mob = mob;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (mob.getTarget() == null || !mob.level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) || (cooldown > 0 && cooldown-- > 0)) {
+                return false;
+            }
+            Path path = mob.getNavigation().getPath();
+            if (path != null && path.canReach()) {
+                return false;
+            }
+            if (!mob.onGround() || mob.getDeltaMovement().horizontalDistanceSqr() >= 0.0625) {
+                return false;
+            }
+            BlockPos found = findBreakable(mob);
+            if (found == null) {
+                return false;
+            }
+            pos = found;
+            BlockState state = mob.level().getBlockState(pos);
+            net.minecraft.world.item.ItemStack tool = mob.getMainHandItem();
+            total = MeaRules.breakTicks(state.getDestroySpeed(mob.level(), pos), !tool.isEmpty() && tool.isCorrectToolForDrops(state));
+            return true;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !done && mob.getTarget() != null && !mob.level().getBlockState(pos).isAir();
+        }
+
+        @Override
+        public void start() {
+            time = 0;
+            progress = -1;
+            done = false;
+        }
+
+        @Override
+        public void tick() {
+            mob.getNavigation().stop();
+            mob.getLookControl().setLookAt(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
+            time++;
+            int step = (int) (time / (float) total * 10.0F);
+            if (step != progress) {
+                progress = step;
+                mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                mob.level().destroyBlockProgress(mob.getId(), pos, step);
+            }
+            if (time >= total) {
+                mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                mob.level().destroyBlock(pos, true, mob);
+                done = true;
+            }
+        }
+
+        @Override
+        public void stop() {
+            cooldown = MeaRules.BREAK_COOLDOWN;
+            if (pos != null) {
+                mob.level().destroyBlockProgress(mob.getId(), pos, -1);
+            }
+        }
+    }
 }
