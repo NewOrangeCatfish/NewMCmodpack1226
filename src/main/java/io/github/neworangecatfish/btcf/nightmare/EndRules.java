@@ -96,6 +96,20 @@ public final class EndRules {
         }
     }
 
+    /**
+     * The Blood Moon Skeleton entry (biome modifier blood_moon_skeleton_nether) adds skeletons to every Nether biome. They may spawn
+     * there only on a Blood Moon with Nightmare Mode on, or inside a structure such as a fortress where vanilla already allows them.
+     */
+    @SubscribeEvent
+    public static void bloodMoonSkeletonGate(MobSpawnEvent.PositionCheck e) {
+        if (e.getEntity().getType() == EntityType.SKELETON && e.getLevel().getLevel().dimension() == Level.NETHER
+                && (e.getSpawnType() == MobSpawnType.NATURAL || e.getSpawnType() == MobSpawnType.CHUNK_GENERATION)
+                && !(NightmareState.enabled() && NightmareState.bloodMoon())
+                && !e.getLevel().getLevel().structureManager().hasAnyStructureAt(net.minecraft.core.BlockPos.containing(e.getX(), e.getY(), e.getZ()))) {
+            e.setResult(Event.Result.DENY);
+        }
+    }
+
     /** The End creeper spawn entry comes from a biome modifier; it only works while Nightmare Mode is on. */
     @SubscribeEvent
     public static void creeperGate(MobSpawnEvent.PositionCheck e) {
