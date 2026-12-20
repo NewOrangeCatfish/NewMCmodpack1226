@@ -426,7 +426,8 @@ class NightmareCoreTest {
         assertEquals(java.util.List.of("nm_hardmode", "nm_morning_second_day", "nm_first_bloodmoon", "nm_wither_bloodmoon"),
                 AdvancementEvents.eventsFor(true, false, true, false, false, false, false, false, 2));
         assertEquals(java.util.List.of("nm_hardmode", "nm_first_eclipse"), AdvancementEvents.eventsFor(false, false, false, false, true, false, false, false, 3));
-        assertEquals(java.util.List.of("nm_hardmode", "nm_survive_hell"), AdvancementEvents.eventsFor(false, false, false, false, false, false, true, false, 1));
+        // the end of Hell fires nothing by itself: Day of Reckoning needs a Hell Gem (HellRules.reckoningDue)
+        assertEquals(java.util.List.of("nm_hardmode"), AdvancementEvents.eventsFor(false, false, false, false, false, false, true, false, 1));
         assertEquals(java.util.List.of(), AdvancementEvents.eventsFor(false, true, false, true, false, true, false, true, 0));
     }
 

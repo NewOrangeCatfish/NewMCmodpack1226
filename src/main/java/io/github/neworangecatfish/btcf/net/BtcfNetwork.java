@@ -52,14 +52,45 @@ public final class BtcfNetwork {
         }
     }
 
-    /** What the date block needs to know: Nightmare Mode switched on, the world stage (0 to 3), whether a Blood Moon is on and the days left before the hardmode (0 when none). */
-    public record HudSync(boolean nightmare, int stage, boolean bloodMoon, int hardmodeDays) {
+    /**
+     * What the date block and the sky need to know: Nightmare Mode switched on, the world stage (0 to 3), whether a Blood Moon is on, the
+     * days left before the hardmode (0 when none) and whether the Hell event is on.
+     */
+    public record HudSync(boolean nightmare, int stage, boolean bloodMoon, int hardmodeDays, boolean hell) {
         void encode(FriendlyByteBuf buf) {
-            buf.writeBoolean(nightmare).writeByte(stage).writeBoolean(bloodMoon).writeByte(hardmodeDays);
+            buf.writeBoolean(nightmare).writeByte(stage).writeBoolean(bloodMoon).writeByte(hardmodeDays).writeBoolean(hell);
         }
 
         static HudSync decode(FriendlyByteBuf buf) {
-            return new HudSync(buf.readBoolean(), buf.readByte(), buf.readBoolean(), buf.readByte());
+            return new HudSync(buf.readBoolean(), buf.readByte(), buf.readBoolean(), buf.readByte(), buf.readBoolean());
+        }
+    }
+
+    /** Master of Time: the world speed (a multiplier of normal) and whether the world is frozen, so the client can follow it. */
+    public record TimeSync(float rate, boolean frozen) {
+        void encode(FriendlyByteBuf buf) {
+            buf.writeFloat(rate).writeBoolean(frozen);
+        }
+
+        static TimeSync decode(FriendlyByteBuf buf) {
+            return new TimeSync(buf.readFloat(), buf.readBoolean());
+        }
+    }
+
+    /** Master of Time key press, client to server: action {@link TimeKey#RESET}, RATE (with value), FREEZE, UNFREEZE or STEP. */
+    public record TimeKey(int action, float value) {
+        public static final int RESET = 0;
+        public static final int RATE = 1;
+        public static final int FREEZE = 2;
+        public static final int UNFREEZE = 3;
+        public static final int STEP = 4;
+
+        void encode(FriendlyByteBuf buf) {
+            buf.writeByte(action).writeFloat(value);
+        }
+
+        static TimeKey decode(FriendlyByteBuf buf) {
+            return new TimeKey(buf.readByte(), buf.readFloat());
         }
     }
 
@@ -119,6 +150,25 @@ public final class BtcfNetwork {
                     ctx.get().setPacketHandled(true);
                 })
                 .add();
+        CHANNEL.messageBuilder(TimeSync.class, 5, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(TimeSync::encode)
+                .decoder(TimeSync::decode)
+                .consumerMainThread((msg, ctx) -> {
+                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientStatusHandler.applyTime(msg));
+                    ctx.get().setPacketHandled(true);
+                })
+                .add();
+        CHANNEL.messageBuilder(TimeKey.class, 6, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(TimeKey::encode)
+                .decoder(TimeKey::decode)
+                .consumerMainThread((msg, ctx) -> {
+                    var sender = ctx.get().getSender();
+                    if (sender != null) {
+                        io.github.neworangecatfish.btcf.time.MasterOfTimeKeys.handle(sender, msg);
+                    }
+                    ctx.get().setPacketHandled(true);
+                })
+                .add();
     }
 
     public static void sendFat(ServerPlayer player, int level) {
@@ -140,11 +190,22 @@ public final class BtcfNetwork {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new RespawnSync(kind.ordinal()));
     }
 
-    public static void sendHud(ServerPlayer player, boolean nightmare, int stage, boolean bloodMoon, int hardmodeDays) {
+    public static void sendHud(ServerPlayer player, boolean nightmare, int stage, boolean bloodMoon, int hardmodeDays, boolean hell) {
         if (player.connection == null) {
             return;
         }
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new HudSync(nightmare, stage, bloodMoon, hardmodeDays));
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new HudSync(nightmare, stage, bloodMoon, hardmodeDays, hell));
+    }
+
+    public static void sendTime(ServerPlayer player, float rate, boolean frozen) {
+        if (player.connection == null) {
+            return;
+        }
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new TimeSync(rate, frozen));
+    }
+
+    public static void sendTimeToAll(float rate, boolean frozen) {
+        CHANNEL.send(PacketDistributor.ALL.noArg(), new TimeSync(rate, frozen));
     }
 
     public static void sendCancer(ServerPlayer player, boolean on) {

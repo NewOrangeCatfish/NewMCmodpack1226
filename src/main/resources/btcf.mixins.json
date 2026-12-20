@@ -50,6 +50,12 @@
     "EndDragonFightMixin",
     "ServerAdvancementManagerMixin",
     "AdvancementVisibilityMixin",
+    "MinecraftServerPaceMixin",
+    "MinecraftServerAccessor",
+    "ServerLevelFreezeMixin",
+    "ServerChunkCacheFreezeMixin",
+    "LevelTicksFreezeMixin",
+    "LevelBlockEntitiesFreezeMixin",
     "InventoryMenuMixin"
   ],
   "client": [
@@ -64,7 +70,9 @@
     "AdvancementsScreenMixin",
     "AdvancementTabMixin",
     "AdvancementWidgetMixin",
-    "LevelSkyDarkenMixin"
+    "LevelSkyDarkenMixin",
+    "TimerMixin",
+    "ClientLevelSkyMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -62,6 +62,12 @@ A fifth mode `hostile_locked` exists in the data (BTW's restricted hostile); `/d
 | `/difficulty lock` | Locks the difficulty (the world's lock flag, same as the lock button) | op level 2 |
 | `/loc` | Prints your block position | anyone |
 | `/g <msg>` or `/global <msg>` | Global chat; only exists while `server.enable-local-chat` is true | anyone |
+| `/tick rate <multiplier>` | Master of Time: sets the world speed (1 is normal, 10 ten times faster, 0.25 four times slower; 0.01 to 250) | op level 2, or the owner of a single player world |
+| `/tick reset`, `/tick freeze`, `/tick unfreeze`, `/tick step [ticks]`, `/tick query` | Back to normal speed; freeze the world (players, chunks and the network keep running); thaw; run some ticks of a frozen world; show the speed | same |
+| `/tick speedtest`, `/tick maxspeedtest` | Measure the speed the game really runs at (10 s) or the fastest this machine can run (25 s) | same |
+| `/tickkeys`, `/tickkeys up <x>`, `/tickkeys down <x>`, `/tickkeys affected <true/false>` | Client command: show or set the world speed of the speed up key (G, above 1x) and slow down key (V, below 1x), and whether your own game follows the world speed | anyone |
+
+Master of Time keys (rebind under Controls): R normal speed, G speed up, V slow down, H freeze or thaw (the add-on used F, which is the off-hand swap here), N run one tick of a frozen world. The speed is not saved: a world always starts at normal speed.
 
 Tested with GameTests: show, set, partial match, locked, vanilla names, `/loc`, `/g` gating, local chat range. (ran, `M1GameTests`) Not ported: `/panorama`. (read: M1 report)
 

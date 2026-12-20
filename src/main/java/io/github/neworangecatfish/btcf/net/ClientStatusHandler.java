@@ -22,6 +22,11 @@ final class ClientStatusHandler {
     static void applyHud(BtcfNetwork.HudSync msg) {
         io.github.neworangecatfish.btcf.client.StatusHud.setNightmare(msg.nightmare(), msg.stage(), msg.bloodMoon());
         io.github.neworangecatfish.btcf.client.StatusHud.setHardmodeDays(msg.hardmodeDays());
+        io.github.neworangecatfish.btcf.nightmare.client.HellClient.setOn(msg.nightmare() && msg.hell());
+    }
+
+    static void applyTime(BtcfNetwork.TimeSync msg) {
+        io.github.neworangecatfish.btcf.time.client.MasterOfTimeClient.apply(msg.rate(), msg.frozen());
     }
 
     static void applyCancer(BtcfNetwork.CancerSync msg) {

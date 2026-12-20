@@ -259,7 +259,8 @@ public final class PlayerRules {
             BtcfNetwork.sendHud(sp, io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled(),
                     io.github.neworangecatfish.btcf.nightmare.NightmareState.stage().progress(),
                     io.github.neworangecatfish.btcf.nightmare.NightmareState.bloodMoon(),
-                    io.github.neworangecatfish.btcf.spawn.HardmodeCountdown.daysLeft(sp.server));
+                    io.github.neworangecatfish.btcf.spawn.HardmodeCountdown.daysLeft(sp.server),
+                    io.github.neworangecatfish.btcf.nightmare.NightmareState.hell());
         }
         if (fatChanged || p.tickCount % 200 == 0) {
             BtcfNetwork.sendFat(sp, now[StatusCategory.FAT.ordinal()]);
