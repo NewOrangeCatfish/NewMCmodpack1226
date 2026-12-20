@@ -33,4 +33,14 @@ public final class ToggleRules {
     public static boolean magicDenies(boolean isMonster, boolean isWitch) {
         return isMonster && !isWitch;
     }
+
+    /** More Variants: 1 zombie in 32 is a baby that keeps its abilities and tools. */
+    /** Ticks between two villager restocks: a full day, or a quarter of it with Fast Villagers. */
+    public static long restockPeriod(boolean fast) {
+        return fast ? 6000L : 24000L;
+    }
+
+    public static boolean babyZombie(boolean moreVariants, int roll32) {
+        return moreVariants && roll32 == 0;
+    }
 }

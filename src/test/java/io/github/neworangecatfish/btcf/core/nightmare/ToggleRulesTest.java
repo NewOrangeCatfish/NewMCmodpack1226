@@ -27,4 +27,26 @@ class ToggleRulesTest {
         assertFalse(ToggleRules.magicDenies(true, true));
         assertFalse(ToggleRules.magicDenies(false, false));
     }
+
+    @Test
+    void fastVillagersRestockFourTimesADay() {
+        assertEquals(24000L, ToggleRules.restockPeriod(false));
+        assertEquals(6000L, ToggleRules.restockPeriod(true));
+    }
+
+    @Test
+    void babyZombiesNeedMoreVariants() {
+        assertTrue(ToggleRules.babyZombie(true, 0));
+        assertFalse(ToggleRules.babyZombie(true, 5));
+        assertFalse(ToggleRules.babyZombie(false, 0));
+    }
+
+    @Test
+    void bloodmareMakesEveryNightABloodMoon() {
+        long night = 24000L * 3 + 18000L; // day 4, not a full moon, not day 9
+        assertFalse(NightmareRules.isBloodMoon(NightmareStage.HARDMODE, true, night, 3, false));
+        assertTrue(NightmareRules.isBloodMoon(NightmareStage.HARDMODE, true, night, 3, true));
+        assertFalse(NightmareRules.isBloodMoon(NightmareStage.PRE_HARDMODE, true, night, 3, true));
+        assertFalse(NightmareRules.isBloodMoon(NightmareStage.HARDMODE, true, 24000L * 3 + 2000L, 3, true));
+    }
 }
