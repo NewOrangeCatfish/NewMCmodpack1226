@@ -14,6 +14,10 @@ Current state only. Last updated 2026-12-19, 00:30 local (integration thread: PR
 - Merge routine: `git fetch origin dev && git merge origin/dev`, then `./gradlew build --no-daemon -q`, `tools/run_gametests.sh`, the four `--check` tools (`audit_features.py`, `generate_recipes.py`, `gen_advancements.py`, `gen_nightmare_advancements.py`), push, open the PR into `dev`, merge it in a separate call. Hand-written recipes go in `data/recipes_extra/btcf/`.
 - Memory notes for future sessions: `/channel_private/nightmare-port-notes.md`, `nightmare-port-notes-2.md`, `mea-port-notes.md`, `end-fight-design.md`, plus the index `MEMORY.md`.
 
+## Overnight summary (thread "Write the overnight morning summary", 2026-12-20 06:30 local)
+
+(read) `docs/OVERNIGHT_SUMMARY.md` lists what PRs 199 to 247 did, what needs the owner's opinion, review and playtest, and the known flaky tests. No PR was open at 04:30Z; `main` untouched. Newest playtest zip (`9aec4443`, 22:56Z) lacks the Bloodwither, NITE/Cancer/Horde, Glitch Creeper, part models and Create round 2: build a new zip first. CI state of the last `dev` commit is (unknown), the run list could not be read from the cloud workspace.
+
 ## Bloodwither boss (thread "Port the Bloodwither boss", 2026-12-20)
 
 - (ran) `nightmare/bloodwither/` ports the NM Bloodwither, Wither Minion and Falling Chicken, plus a `btcf:nm_blood_bones` block for the ritual; 14 JUnit and 21 GameTests (each its own batch; they put `WorldProgressData` flags and the monster cap back, because adding a Wither marks the world as having one and a summon marks the End as reached). Rows nm025 to nm027 are `needs-playtest`. Details and what is not ported: `docs/NIGHTMARE.md` (Bloodwither section). Edits outside the package: one line each in `BtcfMod` (registry) and `SoulStructures.wither` (ritual hook), guards in `WitherEvents` so the Nightmare Wither rules skip it.
