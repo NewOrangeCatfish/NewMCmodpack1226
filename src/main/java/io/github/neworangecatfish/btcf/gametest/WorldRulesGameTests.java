@@ -58,7 +58,10 @@ public class WorldRulesGameTests {
         ServerLevel level = helper.getLevel();
         WorldProgressData w = WorldProgressData.get(level.getServer());
         boolean before = w.netherReached;
+        long beforeAt = w.hardmodeAt;
+        int beforeWarned = w.hardmodeWarned;
         w.netherReached = false;
+        w.hardmodeAt = -1;
         try {
             // obsidian frame, 4 wide and 5 tall, opening 2 by 3 at x 1..2, y 2..4, z 2
             for (int x = 0; x <= 3; x++) {
@@ -69,7 +72,9 @@ public class WorldRulesGameTests {
             }
             helper.assertTrue(!w.netherReached, "not yet");
             level.setBlock(helper.absolutePos(new BlockPos(1, 2, 2)), Blocks.FIRE.defaultBlockState(), 3);
-            helper.assertTrue(w.netherReached, "the portal fire started the hardmode");
+            // owner 2026-12-20: the lit portal starts a 3 day countdown, the hardmode itself comes later (HardmodeCountdown)
+            int days = io.github.neworangecatfish.btcf.config.BtcfConfig.hardmodeWarningDays();
+            helper.assertTrue(days == 0 ? w.netherReached : (!w.netherReached && w.hardmodeAt >= 0), "the portal fire started the hardmode countdown, days " + days);
             helper.assertTrue(level.getBlockState(helper.absolutePos(new BlockPos(1, 3, 2))).is(Blocks.NETHER_PORTAL), "the portal exists");
             for (int x = 0; x <= 3; x++) {
                 for (int y = 1; y <= 5; y++) {
@@ -79,6 +84,8 @@ public class WorldRulesGameTests {
             helper.succeed();
         } finally {
             w.netherReached = before;
+            w.hardmodeAt = beforeAt;
+            w.hardmodeWarned = beforeWarned;
             w.setDirty();
         }
     }

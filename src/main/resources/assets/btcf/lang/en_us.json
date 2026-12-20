@@ -1584,5 +1584,11 @@
   "block.btcf.cherry_chewed_log": "Chewed Cherry Log",
   "block.btcf.cherry_log_spike": "Cherry Log Spike",
   "block.btcf.cherry_stump": "Cherry Stump",
-  "item.btcf.cherry_bark": "Cherry Bark"
+  "item.btcf.cherry_bark": "Cherry Bark",
+  "item.btcf.starter_guide": "The Catfish Guide",
+  "key.btcf.open_guide": "Open the guide book",
+  "key.categories.btcf": "Better Than Catfish",
+  "btcf.guide.slot_hint": "Guide book slot: put any instruction book here",
+  "btcf.guide.empty_slot": "The guide slot is empty",
+  "btcf.guide.contents": "Contents"
 }

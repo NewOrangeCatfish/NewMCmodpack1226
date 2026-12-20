@@ -52,14 +52,14 @@ public final class BtcfNetwork {
         }
     }
 
-    /** What the date block needs to know about Nightmare Mode: switched on, the world stage (0 to 3) and whether a Blood Moon is on. */
-    public record HudSync(boolean nightmare, int stage, boolean bloodMoon) {
+    /** What the date block needs to know: Nightmare Mode switched on, the world stage (0 to 3), whether a Blood Moon is on and the days left before the hardmode (0 when none). */
+    public record HudSync(boolean nightmare, int stage, boolean bloodMoon, int hardmodeDays) {
         void encode(FriendlyByteBuf buf) {
-            buf.writeBoolean(nightmare).writeByte(stage).writeBoolean(bloodMoon);
+            buf.writeBoolean(nightmare).writeByte(stage).writeBoolean(bloodMoon).writeByte(hardmodeDays);
         }
 
         static HudSync decode(FriendlyByteBuf buf) {
-            return new HudSync(buf.readBoolean(), buf.readByte(), buf.readBoolean());
+            return new HudSync(buf.readBoolean(), buf.readByte(), buf.readBoolean(), buf.readByte());
         }
     }
 
@@ -140,11 +140,11 @@ public final class BtcfNetwork {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new RespawnSync(kind.ordinal()));
     }
 
-    public static void sendHud(ServerPlayer player, boolean nightmare, int stage, boolean bloodMoon) {
+    public static void sendHud(ServerPlayer player, boolean nightmare, int stage, boolean bloodMoon, int hardmodeDays) {
         if (player.connection == null) {
             return;
         }
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new HudSync(nightmare, stage, bloodMoon));
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new HudSync(nightmare, stage, bloodMoon, hardmodeDays));
     }
 
     public static void sendCancer(ServerPlayer player, boolean on) {

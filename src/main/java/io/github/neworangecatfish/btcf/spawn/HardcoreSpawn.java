@@ -76,8 +76,7 @@ public final class HardcoreSpawn {
         }
         WorldProgressData w = WorldProgressData.get(s);
         if (e.getTo() == Level.NETHER && !w.netherReached) {
-            w.netherReached = true;
-            w.setDirty();
+            HardmodeCountdown.start(s); // a Nether visit with no lit portal on record (e.g. a portal from /setblock) also starts the countdown
         } else if (e.getTo() == Level.END && !w.endReached) {
             w.endReached = true;
             w.setDirty();

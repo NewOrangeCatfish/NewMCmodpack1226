@@ -7,10 +7,11 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * The hardmode begins when a Nether portal is lit in the overworld, not when the player first steps through it (owner,
- * playtest 2, 2026-12-20: "hard mode only starts when you light the portal"). This sets the same world flag the first
- * Nether visit sets ({@link WorldProgressData#netherReached}), so the Nightmare stage, the Blood Moon, the new moon gloom and the
- * M.E.A. level all follow it.
+ * The hardmode countdown starts when a Nether portal is lit in the overworld, not when the player first steps through it
+ * (owner, playtest 2, 2026-12-20: "hard mode only starts when you light the portal"). Since 2026-12-20 later the same day the
+ * hardmode itself begins {@code hardmode-warning-days} (3) days after that, see {@link HardmodeCountdown}; it then sets
+ * {@link WorldProgressData#netherReached}, so the Nightmare stage, the Blood Moon, the new moon gloom and the M.E.A. level
+ * follow it.
  */
 @Mod.EventBusSubscriber(modid = io.github.neworangecatfish.btcf.BtcfInfo.MOD_ID)
 public final class PortalLit {
@@ -21,10 +22,6 @@ public final class PortalLit {
         if (e.isCanceled() || !(e.getLevel() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) {
             return;
         }
-        WorldProgressData w = WorldProgressData.get(level.getServer());
-        if (!w.netherReached) {
-            w.netherReached = true;
-            w.setDirty();
-        }
+        HardmodeCountdown.start(level.getServer());
     }
 }

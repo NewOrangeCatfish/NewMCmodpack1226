@@ -33,6 +33,7 @@ public final class StatusHud {
     private static volatile boolean nightmare;
     private static volatile int stage;
     private static volatile boolean bloodMoon;
+    private static volatile int hardmodeDays;
 
     /** Whether the server this client is on runs Nightmare Mode (synced by the HUD packet, so it works on remote servers). */
     public static boolean nightmareOn() {
@@ -47,6 +48,11 @@ public final class StatusHud {
     /** World stage 0 to 3 as synced by the HUD packet. */
     public static int stage() {
         return stage;
+    }
+
+    /** Days left before the hardmode begins (0 when none), synced by the HUD packet. */
+    public static void setHardmodeDays(int days) {
+        hardmodeDays = days;
     }
 
     public static void setNightmare(boolean on, int st, boolean blood) {
@@ -81,13 +87,18 @@ public final class StatusHud {
         }
         List<String> lines = new ArrayList<>();
         int redLines = 0;
+        String hardmodeLine = io.github.neworangecatfish.btcf.core.hardmode.HardmodeRules.hudLine(hardmodeDays);
+        if (BtcfConfig.showDateTimer() && hardmodeLine != null) {
+            lines.add(hardmodeLine);
+            redLines = 1;
+        }
         if (BtcfConfig.showDateTimer() && mc.level != null) {
             long t = mc.level.getDayTime();
             boolean showBlood = HudText.showBloodMoon(nightmare, stage);
             List<String> date = HudText.dateLines(t, showBlood, bloodMoon && showBlood, BtcfConfig.showRealTimer(),
                     mc.player.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)));
             if (showBlood && date.size() > 0 && date.get(0).startsWith("Blood Moon")) {
-                redLines = 1;
+                redLines++;
             }
             lines.addAll(date);
         }

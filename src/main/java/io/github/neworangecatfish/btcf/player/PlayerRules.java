@@ -88,6 +88,7 @@ public final class PlayerRules {
                 return;
             }
             newD.copySpawnFrom(oldD);
+            newD.copyGuideFrom(oldD);
             if (e.isWasDeath()) {
                 newD.foodAtDeath = oldD.hunger.food();
             } else {
@@ -257,7 +258,8 @@ public final class PlayerRules {
         if (p.tickCount % 100 == 1) {
             BtcfNetwork.sendHud(sp, io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled(),
                     io.github.neworangecatfish.btcf.nightmare.NightmareState.stage().progress(),
-                    io.github.neworangecatfish.btcf.nightmare.NightmareState.bloodMoon());
+                    io.github.neworangecatfish.btcf.nightmare.NightmareState.bloodMoon(),
+                    io.github.neworangecatfish.btcf.spawn.HardmodeCountdown.daysLeft(sp.server));
         }
         if (fatChanged || p.tickCount % 200 == 0) {
             BtcfNetwork.sendFat(sp, now[StatusCategory.FAT.ordinal()]);

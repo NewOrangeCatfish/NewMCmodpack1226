@@ -12,6 +12,10 @@ public class WorldProgressData extends SavedData {
     public boolean endReached;
     /** The Ender Dragon has been killed (Nightmare Mode post-dragon stage). */
     public boolean dragonDefeated;
+    /** Overworld day time at which the hardmode begins, set when the first Nether portal is lit; -1 while no portal was lit. */
+    public long hardmodeAt = -1L;
+    /** Days left that were last announced in chat (so a reload does not repeat a warning); 0 none yet. */
+    public int hardmodeWarned;
 
     public static WorldProgressData load(CompoundTag t) {
         WorldProgressData d = new WorldProgressData();
@@ -19,6 +23,8 @@ public class WorldProgressData extends SavedData {
         d.witherSummoned = t.getBoolean("Wither");
         d.endReached = t.getBoolean("End");
         d.dragonDefeated = t.getBoolean("DragonDefeated");
+        d.hardmodeAt = t.contains("HardmodeAt") ? t.getLong("HardmodeAt") : -1L;
+        d.hardmodeWarned = t.getInt("HardmodeWarned");
         return d;
     }
 
@@ -28,6 +34,8 @@ public class WorldProgressData extends SavedData {
         t.putBoolean("Wither", witherSummoned);
         t.putBoolean("End", endReached);
         t.putBoolean("DragonDefeated", dragonDefeated);
+        t.putLong("HardmodeAt", hardmodeAt);
+        t.putInt("HardmodeWarned", hardmodeWarned);
         return t;
     }
 

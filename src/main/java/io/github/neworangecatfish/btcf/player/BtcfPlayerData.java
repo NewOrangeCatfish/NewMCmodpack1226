@@ -37,6 +37,11 @@ public class BtcfPlayerData implements INBTSerializable<CompoundTag> {
     public int foodAtDeath = -1;
     public boolean spawnInitDone;
 
+    /** The book in the guide slot (left of the inventory). It is not part of the inventory, so a death does not drop it. */
+    public net.minecraft.world.item.ItemStack guideBook = net.minecraft.world.item.ItemStack.EMPTY;
+    /** The starter guide was handed out once (so a player who removes it does not get another at every login). */
+    public boolean guideGiven;
+
     @Nullable
     public static BtcfPlayerData get(Player player) {
         return player.getCapability(CAP).resolve().orElse(null);
@@ -61,6 +66,10 @@ public class BtcfPlayerData implements INBTSerializable<CompoundTag> {
         t.putDouble("SpawnZ", spawnZ);
         t.putInt("FoodAtDeath", foodAtDeath);
         t.putBoolean("SpawnInitDone", spawnInitDone);
+        t.putBoolean("GuideGiven", guideGiven);
+        if (!guideBook.isEmpty()) {
+            t.put("GuideBook", guideBook.save(new CompoundTag()));
+        }
         return t;
     }
 
@@ -78,6 +87,8 @@ public class BtcfPlayerData implements INBTSerializable<CompoundTag> {
         spawnZ = t.getDouble("SpawnZ");
         foodAtDeath = t.contains("FoodAtDeath") ? t.getInt("FoodAtDeath") : -1;
         spawnInitDone = t.getBoolean("SpawnInitDone");
+        guideGiven = t.getBoolean("GuideGiven");
+        guideBook = t.contains("GuideBook") ? net.minecraft.world.item.ItemStack.of(t.getCompound("GuideBook")) : net.minecraft.world.item.ItemStack.EMPTY;
     }
 
     /** Copies everything that must survive a death. */
@@ -89,6 +100,12 @@ public class BtcfPlayerData implements INBTSerializable<CompoundTag> {
         spawnY = o.spawnY;
         spawnZ = o.spawnZ;
         spawnInitDone = o.spawnInitDone;
+    }
+
+    /** Copies the guide slot and the "given" flag. Runs on every clone, death included: the guide book is never lost. */
+    public void copyGuideFrom(BtcfPlayerData o) {
+        guideBook = o.guideBook.copy();
+        guideGiven = o.guideGiven;
     }
 
     /** Copies hunger and gloom (used when the player is cloned without dying). */
