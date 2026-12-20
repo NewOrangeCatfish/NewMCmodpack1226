@@ -332,6 +332,10 @@ public final class NightmareEvents {
                 ? SkeletonVariants.assign((net.minecraft.world.entity.monster.Skeleton) mob, NightmareState.stage().progress(), NightmareState.bloodMoon())
                 : SkeletonVariant.NONE;
         NightmareMobs.apply(mob, NightmareState.stage().progress(), NightmareState.bloodMoon());
+        if (mob.getType() == EntityType.ZOMBIE && mob instanceof net.minecraft.world.entity.monster.Zombie baby
+                && io.github.neworangecatfish.btcf.core.nightmare.ToggleRules.babyZombie(NightmareState.moreVariants(), mob.getRandom().nextInt(32))) {
+            baby.setBaby(true);
+        }
         if (variant != SkeletonVariant.NONE) {
             SkeletonVariants.applyStats((net.minecraft.world.entity.monster.Skeleton) mob, variant, NightmareState.stage().progress());
         }

@@ -49,6 +49,10 @@ public final class NightmareToggles {
         return NightmareState.enabled() && (forceSquids != null ? forceSquids : BtcfConfig.nightmareBuffedSquids());
     }
 
+    public static boolean fastVillagers() {
+        return NightmareState.enabled() && BtcfConfig.nightmareFastVillagers();
+    }
+
     public static boolean magicMonsters() {
         return NightmareState.enabled() && (forceMagic != null ? forceMagic : BtcfConfig.nightmareMagicMonsters());
     }
