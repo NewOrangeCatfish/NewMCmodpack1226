@@ -1403,4 +1403,15 @@ public class NightmareGameTests {
         }
         helper.succeed();
     }
+
+    /** Under Nightmare a mooshroom has 30 health (set directly, so no global switch is forced in the shared test world). */
+    @GameTest(template = "empty", batch = "nightmareMooshroom")
+    public static void nightmareGivesMooshroomsThirtyHealth(GameTestHelper helper) {
+        net.minecraft.world.entity.animal.MushroomCow cow = helper.spawnWithNoFreeWill(EntityType.MOOSHROOM, new BlockPos(2, 2, 2));
+        helper.assertTrue(cow.getMaxHealth() == 10.0F, "a plain mooshroom has 10 health, was " + cow.getMaxHealth());
+        helper.assertTrue(NightmareMobs.apply(cow, 0, false), "the Nightmare scaling knows mooshrooms");
+        helper.assertTrue(cow.getMaxHealth() == 30.0F && cow.getHealth() == 30.0F, "now 30, was " + cow.getMaxHealth() + " / " + cow.getHealth());
+        cow.discard();
+        helper.succeed();
+    }
 }

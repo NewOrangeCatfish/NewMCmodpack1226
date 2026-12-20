@@ -58,4 +58,9 @@ public final class ToggleRules {
     public static boolean babyZombie(boolean moreVariants, int roll32) {
         return moreVariants && roll32 == 0;
     }
+
+    /** Whether a bucket gets milk out of a mooshroom: only without Nightmare Mode (a cow gives milk either way). */
+    public static boolean mooshroomMilkable(boolean nightmare) {
+        return !nightmare;
+    }
 }

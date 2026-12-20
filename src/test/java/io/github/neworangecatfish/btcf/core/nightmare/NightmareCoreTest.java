@@ -134,6 +134,9 @@ class NightmareCoreTest {
         assertEquals(9, MobScaling.undergroundWitherOdds(1));
         assertEquals(3, MobScaling.undergroundWitherOdds(3));
         assertEquals(30.0, MobScaling.UNDERGROUND_WITHER_MAX_Y);
+        assertTrue(ToggleRules.mooshroomMilkable(false));
+        assertFalse(ToggleRules.mooshroomMilkable(true));
+        assertEquals(30.0, MobScaling.MOOSHROOM_HEALTH);
         assertTrue(MobScaling.bloodMoonNetherSkeletonIsFire(0));
         assertFalse(MobScaling.bloodMoonNetherSkeletonIsFire(3));
     }

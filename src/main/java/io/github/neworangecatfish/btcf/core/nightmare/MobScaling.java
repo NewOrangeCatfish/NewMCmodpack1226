@@ -177,6 +177,9 @@ public final class MobScaling {
         return roll4 == 0;
     }
 
+    /** Mooshrooms have 30 health under Nightmare Mode (a cow has 10). */
+    public static final double MOOSHROOM_HEALTH = 30.0;
+
     public static double witchHealth(int p, boolean bloodMoon) {
         return (20.0 + p * 4) * (bloodMoon ? 1.5 : 1.0);
     }
