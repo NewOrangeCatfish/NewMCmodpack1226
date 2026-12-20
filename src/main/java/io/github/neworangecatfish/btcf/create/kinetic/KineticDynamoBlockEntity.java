@@ -4,6 +4,7 @@ import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import io.github.neworangecatfish.btcf.create.CreateConfig;
 import io.github.neworangecatfish.btcf.create.CreateNumbers;
+import io.github.neworangecatfish.btcf.create.DynamoWorldCap;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -29,8 +30,6 @@ public class KineticDynamoBlockEntity extends KineticBlockEntity {
     private int energy;
     /** Fraction of an FE not yet handed to the buffer (the rate is rarely a whole number). */
     private double carry;
-    /** Dynamos on this block's Create network, counted every 20 ticks ({@link CreateNumbers#dynamoNetworkShare}). */
-    private int networkDynamos = 1;
     private final IEnergyStorage storage = new OutputOnly();
     private final LazyOptional<IEnergyStorage> storageCap = LazyOptional.of(() -> storage);
 
@@ -48,7 +47,7 @@ public class KineticDynamoBlockEntity extends KineticBlockEntity {
 
     /** FE a tick at the current speed (0 when stopped or overstressed). */
     public double fePerTick() {
-        return CreateNumbers.dynamoFePerTick(getSpeed(), CreateConfig.dynamoEfficiencyPercent()) * CreateNumbers.dynamoNetworkShare(networkDynamos);
+        return CreateNumbers.dynamoFePerTick(getSpeed(), CreateConfig.dynamoEfficiencyPercent()) * DynamoWorldCap.share();
     }
 
     @Override
@@ -58,9 +57,7 @@ public class KineticDynamoBlockEntity extends KineticBlockEntity {
         if (level == null || level.isClientSide) {
             return;
         }
-        if (level.getGameTime() % 20 == (worldPosition.asLong() & 15)) {
-            networkDynamos = countNetworkDynamos();
-        }
+        DynamoWorldCap.update(this, getSpeed() != 0 && !isRemoved());
         double rate = fePerTick();
         if (rate > 0) {
             carry += rate;
@@ -73,20 +70,6 @@ public class KineticDynamoBlockEntity extends KineticBlockEntity {
         if (energy > 0) {
             push(level);
         }
-    }
-
-    private int countNetworkDynamos() {
-        if (!hasNetwork()) {
-            return 1;
-        }
-        var network = getOrCreateNetwork();
-        int n = 0;
-        for (KineticBlockEntity member : network.members.keySet()) {
-            if (member instanceof KineticDynamoBlockEntity) {
-                n++;
-            }
-        }
-        return Math.max(1, n);
     }
 
     private void push(Level level) {
@@ -143,6 +126,7 @@ public class KineticDynamoBlockEntity extends KineticBlockEntity {
     @Override
     public void invalidateCaps() {
         super.invalidateCaps();
+        DynamoWorldCap.remove(this); // Forge calls this on removal and on chunk unload, so a gone dynamo leaves the world count
         storageCap.invalidate();
     }
 

@@ -8,11 +8,11 @@ import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
-/** No hostile mob spawns on its own inside the ward of a lit Gloom Lamp, Blood Moon included. */
+/** No hostile mob spawns on its own in the 3x3x3 block cube around a lit Gloom Lamp, Blood Moon included. The wide ward only stops gloom. */
 public final class GloomLampEvents {
     @SubscribeEvent
     public void onPositionCheck(MobSpawnEvent.PositionCheck event) {
-        if (blocked(event.getEntity(), event.getSpawnType()) && GloomLampWards.covers(event.getLevel().getLevel(), event.getX(), event.getY(), event.getZ())) {
+        if (blocked(event.getEntity(), event.getSpawnType()) && GloomLampWards.blocksSpawns(event.getLevel().getLevel(), event.getX(), event.getY(), event.getZ())) {
             event.setResult(Event.Result.DENY);
         }
     }

@@ -98,13 +98,17 @@ class V2:
     def tinkers_core(self):
         mod, T = "tconstruct", "tconstruct"
         want = "Tinkers' tables"
-        # --- no smeltery controller, tanks or foundry: just the crafting recipes go, blocks stay registered
-        for rid in ("smeltery/casting/seared/smeltery_controller", "smeltery/seared/fuel_tank", "smeltery/seared/ingot_tank",
-                    "smeltery/seared/seared_casting_tank", "smeltery/casting/scorched/foundry_controller",
-                    "smeltery/scorched/fuel_tank", "smeltery/scorched/ingot_tank", "smeltery/scorched/proxy_tank"):
+        # --- the big (seared) smeltery may be built (owner 2026-12-20); only the Nether foundry and its tanks stay uncraftable
+        for rid in ("smeltery/casting/scorched/foundry_controller", "smeltery/scorched/fuel_tank", "smeltery/scorched/ingot_tank",
+                    "smeltery/scorched/proxy_tank"):
             if self.have_scan(T) and self.original(T, f"recipes/{rid}.json") is None:
                 self.problems.append(f"tconstruct:{rid}: no such recipe in the mod jar")
             self.disable(self.main, f"tconstruct:{rid}", mod, "T1", "Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only.")
+        # --- lava is a worse fuel, so the big smeltery costs more lava and heats a little slower (owner 2026-12-20)
+        self.recipe(self.main, "tconstruct:smeltery/melting/fuel/lava",
+                    {"type": "tconstruct:melting_fuel", "duration": 60, "fluid": {"amount": 50, "fluid": "minecraft:lava"}, "rate": 8, "temperature": 1000},
+                    mod, "T1", "replace",
+                    "Lava is a worse fuel (duration 60 instead of 100, heating rate 8 instead of 10), so the big smeltery can be built but burns about 1.7 times the lava and heats a little slower.")
         # --- melter: needs the iron ingot, so it opens with the iron pickaxe
         o = self.original(T, "recipes/smeltery/seared/melter.json")
         if o is not None:

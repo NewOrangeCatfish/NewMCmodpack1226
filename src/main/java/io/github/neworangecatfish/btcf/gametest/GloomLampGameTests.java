@@ -87,7 +87,8 @@ public class GloomLampGameTests {
     public static void litLampDeniesOnlyHostileNaturalSpawnsInsideTheWard(GameTestHelper h) {
         place(h, 3000);
         h.runAfterDelay(4, () -> {
-            BlockPos near = new BlockPos(7, 1, 2);
+            BlockPos near = new BlockPos(3, 1, 2); // next to the lamp: inside the 3x3 spawn block
+            h.assertTrue(check(h, EntityType.ZOMBIE, new BlockPos(7, 1, 2), MobSpawnType.NATURAL) != Event.Result.DENY, "5 blocks out is inside the gloom ward but spawns are allowed");
             h.assertTrue(check(h, EntityType.ZOMBIE, near, MobSpawnType.NATURAL) == Event.Result.DENY, "zombie natural spawn inside the ward is denied");
             h.assertTrue(check(h, EntityType.CREEPER, near, MobSpawnType.CHUNK_GENERATION) == Event.Result.DENY, "creeper at chunk generation is denied");
             h.assertTrue(check(h, EntityType.COW, near, MobSpawnType.NATURAL) != Event.Result.DENY, "a cow is not hostile");
@@ -101,8 +102,8 @@ public class GloomLampGameTests {
     public static void spawnsOutsideTheWardAreUntouched(GameTestHelper h) {
         place(h, 3000);
         h.runAfterDelay(4, () -> {
-            h.assertTrue(check(h, EntityType.ZOMBIE, new BlockPos(5, 1, 2), MobSpawnType.NATURAL) == Event.Result.DENY, "inside is denied");
-            h.assertTrue(check(h, EntityType.ZOMBIE, new BlockPos(2, 1, 80), MobSpawnType.NATURAL) != Event.Result.DENY, "80 blocks away nothing changes");
+            h.assertTrue(check(h, EntityType.ZOMBIE, new BlockPos(3, 1, 2), MobSpawnType.NATURAL) == Event.Result.DENY, "inside is denied");
+            h.assertTrue(check(h, EntityType.ZOMBIE, new BlockPos(2, 80, 2), MobSpawnType.NATURAL) != Event.Result.DENY, "80 blocks above nothing changes");
             h.setBlock(LAMP, net.minecraft.world.level.block.Blocks.AIR);
             h.succeed();
         });
@@ -112,7 +113,7 @@ public class GloomLampGameTests {
     public static void darkLampDeniesNothing(GameTestHelper h) {
         place(h, 0);
         h.runAfterDelay(4, () -> {
-            h.assertTrue(check(h, EntityType.ZOMBIE, new BlockPos(5, 1, 2), MobSpawnType.NATURAL) != Event.Result.DENY, "an unpowered lamp has no ward");
+            h.assertTrue(check(h, EntityType.ZOMBIE, new BlockPos(3, 1, 2), MobSpawnType.NATURAL) != Event.Result.DENY, "an unpowered lamp has no ward");
             h.setBlock(LAMP, net.minecraft.world.level.block.Blocks.AIR);
             h.succeed();
         });
@@ -131,6 +132,7 @@ public class GloomLampGameTests {
         h.runAfterDelay(4, () -> {
             BlockPos abs = h.absolutePos(LAMP);
             h.assertTrue(GloomLampWards.covers(h.getLevel(), abs.getX() + 40.5, abs.getY(), abs.getZ() + 0.5), "40 blocks is inside the 48 ward");
+            h.assertTrue(check(h, EntityType.ZOMBIE, new BlockPos(30, 1, 2), MobSpawnType.NATURAL) != Event.Result.DENY, "upgrades do not widen the spawn block");
             be.dropUpgrades();
             h.assertTrue(be.speedUpgrades() == 0 && be.energyUpgrades() == 0, "upgrades handed back");
             h.setBlock(LAMP, net.minecraft.world.level.block.Blocks.AIR);

@@ -11,6 +11,11 @@ public final class GloomLampRules {
     public static final int BASE_RADIUS = 16;
     public static final int RADIUS_PER_SPEED_UPGRADE = 8;
     public static final int MAX_UPGRADES = 4;
+    /**
+     * Hostile spawns are blocked only this many blocks out from the lamp's block in every direction (1 = a 3x3x3 cube), whatever the
+     * speed upgrades. The wide ward (gloom) still lets mobs spawn nearby, so the area stays dangerous. Owner call 2026-12-20.
+     */
+    public static final int SPAWN_BLOCK_REACH = 1;
     /** Forge Energy a tick by day (light and ward on), and at night or in the Nether and End (the ward works harder). */
     public static final int DRAW_DAY = 4;
     public static final int DRAW_NIGHT = 12;
@@ -32,6 +37,11 @@ public final class GloomLampRules {
     public static int draw(boolean strained, int energyUpgrades) {
         double base = strained ? DRAW_NIGHT : DRAW_DAY;
         return Math.max(1, (int) Math.ceil(base * Math.pow(ENERGY_UPGRADE_FACTOR, clampUpgrades(energyUpgrades))));
+    }
+
+    /** True when a spawn at block offset (dx, dy, dz) from the lamp is inside the small spawn-block cube. */
+    public static boolean blocksSpawnAt(int dx, int dy, int dz) {
+        return Math.abs(dx) <= SPAWN_BLOCK_REACH && Math.abs(dy) <= SPAWN_BLOCK_REACH && Math.abs(dz) <= SPAWN_BLOCK_REACH;
     }
 
     /** True when (x, y, z) lies inside the sphere of the given radius around the lamp. */

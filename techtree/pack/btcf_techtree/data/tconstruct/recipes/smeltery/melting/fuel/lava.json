@@ -1,0 +1,16 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "tconstruct:melting_fuel",
+ "duration": 60,
+ "fluid": {
+  "amount": 50,
+  "fluid": "minecraft:lava"
+ },
+ "rate": 8,
+ "temperature": 1000
+}

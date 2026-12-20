@@ -98,6 +98,19 @@ class TechTreePackTest {
     }
 
     @Test
+    void bigSmelteryIsCraftableAndLavaIsAWorseFuel() throws IOException {
+        String rec = "data/tconstruct/recipes/smeltery/";
+        for (String gone : new String[] {"casting/seared/smeltery_controller", "seared/fuel_tank", "seared/ingot_tank", "seared/seared_casting_tank"}) {
+            assertFalse(Files.exists(PACK.resolve(rec + gone + ".json")), gone + " must not be disabled any more");
+        }
+        assertTrue(Files.exists(PACK.resolve(rec + "casting/scorched/foundry_controller.json")), "the Nether foundry stays disabled");
+        var lava = com.google.gson.JsonParser.parseString(Files.readString(PACK.resolve(rec + "melting/fuel/lava.json"))).getAsJsonObject();
+        assertEquals(60, lava.get("duration").getAsInt());
+        assertEquals(8, lava.get("rate").getAsInt());
+        assertEquals(50, lava.getAsJsonObject("fluid").get("amount").getAsInt());
+    }
+
+    @Test
     void everyModHasGatesAndAdvancements() throws IOException {
         for (String mod : MODS) {
             long adv = files("data/btcf_techtree/advancements/" + mod).size();

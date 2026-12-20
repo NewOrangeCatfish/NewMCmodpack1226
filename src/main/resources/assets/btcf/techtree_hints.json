@@ -1,0 +1,99 @@
+{
+  "btcf:gloom_lamp": {
+    "era": "T3",
+    "needs": []
+  },
+  "create:andesite_alloy": {
+    "era": "T1",
+    "needs": [
+      "btcf:gear"
+    ]
+  },
+  "create:electron_tube": {
+    "era": "T2",
+    "needs": [
+      "btcf:hellfire_dust"
+    ]
+  },
+  "create:mechanical_arm": {
+    "era": "T5",
+    "needs": [
+      "btcf:soulforged_steel_ingot"
+    ]
+  },
+  "create:steam_engine": {
+    "era": "T2",
+    "needs": [
+      "btcf:hibachi"
+    ]
+  },
+  "create:stock_ticker": {
+    "era": "T4",
+    "needs": [
+      "minecraft:ender_eye"
+    ]
+  },
+  "iceandfire:dragonsteel_fire_ingot": {
+    "era": "T5",
+    "needs": []
+  },
+  "iceandfire:dragonsteel_ice_ingot": {
+    "era": "T5",
+    "needs": []
+  },
+  "iceandfire:dragonsteel_lightning_ingot": {
+    "era": "T5",
+    "needs": []
+  },
+  "iceandfire:summoning_crystal_fire": {
+    "era": "T5",
+    "needs": [
+      "minecraft:dragon_breath",
+      "minecraft:ender_pearl"
+    ]
+  },
+  "iceandfire:summoning_crystal_ice": {
+    "era": "T5",
+    "needs": [
+      "minecraft:dragon_breath",
+      "minecraft:ender_pearl"
+    ]
+  },
+  "iceandfire:summoning_crystal_lightning": {
+    "era": "T5",
+    "needs": [
+      "minecraft:dragon_breath",
+      "minecraft:ender_pearl"
+    ]
+  },
+  "mekanism:elite_tier_installer": {
+    "era": "T4",
+    "needs": [
+      "minecraft:ender_eye"
+    ]
+  },
+  "mekanism:metallurgic_infuser": {
+    "era": "T3",
+    "needs": [
+      "btcf:energy_core_blueprint"
+    ]
+  },
+  "mekanism:teleportation_core": {
+    "era": "T4",
+    "needs": [
+      "minecraft:ender_eye"
+    ]
+  },
+  "mekanism:ultimate_control_circuit": {
+    "era": "T5",
+    "needs": [
+      "minecraft:dragon_breath"
+    ]
+  },
+  "mekanism:ultimate_tier_installer": {
+    "era": "T5",
+    "needs": [
+      "minecraft:dragon_breath"
+    ]
+  }
+}

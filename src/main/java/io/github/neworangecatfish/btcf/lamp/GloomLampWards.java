@@ -52,6 +52,26 @@ public final class GloomLampWards {
         return false;
     }
 
+    /** True when a lit lamp is next to this spot (3x3x3 cube): the only place natural hostile spawns are denied. */
+    public static boolean blocksSpawns(Level level, double x, double y, double z) {
+        if (level.isClientSide) {
+            return false;
+        }
+        Map<BlockPos, Integer> m = lamps(level, false);
+        if (m == null || m.isEmpty()) {
+            return false;
+        }
+        int bx = (int) Math.floor(x);
+        int by = (int) Math.floor(y);
+        int bz = (int) Math.floor(z);
+        for (BlockPos p : m.keySet()) {
+            if (GloomLampRules.blocksSpawnAt(bx - p.getX(), by - p.getY(), bz - p.getZ())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static boolean covers(Level level, BlockPos pos) {
         return covers(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
     }
