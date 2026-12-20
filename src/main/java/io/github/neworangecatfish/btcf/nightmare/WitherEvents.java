@@ -90,7 +90,7 @@ public final class WitherEvents {
         e.setAmount(damage);
         var data = w.getPersistentData();
         data.putInt(TIMER, WitherRules.hurt(data.getInt(TIMER), damage));
-        if (WitherRules.shouldRevive(damage, w.getHealth(), revived(w))) {
+        if (!NightmareToggles.cancer() && WitherRules.shouldRevive(damage, w.getHealth(), revived(w))) {
             w.setHealth(WitherRules.REVIVE_HEALTH);
             data.putBoolean(REVIVED, true);
             Player p = level.getNearestPlayer(w, 20.0D);

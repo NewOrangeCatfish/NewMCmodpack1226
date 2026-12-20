@@ -11,6 +11,15 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class PlayerExhaustionMixin {
     @ModifyVariable(method = "causeFoodExhaustion", at = @At("HEAD"), argsOnly = true)
     private float btcf$armorHungerCost(float amount) {
-        return amount * ArmorWeightRules.exhaustionMultiplier((Player) (Object) this);
+        Player self = (Player) (Object) this;
+        float scaled = amount * ArmorWeightRules.exhaustionMultiplier(self);
+        if (io.github.neworangecatfish.btcf.nightmare.NightmareToggles.nite() && !self.level().isClientSide) {
+            // challenge NITE: exhaustion is paid in proportion to the (smaller) food pool
+            var data = io.github.neworangecatfish.btcf.player.BtcfPlayerData.get(self);
+            if (data != null) {
+                scaled *= io.github.neworangecatfish.btcf.core.nightmare.NiteRules.exhaustionScale(data.hunger.cap());
+            }
+        }
+        return scaled;
     }
 }

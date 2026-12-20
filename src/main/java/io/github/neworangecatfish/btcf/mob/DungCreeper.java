@@ -36,7 +36,9 @@ public class DungCreeper extends NightmareCreeper {
         if (dung == null || level().isClientSide) {
             return;
         }
-        for (int i = 0; i < 4; i++) {
+        int pieces = io.github.neworangecatfish.btcf.nightmare.NightmareToggles.cancer()
+                ? io.github.neworangecatfish.btcf.core.nightmare.CancerRules.DUNG_PIECES : 4;
+        for (int i = 0; i < pieces; i++) {
             double theta = random.nextDouble() * 2 * Math.PI;
             double phi = random.nextDouble() * Math.PI;
             double radius = 0.5 + random.nextDouble() * 0.5;

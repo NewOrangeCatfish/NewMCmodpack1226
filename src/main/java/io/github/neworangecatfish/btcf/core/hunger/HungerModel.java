@@ -23,6 +23,8 @@ public final class HungerModel {
     public static final float TIME_EXHAUSTION_AMOUNT = 0.5f;
 
     private int food = MAX_FOOD;
+    /** Most food the player can hold: 60, or less under the challenge NITE (see NiteRules). */
+    private int cap = MAX_FOOD;
     private float saturation;
     private float exhaustion;
     private int regenTimer;
@@ -55,7 +57,19 @@ public final class HungerModel {
     }
 
     public void setFood(int food) {
-        this.food = Math.max(0, Math.min(MAX_FOOD, food));
+        this.food = Math.max(0, Math.min(cap, food));
+    }
+
+    public int cap() {
+        return cap;
+    }
+
+    /** Changes the most food the player can hold (0 to 60); food above the new cap is cut off. */
+    public void setCap(int cap) {
+        this.cap = Math.max(1, Math.min(MAX_FOOD, cap));
+        if (food > this.cap) {
+            food = this.cap;
+        }
     }
 
     public void setSaturation(float s) {
@@ -88,7 +102,7 @@ public final class HungerModel {
     }
 
     public boolean needsFood() {
-        return food < MAX_FOOD;
+        return food < cap;
     }
 
     /**
@@ -102,15 +116,21 @@ public final class HungerModel {
             return;
         }
         int before = food;
-        food = Math.min(points + food, MAX_FOOD);
+        food = Math.min(points + food, cap);
         int excess = points - (food - before);
         if (excess > 0) {
             saturation = Math.min(saturation + excess * itemSaturation / SATURATION_DIVISOR, MAX_SATURATION);
         }
     }
 
-    /** Vanilla-scale shanks for the HUD and the vanilla packets: food / 3 rounded up. */
+    /**
+     * Vanilla-scale shanks for the HUD and the vanilla packets: food / 3 rounded up. With a lower cap (NITE) the scale stretches so a
+     * full pool still fills the bar: food * 60 / cap / 3.
+     */
     public int vanillaFoodLevel() {
+        if (cap < MAX_FOOD) {
+            return (food * (MAX_FOOD / POINTS_PER_SHANK) + cap - 1) / cap;
+        }
         return (food + POINTS_PER_SHANK - 1) / POINTS_PER_SHANK;
     }
 
@@ -140,7 +160,8 @@ public final class HungerModel {
         float heal = 0f;
         float damage = 0f;
         boolean hurt = in.health() > 0f && in.health() < in.maxHealth();
-        if (in.naturalRegen() && food > REGEN_MIN_FOOD_EXCLUSIVE && hurt) {
+        int regenMin = cap >= MAX_FOOD ? REGEN_MIN_FOOD_EXCLUSIVE : REGEN_MIN_FOOD_EXCLUSIVE * cap / MAX_FOOD;
+        if (in.naturalRegen() && food > regenMin && hurt) {
             int delay = (int) (REGEN_BASE_DELAY * in.regenDelayMultiplier());
             if (++regenTimer >= delay) {
                 heal = 1f;
