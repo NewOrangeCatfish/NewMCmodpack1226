@@ -68,6 +68,11 @@ public final class EndFightController {
     private static io.github.neworangecatfish.btcf.core.endfight.AttackScheduler scheduler =
             new io.github.neworangecatfish.btcf.core.endfight.AttackScheduler(b -> java.util.concurrent.ThreadLocalRandom.current().nextInt(b));
     private static final Map<Element, ServerBossEvent> BARS = new EnumMap<>(Element.class);
+    /** Steps in a row for which an element had no tracked dragon (a spawn that did not take is retried). */
+    private static final Map<Element, Integer> MISSING = new EnumMap<>(Element.class);
+    private static int emperorMissing;
+    /** Tests switch the extra crystal towers off so that they do not build pillars in the shared End. */
+    private static volatile boolean towersEnabled = true;
 
     private EndFightController() {}
 
@@ -93,6 +98,19 @@ public final class EndFightController {
 
     public static void forceEnabled(Boolean v) {
         forcedEnabled = v;
+    }
+
+    public static void enableTowers(boolean v) {
+        towersEnabled = v;
+    }
+
+    /** The boss bars belong to one server run: a world left and another joined in the same game must not reuse them. */
+    @SubscribeEvent
+    public static void onServerStopped(net.minecraftforge.event.server.ServerStoppedEvent e) {
+        BARS.values().forEach(ServerBossEvent::removeAllPlayers);
+        BARS.clear();
+        MISSING.clear();
+        emperorMissing = 0;
     }
 
     /** Tests replace the dragons by cheap stand-in entities. */
@@ -171,6 +189,10 @@ public final class EndFightController {
         data.dragons().remove(el);
         removeBar(el);
         data.setDirty();
+        if (io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()) {
+            // Nightmare Mode: a dragon's death turns the Endermen around it into Shadow Zombies ("Ender zombies"), and none spawn after it.
+            io.github.neworangecatfish.btcf.nightmare.EndRules.convertEndermen(level, dead.position());
+        }
         if (c != null) {
             run(level, data, c, List.of());
         }
@@ -208,7 +230,38 @@ public final class EndFightController {
         }
         EndFightData data = EndFightData.get(level.getServer());
         if (!e.getEntity().getUUID().equals(data.dragons().get(el))) {
-            e.setCanceled(true);
+            if (adoptable(data, el) && e.getEntity().isAlive()) {
+                data.dragons().put(el, e.getEntity().getUUID());
+                data.setDirty();
+            } else {
+                e.setCanceled(true);
+            }
+        }
+    }
+
+    /** A trial dragon of this element is wanted: the trial runs, the element is alive and nothing is tracked for it. */
+    private static boolean adoptable(EndFightData data, Element el) {
+        return data.machine().phase() == EndFightPhase.ELEMENTAL && !data.machine().isDead(el) && !data.dragons().containsKey(el);
+    }
+
+    /**
+     * A dragon added into a chunk that does not tick yet is hidden from {@code getEntity} for a while (ran: the first trial
+     * of a player who just arrived through the portal had dragons nobody tracked: no boss bars, no kills counted, no Ender
+     * Dragon). So a freshly added trial dragon is tracked by its join event, not by a lookup.
+     */
+    @SubscribeEvent
+    public static void onFreshJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
+        if (e.getLevel().isClientSide() || e.loadedFromDisk() || !(e.getLevel() instanceof ServerLevel level) || level.getServer() == null) {
+            return;
+        }
+        Element el = elementOf(e.getEntity());
+        if (el == null) {
+            return;
+        }
+        EndFightData data = EndFightData.get(level.getServer());
+        if (adoptable(data, el)) {
+            data.dragons().put(el, e.getEntity().getUUID());
+            data.setDirty();
         }
     }
 
@@ -247,9 +300,16 @@ public final class EndFightController {
         for (Command c : commands) {
             run(end, data, c, players);
         }
+        if (!players.isEmpty() && data.machine().phase() != EndFightPhase.DONE) {
+            ensureTowers(end, data);
+        }
         if (available && data.machine().phase() == EndFightPhase.ELEMENTAL) {
+            adoptOrRespawn(end, data, players);
+            reapDead(end, data);
             drive(end, data, players);
             attacks(end, data, players);
+        } else if (data.machine().phase() == EndFightPhase.EMPEROR && !players.isEmpty()) {
+            keepEmperor(end, players);
         } else if (ElementalAttacks.pendingCount() > 0) {
             ElementalAttacks.clear();
         }
@@ -277,7 +337,8 @@ public final class EndFightController {
             }
             case RELEASE_EMPEROR -> {
                 tell(end, "btcf.endfight.emperor");
-                spawnExtraCrystals(end, BtcfConfig.endfightExtraCrystals());
+                ensureTowers(end, EndFightData.get(end.getServer()));
+                EndFightGate.releaseEmperor(end);
             }
             case RESET_TRIAL -> {
                 for (Element el : Element.values()) {
@@ -456,33 +517,118 @@ public final class EndFightController {
         }
     }
 
-    /** Nightmare Mode's End has about 20 crystals at random heights, not only the 10 on the pillars (docs/NIGHTMARE_DATA.md). */
-    public static int spawnExtraCrystals(ServerLevel end, int count) {
+    /** Crystal towers are wanted: the fight is on or Nightmare rules are (the towers help the dragons and the players). */
+    private static boolean wantsTowers() {
+        return towersEnabled && BtcfConfig.endfightExtraCrystals() > 0
+                && (available() || BtcfConfig.endfightEmperorRules() || io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled());
+    }
+
+    /**
+     * Nightmare Mode's End has about 20 crystals at random heights, each on its own tower (docs/NIGHTMARE_DATA.md). Once
+     * a player is in the End, {@code endfight.extra-crystals} obsidian towers with a crystal on top are added to the 10
+     * vanilla ones, two per step so that no tick pays for all of them.
+     */
+    private static void ensureTowers(ServerLevel end, EndFightData data) {
+        int target = BtcfConfig.endfightExtraCrystals();
+        if (!wantsTowers() || data.towersPlaced() >= target) {
+            return;
+        }
+        int n = EndTowers.place(end, Math.min(2, target - data.towersPlaced())).size();
+        if (n > 0) {
+            data.setTowersPlaced(data.towersPlaced() + n);
+        }
+    }
+
+    /** Public for the operator command: places the towers now, all at once. */
+    public static int placeAllTowers(ServerLevel end) {
+        EndFightData data = EndFightData.get(end.getServer());
+        int target = BtcfConfig.endfightExtraCrystals();
         int placed = 0;
-        for (int attempt = 0; attempt < count * 12 && placed < count; attempt++) {
-            double a = end.random.nextDouble() * Math.PI * 2;
-            double r = 15 + end.random.nextDouble() * 85;
-            net.minecraft.core.BlockPos pos = net.minecraft.core.BlockPos.containing(Math.cos(a) * r, 70 + end.random.nextInt(31), Math.sin(a) * r);
-            if (!end.isPositionEntityTicking(pos) || !end.getBlockState(pos).isAir()) {
-                continue;
-            }
-            var crystal = EntityType.END_CRYSTAL.create(end);
-            if (crystal == null) {
-                return placed;
-            }
-            crystal.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0, 0);
-            crystal.setShowBottom(false);
-            if (end.addFreshEntity(crystal)) {
-                placed++;
+        for (int i = 0; i < 6 && data.towersPlaced() < target; i++) {
+            int n = EndTowers.place(end, target - data.towersPlaced()).size();
+            data.setTowersPlaced(data.towersPlaced() + n);
+            placed += n;
+            if (n == 0) {
+                break;
             }
         }
         return placed;
+    }
+
+    /**
+     * While the trial runs: a dragon that exists but is not tracked is taken over; an element with no dragon for three
+     * steps in a row is spawned again (the first spawn can fail when its chunk is not ready).
+     */
+    private static void adoptOrRespawn(ServerLevel end, EndFightData data, List<? extends Player> players) {
+        if (players.isEmpty()) {
+            return;
+        }
+        for (Element el : Element.values()) {
+            if (data.machine().isDead(el)) {
+                MISSING.remove(el);
+                continue;
+            }
+            if (data.dragons().containsKey(el)) {
+                MISSING.remove(el);
+                continue;
+            }
+            Entity found = null;
+            for (Entity e : end.getAllEntities()) {
+                if (elementOf(e) == el && e.isAlive()) {
+                    found = e;
+                    break;
+                }
+            }
+            if (found != null) {
+                data.dragons().put(el, found.getUUID());
+                data.setDirty();
+                MISSING.remove(el);
+                continue;
+            }
+            int n = MISSING.merge(el, 1, Integer::sum);
+            if (n >= 3) {
+                MISSING.remove(el);
+                Entity spawned = spawn(end, el, players.size(), centerOf(players));
+                if (spawned != null) {
+                    data.dragons().put(el, spawned.getUUID());
+                    data.setDirty();
+                }
+            }
+        }
+    }
+
+    /** A tracked dragon that is still in the level but dead (a corpse, or a death event nobody saw) counts as killed. */
+    private static void reapDead(ServerLevel end, EndFightData data) {
+        for (Element el : Element.values()) {
+            UUID id = data.dragons().get(el);
+            Entity e = id == null ? null : end.getEntity(id);
+            if (e instanceof LivingEntity l && (!l.isAlive() || l.getHealth() <= 0)) {
+                registerKill(end, e);
+            }
+        }
+    }
+
+    /** The Ender Dragon was released but none exists for three steps in a row (never came, or was lost): release it again. */
+    private static void keepEmperor(ServerLevel end, List<? extends Player> players) {
+        if (!end.getDragons().isEmpty()) {
+            emperorMissing = 0;
+            return;
+        }
+        if (++emperorMissing >= 3) {
+            emperorMissing = 0;
+            EndFightGate.releaseEmperor(end);
+        }
     }
 
     /** Fresh attack timers (a new trial, tests). */
     public static void resetAttacks() {
         scheduler = new io.github.neworangecatfish.btcf.core.endfight.AttackScheduler(b -> java.util.concurrent.ThreadLocalRandom.current().nextInt(b));
         ElementalAttacks.clear();
+    }
+
+    /** Boss bars currently shown (tests). */
+    public static int barCount() {
+        return BARS.size();
     }
 
     /** Removes the trial boss bars (used by the operator command). */
@@ -507,17 +653,20 @@ public final class EndFightController {
         double base = el.ordinal() * (2 * Math.PI / Element.values().length);
         double[] radii = {RING_RADIUS, RING_RADIUS + 15, RING_RADIUS - 12};
         double[] lifts = {30, 45, 60};
-        for (double lift : lifts) {
-            for (double r : radii) {
-                for (int i = 0; i < 12; i++) {
-                    double off = (i % 2 == 0 ? 1 : -1) * Math.toRadians(25.0 * ((i + 1) / 2));
-                    double a = base + off;
-                    double y = Math.max(RING_MIN_Y, Math.min(RING_MAX_Y + 30, center.y + lift));
-                    Vec3 p = new Vec3(center.x + r * Math.cos(a), y, center.z + r * Math.sin(a));
-                    net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(p, p).inflate(5);
-                    if (end.hasChunksAt(net.minecraft.core.BlockPos.containing(p), net.minecraft.core.BlockPos.containing(p))
-                            && end.noCollision(box)) {
-                        return p;
+        // First pass wants a chunk that ticks entities (a dragon added to any other chunk is hidden for a while), second pass takes any free point.
+        for (boolean ticking : new boolean[] {true, false}) {
+            for (double lift : lifts) {
+                for (double r : radii) {
+                    for (int i = 0; i < 12; i++) {
+                        double off = (i % 2 == 0 ? 1 : -1) * Math.toRadians(25.0 * ((i + 1) / 2));
+                        double a = base + off;
+                        double y = Math.max(RING_MIN_Y, Math.min(RING_MAX_Y + 30, center.y + lift));
+                        Vec3 p = new Vec3(center.x + r * Math.cos(a), y, center.z + r * Math.sin(a));
+                        net.minecraft.core.BlockPos bp = net.minecraft.core.BlockPos.containing(p);
+                        net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(p, p).inflate(5);
+                        if (end.hasChunksAt(bp, bp) && (!ticking || end.isPositionEntityTicking(bp)) && end.noCollision(box)) {
+                            return p;
+                        }
                     }
                 }
             }
@@ -574,8 +723,8 @@ public final class EndFightController {
             living.setHealth(living.getMaxHealth());
         }
         end.getChunkAt(net.minecraft.core.BlockPos.containing(p.x, p.y, p.z));
-        boolean added = end.addFreshEntity(dragon) && end.getEntity(dragon.getUUID()) != null;
-        if (!added) {
+        // Not end.getEntity(...) here: an entity added to a chunk that does not tick yet is hidden from the lookup (ran).
+        if (!end.addFreshEntity(dragon)) {
             com.mojang.logging.LogUtils.getLogger().warn("btcf endfight: could not add {} at {}", id, p);
             return null;
         }

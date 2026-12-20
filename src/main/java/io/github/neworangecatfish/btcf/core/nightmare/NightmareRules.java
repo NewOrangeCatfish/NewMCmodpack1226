@@ -206,6 +206,18 @@ public final class NightmareRules {
         return enabled && inEnd && !spectacles;
     }
 
+    /**
+     * Nightmare Mode: once a dragon of the End fight has died (an elemental dragon, the Ender Dragon, or a world that
+     * already killed it) the End spawns Shadow Zombies ("Ender zombies") and no more Endermen (NM: Enderman spawns stop
+     * with the first dragon's death).
+     */
+    public static boolean endermenGone(boolean nightmare, int killedMask, io.github.neworangecatfish.btcf.core.endfight.EndFightPhase phase, boolean dragonDefeated) {
+        return nightmare && (killedMask != 0 || dragonDefeated
+                || phase == io.github.neworangecatfish.btcf.core.endfight.EndFightPhase.INTERLUDE
+                || phase == io.github.neworangecatfish.btcf.core.endfight.EndFightPhase.EMPEROR
+                || phase == io.github.neworangecatfish.btcf.core.endfight.EndFightPhase.DONE);
+    }
+
     /** Health of a Shadow Zombie made from an Enderman when the dragon dies: 20 plus 3 for a roll of 0 to 9. */
     public static double dragonDeathShadowHealth(int roll) {
         return 20.0 + 3.0 * Math.max(0, Math.min(9, roll));
