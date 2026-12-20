@@ -65,6 +65,10 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_MAGIC_MONSTERS;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_NO_SKYBASES;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_REAL_TIME;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_NITE;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_CANCER_MODE;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_HORDE_MODE;
+    private static final ForgeConfigSpec.BooleanValue CANCER_WARPED_RENDERING;
     private static final ForgeConfigSpec.BooleanValue ENABLE_LOCAL_CHAT;
     private static final ForgeConfigSpec.IntValue LOCAL_CHAT_RANGE;
 
@@ -98,6 +102,8 @@ public final class BtcfConfig {
                 .define("show-date-timer", true);
         SHOW_REAL_TIMER = cl.comment("Also show the real time played (days:hours:minutes:seconds) under the date.")
                 .define("show-real-timer", false);
+        CANCER_WARPED_RENDERING = cl.comment("Nightmare Mode Cancer Mode: mobs and players are drawn bent, flipped and wobbling for a few seconds at a time (the add-on's AprilFoolsWarpedRendering). Only does something while the server runs Cancer Mode.")
+                .define("cancer-warped-rendering", true);
         FULL_BRIGHT = cl.comment("Nightmare Mode quality of life Full Bright: the light map always uses full gamma. It does not bypass gloom, which is a gameplay effect and not a light level.")
                 .define("full-bright", false);
         cl.pop();
@@ -153,6 +159,12 @@ public final class BtcfConfig {
                 .define("no-skybases", false);
         NIGHTMARE_REAL_TIME = s.comment("Nightmare Mode challenge Real Time: the day runs 36 times slower (a full day lasts 12 real hours). Hardmode starts after 47600 ticks of world time and the endgame after 96000.")
                 .define("real-time", false);
+        NIGHTMARE_NITE = s.comment("Nightmare Mode challenge NITE (Nightmare Is Too Easy, inspired by MITE): players start with 3 hearts and 3 shanks and gain them back by levelling up (1 heart and 1 shank for every 3 levels), raw food is safe, hunger costs and status penalties are lower, and mobs grow stronger the longer the world has existed.")
+                .define("nite", false);
+        NIGHTMARE_CANCER_MODE = s.comment("Nightmare Mode challenge Cancer Mode (the add-on's April Fools patch): crafted tools come out damaged, breaking blocks sometimes explodes, creepers teleport behind you and drop primed TNT, mobs reach 7 blocks, sleeping throws you into the sky, rainbow sky. Pure chaos, off by default.")
+                .define("cancer-mode", false);
+        NIGHTMARE_HORDE_MODE = s.comment("Nightmare Mode challenge Horde Mode: every hostile mob knows where the nearest player is and chases from anywhere, through walls (the add-on's tooltip: they were just going easy on you before).")
+                .define("horde-mode", false);
         s.pop();
         s.push("mea");
         MEA_ENABLED = s.comment("Mobs Enhancement Addon rules (after M.E.A. by Pot_Tx, MIT): lower base health that rises with the Nether and Wither, tool reach, smarter creepers, skeletons, spiders, ghasts, silverfish and magma cubes. Off by default.")
@@ -223,6 +235,10 @@ public final class BtcfConfig {
     public static boolean nightmareBuffedSquids() { return read(NIGHTMARE_BUFFED_SQUIDS, () -> false); }
     public static boolean nightmareMagicMonsters() { return read(NIGHTMARE_MAGIC_MONSTERS, () -> false); }
     public static boolean nightmareNoSkybases() { return read(NIGHTMARE_NO_SKYBASES, () -> false); }
+    public static boolean nightmareNite() { return read(NIGHTMARE_NITE, () -> false); }
+    public static boolean nightmareCancerMode() { return read(NIGHTMARE_CANCER_MODE, () -> false); }
+    public static boolean nightmareHordeMode() { return read(NIGHTMARE_HORDE_MODE, () -> false); }
+    public static boolean cancerWarpedRendering() { return read(CANCER_WARPED_RENDERING, () -> true); }
     public static boolean nightmareRealTime() { return read(NIGHTMARE_REAL_TIME, () -> false); }
     public static boolean nightmareNoHit() { return read(NIGHTMARE_NO_HIT, () -> false); }
     public static boolean nightmareExtraArmor() { return read(NIGHTMARE_EXTRA_ARMOR, () -> false); }

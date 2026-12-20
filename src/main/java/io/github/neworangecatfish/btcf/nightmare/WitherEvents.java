@@ -52,7 +52,7 @@ public final class WitherEvents {
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent e) {
-        if (!(e.getEntity() instanceof WitherBoss w) || e.getLevel().isClientSide || !NightmareState.enabled()) {
+        if (!(e.getEntity() instanceof WitherBoss w) || e.getLevel().isClientSide || !NightmareState.enabled() || w instanceof io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither) {
             return;
         }
         if (!w.getPersistentData().contains(TIMER)) {
@@ -70,7 +70,7 @@ public final class WitherEvents {
     /** The Wither shrugs off explosions, fire and magic. */
     @SubscribeEvent
     public static void onAttack(LivingAttackEvent e) {
-        if (e.getEntity() instanceof WitherBoss w && !w.level().isClientSide && NightmareState.enabled()) {
+        if (e.getEntity() instanceof WitherBoss w && !w.level().isClientSide && NightmareState.enabled() && !(w instanceof io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither)) {
             var src = e.getSource();
             if (src.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION) || src.is(net.minecraft.tags.DamageTypeTags.IS_FIRE)
                     || src.is(net.minecraft.world.damagesource.DamageTypes.MAGIC) || src.is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC)) {
@@ -81,7 +81,7 @@ public final class WitherEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onHurt(LivingHurtEvent e) {
-        if (!(e.getEntity() instanceof WitherBoss w) || w.level().isClientSide || !NightmareState.enabled()) {
+        if (!(e.getEntity() instanceof WitherBoss w) || w.level().isClientSide || !NightmareState.enabled() || w instanceof io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither) {
             return;
         }
         ServerLevel level = (ServerLevel) w.level();
@@ -90,7 +90,7 @@ public final class WitherEvents {
         e.setAmount(damage);
         var data = w.getPersistentData();
         data.putInt(TIMER, WitherRules.hurt(data.getInt(TIMER), damage));
-        if (WitherRules.shouldRevive(damage, w.getHealth(), revived(w))) {
+        if (!NightmareToggles.cancer() && WitherRules.shouldRevive(damage, w.getHealth(), revived(w))) {
             w.setHealth(WitherRules.REVIVE_HEALTH);
             data.putBoolean(REVIVED, true);
             Player p = level.getNearestPlayer(w, 20.0D);
@@ -103,7 +103,7 @@ public final class WitherEvents {
 
     @SubscribeEvent
     public static void onTick(LivingEvent.LivingTickEvent e) {
-        if (!(e.getEntity() instanceof WitherBoss w) || w.level().isClientSide || !NightmareState.enabled()) {
+        if (!(e.getEntity() instanceof WitherBoss w) || w.level().isClientSide || !NightmareState.enabled() || w instanceof io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither) {
             return;
         }
         ServerLevel level = (ServerLevel) w.level();

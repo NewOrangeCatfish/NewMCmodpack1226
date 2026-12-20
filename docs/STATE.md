@@ -14,6 +14,12 @@ Current state only. Last updated 2026-12-19, 00:30 local (integration thread: PR
 - Merge routine: `git fetch origin dev && git merge origin/dev`, then `./gradlew build --no-daemon -q`, `tools/run_gametests.sh`, the four `--check` tools (`audit_features.py`, `generate_recipes.py`, `gen_advancements.py`, `gen_nightmare_advancements.py`), push, open the PR into `dev`, merge it in a separate call. Hand-written recipes go in `data/recipes_extra/btcf/`.
 - Memory notes for future sessions: `/channel_private/nightmare-port-notes.md`, `nightmare-port-notes-2.md`, `mea-port-notes.md`, `end-fight-design.md`, plus the index `MEMORY.md`.
 
+## Bloodwither boss (thread "Port the Bloodwither boss", 2026-12-20)
+
+- (ran) `nightmare/bloodwither/` ports the NM Bloodwither, Wither Minion and Falling Chicken, plus a `btcf:nm_blood_bones` block for the ritual; 14 JUnit and 21 GameTests (each its own batch; they put `WorldProgressData` flags and the monster cap back, because adding a Wither marks the world as having one and a summon marks the End as reached). Rows nm025 to nm027 are `needs-playtest`. Details and what is not ported: `docs/NIGHTMARE.md` (Bloodwither section). Edits outside the package: one line each in `BtcfMod` (registry) and `SoulStructures.wither` (ritual hook), guards in `WitherEvents` so the Nightmare Wither rules skip it.
+- (ran) After merging dev c222d7f3: `./gradlew build` 471 JUnit passed, `tools/run_gametests.sh` "All 847 required tests passed", all four `--check` tools ok. `enderAntennaRollSpawnsAnEndermanOnTheRolledSpot` failed when my new batches shifted which tests overlap (it counts every Monster in the level and 123 were alive, cap 112); `BeaconEffects.enderAntenna` now has an overload taking the monster count and the test passes 0. Not tested in a live client: the fight itself, textures on the boss, the ritual by hand, music (not ported), the squid/leave-game rules (not ported).
+- Next: owner playtest of the fight (`/bloodwither summon` with `nightmare.enabled`), then balance; blood bones has no recipe or merchant trade yet.
+
 ## Where we are
 
 - Owner decisions (all confirmed in chat): Minecraft 1.20.1 on Forge first, Fabric and other versions later; new code written from the ideas, BTW CE 3.1.1 (CC BY 4.0) is the specification (decision 2); the feature list in `docs/FEATURES.md` is correct as written, everything is in scope. Standing order from the owner (2026-12-18): run waves without asking, review PRs, keep going until told to stop, ask only about irreversible decisions.
@@ -22,6 +28,15 @@ Current state only. Last updated 2026-12-19, 00:30 local (integration thread: PR
 - Mod is now **Better Than Catfish**, id `btcf`, package `io.github.neworangecatfish.btcf`, licence MIT (code) plus CC BY 4.0 for reused BTW CE assets (`CREDITS.md`). Owner answers are in `docs/DECISIONS.md` Decision 4.
 - M1 core rules is in progress (separate thread). All E data items (E0 to E10) are done and on `dev`.
 - Not started: most BTW features in mod code, any feature row flipped to `done`. Feature rows are `todo` or `wip` (achievements); no feature row is `done` yet.
+
+## Nightmare challenge modes NITE, Cancer Mode, Horde Mode (thread "Add Nightmare challenge modes", 2026-12-20)
+
+Three server configs under `nightmare` (all default off, act only while `nightmare.enabled`): `nite`, `cancer-mode`, `horde-mode`; client config `cancer-warped-rendering` (default on). Numbers in `core/nightmare/NiteRules`, `CancerRules`, `HordeRules` (JUnit `ChallengeModesTest`), wiring in `nightmare/NiteMode`, `CancerMode`, `HordeMode`, client `nightmare/client/CancerClient`, new packet `CancerSync` (id 4), test hook `NightmareToggles.forceModes`.
+
+- NITE (read NM `FoodStatsMixin`, `EntityPlayerMixin`, `WorldMixin`): food cap `18 + 6 * floor(level / 3)` (max 60) and max health `6 + 2 * floor(level / 3)` (max 20), applied every 10 ticks by `NiteMode.applyTo`; `HungerModel.cap` is the only hunger change (cap on food and eating, regeneration threshold scaled, vanilla food level stretched so the bar looks full at the cap). Raw food safe (Hunger and Poison taken off after eating), hunger and health status ladders forced to 0 in `PlayerRules`, every exhaustion call times cap/60 (`PlayerExhaustionMixin`), monsters give 10 xp, mob health, damage and creeper blast times `1 + worldTime / interval * 0.01`. Inferred (not in NM source): the regeneration share, the HUD stretch, scaling all exhaustion instead of only jump, sprint jump and attack.
+- Cancer Mode (read NM `isAprilFools` mixins): crafted tools damaged, 1 in 8 block breaks explode, door scream, creeper jump and TNT, mob reach 7 (`MeleeAttackGoalMixin`), bent jumps, random sounds, sleeper toss, hotbar shuffle, stray Withers, no Wither revive, no edge-safe sneak (`PlayerEdgeMixin`), rainbow fog and warped drawing on the client. Not ported: world generation changes, main menu logo, world select buttons, creeper ball soup (item missing), Wither AI range.
+- Horde Mode: NM 1.1.6 has only the tooltip ("perfect awareness of your position"), no code. Ours: hostile non-neutral mobs get follow range 128 and pick the nearest player within 128 blocks as target every 10 ticks.
+- (ran) build green, 464 JUnit (11 new), 832 GameTests (10 new, each in its own batch, test mobs are never added to the level; the Ender Antenna test no longer counts global monsters (it failed whenever batch order put 200 monsters in the world), `BeaconEffects.enderAntenna(..., checkCap)`). Rows nm081, nm084, nm091 are `wip`; client parts and feel need an owner playtest (unknown).
 
 ## Part models rebuilt (thread "Fix BTW siding and plank models", 2026-12-20)
 

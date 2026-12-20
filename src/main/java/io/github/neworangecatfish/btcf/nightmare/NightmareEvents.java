@@ -151,6 +151,9 @@ public final class NightmareEvents {
             give(player, "btcf:loose_dirt_slab", 16);
             give(player, "btcf:stone", 8);
         }
+        if (NightmareToggles.cancer()) {
+            give(player, "btcf:bedroll", 64);
+        }
         if (NightmareState.extraArmor()) {
             give(player, "minecraft:leather_boots", 1);
             give(player, "btcf:wool_leggings", 1);

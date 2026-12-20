@@ -13,15 +13,20 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** M.E.A.: a mob holding a tool reaches 2 blocks further. */
+/** M.E.A.: a mob holding a tool reaches 2 blocks further. Cancer Mode: every mob reaches 5 blocks further (7 against 2). */
 @Mixin(MeleeAttackGoal.class)
 public abstract class MeleeAttackGoalMixin {
     @Shadow @Final protected PathfinderMob mob;
 
     @Inject(method = "getAttackReachSqr", at = @At("HEAD"), cancellable = true)
     private void btcf$toolReach(LivingEntity target, CallbackInfoReturnable<Double> cir) {
+        double bonus = 0.0;
         if (MeaState.enabled() && MeaSenses.holdsTool(this.mob)) {
-            double r = this.mob.getBbWidth() + target.getBbWidth() + MeaRules.toolReachBonus(true);
+            bonus += MeaRules.toolReachBonus(true);
+        }
+        bonus += io.github.neworangecatfish.btcf.nightmare.CancerMode.reachBonus();
+        if (bonus > 0.0) {
+            double r = this.mob.getBbWidth() + target.getBbWidth() + bonus;
             cir.setReturnValue(r * r);
         }
     }

@@ -40,7 +40,7 @@ public final class NightmareState {
     /** Challenge More Variants: jungle, supercritical and lightning skeletons, Nitro and Gel creepers may spawn. */
     public static boolean moreVariants() {
         Boolean f = forcedMoreVariants;
-        return f != null ? f : BtcfConfig.nightmareMoreVariants();
+        return (f != null ? f : BtcfConfig.nightmareMoreVariants()) || NightmareToggles.cancer();
     }
 
     private static volatile Boolean forcedEvolved;

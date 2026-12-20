@@ -116,6 +116,11 @@ public final class NightmareMobs {
         if (NightmareState.eclipse() && mob.level().dimension() != Level.END) {
             applyEclipse(mob);
         }
+        double nite = NiteMode.mobMultiplier(mob);
+        if (nite != 1.0) {
+            scale(mob, Attributes.MAX_HEALTH, nite);
+            scale(mob, Attributes.ATTACK_DAMAGE, nite);
+        }
         mob.setHealth(mob.getMaxHealth());
         return true;
     }
@@ -216,6 +221,10 @@ public final class NightmareMobs {
         float radius = (float) (MobScaling.creeperBlastRadius(NightmareState.stage().progress(), NightmareState.bloodMoon())
                 + (isEclipsed(creeper) ? EclipseRules.CREEPER_BLAST_BONUS : 0.0F))
                 * (creeper.isPowered() ? 2.0F : 1.0F);
+        radius *= (float) NiteMode.mobMultiplier(creeper);
+        if (NightmareToggles.cancer()) {
+            radius *= io.github.neworangecatfish.btcf.core.nightmare.CancerRules.creeperBlastFactor(creeper.getRandom().nextFloat());
+        }
         NightmareState.lastCreeperBlast = radius;
         return radius;
     }
@@ -226,7 +235,8 @@ public final class NightmareMobs {
             ((MobXpAccessor) mob).btcf$setXpReward(MobScaling.bloodMoonXp(p, true));
         } else if (mob instanceof Monster) {
             MobXpAccessor acc = (MobXpAccessor) mob;
-            acc.btcf$setXpReward(MobScaling.stagedXp(acc.btcf$getXpReward(), p));
+            int base = NightmareToggles.nite() ? io.github.neworangecatfish.btcf.core.nightmare.NiteRules.MOB_XP : acc.btcf$getXpReward();
+            acc.btcf$setXpReward(MobScaling.stagedXp(base, p));
         }
     }
 
