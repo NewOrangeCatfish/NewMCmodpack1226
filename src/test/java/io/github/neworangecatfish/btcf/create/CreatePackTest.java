@@ -64,7 +64,8 @@ class CreatePackTest {
                 assertEquals(json(original).getAsJsonArray("requirements"), json(p).getAsJsonArray("requirements"), rel);
             }
         }
-        assertEquals(14, recipes);
+        // 14 own recipes + 1 mill stone recipe off + 19 create:milling + 5 Create milling recipes off (same input as ours)
+        assertEquals(39, recipes);
         assertTrue(Files.exists(PACK.resolve("data/btcf/loot_tables/blocks/kinetic_dynamo.json")));
     }
 
@@ -78,6 +79,35 @@ class CreatePackTest {
             assertEquals("forge:false", o.getAsJsonArray("conditions").get(0).getAsJsonObject().get("type").getAsString(), off);
             assertEquals(1, o.size(), off + " holds nothing but the condition");
         }
+    }
+
+    @Test
+    void millstoneIsReplacedByTheCreateMillstone() throws IOException {
+        assertTrue(Files.exists(RES.resolve("data/btcf/recipes/crafting/shaped/0141_millstone.json")), "BTW millstone recipe exists");
+        JsonObject off = json(PACK.resolve("data/btcf/recipes/crafting/shaped/0141_millstone.json"));
+        assertEquals("forge:false", off.getAsJsonArray("conditions").get(0).getAsJsonObject().get("type").getAsString());
+        // every BTW mill stone recipe has a create:milling twin with the same inputs
+        Path dir = RES.resolve("data/btcf/recipes/mill_stone");
+        int n = 0;
+        try (var files = Files.list(dir)) {
+            for (Path src : (Iterable<Path>) files::iterator) {
+                Path twin = PACK.resolve("data/btcf_techtree/recipes/create/millstone/" + src.getFileName());
+                assertTrue(Files.exists(twin), "no milling recipe for " + src.getFileName());
+                JsonObject o = json(twin);
+                assertEquals("create:milling", o.get("type").getAsString());
+                assertEquals(json(src).getAsJsonArray("inputs"), o.getAsJsonArray("ingredients"), src.getFileName().toString());
+                assertTrue(o.getAsJsonArray("results").size() <= 4, "Create milling takes at most 4 result lines");
+                n++;
+            }
+        }
+        assertEquals(19, n);
+        // Create's own recipe for wheat is off, so wheat gives BTW flour
+        assertEquals("forge:false", json(PACK.resolve("data/create/recipes/milling/wheat.json")).getAsJsonArray("conditions").get(0).getAsJsonObject().get("type").getAsString());
+        JsonArray items = json(PACK.resolve("data/btcf/advancements/getting_started/craft_millstone.json"))
+                .getAsJsonObject("criteria").getAsJsonObject("unlock").getAsJsonObject("conditions").getAsJsonArray("items");
+        assertEquals("create:millstone", items.get(0).getAsString());
+        assertTrue(Files.readString(PACK.resolve("data/btcf/btcf_trades/farmer.json")).contains("create:millstone"));
+        assertTrue(createIds().contains("millstone"));
     }
 
     @Test

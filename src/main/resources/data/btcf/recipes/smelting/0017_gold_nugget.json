@@ -6,7 +6,7 @@
  },
  "result": "minecraft:gold_nugget",
  "experience": 0.0,
- "cookingtime": 3200,
+ "cookingtime": 1600,
  "btcf": {
   "source": "SmeltingRecipeList.addSmeltingRecipes"
  },

@@ -1,6 +1,17 @@
 # STATE
 
-Current state only. Last updated 2026-12-19, 00:30 local (integration thread: PRs merged into `dev`, renamed to `btcf`). Tags: (ran) tested, (read) read from a doc or page, (inferred) reasoning, (unknown) not checked.
+Current state only. Last updated 2026-12-20 (grind cut thread; earlier: integration thread merged PRs into `dev`, renamed to `btcf`). Tags: (ran) tested, (read) read from a doc or page, (inferred) reasoning, (unknown) not checked.
+
+## Grind cut and Create balance (thread "Cut grind times and fix Create balance", 2026-12-20)
+
+Owner call (2026-12-20): cut the grind, keep mob and era gates. Everything below is on purpose different from BTW CE; the numbers are the owner's picks. Mob/era gates untouched.
+
+- **Growth** (`farm/CropRules`): hemp tops grow 4x as often (chance 0.1 to 0.4). Hemp roots and saplings are no longer held to one stage a day: after a stage the grown-today flag is set only 1 time in 16 (`FAST_FLAG_ODDS`, `setsGrownFlagFast`), simulated 4.2 stages a day against 1 (inferred from a 12-random-ticks-a-day model, not measured in a world). Blood wood saplings (Nether) roll 1 in 4 instead of 1 in 14. Wheat, carrots, potatoes stay at one stage a day.
+- **Furnaces** (`heat/logic/HeatMath`): cook time 200 << shift (BTW 400): ore chunk 1600, brick 800, base 200; fuel burn x1 instead of BTW's x2, so one oak log (1600) still smelts exactly one ore chunk (1600), coal still 8 base items. Brick oven keeps the same ratios (cook x4, fuel x4, reserve 7100, visual step 800). Generator `tools/generate_recipes.py` (`FURNACE_BASE_COOK`, `KILN_GRIND_DIVISOR`); kiln recipes with multiplier 8 (ore, ore chunks, logs to charcoal, ender slag) are now 4. Campfire cook 2400 (BTW 4800), crude brick drying 5950 (BTW 11900).
+- **Villagers**: every trade input is halved (rounded up, min 1) in `tools/gen_mob_resources.py` (`halve`), arcane scroll emerald cost 48-64 to 24-32; `BtcfVillager.MAX_USES` 12 (was 7); config `fast-villagers` default true (needs Nightmare on, as before). Create pack farmer/butcher files regenerated from the halved ones.
+- **Create** (`create/CreateNumbers`): dynamo efficiency default 50 (the cap), 64 RPM gives 51.2 FE a tick. A config file written earlier that says 20 keeps 20. With Create installed the BTW mill stone goes the way of the saw: recipe `0141_millstone` off, creative tab entry hidden, advancement `craft_millstone` watches `create:millstone`, the farmer buys `create:millstone`, and the 19 mill stone recipes exist as `create:milling` recipes (processing time 100, merged to at most 4 result lines; Create's own wheat, poppy, dandelion, sugar cane and bone recipes are switched off so BTW flour, dyes, sugar and bone meal win). Generator `tools/gen_create_pack.py` (50 files now). Placed BTW mill stones still work.
+- (ran) `./gradlew build` and `runGameTestServer` results are in the pull request. Changed tests: `HeatMathTest`, `HeatGameTests` (oven, campfire, furnace burn, shifts), `VanillaChangesGameTests`, `BrickRulesTest`, `CropRulesTest`, `CreateNumbersTest`, `CreatePackTest` (new `millstoneIsReplacedByTheCreateMillstone`, recipe count 39).
+- (unknown) Nothing ran with Create: the milling recipe JSON follows Create's own files in the 6.0.6 jar (read) but was never loaded by Create. Feel of the new speeds needs an owner playtest. The playtest zip is not rebuilt (as asked).
 
 ## Tech tree in the BTW advancement tabs, installer pins (thread "Merge tech tree Java and add its advancements", 2026-12-20)
 

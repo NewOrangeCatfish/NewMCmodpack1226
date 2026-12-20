@@ -1,0 +1,20 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:milling",
+ "ingredients": [
+  {
+   "item": "btcf:companion_slab"
+  }
+ ],
+ "processingTime": 100,
+ "results": [
+  {
+   "item": "btcf:raw_wolf_chop"
+  }
+ ]
+}

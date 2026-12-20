@@ -80,7 +80,7 @@ public class BtcfSaplingBlock extends BushBlock {
             grower.growTree(level, level.getChunkSource().getGenerator(), pos, state, random);
         } else {
             int next = age + 1;
-            boolean flag = next < 7 && CropRules.setsGrownFlag(fertilized, next, false);
+            boolean flag = next < 7 && CropRules.setsGrownFlagFast(fertilized, next, random.nextInt(CropRules.FAST_FLAG_ODDS));
             level.setBlock(pos, state.setValue(AGE, next).setValue(GROWN_TODAY, flag), 2);
         }
     }

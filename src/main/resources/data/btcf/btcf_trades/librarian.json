@@ -13,8 +13,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:paper",
-    "min": 24,
-    "max": 32
+    "min": 12,
+    "max": 16
    },
    "output": {
     "item": "minecraft:emerald",
@@ -32,8 +32,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:bone_meal",
-    "min": 24,
-    "max": 32
+    "min": 12,
+    "max": 16
    },
    "output": {
     "item": "minecraft:emerald",
@@ -51,8 +51,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:feather",
-    "min": 24,
-    "max": 32
+    "min": 12,
+    "max": 16
    },
    "output": {
     "item": "minecraft:emerald",
@@ -108,8 +108,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:redstone",
-    "min": 16,
-    "max": 24
+    "min": 8,
+    "max": 12
    },
    "output": {
     "item": "minecraft:emerald",
@@ -127,8 +127,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:redstone_latch",
-    "min": 4,
-    "max": 6
+    "min": 2,
+    "max": 3
    },
    "output": {
     "item": "minecraft:emerald",
@@ -208,8 +208,8 @@
    },
    "input2": {
     "item": "minecraft:emerald",
-    "min": 2,
-    "max": 3
+    "min": 1,
+    "max": 2
    },
    "output": {
     "item": "minecraft:enchanted_book",
@@ -236,13 +236,13 @@
      "mode": "convert",
      "input": {
       "item": "btcf:redstone_eye",
-      "min": 2,
-      "max": 2
+      "min": 1,
+      "max": 1
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 6,
-      "max": 9
+      "min": 3,
+      "max": 5
      },
      "output": {
       "item": "btcf:detector_block",
@@ -260,13 +260,13 @@
      "mode": "convert",
      "input": {
       "item": "btcf:redstone_eye",
-      "min": 4,
-      "max": 4
+      "min": 2,
+      "max": 2
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 6,
-      "max": 9
+      "min": 3,
+      "max": 5
      },
      "output": {
       "item": "btcf:buddy_block",
@@ -284,13 +284,13 @@
      "mode": "convert",
      "input": {
       "item": "minecraft:mossy_cobblestone",
-      "min": 6,
-      "max": 6
+      "min": 3,
+      "max": 3
      },
      "input2": {
       "item": "minecraft:emerald",
-      "min": 6,
-      "max": 9
+      "min": 3,
+      "max": 5
      },
      "output": {
       "item": "btcf:block_dispenser",
@@ -310,8 +310,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:glass_bottle",
-    "min": 10,
-    "max": 16
+    "min": 5,
+    "max": 8
    },
    "output": {
     "item": "minecraft:emerald",
@@ -329,8 +329,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:nether_wart",
-    "min": 16,
-    "max": 24
+    "min": 8,
+    "max": 12
    },
    "output": {
     "item": "minecraft:emerald",
@@ -348,8 +348,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:glowstone_dust",
-    "min": 16,
-    "max": 24
+    "min": 8,
+    "max": 12
    },
    "output": {
     "item": "minecraft:emerald",
@@ -367,8 +367,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:nitre",
-    "min": 48,
-    "max": 64
+    "min": 24,
+    "max": 32
    },
    "output": {
     "item": "minecraft:emerald",
@@ -386,8 +386,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:bat_wing",
-    "min": 8,
-    "max": 12
+    "min": 4,
+    "max": 6
    },
    "output": {
     "item": "minecraft:emerald",
@@ -405,8 +405,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:spider_eye",
-    "min": 12,
-    "max": 16
+    "min": 6,
+    "max": 8
    },
    "output": {
     "item": "minecraft:emerald",
@@ -474,8 +474,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:witch_wart",
-    "min": 8,
-    "max": 12
+    "min": 4,
+    "max": 6
    },
    "output": {
     "item": "minecraft:emerald",
@@ -493,8 +493,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:mysterious_gland",
-    "min": 12,
-    "max": 16
+    "min": 6,
+    "max": 8
    },
    "output": {
     "item": "minecraft:emerald",
@@ -512,8 +512,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:fermented_spider_eye",
-    "min": 8,
-    "max": 12
+    "min": 4,
+    "max": 6
    },
    "output": {
     "item": "minecraft:emerald",
@@ -531,8 +531,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:ghast_tear",
-    "min": 4,
-    "max": 6
+    "min": 2,
+    "max": 3
    },
    "output": {
     "item": "minecraft:emerald",
@@ -550,8 +550,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:magma_cream",
-    "min": 8,
-    "max": 12
+    "min": 4,
+    "max": 6
    },
    "output": {
     "item": "minecraft:emerald",
@@ -569,8 +569,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "minecraft:blaze_powder",
-    "min": 32,
-    "max": 48
+    "min": 16,
+    "max": 24
    },
    "output": {
     "item": "minecraft:emerald",
@@ -607,8 +607,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:brimstone",
-    "min": 24,
-    "max": 32
+    "min": 12,
+    "max": 16
    },
    "output": {
     "item": "minecraft:emerald",
@@ -626,8 +626,8 @@
    "mode": "villager_buys",
    "input": {
     "item": "btcf:blood_wood_sapling",
-    "min": 24,
-    "max": 32
+    "min": 12,
+    "max": 16
    },
    "output": {
     "item": "minecraft:emerald",
@@ -669,8 +669,8 @@
    },
    "input2": {
     "item": "minecraft:emerald",
-    "min": 6,
-    "max": 8
+    "min": 3,
+    "max": 4
    },
    "output": {
     "item": "minecraft:ender_eye",
@@ -693,8 +693,8 @@
    },
    "input2": {
     "item": "minecraft:emerald",
-    "min": 48,
-    "max": 64
+    "min": 24,
+    "max": 32
    },
    "output": {
     "item": "btcf:arcane_scroll",

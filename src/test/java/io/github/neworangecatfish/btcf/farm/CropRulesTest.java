@@ -19,7 +19,7 @@ class CropRulesTest {
     void fertilizerDoublesTheChance() {
         assertEquals(0.4F, CropRules.growthChance(false), 1e-6);
         assertEquals(0.8F, CropRules.growthChance(true), 1e-6);
-        assertEquals(0.1F, CropRules.HEMP_TOP_CHANCE, 1e-6);
+        assertEquals(0.4F, CropRules.HEMP_TOP_CHANCE, 1e-6); // BTW 0.1, x4 on purpose
     }
 
     @Test

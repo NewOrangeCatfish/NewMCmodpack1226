@@ -187,11 +187,32 @@ public class FarmGameTests {
             ServerLevel level = h.getLevel();
             long savedTime = level.getDayTime();
             level.setDayTime(6000);
-            BlockPos abs = h.absolutePos(CROP);
+            tick(h, CROP, 300);
+            net.minecraft.world.level.block.state.BlockState after = h.getBlockState(CROP);
+            level.setDayTime(savedTime);
+            // grind cut: saplings are no longer held to one stage a day (1 in 16 to set the flag after a stage), so 300 random
+            // ticks at 0.4 give at least one stage and mostly several, or already a tree (the sapling block is gone)
+            boolean grew = !(after.getBlock() instanceof io.github.neworangecatfish.btcf.flora.BtcfSaplingBlock)
+                    || after.getValue(io.github.neworangecatfish.btcf.flora.BtcfSaplingBlock.AGE) >= 1;
+            h.assertTrue(grew, "a sapling grows in a day, state " + after);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", batch = "saplingFlag")
+    public static void saplingWithTheGrownTodayFlagWaitsForTomorrow(GameTestHelper h) {
+        floor(h);
+        h.setBlock(SOIL, Blocks.DIRT);
+        h.setBlock(CROP, BtcfBlocks.get("oak_sapling").defaultBlockState()
+                .setValue(io.github.neworangecatfish.btcf.flora.BtcfSaplingBlock.GROWN_TODAY, true));
+        h.runAfterDelay(5, () -> {
+            ServerLevel level = h.getLevel();
+            long savedTime = level.getDayTime();
+            level.setDayTime(6000);
             tick(h, CROP, 300);
             int age = h.getBlockState(CROP).getValue(io.github.neworangecatfish.btcf.flora.BtcfSaplingBlock.AGE);
             level.setDayTime(savedTime);
-            h.assertTrue(age == 1, "a sapling grows one stage a day, age " + age);
+            h.assertTrue(age == 0, "the flag still stops a sapling for the rest of the day, age " + age);
             h.succeed();
         });
     }

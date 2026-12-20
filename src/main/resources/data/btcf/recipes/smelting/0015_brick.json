@@ -6,7 +6,7 @@
  },
  "result": "minecraft:brick",
  "experience": 0.0,
- "cookingtime": 1600,
+ "cookingtime": 800,
  "btcf": {
   "source": "SmeltingRecipeList.addSmeltingRecipes"
  },

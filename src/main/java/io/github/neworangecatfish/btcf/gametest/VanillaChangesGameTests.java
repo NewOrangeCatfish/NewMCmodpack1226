@@ -43,22 +43,22 @@ public class VanillaChangesGameTests {
     @GameTest(template = "empty")
     public static void vanillaFuelUsesBtwValuesDoubledInFurnaces(GameTestHelper h) {
         var smelting = net.minecraft.world.item.crafting.RecipeType.SMELTING;
-        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_PLANKS), smelting) == 800, "oak planks 400 x 2, got " + net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_PLANKS), smelting) + " raw " + net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_PLANKS), null));
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_PLANKS), smelting) == 400, "oak planks 400 x 1 (BTW doubled it, halved again with the cook times), got " + net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_PLANKS), smelting) + " raw " + net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_PLANKS), null));
         var shaft = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "shaft"));
         if (shaft != null && shaft != Items.AIR) h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(shaft), smelting) == 100,
                 "btcf shaft 50 x 2 (got " + net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(shaft), smelting) + ")");
-        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.SPRUCE_PLANKS), smelting) == 600, "spruce planks 300 x 2");
-        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BIRCH_PLANKS), smelting) == 1000, "birch planks 500 x 2");
-        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.JUNGLE_PLANKS), smelting) == 400, "jungle planks 200 x 2");
-        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BLAZE_ROD), smelting) == 25600, "blaze rod 12800 x 2");
-        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.COAL), smelting) == 3200, "coal stays 1600 x 2");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.SPRUCE_PLANKS), smelting) == 300, "spruce planks 300 x 1 (BTW doubled it, halved again with the cook times)");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BIRCH_PLANKS), smelting) == 500, "birch planks 500 x 1 (BTW doubled it, halved again with the cook times)");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.JUNGLE_PLANKS), smelting) == 200, "jungle planks 200 x 1 (BTW doubled it, halved again with the cook times)");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BLAZE_ROD), smelting) == 12800, "blaze rod 12800 x 1 (BTW doubled it, halved again with the cook times)");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.COAL), smelting) == 1600, "coal stays 1600 x 1 (BTW doubled it, halved again with the cook times)");
         h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_PLANKS), null) == 400, "raw value (campfire, oven) is not doubled");
-        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_LOG), smelting) == 3200, "oak log 4 x planks x 2");
-        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BIRCH_LOG), smelting) == 4000, "birch log 2000 x 2");
-        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BOOKSHELF), smelting) == 400, "bookshelf 200 x 2");
-        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.STICK), smelting) == 100, "stick 50 x 2");
-        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BOW), smelting) == 300, "bow 150 x 2");
-        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_SAPLING), smelting) == 50, "sapling 25 x 2");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_LOG), smelting) == 1600, "oak log 4 x planks x 1 (BTW doubled it, halved again with the cook times)");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BIRCH_LOG), smelting) == 2000, "birch log 2000 x 1 (BTW doubled it, halved again with the cook times)");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BOOKSHELF), smelting) == 200, "bookshelf 200 x 1 (BTW doubled it, halved again with the cook times)");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.STICK), smelting) == 50, "stick 50 x 1 (BTW doubled it, halved again with the cook times)");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.BOW), smelting) == 150, "bow 150 x 1 (BTW doubled it, halved again with the cook times)");
+        h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_SAPLING), smelting) == 25, "sapling 25 x 1 (BTW doubled it, halved again with the cook times)");
         h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.OAK_DOOR), smelting) == 0, "wooden door does not burn in BTW");
         h.assertTrue(net.minecraftforge.common.ForgeHooks.getBurnTime(new ItemStack(Items.WHITE_WOOL), smelting) == 0, "wool block does not burn in BTW");
         h.succeed();
