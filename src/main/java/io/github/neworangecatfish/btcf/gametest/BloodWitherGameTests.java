@@ -217,9 +217,11 @@ public class BloodWitherGameTests {
         Player p = h.makeMockPlayer();
         BloodWither w = wither(h, p);
         try {
+            // mobs of tests running next to this arena are in range too, so look only at what the horde attack adds
+            java.util.Set<Mob> before = new java.util.HashSet<>(all(h, Mob.class, 60));
             w.startAttack(3);
             w.executeAttack(3, 300);
-            List<Mob> mobs = all(h, Mob.class, 60);
+            List<Mob> mobs = all(h, Mob.class, 60).stream().filter(m -> !before.contains(m)).toList();
             h.assertTrue(mobs.size() >= BloodWitherRules.hordeSize(0) && mobs.size() <= BloodWitherRules.hordeSize(0) + 3, "six mobs in phase 0 (a jockey may add one): " + mobs.size());
             h.assertTrue(mobs.stream().allMatch(m -> m.getTarget() == p || m.getTarget() == null), "they are sent after the player: " + mobs.stream().map(m -> m.getType().toShortString() + "->" + m.getTarget()).toList());
         } finally {
