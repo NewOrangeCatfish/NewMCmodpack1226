@@ -35,6 +35,13 @@ class ToggleRulesTest {
     }
 
     @Test
+    void netherSpawnersSurviveBlasts() {
+        assertTrue(ToggleRules.spawnerSurvives(true, true));
+        assertFalse(ToggleRules.spawnerSurvives(false, true));
+        assertFalse(ToggleRules.spawnerSurvives(true, false));
+    }
+
+    @Test
     void babyZombiesNeedMoreVariants() {
         assertTrue(ToggleRules.babyZombie(true, 0));
         assertFalse(ToggleRules.babyZombie(true, 5));

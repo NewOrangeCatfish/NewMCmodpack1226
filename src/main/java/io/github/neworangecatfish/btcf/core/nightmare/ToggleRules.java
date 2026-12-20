@@ -40,6 +40,11 @@ public final class ToggleRules {
         return fast ? 6000L : 24000L;
     }
 
+    /** A mob spawner in the Nether survives explosions. */
+    public static boolean spawnerSurvives(boolean nether, boolean isSpawner) {
+        return nether && isSpawner;
+    }
+
     public static boolean babyZombie(boolean moreVariants, int roll32) {
         return moreVariants && roll32 == 0;
     }
