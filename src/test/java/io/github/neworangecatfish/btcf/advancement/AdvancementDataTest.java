@@ -24,7 +24,7 @@ class AdvancementDataTest {
     private static final Path LANG = Path.of("src/main/resources/assets/btcf/lang/en_us.json");
     private static final Map<String, Integer> TABS = Map.of(
             "getting_started", 47, "iron_age", 45, "automation", 31, "end_game", 11, "extras", 16);
-    private static final Set<String> KNOWN_TRIGGERS = Set.of("btcf:event", "btcf:item_obtained", "minecraft:tick");
+    private static final Set<String> KNOWN_TRIGGERS = Set.of("btcf:event", "btcf:item_obtained", "minecraft:impossible");
 
     private static JsonObject read(Path p) throws IOException {
         return JsonParser.parseString(Files.readString(p)).getAsJsonObject();
@@ -115,7 +115,15 @@ class AdvancementDataTest {
 
     @Test
     void secretAchievementsAreHiddenAndCountsMatch() throws IOException {
-        long hidden = all().values().stream().filter(a -> a.getAsJsonObject("display").get("hidden").getAsBoolean()).count();
+        long hidden = all().entrySet().stream().filter(e -> !e.getKey().endsWith("/root"))
+                .filter(e -> e.getValue().getAsJsonObject("display").get("hidden").getAsBoolean()).count();
         assertEquals(12, hidden, "12 hidden achievements in BTW data");
+        // a tab root is a hidden helper node that is never done, so the screen draws no box for it
+        for (var e : all().entrySet()) {
+            if (e.getKey().endsWith("/root")) {
+                assertTrue(e.getValue().getAsJsonObject("display").get("hidden").getAsBoolean(), e.getKey() + " root is hidden");
+                assertEquals("minecraft:impossible", e.getValue().getAsJsonObject("criteria").getAsJsonObject("never").get("trigger").getAsString());
+            }
+        }
     }
 }

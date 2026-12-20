@@ -9,20 +9,20 @@
     "description": {
       "translate": "advancements.btcf.automation.root.description"
     },
-    "background": "minecraft:textures/gui/advancements/backgrounds/husbandry.png",
+    "background": "btcf:textures/gui/advancements/backgrounds/btw_stone.png",
     "frame": "task",
     "show_toast": false,
     "announce_to_chat": false,
-    "hidden": false
+    "hidden": true
   },
   "criteria": {
-    "tick": {
-      "trigger": "minecraft:tick"
+    "never": {
+      "trigger": "minecraft:impossible"
     }
   },
   "requirements": [
     [
-      "tick"
+      "never"
     ]
   ]
 }

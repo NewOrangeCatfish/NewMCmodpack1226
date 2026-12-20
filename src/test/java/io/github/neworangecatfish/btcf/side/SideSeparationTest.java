@@ -29,6 +29,7 @@ class SideSeparationTest {
     private static final Set<String> DIST_EXECUTOR_SITES = Set.of(
             "net/BtcfNetwork", "net/ClientStatusHandler", "mob/MobNetwork", "fx/BtcfFx", "endgame/net/EndgameNetwork", "nightmare/glitch/GlitchNetwork", "mixin/WolfModelMixin",
             "mixin/HumanoidModelFatMixin", "mixin/HumanoidArmorLayerFatMixin", "mixin/GuiHeartsMixin", "mixin/LightTextureMixin", "mixin/TitleScreenMixin", "mixin/LevelSkyDarkenMixin",
+            "mixin/AdvancementsScreenMixin", "mixin/AdvancementTabMixin", "mixin/AdvancementWidgetMixin",
             "create/kinetic/CreateBootstrap" /* names create/client only behind FMLEnvironment.dist == CLIENT */);
 
     private static final String ROOT = "io/github/neworangecatfish/btcf/";

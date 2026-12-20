@@ -47,7 +47,9 @@
     "MeleeAttackGoalMixin",
     "NaturalSpawnerMixin",
     "AnvilMenuMixin",
-    "EndDragonFightMixin"
+    "EndDragonFightMixin",
+    "ServerAdvancementManagerMixin",
+    "AdvancementVisibilityMixin"
   ],
   "client": [
     "WolfModelMixin",
@@ -56,6 +58,9 @@
     "GuiHeartsMixin",
     "LightTextureMixin",
     "TitleScreenMixin",
+    "AdvancementsScreenMixin",
+    "AdvancementTabMixin",
+    "AdvancementWidgetMixin",
     "LevelSkyDarkenMixin"
   ],
   "injectors": {
