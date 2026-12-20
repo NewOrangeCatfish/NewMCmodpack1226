@@ -252,6 +252,28 @@ public class MeaGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = "meaSlimes")
+    public static void coreSlimeMergesTwoNeighboursIntoOneLarger(GameTestHelper helper) {
+        net.minecraft.world.entity.monster.Slime core = helper.spawn(EntityType.SLIME, new BlockPos(3, 1, 3));
+        net.minecraft.world.entity.monster.Slime a = helper.spawn(EntityType.SLIME, new BlockPos(3, 1, 3));
+        net.minecraft.world.entity.monster.Slime b = helper.spawn(EntityType.SLIME, new BlockPos(3, 1, 3));
+        net.minecraft.world.entity.monster.Slime far = helper.spawn(EntityType.SLIME, new BlockPos(6, 1, 6));
+        for (var sl : java.util.List.of(core, a, b, far)) {
+            sl.setNoAi(true);
+            sl.setSize(2, true);
+        }
+        core.getPersistentData().putBoolean(io.github.neworangecatfish.btcf.mea.MeaSlimes.CORE, true);
+        core.getPersistentData().putInt("btcf_mea_merge_cd", 0);
+        io.github.neworangecatfish.btcf.mea.MeaEventsAccess.tick(core);
+        helper.assertTrue(core.getSize() == 4, "the core doubled to size 4, size " + core.getSize());
+        helper.assertTrue(!a.isAlive() && !b.isAlive(), "and swallowed the two slimes next to it");
+        helper.assertTrue(far.isAlive() && far.getSize() == 2, "a slime far away stays as it was");
+        helper.assertTrue(!io.github.neworangecatfish.btcf.mea.MeaSlimes.isCore(core), "a size 4 slime is no core any more");
+        far.discard();
+        core.discard();
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "meaStats")
     public static void spawnerCurseHitsClosePlayersOnly(GameTestHelper helper) {
         Player near = helper.makeMockPlayer();

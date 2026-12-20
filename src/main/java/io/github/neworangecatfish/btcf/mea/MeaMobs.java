@@ -28,6 +28,9 @@ public final class MeaMobs {
 
     /** Returns true if the mob was one of the changed kinds. */
     public static boolean apply(LivingEntity mob, int level) {
+        if (mob instanceof net.minecraft.world.entity.monster.Slime slime && !(mob instanceof net.minecraft.world.entity.monster.MagmaCube)) {
+            MeaSlimes.join(slime);
+        }
         if (mob instanceof net.minecraft.world.entity.Mob m) {
             senses(m);
         }

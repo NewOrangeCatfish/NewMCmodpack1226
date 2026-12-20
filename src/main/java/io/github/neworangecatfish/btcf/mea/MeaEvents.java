@@ -198,6 +198,9 @@ public final class MeaEvents {
     }
 
     static void tickMob(LivingEntity mob) {
+        if (mob instanceof net.minecraft.world.entity.monster.Slime slime && !(mob instanceof MagmaCube)) {
+            MeaSlimes.tick(slime);
+        }
         if (mob instanceof net.minecraft.world.entity.animal.Animal animal) {
             MeaAnimals.pushCheck(animal);
             return;
