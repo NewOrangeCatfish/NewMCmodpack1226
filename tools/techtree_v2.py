@@ -98,13 +98,20 @@ class V2:
     def tinkers_core(self):
         mod, T = "tconstruct", "tconstruct"
         want = "Tinkers' tables"
-        # --- no smeltery controller, tanks or foundry: just the crafting recipes go, blocks stay registered
-        for rid in ("smeltery/casting/seared/smeltery_controller", "smeltery/seared/fuel_tank", "smeltery/seared/ingot_tank",
-                    "smeltery/seared/seared_casting_tank", "smeltery/casting/scorched/foundry_controller",
-                    "smeltery/scorched/fuel_tank", "smeltery/scorched/ingot_tank", "smeltery/scorched/proxy_tank"):
+        # --- foundry stays off (T2, needs scorched bricks and 1000 mB molten obsidian anyway): controller and scorched tanks
+        for rid in ("smeltery/casting/scorched/foundry_controller", "smeltery/scorched/fuel_tank",
+                    "smeltery/scorched/ingot_tank", "smeltery/scorched/proxy_tank"):
             if self.have_scan(T) and self.original(T, f"recipes/{rid}.json") is None:
                 self.problems.append(f"tconstruct:{rid}: no such recipe in the mod jar")
-            self.disable(self.main, f"tconstruct:{rid}", mod, "T1", "Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only.")
+            self.disable(self.main, f"tconstruct:{rid}", mod, "T1", "The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can.")
+        # --- the seared smeltery (controller, tanks) is allowed but slow and lava hungry, so the BTW crucible stays the early tool
+        o = self.original(T, "recipes/smeltery/melting/fuel/lava.json")
+        if o is not None:
+            r = json.loads(json.dumps(o))
+            r["rate"] = 6        # was 10: items melt at 60% speed
+            r["duration"] = 50   # was 100 ticks per 50 mB: 3.3x the lava per ingot in total
+            self.recipe(self.main, "tconstruct:smeltery/melting/fuel/lava", r, mod, "T1", "replace",
+                        "Smeltery lava fuel: melting rate 6 (was 10) and 50 ticks per 50 mB (was 100). About 1.7x slower and 3.3x the lava per ingot. Solid fuel in the melter is unchanged.", True)
         # --- melter: needs the iron ingot, so it opens with the iron pickaxe
         o = self.original(T, "recipes/smeltery/seared/melter.json")
         if o is not None:
