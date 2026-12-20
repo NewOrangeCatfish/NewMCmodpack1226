@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "lit=false": { "model": "btcf:block/gloom_lamp" },
+    "lit=true": { "model": "btcf:block/gloom_lamp_on" }
+  }
+}

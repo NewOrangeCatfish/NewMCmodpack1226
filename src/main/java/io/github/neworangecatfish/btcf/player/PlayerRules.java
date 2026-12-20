@@ -148,6 +148,9 @@ public final class PlayerRules {
         if (p.getAbilities().invulnerable || p.isSpectator()) {
             return false;
         }
+        if (io.github.neworangecatfish.btcf.lamp.GloomLampWards.covers(p.level(), p.getX(), p.getEyeY() - 0.5, p.getZ())) {
+            return false; // a lit Gloom Lamp's ward holds off gloom, whatever the light level
+        }
         if (io.github.neworangecatfish.btcf.mea.MeaState.enabled() && io.github.neworangecatfish.btcf.mea.MeaSenses.nearEnd(p)) {
             return true; // Mobs Enhancement Addon: End creatures bring gloom, also to players with night vision
         }
