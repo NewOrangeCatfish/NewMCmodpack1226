@@ -31,10 +31,11 @@ public final class NightmareDrops {
         int n;
         if (mob instanceof BloodZombie) {
             n = random.nextInt(3) + 2;
-        } else if (mob instanceof Zombie && !(mob instanceof ZombifiedPiglin)) {
-            n = random.nextInt(2);
         } else if (mob instanceof ZombifiedPiglin) {
-            n = random.nextInt(2);
+            n = random.nextInt(6) == 0 ? 1 : 0;
+            n += zombieBonus(mob);
+        } else if (mob instanceof Zombie) {
+            n = random.nextInt(2) + zombieBonus(mob);
         } else if (mob instanceof Skeleton || mob instanceof Creeper || mob instanceof Spider) {
             n = random.nextInt(3);
         } else if (mob instanceof EnderMan) {
@@ -43,6 +44,21 @@ public final class NightmareDrops {
             return 0;
         }
         return looting > 0 ? n + random.nextInt(looting + 1) : n;
+    }
+
+    /** Extra blood orbs a variant zombie carries: 3 for a crystalhead, 1 for a gold axe or steel sword. */
+    public static int zombieBonus(Entity mob) {
+        if (mob instanceof Zombie z) {
+            if (ZombieVariants.isCrystalHead(z) || z.getPassengers().stream().anyMatch(p -> p instanceof net.minecraft.world.entity.boss.enderdragon.EndCrystal)) {
+                return 3;
+            }
+            ItemStack held = z.getMainHandItem();
+            if (held.is(net.minecraft.world.item.Items.GOLDEN_AXE)
+                    || held.getItem() == io.github.neworangecatfish.btcf.registry.BtcfItems.get("steel_sword")) {
+                return 1;
+            }
+        }
+        return 0;
     }
 
     /** Ender Flesh one eclipsed Shadow Zombie gives: up to 2 rolls (plus looting), each kept two times in three. */
@@ -72,6 +88,14 @@ public final class NightmareDrops {
             }
         }
         return n;
+    }
+
+    /** A zombie in diamond armour drops one diamond whoever kills it (Nightmare Mode). */
+    @SubscribeEvent
+    public static void diamondArmourDrop(LivingDropsEvent e) {
+        if (!e.getEntity().level().isClientSide && NightmareState.enabled() && e.getEntity() instanceof Zombie z && ZombieVariants.wearsDiamond(z)) {
+            e.getDrops().add(new ItemEntity(z.level(), z.getX(), z.getY(), z.getZ(), new ItemStack(net.minecraft.world.item.Items.DIAMOND)));
+        }
     }
 
     @SubscribeEvent

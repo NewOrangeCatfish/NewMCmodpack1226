@@ -59,6 +59,10 @@ public final class BtcfMobs {
             () -> EntityType.Builder.of(RadioactiveEnderman::new, MobCategory.MONSTER).sized(0.6F, 2.9F).clientTrackingRange(8).build("btcf:radioactive_enderman"));
     public static final RegistryObject<EntityType<StoneZombie>> STONE_ZOMBIE = ENTITIES.register("stone_zombie",
             () -> EntityType.Builder.of(StoneZombie::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8).fireImmune().build("btcf:stone_zombie"));
+    public static final RegistryObject<EntityType<Inferno>> INFERNO = ENTITIES.register("inferno",
+            () -> EntityType.Builder.of(Inferno::new, MobCategory.MONSTER).sized(0.6F, 1.99F).clientTrackingRange(8).fireImmune().build("btcf:inferno"));
+    public static final RegistryObject<EntityType<DrownedSkeleton>> DROWNED_SKELETON = ENTITIES.register("drowned_skeleton",
+            () -> EntityType.Builder.of(DrownedSkeleton::new, MobCategory.MONSTER).sized(0.6F, 1.99F).clientTrackingRange(8).build("btcf:drowned_skeleton"));
     public static final RegistryObject<EntityType<ObsidianFish>> OBSIDIAN_FISH = ENTITIES.register("obsidian_fish",
             () -> EntityType.Builder.of(ObsidianFish::new, MobCategory.MONSTER).sized(0.4F, 0.3F).clientTrackingRange(8).fireImmune().build("btcf:obsidian_fish"));
     public static final RegistryObject<EntityType<MushWorm>> MUSH_WORM = ENTITIES.register("mush_worm",
@@ -128,6 +132,11 @@ public final class BtcfMobs {
     public static final RegistryObject<Item> DUNG_CREEPER_EGG = EGGS.register("dung_creeper_spawn_egg",
             () -> new ForgeSpawnEggItem(DUNG_CREEPER, 0x4A3520, 0x2A1C0E, new Item.Properties()));
 
+    public static final RegistryObject<Item> INFERNO_EGG = EGGS.register("inferno_spawn_egg",
+            () -> new ForgeSpawnEggItem(INFERNO, 0x3B1A0B, 0xFF8A1F, new Item.Properties()));
+    public static final RegistryObject<Item> DROWNED_SKELETON_EGG = EGGS.register("drowned_skeleton_spawn_egg",
+            () -> new ForgeSpawnEggItem(DROWNED_SKELETON, 0x6E8A8C, 0x2F4B52, new Item.Properties()));
+
     public static void register(IEventBus bus) {
         ENTITIES.register(bus);
         BLOCKS.register(bus);
@@ -151,6 +160,8 @@ public final class BtcfMobs {
             event.accept(BLACK_WIDOW_EGG);
             event.accept(RADIOACTIVE_ENDERMAN_EGG);
             event.accept(STONE_ZOMBIE_EGG);
+            event.accept(INFERNO_EGG);
+            event.accept(DROWNED_SKELETON_EGG);
             event.accept(OBSIDIAN_FISH_EGG);
             event.accept(MUSH_WORM_EGG);
             event.accept(NITRO_CREEPER_EGG);

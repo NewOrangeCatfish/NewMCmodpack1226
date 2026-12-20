@@ -98,17 +98,20 @@ class V2:
     def tinkers_core(self):
         mod, T = "tconstruct", "tconstruct"
         want = "Tinkers' tables"
-        # --- the big (seared) smeltery may be built (owner 2026-12-20); only the Nether foundry and its tanks stay uncraftable
-        for rid in ("smeltery/casting/scorched/foundry_controller", "smeltery/scorched/fuel_tank", "smeltery/scorched/ingot_tank",
-                    "smeltery/scorched/proxy_tank"):
+        # --- foundry stays off (T2, needs scorched bricks and 1000 mB molten obsidian anyway): controller and scorched tanks
+        for rid in ("smeltery/casting/scorched/foundry_controller", "smeltery/scorched/fuel_tank",
+                    "smeltery/scorched/ingot_tank", "smeltery/scorched/proxy_tank"):
             if self.have_scan(T) and self.original(T, f"recipes/{rid}.json") is None:
                 self.problems.append(f"tconstruct:{rid}: no such recipe in the mod jar")
-            self.disable(self.main, f"tconstruct:{rid}", mod, "T1", "Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only.")
-        # --- lava is a worse fuel, so the big smeltery costs more lava and heats a little slower (owner 2026-12-20)
-        self.recipe(self.main, "tconstruct:smeltery/melting/fuel/lava",
-                    {"type": "tconstruct:melting_fuel", "duration": 60, "fluid": {"amount": 50, "fluid": "minecraft:lava"}, "rate": 8, "temperature": 1000},
-                    mod, "T1", "replace",
-                    "Lava is a worse fuel (duration 60 instead of 100, heating rate 8 instead of 10), so the big smeltery can be built but burns about 1.7 times the lava and heats a little slower.")
+            self.disable(self.main, f"tconstruct:{rid}", mod, "T1", "The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can.")
+        # --- the seared smeltery (controller, tanks) is allowed but slow and lava hungry, so the BTW crucible stays the early tool
+        o = self.original(T, "recipes/smeltery/melting/fuel/lava.json")
+        if o is not None:
+            r = json.loads(json.dumps(o))
+            r["rate"] = 6        # was 10: items melt at 60% speed
+            r["duration"] = 50   # was 100 ticks per 50 mB: 3.3x the lava per ingot in total
+            self.recipe(self.main, "tconstruct:smeltery/melting/fuel/lava", r, mod, "T1", "replace",
+                        "Smeltery lava fuel: melting rate 6 (was 10) and 50 ticks per 50 mB (was 100). About 1.7x slower and 3.3x the lava per ingot. Solid fuel in the melter is unchanged.", True)
         # --- melter: needs the iron ingot, so it opens with the iron pickaxe
         o = self.original(T, "recipes/smeltery/seared/melter.json")
         if o is not None:

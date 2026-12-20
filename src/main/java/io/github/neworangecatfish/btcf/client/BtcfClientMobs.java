@@ -55,6 +55,8 @@ public final class BtcfClientMobs {
     static final ResourceLocation MUSH_WORM_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/mush_worm/mush_worm.png");
     static final ResourceLocation OBSIDIAN_FISH_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/obsidian_fish/obsidian_fish.png");
     static final ResourceLocation STONE_ZOMBIE_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/stone_zombie/stone_zombie.png");
+    static final ResourceLocation INFERNO_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/skeleton_variant/melted.png");
+    static final ResourceLocation DROWNED_SKELETON_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/skeleton_variant/drowned.png");
     static final ResourceLocation FIRE_CREEPER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/fire_creeper/fire_creeper.png");
     static final ResourceLocation ZOMBIE_IMPOSTER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/zombie_imposter/zombie_imposter.png");
     static final ResourceLocation FAUX_VILLAGER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/faux_villager/faux_villager.png");
@@ -139,6 +141,18 @@ public final class BtcfClientMobs {
             @Override
             public ResourceLocation getTextureLocation(net.minecraft.world.entity.monster.EnderMan e) {
                 return RADIOACTIVE_ENDERMAN_TEXTURE;
+            }
+        });
+        event.registerEntityRenderer(BtcfMobs.INFERNO.get(), ctx -> new net.minecraft.client.renderer.entity.SkeletonRenderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(net.minecraft.world.entity.monster.AbstractSkeleton e) {
+                return INFERNO_TEXTURE;
+            }
+        });
+        event.registerEntityRenderer(BtcfMobs.DROWNED_SKELETON.get(), ctx -> new net.minecraft.client.renderer.entity.SkeletonRenderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(net.minecraft.world.entity.monster.AbstractSkeleton e) {
+                return DROWNED_SKELETON_TEXTURE;
             }
         });
         event.registerEntityRenderer(BtcfMobs.STONE_ZOMBIE.get(), ctx -> new net.minecraft.client.renderer.entity.ZombieRenderer(ctx) {

@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
 import slimeknights.tconstruct.library.materials.MaterialRegistry;
@@ -87,6 +88,31 @@ public final class TinkersChecks {
         if (cactus != IMaterial.UNKNOWN && !(cactus.isHidden() && !cactus.isCraftable())) bad.add("cactus must be hidden and not craftable");
         IMaterial rock = MaterialRegistry.getMaterial(new MaterialId("tconstruct:rock"));
         if (rock == IMaterial.UNKNOWN) bad.add("stone (rock) material is missing");
+        return bad;
+    }
+
+    /**
+     * The seared smeltery can be built (no override on its controller and tanks) but lava is a slow, hungry fuel; the foundry
+     * controller and scorched tanks stay off. Reads what Tinkers' own recipe manager and fuel lookup really loaded.
+     */
+    public static List<String> smelteryRules(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        var rm = server.getRecipeManager();
+        for (String id : List.of("smeltery/casting/seared/smeltery_controller", "smeltery/seared/fuel_tank", "smeltery/seared/ingot_tank", "smeltery/seared/seared_casting_tank")) {
+            if (rm.byKey(new ResourceLocation("tconstruct", id)).isEmpty()) bad.add("recipe tconstruct:" + id + " should be loaded (smeltery allowed)");
+        }
+        for (String id : List.of("smeltery/casting/scorched/foundry_controller", "smeltery/scorched/fuel_tank", "smeltery/scorched/ingot_tank", "smeltery/scorched/proxy_tank")) {
+            if (rm.byKey(new ResourceLocation("tconstruct", id)).isPresent()) bad.add("recipe tconstruct:" + id + " should be off (foundry gated)");
+        }
+        var fuel = slimeknights.tconstruct.library.recipe.fuel.MeltingFuelLookup.findFuel(Fluids.LAVA);
+        if (fuel == null) {
+            bad.add("lava is not a smeltery fuel at all");
+            return bad;
+        }
+        MEASURED.add(String.format("smeltery lava fuel: rate %d, duration %d per %d mB, temperature %d", fuel.getRate(), fuel.getDuration(), fuel.getAmount(Fluids.LAVA), fuel.getTemperature()));
+        if (fuel.getRate() != 6) bad.add("lava rate " + fuel.getRate() + ", expected 6 (pack override not applied)");
+        if (fuel.getDuration() != 50) bad.add("lava duration " + fuel.getDuration() + ", expected 50");
+        if (fuel.getTemperature() != 1000) bad.add("lava temperature " + fuel.getTemperature());
         return bad;
     }
 

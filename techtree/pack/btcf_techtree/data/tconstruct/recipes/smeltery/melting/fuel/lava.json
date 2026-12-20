@@ -6,11 +6,11 @@
   }
  ],
  "type": "tconstruct:melting_fuel",
- "duration": 60,
+ "duration": 50,
  "fluid": {
   "amount": 50,
   "fluid": "minecraft:lava"
  },
- "rate": 8,
+ "rate": 6,
  "temperature": 1000
 }

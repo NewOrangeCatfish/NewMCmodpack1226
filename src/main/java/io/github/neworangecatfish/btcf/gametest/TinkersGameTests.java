@@ -81,6 +81,12 @@ public class TinkersGameTests {
     }
 
     @GameTest(template = "empty", batch = "tinkers")
+    public static void searedSmelteryIsAllowedWithSlowLavaAndFoundryStaysOff(GameTestHelper h) {
+        if (skip(h, "smelteryRules")) return;
+        check(h, TinkersChecks.smelteryRules(h.getLevel().getServer()));
+    }
+
+    @GameTest(template = "empty", batch = "tinkers")
     public static void beginnerShovelRecipeCarriesItsMaterialList(GameTestHelper h) {
         if (skip(h, "beginnerShovel")) return;
         check(h, TinkersChecks.beginnerRecipes(h.getLevel(), "beginner_flint_shovel", Items.FLINT, "btcf:shovel", "tconstruct:flint"));

@@ -98,19 +98,6 @@ class TechTreePackTest {
     }
 
     @Test
-    void bigSmelteryIsCraftableAndLavaIsAWorseFuel() throws IOException {
-        String rec = "data/tconstruct/recipes/smeltery/";
-        for (String gone : new String[] {"casting/seared/smeltery_controller", "seared/fuel_tank", "seared/ingot_tank", "seared/seared_casting_tank"}) {
-            assertFalse(Files.exists(PACK.resolve(rec + gone + ".json")), gone + " must not be disabled any more");
-        }
-        assertTrue(Files.exists(PACK.resolve(rec + "casting/scorched/foundry_controller.json")), "the Nether foundry stays disabled");
-        var lava = com.google.gson.JsonParser.parseString(Files.readString(PACK.resolve(rec + "melting/fuel/lava.json"))).getAsJsonObject();
-        assertEquals(60, lava.get("duration").getAsInt());
-        assertEquals(8, lava.get("rate").getAsInt());
-        assertEquals(50, lava.getAsJsonObject("fluid").get("amount").getAsInt());
-    }
-
-    @Test
     void everyModHasGatesAndAdvancements() throws IOException {
         for (String mod : MODS) {
             long adv = files("data/btcf_techtree/advancements/" + mod).size();
@@ -120,6 +107,27 @@ class TechTreePackTest {
         assertTrue(Files.exists(PACK.resolve("data/mekanism/recipes/metallurgic_infuser.json")));
         assertTrue(Files.exists(PACK.resolve("data/iceandfire/recipes/dragonforge/dragonsteel_fire_ingot.json")));
         assertTrue(Files.exists(PACK.resolve("data/tconstruct/recipes/smeltery/seared/seared_brick.json")));
+    }
+
+    @Test
+    void searedSmelteryIsAllowedButSlowAndFoundryStaysOff() throws IOException {
+        // the seared smeltery controller and its tanks are not overridden, so Tinkers' own recipes build them
+        for (String off : new String[] {"casting/seared/smeltery_controller", "seared/fuel_tank", "seared/ingot_tank", "seared/seared_casting_tank"}) {
+            assertFalse(Files.exists(PACK.resolve("data/tconstruct/recipes/smeltery/" + off + ".json")), off + " must not be disabled");
+        }
+        // the foundry controller and scorched tanks stay disabled
+        for (String off : new String[] {"casting/scorched/foundry_controller", "scorched/fuel_tank", "scorched/ingot_tank", "scorched/proxy_tank"}) {
+            JsonObject j = json(PACK.resolve("data/tconstruct/recipes/smeltery/" + off + ".json"));
+            assertEquals("forge:false", j.getAsJsonArray("conditions").get(0).getAsJsonObject().get("type").getAsString(), off);
+        }
+        // lava in the smeltery: Tinkers' own is rate 10 / duration 100 per 50 mB, ours is slower and burns shorter
+        JsonObject lava = json(PACK.resolve("data/tconstruct/recipes/smeltery/melting/fuel/lava.json"));
+        assertEquals("tconstruct:melting_fuel", lava.get("type").getAsString());
+        assertEquals(6, lava.get("rate").getAsInt());
+        assertEquals(50, lava.get("duration").getAsInt());
+        assertEquals(1000, lava.get("temperature").getAsInt());
+        assertEquals(50, lava.getAsJsonObject("fluid").get("amount").getAsInt());
+        assertEquals("tconstruct", lava.getAsJsonArray("conditions").get(0).getAsJsonObject().get("modid").getAsString());
     }
 
     @Test

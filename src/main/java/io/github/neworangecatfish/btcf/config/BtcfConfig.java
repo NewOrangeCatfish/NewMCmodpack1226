@@ -59,6 +59,7 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue ENDFIGHT_EMPEROR_RULES;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_TOTAL_ECLIPSE;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_MOB_REGEN;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_ZOMBIE_VARIANTS;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_PERFECT_START;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_EXTRA_ARMOR;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_DARK_STORMY_NIGHT;
@@ -160,6 +161,8 @@ public final class BtcfConfig {
                 .define("unkillable-mobs", false);
         NIGHTMARE_MOB_REGEN = s.comment("Nightmare Mode: monsters heal 1 health every 120 minus 10 per stage ticks after 140 ticks without a hit. The add-on has this rule but its side check keeps it from ever running on the server; switch off to match the original.")
                 .define("mob-regen", true);
+        NIGHTMARE_ZOMBIE_VARIANTS = s.comment("Nightmare Mode: new zombies may carry a loadout (bone club, wooden sword, cave raider, piglin, tank, steel sword, diamond armour, pumpkin head) or be swapped for a crystalhead (from the Wither on) or a Shadow Zombie (from the Nether on). Switch off for plain zombies only.")
+                .define("zombie-variants", true);
         NIGHTMARE_TOTAL_ECLIPSE = s.comment("Nightmare Mode challenge Total Eclipse: every day is an eclipse.")
                 .define("total-eclipse", false);
         NIGHTMARE_PERFECT_START = s.comment("Nightmare Mode QoL Perfect Start: the world starts at day 2 and each new player gets a brick oven, a stone axe, a tangled web, 16 loose dirt slabs and 8 stone.")
@@ -258,6 +261,7 @@ public final class BtcfConfig {
     public static boolean nightmareEvolvedMobs() { return read(NIGHTMARE_EVOLVED_MOBS, () -> false); }
     public static boolean nightmareUnkillableMobs() { return read(NIGHTMARE_UNKILLABLE_MOBS, () -> false); }
     public static boolean nightmareMobRegen() { return read(NIGHTMARE_MOB_REGEN, () -> true); }
+    public static boolean nightmareZombieVariants() { return read(NIGHTMARE_ZOMBIE_VARIANTS, () -> true); }
     public static boolean nightmareTotalEclipse() { return read(NIGHTMARE_TOTAL_ECLIPSE, () -> false); }
     public static boolean nightmarePerfectStart() { return read(NIGHTMARE_PERFECT_START, () -> false); }
     public static boolean nightmareDarkStormyNight() { return read(NIGHTMARE_DARK_STORMY_NIGHT, () -> false); }

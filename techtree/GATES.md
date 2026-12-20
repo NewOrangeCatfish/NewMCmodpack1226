@@ -153,8 +153,8 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/melt_iron_ore_chunk` | add | One iron ore chunk melts to one nugget (10 mB). |
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/melt_iron_ore_chunk_storage` | add | Nine chunks (the storage block) melt to one ingot (90 mB). |
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/seared_brick` | add | Grout cooks into a seared brick in the stoked crucible. |
-| T1 | Tinkers' Construct | `tconstruct:smeltery/casting/scorched/foundry_controller` | disable | Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only. |
-| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/fuel/lava` | replace | Lava is a worse fuel (duration 60 instead of 100, heating rate 8 instead of 10), so the big smeltery can be built but burns about 1.7 times the lava and heats a little slower. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/casting/scorched/foundry_controller` | disable | The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/fuel/lava` | replace | Smeltery lava fuel: melting rate 6 (was 10) and 50 ticks per 50 mB (was 100). About 1.7x slower and 3.3x the lava per ingot. Solid fuel in the melter is unchanged. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/gold/ore_dense` | replace | gold ore melts 1:1 as in BTW (30 mB), no byproducts. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/gold/ore_singular` | replace | gold ore melts 1:1 as in BTW (10 mB), no byproducts. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/gold/raw` | replace | gold ore melts 1:1 as in BTW (10 mB), no byproducts. |
@@ -164,9 +164,9 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/ore_sparse` | replace | iron ore melts 1:1 as in BTW (10 mB), no byproducts. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/raw` | replace | iron ore melts 1:1 as in BTW (10 mB), no byproducts. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/raw_block` | replace | iron ore melts 1:1 as in BTW (90 mB), no byproducts. |
-| T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/fuel_tank` | disable | Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only. |
-| T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/ingot_tank` | disable | Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only. |
-| T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/proxy_tank` | disable | Smeltery controller, foundry and tanks cannot be crafted. Single-block melter chain only. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/fuel_tank` | disable | The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/ingot_tank` | disable | The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/proxy_tank` | disable | The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/seared/melter` | replace | The melter needs one iron ingot, the same key as the Tinkers iron pickaxe (iron parts cannot be hand-crafted). |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/seared/seared_brick` | disable | The furnace route is off. Seared bricks are made in the BTW stoked crucible (see the added recipe). |
 | T2 | Create | `create:crafting/kinetics/steam_engine` | replace | Steam engine sits on a BTW hibachi: heat comes from the Nether tier. |
