@@ -37,6 +37,7 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue SHOW_REAL_TIMER;
     private static final ForgeConfigSpec.BooleanValue FULL_BRIGHT;
     private static final ForgeConfigSpec.BooleanValue CLASSIC_TITLE_SCREEN;
+    private static final ForgeConfigSpec.BooleanValue ADVANCEMENTS_BTW_TABS_ONLY;
     // server
     private static final ForgeConfigSpec.IntValue ENABLE_HARDCORE_PLAYER_NAMES;
     private static final ForgeConfigSpec.BooleanValue INITIAL_SPAWN_IS_HARDCORE;
@@ -109,6 +110,8 @@ public final class BtcfConfig {
                 .define("full-bright", false);
         CLASSIC_TITLE_SCREEN = cl.comment("Old Minecraft / Better Than Wolves look for the title screen: tiled dirt background instead of the rotating panorama, and Ice and Fire's custom main menu (the book) is switched off.")
                 .define("classic-title-screen", true);
+        ADVANCEMENTS_BTW_TABS_ONLY = cl.comment("The advancement screen shows only this mod's tabs (Getting Started, The Iron Age, Automation, End Game, Extras), in that order, like BTW's achievement screen. Turn off to also list vanilla and other mods' tabs (Ice and Fire, Create, ...).")
+                .define("advancements-btw-tabs-only", true);
         cl.pop();
         CLIENT_SPEC = cl.build();
 
@@ -220,6 +223,7 @@ public final class BtcfConfig {
     public static boolean showDateTimer() { return read(SHOW_DATE_TIMER, () -> true); }
     public static boolean fullBright() { return read(FULL_BRIGHT, () -> false); }
     public static boolean classicTitleScreen() { return read(CLASSIC_TITLE_SCREEN, () -> true); }
+    public static boolean advancementsBtwTabsOnly() { return read(ADVANCEMENTS_BTW_TABS_ONLY, () -> true); }
     public static boolean showRealTimer() { return read(SHOW_REAL_TIMER, () -> false); }
     public static int enableHardcorePlayerNames() { return read(ENABLE_HARDCORE_PLAYER_NAMES, () -> 2); }
     public static boolean initialSpawnIsHardcore() { return read(INITIAL_SPAWN_IS_HARDCORE, () -> false); }

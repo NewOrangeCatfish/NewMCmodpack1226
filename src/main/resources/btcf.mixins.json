@@ -47,7 +47,9 @@
     "MeleeAttackGoalMixin",
     "NaturalSpawnerMixin",
     "AnvilMenuMixin",
-    "EndDragonFightMixin"
+    "EndDragonFightMixin",
+    "ServerAdvancementManagerMixin",
+    "AdvancementVisibilityMixin"
   ],
   "client": [
     "WolfModelMixin",
@@ -55,7 +57,10 @@
     "HumanoidArmorLayerFatMixin",
     "GuiHeartsMixin",
     "LightTextureMixin",
-    "TitleScreenMixin"
+    "TitleScreenMixin",
+    "AdvancementsScreenMixin",
+    "AdvancementTabMixin",
+    "AdvancementWidgetMixin"
   ],
   "injectors": {
     "defaultRequire": 1
