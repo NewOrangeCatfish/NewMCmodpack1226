@@ -107,6 +107,8 @@ public class PlaytestTwoGameTests {
         long oldTime = h.getLevel().getDayTime();
         h.getLevel().setDayTime(6000);
         h.getLevel().setWeatherParameters(6000, 0, false, false);
+        h.getLevel().setRainLevel(0.0F); // the rain fades 0.01 a tick after the weather is cleared; other tests may have left it raining
+        h.getLevel().setThunderLevel(0.0F);
         nightmareOn(NightmareStage.PRE_HARDMODE);
         // the level only refreshes isDay() (sky darkness) on its next tick
         h.startSequence()
