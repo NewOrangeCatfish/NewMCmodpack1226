@@ -14,6 +14,11 @@ Current state only. Last updated 2026-12-19, 00:30 local (integration thread: PR
 - Merge routine: `git fetch origin dev && git merge origin/dev`, then `./gradlew build --no-daemon -q`, `tools/run_gametests.sh`, the four `--check` tools (`audit_features.py`, `generate_recipes.py`, `gen_advancements.py`, `gen_nightmare_advancements.py`), push, open the PR into `dev`, merge it in a separate call. Hand-written recipes go in `data/recipes_extra/btcf/`.
 - Memory notes for future sessions: `/channel_private/nightmare-port-notes.md`, `nightmare-port-notes-2.md`, `mea-port-notes.md`, `end-fight-design.md`, plus the index `MEMORY.md`.
 
+## Bloodwither boss (thread "Port the Bloodwither boss", 2026-12-20)
+
+- (ran) `nightmare/bloodwither/` ports the NM Bloodwither, Wither Minion and Falling Chicken, plus a `btcf:nm_blood_bones` block for the ritual; 14 JUnit and 18 GameTests (each its own batch; they put `WorldProgressData` flags and the monster cap back, because adding a Wither marks the world as having one and a summon marks the End as reached). Rows nm025 to nm027 are `needs-playtest`. Details and what is not ported: `docs/NIGHTMARE.md` (Bloodwither section). Edits outside the package: one line each in `BtcfMod` (registry) and `SoulStructures.wither` (ritual hook), guards in `WitherEvents` so the Nightmare Wither rules skip it.
+- Next: owner playtest of the fight (`/bloodwither summon` with `nightmare.enabled`), then balance; blood bones has no recipe or merchant trade yet.
+
 ## Where we are
 
 - Owner decisions (all confirmed in chat): Minecraft 1.20.1 on Forge first, Fabric and other versions later; new code written from the ideas, BTW CE 3.1.1 (CC BY 4.0) is the specification (decision 2); the feature list in `docs/FEATURES.md` is correct as written, everything is in scope. Standing order from the owner (2026-12-18): run waves without asking, review PRs, keep going until told to stop, ask only about irreversible decisions.

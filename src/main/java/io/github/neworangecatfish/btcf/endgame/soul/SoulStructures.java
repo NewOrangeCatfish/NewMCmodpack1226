@@ -91,6 +91,7 @@ public final class SoulStructures {
     }
 
     static boolean wither(ServerLevel level, BlockPos head) {
+        if (io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodRitual.attempt(level, head)) return true; // Nightmare Mode: Blood Bones build calls the Bloodwither
         if (head.getY() < level.getMinBuildHeight() + 2 || level.dimension() != Level.OVERWORLD) return false;
         for (int axis = 0; axis < 2; axis++) {
             for (int off = -2; off <= 0; off++) {

@@ -435,9 +435,9 @@ public class EndgameFollowupGameTests {
         h.setBlock(spot.below(), Blocks.STONE);
         var point = new BeaconLocations.Point(h.absolutePos(new BlockPos(3, 9, 3)), BeaconKind.ENDER_ANTENNA, 1);
         int range = io.github.neworangecatfish.btcf.endgame.logic.BeaconRules.ENDER_SPAWN_RANGE[1];
-        Mob none = BeaconEffects.enderAntenna(level, point, new Scripted(5, range, range, h.absolutePos(spot).getY() - level.getMinBuildHeight()));
+        Mob none = BeaconEffects.enderAntenna(level, point, new Scripted(5, range, range, h.absolutePos(spot).getY() - level.getMinBuildHeight()), 0);
         h.assertTrue(none == null, "level 1 spawns only when the roll is 0 (1 in 1200), roll 5 does nothing");
-        Mob spawned = BeaconEffects.enderAntenna(level, point, new Scripted(0, range, range, h.absolutePos(spot).getY() - level.getMinBuildHeight()));
+        Mob spawned = BeaconEffects.enderAntenna(level, point, new Scripted(0, range, range, h.absolutePos(spot).getY() - level.getMinBuildHeight()), 0);
         h.assertTrue(spawned != null && spawned.getType() == EntityType.ENDERMAN, "an enderman spawned");
         h.assertTrue(spawned.blockPosition().equals(h.absolutePos(spot)), "on the rolled spot, was " + spawned.blockPosition());
         h.assertTrue(BeaconEffects.spawnAntennaMob(level, h.absolutePos(spot.above(5)).offset(0, 10, 0)) == null, "no spawn without a floor");
