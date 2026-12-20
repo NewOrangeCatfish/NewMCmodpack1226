@@ -92,7 +92,7 @@ wip	nm090	NM	config	Challenge config: NoHit	nightmare.no-hit (default false): ev
 missing	nm091	NM	config	Challenge config: Horde Mode	named in pastebin	(read) wiki Configurations	T5	
 wip	nm092	NM	config	QoL config: Perfect Start (day 2, brick oven, axe, 6 shanks)	Perfect Start: config nightmare.perfect-start, world starts at day 2 (24000) and new players get brick oven, stone axe, tangled web, 16 loose dirt slabs, 8 stone; the 6 shanks of food are not ported	(ran) GameTest startKitsGraceAndTotalEclipse; (read) NM InventoryPlayerMixin, WorldInfoMixin	T5	
 wip	nm093	NM	config	QoL config: Extra Armor (cheap armor set)	Extra Armor: config nightmare.extra-armor, new players get leather boots and wool jacket, britches and tuque	(ran) GameTest startKitsGraceAndTotalEclipse; (read) NM InventoryPlayerMixin	T5	
-missing	nm094	NM	config	QoL config: Full Bright (does not bypass gloom)		(read) wiki Configurations	T5	
+wip	nm094	NM	config	QoL config: Full Bright (does not bypass gloom)		(read) wiki Configurations	T5	client config full-bright: LightTextureMixin redirects the gamma read to 16 (refmap verified, client never launched here)
 wip	nm095	NM	config	QoL config: Fast Villagers		(read) wiki Configurations	T5	server config nightmare.fast-villagers: BtcfVillager restocks every 6000 ticks instead of 24000 (JUnit ToggleRulesTest; no GameTest)
 wip	nm096	NM	config	QoL config: Date Timer		(read) wiki Configurations	T5	exists as client config show-date-timer / show-real-timer (other thread); not seen in a game
 wip	nm097	NM	config	QoL config: Real Timer		(read) wiki Configurations	T5	exists as client config show-date-timer / show-real-timer (other thread); not seen in a game

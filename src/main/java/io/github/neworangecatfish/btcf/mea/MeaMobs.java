@@ -102,9 +102,13 @@ public final class MeaMobs {
                 pm.goalSelector.addGoal(2, new MeaGoals.FleeFromExplosion(pm, 1.3, MeaRules.BLAST_FLEE_DISTANCE));
                 pm.goalSelector.addGoal(3, new MeaGoals.FleeFromWeakness(pm, 1.3, MeaRules.SKELETON_FLEE_DISTANCE, MeaRules.SKELETON_FLEE_HEALTH));
                 pm.goalSelector.addGoal(4, new MeaGoals.BreakTorch(pm));
+                pm.goalSelector.addGoal(3, new MeaGoals.KeepDistance(pm, 1.0, MeaRules.SKELETON_KEEP_DISTANCE, MeaRules.SKELETON_KEEP_HEALTH));
             } else if (mob instanceof Witch || mob instanceof net.minecraft.world.entity.npc.Villager
                     || mob instanceof net.minecraft.world.entity.animal.Pig) {
                 pm.goalSelector.addGoal(1, new MeaGoals.FleeFromExplosion(pm, mob instanceof Witch ? 1.3 : 1.4, MeaRules.BLAST_FLEE_DISTANCE));
+                if (mob instanceof Witch) {
+                    pm.goalSelector.addGoal(3, new MeaGoals.KeepDistance(pm, 1.0, MeaRules.WITCH_KEEP_DISTANCE, MeaRules.WITCH_KEEP_HEALTH));
+                }
             }
         }
         if (mob instanceof Zombie || mob instanceof Skeleton || mob instanceof Witch || mob instanceof Creeper
