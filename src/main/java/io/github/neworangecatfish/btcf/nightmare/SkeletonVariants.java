@@ -127,7 +127,8 @@ public final class SkeletonVariants {
         if (!(zombie.level() instanceof ServerLevel level)) {
             return null;
         }
-        Skeleton skeleton = EntityType.SKELETON.create(level);
+        Skeleton skeleton = lava ? io.github.neworangecatfish.btcf.mob.BtcfMobs.INFERNO.get().create(level)
+                : io.github.neworangecatfish.btcf.mob.BtcfMobs.DROWNED_SKELETON.get().create(level);
         if (skeleton == null) {
             return null;
         }
@@ -156,6 +157,15 @@ public final class SkeletonVariants {
         if (e.getEntity() instanceof Skeleton s && !s.level().isClientSide && NightmareState.enabled() && of(s) == SkeletonVariant.MELTED
                 && e.getSource().getEntity() instanceof LivingEntity attacker && s.getRandom().nextBoolean()) {
             attacker.setSecondsOnFire(SkeletonVariant.meltedBurnSeconds(NightmareState.stage().progress(), s.getRandom().nextInt(3)));
+        }
+    }
+
+    /** Snowballs hurt an Inferno for 3 (the source clearly means this; its check on the damage source's entity can never be true). */
+    @SubscribeEvent
+    public static void snowballHurtsInferno(LivingHurtEvent e) {
+        if (e.getEntity() instanceof Skeleton s && !s.level().isClientSide && NightmareState.enabled() && of(s) == SkeletonVariant.MELTED
+                && e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.Snowball) {
+            e.setAmount(Math.max(e.getAmount(), SkeletonVariant.SNOWBALL_DAMAGE));
         }
     }
 

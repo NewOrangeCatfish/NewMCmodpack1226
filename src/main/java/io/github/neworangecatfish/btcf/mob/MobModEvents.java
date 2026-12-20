@@ -48,6 +48,8 @@ public final class MobModEvents {
         event.put(BtcfMobs.BLACK_WIDOW.get(), BlackWidow.createAttributes().build());
         event.put(BtcfMobs.RADIOACTIVE_ENDERMAN.get(), RadioactiveEnderman.createAttributes().build());
         event.put(BtcfMobs.STONE_ZOMBIE.get(), StoneZombie.createAttributes().build());
+        event.put(BtcfMobs.INFERNO.get(), Inferno.createAttributes().build());
+        event.put(BtcfMobs.DROWNED_SKELETON.get(), DrownedSkeleton.createAttributes().build());
         event.put(BtcfMobs.OBSIDIAN_FISH.get(), ObsidianFish.createAttributes().build());
         event.put(BtcfMobs.MUSH_WORM.get(), MushWorm.createAttributes().build());
         event.put(BtcfMobs.NITRO_CREEPER.get(), NitroCreeper.createAttributes().build());
@@ -129,6 +131,10 @@ public final class MobModEvents {
                 SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BtcfMobs.STONE_ZOMBIE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 StoneZombie::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(BtcfMobs.INFERNO.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Inferno::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(BtcfMobs.DROWNED_SKELETON.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                DrownedSkeleton::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BtcfMobs.NITRO_CREEPER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 NitroCreeper::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BtcfMobs.OBSIDIAN_CREEPER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

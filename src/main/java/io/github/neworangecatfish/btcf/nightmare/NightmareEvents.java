@@ -362,6 +362,11 @@ public final class NightmareEvents {
                 && io.github.neworangecatfish.btcf.core.nightmare.ToggleRules.babyZombie(NightmareState.moreVariants(), mob.getRandom().nextInt(32))) {
             baby.setBaby(true);
         }
+        if (mob.getType() == EntityType.ZOMBIE && mob instanceof net.minecraft.world.entity.monster.Zombie zv
+                && e.getLevel() instanceof ServerLevel zl && NightmareState.zombieVariants() && ZombieVariants.onSpawn(zv, zl)) {
+            e.setCanceled(true); // swapped for a Shadow Zombie
+            return;
+        }
         if (variant != SkeletonVariant.NONE) {
             SkeletonVariants.applyStats((net.minecraft.world.entity.monster.Skeleton) mob, variant, NightmareState.stage().progress());
         }

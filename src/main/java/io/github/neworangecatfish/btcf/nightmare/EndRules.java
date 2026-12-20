@@ -83,6 +83,7 @@ public final class EndRules {
             crystal.discard();
             return null;
         }
+        ZombieVariants.trackCrystal(crystal);
         return crystal;
     }
 
@@ -105,7 +106,7 @@ public final class EndRules {
     /** The crystal does not outlive its zombie. */
     @SubscribeEvent
     public static void crystalHeadDies(LivingDeathEvent e) {
-        if (e.getEntity() instanceof ShadowZombie z && !z.level().isClientSide) {
+        if (e.getEntity() instanceof net.minecraft.world.entity.monster.Zombie z && !z.level().isClientSide) {
             for (net.minecraft.world.entity.Entity p : List.copyOf(z.getPassengers())) {
                 if (p instanceof net.minecraft.world.entity.boss.enderdragon.EndCrystal) {
                     p.discard();

@@ -11,6 +11,8 @@ public enum SkeletonVariant {
     public static final double MELTED_HEALTH = 18.0;
     public static final double MELTED_SPEED = 0.2;
     public static final double MELTED_FOLLOW_RANGE = 20.0;
+    /** A snowball does this much to a melted skeleton (an Inferno). */
+    public static final float SNOWBALL_DAMAGE = 3.0F;
     /** Follow range of a skeleton a zombie turned into. */
     public static final double CONVERTED_FOLLOW_RANGE = 30.0;
 

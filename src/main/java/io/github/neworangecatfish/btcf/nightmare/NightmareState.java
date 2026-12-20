@@ -25,6 +25,13 @@ public final class NightmareState {
     public static volatile boolean undergroundWitherEnabled = true;
     /** Tests switch the random skeleton variant roll off. */
     public static volatile boolean skeletonVariantsEnabled = true;
+    /** Tests switch the zombie loadout and swap roll off (they call {@code ZombieVariants.onSpawn} directly). */
+    public static volatile boolean zombieVariantsEnabled = true;
+
+    public static boolean zombieVariants() {
+        return zombieVariantsEnabled && BtcfConfig.nightmareZombieVariants();
+    }
+
     /** Radius of the last creeper blast Nightmare Mode set (read by tests). */
     public static volatile float lastCreeperBlast;
 
