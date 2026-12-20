@@ -1627,5 +1627,6 @@
   "message.btcf.gloom_lamp.radius": "Ward radius is now %s blocks",
   "message.btcf.gloom_lamp.draw": "The lamp now draws %s FE/t",
   "message.btcf.gloom_lamp.full": "That upgrade is full (4 of 4)",
-  "message.btcf.gloom_lamp.returned": "Upgrades returned"
+  "message.btcf.gloom_lamp.returned": "Upgrades returned",
+  "message.btcf.water_wheel_limit": "Too many water wheels on one Create network (at most %s). The last block broke."
 }

@@ -32,6 +32,36 @@ class CropRulesTest {
     }
 
     @Test
+    void foodCropsSetTheFlagTwoRollsInFive() {
+        int hits = 0;
+        for (int roll = 0; roll < CropRules.FOOD_FLAG_ROLLS; roll++) {
+            if (CropRules.setsGrownFlagFood(false, 3, false, roll)) hits++;
+        }
+        assertEquals(2, hits);
+        assertFalse(CropRules.setsGrownFlagFood(true, 1, false, 0), "odd stage on fertilized soil still never stops growth");
+        assertTrue(CropRules.setsGrownFlagFood(true, 2, false, 1));
+    }
+
+    /** Model of a day: 16000 day ticks, 3 random ticks per 4096 per tick, growth chance 0.4 until the flag is set (inferred). */
+    @Test
+    void foodCropsGrowAboutTwiceAsFastAsBtw() {
+        java.util.Random r = new java.util.Random(1218);
+        int days = 20000;
+        long stages = 0;
+        for (int d = 0; d < days; d++) {
+            boolean flag = false;
+            for (int t = 0; t < 16000 && !flag; t++) {
+                if (r.nextInt(4096) >= 3) continue;
+                if (r.nextFloat() > CropRules.growthChance(false)) continue;
+                stages++;
+                flag = CropRules.setsGrownFlagFood(false, 1, false, r.nextInt(CropRules.FOOD_FLAG_ROLLS));
+            }
+        }
+        double perDay = stages / (double) days;
+        assertTrue(perDay > 1.8 && perDay < 2.4, "stages a day " + perDay);
+    }
+
+    @Test
     void hempTopNeedsFullRoots() {
         assertFalse(CropRules.hempRootsFullyGrown(6));
         assertTrue(CropRules.hempRootsFullyGrown(7));

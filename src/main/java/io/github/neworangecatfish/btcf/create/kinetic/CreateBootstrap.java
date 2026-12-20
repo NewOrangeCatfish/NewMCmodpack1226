@@ -25,6 +25,8 @@ public final class CreateBootstrap {
         bus.addListener(CreateBootstrap::commonSetup);
         io.github.neworangecatfish.btcf.power.MechPower.shaftSource = CreateShafts::powers;
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CreateShafts::onLevelTick);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(WaterWheelLimit::onPlace);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(WaterWheelLimit::onLevelTick);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             io.github.neworangecatfish.btcf.create.client.CreateClient.register(bus);
         }

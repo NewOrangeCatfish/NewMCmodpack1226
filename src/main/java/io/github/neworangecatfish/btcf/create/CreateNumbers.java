@@ -54,6 +54,22 @@ public final class CreateNumbers {
         return total / count;
     }
 
+    /** Most water wheels (small or large, one each) on one chain of connected Create blocks; the config key can change it (1 to 100). */
+    public static final int WATER_WHEELS_DEFAULT = 10;
+    public static final int WATER_WHEELS_MIN = 1;
+    public static final int WATER_WHEELS_MAX = 100;
+    /** Most blocks the placement check walks through; a chain bigger than this is only counted up to here. */
+    public static final int WATER_WHEEL_SEARCH_LIMIT = 2048;
+
+    /** True when a chain holds more wheels than the cap allows. */
+    public static boolean waterWheelsOverLimit(int wheels, int max) {
+        return wheels > max;
+    }
+
+    public static int clampWheelCap(int cap) {
+        return Math.max(WATER_WHEELS_MIN, Math.min(WATER_WHEELS_MAX, cap));
+    }
+
     public static int clampEfficiency(int percent) {
         return Math.max(EFFICIENCY_MIN, Math.min(EFFICIENCY_MAX, percent));
     }
