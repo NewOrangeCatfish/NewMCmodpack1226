@@ -14,6 +14,24 @@ import net.minecraft.world.phys.Vec3;
 
 /** M.E.A. senses: four sight points, see through glass and leaves, a view cone, and mobs that sense through walls. */
 public final class MeaSenses {
+    /** True when the player is within 8 blocks of an Ender Dragon, 4 of an Enderman, or looks straight at an Enderman in sight within 64 blocks. */
+    public static boolean nearEnd(net.minecraft.world.entity.player.Player p) {
+        var level = p.level();
+        if (!level.getEntitiesOfClass(net.minecraft.world.entity.boss.enderdragon.EnderDragon.class, p.getBoundingBox().inflate(MeaRules.GLOOM_DRAGON_RANGE)).isEmpty()
+                || !level.getEntitiesOfClass(net.minecraft.world.entity.monster.EnderMan.class, p.getBoundingBox().inflate(MeaRules.GLOOM_ENDERMAN_RANGE)).isEmpty()) {
+            return true;
+        }
+        net.minecraft.world.phys.Vec3 look = p.getViewVector(1.0F).normalize();
+        for (var em : level.getEntitiesOfClass(net.minecraft.world.entity.monster.EnderMan.class, p.getBoundingBox().inflate(MeaRules.GLOOM_STARE_RANGE))) {
+            net.minecraft.world.phys.Vec3 delta = new net.minecraft.world.phys.Vec3(em.getX() - p.getX(), em.getEyeY() - p.getEyeY(), em.getZ() - p.getZ());
+            double dist = delta.length();
+            if (MeaRules.staringAt(look.dot(delta.normalize()), dist) && p.hasLineOfSight(em)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static final String XRAY = "btcf_mea_xray";
 
     private MeaSenses() {}
