@@ -258,6 +258,7 @@ public final class BtcfClientMobs {
                 case "librarian" -> btcf(level > 1 ? "librarian_leveled" : "librarian_");
                 case "priest" -> btcf("priest_leveled");
                 case "butcher" -> btcf("butcher_leveled");
+                case "merchant" -> btcf("merchant");
                 default -> BASE;
             };
         }

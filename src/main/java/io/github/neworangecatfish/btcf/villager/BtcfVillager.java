@@ -66,6 +66,13 @@ public class BtcfVillager extends Villager {
         return BtcfVillagers.nameOf(getVillagerData().getProfession());
     }
 
+    /** Throws the trades away and rolls a fresh list for the current profession and level (Nightmare Merchant conversion). */
+    public void resetTrades() {
+        overrideOffers(new MerchantOffers());
+        tradeIds.clear();
+        updateTrades();
+    }
+
     @Override
     protected void updateTrades() {
         TradeData.Profession data = tradeData();
