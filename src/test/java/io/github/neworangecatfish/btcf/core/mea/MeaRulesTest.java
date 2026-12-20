@@ -135,4 +135,13 @@ class MeaRulesTest {
         assertFalse(MeaRules.refusesToTrade(-5));
         assertTrue(MeaRules.refusesToTrade(-6));
     }
+
+    @Test
+    void keepDistanceNeedsThreatHealthSightAndCloseTarget() {
+        assertTrue(MeaRules.shouldKeepDistance(10f, 6, true, 25.0, 6.0, 10));
+        assertFalse(MeaRules.shouldKeepDistance(5f, 6, true, 25.0, 6.0, 10));
+        assertFalse(MeaRules.shouldKeepDistance(10f, 6, false, 25.0, 6.0, 10));
+        assertFalse(MeaRules.shouldKeepDistance(10f, 6, true, 49.0, 6.0, 10));
+        assertFalse(MeaRules.shouldKeepDistance(10f, 6, true, 25.0, 6.0, 9));
+    }
 }

@@ -35,6 +35,7 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue SHOW_STATUS_WORDS;
     private static final ForgeConfigSpec.BooleanValue SHOW_DATE_TIMER;
     private static final ForgeConfigSpec.BooleanValue SHOW_REAL_TIMER;
+    private static final ForgeConfigSpec.BooleanValue FULL_BRIGHT;
     // server
     private static final ForgeConfigSpec.IntValue ENABLE_HARDCORE_PLAYER_NAMES;
     private static final ForgeConfigSpec.BooleanValue INITIAL_SPAWN_IS_HARDCORE;
@@ -97,6 +98,8 @@ public final class BtcfConfig {
                 .define("show-date-timer", true);
         SHOW_REAL_TIMER = cl.comment("Also show the real time played (days:hours:minutes:seconds) under the date.")
                 .define("show-real-timer", false);
+        FULL_BRIGHT = cl.comment("Nightmare Mode quality of life Full Bright: the light map always uses full gamma. It does not bypass gloom, which is a gameplay effect and not a light level.")
+                .define("full-bright", false);
         cl.pop();
         CLIENT_SPEC = cl.build();
 
@@ -200,6 +203,7 @@ public final class BtcfConfig {
     public static int nauseaStrength() { return read(NAUSEA_STRENGTH, () -> 3); }
     public static boolean showStatusWords() { return read(SHOW_STATUS_WORDS, () -> true); }
     public static boolean showDateTimer() { return read(SHOW_DATE_TIMER, () -> true); }
+    public static boolean fullBright() { return read(FULL_BRIGHT, () -> false); }
     public static boolean showRealTimer() { return read(SHOW_REAL_TIMER, () -> false); }
     public static int enableHardcorePlayerNames() { return read(ENABLE_HARDCORE_PLAYER_NAMES, () -> 2); }
     public static boolean initialSpawnIsHardcore() { return read(INITIAL_SPAWN_IS_HARDCORE, () -> false); }

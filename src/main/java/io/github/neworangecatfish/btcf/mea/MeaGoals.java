@@ -136,6 +136,54 @@ public final class MeaGoals {
         }
     }
 
+    /** A skeleton or witch with a target too close backs away so it can keep shooting. */
+    public static final class KeepDistance extends Goal {
+        private final PathfinderMob mob;
+        private final double speed;
+        private final double range;
+        private final int minHealth;
+        private int seen;
+        private Path path;
+
+        public KeepDistance(PathfinderMob mob, double speed, double range, int minHealth) {
+            this.mob = mob;
+            this.speed = speed;
+            this.range = range;
+            this.minHealth = minHealth;
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            var target = mob.getTarget();
+            if (target == null) {
+                seen = 0;
+                return false;
+            }
+            seen = mob.getSensing().hasLineOfSight(target) ? seen + 1 : 0;
+            boolean threat = target instanceof Player || (target instanceof net.minecraft.world.entity.Mob other && other.getTarget() == mob);
+            if (!MeaRules.shouldKeepDistance(mob.getHealth(), minHealth, threat, mob.distanceToSqr(target), range, seen)) {
+                return false;
+            }
+            Vec3 away = DefaultRandomPos.getPosAway(mob, 16, 7, target.position());
+            if (away == null || target.distanceToSqr(away.x, away.y, away.z) <= target.distanceToSqr(mob)) {
+                return false;
+            }
+            path = mob.getNavigation().createPath(away.x, away.y, away.z, 0);
+            return path != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !mob.getNavigation().isDone();
+        }
+
+        @Override
+        public void start() {
+            mob.getNavigation().moveTo(path, speed);
+        }
+    }
+
     public static boolean isTorch(BlockState state) {
         var key = ForgeRegistries.BLOCKS.getKey(state.getBlock());
         return key != null && key.getPath().contains("torch");

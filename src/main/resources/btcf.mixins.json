@@ -51,7 +51,8 @@
     "WolfModelMixin",
     "HumanoidModelFatMixin",
     "HumanoidArmorLayerFatMixin",
-    "GuiHeartsMixin"
+    "GuiHeartsMixin",
+    "LightTextureMixin"
   ],
   "injectors": {
     "defaultRequire": 1

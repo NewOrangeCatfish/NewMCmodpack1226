@@ -190,6 +190,19 @@ public final class MeaRules {
     public static final int SKELETON_FLEE_HEALTH = 5;
     public static final double SKELETON_FLEE_DISTANCE = 24.0;
     public static final double BLAST_FLEE_DISTANCE = 4.0;
+    /** Keep-distance numbers: skeleton backs off from 6 blocks while it has 6 health or more, a witch from 8 blocks with 9 or more. */
+    public static final double SKELETON_KEEP_DISTANCE = 6.0;
+    public static final int SKELETON_KEEP_HEALTH = 6;
+    public static final double WITCH_KEEP_DISTANCE = 8.0;
+    public static final int WITCH_KEEP_HEALTH = 9;
+    /** The mob must have seen the target this many ticks before it backs off. */
+    public static final int KEEP_SEEN_TICKS = 10;
+
+    /** A ranged mob backs off from a player (or from anything hunting it) that is too close, if it is healthy and has had it in sight. */
+    public static boolean shouldKeepDistance(float health, int minHealth, boolean threat, double distanceSq, double range, int seenTicks) {
+        return threat && health >= minHealth && distanceSq <= range * range && seenTicks >= KEEP_SEEN_TICKS;
+    }
+
     /** Primed TNT is feared from 1.5 times as far. */
     public static final double TNT_FEAR_FACTOR = 1.5;
     /** A torch-breaking skeleton looks for torches within about 12 blocks every 40 ticks and acts on 1 in 4 of those checks. */

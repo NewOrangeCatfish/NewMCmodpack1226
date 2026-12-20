@@ -177,6 +177,9 @@ public class MeaGameTests {
             helper.assertTrue(fleeGoals == 1, "a joining skeleton got one flee-from-blast goal, found " + fleeGoals);
             boolean hasLook = sk.goalSelector.getAvailableGoals().stream().anyMatch(g -> g.getGoal() instanceof net.minecraft.world.entity.ai.goal.LookAtPlayerGoal);
             helper.assertTrue(!hasLook, "and no look-at-player goal");
+            helper.assertTrue(sk.goalSelector.getAvailableGoals().stream().anyMatch(g -> g.getGoal() instanceof io.github.neworangecatfish.btcf.mea.MeaGoals.KeepDistance), "and a keep-distance goal");
+            net.minecraft.world.entity.monster.Witch witch = helper.spawn(EntityType.WITCH, new BlockPos(5, 1, 3));
+            helper.assertTrue(witch.goalSelector.getAvailableGoals().stream().anyMatch(g -> g.getGoal() instanceof io.github.neworangecatfish.btcf.mea.MeaGoals.KeepDistance), "witches keep their distance too");
             helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaGoals.nearestThreat(sk, 4.0) == null, "no threat near an idle skeleton");
             net.minecraft.world.entity.item.PrimedTnt tnt = new net.minecraft.world.entity.item.PrimedTnt(helper.getLevel(),
                     helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 1.0, 1.5)).x, helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 1.0, 1.5)).y,
