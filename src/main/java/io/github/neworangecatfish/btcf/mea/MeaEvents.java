@@ -62,7 +62,16 @@ public final class MeaEvents {
         }
         if (e.getEntity() instanceof AbstractArrow arrow && arrow.getOwner() instanceof Skeleton sk && !e.loadedFromDisk()) {
             wearBow(sk);
+            aimAhead(arrow, sk, 1.6, MeaRules.arrowSpread(MeaState.level()), true);
             return;
+        }
+        if (e.getEntity() instanceof net.minecraft.world.entity.projectile.ThrownPotion potion
+                && potion.getOwner() instanceof net.minecraft.world.entity.monster.Witch witch && !e.loadedFromDisk()) {
+            aimAhead(potion, witch, 0.75, 8.0F, false);
+            return;
+        }
+        if (e.getEntity() instanceof net.minecraft.world.entity.Mob m) {
+            MeaMobs.behaviours(m);
         }
         if (e.getEntity() instanceof LivingEntity mob && !e.loadedFromDisk()) {
             MeaMobs.apply(mob, MeaState.level());
@@ -70,6 +79,31 @@ public final class MeaEvents {
     }
 
     /** Each shot costs the skeleton's bow one use; a broken bow leaves the skeleton empty handed. */
+    /** Points a freshly shot projectile at where the target will be when it arrives. */
+    static void aimAhead(net.minecraft.world.entity.projectile.Projectile shot, net.minecraft.world.entity.Mob shooter, double speed, float spread, boolean arc) {
+        LivingEntity target = shooter.getTarget();
+        if (target == null) {
+            return;
+        }
+        double mx = target.getX() - target.xo;
+        double my = target.getY() - target.yo;
+        double mz = target.getZ() - target.zo;
+        double tx = target.getX();
+        double ty = target.getY(0.3333333333333333);
+        double tz = target.getZ();
+        double t = MeaRules.interceptTime(tx - shot.getX(), ty - shot.getY(), tz - shot.getZ(), mx, my, mz, speed);
+        if (t > 0) {
+            tx += mx * t;
+            ty += my * t;
+            tz += mz * t;
+        }
+        double dx = tx - shot.getX();
+        double dy = ty - shot.getY();
+        double dz = tz - shot.getZ();
+        double horizontal = Math.sqrt(dx * dx + dz * dz);
+        shot.shoot(dx, dy + horizontal * 0.2, dz, (float) speed, spread);
+    }
+
     static void wearBow(Skeleton sk) {
         ItemStack bow = sk.getItemBySlot(EquipmentSlot.MAINHAND);
         if (bow.is(Items.BOW)) {
@@ -152,7 +186,11 @@ public final class MeaEvents {
     }
 
     static void tickMob(LivingEntity mob) {
-        if (mob instanceof ZombifiedPiglin piglin) {
+        if (mob instanceof net.minecraft.world.entity.monster.EnderMan em && em.getTarget() != null) {
+            endermanMoveTarget(em);
+        } else if (mob instanceof net.minecraft.world.entity.boss.wither.WitherBoss wither) {
+            witherSummon(wither);
+        } else if (mob instanceof ZombifiedPiglin piglin) {
             double radius = MeaRules.pigmanAngerRadius(MeaState.level());
             Player near = piglin.level().getNearestPlayer(piglin.getX(), piglin.getY(), piglin.getZ(), radius,
                     p -> p instanceof Player pl && !pl.isSpectator() && !pl.getAbilities().instabuild);
@@ -162,6 +200,98 @@ public final class MeaEvents {
         } else if (mob instanceof MagmaCube cube && cube.isInLava()) {
             cube.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 10, 2, true, false));
         }
+    }
+
+    static final String TP_COUNT = "btcf_mea_tp";
+    static final String SUMMON_COUNT = "btcf_mea_summon";
+
+    /** An enderman that cannot reach its target moves the target (random spot within 4 blocks sideways and 8 up or down) after 120 ticks. Called every 10 ticks. */
+    static void endermanMoveTarget(net.minecraft.world.entity.monster.EnderMan em) {
+        LivingEntity target = em.getTarget();
+        var data = em.getPersistentData();
+        int count = data.getInt(TP_COUNT) + 10;
+        int state = MeaRules.endermanCount(em.distanceToSqr(target), count);
+        if (state == 1) {
+            data.putInt(TP_COUNT, 0);
+        } else if (state == 2) {
+            boolean moved = false;
+            for (int i = 0; i < 16 && !moved; i++) {
+                double x = target.getX() + (em.getRandom().nextDouble() - 0.5) * 8.0;
+                double y = target.getY() + em.getRandom().nextInt(16) - 8;
+                double z = target.getZ() + (em.getRandom().nextDouble() - 0.5) * 8.0;
+                moved = target.randomTeleport(x, y, z, true);
+            }
+            data.putInt(TP_COUNT, 0);
+        } else {
+            data.putInt(TP_COUNT, count);
+        }
+    }
+
+    /** Above half health a Wither with a target calls up to 3 wither skeletons around it every 160 to 239 ticks. Called every 10 ticks. */
+    static void witherSummon(net.minecraft.world.entity.boss.wither.WitherBoss wither) {
+        if (!MeaRules.witherMaySummon(wither.getHealth(), wither.getMaxHealth(), wither.getTarget() != null, wither.getInvulnerableTicks())) {
+            return;
+        }
+        var data = wither.getPersistentData();
+        int left = (data.contains(SUMMON_COUNT) ? data.getInt(SUMMON_COUNT) : MeaRules.witherSummonDelay(wither.getRandom().nextInt(80))) - 10;
+        if (left > 0) {
+            data.putInt(SUMMON_COUNT, left);
+            return;
+        }
+        data.putInt(SUMMON_COUNT, MeaRules.witherSummonDelay(wither.getRandom().nextInt(80)));
+        for (int i = 0; i < MeaRules.WITHER_SUMMON_COUNT; i++) {
+            summonSkeletonNear(wither);
+        }
+    }
+
+    static boolean summonSkeletonNear(net.minecraft.world.entity.Mob wither) {
+        var level = wither.level();
+        for (int tries = 0; tries < 8; tries++) {
+            double x = Math.floor(wither.getX()) + wither.getRandom().nextInt(9) - 4 + 0.5;
+            double z = Math.floor(wither.getZ()) + wither.getRandom().nextInt(9) - 4 + 0.5;
+            for (int dy = 0; dy < 32; dy++) {
+                double y = Math.floor(wither.getY()) - dy;
+                var skeleton = EntityType.WITHER_SKELETON.create(level);
+                if (skeleton == null) {
+                    return false;
+                }
+                skeleton.moveTo(x, y, z, wither.getRandom().nextFloat() * 360.0F, 0.0F);
+                if (level.noCollision(skeleton) && !level.isEmptyBlock(BlockPos.containing(x, y - 1, z))) {
+                    skeleton.setTarget(wither.getTarget());
+                    level.addFreshEntity(skeleton);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** Breaking a spawner curses the players close by. */
+    @SubscribeEvent
+    public static void onSpawnerBroken(net.minecraftforge.event.level.BlockEvent.BreakEvent e) {
+        if (MeaState.enabled() && e.getState().is(Blocks.SPAWNER) && e.getLevel() instanceof net.minecraft.world.level.Level level && !level.isClientSide) {
+            curse(level, e.getPos());
+        }
+    }
+
+    public static int curse(Level level, BlockPos pos) {
+        double cx = pos.getX() + 0.5;
+        double cy = pos.getY() + 0.5;
+        double cz = pos.getZ() + 0.5;
+        var box = new net.minecraft.world.phys.AABB(cx - MeaRules.SPAWNER_CURSE_HORIZONTAL, cy - MeaRules.SPAWNER_CURSE_DOWN, cz - MeaRules.SPAWNER_CURSE_HORIZONTAL,
+                cx + MeaRules.SPAWNER_CURSE_HORIZONTAL, cy + MeaRules.SPAWNER_CURSE_UP, cz + MeaRules.SPAWNER_CURSE_HORIZONTAL);
+        int hit = 0;
+        for (Player p : level.getEntitiesOfClass(Player.class, box)) {
+            curseOne(p);
+            hit++;
+        }
+        return hit;
+    }
+
+    static void curseOne(Player p) {
+        p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.GHAST_SCREAM, net.minecraft.sounds.SoundSource.HOSTILE, 1.0F, 0.5F);
+        p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, MeaRules.SPAWNER_BLINDNESS_TICKS, 0, true, true));
+        p.addEffect(new MobEffectInstance(MobEffects.WITHER, MeaRules.SPAWNER_WITHER_TICKS, MeaRules.SPAWNER_WITHER_AMPLIFIER));
     }
 
     /** Makes the piglin hostile to the player when the player is within the radius. */

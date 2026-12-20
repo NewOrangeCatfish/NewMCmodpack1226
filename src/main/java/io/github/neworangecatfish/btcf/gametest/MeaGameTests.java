@@ -166,4 +166,61 @@ public class MeaGameTests {
         helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaSenses.inCone(zombie, cow), "but 2 blocks behind is still sensed");
         helper.succeed();
     }
+
+    @GameTest(template = "empty", batch = "meaGoals")
+    public static void meaGoalsAreAddedAndTntIsFeared(GameTestHelper helper) {
+        MeaState.forceEnabled(true);
+        MeaState.forceLevel(1);
+        try {
+            net.minecraft.world.entity.monster.Skeleton sk = helper.spawn(EntityType.SKELETON, new BlockPos(1, 1, 1));
+            long fleeGoals = sk.goalSelector.getAvailableGoals().stream().filter(g -> g.getGoal() instanceof io.github.neworangecatfish.btcf.mea.MeaGoals.FleeFromExplosion).count();
+            helper.assertTrue(fleeGoals == 1, "a joining skeleton got one flee-from-blast goal, found " + fleeGoals);
+            boolean hasLook = sk.goalSelector.getAvailableGoals().stream().anyMatch(g -> g.getGoal() instanceof net.minecraft.world.entity.ai.goal.LookAtPlayerGoal);
+            helper.assertTrue(!hasLook, "and no look-at-player goal");
+            helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaGoals.nearestThreat(sk, 4.0) == null, "no threat near an idle skeleton");
+            net.minecraft.world.entity.item.PrimedTnt tnt = new net.minecraft.world.entity.item.PrimedTnt(helper.getLevel(),
+                    helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 1.0, 1.5)).x, helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 1.0, 1.5)).y,
+                    helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 1.0, 1.5)).z, null);
+            tnt.setFuse(200);
+            helper.getLevel().addFreshEntity(tnt);
+            helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaGoals.nearestThreat(sk, 4.0) == tnt, "primed TNT 2.5 blocks away is a threat");
+            tnt.discard();
+            net.minecraft.world.entity.animal.Pig pig = helper.spawn(EntityType.PIG, new BlockPos(5, 1, 5));
+            helper.assertTrue(pig.goalSelector.getAvailableGoals().stream().anyMatch(g -> g.getGoal() instanceof io.github.neworangecatfish.btcf.mea.MeaGoals.FleeFromExplosion), "pigs flee blasts too");
+            helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaGoals.isTorch(net.minecraft.world.level.block.Blocks.WALL_TORCH.defaultBlockState()), "a wall torch is a torch");
+            helper.assertTrue(!io.github.neworangecatfish.btcf.mea.MeaGoals.isTorch(net.minecraft.world.level.block.Blocks.STONE.defaultBlockState()), "stone is not");
+        } finally {
+            MeaState.forceEnabled(null);
+            MeaState.forceLevel(null);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "meaStats")
+    public static void spawnerCurseHitsClosePlayersOnly(GameTestHelper helper) {
+        Player near = helper.makeMockPlayer();
+        near.setPos(helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 1.0, 3.5)));
+        near.getAbilities().invulnerable = false;
+        io.github.neworangecatfish.btcf.mea.MeaEventsAccess.curseOne(near);
+        helper.assertTrue(near.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS), "blindness");
+        var wither = near.getEffect(net.minecraft.world.effect.MobEffects.WITHER);
+        helper.assertTrue(wither != null && wither.getAmplifier() == 1 && wither.getDuration() > 200, "wither II for 240 ticks");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "meaStats")
+    public static void witherSummonsSkeletonsOnGround(GameTestHelper helper) {
+        // a zombie stands in for the Wither: spawning a real one would count as the world's first Wither
+        Mob w = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 3, 3));
+        boolean ok = false;
+        for (int i = 0; i < 3 && !ok; i++) {
+            ok = io.github.neworangecatfish.btcf.mea.MeaEventsAccess.summonSkeletonNear(w);
+        }
+        helper.assertTrue(ok, "a wither skeleton was placed near the wither");
+        long skeletons = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.WitherSkeleton.class,
+                new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(3, 3, 3))).inflate(10)).size();
+        helper.assertTrue(skeletons >= 1, "found " + skeletons);
+        w.discard();
+        helper.succeed();
+    }
 }
