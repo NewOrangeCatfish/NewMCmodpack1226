@@ -46,6 +46,9 @@ public final class NightmareMobs {
             set(mob, Attributes.MAX_HEALTH, MobScaling.shadowZombieHealth(p, bm));
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.shadowZombieDamage(p));
             set(mob, Attributes.MOVEMENT_SPEED, MobScaling.shadowZombieSpeed(bm));
+        } else if (mob instanceof io.github.neworangecatfish.btcf.mob.ZombieImposter) {
+            // an Imposter gets its stats from the Faux Villager that made it (ZombieImposter.applyStage)
+            mob.getPersistentData();
         } else if (mob instanceof io.github.neworangecatfish.btcf.mob.StoneZombie) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.stoneZombieHealth(p, bm, NightmareState.eclipse()));
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.zombieDamage(p));

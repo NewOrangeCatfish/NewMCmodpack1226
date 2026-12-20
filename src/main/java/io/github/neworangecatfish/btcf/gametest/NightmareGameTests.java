@@ -1379,4 +1379,28 @@ public class NightmareGameTests {
         }
         helper.succeed();
     }
+
+    /** An angry Faux Villager turns into an Imposter with an iron axe, and its neighbours within 8 blocks turn with it. */
+    @GameTest(template = "empty", batch = "nightmareFaux")
+    public static void fauxVillagersTurnIntoImpostersTogether(GameTestHelper helper) {
+        net.minecraft.world.entity.player.Player player = helper.makeMockPlayer();
+        io.github.neworangecatfish.btcf.mob.FauxVillager first = helper.spawn(io.github.neworangecatfish.btcf.mob.BtcfMobs.FAUX_VILLAGER.get(), new BlockPos(2, 2, 2));
+        io.github.neworangecatfish.btcf.mob.FauxVillager second = helper.spawn(io.github.neworangecatfish.btcf.mob.BtcfMobs.FAUX_VILLAGER.get(), new BlockPos(5, 2, 5));
+        first.setAnger(1499);
+        helper.assertTrue(first.anger() == 1499, "the anger counter is set");
+        first.turn(player);
+        helper.assertTrue(first.isRemoved() && second.isRemoved(), "both Faux Villagers are gone");
+        net.minecraft.world.phys.AABB area = new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(0, 0, 0)), helper.absolutePos(new BlockPos(8, 6, 8)));
+        java.util.List<io.github.neworangecatfish.btcf.mob.ZombieImposter> imposters = helper.getLevel()
+                .getEntitiesOfClass(io.github.neworangecatfish.btcf.mob.ZombieImposter.class, area);
+        helper.assertTrue(imposters.size() == 2, "two Imposters stand there, found " + imposters.size());
+        for (io.github.neworangecatfish.btcf.mob.ZombieImposter imposter : imposters) {
+            helper.assertTrue(imposter.getMainHandItem().is(net.minecraft.world.item.Items.IRON_AXE), "it holds an iron axe");
+            helper.assertTrue(imposter.getTarget() == player, "it targets the player");
+            helper.assertTrue(imposter.getMaxHealth() == 20.0F, "stage 0 health 20, was " + imposter.getMaxHealth());
+            helper.assertTrue(imposter.fireImmune(), "it ignores fire");
+            imposter.discard();
+        }
+        helper.succeed();
+    }
 }

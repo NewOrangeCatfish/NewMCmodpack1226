@@ -39,6 +39,8 @@ public final class MobModEvents {
         event.put(BtcfMobs.FIRE_CREEPER.get(), FireCreeper.createAttributes().build());
         event.put(BtcfMobs.BLOOD_ZOMBIE.get(), BloodZombie.createAttributes().build());
         event.put(BtcfMobs.SHADOW_ZOMBIE.get(), ShadowZombie.createAttributes().build());
+        event.put(BtcfMobs.ZOMBIE_IMPOSTER.get(), ZombieImposter.createAttributes().build());
+        event.put(BtcfMobs.FAUX_VILLAGER.get(), FauxVillager.createAttributes().build());
         event.put(BtcfMobs.DUNG_CREEPER.get(), DungCreeper.createAttributes().build());
         event.put(BtcfMobs.VOID_CREEPER.get(), VoidCreeper.createAttributes().build());
         event.put(BtcfMobs.CREEPER_GHAST.get(), CreeperGhast.createAttributes().build());
@@ -103,6 +105,10 @@ public final class MobModEvents {
                 BloodZombie::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BtcfMobs.SHADOW_ZOMBIE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 ShadowZombie::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(BtcfMobs.ZOMBIE_IMPOSTER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                ZombieImposter::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(BtcfMobs.FAUX_VILLAGER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                FauxVillager::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BtcfMobs.DUNG_CREEPER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 DungCreeper::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BtcfMobs.VOID_CREEPER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

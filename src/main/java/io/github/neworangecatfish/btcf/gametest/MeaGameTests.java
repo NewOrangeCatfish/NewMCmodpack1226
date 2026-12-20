@@ -25,6 +25,11 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(BtcfInfo.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class MeaGameTests {
+    static {
+        // the arena lies far below Y 32, so the join hook would swap every fourth test skeleton; tests call swapDeepSkeleton directly
+        io.github.neworangecatfish.btcf.nightmare.NightmareState.undergroundWitherEnabled = false;
+    }
+
     private static final BlockPos POS = new BlockPos(2, 1, 2);
 
     private static void near(GameTestHelper h, double expected, double actual, String what) {
@@ -228,28 +233,28 @@ public class MeaGameTests {
         helper.succeed();
     }
 
-    /** After the first Nether portal a new overworld skeleton below Y 32 is a wither skeleton 1 in 4 (60 tries leaves 1e-8 odds of none). */
+    /** After the first Nether portal a deep overworld skeleton swaps into a wither skeleton on roll 0; the join hook is off in GameTests. */
     @GameTest(template = "empty", batch = "meaUnderground")
     public static void deepSkeletonsAreSometimesWitherSkeletonsAfterTheNether(GameTestHelper helper) {
         helper.assertTrue(helper.absolutePos(new BlockPos(0, 2, 0)).getY() < 32, "the test area is below Y 32");
         MeaState.forceEnabled(true);
         MeaState.forceLevel(1);
         try {
+            net.minecraft.world.phys.Vec3 at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 2.0, 3.5));
             net.minecraft.world.phys.AABB area = new net.minecraft.world.phys.AABB(
                     helper.absolutePos(new BlockPos(0, 0, 0)), helper.absolutePos(new BlockPos(7, 6, 7)));
-            for (int i = 0; i < 60; i++) {
-                helper.spawn(EntityType.SKELETON, new BlockPos(3, 2, 3));
-            }
-            java.util.List<net.minecraft.world.entity.Entity> withers = new java.util.ArrayList<>(
-                    helper.getLevel().getEntities(EntityType.WITHER_SKELETON, area, e -> true));
-            java.util.List<net.minecraft.world.entity.Entity> plain = new java.util.ArrayList<>(
-                    helper.getLevel().getEntities(EntityType.SKELETON, area, e -> true));
-            int w = withers.size();
-            int p = plain.size();
+            net.minecraft.world.entity.monster.Skeleton plain = EntityType.SKELETON.create(helper.getLevel());
+            plain.setPos(at.x, at.y, at.z);
+            helper.assertTrue(!io.github.neworangecatfish.btcf.mea.MeaEvents.swapDeepSkeleton(plain, helper.getLevel(), 1), "a roll of 1 keeps the skeleton");
+            helper.assertTrue(helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.WitherSkeleton.class, area).isEmpty(), "no wither skeleton yet");
+            helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaEvents.swapDeepSkeleton(plain, helper.getLevel(), 0), "a roll of 0 swaps it");
+            java.util.List<net.minecraft.world.entity.monster.WitherSkeleton> withers = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.WitherSkeleton.class, area);
+            helper.assertTrue(withers.size() == 1, "one wither skeleton stands there, found " + withers.size());
             withers.forEach(net.minecraft.world.entity.Entity::discard);
-            plain.forEach(net.minecraft.world.entity.Entity::discard);
-            helper.assertTrue(w >= 1 && w <= 40, "some of 60 skeletons became wither skeletons, wither " + w + " plain " + p);
-            helper.assertTrue(p >= 20, "most stayed plain skeletons, wither " + w + " plain " + p);
+            MeaState.forceLevel(0);
+            net.minecraft.world.entity.monster.Skeleton before = EntityType.SKELETON.create(helper.getLevel());
+            before.setPos(at.x, at.y, at.z);
+            helper.assertTrue(!io.github.neworangecatfish.btcf.mea.MeaEvents.swapDeepSkeleton(before, helper.getLevel(), 0), "before the Nether nothing swaps");
         } finally {
             MeaState.forceEnabled(null);
             MeaState.forceLevel(null);
