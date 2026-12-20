@@ -177,6 +177,7 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T2 | Tinkers' Construct | `btcf_techtree:tconstruct/scorched_brick` | add | Nether grout cooks into a scorched brick in the stoked crucible. |
 | T2 | Tinkers' Construct | `tconstruct:smeltery/scorched/scorched_brick` | disable | Furnace route off for scorched bricks too. |
 | T3 | Mekanism | `btcf_techtree:mekanism/energy_core_blueprint` | add | Blueprint: nether star, four BTW steel ingots, two redstone blocks and an eye of ender. Needs the Wither. |
+| T3 | Mekanism | `btcf_techtree:mekanism/gloom_lamp` | add | Gloom Lamp (btcf's own block): powered light 15 with a gloom and spawn ward; needs Mekanism steel casing, energy tablet, infused alloy. |
 | T3 | Mekanism | `mekanism:metallurgic_infuser` | replace | Mekanism opens after the Wither: the first machine needs the energy core blueprint (nether star, steel, redstone blocks, eye of ender). |
 | T3 | Tinkers' Construct | `tconstruct:tools/modifiers/upgrade/diamond` | replace | Diamond upgrade: 3 diamonds, 3 iron ingots and 3 creeper oysters. |
 | T3 | Tinkers' Construct | `tconstruct:tools/modifiers/upgrade/emerald` | replace | Emerald upgrade: 3 emeralds. |

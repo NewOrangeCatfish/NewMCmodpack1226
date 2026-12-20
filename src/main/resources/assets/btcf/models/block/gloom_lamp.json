@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "btcf:block/gloom_lamp_top",
+    "bottom": "btcf:block/gloom_lamp_bottom",
+    "side": "btcf:block/gloom_lamp_side"
+  }
+}

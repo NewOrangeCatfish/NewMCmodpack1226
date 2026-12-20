@@ -96,7 +96,8 @@
     "Create runs next to BTW. Stone and andesite hand cranks turn Create shafts. A converter links Create power to electricity at a loss, so spamming wheels buys little. Create's saw and mill replace the BTW saw and mill stone once Create is installed.",
     "Create's hopper, turntable and pulley are wired to BTW's rules.",
     "# Mekanism",
-    "Mekanism needs an energy core blueprint for its metallurgic infuser, which you only get after the Wither. Its energy is separate from axle power."
+    "Mekanism needs an energy core blueprint for its metallurgic infuser, which you only get after the Wither. Its energy is separate from axle power.",
+    "The Gloom Lamp (Mekanism parts) runs on Forge Energy: light 15, never burns out, no gloom and no hostile spawns within 16 blocks. Mekanism speed upgrades widen it, energy upgrades cut its draw."
    ]
   },
   {

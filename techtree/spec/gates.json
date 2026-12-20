@@ -575,6 +575,45 @@
           "item": "iceandfire:summoning_crystal_lightning"
         }
       }
+    },
+    {
+      "id": "btcf_techtree:mekanism/gloom_lamp",
+      "mod": "mekanism",
+      "era": "T3",
+      "action": "add",
+      "why": "The Gloom Lamp (own block): powered light 15 that never burns out, with a gloom and hostile spawn ward. Needs Mekanism parts and the energy core blueprint era.",
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "GGG",
+          "RCT",
+          "SAS"
+        ],
+        "key": {
+          "G": {
+            "item": "minecraft:glowstone_dust"
+          },
+          "R": {
+            "item": "mekanism:enriched_redstone"
+          },
+          "C": {
+            "item": "mekanism:steel_casing"
+          },
+          "T": {
+            "item": "mekanism:energy_tablet"
+          },
+          "S": {
+            "item": "mekanism:ingot_steel"
+          },
+          "A": {
+            "item": "mekanism:alloy_infused"
+          }
+        },
+        "result": {
+          "item": "btcf:gloom_lamp"
+        }
+      }
     }
   ]
 }

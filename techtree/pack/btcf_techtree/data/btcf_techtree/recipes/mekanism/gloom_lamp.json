@@ -1,0 +1,38 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "RCT",
+  "SAS"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glowstone_dust"
+  },
+  "R": {
+   "item": "mekanism:enriched_redstone"
+  },
+  "C": {
+   "item": "mekanism:steel_casing"
+  },
+  "T": {
+   "item": "mekanism:energy_tablet"
+  },
+  "S": {
+   "item": "mekanism:ingot_steel"
+  },
+  "A": {
+   "item": "mekanism:alloy_infused"
+  }
+ },
+ "result": {
+  "item": "btcf:gloom_lamp"
+ }
+}

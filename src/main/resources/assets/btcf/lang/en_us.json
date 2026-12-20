@@ -1617,5 +1617,15 @@
   "key.categories.btcf": "Better Than Catfish",
   "btcf.guide.slot_hint": "Guide book slot: put any instruction book here",
   "btcf.guide.empty_slot": "The guide slot is empty",
-  "btcf.guide.contents": "Contents"
+  "btcf.guide.contents": "Contents",
+  "block.btcf.gloom_lamp": "Gloom Lamp",
+  "tooltip.btcf.gloom_lamp.ward": "Light 15. No gloom and no hostile spawns within %s blocks.",
+  "tooltip.btcf.gloom_lamp.power": "Forge Energy: %s FE/t by day, %s FE/t at night.",
+  "tooltip.btcf.gloom_lamp.upgrades": "Mekanism speed upgrade: +8 blocks. Energy upgrade: -25%% draw. Sneak with an empty hand to take them back.",
+  "message.btcf.gloom_lamp.status": "Gloom Lamp: %s / %s FE, ward radius %s, drawing %s FE/t (speed %s, energy %s)",
+  "message.btcf.gloom_lamp.status_off": "Gloom Lamp is OFF (no power or redstone signal): %1$s / %2$s FE, would draw %4$s FE/t, radius %3$s (speed %5$s, energy %6$s)",
+  "message.btcf.gloom_lamp.radius": "Ward radius is now %s blocks",
+  "message.btcf.gloom_lamp.draw": "The lamp now draws %s FE/t",
+  "message.btcf.gloom_lamp.full": "That upgrade is full (4 of 4)",
+  "message.btcf.gloom_lamp.returned": "Upgrades returned"
 }
