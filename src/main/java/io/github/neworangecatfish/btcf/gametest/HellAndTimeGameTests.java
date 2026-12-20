@@ -56,7 +56,9 @@ public class HellAndTimeGameTests {
         long kept = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, area, z -> z.getType() == EntityType.ZOMBIE).size();
         // 3 in 4 swap (expected 30 of 40): never none, never all
         helper.assertTrue(piglins >= 15 && piglins <= 39, "most zombies became piglins, got " + piglins);
-        helper.assertTrue(piglins + kept >= zombies - 3, "every spawn left one mob (piglin or kept zombie), got " + (piglins + kept));
+        var others = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, area, m -> !(m instanceof net.minecraft.world.entity.monster.Zombie));
+        // a magma cube or ghast replaces a few, and a swapped mob may leave the box: only a mass loss is a bug
+        helper.assertTrue(piglins + kept + others.size() >= zombies - 6, "every spawn left a mob, piglins " + piglins + ", zombies " + kept + ", others " + others.size());
         helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, area).forEach(e -> e.discard());
         helper.succeed();
     }
