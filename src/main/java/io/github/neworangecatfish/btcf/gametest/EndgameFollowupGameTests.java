@@ -428,6 +428,7 @@ public class EndgameFollowupGameTests {
 
     // ---------------------------------------------------------------- ender antenna
 
+    /** The monster count of the level is passed in as 0: other tests leave hundreds of monsters standing and the antenna refuses above the cap. */
     @GameTest(template = "endgame_arena", batch = B)
     public static void enderAntennaRollSpawnsAnEndermanOnTheRolledSpot(GameTestHelper h) {
         ServerLevel level = h.getLevel();

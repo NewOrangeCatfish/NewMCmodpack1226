@@ -285,7 +285,11 @@ public class MeaGameTests {
                     .registryOrThrow(net.minecraft.core.registries.Registries.CONFIGURED_FEATURE)
                     .get(new net.minecraft.resources.ResourceLocation("btcf", c[0]));
             helper.assertTrue(feature != null, "configured feature " + c[0] + " is loaded");
-            boolean placed = feature.place(level, level.getChunkSource().getGenerator(), level.getRandom(), helper.absolutePos(new BlockPos(3, 2, 3)));
+            // a vein of 4 can miss every block centre now and then (vanilla relies on many veins), so try up to 40 times
+            boolean placed = false;
+            for (int tries = 0; tries < 40 && !placed; tries++) {
+                placed = feature.place(level, level.getChunkSource().getGenerator(), level.getRandom(), helper.absolutePos(new BlockPos(3, 2, 3)));
+            }
             int count = 0;
             for (int x = 0; x < 8; x++) {
                 for (int y = 0; y < 6; y++) {
@@ -297,6 +301,14 @@ public class MeaGameTests {
                 }
             }
             helper.assertTrue(placed && count >= 1, c[0] + " put " + count + " " + c[2] + " into " + c[1] + " (placed " + placed + ")");
+        }
+        // leave the arena as found: a later test on the same spot must not meet rock
+        for (int x = 0; x < 8; x++) {
+            for (int y = 0; y < 6; y++) {
+                for (int z = 0; z < 8; z++) {
+                    level.setBlock(helper.absolutePos(new BlockPos(x, y, z)), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+                }
+            }
         }
         net.minecraft.world.level.levelgen.placement.PlacementContext ctx = new net.minecraft.world.level.levelgen.placement.PlacementContext(
                 level, level.getChunkSource().getGenerator(), java.util.Optional.empty());

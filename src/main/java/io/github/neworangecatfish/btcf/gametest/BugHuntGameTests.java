@@ -160,7 +160,8 @@ public class BugHuntGameTests {
         OvenBlockEntity after = (OvenBlockEntity) h.getBlockEntity(pos);
         h.assertTrue(after.getItem(OvenBlockEntity.INPUT).getCount() == 3, "contents kept in the oven");
         h.runAfterDelay(2, () -> {
-            var drops = h.getLevel().getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(pos)).inflate(6));
+            // only beef counts: items dropped by tests running next to this arena are not copies of the oven's contents
+            var drops = h.getLevel().getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(pos)).inflate(6), e -> e.getItem().is(Items.BEEF));
             h.assertTrue(drops.isEmpty(), "no copy of the contents on the ground: " + drops.size());
             h.succeed();
         });

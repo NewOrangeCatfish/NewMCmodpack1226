@@ -139,6 +139,12 @@ public final class CowMilk {
             return;
         }
         Player player = event.getEntity();
+        if (cow instanceof MushroomCow && !io.github.neworangecatfish.btcf.core.nightmare.ToggleRules.mooshroomMilkable(io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled())) {
+            // Nightmare Mode: a mooshroom cannot be milked (nothing happens, and vanilla's milk bucket is cancelled too)
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.FAIL);
+            return;
+        }
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (event.getLevel().isClientSide()) {

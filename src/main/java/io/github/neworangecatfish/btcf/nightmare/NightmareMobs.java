@@ -108,6 +108,8 @@ public final class NightmareMobs {
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.endermanDamage(p, bm));
             set(mob, Attributes.MAX_HEALTH, MobScaling.endermanHealth(p));
             set(mob, Attributes.MOVEMENT_SPEED, MobScaling.endermanSpeed(p, bm));
+        } else if (mob instanceof net.minecraft.world.entity.animal.MushroomCow) {
+            set(mob, Attributes.MAX_HEALTH, MobScaling.MOOSHROOM_HEALTH);
         } else {
             return false;
         }
