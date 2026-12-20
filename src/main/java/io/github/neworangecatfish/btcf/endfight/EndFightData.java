@@ -18,6 +18,8 @@ public class EndFightData extends SavedData {
     private final Map<Element, UUID> dragons = new EnumMap<>(Element.class);
     /** The world was checked once for "dragon already killed before the trial existed". */
     private boolean checkedLegacy;
+    /** Extra crystal towers placed so far (config endfight.extra-crystals is the target). */
+    private int towersPlaced;
 
     public EndFightMachine machine() {
         return machine;
@@ -41,6 +43,15 @@ public class EndFightData extends SavedData {
         setDirty();
     }
 
+    public int towersPlaced() {
+        return towersPlaced;
+    }
+
+    public void setTowersPlaced(int n) {
+        towersPlaced = Math.max(0, n);
+        setDirty();
+    }
+
     public static EndFightData load(CompoundTag t) {
         EndFightData d = new EndFightData();
         EndFightPhase phase;
@@ -51,6 +62,7 @@ public class EndFightData extends SavedData {
         }
         d.machine = EndFightMachine.restore(phase, t.getInt("Killed"), t.getInt("InterludeLeft"), t.getInt("EmptyTicks"));
         d.checkedLegacy = t.getBoolean("CheckedLegacy");
+        d.towersPlaced = t.getInt("TowersPlaced");
         CompoundTag ids = t.getCompound("Dragons");
         for (Element e : Element.values()) {
             if (ids.hasUUID(e.name())) {
@@ -67,6 +79,7 @@ public class EndFightData extends SavedData {
         t.putInt("InterludeLeft", machine.interludeLeft());
         t.putInt("EmptyTicks", machine.emptyTicks());
         t.putBoolean("CheckedLegacy", checkedLegacy);
+        t.putInt("TowersPlaced", towersPlaced);
         CompoundTag ids = new CompoundTag();
         dragons.forEach((e, id) -> ids.putUUID(e.name(), id));
         t.put("Dragons", ids);

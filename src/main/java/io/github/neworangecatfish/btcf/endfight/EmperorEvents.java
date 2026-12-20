@@ -122,7 +122,7 @@ public final class EmperorEvents {
             return;
         }
         for (EndCrystal c : level.getEntities(EntityType.END_CRYSTAL, x -> x.isAlive())) {
-            Player p = level.getNearestPlayer(c, EmperorRules.CRYSTAL_PROXIMITY);
+            Player p = level.getNearestPlayer(c, c.isPassenger() ? 1.0 : EmperorRules.CRYSTAL_PROXIMITY); // riding: 1 block
             if (p != null && !p.isCreative() && !p.isSpectator()) {
                 c.discard();
                 level.explode(c, c.getX(), c.getY(), c.getZ(), EmperorRules.CRYSTAL_BLAST_POWER, true, Level.ExplosionInteraction.BLOCK);
