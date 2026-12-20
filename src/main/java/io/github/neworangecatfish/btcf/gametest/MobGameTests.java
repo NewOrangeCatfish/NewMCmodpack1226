@@ -208,7 +208,7 @@ public class MobGameTests {
 
     // ---------------------------------------------------------------- wolf infection
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "wolfInfection")
     public static void wolfThatEatsRottenFleshBecomesADireWolf(GameTestHelper helper) {
         Wolf wolf = helper.spawnWithNoFreeWill(EntityType.WOLF, POS);
         wolf.setInvulnerable(true);   // starving wolves take starve damage and could die before the infection ends

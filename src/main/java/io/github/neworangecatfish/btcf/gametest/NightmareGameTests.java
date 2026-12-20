@@ -858,7 +858,7 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "nightmareMain")
+    @GameTest(template = "empty", batch = "nightmareBottle")
     public static void bandageHealsAndCrimsonBottleMovesTheClock(GameTestHelper helper) {
         off();
         net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();

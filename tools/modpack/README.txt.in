@@ -27,10 +27,10 @@ WHAT IT CHANGES
   Your normal Minecraft profiles, worlds and mods are not touched.
 - Saves a backup of your profile list: %APPDATA%\.minecraft\launcher_profiles.json.btcf-backup (first run only).
 
-NIGHTMARE MODE: ON for every NEW world (the pack writes %APPDATA%\btcf-playtest\defaultconfigs\btcf-server.toml).
+NIGHTMARE MODE and M.E.A. (smarter, tougher mobs): both ON for every NEW world (the pack writes %APPDATA%\btcf-playtest\defaultconfigs\btcf-server.toml).
   Stage scaling, Blood Moon, death lightning and so on only exist in worlds created after install. An old world keeps
   its own setting: edit <world>\serverconfig\btcf-server.toml, section [nightmare]. To turn it OFF: set enabled = false
-  there (world closed), or in defaultconfigs\btcf-server.toml before making a new world. Challenge options
+  there (world closed), or in defaultconfigs\btcf-server.toml before making a new world. M.E.A. has its own switch: section [mea], enabled = false. Challenge options
   (bloodmare, more-variants, evolved-mobs, unkillable-mobs) are in the same section and default off.
 The separate "Nightmare recorder" jar (nm-recorder) is NOT part of this pack: it is only for your old Better Than Wolves install.
 

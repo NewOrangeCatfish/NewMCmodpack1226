@@ -292,7 +292,7 @@ public class FoodDeathGameTests {
         finish(h, p);
     }
 
-    @GameTest(template = "empty", batch = "food_death")
+    @GameTest(template = "empty", batch = "foodBeaconMeat")
     public static void beaconSquidAndFireChangeTheMeat(GameTestHelper h) {
         ServerPlayer p = survivalPlayer(h);
         BtcfPlayerData.get(p).lastAssignTime = 0;
