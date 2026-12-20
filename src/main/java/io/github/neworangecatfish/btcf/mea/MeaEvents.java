@@ -70,6 +70,14 @@ public final class MeaEvents {
             aimAhead(potion, witch, 0.75, 8.0F, false);
             return;
         }
+        if (!e.loadedFromDisk() && e.getEntity().getType() == net.minecraft.world.entity.EntityType.SKELETON
+                && e.getLevel() instanceof net.minecraft.server.level.ServerLevel sl
+                && sl.dimension() == net.minecraft.world.level.Level.OVERWORLD
+                && MeaRules.lowSkeletonIsWither(MeaState.level(), e.getEntity().getY(), sl.random.nextInt(4))) {
+            e.setCanceled(true);
+            io.github.neworangecatfish.btcf.nightmare.NightmareMobs.replaceWithWitherSkeleton((Skeleton) e.getEntity(), sl);
+            return;
+        }
         if (e.getEntity() instanceof net.minecraft.world.entity.Mob m) {
             MeaMobs.behaviours(m);
         }

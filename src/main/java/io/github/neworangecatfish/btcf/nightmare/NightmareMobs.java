@@ -190,6 +190,11 @@ public final class NightmareMobs {
         return odds > 0 && random.nextInt(odds) == 0;
     }
 
+    /** True if a new overworld skeleton at height {@code y} should be a wither skeleton because it is deep underground. */
+    public static boolean shouldBeUndergroundWither(net.minecraft.util.RandomSource random, int p, double y, boolean overworld) {
+        return overworld && y < MobScaling.UNDERGROUND_WITHER_MAX_Y && random.nextInt(MobScaling.undergroundWitherOdds(p)) == 0;
+    }
+
     /** Spawns a wither skeleton where {@code skeleton} stands and removes the skeleton. */
     public static net.minecraft.world.entity.monster.WitherSkeleton replaceWithWitherSkeleton(Skeleton skeleton, ServerLevel level) {
         net.minecraft.world.entity.monster.WitherSkeleton wither = EntityType.WITHER_SKELETON.create(level);

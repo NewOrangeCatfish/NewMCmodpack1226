@@ -317,7 +317,9 @@ public final class NightmareEvents {
             return;
         }
         if (NightmareState.witherSwapEnabled && mob.getType() == EntityType.SKELETON && e.getLevel() instanceof ServerLevel sl
-                && NightmareMobs.shouldBeWitherSkeleton(mob.getRandom(), NightmareState.stage().progress(), NightmareState.bloodMoon())) {
+                && (NightmareMobs.shouldBeWitherSkeleton(mob.getRandom(), NightmareState.stage().progress(), NightmareState.bloodMoon())
+                    || NightmareMobs.shouldBeUndergroundWither(mob.getRandom(), NightmareState.stage().progress(), mob.getY(),
+                        sl.dimension() == net.minecraft.world.level.Level.OVERWORLD))) {
             e.setCanceled(true);
             NightmareMobs.replaceWithWitherSkeleton((net.minecraft.world.entity.monster.Skeleton) mob, sl);
             return;

@@ -228,6 +228,35 @@ public class MeaGameTests {
         helper.succeed();
     }
 
+    /** After the first Nether portal a new overworld skeleton below Y 32 is a wither skeleton 1 in 4 (60 tries leaves 1e-8 odds of none). */
+    @GameTest(template = "empty", batch = "meaUnderground")
+    public static void deepSkeletonsAreSometimesWitherSkeletonsAfterTheNether(GameTestHelper helper) {
+        helper.assertTrue(helper.absolutePos(new BlockPos(0, 2, 0)).getY() < 32, "the test area is below Y 32");
+        MeaState.forceEnabled(true);
+        MeaState.forceLevel(1);
+        try {
+            net.minecraft.world.phys.AABB area = new net.minecraft.world.phys.AABB(
+                    helper.absolutePos(new BlockPos(0, 0, 0)), helper.absolutePos(new BlockPos(7, 6, 7)));
+            for (int i = 0; i < 60; i++) {
+                helper.spawn(EntityType.SKELETON, new BlockPos(3, 2, 3));
+            }
+            java.util.List<net.minecraft.world.entity.Entity> withers = new java.util.ArrayList<>(
+                    helper.getLevel().getEntities(EntityType.WITHER_SKELETON, area, e -> true));
+            java.util.List<net.minecraft.world.entity.Entity> plain = new java.util.ArrayList<>(
+                    helper.getLevel().getEntities(EntityType.SKELETON, area, e -> true));
+            int w = withers.size();
+            int p = plain.size();
+            withers.forEach(net.minecraft.world.entity.Entity::discard);
+            plain.forEach(net.minecraft.world.entity.Entity::discard);
+            helper.assertTrue(w >= 1 && w <= 40, "some of 60 skeletons became wither skeletons, wither " + w + " plain " + p);
+            helper.assertTrue(p >= 20, "most stayed plain skeletons, wither " + w + " plain " + p);
+        } finally {
+            MeaState.forceEnabled(null);
+            MeaState.forceLevel(null);
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "meaGloom")
     public static void endermenBringGloomWhenCloseOrStaredAt(GameTestHelper helper) {
         net.minecraft.world.entity.player.Player player = helper.makeMockPlayer();
