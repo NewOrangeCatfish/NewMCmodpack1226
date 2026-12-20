@@ -36,6 +36,7 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue SHOW_DATE_TIMER;
     private static final ForgeConfigSpec.BooleanValue SHOW_REAL_TIMER;
     private static final ForgeConfigSpec.BooleanValue FULL_BRIGHT;
+    private static final ForgeConfigSpec.BooleanValue CLASSIC_TITLE_SCREEN;
     // server
     private static final ForgeConfigSpec.IntValue ENABLE_HARDCORE_PLAYER_NAMES;
     private static final ForgeConfigSpec.BooleanValue INITIAL_SPAWN_IS_HARDCORE;
@@ -106,6 +107,8 @@ public final class BtcfConfig {
                 .define("cancer-warped-rendering", true);
         FULL_BRIGHT = cl.comment("Nightmare Mode quality of life Full Bright: the light map always uses full gamma. It does not bypass gloom, which is a gameplay effect and not a light level.")
                 .define("full-bright", false);
+        CLASSIC_TITLE_SCREEN = cl.comment("Old Minecraft / Better Than Wolves look for the title screen: tiled dirt background instead of the rotating panorama, and Ice and Fire's custom main menu (the book) is switched off.")
+                .define("classic-title-screen", true);
         cl.pop();
         CLIENT_SPEC = cl.build();
 
@@ -216,6 +219,7 @@ public final class BtcfConfig {
     public static boolean showStatusWords() { return read(SHOW_STATUS_WORDS, () -> true); }
     public static boolean showDateTimer() { return read(SHOW_DATE_TIMER, () -> true); }
     public static boolean fullBright() { return read(FULL_BRIGHT, () -> false); }
+    public static boolean classicTitleScreen() { return read(CLASSIC_TITLE_SCREEN, () -> true); }
     public static boolean showRealTimer() { return read(SHOW_REAL_TIMER, () -> false); }
     public static int enableHardcorePlayerNames() { return read(ENABLE_HARDCORE_PLAYER_NAMES, () -> 2); }
     public static boolean initialSpawnIsHardcore() { return read(INITIAL_SPAWN_IS_HARDCORE, () -> false); }

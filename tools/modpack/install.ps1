@@ -229,6 +229,17 @@ try {
                 Add-Content -Path $cfg -Value "`r`n[endfight]`r`n`telemental-trial = true`r`n`temperor-rules = true`r`n"
             }
             Say 'Ice and Fire installed; End fight trial is ON for NEW worlds.'
+            # Ice and Fire's bestiary-book main menu is off (the mod itself also switches it off at run time). Keep other settings if the file exists.
+            $iafDir = Join-Path (Join-Path $GameDir 'config') 'iceandfire'
+            $iafCfg = Join-Path $iafDir 'iaf-client.json'
+            New-Item -ItemType Directory -Force -Path $iafDir | Out-Null
+            $iafJson = $null
+            if (Test-Path $iafCfg) { try { $iafJson = Get-Content $iafCfg -Raw | ConvertFrom-Json } catch { $iafJson = $null } }
+            if ($null -eq $iafJson) { $iafJson = [pscustomobject]@{} }
+            if (-not ($iafJson.PSObject.Properties.Name -contains 'client') -or $null -eq $iafJson.client) { $iafJson | Add-Member -NotePropertyName 'client' -NotePropertyValue ([pscustomobject]@{}) -Force }
+            $iafJson.client | Add-Member -NotePropertyName 'customMainMenu' -NotePropertyValue $false -Force
+            [System.IO.File]::WriteAllText($iafCfg, ($iafJson | ConvertTo-Json -Depth 10), (New-Object System.Text.UTF8Encoding($false)))
+            Say 'Ice and Fire custom main menu is OFF (config\iceandfire\iaf-client.json).'
         } catch {
             Warn "Ice and Fire download failed, the End fight trial will not run: $($_.Exception.Message)"
         }
