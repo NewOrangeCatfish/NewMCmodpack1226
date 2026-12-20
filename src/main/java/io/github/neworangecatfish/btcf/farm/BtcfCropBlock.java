@@ -121,10 +121,10 @@ public class BtcfCropBlock extends BushBlock {
         }
         if (state.getValue(GROWN_TODAY)) return;
         if (level.getRawBrightness(pos, 0) < CropRules.LIGHT_FOR_GROWTH || !CropSoil.isHydrated(soil)) return;
-        if (random.nextFloat() <= CropRules.growthChance(fertilized)) grow(state, level, pos, soil, fertilized);
+        if (random.nextFloat() <= CropRules.growthChance(fertilized)) grow(state, level, pos, soil, fertilized, random);
     }
 
-    private void grow(BlockState state, ServerLevel level, BlockPos pos, BlockState soil, boolean fertilized) {
+    private void grow(BlockState state, ServerLevel level, BlockPos pos, BlockState soil, boolean fertilized, RandomSource random) {
         int age = state.getValue(AGE);
         if (kind == Kind.WHEAT && age == 6) {
             if (!level.isEmptyBlock(pos.above())) return; // wheat needs air above to reach its last stage
@@ -134,7 +134,9 @@ public class BtcfCropBlock extends BushBlock {
         }
         int next = age + 1;
         level.setBlock(pos, state.setValue(AGE, next)
-                .setValue(GROWN_TODAY, CropRules.setsGrownFlag(fertilized, next, kind == Kind.WHEAT_TOP)), 2);
+                .setValue(GROWN_TODAY, kind == Kind.HEMP_ROOTS
+                        ? CropRules.setsGrownFlagFast(fertilized, next, random.nextInt(CropRules.FAST_FLAG_ODDS))
+                        : CropRules.setsGrownFlag(fertilized, next, kind == Kind.WHEAT_TOP)), 2);
         if (next >= fullAge) CropSoil.onFullyGrown(level, soilPos(pos));
     }
 

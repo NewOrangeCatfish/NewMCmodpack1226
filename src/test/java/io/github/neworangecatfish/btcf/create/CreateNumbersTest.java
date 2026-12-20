@@ -15,12 +15,12 @@ class CreateNumbersTest {
     private static final Path ROOT = Path.of("").toAbsolutePath();
 
     @Test
-    void oneWaterWheelRunsOneBasicMekanismMachineAtDefaultEfficiency() {
+    void oneWaterWheelRunsTwoBasicMekanismMachinesAtDefaultEfficiency() {
         // 64 RPM x 4 = 256 SU, about one Create water wheel
         assertEquals(256.0, CreateNumbers.dynamoSu(64), 1e-9);
         double fe = CreateNumbers.dynamoFePerTick(64, CreateNumbers.EFFICIENCY_DEFAULT);
-        assertEquals(20.48, fe, 1e-9);
-        assertTrue(fe >= 20.0 && fe < 21.0, "a basic Mekanism machine uses about 20 FE a tick, got " + fe);
+        assertEquals(51.2, fe, 1e-9);
+        assertTrue(fe >= 51.0 && fe < 52.0, "two basic Mekanism machines run on about 51 FE a tick, got " + fe);
     }
 
     @Test

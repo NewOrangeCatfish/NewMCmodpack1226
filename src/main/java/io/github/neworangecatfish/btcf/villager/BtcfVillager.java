@@ -34,7 +34,7 @@ import java.util.Set;
  * {@link Villager} still see it. Vanilla villagers are replaced by this one when they join a level (see VillagerEvents).
  */
 public class BtcfVillager extends Villager {
-    public static final int MAX_USES = 7; // inferred: 1.6.4 default, the BTW value was not read
+    public static final int MAX_USES = 12; // BTW/1.6.4 had 7; raised on purpose (grind cut, owner 2026-12-20)
     private static final String TAG_TRADE_IDS = "BtcfTradeIds";
     private static final String TAG_RESTOCK_DAY = "BtcfRestockDay";
 

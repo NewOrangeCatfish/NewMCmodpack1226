@@ -138,9 +138,10 @@ public final class MachineRegistry {
             event.accept(LIGHT_BLOCK.get());
             event.accept(BLOCK_DISPENSER.get());
         } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            event.accept(MILLSTONE.get());
             if (!CreateCompat.loaded()) {
-                event.accept(SAW.get()); // with Create the Create saw replaces it (recipe off, hidden)
+                // with Create the Create millstone and saw replace them (recipes off, hidden here, blocks stay registered for old worlds)
+                event.accept(MILLSTONE.get());
+                event.accept(SAW.get());
             }
             event.accept(TURNTABLE.get());
             event.accept(HOPPER.get());

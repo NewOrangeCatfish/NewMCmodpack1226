@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * brick removes 10 per tick. The displayed stage is {@code counter / 11900 * 7 + 1} (clamped to 7), 0 at counter 0.
  */
 public class CrudeBrickBlockEntity extends BlockEntity {
-    public static final int TIME_TO_COOK = 11900;
+    public static final int TIME_TO_COOK = 5950; // BTW 11900, halved on purpose (grind cut, owner 2026-12-20)
     public static final int RAIN_DECAY = 10;
 
     private int counter;

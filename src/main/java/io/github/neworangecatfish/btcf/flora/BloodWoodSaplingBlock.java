@@ -48,7 +48,7 @@ public class BloodWoodSaplingBlock extends BushBlock {
             level.destroyBlock(pos, true);
             return;
         }
-        if (level.dimension() == Level.NETHER && random.nextInt(14) == 0) growTree(level, pos, random);
+        if (level.dimension() == Level.NETHER && random.nextInt(4) == 0) growTree(level, pos, random);
     }
 
     /** BTW attemptToAffectBlockWithSoul: a soul (urn hit) grows the sapling at once, in any dimension; fires fertilize_nether_plant. */

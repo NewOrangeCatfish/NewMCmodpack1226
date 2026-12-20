@@ -13,6 +13,7 @@ import io.github.neworangecatfish.btcf.heat.entity.CauldronBlockEntity;
 import io.github.neworangecatfish.btcf.heat.entity.CrucibleBlockEntity;
 import io.github.neworangecatfish.btcf.heat.entity.OvenBlockEntity;
 import io.github.neworangecatfish.btcf.heat.entity.VesselBlockEntity;
+import io.github.neworangecatfish.btcf.heat.logic.CampfireState;
 import io.github.neworangecatfish.btcf.heat.logic.HeatMath;
 import io.github.neworangecatfish.btcf.heat.logic.VesselCookState.FireUnder;
 import io.github.neworangecatfish.btcf.heat.menu.SoulforgeMenu;
@@ -369,11 +370,11 @@ public class HeatGameTests {
         // drop to a medium fire (burn below the blaze level) before the beef goes on
         be.fire().load(true, 2000, 300, 0);
         be.setHeld(new ItemStack(Items.BEEF));
-        for (int i = 0; i < 4800; i++) {
+        for (int i = 0; i < CampfireState.COOK_TICKS; i++) {
             if (be.fire().burn() < 1000) be.fire().load(true, 2000, 300, 0); // keep it burning at medium, test only
             be.tickOnce(level, abs);
         }
-        h.assertTrue(be.held().is(Items.COOKED_BEEF), "beef cooked after 4800 ticks (held: " + be.held() + ")");
+        h.assertTrue(be.held().is(Items.COOKED_BEEF), "beef cooked after the campfire cook time (held: " + be.held() + ")");
         h.succeed();
     }
 
@@ -427,11 +428,11 @@ public class HeatGameTests {
         be.setItem(OvenBlockEntity.INPUT, new ItemStack(Items.BEEF, 1));
         be.setFuel(5000);
         h.assertTrue(be.ignite(), "oven lights when it has fuel");
-        for (int i = 0; i < 1599; i++) be.tickOnce(level, abs);
-        h.assertTrue(be.getItem(OvenBlockEntity.OUTPUT).isEmpty(), "not done before 1600 ticks (400 x 4)");
+        for (int i = 0; i < 799; i++) be.tickOnce(level, abs);
+        h.assertTrue(be.getItem(OvenBlockEntity.OUTPUT).isEmpty(), "not done before 800 ticks (200 x 4)");
         be.tickOnce(level, abs);
-        h.assertTrue(be.getItem(OvenBlockEntity.OUTPUT).is(Items.COOKED_BEEF), "cooked at tick 1600");
-        h.assertTrue(be.total() == 1600, "total time 1600");
+        h.assertTrue(be.getItem(OvenBlockEntity.OUTPUT).is(Items.COOKED_BEEF), "cooked at tick 800");
+        h.assertTrue(be.total() == 800, "total time 800");
         h.succeed();
     }
 
@@ -485,19 +486,19 @@ public class HeatGameTests {
         OvenBlockEntity be = (OvenBlockEntity) h.getBlockEntity(pos);
         be.setItem(OvenBlockEntity.FUEL, new ItemStack(Items.COAL, 4));
         be.tickOnce(h.getLevel(), h.absolutePos(pos));
-        h.assertTrue(be.fuel() == HeatMath.ovenBurnTime(1600), "one coal stored as 12800 ticks (got " + be.fuel() + ")");
+        h.assertTrue(be.fuel() == HeatMath.ovenBurnTime(1600), "one coal stored as 6400 ticks (got " + be.fuel() + ")");
         h.assertTrue(be.getItem(OvenBlockEntity.FUEL).getCount() == 3, "3 coal left in the slot");
         for (int i = 0; i < 100; i++) be.tickOnce(h.getLevel(), h.absolutePos(pos));
-        h.assertTrue(be.fuel() == 12800 && !be.lit(), "reserve is untouched until the oven is lit by hand");
+        h.assertTrue(be.fuel() == 6400 && !be.lit(), "reserve is untouched until the oven is lit by hand");
         be.ignite();
         be.tickOnce(h.getLevel(), h.absolutePos(pos));
-        h.assertTrue(be.fuel() == 12799, "burning after lighting");
+        h.assertTrue(be.fuel() == 6399, "burning after lighting");
         h.succeed();
     }
 
     @GameTest(template = "arena")
-    public static void furnaceFuelBurnsTwiceAsLong(GameTestHelper h) {
-        h.assertTrue(ForgeHooks.getBurnTime(new ItemStack(Items.COAL), RecipeType.SMELTING) == 3200, "coal burns 3200 in a furnace");
+    public static void furnaceFuelBurnsAsRaw(GameTestHelper h) {
+        h.assertTrue(ForgeHooks.getBurnTime(new ItemStack(Items.COAL), RecipeType.SMELTING) == 1600, "coal burns 1600 in a furnace (BTW 3200, halved with the cook times)");
         h.assertTrue(ForgeHooks.getBurnTime(new ItemStack(Items.COAL), null) == 1600, "raw value stays 1600");
         h.succeed();
     }
@@ -588,18 +589,18 @@ public class HeatGameTests {
     public static void vanillaFurnaceRecipesTake400Ticks(GameTestHelper h) {
         var rm = h.getLevel().getRecipeManager();
         var beef = rm.getRecipeFor(RecipeType.SMELTING, new net.minecraft.world.SimpleContainer(new ItemStack(Items.BEEF)), h.getLevel());
-        h.assertTrue(beef.isPresent() && beef.get().getCookingTime() == 400, "beef smelts in 400 ticks (400 << 0)");
+        h.assertTrue(beef.isPresent() && beef.get().getCookingTime() == 200, "beef smelts in 200 ticks (200 << 0, BTW 400)");
         long wrong = rm.getAllRecipesFor(RecipeType.SMELTING).stream()
-                .filter(r -> r.getId().getNamespace().equals("minecraft") && r.getCookingTime() == 200).count();
-        h.assertTrue(wrong == 0, wrong + " vanilla smelting recipes are still at 200 ticks");
-        // BTW per-recipe shift: this mod's own recipes carry 400 << shift (2 for unfired bricks, 3 for ore chunks)
+                .filter(r -> r.getId().getNamespace().equals("minecraft") && r.getCookingTime() < 200).count();
+        h.assertTrue(wrong == 0, wrong + " vanilla smelting recipes are below the 200 tick base");
+        // BTW per-recipe shift: this mod's own recipes carry 200 << shift (BTW 400, halved) (2 for unfired bricks, 3 for ore chunks)
         var brick = rm.getAllRecipesFor(RecipeType.SMELTING).stream()
                 .filter(r -> r.getId().getNamespace().equals("btcf") && r.getResultItem(h.getLevel().registryAccess()).is(Items.BRICK)).findFirst();
-        h.assertTrue(brick.isPresent() && brick.get().getCookingTime() == (400 << 2), "unfired brick smelts in 400 << 2 = 1600");
+        h.assertTrue(brick.isPresent() && brick.get().getCookingTime() == (200 << 2), "unfired brick smelts in 200 << 2 = 800");
         var nugget = rm.getAllRecipesFor(RecipeType.SMELTING).stream()
                 .filter(r -> r.getId().getNamespace().equals("btcf") && r.getIngredients().get(0).getItems().length > 0
                         && net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(r.getIngredients().get(0).getItems()[0].getItem()).getPath().equals("iron_ore_chunk")).findFirst();
-        h.assertTrue(nugget.isPresent() && nugget.get().getCookingTime() == (400 << 3), "ore chunk smelts in 400 << 3 = 3200");
+        h.assertTrue(nugget.isPresent() && nugget.get().getCookingTime() == (200 << 3), "ore chunk smelts in 200 << 3 = 1600");
         h.succeed();
     }
 
