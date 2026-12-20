@@ -5,7 +5,27 @@ package io.github.neworangecatfish.btcf.core.nightmare;
  * new skeleton: stage {@code p} 0 to 3, {@code bm} the Blood Moon factor (1.5 on a Blood Moon, else 1).
  */
 public enum SkeletonVariant {
-    NONE, ICE, FIRE, ENDER, JUNGLE, SUPERCRITICAL, LIGHTNING;
+    NONE, ICE, FIRE, ENDER, JUNGLE, SUPERCRITICAL, LIGHTNING, DROWNED, MELTED;
+
+    /** Melted skeleton (a zombie that died in lava): 18 health, speed 0.2, follow range 20. */
+    public static final double MELTED_HEALTH = 18.0;
+    public static final double MELTED_SPEED = 0.2;
+    public static final double MELTED_FOLLOW_RANGE = 20.0;
+    /** Follow range of a skeleton a zombie turned into. */
+    public static final double CONVERTED_FOLLOW_RANGE = 30.0;
+
+    /**
+     * Health of the skeleton a drowned or melted zombie turns into: the skeleton's maximum minus 2 to 8 plus 2 per stage, never above
+     * the maximum (all times the NITE multiplier, 1 here).
+     */
+    public static double convertedHealth(double maxHealth, int roll7, int p) {
+        return Math.min(maxHealth - roll7 - 2 + p * 2, maxHealth);
+    }
+
+    /** Seconds a melted skeleton sets its attacker on fire: 1 plus 2 per stage, one more 1 time in 3 (roll 0 to 2). */
+    public static int meltedBurnSeconds(int p, int roll3) {
+        return 1 + p * 2 + (roll3 == 0 ? 1 : 0);
+    }
 
     /** Ender skeleton: from the Wither on, 0.13 plus 0.07 per stage away from 2. */
     public static double enderChance(int p, double bm) {

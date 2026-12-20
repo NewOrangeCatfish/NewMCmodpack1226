@@ -319,6 +319,12 @@ public final class NightmareEvents {
         if (e.loadedFromDisk()) {
             return;
         }
+        if (SkeletonVariants.isConverted(mob)) {
+            // a skeleton a zombie turned into keeps its variant: no wither swap, no new roll
+            NightmareMobs.apply(mob, NightmareState.stage().progress(), NightmareState.bloodMoon());
+            SkeletonVariants.applyStats((net.minecraft.world.entity.monster.Skeleton) mob, SkeletonVariants.of(mob), NightmareState.stage().progress());
+            return;
+        }
         boolean fireSkeleton = false;
         if (NightmareState.witherSwapEnabled && mob.getType() == EntityType.SKELETON && e.getLevel() instanceof ServerLevel nether
                 && nether.dimension() == net.minecraft.world.level.Level.NETHER && NightmareState.bloodMoon()) {

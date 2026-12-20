@@ -1414,4 +1414,31 @@ public class NightmareGameTests {
         cow.discard();
         helper.succeed();
     }
+
+    /** A zombie that would die of lava or drowning turns into a melted or drowned skeleton that keeps its gear (rule called directly). */
+    @GameTest(template = "empty", batch = "nightmareSunk")
+    public static void sunkZombiesBecomeMeltedAndDrownedSkeletons(GameTestHelper helper) {
+        net.minecraft.world.phys.AABB area = new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(0, 0, 0)), helper.absolutePos(new BlockPos(7, 6, 7)));
+        for (boolean lava : new boolean[] {true, false}) {
+            net.minecraft.world.entity.monster.Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 2, 2));
+            zombie.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(net.minecraft.world.item.Items.IRON_HELMET));
+            net.minecraft.world.entity.monster.Skeleton skeleton = io.github.neworangecatfish.btcf.nightmare.SkeletonVariants.transformZombie(zombie, lava);
+            helper.assertTrue(skeleton != null, "a skeleton was made");
+            helper.assertTrue(zombie.isRemoved(), "the zombie is gone");
+            helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.SkeletonVariants.of(skeleton)
+                    == (lava ? io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant.MELTED : io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant.DROWNED), "variant tag");
+            helper.assertTrue(skeleton.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(net.minecraft.world.item.Items.IRON_HELMET), "it keeps the helmet");
+            helper.assertTrue(skeleton.getHealth() > 0.0F && skeleton.getHealth() <= skeleton.getMaxHealth(), "health " + skeleton.getHealth() + " of " + skeleton.getMaxHealth());
+            if (lava) {
+                helper.assertTrue(skeleton.getMaxHealth() == 18.0F, "melted max health 18, was " + skeleton.getMaxHealth());
+                helper.assertTrue(Math.abs(skeleton.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) - 0.2) < 1e-6, "melted speed 0.2");
+                helper.assertTrue(skeleton.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE) == 20.0, "melted follow range 20");
+            } else {
+                helper.assertTrue(skeleton.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE) == 30.0, "drowned follow range 30");
+            }
+            skeleton.discard();
+        }
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Skeleton.class, area).stream().noneMatch(s -> !s.isRemoved()), "nothing left standing");
+        helper.succeed();
+    }
 }
