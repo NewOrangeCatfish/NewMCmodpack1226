@@ -262,6 +262,57 @@ public class MeaGameTests {
         helper.succeed();
     }
 
+    /** The three silverfish veins turn the right host rock into infested blocks, and the placement gate follows mea.enabled. */
+    @GameTest(template = "empty", batch = "meaWorldgen")
+    public static void silverfishVeinsReplaceTheirHostRockAndFollowTheSwitch(GameTestHelper helper) {
+        net.minecraft.server.level.ServerLevel level = helper.getLevel();
+        String[][] cases = {
+                {"silverfish_stone", "minecraft:stone", "btcf:infested_stone"},
+                {"silverfish_deepslate", "minecraft:deepslate", "minecraft:infested_deepslate"},
+                {"silverfish_deep_strata", "minecraft:deepslate", "btcf:infested_deep_strata_stone"}};
+        for (String[] c : cases) {
+            net.minecraft.world.level.block.Block host = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation(c[1]));
+            net.minecraft.world.level.block.Block infested = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation(c[2]));
+            helper.assertTrue(infested != net.minecraft.world.level.block.Blocks.AIR, c[2] + " exists");
+            for (int x = 0; x < 8; x++) {
+                for (int y = 0; y < 6; y++) {
+                    for (int z = 0; z < 8; z++) {
+                        level.setBlock(helper.absolutePos(new BlockPos(x, y, z)), host.defaultBlockState(), 3);
+                    }
+                }
+            }
+            net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?> feature = level.registryAccess()
+                    .registryOrThrow(net.minecraft.core.registries.Registries.CONFIGURED_FEATURE)
+                    .get(new net.minecraft.resources.ResourceLocation("btcf", c[0]));
+            helper.assertTrue(feature != null, "configured feature " + c[0] + " is loaded");
+            boolean placed = feature.place(level, level.getChunkSource().getGenerator(), level.getRandom(), helper.absolutePos(new BlockPos(3, 2, 3)));
+            int count = 0;
+            for (int x = 0; x < 8; x++) {
+                for (int y = 0; y < 6; y++) {
+                    for (int z = 0; z < 8; z++) {
+                        if (level.getBlockState(helper.absolutePos(new BlockPos(x, y, z))).is(infested)) {
+                            count++;
+                        }
+                    }
+                }
+            }
+            helper.assertTrue(placed && count >= 1, c[0] + " put " + count + " " + c[2] + " into " + c[1] + " (placed " + placed + ")");
+        }
+        net.minecraft.world.level.levelgen.placement.PlacementContext ctx = new net.minecraft.world.level.levelgen.placement.PlacementContext(
+                level, level.getChunkSource().getGenerator(), java.util.Optional.empty());
+        MeaState.forceEnabled(false);
+        try {
+            helper.assertTrue(io.github.neworangecatfish.btcf.worldgen.MeaEnabledFilter.INSTANCE.getPositions(ctx, level.getRandom(), BlockPos.ZERO).findAny().isEmpty(),
+                    "with M.E.A. off no silverfish vein is placed");
+            MeaState.forceEnabled(true);
+            helper.assertTrue(io.github.neworangecatfish.btcf.worldgen.MeaEnabledFilter.INSTANCE.getPositions(ctx, level.getRandom(), BlockPos.ZERO).findAny().isPresent(),
+                    "with M.E.A. on the vein is placed");
+        } finally {
+            MeaState.forceEnabled(null);
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "meaGloom")
     public static void endermenBringGloomWhenCloseOrStaredAt(GameTestHelper helper) {
         net.minecraft.world.entity.player.Player player = helper.makeMockPlayer();
