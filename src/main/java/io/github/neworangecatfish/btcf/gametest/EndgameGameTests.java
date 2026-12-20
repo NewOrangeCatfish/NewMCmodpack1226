@@ -505,6 +505,25 @@ public class EndgameGameTests {
         h.succeed();
     }
 
+    @GameTest(template = "empty", batch = "nightmareVessel")
+    public static void nightmareVesselHolds100000AndEjectsBigOrbs(GameTestHelper h) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        h.setBlock(pos, BtcfBlocks.get("dragon_vessel"));
+        ArcaneVesselBlockEntity be = (ArcaneVesselBlockEntity) h.getBlockEntity(pos);
+        be.forceCapacity(ArcaneVesselBlockEntity.NIGHTMARE_MAX_XP);
+        be.setRegularXp(5000);
+        BlockPos abs = h.absolutePos(pos);
+        ExperienceOrb orb = new ExperienceOrb(h.getLevel(), abs.getX() + 0.5, abs.getY() + 0.9, abs.getZ() + 0.5, 700);
+        h.getLevel().addFreshEntity(orb);
+        h.assertTrue(ArcaneVesselBlock.absorb(h.getLevel(), abs, orb) && be.totalXp() == 5700, "a 700 point orb fits far above 1000, total " + be.totalXp());
+        h.assertTrue(be.comparatorSignal() == (int) Math.floor(5700 / 100000.0 * 14) + 1, "the comparator scales to 100000");
+        long before = h.getLevel().getEntitiesOfClass(ExperienceOrb.class, new net.minecraft.world.phys.AABB(abs).inflate(5)).size();
+        h.setBlock(pos, Blocks.AIR);
+        long after = h.getLevel().getEntitiesOfClass(ExperienceOrb.class, new net.minecraft.world.phys.AABB(abs).inflate(5)).size();
+        h.assertTrue(after - before == 6, "5700 xp comes out as 6 orbs of up to 1000, got " + (after - before));
+        h.succeed();
+    }
+
     @GameTest(template = "empty", batch = B)
     public static void playersCannotPickUpDragonOrbs(GameTestHelper h) {
         ServerPlayer p = newPlayer(h);
