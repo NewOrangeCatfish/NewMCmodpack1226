@@ -107,6 +107,9 @@
   ],
   "btcf_nightmare:getting_started/cook_squid": [
    "btcf_nightmare:getting_started/kill_squid"
+  ],
+  "btcf_techtree:mekanism/elite_tier_installer": [
+   "btcf:automation/enter_end"
   ]
  }
 }

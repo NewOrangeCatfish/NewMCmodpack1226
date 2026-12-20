@@ -7,12 +7,13 @@ Usage (repo root):
 
 Inputs : data/achievements.json (BTW CE 3.1.1 x/y positions per achievement, CC BY 4.0),
          src/main/resources/data/btcf/advancements/**        (written by tools/gen_advancements.py),
-         src/main/resources/data/btcf_nightmare/advancements/** (written by tools/gen_nightmare_advancements.py).
+         src/main/resources/data/btcf_nightmare/advancements/** (written by tools/gen_nightmare_advancements.py),
+         techtree/pack/btcf_techtree/data/btcf_techtree/advancements/** (written by tools/gen_techtree.py).
 Outputs: src/main/resources/data/btcf/advancement_layout.json   server side: id -> [x, y] (applied after vanilla's tree layout,
              see advancement/AdvancementLayout and mixin/ServerAdvancementManagerMixin)
          src/main/resources/assets/btcf/advancement_links.json  client side: tab order and, per node, the prerequisites that are
              not its tree parent (vanilla draws one line per node; BTW draws one per prerequisite, see client/AdvancementTabs).
-BTW places every achievement by hand, so BTW nodes keep their position. The 109 Nightmare Mode nodes have no BTW position: each
+BTW places every achievement by hand, so BTW nodes keep their position. The Nightmare Mode nodes and the tech tree nodes have no BTW position: each
 one is put on the free cell next to its tree parent (preferring the cell on its right), nodes without a parent in a column left
 of the BTW area. Tab roots are hidden nodes: they sit on top of the first node of their tab and are never drawn.
 Written new; BTW CE is only the specification of the positions.
@@ -22,7 +23,11 @@ import json, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BTW = ROOT / "data" / "achievements.json"
 ADV_DIRS = {"btcf": ROOT / "src/main/resources/data/btcf/advancements",
-            "btcf_nightmare": ROOT / "src/main/resources/data/btcf_nightmare/advancements"}
+            "btcf_nightmare": ROOT / "src/main/resources/data/btcf_nightmare/advancements",
+            # Tech tree (Tinkers' Construct, Create, Mekanism, Ice and Fire): a built-in pack, every file loads only with its mod.
+            # Its nodes hang under BTW nodes, so they show in the BTW tabs. Positions are in the table for every node; a node
+            # whose mod is missing is simply not there and its cell stays empty.
+            "btcf_techtree": ROOT / "techtree/pack/btcf_techtree/data/btcf_techtree/advancements"}
 LAYOUT = ROOT / "src/main/resources/data/btcf/advancement_layout.json"
 LINKS = ROOT / "src/main/resources/assets/btcf/advancement_links.json"
 TAB_ORDER = ["getting_started", "iron_age", "automation", "end_game", "extras"]
@@ -73,15 +78,16 @@ def build():
         pos[f"btcf:{a['tab']}/{a['id']}"] = (a["x"], a["y"])
     for i, n in nodes.items():
         n["id"] = i
-    missing = [i for i in nodes if not i.endswith("/root") and not i.startswith("btcf_nightmare:") and i not in pos]
+    missing = [i for i in nodes if not i.endswith("/root") and not i.startswith(("btcf_nightmare:", "btcf_techtree:")) and i not in pos]
     assert not missing, missing
-    # Nightmare nodes: parents first, then by id, so the result does not depend on directory order.
+    # Nightmare nodes, then tech tree nodes (so the Nightmare positions do not move when the tech tree changes): parents first, then by id,
+    # so the result does not depend on directory order.
     def depth(i):
         d = 0
         while nodes[i]["parent"] and not nodes[i]["parent"].endswith("/root") and nodes[i]["parent"] in nodes:
             i = nodes[i]["parent"]; d += 1
         return d
-    nm = sorted([i for i in nodes if i.startswith("btcf_nightmare:")], key=lambda i: (depth(i), i))
+    nm = sorted([i for i in nodes if i.startswith(("btcf_nightmare:", "btcf_techtree:"))], key=lambda i: (i.startswith("btcf_techtree:"), depth(i), i))
     strip_next = {}
     for i in nm:
         n = nodes[i]

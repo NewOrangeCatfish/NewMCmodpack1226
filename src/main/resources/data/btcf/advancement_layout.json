@@ -429,8 +429,8 @@
    6
   ],
   "btcf:getting_started/root": [
-   -3,
-   -4
+   -4,
+   2
   ],
   "btcf:getting_started/smelt_iron": [
    12,
@@ -1055,6 +1055,262 @@
   "btcf_nightmare:iron_age/sloth": [
    -3,
    -2
+  ],
+  "btcf_techtree:create/andesite_alloy": [
+   6,
+   1
+  ],
+  "btcf_techtree:create/andesite_casing": [
+   7,
+   1
+  ],
+  "btcf_techtree:create/blaze_burner": [
+   9,
+   6
+  ],
+  "btcf_techtree:create/brass_casing": [
+   11,
+   6
+  ],
+  "btcf_techtree:create/brass_ingot": [
+   10,
+   6
+  ],
+  "btcf_techtree:create/cogwheel": [
+   9,
+   0
+  ],
+  "btcf_techtree:create/electron_tube": [
+   12,
+   6
+  ],
+  "btcf_techtree:create/mechanical_arm": [
+   16,
+   6
+  ],
+  "btcf_techtree:create/mechanical_mixer": [
+   9,
+   -1
+  ],
+  "btcf_techtree:create/mechanical_press": [
+   8,
+   2
+  ],
+  "btcf_techtree:create/millstone": [
+   8,
+   -1
+  ],
+  "btcf_techtree:create/precision_mechanism": [
+   14,
+   6
+  ],
+  "btcf_techtree:create/shaft": [
+   8,
+   1
+  ],
+  "btcf_techtree:create/steam_engine": [
+   13,
+   6
+  ],
+  "btcf_techtree:create/stock_ticker": [
+   15,
+   7
+  ],
+  "btcf_techtree:create/track": [
+   15,
+   6
+  ],
+  "btcf_techtree:create/water_wheel": [
+   10,
+   0
+  ],
+  "btcf_techtree:iceandfire/bestiary": [
+   1,
+   2
+  ],
+  "btcf_techtree:iceandfire/cyclops_eye": [
+   2,
+   2
+  ],
+  "btcf_techtree:iceandfire/dragon_flute": [
+   5,
+   2
+  ],
+  "btcf_techtree:iceandfire/dragonbone": [
+   3,
+   2
+  ],
+  "btcf_techtree:iceandfire/dragonbone_sword": [
+   4,
+   3
+  ],
+  "btcf_techtree:iceandfire/dragonforge_brick": [
+   7,
+   3
+  ],
+  "btcf_techtree:iceandfire/dragonsteel_chestplate": [
+   9,
+   3
+  ],
+  "btcf_techtree:iceandfire/dragonsteel_fire_ingot": [
+   8,
+   3
+  ],
+  "btcf_techtree:iceandfire/fire_dragon_blood": [
+   6,
+   2
+  ],
+  "btcf_techtree:iceandfire/hippogryph_talon": [
+   4,
+   2
+  ],
+  "btcf_techtree:iceandfire/silver_ingot": [
+   3,
+   3
+  ],
+  "btcf_techtree:iceandfire/summoning_crystal": [
+   10,
+   3
+  ],
+  "btcf_techtree:iceandfire/troll_leather": [
+   3,
+   1
+  ],
+  "btcf_techtree:mekanism/alloy_infused": [
+   9,
+   -3
+  ],
+  "btcf_techtree:mekanism/atomic_disassembler": [
+   13,
+   -4
+  ],
+  "btcf_techtree:mekanism/basic_energy_cube": [
+   9,
+   -4
+  ],
+  "btcf_techtree:mekanism/crusher": [
+   7,
+   -3
+  ],
+  "btcf_techtree:mekanism/digital_miner": [
+   15,
+   -4
+  ],
+  "btcf_techtree:mekanism/elite_tier_installer": [
+   12,
+   -4
+  ],
+  "btcf_techtree:mekanism/energy_core_blueprint": [
+   9,
+   -2
+  ],
+  "btcf_techtree:mekanism/enrichment_chamber": [
+   10,
+   -4
+  ],
+  "btcf_techtree:mekanism/jetpack": [
+   8,
+   -4
+  ],
+  "btcf_techtree:mekanism/mekasuit_helmet": [
+   15,
+   -3
+  ],
+  "btcf_techtree:mekanism/metallurgic_infuser": [
+   8,
+   -2
+  ],
+  "btcf_techtree:mekanism/osmium_ingot": [
+   10,
+   -3
+  ],
+  "btcf_techtree:mekanism/purification_chamber": [
+   11,
+   -4
+  ],
+  "btcf_techtree:mekanism/qio_dashboard": [
+   16,
+   -3
+  ],
+  "btcf_techtree:mekanism/steel_casing": [
+   8,
+   -3
+  ],
+  "btcf_techtree:mekanism/steel_ingot": [
+   7,
+   -2
+  ],
+  "btcf_techtree:mekanism/teleporter": [
+   14,
+   -4
+  ],
+  "btcf_techtree:mekanism/ultimate_control_circuit": [
+   14,
+   -3
+  ],
+  "btcf_techtree:tconstruct/cobalt_ingot": [
+   13,
+   1
+  ],
+  "btcf_techtree:tconstruct/crafting_station": [
+   -2,
+   3
+  ],
+  "btcf_techtree:tconstruct/excavator": [
+   15,
+   3
+  ],
+  "btcf_techtree:tconstruct/grout": [
+   10,
+   1
+  ],
+  "btcf_techtree:tconstruct/hepatizon_ingot": [
+   15,
+   4
+  ],
+  "btcf_techtree:tconstruct/manyullyn_ingot": [
+   14,
+   3
+  ],
+  "btcf_techtree:tconstruct/part_builder": [
+   0,
+   2
+  ],
+  "btcf_techtree:tconstruct/pattern": [
+   -3,
+   2
+  ],
+  "btcf_techtree:tconstruct/pickaxe": [
+   -4,
+   2
+  ],
+  "btcf_techtree:tconstruct/scorched_brick": [
+   7,
+   5
+  ],
+  "btcf_techtree:tconstruct/seared_brick": [
+   11,
+   1
+  ],
+  "btcf_techtree:tconstruct/seared_melter": [
+   12,
+   1
+  ],
+  "btcf_techtree:tconstruct/slimesteel_ingot": [
+   14,
+   1
+  ],
+  "btcf_techtree:tconstruct/steel_ingot": [
+   13,
+   0
+  ],
+  "btcf_techtree:tconstruct/tinker_station": [
+   0,
+   1
+  ],
+  "btcf_techtree:tconstruct/tinkers_anvil": [
+   14,
+   0
   ]
  }
 }

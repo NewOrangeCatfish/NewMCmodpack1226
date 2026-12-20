@@ -6,7 +6,8 @@ HOW TO USE
 2. Extract this whole zip into a normal folder (not inside the zip viewer), for example your Desktop.
 3. Double-click  Install-BetterThanCatfish.bat
    - If Windows says "Windows protected your PC", click "More info" then "Run anyway".
-   - It needs internet. It downloads Forge, then JEI (recipe viewer) from Modrinth. A few minutes.
+   - It needs internet. It downloads Forge, JEI (recipe viewer) and the tech tree mods Tinkers' Construct (+ Mantle), Create and Mekanism from Modrinth (pinned versions, hash checked). A few minutes.
+   - The tech tree mods are untested together with btcf in a real client. To leave them out, run install.ps1 with -NoTechTree.
    - It uses the Java that comes with the launcher, or downloads a portable Java 17 if there is none.
 4. Open the Minecraft Launcher, log in with your own account (the launcher shows the Minecraft EULA; accepting it is
    your own choice, this pack never does it for you).
