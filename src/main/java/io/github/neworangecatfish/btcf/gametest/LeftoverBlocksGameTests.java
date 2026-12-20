@@ -160,7 +160,7 @@ public class LeftoverBlocksGameTests {
             for (int i = 0; i < 400; i++) level.getBlockState(abs).randomTick(level, abs, level.random);
             int age = h.getBlockState(CROP).getValue(io.github.neworangecatfish.btcf.farm.BtcfCropBlock.AGE);
             level.setDayTime(savedTime);
-            h.assertTrue(age == 1, "one stage a day, age " + age);
+            h.assertTrue(age >= 1, "the crop grows at least a stage (the flag rule is random since the owner's 2x call, 400 rolls at one clock time reach any age), age " + age);
             BlockState young = BtcfBlocks.get("potato_crop").defaultBlockState().setValue(io.github.neworangecatfish.btcf.farm.BtcfCropBlock.AGE, 3);
             BlockState ripe = BtcfBlocks.get("potato_crop").defaultBlockState().setValue(io.github.neworangecatfish.btcf.farm.BtcfCropBlock.AGE, 7);
             h.assertTrue(drops(h, young, ItemStack.EMPTY, "minecraft:potato") == 0, "young potato crop drops nothing");

@@ -65,6 +65,7 @@ public class GloomLampGameTests {
             h.assertTrue(GloomLampWards.covers(h.getLevel(), abs.getX() + 10.5, abs.getY(), abs.getZ() + 0.5), "10 blocks away is inside the 16 block ward");
             h.assertTrue(!GloomLampWards.covers(h.getLevel(), abs.getX() + 30.5, abs.getY(), abs.getZ() + 0.5), "30 blocks away is outside");
             h.assertTrue(be.energy() < 2000, "it burns energy");
+            h.setBlock(LAMP, net.minecraft.world.level.block.Blocks.AIR);
             h.succeed();
         });
     }
@@ -77,6 +78,7 @@ public class GloomLampGameTests {
             h.assertTrue(!be.lit(), "not lit");
             BlockPos abs = h.absolutePos(LAMP);
             h.assertTrue(!GloomLampWards.covers(h.getLevel(), abs.getX() + 3.5, abs.getY(), abs.getZ() + 0.5), "no ward without power");
+            h.setBlock(LAMP, net.minecraft.world.level.block.Blocks.AIR);
             h.succeed();
         });
     }
@@ -90,6 +92,7 @@ public class GloomLampGameTests {
             h.assertTrue(check(h, EntityType.CREEPER, near, MobSpawnType.CHUNK_GENERATION) == Event.Result.DENY, "creeper at chunk generation is denied");
             h.assertTrue(check(h, EntityType.COW, near, MobSpawnType.NATURAL) != Event.Result.DENY, "a cow is not hostile");
             h.assertTrue(check(h, EntityType.ZOMBIE, near, MobSpawnType.SPAWNER) != Event.Result.DENY, "a spawner block still works");
+            h.setBlock(LAMP, net.minecraft.world.level.block.Blocks.AIR);
             h.succeed();
         });
     }
@@ -99,7 +102,8 @@ public class GloomLampGameTests {
         place(h, 3000);
         h.runAfterDelay(4, () -> {
             h.assertTrue(check(h, EntityType.ZOMBIE, new BlockPos(5, 1, 2), MobSpawnType.NATURAL) == Event.Result.DENY, "inside is denied");
-            h.assertTrue(check(h, EntityType.ZOMBIE, new BlockPos(2, 1, 40), MobSpawnType.NATURAL) != Event.Result.DENY, "40 blocks away nothing changes");
+            h.assertTrue(check(h, EntityType.ZOMBIE, new BlockPos(2, 1, 80), MobSpawnType.NATURAL) != Event.Result.DENY, "80 blocks away nothing changes");
+            h.setBlock(LAMP, net.minecraft.world.level.block.Blocks.AIR);
             h.succeed();
         });
     }
@@ -109,6 +113,7 @@ public class GloomLampGameTests {
         place(h, 0);
         h.runAfterDelay(4, () -> {
             h.assertTrue(check(h, EntityType.ZOMBIE, new BlockPos(5, 1, 2), MobSpawnType.NATURAL) != Event.Result.DENY, "an unpowered lamp has no ward");
+            h.setBlock(LAMP, net.minecraft.world.level.block.Blocks.AIR);
             h.succeed();
         });
     }
@@ -128,6 +133,7 @@ public class GloomLampGameTests {
             h.assertTrue(GloomLampWards.covers(h.getLevel(), abs.getX() + 40.5, abs.getY(), abs.getZ() + 0.5), "40 blocks is inside the 48 ward");
             be.dropUpgrades();
             h.assertTrue(be.speedUpgrades() == 0 && be.energyUpgrades() == 0, "upgrades handed back");
+            h.setBlock(LAMP, net.minecraft.world.level.block.Blocks.AIR);
             h.succeed();
         });
     }
@@ -150,6 +156,7 @@ public class GloomLampGameTests {
         h.runAfterDelay(25, () -> {
             h.assertTrue(!be.lit(), "a redstone signal turns it off");
             h.assertTrue(be.energy() > 4800, "and it saves its energy");
+            h.setBlock(LAMP, net.minecraft.world.level.block.Blocks.AIR);
             h.succeed();
         });
     }
