@@ -858,6 +858,16 @@ public class NightmareGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = "nightmareSpawnerGuard")
+    public static void spawnersAreNotSparedInTheOverworld(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(2, 1, 2);
+        helper.setBlock(pos, net.minecraft.world.level.block.Blocks.SPAWNER);
+        java.util.List<BlockPos> blast = new java.util.ArrayList<>(java.util.List.of(helper.absolutePos(pos)));
+        int spared = io.github.neworangecatfish.btcf.nightmare.SpawnerGuard.guard(helper.getLevel(), blast);
+        helper.assertTrue(spared == 0 && blast.size() == 1, "an overworld spawner stays in the blast, spared " + spared);
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "nightmareBottle")
     public static void bandageHealsAndCrimsonBottleMovesTheClock(GameTestHelper helper) {
         off();
