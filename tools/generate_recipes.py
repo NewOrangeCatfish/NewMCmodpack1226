@@ -46,6 +46,8 @@ WOOL_SHAPED_MODE = {"WoolArmorRecipe": "armor", "WoolBlockRecipe": "block"}
 TYPE.update(BULK)
 FURNACE_BASE_COOK = 400      # BTW furnace: 400 << shift (read, data/machines.json furnace_vanilla_changes)
 CAMPFIRE_COOK = 4800         # BTW campfire cook_ticks (read, data/machines.json campfire)
+# Owner playtest 2 (2026-12-20): a carved pumpkin is made only with shears (seeds drop), never by hand in the grid.
+NO_HAND_CARVING = {"btw:carvedPumpkin"}
 SKIP_SOURCES = {"addLegacyConversionRecipes": "legacy world-format conversion, hidden in recipe viewers, meaningless in a new world format"}
 
 
@@ -399,6 +401,10 @@ class Gen:
             if src in SKIP_SOURCES:
                 self.skip(system, SKIP_SOURCES[src])
                 continue
+            if (row["output"].get("block") or row["output"].get("item")) in NO_HAND_CARVING and not any(
+                    "jack" in str(v) or "candle" in str(v) for v in row.get("inputs", [])):
+                self.skip(system, "carving a pumpkin by hand (owner rule: shears only)")
+                continue
             notes = []
             body = OrderedDict(type=TYPE[system], category=book_category(self.stack_json(row["output"]).get("item", "")))
             if shaped:
@@ -496,7 +502,11 @@ class Gen:
         self.cooking(system, rows, lambda r: CAMPFIRE_COOK)
 
     # ---------- item tags (members of BTWTags)
-    EXTRA_TAG_MEMBERS = {"tools/weapons/melee/clubs": ["btcf:dragon_bone_club"]}
+    # modern wood barks (tools/gen_modern_woods.py, LogRegistry) by tannin class
+    EXTRA_TAG_MEMBERS = {"tools/weapons/melee/clubs": ["btcf:dragon_bone_club"],
+                         "barks/low_tannin": ["btcf:cherry_bark"],
+                         "barks/medium_tannin": ["btcf:acacia_bark"],
+                         "barks/high_tannin": ["btcf:dark_oak_bark", "btcf:mangrove_bark"]}
 
     def gen_tags(self, data):
         self.tag_files = []

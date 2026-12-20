@@ -1,8 +1,56 @@
 {
  "_about": "BTW CE 3.1.1 changes to vanilla blocks, written by tools/gen_vanilla_block_rules.py (read from patched vanilla block classes)",
  "blocks": {
+  "minecraft:acacia_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:acacia_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:acacia_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
   "minecraft:acacia_pressure_plate": {
    "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:acacia_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:bamboo_block": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:bamboo_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:bamboo_mosaic": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:bamboo_planks": {
+   "hardness": 1.0,
    "resistance": null,
    "level": 2,
    "wrongToolDrops": true
@@ -55,10 +103,40 @@
    "level": null,
    "wrongToolDrops": true
   },
+  "minecraft:carved_pumpkin": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:cherry_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:cherry_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:cherry_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
   "minecraft:cherry_pressure_plate": {
    "hardness": null,
    "resistance": null,
    "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:cherry_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
    "wrongToolDrops": true
   },
   "minecraft:chest": {
@@ -91,6 +169,12 @@
    "level": null,
    "wrongToolDrops": true
   },
+  "minecraft:coarse_dirt": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
   "minecraft:cobbled_deepslate": {
    "hardness": null,
    "resistance": null,
@@ -115,10 +199,34 @@
    "level": null,
    "wrongToolDrops": true
   },
+  "minecraft:crimson_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:crimson_hyphae": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:crimson_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
   "minecraft:crimson_pressure_plate": {
    "hardness": null,
    "resistance": null,
    "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:crimson_stem": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
    "wrongToolDrops": true
   },
   "minecraft:cut_sandstone": {
@@ -127,10 +235,34 @@
    "level": 3,
    "wrongToolDrops": true
   },
+  "minecraft:dark_oak_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:dark_oak_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:dark_oak_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
   "minecraft:dark_oak_pressure_plate": {
    "hardness": null,
    "resistance": null,
    "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:dark_oak_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
    "wrongToolDrops": true
   },
   "minecraft:deepslate": {
@@ -140,6 +272,12 @@
    "wrongToolDrops": false
   },
   "minecraft:dirt": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:dirt_path": {
    "hardness": null,
    "resistance": null,
    "level": null,
@@ -164,6 +302,12 @@
    "wrongToolDrops": true
   },
   "minecraft:gravel": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:jack_o_lantern": {
    "hardness": null,
    "resistance": null,
    "level": null,
@@ -205,10 +349,34 @@
    "level": null,
    "wrongToolDrops": true
   },
+  "minecraft:mangrove_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:mangrove_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:mangrove_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
   "minecraft:mangrove_pressure_plate": {
    "hardness": null,
    "resistance": null,
    "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:mangrove_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
    "wrongToolDrops": true
   },
   "minecraft:mossy_cobblestone": {
@@ -289,6 +457,18 @@
    "level": null,
    "wrongToolDrops": false
   },
+  "minecraft:podzol": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:pumpkin": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
   "minecraft:quartz_block": {
    "hardness": 1.0,
    "resistance": 3.0,
@@ -300,6 +480,18 @@
    "resistance": 3.0,
    "level": null,
    "wrongToolDrops": false
+  },
+  "minecraft:red_sand": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:rooted_dirt": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
   },
   "minecraft:sand": {
    "hardness": null,
@@ -367,6 +559,24 @@
    "level": null,
    "wrongToolDrops": false
   },
+  "minecraft:stripped_acacia_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_acacia_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_bamboo_block": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
   "minecraft:stripped_birch_log": {
    "hardness": 1.25,
    "resistance": null,
@@ -379,6 +589,42 @@
    "level": null,
    "wrongToolDrops": true
   },
+  "minecraft:stripped_cherry_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_cherry_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_crimson_hyphae": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_crimson_stem": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_dark_oak_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_dark_oak_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
   "minecraft:stripped_jungle_log": {
    "hardness": 1.25,
    "resistance": null,
@@ -386,6 +632,18 @@
    "wrongToolDrops": true
   },
   "minecraft:stripped_jungle_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_mangrove_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_mangrove_wood": {
    "hardness": 1.25,
    "resistance": null,
    "level": null,
@@ -415,8 +673,38 @@
    "level": null,
    "wrongToolDrops": true
   },
+  "minecraft:stripped_warped_hyphae": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_warped_stem": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
   "minecraft:trapped_chest": {
    "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:warped_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:warped_hyphae": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:warped_planks": {
+   "hardness": 1.0,
    "resistance": null,
    "level": 2,
    "wrongToolDrops": true
@@ -425,6 +713,12 @@
    "hardness": null,
    "resistance": null,
    "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:warped_stem": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
    "wrongToolDrops": true
   }
  }

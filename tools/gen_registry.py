@@ -365,6 +365,9 @@ def loot_table(spec, n, drop_item, k):
     if k == "slab":
         own["functions"] = [{"function": "minecraft:set_count", "count": 2, "add": False,
             "conditions": [{"condition": "minecraft:block_state_property", "block": "btcf:" + n, "properties": {"type": "double"}}]}]
+    if n in GD.AXE_ONLY:  # pumpkins: the block only with the right tool (an axe), nothing otherwise
+        return {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "entries": [own],
+                                                      "conditions": [{"condition": "btcf:correct_tool"}] + surv}]}
     if spec.get("bad_break"):
         pools = []
         if spec["tool"]:

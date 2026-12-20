@@ -36,12 +36,6 @@
    "count": 7
   }
  ],
- "btcf:crafting/shapeless/0202_carved_pumpkin": [
-  {
-   "item": "minecraft:pumpkin_seeds",
-   "count": 4
-  }
- ],
  "btcf:crafting/shapeless/0322_wheat_seeds": [
   {
    "item": "btcf:straw"

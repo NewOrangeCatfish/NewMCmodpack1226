@@ -111,6 +111,9 @@ UNFIRED_AXIS_ELEMENTS = {
     "uncooked_bread_block": (_BRICK_X, _BRICK_Z), "uncooked_cookies_block": (_cookies(True), _cookies(False)),
 }
 
+# Owner playtest 2: a pumpkin can only be harvested with an axe (by hand or any other tool it drops nothing); shears carve it
+AXE_ONLY = {"fresh_pumpkin", "carved_pumpkin", "jack_o_lantern"}
+
 NOTHING_PREFIX = "infested_"
 NOTHING = {"flaming_ladder", "milk_fluid", "chocolate_milk_fluid", "charred_stump", "nether_groth", "ash_cover_block", "smoldering_log", "wood_cinders"}  # BTW LadderBlockFlaming, the milk puddles, charred stumps, smouldering logs, cinders, ash and Groth drop nothing
 

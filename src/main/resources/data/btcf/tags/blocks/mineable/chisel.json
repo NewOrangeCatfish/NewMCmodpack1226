@@ -66,6 +66,14 @@
   "btcf:upper_strata_rough_stone",
   "btcf:white_stone_block",
   "btcf:wood_cinders",
-  "btcf:work_stump"
+  "btcf:work_stump",
+  "btcf:acacia_chewed_log",
+  "btcf:dark_oak_chewed_log",
+  "btcf:mangrove_chewed_log",
+  "btcf:cherry_chewed_log",
+  "btcf:acacia_log_spike",
+  "btcf:dark_oak_log_spike",
+  "btcf:mangrove_log_spike",
+  "btcf:cherry_log_spike"
  ]
 }

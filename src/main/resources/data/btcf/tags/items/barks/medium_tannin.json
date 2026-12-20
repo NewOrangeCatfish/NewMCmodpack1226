@@ -3,6 +3,10 @@
   {
    "id": "btcf:oak_bark",
    "required": false
+  },
+  {
+   "id": "btcf:acacia_bark",
+   "required": false
   }
  ]
 }

@@ -3,6 +3,14 @@
   {
    "id": "btcf:spruce_bark",
    "required": false
+  },
+  {
+   "id": "btcf:dark_oak_bark",
+   "required": false
+  },
+  {
+   "id": "btcf:mangrove_bark",
+   "required": false
   }
  ]
 }

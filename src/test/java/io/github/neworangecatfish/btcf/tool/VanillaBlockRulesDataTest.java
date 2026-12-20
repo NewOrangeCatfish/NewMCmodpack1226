@@ -19,6 +19,7 @@ class VanillaBlockRulesDataTest {
     @Test
     void lootTablesNameRealItems() throws IOException {
         Set<String> known = new HashSet<>(Set.of("saw_dust", "hemp_fibers", "rope", "loose_brick"));
+        for (String w : io.github.neworangecatfish.btcf.log.LogChewing.MODERN_WOODS) known.add(w + "_bark"); // registered in LogRegistry
         for (String f : new String[]{"items", "blocks"}) {
             JsonObject o = JsonParser.parseString(Files.readString(Path.of("src/main/resources/btcf_registry/" + f + ".json"))).getAsJsonObject();
             for (var e : o.getAsJsonArray(f)) known.add(e.getAsJsonObject().get("name").getAsString());
