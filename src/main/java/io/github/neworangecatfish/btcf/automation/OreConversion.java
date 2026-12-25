@@ -3,7 +3,6 @@ package io.github.neworangecatfish.btcf.automation;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
 import io.github.neworangecatfish.btcf.item.ChiselItem;
 import io.github.neworangecatfish.btcf.item.ToolKinds;
-import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import io.github.neworangecatfish.btcf.registry.BtcfItems;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +19,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.level.BlockEvent;
@@ -30,8 +28,8 @@ import net.minecraftforge.event.level.BlockEvent;
  * rough stone of its strata and the ore's items are thrown out toward the player. A chisel gives piles (iron, gold, coal dust)
  * when the difficulty says so (ShouldOresDropPilesWhenChiseled); a pickaxe gives the normal drops. Read from the CE sources
  * (OreBlockStaged, the ore classes); where the patched vanilla code calls it from is not in the sources, so triggering it
- * from the block break and costing the tool one use are inferred. The mid strata has no rough stone block (vanilla deepslate
- * stands in for it), and the later chipping of rough stone is not ported.
+ * from the block break and costing the tool one use are inferred. Natural stone itself is handled by
+ * {@link NaturalStone}, the later chipping by {@link RoughStoneBlock}.
  */
 public final class OreConversion {
     private OreConversion() {}
@@ -59,9 +57,7 @@ public final class OreConversion {
     /** The block an ore turns into: rough stone of its strata. */
     public static BlockState roughStoneFor(BlockState ore) {
         String path = BuiltInRegistries.BLOCK.getKey(ore.getBlock()).getPath();
-        if (path.startsWith("deep_strata_")) return BtcfBlocks.get("deep_strata_rough_stone").defaultBlockState();
-        if (path.startsWith("deepslate_")) return Blocks.DEEPSLATE.defaultBlockState();
-        return BtcfBlocks.get("upper_strata_rough_stone").defaultBlockState();
+        return NaturalStone.roughStone(path.startsWith("deep_strata_") ? 2 : path.startsWith("deepslate_") ? 1 : 0);
     }
 
     /** BTW tool level (0 wood, 1 stone, 2 iron, 3 diamond) of a pickaxe or chisel, -1 for anything else. */

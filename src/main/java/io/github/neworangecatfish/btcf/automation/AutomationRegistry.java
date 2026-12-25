@@ -43,6 +43,9 @@ public final class AutomationRegistry {
         BtcfBlocks.overrideFactory("deep_strata_rough_stone", RoughStoneBlock::new);
         MinecraftForge.EVENT_BUS.addListener(LightningRods::onJoin);
         MinecraftForge.EVENT_BUS.addListener(OreConversion::onBreak);
+        NaturalStone.init();
+        // last, so that protection and the other break listeners have had their say
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, NaturalStone::onBreak);
         BtcfBlocks.overrideFactory("stake_block", StakeBlock::new);
         BtcfBlocks.overrideFactory("stake_string", StakeStringBlock::new);
         BtcfBlocks.overrideFactory("placed_shaft", PlacedShaftBlock::new);

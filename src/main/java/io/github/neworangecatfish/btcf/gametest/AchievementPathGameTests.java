@@ -236,26 +236,18 @@ public class AchievementPathGameTests {
         });
     }
 
+    /** BTW: the golden apple cure is off, even on a weakened zombie villager. */
     @GameTest(template = "empty", batch = "ach_cure_apple", timeoutTicks = 100)
-    public static void achievementGoldenAppleCureCounts(GameTestHelper h) {
-        String id = "btcf:automation/cure_villager";
+    public static void aGoldenAppleNoLongerCuresAZombieVillager(GameTestHelper h) {
         ServerPlayer p = join(h, STAND);
-        unlock(h, p, id);
         ZombieVillager zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE_VILLAGER, new BlockPos(3, 2, 3));
         zombie.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 600));
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GOLDEN_APPLE));
         p.interactOn(zombie, InteractionHand.MAIN_HAND);
-        h.assertTrue(zombie.isConverting(), "the golden apple started the cure");
-        var tag = new net.minecraft.nbt.CompoundTag();
-        zombie.addAdditionalSaveData(tag);
-        tag.putInt("ConversionTime", 5);
-        zombie.readAdditionalSaveData(tag);
-        h.runAfterDelay(20, () -> {
-            expect(h, p, id);
-            h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, zombie.getBoundingBox().inflate(3))
-                    .forEach(net.minecraft.world.entity.Entity::discard);
-            succeed(h, p);
-        });
+        h.assertTrue(!zombie.isConverting(), "the golden apple started a cure");
+        h.assertTrue(p.getMainHandItem().getCount() == 1, "the apple was used up");
+        zombie.discard();
+        succeed(h, p);
     }
 
     /** Three infused skulls on bone blocks, hit with a soul urn. */

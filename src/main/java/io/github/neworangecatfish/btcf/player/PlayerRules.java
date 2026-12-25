@@ -347,10 +347,10 @@ public final class PlayerRules {
             return;
         }
         if (!p.level().isClientSide) {
-            // BTW charges 0.2 (1.0 sprinting) times the mode's intensive-action multiplier; vanilla 1.20.1 charges 0.05 (0.2).
+            // BTW charges 0.2 (1.0 sprinting), Nightmare Mode less, times the mode's intensive-action multiplier; vanilla 1.20.1 charges 0.05 (0.2).
             DifficultyMode mode = DifficultyData.current(p.getServer());
             double mult = mode.getDouble(DifficultyMode.HUNGER_INTENSIVE_ACTION_COST_MULTIPLIER);
-            float btw = (float) ((p.isSprinting() ? 1.0 : 0.2) * mult);
+            float btw = (float) (io.github.neworangecatfish.btcf.nightmare.NightmareActionCosts.jump(p.isSprinting()) * mult);
             float vanilla = p.isSprinting() ? 0.2f : 0.05f;
             p.causeFoodExhaustion(btw - vanilla); // through the player so the armor hunger cost multiplies it
         }
