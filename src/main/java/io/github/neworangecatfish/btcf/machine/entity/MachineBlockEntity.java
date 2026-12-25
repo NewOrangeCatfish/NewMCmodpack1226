@@ -1,5 +1,7 @@
 package io.github.neworangecatfish.btcf.machine.entity;
 
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.entity.player.Player;
 import io.github.neworangecatfish.btcf.machine.menu.MachineMenu;
 import io.github.neworangecatfish.btcf.machine.menu.MachineMenuKind;
 import net.minecraft.core.BlockPos;
@@ -37,6 +39,14 @@ public abstract class MachineBlockEntity extends RandomizableContainerBlockEntit
     @Override
     protected void setItems(NonNullList<ItemStack> list) {
         this.items = list;
+    }
+
+    /** Vanilla asks whether the world holds this very object; under Create it holds the host that carries it. */
+    @Override
+    public boolean stillValid(Player player) {
+        BlockEntity there = level == null ? null : level.getBlockEntity(worldPosition);
+        return BlockEntityHost.unwrap(there, MachineBlockEntity.class) == this && player.distanceToSqr(
+                worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5) <= 64.0;
     }
 
     @Override

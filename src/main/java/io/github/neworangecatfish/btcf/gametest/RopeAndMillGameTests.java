@@ -92,7 +92,7 @@ public class RopeAndMillGameTests {
         h.setBlock(anchor, PowerRegistry.ANCHOR.get());
         h.setBlock(anchor.below(), PowerRegistry.ROPE.get());
         for (int x = 2; x <= 4; x++) for (int z = 2; z <= 4; z++) h.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
-        ((PulleyBlockEntity) h.getBlockEntity(pulley)).addRope(5);
+        io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost.unwrap(h.getBlockEntity(pulley), PulleyBlockEntity.class).addRope(5);
         h.runAfterDelay(60, () -> {
             h.assertBlockPresent(PowerRegistry.ANCHOR.get(), anchor);
             h.assertTrue(rope(h, anchor.below()), "the ladder is untouched");
@@ -114,7 +114,7 @@ public class RopeAndMillGameTests {
         h.setBlock(anchor, PowerRegistry.ANCHOR.get());
         h.setBlock(anchor.below(), PowerRegistry.ROPE.get());
         h.setBlock(anchor.below(2), PowerRegistry.ROPE.get());
-        h.setBlock(pulley.west(), PowerRegistry.POWERED_AXLE.get().defaultBlockState().setValue(AxleBlock.AXIS, Direction.Axis.X));
+        RealModTestSupport.powerPulleyFromWest(h, pulley, PowerRegistry.POWERED_AXLE.get().defaultBlockState().setValue(AxleBlock.AXIS, Direction.Axis.X));
         h.succeedWhen(() -> {
             h.assertBlockPresent(PowerRegistry.ANCHOR.get(), pulley.below());
             h.assertTrue(!rope(h, anchor) && !rope(h, anchor.below()) && !rope(h, anchor.below(2)), "no rope is left floating");
