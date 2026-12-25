@@ -314,6 +314,8 @@ public final class EclipseBeasts {
         } else if (own.isEmpty()) {
             piglin.setItemSlot(EquipmentSlot.MAINHAND, held.copy());
             piglin.setGuaranteedDrop(EquipmentSlot.MAINHAND);
+            // or it despawns with the player's item in its hand
+            piglin.setPersistenceRequired();
             player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         }
     }
@@ -333,8 +335,9 @@ public final class EclipseBeasts {
             enderman.getPersistentData().putLong(SWAP_AT, now + 80 + enderman.getRandom().nextInt(40));
         }
         if (enderman.getCarriedBlock() != null && enderman.getCarriedBlock().is(Blocks.TNT)) {
-            enderman.level().explode(enderman, player.getX(), player.getY(), player.getZ(), 2.0F, false, Level.ExplosionInteraction.NONE);
+            // gone before the blast: the blast is the enderman's own hit, and would set the same TNT off again without end
             enderman.setCarriedBlock(null);
+            enderman.level().explode(enderman, player.getX(), player.getY(), player.getZ(), 2.0F, false, Level.ExplosionInteraction.NONE);
             Vec3 away = new Vec3(player.getX() - enderman.getX(), 0.0, player.getZ() - enderman.getZ()).normalize().scale(4.0);
             player.setDeltaMovement(player.getDeltaMovement().x + away.x, 0.4, player.getDeltaMovement().z + away.z);
             player.hurtMarked = true;
