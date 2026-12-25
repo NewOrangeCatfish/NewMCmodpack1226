@@ -42,7 +42,7 @@ Written 2026-12-20 04:30Z (06:30 local). Tags: (ran) tested, (read) read from a 
 5. **Blood Bones** has no recipe or trade. Default: leave it as ritual-only for now, or tell me a recipe. **Status: still open**, default in force.
 6. **Create machines on a shaft cost no stress.** Default: free. They would need the hopper treatment to cost stress. **Status: still open**, default in force. Related balance since then: dynamos on one network count 75 percent each beyond the first (PR 257, 266), stress still taken in full.
 7. **Horde Mode and NITE** have inferred parts (Horde numbers, NITE regen share and HUD stretch). Default: keep. **Status: still open**, default in force.
-8. **M.E.A. publishing:** MIT, but you wanted to ask the author before sharing the pack. Not done by me. **Status: still open, owner's step.** A draft message to the author (Pot_Tx) is in the final post of the 2026-12-25 finish order. Nobody contacts the author but the owner.
+8. **M.E.A. publishing:** MIT, but you wanted to ask the author before sharing the pack. Not done by me. **Status: asked, waiting.** The owner posted the permission request to Pot_Tx as a GitHub issue on the M.E.A. repository (2026-12-25). No public release of the pack until the owner says Pot_Tx answered. M.E.A.'s source was read on 2026-12-19 after the owner's OK; its `fabric.mod.json` declares MIT, there is no LICENSE file.
 9. **Dragon XP and advancements for the three trial dragons** are not built. Default: later. **Status: still open**, `DragonXp` only covers the Ender Dragon (read, 2026-12-25).
 10. **Wiki:** `wiki.btwce.com` answered 403 earlier. The host is now on the allow list, retry may work. **Status: unchanged.** Host is allowed (and `forum.btwce.com`); no thread has retried yet (unknown).
 
