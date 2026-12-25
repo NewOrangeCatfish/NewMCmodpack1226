@@ -212,7 +212,8 @@ public final class NightmareState {
     public static void force(NightmareStage s, boolean blood, boolean eclipseOn) {
         hell = false;
         randomEvent = io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.Event.NONE;
-        stage = s;
+        // never no stage at all: every mob that joins reads it
+        stage = s == null ? NightmareStage.PRE_HARDMODE : s;
         bloodMoon = blood;
         eclipse = eclipseOn;
     }

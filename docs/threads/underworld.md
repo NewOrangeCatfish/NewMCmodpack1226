@@ -27,6 +27,12 @@ Source: `uw-dev` commit 16ca62ff of elmi2305's Nightmare Mode (MIT). On the rele
 - (ran) Build, 615 JUnit tests, 1203 GameTests, `check_obtainable` (btcf alone), the `--check` tools and the client start check pass.
 - (unknown) Not checked with the big mods loaded. Not played by hand.
 
+## Fixes from the bug hunt
+- Coming back to an end of a rift that had been unloaded could add a second rift there. Now a twin is made on the first crossing, or when it is seen to be missing.
+- A ritual resumed before its mobs were loaded counted them as dead. It now waits for them.
+- (ran) Both were reproduced by a test that fails without the fix.
+- The ritual test that left Nightmare's world stage empty, which could break later tests in a filtered run, is fixed.
+
 ## Choices that differ from the source
 - Terrain roughness is 4, the source profile says 8. Its noise is different, so the numbers do not map one to one. (inferred)
 - Sky colour 0x141419 is our own pick.
