@@ -64,6 +64,9 @@ public final class MeaMobs {
         } else if (mob instanceof Ghast g) {
             health(g, MeaRules.ghastHealth(level));
             ((GhastAccessor) g).btcf$setExplosionPower(MeaRules.ghastExplosionPower(level));
+        } else if (mob instanceof net.minecraft.world.entity.boss.wither.WitherBoss wb) {
+            base(wb, Attributes.ATTACK_DAMAGE, MeaRules.WITHER_HIT_DAMAGE);
+            base(wb, Attributes.ATTACK_KNOCKBACK, MeaRules.WITHER_HIT_KNOCKBACK);
         } else if (mob instanceof Silverfish s) {
             health(s, MeaRules.silverfishHealth(level));
         } else if (mob instanceof MagmaCube m) {
@@ -130,6 +133,13 @@ public final class MeaMobs {
                     mob.goalSelector.removeGoal(wrapped.getGoal());
                 }
             }
+        }
+    }
+
+    private static void base(LivingEntity mob, net.minecraft.world.entity.ai.attributes.Attribute attribute, double value) {
+        var attr = mob.getAttribute(attribute);
+        if (attr != null) {
+            attr.setBaseValue(value);
         }
     }
 

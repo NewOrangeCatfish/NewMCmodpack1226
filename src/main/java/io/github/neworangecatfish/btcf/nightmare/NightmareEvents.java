@@ -120,9 +120,40 @@ public final class NightmareEvents {
         enchA.btcf$setMaxStackSize(size);
     }
 
+    /** Perfect Start and Dark Stormy Night both begin on the morning of the second day instead of the first night. */
+    private static boolean lateStart() {
+        return NightmareState.perfectStart() || NightmareState.darkStormyNight();
+    }
+
+    /**
+     * Nightmare Mode's weather (NM WorldMixin.updateWeather and EntityPlayerMixin.manageDarkStormyNight, MIT, new code). With
+     * Dark Stormy Night on it always rains and thunders. Otherwise the sky stays dry until day time 140000 on a world without
+     * cheats, so early bricks can dry.
+     */
+    public static void keepWeather(ServerLevel overworld, boolean commandsAllowed) {
+        if (!NightmareState.enabled()) {
+            return;
+        }
+        var data = overworld.getServer().getWorldData().overworldData();
+        if (NightmareState.darkStormyNight()) {
+            if (!data.isRaining() || !data.isThundering() || data.getRainTime() < 200 || data.getThunderTime() < 200) {
+                overworld.setWeatherParameters(0, 2000, true, true);
+            }
+        } else if (data.isRaining() && !NightmareRules.rainAllowed(false, commandsAllowed, overworld.getDayTime())) {
+            overworld.setWeatherParameters(12000, 0, false, false);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onOverworldTick(TickEvent.LevelTickEvent e) {
+        if (e.phase == TickEvent.Phase.END && e.level instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
+            keepWeather(level, level.getServer().getWorldData().getAllowCommands());
+        }
+    }
+
     /** A new Nightmare world starts at night. */
     public static void startAtNight(ServerLevel overworld) {
-        overworld.setDayTime(NightmareRules.startTime(NightmareState.perfectStart()));
+        overworld.setDayTime(NightmareRules.startTime(lateStart()));
     }
 
     /** A new world also has no mob spawning until the grace period is over. */
@@ -136,7 +167,7 @@ public final class NightmareEvents {
 
     private static long graceEnd(net.minecraft.server.MinecraftServer server) {
         boolean hostile = io.github.neworangecatfish.btcf.difficulty.DifficultyData.current(server).id().startsWith("btw:hostile");
-        return NightmareRules.graceEnd(NightmareState.perfectStart(), BtcfConfig.nightmareBloodmare(), hostile);
+        return NightmareRules.graceEnd(lateStart(), BtcfConfig.nightmareBloodmare(), hostile);
     }
 
     /** Turns mob spawning back on once the grace period is over. Returns true if it did. */

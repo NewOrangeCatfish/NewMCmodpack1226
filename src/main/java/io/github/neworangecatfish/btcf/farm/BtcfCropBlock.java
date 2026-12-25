@@ -108,8 +108,10 @@ public class BtcfCropBlock extends BushBlock {
             return;
         }
         BlockState soil = level.getBlockState(soilPos(pos));
-        if (io.github.neworangecatfish.btcf.nightmare.RandomEvents.is(
-                io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.Event.GREAT_HARVEST) && greatHarvest(state, level, pos, random, soil)) {
+        boolean harvest = io.github.neworangecatfish.btcf.nightmare.RandomEvents.is(
+                io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.Event.GREAT_HARVEST);
+        // Nightmare Mode: under Dark Stormy Night crops grow as in a Great Harvest, without light, but weeds stay
+        if ((harvest || stormGrowth() && BtcfFarmlandBlock.weedLevel(soil) == 0) && greatHarvest(state, level, pos, random, soil)) {
             return;
         }
         if (BtcfFarmlandBlock.weedLevel(soil) > 0) return; // weeds stop the growth of crops
@@ -119,12 +121,14 @@ public class BtcfCropBlock extends BushBlock {
             return;
         }
         if (isFullyGrown(state)) return;
-        if (CropRules.isFlagResetTime(level.getDayTime())) {
+        // Nightmare Mode's Real Time: the day is 36 times longer, so crops keep their own clock and need no light (MIT)
+        boolean realTime = io.github.neworangecatfish.btcf.nightmare.NightmareToggles.realTime();
+        if (CropRules.isFlagResetTime(realTime ? level.getGameTime() : level.getDayTime())) {
             if (state.getValue(GROWN_TODAY)) level.setBlock(pos, state.setValue(GROWN_TODAY, false), 2);
             return;
         }
         if (state.getValue(GROWN_TODAY)) return;
-        if (level.getRawBrightness(pos, 0) < CropRules.LIGHT_FOR_GROWTH || !CropSoil.isHydrated(soil)) return;
+        if (!realTime && level.getRawBrightness(pos, 0) < CropRules.LIGHT_FOR_GROWTH || !CropSoil.isHydrated(soil)) return;
         if (random.nextFloat() <= CropRules.growthChance(fertilized)) grow(state, level, pos, soil, fertilized, random);
     }
 
@@ -163,8 +167,14 @@ public class BtcfCropBlock extends BushBlock {
         if (next >= fullAge) CropSoil.onFullyGrown(level, soilPos(pos));
     }
 
+    private static boolean stormGrowth() {
+        return io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()
+                && io.github.neworangecatfish.btcf.nightmare.NightmareState.darkStormyNight();
+    }
+
     private void growHempTop(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, BlockState soil) {
-        if (!level.isEmptyBlock(pos.above()) || level.getRawBrightness(pos, 0) < CropRules.LIGHT_FOR_GROWTH
+        int light = stormGrowth() ? 1 : io.github.neworangecatfish.btcf.nightmare.NightmareToggles.realTime() ? 0 : CropRules.LIGHT_FOR_GROWTH;
+        if (!level.isEmptyBlock(pos.above()) || level.getRawBrightness(pos, 0) < light
                 || !CropSoil.isHydrated(soil)) return;
         if (random.nextFloat() <= CropRules.HEMP_TOP_CHANCE) {
             level.setBlockAndUpdate(pos.above(), BtcfBlocks.get("hemp_crop").defaultBlockState());

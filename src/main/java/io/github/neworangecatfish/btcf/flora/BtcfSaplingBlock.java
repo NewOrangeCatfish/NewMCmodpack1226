@@ -68,7 +68,9 @@ public class BtcfSaplingBlock extends BushBlock {
             level.destroyBlock(pos, true);
             return;
         }
-        if (CropRules.isFlagResetTime(level.getDayTime())) {
+        // Nightmare Mode's Real Time: saplings count days by the world's age, not by its slow clock (MIT)
+        if (CropRules.isFlagResetTime(io.github.neworangecatfish.btcf.nightmare.NightmareToggles.realTime()
+                ? level.getGameTime() : level.getDayTime())) {
             if (state.getValue(GROWN_TODAY)) level.setBlock(pos, state.setValue(GROWN_TODAY, false), 2);
             return;
         }

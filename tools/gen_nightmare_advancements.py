@@ -31,8 +31,8 @@ E = lambda name: {"event": name}
 # Fired by NightmareAdvancements: nm_morning_second_day, nm_hardmode, nm_first_bloodmoon, nm_wither_bloodmoon, nm_first_eclipse, nm_survive_hell.
 UNLOCK = {
     "MORNING_SECOND_DAY": ("minecraft:clock", E("nm_morning_second_day")),
+    "HIT_BURNING_SKELETON": ("minecraft:arrow", E("nm_hit_burning_skeleton")),
     "CRAFT_OVEN_FAST": ("btcf:oven", E("nm_craft_oven_fast")),
-    "HIT_BURNING_SKELETON": ("minecraft:bow", None),
     "KILL_ANIMAL": ("btcf:bone_club", E("nm_kill_animal")),
     "CRAFT_IRON_NEEDLES": ("btcf:knitting_needles", I("nm_knitting_needles")),
     "CRAFT_BANDAGE": ("btcf:nm_bandage", I("nm_bandage")),

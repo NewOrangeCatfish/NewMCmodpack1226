@@ -12,6 +12,7 @@ class ClientStateResetTest {
         StatusHud.setNightmare(true, 3, true);
         StatusHud.setHardmodeDays(2);
         HellClient.setOn(true);
+        StatusHud.setModes(io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.DARK_STORMY_NIGHT);
 
         ClientStateReset.resetHud();
 
@@ -19,5 +20,6 @@ class ClientStateResetTest {
         assertFalse(StatusHud.bloodMoonOn(), "Blood Moon line");
         assertEquals(0, StatusHud.stage(), "stage");
         assertFalse(HellClient.on(), "Hell sky");
+        assertFalse(StatusHud.darkStormy(), "Dark Stormy Night");
     }
 }

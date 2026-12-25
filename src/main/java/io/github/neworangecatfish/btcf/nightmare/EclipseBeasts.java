@@ -125,6 +125,11 @@ public final class EclipseBeasts {
         }
 
         @Override
+        public boolean requiresUpdateEveryTick() {
+            return true; // the chase re-paths every 2 or 3 ticks
+        }
+
+        @Override
         public void tick() {
             this.animal.setTarget(this.target);
             this.animal.getLookControl().setLookAt(this.target, 30.0F, 30.0F);
