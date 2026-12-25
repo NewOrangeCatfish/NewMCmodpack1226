@@ -1,6 +1,8 @@
 {
- "parent": "minecraft:block/cube_all",
+ "parent": "btcf:block/unfired_vase",
  "textures": {
-  "all": "btcf:block/red_vase"
+  "particle": "btcf:block/red_vase",
+  "all": "btcf:block/red_vase",
+  "top": "btcf:block/red_vase"
  }
 }

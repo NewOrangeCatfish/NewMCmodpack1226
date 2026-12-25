@@ -45,7 +45,7 @@ public final class PowerRegistry {
     public static final RegistryObject<Block> ANCHOR = BLOCKS.register("anchor",
             () -> new AnchorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0f).sound(SoundType.STONE)));
     public static final RegistryObject<Block> PLATFORM = BLOCKS.register("platform",
-            () -> new PlatformBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD)));
+            () -> new PlatformBlock(wood(2.0f)));
     public static final RegistryObject<Block> PULLEY = BLOCKS.register("pulley", () -> CreateCompat.loaded() ? CreateMachines.pulley(wood(2.0f)) : new PulleyBlock(wood(2.0f)));
 
     // Items

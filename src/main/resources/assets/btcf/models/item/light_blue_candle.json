@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "minecraft:block/light_blue_candle"
+  "layer0": "minecraft:item/light_blue_candle"
  }
 }

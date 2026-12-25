@@ -9,7 +9,7 @@ import net.minecraft.world.inventory.Slot;
 
 /** Infernal enchanter screen, drawn with plain rectangles: two slots on the left, five power buttons on the right. */
 public class InfernalEnchanterScreen extends AbstractContainerScreen<InfernalEnchanterMenu> {
-    private static final int BTN_X = 60, BTN_Y = 20, BTN_W = 108, BTN_H = 20, BTN_STEP = 24;
+    private static final int BTN_X = 60, BTN_Y = 25, BTN_W = 108, BTN_H = 16, BTN_STEP = 18;
 
     public InfernalEnchanterScreen(InfernalEnchanterMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
@@ -39,9 +39,16 @@ public class InfernalEnchanterScreen extends AbstractContainerScreen<InfernalEnc
             boolean ok = cost > 0 && cost <= menu.bookshelves() && (minecraft.player.experienceLevel >= cost || minecraft.player.getAbilities().instabuild);
             boolean hover = mx >= bx && mx < bx + BTN_W && my >= by && my < by + BTN_H;
             g.fill(bx, by, bx + BTN_W, by + BTN_H, cost <= 0 ? 0xFF3A2A44 : ok ? (hover ? 0xFF9A5ACF : 0xFF7A3AAF) : 0xFF5A2A2A);
-            if (cost > 0) g.drawString(font, Component.translatable("container.btcf.infernal_enchanter.button", i + 1, cost), bx + 4, by + 6, ok ? 0xFFE0FF : 0xFF8080, false);
+            if (cost > 0) g.drawString(font, Component.translatable("container.btcf.infernal_enchanter.button", i + 1, cost), bx + 4, by + 4, ok ? 0xFFE0FF : 0xFF8080, false);
         }
-        g.drawString(font, Component.translatable("container.btcf.infernal_enchanter.bookshelves", menu.bookshelves()), x + 60, y + 5, 0xC0A0D0, false);
+        g.drawString(font, Component.translatable("container.btcf.infernal_enchanter.bookshelves", menu.bookshelves()), x + BTN_X, y + 15, 0xC0A0D0, false);
+    }
+
+    /** The panel is dark, so the vanilla grey labels would be unreadable on it. */
+    @Override
+    protected void renderLabels(GuiGraphics g, int mx, int my) {
+        g.drawString(font, title, titleLabelX, titleLabelY, 0xE0C8F0, false);
+        g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xE0C8F0, false);
     }
 
     @Override

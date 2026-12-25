@@ -1,6 +1,7 @@
 """Draws the few 16x16 textures btcf adds for Tinkers' Construct (own art, no Tinkers file is copied):
 
   tool/shovel/head.png, head_broken.png   grey base of the shovel head; Tinkers tints it with the material colour
+  (and the same two as head_*_tconstruct_unknown.png, the sprite Tinkers uses when a tool has no material)
   gui/tinker_pattern/shovel_head.png      the pattern icon in the part builder
   cast/ sand_cast/ red_sand_cast / shovel_head.png   the three casts of the shovel head
   dragon_bone_club.png                    the club (bone club recoloured), only when the bone club texture is there
@@ -93,7 +94,10 @@ def save(img, rel):
 
 def main():
     save(head(), "item/tool/shovel/head.png")
+    # Tinkers asks for this sprite for a shovel of no material (the creative tab and JEI): without it, a missing texture
+    save(head(), "item/tool/shovel/head_tconstruct_unknown.png")
     save(head(True), "item/tool/shovel/head_broken.png")
+    save(head(True), "item/tool/shovel/head_broken_tconstruct_unknown.png")
     save(silhouette((0x32, 0x32, 0x32)), "gui/tinker_pattern/shovel_head.png")
     save(cast((0xFD, 0xF5, 0x5F), (0xED, 0xAD, 0x17), (0xFE, 0xFF, 0xBD), (0xC8, 0x8A, 0x10)), "item/cast/shovel_head.png")
     save(cast((0xE3, 0xDB, 0xB0), (0xD1, 0xBA, 0x8A), (0xED, 0xEB, 0xCB), (0xB8, 0xA3, 0x78)), "item/sand_cast/shovel_head.png")

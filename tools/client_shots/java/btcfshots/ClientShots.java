@@ -3,6 +3,16 @@ package btcfshots;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.util.RandomSource;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -10,6 +20,8 @@ import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
@@ -20,6 +32,7 @@ import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -30,7 +43,7 @@ import net.minecraftforge.fml.common.Mod;
  * folder to the source set. It reads one command per line from the file in the BTCF_SHOTS environment variable (appended
  * while the game runs), runs them in order and prints "SHOTS done <line>" to the log.
  * Commands: title | world <name> <flat|normal> <seed> | cmd <command without slash> | wait <ticks> | shot <name> |
- * inventory | advancements | pause | close | hud <on|off> | look <yaw> <pitch> | slot <0-8> | use | attack | key <mapping> | quit
+ * inventory | advancements | pause | close | hud <on|off> | look <yaw> <pitch> | slot <0-8> | use | openat <x> <y> <z> [face] | useitem | camera <CameraType> | key <mapping> | quit
  */
 @Mod.EventBusSubscriber(modid = "btcf", bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class ClientShots {
@@ -124,6 +137,22 @@ public final class ClientShots {
                     mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, hit);
                 }
             }
+            case "openat" -> {
+                String[] a = arg.split(" ");
+                BlockPos pos = new BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+                Direction face = a.length > 3 ? Direction.byName(a[3]) : Direction.UP;
+                mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND,
+                        new BlockHitResult(Vec3.atCenterOf(pos).relative(face, 0.5), face, pos, false));
+            }
+            case "occludes" -> {
+                // which of these blocks hide the faces behind them (a block with holes must not)
+                for (String id : arg.split(" ")) {
+                    var block = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation(id));
+                    System.out.println("SHOTS occludes " + id + " " + block.defaultBlockState().canOcclude());
+                }
+            }
+            case "useitem" -> mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
+            case "camera" -> mc.options.setCameraType(CameraType.valueOf(arg));
             case "key" -> {
                 for (KeyMapping k : mc.options.keyMappings) {
                     if (k.getName().equals(arg)) {
@@ -131,9 +160,49 @@ public final class ClientShots {
                     }
                 }
             }
+            case "newworld" -> net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.openFresh(mc, mc.screen);
+            case "shapes" -> shapes(mc);
             case "quit" -> mc.stop();
             default -> System.out.println("SHOTS unknown command " + line);
         }
         return true;
+    }
+
+    /** Prints every btcf block whose model does not fill the same box as its outline shape (default state). */
+    private static void shapes(Minecraft mc) {
+        RandomSource random = RandomSource.create(1);
+        for (Block block : ForgeRegistries.BLOCKS.getValues()) {
+            ResourceLocation id = ForgeRegistries.BLOCKS.getKey(block);
+            BlockState state = block.defaultBlockState();
+            if (!id.getNamespace().equals("btcf") || state.getShape(mc.level, BlockPos.ZERO).isEmpty()) {
+                continue;
+            }
+            AABB shape = state.getShape(mc.level, BlockPos.ZERO).bounds();
+            double[] box = {9, 9, 9, -9, -9, -9};
+            BakedModel model = mc.getBlockRenderer().getBlockModel(state);
+            List<BakedQuad> quads = new java.util.ArrayList<>(model.getQuads(state, null, random, ModelData.EMPTY, null));
+            for (Direction side : Direction.values()) {
+                quads.addAll(model.getQuads(state, side, random, ModelData.EMPTY, null));
+            }
+            for (BakedQuad quad : quads) {
+                int[] data = quad.getVertices();
+                for (int v = 0; v < 4; v++) {
+                    for (int a = 0; a < 3; a++) {
+                        double at = Float.intBitsToFloat(data[v * 8 + a]);
+                        box[a] = Math.min(box[a], at);
+                        box[a + 3] = Math.max(box[a + 3], at);
+                    }
+                }
+            }
+            double[] want = {shape.minX, shape.minY, shape.minZ, shape.maxX, shape.maxY, shape.maxZ};
+            double worst = 0;
+            for (int a = 0; a < 6; a++) {
+                worst = Math.max(worst, Math.abs(want[a] - box[a]));
+            }
+            if (quads.isEmpty() || worst > 0.13) {
+                System.out.println("SHAPE " + id.getPath() + " quads=" + quads.size() + " shape=" + java.util.Arrays.toString(want)
+                        + " model=" + java.util.Arrays.toString(box) + " " + state.getRenderShape());
+            }
+        }
     }
 }

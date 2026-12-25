@@ -81,7 +81,7 @@ public final class MachineRegistry {
     public static final RegistryObject<LensBlock> LENS = block("lens", () -> new LensBlock(stone(3.5F)));
     public static final RegistryObject<BuddyBlock> BUDDY_BLOCK = block("buddy_block", () -> new BuddyBlock(stone(3.5F)));
     public static final RegistryObject<LightBlock> LIGHT_BLOCK = block("light_block", () -> new LightBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.4F).sound(SoundType.GLASS)
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.4F).sound(SoundType.GLASS).noOcclusion()
                     .lightLevel(s -> s.getValue(LightBlock.LIT) ? 15 : 0)));
     /** Invisible helper block, no item. Placed by detector blocks and lens beams. */
     public static final RegistryObject<DetectorLogicBlock> DETECTOR_LOGIC = BLOCKS.register("detector_logic",
