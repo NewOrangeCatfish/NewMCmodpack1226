@@ -1,34 +1,34 @@
 {
  "misc.gloom.bite": {
   "sounds": [
-   "btcf_fx:misc/gloom/bite1",
-   "btcf_fx:misc/gloom/bite2"
+   "minecraft:mob/phantom/bite1",
+   "minecraft:mob/phantom/bite2"
   ]
  },
  "misc.soul.scream": {
   "sounds": [
-   "btcf_fx:misc/soul/scream1",
-   "btcf_fx:misc/soul/scream2",
-   "btcf_fx:misc/soul/scream3",
-   "btcf_fx:misc/soul/scream4",
-   "btcf_fx:misc/soul/scream5"
+   "minecraft:mob/phantom/idle1",
+   "minecraft:mob/phantom/idle2",
+   "minecraft:mob/phantom/idle3",
+   "minecraft:mob/phantom/idle4",
+   "minecraft:mob/phantom/idle5"
   ]
  },
  "misc.soul.spread": {
   "sounds": [
-   "btcf_fx:misc/soul/spread1",
-   "btcf_fx:misc/soul/spread10",
-   "btcf_fx:misc/soul/spread11",
-   "btcf_fx:misc/soul/spread12",
-   "btcf_fx:misc/soul/spread13",
-   "btcf_fx:misc/soul/spread2",
-   "btcf_fx:misc/soul/spread3",
-   "btcf_fx:misc/soul/spread4",
-   "btcf_fx:misc/soul/spread5",
-   "btcf_fx:misc/soul/spread6",
-   "btcf_fx:misc/soul/spread7",
-   "btcf_fx:misc/soul/spread8",
-   "btcf_fx:misc/soul/spread9"
+   "minecraft:enchant/soulspeed/soulspeed1",
+   "minecraft:enchant/soulspeed/soulspeed10",
+   "minecraft:enchant/soulspeed/soulspeed11",
+   "minecraft:enchant/soulspeed/soulspeed12",
+   "minecraft:enchant/soulspeed/soulspeed13",
+   "minecraft:enchant/soulspeed/soulspeed2",
+   "minecraft:enchant/soulspeed/soulspeed3",
+   "minecraft:enchant/soulspeed/soulspeed4",
+   "minecraft:enchant/soulspeed/soulspeed5",
+   "minecraft:enchant/soulspeed/soulspeed6",
+   "minecraft:enchant/soulspeed/soulspeed7",
+   "minecraft:enchant/soulspeed/soulspeed8",
+   "minecraft:enchant/soulspeed/soulspeed9"
   ]
  },
  "misc.soul.possession_complete": {
@@ -38,24 +38,24 @@
  },
  "item.chisel.stone": {
   "sounds": [
-   "btcf_fx:item/chisel/stone1",
-   "btcf_fx:item/chisel/stone2"
+   "minecraft:ui/stonecutter/cut1",
+   "minecraft:ui/stonecutter/cut2"
   ]
  },
  "item.chisel.wood": {
   "sounds": [
-   "btcf_fx:item/chisel/wood1",
-   "btcf_fx:item/chisel/wood2",
-   "btcf_fx:item/chisel/wood3",
-   "btcf_fx:item/chisel/wood4"
+   "minecraft:item/axe/strip1",
+   "minecraft:item/axe/strip2",
+   "minecraft:item/axe/strip3",
+   "minecraft:item/axe/strip4"
   ]
  },
  "item.hoe.till": {
   "sounds": [
-   "btcf_fx:item/hoe/till1",
-   "btcf_fx:item/hoe/till2",
-   "btcf_fx:item/hoe/till3",
-   "btcf_fx:item/hoe/till4"
+   "minecraft:item/hoe/till1",
+   "minecraft:item/hoe/till2",
+   "minecraft:item/hoe/till3",
+   "minecraft:item/hoe/till4"
   ]
  },
  "block.loom.working": {
@@ -71,64 +71,64 @@
  },
  "block.door.open": {
   "sounds": [
-   "btcf_fx:block/door/open1",
+   "minecraft:block/chest/open_locked",
    "btcf_fx:block/door/open2",
-   "btcf_fx:block/door/open3",
-   "btcf_fx:block/door/open4"
+   "minecraft:block/wooden_door/open1",
+   "minecraft:block/wooden_door/open2"
   ]
  },
  "block.door.close": {
   "sounds": [
-   "btcf_fx:block/door/close1",
-   "btcf_fx:block/door/close2",
+   "minecraft:block/chest/close_locked",
+   "minecraft:block/wooden_door/close1",
    "btcf_fx:block/door/close3",
    "btcf_fx:block/door/close4",
-   "btcf_fx:block/door/close5",
-   "btcf_fx:block/door/close6"
+   "minecraft:block/wooden_door/close2",
+   "minecraft:block/wooden_door/close3"
   ]
  },
  "block.iron_door.open": {
   "sounds": [
-   "btcf_fx:block/iron_door/open1",
-   "btcf_fx:block/iron_door/open2",
-   "btcf_fx:block/iron_door/open3",
-   "btcf_fx:block/iron_door/open4"
+   "minecraft:block/iron_door/open1",
+   "minecraft:block/iron_door/open2",
+   "minecraft:block/iron_door/open3",
+   "minecraft:block/iron_door/open4"
   ]
  },
  "block.iron_door.close": {
   "sounds": [
-   "btcf_fx:block/iron_door/close1",
-   "btcf_fx:block/iron_door/close2",
-   "btcf_fx:block/iron_door/close3",
-   "btcf_fx:block/iron_door/close4"
+   "minecraft:block/iron_door/close1",
+   "minecraft:block/iron_door/close2",
+   "minecraft:block/iron_door/close3",
+   "minecraft:block/iron_door/close4"
   ]
  },
  "block.trapdoor.open": {
   "sounds": [
-   "btcf_fx:block/trapdoor/open1",
-   "btcf_fx:block/trapdoor/open2",
-   "btcf_fx:block/trapdoor/open3",
-   "btcf_fx:block/trapdoor/open4",
-   "btcf_fx:block/trapdoor/open5"
+   "minecraft:block/wooden_trapdoor/open1",
+   "minecraft:block/wooden_trapdoor/open2",
+   "minecraft:block/wooden_trapdoor/open3",
+   "minecraft:block/wooden_trapdoor/open4",
+   "minecraft:block/wooden_trapdoor/open5"
   ]
  },
  "block.trapdoor.close": {
   "sounds": [
-   "btcf_fx:block/trapdoor/close1",
-   "btcf_fx:block/trapdoor/close2",
-   "btcf_fx:block/trapdoor/close3"
+   "minecraft:block/wooden_trapdoor/close1",
+   "minecraft:block/wooden_trapdoor/close2",
+   "minecraft:block/wooden_trapdoor/close3"
   ]
  },
  "block.chest.open": {
   "sounds": [
-   "btcf_fx:block/chest/open"
+   "minecraft:block/chest/open"
   ]
  },
  "block.chest.close": {
   "sounds": [
-   "btcf_fx:block/chest/close1",
-   "btcf_fx:block/chest/close2",
-   "btcf_fx:block/chest/close3"
+   "minecraft:block/chest/close1",
+   "minecraft:block/chest/close2",
+   "minecraft:block/chest/close3"
   ]
  },
  "entity.itemframe.add_item": {

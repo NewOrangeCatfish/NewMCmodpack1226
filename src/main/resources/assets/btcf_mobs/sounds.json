@@ -2,129 +2,129 @@
  "entity.squid.ambient": {
   "sounds": [
    {
-    "name": "btcf_mobs:entity/squid/idle1"
+    "name": "minecraft:entity/squid/ambient1"
    },
    {
-    "name": "btcf_mobs:entity/squid/idle2"
+    "name": "minecraft:entity/squid/ambient2"
    },
    {
-    "name": "btcf_mobs:entity/squid/idle3"
+    "name": "minecraft:entity/squid/ambient3"
    },
    {
-    "name": "btcf_mobs:entity/squid/idle4"
+    "name": "minecraft:entity/squid/ambient4"
    },
    {
-    "name": "btcf_mobs:entity/squid/idle5"
+    "name": "minecraft:entity/squid/ambient5"
    }
   ]
  },
  "entity.squid.hurt": {
   "sounds": [
    {
-    "name": "btcf_mobs:entity/squid/hurt1"
+    "name": "minecraft:entity/squid/hurt1"
    },
    {
-    "name": "btcf_mobs:entity/squid/hurt2"
+    "name": "minecraft:entity/squid/hurt2"
    },
    {
-    "name": "btcf_mobs:entity/squid/hurt3"
+    "name": "minecraft:entity/squid/hurt3"
    },
    {
-    "name": "btcf_mobs:entity/squid/hurt4"
+    "name": "minecraft:entity/squid/hurt4"
    }
   ]
  },
  "entity.squid.death": {
   "sounds": [
    {
-    "name": "btcf_mobs:entity/squid/death1"
+    "name": "minecraft:entity/squid/death1"
    },
    {
-    "name": "btcf_mobs:entity/squid/death2"
+    "name": "minecraft:entity/squid/death2"
    },
    {
-    "name": "btcf_mobs:entity/squid/death3"
+    "name": "minecraft:entity/squid/death3"
    }
   ]
  },
  "entity.witch.ambient": {
   "sounds": [
    {
-    "name": "btcf_mobs:entity/witch/idle1"
+    "name": "minecraft:entity/witch/ambient1"
    },
    {
-    "name": "btcf_mobs:entity/witch/idle2"
+    "name": "minecraft:entity/witch/ambient2"
    },
    {
-    "name": "btcf_mobs:entity/witch/idle3"
+    "name": "minecraft:entity/witch/ambient3"
    },
    {
-    "name": "btcf_mobs:entity/witch/idle4"
+    "name": "minecraft:entity/witch/ambient4"
    },
    {
-    "name": "btcf_mobs:entity/witch/idle5"
+    "name": "minecraft:entity/witch/ambient5"
    }
   ]
  },
  "entity.witch.hurt": {
   "sounds": [
    {
-    "name": "btcf_mobs:entity/witch/hurt1"
+    "name": "minecraft:entity/witch/hurt1"
    },
    {
-    "name": "btcf_mobs:entity/witch/hurt2"
+    "name": "minecraft:entity/witch/hurt2"
    },
    {
-    "name": "btcf_mobs:entity/witch/hurt3"
+    "name": "minecraft:entity/witch/hurt3"
    }
   ]
  },
  "entity.witch.death": {
   "sounds": [
    {
-    "name": "btcf_mobs:entity/witch/death1"
+    "name": "minecraft:entity/witch/death1"
    },
    {
-    "name": "btcf_mobs:entity/witch/death2"
+    "name": "minecraft:entity/witch/death2"
    },
    {
-    "name": "btcf_mobs:entity/witch/death3"
+    "name": "minecraft:entity/witch/death3"
    }
   ]
  },
  "entity.witch.drink": {
   "sounds": [
    {
-    "name": "btcf_mobs:entity/witch/drink1"
+    "name": "minecraft:entity/witch/drink1"
    },
    {
-    "name": "btcf_mobs:entity/witch/drink2"
+    "name": "minecraft:entity/witch/drink2"
    },
    {
-    "name": "btcf_mobs:entity/witch/drink3"
+    "name": "minecraft:entity/witch/drink3"
    },
    {
-    "name": "btcf_mobs:entity/witch/drink4"
+    "name": "minecraft:entity/witch/drink4"
    }
   ]
  },
  "entity.witch.throw": {
   "sounds": [
    {
-    "name": "btcf_mobs:entity/witch/throw1"
+    "name": "minecraft:entity/witch/throw1"
    },
    {
-    "name": "btcf_mobs:entity/witch/throw2"
+    "name": "minecraft:entity/witch/throw2"
    },
    {
-    "name": "btcf_mobs:entity/witch/throw3"
+    "name": "minecraft:entity/witch/throw3"
    }
   ]
  },
  "entity.villager.priest_level": {
   "sounds": [
    {
-    "name": "btcf_mobs:entity/villager/priest_level"
+    "name": "minecraft:mob/evocation_illager/prepare_summon"
    }
   ]
  }

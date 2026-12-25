@@ -25,13 +25,16 @@ class FxAssetFilesTest {
         for (var e : root.entrySet()) {
             for (JsonElement s : e.getValue().getAsJsonObject().getAsJsonArray("sounds")) {
                 String name = s.getAsString();
-                assertTrue(name.startsWith("btcf_fx:"), name);
-                String path = "/assets/btcf_fx/sounds/" + name.substring("btcf_fx:".length()) + ".ogg";
-                assertNotNull(getClass().getResource(path), "missing " + path);
+                // minecraft: names point at the vanilla sound, which is not stored here (tools/vanilla_refs.py)
+                if (!name.startsWith("minecraft:")) {
+                    assertTrue(name.startsWith("btcf_fx:"), name);
+                    String path = "/assets/btcf_fx/sounds/" + name.substring("btcf_fx:".length()) + ".ogg";
+                    assertNotNull(getClass().getResource(path), "missing " + path);
+                }
                 files++;
             }
         }
-        assertEquals(92, files, "92 BTW CE files");
+        assertEquals(92, files, "92 sounds, BTW CE files or the vanilla sound it copied");
     }
 
     @Test

@@ -3,7 +3,7 @@
   "textures": {
     "particle": "btcf:block/unfired_crude_brick",
     "all": "btcf:block/unfired_crude_brick",
-    "overlay": "btcf:block/crude_brick_cook_overlay_4"
+    "overlay": "minecraft:block/destroy_stage_4"
   },
   "elements": [
     {

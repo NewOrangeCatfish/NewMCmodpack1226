@@ -28,15 +28,11 @@ import net.minecraftforge.fml.common.Mod;
 import java.util.Locale;
 
 /**
- * Famished and starving skins from BTW CE 3.1.1 (CC BY 4.0, see CREDITS.md): a layer drawn over the vanilla skin that repaints the model
- * with the BTW texture when the server says the animal is hungry (wolves only when starving). Needs a playtest.
+ * Famished and starving look: a layer drawn over the animal's own skin that repaints the model darker and greyer when the server says
+ * the animal is hungry (wolves only when starving). BTW CE's hunger skins were edits of Mojang art, so none is stored (CREDITS.md). Needs a playtest.
  */
 public final class HungerSkins {
     private HungerSkins() {}
-
-    private static ResourceLocation tex(String name) {
-        return new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/hunger/" + name + ".png");
-    }
 
     private static String suffix(int level) {
         return level >= 2 ? "starving" : "famished";
@@ -70,9 +66,14 @@ public final class HungerSkins {
             if (e.isInvisible()) {
                 return;
             }
-            String name = skinName(e, ClientHunger.level(e.getId()));
-            if (name != null) {
-                renderColoredCutoutModel(getParentModel(), tex(name), stack, buffer, light, e, 1.0F, 1.0F, 1.0F);
+            int level = ClientHunger.level(e.getId());
+            if (skinName(e, level) != null) {
+                // BTW CE's famished and starving skins are edits of Mojang's skins, so they are not stored here: the animal's own
+                // skin is drawn again, darkened and greyed (famished a little, starving a lot).
+                float r = level >= 2 ? 0.58F : 0.80F;
+                float g = level >= 2 ? 0.54F : 0.76F;
+                float b = level >= 2 ? 0.50F : 0.72F;
+                renderColoredCutoutModel(getParentModel(), getTextureLocation(e), stack, buffer, light, e, r, g, b);
             }
         }
     }

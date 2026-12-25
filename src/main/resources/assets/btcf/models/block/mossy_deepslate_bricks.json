@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:block/cube_all",
  "textures": {
-  "all": "btcf:block/stonebrick_mossy_strata_2"
+  "all": "minecraft:block/deepslate_bricks"
  }
 }

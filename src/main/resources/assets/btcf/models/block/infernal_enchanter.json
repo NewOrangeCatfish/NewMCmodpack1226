@@ -3,6 +3,6 @@
  "textures": {
   "side": "btcf:block/infernal_enchanter",
   "top": "btcf:block/infernal_enchanter_top",
-  "bottom": "btcf:block/infernal_enchanter_bottom"
+  "bottom": "minecraft:block/netherite_block"
  }
 }
