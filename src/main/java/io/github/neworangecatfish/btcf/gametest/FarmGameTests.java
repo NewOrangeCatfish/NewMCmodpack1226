@@ -71,6 +71,13 @@ public class FarmGameTests {
                 tick(h, CROP, 400);
                 h.assertTrue(h.getBlockState(CROP).getValue(BtcfCropBlock.AGE) == age, "the flag stops the crop for the rest of the day");
             }
+            // A crop that became fully grown today no longer ticks and keeps its flag, and whether it got that far is chance.
+            // So the night reset is checked on a half grown crop that has grown today.
+            int half = 3;
+            h.setBlock(CROP.above(), Blocks.AIR); // a wheat that got far has a top half
+            h.setBlock(SOIL, wetFarmland());      // and a day of growth can use up the soil
+            h.setBlock(CROP, BtcfBlocks.get("wheat_crop").defaultBlockState()
+                    .setValue(BtcfCropBlock.AGE, half).setValue(BtcfCropBlock.GROWN_TODAY, true));
             level.setDayTime(16000);
             tick(h, CROP, 1);
             h.assertTrue(!h.getBlockState(CROP).getValue(BtcfCropBlock.GROWN_TODAY), "night resets the flag");
@@ -78,7 +85,7 @@ public class FarmGameTests {
             tick(h, CROP, 400);
             int next = h.getBlockState(CROP).getValue(BtcfCropBlock.AGE);
             level.setDayTime(savedTime);
-            h.assertTrue(age == 7 || next > age, "next day it grows again, age " + age + " then " + next);
+            h.assertTrue(next > half, "next day it grows again, age " + half + " then " + next);
             h.succeed();
         });
     }
