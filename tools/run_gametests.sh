@@ -6,6 +6,10 @@ set -uo pipefail
 mkdir -p build
 # A world left over from an earlier run changes weather, time and loaded entities and made 3 power tests fail (ran). Start clean.
 rm -rf run/world
+# Flat world, fixed seed: without this the server makes a normal world with a new random seed each run, so hills, water
+# and bedrock sat in different test arenas every time and tests failed at random (ran).
+mkdir -p run
+printf 'level-seed=1218\nlevel-type=minecraft\\:flat\ngenerate-structures=false\n' > run/server.properties
 LOG=build/gametest.log
 ./gradlew runGameTestServer --no-daemon ${GRADLE_EXTRA:-} 2>&1 | tee "$LOG"
 STATUS=${PIPESTATUS[0]}

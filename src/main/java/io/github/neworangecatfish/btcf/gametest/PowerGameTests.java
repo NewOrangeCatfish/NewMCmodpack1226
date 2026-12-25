@@ -464,10 +464,11 @@ public class PowerGameTests {
     public static void realSkyAndStormChecksAboveGround(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         BlockPos inArena = h.absolutePos(new BlockPos(3, 3, 3));
+        h.setBlock(new BlockPos(3, 8, 3), Blocks.STONE); // the test's own ceiling: the top of this column is its upper face
         int surfaceY = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, inArena.getX(), inArena.getZ());
         BlockPos surface = new BlockPos(inArena.getX(), surfaceY, inArena.getZ());
-        h.assertTrue(surfaceY > inArena.getY() + 4, "the arena is below the surface: surface " + surfaceY + ", arena " + inArena.getY());
-        h.assertTrue(!io.github.neworangecatfish.btcf.power.PowerWalk.openSky(level, inArena), "no open sky inside the underground arena");
+        h.assertTrue(surfaceY > inArena.getY() + 4, "the spot is below the ceiling: surface " + surfaceY + ", arena " + inArena.getY());
+        h.assertTrue(!io.github.neworangecatfish.btcf.power.PowerWalk.openSky(level, inArena), "no open sky under the ceiling");
         h.assertTrue(io.github.neworangecatfish.btcf.power.PowerWalk.openSky(level, surface), "open sky at the surface " + surface);
         boolean rainBiome = level.getBiome(surface).value().getPrecipitationAt(surface) == net.minecraft.world.level.biome.Biome.Precipitation.RAIN;
         h.assertTrue(io.github.neworangecatfish.btcf.power.PowerWalk.stormRainOn(level, surface, true, true) == rainBiome,
