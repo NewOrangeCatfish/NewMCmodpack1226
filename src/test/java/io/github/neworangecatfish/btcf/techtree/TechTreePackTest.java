@@ -151,6 +151,12 @@ class TechTreePackTest {
                     assertFalse(j.has("conditions"), "the gravel recipe is plain");
                     continue;
                 }
+                if (p.toString().replace('\\', '/').contains("/advancements/")) {
+                    // tool achievements also take the Tinkers tool; a vanilla tool stays listed so found tools count
+                    String conditions = j.getAsJsonObject("criteria").getAsJsonObject("unlock").getAsJsonObject("conditions").toString();
+                    assertTrue(conditions.contains("tconstruct:") && conditions.contains("minecraft:"), p + " " + conditions);
+                    continue;
+                }
                 assertEquals("forge:false", j.getAsJsonArray("conditions").get(0).getAsJsonObject().get("type").getAsString(), p.toString());
                 assertTrue(name.matches(".*(pickaxe|axe|shovel|hoe|sword).*"), "only tool recipes are removed here: " + p);
                 disabled++;

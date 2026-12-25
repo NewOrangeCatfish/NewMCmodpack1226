@@ -146,7 +146,7 @@ public class PotteryGameTests {
         BlockPos table = new BlockPos(4, 1, 4), above = new BlockPos(4, 2, 4);
         h.setBlock(table, MachineRegistry.TURNTABLE.get());
         h.setBlock(above, block("unfired_clay"));
-        TurntableBlockEntity be = (TurntableBlockEntity) h.getBlockEntity(table);
+        TurntableBlockEntity be = io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost.unwrap(h.getBlockEntity(table), TurntableBlockEntity.class);
         String[] chain = {"unfired_crucible", "unfired_planter", "unfired_vase", "unfired_urn", "unfired_crude_brick_placed"};
         for (String next : chain) {
             for (int i = 0; i < 7; i++) {

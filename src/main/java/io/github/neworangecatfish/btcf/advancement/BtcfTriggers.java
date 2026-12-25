@@ -52,6 +52,11 @@ public final class BtcfTriggers {
         registered = true;
     }
 
+    private static boolean tierReached(ItemSpec item, ItemStack stack) {
+        return item.minTier() == null
+                || io.github.neworangecatfish.btcf.item.ToolKinds.atLeast(stack, new ResourceLocation(item.minTier()));
+    }
+
     static List<ResourceLocation> readRequires(JsonObject json) {
         List<ResourceLocation> out = new ArrayList<>();
         if (json.has("requires")) {
@@ -172,12 +177,13 @@ public final class BtcfTriggers {
             }
 
             boolean matches(ServerPlayer player, ItemStack stack) {
-                return !stack.isEmpty() && stackMatches(item, stack) && prerequisitesDone(player, requires);
+                return !stack.isEmpty() && stackMatches(item, stack) && tierReached(item, stack) && prerequisitesDone(player, requires);
             }
 
             boolean matches(ServerPlayer player, ItemStack stack, String id, Map<String, Boolean> tagAnswers) {
                 return !stack.isEmpty()
                         && item.matches(id, tag -> tagAnswers.computeIfAbsent(tag, t -> stack.is(TagKey.create(Registries.ITEM, new ResourceLocation(t)))))
+                        && tierReached(item, stack)
                         && prerequisitesDone(player, requires);
             }
 

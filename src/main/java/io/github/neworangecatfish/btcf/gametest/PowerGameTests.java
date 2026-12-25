@@ -356,7 +356,7 @@ public class PowerGameTests {
     public static void pulleyRaisesPlatformWithPower(GameTestHelper h) {
         BlockPos pulley = new BlockPos(3, 8, 3);
         buildHangingPlatform(h, pulley, 2, 5);
-        h.setBlock(pulley.west(), sourceAxle(Direction.Axis.X));
+        RealModTestSupport.powerPulleyFromWest(h, pulley, sourceAxle(Direction.Axis.X));
         h.succeedWhen(() -> {
             h.assertBlockPresent(PowerRegistry.ANCHOR.get(), new BlockPos(3, 7, 3));
             h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(3, 6, 3));
@@ -364,7 +364,7 @@ public class PowerGameTests {
             h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(2, 6, 3));
             h.assertBlockPresent(Blocks.AIR, new BlockPos(3, 5, 3));
             h.assertBlockNotPresent(PowerRegistry.ROPE.get(), new BlockPos(3, 6, 3));
-            var be = (io.github.neworangecatfish.btcf.power.PulleyBlockEntity) h.getBlockEntity(pulley);
+            var be = io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost.unwrap(h.getBlockEntity(pulley), io.github.neworangecatfish.btcf.power.PulleyBlockEntity.class);
             h.assertTrue(be.getRope() == 2, "the 2 rope blocks went back into the pulley, it holds " + be.getRope());
             h.assertTrue(h.getLevel().getEntitiesOfClass(io.github.neworangecatfish.btcf.power.MovingPlatformEntity.class,
                     new net.minecraft.world.phys.AABB(h.absolutePos(pulley)).inflate(20)).isEmpty(), "no moving platform is left");
@@ -379,13 +379,13 @@ public class PowerGameTests {
         h.setBlock(new BlockPos(4, 0, 3), Blocks.STONE);
         h.setBlock(new BlockPos(2, 0, 3), Blocks.STONE);
         buildHangingPlatform(h, pulley, 0, 3);
-        ((io.github.neworangecatfish.btcf.power.PulleyBlockEntity) h.getBlockEntity(pulley)).addRope(5);
+        io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost.unwrap(h.getBlockEntity(pulley), io.github.neworangecatfish.btcf.power.PulleyBlockEntity.class).addRope(5);
         h.succeedWhen(() -> {
             h.assertBlockPresent(PowerRegistry.ANCHOR.get(), new BlockPos(3, 2, 3));
             h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(3, 1, 3));
             h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(4, 1, 3));
             h.assertBlockPresent(PowerRegistry.ROPE.get(), new BlockPos(3, 3, 3));
-            var be = (io.github.neworangecatfish.btcf.power.PulleyBlockEntity) h.getBlockEntity(pulley);
+            var be = io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost.unwrap(h.getBlockEntity(pulley), io.github.neworangecatfish.btcf.power.PulleyBlockEntity.class);
             h.assertTrue(be.getRope() == 4, "one rope was used, the pulley holds " + be.getRope());
         });
     }
@@ -395,7 +395,7 @@ public class PowerGameTests {
     public static void redstoneFreezesPulley(GameTestHelper h) {
         BlockPos pulley = new BlockPos(3, 8, 3);
         buildHangingPlatform(h, pulley, 2, 5);
-        h.setBlock(pulley.west(), sourceAxle(Direction.Axis.X));
+        RealModTestSupport.powerPulleyFromWest(h, pulley, sourceAxle(Direction.Axis.X));
         h.setBlock(pulley.east(), Blocks.REDSTONE_BLOCK);
         // frozen: nothing moves for 80 ticks (the pulley would start within 10 ticks without the redstone block)
         h.startSequence()
@@ -434,7 +434,7 @@ public class PowerGameTests {
         buildHangingPlatform(h, pulley, 2, 5);
         h.setBlock(new BlockPos(4, 6, 3), Blocks.STONE);
         var pig = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.PIG, new BlockPos(4, 5, 3));
-        h.setBlock(pulley.west(), sourceAxle(Direction.Axis.X));
+        RealModTestSupport.powerPulleyFromWest(h, pulley, sourceAxle(Direction.Axis.X));
         h.succeedWhen(() -> {
             h.assertTrue(pig.getHealth() < pig.getMaxHealth() || !pig.isAlive(), "the pig was crushed, health " + pig.getHealth());
         });
@@ -445,7 +445,7 @@ public class PowerGameTests {
     public static void pulleyHoldsRopeInFourSlotsOnly(GameTestHelper h) {
         BlockPos pulley = new BlockPos(3, 3, 3);
         h.setBlock(pulley, PowerRegistry.PULLEY.get());
-        var be = (io.github.neworangecatfish.btcf.power.PulleyBlockEntity) h.getBlockEntity(pulley);
+        var be = io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost.unwrap(h.getBlockEntity(pulley), io.github.neworangecatfish.btcf.power.PulleyBlockEntity.class);
         h.assertTrue(be.getItems().getSlots() == 4, "4 slots");
         h.assertTrue(be.addRope(300) == 256, "takes at most 256 rope, took more or less");
         h.assertTrue(be.getRope() == 256, "holds 256");

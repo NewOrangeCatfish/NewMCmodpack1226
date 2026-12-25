@@ -2,6 +2,7 @@ package io.github.neworangecatfish.btcf.automation;
 
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
 import io.github.neworangecatfish.btcf.item.ChiselItem;
+import io.github.neworangecatfish.btcf.item.ToolKinds;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import io.github.neworangecatfish.btcf.registry.BtcfItems;
 import java.util.ArrayList;
@@ -16,7 +17,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
@@ -66,9 +66,8 @@ public final class OreConversion {
 
     /** BTW tool level (0 wood, 1 stone, 2 iron, 3 diamond) of a pickaxe or chisel, -1 for anything else. */
     public static int toolLevel(ItemStack tool) {
-        if (tool.getItem() instanceof PickaxeItem p) return p.getTier().getLevel();
         if (tool.getItem() instanceof ChiselItem c) return c.harvestLevel();
-        return -1;
+        return ToolKinds.isPickaxe(tool) ? ToolKinds.level(tool) : -1;
     }
 
     public static void onBreak(BlockEvent.BreakEvent e) {
