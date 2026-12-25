@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "btcf:block/nm_mush_bookshelf_top",
+    "side": "btcf:block/nm_mush_bookshelf"
+  }
+}

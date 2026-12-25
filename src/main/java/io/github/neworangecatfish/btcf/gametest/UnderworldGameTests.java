@@ -51,6 +51,30 @@ public class UnderworldGameTests {
         return (PortalCoreBlockEntity) h.getBlockEntity(CORE);
     }
 
+    /** A player the server can move between worlds: its connection takes the packets and drops them. */
+    private static ServerPlayer join(ServerLevel level, String name) {
+        var server = level.getServer();
+        ServerPlayer player = new ServerPlayer(server, level, new GameProfile(UUID.randomUUID(), name));
+        var conn = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+        var channel = new io.netty.channel.embedded.EmbeddedChannel();
+        channel.pipeline().addLast("packet_handler", conn);
+        channel.pipeline().fireChannelActive();
+        channel.attr(io.netty.util.AttributeKey.<String>valueOf("fml:netversion")).set("NONE");
+        server.getPlayerList().placeNewPlayer(conn, player);
+        return player;
+    }
+
+    /**
+     * Does a little of another world's chunk work. A test run never has time to spare between ticks, so the server would
+     * otherwise leave a far chunk half loaded for a long while.
+     */
+    private static void pump(ServerLevel level) {
+        for (int i = 0; i < 200 && level.getChunkSource().pollTask(); i++) {
+            // each call runs one queued task
+        }
+        java.util.concurrent.locks.LockSupport.parkNanos(2_000_000L);
+    }
+
     private static void clear(GameTestHelper h) {
         h.setBlock(CORE, Blocks.AIR);
         for (int[] o : RitualRules.steelOffsets()) {
@@ -184,41 +208,45 @@ public class UnderworldGameTests {
     public static void aRiftCarriesAPlayerThereAndBack(GameTestHelper h) {
         ServerLevel over = h.getLevel();
         var server = over.getServer();
-        ServerPlayer player = new ServerPlayer(server, over, new GameProfile(UUID.randomUUID(), "btcf-rift"));
-        var conn = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
-        var channel = new io.netty.channel.embedded.EmbeddedChannel();
-        channel.pipeline().addLast("packet_handler", conn);
-        channel.pipeline().fireChannelActive();
-        channel.attr(io.netty.util.AttributeKey.<String>valueOf("fml:netversion")).set("NONE");
-        server.getPlayerList().placeNewPlayer(conn, player);
+        ServerPlayer player = join(over, "btcf-rift");
         RiftEntity rift = UnderworldBlocks.RIFT.get().create(over);
         RiftEntity[] twin = new RiftEntity[1];
-        try {
-            Vec3 at = h.absoluteVec(new Vec3(1.5, 30.0, 1.5));
-            rift.moveTo(at.x, at.y, at.z);
-            over.addFreshEntity(rift);
-            // a floor beside the rift to step out on when coming back
-            h.setBlock(new BlockPos(3, 29, 1), Blocks.STONE);
-            h.assertTrue(rift.cross(player), "the way down is open");
-            ServerLevel under = server.getLevel(UnderworldTravel.UNDERWORLD);
-            h.assertTrue(player.level() == under, "the player is in the Underworld");
-            h.assertTrue(under.getBlockState(player.blockPosition().below()).is(UnderworldBlocks.UNDERCOBBLE.get()),
-                    "on the new landing");
-            var twins = under.getEntitiesOfClass(RiftEntity.class, new AABB(rift.target()).inflate(8.0));
-            h.assertTrue(twins.size() == 1 && twins.get(0).destination() == Level.OVERWORLD, "a twin leads back");
-            twin[0] = twins.get(0);
-            h.assertTrue(twin[0].link().equals(rift.link()) && twin[0].target().equals(rift.blockPosition()), "to where the first one is");
-            h.assertTrue(twin[0].cross(player), "the way back is open");
-            h.assertTrue(player.level() == over && player.blockPosition().closerThan(rift.blockPosition(), 6.0), "back beside the first rift");
-        } finally {
+        Runnable cleanUp = () -> {
             server.getPlayerList().remove(player);
             rift.discard();
             if (twin[0] != null) {
                 twin[0].discard();
             }
             h.setBlock(new BlockPos(3, 29, 1), Blocks.AIR);
-        }
-        h.succeed();
+        };
+        Vec3 at = h.absoluteVec(new Vec3(1.5, 30.0, 1.5));
+        rift.moveTo(at.x, at.y, at.z);
+        over.addFreshEntity(rift);
+        // a floor beside the rift to step out on when coming back
+        h.setBlock(new BlockPos(3, 29, 1), Blocks.STONE);
+        ServerLevel under = server.getLevel(UnderworldTravel.UNDERWORLD);
+        h.startSequence().thenExecute(() -> {
+            h.assertTrue(rift.cross(player), "the way down is open");
+            h.assertTrue(player.level() == under, "the player is in the Underworld");
+            h.assertTrue(under.getBlockState(player.blockPosition().below()).is(UnderworldBlocks.UNDERCOBBLE.get()),
+                    "on the new landing");
+        }).thenWaitUntil(() -> {
+            // the far chunk shows its entities once it is fully there, which can take a few ticks
+            pump(under);
+            var twins = under.getEntitiesOfClass(RiftEntity.class, new AABB(rift.target()).inflate(8.0));
+            h.assertTrue(twins.size() == 1 && twins.get(0).destination() == Level.OVERWORLD, "a twin leads back");
+            twin[0] = twins.get(0);
+        }).thenExecute(() -> {
+            try {
+                h.assertTrue(twin[0].link().equals(rift.link()) && twin[0].target().equals(rift.blockPosition()),
+                        "to where the first one is");
+                h.assertTrue(twin[0].cross(player), "the way back is open");
+                h.assertTrue(player.level() == over && player.blockPosition().closerThan(rift.blockPosition(), 6.0),
+                        "back beside the first rift");
+            } finally {
+                cleanUp.run();
+            }
+        }).thenSucceed();
     }
 
     private static final String[] BIOMES = {"blightlands", "highlands", "flower_fields", "shadow_realm", "underhell"};
@@ -389,9 +417,64 @@ public class UnderworldGameTests {
             if (h.getLevel().addFreshEntity(mob)) kept++;
             mob.discard();
         }
-        NightmareState.force(null, false, false);
+        NightmareState.force(io.github.neworangecatfish.btcf.core.nightmare.NightmareStage.PRE_HARDMODE, false, false);
         NightmareState.forceEnabled(null);
         h.assertTrue(kept == 60, "every ritual mob joins as itself, " + kept + " of 60 did");
         h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "underworldFarRitual")
+    public static void aRitualWaitsUntilItsMobsAreLoaded(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        // far off, where the block loads at once and the entities only later
+        BlockPos far = new BlockPos(204_800, 120, 204_800);
+        level.getChunk(far.getX() >> 4, far.getZ() >> 4);
+        level.setBlock(far, UnderworldBlocks.PORTAL_CORE.get().defaultBlockState(), 2);
+        PortalCoreBlockEntity core = (PortalCoreBlockEntity) level.getBlockEntity(far);
+        net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+        tag.putString("State", "ACTIVE");
+        tag.putInt("RitualTicks", RitualRules.DURATION + 1);
+        tag.putInt("Waves", RitualRules.waves());
+        net.minecraft.nbt.ListTag mobs = new net.minecraft.nbt.ListTag();
+        mobs.add(net.minecraft.nbt.NbtUtils.createUUID(UUID.randomUUID()));
+        tag.put("WaveMobs", mobs);
+        core.load(tag);
+        core.tick(level);
+        PortalCoreBlockEntity.State state = core.state();
+        int ticks = core.ritualTicks();
+        level.setBlock(far, Blocks.AIR.defaultBlockState(), 2);
+        h.assertTrue(state == PortalCoreBlockEntity.State.ACTIVE && ticks == RitualRules.DURATION + 1,
+                "the ritual waits: " + state + " at " + ticks);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "underworldFarRift", timeoutTicks = 400)
+    public static void comingBackToAFarEndMakesNoSecondRift(GameTestHelper h) {
+        ServerLevel over = h.getLevel();
+        var server = over.getServer();
+        ServerLevel under = server.getLevel(UnderworldTravel.UNDERWORLD);
+        BlockPos far = new BlockPos(204_801, 200, 204_801);
+        under.getChunk(far.getX() >> 4, far.getZ() >> 4);
+        under.setBlock(far.offset(2, -1, 0), Blocks.STONE.defaultBlockState(), 2);
+        ServerPlayer player = join(over, "btcf-far-rift");
+        RiftEntity rift = UnderworldBlocks.RIFT.get().create(over);
+        net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+        tag.putString("Destination", UnderworldTravel.UNDERWORLD.location().toString());
+        tag.putLong("Target", far.asLong());
+        tag.putUUID("Link", UUID.randomUUID());
+        rift.load(tag);
+        rift.moveTo(Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(1, 30, 1))));
+        boolean crossed = rift.cross(player);
+        under.setChunkForced(far.getX() >> 4, far.getZ() >> 4, true);
+        h.succeedWhen(() -> {
+            pump(under);
+            h.assertTrue(under.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(far)), "the far end loads");
+            int rifts = under.getEntitiesOfClass(RiftEntity.class, new AABB(far).inflate(8.0)).size();
+            h.assertTrue(crossed, "the player crossed");
+            h.assertTrue(rifts == 0, "no rift is added at an end that was not looked at yet, " + rifts);
+            server.getPlayerList().remove(player);
+            under.setChunkForced(far.getX() >> 4, far.getZ() >> 4, false);
+            under.setBlock(far.offset(2, -1, 0), Blocks.AIR.defaultBlockState(), 2);
+        });
     }
 }

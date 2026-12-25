@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.network.NetworkHooks;
@@ -85,6 +86,8 @@ public class RiftEntity extends Entity {
             link = UUID.randomUUID();
         }
         there.getChunk(at.getX() >> 4, at.getZ() >> 4);
+        // an end that was just loaded has no entities yet: not seeing the twin there does not mean it is gone
+        boolean known = there.areEntitiesLoaded(ChunkPos.asLong(at));
         RiftEntity twin = twin(there, at);
         // only a new landing is cleared: coming back through an old rift never overwrites what was built there
         if (first && twin == null && to == UnderworldTravel.UNDERWORLD) {
@@ -102,7 +105,8 @@ public class RiftEntity extends Entity {
         player.teleportTo(there, exit.getX() + 0.5, exit.getY(), exit.getZ() + 0.5, player.getYRot(), player.getXRot());
         player.setPortalCooldown(COOLDOWN);
         player.fallDistance = 0.0F;
-        if (twin == null) {
+        // made on the first crossing, and again only if it is seen to be missing
+        if (twin == null && (first || known)) {
             twin = UnderworldBlocks.RIFT.get().create(there);
             if (twin != null) {
                 twin.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);

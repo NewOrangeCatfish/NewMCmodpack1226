@@ -549,3 +549,13 @@ src/main/resources/assets/btcf/textures/block/nm_flower_dirt.png	MIT (own art, t
 src/main/resources/assets/btcf/textures/block/nm_flower_grass_side.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; the original recolours Mojang art
 src/main/resources/assets/btcf/textures/block/nm_void_log.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; the original recolours Mojang art
 src/main/resources/assets/btcf/textures/block/nm_void_log_top.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; the original recolours Mojang art
+src/main/resources/assets/btcf/textures/block/nm_mush_bookshelf.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; colours after Nightmare Mode's
+src/main/resources/assets/btcf/textures/block/nm_mush_bookshelf_top.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; colours after Nightmare Mode's
+src/main/resources/assets/btcf/textures/block/nm_mush_cap_white.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; colours after Nightmare Mode's
+src/main/resources/assets/btcf/textures/block/nm_mush_cap_yellow.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; colours after Nightmare Mode's
+src/main/resources/assets/btcf/textures/block/nm_mush_floor_yellow.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; colours after Nightmare Mode's
+src/main/resources/assets/btcf/textures/block/nm_mush_gills_yellow.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; colours after Nightmare Mode's
+src/main/resources/assets/btcf/textures/block/nm_mush_innards.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; colours after Nightmare Mode's
+src/main/resources/assets/btcf/textures/block/nm_mush_purple.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; colours after Nightmare Mode's
+src/main/resources/assets/btcf/textures/block/nm_mush_stem.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; colours after Nightmare Mode's
+src/main/resources/assets/btcf/textures/block/nm_mush_wall_yellow.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; colours after Nightmare Mode's

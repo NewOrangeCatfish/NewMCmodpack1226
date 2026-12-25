@@ -59,3 +59,11 @@ Tests added: `ModelTextureTest` (every model picture exists, no face cut from em
 - The guide book said the beginner tools need one stick; they need two or three.
 - Worked: chewing logs, patterns, part builder, the 2 by 2 flint pickaxe and hand axe, lighting with the fire plough (100 uses before it can catch, BTW numbers), food on the campfire.
 - Not done: shelter, a full night, hemp, the first Create step.
+
+## Past the first hour (built client, all four mods and JEI)
+- A new world could start the player inside powder snow, where they froze to death: the height map looks through it. Fixed, and a first join that is already inside it is moved out. GameTest `noSpawnInsidePowderSnow`. (ran)
+- The iron chisel dug stumps and logs as slowly as a bare hand (about 400 ticks a hit instead of 60). Fixed. GameTest `ironChiselDigsStumpsAsATool`. (ran)
+- BTW's iron nugget (from smelting ore chunks) was not in `forge:nuggets/iron`, so Create's andesite alloy gave nothing with it. Fixed: it is in the tag, and btcf recipes take either nugget. GameTest `bothIronNuggetsMakeAChisel`. (ran)
+- Worked: finished work stump as a 3 by 3 table, Tinkers tool station and pickaxe, hemp (mattock, loose dirt, farmland, growth, harvest), abandoned village and looted desert temple in a Hostile world. (ran)
+- Hemp needs a Tinkers mattock, which needs iron: asked the owner.
+- Not tested: a whole first night in survival, Create past andesite alloy, anything with sound.
