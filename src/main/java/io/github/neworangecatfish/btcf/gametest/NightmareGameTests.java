@@ -931,6 +931,7 @@ public class NightmareGameTests {
     @GameTest(template = "empty", batch = "nightmareBottle")
     public static void bandageHealsAndCrimsonBottleMovesTheClock(GameTestHelper helper) {
         off();
+        ParityWorldGameTests.removeLeftoverPlayers(helper);
         net.minecraft.world.entity.player.Player p = helper.makeMockPlayer();
         p.getAbilities().instabuild = false;
         p.getAbilities().invulnerable = false;
