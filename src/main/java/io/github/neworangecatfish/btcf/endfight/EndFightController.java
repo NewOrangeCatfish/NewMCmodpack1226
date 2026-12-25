@@ -1,11 +1,13 @@
 package io.github.neworangecatfish.btcf.endfight;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi;
 import io.github.neworangecatfish.btcf.config.BtcfConfig;
 import io.github.neworangecatfish.btcf.core.endfight.Element;
 import io.github.neworangecatfish.btcf.core.endfight.EndFightMachine;
 import io.github.neworangecatfish.btcf.core.endfight.EndFightMachine.Command;
 import io.github.neworangecatfish.btcf.core.endfight.EndFightPhase;
+import io.github.neworangecatfish.btcf.core.endfight.TrialRewards;
 import io.github.neworangecatfish.btcf.spawn.WorldProgressData;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -25,6 +27,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -37,6 +40,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.living.LivingExperienceDropEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -73,6 +77,8 @@ public final class EndFightController {
     private static int emperorMissing;
     /** Tests switch the extra crystal towers off so that they do not build pillars in the shared End. */
     private static volatile boolean towersEnabled = true;
+    /** Who is paid for a kill: the players in the End. Tests put their own player here. */
+    private static volatile Function<ServerLevel, List<? extends Player>> audience = ServerLevel::players;
 
     private EndFightController() {}
 
@@ -102,6 +108,14 @@ public final class EndFightController {
 
     public static void enableTowers(boolean v) {
         towersEnabled = v;
+    }
+
+    public static void useAudience(Function<ServerLevel, List<? extends Player>> a) {
+        audience = a;
+    }
+
+    public static void resetAudience() {
+        audience = ServerLevel::players;
     }
 
     /** The boss bars belong to one server run: a world left and another joined in the same game must not reuse them. */
@@ -189,12 +203,46 @@ public final class EndFightController {
         data.dragons().remove(el);
         removeBar(el);
         data.setDirty();
+        reward(level, data, el);
         if (io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()) {
             // Nightmare Mode: a dragon's death turns the Endermen around it into Shadow Zombies ("Ender zombies"), and none spawn after it.
             io.github.neworangecatfish.btcf.nightmare.EndRules.convertEndermen(level, dead.position());
         }
         if (c != null) {
             run(level, data, c, List.of());
+        }
+    }
+
+    /**
+     * XP for this dragon, shared by the players in the End and dropped on each of them (a dragon often dies over the void),
+     * once per element per world. The last of the three also earns the advancement.
+     */
+    private static void reward(ServerLevel level, EndFightData data, Element el) {
+        List<? extends Player> players = audience.apply(level).stream().filter(p -> p.isAlive() && !p.isSpectator()).toList();
+        if (players.isEmpty()) {
+            return;
+        }
+        if (!data.xpPaid(el)) {
+            data.setXpPaid(el);
+            int share = TrialRewards.share(players.size());
+            for (Player p : players) {
+                p.level().addFreshEntity(new ExperienceOrb(p.level(), p.getX(), p.getY(), p.getZ(), share));
+            }
+        }
+        if (data.machine().killedMask() == Element.ALL) {
+            for (Player p : players) {
+                if (p instanceof ServerPlayer sp) {
+                    BtcfAdvancementApi.fire(sp, "elemental_trio_slain");
+                }
+            }
+        }
+    }
+
+    /** Ice and Fire's own experience would come on top of ours. */
+    @SubscribeEvent
+    public static void noOwnXp(LivingExperienceDropEvent e) {
+        if (elementOf(e.getEntity()) != null) {
+            e.setCanceled(true);
         }
     }
 

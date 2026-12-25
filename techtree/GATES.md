@@ -302,11 +302,11 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T5 | Mekanism | `mekanism:control_circuit/ultimate` | replace | Ultimate circuits (Meka suit, QIO, antimatter) need dragon breath. |
 | T5 | Mekanism | `mekanism:tier_installer/ultimate` | replace | Ultimate tier needs dragon breath. |
 
-Advancements: 67
+Advancements: 68
 
 | Mod | Count |
 | --- | --- |
 | Create | 17 |
 | Tinkers' Construct | 16 |
 | Mekanism | 21 |
-| Ice and Fire | 13 |
+| Ice and Fire | 14 |

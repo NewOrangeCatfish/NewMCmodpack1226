@@ -1,0 +1,15 @@
+{
+ "replace": true,
+ "values": [
+  "minecraft:iron_shovel",
+  {
+   "id": "tools_complement:iron_knife",
+   "required": false
+  },
+  "minecraft:shield",
+  {
+   "id": "farmersdelight:iron_knife",
+   "required": false
+  }
+ ]
+}

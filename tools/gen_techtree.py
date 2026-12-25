@@ -168,7 +168,8 @@ def build():
         key = f'{a["mod"]}/{a["name"]}'
         seen.add(key)
     for a in advs:
-        items = a["item"] if isinstance(a["item"], list) else [a["item"]]  # a list: any one of them earns it
+        # "event": earned by a named btcf event from our code, not by holding an item
+        items = [] if "event" in a else a["item"] if isinstance(a["item"], list) else [a["item"]]  # a list: any one of them earns it
         for i in items:
             check_id(i, a["name"])
         check_id(a["icon"], a["name"])
@@ -183,7 +184,7 @@ def build():
         for r in a["requires"]:
             if not os.path.exists(os.path.join(ROOT, "src/main/resources/data/btcf/advancements", r.split(":")[1] + ".json")):
                 problems.append(f'{a["name"]}: requires {r} does not exist')
-        c = {"items": items}
+        c = {"event": a["event"]} if "event" in a else {"items": items}
         if a["requires"]:
             c["requires"] = a["requires"]
         adv = {
@@ -198,7 +199,7 @@ def build():
                 "announce_to_chat": True,
                 "hidden": False,
             },
-            "criteria": {"unlock": {"trigger": "btcf:item_obtained", "conditions": c}},
+            "criteria": {"unlock": {"trigger": "btcf:event" if "event" in a else "btcf:item_obtained", "conditions": c}},
             "requirements": [["unlock"]],
         }
         files[f'data/{NS}/advancements/{a["mod"]}/{a["name"]}.json'] = dump(adv)

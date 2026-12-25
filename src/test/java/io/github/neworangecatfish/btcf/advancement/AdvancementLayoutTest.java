@@ -76,7 +76,7 @@ class AdvancementLayoutTest {
     void everyAdvancementHasAPositionAndNoTwoShareACell() throws IOException {
         Map<ResourceLocation, float[]> pos = positions();
         Set<String> ids = allIds();
-        assertEquals(331, ids.size(), "155 BTW nodes (150 + 5 roots), 109 Nightmare nodes, 67 tech tree nodes");
+        assertEquals(332, ids.size(), "155 BTW nodes (150 + 5 roots), 109 Nightmare nodes, 68 tech tree nodes");
         assertEquals(ids, pos.keySet().stream().map(ResourceLocation::toString).collect(Collectors.toSet()));
         Set<String> cells = new HashSet<>();
         Map<String, String> tabs = tabs();
