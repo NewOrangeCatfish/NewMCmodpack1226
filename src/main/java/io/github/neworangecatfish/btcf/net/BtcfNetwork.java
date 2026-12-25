@@ -20,7 +20,7 @@ public final class BtcfNetwork {
      * came late: the status HUD packet grew two fields and the Master of Time packets were added while it was still "1").
      * {@code NetworkWireFormatTest} pins the byte size of every packet and this value together.
      */
-    static final String PROTOCOL = "2";
+    static final String PROTOCOL = "3";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(BtcfInfo.MOD_ID, "main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
