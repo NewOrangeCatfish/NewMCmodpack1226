@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "btcf:nm_shadow_rod"
+  },
+  {
+   "item": "minecraft:blaze_rod"
+  },
+  {
+   "item": "btcf:nm_hell_fire_rod"
+  },
+  {
+   "item": "btcf:nm_water_rod"
+  }
+ ],
+ "result": {
+  "item": "btcf:nm_elemental_rod"
+ }
+}
