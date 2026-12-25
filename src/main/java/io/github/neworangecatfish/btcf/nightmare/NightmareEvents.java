@@ -60,8 +60,8 @@ public final class NightmareEvents {
             startAtNight(overworld);
             startGrace(server);
         }
-        if (overworld.getGameTime() < 4200 && !server.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING)
-                && overworld.getDayTime() < NightmareRules.graceEnd(NightmareState.perfectStart(), BtcfConfig.nightmareBloodmare())) {
+        if (overworld.getGameTime() < 4500 && !server.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING)
+                && overworld.getDayTime() < graceEnd(server)) {
             graceActive = true;
         }
         NightmareState.refresh(server);
@@ -134,13 +134,18 @@ public final class NightmareEvents {
     /** True while a new Nightmare world is in its spawn-free grace period (set at world start, cleared when mob spawning returns). */
     public static volatile boolean graceActive;
 
+    private static long graceEnd(net.minecraft.server.MinecraftServer server) {
+        boolean hostile = io.github.neworangecatfish.btcf.difficulty.DifficultyData.current(server).id().startsWith("btw:hostile");
+        return NightmareRules.graceEnd(NightmareState.perfectStart(), BtcfConfig.nightmareBloodmare(), hostile);
+    }
+
     /** Turns mob spawning back on once the grace period is over. Returns true if it did. */
     public static boolean endGraceIfDue(MinecraftServer server) {
         if (!graceActive) {
             return false;
         }
         ServerLevel overworld = server.overworld();
-        if (overworld.getDayTime() < NightmareRules.graceEnd(NightmareState.perfectStart(), BtcfConfig.nightmareBloodmare())) {
+        if (overworld.getDayTime() < graceEnd(server)) {
             return false;
         }
         server.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(true, server);

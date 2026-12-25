@@ -10,9 +10,11 @@ Evidence tags: (ran) measured, (read) read from a file, (inferred) reasoning, (u
 - Client: Config on HUD letters, Potion Particles, Bloodmoon Colors, Blood Moon Helper.
 - M.E.A.: faster skeletons and witches that hunt villagers; burned zombies get up as skeletons; creeper blast from its middle and keeps fusing behind walls; fewer skeleton bones; cobweb camera lock; Wither keeps its distance; translucent ghasts.
 - The `main` channel protocol is now 3 (the HUD packet carries the mode letters).
+- Second pass over the Nightmare source, which the first pass had not read far enough (it lives in mixins and `util`): Steel Ore with its worldgen and mining rule, the Infernal Enchanter's cheaper ladder, the special fishing catches with Fishing Alerts, the Faux Villager and Zombie Imposter now named Wandering Trader, and 2000 more grace ticks on every difficulty but Hostile. Tests: `NightmareSteelFishingGameTests`, `NightmareFishingRulesTest`.
+- Not ported from those: calamari, creeper chop, magic arrow and blood milk (their fishing slots give a fish) and the iron fishing pole.
 - `BugHunt2GameTests.hellGhastIsNotBornInsideRock` cleared too little air for its own liquid check; it now clears 13 blocks around the spot.
 
-Never seen on a real client (needs playtest): potion particles, cobweb camera lock, translucent ghast, HUD letters, the new block and item looks.
+Never seen on a real client (needs playtest): potion particles, cobweb camera lock, translucent ghast, HUD letters, the new block and item looks, steel ore in a fresh world, the fishing message.
 
 ## Row changes (id, old status, new status, evidence)
 
@@ -21,9 +23,13 @@ Never seen on a real client (needs playtest): potion particles, cobweb camera lo
 | nm001 | wip | needs-playtest | (read) four stages in place, eclipse done under nm018 |
 | nm002 | wip | needs-playtest | (ran) M.E.A. world level, MeaRulesTest and Mea GameTests |
 | nm006 | wip | needs-playtest | (ran) goldenApplesStackToOneAndBack, foodAndPotionStacksFollowTheDragon. Source numbers: food 16 before the Dragon, 32 after; potions half |
+| nm004 | wip | needs-playtest | (ran) startAndGraceFollowTheSource, startKitsGraceAndTotalEclipse |
+| nm011 | wip | needs-playtest | (ran) infernalEnchantingIsCheaper (top cost 20, plus 20 per enchantment, 10 on blood gear) |
 | nm012 | missing | needs-playtest | (ran) damageSourcesDrainTheHungerBarAsInTheSource, sawIgnoresArmourOnlyWhileNightmareIsOn. Head crab part has nothing to act on |
 | nm014 | missing | needs-playtest | (read) covered by nm070: every online player drinks within 300 ticks |
 | nm016 | wip | needs-playtest | (ran) build; client configs bloodmoon-colors and blood-moon-helper (ours defaults on, the source's helper defaults off) |
+| nm017 | wip | needs-playtest | (ran) steelOreNeedsSteelBeforeTheWitherAndDiamondAfter, steelOreIsInTheOverworldOreStep. Real worldgen not seen (unknown); heights mapped from 16..35 to our -53..-22 (inferred) |
+| nm036 | missing | needs-playtest | (read) NM's Wandering Trader is its Faux Villager and Zombie Imposter, both already in; now named so |
 | nm061 | missing | needs-playtest | (ran) brownMushroomCapsDropNothingBeforeHardmode; mooshroom is nm129; the mycelium rule changes nothing in 1.20.1 (inferred) |
 | nm063 | wip | needs-playtest | (ran) villagersHaveTheDiamondLure; diamond breeding was already there |
 | nm064 | wip | needs-playtest | (ran) bandageHealsAndCrimsonBottleMovesTheClock |
@@ -36,12 +42,14 @@ Never seen on a real client (needs playtest): potion particles, cobweb camera lo
 | nm072 | wip | needs-playtest | (ran) anvil (earlier), cementTicksTwiceAsFastInNightmare |
 | nm073 | wip | needs-playtest | (ran) vessel (earlier), nightmareHoppersHoldAndPassMoreExperience |
 | nm075 | missing | needs-playtest | (read) 1.20.1 Infinity arrows cannot be picked up and no recipe melts arrows |
+| nm077 | wip | needs-playtest | (read) the merchant trades were in; NM's Wandering Trader has no trades |
 | nm078 to nm082, nm084 to nm091, nm093 | wip | needs-playtest | (read) config and code exist, earlier GameTests and JUnit |
 | nm083 | wip | needs-playtest | (read) logs and planks fall; the source covers planks and trapdoors |
 | nm092 | wip | needs-playtest | (ran) perfectStartBeginsWithSixShanks, startKitsGraceAndTotalEclipse |
 | nm094 to nm097 | wip | needs-playtest | (read) configs exist (full bright, fast villagers, date timer, real timer) |
 | nm098 | missing | needs-playtest | (ran) ModeFlagsTest, theHudModeMaskFollowsTheConfig |
 | nm099 | missing | needs-playtest | (ran) build, verifyMixinJar; never seen on a client |
+| nm100 | missing | needs-playtest | (ran) aSpecialCatchComesUpInsteadOfTheFish; config `nightmare.fishing-alerts`, on by default as in the source |
 | nm101 | wip | needs-playtest | (ran) meaBurnedZombieGetsUpAsASkeleton; health, block breaking, senses earlier |
 | nm102 | wip | needs-playtest | (ran) meaSkeletonsAndWitchesWalkFasterAndHuntVillagers, meaSkeletonsDropFewerBones; the rest earlier |
 | nm103 | wip | needs-playtest | (ran) build; blast height and behind-wall fuse have no GameTest |
@@ -61,21 +69,11 @@ Never seen on a real client (needs playtest): potion particles, cobweb camera lo
 
 | id | status | why |
 |---|---|---|
-| nm004 | wip | the 2000 ticks of non-hostile difficulty at world start are not ported |
-| nm011 | wip | enchanting cost, question 1 |
-| nm013 | missing | question 2 |
-| nm017 | wip | "steel becomes minable", question 3 |
-| nm076 | wip | many achievements still wait for a hook |
-| nm077 | wip | Wandering Trader, question 4 |
-| nm100 | missing | question 5 |
-| nm114 | missing | question 6 |
-| nm116 | wip | the squid head crab view lock: head crabs only take animals in this mod |
+| nm013 | missing | built by the mob-rows thread (PR 279) |
+| nm076 | wip | many achievements still wait for a hook; next pull request of this thread |
+| nm114 | missing | question 1 |
+| nm116 | wip | the squid head crab view lock: head crabs only take animals in this mod, so it has no player to lock |
 | nm071, nm074 | | another thread's |
 
-## Questions for the owner
-1. Enchanting is meant to cost about 30% less XP (nm011). The source changes item enchantability, which does not map cleanly to our table. a) Divide the table's level cost by 1.5 once the Nether is open. b) Leave the cost as it is. Recommendation: a.
-2. "Random Events system" (nm013) has no code in the Nightmare Mode source. a) Drop the row. b) You describe the events and they get built. Recommendation: a.
-3. "Steel becomes minable" after the Wither (nm017): no code found. a) Drop that half of the row. b) You say what block and tool it means. Recommendation: a.
-4. The Wandering Trader (nm036, nm077) has no trades or numbers in the source. a) Keep vanilla's trader. b) Remove it in Nightmare. c) You give a trade list. Recommendation: a.
-5. Fishing Alerts (nm100) belongs to Nightmare's own fishing loot (tables per world stage and moon phase), which is not ported. a) Port the loot and the alerts. b) Skip. Recommendation: a, after the playtest.
-6. M.E.A. dried End crystals (nm114) would change your End fight. a) Skip. b) Add behind a config that is off by default. c) Add it on. Recommendation: b.
+## Question for the owner
+1. M.E.A. dried End crystals (nm114) would change your End fight. a) Skip. b) Add behind a config that is off by default. c) Add it on. Recommendation: b.

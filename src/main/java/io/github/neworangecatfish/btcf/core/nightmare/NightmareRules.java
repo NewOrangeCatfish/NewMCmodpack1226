@@ -80,9 +80,12 @@ public final class NightmareRules {
         return perfectStart ? 24000L : START_TIME;
     }
 
-    /** Mob spawning stays off for 2100 ticks after the start (2400 with Bloodmare), then the game rule comes back on. */
-    public static long graceEnd(boolean perfectStart, boolean bloodmare) {
-        return startTime(perfectStart) + (bloodmare ? 2400 : 2100);
+    /**
+     * Mob spawning stays off for 2100 ticks after the start (2400 with Bloodmare), and 2000 more on any BTW difficulty but Hostile,
+     * then the game rule comes back on.
+     */
+    public static long graceEnd(boolean perfectStart, boolean bloodmare, boolean hostile) {
+        return startTime(perfectStart) + (bloodmare ? 2400 : 2100) + (hostile ? 0 : 2000);
     }
 
     /** Total Eclipse: it is an eclipse whenever it is not night. */

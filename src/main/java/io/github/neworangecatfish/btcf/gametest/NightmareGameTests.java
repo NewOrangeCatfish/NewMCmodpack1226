@@ -974,7 +974,7 @@ public class NightmareGameTests {
         server.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false, server);
         server.overworld().setDayTime(24000L + 100L);
         boolean tooEarly = io.github.neworangecatfish.btcf.nightmare.NightmareEvents.endGraceIfDue(server);
-        server.overworld().setDayTime(24000L + 2200L);
+        server.overworld().setDayTime(24000L + 4200L);
         boolean due = io.github.neworangecatfish.btcf.nightmare.NightmareEvents.endGraceIfDue(server);
         boolean spawning = server.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING);
         server.overworld().setDayTime(old);
@@ -982,7 +982,7 @@ public class NightmareGameTests {
         io.github.neworangecatfish.btcf.nightmare.NightmareEvents.graceActive = false;
         off();
         helper.assertTrue(!tooEarly, "grace not over at tick 100 of the night");
-        helper.assertTrue(due && spawning, "grace over after 2100 ticks, mob spawning back on");
+        helper.assertTrue(due && spawning, "grace over after its ticks, mob spawning back on");
         helper.succeed();
     }
 
