@@ -15,6 +15,10 @@
   {
    "id": "btcf:jungle_corner",
    "required": false
+  },
+  {
+   "id": "btcf:blood_wood_corner",
+   "required": false
   }
  ]
 }

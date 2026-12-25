@@ -15,6 +15,10 @@
   {
    "id": "btcf:jungle_moulding",
    "required": false
+  },
+  {
+   "id": "btcf:blood_wood_moulding",
+   "required": false
   }
  ]
 }

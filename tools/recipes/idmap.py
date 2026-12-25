@@ -170,7 +170,7 @@ OVERRIDES = {
     "planter#8": "btcf:planter_soul_sand",
     "companionCube#1": "btcf:companion_slab", "whiteStoneStairs#8": "btcf:white_stone_stairs",
     "whiteStoneBrick#1": "btcf:white_stone_brick_mossy", "whiteStoneBrick#2": "btcf:white_stone_brick_cracked",
-    "whiteStoneBrick#3": "btcf:white_stone_brick_chiseled", "whiteCobbleWall#1": "btcf:white_cobblestone_wall",
+    "whiteStoneBrick#3": "btcf:white_stone_brick_chiseled", "whiteCobbleWall#1": "btcf:mossy_white_cobble_wall",
     "whiteCobbleWall#0": "btcf:white_cobblestone_wall",
     "dirtSlab#1": "btcf:grass_slab", "dirtSlab#3": "btcf:dirt_slab_packed",
     "sandAndGravelSlab#0": "btcf:sand_slab", "sandAndGravelSlab#1": "btcf:gravel_slab",
@@ -434,16 +434,18 @@ class IdMap:
                 return self._ref(f"btcf:{base}_{'corner' if m & 1 else 'siding'}")
             deco = {12: "column", 13: "pedestal", 14: "pedestal", 15: "table"}
             return self._ref(f"btcf:{base}_{deco[m] if m in deco else 'moulding'}")
-        # wood stub items: damage = type&3 | type>>2<<4 | sub<<2
+        # wood stub items: a decorative stub's damage = type&3 | type>>2<<4 | sub<<2; a plain stub's damage is the wood type
         ms = re.fullmatch(r"wood(Siding|Moulding|Corner)(Decorative)?Stub(ID)?", name)
         if ms:
-            typ = (m & 3) | ((m >> 4) << 2)
+            typ = (m & 3) | ((m >> 4) << 2) if ms.group(2) else m
             sub = (m >> 2) & 3
             if typ < len(WOOD):
                 shape = {"Siding": "siding", "Moulding": "moulding", "Corner": "corner"}[ms.group(1)]
-                if ms.group(2) and sub:
-                    shape = {"Siding": ["siding", "bench", "wall", "wall"][sub],
-                             "Moulding": ["moulding", "column", "pedestal", "table"][sub]}.get(ms.group(1), shape)
+                if ms.group(2):
+                    # Decorative stubs (BTW TYPE_BENCH 0, TYPE_FENCE 1; TYPE_COLUMN 0, TYPE_PEDESTAL 1, TYPE_TABLE 2).
+                    # The fence is our "wall".
+                    shape = {"Siding": ["bench", "wall", "wall", "wall"][sub],
+                             "Moulding": ["column", "pedestal", "table", "table"][sub]}.get(ms.group(1), shape)
                 return self._ref(f"btcf:{WOOD[typ]}_{shape}")
         # default: snake case of the BTW name; meta must be 0 / none / any
         base = "btcf:" + snake(name) + suffix

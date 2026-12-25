@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:birch_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:birch_wall",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:birch_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:birch_wall"
+  }
+ ]
+}

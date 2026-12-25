@@ -34,6 +34,8 @@
     "LavaFluidMixin",
     "FishingHookMixin",
     "DesertPyramidTableMixin",
+    "JunglePyramidVesselMixin",
+    "SpawnerMossMixin",
     "FortressSoulforgeMixin",
     "ThrownEggMixin",
     "ItemEntityMixin",

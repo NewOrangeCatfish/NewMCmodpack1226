@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:blood_wood_corner"
+  },
+  {
+   "item": "btcf:blood_wood_corner"
+  }
+ ],
+ "result": {
+  "item": "btcf:blood_wood_moulding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:blood_wood_corner"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:blood_wood_moulding"
+  }
+ ]
+}
