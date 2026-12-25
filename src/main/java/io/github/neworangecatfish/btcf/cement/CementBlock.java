@@ -29,6 +29,12 @@ public class CementBlock extends Block {
     public static final int MAX_SPREAD = 16;
     public static final int TICKS_TO_DRY = 12;
     public static final int TICK_RATE = 20;
+    /** Nightmare Mode (1.1.6 CementBlockMixin, MIT): cement ticks every 10 game ticks, so it spreads and dries twice as fast. */
+    public static final int NIGHTMARE_TICK_RATE = 10;
+
+    public static int tickRate() {
+        return io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() ? NIGHTMARE_TICK_RATE : TICK_RATE;
+    }
     public static final IntegerProperty DIST = IntegerProperty.create("dist", 0, MAX_SPREAD);
     public static final IntegerProperty DRY = IntegerProperty.create("dry", 0, TICKS_TO_DRY);
     private static final VoxelShape HALF = Block.box(0, 0, 0, 16, 8, 16);
@@ -65,7 +71,7 @@ public class CementBlock extends Block {
 
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
-        if (!old.is(this)) level.scheduleTick(pos, this, TICK_RATE);
+        if (!old.is(this)) level.scheduleTick(pos, this, tickRate());
     }
 
     @Override
@@ -110,7 +116,7 @@ public class CementBlock extends Block {
             return;
         }
         level.setBlock(pos, level.getBlockState(pos).setValue(DRY, dry), 3);
-        level.scheduleTick(pos, this, TICK_RATE);
+        level.scheduleTick(pos, this, tickRate());
         BlockPos below = pos.below();
         if (open(level, below)) {
             if (dist + 1 <= MAX_SPREAD) place(level, below, dist + 1);

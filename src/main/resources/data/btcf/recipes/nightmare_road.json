@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "XY",
+  "YX"
+ ],
+ "key": {
+  "X": {
+   "item": "minecraft:gravel"
+  },
+  "Y": {
+   "item": "btcf:loose_cobblestone"
+  }
+ },
+ "result": {
+  "item": "btcf:nm_road",
+  "count": 2
+ }
+}

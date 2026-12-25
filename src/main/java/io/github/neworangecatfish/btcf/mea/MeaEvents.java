@@ -54,6 +54,19 @@ public final class MeaEvents {
         }
     }
 
+    /** M.E.A. skeletons drop fewer bones: the roll runs from 0 to 1 plus the Looting level (SkeletonEntityMixin.dropLessBones). */
+    @SubscribeEvent
+    public static void fewerBones(net.minecraftforge.event.entity.living.LivingDropsEvent e) {
+        if (!MeaState.enabled() || !(e.getEntity() instanceof Skeleton sk) || sk.level().isClientSide) {
+            return;
+        }
+        int bones = sk.getRandom().nextInt(MeaRules.boneBound(e.getLootingLevel()));
+        e.getDrops().removeIf(d -> d.getItem().is(Items.BONE));
+        if (bones > 0) {
+            e.getDrops().add(new net.minecraft.world.entity.item.ItemEntity(sk.level(), sk.getX(), sk.getY(), sk.getZ(), new ItemStack(Items.BONE, bones)));
+        }
+    }
+
     /** Runs before Nightmare Mode's join handler, so Nightmare's numbers win where both are on. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onJoin(EntityJoinLevelEvent e) {

@@ -24,6 +24,8 @@ public class BeaconBeamRenderer implements BlockEntityRenderer<BtcfBeaconBlockEn
             case ENDER_ANTENNA -> new float[]{0.6F, 0.2F, 0.9F};
             case SPAWN_ANCHOR -> new float[]{0.9F, 0.9F, 0.95F};
             case COMPANION -> new float[]{0.8F, 0.8F, 0.8F};
+            case STRENGTH -> new float[]{0.8F, 0.1F, 0.1F};
+            case SPEED -> new float[]{0.4F, 0.9F, 1.0F};
             case JUNGLE_REPEL -> new float[]{0.5F, 0.9F, 0.3F};
             default -> new float[]{1.0F, 1.0F, 1.0F};
         };

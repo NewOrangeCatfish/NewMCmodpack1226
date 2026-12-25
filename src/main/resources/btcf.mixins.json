@@ -59,6 +59,8 @@
     "InventoryMenuMixin"
   ],
   "client": [
+    "PotionParticlesMixin",
+    "MouseHandlerMixin",
     "CreativeModeInventoryScreenMixin",
     "InventoryScreenGuideMixin",
     "RecipeBookComponentAccessor",

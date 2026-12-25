@@ -67,12 +67,50 @@ public final class NightmareEvents {
         NightmareState.refresh(server);
         applyCap(NightmareState.stage());
         setGoldenAppleStack(MobScaling.GOLDEN_APPLE_STACK);
+        applyStackSizes(NightmareState.stage() == NightmareStage.POST_DRAGON);
     }
 
     /** Golden apples stack to 1 while a Nightmare world runs, 64 again when the server stops. */
     @SubscribeEvent
     public static void onServerStopped(net.minecraftforge.event.server.ServerStoppedEvent e) {
         setGoldenAppleStack(64);
+        restoreStackSizes();
+    }
+
+    /** The stack size every item had before Nightmare Mode changed it, so it can be put back (the game keeps its items between worlds). */
+    private static final java.util.Map<net.minecraft.world.item.Item, Integer> ORIGINAL_STACKS = new java.util.HashMap<>();
+
+    /**
+     * Nightmare Mode food and potion stacks (NMUtils.setItemStackSizes, MIT): food 16 before the Dragon, 32 after; potions half of that.
+     * Only items of this mod and of the game itself are touched, other mods' food keeps its size. Clients on a remote server keep the
+     * normal sizes (the game reads them from the item), the server decides what fits.
+     */
+    public static void applyStackSizes(boolean dragonDefeated) {
+        int food = MobScaling.foodStack(dragonDefeated);
+        for (net.minecraft.world.item.Item item : net.minecraftforge.registries.ForgeRegistries.ITEMS) {
+            net.minecraft.resources.ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(item);
+            if (id == null || !(id.getNamespace().equals("minecraft") || id.getNamespace().equals(io.github.neworangecatfish.btcf.BtcfInfo.MOD_ID))) {
+                continue;
+            }
+            if (item == net.minecraft.world.item.Items.GOLDEN_APPLE || item == net.minecraft.world.item.Items.ENCHANTED_GOLDEN_APPLE) {
+                continue; // golden apples have their own rule (stack of one), see setGoldenAppleStack
+            }
+            boolean potion = item == net.minecraft.world.item.Items.POTION;
+            Integer original = ORIGINAL_STACKS.get(item);
+            int current = original != null ? original : item.getMaxStackSize();
+            if (potion || (item.isEdible() && MobScaling.foodStackApplies(current))) {
+                ORIGINAL_STACKS.putIfAbsent(item, current);
+                ((io.github.neworangecatfish.btcf.mixin.ItemAccessor) item).btcf$setMaxStackSize(potion ? MobScaling.potionStack(dragonDefeated) : food);
+            }
+        }
+    }
+
+    /** Puts every stack size Nightmare Mode changed back. */
+    public static void restoreStackSizes() {
+        for (var entry : ORIGINAL_STACKS.entrySet()) {
+            ((io.github.neworangecatfish.btcf.mixin.ItemAccessor) entry.getKey()).btcf$setMaxStackSize(entry.getValue());
+        }
+        ORIGINAL_STACKS.clear();
     }
 
     public static void setGoldenAppleStack(int size) {
@@ -138,6 +176,18 @@ public final class NightmareEvents {
         }
     }
 
+    /** Before the hardmode a huge brown mushroom cap gives nothing (it still breaks): the brown mushroom is a hardmode item. */
+    @SubscribeEvent
+    public static void brownCapBroken(net.minecraftforge.event.level.BlockEvent.BreakEvent e) {
+        if (!NightmareState.enabled() || !(e.getLevel() instanceof ServerLevel level) || e.getPlayer().isCreative()
+                || !e.getState().is(net.minecraft.world.level.block.Blocks.BROWN_MUSHROOM_BLOCK)
+                || NightmareRules.brownCapDrops(NightmareState.stage())) {
+            return;
+        }
+        e.setCanceled(true);
+        level.destroyBlock(e.getPos(), false, e.getPlayer());
+    }
+
     public static boolean giveStartKit(net.minecraft.world.entity.player.Player player) {
         var data = player.getPersistentData();
         if (data.getBoolean("btcf_nm_kit")) {
@@ -150,6 +200,8 @@ public final class NightmareEvents {
             give(player, "btcf:tangled_web", 1);
             give(player, "btcf:loose_dirt_slab", 16);
             give(player, "btcf:stone", 8);
+            // 6 shanks of food: Nightmare Mode FoodStatsMixin starts a Perfect Start player at 36 of 60 food points (vanilla scale 12)
+            player.getFoodData().setFoodLevel(NightmareRules.PERFECT_START_FOOD_POINTS / 3);
         }
         if (NightmareToggles.cancer()) {
             give(player, "btcf:bedroll", 64);
@@ -301,6 +353,7 @@ public final class NightmareEvents {
         endGraceIfDue(e.getServer());
         if (NightmareState.refresh(e.getServer())) {
             applyCap(NightmareState.stage());
+            applyStackSizes(NightmareState.stage() == NightmareStage.POST_DRAGON);
         }
     }
 

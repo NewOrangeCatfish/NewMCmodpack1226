@@ -35,6 +35,8 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue SHOW_STATUS_WORDS;
     private static final ForgeConfigSpec.BooleanValue SHOW_DATE_TIMER;
     private static final ForgeConfigSpec.BooleanValue SHOW_REAL_TIMER;
+    private static final ForgeConfigSpec.BooleanValue SHOW_CONFIG_ON_HUD;
+    private static final ForgeConfigSpec.BooleanValue POTION_PARTICLES;
     private static final ForgeConfigSpec.BooleanValue FULL_BRIGHT;
     private static final ForgeConfigSpec.BooleanValue CLASSIC_TITLE_SCREEN;
     private static final ForgeConfigSpec.BooleanValue ADVANCEMENTS_BTW_TABS_ONLY;
@@ -110,6 +112,10 @@ public final class BtcfConfig {
                 .define("show-date-timer", true);
         SHOW_REAL_TIMER = cl.comment("Also show the real time played (days:hours:minutes:seconds) under the date.")
                 .define("show-real-timer", false);
+        SHOW_CONFIG_ON_HUD = cl.comment("Nightmare Mode quality of life Config on HUD: a line of short letters above the hotbar for the challenge modes the server runs (BM Bloodmare, TE Total Eclipse, EM Evolved Mobs, BS Buffed Squids, MM Magic Monsters, NITE, NS No Skybases, UM Unkillable Mobs, MV More Variants, CM Cancer Mode, DSN Dark Stormy Night, RT Real Time, HM Horde Mode, NoHit).")
+                .define("show-config-on-hud", true);
+        POTION_PARTICLES = cl.comment("Nightmare Mode quality of life Potion Particles: false hides the swirling particles that potion effects put around living things (yours and others').")
+                .define("potion-particles", true);
         CANCER_WARPED_RENDERING = cl.comment("Nightmare Mode Cancer Mode: mobs and players are drawn bent, flipped and wobbling for a few seconds at a time (the add-on's AprilFoolsWarpedRendering). Only does something while the server runs Cancer Mode.")
                 .define("cancer-warped-rendering", true);
         MOT_UP_SPEED = cl.comment("Master of Time: the world speed the speed up key sets (default key G), as a multiplier of normal (1.01 to 250). Also set with /tickkeys up <value>.")
@@ -249,6 +255,8 @@ public final class BtcfConfig {
     public static boolean classicTitleScreen() { return read(CLASSIC_TITLE_SCREEN, () -> true); }
     public static boolean advancementsBtwTabsOnly() { return read(ADVANCEMENTS_BTW_TABS_ONLY, () -> true); }
     public static boolean showRealTimer() { return read(SHOW_REAL_TIMER, () -> false); }
+    public static boolean showConfigOnHud() { return read(SHOW_CONFIG_ON_HUD, () -> true); }
+    public static boolean potionParticles() { return read(POTION_PARTICLES, () -> true); }
     public static int enableHardcorePlayerNames() { return read(ENABLE_HARDCORE_PLAYER_NAMES, () -> 2); }
     public static boolean initialSpawnIsHardcore() { return read(INITIAL_SPAWN_IS_HARDCORE, () -> false); }
     public static int hardmodeWarningDays() { return read(HARDMODE_WARNING_DAYS, () -> 3); }

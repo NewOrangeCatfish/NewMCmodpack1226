@@ -61,6 +61,7 @@ public final class NightmareItems {
 
     public static final RegistryObject<Item> BANDAGE = ITEMS.register("nm_bandage", () -> new BandageItem(new Item.Properties()));
     public static final RegistryObject<Item> CRIMSON_BOTTLE = ITEMS.register("nm_crimson_bottle", () -> new CrimsonBottleItem(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> KNITTING_NEEDLES = ITEMS.register("nm_knitting_needles", () -> new KnittingNeedlesItem(new Item.Properties()));
     public static final RegistryObject<Item> BLOOD_STAR = ITEMS.register("nm_star_of_the_blood_god", () -> new Item(new Item.Properties().fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)));
 
     /** Blood tools (Nightmare Mode: emerald class, 1200 uses; diamond-class speed and damage here). */
@@ -112,6 +113,9 @@ public final class NightmareItems {
             event.accept(BLOOD_LEGGINGS);
             event.accept(BLOOD_BOOTS);
             event.accept(BANDAGE);
+        }
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(KNITTING_NEEDLES);
         }
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(CRIMSON_BOTTLE);

@@ -52,6 +52,9 @@ public final class MeaRules {
         return s * s;
     }
 
+    /** M.E.A. SwellGoal: squared distance (4 blocks) from which a creeper behind a wall starts its fuse, 3 blocks (9) when it sees its target. */
+    public static final double CREEPER_START_RANGE_SQ_BEHIND_WALL = 16.0D;
+
     /** Creeper fuse in ticks: 25 (1.25 s), 20 after the first Nether portal (vanilla 30). */
     public static int creeperFuse(int level) {
         return level > 0 ? 20 : 25;
@@ -89,6 +92,11 @@ public final class MeaRules {
     /** Uses left on a new skeleton's bow: 2 plus a roll of 0 to 4 (level 0), 0 to 8 (1) or 0 to 14 (2 and up). */
     public static int bowUsesBound(int level) {
         return level > 1 ? 15 : level > 0 ? 9 : 5;
+    }
+
+    /** Bones a skeleton drops: a roll of 0 to 1 plus one more per level of Looting (vanilla gives 0 to 2). {@code roll} is below {@link #boneBound}. */
+    public static int boneBound(int looting) {
+        return 2 + Math.max(0, looting);
     }
 
     /** One skeleton in 8 gets a melee weapon: a stone axe 1 in 4, else a bone club. */

@@ -1,0 +1,309 @@
+package io.github.neworangecatfish.btcf.gametest;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.endgame.beacon.BeaconKind;
+import io.github.neworangecatfish.btcf.nightmare.KnittingNeedlesItem;
+import io.github.neworangecatfish.btcf.nightmare.NightmareBlocks;
+import io.github.neworangecatfish.btcf.nightmare.NightmareDamage;
+import io.github.neworangecatfish.btcf.nightmare.NightmareItems;
+import io.github.neworangecatfish.btcf.nightmare.NightmareState;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.TransientCraftingContainer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Nightmare items, blocks and rules added in the "finish items, world and M.E.A." pass: Iron Knitting Needles, Road, Asphalt, the
+ * Asphalt layer, the Blood Ingot and Refined Diamond blocks as beacon bases, hunger drain by damage source, the armour ignoring saw.
+ * Every test has its own batch (the default batch is crowded and new tests shift its timing).
+ */
+@GameTestHolder(BtcfInfo.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class NightmareItemsMeaGameTests {
+    private static TransientCraftingContainer grid(ItemStack... stacks) {
+        var g = new TransientCraftingContainer(new AbstractContainerMenu(null, 0) {
+            @Override
+            public ItemStack quickMoveStack(Player p, int i) {
+                return ItemStack.EMPTY;
+            }
+
+            @Override
+            public boolean stillValid(Player p) {
+                return true;
+            }
+        }, 3, 3);
+        for (int i = 0; i < stacks.length; i++) {
+            g.setItem(i, stacks[i]);
+        }
+        return g;
+    }
+
+    @GameTest(template = "empty", batch = "nmNeedlesCraft")
+    public static void needlesLoseOneUseAndBreakOnTheLast(GameTestHelper h) {
+        ItemStack needles = new ItemStack(NightmareItems.KNITTING_NEEDLES.get());
+        h.assertTrue(needles.getMaxDamage() == KnittingNeedlesItem.USES && needles.getMaxStackSize() == 1, "64 uses, stack of one");
+        ItemStack web = new ItemStack(io.github.neworangecatfish.btcf.registry.BtcfItems.get("tangled_web"));
+        var g = grid(needles, web);
+        var recipe = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, g, h.getLevel());
+        h.assertTrue(recipe.isPresent(), "needles + tangled web has a recipe");
+        h.assertTrue(recipe.get().assemble(g, h.getLevel().registryAccess()).is(Items.STRING), "it gives string");
+        var left = recipe.get().getRemainingItems(g);
+        h.assertTrue(left.get(0).is(NightmareItems.KNITTING_NEEDLES.get()) && left.get(0).getDamageValue() == 1, "needles come back with 1 damage, got " + left.get(0));
+        h.assertTrue(left.get(1).isEmpty(), "the web is used up");
+        ItemStack worn = new ItemStack(NightmareItems.KNITTING_NEEDLES.get());
+        worn.setDamageValue(KnittingNeedlesItem.USES - 1);
+        h.assertTrue(worn.getItem().getCraftingRemainingItem(worn).isEmpty(), "the last use breaks them");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmNeedlesWool")
+    public static void needlesKnitWoolAndWeaveWicker(GameTestHelper h) {
+        ItemStack needles = new ItemStack(NightmareItems.KNITTING_NEEDLES.get());
+        ItemStack piece = new ItemStack(io.github.neworangecatfish.btcf.registry.BtcfItems.get("red_wool_piece"), 1);
+        var g = grid(needles, piece, piece.copy());
+        var r = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, g, h.getLevel());
+        h.assertTrue(r.isPresent() && r.get().assemble(g, h.getLevel().registryAccess()).is(io.github.neworangecatfish.btcf.registry.BtcfItems.get("red_knit_wool")), "needles + 2 red wool pieces = red knit wool");
+        var cane = new ItemStack(Items.SUGAR_CANE);
+        var g2 = grid(needles, cane, cane.copy(), cane.copy(), cane.copy());
+        var r2 = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, g2, h.getLevel());
+        h.assertTrue(r2.isPresent() && r2.get().assemble(g2, h.getLevel().registryAccess()).is(io.github.neworangecatfish.btcf.registry.BtcfItems.get("legacy_wicker_pane")), "needles + 4 sugar cane = wicker pane");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmRoadRecipes")
+    public static void roadAsphaltAndLayerRecipesWork(GameTestHelper h) {
+        var rm = h.getLevel().getRecipeManager();
+        var gravel = new ItemStack(Items.GRAVEL);
+        var loose = new ItemStack(io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("loose_cobblestone"));
+        var g = grid(gravel, loose, ItemStack.EMPTY, loose.copy(), gravel.copy());
+        var r = rm.getRecipeFor(RecipeType.CRAFTING, g, h.getLevel());
+        ItemStack out = r.map(x -> x.assemble(g, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+        h.assertTrue(out.is(NightmareBlocks.ROAD_ITEM.get()) && out.getCount() == 2, "gravel and loose cobblestone make 2 road, got " + out);
+        var road = new ItemStack(NightmareBlocks.ROAD_ITEM.get());
+        var urn = new ItemStack(io.github.neworangecatfish.btcf.registry.BtcfItems.get("soul_urn"));
+        var g2 = grid(road, road.copy(), road.copy(), road.copy(), urn, road.copy(), road.copy(), road.copy(), road.copy());
+        ItemStack out2 = rm.getRecipeFor(RecipeType.CRAFTING, g2, h.getLevel()).map(x -> x.assemble(g2, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+        h.assertTrue(out2.is(NightmareBlocks.ASPHALT_ITEM.get()) && out2.getCount() == 8, "8 road round a soul urn make 8 asphalt, got " + out2);
+        var asphalt = new ItemStack(NightmareBlocks.ASPHALT_ITEM.get());
+        var g3 = grid(asphalt, asphalt.copy(), asphalt.copy());
+        ItemStack out3 = rm.getRecipeFor(RecipeType.CRAFTING, g3, h.getLevel()).map(x -> x.assemble(g3, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+        h.assertTrue(out3.is(NightmareBlocks.ASPHALT_LAYER_ITEM.get()) && out3.getCount() == 6, "3 asphalt make 6 layers, got " + out3);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmRoadFalls")
+    public static void roadFallsLikeGravelAndWalksFaster(GameTestHelper h) {
+        h.assertTrue(NightmareBlocks.ROAD.get().getSpeedFactor() == 1.5F, "road speed 1.5");
+        h.assertTrue(NightmareBlocks.ASPHALT.get().getSpeedFactor() == 1.85F, "asphalt speed 1.85");
+        h.assertTrue(NightmareBlocks.ASPHALT_LAYER.get().getSpeedFactor() == 1.85F, "layer speed 1.85");
+        BlockPos high = new BlockPos(2, 5, 2);
+        h.setBlock(high, NightmareBlocks.ROAD.get().defaultBlockState());
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(h.getBlockState(high).isAir(), "the road block left its spot");
+            h.assertTrue(h.getBlockState(new BlockPos(2, 1, 2)).is(NightmareBlocks.ROAD.get())
+                    || h.getBlockState(new BlockPos(2, 2, 2)).is(NightmareBlocks.ROAD.get()) || h.getBlockState(new BlockPos(2, 0, 2)).is(NightmareBlocks.ROAD.get()),
+                    "it landed below");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", batch = "nmLayerNeedsSupport")
+    public static void asphaltLayerBreaksWithoutSupport(GameTestHelper h) {
+        BlockPos base = new BlockPos(2, 3, 2);
+        BlockPos layer = base.above();
+        h.setBlock(base, Blocks.STONE.defaultBlockState());
+        h.setBlock(layer, NightmareBlocks.ASPHALT_LAYER.get().defaultBlockState());
+        h.assertTrue(h.getBlockState(layer).is(NightmareBlocks.ASPHALT_LAYER.get()), "the layer stands on stone");
+        h.setBlock(base, Blocks.AIR.defaultBlockState());
+        h.runAfterDelay(3, () -> {
+            h.assertTrue(h.getBlockState(layer).isAir(), "the layer goes when the block under it goes");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", batch = "nmBeaconBases")
+    public static void bloodAndDiamondBlocksAreBeaconBases(GameTestHelper h) {
+        h.assertTrue(NightmareBlocks.BLOOD_INGOT_BLOCK.get().defaultBlockState().is(BeaconKind.STRENGTH.baseTag), "blood ingot block = strength beacon");
+        h.assertTrue(NightmareBlocks.REFINED_DIAMOND_BLOCK.get().defaultBlockState().is(BeaconKind.SPEED.baseTag), "refined diamond block = speed beacon");
+        var recipes = h.getLevel().getRecipeManager();
+        var ingot = new ItemStack(NightmareItems.BLOOD_INGOT.get());
+        var g = grid(ingot, ingot.copy(), ingot.copy(), ingot.copy(), ingot.copy(), ingot.copy(), ingot.copy(), ingot.copy(), ingot.copy());
+        ItemStack out = recipes.getRecipeFor(RecipeType.CRAFTING, g, h.getLevel()).map(x -> x.assemble(g, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+        h.assertTrue(out.is(NightmareBlocks.BLOOD_INGOT_BLOCK_ITEM.get()), "9 blood ingots make the block, got " + out);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmHungerDrain")
+    public static void damageSourcesDrainTheHungerBarAsInTheSource(GameTestHelper h) {
+        Player p = h.makeMockPlayer();
+        p.getAbilities().invulnerable = false;
+        var src = h.getLevel().damageSources();
+        p.getFoodData().setExhaustion(0f);
+        NightmareDamage.applyDrain(p, src.fall());
+        h.assertTrue(Math.abs(p.getFoodData().getExhaustionLevel() - 0.1F) < 1e-4, "fall drains 0.1, got " + p.getFoodData().getExhaustionLevel());
+        p.getFoodData().setExhaustion(0f);
+        NightmareDamage.applyDrain(p, src.generic());
+        h.assertTrue(Math.abs(p.getFoodData().getExhaustionLevel() - 0.2F) < 1e-4, "generic drains 0.2, got " + p.getFoodData().getExhaustionLevel());
+        p.getFoodData().setExhaustion(0f);
+        NightmareDamage.applyDrain(p, src.onFire());
+        h.assertTrue(Math.abs(p.getFoodData().getExhaustionLevel() - 0.02F) < 1e-4, "fire drains 0.02, got " + p.getFoodData().getExhaustionLevel());
+        p.getFoodData().setExhaustion(0f);
+        NightmareDamage.applyDrain(p, io.github.neworangecatfish.btcf.player.PlayerRules.gloomSource(h.getLevel()));
+        h.assertTrue(Math.abs(p.getFoodData().getExhaustionLevel() - 0.3F) < 1e-4, "gloom drains 0.3, got " + p.getFoodData().getExhaustionLevel());
+        p.getFoodData().setExhaustion(0f);
+        DamageSource saw = NightmareDamage.sawSource(h.getLevel(), io.github.neworangecatfish.btcf.machine.MachineTags.SAW_DAMAGE);
+        NightmareDamage.applyDrain(p, saw);
+        float total = p.getFoodData().getExhaustionLevel() + saw.getFoodExhaustion(); // the game adds the type's own 0.1 by itself
+        h.assertTrue(Math.abs(total - 0.5F) < 1e-4, "saw drains 0.5 in all, got " + total);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmSawArmour")
+    public static void sawIgnoresArmourOnlyWhileNightmareIsOn(GameTestHelper h) {
+        NightmareState.forceEnabled(true);
+        try {
+            DamageSource on = NightmareDamage.sawSource(h.getLevel(), io.github.neworangecatfish.btcf.machine.MachineTags.SAW_DAMAGE);
+            h.assertTrue(on.is(DamageTypeTags.BYPASSES_ARMOR), "Nightmare saw ignores armour");
+            DamageSource chop = NightmareDamage.sawSource(h.getLevel(), io.github.neworangecatfish.btcf.machine.MachineTags.CHOPPING_BLOCK_DAMAGE);
+            h.assertTrue(!chop.is(DamageTypeTags.BYPASSES_ARMOR), "the chopping block source is left alone");
+        } finally {
+            NightmareState.forceEnabled(null);
+        }
+        NightmareState.forceEnabled(false);
+        try {
+            DamageSource off = NightmareDamage.sawSource(h.getLevel(), io.github.neworangecatfish.btcf.machine.MachineTags.SAW_DAMAGE);
+            h.assertTrue(!off.is(DamageTypeTags.BYPASSES_ARMOR), "plain BTW saw respects armour");
+        } finally {
+            NightmareState.forceEnabled(null);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmCementTick")
+    public static void cementTicksTwiceAsFastInNightmare(GameTestHelper h) {
+        NightmareState.forceEnabled(true);
+        try {
+            h.assertTrue(io.github.neworangecatfish.btcf.cement.CementBlock.tickRate() == 10, "Nightmare cement ticks every 10");
+            NightmareState.forceEnabled(false);
+            h.assertTrue(io.github.neworangecatfish.btcf.cement.CementBlock.tickRate() == 20, "BTW cement ticks every 20");
+        } finally {
+            NightmareState.forceEnabled(null);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmStackSizes")
+    public static void foodAndPotionStacksFollowTheDragon(GameTestHelper h) {
+        int bread = Items.BREAD.getMaxStackSize();
+        int golden = Items.GOLDEN_APPLE.getMaxStackSize();
+        int potion = Items.POTION.getMaxStackSize();
+        try {
+            io.github.neworangecatfish.btcf.nightmare.NightmareEvents.applyStackSizes(false);
+            h.assertTrue(Items.BREAD.getMaxStackSize() == 16 && Items.POTION.getMaxStackSize() == 8, "before the Dragon: food 16, potions 8");
+            io.github.neworangecatfish.btcf.nightmare.NightmareEvents.applyStackSizes(true);
+            h.assertTrue(Items.BREAD.getMaxStackSize() == 32 && Items.POTION.getMaxStackSize() == 16, "after the Dragon: food 32, potions 16");
+            h.assertTrue(Items.GOLDEN_APPLE.getMaxStackSize() == golden, "golden apples keep their own rule");
+            h.assertTrue(Items.COBBLESTONE.getMaxStackSize() == 64, "blocks are untouched");
+        } finally {
+            io.github.neworangecatfish.btcf.nightmare.NightmareEvents.restoreStackSizes();
+        }
+        h.assertTrue(Items.BREAD.getMaxStackSize() == bread && Items.POTION.getMaxStackSize() == potion, "sizes are restored");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmPerfectFood")
+    public static void perfectStartBeginsWithSixShanks(GameTestHelper h) {
+        Player p = h.makeMockPlayer();
+        NightmareState.forceQol(true, false, null);
+        try {
+            h.assertTrue(io.github.neworangecatfish.btcf.nightmare.NightmareEvents.giveStartKit(p), "the kit is given once");
+        } finally {
+            NightmareState.forceQol(null, null, null);
+        }
+        h.assertTrue(p.getFoodData().getFoodLevel() == 12, "food level 12, got " + p.getFoodData().getFoodLevel());
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmBrownCap")
+    public static void brownMushroomCapsDropNothingBeforeHardmode(GameTestHelper h) {
+        BlockPos pos = new BlockPos(2, 3, 2);
+        h.setBlock(pos, Blocks.BROWN_MUSHROOM_BLOCK);
+        var level = h.getLevel();
+        var player = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(level);
+        var stageBefore = NightmareState.stage();
+        boolean blood = NightmareState.bloodMoon();
+        boolean eclipse = NightmareState.eclipse();
+        boolean hell = NightmareState.hell();
+        NightmareState.forceEnabled(true);
+        try {
+            NightmareState.force(io.github.neworangecatfish.btcf.core.nightmare.NightmareStage.HARDMODE, false, false);
+            var later = new net.minecraftforge.event.level.BlockEvent.BreakEvent(level, h.absolutePos(pos), level.getBlockState(h.absolutePos(pos)), player);
+            io.github.neworangecatfish.btcf.nightmare.NightmareEvents.brownCapBroken(later);
+            h.assertTrue(!later.isCanceled(), "in the hardmode the cap breaks as usual");
+            NightmareState.force(io.github.neworangecatfish.btcf.core.nightmare.NightmareStage.PRE_HARDMODE, false, false);
+            var early = new net.minecraftforge.event.level.BlockEvent.BreakEvent(level, h.absolutePos(pos), level.getBlockState(h.absolutePos(pos)), player);
+            io.github.neworangecatfish.btcf.nightmare.NightmareEvents.brownCapBroken(early);
+            h.assertTrue(early.isCanceled(), "before the hardmode the vanilla break is replaced");
+        } finally {
+            NightmareState.force(stageBefore, blood, eclipse);
+            NightmareState.forceHell(hell);
+            NightmareState.forceEnabled(null);
+        }
+        h.assertBlockPresent(Blocks.AIR, pos);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "meaBones")
+    public static void meaSkeletonsDropFewerBones(GameTestHelper h) {
+        var sk = net.minecraft.world.entity.EntityType.SKELETON.create(h.getLevel());
+        h.assertTrue(sk != null, "skeleton");
+        io.github.neworangecatfish.btcf.mea.MeaState.forceEnabled(true);
+        try {
+            for (int i = 0; i < 40; i++) {
+                java.util.List<net.minecraft.world.entity.item.ItemEntity> drops = new java.util.ArrayList<>();
+                drops.add(new net.minecraft.world.entity.item.ItemEntity(h.getLevel(), 0, 0, 0, new ItemStack(Items.BONE, 2)));
+                drops.add(new net.minecraft.world.entity.item.ItemEntity(h.getLevel(), 0, 0, 0, new ItemStack(Items.ARROW, 2)));
+                var e = new net.minecraftforge.event.entity.living.LivingDropsEvent(sk, h.getLevel().damageSources().generic(), drops, 0, true);
+                io.github.neworangecatfish.btcf.mea.MeaEvents.fewerBones(e);
+                int bones = e.getDrops().stream().filter(d -> d.getItem().is(Items.BONE)).mapToInt(d -> d.getItem().getCount()).sum();
+                h.assertTrue(bones <= 1, "without Looting 0 or 1 bone, got " + bones);
+                h.assertTrue(e.getDrops().stream().anyMatch(d -> d.getItem().is(Items.ARROW)), "arrows stay");
+            }
+        } finally {
+            io.github.neworangecatfish.btcf.mea.MeaState.forceEnabled(null);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmModeMask")
+    public static void theHudModeMaskFollowsTheConfig(GameTestHelper h) {
+        io.github.neworangecatfish.btcf.mea.MeaState.forceEnabled(false);
+        NightmareState.forceEnabled(true);
+        NightmareState.forceChallenges2(false, true);
+        try {
+            int on = io.github.neworangecatfish.btcf.nightmare.NightmareToggles.modeMask();
+            h.assertTrue((on & io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.NO_HIT) != 0, "NoHit is in the mask");
+            h.assertTrue((on & io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.MEA) == 0, "no M.E.A. bit while M.E.A. is off");
+            NightmareState.forceEnabled(false);
+            io.github.neworangecatfish.btcf.mea.MeaState.forceEnabled(true);
+            int mea = io.github.neworangecatfish.btcf.nightmare.NightmareToggles.modeMask();
+            h.assertTrue(mea == io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.MEA, "only the M.E.A. bit with Nightmare off, got " + mea);
+        } finally {
+            NightmareState.forceChallenges2(null, null);
+            NightmareState.forceEnabled(null);
+            io.github.neworangecatfish.btcf.mea.MeaState.forceEnabled(null);
+        }
+        h.succeed();
+    }
+}

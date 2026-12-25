@@ -34,6 +34,7 @@ public final class StatusHud {
     private static volatile int stage;
     private static volatile boolean bloodMoon;
     private static volatile int hardmodeDays;
+    private static volatile int modes;
 
     /** Whether the server this client is on runs Nightmare Mode (synced by the HUD packet, so it works on remote servers). */
     public static boolean nightmareOn() {
@@ -53,6 +54,15 @@ public final class StatusHud {
     /** Days left before the hardmode begins (0 when none), synced by the HUD packet. */
     public static void setHardmodeDays(int days) {
         hardmodeDays = days;
+    }
+
+    /** The challenge modes the server runs (bits of ModeFlags), synced by the HUD packet; 0 when Nightmare Mode is off. */
+    public static boolean meaOn() {
+        return (modes & io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.MEA) != 0;
+    }
+
+    public static void setModes(int mask) {
+        modes = mask;
     }
 
     public static void setNightmare(boolean on, int st, boolean blood) {
@@ -101,6 +111,9 @@ public final class StatusHud {
                 redLines++;
             }
             lines.addAll(date);
+        }
+        if (BtcfConfig.showConfigOnHud() && io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.challengeBits(modes) != 0) {
+            lines.add(io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.text(modes));
         }
         if (BtcfConfig.showStatusWords()) {
             BtcfPlayerData d = BtcfPlayerData.get(player);

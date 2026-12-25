@@ -262,6 +262,11 @@
     "btcf:white_stone_wall",
     "btcf:yellow_candle",
     "btcf:mossy_white_cobble_wall",
-    "btcf:urn_block"
+    "btcf:urn_block",
+  "btcf:nm_road",
+  "btcf:nm_asphalt",
+  "btcf:nm_asphalt_layer",
+  "btcf:nm_blood_ingot_block",
+  "btcf:nm_refined_diamond_block"
   ]
 }
