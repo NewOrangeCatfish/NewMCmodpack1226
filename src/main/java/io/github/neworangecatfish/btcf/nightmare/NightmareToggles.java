@@ -68,6 +68,8 @@ public final class NightmareToggles {
         m |= realTime() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.REAL_TIME : 0;
         m |= NightmareState.noHit() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.NO_HIT : 0;
         m |= horde() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.HORDE_MODE : 0;
+        m |= RandomEvents.is(io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.Event.SLIME_RAIN)
+                ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.SLIME_RAIN : 0;
         return m;
     }
 

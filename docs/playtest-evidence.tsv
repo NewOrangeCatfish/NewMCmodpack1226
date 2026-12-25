@@ -356,7 +356,7 @@ nightmare	nm009	done	zombieAndSkeletonScaleWithTheStage,creeperSpiderPigmanScale
 nightmare	nm010	done	aMobWithAToolReachesFurther,swordsReachFurther	
 nightmare	nm011	done	experienceGrowsAndEnchantingGetsCheaper,monstersGiveMoreXpWithTheStage	
 nightmare	nm012	done	damageSourcesDrainTheHungerBarAsInTheSource,sawIgnoresArmourOnlyWhileNightmareIsOn	
-nightmare	nm013	wip		Slime Rain, Jelly Slimes, Great Harvest and Spider Rain are tested; Tree Harvest has nothing to port; only the green rain look during Slime Rain is missing
+nightmare	nm013	needs-playtest		Slime Rain, Jelly Slimes, Great Harvest and Spider Rain are tested; Tree Harvest has nothing to port; the green rain was seen in a real client
 nightmare	nm014	done	theCrimsonBottleWaitsForEveryOnlinePlayer	
 nightmare	nm015	done	bloodMoonMobsGiveMoreExperience,bloodMoonSpawnsInTorchlightAndOnGlass,bloodMoonClearsMonstersNobodyIsNear,bloodMoonBringsRain,bloodMoonZombieBreaksStoneFast	
 nightmare	nm016	needs-playtest		After the Nether, drink a Crimson Bottle: the screen tints red on the Blood Moon and the next-moon helper shows.
@@ -426,7 +426,7 @@ nightmare	nm080	done	buffedSquidsAlwaysSwim,squidHealthFollowsTheStage
 nightmare	nm081	done	niteSizesFoodAndHealthFromTheLevel,niteExhaustionIsPaidInProportionToThePool,niteMakesRawFoodSafe,niteMobsGrowWithWorldTime	With NITE on, look at the hunger and health bars.
 nightmare	nm082	done	darkStormyNightKeepsAThunderstormUp,theSkyStaysDryEarlyInANightmareWorldWithoutCheats,bricksDryUnderAStormAndDuringAnEclipse,cropsGrowInTheDarkUnderAStormAndInRealTime,aNewNightmareWorldStartsAtNightWhenTheServerStarts	With Dark Stormy Night on: it pours, and you hear no thunder.
 nightmare	nm083	done	noSkybasesLetsHangingWoodFall	
-nightmare	nm084	wip	cancerCraftsDamagedToolsAndAllowsMoreVariants,cancerShufflesTheHotbarWithoutLosingItems,cancerCreeperJumpsOntoAPlayerWhoLooksAway,cancerWitherLeavesWhenItHasNoTarget,cancerBreakExplosionDestroysBlocks,cancerWitherThinksOnlyWithAPlayerClose,cancerOceansHoldSomeLava,bottleOfTimeAndStew	the tested parts work; the corrupted terrain noise, the main menu logo and the world select buttons are not ported
+nightmare	nm084	needs-playtest	cancerCraftsDamagedToolsAndAllowsMoreVariants,cancerShufflesTheHotbarWithoutLosingItems,cancerCreeperJumpsOntoAPlayerWhoLooksAway,cancerWitherLeavesWhenItHasNoTarget,cancerBreakExplosionDestroysBlocks,cancerWitherThinksOnlyWithAPlayerClose,cancerOceansHoldSomeLava,bottleOfTimeAndStew,cancerModeCorruptsTheTerrainNoise,buffSquidsButtonCountsInCancerModeOnly	the rules are tested; terrain, title words and world list buttons were seen in a real client; needs a playtest
 nightmare	nm085	done	realTimeShortensTheCountdownAndStartsTheStages,realTimeSlowsTheClock,cropsGrowInTheDarkUnderAStormAndInRealTime	
 nightmare	nm086	done	totalEclipseCoversEveryDay	
 nightmare	nm087	done	bloodmareMakesAnOrdinaryNightABloodMoon	
