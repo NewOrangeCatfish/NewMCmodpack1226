@@ -7,7 +7,7 @@
  ],
  "key": {
   "#": {
-   "item": "btcf:iron_nugget"
+   "tag": "forge:nuggets/iron"
   },
   "X": {
    "item": "minecraft:string"

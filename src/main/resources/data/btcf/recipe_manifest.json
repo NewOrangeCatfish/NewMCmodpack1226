@@ -1210,8 +1210,7 @@
     },
     "btcf:crafting/shaped/0011_iron_chisel": {
      "items": [
-      "btcf:iron_chisel",
-      "btcf:iron_nugget"
+      "btcf:iron_chisel"
      ],
      "tags": []
     },
@@ -2426,21 +2425,17 @@
      "tags": []
     },
     "btcf:crafting/shaped/0177_rail": {
-     "items": [
-      "btcf:iron_nugget"
-     ],
+     "items": [],
      "tags": []
     },
     "btcf:crafting/shaped/0178_powered_rail": {
      "items": [
-      "btcf:iron_nugget",
       "btcf:redstone_latch"
      ],
      "tags": []
     },
     "btcf:crafting/shaped/0179_wooden_detector_rail": {
      "items": [
-      "btcf:iron_nugget",
       "btcf:wooden_detector_rail"
      ],
      "tags": [
@@ -2448,16 +2443,13 @@
      ]
     },
     "btcf:crafting/shaped/0180_detector_rail": {
-     "items": [
-      "btcf:iron_nugget"
-     ],
+     "items": [],
      "tags": [
       "btcf:pressure_plates/stone"
      ]
     },
     "btcf:crafting/shaped/0181_steel_detector_rail": {
      "items": [
-      "btcf:iron_nugget",
       "btcf:steel_detector_rail"
      ],
      "tags": [
@@ -2533,7 +2525,6 @@
     },
     "btcf:crafting/shaped/0191_iron_spike": {
      "items": [
-      "btcf:iron_nugget",
       "btcf:iron_spike"
      ],
      "tags": []
@@ -2572,8 +2563,7 @@
     },
     "btcf:crafting/shaped/0196_anchor": {
      "items": [
-      "btcf:anchor",
-      "btcf:iron_nugget"
+      "btcf:anchor"
      ],
      "tags": [
       "btcf:bricks/stone"
@@ -2735,7 +2725,6 @@
     },
     "btcf:crafting/shaped/0214_screw": {
      "items": [
-      "btcf:iron_nugget",
       "btcf:screw"
      ],
      "tags": []
@@ -3059,9 +3048,7 @@
      ]
     },
     "btcf:crafting/shaped/0263_compass": {
-     "items": [
-      "btcf:iron_nugget"
-     ],
+     "items": [],
      "tags": []
     },
     "btcf:crafting/shaped/0264_clock": {
@@ -3069,9 +3056,7 @@
      "tags": []
     },
     "btcf:crafting/shaped/0265_bucket": {
-     "items": [
-      "btcf:iron_nugget"
-     ],
+     "items": [],
      "tags": []
     },
     "btcf:crafting/shaped/0266_leather_helmet": {
@@ -3395,9 +3380,7 @@
      "tags": []
     },
     "btcf:crafting/shaped/0318_iron_ingot": {
-     "items": [
-      "btcf:iron_nugget"
-     ],
+     "items": [],
      "tags": []
     },
     "btcf:crafting/shaped/0319_soulforged_steel_ingot": {
@@ -6867,9 +6850,7 @@
      "tags": []
     },
     "btcf:crafting/shapeless/0282_flint_and_steel": {
-     "items": [
-      "btcf:iron_nugget"
-     ],
+     "items": [],
      "tags": []
     },
     "btcf:crafting/shapeless/0283_clay_ball": {
