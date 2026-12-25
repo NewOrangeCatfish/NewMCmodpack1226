@@ -80,7 +80,7 @@ public final class HellEvents {
 
     /**
      * Replaces a spawn with a zombified piglin, magma cube or ghast at the same place. Returns false (nothing spawned) when the Hell ghast
-     * would sit in liquid or close to a player; the natural mob then stays.
+     * would sit in liquid, inside blocks or close to a player; the natural mob then stays.
      */
     public static boolean swap(ServerLevel level, Mob original, HellRules.Replacement what) {
         double x = original.getX();
@@ -107,6 +107,9 @@ public final class HellEvents {
             boolean liquid = level.containsAnyLiquid(mob.getBoundingBox().inflate(8.0));
             if (liquid || level.getNearestPlayer(mob, 16.0) != null || !level.getWorldBorder().isWithinBounds(mob.blockPosition())) {
                 return false;
+            }
+            if (!level.noCollision(mob)) {
+                return false; // 60 blocks above a cave the spot is often solid rock: a ghast born there only suffocates
             }
         }
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(BlockPos.containing(x, y, z)), MobSpawnType.NATURAL, null, null);
