@@ -1,3 +1,15 @@
+../btcf_techtree_tinkers/data/btcf/advancements/getting_started/craft_stone_axe.json
+../btcf_techtree_tinkers/data/btcf/advancements/getting_started/craft_stone_hoe.json
+../btcf_techtree_tinkers/data/btcf/advancements/getting_started/craft_stone_pickaxe.json
+../btcf_techtree_tinkers/data/btcf/advancements/getting_started/craft_stone_shovel.json
+../btcf_techtree_tinkers/data/btcf/advancements/iron_age/craft_diamond_pickaxe.json
+../btcf_techtree_tinkers/data/btcf/advancements/iron_age/craft_iron_axe.json
+../btcf_techtree_tinkers/data/btcf/advancements/iron_age/craft_iron_hoe.json
+../btcf_techtree_tinkers/data/btcf/advancements/iron_age/craft_iron_pickaxe.json
+../btcf_techtree_tinkers/data/btcf/recipes/crafting/shaped/0020_stone_hoe.json
+../btcf_techtree_tinkers/data/btcf/recipes/crafting/shaped/0021_stone_pickaxe.json
+../btcf_techtree_tinkers/data/btcf/recipes/crafting/shaped/0022_stone_hoe.json
+../btcf_techtree_tinkers/data/btcf/recipes/crafting/shaped/0023_stone_pickaxe.json
 ../btcf_techtree_tinkers/data/btcf/recipes/crafting/shaped/0024_iron_hoe.json
 ../btcf_techtree_tinkers/data/btcf/recipes/crafting/shaped/0025_diamond_hoe.json
 ../btcf_techtree_tinkers/data/btcf/recipes/crafting/shaped/0026_golden_hoe.json
@@ -13,6 +25,11 @@
 ../btcf_techtree_tinkers/data/btcf/recipes/crafting/shaped/0294_golden_pickaxe.json
 ../btcf_techtree_tinkers/data/btcf/recipes/crafting/shaped/0295_golden_shovel.json
 ../btcf_techtree_tinkers/data/btcf/recipes/crafting/shaped/0296_golden_sword.json
+../btcf_techtree_tinkers/data/btcf/recipes/crafting/shapeless/0028_stone_axe.json
+../btcf_techtree_tinkers/data/btcf/recipes/crafting/shapeless/0029_stone_shovel.json
+../btcf_techtree_tinkers/data/btcf/recipes/crafting/shapeless/0030_stone_axe.json
+../btcf_techtree_tinkers/data/btcf/recipes/crafting/shapeless/0031_stone_shovel.json
+../btcf_techtree_tinkers/data/btcf_nightmare/advancements/iron_age/get_iron_sword.json
 ../btcf_techtree_tinkers/data/btcf_techtree/recipes/gravel_to_flint.json
 ../btcf_techtree_tinkers/data/minecraft/recipes/diamond_axe.json
 ../btcf_techtree_tinkers/data/minecraft/recipes/diamond_hoe.json

@@ -13,7 +13,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Silverfish;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -60,7 +59,7 @@ public class ObsidianFish extends Silverfish {
             if (held.isEmpty()) {
                 return false;
             }
-            if (!(held.getItem() instanceof PickaxeItem)) {
+            if (!io.github.neworangecatfish.btcf.item.ToolKinds.isPickaxe(held)) {
                 held.hurtAndBreak(8, p, pl -> pl.broadcastBreakEvent(EquipmentSlot.MAINHAND));
                 return false;
             }
@@ -91,7 +90,7 @@ public class ObsidianFish extends Silverfish {
         ItemStack held = p.getMainHandItem();
         boolean silk = net.minecraft.world.item.enchantment.EnchantmentHelper.getTagEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH, held) > 0
                 || net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH, held) > 0;
-        boolean strong = held.getItem() instanceof PickaxeItem pick && pick.getTier().getLevel() > 3;
+        boolean strong = io.github.neworangecatfish.btcf.item.ToolKinds.isPickaxe(held) && io.github.neworangecatfish.btcf.item.ToolKinds.level(held) > 3;
         if (p.isCreative() || silk || strong || level.random.nextInt(8) != 0) {
             return;
         }
