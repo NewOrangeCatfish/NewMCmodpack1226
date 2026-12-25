@@ -502,3 +502,5 @@ src/main/resources/assets/btcf/textures/block/nm_iron_ladder.png	MIT (this mod)	
 src/main/resources/assets/btcf/textures/item/nm_iron_fishing_rod.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
 src/main/resources/assets/btcf/textures/item/nm_iron_fishing_rod_cast.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
 src/main/resources/assets/btcf/textures/item/nm_dung_apple.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
+src/main/resources/assets/btcf/textures/block/steel_detector_rail_powered.png	CC BY 4.0	assets/btw/textures/blocks/steel_detector_rail_powered.png	none (file copied, folder renamed)
+src/main/resources/assets/btcf/textures/block/wooden_detector_rail_powered.png	CC BY 4.0	assets/btw/textures/blocks/wooden_detector_rail_powered.png	none (file copied, folder renamed)

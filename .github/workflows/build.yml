@@ -1,7 +1,7 @@
 name: build
 
-# Builds the mod, runs JUnit and the Forge GameTest server headless, uploads the jar as a workflow
-# artifact. No release, no publish, no secrets. Jars are never committed.
+# Builds the mod, runs JUnit and the Forge GameTest server headless, starts the client up to the title
+# screen, uploads the jar as a workflow artifact. No release, no publish, no secrets. Jars are never committed.
 on:
   pull_request:
   push:
@@ -57,10 +57,30 @@ jobs:
           python3 -I tools/gen_nightmare_advancements.py --check
 
       - name: Build and run JUnit tests
+        id: build
         run: ./gradlew build --no-daemon
 
       - name: Run GameTests headless (fails on 0 tests)
         run: tools/run_gametests.sh
+
+      # GameTests only start a server, so client-only code (mixins, screens) can crash at startup and still pass.
+      # This puts the built jar in a production Forge client on a virtual display and waits for the title screen.
+      # No account and no EULA. It runs even when the GameTests failed, so one run reports both.
+      - name: Start the game client with the built jar, up to the title screen
+        id: boot
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 10
+        run: |
+          sudo apt-get install -y xvfb libgl1-mesa-dri
+          python3 -I tools/client_shots/boot_check.py
+
+      - name: Upload the client log
+        if: ${{ !cancelled() && steps.boot.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-boot-log
+          path: build/client-boot/game.log
+          if-no-files-found: warn
 
       - name: Upload test reports
         if: always()
