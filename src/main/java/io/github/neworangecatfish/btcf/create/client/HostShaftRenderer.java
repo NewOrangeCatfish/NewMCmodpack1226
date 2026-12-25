@@ -23,8 +23,14 @@ import java.util.List;
  * block models are solid, so a shaft inside would never show). Used when Flywheel is off; {@link HostShaftVisual} does the same with Flywheel.
  */
 public class HostShaftRenderer<T extends KineticBlockEntity> extends KineticBlockEntityRenderer<T> {
-    /** 4x4x4 pixel stub on the south side of a block, textured with Create's shaft textures (models/block/shaft_stub.json). */
+    /** Shaft stub on the south side of a block, textured with Create's shaft textures (models/block/shaft_stub.json). */
     public static final PartialModel STUB = PartialModel.of(new ResourceLocation("btcf", "block/shaft_stub"));
+
+    /**
+     * Makes {@link #STUB} during mod loading. A partial model made later (when the first renderer is built) is never
+     * baked and draws as a full magenta and black cube.
+     */
+    static void init() {}
 
     public HostShaftRenderer(BlockEntityRendererProvider.Context context) {
         super(context);

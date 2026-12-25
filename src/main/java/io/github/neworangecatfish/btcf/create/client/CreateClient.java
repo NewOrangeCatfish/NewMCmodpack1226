@@ -23,6 +23,7 @@ public final class CreateClient {
     private CreateClient() {}
 
     public static void register(IEventBus bus) {
+        HostShaftRenderer.init();
         bus.addListener(CreateClient::registerRenderers);
         bus.addListener(CreateClient::clientSetup);
     }
