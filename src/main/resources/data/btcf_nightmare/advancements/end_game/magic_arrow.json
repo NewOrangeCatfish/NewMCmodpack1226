@@ -2,7 +2,7 @@
   "parent": "btcf_nightmare:end_game/get_magic_feather",
   "display": {
     "icon": {
-      "item": "minecraft:ender_eye"
+      "item": "btcf:nm_magic_arrow"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.end_game.magic_arrow.title"
@@ -17,9 +17,11 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "btcf:event",
+      "trigger": "btcf:item_obtained",
       "conditions": {
-        "event": "nm_magic_arrow",
+        "items": [
+          "btcf:nm_magic_arrow"
+        ],
         "requires": [
           "btcf_nightmare:end_game/get_magic_feather"
         ]

@@ -60,6 +60,9 @@ public class NightmareLootGameTests {
             helper.assertTrue(rolled(spider, NightmareItems.SPIDER_FANGS.get()) > 0, "an eclipsed spider gives fangs");
             helper.assertTrue(rolled(spider, NightmareItems.DARKSUN_FRAGMENT.get()) > 0, "and darksun fragments");
             helper.assertTrue(rolled(witch, NightmareItems.VOID_MEMBRANE.get()) > 0, "an eclipsed witch gives void membrane");
+            // half of the eclipsed blazes are water blazes, which give water rods instead
+            io.github.neworangecatfish.btcf.nightmare.NightmareBlazes.become((net.minecraft.world.entity.monster.Blaze) blaze, 0);
+            blaze.getPersistentData().putInt(io.github.neworangecatfish.btcf.nightmare.NightmareBlazes.VARIANT, 0);
             helper.assertTrue(rolled(blaze, NightmareItems.HELL_FIRE_ROD.get()) > 0, "an eclipsed blaze gives fire rods");
             helper.assertTrue(rolled(cowChicken, NightmareItems.MAGIC_FEATHER.get()) > 0, "a chicken during the eclipse gives magic feathers");
             NightmareState.force(NightmareStage.POST_WITHER, false, true);

@@ -2,7 +2,7 @@
   "parent": "btcf:getting_started/root",
   "display": {
     "icon": {
-      "item": "minecraft:ink_sac"
+      "item": "btcf:nm_calamari"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.getting_started.kill_squid.title"
@@ -17,9 +17,11 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "btcf:event",
+      "trigger": "btcf:item_obtained",
       "conditions": {
-        "event": "nm_kill_squid"
+        "items": [
+          "btcf:nm_calamari"
+        ]
       }
     }
   },

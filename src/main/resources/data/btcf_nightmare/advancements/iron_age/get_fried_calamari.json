@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/craft_cauldron",
   "display": {
     "icon": {
-      "item": "minecraft:cooked_cod"
+      "item": "btcf:nm_fried_calamari"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.iron_age.get_fried_calamari.title"
@@ -17,9 +17,11 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "btcf:event",
+      "trigger": "btcf:item_obtained",
       "conditions": {
-        "event": "nm_get_fried_calamari",
+        "items": [
+          "btcf:nm_fried_calamari"
+        ],
         "requires": [
           "btcf:iron_age/craft_cauldron"
         ]

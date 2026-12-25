@@ -3,17 +3,14 @@
 109 advancements in namespace `btcf_nightmare`, hung under the BTW tab roots. Names and descriptions from Nightmare Mode 1.1.6 (MIT).
 
 - Fired by code now (36): `morning_second_day`, `craft_oven_fast`, `kill_animal`, `gluttony`, `eat_raw_food`, `snowball_mob`, `snowball_mob_kill`, `kill_wither_strata_3`, `mine_lava_pillow`, `greed`, `iron_zombie`, `kill_wandering_trader`, `hardmode`, `first_bloodmoon`, `shadow_jump_scare`, `kill_terrence`, `equip_blood_armor`, `sloth`, `mine_steel`, `wither_bloodmoon`, `wrath`, `lust`, `pride`, `first_eclipse`, `nightmare_merchant`, `kill_eclipse_animal`, `ride_chicken`, `eclipse_cow_knockback`, `nightmare_merchant_level_2`, `eclipse_enderman`, `nightmare_merchant_level_3`, `nightmare_merchant_level_4`, `nightmare_merchant_level_5`, `beacon_all`, `sinner`, `survive_hell`
-- Unlocked by an item or a kill now: 52
-- Waiting for a hook (21), event `nm_<id>`: the feature or the event is not ported yet.
+- Unlocked by an item or a kill now: 57
+- Waiting for a hook (16), event `nm_<id>`: the feature or the event is not ported yet.
 
 | Id | Event |
 |---|---|
 | `hit_burning_skeleton` | `nm_hit_burning_skeleton` |
 | `make_sky_base` | `nm_make_sky_base` |
-| `kill_squid` | `nm_kill_squid` |
-| `cook_squid` | `nm_cook_squid` |
 | `craft_stone_ladder` | `nm_craft_stone_ladder` |
-| `get_fried_calamari` | `nm_get_fried_calamari` |
 | `craft_iron_ladder` | `nm_craft_iron_ladder` |
 | `blood_chest` | `nm_blood_chest` |
 | `sleep_nether` | `nm_sleep_nether` |
@@ -23,8 +20,6 @@
 | `ancient_sand` | `nm_ancient_sand` |
 | `craft_steel_locker` | `nm_craft_steel_locker` |
 | `dung_apple` | `nm_dung_apple` |
-| `eclipse_cow_milk` | `nm_eclipse_cow_milk` |
-| `magic_arrow` | `nm_magic_arrow` |
 | `eclipse_bow` | `nm_eclipse_bow` |
 | `high_damage_arrow` | `nm_high_damage_arrow` |
 | `high_pierce_arrow` | `nm_high_pierce_arrow` |
