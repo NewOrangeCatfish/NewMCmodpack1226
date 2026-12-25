@@ -268,7 +268,7 @@ public final class DispenserRules {
     }
 
     private static Item woolItem(DyeColor color) {
-        return BuiltInRegistries.ITEM.get(new ResourceLocation("minecraft", color.getName() + "_wool"));
+        return io.github.neworangecatfish.btcf.mob.BtwDrops.woolPiece(color);
     }
 
     private static void fire(ServerLevel level, BlockPos pos, Entity entity) {

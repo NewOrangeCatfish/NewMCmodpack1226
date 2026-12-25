@@ -81,6 +81,7 @@ public class NightmareEventGameTests {
             BlockPos soilAt = new BlockPos(2, 1, 2);
             BlockState soil = BtcfBlocks.get("farmland").defaultBlockState().setValue(BtcfFarmlandBlock.HYDRATED, true)
                     .setValue(BtcfFarmlandBlock.WEEDS, 3);
+            helper.setBlock(soilAt.below(), net.minecraft.world.level.block.Blocks.STONE); // farmland over air collapses (BTW)
             helper.setBlock(soilAt, soil);
             helper.setBlock(soilAt.above(), BtcfBlocks.get("carrot_crop").defaultBlockState().setValue(BtcfCropBlock.GROWN_TODAY, true));
             BtcfCropBlock crop = (BtcfCropBlock) BtcfBlocks.get("carrot_crop");

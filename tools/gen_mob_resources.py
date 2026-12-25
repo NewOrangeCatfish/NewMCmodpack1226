@@ -250,7 +250,7 @@ def die(*d):
 
 
 def drop(item, base=0, dice=(), cooked=None, burned=None, hunger=None, chance=None, alt_looting=False, enchant=None,
-         player_kill=False, nether_only=False, overworld_only=False):
+         player_kill=False, always_in_nether=False):
     d = {"item": item, "base": base, "dice": [list(x) for x in dice]}
     if cooked:
         d["cooked"] = cooked
@@ -266,6 +266,8 @@ def drop(item, base=0, dice=(), cooked=None, burned=None, hunger=None, chance=No
         d["enchantment"] = enchant
     if player_kill:
         d["player_kill_only"] = True
+    if always_in_nether:
+        d["always_in_nether"] = True
     return d
 
 
@@ -288,7 +290,7 @@ DROPS = {
         drop("minecraft:fire_charge", 0, [(3, 0), (1, 1)])]),
     "zombified_piglin": ("minecraft:zombified_piglin", ["minecraft:rotten_flesh", "minecraft:gold_nugget"], [
         drop("minecraft:rotten_flesh", 0, [(2, 1)]),
-        drop("minecraft:gold_nugget", 0, [(2, 1)], chance=(10, 0))]),
+        drop("minecraft:gold_nugget", 0, [(2, 1)], chance=(10, 0), always_in_nether=True)]),
     "enderman": ("minecraft:enderman", ["minecraft:ender_pearl"], [
         drop("minecraft:ender_pearl", 0, [(2, 1)])]),
     "silverfish": ("minecraft:silverfish", [], []),

@@ -1,0 +1,19 @@
+{
+  "type": "forge:remove_features",
+  "biomes": {
+    "type": "forge:not",
+    "value": [
+      "minecraft:swamp",
+      "minecraft:mangrove_swamp",
+      "minecraft:jungle",
+      "minecraft:sparse_jungle",
+      "minecraft:bamboo_jungle"
+    ]
+  },
+  "features": [
+    "minecraft:patch_sugar_cane",
+    "minecraft:patch_sugar_cane_badlands",
+    "minecraft:patch_sugar_cane_desert"
+  ],
+  "steps": "vegetal_decoration"
+}
