@@ -5,7 +5,6 @@ import io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi;
 import io.github.neworangecatfish.btcf.core.nightmare.SinRules;
 import io.github.neworangecatfish.btcf.item.ClubItem;
 import io.github.neworangecatfish.btcf.mob.ShadowZombie;
-import io.github.neworangecatfish.btcf.registry.BtcfItems;
 import io.github.neworangecatfish.btcf.villager.BtcfVillager;
 import java.util.List;
 import net.minecraft.advancements.Advancement;
@@ -225,7 +224,7 @@ public final class NightmareAchievementHooks {
             fire(p, "equip_blood_armor");
         }
         if (p.level().getDayTime() < 24000L && p.getInventory().items.stream()
-                .anyMatch(s -> s.getItem() == BtcfItems.get("oven"))) {
+                .anyMatch(s -> s.is(io.github.neworangecatfish.btcf.heat.HeatRegistry.OVEN.get().asItem()))) {
             fire(p, "craft_oven_fast");
         }
     }
