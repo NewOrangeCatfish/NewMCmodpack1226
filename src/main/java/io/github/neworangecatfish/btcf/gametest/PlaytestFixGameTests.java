@@ -145,7 +145,7 @@ public class PlaytestFixGameTests {
     @GameTest(template = "empty", batch = "playtestFixNightmare", timeoutTicks = 300)
     public static void realZombieLungesWithItsGoal(GameTestHelper h) {
         NightmareState.forceEnabled(true);
-        // an own floor: blasts from earlier tests can leave holes in the world's ground, and after a step down no hop could be seen
+        // one level floor, so the height the hop is measured from stays right
         for (int x = 0; x <= 7; x++) {
             for (int z2 = 0; z2 <= 2; z2++) {
                 h.setBlock(new BlockPos(x, 0, z2), net.minecraft.world.level.block.Blocks.STONE);
@@ -155,7 +155,10 @@ public class PlaytestFixGameTests {
             }
         }
         var p = realPlayer(h, 6); // 5 blocks away, inside the lunge range but far enough that the zombie walks for a while with a path
+        // no random Nightmare loadout: a zombie that rolls a weapon never lunges, and a Shadow Zombie swap removes it
+        NightmareState.zombieVariantsEnabled = false;
         Zombie z = h.spawn(EntityType.ZOMBIE, POS);
+        NightmareState.zombieVariantsEnabled = true;
         z.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
         z.setTarget(p);
         // the hop is measured from where the zombie stands, not from where it spawned: the lunge is only 0.6 blocks high
