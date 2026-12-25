@@ -32,6 +32,20 @@ public final class MobScaling {
         return (int) Math.max(Math.min(base, 10) * (p + 1) / 1.5F, base);
     }
 
+    /** Food stacks to 16 in Nightmare Mode before the Dragon falls, 32 after it (NMUtils.setItemStackSizes, MIT); potions stack to half of that. */
+    public static int foodStack(boolean dragonDefeated) {
+        return dragonDefeated ? 32 : 16;
+    }
+
+    public static int potionStack(boolean dragonDefeated) {
+        return foodStack(dragonDefeated) / 2;
+    }
+
+    /** Only food that stacks to more than 4 is cut down (the source's {@code getMaxStackSize() > 4} test). */
+    public static boolean foodStackApplies(int currentMax) {
+        return currentMax > 4;
+    }
+
     /** Golden apples stack to 1 in Nightmare Mode (vanilla 64). */
     public static final int GOLDEN_APPLE_STACK = 1;
 
@@ -244,5 +258,22 @@ public final class MobScaling {
     /** Enderman speed: 0.35 before hardmode, 0.38 from it, plus 0.04 on a Blood Moon (1.6.4 and 1.20.1 both start at 0.3). */
     public static double endermanSpeed(int p, boolean bloodMoon) {
         return (p > 0 ? 0.38 : 0.35) + (bloodMoon ? 0.04 : 0.0);
+    }
+
+    /** A fireball hit back does this much to a ghast (vanilla 1000). */
+    public static final float GHAST_REFLECTED_DAMAGE = 5.0F;
+
+    /**
+     * Charge time at which a ghast fires: 40 in the overworld unless eclipsed; in the Nether 24, or (20 - 1.5 p - 2) below half
+     * health or after the Wither; 20 elsewhere.
+     */
+    public static int ghastFireThreshold(boolean overworld, boolean nether, boolean eclipsed, int p, boolean belowHalfHealth) {
+        if (overworld && !eclipsed) {
+            return 40;
+        }
+        if (!nether) {
+            return 20;
+        }
+        return belowHalfHealth || p > 1 ? (int) (20 - p * 1.5 - 2) : 24;
     }
 }

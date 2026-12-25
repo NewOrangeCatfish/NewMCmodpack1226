@@ -29,6 +29,9 @@ public final class InfernalLimits {
         Item item = stack.getItem();
         ResourceLocation key = ForgeRegistries.ITEMS.getKey(item);
         String path = key == null ? "" : key.getPath();
+        // Nightmare Mode's blood gear (ItemBlood*: armour 50 cost and 3 enchantments, tools diamond-class cost and 4)
+        if (item instanceof ArmorItem a && a.getMaterial() == io.github.neworangecatfish.btcf.nightmare.NightmareItems.BLOOD_ARMOR) return new Limits(50, 3);
+        if (item instanceof TieredItem t && t.getTier() == io.github.neworangecatfish.btcf.nightmare.NightmareItems.BLOOD_TIER) return new Limits(30, 4);
         if (item instanceof ArmorItem a) return armor(a.getMaterial().getName());
         if (item instanceof BowItem) return new Limits(30, 3);
         if (item instanceof ShearsItem) return path.contains("diamond") ? new Limits(30, 4) : new Limits(25, 2);
@@ -47,6 +50,13 @@ public final class InfernalLimits {
         if (tier == Tiers.GOLD) return new Limits(30, 3);
         if (tier == Tiers.DIAMOND) return new Limits(30, 2);
         return Limits.NONE;
+    }
+
+    /** Nightmare Mode's blood gear, which pays less for each further enchantment. */
+    public static boolean isBlood(ItemStack stack) {
+        Item item = stack.getItem();
+        return item instanceof ArmorItem a && a.getMaterial() == io.github.neworangecatfish.btcf.nightmare.NightmareItems.BLOOD_ARMOR
+                || item instanceof TieredItem t && t.getTier() == io.github.neworangecatfish.btcf.nightmare.NightmareItems.BLOOD_TIER;
     }
 
     /** Armor material names: vanilla ones are plain ("iron"), ours are "btcf:<family>". */

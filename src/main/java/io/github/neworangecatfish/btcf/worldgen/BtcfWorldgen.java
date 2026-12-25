@@ -84,6 +84,8 @@ public final class BtcfWorldgen {
         event.register(Registries.PLACEMENT_MODIFIER_TYPE, h -> {
             MeaEnabledFilter.TYPE = () -> MeaEnabledFilter.CODEC;
             h.register(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "mea_enabled"), MeaEnabledFilter.TYPE);
+            NightmareEnabledFilter.TYPE = () -> NightmareEnabledFilter.CODEC;
+            h.register(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_enabled"), NightmareEnabledFilter.TYPE);
         });
         event.register(Registries.FEATURE, h -> {
             STRATA_FEATURE = new StrataFeature();

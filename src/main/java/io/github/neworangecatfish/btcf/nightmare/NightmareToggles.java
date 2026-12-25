@@ -48,6 +48,29 @@ public final class NightmareToggles {
 
     private NightmareToggles() {}
 
+    /** The challenge modes that are on right now, as bits of {@link io.github.neworangecatfish.btcf.core.nightmare.ModeFlags} (only the M.E.A. bit when Nightmare Mode is off). */
+    public static int modeMask() {
+        int m = io.github.neworangecatfish.btcf.mea.MeaState.enabled() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.MEA : 0;
+        if (!NightmareState.enabled()) {
+            return m;
+        }
+        m |= BtcfConfig.nightmareBloodmare() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.BLOODMARE : 0;
+        m |= NightmareState.totalEclipse() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.TOTAL_ECLIPSE : 0;
+        m |= NightmareState.evolvedMobs() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.EVOLVED_MOBS : 0;
+        m |= buffedSquids() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.BUFFED_SQUIDS : 0;
+        m |= magicMonsters() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.MAGIC_MONSTERS : 0;
+        m |= nite() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.NITE : 0;
+        m |= noSkybases() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.NO_SKYBASES : 0;
+        m |= NightmareState.unkillableMobs() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.UNKILLABLE_MOBS : 0;
+        m |= NightmareState.moreVariants() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.MORE_VARIANTS : 0;
+        m |= cancer() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.CANCER_MODE : 0;
+        m |= NightmareState.darkStormyNight() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.DARK_STORMY_NIGHT : 0;
+        m |= realTime() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.REAL_TIME : 0;
+        m |= NightmareState.noHit() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.NO_HIT : 0;
+        m |= horde() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.HORDE_MODE : 0;
+        return m;
+    }
+
     public static boolean buffedSquids() {
         return NightmareState.enabled() && (forceSquids != null ? forceSquids : BtcfConfig.nightmareBuffedSquids());
     }

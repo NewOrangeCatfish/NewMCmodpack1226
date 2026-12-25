@@ -94,7 +94,9 @@ public class InfernalEnchanterMenu extends AbstractContainerMenu {
         if (lim.maxCost() <= 0 || !InfernalRules.hasRoom(have.size(), lim.maxNum())) return;
         if (!e.canEnchant(item) || have.containsKey(e)) return;
         for (Enchantment other : have.keySet()) if (!e.isCompatibleWith(other)) return;
-        int[] costs = InfernalRules.costs(maxPower(e, item), have.size(), lim.maxCost());
+        int[] costs = io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()
+                ? InfernalRules.nightmareCosts(maxPower(e, item), have.size(), lim.maxCost(), InfernalLimits.isBlood(item))
+                : InfernalRules.costs(maxPower(e, item), have.size(), lim.maxCost());
         for (int i = 0; i < 5; i++) cost[i].set(costs[i]);
     }
 
@@ -122,7 +124,8 @@ public class InfernalEnchanterMenu extends AbstractContainerMenu {
         table.setChanged();
         player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.BLOCKS, 5.0F, 1.0F - player.level().random.nextFloat() * 0.2F);
         if (player instanceof ServerPlayer sp) {
-            boolean max = InfernalRules.isMaxSpend(price, lim.maxNum(), lim.maxCost());
+            int top = io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() ? InfernalRules.nightmareMaxCost(lim.maxCost()) : lim.maxCost();
+            boolean max = InfernalRules.isMaxSpend(price, lim.maxNum(), top);
             BtcfAdvancementApi.fire(sp, "infernal_enchant", BtcfAdvancementApi.facts("max_power", Boolean.toString(max)));
         }
         return true;

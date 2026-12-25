@@ -94,6 +94,10 @@ public final class NightmareMobs {
                 set(mob, Attributes.ATTACK_DAMAGE, MobScaling.spiderDamage(p, bm));
                 scale(mob, Attributes.MOVEMENT_SPEED, MobScaling.SPIDER_SPEED_FACTOR);
             }
+            if (RandomEvents.is(io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.Event.SPIDER_RAIN)) {
+                addBase(mob, Attributes.MAX_HEALTH, io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.SPIDER_RAIN_HEALTH);
+                set(mob, Attributes.FOLLOW_RANGE, io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.SPIDER_RAIN_RANGE);
+            }
             if (!jungle && mob.getRandom().nextInt(MobScaling.spiderInvisibleOdds(p)) == 0) {
                 mob.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, MobEffectInstance.INFINITE_DURATION, 0, false, false));
             }
@@ -110,6 +114,8 @@ public final class NightmareMobs {
             set(mob, Attributes.MOVEMENT_SPEED, MobScaling.endermanSpeed(p, bm));
         } else if (mob instanceof net.minecraft.world.entity.animal.MushroomCow) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.MOOSHROOM_HEALTH);
+        } else if (mob instanceof net.minecraft.world.entity.monster.Blaze || mob instanceof net.minecraft.world.entity.monster.Silverfish) {
+            mob.getPersistentData(); // no stage stats; they only take the eclipse mark below
         } else {
             return false;
         }
@@ -164,6 +170,9 @@ public final class NightmareMobs {
             addBase(mob, Attributes.MAX_HEALTH, EclipseRules.WITCH_HEALTH);
         } else if (mob instanceof EnderMan) {
             scale(mob, Attributes.MOVEMENT_SPEED, EclipseRules.ENDERMAN_SPEED_FACTOR);
+        } else if (mob instanceof net.minecraft.world.entity.monster.Ghast || mob instanceof net.minecraft.world.entity.monster.Blaze
+                || mob instanceof net.minecraft.world.entity.monster.Silverfish) {
+            done = true; // no eclipse stats ported; the mark gives them their eclipse loot
         } else {
             done = false;
         }
@@ -184,6 +193,9 @@ public final class NightmareMobs {
                 charge = true;
             } else {
                 charge = creeper.getRandom().nextDouble() < MobScaling.creeperChargeChance(p);
+                if (charge && level.dimension() == Level.OVERWORLD) {
+                    nameTerrence(creeper, creeper.getRandom().nextInt(10));
+                }
             }
         }
         if (!charge && bm) {
@@ -191,6 +203,13 @@ public final class NightmareMobs {
         }
         if (charge) {
             creeper.getEntityData().set(CreeperAccessor.btcf$dataIsPowered(), true);
+        }
+    }
+
+    /** One in ten of the overworld creepers charged by that chance (not by a Blood Moon) is named Terrence. */
+    public static void nameTerrence(Creeper creeper, int roll) {
+        if (roll == 0 && !creeper.hasCustomName()) {
+            creeper.setCustomName(net.minecraft.network.chat.Component.literal("Terrence"));
         }
     }
 
@@ -278,7 +297,7 @@ public final class NightmareMobs {
         if (piglin.getTarget() != null || player.getAbilities().invulnerable || player.isSpectator()) {
             return false;
         }
-        double range = io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.pigmanAggroRange(goldArmorPieces(player), bm);
+        double range = io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.pigmanAggroRange(goldArmorPieces(player), bm, isEclipsed(piglin));
         if (player.distanceToSqr(piglin) > range * range) {
             return false;
         }

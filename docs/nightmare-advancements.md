@@ -2,9 +2,9 @@
 
 109 advancements in namespace `btcf_nightmare`, hung under the BTW tab roots. Names and descriptions from Nightmare Mode 1.1.6 (MIT).
 
-- Fired by code now (6): `morning_second_day`, `hardmode`, `first_bloodmoon`, `wither_bloodmoon`, `first_eclipse`, `survive_hell`
-- Unlocked by an item or a kill now: 30
-- Waiting for a hook (73), event `nm_<id>`: the feature or the event is not ported yet.
+- Fired by code now (8): `morning_second_day`, `kill_wandering_trader`, `hardmode`, `first_bloodmoon`, `mine_steel`, `wither_bloodmoon`, `first_eclipse`, `survive_hell`
+- Unlocked by an item or a kill now: 29
+- Waiting for a hook (72), event `nm_<id>`: the feature or the event is not ported yet.
 
 | Id | Event |
 |---|---|
@@ -40,7 +40,6 @@
 | `craft_chain_armor` | `nm_craft_chain_armor` |
 | `alchemy_dust` | `nm_alchemy_dust` |
 | `ancient_sand` | `nm_ancient_sand` |
-| `mine_steel` | `nm_mine_steel` |
 | `craft_asphalt` | `nm_craft_asphalt` |
 | `craft_steel_locker` | `nm_craft_steel_locker` |
 | `wrath` | `nm_wrath` |

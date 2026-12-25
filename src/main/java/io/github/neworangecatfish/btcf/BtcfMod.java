@@ -70,6 +70,7 @@ public class BtcfMod {
         io.github.neworangecatfish.btcf.nightmare.glitch.GlitchMobs.register(bus); // Glitch Creeper (safe: no kick)
         io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWitherMobs.register(bus); // Bloodwither boss, Wither Minion, Falling Chicken, Blood Bones
         io.github.neworangecatfish.btcf.nightmare.NightmareItems.register(bus); // Nightmare Mode material items
+        io.github.neworangecatfish.btcf.nightmare.NightmareBlocks.register(bus); // Nightmare Mode road, asphalt, blood and refined diamond blocks
         io.github.neworangecatfish.btcf.fx.BtcfParticles.register(bus);
         BtcfVillagers.register(bus);
         MachineRegistry.register(bus);

@@ -6,6 +6,9 @@ import io.github.neworangecatfish.btcf.core.nightmare.WitherRules;
 import io.github.neworangecatfish.btcf.mixin.MobXpAccessor;
 import io.github.neworangecatfish.btcf.mob.BtcfMobs;
 import io.github.neworangecatfish.btcf.spawn.WorldProgressData;
+import io.github.neworangecatfish.btcf.nightmare.bloodwither.WitherMinion;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.level.Level;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -32,7 +35,7 @@ import net.minecraftforge.fml.common.Mod;
 
 /**
  * Nightmare Mode Wither (numbers from Nightmare Mode 1.1.6 by elmi2305, MIT; new code, see {@link WitherRules}). Not ported:
- * the random teleport with a blast, the golem kill, the faster block breaking and the March (blood) Wither.
+ * the random teleport with a blast, the faster block breaking and the March (blood) Wither.
  */
 @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID)
 public final class WitherEvents {
@@ -101,12 +104,25 @@ public final class WitherEvents {
         }
     }
 
+    /** An iron golem that is after a player, within 6 blocks of the Wither, dies in a small blast and the Wither heals 1. */
+    public static void killGolems(WitherBoss w) {
+        for (IronGolem golem : w.level().getEntitiesOfClass(IronGolem.class, w.getBoundingBox().inflate(6.0D),
+                g -> !(g instanceof WitherMinion) && g.getTarget() instanceof Player)) {
+            golem.hurt(w.damageSources().magic(), 100.0F);
+            w.level().explode(w, golem.getX(), golem.getY(), golem.getZ(), 2.0F, Level.ExplosionInteraction.NONE);
+            w.heal(1.0F);
+        }
+    }
+
     @SubscribeEvent
     public static void onTick(LivingEvent.LivingTickEvent e) {
         if (!(e.getEntity() instanceof WitherBoss w) || w.level().isClientSide || !NightmareState.enabled() || w instanceof io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither) {
             return;
         }
         ServerLevel level = (ServerLevel) w.level();
+        if (w.tickCount % 40 == 0) {
+            killGolems(w);
+        }
         var data = w.getPersistentData();
         if (!data.contains(TIMER)) {
             data.putInt(TIMER, WitherRules.START_TIMER);
