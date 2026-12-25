@@ -93,8 +93,9 @@ public final class HardcoreSpawn {
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent e) {
-        if (e.getEntity() instanceof WitherBoss && !e.loadedFromDisk() && !e.getLevel().isClientSide
-                && e.getLevel().getServer() != null) {
+        // the Underworld's Awakened Wither does not move the world on: the source's ritual for it records nothing
+        if (e.getEntity() instanceof WitherBoss && !(e.getEntity() instanceof io.github.neworangecatfish.btcf.underworld.mob.AwakenedWither)
+                && !e.loadedFromDisk() && !e.getLevel().isClientSide && e.getLevel().getServer() != null) {
             WorldProgressData w = WorldProgressData.get(e.getLevel().getServer());
             if (!w.witherSummoned && io.github.neworangecatfish.btcf.core.nightmare.CancerRules.witherCountsAsSummoned(
                     io.github.neworangecatfish.btcf.nightmare.NightmareToggles.cancer(), w.netherReached)) {

@@ -83,7 +83,8 @@ public final class VanillaEventHooks {
 
     @SubscribeEvent
     public static void onWitherBuilt(EntityJoinLevelEvent e) {
-        if (e.getEntity() instanceof WitherBoss w && !e.loadedFromDisk() && e.getLevel() instanceof ServerLevel level) {
+        if (e.getEntity() instanceof WitherBoss w && !(w instanceof io.github.neworangecatfish.btcf.underworld.mob.AwakenedWither)
+                && !e.loadedFromDisk() && e.getLevel() instanceof ServerLevel level) {
             for (ServerPlayer p : level.getPlayers(pl -> pl.distanceToSqr(w) <= WITHER_CREDIT_RADIUS * WITHER_CREDIT_RADIUS)) {
                 BtcfAdvancementApi.fire(p, "summon_wither");
             }

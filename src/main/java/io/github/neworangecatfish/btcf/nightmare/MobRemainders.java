@@ -68,7 +68,7 @@ public final class MobRemainders {
         }
         if (living instanceof EnderMan enderman && living.tickCount % 10 == 0) {
             aura(enderman);
-        } else if (living instanceof WitherBoss wither && !(living instanceof BloodWither) && !wither.isNoAi()
+        } else if (living instanceof WitherBoss wither && !(living instanceof BloodWither) && !(living instanceof io.github.neworangecatfish.btcf.underworld.mob.AwakenedWither) && !wither.isNoAi()
                 && wither.getInvulnerableTicks() <= 0) {
             witherBreaks(wither);
         }
@@ -157,6 +157,7 @@ public final class MobRemainders {
     /** The Wither blinks after one shot in ten; once it has revived, the landing also explodes. */
     public static void afterWitherShot(WitherBoss wither) {
         if (!wither.level().isClientSide() && NightmareState.enabled() && !(wither instanceof BloodWither)
+                && !(wither instanceof io.github.neworangecatfish.btcf.underworld.mob.AwakenedWither)
                 && wither.getRandom().nextInt(10) == 0) {
             witherBlink(wither);
         }
