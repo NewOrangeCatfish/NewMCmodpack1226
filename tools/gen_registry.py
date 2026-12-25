@@ -1368,18 +1368,31 @@ def main():
                      [[9, 0, 7, 11, 6, 9], [5, 0, 6, 7, 5, 8]],
                      [[9, 0, 7, 11, 6, 9], [6, 0, 6, 8, 5, 8], [7, 0, 9, 9, 3, 11]],
                      [[9, 0, 5, 11, 6, 7], [6, 0, 5, 8, 5, 7], [8, 0, 8, 10, 3, 10], [5, 0, 8, 7, 4, 10]]]
+            # the candle pictures are the game's own now (tools/vanilla_refs.py), so the faces use the vanilla candle's layout
+            # (body at 0,8 to 2,14, wick at 0,5 to 1,6); the default layout fell on empty pixels and the candle was invisible
+            def candle(b):
+                x0, y0, z0, x1, y1, z1 = b
+                side = {"texture": "#t", "uv": [0, 14 - y1, 2, 14]}
+                body = {"from": b[:3], "to": b[3:], "faces": {
+                    "down": {"texture": "#t", "uv": [0, 14, 2, 16]}, "up": {"texture": "#t", "uv": [0, 6, 2, 8]},
+                    "north": side, "south": side, "west": side, "east": side}}
+                cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
+                wick = {"texture": "#t", "uv": [0, 5, 1, 6]}
+                turned = {"origin": [cx, y1, cz], "axis": "y", "angle": 45}
+                return [body,
+                        {"from": [cx - 0.5, y1, cz], "to": [cx + 0.5, y1 + 1, cz], "rotation": turned, "faces": {"north": wick, "south": wick}},
+                        {"from": [cx, y1, cz - 0.5], "to": [cx, y1 + 1, cz + 0.5], "rotation": turned, "faces": {"west": wick, "east": wick}}]
             cv = {}
             for cnt in range(1, 5):
                 for lit in (False, True):
                     tn = unlit + ("_lit" if lit else "")
-                    els = [{"from": b[:3], "to": b[3:], "faces": {f: {"texture": "#t"} for f in ("down", "up", "north", "south", "west", "east")}}
-                           for b in boxes[cnt - 1]]
+                    els = [e for b in boxes[cnt - 1] for e in candle(b)]
                     mname = "%s_%d%s" % (n, cnt, "_lit" if lit else "")
                     wj(os.path.join(ms, mname + ".json"), {"textures": {"t": "btcf:block/" + tn, "particle": "btcf:block/" + tn}, "elements": els})
                     cv["count=%d,lit=%s" % (cnt, "true" if lit else "false")] = {"model": "btcf:block/" + mname}
             wj(os.path.join(ms, n + ".json"), {"parent": "btcf:block/%s_1" % n})
             wj(bs, {"variants": cv})
-            item_generated = "btcf:block/" + unlit
+            item_generated = "minecraft:item/" + unlit  # the block picture flat in a slot is only stray pixels
         elif k in ("plant", "small"):
             wj(os.path.join(ms, n + ".json"), {"parent": "minecraft:block/cross", "textures": {"cross": faces["side"]}})
             wj(bs, {"variants": {"": {"model": "btcf:block/" + n}}})
@@ -1468,6 +1481,8 @@ def main():
     gen_lava_models.main()
     import gen_misc_models
     gen_misc_models.main()
+    import gen_block_shapes
+    gen_block_shapes.main()
 
     # ---- sounds
     sdirs = sorted({b["sound"]["btcf"] for b in blocks if "btcf" in b["sound"]})
