@@ -117,6 +117,7 @@ data/btcf_techtree/recipes/create/cutting/0051_nitre.json
 data/btcf_techtree/recipes/create/cutting/0052_nitre.json
 data/btcf_techtree/recipes/create/cutting/0053_melon_slice.json
 data/btcf_techtree/recipes/create/cutting/0054_vine.json
+data/btcf_techtree/recipes/create/cutting/companion_slab.json
 data/btcf_techtree/recipes/mekanism/energy_core_blueprint.json
 data/btcf_techtree/recipes/tconstruct/beginner_flint_hand_axe.json
 data/btcf_techtree/recipes/tconstruct/beginner_flint_pickaxe.json
@@ -236,6 +237,7 @@ data/mekanism/recipes/processing/uranium/shard/from_raw_ore.json
 data/mekanism/recipes/processing/uranium/slurry/dirty/from_ore.json
 data/mekanism/recipes/processing/uranium/slurry/dirty/from_raw_block.json
 data/mekanism/recipes/processing/uranium/slurry/dirty/from_raw_ore.json
+data/tconstruct/recipes/smeltery/casting/ender/eye.json
 data/tconstruct/recipes/smeltery/casting/scorched/foundry_controller.json
 data/tconstruct/recipes/smeltery/melting/fuel/lava.json
 data/tconstruct/recipes/smeltery/melting/metal/gold/ore_dense.json
