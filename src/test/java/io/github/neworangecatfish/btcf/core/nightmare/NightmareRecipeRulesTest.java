@@ -58,6 +58,9 @@ class NightmareRecipeRulesTest {
         }
         assertTrue(gated >= 31, "the gated recipes exist, got " + gated);
         for (String hidden : NightmareRecipeRules.HIDDEN_IN_NIGHTMARE) {
+            if (hidden.startsWith("minecraft:")) {
+                continue; // the game's own recipe: NightmareStorageGameTests checks it is really replaced
+            }
             assertTrue(Files.exists(root.resolve(hidden.substring("btcf:".length()) + ".json")), hidden + " is a real recipe file");
         }
         assertEquals(true, Files.exists(root.resolve("nightmare_flint_and_steel.json")));

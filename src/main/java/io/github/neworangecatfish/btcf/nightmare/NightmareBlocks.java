@@ -1,5 +1,8 @@
 package io.github.neworangecatfish.btcf.nightmare;
 
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.core.nightmare.ClientStage;
 import io.github.neworangecatfish.btcf.core.nightmare.NightmareStage;
@@ -85,6 +88,29 @@ public final class NightmareBlocks {
     public static final RegistryObject<Item> STONE_LADDER_ITEM = ITEMS.register("nm_stone_ladder", () -> new BlockItem(STONE_LADDER.get(), new Item.Properties()));
     public static final RegistryObject<Item> IRON_LADDER_ITEM = ITEMS.register("nm_iron_ladder", () -> new BlockItem(IRON_LADDER.get(), new Item.Properties()));
 
+    /** Blood Chest: hardness 10, blast 25 in 1.6 units (15 here), an iron axe or better (else it falls apart). */
+    public static final RegistryObject<Block> BLOOD_CHEST = BLOCKS.register("nm_blood_chest",
+            () -> new NightmareChestBlock(false, BlockBehaviour.Properties.of().strength(10.0F, 15.0F).sound(SoundType.METAL).noOcclusion()));
+    /** Steel Locker: hardness 50, blast 2000 in 1.6 units (1200 here). */
+    public static final RegistryObject<Block> STEEL_LOCKER = BLOCKS.register("nm_steel_locker",
+            () -> new NightmareChestBlock(true, BlockBehaviour.Properties.of().strength(50.0F, 1200.0F).sound(SoundType.METAL).noOcclusion()));
+    /** Hellforge: hardness 2, blast 3.33 in 1.6 units (2 here); it always drops itself. */
+    public static final RegistryObject<Block> HELLFORGE = BLOCKS.register("nm_hellforge",
+            () -> new HellforgeBlock(BlockBehaviour.Properties.of().strength(2.0F, 2.0F).sound(SoundType.NETHER_BRICKS)
+                    .lightLevel(state -> state.getValue(HellforgeBlock.LIT) ? 13 : 0)));
+    public static final RegistryObject<Item> BLOOD_CHEST_ITEM = ITEMS.register("nm_blood_chest", () -> new BlockItem(BLOOD_CHEST.get(), new Item.Properties()));
+    public static final RegistryObject<Item> STEEL_LOCKER_ITEM = ITEMS.register("nm_steel_locker", () -> new BlockItem(STEEL_LOCKER.get(), new Item.Properties()));
+    public static final RegistryObject<Item> HELLFORGE_ITEM = ITEMS.register("nm_hellforge", () -> new BlockItem(HELLFORGE.get(), new Item.Properties()));
+
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, BtcfInfo.MOD_ID);
+    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, BtcfInfo.MOD_ID);
+    public static final RegistryObject<BlockEntityType<NightmareChestBlockEntity>> CHEST_BE = BLOCK_ENTITIES.register("nm_chest",
+            () -> BlockEntityType.Builder.of(NightmareChestBlockEntity::new, BLOOD_CHEST.get(), STEEL_LOCKER.get()).build(null));
+    public static final RegistryObject<BlockEntityType<HellforgeBlockEntity>> HELLFORGE_BE = BLOCK_ENTITIES.register("nm_hellforge",
+            () -> BlockEntityType.Builder.of(HellforgeBlockEntity::new, HELLFORGE.get()).build(null));
+    public static final RegistryObject<MenuType<SteelLockerMenu>> STEEL_LOCKER_MENU = MENUS.register("nm_steel_locker",
+            () -> new MenuType<>(SteelLockerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
     private static BlockBehaviour.Properties ladder(SoundType sound) {
         return BlockBehaviour.Properties.of().strength(0.4F).sound(sound).noOcclusion()
                 .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
@@ -97,6 +123,8 @@ public final class NightmareBlocks {
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);
         ITEMS.register(bus);
+        BLOCK_ENTITIES.register(bus);
+        MENUS.register(bus);
         bus.addListener(NightmareBlocks::creativeTabs);
     }
 
@@ -107,6 +135,13 @@ public final class NightmareBlocks {
             event.accept(ASPHALT_LAYER_ITEM);
             event.accept(BLOOD_INGOT_BLOCK_ITEM);
             event.accept(REFINED_DIAMOND_BLOCK_ITEM);
+        }
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(STONE_LADDER_ITEM);
+            event.accept(IRON_LADDER_ITEM);
+            event.accept(BLOOD_CHEST_ITEM);
+            event.accept(STEEL_LOCKER_ITEM);
+            event.accept(HELLFORGE_ITEM);
         }
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(STEEL_ORE_ITEM);

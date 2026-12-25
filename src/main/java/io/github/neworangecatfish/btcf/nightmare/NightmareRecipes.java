@@ -34,7 +34,11 @@ public final class NightmareRecipes {
                     new VesselRecipe(List.of(in(BtcfItems.get("ender_spectacles"))), List.of(new ItemStack(Items.GOLD_NUGGET, 5))),
                     new VesselRecipe(List.of(in(NightmareItems.IRON_FISHING_ROD.get())), List.of(new ItemStack(Items.IRON_NUGGET, 4))),
                     new VesselRecipe(List.of(new VesselRecipe.Input(Ingredient.of(NightmareBlocks.IRON_LADDER_ITEM.get()), 4)),
-                            List.of(new ItemStack(Items.IRON_NUGGET, 7))));
+                            List.of(new ItemStack(Items.IRON_NUGGET, 7))),
+                    new VesselRecipe(List.of(in(NightmareBlocks.BLOOD_CHEST_ITEM.get())),
+                            List.of(new ItemStack(NightmareItems.BLOOD_ORB.get(), 4))),
+                    new VesselRecipe(List.of(in(NightmareBlocks.STEEL_LOCKER_ITEM.get())),
+                            List.of(new ItemStack(NightmareItems.BLOOD_ORB.get(), 4), new ItemStack(BtcfItems.get("steel_nugget"), 32))));
         }
         return overrides;
     }

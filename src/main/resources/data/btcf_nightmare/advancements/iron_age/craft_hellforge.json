@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/craft_nether_coal",
   "display": {
     "icon": {
-      "item": "minecraft:blast_furnace"
+      "item": "btcf:nm_hellforge"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.iron_age.craft_hellforge.title"
@@ -17,9 +17,11 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "btcf:event",
+      "trigger": "btcf:item_obtained",
       "conditions": {
-        "event": "nm_craft_hellforge",
+        "items": [
+          "btcf:nm_hellforge"
+        ],
         "requires": [
           "btcf:iron_age/craft_nether_coal"
         ]

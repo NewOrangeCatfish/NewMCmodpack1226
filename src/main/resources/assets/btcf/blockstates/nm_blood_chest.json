@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "btcf:block/nm_blood_chest"
+    },
+    "facing=east": {
+      "model": "btcf:block/nm_blood_chest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "btcf:block/nm_blood_chest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "btcf:block/nm_blood_chest",
+      "y": 270
+    }
+  }
+}

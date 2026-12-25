@@ -1,6 +1,6 @@
 #!/usr/bin/env python3 -I
 """Draws the textures of Nightmare Mode items that are our own art (the source's versions are recolours of the game's
-textures, which may not be committed). Run: python3 -I tools/gen_nightmare_gear_art.py (needs Pillow)."""
+textures, which may not be committed), and of the Blood Chest, Steel Locker and Hellforge. Run: python3 -I tools/gen_nightmare_gear_art.py (needs Pillow)."""
 from pathlib import Path
 from PIL import Image
 
@@ -73,4 +73,52 @@ draw("item/nm_dung_apple.png", [
     ".....dd..dd.....",
     "................",
 ], {"s": (70, 48, 20), "d": (52, 30, 8), "m": (104, 70, 24), "l": (148, 112, 46)})
+
+def chest(name, body, edge, band, latch):
+    """Top, side and front of a chest of our own drawing: a framed box with a band, the front with a latch."""
+    for face in ("top", "side", "front"):
+        im = Image.new("RGBA", (16, 16), body + (255,))
+        for y in range(16):
+            for x in range(16):
+                c = body
+                if (x * 7 + y * 3) % 11 == 0:
+                    c = tuple(max(v - 10, 0) for v in body)
+                # the model shows x 1..14, and y 2..15 on the sides
+                left, right, low, high = 1, 14, (15 if face != "top" else 14), (2 if face != "top" else 1)
+                if x in (left, right) or y in (low, high):
+                    c = edge
+                elif face != "top" and y in (6, 7):
+                    c = band
+                im.putpixel((x, y), c + (255,))
+        if face == "front":
+            for x in (7, 8):
+                for y in (6, 7, 8, 9):
+                    im.putpixel((x, y), latch + (255,))
+        im.save(OUT / f"block/{name}_{face}.png")
+
+
+chest("nm_blood_chest", (116, 22, 26), (52, 6, 10), (162, 40, 40), (232, 196, 120))
+chest("nm_steel_locker", (82, 86, 94), (34, 36, 42), (120, 126, 138), (206, 210, 220))
+
+
+def hellforge(name, mouth=None):
+    """Nether brick courses; the front has a mouth above and a fuel slot below (glowing when lit)."""
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 255))
+    for y in range(16):
+        for x in range(16):
+            shift = 0 if (y // 4) % 2 == 0 else 4
+            mortar = y % 4 == 3 or (x + shift) % 8 == 7
+            c = (38, 14, 16) if mortar else (86 + (x * 5 + y * 11) % 3 * 7, 32, 34)
+            if mouth is not None:
+                if 3 <= x <= 12 and 2 <= y <= 8:
+                    c = (60, 56, 60) if x in (3, 12) or y in (2, 8) else (16, 8, 8)
+                elif 3 <= x <= 12 and 11 <= y <= 14:
+                    c = (60, 56, 60) if x in (3, 12) or y in (11, 14) else mouth[(x + y) % len(mouth)]
+            im.putpixel((x, y), c + (255,))
+    im.save(OUT / f"block/{name}.png")
+
+
+hellforge("nm_hellforge_side")
+hellforge("nm_hellforge_front", [(20, 10, 8)])
+hellforge("nm_hellforge_front_lit", [(255, 188, 48), (236, 108, 20), (255, 140, 30)])
 print("ok")
