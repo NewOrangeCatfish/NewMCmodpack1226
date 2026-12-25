@@ -1,0 +1,107 @@
+package io.github.neworangecatfish.btcf.gametest;
+
+import com.mojang.authlib.GameProfile;
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.difficulty.WorldRules;
+import io.github.neworangecatfish.btcf.endgame.NetherMisc;
+import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.animal.horse.Llama;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import org.spongepowered.asm.mixin.MixinEnvironment;
+
+/**
+ * Tests for the second bug hunt, over what merged into dev in the night of 2026-12-25 (docs/threads/bug-hunt-3.md).
+ * Each test has its own batch.
+ */
+@GameTestHolder(BtcfInfo.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class BugHunt3GameTests {
+    private static ServerPlayer player(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        ServerPlayer p = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "btcf-hunt3"));
+        Connection conn = new Connection(PacketFlow.SERVERBOUND);
+        EmbeddedChannel ch = new EmbeddedChannel();
+        ch.pipeline().addLast("packet_handler", conn);
+        ch.pipeline().fireChannelActive();
+        ch.attr(io.netty.util.AttributeKey.<String>valueOf("fml:netversion")).set("NONE");
+        level.getServer().getPlayerList().placeNewPlayer(conn, p);
+        p.setGameMode(GameType.SURVIVAL);
+        Vec3 at = h.absoluteVec(new Vec3(1.5, 2.0, 1.5));
+        p.teleportTo(level, at.x, at.y, at.z, 0f, 0f);
+        return p;
+    }
+
+    /** Building near a llama or a bee must not turn it on the builder: they have no vanilla flight, only retaliation. */
+    @GameTest(template = "arena", batch = "bugHunt3Startle")
+    public static void startlingLeavesLlamasAndBeesAlone(GameTestHelper h) {
+        ServerPlayer p = player(h);
+        Cow cow = h.spawnWithNoFreeWill(EntityType.COW, 3, 2, 3);
+        Llama llama = h.spawnWithNoFreeWill(EntityType.LLAMA, 4, 2, 3);
+        Llama trader = h.spawnWithNoFreeWill(EntityType.TRADER_LLAMA, 5, 2, 3);
+        Bee bee = h.spawnWithNoFreeWill(EntityType.BEE, 3, 2, 4);
+
+        WorldRules.startle(p, p.blockPosition());
+        h.assertTrue(cow.getLastHurtByMob() == p, "building startles the cow");
+        h.assertTrue(llama.getLastHurtByMob() == null && trader.getLastHurtByMob() == null, "a llama would spit at the builder");
+
+        cow.setLastHurtByMob(null);
+        NetherMisc.startleNearbyAnimals(p);
+        h.assertTrue(cow.getLastHurtByMob() == p, "flint and steel startles the cow");
+        h.assertTrue(llama.getLastHurtByMob() == null && trader.getLastHurtByMob() == null, "a llama would spit at the player");
+        h.assertTrue(bee.getLastHurtByMob() == null, "a bee would sting the player");
+
+        for (var animal : new net.minecraft.world.entity.Entity[] {cow, llama, trader, bee}) {
+            animal.discard();
+        }
+        h.getLevel().getServer().getPlayerList().remove(p);
+        h.succeed();
+    }
+
+    /** A dirt path breaks up into BTW loose dirt like other dirt, it does not become vanilla farmland. */
+    @GameTest(template = "arena", batch = "bugHunt3Path")
+    public static void hoeingADirtPathGivesLooseDirt(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, Blocks.DIRT_PATH);
+        ServerPlayer p = player(h);
+        ItemStack hoe = new ItemStack(Items.IRON_HOE);
+        p.setItemInHand(InteractionHand.MAIN_HAND, hoe);
+        BlockPos abs = h.absolutePos(at);
+        hoe.useOn(new UseOnContext(p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false)));
+        h.assertBlockPresent(BtcfBlocks.get("loose_dirt"), at);
+        h.getLevel().getServer().getPlayerList().remove(p);
+        h.succeed();
+    }
+
+    /**
+     * Loads every class a mixin targets, also the ones no other test touches (a goal that only a spawned mob creates, say), so a
+     * mixin that no longer fits fails here and not in the middle of a game.
+     */
+    @GameTest(template = "empty", batch = "bugHunt3Mixins")
+    public static void everyServerMixinApplies(GameTestHelper h) {
+        MixinEnvironment.getCurrentEnvironment().audit();
+        h.succeed();
+    }
+}
