@@ -184,7 +184,7 @@
     {"why": "snow and ocean and dark places", "gives": ["entity:minecraft:snow_golem", "entity:minecraft:guardian", "entity:minecraft:elder_guardian", "entity:minecraft:silverfish", "entity:minecraft:cave_spider", "entity:minecraft:evoker", "entity:minecraft:vindicator", "entity:minecraft:pillager", "entity:minecraft:ravager", "entity:minecraft:wandering_trader", "entity:minecraft:trader_llama", "entity:minecraft:warden"], "needs": []},
     {"why": "monument, mineshaft, stronghold blocks", "gives": ["block:minecraft:prismarine", "block:minecraft:sea_lantern", "block:minecraft:wet_sponge", "block:minecraft:rail", "block:minecraft:cobweb", "block:minecraft:iron_bars", "block:minecraft:bookshelf", "block:minecraft:chiseled_stone_bricks", "block:minecraft:stone_bricks", "block:minecraft:mossy_stone_bricks", "block:minecraft:cracked_stone_bricks"], "needs": []},
     {"why": "End cities are behind the dragon", "gives": ["entity:minecraft:shulker", "block:minecraft:chorus_plant", "block:minecraft:chorus_flower", "block:minecraft:purpur_block"], "needs": ["dim:end", "stage:dragon"]},
-    {"why": "the Underworld, through the rift a ritual opens (PortalCoreBlockEntity)", "mode": "nightmare", "gives": ["block:btcf:nm_under_grass", "block:btcf:nm_under_dirt", "block:btcf:nm_undercobble", "block:btcf:nm_flower_grass", "block:btcf:nm_flower_dirt", "block:btcf:nm_plant_matter", "block:btcf:nm_void_log", "block:btcf:nm_gold_leaves", "block:btcf:nm_shadow_leaves", "block:btcf:nm_void_shrub", "block:btcf:nm_berry_shrub", "block:btcf:nm_lucid_bloom", "block:btcf:nm_blight_fruit_bush", "block:btcf:bone_block", "block:btcf:nm_mush_stem", "block:btcf:nm_mush_cap_yellow", "block:btcf:nm_mush_cap_white", "block:btcf:nm_mush_wall_yellow", "block:btcf:nm_mush_wall_purple", "block:btcf:nm_mush_floor_yellow", "block:btcf:nm_mush_floor_purple", "block:btcf:nm_mush_upper_floor_yellow", "block:btcf:nm_mush_upper_floor_purple", "block:btcf:nm_mush_innards", "block:btcf:nm_mush_innards_explosive", "block:btcf:nm_mush_bookshelf", "entity:btcf:nm_blight_grub", "entity:btcf:nm_flower_zombie", "entity:btcf:nm_flower_skeleton", "entity:btcf:nm_flower_creeper"], "needs": ["btcf:nm_portal_core", "btcf:nm_wither_soul", "btcf:soulforged_steel_block"]},
+    {"why": "the Underworld, through the rift a ritual opens (PortalCoreBlockEntity)", "mode": "nightmare", "gives": ["block:btcf:nm_under_grass", "block:btcf:nm_under_dirt", "block:btcf:nm_undercobble", "block:btcf:nm_void_stone", "block:btcf:nm_flower_grass", "block:btcf:nm_flower_dirt", "block:btcf:nm_plant_matter", "block:btcf:nm_void_log", "block:btcf:nm_gold_leaves", "block:btcf:nm_shadow_leaves", "block:btcf:nm_void_shrub", "block:btcf:nm_berry_shrub", "block:btcf:nm_lucid_bloom", "block:btcf:nm_blight_fruit_bush", "block:btcf:bone_block", "block:btcf:nm_mush_stem", "block:btcf:nm_mush_cap_yellow", "block:btcf:nm_mush_cap_white", "block:btcf:nm_mush_wall_yellow", "block:btcf:nm_mush_wall_purple", "block:btcf:nm_mush_floor_yellow", "block:btcf:nm_mush_floor_purple", "block:btcf:nm_mush_upper_floor_yellow", "block:btcf:nm_mush_upper_floor_purple", "block:btcf:nm_mush_innards", "block:btcf:nm_mush_innards_explosive", "block:btcf:nm_mush_bookshelf", "entity:btcf:nm_blight_grub", "entity:btcf:nm_flower_zombie", "entity:btcf:nm_flower_skeleton", "entity:btcf:nm_flower_creeper", "entity:btcf:nm_void_squid"], "needs": ["btcf:nm_portal_core", "btcf:nm_wither_soul", "btcf:soulforged_steel_block"]},
     {"why": "End islands", "gives": ["block:minecraft:obsidian"], "needs": ["dim:end"]},
 
     {"//": "---- things done in the world"},
@@ -206,6 +206,7 @@
     {"why": "every grown tree stands on a stump (TreeFeatureMixin)", "gives": ["block:btcf:mangrove_stump"], "needs": ["block:minecraft:mangrove_log"]},
     {"why": "every grown tree stands on a stump (TreeFeatureMixin)", "gives": ["block:btcf:cherry_stump"], "needs": ["block:minecraft:cherry_log"]},
     {"why": "a Blood Moon kill (NightmareDrops)", "mode": "nightmare", "gives": ["btcf:nm_blood_orb"], "needs": ["entity:minecraft:zombie", "dim:nether"]},
+    {"why": "kill the Awakened Wither, raised in the Shadow Realm", "mode": "nightmare", "gives": ["btcf:nm_awakened_star"], "needs": ["btcf:soul_urn", "btcf:infused_skull", "block:btcf:nm_void_stone"]},
     {"why": "a Blight Grub of the Underworld", "mode": "nightmare", "gives": ["btcf:nm_raw_grub_meat"], "needs": ["entity:btcf:nm_blight_grub"]},
     {"why": "the flower mobs of the Underworld", "mode": "nightmare", "gives": ["btcf:nm_bloom_pollen"], "needs": ["entity:btcf:nm_flower_zombie"]},
     {"why": "eclipse drop of a zombie", "mode": "nightmare", "gives": ["btcf:nm_decayed_flesh", "btcf:nm_darksun_fragment", "btcf:nm_charred_flesh"], "needs": ["entity:minecraft:zombie", "stage:dragon"]},
@@ -324,7 +325,10 @@
     "fire": {"any": ["cap:ignite"], "by": "overworld"},
     "a pickaxe": {"any": ["tool:minecraft:stone_pickaxe", "tool:minecraft:iron_pickaxe"], "by": "overworld"},
     "iron-tier pickaxe": {"any": ["tool:minecraft:iron_pickaxe"], "by": "overworld", "not_mods": "tconstruct"},
-    "iron-tier pickaxe (Tinkers: seared bricks need stoked fire; villagers, who sell iron ones, need a soul urn)": {"any": ["tool:minecraft:iron_pickaxe"], "by": "nether", "mods": "tconstruct"},
+    "seared bricks (brick oven)": {"any": ["tconstruct:seared_brick"], "by": "overworld", "mods": "tconstruct"},
+    "Tinkers melter": {"any": ["tconstruct:seared_melter"], "by": "overworld", "mods": "tconstruct"},
+    "pickaxe head sand cast": {"any": ["tconstruct:pick_head_sand_cast"], "by": "overworld", "mods": "tconstruct"},
+    "iron-tier pickaxe (Tinkers)": {"any": ["tool:minecraft:iron_pickaxe"], "by": "overworld", "mods": "tconstruct"},
     "iron ingot": {"any": ["minecraft:iron_ingot"], "by": "overworld"},
     "3x3 crafting": {"any": ["cap:grid3"], "by": "overworld"},
     "brick oven or furnace": {"any": ["cap:furnace"], "by": "overworld"},
@@ -339,6 +343,7 @@
   },
 
   "expected": [
+    {"items": "btcf:grout_block", "why": "pressed from Tinkers grout", "mods": "alone"},
     {"items": "btcf:(wool_boots|padded_boots|ancient_prophecy|plain_candle|old_bedroll|mould|dung_block|steel_block|cement|lava_pillow)", "why": "BTW CE 3.1.1 has no way to get these either: left-over items, or a block that drops nothing"},
     {"items": "btcf:white_cobble_wall", "why": "a second id for the white cobblestone wall, which is the one the recipes make"},
     {"items": "btcf:((upper|deep)_strata_rough_stone|rough_white_stone)", "why": "a block left after stone or ore is chipped; BTW hides its item from the recipe viewer"},

@@ -83,6 +83,15 @@ Faults in the check itself, which hid sources that exist:
 - Slime island plants, entity tags and enchanted books were not modelled.
 - Eclipse drops were counted from the Nether on. The eclipse starts after the Dragon.
 
+## Iron pickaxe before the Nether (owner, ran)
+
+| Was | Now |
+| --- | --- |
+| Seared bricks only cooked in the stoked crucible (needs the Nether) | the brick oven cooks grout too; 4 grout press into a Grout Block that cooks into a block of Seared Bricks (same count, same oven time as four singles) |
+| The melter took a seared gauge, which needs glass, which BTW only makes in the stoked crucible | a block of Seared Bricks takes the gauge's place (one line in `tools/techtree_v2.py`) |
+
+`EarlyMelterGameTests` cooks both kinds in a brick oven, then runs a coal-fired melter and pours an iron pickaxe head into a sand cast. The smeltery still needs glass, so it stays behind the Nether.
+
 ## Known gaps
 
 About 220 items (mod alone) and 680 (with the mods) per mode are on the lists, and most are **not** proven bugs. Looked at for things a player needs:

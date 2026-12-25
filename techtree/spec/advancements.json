@@ -289,9 +289,9 @@
       "mod": "tconstruct",
       "name": "seared_brick",
       "parent": "@tconstruct/grout",
-      "item": "tconstruct:seared_brick",
+      "item": ["tconstruct:seared_brick", "tconstruct:seared_bricks"],
       "title": "Seared",
-      "desc": "Cook a seared brick in a stoked crucible.",
+      "desc": "Cook grout into a seared brick.",
       "icon": "tconstruct:seared_brick",
       "frame": "goal",
       "requires": [

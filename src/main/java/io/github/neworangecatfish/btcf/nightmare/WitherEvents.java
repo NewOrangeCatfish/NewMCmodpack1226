@@ -55,7 +55,7 @@ public final class WitherEvents {
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent e) {
-        if (!(e.getEntity() instanceof WitherBoss w) || e.getLevel().isClientSide || !NightmareState.enabled() || w instanceof io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither) {
+        if (!(e.getEntity() instanceof WitherBoss w) || e.getLevel().isClientSide || !NightmareState.enabled() || own(w)) {
             return;
         }
         if (!w.getPersistentData().contains(TIMER)) {
@@ -73,7 +73,7 @@ public final class WitherEvents {
     /** The Wither shrugs off explosions, fire and magic. */
     @SubscribeEvent
     public static void onAttack(LivingAttackEvent e) {
-        if (e.getEntity() instanceof WitherBoss w && !w.level().isClientSide && NightmareState.enabled() && !(w instanceof io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither)) {
+        if (e.getEntity() instanceof WitherBoss w && !w.level().isClientSide && NightmareState.enabled() && !(own(w))) {
             var src = e.getSource();
             if (src.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION) || src.is(net.minecraft.tags.DamageTypeTags.IS_FIRE)
                     || src.is(net.minecraft.world.damagesource.DamageTypes.MAGIC) || src.is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC)) {
@@ -84,7 +84,7 @@ public final class WitherEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onHurt(LivingHurtEvent e) {
-        if (!(e.getEntity() instanceof WitherBoss w) || w.level().isClientSide || !NightmareState.enabled() || w instanceof io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither) {
+        if (!(e.getEntity() instanceof WitherBoss w) || w.level().isClientSide || !NightmareState.enabled() || own(w)) {
             return;
         }
         ServerLevel level = (ServerLevel) w.level();
@@ -116,7 +116,7 @@ public final class WitherEvents {
 
     @SubscribeEvent
     public static void onTick(LivingEvent.LivingTickEvent e) {
-        if (!(e.getEntity() instanceof WitherBoss w) || w.level().isClientSide || !NightmareState.enabled() || w instanceof io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither) {
+        if (!(e.getEntity() instanceof WitherBoss w) || w.level().isClientSide || !NightmareState.enabled() || own(w)) {
             return;
         }
         ServerLevel level = (ServerLevel) w.level();
@@ -193,5 +193,11 @@ public final class WitherEvents {
             }
             level.addFreshEntity(minion);
         }
+    }
+
+    /** The bosses that are Withers only in shape run their own fight. */
+    private static boolean own(WitherBoss w) {
+        return w instanceof io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither
+                || w instanceof io.github.neworangecatfish.btcf.underworld.mob.AwakenedWither;
     }
 }

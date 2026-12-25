@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "btcf:block/grout_block"
+    }
+  }
+}

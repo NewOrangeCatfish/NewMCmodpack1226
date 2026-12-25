@@ -1,0 +1,22 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "GG",
+  "GG"
+ ],
+ "key": {
+  "G": {
+   "item": "tconstruct:grout"
+  }
+ },
+ "result": {
+  "item": "btcf:grout_block"
+ }
+}

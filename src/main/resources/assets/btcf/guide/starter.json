@@ -64,8 +64,9 @@
     "# Beginner tools",
     "A pickaxe, hand axe or shovel of flint or stone pieces can be made with sticks in the 2 by 2 grid, so you do not need the tables at once. The shovel head costs 2 units of material.",
     "# Metal",
-    "- Seared bricks and scorched bricks are cooked in the stoked crucible, not in a furnace.",
-    "- The melter needs one iron ingot. A smeltery is allowed, but lava burns slowly and costs a lot: the stoked crucible and the melter stay the early way. The foundry waits for the Nether.",
+    "- Grout cooks into seared bricks in the brick oven, so the melter comes before the Nether. Four grout in a square make a Grout Block, which cooks into a whole block of Seared Bricks. Cooked blocks do not split back into single bricks.",
+    "- Scorched bricks need the stoked crucible.",
+    "- The melter takes four seared bricks, one block of Seared Bricks and one iron ingot. It burns coal or charcoal in a seared heater and casts an iron pickaxe head before the Nether, using a sand cast. A smeltery needs glass, so it comes after the stoked crucible. The foundry waits longer.",
     "- One iron or gold chunk melts to one nugget. Tinkers' own books explain smelting, casting and modifiers: drop one into the guide slot."
    ]
   },
