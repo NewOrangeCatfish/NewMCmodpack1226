@@ -17,9 +17,11 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "btcf:event",
+      "trigger": "btcf:item_obtained",
       "conditions": {
-        "event": "nm_craft_road",
+        "items": [
+          "btcf:nm_road"
+        ],
         "requires": [
           "btcf:getting_started/craft_stone_pickaxe"
         ]

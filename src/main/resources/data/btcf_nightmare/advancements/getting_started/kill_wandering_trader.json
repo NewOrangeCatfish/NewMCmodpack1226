@@ -2,7 +2,7 @@
   "parent": "btcf:getting_started/root",
   "display": {
     "icon": {
-      "item": "minecraft:emerald"
+      "item": "btcf:tanned_leather"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.getting_started.kill_wandering_trader.title"
@@ -19,10 +19,7 @@
     "unlock": {
       "trigger": "btcf:event",
       "conditions": {
-        "event": "entity_killed",
-        "facts": {
-          "entity": "minecraft:wandering_trader"
-        }
+        "event": "nm_kill_wandering_trader"
       }
     }
   },

@@ -29,10 +29,35 @@ public final class InfernalRules {
      * {@code maxBaseCost} the item's infernal maximum enchantment cost (0 = the item cannot be enchanted here).
      */
     public static int[] costs(int maxPower, int existingEnchants, int maxBaseCost) {
+        return costs(LADDER, 30, maxPower, existingEnchants, maxBaseCost);
+    }
+
+    /** Nightmare Mode's cheaper ladder (its InfernalEnchanterContainerMixin): the top button costs 20, not 30. */
+    private static final int[][] NIGHTMARE_LADDER = {
+            {},
+            {20},
+            {10, 20},
+            {10, 15, 20},
+            {8, 10, 15, 20},
+            {6, 8, 10, 15, 20},
+    };
+    /** Levels added for each enchantment already on the item under Nightmare Mode; blood gear adds less. */
+    public static final int NIGHTMARE_PER_ENCHANT = 20, NIGHTMARE_PER_ENCHANT_BLOOD = 10;
+
+    public static int[] nightmareCosts(int maxPower, int existingEnchants, int maxBaseCost, boolean bloodItem) {
+        return costs(NIGHTMARE_LADDER, bloodItem ? NIGHTMARE_PER_ENCHANT_BLOOD : NIGHTMARE_PER_ENCHANT, maxPower, existingEnchants, maxBaseCost);
+    }
+
+    /** The highest base cost Nightmare Mode can ask of an item with this limit. */
+    public static int nightmareMaxCost(int maxBaseCost) {
+        return Math.min(maxBaseCost, 20);
+    }
+
+    private static int[] costs(int[][] ladders, int perEnchant, int maxPower, int existingEnchants, int maxBaseCost) {
         int[] out = new int[MAX_POWER];
         if (maxPower < 1 || maxPower > MAX_POWER || maxBaseCost <= 0) return out;
-        int[] ladder = LADDER[maxPower];
-        int increment = existingEnchants * 30; // (multiplier - 1) * 30 with multiplier = existing + 1
+        int[] ladder = ladders[maxPower];
+        int increment = existingEnchants * perEnchant; // (multiplier - 1) * 30 with multiplier = existing + 1
         for (int i = 0; i < ladder.length; i++) {
             if (ladder[i] <= maxBaseCost) out[i] = ladder[i] + increment;
         }
@@ -49,10 +74,8 @@ public final class InfernalRules {
         return cost > 0 && cost <= playerLevels && cost <= bookshelves;
     }
 
-    /** BTW's "max infernal enchant": the dearest rung of a soulforged steel item's last (4th) enchantment, 4 x 30. */
-    public static final int MAX_SPEND = 4 * 30;
-
-    public static boolean isMaxSpend(int xpSpent) {
-        return xpSpent == MAX_SPEND;
+    /** Level reached by a top-cost enchant of the highest slot of a steel item: BTW's "max infernal enchant" test. */
+    public static boolean isMaxSpend(int xpSpent, int maxNumEnchants, int maxBaseCost) {
+        return xpSpent == maxNumEnchants * maxBaseCost;
     }
 }

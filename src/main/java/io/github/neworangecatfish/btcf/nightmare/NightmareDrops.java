@@ -8,12 +8,24 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.EnderMan;
-import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.monster.ZombifiedPiglin;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Chicken;
+import net.minecraft.world.entity.animal.Squid;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.monster.AbstractSkeleton;
+import net.minecraft.world.entity.monster.Blaze;
+import net.minecraft.world.entity.monster.Ghast;
+import net.minecraft.world.entity.monster.Silverfish;
+import net.minecraft.world.entity.monster.Witch;
+import net.minecraft.world.entity.monster.WitherSkeleton;
+import net.minecraft.world.level.Level;
+import io.github.neworangecatfish.btcf.core.nightmare.EclipseLootRules;
+import io.github.neworangecatfish.btcf.mob.CreeperGhast;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -36,14 +48,32 @@ public final class NightmareDrops {
             n += zombieBonus(mob);
         } else if (mob instanceof Zombie) {
             n = random.nextInt(2) + zombieBonus(mob);
-        } else if (mob instanceof Skeleton || mob instanceof Creeper || mob instanceof Spider) {
+        } else if (mob instanceof AbstractSkeleton) {
+            n = random.nextInt(3) + skeletonBonus(mob);
+        } else if (mob instanceof Creeper || mob instanceof Spider) {
             n = random.nextInt(3);
+        } else if (mob instanceof Ghast) {
+            n = random.nextInt(3) + 1;
         } else if (mob instanceof EnderMan) {
             n = random.nextInt(4) + 1;
+        } else if (mob instanceof net.minecraft.world.entity.monster.Witch) {
+            return io.github.neworangecatfish.btcf.core.nightmare.WitchNightmareRules.bloodOrbs(random.nextInt(9), looting, looting > 0 ? random.nextInt(looting + 1) : 0);
         } else {
             return 0;
         }
         return looting > 0 ? n + random.nextInt(looting + 1) : n;
+    }
+
+    /** Extra blood orbs a skeleton carries: 2 for a wither or ender skeleton, 1 for an ice or fire skeleton. */
+    public static int skeletonBonus(Entity mob) {
+        if (mob instanceof WitherSkeleton) {
+            return 2;
+        }
+        return switch (SkeletonVariants.of(mob)) {
+            case ENDER -> 2;
+            case ICE, FIRE -> 1;
+            default -> 0;
+        };
     }
 
     /** Extra blood orbs a variant zombie carries: 3 for a crystalhead, 1 for a gold axe or steel sword. */
@@ -120,9 +150,69 @@ public final class NightmareDrops {
                 e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(), new ItemStack(NightmareItems.DARKSUN_FRAGMENT.get(), sun)));
             }
         }
+        eclipseDrops(mob, e.getLootingLevel()).forEach(stack ->
+                e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(), stack)));
         if (mob instanceof ObsidianCreeper) {
             e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(),
                     new ItemStack(NightmareItems.OBSIDIAN_SHARD.get(), mob.level().random.nextInt(4) + 2)));
+        }
+    }
+
+    /**
+     * Extra loot of a mob a player kills: the eclipse fragments and material of an eclipsed mob (animals count while the eclipse
+     * lasts), and the Creeper Tears of a Creeper Ghast. The eclipsed Shadow Zombie has its own drops above.
+     */
+    public static java.util.List<ItemStack> eclipseDrops(Entity mob, int looting) {
+        java.util.List<ItemStack> out = new java.util.ArrayList<>();
+        if (!(mob instanceof LivingEntity living)) {
+            return out;
+        }
+        RandomSource r = living.getRandom();
+        if (mob instanceof CreeperGhast) {
+            add(out, NightmareItems.CREEPER_TEAR.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
+            return out;
+        }
+        if (mob instanceof io.github.neworangecatfish.btcf.mob.ShadowZombie
+                || !EclipseLootRules.lootOpen(NightmareState.totalEclipse(), NightmareState.stage().progress())) {
+            return out;
+        }
+        boolean animal = NightmareState.eclipse() && EclipseEvents.animalHealthFactor(living) > 0;
+        if (!animal && !NightmareMobs.isEclipsed(living)) {
+            return out;
+        }
+        add(out, NightmareItems.DARKSUN_FRAGMENT.get(), darksunCount(r, looting));
+        int nether = mob.level().dimension() == Level.NETHER ? 4 : 0;
+        if (mob instanceof Witch) {
+            add(out, NightmareItems.VOID_MEMBRANE.get(), EclipseLootRules.materials(r::nextInt, 5, 1, looting, 3));
+        } else if (mob instanceof Zombie) {
+            add(out, NightmareItems.DECAYED_FLESH.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
+        } else if (mob instanceof AbstractSkeleton) {
+            add(out, NightmareItems.WITHERED_BONE.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
+        } else if (mob instanceof Creeper) {
+            add(out, NightmareItems.SULFUR.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
+        } else if (mob instanceof Spider) {
+            add(out, NightmareItems.SPIDER_FANGS.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
+        } else if (mob instanceof Silverfish) {
+            add(out, NightmareItems.SILVER_LUMP.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
+        } else if (mob instanceof Blaze) {
+            add(out, NightmareItems.HELL_FIRE_ROD.get(), EclipseLootRules.materials(r::nextInt, 3, nether, looting, 3));
+        } else if (mob instanceof Ghast) {
+            add(out, NightmareItems.GHAST_TENTACLE.get(), EclipseLootRules.materials(r::nextInt, 6, nether, looting, 2));
+        } else if (mob instanceof Squid) {
+            add(out, NightmareItems.VOID_SACK.get(), r.nextInt(4) == 0 ? 1 : 0);
+        } else if (mob instanceof Chicken) {
+            add(out, NightmareItems.MAGIC_FEATHER.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
+        } else if (mob instanceof AbstractHorse) {
+            add(out, NightmareItems.SPEED_COIL.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
+        } else if (mob instanceof EnderMan) {
+            add(out, net.minecraft.world.item.Items.ENDER_EYE, EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
+        }
+        return out;
+    }
+
+    private static void add(java.util.List<ItemStack> out, net.minecraft.world.item.Item item, int count) {
+        if (count > 0) {
+            out.add(new ItemStack(item, count));
         }
     }
 }

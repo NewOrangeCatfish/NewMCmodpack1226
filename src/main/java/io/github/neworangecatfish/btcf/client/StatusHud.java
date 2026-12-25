@@ -34,6 +34,7 @@ public final class StatusHud {
     private static volatile int stage;
     private static volatile boolean bloodMoon;
     private static volatile int hardmodeDays;
+    private static volatile int modes;
 
     /** Whether the server this client is on runs Nightmare Mode (synced by the HUD packet, so it works on remote servers). */
     public static boolean nightmareOn() {
@@ -55,9 +56,19 @@ public final class StatusHud {
         hardmodeDays = days;
     }
 
+    /** The challenge modes the server runs (bits of ModeFlags), synced by the HUD packet; 0 when Nightmare Mode is off. */
+    public static boolean meaOn() {
+        return (modes & io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.MEA) != 0;
+    }
+
+    public static void setModes(int mask) {
+        modes = mask;
+    }
+
     public static void setNightmare(boolean on, int st, boolean blood) {
         nightmare = on;
         stage = st;
+        io.github.neworangecatfish.btcf.core.nightmare.ClientStage.stage = st;
         bloodMoon = blood;
     }
 
@@ -94,13 +105,16 @@ public final class StatusHud {
         }
         if (BtcfConfig.showDateTimer() && mc.level != null) {
             long t = mc.level.getDayTime();
-            boolean showBlood = HudText.showBloodMoon(nightmare, stage);
+            boolean showBlood = HudText.showBloodMoon(nightmare, stage) && BtcfConfig.bloodMoonHelper();
             List<String> date = HudText.dateLines(t, showBlood, bloodMoon && showBlood, BtcfConfig.showRealTimer(),
                     mc.player.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)));
             if (showBlood && date.size() > 0 && date.get(0).startsWith("Blood Moon")) {
                 redLines++;
             }
             lines.addAll(date);
+        }
+        if (BtcfConfig.showConfigOnHud() && io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.challengeBits(modes) != 0) {
+            lines.add(io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.text(modes));
         }
         if (BtcfConfig.showStatusWords()) {
             BtcfPlayerData d = BtcfPlayerData.get(player);

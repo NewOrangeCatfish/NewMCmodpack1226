@@ -4,6 +4,9 @@
   "minecraft:chiseled_sandstone",
   "minecraft:cut_sandstone",
   "minecraft:enchanting_table",
-  "minecraft:sandstone"
- ]
+  "minecraft:sandstone",
+    "btcf:nm_steel_ore",
+    "btcf:nm_deepslate_steel_ore",
+    "btcf:nm_deep_strata_steel_ore"
+  ]
 }

@@ -174,6 +174,11 @@ public class TechTreeRulesGameTests {
         h.assertTrue(ForgeRegistries.ITEMS.containsKey(new ResourceLocation("btcf", "energy_core_blueprint")), "registered");
         var sel = h.getLevel().getServer().getPackRepository().getSelectedIds();
         h.assertTrue(sel.contains(TechTreePack.PACK_ID), "main pack selected");
+        if (net.minecraftforge.fml.ModList.get().isLoaded("tconstruct")) {
+            h.assertTrue(sel.contains(TechTreePack.TINKERS_PACK_ID), "tinkers pack selected with Tinkers");
+            h.succeed(); // the tool recipes are checked in RealModsGameTests
+            return;
+        }
         h.assertTrue(!sel.contains(TechTreePack.TINKERS_PACK_ID), "tinkers-only pack not selected without Tinkers: " + sel);
         // btcf alone keeps its own tool recipes
         h.assertTrue(h.getLevel().getServer().getRecipeManager().byKey(new ResourceLocation("minecraft", "iron_pickaxe")).isPresent()

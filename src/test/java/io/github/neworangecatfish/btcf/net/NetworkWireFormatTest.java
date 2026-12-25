@@ -19,11 +19,11 @@ class NetworkWireFormatTest {
 
     @Test
     void protocolAndPacketSizesArePinned() {
-        assertEquals("2", BtcfNetwork.PROTOCOL, "protocol version of the main channel");
+        assertEquals("3", BtcfNetwork.PROTOCOL, "protocol version of the main channel");
         assertEquals(4, size(b -> new BtcfNetwork.StatusSync(1, 2, 3, 4).encode(b)), "StatusSync");
         assertEquals(1, size(b -> new BtcfNetwork.RespawnSync(1).encode(b)), "RespawnSync");
         assertEquals(2, size(b -> new BtcfNetwork.FatSync(5, 3).encode(b)), "FatSync (small entity id)");
-        assertEquals(5, size(b -> new BtcfNetwork.HudSync(true, 2, false, 3, true).encode(b)), "HudSync");
+        assertEquals(7, size(b -> new BtcfNetwork.HudSync(true, 2, false, 3, true, 5).encode(b)), "HudSync");
         assertEquals(5, size(b -> new BtcfNetwork.TimeSync(10.0F, false).encode(b)), "TimeSync");
         assertEquals(5, size(b -> new BtcfNetwork.TimeKey(BtcfNetwork.TimeKey.RATE, 10.0F).encode(b)), "TimeKey");
         assertEquals(1, size(b -> new BtcfNetwork.CancerSync(true).encode(b)), "CancerSync");
@@ -32,7 +32,7 @@ class NetworkWireFormatTest {
     @Test
     void hudSyncRoundTrips() {
         FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
-        var sent = new BtcfNetwork.HudSync(true, 2, true, 3, true);
+        var sent = new BtcfNetwork.HudSync(true, 2, true, 3, true, 1 << 14);
         sent.encode(buf);
         assertEquals(sent, BtcfNetwork.HudSync.decode(buf));
         assertEquals(0, buf.readableBytes(), "the decoder reads every byte the encoder wrote");

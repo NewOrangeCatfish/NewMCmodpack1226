@@ -52,6 +52,9 @@ public final class MeaRules {
         return s * s;
     }
 
+    /** M.E.A. SwellGoal: squared distance (4 blocks) from which a creeper behind a wall starts its fuse, 3 blocks (9) when it sees its target. */
+    public static final double CREEPER_START_RANGE_SQ_BEHIND_WALL = 16.0D;
+
     /** Creeper fuse in ticks: 25 (1.25 s), 20 after the first Nether portal (vanilla 30). */
     public static int creeperFuse(int level) {
         return level > 0 ? 20 : 25;
@@ -89,6 +92,11 @@ public final class MeaRules {
     /** Uses left on a new skeleton's bow: 2 plus a roll of 0 to 4 (level 0), 0 to 8 (1) or 0 to 14 (2 and up). */
     public static int bowUsesBound(int level) {
         return level > 1 ? 15 : level > 0 ? 9 : 5;
+    }
+
+    /** Bones a skeleton drops: a roll of 0 to 1 plus one more per level of Looting (vanilla gives 0 to 2). {@code roll} is below {@link #boneBound}. */
+    public static int boneBound(int looting) {
+        return 2 + Math.max(0, looting);
     }
 
     /** One skeleton in 8 gets a melee weapon: a stone axe 1 in 4, else a bone club. */
@@ -313,4 +321,17 @@ public final class MeaRules {
     public static boolean refusesToTrade(int reputation) {
         return reputation < REPUTATION_REFUSE_BELOW;
     }
+
+    /** Skeletons and witches walk at 0.375 instead of 0.25 (EntitySkeletonMixin / EntityWitchMixin moveSpeed). */
+    public static final double SKELETON_SPEED = 0.375D;
+    public static final double WITCH_SPEED = 0.375D;
+    /** Skeletons and witches hunt villagers they can see within 24 blocks. */
+    public static final double VILLAGER_HUNT_RANGE = 24.0D;
+    /** A creeper blows up from half its height, not from its feet. */
+    public static final double CREEPER_BLAST_HEIGHT = 0.5D;
+    /** The Wither stops closing in at 8 blocks (vanilla 3) and closes in two thirds as fast (EntityWitherMixin.keepFartherDistance). */
+    public static final double WITHER_STOP_DISTANCE_SQ = 64.0D;
+    public static final double WITHER_APPROACH_SCALE = 1.0D / 1.5D;
+    /** Ghast alpha of the M.E.A. texture (191 of 255). */
+    public static final float GHAST_ALPHA = 191.0F / 255.0F;
 }

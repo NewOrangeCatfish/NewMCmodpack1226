@@ -4,6 +4,10 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 
 | Era | Mod | Recipe id | Action | Why |
 | --- | --- | --- | --- | --- |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0020_stone_hoe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0021_stone_pickaxe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0022_stone_hoe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shaped/0023_stone_pickaxe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
 | T0 | BTW / btcf | `btcf:crafting/shaped/0024_iron_hoe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
 | T0 | BTW / btcf | `btcf:crafting/shaped/0025_diamond_hoe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
 | T0 | BTW / btcf | `btcf:crafting/shaped/0026_golden_hoe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
@@ -19,6 +23,10 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T0 | BTW / btcf | `btcf:crafting/shaped/0294_golden_pickaxe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
 | T0 | BTW / btcf | `btcf:crafting/shaped/0295_golden_shovel` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
 | T0 | BTW / btcf | `btcf:crafting/shaped/0296_golden_sword` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shapeless/0028_stone_axe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shapeless/0029_stone_shovel` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shapeless/0030_stone_axe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:crafting/shapeless/0031_stone_shovel` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
 | T0 | BTW / btcf | `btcf_techtree:gravel_to_flint` | add | Three gravel make one flint, so a flint-and-stick start works without finding flint by luck. |
 | T0 | Vanilla | `minecraft:diamond_axe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
 | T0 | Vanilla | `minecraft:diamond_hoe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
@@ -50,10 +58,21 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T0 | Vanilla | `minecraft:wooden_pickaxe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
 | T0 | Vanilla | `minecraft:wooden_shovel` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
 | T0 | Vanilla | `minecraft:wooden_sword` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | Tinkers' Construct | `btcf:getting_started/craft_stone_axe` | advancement | Also earned with a Tinkers axe. |
+| T0 | Tinkers' Construct | `btcf:getting_started/craft_stone_hoe` | advancement | Also earned with a Tinkers hoe. |
+| T0 | Tinkers' Construct | `btcf:getting_started/craft_stone_pickaxe` | advancement | Also earned with a Tinkers pickaxe. |
+| T0 | Tinkers' Construct | `btcf:getting_started/craft_stone_shovel` | advancement | Also earned with a Tinkers shovel. |
+| T0 | Tinkers' Construct | `btcf:iron_age/craft_diamond_pickaxe` | advancement | Also earned with a Tinkers pickaxe of diamond tier or better. |
+| T0 | Tinkers' Construct | `btcf:iron_age/craft_iron_axe` | advancement | Also earned with a Tinkers axe of iron tier or better. |
+| T0 | Tinkers' Construct | `btcf:iron_age/craft_iron_hoe` | advancement | Also earned with a Tinkers hoe of iron tier or better. |
+| T0 | Tinkers' Construct | `btcf:iron_age/craft_iron_pickaxe` | advancement | Also earned with a Tinkers pickaxe of iron tier or better. |
+| T0 | Tinkers' Construct | `btcf_nightmare:iron_age/get_iron_sword` | advancement | Also earned with a Tinkers sword of iron tier or better. |
 | T0 | Tinkers' Construct | `btcf_techtree:tconstruct/beginner_flint_hand_axe` | add | Beginner flint hand axe in the 2x2 grid. Result carries its material list (untested in game). |
 | T0 | Tinkers' Construct | `btcf_techtree:tconstruct/beginner_flint_pickaxe` | add | Beginner flint pickaxe in the 2x2 grid. Result carries its material list (untested in game). |
+| T0 | Tinkers' Construct | `btcf_techtree:tconstruct/beginner_flint_shovel` | add | Beginner flint shovel in the 2x2 grid. Result carries its material list (untested in game). |
 | T0 | Tinkers' Construct | `btcf_techtree:tconstruct/beginner_stone_hand_axe` | add | Beginner stone hand axe in the 2x2 grid. Result carries its material list (untested in game). |
 | T0 | Tinkers' Construct | `btcf_techtree:tconstruct/beginner_stone_pickaxe` | add | Beginner stone pickaxe in the 2x2 grid. Result carries its material list (untested in game). |
+| T0 | Tinkers' Construct | `btcf_techtree:tconstruct/beginner_stone_shovel` | add | Beginner stone shovel in the 2x2 grid. Result carries its material list (untested in game). |
 | T0 | Tinkers' Construct | `btcf_techtree:tconstruct/material_rock_loose_cobblestone` | add | The part builder takes btcf:loose_cobblestone as stone (1 per unit). |
 | T0 | Tinkers' Construct | `btcf_techtree:tconstruct/material_rock_sharp_stone` | add | The part builder takes btcf:sharp_stone as stone (1 per unit). |
 | T0 | Tinkers' Construct | `btcf_techtree:tconstruct/material_rock_stone_piece` | add | The part builder takes btcf:stone_piece as stone (2 per unit). |
@@ -67,6 +86,7 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T0 | Tinkers' Construct | `tconstruct:tools/materials/copper/ingot` | disable | No copper tools: material recipe off. |
 | T0 | Tinkers' Construct | `tconstruct:tools/materials/copper/nugget` | disable | No copper tools: material recipe off. |
 | T0 | Tinkers' Construct | `tconstruct:tools/materials/copper/oxidized` | disable | No copper tools: material recipe off. |
+| T1 | Create | `btcf_techtree:create/cutting` | summary | 55 saw recipes mirrored, 0 skipped (several inputs). Mill stone recipes: see gen_create_pack.py. |
 | T1 | Create | `btcf_techtree:create/cutting/0000_oak_planks` | add | The BTW saw recipe on the Create mechanical saw. |
 | T1 | Create | `btcf_techtree:create/cutting/0001_spruce_planks` | add | The BTW saw recipe on the Create mechanical saw. |
 | T1 | Create | `btcf_techtree:create/cutting/0002_birch_planks` | add | The BTW saw recipe on the Create mechanical saw. |
@@ -122,26 +142,6 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T1 | Create | `btcf_techtree:create/cutting/0052_nitre` | add | The BTW saw recipe on the Create mechanical saw. |
 | T1 | Create | `btcf_techtree:create/cutting/0053_melon_slice` | add | The BTW saw recipe on the Create mechanical saw. |
 | T1 | Create | `btcf_techtree:create/cutting/0054_vine` | add | The BTW saw recipe on the Create mechanical saw. |
-| T1 | Create | `btcf_techtree:create/milling/0000_red_dye` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0001_yellow_dye` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0002_cocoa_beans` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0003_flour` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0004_flour` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0005_sugar` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0006_hemp_fibers` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0007_scoured_leather` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0008_cut_scoured_leather` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0009_string` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0010_raw_wolf_chop` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0011_coal_dust` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0012_bone_meal` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0013_bone_meal` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0014_bone_meal` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0015_rotten_flesh` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0016_nitre` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0017_ground_netherrack` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/milling/0018_blaze_powder` | add | The BTW mill stone recipe on the Create millstone. |
-| T1 | Create | `btcf_techtree:create/{cutting,milling}` | summary | 55 saw and 19 mill stone recipes mirrored, 0 skipped (several inputs). |
 | T1 | Create | `create:crafting/kinetics/belt_connector` | replace | BTW theme: hemp and BTW gears instead of plain planks and dried kelp. |
 | T1 | Create | `create:crafting/kinetics/water_wheel` | replace | BTW theme: hemp and BTW gears instead of plain planks and dried kelp. |
 | T1 | Create | `create:crafting/kinetics/white_sail` | replace | BTW theme: hemp and BTW gears instead of plain planks and dried kelp. |
@@ -174,8 +174,57 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T2 | Tinkers' Construct | `btcf_techtree:tconstruct/scorched_brick` | add | Nether grout cooks into a scorched brick in the stoked crucible. |
 | T2 | Tinkers' Construct | `tconstruct:smeltery/scorched/scorched_brick` | disable | Furnace route off for scorched bricks too. |
 | T3 | Mekanism | `btcf_techtree:mekanism/energy_core_blueprint` | add | Blueprint: nether star, four BTW steel ingots, two redstone blocks and an eye of ender. Needs the Wither. |
-| T3 | Mekanism | `btcf_techtree:mekanism/gloom_lamp` | add | Gloom Lamp (btcf's own block): powered light 15 with a gloom and spawn ward; needs Mekanism steel casing, energy tablet, infused alloy. |
+| T3 | Mekanism | `btcf_techtree:mekanism/gloom_lamp` | add | The Gloom Lamp (own block): powered light 15 that never burns out, with a gloom and hostile spawn ward. Needs Mekanism parts and the energy core blueprint era. |
 | T3 | Mekanism | `mekanism:metallurgic_infuser` | replace | Mekanism opens after the Wither: the first machine needs the energy core blueprint (nether star, steel, redstone blocks, eye of ender). |
+| T3 | Mekanism | `mekanism:processing/copper/clump/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain clump). |
+| T3 | Mekanism | `mekanism:processing/copper/shard/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/copper/shard/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/copper/shard/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/copper/slurry/dirty/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/copper/slurry/dirty/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/copper/slurry/dirty/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/gold/clump/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain clump). |
+| T3 | Mekanism | `mekanism:processing/gold/shard/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/gold/shard/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/gold/shard/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/gold/slurry/dirty/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/gold/slurry/dirty/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/gold/slurry/dirty/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/iron/clump/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain clump). |
+| T3 | Mekanism | `mekanism:processing/iron/shard/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/iron/shard/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/iron/shard/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/iron/slurry/dirty/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/iron/slurry/dirty/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/iron/slurry/dirty/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/lead/clump/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain clump). |
+| T3 | Mekanism | `mekanism:processing/lead/shard/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/lead/shard/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/lead/shard/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/lead/slurry/dirty/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/lead/slurry/dirty/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/lead/slurry/dirty/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/osmium/clump/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain clump). |
+| T3 | Mekanism | `mekanism:processing/osmium/shard/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/osmium/shard/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/osmium/shard/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/osmium/slurry/dirty/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/osmium/slurry/dirty/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/osmium/slurry/dirty/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/tin/clump/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain clump). |
+| T3 | Mekanism | `mekanism:processing/tin/shard/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/tin/shard/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/tin/shard/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/tin/slurry/dirty/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/tin/slurry/dirty/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/tin/slurry/dirty/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/uranium/clump/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain clump). |
+| T3 | Mekanism | `mekanism:processing/uranium/shard/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/uranium/shard/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/uranium/shard/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain shard). |
+| T3 | Mekanism | `mekanism:processing/uranium/slurry/dirty/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/uranium/slurry/dirty/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain slurry/dirty). |
+| T3 | Mekanism | `mekanism:processing/uranium/slurry/dirty/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain slurry/dirty). |
 | T3 | Tinkers' Construct | `tconstruct:tools/modifiers/upgrade/diamond` | replace | Diamond upgrade: 3 diamonds, 3 iron ingots and 3 creeper oysters. |
 | T3 | Tinkers' Construct | `tconstruct:tools/modifiers/upgrade/emerald` | replace | Emerald upgrade: 3 emeralds. |
 | T4 | Create | `create:crafting/logistics/stock_ticker` | replace | Package logistics is the End Age: the ticker needs an eye of ender. |

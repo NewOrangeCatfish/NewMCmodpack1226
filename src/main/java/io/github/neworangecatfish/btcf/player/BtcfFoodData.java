@@ -3,8 +3,10 @@ package io.github.neworangecatfish.btcf.player;
 import io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode;
 import io.github.neworangecatfish.btcf.core.food.FoodTable;
 import io.github.neworangecatfish.btcf.core.hunger.HungerModel;
+import io.github.neworangecatfish.btcf.core.nightmare.NightmareFoodRules;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
 import io.github.neworangecatfish.btcf.food.FoodRules;
+import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.player.Player;
@@ -12,6 +14,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.level.GameRules;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * The player's food data replaced by BTW's rules: food 0 to 60, fat burning, 400-tick regeneration.
@@ -40,7 +43,7 @@ public class BtcfFoodData extends FoodData {
     public void eat(Item item, ItemStack stack) {
         FoodTable.Food f = FoodRules.lookup(item);
         if (f != null) {
-            data.hunger.eat(f.points(), f.saturation());
+            data.hunger.eat(NightmareFoodRules.points(String.valueOf(ForgeRegistries.ITEMS.getKey(item)), f.points(), NightmareState.enabled()), f.saturation());
             return;
         }
         super.eat(item, stack);

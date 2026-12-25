@@ -407,7 +407,7 @@ public class MachineGameTests {
         power(helper, pos, true);
         helper.runAfterDelay(25, () -> {
             helper.assertBlockPresent(Blocks.CLAY, above);
-            TurntableBlockEntity be = (TurntableBlockEntity) helper.getBlockEntity(pos);
+            TurntableBlockEntity be = io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost.unwrap(helper.getBlockEntity(pos), TurntableBlockEntity.class);
             helper.assertTrue(be.craftTurns() == 2, "two turns done, was " + be.craftTurns());
         });
         helper.runAfterDelay(40, () -> {
@@ -423,7 +423,7 @@ public class MachineGameTests {
     private static MechanicalHopperBlockEntity hopperAt(GameTestHelper helper, BlockPos pos) {
         MachineTestSupport.clean(helper);
         helper.setBlock(pos, MachineRegistry.HOPPER.get());
-        return (MechanicalHopperBlockEntity) helper.getBlockEntity(pos);
+        return io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost.unwrap(helper.getBlockEntity(pos), MechanicalHopperBlockEntity.class);
     }
 
     @GameTest(template = ROOM, timeoutTicks = 100)
@@ -1068,11 +1068,13 @@ public class MachineGameTests {
         helper.assertTrue(mill.acceptsAxleFrom(d, Direction.UP) && mill.acceptsAxleFrom(d, Direction.DOWN)
                 && !mill.acceptsAxleFrom(d, Direction.NORTH), "millstone: up and down only");
         var table = MachineRegistry.TURNTABLE.get();
-        helper.assertTrue(table.acceptsAxleFrom(table.defaultBlockState(), Direction.DOWN)
-                && !table.acceptsAxleFrom(table.defaultBlockState(), Direction.UP), "turntable: down only");
+        // With Create the turntable and the hopper run on Create shafts only, never on the BTW axle.
+        boolean create = RealModTestSupport.create();
+        helper.assertTrue(table.acceptsAxleFrom(table.defaultBlockState(), Direction.DOWN) != create
+                && !table.acceptsAxleFrom(table.defaultBlockState(), Direction.UP), "turntable: down only, nothing with Create");
         var hop = MachineRegistry.HOPPER.get();
-        helper.assertTrue(hop.acceptsAxleFrom(hop.defaultBlockState(), Direction.WEST)
-                && !hop.acceptsAxleFrom(hop.defaultBlockState(), Direction.DOWN), "hopper: horizontal sides only");
+        helper.assertTrue(hop.acceptsAxleFrom(hop.defaultBlockState(), Direction.WEST) != create
+                && !hop.acceptsAxleFrom(hop.defaultBlockState(), Direction.DOWN), "hopper: horizontal sides only, nothing with Create");
         var saw = MachineRegistry.SAW.get();
         BlockState sawNorth = saw.defaultBlockState().setValue(SawBlock.FACING, Direction.NORTH);
         helper.assertTrue(saw.acceptsAxleFrom(sawNorth, Direction.SOUTH) && !saw.acceptsAxleFrom(sawNorth, Direction.NORTH),

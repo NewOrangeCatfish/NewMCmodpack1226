@@ -18,6 +18,8 @@ public final class NightmareState {
     private static volatile boolean eclipse;
     private static volatile boolean hell;
     private static volatile boolean night;
+    private static volatile io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.Event randomEvent =
+            io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.Event.NONE;
     private static volatile Boolean forcedEnabled;
     /** Tests switch the random skeleton to wither skeleton swap off so a spawned skeleton stays the entity they hold. */
     public static volatile boolean witherSwapEnabled = true;
@@ -163,6 +165,11 @@ public final class NightmareState {
         boolean wasNight = night;
         bloodMoon = NightmareRules.isBloodMoon(next, overworld.dimension() == Level.OVERWORLD, t, overworld.getMoonPhase(), BtcfConfig.nightmareBloodmare());
         eclipse = totalEclipse() ? NightmareRules.isTotalEclipse(t) : NightmareRules.isEclipse(next, t);
+        var was = randomEvent;
+        randomEvent = io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.at(next, t);
+        if (randomEvent != was && enabled()) {
+            RandomEvents.start(server, randomEvent);
+        }
         boolean wasHell = hell;
         hell = NightmareRules.isHell(next, t);
         if (hell && !wasHell) {
@@ -189,12 +196,22 @@ public final class NightmareState {
         forcedEnabled = value;
     }
 
+    /** The Random Event running now. */
+    public static io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.Event randomEvent() {
+        return randomEvent;
+    }
+
+    public static void forceEvent(io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.Event event) {
+        randomEvent = event;
+    }
+
     public static void forceHell(boolean on) {
         hell = on;
     }
 
     public static void force(NightmareStage s, boolean blood, boolean eclipseOn) {
         hell = false;
+        randomEvent = io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.Event.NONE;
         stage = s;
         bloodMoon = blood;
         eclipse = eclipseOn;

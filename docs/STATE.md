@@ -23,7 +23,7 @@ Numbers marked "last measured" were taken by threads on 2026-12-20 and are refre
 - Advancements: 150 BTW achievements in 5 tabs, 109 Nightmare advancements (`btcf_nightmare`), tech tree tab entries. Generators: `tools/gen_advancements.py`, `tools/gen_nightmare_advancements.py`.
 - Headless tests only. Two playtests by the owner happened (2026-12-19 and 2026-12-20); their bugs are fixed (`docs/STATE_LOG.md`, "Playtest 1 fixes", "Mob fixes from owner playtest 2", "World rules from playtest 2"). Everything newer than the last zip the owner played (`btcf-playtest-0.0.1-9aec4443` and later builds in the project files) has not been seen in a client (unknown).
 - Real third-party mods have been loaded headless only for Ice and Fire CE 1.2.7 (`-PwithIaf`). Create 6.0.x, Tinkers' Construct and Mekanism code is written against compileOnly jars and was never loaded together with our mod (unknown); the owner's finish order item 1 covers it.
-- CI: `.github/workflows/build.yml` runs on pull requests and `claude/**` pushes. Runs stopped in the private phase (billing); public repo runs again. Status on `dev` itself is (unknown) until the CI thread reports.
+- CI: `.github/workflows/build.yml` runs on pull requests and `claude/**` pushes. Runs stopped while the repo was private; public repo runs again. Status on `dev` itself is (unknown) until the CI thread reports.
 
 ## Map of the code
 

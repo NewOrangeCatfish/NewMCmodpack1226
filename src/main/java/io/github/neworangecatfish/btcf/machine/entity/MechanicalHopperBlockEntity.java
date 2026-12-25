@@ -228,9 +228,21 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
         level.addFreshEntity(e);
     }
 
+    /** Nightmare Mode (HopperTileEntityMixin, MIT): a hopper holds ten times the experience and passes it on every 2 ticks. */
+    public static final int NIGHTMARE_XP_CAPACITY = 1000;
+    public static final int NIGHTMARE_XP_DROP_DELAY = 2;
+
+    public static int xpCapacity() {
+        return io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() ? NIGHTMARE_XP_CAPACITY : XP_CAPACITY;
+    }
+
+    public static int xpDropDelay() {
+        return io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() ? NIGHTMARE_XP_DROP_DELAY : XP_DROP_DELAY;
+    }
+
     /** Takes xp if there is room (BTW: capacity 100). */
     public boolean swallowXp(int amount) {
-        if (xp + amount > XP_CAPACITY) {
+        if (xp + amount > xpCapacity()) {
             return false;
         }
         xp += amount;
@@ -293,7 +305,7 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
         if (--xpDelay > 0) {
             return;
         }
-        xpDelay = XP_DROP_DELAY + level.random.nextInt(3);
+        xpDelay = xpDropDelay() + level.random.nextInt(3);
         BlockPos below = pos.below();
         int unit = Math.min(XP_EJECT_UNIT, xp);
         MechanicalHopperBlockEntity other = BlockEntityHost.unwrap(level.getBlockEntity(below), MechanicalHopperBlockEntity.class);

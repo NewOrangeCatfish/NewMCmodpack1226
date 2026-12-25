@@ -2,7 +2,7 @@
   "parent": "btcf:end_game/root",
   "display": {
     "icon": {
-      "item": "minecraft:ender_eye"
+      "item": "minecraft:leather_chestplate"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.end_game.pride.title"

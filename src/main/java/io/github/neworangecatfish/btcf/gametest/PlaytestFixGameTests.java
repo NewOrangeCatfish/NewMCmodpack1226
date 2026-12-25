@@ -95,7 +95,7 @@ public class PlaytestFixGameTests {
         long oldTime = h.getLevel().getDayTime();
         h.getLevel().setDayTime(6000);
         h.getLevel().setWeatherParameters(6000, 0, false, false);
-        // the test structure has a roof, so the mobs hang in the air 200 blocks above it
+        // the mobs hang in the air well above the test area, clear of anything another test builds
         Skeleton skeleton = h.spawnWithNoFreeWill(EntityType.SKELETON, new BlockPos(1, 200, 1));
         skeleton.setNoGravity(true);
         skeleton.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);

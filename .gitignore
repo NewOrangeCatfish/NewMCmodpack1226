@@ -10,6 +10,7 @@ out/
 *.zip
 *.patch
 *.log
+logs/
 eula.txt
 # IDE
 .idea/
@@ -25,3 +26,6 @@ eula.txt
 # Python bytecode
 __pycache__/
 *.pyc
+
+# game and test logs
+logs/

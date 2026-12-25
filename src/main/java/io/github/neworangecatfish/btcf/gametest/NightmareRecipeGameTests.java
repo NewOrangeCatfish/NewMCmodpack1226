@@ -74,15 +74,45 @@ public class NightmareRecipeGameTests {
         return g;
     }
 
-    private static boolean makesFlintAndSteel(GameTestHelper h, RecipeManager m, int flint, int nuggets) {
-        ItemStack[] in = new ItemStack[flint + nuggets];
-        for (int i = 0; i < flint; i++) {
-            in[i] = new ItemStack(Items.FLINT);
+    private static ItemStack stack(String id) {
+        return new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(id)));
+    }
+
+    /** A 3x3 grid from three rows of characters: N iron nugget, F flint, B brick, V vine, W white wool, S soil planter, D soul sand planter, P water potion, space empty. */
+    private static TransientCraftingContainer pattern(String... rows) {
+        ItemStack[] in = new ItemStack[9];
+        for (int y = 0; y < 3; y++) {
+            for (int x = 0; x < 3; x++) {
+                char c = y < rows.length && x < rows[y].length() ? rows[y].charAt(x) : ' ';
+                in[y * 3 + x] = switch (c) {
+                    case 'N' -> stack("btcf:iron_nugget");
+                    case 'F' -> new ItemStack(Items.FLINT);
+                    case 'B' -> new ItemStack(Items.BRICK);
+                    case 'V' -> new ItemStack(Items.VINE);
+                    case 'W' -> new ItemStack(Items.WHITE_WOOL);
+                    case 'S' -> stack("btcf:planter_with_soil");
+                    case 'D' -> stack("btcf:planter_soul_sand");
+                    case 'P' -> net.minecraft.world.item.alchemy.PotionUtils.setPotion(new ItemStack(Items.POTION), net.minecraft.world.item.alchemy.Potions.WATER);
+                    default -> ItemStack.EMPTY;
+                };
+            }
         }
-        for (int i = 0; i < nuggets; i++) {
-            in[flint + i] = new ItemStack(BtcfItems.get("iron_nugget"));
-        }
-        return m.getRecipeFor(RecipeType.CRAFTING, grid(in), h.getLevel()).map(r -> r.getResultItem(h.getLevel().registryAccess()).is(Items.FLINT_AND_STEEL)).orElse(false);
+        return grid(in);
+    }
+
+    private static ItemStack crafted(GameTestHelper h, RecipeManager m, String... rows) {
+        var g = pattern(rows);
+        return m.getRecipeFor(RecipeType.CRAFTING, g, h.getLevel()).map(r -> r.assemble(g, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+    }
+
+    /** BTW: one nugget and one flint, shapeless. */
+    private static boolean btwFlintAndSteel(GameTestHelper h, RecipeManager m) {
+        return crafted(h, m, "NF").is(Items.FLINT_AND_STEEL);
+    }
+
+    /** Nightmare: three nuggets and two flint in its shape. */
+    private static boolean nightmareFlintAndSteel(GameTestHelper h, RecipeManager m) {
+        return crafted(h, m, "NN ", "N  ", " FF").is(Items.FLINT_AND_STEEL);
     }
 
     private static Set<ResourceLocation> ids(List<Recipe<?>> recipes) {
@@ -105,10 +135,10 @@ public class NightmareRecipeGameTests {
             h.assertTrue(m.byKey(BLOOD_INGOT).isEmpty(), "blood ingot recipe hidden with Nightmare off");
             h.assertTrue(m.byKey(NM_FLINT).isEmpty(), "Nightmare flint and steel hidden with Nightmare off");
             h.assertTrue(m.byKey(BTW_FLINT).isPresent(), "BTW flint and steel recipe stays with Nightmare off");
-            h.assertTrue(makesFlintAndSteel(h, m, 1, 1), "1 flint + 1 iron nugget makes flint and steel (BTW)");
-            h.assertTrue(!makesFlintAndSteel(h, m, 2, 3), "2 flint + 3 nuggets does nothing with Nightmare off (BTW recipe takes 1 and 1)");
+            h.assertTrue(btwFlintAndSteel(h, m), "1 flint + 1 iron nugget makes flint and steel (BTW)");
+            h.assertTrue(!nightmareFlintAndSteel(h, m), "the Nightmare shape does nothing with Nightmare off");
             long hidden = NightmareRecipeSwap.fullRecipes().stream().filter(r -> r.getId().getPath().startsWith("nightmare_")).count();
-            h.assertTrue(hidden >= 9, "at least 9 Nightmare-only recipes exist in the full list, got " + hidden);
+            h.assertTrue(hidden >= 31, "at least 31 Nightmare-only recipes exist in the full list, got " + hidden);
             h.assertTrue(m.getRecipes().stream().noneMatch(r -> r.getId().getNamespace().equals(BtcfInfo.MOD_ID) && r.getId().getPath().startsWith("nightmare_")), "no Nightmare-only recipe left");
         } finally {
             restore(h);
@@ -124,9 +154,8 @@ public class NightmareRecipeGameTests {
             h.assertTrue(m.byKey(BLOOD_INGOT).isPresent(), "blood ingot recipe exists with Nightmare on");
             h.assertTrue(m.byKey(NM_FLINT).isPresent(), "Nightmare flint and steel exists with Nightmare on");
             h.assertTrue(m.byKey(BTW_FLINT).isEmpty(), "BTW flint and steel recipe replaced with Nightmare on");
-            h.assertTrue(makesFlintAndSteel(h, m, 2, 3), "2 flint + 3 iron nuggets makes flint and steel (Nightmare)");
-            h.assertTrue(!makesFlintAndSteel(h, m, 1, 1), "1 flint + 1 iron nugget no longer works with Nightmare on");
-            h.assertTrue(!makesFlintAndSteel(h, m, 2, 2) && !makesFlintAndSteel(h, m, 1, 3), "fewer than 2 flint or 3 nuggets do not work");
+            h.assertTrue(nightmareFlintAndSteel(h, m), "3 iron nuggets + 2 flint in the Nightmare shape make flint and steel");
+            h.assertTrue(!btwFlintAndSteel(h, m), "1 flint + 1 iron nugget no longer works with Nightmare on");
         } finally {
             restore(h);
         }
@@ -167,7 +196,7 @@ public class NightmareRecipeGameTests {
                 h.assertTrue(client.byKey(BLOOD_INGOT).isPresent() == on, "client: blood ingot recipe present == " + on);
                 h.assertTrue(client.byKey(NM_FLINT).isPresent() == on, "client: Nightmare flint recipe present == " + on);
                 h.assertTrue(client.byKey(BTW_FLINT).isPresent() != on, "client: BTW flint recipe present == " + !on);
-                h.assertTrue(makesFlintAndSteel(h, client, on ? 2 : 1, on ? 3 : 1), "client crafts flint and steel with the right grid, Nightmare " + on);
+                h.assertTrue(nightmareFlintAndSteel(h, client) == on && btwFlintAndSteel(h, client) != on, "client crafts flint and steel with the right grid, Nightmare " + on);
                 h.assertTrue(ids(new java.util.ArrayList<>(client.getRecipes())).equals(ids(new java.util.ArrayList<>(server(h).getRecipeManager().getRecipes()))), "client and server hold the same ids, Nightmare " + on);
             }
         } finally {
@@ -201,6 +230,62 @@ public class NightmareRecipeGameTests {
         } finally {
             NightmareRecipeSwap.adopt(realManager, realFull);
             restore(h);
+        }
+        h.succeed();
+    }
+
+    /** The recipes Nightmare Mode adds back: empty planters, potion to bottle, vine trap, carpet (only while it is on). */
+    @GameTest(template = "empty", batch = BATCH)
+    public static void nightmareAddsPlanterBottleVineTrapAndCarpetRecipes(GameTestHelper h) {
+        try {
+            for (boolean on : new boolean[] {false, true}) {
+                mode(h, on);
+                RecipeManager m = server(h).getRecipeManager();
+                expect(h, on, crafted(h, m, "B B", "B B", "BBB"), "btcf:planter", 1, "planter from 7 bricks");
+                expect(h, on, crafted(h, m, "S"), "btcf:planter", 1, "soil planter emptied");
+                expect(h, on, crafted(h, m, "D"), "btcf:planter", 1, "soul sand planter emptied");
+                expect(h, on, crafted(h, m, "P"), "minecraft:glass_bottle", 1, "potion poured out");
+                expect(h, on, crafted(h, m, "VVV"), "btcf:vine_trap", 1, "vine trap from 3 vines");
+                expect(h, on, crafted(h, m, "WW"), "minecraft:white_carpet", 3, "carpet from 2 wool");
+                var melt = io.github.neworangecatfish.btcf.recipe.BtcfRecipes.findBulk(h.getLevel(), io.github.neworangecatfish.btcf.recipe.BulkSystem.STOKED_CRUCIBLE,
+                        List.of(new ItemStack(Items.FLINT_AND_STEEL)));
+                h.assertTrue(melt.isPresent() == on, "stoked crucible melts flint and steel == " + on);
+            }
+        } finally {
+            restore(h);
+        }
+        h.succeed();
+    }
+
+    private static void expect(GameTestHelper h, boolean on, ItemStack got, String id, int count, String what) {
+        if (on) {
+            h.assertTrue(got.is(stack(id).getItem()) && got.getCount() == count, what + ": expected " + count + " " + id + ", got " + got);
+        } else {
+            h.assertTrue(got.isEmpty(), what + " must not exist with Nightmare off, got " + got);
+        }
+    }
+
+    /** Nightmare crops: raw carrot and potato 1 point (BTW 3), cooked carrot and potatoes 3 (BTW 6). */
+    @GameTest(template = "empty", batch = BATCH)
+    public static void nightmareCropsFeedLess(GameTestHelper h) {
+        String[] foods = {"minecraft:carrot", "btcf:carrot", "minecraft:potato", "btcf:cooked_carrot", "btcf:boiled_potato", "minecraft:baked_potato"};
+        int[] btw = {3, 3, 3, 6, 6, 6};
+        int[] nightmare = {1, 1, 1, 3, 3, 3};
+        try {
+            for (boolean on : new boolean[] {false, true}) {
+                NightmareState.forceEnabled(on);
+                for (int i = 0; i < foods.length; i++) {
+                    var data = new io.github.neworangecatfish.btcf.player.BtcfPlayerData();
+                    data.hunger.setFood(10);
+                    var item = stack(foods[i]).getItem();
+                    new io.github.neworangecatfish.btcf.player.BtcfFoodData(data).eat(item, new ItemStack(item));
+                    int gained = data.hunger.food() - 10;
+                    int want = on ? nightmare[i] : btw[i];
+                    h.assertTrue(gained == want, foods[i] + " gives " + want + " points with Nightmare " + on + ", got " + gained);
+                }
+            }
+        } finally {
+            NightmareState.forceEnabled(null);
         }
         h.succeed();
     }

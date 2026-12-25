@@ -369,8 +369,9 @@ class NightmareCoreTest {
     void startAndGraceFollowTheSource() {
         assertEquals(18000L, NightmareRules.startTime(false));
         assertEquals(24000L, NightmareRules.startTime(true));
-        assertEquals(20100L, NightmareRules.graceEnd(false, false));
-        assertEquals(26400L, NightmareRules.graceEnd(true, true));
+        assertEquals(20100L, NightmareRules.graceEnd(false, false, true));
+        assertEquals(22100L, NightmareRules.graceEnd(false, false, false));
+        assertEquals(28400L, NightmareRules.graceEnd(true, true, false));
         assertTrue(NightmareRules.isTotalEclipse(6000L));
         assertFalse(NightmareRules.isTotalEclipse(18000L));
     }

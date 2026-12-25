@@ -32,7 +32,7 @@ Limits of this inventory (important):
 - The jar holds 1,805 class files and 2,695 PNGs in total (ran); this inventory covers only `btw/**` own code (734 outer classes) and the lang names.
 - The `group_heuristic` column is a keyword guess for planning, not truth (inferred). Roughly 46 blocks and 44 items landed in `other`.
 - BTW CE ids (`fcBlockX`, `tile.*`) are 1.6.4-era. The port needs new 1.20.1 registry names.
-- Vanilla changes are only visible where BTW renamed vanilla things. Changes to vanilla behaviour (BTW patches vanilla classes at runtime: `output-client-release.patch`, `output-server-release.patch`) are not listed here and need a separate pass (read: BTW handover; inferred scope).
+- Vanilla changes are only visible where BTW renamed vanilla things. Changes to vanilla behaviour (BTW patches vanilla classes at runtime: `output-client-release.patch`, `output-server-release.patch`) are not listed here and need a separate pass (read: earlier notes; inferred scope).
 
 ## Systems BTW changes (from names and class folders)
 
@@ -46,11 +46,11 @@ Limits of this inventory (important):
 
 **Player condition systems:** four status ladders in the lang file: gloom (gloom, dread, terror), hunger (peckish to starving), health (hurt to dying), fat (plump to obese) (ran: `status.*`). Death messages for saw, chopping block, groth, groth spores, melon, pumpkin, gloom (ran). Hardcore spawn ("cast to the winds", spawn near other players) in `btw/util/hardcorespawn` (ran).
 
-**Difficulty modes:** standard, relaxed, hostile, classic, hostile-locked (read: BTW handover; class `BTWDifficulties` exists, ran).
+**Difficulty modes:** standard, relaxed, hostile, classic, hostile-locked (read: earlier notes; class `BTWDifficulties` exists, ran).
 
 **Mobs and entities:** The Beast (dire wolf), jungle spider, BTW cave spider, BTW squid, witch spawn behaviour, five villager professions (farmer, blacksmith, butcher, librarian, priest) with trade lists; entity objects: broadhead and rotten and infinite arrows, dynamite, mining charge, urn, soul sand, spider web, canvas, corpse eye, locator pile (ran).
 
-**World:** nine tree-grower classes, a bonus basket generator, a Nether fortress map generator, custom world data and save handler (ran). Spawn-biome rule and Hostile world behaviour from the server notes (read: BTW handover).
+**World:** nine tree-grower classes, a bonus basket generator, a Nether fortress map generator, custom world data and save handler (ran). Spawn-biome rule and Hostile world behaviour from the server notes (read: earlier notes).
 
 **Commands:** global chat, panorama, server location, set world spawn (ran), plus difficulty-related strings.
 

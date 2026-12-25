@@ -54,6 +54,19 @@ public final class MeaEvents {
         }
     }
 
+    /** M.E.A. skeletons drop fewer bones: the roll runs from 0 to 1 plus the Looting level (SkeletonEntityMixin.dropLessBones). */
+    @SubscribeEvent
+    public static void fewerBones(net.minecraftforge.event.entity.living.LivingDropsEvent e) {
+        if (!MeaState.enabled() || !(e.getEntity() instanceof Skeleton sk) || sk.level().isClientSide) {
+            return;
+        }
+        int bones = sk.getRandom().nextInt(MeaRules.boneBound(e.getLootingLevel()));
+        e.getDrops().removeIf(d -> d.getItem().is(Items.BONE));
+        if (bones > 0) {
+            e.getDrops().add(new net.minecraft.world.entity.item.ItemEntity(sk.level(), sk.getX(), sk.getY(), sk.getZ(), new ItemStack(Items.BONE, bones)));
+        }
+    }
+
     /** Runs before Nightmare Mode's join handler, so Nightmare's numbers win where both are on. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onJoin(EntityJoinLevelEvent e) {
@@ -86,7 +99,7 @@ public final class MeaEvents {
 
     /** After the first Nether portal a new overworld skeleton below Y 32 is replaced by a wither skeleton when the roll (0 to 3) is 0. */
     public static boolean swapDeepSkeleton(net.minecraft.world.entity.Entity entity, net.minecraft.server.level.ServerLevel level, int roll4) {
-        if (entity.getType() != net.minecraft.world.entity.EntityType.SKELETON || level.dimension() != net.minecraft.world.level.Level.OVERWORLD
+        if (entity.getPersistentData().getBoolean(NO_SWAP) || entity.getType() != net.minecraft.world.entity.EntityType.SKELETON || level.dimension() != net.minecraft.world.level.Level.OVERWORLD
                 || !MeaRules.lowSkeletonIsWither(MeaState.level(), entity.getY(), roll4)) {
             return false;
         }
@@ -94,7 +107,40 @@ public final class MeaEvents {
         return true;
     }
 
-    /** Each shot costs the skeleton's bow one use; a broken bow leaves the skeleton empty handed. */
+    /** Marks a skeleton that must stay what it is (a sun-killed zombie gets up as a plain skeleton). */
+    private static final String NO_SWAP = "btcf_mea_no_swap";
+
+    /**
+     * A plain zombie that burns to death gets up as a skeleton with half its health, holding what the zombie held
+     * (ZombieEntityMixin.onKilledBySun). With Nightmare Mode on, its own sun rule runs instead.
+     */
+    @SubscribeEvent
+    public static void onZombieBurnsUp(net.minecraftforge.event.entity.living.LivingHurtEvent e) {
+        if (MeaState.enabled() && !io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()
+                && e.getEntity() instanceof net.minecraft.world.entity.monster.Zombie zombie
+                && zombie.getType() == net.minecraft.world.entity.EntityType.ZOMBIE
+                && zombie.level() instanceof net.minecraft.server.level.ServerLevel sl
+                && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.ON_FIRE) && zombie.getHealth() <= e.getAmount()) {
+            e.setCanceled(true);
+            burnToSkeleton(zombie, sl);
+        }
+    }
+
+    public static Skeleton burnToSkeleton(net.minecraft.world.entity.monster.Zombie zombie, net.minecraft.server.level.ServerLevel level) {
+        Skeleton skeleton = net.minecraft.world.entity.EntityType.SKELETON.create(level);
+        if (skeleton == null) {
+            return null;
+        }
+        skeleton.moveTo(zombie.getX(), zombie.getY(), zombie.getZ(), zombie.getYRot(), zombie.getXRot());
+        skeleton.getPersistentData().putBoolean(NO_SWAP, true);
+        level.addFreshEntity(skeleton);
+        // set after the join handler, which would otherwise hand it a weapon of its own
+        skeleton.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, zombie.getMainHandItem().copy());
+        skeleton.setHealth((float) Math.ceil(skeleton.getMaxHealth() / 2.0F));
+        zombie.discard();
+        return skeleton;
+    }
+
     /** Points a freshly shot projectile at where the target will be when it arrives. */
     static void aimAhead(net.minecraft.world.entity.projectile.Projectile shot, net.minecraft.world.entity.Mob shooter, double speed, float spread, boolean arc) {
         LivingEntity target = shooter.getTarget();
@@ -120,11 +166,24 @@ public final class MeaEvents {
         shot.shoot(dx, dy + horizontal * 0.2, dz, (float) speed, spread);
     }
 
+    /** Each shot costs the skeleton's bow one use. The worn out bow is thrown away by {@link #dropWornBow}, never here. */
     static void wearBow(Skeleton sk) {
         ItemStack bow = sk.getItemBySlot(EquipmentSlot.MAINHAND);
         if (bow.is(Items.BOW)) {
             bow.setDamageValue(bow.getDamageValue() + 1);
-            if (bow.getDamageValue() >= bow.getMaxDamage()) {
+        }
+    }
+
+    /**
+     * A worn out bow leaves the skeleton empty handed, at the start of its next tick. Changing a skeleton's hand item rebuilds
+     * its attack goals, and this runs before the goals do. {@link #wearBow} is called while the bow goal is shooting; changing
+     * the item there crashed the server with a ConcurrentModificationException ("Ticking entity") whenever a bow broke.
+     */
+    @SubscribeEvent
+    public static void dropWornBow(LivingEvent.LivingTickEvent e) {
+        if (e.getEntity() instanceof Skeleton sk && !sk.level().isClientSide) {
+            ItemStack bow = sk.getItemBySlot(EquipmentSlot.MAINHAND);
+            if (bow.is(Items.BOW) && bow.getDamageValue() >= bow.getMaxDamage()) {
                 sk.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
             }
         }

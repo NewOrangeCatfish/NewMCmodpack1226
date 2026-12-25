@@ -2,7 +2,7 @@
   "parent": "btcf_nightmare:end_game/eclipse_bow",
   "display": {
     "icon": {
-      "item": "minecraft:ender_eye"
+      "item": "btcf:nm_star_of_the_blood_god"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.end_game.kill_bloodwither.title"
@@ -19,7 +19,10 @@
     "unlock": {
       "trigger": "btcf:event",
       "conditions": {
-        "event": "nm_kill_bloodwither",
+        "event": "entity_killed",
+        "facts": {
+          "entity": "btcf:blood_wither"
+        },
         "requires": [
           "btcf_nightmare:end_game/eclipse_bow",
           "btcf_nightmare:end_game/nightmare_merchant_level_4"
