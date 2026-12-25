@@ -1448,6 +1448,7 @@
   "message.btcf.gloom_lamp.full": "That upgrade is full (4 of 4)",
   "message.btcf.gloom_lamp.returned": "Upgrades returned",
   "message.btcf.water_wheel_limit": "Too many water wheels on one Create network (at most %s). The last block broke.",
+  "selectWorld.btcf.difficulty": "BTW Difficulty",
   "advancements.btcf_nightmare.getting_started.morning_second_day.title": "And So It Begins...",
   "advancements.btcf_nightmare.getting_started.morning_second_day.description": "Survive Your First Night",
   "advancements.btcf_nightmare.getting_started.craft_oven_fast.title": "Sludge!",
@@ -1665,6 +1666,5 @@
   "advancements.btcf_nightmare.end_game.sinner.title": "Highway To Hell",
   "advancements.btcf_nightmare.end_game.sinner.description": "Commit all 7 Deadly Sins",
   "advancements.btcf_nightmare.extras.survive_hell.title": "Day of Reckoning",
-  "advancements.btcf_nightmare.extras.survive_hell.description": "Survive Hell and earn a Hell Gem",
-  "selectWorld.btcf.difficulty": "BTW Difficulty"
+  "advancements.btcf_nightmare.extras.survive_hell.description": "Survive Hell and earn a Hell Gem"
 }
