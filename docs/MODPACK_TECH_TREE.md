@@ -12,7 +12,7 @@ Owner ask (2026-12-19): weave Tinkers' Construct, Create, Mekanism and Ice and F
 ## What a data pack can and cannot do
 
 - Can: change what a recipe needs, switch recipes off, add recipes (also BTW's own types, here `btcf:stoked_crucible`), merge item tags, add advancements.
-- Cannot: lock a recipe behind an advancement or a world stage (a recipe is either there or not), connect Create's stress network or Mekanism's energy to BTW's axles (that is a bridge; the owner rule says none), change the mods' ore generation or dragon spawn rates (those are mod configs, see "Open").
+- Cannot: lock a recipe behind an advancement or a world stage (a recipe is either there or not), connect Create's stress network or Mekanism's energy to BTW's axles (that takes code; see the Java parts below), change the mods' ore generation or dragon spawn rates (those are mod configs, see "Open").
 - So the gate is **item based**: the first recipe of each system asks for a BTW item that can only be had at that era. That is how BTW itself gates things. (inferred)
 
 ## The ladder
@@ -22,7 +22,7 @@ Era entry is the existing btcf advancement that opens it; Nightmare stage is `Ni
 | Era | Name | Opens with | NM stage | Create | Tinkers' Construct | Mekanism | Ice and Fire |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | T0 | Stone Age | `getting_started/root` | 0 | nothing | nothing | nothing | bestiary, troll and hippogryph hides are natural drops only |
-| T1 | Iron Age | `iron_age/craft_crucible` | 0 | andesite alloy (needs a BTW gear), shafts, cogs, press, millstone, mixer | pattern, stations, part builder, tools of wood and stone; seared bricks cook in the stoked crucible, melter, smeltery | none | silver, bestiary |
+| T1 | Iron Age | `iron_age/craft_crucible` | 0 | andesite alloy (needs a BTW gear), shafts, cogs, press, millstone, mixer | pattern, stations, part builder, tools of wood and stone; seared bricks cook in the brick oven or stoked crucible, melter | none | silver, bestiary |
 | T2 | Nether Age | `iron_age/enter_nether` | 1 | blaze burner, brass, brass casing; electron tube needs hellfire dust; steam engine needs a hibachi | scorched bricks in the stoked crucible, foundry, cobalt, manyullyn, slime metals | none | dragon skeletons give dragonbone, dragonbone sword needs wither bones |
 | T3 | Wither Age | `automation/killed_wither` | 2 | precision mechanism, trains | hepatizon, excavator | **opens**: metallurgic infuser needs a nether star; steel, casing, enrichment, crusher, jetpack | dragon blood, dragonforge bricks, flute |
 | T4 | End Age | `automation/enter_end` | 2 | stock ticker needs an eye of ender | none new | elite installer, teleportation core and teleporter, digital miner, disassembler (eye of ender) | none new |
@@ -35,17 +35,17 @@ Why this order (decision, no vote needed): Tinkers first because its smeltery is
 ### Create (6.0.8)
 - Gates (6): andesite alloy x2 (+ BTW gear, yields 2), electron tube (+ hellfire dust), steam engine (+ hibachi), stock ticker (+ eye of ender), mechanical arm (+ soulforged steel).
 - Left alone on purpose: the basin mixing recipe for andesite alloy (it needs a mixer, which needs alloy, so it cannot be a first step), brass (needs a blaze burner, so Nether by nature), all casings (in-world applications).
-- Two rotation systems run side by side and do not connect. Treat Create as the factory floor and BTW axles as the base machines. (inferred)
+- Create shafts also drive BTW machines, which count towards Create's stress (see "Changes of 2026-12-25").
 
 ### Tinkers' Construct (3.12.1.231)
-- Gates (2 plus 2 off): seared brick and scorched brick are cooked in the BTW stoked crucible, not a furnace.
+- Gates (2 plus 2 off): seared and scorched brick are not furnace recipes. Seared brick cooks in the BTW brick oven or stoked crucible, scorched brick in the stoked crucible.
 - BTW steel is added to `forge:ingots/steel`, `forge:nuggets/steel`, `forge:storage_blocks/steel`, so the smeltery melts it into molten steel and Tinkers steel can be cast from it. There is no steel alloy recipe in Tinkers, so this is the only way to Tinkers steel. (read)
 - Nether metals (cobalt, scorched, manyullyn) are gated by the Nether itself; no recipe change needed.
 
 ### Mekanism (10.4.16.80)
 - Gates (6): infuser (nether star), elite installer and teleportation core (eye of ender), ultimate installer and ultimate circuit (dragon breath).
 - The infuser makes iron plus carbon steel, so Mekanism does not need BTW steel to run. BTW steel still counts as steel in its recipes through the tag. (read: infuser recipe has no steel)
-- Mekanism energy and BTW power stay separate.
+- Mekanism energy and BTW power stay separate, except for the kinetic dynamo (SU to electricity). Mekanism Generators is in the pack with the easy generators off.
 
 ### Ice and Fire (2.1.13)
 - Gates (6): the three dragonsteel forge recipes take soulforged steel instead of iron; the three summoning crystals need dragon breath.
@@ -55,15 +55,30 @@ Why this order (decision, no vote needed): Tinkers first because its smeltery is
 
 65 advancements in `btcf_techtree:<mod>/<name>` (Create 17, Tinkers 18, Mekanism 17, Ice and Fire 13). They hang under the **existing** btcf advancements, so the Nightmare tabs grow new branches (Iron Age, Automation, End Game, Getting Started) and nothing existing is changed or removed. Each one uses the btcf trigger `btcf:item_obtained` with BTW's prerequisite rule (`requires`), so a late item cannot be earned early. Titles are plain text, English only (the pack is data only; lang files would have to live in btcf's own assets). (ran: JUnit checks every parent and `requires` id exists)
 
-## Open (needs the owner or a playtest)
+## Open (needs a playtest or the owner)
 
-1. **Nothing was run with the four mods installed.** The headless GameTest server cannot load them: Create's and Citadel's mixins fail in the dev runtime (ran, tried with the renamer and with jars in `run/mods`). What was checked instead: every id exists in the real jars, every replaced recipe has the same type family and result as the original, and with none of the mods the pack loads nothing. Whether the mods accept our recipes and the advancements show up is `needs-playtest`: drop the btcf jar and the four mods into one Forge 1.20.1 client and check recipes in JEI and the advancement screen. (ran, unknown)
-2. **Dragons spawn from day one.** Ice and Fire roosts and caves are world generation from its own config; a data pack cannot switch them by stage. Options: leave them (a roost is a landmark players avoid), or set `generateDragonRoostChance` and the cave chance in the Ice and Fire server config higher. A stage-aware rule would need btcf code (a Forge condition or spawn hook reading `WorldProgressData`). Recommendation: leave, playtest, then decide. (inferred)
-3. **Numbers are not balanced.** Nether star for an infuser and dragon breath per ultimate circuit are costs chosen by reasoning, not by play.
-4. **Dragon breath** has to be obtainable in the port (bottle plus dragon breath in the End). Not checked. (unknown)
-5. **Tool tiers**: btcf changes vanilla tool tiers (`TiersMixin`); Tinkers tools use vanilla tiers, so they will feel BTW-like. Not checked in game. (unknown)
-6. **Licences**: Create's licence is custom (not on the SPDX list), Tinkers and Mekanism are MIT, Ice and Fire is LGPL-3.0 (read: Modrinth). We ship only names and our own recipe files, no mod assets or code. A modpack that includes the mod jars must follow each licence; check Create's before publishing.
-7. Config recommendations for the mods (spawn rates, griefing) are not shipped: the config keys were not verified.
+1. The four mods load next to btcf in the headless server (`REAL_MODS=all`, `docs/threads/real-mods.md`) and a client with all four reaches a world. Playing through the ladder by hand is mostly untested (`needs-playtest`).
+2. Numbers are not balanced. Costs, stress impacts, dragon blade stats and trial dragon XP are first picks.
+3. Licences: Create's licence is custom (not on the SPDX list), Tinkers and Mekanism are MIT, Ice and Fire is LGPL-3.0 (read: Modrinth). We ship only names and our own recipe files, no mod assets or code. A modpack that includes the mod jars must follow each licence; check Create's before publishing.
+4. Config recommendations for the mods (spawn rates, griefing) are not shipped.
+5. Create's saw also cuts stone like a stonecutter, which BTW's saw cannot (kept until the owner says otherwise).
+
+## Changes of 2026-12-25 (owner answers)
+
+Where this section differs from the older ones, this section wins. Details: `docs/threads/obtainable.md`, `docs/threads/dragon-blades.md`.
+
+| Change | What it is |
+| --- | --- |
+| Iron pickaxe before the Nether | The brick oven cooks Tinkers grout into seared bricks. 4 grout press into a Grout Block that cooks into a block of seared bricks. The melter takes that block instead of a gauge (a gauge needs glass, which needs the Nether). The big smeltery stays after the Nether |
+| Village blacksmith | Villages start with zombie villagers that only a soul urn cures, so there is no early bought pickaxe |
+| Eye of Ender | No cast from molten ender; it comes from the BTW librarian |
+| Create stress | BTW machines on a Create shaft use stress and stop when the network is overloaded. Impact per RPM: bellows 2, mill stone 4, saw 4, screw pump 4, loom 2, arcane vessel 2, tipped cauldron or crucible 1. A stone hand crank gives 64 |
+| Create stone hand crank | Costs the same hunger per turn as the BTW crank |
+| Create saw | Takes 3 iron ingots, not 3 iron sheets (without this the tree was a loop). Create's own load-time wood recipes for vanilla and btcf woods are dropped |
+| Mekanism Generators | In the pack. Off: heat, solar, advanced solar, wind, bio and gas-burning generators, and the geothermal and solar recharging modules. Fission, turbine and fusion stay. It makes the MekaSuit, Meka-Tool, QIO and antimatter reachable |
+| Dragon bone blades | Optional, needs Mekanism and Ice and Fire. Charges: Spark from a Storm Capacitor under a lightning rod, Ember and Rime from Mekanism's reaction chamber. +50 percent damage: Rime against the fire dragon, Ember against ice and lightning, Spark against the Ender Dragon |
+| Trial dragons | 1000 XP each, shared by the players in the End, and the advancement "The Elements Fall" for all three |
+| Tinkers melting | Cheap BTW items melt for what the BTW crucible gives back |
 
 ## Version 2 (owner answers of 2026-12-19, evening)
 
@@ -90,7 +105,7 @@ Rules from the owner, and where each one lives. Generated by `tools/techtree_v2.
 ### Not built yet (and why)
 
 - **Shovel head and a Tinkers shovel**: built, see `docs/TINKERS_JAVA.md` (Tinkers 3.12.1 and Mantle do run headless with the renamed jars in `run/mods`; only Create and Citadel fail on Mixins).
-- **Stone and Andesite hand crank, Create power for BTW machines, SU to electricity converter**: written (thread `Build Create and Mekanism Java`, `docs/threads/create-mekanism-java.md`), compile against Create 6.0.8 (was 6.0.6), not run with Create (`needs-playtest`).
+- **Stone and Andesite hand crank, Create power for BTW machines, SU to electricity converter**: built (`docs/threads/create-mekanism-java.md`), run headless with Create 6.0.8; feel is `needs-playtest`.
 - **Dragon bone club, blood tools as a Tinkers material**: built (`btcf:nm_blood`, `btcf:dragon_bone`, `btcf:dragon_bone_club`), see `docs/TINKERS_JAVA.md`.
 - **Removing the BTW saw when Create is loaded**: done as far as recipe and creative tab (the block and item stay registered for old worlds), `CRAFT_SAW` now watches `create:mechanical_saw` (pack `btcf_techtree_create`).
 - **Iron age timing for part builder wood**: logs only; sawn planks are not needed anywhere in stage 0.
