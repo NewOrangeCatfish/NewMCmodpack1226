@@ -16,6 +16,9 @@ SLOTS_PLAYER = lambda top: [(8 + 18 * c, top + 18 * r) for r in range(3) for c i
 SCREENS = {
     # name: (width, height, slots (x, y of the 16 x 16 inside), arrows (x, y, w))
     "hamper": (176, 167, [(62 + 18 * c, 17 + 18 * r) for r in range(3) for c in range(3)] + SLOTS_PLAYER(85) [:27] + [(8 + 18 * c, 143) for c in range(9)], []),
+    # BTW's layout: a 2 x 2 rope hold under a gear that lights up (drawn at 176, 0) while the pulley has mechanical power
+    "pulley": (176, 174, [(71 + 18 * c, 43 + 18 * r) for r in range(2) for c in range(2)] + SLOTS_PLAYER(93)[:27]
+               + [(8 + 18 * c, 151) for c in range(9)], []),
     "millstone": (196, 184, [(80, 45)] + SLOTS_PLAYER(102)[:27] + [(8 + 18 * c, 160) for c in range(9)], []),
     "block_dispenser": (196, 184, [(53 + 18 * c, 17 + 18 * r) for r in range(4) for c in range(4)] + SLOTS_PLAYER(102)[:27]
                         + [(8 + 18 * c, 160) for c in range(9)], []),
@@ -58,6 +61,27 @@ def screen(name):
         for i in range(5):
             for dy in (i - 4, 4 - i):
                 px[ax + aw - 5 + i, ay + 4 + dy] = (85, 85, 85, 255)
+    if name == "pulley":
+        gear = ["......##......",
+                "..##..##..##..",
+                "..##########..",
+                "...########...",
+                "...##oooo##...",
+                ".###oo..oo###.",
+                "####o....o####",
+                "####o....o####",
+                ".###oo..oo###.",
+                "...##oooo##...",
+                "...########...",
+                "..##########..",
+                "..##..##..##..",
+                "......##......"]
+        for y, row in enumerate(gear):
+            for x, ch in enumerate(row):
+                if ch == ".":
+                    continue
+                px[80 + x, 18 + y] = (139, 139, 139, 255)  # unpowered: a grey shadow in the panel
+                px[176 + x, y] = (92, 68, 40, 255) if ch == "o" else (164, 126, 76, 255)
     return im
 
 
