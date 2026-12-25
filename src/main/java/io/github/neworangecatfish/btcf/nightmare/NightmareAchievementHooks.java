@@ -163,6 +163,9 @@ public final class NightmareAchievementHooks {
                 && !p.hasEffect(net.minecraft.world.effect.MobEffects.HUNGER)) {
             fire(p, "eat_raw_food");
         }
+        if (event.getItem().is(NightmareItems.DUNG_APPLE.get())) {
+            fire(p, "dung_apple");
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -200,11 +203,44 @@ public final class NightmareAchievementHooks {
         if (p.tickCount % 32 == 0 && NightmareState.enabled() && !p.isCreative() && !p.isSpectator()) {
             check(p, slept, unarmoured);
         }
+        if (p.tickCount % 80 == 0 && NightmareState.enabled() && !p.isCreative() && !p.isSpectator()) {
+            skybaseStep(p, onSkybase(p));
+        }
+    }
+
+    private static final String SKYBASE = "btcf_nm_skybase";
+
+    /**
+     * The source's test (EntityPlayerMixin.getPlayerOnSkybase): at least 8 blocks above the average top of four columns
+     * about 5 blocks away, counting no column lower than sea level (63).
+     */
+    public static boolean onSkybase(ServerPlayer p) {
+        int[][] offsets = {{5, 0}, {-5, 0}, {0, 5}, {0, -5}};
+        int total = 0;
+        for (int[] o : offsets) {
+            int x = p.getBlockX() + o[0] + p.getRandom().nextInt(3) - 1;
+            int z = p.getBlockZ() + o[1] + p.getRandom().nextInt(3) - 1;
+            total += Math.max(p.level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z), 63);
+        }
+        return p.getBlockY() >= total / 4 + 8;
+    }
+
+    /** One look, every 80 ticks: up by 2 or down by 1; the achievement at 12, so six looks in a row. */
+    public static void skybaseStep(ServerPlayer p, boolean up) {
+        var data = p.getPersistentData();
+        int score = up ? Math.min(data.getInt(SKYBASE) + 2, 12) : Math.max(0, data.getInt(SKYBASE) - 1);
+        data.putInt(SKYBASE, score);
+        if (score == 12) {
+            fire(p, "make_sky_base");
+        }
     }
 
     /** The conditions that are looked at now and then rather than on an event. */
     public static void check(ServerPlayer p, int sleptTicks, int unarmouredTicks) {
         boolean overworld = p.level().dimension() == Level.OVERWORLD;
+        if (p.isSleeping() && p.level().dimension() == Level.NETHER) {
+            fire(p, "sleep_nether");
+        }
         if (sleptTicks >= SinRules.SLOTH_TICKS) {
             fire(p, "sloth");
         }

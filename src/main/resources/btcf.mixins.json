@@ -72,7 +72,10 @@
     "LevelBlockEntitiesFreezeMixin",
     "InventoryMenuMixin",
     "EndCrystalMixin",
-    "EnderDragonCrystalMixin"
+    "EnderDragonCrystalMixin",
+    "LadderClimbMixin",
+    "NetherBedMixin",
+    "NetherSleepMixin"
   ],
   "client": [
     "PotionParticlesMixin",

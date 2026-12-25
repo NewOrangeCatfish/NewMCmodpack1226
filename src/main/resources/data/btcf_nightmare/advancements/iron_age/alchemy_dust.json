@@ -2,7 +2,7 @@
   "parent": "btcf:getting_started/craft_millstone",
   "display": {
     "icon": {
-      "item": "minecraft:glowstone_dust"
+      "item": "btcf:nm_alchemy_powder"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.iron_age.alchemy_dust.title"

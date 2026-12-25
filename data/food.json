@@ -1052,5 +1052,8 @@
  ],
  "vanilla_foods_not_mapped": [],
  "fallback": "every other food (other mods, 1.20.1-only vanilla foods): nutrition x 3 points, vanilla saturation modifier, vanilla effects",
- "note": "skull, potion, bucket of milk and other non-food items are not in the table"
+ "note": "skull, potion, bucket of milk and other non-food items are not in the table",
+ "addon_items": [
+  {"id": "btcf:nm_dung_apple", "source": "Nightmare Mode 1.1.6 (MIT)", "hunger_healed": 2, "points": 6, "points_scale": "x3", "saturation": 0.25, "wolf_meat": false, "always_edible": false, "effects": [{"effect": "poison", "seconds": 1, "amplifier": 128, "chance": 1.0}]}
+ ]
 }

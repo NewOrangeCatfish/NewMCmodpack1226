@@ -637,6 +637,20 @@
    "meat": false,
    "always_edible": true,
    "effects": []
+  },
+  "btcf:nm_dung_apple": {
+   "points": 6,
+   "saturation": 0.25,
+   "meat": false,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "poison",
+     "ticks": 20,
+     "amplifier": 128,
+     "chance": 1.0
+    }
+   ]
   }
  },
  "cake": {

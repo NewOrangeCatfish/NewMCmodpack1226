@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#S#",
+    "###",
+    "#S#"
+  ],
+  "key": {
+    "#": {
+      "item": "btcf:loose_cobblestone"
+    },
+    "S": {
+      "item": "btcf:hemp_fibers"
+    }
+  },
+  "result": {
+    "item": "btcf:nm_stone_ladder",
+    "count": 3
+  }
+}

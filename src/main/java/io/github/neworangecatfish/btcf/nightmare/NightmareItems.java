@@ -64,6 +64,18 @@ public final class NightmareItems {
     public static final RegistryObject<Item> KNITTING_NEEDLES = ITEMS.register("nm_knitting_needles", () -> new KnittingNeedlesItem(new Item.Properties()));
     public static final RegistryObject<Item> BLOOD_STAR = ITEMS.register("nm_star_of_the_blood_god", () -> new Item(new Item.Properties().fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)));
 
+    public static final RegistryObject<Item> IRON_FISHING_ROD = ITEMS.register("nm_iron_fishing_rod",
+            () -> new IronFishingRodItem(new Item.Properties().durability(250)));
+    /** Eating it does what the food table says (data/food.json): 6 points and a second of poison that never ticks. */
+    public static final RegistryObject<Item> DUNG_APPLE = ITEMS.register("nm_dung_apple", () -> new Item(new Item.Properties()
+            .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationMod(0.25F).build())));
+    public static final RegistryObject<Item> ALCHEMY_POWDER = ITEMS.register("nm_alchemy_powder", () -> new LocatorItem(
+            net.minecraft.world.level.levelgen.structure.BuiltinStructures.SWAMP_HUT, "nm_alchemy_dust", new Item.Properties()));
+    public static final RegistryObject<Item> ANCIENT_SAND = ITEMS.register("nm_ancient_sand", () -> new LocatorItem(
+            net.minecraft.world.level.levelgen.structure.BuiltinStructures.DESERT_PYRAMID, "nm_ancient_sand", new Item.Properties()));
+    public static final RegistryObject<Item> RIFLE = ITEMS.register("nm_rifle", () -> new RifleItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> ROCKET_LAUNCHER = ITEMS.register("nm_rpg", () -> new RocketLauncherItem(new Item.Properties().stacksTo(1)));
+
     /** Blood tools (Nightmare Mode: emerald class, 1200 uses; diamond-class speed and damage here). */
     public static final Tier BLOOD_TIER = new Tier() {
         @Override public int getUses() { return 1200; }
@@ -113,12 +125,18 @@ public final class NightmareItems {
             event.accept(BLOOD_LEGGINGS);
             event.accept(BLOOD_BOOTS);
             event.accept(BANDAGE);
+            event.accept(RIFLE);
+            event.accept(ROCKET_LAUNCHER);
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(KNITTING_NEEDLES);
+            event.accept(IRON_FISHING_ROD);
+            event.accept(ALCHEMY_POWDER);
+            event.accept(ANCIENT_SAND);
         }
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(CRIMSON_BOTTLE);
+            event.accept(DUNG_APPLE);
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(BLOOD_PICKAXE);

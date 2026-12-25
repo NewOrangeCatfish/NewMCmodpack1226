@@ -2,7 +2,7 @@
   "parent": "btcf:getting_started/craft_stone_pickaxe",
   "display": {
     "icon": {
-      "item": "btcf:ladder"
+      "item": "btcf:nm_stone_ladder"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.getting_started.craft_stone_ladder.title"
@@ -17,9 +17,11 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "btcf:event",
+      "trigger": "btcf:item_obtained",
       "conditions": {
-        "event": "nm_craft_stone_ladder",
+        "items": [
+          "btcf:nm_stone_ladder"
+        ],
         "requires": [
           "btcf:getting_started/craft_stone_pickaxe"
         ]

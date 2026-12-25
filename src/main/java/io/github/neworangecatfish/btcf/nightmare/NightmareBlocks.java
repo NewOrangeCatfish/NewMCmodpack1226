@@ -77,6 +77,19 @@ public final class NightmareBlocks {
     public static final RegistryObject<Item> DEEP_STRATA_STEEL_ORE_ITEM = ITEMS.register("nm_deep_strata_steel_ore",
             () -> new BlockItem(DEEP_STRATA_STEEL_ORE.get(), new Item.Properties()));
 
+    /** Upgraded ladders: climbed 1.5 and 2.2 times as fast as a plain one (BlockCustomLadder). */
+    public static final RegistryObject<Block> STONE_LADDER = BLOCKS.register("nm_stone_ladder",
+            () -> new NmLadderBlock(1.5, ladder(SoundType.STONE)));
+    public static final RegistryObject<Block> IRON_LADDER = BLOCKS.register("nm_iron_ladder",
+            () -> new NmLadderBlock(2.2, ladder(SoundType.METAL)));
+    public static final RegistryObject<Item> STONE_LADDER_ITEM = ITEMS.register("nm_stone_ladder", () -> new BlockItem(STONE_LADDER.get(), new Item.Properties()));
+    public static final RegistryObject<Item> IRON_LADDER_ITEM = ITEMS.register("nm_iron_ladder", () -> new BlockItem(IRON_LADDER.get(), new Item.Properties()));
+
+    private static BlockBehaviour.Properties ladder(SoundType sound) {
+        return BlockBehaviour.Properties.of().strength(0.4F).sound(sound).noOcclusion()
+                .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
+    }
+
     private static BlockBehaviour.Properties steelOre(SoundType sound) {
         return BlockBehaviour.Properties.of().strength(13.0F, 120.0F).sound(sound).requiresCorrectToolForDrops();
     }
