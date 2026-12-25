@@ -92,6 +92,8 @@ public class SoakGameTests {
     }
 
     private static final class Soak {
+        /** Ticks per day of the script below. Less than a real day brings the events closer together, for a short run. */
+        private static final long SCRIPT_DAY = Long.parseLong(System.getenv().getOrDefault("BTCF_SOAK_SCRIPT_DAY", "24000"));
         private final GameTestHelper h;
         private final MinecraftServer server;
         private final long segmentTicks;
@@ -381,7 +383,7 @@ public class SoakGameTests {
         }
 
         private boolean at(double day, int n) {
-            if (step == n && total >= (long) (day * 24000)) {
+            if (step == n && total >= (long) (day * SCRIPT_DAY)) {
                 step = n + 1;
                 say("script step " + n + " at day " + days(total) + " dayTime " + server.overworld().getDayTime());
                 return true;
@@ -409,7 +411,7 @@ public class SoakGameTests {
                 command(overworld, base.player.getX(), base.player.getY(), base.player.getZ(), "bloodwither summon 140");
             }
             // The Bloodwither is left to itself for a day and a half, then the base player hurts it until it dies.
-            if (step == 3 && total >= (long) (6.5 * 24000) && total % 40 == 0) {
+            if (step == 3 && total >= (long) (6.5 * SCRIPT_DAY) && total % 40 == 0) {
                 ServerPlayer p = stand("soak-base").player;
                 for (BloodWither w : overworld.getEntities(io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWitherMobs.BLOOD_WITHER.get(), x -> true)) {
                     w.invulnerableTime = 0;
@@ -428,7 +430,7 @@ public class SoakGameTests {
                 join("soak-end", false, end, 40.5, 80, 0.5);
             }
             // After a day in the End the dragons are hurt until dead, first the trial dragons, then the Ender Dragon.
-            if (step == 5 && total >= (long) (9.0 * 24000) && total % 40 == 0) {
+            if (step == 5 && total >= (long) (9.0 * SCRIPT_DAY) && total % 40 == 0) {
                 hurtDragons(end);
             }
             if (at(11.0, 5)) {
@@ -509,7 +511,9 @@ public class SoakGameTests {
                 String top = byType.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(10)
                         .map(x -> x.getKey() + "=" + x.getValue()).reduce((a, b) -> a + " " + b).orElse("");
                 suspects(level);
-                say("  " + level.dimension().location() + " chunks " + level.getChunkSource().getLoadedChunksCount() + " players "
+                long[] own = server.getTickTime(level.dimension());
+                say("  " + level.dimension().location() + " ms " + (own == null ? "?" : String.format("%.1f", Arrays.stream(own).average().orElse(0) / 1e6))
+                        + " chunks " + level.getChunkSource().getLoadedChunksCount() + " players "
                         + level.players().size() + " entities " + entities + " " + byCategory + " top: " + top);
             }
         }

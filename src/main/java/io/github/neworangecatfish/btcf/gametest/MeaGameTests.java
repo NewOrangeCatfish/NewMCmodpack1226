@@ -3,6 +3,7 @@ package io.github.neworangecatfish.btcf.gametest;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.mea.MeaMobs;
 import io.github.neworangecatfish.btcf.mea.MeaState;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -70,6 +71,42 @@ public class MeaGameTests {
         near(helper, 12.0, fish.getMaxHealth(), "silverfish level 1");
         Mob pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(6, 1, 6));
         helper.assertTrue(!MeaMobs.apply(pig, 3), "a pig is not a changed kind");
+        helper.succeed();
+    }
+
+    /**
+     * The halves of a split silverfish came out with full health again, so every hit doubled them without end; the Ender
+     * Dragon's body brushing one ran the server out of memory.
+     */
+    @GameTest(template = "empty", batch = "meaSilverfish")
+    public static void splitSilverfishDoNotMultiplyForEver(GameTestHelper helper) {
+        MeaState.forceEnabled(true);
+        MeaState.forceLevel(2);
+        try {
+            Zombie attacker = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
+            Silverfish first = helper.spawnWithNoFreeWill(EntityType.SILVERFISH, POS.east());
+            net.minecraft.world.phys.AABB around = new net.minecraft.world.phys.AABB(helper.absolutePos(POS)).inflate(8);
+            first.hurt(helper.getLevel().damageSources().mobAttack(attacker), 1.0F);
+            List<Silverfish> fish = helper.getLevel().getEntitiesOfClass(Silverfish.class, around);
+            helper.assertTrue(fish.size() == 2, "two halves, found " + fish.size());
+            for (Silverfish half : fish) {
+                near(helper, 6.0, half.getHealth(), "a half of a 12 health silverfish");
+            }
+            // hit all of them again and again: they halve until the hit kills them, and then none are left
+            for (int round = 0; round < 8 && !fish.isEmpty(); round++) {
+                for (Silverfish one : fish) {
+                    one.invulnerableTime = 0;
+                    one.hurt(helper.getLevel().damageSources().mobAttack(attacker), 1.0F);
+                }
+                fish = helper.getLevel().getEntitiesOfClass(Silverfish.class, around, LivingEntity::isAlive);
+                helper.assertTrue(fish.size() <= 16, "at most 16 from one silverfish, found " + fish.size());
+            }
+            helper.assertTrue(fish.isEmpty(), "all dead in the end, " + fish.size() + " left");
+            attacker.discard();
+        } finally {
+            MeaState.forceEnabled(null);
+            MeaState.forceLevel(null);
+        }
         helper.succeed();
     }
 

@@ -76,6 +76,7 @@ class MeaRulesTest {
     void silverfishSplitsOnASurvivedHit() {
         assertTrue(MeaRules.silverfishSplits(2, 8));
         assertFalse(MeaRules.silverfishSplits(8, 8));
+        assertFalse(MeaRules.silverfishSplits(0, 1), "a one health silverfish has nothing left to halve");
         assertEquals(4.0F, MeaRules.silverfishHalfHealth(7));
         assertEquals(3.0F, MeaRules.silverfishHalfHealth(5.5F));
     }

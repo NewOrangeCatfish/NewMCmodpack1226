@@ -223,6 +223,9 @@ public final class MeaEvents {
     }
 
     static void split(Silverfish fish) {
+        if (fish.isRemoved()) {
+            return; // already split by another hit of the same sweep or blast
+        }
         float hp = MeaRules.silverfishHalfHealth(fish.getHealth());
         double vx = fish.getDeltaMovement().z * (0.25 + fish.getRandom().nextDouble() * 0.5);
         double vz = -fish.getDeltaMovement().x * (0.25 + fish.getRandom().nextDouble() * 0.5);
@@ -232,9 +235,10 @@ public final class MeaEvents {
                 continue;
             }
             child.moveTo(fish.getX(), fish.getY(), fish.getZ(), fish.getYRot(), fish.getXRot());
-            child.setHealth(hp);
             child.setDeltaMovement(i == 0 ? vx : -vx, 0, i == 0 ? vz : -vz);
             fish.level().addFreshEntity(child);
+            // after the join handlers, which give a new silverfish full health
+            child.setHealth(hp);
         }
         fish.discard();
     }

@@ -35,5 +35,6 @@ public final class ServerStateReset {
         NightmareEvents.clearPending();
         io.github.neworangecatfish.btcf.nightmare.ZombieVariants.clearTracked();
         CrimsonBottleItem.clear();
+        io.github.neworangecatfish.btcf.spawn.HardcoreSpawn.clearPlanned();
     }
 }

@@ -443,6 +443,30 @@ public class M1GameTests {
         finish(h, p);
     }
 
+    /** Making chunks far away froze the server at the respawn; they are now made while the death screen is up. */
+    @GameTest(template = "empty", batch = "btcf_spawn_ahead", timeoutTicks = 1200)
+    public static void deathMakesTheNextSpawnChunksAhead(GameTestHelper h) {
+        ServerPlayer p = survivalPlayer(h);
+        BtcfPlayerData d = BtcfPlayerData.get(p);
+        d.lastAssignTime = 0;
+        d.hasSpawn = false;
+        p.kill();
+        java.util.List<BlockPos> columns = HardcoreSpawn.plannedColumns(p.getUUID());
+        h.assertTrue(!columns.isEmpty(), "death draws the columns of the next spawn");
+        h.succeedWhen(() -> {
+            for (BlockPos c : columns) {
+                h.assertTrue(h.getLevel().getChunkSource().getChunkNow(c.getX() >> 4, c.getZ() >> 4) != null, "chunk made at " + c);
+            }
+            // any surface will do: the test world is flat and lies far under the sea level a real world is held to
+            HardcoreSpawn.Outcome o = HardcoreSpawn.assign(p, Integer.MIN_VALUE, new Random(8));
+            h.assertTrue(o == HardcoreSpawn.Outcome.NEW, "a new place, got " + o);
+            h.assertTrue(columns.stream().anyMatch(c -> c.getX() == p.getBlockX() && c.getZ() == p.getBlockZ()),
+                    "spawned on a prepared column, got " + p.blockPosition() + " of " + columns);
+            h.assertTrue(HardcoreSpawn.plannedColumns(p.getUUID()).isEmpty(), "the columns are used up");
+            h.getLevel().getServer().getPlayerList().remove(p);
+        });
+    }
+
     /** Owner playtest 1: two deaths in a row put the player at the exact same spot. Now every respawn is somewhere new. */
     @GameTest(template = "empty", batch = "m1", timeoutTicks = 600)
     public static void everyRespawnPicksANewPlace(GameTestHelper h) {
