@@ -159,7 +159,9 @@ public final class CowMilk {
         cow.setLastHurtByMob(player);
         setGotMilk(cow, false);
         cow.playSound(SoundEvents.COW_MILK, 1.0F, 1.0F);
-        ItemStack milk = new ItemStack(Items.MILK_BUCKET);
+        // Nightmare Mode: an eclipsed cow gives blood milk
+        ItemStack milk = new ItemStack(io.github.neworangecatfish.btcf.nightmare.EclipseBeasts.eclipsed(cow)
+                ? io.github.neworangecatfish.btcf.nightmare.NightmareItems.BLOOD_MILK.get() : Items.MILK_BUCKET);
         if (player.getAbilities().instabuild) {
             return;
         }

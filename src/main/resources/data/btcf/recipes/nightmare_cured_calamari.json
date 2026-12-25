@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "btcf:nm_calamari"
+  },
+  {
+   "item": "btcf:nitre"
+  }
+ ],
+ "result": {
+  "item": "btcf:cured_meat"
+ }
+}
