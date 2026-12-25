@@ -8,6 +8,7 @@ import io.github.neworangecatfish.btcf.nightmare.EclipseBeasts;
 import io.github.neworangecatfish.btcf.nightmare.NightmareMobs;
 import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
+import io.github.neworangecatfish.btcf.spawn.WorldProgressData;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -32,6 +33,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -183,6 +188,53 @@ public class BugHunt3GameTests {
             }
             h.succeed();
         });
+    }
+
+    /** Nightmare Mode lets one sleep in the Nether. Clicked like a player does, so whatever handles the click has its say. */
+    @GameTest(template = "empty", batch = "bugHunt3NetherBed")
+    public static void aBedInTheNetherCanBeSleptInWithNightmareOn(GameTestHelper h) {
+        ServerPlayer p = player(h);
+        ServerLevel nether = h.getLevel().getServer().getLevel(Level.NETHER);
+        BlockPos foot = new BlockPos(8, 90, 8);
+        // Going to the Nether marks the world as having been there, which later tests would feel: put it back.
+        WorldProgressData progress = WorldProgressData.get(h.getLevel().getServer());
+        boolean reached = progress.netherReached;
+        long hardmodeAt = progress.hardmodeAt;
+        int warned = progress.hardmodeWarned;
+        try {
+            for (BlockPos at : BlockPos.betweenClosed(foot.offset(-3, -1, -3), foot.offset(3, 3, 3))) {
+                nether.setBlockAndUpdate(at, at.getY() < foot.getY() ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState());
+            }
+            BlockState bed = Blocks.RED_BED.defaultBlockState().setValue(BedBlock.FACING, Direction.NORTH);
+            nether.setBlock(foot, bed.setValue(BedBlock.PART, BedPart.FOOT), 18);
+            nether.setBlock(foot.north(), bed.setValue(BedBlock.PART, BedPart.HEAD), 18);
+            // creative, so no piglin nearby counts against resting
+            p.setGameMode(GameType.CREATIVE);
+            p.teleportTo(nether, foot.getX() + 1.5, foot.getY(), foot.getZ() + 0.5, 0f, 0f);
+            var click = new BlockHitResult(Vec3.atCenterOf(foot), Direction.UP, foot, false);
+
+            NightmareState.forceEnabled(false);
+            p.gameMode.useItemOn(p, nether, p.getMainHandItem(), InteractionHand.MAIN_HAND, click);
+            h.assertTrue(!p.isSleeping() && nether.getBlockState(foot).is(Blocks.RED_BED), "without Nightmare it only refuses");
+
+            NightmareState.forceEnabled(true);
+            p.gameMode.useItemOn(p, nether, p.getMainHandItem(), InteractionHand.MAIN_HAND, click);
+            h.assertTrue(p.isSleeping(), "with Nightmare the player goes to sleep");
+        } finally {
+            NightmareState.forceEnabled(null);
+            if (p.isSleeping()) {
+                p.stopSleeping();
+            }
+            nether.removeBlock(foot.north(), false);
+            nether.removeBlock(foot, false);
+            h.getLevel().getServer().getPlayerList().remove(p);
+            progress.netherReached = reached;
+            progress.hardmodeAt = hardmodeAt;
+            progress.hardmodeWarned = warned;
+            progress.setDirty();
+            NightmareState.refresh(h.getLevel().getServer());
+        }
+        h.succeed();
     }
 
     /**
