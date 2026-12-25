@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "strata=0": {
+      "model": "btcf:block/nm_underrock"
+    },
+    "strata=1": {
+      "model": "btcf:block/nm_underrock_strata_1"
+    },
+    "strata=2": {
+      "model": "btcf:block/nm_underrock_strata_2"
+    }
+  }
+}

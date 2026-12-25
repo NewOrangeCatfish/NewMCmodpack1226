@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "btcf:block/nm_portal_core"
+    },
+    "filled=true": {
+      "model": "btcf:block/nm_portal_core_filled"
+    }
+  }
+}
