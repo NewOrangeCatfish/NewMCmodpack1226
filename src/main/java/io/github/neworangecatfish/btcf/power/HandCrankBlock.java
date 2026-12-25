@@ -70,6 +70,14 @@ public class HandCrankBlock extends Block {
         return n;
     }
 
+    /** What one turn of a BTW crank costs: 1.0 times the mode's intensive-action number, tripled by Nightmare Mode. */
+    public static float turnCost(net.minecraft.server.MinecraftServer server) {
+        double intensive = io.github.neworangecatfish.btcf.difficulty.DifficultyData.current(server)
+                .getDouble(io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode.HUNGER_INTENSIVE_ACTION_COST_MULTIPLIER);
+        return (float) (PowerRules.CRANK_EXHAUSTION * intensive)
+                * io.github.neworangecatfish.btcf.nightmare.NightmareActionCosts.crankFactor();
+    }
+
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (isOn(state)) return InteractionResult.sidedSuccess(level.isClientSide);
@@ -83,10 +91,7 @@ public class HandCrankBlock extends Block {
                 player.displayClientMessage(net.minecraft.network.chat.Component.translatable("block.btcf.hand_crank.playerExhausted"), false);
                 return InteractionResult.CONSUME;
             }
-            double intensive = io.github.neworangecatfish.btcf.difficulty.DifficultyData.current(level.getServer())
-                    .getDouble(io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode.HUNGER_INTENSIVE_ACTION_COST_MULTIPLIER);
-            player.causeFoodExhaustion((float) (PowerRules.CRANK_EXHAUSTION * intensive)
-                    * io.github.neworangecatfish.btcf.nightmare.NightmareActionCosts.crankFactor());
+            player.causeFoodExhaustion(turnCost(level.getServer()));
             level.setBlock(pos, state.setValue(STAGE, 1), 3);
             level.scheduleTick(pos, this, PowerRules.CRANK_FIRST_DELAY);
         }
