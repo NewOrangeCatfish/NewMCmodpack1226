@@ -36,6 +36,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.Minecraft;
@@ -44,6 +45,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Shows all btcf recipe types in JEI. JEI is an OPTIONAL dependency (compileOnly): only JEI loads this class, so the mod
@@ -76,23 +78,23 @@ public class BtcfJeiPlugin implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration reg) {
         IGuiHelper gui = reg.getJeiHelpers().getGuiHelper();
         cats.clear();
-        addBulk(gui, BulkSystem.CAULDRON, "Cauldron", Items.CAULDRON);
-        addBulk(gui, BulkSystem.STOKED_CAULDRON, "Stoked Cauldron", Items.CAULDRON);
-        addBulk(gui, BulkSystem.CRUCIBLE, "Crucible", Items.CAULDRON);
-        addBulk(gui, BulkSystem.STOKED_CRUCIBLE, "Stoked Crucible", Items.CAULDRON);
-        addBulk(gui, BulkSystem.MILL_STONE, "Mill Stone", Items.GRINDSTONE);
-        addBulk(gui, BulkSystem.LOOM, "Loom", Items.LOOM);
-        add(gui, "kiln", "Kiln", Items.BRICKS, KilnRecipe.class, BtcfRecipeTypes.KILN,
+        addBulk(gui, BulkSystem.CAULDRON, "Cauldron", btcf("cauldron"));
+        addBulk(gui, BulkSystem.STOKED_CAULDRON, "Stoked Cauldron", btcf("cauldron"));
+        addBulk(gui, BulkSystem.CRUCIBLE, "Crucible", btcf("crucible"));
+        addBulk(gui, BulkSystem.STOKED_CRUCIBLE, "Stoked Crucible", btcf("crucible"));
+        addBulk(gui, BulkSystem.MILL_STONE, "Mill Stone", btcf("millstone"));
+        addBulk(gui, BulkSystem.LOOM, "Loom", btcf("loom"));
+        add(gui, "kiln", "Kiln", btcf("kiln"), KilnRecipe.class, BtcfRecipeTypes.KILN,
                 r -> new View(List.of(r.input().displayStacks()), r.outputs(), 1));
-        add(gui, "saw", "Saw", Items.STONECUTTER, SawRecipe.class, BtcfRecipeTypes.SAW,
+        add(gui, "saw", "Saw", btcf("saw"), SawRecipe.class, BtcfRecipeTypes.SAW,
                 r -> new View(List.of(r.input().displayStacks()), r.outputs(), 1));
-        add(gui, "turntable", "Turntable", Items.JUKEBOX, TurntableRecipe.class, BtcfRecipeTypes.TURNTABLE,
+        add(gui, "turntable", "Turntable", btcf("turntable"), TurntableRecipe.class, BtcfRecipeTypes.TURNTABLE,
                 r -> new View(List.of(r.input().displayStacks()), r.outputs(), 1));
         add(gui, "piston_packing", "Piston Packing", Items.PISTON, PistonPackingRecipe.class, BtcfRecipeTypes.PISTON_PACKING,
                 r -> new View(r.inputs().stream().map(BtcfJeiPlugin::alt).toList(), r.outputs(), 3));
-        add(gui, "hopper_filtering", "Hopper Filtering", Items.HOPPER, HopperFilteringRecipe.class, BtcfRecipeTypes.HOPPER_FILTERING,
+        add(gui, "hopper_filtering", "Hopper Filtering", btcf("hopper"), HopperFilteringRecipe.class, BtcfRecipeTypes.HOPPER_FILTERING,
                 r -> new View(List.of(alt(r.input()), r.filter().displayStacks()), r.outputs(), 2));
-        add(gui, "soulforge", "Soulforge", Items.ANVIL, SoulforgeRecipe.class, BtcfRecipeTypes.SOULFORGE, BtcfJeiPlugin::soulforgeView);
+        add(gui, "soulforge", "Soulforge", btcf("soulforge"), SoulforgeRecipe.class, BtcfRecipeTypes.SOULFORGE, BtcfJeiPlugin::soulforgeView);
         add(gui, "log_chopping", "Log Chopping", Items.IRON_AXE, LogChoppingRecipe.class, BtcfRecipeTypes.LOG_CHOPPING,
                 r -> new View(List.of(alt(r.input())), r.outputs(), 1));
         reg.addRecipeCategories(cats.toArray(new IRecipeCategory<?>[0]));
@@ -101,6 +103,22 @@ public class BtcfJeiPlugin implements IModPlugin {
     private void addBulk(IGuiHelper gui, BulkSystem s, String title, ItemLike icon) {
         add(gui, s.path(), title, icon, BulkRecipe.class, BtcfRecipeTypes.BULK.get(s),
                 r -> new View(r.inputs().stream().map(BtcfJeiPlugin::alt).toList(), r.outputs(), 3));
+    }
+
+    /** A btcf block or item by id, for a page's tab and the "uses" key. */
+    private static ItemLike btcf(String id) {
+        var item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(BtcfInfo.MOD_ID, id));
+        return item == null || item == Items.AIR ? Items.BARRIER : item;
+    }
+
+    /** Pressing "uses" on a machine opens its page, and the page lists the machine beside it. */
+    @Override
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration reg) {
+        for (Cat<?> c : cats) {
+            if (!c.jeiType.getUid().getPath().equals("log_chopping")) {
+                reg.addRecipeCatalyst(new ItemStack(c.station), c.jeiType);
+            }
+        }
     }
 
     private static View soulforgeView(SoulforgeRecipe r) {
@@ -179,6 +197,7 @@ public class BtcfJeiPlugin implements IModPlugin {
         private final RecipeType<T> jeiType;
         private final Component title;
         private final IDrawable icon;
+        private final ItemLike station;
         private final net.minecraft.world.item.crafting.RecipeType<T> type;
         private final Function<T, View> view;
 
@@ -188,6 +207,7 @@ public class BtcfJeiPlugin implements IModPlugin {
             this.jeiType = jeiType;
             this.title = Component.literal(title);
             this.icon = gui.createDrawableItemLike(icon);
+            this.station = icon;
             this.type = type;
             this.view = view;
         }
@@ -204,7 +224,7 @@ public class BtcfJeiPlugin implements IModPlugin {
 
         @Override
         public int getWidth() {
-            return 4 * SLOT + 30 + 3 * SLOT;
+            return 4 * SLOT + 30 + 3 * SLOT + 2;
         }
 
         @Override
@@ -223,14 +243,16 @@ public class BtcfJeiPlugin implements IModPlugin {
             int cols = Math.max(1, v.inputCols());
             for (int i = 0; i < v.inputs().size(); i++) {
                 List<ItemStack> alts = v.inputs().get(i);
-                var slot = b.addSlot(RecipeIngredientRole.INPUT, (i % cols) * SLOT, (i / cols) * SLOT);
+                var slot = b.addSlot(RecipeIngredientRole.INPUT, 1 + (i % cols) * SLOT, 1 + (i / cols) * SLOT)
+                        .setBackground(gui.getSlotDrawable(), -1, -1);
                 if (!alts.isEmpty()) {
                     slot.addItemStacks(alts);
                 }
             }
             int ox = 4 * SLOT + 30;
             for (int i = 0; i < v.outputs().size(); i++) {
-                b.addSlot(RecipeIngredientRole.OUTPUT, ox + (i % 3) * SLOT, (i / 3) * SLOT).addItemStack(v.outputs().get(i));
+                b.addSlot(RecipeIngredientRole.OUTPUT, 1 + ox + (i % 3) * SLOT, 1 + (i / 3) * SLOT)
+                        .setBackground(gui.getSlotDrawable(), -1, -1).addItemStack(v.outputs().get(i));
             }
         }
 
