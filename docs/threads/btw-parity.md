@@ -28,10 +28,22 @@ Walk, sprint, jump, block break, hit, hurt, fire plough, bow drill and flint and
 
 ## Open
 1. Natural stone to BTW rough stone is only done for ores. Big yield change, owner decides.
-2. Abandoned structures near spawn (looted temples, empty villages, temple vessel XP) are not ported. BTW also gets hemp seeds from them.
+2. Abandoned structures near spawn: built, see below. Still not ported from BTW's structures (all modes, owner decides):
+   - Every village inhabitant in BTW is a zombie villager (cure with a soul urn). btcf villages have live villagers.
+   - BTW village fields have about 1 plot in 4 planted, the rest loose dirt. btcf fields are full.
+   - BTW temples have their own loot lists (no diamonds) in hampers. btcf temples keep vanilla chests and loot.
 3. Mode settings read by nothing: large animal kick strength, skeleton fire, creeper breach, endermen moving players, zombie villagers breaking blocks, follow distances, burning entities lighting fires, campfire trampling, ghast fire angering pigmen, wither skeletons underground, village second crop.
 4. Bone meal thrown on farmland does not fertilize.
-5. `logs/*.gz` are tracked in git and every GameTest run rewrites them.
+
+## Abandoned structures (2026-12-25)
+BTW 3.0.0 removed them from Standard and brought them back in Hostile only (its changelog), so only Hostile has them here. Radii around the world spawn are BTW's times 0.6666 (4 times more on large biomes, config `increase-large-biome-HCS`): abandoned village 1500 blocks, partly abandoned 2000, looted temple 1333, carved pumpkins 1667. Only newly generated chunks.
+- Partly abandoned village: no glass or chests, wheat instead of other crops, zombie villagers, no golem.
+- Abandoned village: also no doors, torches or lanterns, no crops or farm water, loose dirt fields; one villager in twenty stays, as a zombie.
+- Looted desert temple: TNT, plate and table gone, floor broken open with a ladder down, 1 to 3 picks of bones, rotten flesh, skull or enchanted book per chest.
+- Looted jungle temple: no vessel or hand crank, hidden wall open, 1 to 3 picks of bowls, books or enchanted book per chest.
+- Pumpkin patches inside the radius generate carved.
+
+How it differs from BTW: 1.20 villages are templates, so every chest is removed (BTW had only the smithy's), and BTW's per-profession rules are not copied (1.20 villagers have no job at generation). The 1.20 desert temple's sand room with suspicious sand stays. Tests: `AbandonmentGameTests` (villages, temples, pumpkins placed for real), 1185/1185 with and without the four mods, client reaches the title screen (ran). Nobody has seen it in a game.
 
 ## Untested
 Nothing was seen in a real client. Speed-ups of 2026-12-20 are untouched (read). No test for farmland snow reversion or the hand crank multiplier.

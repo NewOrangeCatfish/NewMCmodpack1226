@@ -1,5 +1,7 @@
 package io.github.neworangecatfish.btcf.mixin;
 
+import io.github.neworangecatfish.btcf.worldgen.Abandonment;
+import io.github.neworangecatfish.btcf.worldgen.LootedTemple;
 import io.github.neworangecatfish.btcf.endgame.vessel.ArcaneVesselBlockEntity;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import net.minecraft.core.BlockPos;
@@ -19,8 +21,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * BTW puts a Vessel of the Dragon with some experience in it, and a hand crank beside it, in a jungle temple (CE 3.1.1, the
- * jungle pyramid piece, local 5 3 10 and 6 3 10, swapped for two of the four directions; only its looted temples near spawn
- * go without, and those are not ported). BTW has no recipe for the vessel, and a priest needs one to level up.
+ * jungle pyramid piece, local 5 3 10 and 6 3 10, swapped for two of the four directions). BTW has no recipe for the vessel,
+ * and a priest needs one to level up. A looted temple near the spawn has neither: the hidden wall stands open and the chests
+ * hold leftovers.
  */
 @Mixin(JungleTemplePiece.class)
 public abstract class JunglePyramidVesselMixin extends StructurePiece {
@@ -31,6 +34,13 @@ public abstract class JunglePyramidVesselMixin extends StructurePiece {
     @Inject(method = "postProcess", at = @At("TAIL"))
     private void btcf$vessel(WorldGenLevel level, StructureManager structures, ChunkGenerator generator,
             RandomSource random, BoundingBox box, ChunkPos chunk, BlockPos pivot, CallbackInfo ci) {
+        if (Abandonment.isLootedTemple(level, getBoundingBox().getCenter())) {
+            generateAirBox(level, box, 9, -3, 11, 9, -2, 11);
+            for (BlockPos loot : new BlockPos[] {getWorldPos(8, -3, 3), getWorldPos(9, -3, 10)}) {
+                if (box.isInside(loot)) LootedTemple.refill(level, loot, LootedTemple.JUNGLE, random);
+            }
+            return;
+        }
         boolean mirrored = getOrientation() == Direction.NORTH || getOrientation() == Direction.EAST;
         int x = mirrored ? 6 : 5;
         placeBlock(level, BtcfBlocks.get("dragon_vessel").defaultBlockState(), x, 3, 10, box);
