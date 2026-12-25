@@ -1,7 +1,7 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "particle": "btcf:block/detector_block_top"
+  "particle": "minecraft:block/piston_bottom"
  },
  "elements": []
 }

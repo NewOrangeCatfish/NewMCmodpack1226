@@ -28,6 +28,9 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 public final class GuiClient {
     private GuiClient() {}
 
+    /** The vanilla crafting table picture (Mojang file, used by name, never stored here): BTW CE's anvil screen is the same 3 by 3 grid. */
+    private static final ResourceLocation ANVIL_BG = new ResourceLocation("minecraft", "textures/gui/container/crafting_table.png");
+
     private static ResourceLocation tex(String name) {
         return new ResourceLocation(BtcfInfo.MOD_ID, "textures/gui/" + name + ".png");
     }
@@ -169,7 +172,7 @@ public final class GuiClient {
         @Override
         protected void renderBg(GuiGraphics g, float partial, int mouseX, int mouseY) {
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-            g.blit(tex("anvil"), (width - imageWidth) / 2, (height - imageHeight) / 2, 0, 0, imageWidth, imageHeight, 256, 256);
+            g.blit(ANVIL_BG, (width - imageWidth) / 2, (height - imageHeight) / 2, 0, 0, imageWidth, imageHeight, 256, 256);
         }
     }
 

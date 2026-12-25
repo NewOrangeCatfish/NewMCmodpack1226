@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:block/cube_all",
  "textures": {
-  "all": "btcf:block/rough_stone"
+  "all": "minecraft:block/cobblestone"
  }
 }

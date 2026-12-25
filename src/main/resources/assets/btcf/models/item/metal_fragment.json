@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "btcf:item/metal_fragment"
+  "layer0": "minecraft:item/netherite_scrap"
  }
 }

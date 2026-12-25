@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "btcf:item/soulforged_steel_ingot"
+  "layer0": "minecraft:item/netherite_ingot"
  }
 }

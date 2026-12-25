@@ -1,9 +1,9 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "side": "btcf:block/companion_cube",
+  "side": "minecraft:block/white_wool",
   "front": "btcf:block/companion_cube_front",
-  "particle": "btcf:block/companion_cube"
+  "particle": "minecraft:block/white_wool"
  },
  "elements": [
   {

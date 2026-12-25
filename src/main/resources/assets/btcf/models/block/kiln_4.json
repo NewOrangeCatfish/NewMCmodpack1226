@@ -2,9 +2,9 @@
  "parent": "minecraft:block/block",
  "render_type": "minecraft:cutout",
  "textures": {
-  "all": "btcf:block/loose_brick",
-  "overlay": "btcf:block/kiln_cooking_overlay_4",
-  "particle": "btcf:block/loose_brick"
+  "all": "minecraft:block/bricks",
+  "overlay": "minecraft:block/destroy_stage_4",
+  "particle": "minecraft:block/bricks"
  },
  "elements": [
   {
