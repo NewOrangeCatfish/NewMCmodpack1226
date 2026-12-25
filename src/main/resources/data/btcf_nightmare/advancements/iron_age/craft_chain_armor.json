@@ -17,9 +17,14 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "btcf:event",
+      "trigger": "btcf:item_obtained",
       "conditions": {
-        "event": "nm_craft_chain_armor",
+        "items": [
+          "minecraft:chainmail_helmet",
+          "minecraft:chainmail_chestplate",
+          "minecraft:chainmail_leggings",
+          "minecraft:chainmail_boots"
+        ],
         "requires": [
           "btcf:iron_age/iron_age"
         ]

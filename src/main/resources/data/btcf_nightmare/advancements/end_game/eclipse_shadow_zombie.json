@@ -2,7 +2,7 @@
   "parent": "btcf:automation/enter_end",
   "display": {
     "icon": {
-      "item": "btcf:shadow_zombie_spawn_egg"
+      "item": "btcf:nm_charred_flesh"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.end_game.eclipse_shadow_zombie.title"
@@ -17,9 +17,11 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "btcf:event",
+      "trigger": "btcf:item_obtained",
       "conditions": {
-        "event": "nm_eclipse_shadow_zombie",
+        "items": [
+          "btcf:nm_charred_flesh"
+        ],
         "requires": [
           "btcf:automation/enter_end"
         ]

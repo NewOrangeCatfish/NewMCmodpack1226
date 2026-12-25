@@ -2,7 +2,7 @@
   "parent": "btcf:getting_started/root",
   "display": {
     "icon": {
-      "item": "minecraft:paper"
+      "item": "minecraft:gold_nugget"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.getting_started.greed.title"

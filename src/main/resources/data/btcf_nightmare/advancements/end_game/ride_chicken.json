@@ -2,7 +2,7 @@
   "parent": "btcf_nightmare:end_game/get_magic_feather",
   "display": {
     "icon": {
-      "item": "minecraft:ender_eye"
+      "item": "minecraft:feather"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.end_game.ride_chicken.title"
