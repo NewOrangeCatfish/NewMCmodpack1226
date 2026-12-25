@@ -11,34 +11,35 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import java.util.List;
 
 /**
- * How abandoned the village is that this thread is placing right now. Chunks generate on worker threads, and a template
+ * The village this thread is placing right now, and how abandoned it is. Chunks generate on worker threads, and a template
  * piece does not know its village, so the structure sets it around its pieces.
  */
 public final class VillagePlacement {
-    private static final ThreadLocal<Integer> LEVEL = new ThreadLocal<>();
+    private record Village(int abandoned, long seed) {}
+
+    private static final ThreadLocal<Village> CURRENT = new ThreadLocal<>();
 
     private VillagePlacement() {}
 
     /** BTW measures from the village's first piece, the town centre. */
     public static void begin(WorldGenLevel level, Structure structure, List<StructurePiece> pieces) {
-        LEVEL.remove();
+        CURRENT.remove();
         if (pieces.isEmpty() || !level.registryAccess().registryOrThrow(Registries.STRUCTURE)
                 .wrapAsHolder(structure).is(StructureTags.VILLAGE)) {
             return;
         }
         BlockPos center = pieces.get(0).getBoundingBox().getCenter();
-        int abandoned = Abandonment.villageLevel(level, center);
-        if (abandoned > Abandonment.LIVED_IN) LEVEL.set(abandoned);
+        CURRENT.set(new Village(Abandonment.villageLevel(level, center), level.getSeed()));
     }
 
     public static void end() {
-        LEVEL.remove();
+        CURRENT.remove();
     }
 
     public static void addProcessor(StructurePlaceSettings settings, String template) {
-        Integer abandoned = LEVEL.get();
-        if (abandoned != null) {
-            settings.addProcessor(new AbandonmentProcessor(abandoned, template.contains("farm")));
+        Village village = CURRENT.get();
+        if (village != null) {
+            settings.addProcessor(new VillageProcessor(village.abandoned(), template.contains("farm"), village.seed()));
         }
     }
 }

@@ -8,6 +8,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.AttachedStemBlock;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -26,50 +27,62 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraftforge.common.Tags;
 
 /**
- * What BTW leaves out of a village near the spawn (CE 3.1.1, the village pieces). Partly abandoned: no glass, no loot chest,
- * wheat instead of the second crop. Abandoned: no doors, torches or water either, bare loose dirt fields, and one piece in
- * twenty keeps its villager. Whoever is left is a zombie villager. BTW's pieces are built in code and 1.20's from templates,
- * so this runs over every template block and entity instead. It is added only while such a village is being placed.
+ * What BTW's village pieces do differently (CE 3.1.1). In every village about one farm plot in four is planted and the rest is
+ * loose dirt. Near the spawn (see {@link Abandonment}) a partly abandoned one also has no glass or loot chest and only wheat,
+ * and an abandoned one no doors, torches, water or crops, and one piece in twenty keeps its villager. Whoever is left in
+ * either is a zombie villager. BTW's pieces are built in code and 1.20's from templates, so this runs over every template
+ * block and entity instead. It is added only while a village is being placed.
  */
-public final class AbandonmentProcessor extends StructureProcessor {
+public final class VillageProcessor extends StructureProcessor {
     /** BTW: {@code world.rand.nextInt(20) != 0} skips a piece's villagers in an abandoned village. */
     public static final int VILLAGER_SURVIVAL = 20;
+    /** BTW: {@code forkedRandom.nextInt(4) == 0} plants a plot. */
+    public static final int PLANTED_PLOT = 4;
 
     private final int level;
     private final boolean farm;
+    private final long seed;
 
-    public AbandonmentProcessor(int level, boolean farm) {
+    public VillageProcessor(int level, boolean farm, long seed) {
         this.level = level;
         this.farm = farm;
+        this.seed = seed;
     }
 
     @Override
     public StructureTemplate.StructureBlockInfo processBlock(LevelReader world, BlockPos offset, BlockPos pos,
             StructureTemplate.StructureBlockInfo raw, StructureTemplate.StructureBlockInfo info, StructurePlaceSettings settings) {
         BlockState state = info.state();
-        BlockState now = change(state);
+        BlockState now = change(state, info.pos());
         return now == state ? info : new StructureTemplate.StructureBlockInfo(info.pos(), now, null);
     }
 
-    public BlockState change(BlockState state) {
+    public BlockState change(BlockState state, BlockPos at) {
         Block block = state.getBlock();
+        boolean partly = level >= Abandonment.PARTLY_ABANDONED;
         boolean abandoned = level >= Abandonment.ABANDONED;
-        if (state.is(Tags.Blocks.GLASS_PANES) || state.is(Tags.Blocks.GLASS)
-                || block instanceof ChestBlock || block instanceof BarrelBlock) {
+        if (partly && (state.is(Tags.Blocks.GLASS_PANES) || state.is(Tags.Blocks.GLASS)
+                || block instanceof ChestBlock || block instanceof BarrelBlock)) {
             return Blocks.AIR.defaultBlockState();
         }
-        if (abandoned) {
-            if (block instanceof DoorBlock || block instanceof TorchBlock || block instanceof LanternBlock
-                    || block instanceof CropBlock || block instanceof StemBlock || farm && state.is(Blocks.WATER)) {
-                return Blocks.AIR.defaultBlockState();
-            }
-            if (block instanceof FarmBlock) {
-                return BtcfBlocks.get("loose_dirt").defaultBlockState();
-            }
-        } else if (block instanceof CropBlock crop && (block == Blocks.CARROTS || block == Blocks.POTATOES || block == Blocks.BEETROOTS)) {
-            return ((CropBlock) Blocks.WHEAT).getStateForAge(crop.getAge(state) * 7 / crop.getMaxAge());
+        if (abandoned && (block instanceof DoorBlock || block instanceof TorchBlock || block instanceof LanternBlock
+                || farm && state.is(Blocks.WATER))) {
+            return Blocks.AIR.defaultBlockState();
         }
-        return state;
+        boolean crop = block instanceof CropBlock || block instanceof StemBlock || block instanceof AttachedStemBlock;
+        if (!crop && !(block instanceof FarmBlock)) return state;
+        // The soil and what grows on it share a column, so they get the same draw.
+        RandomSource plot = RandomSource.create(Mth.getSeed(at.getX(), 0, at.getZ()) ^ seed);
+        if (abandoned || plot.nextInt(PLANTED_PLOT) != 0) {
+            return crop ? Blocks.AIR.defaultBlockState() : BtcfBlocks.get("loose_dirt").defaultBlockState();
+        }
+        if (!(block instanceof CropBlock grown)) return state;
+        // BTW: nextInt(2, 5) + 3 into the block data, of which the low three bits are the growth: 5, 6, 7 or 0.
+        int growth = (5 + plot.nextInt(4)) & 7;
+        if (partly && (block == Blocks.CARROTS || block == Blocks.POTATOES || block == Blocks.BEETROOTS)) {
+            grown = (CropBlock) Blocks.WHEAT;
+        }
+        return grown.getStateForAge(growth * grown.getMaxAge() / 7);
     }
 
     @Override
@@ -77,6 +90,7 @@ public final class AbandonmentProcessor extends StructureProcessor {
             StructureTemplate.StructureEntityInfo raw, StructureTemplate.StructureEntityInfo info,
             StructurePlaceSettings settings, StructureTemplate template) {
         String id = info.nbt.getString("id");
+        if (level < Abandonment.PARTLY_ABANDONED) return info;
         if (id.equals(key(EntityType.IRON_GOLEM))) return null;
         if (!id.equals(key(EntityType.VILLAGER))) return info;
         if (level >= Abandonment.ABANDONED

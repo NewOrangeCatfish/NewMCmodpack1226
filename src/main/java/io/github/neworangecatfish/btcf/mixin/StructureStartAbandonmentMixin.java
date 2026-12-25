@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
 
-/** Marks the placement of a village near the spawn, for {@link VillagePlacement}. */
+/** Marks the placement of a village, for {@link VillagePlacement}. */
 @Mixin(StructureStart.class)
 public abstract class StructureStartAbandonmentMixin {
     @Shadow @Final private Structure structure;
