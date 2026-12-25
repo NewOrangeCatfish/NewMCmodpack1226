@@ -55,6 +55,16 @@ nightmare btcf:nm_deep_strata_steel_ore
 nightmare btcf:nm_deepslate_steel_ore
 nightmare btcf:nm_hellstone
 nightmare btcf:nm_honey_ball
+nightmare btcf:nm_mush_bookshelf
+nightmare btcf:nm_mush_cap_white
+nightmare btcf:nm_mush_cap_yellow
+nightmare btcf:nm_mush_floor_purple
+nightmare btcf:nm_mush_floor_yellow
+nightmare btcf:nm_mush_stem
+nightmare btcf:nm_mush_upper_floor_purple
+nightmare btcf:nm_mush_upper_floor_yellow
+nightmare btcf:nm_mush_wall_purple
+nightmare btcf:nm_mush_wall_yellow
 nightmare btcf:nm_steel_ore
 nightmare btcf:nm_void_stone
 nightmare btcf:planter_soil
