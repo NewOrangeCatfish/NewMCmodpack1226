@@ -70,6 +70,7 @@ public class ItemEntityGameTests {
     /** A thrown corpse eye flies toward the last death place and drops again with one more point of damage. */
     @GameTest(batch = "itementities", template = "power_arena", timeoutTicks = 200)
     public static void corpseEyeFliesAndDropsWithMoreDamage(GameTestHelper h) {
+        for (int probe = 0; probe < 4; probe++) { BlockPos at = h.absolutePos(new BlockPos(2,2,2)); System.out.println("[probe] corpse " + probe + " loaded=" + h.getLevel().areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(at)) + " ticking=" + h.getLevel().isPositionEntityTicking(at)); break; }
         var p = h.makeMockPlayer();
         p.setPos(h.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 2, 2.5)));
         p.setLastDeathLocation(java.util.Optional.of(net.minecraft.core.GlobalPos.of(h.getLevel().dimension(), h.absolutePos(new BlockPos(8, 4, 8)))));
