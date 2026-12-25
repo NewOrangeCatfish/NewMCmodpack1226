@@ -11,10 +11,11 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same branch cancels the older run; dev and main runs are always finished.
+# A newer push to a thread branch or PR cancels the older run. Every dev and main commit gets its own group, because a
+# shared group would also drop the run that is still waiting.
 concurrency:
-  group: build-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/dev' && github.ref != 'refs/heads/main' }}
+  group: build-${{ github.event_name }}-${{ (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main') && github.sha || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -48,8 +49,12 @@ jobs:
           key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: gradle-${{ runner.os }}-
 
-      - name: Generated recipe data is up to date
-        run: python3 -I tools/generate_recipes.py --check
+      - name: Generated data and docs are up to date (the --check tools from CLAUDE.md)
+        run: |
+          python3 -I tools/audit_features.py --check
+          python3 -I tools/generate_recipes.py --check
+          python3 -I tools/gen_advancements.py --check
+          python3 -I tools/gen_nightmare_advancements.py --check
 
       - name: Build and run JUnit tests
         run: ./gradlew build --no-daemon

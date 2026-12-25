@@ -33,6 +33,14 @@ class NightmareRecipeRulesTest {
         }
     }
 
+    @Test
+    void nightmareCropsFeedLess() {
+        assertEquals(1, NightmareFoodRules.points("minecraft:potato", 3, true));
+        assertEquals(3, NightmareFoodRules.points("minecraft:baked_potato", 6, true));
+        assertEquals(6, NightmareFoodRules.points("minecraft:baked_potato", 6, false));
+        assertEquals(15, NightmareFoodRules.points("minecraft:cooked_beef", 15, true));
+    }
+
     /** Every hand-written Nightmare recipe file is gated, and every replaced BTW recipe file really exists. */
     @Test
     void theDataFilesFollowTheRule() throws IOException {
@@ -48,7 +56,7 @@ class NightmareRecipeRulesTest {
                 }
             }
         }
-        assertTrue(gated >= 9, "the gated recipes exist, got " + gated);
+        assertTrue(gated >= 31, "the gated recipes exist, got " + gated);
         for (String hidden : NightmareRecipeRules.HIDDEN_IN_NIGHTMARE) {
             assertTrue(Files.exists(root.resolve(hidden.substring("btcf:".length()) + ".json")), hidden + " is a real recipe file");
         }

@@ -72,7 +72,8 @@ public class RecipeGameTests {
             }
             RecipeType<?> rt = BtcfRecipeTypes.all().get(new ResourceLocation(type));
             helper.assertTrue(rt != null, "no recipe type registered for " + type);
-            long loaded = rm.getAllRecipesFor((RecipeType) rt).size();
+            long loaded = ((java.util.List<Recipe<?>>) (java.util.List) rm.getAllRecipesFor((RecipeType) rt)).stream()
+                    .filter(r -> !RealModTestSupport.packOwned(r.getId())).count();
             int expected = s.get("generated").getAsInt() + handWrittenExtras(type);
             helper.assertTrue(loaded == expected, type + ": loaded " + loaded + " of " + expected + " recipes");
             total += expected;
@@ -90,6 +91,7 @@ public class RecipeGameTests {
         RecipeManager rm = helper.getLevel().getServer().getRecipeManager();
         int loaded = 0;
         int skipped = 0;
+        java.util.Set<ResourceLocation> off = RealModTestSupport.disabledByPacks(helper.getLevel().getServer());
         List<String> notLoaded = new ArrayList<>();
         for (Map.Entry<String, JsonElement> e : manifest().getAsJsonObject("systems").entrySet()) {
             JsonObject s = e.getValue().getAsJsonObject();
@@ -101,6 +103,11 @@ public class RecipeGameTests {
             for (JsonElement idEl : s.getAsJsonArray("ids")) {
                 String id = idEl.getAsString();
                 JsonObject n = needs.getAsJsonObject(id);
+                if (off.contains(new ResourceLocation(id))) {
+                    helper.assertTrue(rm.byKey(new ResourceLocation(id)).isEmpty(), id + " is switched off by a tech tree pack but loaded");
+                    loaded++; // counted as checked
+                    continue;
+                }
                 boolean ready = true;
                 for (JsonElement i : n.getAsJsonArray("items")) {
                     ready &= BuiltInRegistries.ITEM.containsKey(new ResourceLocation(i.getAsString()));
@@ -153,6 +160,9 @@ public class RecipeGameTests {
         for (Map.Entry<ResourceLocation, RecipeType<?>> e : BtcfRecipeTypes.all().entrySet()) {
             for (Object o : rm.getAllRecipesFor((RecipeType) e.getValue())) {
                 Recipe<?> r = (Recipe<?>) o;
+                if (RealModTestSupport.packOwned(r.getId())) {
+                    continue;
+                }
                 RecipeSerializer ser = r.getSerializer();
                 FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
                 ser.toNetwork(buf, r);
@@ -262,7 +272,8 @@ public class RecipeGameTests {
     @GameTest(template = "empty")
     public static void soulRecipesNeedSoulSand(GameTestHelper helper) {
         // the soul recipes name vanilla soul sand as the filter, so this works without any btcf block
-        var all = BtcfRecipes.ordered(helper.getLevel(), BtcfRecipeTypes.HOPPER_FILTERING);
+        var all = BtcfRecipes.ordered(helper.getLevel(), BtcfRecipeTypes.HOPPER_FILTERING).stream()
+                .filter(r -> !RealModTestSupport.packOwned(r.getId())).toList();
         helper.assertTrue(all.size() == 6, "6 hopper recipes, got " + all.size());
         helper.assertTrue(all.stream().filter(r -> r.isSoulRecipe()).count() == 3, "3 soul recipes");
         var glow = BtcfRecipes.findHopperFiltering(helper.getLevel(), new ItemStack(Items.GLOWSTONE), Blocks.SOUL_SAND.defaultBlockState(), true);

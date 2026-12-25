@@ -803,26 +803,28 @@ public class NightmareGameTests {
 
     @GameTest(template = "empty", batch = "nightmareMain")
     public static void witherCapsHitsRevivesOnceAndSummons(GameTestHelper helper) {
-        off();
-        NightmareState.forceEnabled(true);
-        net.minecraft.world.entity.boss.wither.WitherBoss w = helper.spawn(net.minecraft.world.entity.EntityType.WITHER, new BlockPos(3, 3, 3));
-        w.setNoAi(true);
-        w.setHealth(300.0F);
-        w.hurt(w.damageSources().generic(), 100.0F);
-        helper.assertTrue(w.getHealth() >= 275.0F, "a 100 damage hit is capped, health left " + w.getHealth());
-        helper.assertTrue(w.getHealth() < 300.0F, "the capped hit still hurts, health left " + w.getHealth());
-        w.setHealth(10.0F);
-        w.invulnerableTime = 0;
-        w.hurt(w.damageSources().generic(), 15.0F);
-        helper.assertTrue(w.getHealth() == 300.0F, "revived to 300, health " + w.getHealth());
-        helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.WitherEvents.revived(w), "revived flag set");
-        float hp = w.getHealth();
-        helper.assertTrue(!w.hurt(w.damageSources().explosion(null, null), 50.0F) && w.getHealth() == hp, "explosions do nothing");
-        io.github.neworangecatfish.btcf.nightmare.WitherEvents.spawnMinions(helper.getLevel(), w, false);
-        long skeletons = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.WitherSkeleton.class, w.getBoundingBox().inflate(14)).size();
-        off();
-        helper.assertTrue(skeletons >= 3, "three wither skeleton minions, found " + skeletons);
-        helper.succeed();
+        try (WitherFlag flag = new WitherFlag(helper)) {
+            off();
+            NightmareState.forceEnabled(true);
+            net.minecraft.world.entity.boss.wither.WitherBoss w = helper.spawn(net.minecraft.world.entity.EntityType.WITHER, new BlockPos(3, 3, 3));
+            w.setNoAi(true);
+            w.setHealth(300.0F);
+            w.hurt(w.damageSources().generic(), 100.0F);
+            helper.assertTrue(w.getHealth() >= 275.0F, "a 100 damage hit is capped, health left " + w.getHealth());
+            helper.assertTrue(w.getHealth() < 300.0F, "the capped hit still hurts, health left " + w.getHealth());
+            w.setHealth(10.0F);
+            w.invulnerableTime = 0;
+            w.hurt(w.damageSources().generic(), 15.0F);
+            helper.assertTrue(w.getHealth() == 300.0F, "revived to 300, health " + w.getHealth());
+            helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.WitherEvents.revived(w), "revived flag set");
+            float hp = w.getHealth();
+            helper.assertTrue(!w.hurt(w.damageSources().explosion(null, null), 50.0F) && w.getHealth() == hp, "explosions do nothing");
+            io.github.neworangecatfish.btcf.nightmare.WitherEvents.spawnMinions(helper.getLevel(), w, false);
+            long skeletons = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.WitherSkeleton.class, w.getBoundingBox().inflate(14)).size();
+            off();
+            helper.assertTrue(skeletons >= 3, "three wither skeleton minions, found " + skeletons);
+            helper.succeed();
+        }
     }
 
     @GameTest(template = "empty", batch = "nightmareExplosions")

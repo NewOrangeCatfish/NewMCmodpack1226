@@ -18,7 +18,6 @@ import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
@@ -63,7 +62,7 @@ public class ObsidianCreeper extends NightmareCreeper {
             if (held.isEmpty()) {
                 return false;
             }
-            if (held.getItem() instanceof PickaxeItem) {
+            if (io.github.neworangecatfish.btcf.item.ToolKinds.isPickaxe(held)) {
                 return super.hurt(source, amount);
             }
             if (!level().isClientSide) {

@@ -171,11 +171,17 @@ public class PlaytestTwoGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty", batch = "playtestTwoSpiderChicken", timeoutTicks = 200)
+    // "arena" (7x7x7), not "empty" (3x3x3): a chicken outside the test's own area stands in a neighbour test's blocks
+    @GameTest(template = "arena", batch = "playtestTwoSpiderChicken", timeoutTicks = 200)
     public static void nightmareSpiderHuntsAChicken(GameTestHelper h) {
         nightmareOn(NightmareStage.PRE_HARDMODE);
+        for (int x = 0; x < 7; x++) {
+            for (int z = 0; z < 7; z++) {
+                h.setBlock(new BlockPos(x, 0, z), net.minecraft.world.level.block.Blocks.STONE);
+            }
+        }
         Spider spider = h.spawn(EntityType.SPIDER, POS);
-        Chicken chicken = h.spawnWithNoFreeWill(EntityType.CHICKEN, new BlockPos(6, 1, 6));
+        Chicken chicken = h.spawnWithNoFreeWill(EntityType.CHICKEN, new BlockPos(5, 1, 5));
         chicken.setNoAi(true);
         h.assertTrue(spider.targetSelector.getAvailableGoals().stream().anyMatch(w -> w.getGoal() instanceof SpiderChickenGoal), "the spider has the chicken goal");
         // other tests leave mock players around that the spider would rather hunt: keep only the goal under test

@@ -8,7 +8,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SnowLayerBlock;
@@ -40,7 +39,7 @@ public final class SnowEvents {
     public void onShovel(PlayerInteractEvent.RightClickBlock event) {
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
-        if (!(stack.getItem() instanceof ShovelItem)) return;
+        if (!io.github.neworangecatfish.btcf.item.ToolKinds.isShovel(stack)) return;
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
         BlockState s = level.getBlockState(pos);
