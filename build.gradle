@@ -337,6 +337,8 @@ tasks.register('verifyMixinJar') {
             ref.mappings.each { cls, members ->
                 members.each { name, target ->
                     count++
+                    // a mixin that names its target class as a string: class names are the same in SRG, nothing to move
+                    if (name ==~ /net\.minecraft\.[\w.$]+/ && target == name.replace('.', '/')) return
                     // a method or field entry must have been moved to SRG names (m_123_ / f_123_); constructors need none
                     if (!(target ==~ /(?s).*\b[mf]_\d+_.*/)) fail("refmap entry ${cls} ${name} -> ${target} is not an SRG name")
                 }

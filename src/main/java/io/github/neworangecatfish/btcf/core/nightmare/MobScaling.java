@@ -259,4 +259,21 @@ public final class MobScaling {
     public static double endermanSpeed(int p, boolean bloodMoon) {
         return (p > 0 ? 0.38 : 0.35) + (bloodMoon ? 0.04 : 0.0);
     }
+
+    /** A fireball hit back does this much to a ghast (vanilla 1000). */
+    public static final float GHAST_REFLECTED_DAMAGE = 5.0F;
+
+    /**
+     * Charge time at which a ghast fires: 40 in the overworld unless eclipsed; in the Nether 24, or (20 - 1.5 p - 2) below half
+     * health or after the Wither; 20 elsewhere.
+     */
+    public static int ghastFireThreshold(boolean overworld, boolean nether, boolean eclipsed, int p, boolean belowHalfHealth) {
+        if (overworld && !eclipsed) {
+            return 40;
+        }
+        if (!nether) {
+            return 20;
+        }
+        return belowHalfHealth || p > 1 ? (int) (20 - p * 1.5 - 2) : 24;
+    }
 }

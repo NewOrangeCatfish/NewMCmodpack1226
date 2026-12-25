@@ -97,6 +97,7 @@ public final class SkeletonVariants {
             default -> { }
         }
         skeleton.setHealth(skeleton.getMaxHealth());
+        skeleton.reassessWeaponGoal();
     }
 
     /** True for the two skeletons that a dying zombie turns into (their tag is set before they join the level). */
@@ -139,7 +140,8 @@ public final class SkeletonVariants {
         applyStats(skeleton, v, p);
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             skeleton.setItemSlot(slot, zombie.getItemBySlot(slot));
-            skeleton.setDropChance(slot, 0.085F); // vanilla default; Mob.getEquipmentDropChance is protected
+            // keep the zombie's chance: gear it could never drop must not fall from the skeleton either
+            skeleton.setDropChance(slot, dropChance(zombie, slot));
         }
         NightmareMobs.setBase(skeleton, Attributes.FOLLOW_RANGE, v == SkeletonVariant.MELTED ? SkeletonVariant.MELTED_FOLLOW_RANGE : SkeletonVariant.CONVERTED_FOLLOW_RANGE);
         if (zombie.getTarget() != null) {
@@ -149,6 +151,15 @@ public final class SkeletonVariants {
         skeleton.setHealth((float) SkeletonVariant.convertedHealth(skeleton.getMaxHealth(), zombie.getRandom().nextInt(7), p));
         zombie.discard();
         return skeleton;
+    }
+
+    /** A mob's drop chance for one slot, read from its save data ({@code Mob.getEquipmentDropChance} is protected). */
+    public static float dropChance(net.minecraft.world.entity.Mob mob, EquipmentSlot slot) {
+        net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+        mob.saveWithoutId(tag);
+        boolean hand = slot.getType() == EquipmentSlot.Type.HAND;
+        net.minecraft.nbt.ListTag list = tag.getList(hand ? "HandDropChances" : "ArmorDropChances", net.minecraft.nbt.Tag.TAG_FLOAT);
+        return slot.getIndex() < list.size() ? list.getFloat(slot.getIndex()) : 0.085F;
     }
 
     /** A melted skeleton sets whoever hits it on fire (1 time in 2). */
