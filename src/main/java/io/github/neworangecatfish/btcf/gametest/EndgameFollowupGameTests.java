@@ -198,7 +198,8 @@ public class EndgameFollowupGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "arena", batch = B)
+    // own batch: the soul reaches 16 blocks, so a neighbouring test's animal can take it
+    @GameTest(template = "arena", batch = "endgame2_wolf_attempt")
     public static void fullyPossessedWolfTriesToPossessAfter200Ticks(GameTestHelper h) {
         Wolf wolf = add(h, EntityType.WOLF, new BlockPos(3, 1, 3));
         Cow cow = add(h, EntityType.COW, new BlockPos(6, 1, 3));
@@ -216,7 +217,8 @@ public class EndgameFollowupGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "arena", batch = B)
+    // own batch: the soul reaches 16 blocks, so a neighbouring test's animal can take it
+    @GameTest(template = "arena", batch = "endgame2_soul_count")
     public static void deathPassesTheSoulOnAndHoppersPossessUpToTheirCount(GameTestHelper h) {
         Cow a = add(h, EntityType.COW, new BlockPos(2, 1, 2));
         Cow b = add(h, EntityType.COW, new BlockPos(4, 1, 2));

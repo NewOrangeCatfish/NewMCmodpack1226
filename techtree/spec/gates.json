@@ -657,6 +657,225 @@
           "item": "btcf:gloom_lamp"
         }
       }
+    },
+    {
+      "id": "btcf_techtree:mekanism/condensed_dragon_bone",
+      "mod": "mekanism",
+      "also_mods": [
+        "iceandfire"
+      ],
+      "era": "T3",
+      "action": "add",
+      "why": "Dragon bone infused with diamond: the stock of the element blades.",
+      "recipe": {
+        "type": "mekanism:metallurgic_infusing",
+        "chemicalInput": {
+          "amount": 80,
+          "tag": "mekanism:diamond"
+        },
+        "itemInput": {
+          "ingredient": {
+            "item": "iceandfire:dragonbone"
+          }
+        },
+        "output": {
+          "item": "btcf:condensed_dragon_bone"
+        }
+      }
+    },
+    {
+      "id": "btcf_techtree:mekanism/storm_capacitor",
+      "mod": "mekanism",
+      "also_mods": [
+        "iceandfire"
+      ],
+      "era": "T3",
+      "action": "add",
+      "why": "The Storm Capacitor (own block) stores Spark Charges from lightning strikes.",
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "pattern": [
+          "ICI",
+          "CXC",
+          "ICI"
+        ],
+        "key": {
+          "I": {
+            "tag": "forge:ingots/copper"
+          },
+          "C": {
+            "tag": "forge:circuits/basic"
+          },
+          "X": {
+            "item": "mekanism:steel_casing"
+          }
+        },
+        "result": {
+          "item": "btcf:storm_capacitor"
+        }
+      }
+    },
+    {
+      "id": "btcf_techtree:mekanism/ember_charge",
+      "mod": "mekanism",
+      "also_mods": [
+        "iceandfire"
+      ],
+      "era": "T3",
+      "action": "add",
+      "why": "Ember Charge: hellfire dust, lava and oxygen in the reaction chamber.",
+      "recipe": {
+        "type": "mekanism:reaction",
+        "duration": 200,
+        "itemInput": {
+          "amount": 4,
+          "ingredient": {
+            "item": "btcf:hellfire_dust"
+          }
+        },
+        "fluidInput": {
+          "amount": 1000,
+          "tag": "minecraft:lava"
+        },
+        "gasInput": {
+          "amount": 100,
+          "gas": "mekanism:oxygen"
+        },
+        "itemOutput": {
+          "item": "btcf:ember_charge"
+        }
+      }
+    },
+    {
+      "id": "btcf_techtree:mekanism/rime_charge",
+      "mod": "mekanism",
+      "also_mods": [
+        "iceandfire"
+      ],
+      "era": "T3",
+      "action": "add",
+      "why": "Rime Charge: snow blocks, water and hydrogen in the reaction chamber.",
+      "recipe": {
+        "type": "mekanism:reaction",
+        "duration": 200,
+        "itemInput": {
+          "amount": 4,
+          "ingredient": {
+            "item": "minecraft:snow_block"
+          }
+        },
+        "fluidInput": {
+          "amount": 1000,
+          "tag": "minecraft:water"
+        },
+        "gasInput": {
+          "amount": 100,
+          "gas": "mekanism:hydrogen"
+        },
+        "itemOutput": {
+          "item": "btcf:rime_charge"
+        }
+      }
+    },
+    {
+      "id": "btcf_techtree:mekanism/spark_dragon_blade",
+      "mod": "mekanism",
+      "also_mods": [
+        "iceandfire"
+      ],
+      "era": "T3",
+      "action": "add",
+      "why": "The Spark Bone Blade (owner: a new bone blade per element, optional for the End fight).",
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "pattern": [
+          "XCX",
+          "XCX",
+          " S "
+        ],
+        "key": {
+          "X": {
+            "item": "btcf:spark_charge"
+          },
+          "C": {
+            "item": "btcf:condensed_dragon_bone"
+          },
+          "S": {
+            "tag": "forge:ingots/steel"
+          }
+        },
+        "result": {
+          "item": "btcf:spark_dragon_blade"
+        }
+      }
+    },
+    {
+      "id": "btcf_techtree:mekanism/ember_dragon_blade",
+      "mod": "mekanism",
+      "also_mods": [
+        "iceandfire"
+      ],
+      "era": "T3",
+      "action": "add",
+      "why": "The Ember Bone Blade (owner: a new bone blade per element, optional for the End fight).",
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "pattern": [
+          "XCX",
+          "XCX",
+          " S "
+        ],
+        "key": {
+          "X": {
+            "item": "btcf:ember_charge"
+          },
+          "C": {
+            "item": "btcf:condensed_dragon_bone"
+          },
+          "S": {
+            "tag": "forge:ingots/steel"
+          }
+        },
+        "result": {
+          "item": "btcf:ember_dragon_blade"
+        }
+      }
+    },
+    {
+      "id": "btcf_techtree:mekanism/rime_dragon_blade",
+      "mod": "mekanism",
+      "also_mods": [
+        "iceandfire"
+      ],
+      "era": "T3",
+      "action": "add",
+      "why": "The Rime Bone Blade (owner: a new bone blade per element, optional for the End fight).",
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "pattern": [
+          "XCX",
+          "XCX",
+          " S "
+        ],
+        "key": {
+          "X": {
+            "item": "btcf:rime_charge"
+          },
+          "C": {
+            "item": "btcf:condensed_dragon_bone"
+          },
+          "S": {
+            "tag": "forge:ingots/steel"
+          }
+        },
+        "result": {
+          "item": "btcf:rime_dragon_blade"
+        }
+      }
     }
   ]
 }

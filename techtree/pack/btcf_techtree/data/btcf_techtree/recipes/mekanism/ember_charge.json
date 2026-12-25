@@ -1,0 +1,31 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "type": "mekanism:reaction",
+ "duration": 200,
+ "itemInput": {
+  "amount": 4,
+  "ingredient": {
+   "item": "btcf:hellfire_dust"
+  }
+ },
+ "fluidInput": {
+  "amount": 1000,
+  "tag": "minecraft:lava"
+ },
+ "gasInput": {
+  "amount": 100,
+  "gas": "mekanism:oxygen"
+ },
+ "itemOutput": {
+  "item": "btcf:ember_charge"
+ }
+}
