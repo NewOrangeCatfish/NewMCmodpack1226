@@ -39,7 +39,10 @@ public class MiningChargeEntity extends Entity {
     public static final float RADIUS = 6.0F;
     private static final EntityDataAccessor<Integer> DATA_FACING = SynchedEntityData.defineId(MiningChargeEntity.class, EntityDataSerializers.INT);
 
-    /** Fuse and attached flag as the client sees them (flashing, falling); the server sends them every tick. */
+    /**
+     * Fuse and attached flag as the client sees them (flashing, falling). The server sends changes every 10 ticks, so the client takes
+     * the fuse when it arrives and counts down on its own in between; reading it every tick froze the value and the charge never flashed.
+     */
     private static final EntityDataAccessor<Integer> DATA_FUSE = SynchedEntityData.defineId(MiningChargeEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_ATTACHED = SynchedEntityData.defineId(MiningChargeEntity.class, EntityDataSerializers.BOOLEAN);
 
@@ -78,6 +81,12 @@ public class MiningChargeEntity extends Entity {
     }
 
     @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (DATA_FUSE.equals(key) && level().isClientSide) fuse = entityData.get(DATA_FUSE);
+    }
+
+    @Override
     protected MovementEmission getMovementEmission() {
         return MovementEmission.NONE;
     }
@@ -106,7 +115,6 @@ public class MiningChargeEntity extends Entity {
         yo = getY();
         zo = getZ();
         if (level().isClientSide) {
-            fuse = entityData.get(DATA_FUSE);
             attached = entityData.get(DATA_ATTACHED);
         } else {
             if (attached) attached = stillAttached();

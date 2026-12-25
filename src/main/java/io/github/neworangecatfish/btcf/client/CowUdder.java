@@ -75,7 +75,7 @@ public final class CowUdder {
     }
 
     @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-    public static final class Register {
+    public static final class UdderRegister {
         @SubscribeEvent
         @SuppressWarnings({"unchecked", "rawtypes"})
         public static void addLayers(EntityRenderersEvent.AddLayers event) {
@@ -87,7 +87,7 @@ public final class CowUdder {
     }
 
     @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
-    public static final class Cleanup {
+    public static final class UdderCleanup {
         @SubscribeEvent
         public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut event) {
             FULL.clear();

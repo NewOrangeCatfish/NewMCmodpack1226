@@ -13,6 +13,9 @@ import net.minecraftforge.items.SlotItemHandler;
 
 /** The pulley GUI: 4 rope slots and the player inventory. */
 public class PulleyMenu extends AbstractContainerMenu {
+    /** Left edge of the first rope slot: four slots centred in the 176 wide screen. */
+    public static final int FIRST_SLOT_X = 53;
+
     private final ContainerLevelAccess access;
 
     /** Client side: the handler is filled by the server through slot syncing. */
@@ -28,7 +31,7 @@ public class PulleyMenu extends AbstractContainerMenu {
     public PulleyMenu(int id, Inventory inv, IItemHandler handler, ContainerLevelAccess access) {
         super(PowerRegistry.PULLEY_MENU.get(), id);
         this.access = access;
-        for (int i = 0; i < PulleyBlockEntity.SLOTS; i++) addSlot(new SlotItemHandler(handler, i, 44 + i * 18, 20));
+        for (int i = 0; i < PulleyBlockEntity.SLOTS; i++) addSlot(new SlotItemHandler(handler, i, FIRST_SLOT_X + i * 18, 20));
         for (int y = 0; y < 3; y++) for (int x = 0; x < 9; x++) addSlot(new Slot(inv, x + y * 9 + 9, 8 + x * 18, 51 + y * 18));
         for (int x = 0; x < 9; x++) addSlot(new Slot(inv, x, 8 + x * 18, 109));
     }

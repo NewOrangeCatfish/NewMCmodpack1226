@@ -85,7 +85,9 @@ public final class GuiClient {
                     || Minecraft.getInstance().level == null) {
                 return;
             }
-            var key = new StringBuilder();
+            // slot 0 (the result) is part of the key: the server sends it after the grid change, and a key of the grid alone
+            // would remember "no result" and never show the "+"
+            var key = new StringBuilder().append(menu.getSlot(0).getItem().getItem()).append(';');
             for (int i = 1; i <= 9; i++) {
                 key.append(menu.getSlot(i).getItem().getItem()).append(menu.getSlot(i).getItem().getCount()).append(',');
             }

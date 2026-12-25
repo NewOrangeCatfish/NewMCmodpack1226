@@ -80,7 +80,7 @@ def all_sides(tex, uv):
     return {s: face(tex, uv) for s in SIDES}
 
 
-def lidded(body_top, rim_row, texture):
+def lidded(body_top, rim_row):
     """A wicker or bark container as BTW's side picture draws it: a body inset by one pixel, a rim that sticks out, and a lid.
     body_top is the body's height; rim_row is the picture row of the rim (the lid is the row above it)."""
     top = face("#top", [1, 1, 15, 15])
@@ -121,14 +121,19 @@ def baskets():
         return {"particle": "btcf:block/" + texture, "side": "btcf:block/" + texture, "top": "btcf:block/%s_top" % texture,
                 "bottom": "btcf:block/%s_bottom" % texture}
 
-    for name, texture, rim_row in [("wicker_basket", "wicker_basket", 9)] + [
-            (wood + "_bark_box", "hamper", 2) for wood in ("oak", "spruce", "birch", "jungle")]:
-        write(name, textures(texture), lidded(6, rim_row, texture))
-        write(name + "_open", textures(texture), open_box(6))
+    def bark(wood):
+        """The game's own bark, named and not copied, so the four boxes can be told apart."""
+        picture = "minecraft:block/%s_log" % wood
+        return {"particle": picture, "side": picture, "top": picture, "bottom": picture}
+
+    for name, pictures, rim_row in [("wicker_basket", textures("wicker_basket"), 9)] + [
+            (wood + "_bark_box", bark(wood), 2) for wood in ("oak", "spruce", "birch", "jungle")]:
+        write(name, pictures, lidded(6, rim_row))
+        write(name + "_open", pictures, open_box(6))
         state(name, {"facing=%s,open=%s" % (f, str(o).lower()): {"model": "btcf:block/" + name + ("_open" if o else ""), "y": y}
                      for f, y in FACINGS for o in (False, True)})
     crown = part([2, 15, 2], [14, 16, 14], dict({s: face("#side", [2, 0, 14, 1]) for s in SIDES}, up=face("#top", [2, 2, 14, 14])))
-    write("hamper", textures("hamper"), lidded(13, 2, "hamper") + [crown])
+    write("hamper", textures("hamper"), lidded(13, 2) + [crown])
 
 
 def half_blocks():

@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.power.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import io.github.neworangecatfish.btcf.power.PulleyBlockEntity;
 import io.github.neworangecatfish.btcf.power.PulleyMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -31,5 +32,8 @@ public class PulleyScreen extends AbstractContainerScreen<PulleyMenu> {
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
         g.blit(BG, x, y, 0, 0, imageWidth, imageHeight);
+        // The vanilla hopper picture has five slots and the pulley has four: paint them out with its plain grey, then draw four
+        for (int left = 43; left < 133; left += 18) g.blit(BG, x + left, y + 19, 7, 19, 18, 18);
+        for (int i = 0; i < PulleyBlockEntity.SLOTS; i++) g.blit(BG, x + PulleyMenu.FIRST_SLOT_X - 1 + i * 18, y + 19, 7, imageHeight - 25, 18, 18);
     }
 }

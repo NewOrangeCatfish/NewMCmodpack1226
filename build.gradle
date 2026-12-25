@@ -198,6 +198,7 @@ dependencies {
 
     // Plain JUnit tests for pure logic (no Minecraft classes, so no game bootstrap needed).
     testImplementation 'com.google.code.gson:gson:2.10.1'
+    testImplementation 'org.ow2.asm:asm-tree:9.9.1' // EventHandlerNameTest reads the compiled classes without loading them
     testImplementation platform('org.junit:junit-bom:5.10.3')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
