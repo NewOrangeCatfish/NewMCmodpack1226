@@ -5,6 +5,9 @@ import io.github.neworangecatfish.btcf.core.nightmare.CancerRules;
 import io.github.neworangecatfish.btcf.nightmare.CancerMode;
 import io.github.neworangecatfish.btcf.nightmare.NightmareItems;
 import io.github.neworangecatfish.btcf.nightmare.NightmareRecipes;
+import io.github.neworangecatfish.btcf.nightmare.NightmareToggles;
+import io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither;
+import io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWitherMobs;
 import io.github.neworangecatfish.btcf.villager.TradeData;
 import io.github.neworangecatfish.btcf.villager.TradeManager;
 import io.github.neworangecatfish.btcf.worldgen.CancerLavaOceanFeature;
@@ -18,6 +21,8 @@ import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -67,6 +72,24 @@ public class NightmareLastRowsGameTests {
         h.assertTrue(!w.isNoAi(), "Cancer Mode off: AI back");
         h.assertTrue(!CancerRules.witherCountsAsSummoned(true, false) && CancerRules.witherCountsAsSummoned(true, true)
                 && CancerRules.witherCountsAsSummoned(false, false), "a pre-hardmode Wither does not start the endgame in Cancer Mode");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "lastRowsBloodWither")
+    public static void cancerLeavesTheBloodWitherAlone(GameTestHelper h) {
+        // never added to the level, so it starts no fight
+        BloodWither blood = BloodWitherMobs.BLOOD_WITHER.get().create(h.getLevel());
+        blood.setPos(h.absoluteVec(new Vec3(1.0, 1.0, 1.0)));
+        CancerMode.witherAi(blood, true, false);
+        h.assertTrue(!blood.isNoAi(), "the Blood Wither keeps its AI with nobody near");
+        try {
+            NightmareToggles.forceModes(null, true, null);
+            blood.tickCount = CancerRules.WITHER_DESPAWN_TICKS;
+            CancerMode.onWitherTick(new LivingEvent.LivingTickEvent(blood));
+        } finally {
+            NightmareToggles.forceModes(null, null, null);
+        }
+        h.assertTrue(!blood.isRemoved() && !blood.isNoAi(), "Cancer Mode does not switch off or remove the Blood Wither");
         h.succeed();
     }
 

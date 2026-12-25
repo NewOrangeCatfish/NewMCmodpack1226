@@ -3,6 +3,7 @@ package io.github.neworangecatfish.btcf.nightmare;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.core.nightmare.CancerRules;
 import io.github.neworangecatfish.btcf.net.BtcfNetwork;
+import io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -252,7 +253,7 @@ public final class CancerMode {
 
     /** Switches a Wither's AI off while nobody is near; gives it back (also after Cancer Mode was turned off). */
     public static void witherAi(WitherBoss w, boolean cancer, boolean playerNear) {
-        boolean off = cancer && !playerNear;
+        boolean off = cancer && !playerNear && !(w instanceof BloodWither);
         if (off && !w.isNoAi()) {
             w.setNoAi(true);
             w.getPersistentData().putBoolean(WITHER_AI_OFF, true);
@@ -265,7 +266,8 @@ public final class CancerMode {
     /** A Wither without a target goes away at height 63 or lower, or after 5000 ticks. */
     @SubscribeEvent
     public static void onWitherTick(LivingEvent.LivingTickEvent e) {
-        if (!(e.getEntity() instanceof WitherBoss w) || w.level().isClientSide) {
+        // the Blood Wither runs its own AI and never leaves (Nightmare Mode's EntityBloodWither overrides both)
+        if (!(e.getEntity() instanceof WitherBoss w) || w instanceof BloodWither || w.level().isClientSide) {
             return;
         }
         boolean cancer = NightmareToggles.cancer();
