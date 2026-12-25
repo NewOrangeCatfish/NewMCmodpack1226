@@ -120,6 +120,76 @@ public class RealCreateGameTests {
                 .thenSucceed();
     }
 
+    /** A number of Create's saved stress network data ("Stress" or "Capacity"), -1 when the block has none. */
+    private static float network(GameTestHelper h, BlockPos pos, String key) {
+        BlockEntity be = h.getBlockEntity(pos);
+        if (be == null || !be.saveWithoutMetadata().contains("Network")) {
+            return -1F;
+        }
+        return be.saveWithoutMetadata().getCompound("Network").getFloat(key);
+    }
+
+    /** The plain BTW machines count toward the Create limit: a stone crank carries the mill stone, not a bellows on top. */
+    @GameTest(template = ROOM, timeoutTicks = 200, batch = "realcreate_stress")
+    public static void btwMachinesUseCreateStress(GameTestHelper h) {
+        if (skip(h)) {
+            return;
+        }
+        MachineTestSupport.floor(h);
+        BlockPos gearbox = new BlockPos(4, 2, 4);
+        BlockPos crank = gearbox.south();
+        BlockPos mill = gearbox.above();
+        BlockPos bellows = gearbox.north();
+        h.setBlock(gearbox, block("create:gearbox").setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        h.setBlock(crank, block("btcf:stone_hand_crank").setValue(BlockStateProperties.FACING, Direction.SOUTH));
+        h.setBlock(mill, MachineRegistry.MILLSTONE.get());
+        var player = h.makeMockSurvivalPlayer();
+        BlockPos abs = h.absolutePos(crank);
+        h.onEachTick(() -> {
+            if (!h.getBlockState(crank).isAir()) {
+                h.getBlockState(crank).use(h.getLevel(), player, InteractionHand.MAIN_HAND,
+                        new BlockHitResult(Vec3.atCenterOf(abs), Direction.SOUTH, abs, false));
+            }
+        });
+        h.startSequence()
+                .thenWaitUntil(() -> {
+                    h.assertTrue(PoweredEntityBlock.isOn(h.getBlockState(mill)), "the mill stone runs, speed " + speed(h, gearbox));
+                    h.assertTrue(network(h, gearbox, "Stress") == 64F, "mill stone alone: 4 x 16 RPM, got " + network(h, gearbox, "Stress"));
+                })
+                .thenExecute(() -> h.setBlock(bellows, block("btcf:bellows").setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH)))
+                .thenWaitUntil(() -> {
+                    h.assertTrue(network(h, gearbox, "Stress") == 96F, "plus a bellows: 96, got " + network(h, gearbox, "Stress"));
+                    h.assertTrue(!PoweredEntityBlock.isOn(h.getBlockState(mill)), "the overloaded network stops the mill stone");
+                })
+                .thenIdle(30)
+                .thenExecute(() -> {
+                    h.assertTrue(!PoweredEntityBlock.isOn(h.getBlockState(mill)), "and it stays stopped");
+                    h.setBlock(bellows, Blocks.AIR);
+                })
+                .thenWaitUntil(() -> {
+                    h.assertTrue(network(h, gearbox, "Stress") == 64F, "bellows gone: 64 again, got " + network(h, gearbox, "Stress"));
+                    h.assertTrue(PoweredEntityBlock.isOn(h.getBlockState(mill)), "the mill stone runs again");
+                })
+                .thenExecute(() -> {
+                    h.setBlock(mill, Blocks.AIR);
+                    h.setBlock(crank, Blocks.AIR);
+                })
+                .thenSucceed();
+    }
+
+    /** A belt segment answers Create's stress question itself; placing one proves the belt mixin applies. */
+    @GameTest(template = ROOM, batch = "realcreate_belt")
+    public static void createBeltStillLoads(GameTestHelper h) {
+        if (skip(h)) {
+            return;
+        }
+        BlockPos belt = new BlockPos(4, 2, 4);
+        h.setBlock(belt, block("create:belt"));
+        h.assertTrue(h.getBlockEntity(belt) != null, "belt block entity");
+        h.setBlock(belt, Blocks.AIR);
+        h.succeed();
+    }
+
     /** The hosted hopper's save holds the BTW hopper's contents, so a world keeps them with and without Create. */
     @GameTest(template = ROOM, batch = BATCH)
     public static void createHopperSaveKeepsContents(GameTestHelper h) {

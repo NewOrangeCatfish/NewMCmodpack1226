@@ -21,6 +21,21 @@ public final class CreateNumbers {
     public static final double HOPPER_IMPACT = 2.0;
     public static final double PULLEY_IMPACT = 4.0;
 
+    /**
+     * Impact at 1 RPM of the plain BTW machines next to a Create shaft. Owner's decision: they count toward the network's
+     * limit. The numbers are first picks, next to Create's own (millstone 4, press and crushing wheel 8). One stone hand
+     * crank (4 per RPM at its speed) runs one mill stone, or two bellows.
+     */
+    public static final double BELLOWS_IMPACT = 2.0;
+    public static final double MILLSTONE_IMPACT = 4.0;
+    public static final double SAW_IMPACT = 4.0;
+    /** A cauldron or crucible that a shaft tips over. */
+    public static final double TIPPED_VESSEL_IMPACT = 1.0;
+    public static final double LOOM_IMPACT = 2.0;
+    public static final double SCREW_PUMP_IMPACT = 4.0;
+    public static final double ARCANE_VESSEL_IMPACT = 2.0;
+    public static final double OTHER_MACHINE_IMPACT = 1.0;
+
     /** A BTW machine on Create power is on at or above this many RPM (either direction) and while not overstressed. */
     public static final float MIN_RPM = 4.0F;
 
