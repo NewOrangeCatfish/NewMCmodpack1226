@@ -25,4 +25,9 @@ public interface CreeperAccessor {
 
     @org.spongepowered.asm.mixin.gen.Accessor("swell")
     void btcf$setSwell(int ticks);
+
+    @org.spongepowered.asm.mixin.gen.Accessor("DATA_IS_IGNITED")
+    static EntityDataAccessor<Boolean> btcf$dataIsIgnited() {
+        throw new AssertionError();
+    }
 }

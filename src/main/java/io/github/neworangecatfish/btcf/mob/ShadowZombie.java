@@ -1,5 +1,11 @@
 package io.github.neworangecatfish.btcf.mob;
 
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.levelgen.Heightmap;
+import io.github.neworangecatfish.btcf.core.nightmare.MoonSpawnRules;
+import io.github.neworangecatfish.btcf.nightmare.NightmareMobs;
 import io.github.neworangecatfish.btcf.core.nightmare.MobScaling;
 import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import net.minecraft.core.BlockPos;
@@ -26,8 +32,9 @@ import net.minecraft.world.level.ServerLevelAccessor;
 /**
  * Nightmare Mode Shadow Zombie (idea and numbers from Nightmare Mode 1.1.6 by elmi2305, MIT; new code): a fast, tough zombie
  * that ignores knockback, fire, lava, falling and being stuck in a wall, teleports next to its target within 20 blocks
- * (80 on a Blood Moon), and teleports away from a player's arrow, which it destroys. Does not lunge. Not ported: wandering
- * teleports and the eclipse effects. Only spawns while Nightmare Mode is on, and in the Nether only on a Blood Moon.
+ * (80 on a Blood Moon), and teleports away from a player's arrow, which it destroys. Does not lunge. With nothing to hunt it
+ * now and then jumps across the surface, toward high ground and wooden roofs. Eclipsed, it gets behind a player who hits it,
+ * and its blows slow, weaken and blind. Only spawns while Nightmare Mode is on, and in the Nether only on a Blood Moon.
  */
 public class ShadowZombie extends Zombie {
     public ShadowZombie(EntityType<? extends Zombie> type, Level level) {
@@ -65,7 +72,115 @@ public class ShadowZombie extends Zombie {
             teleportNear(shooter, 1);
             return false;
         }
+        if (source.getDirectEntity() instanceof Player attacker && !level().isClientSide && NightmareState.enabled()
+                && NightmareMobs.isEclipsed(this)) {
+            teleportBehind(attacker, 5 + random.nextInt(6));
+        }
         return super.hurt(source, amount);
+    }
+
+    /** Jumps to the far side of the player's back, {@code distance} blocks off, if there is room to stand there. */
+    public boolean teleportBehind(Player player, int distance) {
+        double yaw = Math.toRadians(player.getYRot() + 180.0F);
+        BlockPos pos = BlockPos.containing(player.getX() - Math.sin(yaw) * distance, player.getY() + 0.01,
+                player.getZ() + Math.cos(yaw) * distance);
+        if (!canStandAt(pos)) {
+            return false;
+        }
+        jumpTo(pos);
+        return true;
+    }
+
+    private boolean canStandAt(BlockPos pos) {
+        return level().isEmptyBlock(pos) && level().isEmptyBlock(pos.above()) && !level().isEmptyBlock(pos.below());
+    }
+
+    private void jumpTo(BlockPos pos) {
+        teleportTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        level().playSound(null, getX(), getY(), getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 2.0F, 1.0F);
+    }
+
+    @Override
+    public boolean doHurtTarget(net.minecraft.world.entity.Entity target) {
+        boolean hit = super.doHurtTarget(target);
+        if (hit && target instanceof Player player && NightmareState.enabled() && NightmareMobs.isEclipsed(this)) {
+            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), this);
+            player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0), this);
+            player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0), this);
+        }
+        return hit;
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!level().isClientSide && tickCount % 200 == 199 && getTarget() == null && getY() > 50 && !isNoAi() && NightmareState.enabled()) {
+            if (random.nextInt(MoonSpawnRules.shadowSeekOdds(NightmareState.stage().progress())) == 0) {
+                seekHighGround();
+            } else {
+                explore();
+            }
+        }
+    }
+
+    /** A random spot 5 to 29 blocks off on each axis, on the surface there, or null if its chunk is not loaded. */
+    private BlockPos surfaceSpot() {
+        int x = net.minecraft.util.Mth.floor(getX()) + (random.nextBoolean() ? 1 : -1) * (random.nextInt(25) + 5);
+        int z = net.minecraft.util.Mth.floor(getZ()) + (random.nextBoolean() ? 1 : -1) * (random.nextInt(25) + 5);
+        if (!level().hasChunk(x >> 4, z >> 4)) {
+            return null;
+        }
+        return new BlockPos(x, level().getHeight(Heightmap.Types.MOTION_BLOCKING, x, z), z);
+    }
+
+    private boolean onWood(BlockPos pos) {
+        return level().getBlockState(pos.below()).is(BlockTags.MINEABLE_WITH_AXE);
+    }
+
+    /** Wanders: the lower and the more wooden the spot, the likelier the jump. */
+    public void explore() {
+        BlockPos spot = surfaceSpot();
+        if (spot == null || !canStandAt(spot)) {
+            return;
+        }
+        boolean wood = onWood(spot);
+        if (Math.abs(spot.getY() - getY()) >= (wood ? 20 : 12)) {
+            return;
+        }
+        if (random.nextInt(MoonSpawnRules.shadowExploreOdds(spot.getY() - getY(), wood)) == 0) {
+            getNavigation().stop();
+            jumpTo(spot);
+        }
+    }
+
+    /** Looks at six spots and jumps to the best one above it, taking a wooden roof at once. */
+    public boolean seekHighGround() {
+        BlockPos best = null;
+        double bestScore = getY();
+        for (int i = 0; i < 6; i++) {
+            BlockPos spot = surfaceSpot();
+            if (spot == null || !canStandAt(spot)) {
+                continue;
+            }
+            boolean wood = onWood(spot);
+            if (Math.abs(spot.getY() - getY()) >= (wood ? 24 : 20)) {
+                continue;
+            }
+            double score = wood ? spot.getY() + 6 : spot.getY();
+            if (score > bestScore) {
+                bestScore = score;
+                best = spot;
+                if (wood) {
+                    break;
+                }
+            }
+        }
+        if (best == null) {
+            return false;
+        }
+        getNavigation().stop();
+        jumpTo(best);
+        return true;
     }
 
     @Override

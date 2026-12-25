@@ -1,5 +1,10 @@
 package io.github.neworangecatfish.btcf.nightmare;
 
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.Difficulty;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.core.nightmare.MobScaling;
 import io.github.neworangecatfish.btcf.mixin.GhastAccessor;
@@ -19,7 +24,9 @@ import net.minecraftforge.fml.common.Mod;
  * Nightmare Mode ghast rules (numbers from Nightmare Mode 1.1.6 by elmi2305, MIT; new code): health 20 plus 8 per stage,
  * fireballs of power 3 on a Blood Moon, a slower fire rate that depends on the dimension and stage, a reflected fireball that
  * does 5 damage instead of killing, and after such a hit a rage of 100 ticks (a fireball every 4 ticks at the nearest
- * player within 100 blocks). Not ported: keeping its distance, overworld spawn rules.
+ * player within 100 blocks). It backs off to stay
+ * away from a player within 16 blocks, and on a Blood Moon in the Nether (or at a carved pumpkin) sees through walls from twice
+ * as far. Overworld ghasts come on a Blood Moon, in an eclipse or on a Hell night.
  */
 @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID)
 public final class GhastRules {
@@ -66,6 +73,51 @@ public final class GhastRules {
                 NightmareMobs.isEclipsed(ghast), NightmareState.stage().progress(), ghast.getHealth() <= ghast.getMaxHealth() * 0.5F);
     }
 
+    /** A Blood Moon in the Nether, or a target wearing a carved pumpkin: long sight, through walls. */
+    public static boolean longSight(Ghast ghast, net.minecraft.world.entity.LivingEntity target) {
+        if (!NightmareState.enabled() || ghast instanceof CreeperGhast) {
+            return false;
+        }
+        return NightmareState.bloodMoon() && ghast.level().dimension() == Level.NETHER
+                || target instanceof Player p && p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD)
+                        .is(net.minecraft.world.item.Items.CARVED_PUMPKIN);
+    }
+
+    public static final double KEEP_AWAY_SQ = 256.0;
+    public static final double KEEP_AWAY_TARGET = 24.0;
+
+    /** A ghast closer than 16 blocks to its target heads for a point 24 blocks further away; true when it did. */
+    public static boolean backOff(Ghast ghast) {
+        net.minecraft.world.entity.LivingEntity target = ghast.getTarget();
+        if (target == null || !target.isAlive() || ghast.distanceToSqr(target) >= KEEP_AWAY_SQ) {
+            return false;
+        }
+        net.minecraft.world.phys.Vec3 away = ghast.position().subtract(target.position());
+        double len = away.length();
+        if (len < 1.0E-4) {
+            return false;
+        }
+        ghast.getMoveControl().setWantedPosition(ghast.getX() + away.x / len * KEEP_AWAY_TARGET,
+                ghast.getY() + away.y / len * KEEP_AWAY_TARGET + ghast.getRandom().nextDouble() * 8.0 - 4.0,
+                ghast.getZ() + away.z / len * KEEP_AWAY_TARGET, 1.0);
+        return true;
+    }
+
+    @SubscribeEvent
+    public static void onMove(LivingEvent.LivingTickEvent e) {
+        if (!(e.getEntity() instanceof Ghast ghast) || ghast instanceof CreeperGhast || ghast.level().isClientSide
+                || ghast.tickCount % 10 != 0 || !NightmareState.enabled()) {
+            return;
+        }
+        if (ghast.getTarget() == null && NightmareState.bloodMoon() && ghast.level().dimension() == Level.NETHER) {
+            Player far = ghast.level().getNearestPlayer(ghast.getX(), ghast.getY(), ghast.getZ(), 128.0, true);
+            if (far != null && !far.isCreative()) {
+                ghast.setTarget(far);
+            }
+        }
+        backOff(ghast);
+    }
+
     @SubscribeEvent
     public static void onTick(LivingEvent.LivingTickEvent e) {
         if (e.getEntity() instanceof Ghast ghast && !ghast.level().isClientSide && NightmareState.enabled() && rage(ghast) > 0) {
@@ -93,5 +145,22 @@ public final class GhastRules {
         }
         ghast.getPersistentData().putInt(RAGE, r > MobScaling.GHAST_RAGE_TICKS ? 0 : r);
         return shot;
+    }
+
+    /**
+     * Ghasts in the overworld (the biome modifier ghast_overworld adds them, weight 1): only on a Blood Moon, in an eclipse or on a
+     * Hell night, at height 63 or above, one try in eight.
+     */
+    @SubscribeEvent
+    public static void overworldSpawn(MobSpawnEvent.SpawnPlacementCheck e) {
+        if (e.getEntityType() != EntityType.GHAST || e.getLevel().getLevel().dimension() != Level.OVERWORLD
+                || e.getSpawnType() != MobSpawnType.NATURAL && e.getSpawnType() != MobSpawnType.CHUNK_GENERATION) {
+            return;
+        }
+        boolean night = NightmareState.enabled() && (NightmareState.bloodMoon() || NightmareState.eclipse() || NightmareState.hell());
+        boolean allowed = night && e.getPos().getY() >= 63 && e.getRandom().nextInt(8) == 0
+                && e.getLevel().getDifficulty() != Difficulty.PEACEFUL
+                && e.getLevel().getBlockState(e.getPos().below()).isValidSpawn(e.getLevel(), e.getPos().below(), EntityType.GHAST);
+        e.setResult(allowed ? Event.Result.ALLOW : Event.Result.DENY);
     }
 }

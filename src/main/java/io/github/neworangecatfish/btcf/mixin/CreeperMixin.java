@@ -5,6 +5,7 @@ import net.minecraft.world.entity.monster.Creeper;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -30,6 +31,20 @@ public abstract class CreeperMixin {
             return original;
         }
         return io.github.neworangecatfish.btcf.nightmare.NightmareMobs.blastRadius((Creeper) (Object) this);
+    }
+
+    /** Nightmare Mode: an eclipsed creeper with a target outlives its blast, jumps clear and goes again. */
+    @Redirect(method = "explodeCreeper", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/monster/Creeper;discard()V"))
+    private void btcf$survive(Creeper self) {
+        if (!io.github.neworangecatfish.btcf.nightmare.MobRemainders.survivesBlast(self)) {
+            self.discard();
+            return;
+        }
+        ((LivingEntityDeadAccessor) self).btcf$setDead(false);
+        // a creeper that was lit by hand would otherwise blow up again and again
+        self.getEntityData().set(CreeperAccessor.btcf$dataIsIgnited(), false);
+        swell = 0;
+        maxSwell = io.github.neworangecatfish.btcf.nightmare.MobRemainders.SECOND_FUSE;
     }
 
     /** M.E.A.: a creeper's blast starts at its middle, not at its feet. */
