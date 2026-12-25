@@ -8,7 +8,7 @@ import net.minecraft.world.level.Level;
 /**
  * Client side of the Nightmare gloom night: the server rule ({@code NightmareRules.isGloomNight}) says the sky gives no light, so
  * the client lightmap must not show moonlight either. The inputs (Nightmare Mode on, stage, Blood Moon) come from the HUD packet.
- * Called only from {@code LevelSkyDarkenMixin} on the logical client.
+ * Called only from {@code mixin/ClientLevelSkyMixin} (client only).
  */
 public final class GloomSky {
     private GloomSky() {}

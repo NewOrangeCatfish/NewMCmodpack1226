@@ -38,9 +38,11 @@ public final class MeaMobs {
             health(z, MeaRules.zombieHealth(level));
         } else if (mob instanceof Skeleton sk) {
             health(sk, MeaRules.skeletonHealth(level));
+            speed(sk, MeaRules.SKELETON_SPEED);
             skeletonGear(sk, level);
         } else if (mob instanceof Witch w) {
             health(w, MeaRules.witchHealth(level));
+            speed(w, MeaRules.WITCH_SPEED);
         } else if (mob.getType() == net.minecraft.world.entity.EntityType.SPIDER && mob instanceof Spider sp) {
             health(sp, MeaRules.spiderHealth(level));
             int fx = MeaRules.spiderEffect(level, mob.getRandom().nextInt(16));
@@ -97,6 +99,9 @@ public final class MeaMobs {
             return; // this instance already has them
         }
         MeaAnimals.behaviours(mob);
+        if (mob instanceof Skeleton || mob instanceof Witch) {
+            mob.targetSelector.addGoal(3, new HuntVillagers(mob));
+        }
         if (mob instanceof net.minecraft.world.entity.boss.wither.WitherBoss wb) {
             wb.goalSelector.addGoal(1, new MeaGoals.WitherDash(wb));
         }
@@ -125,6 +130,25 @@ public final class MeaMobs {
                     mob.goalSelector.removeGoal(wrapped.getGoal());
                 }
             }
+        }
+    }
+
+    private static void speed(LivingEntity mob, double value) {
+        var attr = mob.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (attr != null) {
+            attr.setBaseValue(value);
+        }
+    }
+
+    /** Hunts villagers within 24 blocks (skeletons and witches). */
+    public static final class HuntVillagers extends net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<net.minecraft.world.entity.npc.Villager> {
+        public HuntVillagers(net.minecraft.world.entity.Mob mob) {
+            super(mob, net.minecraft.world.entity.npc.Villager.class, true);
+        }
+
+        @Override
+        protected double getFollowDistance() {
+            return MeaRules.VILLAGER_HUNT_RANGE;
         }
     }
 

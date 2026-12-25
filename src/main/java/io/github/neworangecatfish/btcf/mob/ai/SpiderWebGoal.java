@@ -60,9 +60,13 @@ public class SpiderWebGoal extends Goal {
     public void start() {
         LivingEntity t = spider.getTarget();
         if (t != null && !spider.level().isClientSide()) {
-            spider.level().addFreshEntity(SpiderWebProjectile.spit(spider, t));
-            spider.level().playSound(null, spider.blockPosition(), SoundEvents.SNOWBALL_THROW, SoundSource.HOSTILE, 0.5F, 0.4F);
-            spider.getPersistentData().putInt(TAG, delayAfterSpit(spider));
+            int delay = io.github.neworangecatfish.btcf.nightmare.SpiderShots.onSpit(spider, t);
+            if (delay < 0) {
+                spider.level().addFreshEntity(SpiderWebProjectile.spit(spider, t));
+                spider.level().playSound(null, spider.blockPosition(), SoundEvents.SNOWBALL_THROW, SoundSource.HOSTILE, 0.5F, 0.4F);
+                delay = delayAfterSpit(spider);
+            }
+            spider.getPersistentData().putInt(TAG, delay);
         }
     }
 

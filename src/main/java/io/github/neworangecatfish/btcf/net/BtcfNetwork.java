@@ -20,7 +20,7 @@ public final class BtcfNetwork {
      * came late: the status HUD packet grew two fields and the Master of Time packets were added while it was still "1").
      * {@code NetworkWireFormatTest} pins the byte size of every packet and this value together.
      */
-    static final String PROTOCOL = "2";
+    static final String PROTOCOL = "3";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(BtcfInfo.MOD_ID, "main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -60,15 +60,15 @@ public final class BtcfNetwork {
 
     /**
      * What the date block and the sky need to know: Nightmare Mode switched on, the world stage (0 to 3), whether a Blood Moon is on, the
-     * days left before the hardmode (0 when none) and whether the Hell event is on.
+     * days left before the hardmode (0 when none), whether the Hell event is on and the challenge modes that are on (bits of ModeFlags).
      */
-    public record HudSync(boolean nightmare, int stage, boolean bloodMoon, int hardmodeDays, boolean hell) {
+    public record HudSync(boolean nightmare, int stage, boolean bloodMoon, int hardmodeDays, boolean hell, int modes) {
         void encode(FriendlyByteBuf buf) {
-            buf.writeBoolean(nightmare).writeByte(stage).writeBoolean(bloodMoon).writeByte(hardmodeDays).writeBoolean(hell);
+            buf.writeBoolean(nightmare).writeByte(stage).writeBoolean(bloodMoon).writeByte(hardmodeDays).writeBoolean(hell).writeShort(modes);
         }
 
         static HudSync decode(FriendlyByteBuf buf) {
-            return new HudSync(buf.readBoolean(), buf.readByte(), buf.readBoolean(), buf.readByte(), buf.readBoolean());
+            return new HudSync(buf.readBoolean(), buf.readByte(), buf.readBoolean(), buf.readByte(), buf.readBoolean(), buf.readShort());
         }
     }
 
@@ -196,11 +196,11 @@ public final class BtcfNetwork {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new RespawnSync(kind.ordinal()));
     }
 
-    public static void sendHud(ServerPlayer player, boolean nightmare, int stage, boolean bloodMoon, int hardmodeDays, boolean hell) {
+    public static void sendHud(ServerPlayer player, boolean nightmare, int stage, boolean bloodMoon, int hardmodeDays, boolean hell, int modes) {
         if (player.connection == null) {
             return;
         }
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new HudSync(nightmare, stage, bloodMoon, hardmodeDays, hell));
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new HudSync(nightmare, stage, bloodMoon, hardmodeDays, hell, modes));
     }
 
     public static void sendTime(ServerPlayer player, float rate, boolean frozen) {
