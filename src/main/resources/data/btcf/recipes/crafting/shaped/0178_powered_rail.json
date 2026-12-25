@@ -8,7 +8,7 @@
  ],
  "key": {
   "X": {
-   "item": "btcf:iron_nugget"
+   "tag": "forge:nuggets/iron"
   },
   "S": {
    "item": "minecraft:stick"
@@ -25,10 +25,6 @@
   "source": "CraftingRecipeList.addBlockRecipes"
  },
  "conditions": [
-  {
-   "type": "forge:item_exists",
-   "item": "btcf:iron_nugget"
-  },
   {
    "type": "forge:item_exists",
    "item": "btcf:redstone_latch"

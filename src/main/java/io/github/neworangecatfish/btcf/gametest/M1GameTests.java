@@ -393,6 +393,23 @@ public class M1GameTests {
         finish(h, p);
     }
 
+    /** The height map looks straight through powder snow, so a spawn there froze the player (seen in the client). */
+    @GameTest(template = "arena", batch = "btcf_powder_spawn")
+    public static void noSpawnInsidePowderSnow(GameTestHelper h) {
+        net.minecraft.core.BlockPos floor = new net.minecraft.core.BlockPos(3, 1, 3);
+        h.setBlock(floor, net.minecraft.world.level.block.Blocks.STONE);
+        h.setBlock(floor.above(), net.minecraft.world.level.block.Blocks.POWDER_SNOW);
+        net.minecraft.core.BlockPos in = h.absolutePos(floor.above());
+        h.assertTrue(HardcoreSpawn.surface(h.getLevel(), in.getX(), in.getZ(), Integer.MIN_VALUE) == null, "no spawn in powder snow");
+        net.minecraft.core.BlockPos dry = HardcoreSpawn.outOfPowderSnow(h.getLevel(), in);
+        h.assertTrue(dry != null && !h.getLevel().getBlockState(dry).is(net.minecraft.world.level.block.Blocks.POWDER_SNOW),
+                "a new player in powder snow is moved to a dry spot, got " + dry);
+        h.setBlock(floor.above(), net.minecraft.world.level.block.Blocks.AIR);
+        h.assertTrue(in.equals(HardcoreSpawn.surface(h.getLevel(), in.getX(), in.getZ(), Integer.MIN_VALUE)), "without snow the spot is fine");
+        h.assertTrue(HardcoreSpawn.outOfPowderSnow(h.getLevel(), in) == null, "nobody is moved out of thin air");
+        h.succeed();
+    }
+
     // ---- hardcore spawn ----
 
     @GameTest(template = "empty", batch = "m1", timeoutTicks = 600)
