@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 /** Client only. Kept in its own class so the server never loads Minecraft client classes. */
 final class ClientStatusHandler {
     static void apply(BtcfNetwork.StatusSync msg) {
+        io.github.neworangecatfish.btcf.client.ClientFat.setOwnSteps(msg.fatSteps());
         var player = Minecraft.getInstance().player;
         if (player == null) {
             return;

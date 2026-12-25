@@ -19,8 +19,8 @@ class NetworkWireFormatTest {
 
     @Test
     void protocolAndPacketSizesArePinned() {
-        assertEquals("4", BtcfNetwork.PROTOCOL, "protocol version of the main channel");
-        assertEquals(4, size(b -> new BtcfNetwork.StatusSync(1, 2, 3, 4).encode(b)), "StatusSync");
+        assertEquals("5", BtcfNetwork.PROTOCOL, "protocol version of the main channel");
+        assertEquals(5, size(b -> new BtcfNetwork.StatusSync(1, 2, 3, 4, 80).encode(b)), "StatusSync");
         assertEquals(1, size(b -> new BtcfNetwork.RespawnSync(1).encode(b)), "RespawnSync");
         assertEquals(2, size(b -> new BtcfNetwork.FatSync(5, 3).encode(b)), "FatSync (small entity id)");
         assertEquals(7, size(b -> new BtcfNetwork.HudSync(true, 2, false, 3, true, 5).encode(b)), "HudSync");
