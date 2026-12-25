@@ -249,6 +249,14 @@ data/mekanism/recipes/processing/uranium/shard/from_raw_ore.json
 data/mekanism/recipes/processing/uranium/slurry/dirty/from_ore.json
 data/mekanism/recipes/processing/uranium/slurry/dirty/from_raw_block.json
 data/mekanism/recipes/processing/uranium/slurry/dirty/from_raw_ore.json
+data/mekanismgenerators/recipes/generator/advanced_solar.json
+data/mekanismgenerators/recipes/generator/bio.json
+data/mekanismgenerators/recipes/generator/gas_burning.json
+data/mekanismgenerators/recipes/generator/heat.json
+data/mekanismgenerators/recipes/generator/solar.json
+data/mekanismgenerators/recipes/generator/wind.json
+data/mekanismgenerators/recipes/module_geothermal_generator_unit.json
+data/mekanismgenerators/recipes/module_solar_recharging_unit.json
 data/tconstruct/recipes/smeltery/casting/ender/eye.json
 data/tconstruct/recipes/smeltery/casting/scorched/foundry_controller.json
 data/tconstruct/recipes/smeltery/melting/fuel/lava.json

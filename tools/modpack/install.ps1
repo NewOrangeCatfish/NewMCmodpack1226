@@ -235,9 +235,9 @@ try {
     }
     if (-not $NoTechTree) {
         try {
-            # Mantle 1.11.128 (Tinkers' library, first), Tinkers' Construct 3.12.1.231, Create 6.0.8 (bundles Flywheel/Ponder/Registrate), Mekanism 10.4.16.80
-            Install-PinnedMods @('WWRIIbP8', 'Fv0zTUuh', '8amzvn9x', 'uxe1WQp4')
-            Say 'Tech tree mods installed: Tinkers, Mantle, Create, Mekanism.'
+            # Mantle 1.11.128 (Tinkers' library, first), Tinkers' Construct 3.12.1.231, Create 6.0.8 (bundles Flywheel/Ponder/Registrate), Mekanism 10.4.16.80 and its Generators
+            Install-PinnedMods @('WWRIIbP8', 'Fv0zTUuh', '8amzvn9x', 'uxe1WQp4', 'Th4Czz4N')
+            Say 'Tech tree mods installed: Tinkers, Mantle, Create, Mekanism and Mekanism Generators.'
         } catch {
             Warn "Tech tree mod download failed, continuing without them: $($_.Exception.Message)"
         }

@@ -377,6 +377,12 @@ class V2:
                              "N": {"item": "minecraft:nether_star"}, "E": {"item": "minecraft:ender_eye"}},
                      "result": {"item": "btcf:energy_core_blueprint"}},
                     "mekanism", "T3", "add", "Blueprint: nether star, four BTW steel ingots, two redstone blocks and an eye of ender. Needs the Wither.")
+        # Mekanism Generators is in the pack for its fission chain (MekaSuit, Meka-Tool, QIO, antimatter); its cheap power is not.
+        # The two armour modules are built around one of these generators, so they go with them.
+        why = "Power comes from Create until late in the game (owner, 2026-12-25): no cheap Mekanism generator. Fission, turbine and fusion stay."
+        for rid in ("generator/heat", "generator/solar", "generator/advanced_solar", "generator/wind", "generator/bio",
+                    "generator/gas_burning", "module_geothermal_generator_unit", "module_solar_recharging_unit"):
+            self.disable(self.main, f"mekanismgenerators:{rid}", "mekanismgenerators", "T3", why)
 
     # Mekanism ore chains: purifying (ore to clumps, 3x), injecting (ore to shards, 4x) and dissolution (ore to slurry, 5 crystals) are cut
     # to 2 ingots per ore, the same as the enrichment chamber. (Owner 2026-12-20: no ore multiplying beyond 2x.)

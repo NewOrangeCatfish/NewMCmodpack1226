@@ -245,6 +245,14 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T3 | Mekanism | `mekanism:processing/uranium/slurry/dirty/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain slurry/dirty). |
 | T3 | Mekanism | `mekanism:processing/uranium/slurry/dirty/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain slurry/dirty). |
 | T3 | Mekanism | `mekanism:processing/uranium/slurry/dirty/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain slurry/dirty). |
+| T3 | Mekanism Generators | `mekanismgenerators:generator/advanced_solar` | disable | Power comes from Create until late in the game (owner, 2026-12-25): no cheap Mekanism generator. Fission, turbine and fusion stay. |
+| T3 | Mekanism Generators | `mekanismgenerators:generator/bio` | disable | Power comes from Create until late in the game (owner, 2026-12-25): no cheap Mekanism generator. Fission, turbine and fusion stay. |
+| T3 | Mekanism Generators | `mekanismgenerators:generator/gas_burning` | disable | Power comes from Create until late in the game (owner, 2026-12-25): no cheap Mekanism generator. Fission, turbine and fusion stay. |
+| T3 | Mekanism Generators | `mekanismgenerators:generator/heat` | disable | Power comes from Create until late in the game (owner, 2026-12-25): no cheap Mekanism generator. Fission, turbine and fusion stay. |
+| T3 | Mekanism Generators | `mekanismgenerators:generator/solar` | disable | Power comes from Create until late in the game (owner, 2026-12-25): no cheap Mekanism generator. Fission, turbine and fusion stay. |
+| T3 | Mekanism Generators | `mekanismgenerators:generator/wind` | disable | Power comes from Create until late in the game (owner, 2026-12-25): no cheap Mekanism generator. Fission, turbine and fusion stay. |
+| T3 | Mekanism Generators | `mekanismgenerators:module_geothermal_generator_unit` | disable | Power comes from Create until late in the game (owner, 2026-12-25): no cheap Mekanism generator. Fission, turbine and fusion stay. |
+| T3 | Mekanism Generators | `mekanismgenerators:module_solar_recharging_unit` | disable | Power comes from Create until late in the game (owner, 2026-12-25): no cheap Mekanism generator. Fission, turbine and fusion stay. |
 | T3 | Tinkers' Construct | `tconstruct:smeltery/casting/ender/eye` | disable | No Eye of Ender from molten ender: it comes from the librarian's trade, as in BTW. |
 | T3 | Tinkers' Construct | `tconstruct:tools/modifiers/upgrade/diamond` | replace | Diamond upgrade: 3 diamonds, 3 iron ingots and 3 creeper oysters. |
 | T3 | Tinkers' Construct | `tconstruct:tools/modifiers/upgrade/emerald` | replace | Emerald upgrade: 3 emeralds. |
