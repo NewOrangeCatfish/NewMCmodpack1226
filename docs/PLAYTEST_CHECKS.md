@@ -77,6 +77,6 @@ Everything else that was `needs-playtest` in docs/features/*.tsv now has a headl
 - nm081 Challenge config: NITE: With NITE on, look at the hunger and health bars.
 - nm082 Challenge config: Dark Stormy Night: With Dark Stormy Night on: it pours, and you hear no thunder.
 - nm102 MEA skeleton: Fight M.E.A. skeletons: is their leading aim fair, and is backing away not annoying?
-- nm114 MEA ender dragon: Only with mea.dried-crystals on: a hit End crystal smokes and later gets a beam back.
+- nm114 MEA ender dragon: With M.E.A. on (mea.dried-crystals is on by default): a hit End crystal smokes and later gets a beam back.
 - nm125 Hell event: the night of every 100th day from hardmode on clears rain, announces itself, and lets zombified piglins spawn in the overworld at speed 0.22 to 0.32: On the night of day 100 the sky and messages announce Hell.
 - nm126 Faux Villager: Meet a Faux Villager: it should pass for a villager until it gets angry.

@@ -114,7 +114,9 @@ public final class NightmareMobs {
             set(mob, Attributes.MOVEMENT_SPEED, MobScaling.endermanSpeed(p, bm));
         } else if (mob instanceof net.minecraft.world.entity.animal.MushroomCow) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.MOOSHROOM_HEALTH);
-        } else if (mob instanceof net.minecraft.world.entity.monster.Blaze || mob instanceof net.minecraft.world.entity.monster.Silverfish) {
+        } else if (mob instanceof net.minecraft.world.entity.monster.Blaze) {
+            set(mob, Attributes.MAX_HEALTH, MobScaling.blazeHealth(p)); // over M.E.A.'s 20 and 24, the owner's choice
+        } else if (mob instanceof net.minecraft.world.entity.monster.Silverfish) {
             mob.getPersistentData(); // no stage stats; they only take the eclipse mark below
         } else {
             return false;
@@ -179,8 +181,9 @@ public final class NightmareMobs {
             addBase(mob, Attributes.MAX_HEALTH, EclipseRules.WITCH_HEALTH);
         } else if (mob instanceof EnderMan) {
             scale(mob, Attributes.MOVEMENT_SPEED, EclipseRules.ENDERMAN_SPEED_FACTOR);
-        } else if (mob instanceof net.minecraft.world.entity.monster.Ghast || mob instanceof net.minecraft.world.entity.monster.Blaze
-                || mob instanceof net.minecraft.world.entity.monster.Silverfish) {
+        } else if (mob instanceof net.minecraft.world.entity.monster.Blaze) {
+            addBase(mob, Attributes.MAX_HEALTH, EclipseRules.BLAZE_HEALTH);
+        } else if (mob instanceof net.minecraft.world.entity.monster.Ghast || mob instanceof net.minecraft.world.entity.monster.Silverfish) {
             done = true; // no eclipse stats ported; the mark gives them their eclipse loot
         } else {
             done = false;

@@ -43,6 +43,13 @@ def rare(item, lo=1, hi=None):
     return sell("level_5_" + item.split(":")[1], 5, item, lo, lo if hi is None else hi)
 
 
+def healing_splash():
+    """The source hands over 64 splash potions of Healing II in one stack; the owner chose one (they do not stack here)."""
+    trade = sell("level_5_healing_splash", 5, "minecraft:splash_potion", 1, 1)
+    trade["output"]["potion"] = "minecraft:strong_healing"
+    return trade
+
+
 NM = lambda n: "btcf:nm_" + n
 
 TRADES = [
@@ -82,10 +89,11 @@ TRADES = [
     buy("creeper_tear_4", 4, NM("creeper_tear"), 1, 1, 0.2),
     sell("blood_bones_3", 3, NM("blood_bones"), 1, 1, 0.02),
     sell("blood_bones_4", 4, NM("blood_bones"), 1, 1, 1.2),
-    # level 5: one of each group. Left out: the splash potion stack and the still water, still lava, fire, portal,
-    # end portal and powered axle blocks, which have no 1.20 item.
-    one_of("level_5_goods", rare("minecraft:ender_pearl", 32, 64), rare(NM("rifle")), rare(NM("rpg"))),
+    # level 5: one of each group. Left out: the fire, portal, end portal and powered axle blocks, which have no 1.20 item.
+    # Still water and still lava are sold as buckets.
+    one_of("level_5_goods", rare("minecraft:ender_pearl", 32, 64), rare(NM("rifle")), rare(NM("rpg")), healing_splash()),
     {**rare(NM("time_bottle")), "mandatory": True},
+    one_of("level_5_fluids", rare("minecraft:water_bucket"), rare("minecraft:lava_bucket")),
     one_of("level_5_world", rare("minecraft:bedrock"), rare("minecraft:end_portal_frame", 12)),
     one_of("level_5_relics", rare("minecraft:spawner"), rare("minecraft:dragon_egg"), rare("minecraft:crafting_table")),
     # level-up trades: the villager asks for one rare item before it learns more
