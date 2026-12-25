@@ -142,6 +142,7 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T1 | Create | `btcf_techtree:create/cutting/0052_nitre` | add | The BTW saw recipe on the Create mechanical saw. |
 | T1 | Create | `btcf_techtree:create/cutting/0053_melon_slice` | add | The BTW saw recipe on the Create mechanical saw. |
 | T1 | Create | `btcf_techtree:create/cutting/0054_vine` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/companion_slab` | add | The BTW saw cuts the companion cube into two slabs. |
 | T1 | Create | `create:crafting/kinetics/belt_connector` | replace | BTW theme: hemp and BTW gears instead of plain planks and dried kelp. |
 | T1 | Create | `create:crafting/kinetics/water_wheel` | replace | BTW theme: hemp and BTW gears instead of plain planks and dried kelp. |
 | T1 | Create | `create:crafting/kinetics/white_sail` | replace | BTW theme: hemp and BTW gears instead of plain planks and dried kelp. |
@@ -232,6 +233,7 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T3 | Mekanism | `mekanism:processing/uranium/slurry/dirty/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain slurry/dirty). |
 | T3 | Mekanism | `mekanism:processing/uranium/slurry/dirty/from_raw_block` | replace | Ore multiplying is capped at 2 ingots per ore: 9 ore(s) give at most 18 (chain slurry/dirty). |
 | T3 | Mekanism | `mekanism:processing/uranium/slurry/dirty/from_raw_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 3 ore(s) give at most 6 (chain slurry/dirty). |
+| T3 | Tinkers' Construct | `tconstruct:smeltery/casting/ender/eye` | disable | No Eye of Ender from molten ender: it comes from the librarian's trade, as in BTW. |
 | T3 | Tinkers' Construct | `tconstruct:tools/modifiers/upgrade/diamond` | replace | Diamond upgrade: 3 diamonds, 3 iron ingots and 3 creeper oysters. |
 | T3 | Tinkers' Construct | `tconstruct:tools/modifiers/upgrade/emerald` | replace | Emerald upgrade: 3 emeralds. |
 | T4 | Create | `create:crafting/logistics/stock_ticker` | replace | Package logistics is the End Age: the ticker needs an eye of ender. |

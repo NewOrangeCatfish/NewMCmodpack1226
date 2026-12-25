@@ -11,8 +11,6 @@ nightmare btcf:blight_roots_level_3
 nightmare btcf:brown_mushroom_cap
 nightmare btcf:chopping_block_dirty
 nightmare btcf:condensed_dragon_bone
-nightmare btcf:deep_strata_cracked_stone_bricks
-nightmare btcf:deep_strata_mossy_stone_bricks
 nightmare btcf:dragon_bone_club
 nightmare btcf:ember_charge
 nightmare btcf:ember_dragon_blade
@@ -48,7 +46,6 @@ nightmare btcf:infested_white_stone_brick
 nightmare btcf:loose_sparse_grass
 nightmare btcf:loose_sparse_grass_slab
 nightmare btcf:metal_fragment
-nightmare btcf:mossy_deepslate_bricks
 nightmare btcf:mycelium_slab
 nightmare btcf:nether_groth
 nightmare btcf:netherrack_with_growth
@@ -195,7 +192,6 @@ nightmare minecraft:sculk_vein
 nightmare minecraft:scute
 nightmare minecraft:small_dripleaf
 nightmare minecraft:soul_campfire
-nightmare minecraft:stone_sword
 nightmare minecraft:stripped_bamboo_block
 nightmare minecraft:stripped_crimson_hyphae
 nightmare minecraft:stripped_crimson_stem
@@ -204,11 +200,9 @@ nightmare minecraft:stripped_warped_stem
 nightmare minecraft:suspicious_gravel
 nightmare minecraft:suspicious_sand
 nightmare minecraft:tadpole_bucket
-nightmare minecraft:tipped_arrow
 nightmare minecraft:tnt_minecart
 nightmare minecraft:torchflower
 nightmare minecraft:torchflower_seeds
-nightmare minecraft:trident
 nightmare minecraft:tropical_fish_bucket
 nightmare minecraft:turtle_egg
 nightmare minecraft:turtle_helmet
@@ -248,8 +242,6 @@ plain btcf:blight_roots_level_3
 plain btcf:brown_mushroom_cap
 plain btcf:chopping_block_dirty
 plain btcf:condensed_dragon_bone
-plain btcf:deep_strata_cracked_stone_bricks
-plain btcf:deep_strata_mossy_stone_bricks
 plain btcf:dragon_bone_club
 plain btcf:ember_charge
 plain btcf:ember_dragon_blade
@@ -285,7 +277,6 @@ plain btcf:infested_white_stone_brick
 plain btcf:loose_sparse_grass
 plain btcf:loose_sparse_grass_slab
 plain btcf:metal_fragment
-plain btcf:mossy_deepslate_bricks
 plain btcf:mycelium_slab
 plain btcf:nether_groth
 plain btcf:netherrack_with_growth
@@ -420,7 +411,6 @@ plain minecraft:sculk_vein
 plain minecraft:scute
 plain minecraft:small_dripleaf
 plain minecraft:soul_campfire
-plain minecraft:stone_sword
 plain minecraft:stripped_bamboo_block
 plain minecraft:stripped_crimson_hyphae
 plain minecraft:stripped_crimson_stem
@@ -429,11 +419,9 @@ plain minecraft:stripped_warped_stem
 plain minecraft:suspicious_gravel
 plain minecraft:suspicious_sand
 plain minecraft:tadpole_bucket
-plain minecraft:tipped_arrow
 plain minecraft:tnt_minecart
 plain minecraft:torchflower
 plain minecraft:torchflower_seeds
-plain minecraft:trident
 plain minecraft:tropical_fish_bucket
 plain minecraft:turtle_egg
 plain minecraft:turtle_helmet
