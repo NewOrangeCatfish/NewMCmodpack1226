@@ -5,7 +5,6 @@ Scope: what merged into dev that night (PR 268, 270, 273 to 286, BTW parity), pl
 ## Fixed here (tests: BugHunt3GameTests)
 - Building, digging or flint and steel near a llama made it spit at the player (a llama counts as a horse in the code). Flint and steel also set off bees. Now both leave them alone. Wild wolves still turn on the builder: BTW 3.1.1 does that too (read).
 - A hoe on a dirt path made vanilla farmland. It now makes BTW loose dirt.
-- Four test log files were committed to dev by mistake. Removed from the tree.
 - New test `everyServerMixinApplies` loads every class a server mixin targets, including ones no other test touches. It does not cover client mixins or the built jar's names.
 
 ## Sent to the owning threads
