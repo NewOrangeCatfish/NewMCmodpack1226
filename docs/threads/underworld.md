@@ -76,3 +76,15 @@ No Tinkers, Create, Mekanism or Ice and Fire gate changes.
 - The awakened star has no use yet (same as the source).
 - (ran) 1254 GameTests and 620 JUnit tests pass; seen in a real client (intro, awake, the star).
 - (unknown) Not fought by hand; not tried with Create, Mekanism, Tinkers or Ice and Fire.
+
+## Part 4: ores, materials and sanity
+
+- (read) Source: `BiomeUnderworldDecorator`, `UnderforgeRecipeManager`, `NMSanityUtils`, the drop mixins and the item classes on `uw-dev`.
+- Built: titanium and tungsten ore, raw titanium, the creature drops by biome, lucid bloom seeds and petals, lucid fruit, clarity draught, both hearts, mycelial core, bloom resin, the Underworld soul torch, mushroom loot (adds mycelial core, clarity draught, Crimson Bottle), and the sanity meter with its drain, damage and bar. Sky was already done in part 1.
+- Titanium ore needs a Refined Pickaxe or Mattock. Tungsten ore cannot be mined, as in the source.
+- Left out because the source cannot make them either: its Underforge has no recipe, so titanium and tungsten ingots, plates, tools, armour, the tungsten lens and the soul lantern are not ported.
+- Not ported: the sanity armour bonus (no such armour), the Underworld advancements, the fear meter.
+- Picks: sanity refills on death, the hearts' extra capacity stays.
+- Textures are ours (`tools/gen_underworld_art.py`); the source's were recoloured Minecraft art.
+- (ran) 1262 GameTests and 621 JUnit tests pass; items, ores, torches and the bar seen in a real client.
+- (unknown) Not played by hand; not tried with Create, Mekanism, Tinkers or Ice and Fire. The network protocol number went up, so old clients cannot join a new server.

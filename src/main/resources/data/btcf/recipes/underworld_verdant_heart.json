@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PRP",
+  "RFR",
+  "PWP"
+ ],
+ "key": {
+  "P": {
+   "item": "btcf:nm_lucid_petal"
+  },
+  "R": {
+   "item": "btcf:nm_bloom_resin"
+  },
+  "F": {
+   "item": "btcf:nm_lucid_fruit"
+  },
+  "W": {
+   "item": "btcf:nm_underweb_thread"
+  }
+ },
+ "result": {
+  "item": "btcf:nm_verdant_heart",
+  "count": 1
+ }
+}
