@@ -77,7 +77,9 @@ public class VerticalWindMillEntity extends MillEntity {
 
     @Override
     protected void applyPower(ServerLevel level, BlockPos c, boolean give) {
-        for (int dy = -HALF_HEIGHT; dy <= HALF_HEIGHT; dy++) MillAxles.swap(level, c.above(dy), Direction.Axis.Y, give);
+        java.util.List<BlockPos> column = new java.util.ArrayList<>();
+        for (int dy = -HALF_HEIGHT; dy <= HALF_HEIGHT; dy++) column.add(c.above(dy));
+        MillAxles.swap(level, column, Direction.Axis.Y, give);
         if (!give) PowerWalk.recheckGearBoxesAlong(level, c);
     }
 

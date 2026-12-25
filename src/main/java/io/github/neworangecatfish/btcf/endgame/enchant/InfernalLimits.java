@@ -25,6 +25,9 @@ public final class InfernalLimits {
         public static final Limits NONE = new Limits(0, 0);
     }
 
+    /** Soulforged steel tools: BTW's yardstick for the top enchant. */
+    public static final Limits STEEL_TOOL = new Limits(30, 4);
+
     public static Limits of(ItemStack stack) {
         Item item = stack.getItem();
         ResourceLocation key = ForgeRegistries.ITEMS.getKey(item);
@@ -43,7 +46,7 @@ public final class InfernalLimits {
     }
 
     private static Limits tool(Tier tier) {
-        if (tier == BtcfTiers.SOULFORGED_STEEL) return new Limits(30, 4);
+        if (tier == BtcfTiers.SOULFORGED_STEEL) return STEEL_TOOL;
         if (tier == Tiers.WOOD) return new Limits(20, 2);
         if (tier == Tiers.STONE) return new Limits(10, 1);
         if (tier == Tiers.IRON) return new Limits(25, 2);

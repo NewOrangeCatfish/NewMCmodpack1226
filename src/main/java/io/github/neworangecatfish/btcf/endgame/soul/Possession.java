@@ -98,7 +98,8 @@ public final class Possession {
         }
         level.sendParticles(ParticleTypes.SOUL, m.getX(), m.getY() + m.getBbHeight() * 0.5, m.getZ(), 12, 0.3, 0.3, 0.3, 0.02);
         level.playSound(null, m.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.NEUTRAL, 1.0F, 0.8F + level.random.nextFloat() * 0.4F);
-        var id = ForgeRegistries.ENTITY_TYPES.getKey(m.getType());
+        // BTW villagers are our own entity type; the achievement and the soul rules mean any villager
+        var id = ForgeRegistries.ENTITY_TYPES.getKey(m instanceof net.minecraft.world.entity.npc.Villager ? EntityType.VILLAGER : m.getType());
         BtcfAdvancementApi.fireNear(level, m.blockPosition(), 33, "possession", BtcfAdvancementApi.facts("entity", String.valueOf(id), "source", source));
         return true;
     }
