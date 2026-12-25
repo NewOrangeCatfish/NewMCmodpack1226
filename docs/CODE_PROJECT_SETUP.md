@@ -1,5 +1,7 @@
 # Claude Code Project setup (copy-paste values)
 
+> **Historical (2026-12-18).** The project instructions in section 3 are the day 1 values. Several rules changed later (repo public, merging into `dev`, assets, zips). Current rules: `CLAUDE.md` and `docs/DECISIONS.md` Decision 6. Do not copy section 3 back into the project settings.
+
 Written 2026-12-18 from the Claude Code docs (Projects beta, cloud environments). Owner decision: no scheduled tasks; use a Code-tab Project (coordinator chat plus cloud threads) instead.
 
 Facts from the docs (read, not run):

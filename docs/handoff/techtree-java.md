@@ -1,6 +1,6 @@
 # Handoff: Java for the modpack tech tree (two threads)
 
-Start from branch `claude/modpack-tech-tree` (draft PR 199), or from `dev` once the owner merges it. Read `docs/MODPACK_TECH_TREE.md` ("Version 2") first. The owner said "go crazy, write the Java", but wants no merge of tech tree work without their approval. Everything here ends as `needs-playtest`: the real mods crash in our dev runtime (Citadel and Create mixin refmap errors, ran twice).
+**Historical.** The tech tree Java is merged into `dev` (see `docs/STATE.md`). Original note: start from branch `claude/modpack-tech-tree` (draft PR 199). Read `docs/MODPACK_TECH_TREE.md` ("Version 2") first. The owner said "go crazy, write the Java", but wants no merge of tech tree work without their approval. Everything here ends as `needs-playtest`: the real mods crash in our dev runtime (Citadel and Create mixin refmap errors, ran twice).
 
 Dependencies: modmaven.dev serves Mantle, TConstruct, Mekanism and Create for 1.20.1 (HTTP 200 on `maven-metadata.xml`, checked 2026-12-19). Use `compileOnly`, never bundle. Jars in `work/mods` are the exact versions: Mantle 1.11.128, TConstruct 3.12.1.231, Mekanism 10.4.16.80, Create 6.0.8. btcf must still boot alone, so every class that touches a mod loads only behind `ModList.isLoaded`.
 

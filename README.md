@@ -2,20 +2,23 @@
 
 Better Than Wolves, re-made natively for **Minecraft 1.20.1 Forge** as new code, so ordinary 1.20.1 mods run next to it. No compatibility bridge or shim. Fabric comes later.
 
-Status: a large part of M1 to M7 is ported and tested headless (317 JUnit before the Nightmare slice, 655 GameTests after it, on `dev`); nothing has been played in a real client yet. See `docs/STATE.md` and `docs/REVIEW.md` for the current state and `docs/FEATURES.md` for the plan.
+Status: M1 to M7 are ported and tested headless on the `dev` branch (last measured 2026-12-20: 542 JUnit, 916 GameTests; refreshed in each docs pass), together with Nightmare Mode and M.E.A. rules. The owner has played two test builds; later changes have only run headless. Tinkers' Construct, Create and Mekanism code is written but not yet tested together with real mods. See `docs/STATE.md` for the current state, `docs/OVERNIGHT_SUMMARY.md` for the last big summary and `docs/FEATURES.md` for the plan.
 
 ## What works now
 
 | Area | State |
 | --- | --- |
-| Skeleton, build, CI | Builds with Forge 1.20.1-47.4.29, JUnit and headless GameTests run (ran) |
+| Skeleton, build, CI | Builds with Forge 1.20.1-47.4.29, JUnit and headless GameTests run (ran). GitHub Actions workflow `build.yml`; status on `dev` is being checked |
+| BTW systems (M1 to M7) | Player rules, blocks and items, recipes, power, machines, cooking, mobs and villagers, worldgen, End game, extras and client polish. Counts per status: `docs/GAPS.md` |
+| Nightmare Mode and M.E.A. | Many rules ported, config switches under `nightmare.*`; open rows in `docs/features/nightmare.tsv` |
+| Mod pack parts | Optional Tinkers' Construct, Create, Mekanism and Ice and Fire CE integration (`docs/MODPACK_TECH_TREE.md`); never bundled |
 | Achievements | 150 BTW achievements in 5 tabs as 1.20.1 advancements (47 / 45 / 31 / 11 / 16) with custom triggers. Events other features must fire are listed in `docs/advancement-events.md` |
 | Config | The 14 BTW options (general, client, server) as Forge config files |
 | Server pack | `tools/build_server_pack.sh` builds a zip with install and start scripts |
 
 ## For Better Than Wolves players
 
-Coming from BTW CE 3.1.1? Read the [player guide](docs/guide/README.md): install, what differs (ids, the deepslate strata, ported-as and skipped rows), config and difficulty modes, the Nightmare Mode switch, known limits and credits. Nothing has been played in a real client yet.
+Coming from BTW CE 3.1.1? Read the [player guide](docs/guide/README.md): install, what differs (ids, the deepslate strata, ported-as and skipped rows), config and difficulty modes, the Nightmare Mode switch, known limits and credits. Parts of it were played in two owner tests; the newest work is headless-tested only.
 
 ## Build and test
 
@@ -47,4 +50,4 @@ Better Than Wolves by FlowerChild; Community Edition by the BTW Community team (
 
 ## Rules for this repo
 
-See `CLAUDE.md`: no Minecraft or BTW jars, textures, sounds or decompiled code are committed; the Minecraft EULA is never accepted by automation.
+See `CLAUDE.md` and `docs/DECISIONS.md` (Decision 6). The repo is public. No Minecraft or BTW jars, no Mojang files, no other mods' jars and no decompiled code are committed; BTW CE art, textures and sounds are reused with credit (`CREDITS.md`). The Minecraft EULA is never accepted by automation. No releases or uploads.

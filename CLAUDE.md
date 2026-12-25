@@ -1,25 +1,30 @@
 # CLAUDE.md: NewMCmodpack1218
 
-Goal: re-make Better Than Wolves (BTW) natively for Minecraft 1.20.1 Forge as new code, so ordinary 1.20.1 mods run next to it. No compatibility bridge or shim. Fabric comes later.
+Goal: re-make Better Than Wolves (BTW) natively for Minecraft 1.20.1 Forge as new code, so ordinary 1.20.1 mods run next to it. No compatibility bridge or shim. Fabric comes later (not now). Mod name Better Than Catfish, id `btcf`.
 
 ## Start here
-1. Read `docs/STATE.md` (current state, next steps), then `docs/DECISIONS.md`, `docs/FEATURES.md`, `docs/DATA_EXTRACTION.md`.
-2. Update `docs/STATE.md` at the end of every thread (what changed, what is next, evidence tags).
+1. Read `docs/STATE.md` (current state, open work), then `docs/DECISIONS.md` (owner decisions, Decision 6 has the standing rules), `docs/FEATURES.md`, `docs/DATA_EXTRACTION.md`.
+2. Write your report to `docs/threads/<id>.md`. Only the docs thread edits `docs/STATE.md`, `README.md` and this file.
 
 ## Rules (owner's, not negotiable)
-- Work only in this repo. Never read or touch any other repo or any folder outside it.
-- Branch per thread, DRAFT pull requests, never merge, never push to `main`, never force-push, never delete branches.
-- No public actions: no releases, no Modrinth or CurseForge uploads, never make the repo public.
-- Never commit Minecraft or BTW jars, textures, sounds, patches, or decompiled code (`work/` is gitignored). Commit names, counts, data we extracted in our own format, and our own code.
+- Work only in this repo. Never read or touch any other repo or any folder outside it. Reading an upstream source the owner named for a thread (Nightmare Mode CE, M.E.A., Ice and Fire CE) is allowed; writing to it is not.
+- The repo is public and stays public. Never put secrets, tokens, personal data or private chat in it.
+- Branches: one branch per thread, started from `dev`. Merge into `dev` freely once the build, the GameTests and the `--check` tools pass locally (the owner allowed it). Keep pushes few and big. `main` is merged only by the coordinator: after a playtest passes, and the one-time merge the owner approved on 2026-12-25. Never push to `main` yourself.
+- Never force-push. Never delete branches. Never rewrite history.
+- No releases, no Modrinth or CurseForge uploads, no contacting anyone. Playtest zips are built only when the owner asks for one.
+- Never commit Minecraft jars or assets, BTW jars, other mods' jars, patches, or decompiled code (`work/` is gitignored). Allowed: names, counts, data we extracted in our own format, our own code, and BTW CE art, textures and sounds reused with credit (CC BY 4.0, listed in `CREDITS.md` and `docs/assets-register.tsv`). Mojang files are never committed.
 - Do not accept the Minecraft EULA. If a test needs it, stop and ask in the thread.
-- No secrets in chat or repo.
 - A feature row flips to `done` only after a headless test or server boot passed. A test run that ran 0 tests counts as failed. Features that need a human playtest become `needs-playtest`.
+- Changes to tech tree balance or gates (Tinkers, Create, Mekanism, Ice and Fire) need the owner's OK. Fixing something broken does not.
+- If a number is not in the source (BTW CE, Nightmare Mode, M.E.A.), do not invent it. Use a marked guess `(inferred)` and put it on the owner's question list.
+- Every new GameTest sets its own `batch`. Run `tools/run_gametests.sh` as its own command (see `docs/STATE.md`, "GameTest rules").
 - Report with evidence tags: (ran) measured, (read) read from a file, (inferred) reasoning, (unknown) not checked.
 - Decision 2: write new code from the ideas. BTW CE (CC BY 4.0) is the specification and may be read. Translate only small self-contained pure-logic pieces, with credit.
 
 ## Toolchain (verified in the cloud workspace)
 - Forge 1.20.1-47.4.29, ForgeGradle 7, Gradle 9.8.2, Java 17 toolchain. ForgeGradle also needs a JDK 8 and a JDK 25 installed (ForgeGradle 7.0.42 runs its Mavenizer tool on 25; setup script does it; `api.foojay.io` is blocked).
 - Build: `JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 PATH=/usr/lib/jvm/java-17-openjdk-amd64/bin:$PATH ./gradlew build --no-daemon` (about 6 minutes on 2 cores).
+- Headless GameTests: `tools/run_gametests.sh`. Generator checks: `python3 -I tools/audit_features.py --check`, `generate_recipes.py --check`, `gen_advancements.py --check`, `gen_nightmare_advancements.py --check`.
 - Data extraction: `tools/decompile_btw.sh` (see `docs/DATA_EXTRACTION.md`).
 
 ## Owner style
