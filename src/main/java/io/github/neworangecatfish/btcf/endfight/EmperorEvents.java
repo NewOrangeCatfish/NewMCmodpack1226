@@ -17,6 +17,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
+import io.github.neworangecatfish.btcf.mea.DriedCrystal;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
 import net.minecraft.world.entity.item.PrimedTnt;
@@ -63,7 +64,7 @@ public final class EmperorEvents {
         return f != null ? f : (BtcfConfig.endfightEmperorRules() || NightmareState.enabled());
     }
 
-    static boolean on(Entity e) {
+    public static boolean on(Entity e) {
         return !e.level().isClientSide && e.level().dimension() == Level.END && forcedOrConfig();
     }
 
@@ -188,7 +189,7 @@ public final class EmperorEvents {
 
     @SubscribeEvent
     public static void handBreak(AttackEntityEvent e) {
-        if (e.getTarget() instanceof EndCrystal c && on(c)) {
+        if (e.getTarget() instanceof EndCrystal c && on(c) && !DriedCrystal.is(c)) {
             crystalLightning(e.getEntity());
         }
     }
@@ -196,7 +197,7 @@ public final class EmperorEvents {
     @SubscribeEvent
     public static void arrowBreak(ProjectileImpactEvent e) {
         Projectile p = e.getProjectile();
-        if (e.getRayTraceResult() instanceof EntityHitResult hit && hit.getEntity() instanceof EndCrystal c && on(c)
+        if (e.getRayTraceResult() instanceof EntityHitResult hit && hit.getEntity() instanceof EndCrystal c && on(c) && !DriedCrystal.is(c)
                 && p.getOwner() instanceof Player player) {
             crystalLightning(player);
         }

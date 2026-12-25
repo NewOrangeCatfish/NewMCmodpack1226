@@ -34,6 +34,9 @@ public class BtcfMod {
         StorageRegistry.register(bus); // hamper, baskets, bark boxes: override hooks and block entity types
         io.github.neworangecatfish.btcf.farm.FarmSetup.init(); // crops, farmland, seeds (override hooks, before the registry event)
         io.github.neworangecatfish.btcf.fluid.BtcfFluids.register(bus); // milk puddle block and chocolate bucket hooks
+        for (String rail : new String[] {"wooden_detector_rail", "steel_detector_rail"}) {
+            io.github.neworangecatfish.btcf.registry.BtcfBlocks.overrideFactory(rail, io.github.neworangecatfish.btcf.rail.DetectorRails::create);
+        }
         io.github.neworangecatfish.btcf.registry.BtcfBlocks.overrideFactory("cement", io.github.neworangecatfish.btcf.cement.CementBlock::new);
         io.github.neworangecatfish.btcf.registry.BtcfItems.overrideFactory("cement_bucket", io.github.neworangecatfish.btcf.cement.CementBucketItem::new);
         for (var c : io.github.neworangecatfish.btcf.bucket.PlacedBucketBlock.Content.values()) {

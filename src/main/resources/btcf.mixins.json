@@ -21,6 +21,7 @@
     "PlayerAttackMixin",
     "PlayerMovementMixin",
     "SheepShearMixin",
+    "DetectorRailMixin",
     "PlayerEdgeMixin",
     "BowItemMixin",
     "SwordBlockMixin",
@@ -72,7 +73,9 @@
     "ServerChunkCacheFreezeMixin",
     "LevelTicksFreezeMixin",
     "LevelBlockEntitiesFreezeMixin",
-    "InventoryMenuMixin"
+    "InventoryMenuMixin",
+    "EndCrystalMixin",
+    "EnderDragonCrystalMixin"
   ],
   "client": [
     "PotionParticlesMixin",
