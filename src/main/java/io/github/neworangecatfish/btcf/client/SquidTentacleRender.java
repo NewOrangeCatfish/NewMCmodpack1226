@@ -33,6 +33,7 @@ public final class SquidTentacleRender {
     private SquidTentacleRender() {}
 
     private static final ResourceLocation SQUID_TEXTURE = new ResourceLocation("textures/entity/squid/squid.png");
+    private static final ResourceLocation VOID_SQUID_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/nm_void_squid.png");
     private static ModelPart arm;
 
     private static ModelPart arm() {
@@ -96,7 +97,8 @@ public final class SquidTentacleRender {
             stack.mulPose(new Quaternionf().rotationTo(new Vector3f(0, 1, 0), new Vector3f((float) d.x, (float) d.y, (float) d.z).normalize()));
             float w = widthScale(tick);
             stack.scale(w, (float) length, w);
-            VertexConsumer vc = event.getMultiBufferSource().getBuffer(RenderType.entityCutoutNoCull(SQUID_TEXTURE));
+            VertexConsumer vc = event.getMultiBufferSource().getBuffer(RenderType.entityCutoutNoCull(
+                    squid instanceof io.github.neworangecatfish.btcf.underworld.mob.VoidSquid ? VOID_SQUID_TEXTURE : SQUID_TEXTURE));
             arm().render(stack, vc, event.getPackedLight(), OverlayTexture.NO_OVERLAY);
             stack.popPose();
         }

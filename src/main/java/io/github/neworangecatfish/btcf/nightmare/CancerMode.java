@@ -267,7 +267,8 @@ public final class CancerMode {
     @SubscribeEvent
     public static void onWitherTick(LivingEvent.LivingTickEvent e) {
         // the Blood Wither runs its own AI and never leaves (Nightmare Mode's EntityBloodWither overrides both)
-        if (!(e.getEntity() instanceof WitherBoss w) || w instanceof BloodWither || w.level().isClientSide) {
+        if (!(e.getEntity() instanceof WitherBoss w) || w instanceof BloodWither
+                || w instanceof io.github.neworangecatfish.btcf.underworld.mob.AwakenedWither || w.level().isClientSide) {
             return;
         }
         boolean cancer = NightmareToggles.cancer();

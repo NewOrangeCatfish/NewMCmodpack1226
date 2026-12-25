@@ -186,7 +186,43 @@ def mob_layers():
     blooms("flower creeper", (64, 32), creeper, 6, 3).save(os.path.join(entity, "nm_flower_creeper_blooms.png"))
 
 
+def void_squid():
+    """Our own skin for the Void Squid: near black with violet mottling and two pale eyes."""
+    pick = random.Random("void squid")
+    image = Image.new("RGBA", (64, 32))
+    for box in ((0, 0, 12, 16, 12), (48, 0, 2, 18, 2)):
+        for x0, y0, w, h in faces(*box):
+            for x in range(x0, x0 + w):
+                for y in range(y0, min(y0 + h, 32)):
+                    image.putpixel((x, y), rgb(pick.choices(["140c1f", "1d1230", "2c1a47", "4d2b78"], [8, 6, 3, 1])[0]))
+    # the front of the body is the 12 by 16 face that starts at (12, 12)
+    for left in (13, 20):
+        for x in range(left, left + 3):
+            for y in range(20, 23):
+                image.putpixel((x, y), rgb("d9c8ff"))
+        image.putpixel((left + 1, 21), rgb("5a1fa0"))
+    image.save(os.path.join(OUT, "..", "entity", "nm_void_squid.png"))
+
+
+def awakened_wither():
+    """A see-through layer of violet cracks worn over the Wither's own skin."""
+    pick = random.Random("awakened wither")
+    image = Image.new("RGBA", (64, 64))
+    boxes = [(0, 0, 8, 8, 8), (32, 0, 6, 6, 6), (0, 16, 20, 3, 3), (0, 22, 3, 10, 3), (24, 22, 11, 2, 2), (12, 22, 3, 6, 3)]
+    for box in boxes:
+        for x0, y0, w, h in faces(*box):
+            for _ in range(max(1, w * h // 24)):
+                x, y = x0 + pick.randrange(w), y0 + pick.randrange(h)
+                for _ in range(pick.randrange(2, 7)):
+                    image.putpixel((x, y), rgb(pick.choice(["6b1fb8", "8a3ae0", "b77bff"])))
+                    x = min(x0 + w - 1, max(x0, x + pick.choice([-1, 0, 1])))
+                    y = min(y0 + h - 1, max(y0, y + pick.choice([0, 1])))
+    image.save(os.path.join(OUT, "..", "entity", "nm_awakened_wither_cracks.png"))
+
+
 def main():
+    awakened_wither()
+    void_squid()
     items()
     mob_layers()
     dirt = speckle("flower dirt", *DIRT)

@@ -103,6 +103,15 @@ class CreateNumbersTest {
 
     /** btcf must start without Create: only create.* may import it (the JVM then never loads those classes without Create). */
     @Test
+    void aStoneCrankCarriesTheFirstBtwMachines() {
+        double crank = CreateNumbers.STONE_CRANK_CAPACITY * CreateNumbers.STONE_CRANK_RPM;
+        assertTrue(CreateNumbers.MILLSTONE_IMPACT * CreateNumbers.STONE_CRANK_RPM <= crank, "one mill stone");
+        assertTrue(2 * CreateNumbers.BELLOWS_IMPACT * CreateNumbers.STONE_CRANK_RPM <= crank, "two bellows");
+        assertTrue((CreateNumbers.MILLSTONE_IMPACT + CreateNumbers.BELLOWS_IMPACT) * CreateNumbers.STONE_CRANK_RPM > crank,
+                "not both: the limit is real from the start");
+    }
+
+    @Test
     void onlyTheCreatePackageImportsCreate() throws IOException {
         Path src = ROOT.resolve("src/main/java");
         List<String> bad;

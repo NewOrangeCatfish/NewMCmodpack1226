@@ -10,6 +10,9 @@ import io.github.neworangecatfish.btcf.underworld.mob.FlowerSkeleton;
 import io.github.neworangecatfish.btcf.underworld.mob.FlowerZombie;
 import io.github.neworangecatfish.btcf.underworld.mob.PollenCloud;
 import io.github.neworangecatfish.btcf.underworld.mob.UnderworldMobs;
+import io.github.neworangecatfish.btcf.underworld.mob.VoidSquid;
+import io.github.neworangecatfish.btcf.mob.squid.SquidEvents;
+import net.minecraft.world.item.Items;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
@@ -152,6 +155,7 @@ public class UnderworldMobGameTests {
         expect(h, "underworld_flower_fields", MobCategory.MONSTER, UnderworldMobs.FLOWER_CREEPER.get(), 8);
         expect(h, "underworld_highlands", MobCategory.MONSTER, EntityType.CAVE_SPIDER, 6);
         expect(h, "underworld_shadow_realm", MobCategory.MONSTER, EntityType.WITHER_SKELETON, 4);
+        expect(h, "underworld_shadow_realm", MobCategory.MONSTER, UnderworldMobs.VOID_SQUID.get(), 5);
         expect(h, "underworld_underhell", MobCategory.MONSTER, EntityType.ENDERMAN, 5);
         h.succeed();
     }
@@ -227,6 +231,67 @@ public class UnderworldMobGameTests {
             h.getLevel().getEntitiesOfClass(Zombie.class, area.inflate(6.0)).forEach(LivingEntity::discard);
             zombie.discard();
             leave(player);
+        });
+    }
+
+    @GameTest(template = "empty", batch = "underworldVoidSquidAir", timeoutTicks = 200)
+    public static void theVoidSquidSwimsInTheAir(GameTestHelper h) {
+        VoidSquid squid = h.spawn(UnderworldMobs.VOID_SQUID.get(), MIDDLE.above(4));
+        h.assertTrue(squid.getMaxHealth() == 25.0F && squid.getHealth() == 25.0F, "25 health before hardmode, was " + squid.getHealth());
+        h.assertTrue(squid.isInWater() && squid.canRiderInteract(), "the air holds it, and a ridden player can hit it");
+        h.runAfterDelay(120, () -> {
+            h.assertTrue(squid.getHealth() == 25.0F, "it does not dry out, was " + squid.getHealth());
+            squid.kill();
+        });
+        h.runAfterDelay(125, () -> {
+            var ink = h.getLevel().getEntitiesOfClass(ItemEntity.class, squid.getBoundingBox().inflate(4.0),
+                    e -> e.getItem().is(Items.INK_SAC));
+            h.assertTrue(!ink.isEmpty(), "it drops ink as squids do");
+            ink.forEach(ItemEntity::discard);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", batch = "underworldVoidSquidHead", timeoutTicks = 200)
+    public static void theVoidSquidClimbsOnAHead(GameTestHelper h) {
+        ServerPlayer player = join(h, "btcf_voidhead", MIDDLE);
+        VoidSquid squid = h.spawn(UnderworldMobs.VOID_SQUID.get(), MIDDLE.above(2));
+        squid.moveTo(player.getX(), player.getY() + 1.0, player.getZ(), 0.0F, 0.0F);
+        h.succeedWhen(() -> {
+            h.assertTrue(squid.getVehicle() == player, "on the player's head");
+            squid.discard();
+            leave(player);
+        });
+    }
+
+    @GameTest(template = "empty", batch = "underworldVoidSquidArm", timeoutTicks = 100)
+    public static void theVoidSquidsTentacleStrikesWhatItCannotPullIn(GameTestHelper h) {
+        VoidSquid squid = h.spawnWithNoFreeWill(UnderworldMobs.VOID_SQUID.get(), MIDDLE);
+        Cow cow = h.spawnWithNoFreeWill(EntityType.COW, MIDDLE.east(3));
+        Vec3[] held = new Vec3[1];
+        // it swims where it likes otherwise, and the arm is aimed from where it is
+        h.onEachTick(() -> {
+            if (held[0] != null && !squid.isRemoved()) {
+                squid.moveTo(held[0].x, held[0].y, held[0].z, 0.0F, 0.0F);
+                squid.setDeltaMovement(Vec3.ZERO);
+            }
+        });
+        // once the cow has landed
+        h.runAfterDelay(30, () -> {
+            var state = SquidEvents.state(squid);
+            h.assertTrue(state != null, "the squid's hunting runs");
+            Vec3 hold = new Vec3(cow.getX() - 3.0, cow.getY() + 0.2, cow.getZ());
+            squid.moveTo(hold.x, hold.y, hold.z, 0.0F, 0.0F);
+            held[0] = hold;
+            Vec3 to = cow.position().add(0, cow.getBbHeight() / 2.0, 0)
+                    .subtract(squid.position().add(0, squid.getBbHeight() / 2.0, 0));
+            SquidEvents.launchTentacle(squid, state, to.normalize());
+            h.assertTrue(state.tentacleCooldown == 60, "sixty ticks between strikes before hardmode");
+        });
+        h.succeedWhen(() -> {
+            h.assertTrue(cow.getHealth() == cow.getMaxHealth() - 5.0F, "five damage, has " + cow.getHealth());
+            squid.discard();
+            cow.discard();
         });
     }
 }

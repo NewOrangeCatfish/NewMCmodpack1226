@@ -29,6 +29,7 @@ public final class CreateBootstrap {
                 (net.minecraftforge.event.server.ServerStoppedEvent e) -> {
                     io.github.neworangecatfish.btcf.create.DynamoWorldCap.clear();
                     WaterWheelLimit.clear();
+                    CreateShafts.clear();
                 });
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(WaterWheelLimit::onLevelUnload);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(WaterWheelLimit::onPlace);
