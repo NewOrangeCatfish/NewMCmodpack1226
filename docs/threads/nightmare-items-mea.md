@@ -108,3 +108,10 @@ Choices that differ from the source, or are inferred:
 - nm065 wip to done, nm077 wip to needs-playtest; nm013 and nm084 stay wip (what is left is in nightmare.tsv).
 - New: librarian `nightmare_trades` list (in the pool only with Nightmare on), needle melting, Merchant level 5 trades, Bottle of Time, Creeper Oyster Stew, Cancer Mode lava oceans and Wither AI range.
 - Not run: a real client, real Cancer Mode world generation, the Merchant screen.
+
+## Slime rain look and the rest of Cancer Mode (nm013, nm084)
+- (ran) Real client: green rain and splashes on day 33 in hardmode, Cancer Mode title screen and world list buttons, corrupted terrain in a new normal world.
+- Corrupted terrain: `core/nightmare/CancerTerrain` applies the source's formulas to `BlendedNoise` (the 1.20 3D terrain noise). The unit mapping is (inferred), and the other noises the source also changes (height, depth) are left alone.
+- The source's title pictures are collages of other people's images, so they were not copied: the words are drawn as coloured text.
+- The title look follows the last world joined (client config `cancer-menu`).
+- (unknown) Slime Rain look in multiplayer and with Embeddium or shaders.

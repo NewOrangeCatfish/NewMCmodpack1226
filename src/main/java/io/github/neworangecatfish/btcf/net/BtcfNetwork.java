@@ -68,7 +68,7 @@ public final class BtcfNetwork {
         }
 
         static HudSync decode(FriendlyByteBuf buf) {
-            return new HudSync(buf.readBoolean(), buf.readByte(), buf.readBoolean(), buf.readByte(), buf.readBoolean(), buf.readShort());
+            return new HudSync(buf.readBoolean(), buf.readByte(), buf.readBoolean(), buf.readByte(), buf.readBoolean(), buf.readUnsignedShort());
         }
     }
 
