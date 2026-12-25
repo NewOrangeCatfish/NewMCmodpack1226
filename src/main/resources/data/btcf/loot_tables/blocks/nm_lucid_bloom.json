@@ -6,12 +6,19 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "btcf:nm_lucid_bloom"
+          "name": "btcf:nm_lucid_bloom_seeds"
         }
       ],
       "conditions": [
         {
           "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "btcf:nm_lucid_bloom",
+          "properties": {
+            "half": "lower"
+          }
         }
       ]
     }

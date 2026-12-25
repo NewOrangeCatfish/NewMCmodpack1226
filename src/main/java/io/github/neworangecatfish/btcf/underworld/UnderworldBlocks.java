@@ -91,6 +91,52 @@ public final class UnderworldBlocks {
     public static final RegistryObject<Block> MUSH_BOOKSHELF = block("nm_mush_bookshelf",
             () -> new Block(BlockBehaviour.Properties.of().strength(-1.0F, 6.0F).sound(SoundType.WOOD).noLootTable()));
 
+    // Part 4: the ores, what comes out of the Underworld's creatures and plants, and the torch that holds the dark off.
+    // Titanium comes away for a soulforged steel pickaxe or mattock; tungsten needs a titanium one, which cannot be made yet.
+    public static final RegistryObject<Block> TITANIUM_ORE = block("nm_titanium_ore", () -> new Block(ore()));
+    public static final RegistryObject<Block> TUNGSTEN_ORE = block("nm_tungsten_ore", () -> new Block(ore()));
+    public static final RegistryObject<Item> RAW_TITANIUM = material("nm_raw_titanium");
+    public static final RegistryObject<Item> BLAST_DUST = material("nm_blast_dust");
+    public static final RegistryObject<Item> CINDER_RESIN = material("nm_cinder_resin");
+    public static final RegistryObject<Item> BRITTLE_BONE = material("nm_brittle_bone");
+    public static final RegistryObject<Item> UNDERWEB_THREAD = material("nm_underweb_thread");
+    public static final RegistryObject<Item> BLOOM_RESIN = material("nm_bloom_resin");
+    public static final RegistryObject<Item> MYCELIAL_CORE = material("nm_mycelial_core");
+    public static final RegistryObject<Item> LUCID_PETAL = material("nm_lucid_petal");
+    public static final RegistryObject<Item> LUCID_SEEDS = ITEMS.register("nm_lucid_bloom_seeds",
+            () -> new net.minecraft.world.item.ItemNameBlockItem(LUCID_BLOOM.get(), new Item.Properties()));
+    public static final RegistryObject<Item> LUCID_FRUIT = ITEMS.register("nm_lucid_fruit",
+            () -> new SanityItems.Restorative(0.10, net.minecraft.world.item.UseAnim.EAT));
+    public static final RegistryObject<Item> CLARITY_DRAUGHT = ITEMS.register("nm_clarity_draught",
+            () -> new SanityItems.Restorative(0.25, net.minecraft.world.item.UseAnim.DRINK));
+    public static final RegistryObject<Item> VERDANT_HEART = ITEMS.register("nm_verdant_heart", () -> new SanityItems.Heart(0));
+    public static final RegistryObject<Item> MYCELIAL_HEART = ITEMS.register("nm_mycelial_heart", () -> new SanityItems.Heart(1));
+
+    public static final RegistryObject<Block> SOUL_TORCH = BLOCKS.register("nm_soul_torch",
+            () -> new net.minecraft.world.level.block.TorchBlock(torch(), net.minecraft.core.particles.ParticleTypes.SMOKE) {
+                @Override
+                public void animateTick(BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
+                        net.minecraft.util.RandomSource random) {
+                    // smoke only: no orange flame over the soul coloured tip
+                    level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.7,
+                            pos.getZ() + 0.5, 0.0, 0.0, 0.0);
+                }
+            });
+    public static final RegistryObject<Block> SOUL_WALL_TORCH = BLOCKS.register("nm_soul_wall_torch",
+            () -> new net.minecraft.world.level.block.WallTorchBlock(torch().lootFrom(SOUL_TORCH),
+                    net.minecraft.core.particles.ParticleTypes.SMOKE) {
+                @Override
+                public void animateTick(BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
+                        net.minecraft.util.RandomSource random) {
+                    var out = state.getValue(FACING).getOpposite();
+                    level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, pos.getX() + 0.5 + 0.27 * out.getStepX(),
+                            pos.getY() + 0.92, pos.getZ() + 0.5 + 0.27 * out.getStepZ(), 0.0, 0.0, 0.0);
+                }
+            });
+    public static final RegistryObject<Item> SOUL_TORCH_ITEM = ITEMS.register("nm_soul_torch",
+            () -> new net.minecraft.world.item.StandingAndWallBlockItem(SOUL_TORCH.get(), SOUL_WALL_TORCH.get(),
+                    new Item.Properties(), net.minecraft.core.Direction.DOWN));
+
     public static final RegistryObject<Block> PORTAL_CORE = block("nm_portal_core",
             () -> new PortalCoreBlock(BlockBehaviour.Properties.of().strength(4.0F, 120.0F).sound(SoundType.STONE)
                     .requiresCorrectToolForDrops().noOcclusion()));
@@ -104,6 +150,19 @@ public final class UnderworldBlocks {
 
     private static BlockBehaviour.Properties rock(float hardness, float resistance) {
         return BlockBehaviour.Properties.of().strength(hardness, resistance).sound(SoundType.STONE).requiresCorrectToolForDrops();
+    }
+
+    private static BlockBehaviour.Properties ore() {
+        return BlockBehaviour.Properties.of().strength(18.0F, 6000.0F).sound(SoundType.STONE).requiresCorrectToolForDrops();
+    }
+
+    private static BlockBehaviour.Properties torch() {
+        return BlockBehaviour.Properties.of().noCollission().strength(0.5F).sound(SoundType.GLASS).lightLevel(state -> 12)
+                .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
+    }
+
+    private static RegistryObject<Item> material(String name) {
+        return ITEMS.register(name, () -> new Item(new Item.Properties()));
     }
 
     private static RegistryObject<Block> mushroom(String name) {
