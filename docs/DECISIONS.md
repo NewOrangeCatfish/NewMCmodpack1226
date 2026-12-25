@@ -1,6 +1,6 @@
 # DECISIONS
 
-Written 2026-12-18 (day 1, step 1 of MODPACK_Claude_Capabilities). Tags: (ran) tested today, (read) read from a doc or page, (inferred) my reasoning, (unknown) not checked.
+Written 2026-12-18 (day 1, step 1). Tags: (ran) tested today, (read) read from a doc or page, (inferred) my reasoning, (unknown) not checked.
 
 ## Goal (owner's words, condensed)
 
@@ -12,12 +12,12 @@ Re-make Better Than Wolves (BTW) as a native mod for a modern Minecraft version,
 
 | # | Target | For | Against |
 |---|---|---|---|
-| A | 1.20.1 Forge 47.4.x | The MooMods pack (63 jars) is Forge 1.20.1 (read: MooMods handover). 15 of 15 headline MooMods mods have a Forge build for 1.20.1 (ran: Modrinth API). Java 17 is in apt (read: apt-cache). | Forge 1.20.1 now builds in the cloud (ran, 2026-12-18 evening: see STATE.md). Needs `maven.minecraftforge.net` (owner allowed it) and a local Java 8 because `api.foojay.io` is blocked. |
+| A | 1.20.1 Forge 47.4.x | The owner's earlier mod pack (63 jars) is Forge 1.20.1 (read: earlier notes). 15 of 15 of its headline mods have a Forge build for 1.20.1 (ran: Modrinth API). Java 17 is in apt (read: apt-cache). | Forge 1.20.1 now builds in the cloud (ran, 2026-12-18 evening: see STATE.md). Needs `maven.minecraftforge.net` (owner allowed it) and a local Java 8 because `api.foojay.io` is blocked. |
 | B | 1.20.1 Fabric | Cloud builds work today (ran: maven.fabricmc.net 200; Fabric API 0.92.13+1.20.1 exists on it). | Only 7 of those 15 mods have a Fabric build. Missing: Tinkers', Mekanism, Create, Ice and Fire, Origins, Iron's Spells, Farmer's Delight, Sophisticated Backpacks (ran: Modrinth API; Tinkers' and Ice and Fire from search categories). The owner's pack would not run on it. |
 | C | 1.20.1, both loaders, shared game logic | Gives "both styles". Game logic lives in loader-neutral code; Forge and Fabric adapters are thin (registration, events, networking, config). Official Mojang names exist on both loaders for 1.20.1 (inferred), so logic code can be shared. | More build setup than A or B. Both halves can now be built online (Forge: ran; Fabric: ran for 26.4, 1.20.1 not yet). |
-| D | 1.21.1 NeoForge or Fabric | Largest current mod library; Java 21 already in the cloud (read: capabilities doc). | MooMods would have to be rebuilt; the owner asked for 1.20.1 mods. |
-| E | 26.1.2 NeoForge | Newest library of the 26.x line (read: capabilities doc). | Java 25, few third-party mods, NeoForge host blocked (ran). Does not fit "install 1.20.1 mods". |
-| F | 26.4.1 Fabric | Newest release (ran: Mojang manifest says latest release 26.4.1). | Most third-party mods not ported (read: capabilities doc). Does not fit the goal. |
+| D | 1.21.1 NeoForge or Fabric | Largest current mod library; Java 21 already in the cloud (read: planning notes). | The earlier pack would have to be rebuilt; the owner asked for 1.20.1 mods. |
+| E | 26.1.2 NeoForge | Newest library of the 26.x line (read: planning notes). | Java 25, few third-party mods, NeoForge host blocked (ran). Does not fit "install 1.20.1 mods". |
+| F | 26.4.1 Fabric | Newest release (ran: Mojang manifest says latest release 26.4.1). | Most third-party mods not ported (read: planning notes). Does not fit the goal. |
 
 ### Recommendation: C, built in this order
 
@@ -26,7 +26,7 @@ Re-make Better Than Wolves (BTW) as a native mod for a modern Minecraft version,
 3. Start with Forge only. Add the Fabric adapter after the Forge side has a working core. A 1.20.1 Fabric smoke build is not yet run.
 4. 26.x stays out unless the owner changes the goal.
 
-### Owner decision (stated in chat, 2026-12-18 21:50 local)
+### Owner decision (stated in chat, 2026-12-18 19:50 UTC)
 
 "1.20.1 Forge first, then Fabric or other versions later." Applies to point 1 and 3 above.
 
@@ -36,15 +36,15 @@ Owner allowed `maven.minecraftforge.net`; it returns 200 (ran). The first Forge 
 
 ## Decision 2: translate the old code, or write new code from the ideas?
 
-### Owner decision (2026-12-18, 22:07 local): CONFIRMED. Write new code from the ideas, using the old code as the specification. Translate only small self-contained pieces.
+### Owner decision (2026-12-18, 20:07 UTC): CONFIRMED. Write new code from the ideas, using the old code as the specification. Translate only small self-contained pieces.
 
-Owner's words: new code from the ideas; the old code may be read or not, as needed; program absolutely everything about how the modpack works from scratch. He also asked for a list of every idea from the other ports (BTWR, Better Than Ocelots, the Forge 1.20.1 port) for him to review; study only, no copying of their code.
+Owner's words: new code from the ideas; the old code may be read or not, as needed; program absolutely everything about how the modpack works from scratch. The owner also asked for a list of every idea from the other ports (BTWR, Better Than Ocelots, the Forge 1.20.1 port) for him to review; study only, no copying of their code.
 
 Reasons:
 
 1. The owner's goal is that normal 1.20.1 mods work next to BTW. That needs 1.20.1 shapes: registries, tags, data-driven recipes and loot, events. A line-by-line translation keeps the 1.6.4 shape, which is what the bridge approach does under another name (inferred).
-2. BTW CE patches vanilla classes at runtime from patch files (read: BTW handover, "Key technical findings"). 1.20.1 has no equivalent of that, so those parts cannot be translated; they need mixins or events written fresh (inferred).
-3. Much of BTW is data: recipes, loot, tags, language files, models. In 1.20.1 these are JSON. Scripts can generate them from the old data and agents can work on them in parallel, with little Java (inferred; capabilities doc layer 1).
+2. BTW CE patches vanilla classes at runtime from patch files (read: earlier notes). 1.20.1 has no equivalent of that, so those parts cannot be translated; they need mixins or events written fresh (inferred).
+3. Much of BTW is data: recipes, loot, tags, language files, models. In 1.20.1 these are JSON. Scripts can generate them from the old data and agents can work on them in parallel, with little Java (inferred).
 4. The old code stays the reference for exact numbers and rules (growth chances, power rules, hunger, fat, gloom, trade tables). Pure-logic pieces such as those can be copied over and adapted.
 
 Licences (needed before any code is copied):
@@ -59,21 +59,21 @@ Owner plans to message authors; do that before any of their code goes in. No pub
 ## Not decided yet
 
 - Size of BTW CE source in lines of code (unknown). First job after the owner's go: measure it, split it into features, estimate.
-- Exact Forge and Fabric Loader/API versions to pin (Forge 47.4.x is read from the MooMods doc, not checked online).
+- Exact Forge and Fabric Loader/API versions to pin (Forge 47.4.x is read from earlier notes, not checked online).
 
 ## Decision 3: mod id and package (thread A, 2026-12-18; changed by the owner 2026-12-19)
 
-- Superseded: the placeholder `nbtw` is gone. Mod id is now **`btcf`**, name **Better Than Catfish** (owner, 2026-12-19: "call it better than catfish ... BTCF, so it's not confused with Bitcoin"). See Decision 4. (read)
+- Superseded: the placeholder `nbtw` is gone. Mod id is now **`btcf`**, name **Better Than Catfish** (owner, 2026-12-19; BTCF rather than BTC, so it is not confused with Bitcoin). See Decision 4. (read)
 - Base package: `io.github.neworangecatfish.btcf`. Group id in `gradle.properties` matches it. Classes are `BtcfMod`, `BtcfInfo`. Data folder `src/main/resources/data/btcf/`. (ran: renamed on `dev`)
 - If it ever changes again: `mod_id`, `mod_name`, `mod_group_id` in `gradle.properties`, `BtcfInfo.MOD_ID`, the package and folder names, `src/main/resources/data/btcf/` (the JUnit test `modsTomlDeclaresSameModId` fails if the code constant and `mods.toml` disagree). (read)
 
 ## Decision 4: owner answers of 2026-12-19 (overnight run)
 
-Recorded from the owner's chat answers (2026-12-19 00:21 local), the coordinator picked the details marked (inferred).
+Recorded from the owner's chat answers (2026-12-18 22:21 UTC), the coordinator picked the details marked (inferred).
 
 1. **Merging.** Allowed in this repo, as often as needed, "just record all the changes". Used: integration branch `dev`, created from `main`. Draft PRs are retargeted to `dev` and merged there. Merging into `main` is not confirmed, so nothing goes to `main`. Every merge is listed in `docs/STATE.md`. (read, inferred for the `dev` name)
 2. **Mod id and name.** `btcf`, "Better Than Catfish" (Decision 3). (read)
-3. **Licence.** The owner said "we have every permission, just go crazy"; the coordinator picked **MIT for our own code and data** (`LICENSE`, `mod_license=MIT`). Reused BTW CE assets stay CC BY 4.0 and are registered in `CREDITS.md`. (inferred)
+3. **Licence.** The owner said permissions are in hand and left the choice open; the coordinator picked **MIT for our own code and data** (`LICENSE`, `mod_license=MIT`). Reused BTW CE assets stay CC BY 4.0 and are registered in `CREDITS.md`. (inferred)
 4. **Art, textures, sounds.** Reuse BTW CE art, textures, sounds and similar assets, with credit. Credit goes in `CREDITS.md`, the mod metadata, README and in-game credits. Minecraft and Mojang assets are still never committed. (read)
 5. **JEI.** Optional dependency, yes. In `build.gradle`: `compileOnly` through the renamer (not on the dev runtime classpath: JEI 15.75 needs the extra mod `mezz_config` and the headless GameTest run failed with it, ran; put the JEI and mezz_config jars into `run/mods` by hand to see JEI in a dev client), from the Modrinth maven (JEI 15.75.0.244 for 1.20.1 Forge, version id `8v3RFqan`), because `maven.blamejared.com` is not reachable from the cloud workspace. `mods.toml` does not require JEI. Mod code must not load JEI classes outside one plugin class. (read, ran for the host check)
 6. **Strata.** Keep vanilla deepslate. Stone strata are three layers: stone on top, vanilla deepslate in the middle, then a custom third strata block (the BTW deepest layer). This replaces the open question "surface rule or post-pass": the port thread picks the method, the layers are fixed. (read)
@@ -99,9 +99,14 @@ These replace the day 1 rules in `docs/CODE_PROJECT_SETUP.md` ("never merge", "d
 
 1. **Repo is public** (owner, 2026-12-19) and stays public. Actions are free again. Nothing private goes into it. No releases, no Modrinth or CurseForge uploads, no contacting anyone.
 2. **Merging** (owner, 2026-12-19 to 2026-12-20): threads merge into `dev` freely after build, GameTests and the `--check` tools pass; keep pushes few and big. `dev` is for everyone. The coordinator decides when `dev` goes to `main`: after a playtest passes, and once on 2026-12-25 ("one-time yes for main", items 1 to 7 green first). Playtest fixes then go onto `dev` again. Never force-push, never delete branches, never rewrite history.
-3. **Playtest zips** only when the owner asks (owner, 2026-12-20: "never build zips unless I ask"). The 2026-12-25 finish order asks for exactly one, from the `dev` to `main` merge commit, with Nightmare on and a change list since the last zip the owner played. Zips only, because the owner cannot download `.jar` from chat.
+3. **Playtest zips** only when the owner asks (owner, 2026-12-20). The 2026-12-25 finish order asks for exactly one, from the `dev` to `main` merge commit, with Nightmare on and a change list since the last zip the owner played. Zips only, because the owner cannot download `.jar` from chat.
 4. **Assets**: BTW CE art, textures and sounds may be reused with credit (CC BY 4.0, `CREDITS.md`, `docs/assets-register.tsv`). Own art is fine. Minecraft and Mojang files, BTW jars and other mods' jars are never committed.
 5. **Other mods** (Tinkers, Create, Mekanism, Ice and Fire CE, JEI) are optional, compileOnly or test-only, never bundled. Tech tree balance and gate changes need the owner's OK; fixing something broken does not.
 6. **Nightmare Mode and M.E.A.** are in scope and ship on in the pack. M.E.A.: its `fabric.mod.json` declares MIT and there is no LICENSE file; its source was read on 2026-12-19 after the owner's OK and the code is new. The owner asked Pot_Tx for permission (GitHub issue, 2026-12-25); **no public release of the pack until the owner says Pot_Tx answered**. Numbers that are not in the source are not invented: they go on the owner's question list.
 7. **Hand-dug clay** = 1 clay + 4 dirt piles. **Twins** boss dropped. **Glitch Creeper** never kicks. Speed-ups over BTW listed in `docs/STATE_LOG.md` ("Grind cut and Create balance") are on purpose.
-8. **Not now**: Fabric, the friends' server.
+8. **Not now**: Fabric and server hosting.
+9. **Minecraft EULA** (owner, 2026-12-25): never accepted. A test that needs it is skipped and reported.
+10. **Threads** (owner, 2026-12-25): up to 8 at once. Each writes `docs/threads/<id>.md`; only the docs thread edits `docs/STATE.md`.
+11. **Flaky tests** (owner, 2026-12-25) are fixed at the cause, not with reruns.
+12. **Upstream sources** (owner, 2026-12-25): reading the BTW CE, Nightmare Mode and M.E.A. sources is fine.
+13. **Privacy** (owner, 2026-12-25): private notes, names, email addresses and personal details never go in the public repo. The public GitHub name and the credits stay.

@@ -16,7 +16,7 @@ Doable. Recommended shape: **an End fight phase machine in new code, not a new `
 - `VanillaEventHooks.onDragonDeath` fires the BTW event `ender_dragon_killed` (achievement "Free the End"). `DragonXp` marks orbs from a dying `EnderDragon` as dragon orbs for the Vessel.
 - Nothing on dev changes the vanilla dragon itself (no class matches in `endgame/`, `mob/`, `worldgen/`). BTW CE only has a dimension-switch grace period on it (read: `docs/vanilla-changes/mobs.md`). Nightmare Mode's dragon changes are still `missing` in `docs/features/nightmare.tsv` (nm042 The Twins, nm114 MEA dragon).
 - Mixins work (`docs/MIXINS.md`, refmap and `verifyMixinJar` ran green), so touching `EndDragonFight` is possible.
-- There is no Ice and Fire reference anywhere in code or data. `docs/DECISIONS.md` only lists it among the MooMods pack mods that have a 1.20.1 Forge build.
+- There is no Ice and Fire reference anywhere in code or data. `docs/DECISIONS.md` only lists it among the earlier pack's mods that have a 1.20.1 Forge build.
 
 ## 3. Nightmare Mode's version of this fight (read, MIT source)
 
