@@ -29,6 +29,12 @@
         "weight": 5,
         "minCount": 1,
         "maxCount": 4
+      },
+      {
+        "type": "btcf:nm_void_squid",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 4
       }
     ]
   },

@@ -41,7 +41,9 @@ public class SquidHuntGoal extends Goal {
         double d = Math.sqrt(d2);
         float vx = (float) (dx / d * 0.4), vy = (float) (dy / d * 0.4), vz = (float) (dz / d * 0.4);
         float depth = SquidEvents.depthBeneathSurface(squid, 1.0F);
-        if (!SquidEvents.isPossessed(squid)) {
+        if (squid instanceof io.github.neworangecatfish.btcf.underworld.mob.VoidSquid) {
+            // it swims in air: there is no surface to stay under
+        } else if (!SquidEvents.isPossessed(squid)) {
             if (depth < SquidRules.ATTACK_DEPTH) {
                 if (vy > -0.1F) {
                     vy = -0.1F;
