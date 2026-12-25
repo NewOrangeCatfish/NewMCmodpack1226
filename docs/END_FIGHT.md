@@ -2,7 +2,7 @@
 
 Owner idea (2026-12-19): the End fight felt lackluster. New "stage 6": the player fights Ice and Fire's fire, ice and lightning dragons at the same time, with special attacks. When all three are dead, our adjusted BTW Ender Dragon spawns. Tags: (ran) measured, (read) read from a file or page, (inferred) reasoning, (unknown) not checked.
 
-Update 2026-12-19 18:50 UTC: owner answered the first four decisions (section 8) and asked for a real run with Ice and Fire. Section 10 has the measured results. Still no game code: the only code added is the optional spike test and the `-PwithIaf` run switch. Sources of section 1 to 9: this repo on `dev` at `72aa6d30` (read), the Ice and Fire CE 1.2.7 Forge jar from Modrinth (read, class and member names and data files only, nothing copied, jar not kept), the public Modrinth and CurseForge pages (read), the MIT Nightmare Mode source in `work/nm-src` (read, owner approved on 2026-12-19, see `docs/NIGHTMARE.md`).
+Update 2026-12-19 18:50 UTC: owner answered the first four decisions (section 8) and asked for a real run with Ice and Fire. Section 10 has the measured results. Still no game code: the only code added is the optional spike test and the `-PwithIaf` run switch. Sources of section 1 to 9: this repo on `dev` at `0ae8e990` (read), the Ice and Fire CE 1.2.7 Forge jar from Modrinth (read, class and member names and data files only, nothing copied, jar not kept), the public Modrinth and CurseForge pages (read), the MIT Nightmare Mode source in `work/nm-src` (read, owner approved on 2026-12-19, see `docs/NIGHTMARE.md`).
 
 ## 1. Verdict
 

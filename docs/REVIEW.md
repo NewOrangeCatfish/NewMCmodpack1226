@@ -2,7 +2,7 @@
 
 > **Historical (2026-12-19).** This was the first morning review. Its counts, "nobody has opened a client" and "GitHub Actions never start" are out of date. Current state: `docs/STATE.md`. Overnight 2 summary: `docs/OVERNIGHT_SUMMARY.md`.
 
-Short version for the owner. `main` is still `fe2bfb3` (untouched). `dev` is about 500 commits ahead: 91 pull requests merged, nothing merged into `main`. Evidence tags: (ran) measured, (read) read from a file, (inferred) reasoning, (unknown) not checked.
+Short version for the owner. `main` is still `dfa4387` (untouched). `dev` is about 500 commits ahead: 91 pull requests merged, nothing merged into `main`. Evidence tags: (ran) measured, (read) read from a file, (inferred) reasoning, (unknown) not checked.
 
 ## 1. Health on `dev` (ran, 2026-12-19)
 

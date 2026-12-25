@@ -17,7 +17,7 @@ if [ ! -f "$JAR" ]; then
 import json, sys, urllib.request
 v = sys.argv[1]
 req = urllib.request.Request("https://api.modrinth.com/v2/project/btwce/version",
-                             headers={"User-Agent": "NewMCmodpack1218-extract/1"})
+                             headers={"User-Agent": "btcf-extract/1"})
 d = json.load(urllib.request.urlopen(req))
 f = [x for x in d if x["version_number"].startswith(v)][0]["files"][0]
 print(f["url"], f["hashes"]["sha512"])

@@ -97,12 +97,12 @@ Read from BTW CE 3.1.1 (CC BY 4.0), decompiled `FoodItem`, `HungerManager`, `Cak
 
 These replace the day 1 rules in `docs/CODE_PROJECT_SETUP.md` ("never merge", "draft PRs only", "never make the repo public", "no textures or sounds"). Sources are the owner's chat messages, recorded in project memory. (read)
 
-1. **Repo is public** (owner, 2026-12-19) and stays public (see Decision 7, item 19, for the planned cleaned copy). Actions are free again. Nothing private goes into it. No releases, no Modrinth or CurseForge uploads, no contacting anyone.
+1. **Repo is public** (owner, 2026-12-19) and stays public (see Decision 7, item 19, for the move to a cleaned repository). Actions are free again. Nothing private goes into it. No releases, no Modrinth or CurseForge uploads, no contacting anyone.
 2. **Merging** (owner, 2026-12-19 to 2026-12-20): threads merge into `dev` freely after build, GameTests and the `--check` tools pass; keep pushes few and big. `dev` is for everyone. The coordinator decides when `dev` goes to `main`: after a playtest passes, and once on 2026-12-25 (a single approval, items 1 to 7 green first). Playtest fixes then go onto `dev` again. Never force-push, never delete branches, never rewrite history.
 3. **Playtest zips** only when the owner asks (owner, 2026-12-20). The 2026-12-25 finish order asks for exactly one, from the `dev` to `main` merge commit, with Nightmare on and a change list since the last zip the owner played. Zips only, because the owner cannot download `.jar` from chat.
 4. **Assets**: BTW CE art, textures and sounds may be reused with credit (CC BY 4.0, `CREDITS.md`, `docs/assets-register.tsv`). Own art is fine. Minecraft and Mojang files, BTW jars and other mods' jars are never committed.
 5. **Other mods** (Tinkers, Create, Mekanism, Ice and Fire CE, JEI) are optional, compileOnly or test-only, never bundled. Tech tree balance and gate changes need the owner's OK; fixing something broken does not.
-6. **Nightmare Mode and M.E.A.** are in scope and ship on in the pack. M.E.A.: its `fabric.mod.json` declares MIT and there is no LICENSE file; its source was read on 2026-12-19 after the owner's OK and the code is new. The owner asked Pot_Tx for permission (GitHub issue, 2026-12-25); **no public release of the pack until the owner says Pot_Tx answered**. Numbers that are not in the source are not invented: they go on the owner's question list.
+6. **Nightmare Mode and M.E.A.** are in scope and ship on in the pack. M.E.A.: its `fabric.mod.json` declares MIT and there is no LICENSE file; its source was read on 2026-12-19 after the owner's OK and the code is new. Pot_Tx agreed on 2026-12-25 ([issue 17](https://github.com/BTW-Community/Mobs-Enhancement-Addon/issues/17)) to public sharing with credit and a link to [M.E.A.](https://github.com/BTW-Community/Mobs-Enhancement-Addon), and said a LICENSE file (MIT) is coming. A release still needs the owner to ask. Numbers that are not in the source are not invented: they go on the owner's question list.
 7. **Hand-dug clay** = 1 clay + 4 dirt piles. **Twins** boss dropped. **Glitch Creeper** never kicks. Speed-ups over BTW listed in `docs/STATE_LOG.md` ("Grind cut and Create balance") are on purpose.
 8. **Not now**: Fabric and server hosting.
 9. **Minecraft EULA** (owner, 2026-12-25): never accepted. A test that needs it is skipped and reported.
@@ -140,6 +140,6 @@ The owner answered the question lists in chat. Where an answer changed later the
 18. The three trial dragons of the End fight give XP and an advancement. (Trial chambers are not in 1.20.1, so there is nothing to do for them.)
 
 **Repository**
-19. Old Mojang files in the git history: the owner chose a cleaned copy in a new public repository, with this one made private before the pack is shown to others. Not done yet. History here is not rewritten.
+19. Old Mojang files in the git history: the owner chose a cleaned copy in a new public repository, with this one made private before the pack is shown to others. Done 2026-12-25: this repository (`NewMCmodpack1226`) holds `main` and `dev` with the Mojang files left out of the history; the old one is `NewMCmodpack1218-old`, private, kept as a backup and never pushed to.
 
 Open: Create's saw also cuts stone, which BTW's cannot (kept until the owner says otherwise). The XP amount and the blade and stress numbers are first picks. The older defaults not named above (fat indicator, Horde and NITE modes) stay.
