@@ -35,3 +35,10 @@ Fixed, with a test in `BugHunt3GameTests`:
 Read with no fault found: Blood Chest and Steel Locker (contents empty out on break, no copy path; the screen uses only the game's own container packets), Hellforge, the BTW hopper into the Hellforge, rifle, rocket launcher, locators, iron rod, ladders, skybase score. PR 296 is client drawing only; not checked in a client.
 
 Small, not changed: with Infinity the Eclipse Bow shoots Magic Arrows for free (the game keeps special arrows; what the Nightmare source does is unchecked). Rifle and rocket launcher have no cooldown.
+
+## Last pass before main: PR 298, 301, 304, 303, 305
+No item loss, crash or progress block found in 298, 301, 304 or 305 (read). Sent to its thread: in PR 303, Cancer Mode switches off the Blood Wither's AI whenever no player is within 6 blocks, which freezes the fight in its intro. Fixed here: `techtree_hints.json` was stale (PR 308).
+
+For after the playtest (inferred, unchecked in game):
+- Cancer Mode (PR 303): a Wither with no player within 6 blocks hangs still and can be shot safely. Compare with the Nightmare source.
+- A Steel Locker full of written books or filled shulker boxes may be too big to open (network packet limit).
