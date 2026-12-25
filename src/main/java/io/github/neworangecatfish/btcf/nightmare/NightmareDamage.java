@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.nightmare;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.core.hunger.ExhaustionRules;
 import io.github.neworangecatfish.btcf.core.nightmare.DamageHunger;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -46,7 +47,8 @@ public final class NightmareDamage {
         if (id.equals(SAW_UNBLOCKABLE.location().toString())) {
             id = "btcf:saw";
         }
-        float extra = DamageHunger.extra(id, source.getFoodExhaustion());
+        // The game charges the type's own exhaustion and PlayerRules tops it up to BTW's; only the rest is added here.
+        float extra = DamageHunger.extra(id, source.getFoodExhaustion() * ExhaustionRules.DAMAGE_FACTOR);
         if (extra > 0.0F) {
             player.causeFoodExhaustion(extra);
         }

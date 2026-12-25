@@ -2,12 +2,19 @@ package io.github.neworangecatfish.btcf.mob.squid;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.mob.MobRules;
+import java.util.Map;
+import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -26,9 +33,6 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-
-import java.util.Map;
-import java.util.WeakHashMap;
 
 /**
  * BTW squid behaviour on the vanilla squid, from BTWSquidEntity (BTW CE 3.1.1, CC BY 4.0):
@@ -381,6 +385,15 @@ public final class SquidEvents {
         return (e instanceof Wolf || e instanceof Zombie) && (!squidInWater || wet) && !e.isVehicle() && e.isAlive() && !e.isBaby();
     }
 
+    /** BTW: the bite of a squid on the head ignores armour and costs no hunger (Nightmare Mode: a little). */
+    public static DamageSource headCrabSource(Squid squid) {
+        return new DamageSource(squid.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(HEAD_CRAB_DAMAGE), squid);
+    }
+
+    public static final ResourceKey<DamageType> HEAD_CRAB_DAMAGE =
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(BtcfInfo.MOD_ID, "head_crab"));
+
     private static void headCrabTick(Squid squid, SquidState s) {
         Entity vehicle = squid.getVehicle();
         if (vehicle == null) {
@@ -388,7 +401,7 @@ public final class SquidEvents {
         }
         if (--s.headCrabCounter <= 0) {
             if (!(vehicle instanceof Zombie)) {
-                vehicle.hurt(squid.damageSources().mobAttack(squid), 1.0F);
+                vehicle.hurt(headCrabSource(squid), 1.0F);
             }
             s.headCrabCounter = io.github.neworangecatfish.btcf.nightmare.NightmareSquids.headPeriod();
         }

@@ -42,7 +42,6 @@ nightmare btcf:infested_white_stone
 nightmare btcf:infested_white_stone_brick
 nightmare btcf:loose_sparse_grass
 nightmare btcf:loose_sparse_grass_slab
-nightmare btcf:metal_fragment
 nightmare btcf:mycelium_slab
 nightmare btcf:nether_groth
 nightmare btcf:netherrack_with_growth
@@ -274,7 +273,6 @@ plain btcf:infested_white_stone
 plain btcf:infested_white_stone_brick
 plain btcf:loose_sparse_grass
 plain btcf:loose_sparse_grass_slab
-plain btcf:metal_fragment
 plain btcf:mycelium_slab
 plain btcf:nether_groth
 plain btcf:netherrack_with_growth
