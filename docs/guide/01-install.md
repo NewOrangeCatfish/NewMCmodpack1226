@@ -1,6 +1,6 @@
 # Install
 
-Tags: (ran) (read) (inferred) (unknown). No real client launch has been done by us.
+Tags: (ran) (read) (inferred) (unknown). The owner has launched two test builds; our own automated checks never open a client.
 
 ## What you need
 
