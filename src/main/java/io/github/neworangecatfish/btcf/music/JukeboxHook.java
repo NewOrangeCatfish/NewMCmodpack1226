@@ -50,6 +50,14 @@ public final class JukeboxHook {
         if (event.phase == TickEvent.Phase.END) check();
     }
 
+    public static void clear() {
+        PENDING.clear();
+    }
+
+    public static int pendingCount() {
+        return PENDING.size();
+    }
+
     /** Fire the event for every queued jukebox that holds a disc now. Public for the tests. */
     public static void check() {
         if (PENDING.isEmpty()) return;

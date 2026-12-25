@@ -1138,6 +1138,7 @@ public class NightmareGameTests {
         double hp = zs.get(0).getMaxHealth();
         helper.assertTrue(hp >= 20.0 && hp <= 47.0 && Math.abs((hp - 20.0) % 3.0) < 1e-6, "health is 20 plus a multiple of 3, was " + hp);
         helper.assertTrue(!cow.isRemoved(), "other mobs stay");
+        helper.assertTrue(!zs.get(0).isPersistenceRequired(), "it counts toward the monster cap and can despawn, as any monster");
         helper.succeed();
     }
 
