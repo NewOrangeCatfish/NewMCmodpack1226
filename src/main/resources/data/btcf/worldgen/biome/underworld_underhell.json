@@ -1,0 +1,40 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.4,
+  "effects": {
+    "sky_color": 1315865,
+    "fog_color": 524802,
+    "water_color": 4159204,
+    "water_fog_color": 329011
+  },
+  "spawners": {},
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "btcf:underworld_cave",
+      "btcf:underworld_canyon"
+    ]
+  },
+  "features": [
+    [],
+    [
+      "btcf:uw_water_lake",
+      "btcf:uw_lava_lake"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "btcf:uw_hell_trees",
+      "btcf:uw_brown_mushroom",
+      "btcf:uw_red_mushroom",
+      "btcf:uw_deep_mushroom"
+    ],
+    []
+  ]
+}

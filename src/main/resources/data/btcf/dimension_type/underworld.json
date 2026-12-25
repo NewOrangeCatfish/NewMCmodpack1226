@@ -21,5 +21,5 @@
   "height": 256,
   "min_y": 0,
   "infiniburn": "#minecraft:infiniburn_overworld",
-  "effects": "minecraft:overworld"
+  "effects": "btcf:underworld"
 }

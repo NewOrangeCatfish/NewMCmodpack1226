@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -45,18 +46,18 @@ public class BloodWoodLogBlock extends RotatedPillarBlock {
         if (now.is(this)) level.setBlock(pos, now.setValue(CAN_GROW, false), 2);
     }
 
-    private static int growOf(Level level, BlockPos pos) {
+    private static int growOf(LevelAccessor level, BlockPos pos) {
         BlockState s = level.getBlockState(pos);
         return s.getBlock() instanceof BloodWoodLogBlock ? s.getValue(GROW) : 0;
     }
 
-    private void setGrow(Level level, BlockPos pos, int dir) {
+    private void setGrow(LevelAccessor level, BlockPos pos, int dir) {
         BlockState s = level.getBlockState(pos);
         if (s.is(this)) level.setBlock(pos, s.setValue(GROW, dir), 2);
     }
 
     /** BTW grow: the odds are BTW's (read from BloodWoodLogBlock), one growth attempt of one log. */
-    public void grow(Level level, BlockPos pos, RandomSource random) {
+    public void grow(LevelAccessor level, BlockPos pos, RandomSource random) {
         if (neighbourLogs(level, pos) >= 2) return;
         int dir = growOf(level, pos);
         if (dir == 1) {
@@ -99,7 +100,7 @@ public class BloodWoodLogBlock extends RotatedPillarBlock {
     }
 
     /** BTW attemptToGrowIntoBlock. */
-    public boolean growInto(Level level, BlockPos pos, int dir) {
+    public boolean growInto(LevelAccessor level, BlockPos pos, int dir) {
         BlockState there = level.getBlockState(pos);
         if (!(there.isAir() || there.is(BtcfBlocks.get("blood_wood_leaves"))) || neighbourLogs(level, pos) >= 2) return false;
         Direction.Axis axis = dir <= 1 ? Direction.Axis.Y : Direction.from3DDataValue(dir).getAxis();
@@ -109,7 +110,7 @@ public class BloodWoodLogBlock extends RotatedPillarBlock {
     }
 
     /** BTW growLeaves: air in the 3x3x3 around a new log becomes blood wood leaves. */
-    public static void growLeaves(Level level, BlockPos pos) {
+    public static void growLeaves(LevelAccessor level, BlockPos pos) {
         Block leaves = BtcfBlocks.get("blood_wood_leaves");
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1))) {
             if (level.getBlockState(p).isAir()) level.setBlock(p.immutable(), leaves.defaultBlockState(), 2);
@@ -117,7 +118,7 @@ public class BloodWoodLogBlock extends RotatedPillarBlock {
     }
 
     /** blood wood logs in the six neighbours, plus one when soul sand is below (BTW countBloodWoodNeighboringOnBlockWithSoulSand). */
-    public static int neighbourLogs(Level level, BlockPos pos) {
+    public static int neighbourLogs(LevelAccessor level, BlockPos pos) {
         int n = 0;
         for (Direction d : Direction.values()) if (level.getBlockState(pos.relative(d)).getBlock() instanceof BloodWoodLogBlock) n++;
         if (level.getBlockState(pos.below()).is(Blocks.SOUL_SAND)) n++;

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "btcf:block/nm_blight_fruit_bush"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "btcf:nm_undercobble",
+    "btcf:nm_underrock",
+    "btcf:nm_under_grass",
+    "btcf:nm_under_dirt",
+    "btcf:nm_flower_grass",
+    "btcf:nm_flower_dirt",
+    "btcf:nm_void_stone",
+    "btcf:nm_hellstone"
+  ]
+}
