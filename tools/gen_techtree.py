@@ -69,7 +69,7 @@ def btcf_known():
         ids |= {x for x in re.findall(r"btcf:([a-z0-9_]+)", txt)}
     for jf in glob.glob(os.path.join(ROOT, "src/main/java/**/*.java"), recursive=True):
         with open(jf, encoding="utf-8") as f:
-            ids |= set(re.findall(r'register\w*\("([a-z0-9_]+)"', f.read()))
+            ids |= set(re.findall(r'(?:register\w*|\bblock)\("([a-z0-9_]+)"', f.read()))
     return ids
 
 

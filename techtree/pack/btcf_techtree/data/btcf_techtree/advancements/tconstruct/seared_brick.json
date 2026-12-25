@@ -14,7 +14,7 @@
    "text": "Seared"
   },
   "description": {
-   "text": "Cook a seared brick in a stoked crucible."
+   "text": "Cook grout into a seared brick."
   },
   "frame": "goal",
   "show_toast": true,
@@ -26,7 +26,8 @@
    "trigger": "btcf:item_obtained",
    "conditions": {
     "items": [
-     "tconstruct:seared_brick"
+     "tconstruct:seared_brick",
+     "tconstruct:seared_bricks"
     ],
     "requires": [
      "btcf:iron_age/craft_crucible"

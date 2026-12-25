@@ -12,15 +12,7 @@
    "item": "tconstruct:seared_brick"
   },
   "G": {
-   "type": "tconstruct:no_container",
-   "match": [
-    {
-     "item": "tconstruct:seared_fuel_gauge"
-    },
-    {
-     "item": "tconstruct:seared_ingot_gauge"
-    }
-   ]
+   "item": "tconstruct:seared_bricks"
   },
   "I": {
    "tag": "forge:ingots/iron"

@@ -1,0 +1,23 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "btcf:stoked_crucible",
+ "order": 1000,
+ "inputs": [
+  {
+   "item": "btcf:grout_block"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "tconstruct:seared_bricks"
+  }
+ ],
+ "btcf": {
+  "source": "techtree"
+ }
+}

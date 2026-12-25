@@ -60,6 +60,9 @@ public final class HeatRegistry {
     public static final RegistryObject<Block> LOOSE_BRICK = block("loose_brick", () -> new Block(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.0F, 3.33F).sound(SoundType.STONE)
                     .requiresCorrectToolForDrops()));
+    /** Four Tinkers grout pressed together, so one load of the brick oven makes a block of seared bricks. */
+    public static final RegistryObject<Block> GROUT_BLOCK = block("grout_block", () -> new Block(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0.6F).sound(SoundType.GRAVEL)));
     public static final RegistryObject<Block> KILN = BLOCKS.register("kiln", () -> new KilnBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.0F, 10.0F).sound(SoundType.STONE)
                     .requiresCorrectToolForDrops()));
