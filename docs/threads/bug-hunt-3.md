@@ -19,3 +19,11 @@ Scope: what merged into dev that night (PR 268, 270, 273 to 286, BTW parity), pl
 - A client learns the difficulty mode every 5 seconds, so digging speed can lag that long after a mode change.
 - Create drills can mine Nightmare steel ore before the Wither (inferred). That is a gate question for the owner.
 - A very large number of separate dropped blasting oil stacks would explode all in one tick (PR 289, inferred).
+
+## Last check: PR 287, 288, 289, 293
+Fixed, each with a test in `BugHunt3GameTests`:
+- Server crash (ran: the test run died without the fix): an eclipsed enderman holding TNT set it off again from inside its own blast, without end. The block is now cleared before the blast.
+- An eclipsed zombified piglin that took the held item could despawn with it. It is now persistent.
+- A player killed by a blast set off inside the hit died twice: two death messages, deaths counted twice (ran: the stat read 2). `death/OneDeathPerLife` cancels the second death in the same tick.
+
+Noted: a listener that throws inside a Forge event shows up in the dev GameTest server only as a log4j `LinkageError`; the real exception is lost.
