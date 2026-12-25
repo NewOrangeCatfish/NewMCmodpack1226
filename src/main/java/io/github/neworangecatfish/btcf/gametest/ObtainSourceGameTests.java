@@ -6,6 +6,7 @@ import java.util.List;
 import io.github.neworangecatfish.btcf.core.nightmare.NightmareStage;
 import io.github.neworangecatfish.btcf.endgame.vessel.ArcaneVesselBlockEntity;
 import io.github.neworangecatfish.btcf.heat.MortarApplication;
+import io.github.neworangecatfish.btcf.worldgen.BrickAging;
 import io.github.neworangecatfish.btcf.worldgen.SpawnerMoss;
 import io.github.neworangecatfish.btcf.mob.AnimalEvents;
 import io.github.neworangecatfish.btcf.nightmare.NightmareBlazes;
@@ -28,10 +29,13 @@ import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.ThrownEgg;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.structures.DesertPyramidPiece;
+import net.minecraft.world.level.levelgen.structure.structures.SwampHutPiece;
 import net.minecraft.world.level.levelgen.structure.structures.JungleTemplePiece;
 import net.minecraft.world.level.levelgen.structure.structures.NetherFortressPieces;
 import net.minecraft.world.phys.AABB;
@@ -121,6 +125,26 @@ public class ObtainSourceGameTests {
         h.succeed();
     }
 
+    @GameTest(template = "empty", batch = "obtainHut")
+    public static void aWitchHutHoldsABrewingStand(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos at = h.absolutePos(BlockPos.ZERO).offset(4800, 0, 4800);
+        for (int cx = (at.getX() - 1) >> 4; cx <= (at.getX() + 10) >> 4; cx++) {
+            for (int cz = (at.getZ() - 1) >> 4; cz <= (at.getZ() + 10) >> 4; cz++) {
+                level.getChunk(cx, cz);
+            }
+        }
+        SwampHutPiece hut = new SwampHutPiece(level.random, at.getX(), at.getZ());
+        BoundingBox box = new BoundingBox(at.getX() - 1, level.getMinBuildHeight(), at.getZ() - 1,
+                at.getX() + 10, level.getMaxBuildHeight() - 1, at.getZ() + 10);
+        hut.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.random, box,
+                new ChunkPos(at), at);
+        BoundingBox built = hut.getBoundingBox();
+        boolean stand = BlockPos.betweenClosedStream(built).anyMatch(p -> level.getBlockState(p).is(Blocks.BREWING_STAND));
+        h.assertTrue(stand, "no brewing stand in " + built);
+        h.succeed();
+    }
+
     @GameTest(template = "empty", batch = "obtainJungle")
     public static void aJungleTempleHoldsAVesselAndACrank(GameTestHelper h) {
         ServerLevel level = h.getLevel();
@@ -174,6 +198,39 @@ public class ObtainSourceGameTests {
     }
 
     @GameTest(template = "empty", batch = "obtainStrata")
+    public static void stoneBricksAgeUnderWaterAndLava(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        h.assertTrue(BrickAging.map().size() == 4, "kinds that resolve: " + BrickAging.map().size());
+        BlockPos at = h.absolutePos(new BlockPos(0, 60, 0));
+        int y = 0;
+        for (Block brick : BrickAging.map().keySet()) {
+            BlockPos pos = at.above(y += 4);
+            BlockState state = brick.defaultBlockState();
+            h.assertTrue(state.isRandomlyTicking(), brick + " does not tick");
+            level.setBlock(pos, state, 2);
+            Block[] aged = BrickAging.map().get(brick);
+            for (int liquid = 0; liquid < 2; liquid++) {
+                level.setBlock(pos.above(), (liquid == 0 ? Blocks.WATER : Blocks.LAVA).defaultBlockState(), 2);
+                BlockState to = BrickAging.aged(level, pos, state);
+                h.assertTrue(to != null && to.is(aged[liquid]), brick + " under liquid " + liquid + " gives " + to);
+                // a solid block underneath holds it together
+                level.setBlock(pos.below(), Blocks.STONE.defaultBlockState(), 2);
+                h.assertTrue(BrickAging.aged(level, pos, state) == null, brick + " ages on solid ground");
+                level.setBlock(pos.below(), Blocks.AIR.defaultBlockState(), 2);
+            }
+            // the random tick itself, 1 in 15: 600 goes make a miss practically impossible
+            for (int i = 0; i < 600 && level.getBlockState(pos).is(brick); i++) {
+                level.getBlockState(pos).randomTick(level, pos, level.random);
+            }
+            boolean cracked = level.getBlockState(pos).is(aged[1]);
+            level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), 2);
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+            h.assertTrue(cracked, brick + " never cracked under lava");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "obtainStrata")
     public static void mortarKnowsTheDeepslateLooseBlocks(GameTestHelper h) {
         for (String name : new String[] {"loose_cobbled_deepslate", "loose_cobbled_deepslate_slab", "loose_cobbled_deepslate_stairs",
                 "loose_deepslate_brick", "loose_deepslate_brick_slab", "loose_deepslate_brick_stairs"}) {
@@ -210,6 +267,19 @@ public class ObtainSourceGameTests {
             NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
             NightmareState.forceEnabled(null);
         }
+        h.succeed();
+    }
+
+    /** Owner, 2026-12-25: the Eye of Ender comes from the librarian, so no recipe (a Tinkers cast, for one) makes it. */
+    @GameTest(template = "empty", batch = "obtainEye")
+    public static void noRecipeMakesAnEyeOfEnder(GameTestHelper h) {
+        var access = h.getLevel().registryAccess();
+        var making = h.getLevel().getRecipeManager().getRecipes().stream()
+                .filter(r -> r.getResultItem(access).is(net.minecraft.world.item.Items.ENDER_EYE))
+                .map(r -> r.getId().toString()).toList();
+        h.assertTrue(making.isEmpty(), "recipes that make an Eye of Ender: " + making);
+        h.assertTrue(h.getLevel().getRecipeManager()
+                .byKey(new ResourceLocation("tconstruct", "smeltery/casting/ender/eye")).isEmpty(), "the Tinkers cast is back");
         h.succeed();
     }
 }

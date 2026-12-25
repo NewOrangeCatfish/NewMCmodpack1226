@@ -19,7 +19,7 @@ Walks from an empty inventory in a new world and reports items and stages nothin
 
 - The first tool is always reachable: pointy stick from leaves and sharp stone from stone, on the bare land.
 - With the four mods every milestone is reachable from the bare land, each at its intended stage.
-- The mod alone: the End, the Dragon and soulforged steel need chest loot (the librarian's first level-up takes an enchanted book, as in BTW).
+- The mod alone: every milestone is reachable from the bare land too (enchanted books now count, from the desert temple's table).
 - Energy Core Blueprint: **not** locked behind the Dragon. Tinkers steel (sky slimes, steel clusters) makes it reachable right after the Wither.
 
 ## Fixed
@@ -39,7 +39,7 @@ Walks from an empty inventory in a new world and reports items and stages nothin
 
 ## Open, owner decides
 
-1. **Tinkers casts an Eye of Ender** from molten ender, which skips the librarian chain. Pick: remove that cast.
+Nothing from the first two passes. The Tinkers Eye of Ender cast was removed (owner). Anvil scrap and natural stone dropping rough stone are another thread's work (owner said yes to both).
 
 ## Second pass: the 97 missing mod items (ran)
 
@@ -65,26 +65,37 @@ Fixed:
 | Nothing gave BTW's fresh pumpkin, so no pumpkin pie the BTW way | a vanilla pumpkin converts into one (stems still grow vanilla pumpkins) |
 | Mortar did nothing to loose cobbled deepslate or loose deepslate bricks | it sets them |
 
-Still missing:
-
-- `deep_strata_cracked_stone_bricks`, `deep_strata_mossy_stone_bricks`, `mossy_deepslate_bricks`: BTW gets these from structures deep underground that use the deep layer's bricks. Our structures do not.
-- `metal_fragment`: in BTW a vanilla anvil drops it instead of itself. Not changed (owner decides).
-- `nm_honey_ball`: needs Nightmare's Underworld.
-- `companion_slab`: only the BTW saw cuts it, and Create replaces that saw in the pack.
-
 The strata sets do **not** wait for the open question about mined stone turning into rough stone: chipping strata ores already leaves rough stone, which gives the stone pieces.
+
+## Third pass (ran)
+
+| Was | Now |
+| --- | --- |
+| No brewing stand except in villages and igloo basements; without it the librarian never sells an Eye of Ender | one in every witch hut, as BTW (huts already generated do not change) |
+| No cracked or mossy deep strata, deepslate or white stone bricks (the second pass wrongly said BTW has no way for the white ones) | stone bricks with nothing solid below turn mossy under water and cracked under lava, as BTW |
+| BTW's saw cuts a companion cube into slabs, and Create replaces that saw | a Create saw recipe in the pack |
+| Tinkers cast an Eye of Ender from molten ender | removed (owner); no recipe makes one, and a test holds that. Nightmare's eclipsed endermen still drop them, after the Dragon |
+
+Faults in the check itself, which hid sources that exist:
+
+- No drop that needs a player's kill was ever sampled (phantom membrane, trident, rabbit foot, Ice and Fire trophies).
+- Casting recipes that name their result by tag were dropped, so most Tinkers alloys looked unobtainable.
+- Slime island plants, entity tags and enchanted books were not modelled.
+- Eclipse drops were counted from the Nether on. The eclipse starts after the Dragon.
 
 ## Known gaps
 
-About 230 items (mod alone) and 830 (with the mods) are on the lists, and most are **not** proven bugs:
+About 220 items (mod alone) and 680 (with the mods) per mode are on the lists, and most are **not** proven bugs. Looked at for things a player needs:
 
-- Ice and Fire and Tinkers: many come from drops or block states made in code, which the check does not model yet.
-- Blocks that only exist placed or with silk touch, and vanilla items the pack leaves out (inferred).
-- Real gaps: the six above; steel ore blocks (silk touch only). Blood tools have no recipe by owner decision.
+- Vanilla: what is left is removed by BTW or the tech tree on purpose (vanilla tools including netherite, hoppers, TNT and hopper minecarts, dropper), needs silk touch or a sniffer, or is made by code the check does not model (scute, map, firework star, written book, dyed shulker boxes).
+- Mekanism: polonium, plutonium, antimatter and the whole QIO storage need Mekanism Generators, which the pack does not have. Adding it is the owner's call.
+- Create: what is left is made in the world (encased shafts and cogwheels, weathered copper, toolbox colours), creative only, or replaced (hand crank, wheat flour and dough by BTW's).
+- Tinkers: ancient tools (loot made in code), some slime grass blocks and seeds, compatibility metals for mods the pack lacks, and the foundry, which the pack keeps off.
+- Real gaps left: steel ore blocks (silk touch only), Nightmare's honey ball (Underworld not finished). Blood tools have no recipe by owner decision.
 - Not ported: Nightmare's priest also sells an enchanting table; its crucible recipes that melt blood gear back into refined diamond; its diamond gear recipes from refined diamond.
 
 ## Limits
 
 - It knows whether a route exists, not how long it takes. Counts, spawn rates and trade XP are not modelled. Villager levels are.
-- The stage of a Nightmare event drop is taken as "after the Nether" (inferred).
+- The stage of a blood moon drop is taken as "after the Nether" (inferred).
 - Nothing here was tried in a real client.

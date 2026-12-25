@@ -216,8 +216,8 @@ public final class BtcfConfig {
         s.push("mea");
         MEA_ENABLED = s.comment("Mobs Enhancement Addon rules (after M.E.A. by Pot_Tx, MIT): lower base health that rises with the Nether and Wither, tool reach, smarter creepers, skeletons, spiders, ghasts, silverfish and magma cubes. Off by default.")
                 .define("enabled", false);
-        MEA_DRIED_CRYSTALS = s.comment("M.E.A.'s End crystals (needs mea.enabled): a hit crystal explodes but stays, dried, and the attacker is struck by lightning. A dried crystal heals no dragon until a healthy one within 32 blocks has charged it for 32 seconds. Changes the dragon fight. Off by default.")
-                .define("dried-crystals", false);
+        MEA_DRIED_CRYSTALS = s.comment("M.E.A.'s End crystals (needs mea.enabled): a hit crystal explodes but stays, dried, and the attacker is struck by lightning. A dried crystal heals no dragon until a healthy one within 32 blocks has charged it for 32 seconds. Changes the dragon fight. On by default.")
+                .define("dried-crystals", true);
         s.pop();
         s.push("endfight");
         ENDFIGHT_ELEMENTAL_ENABLED = s.comment("Elemental Trial (docs/END_FIGHT.md): before the Ender Dragon, the fire, ice and lightning dragons of Ice and Fire must be killed. Needs Ice and Fire; without it the vanilla dragon spawns as usual. Off by default.")
@@ -299,7 +299,7 @@ public final class BtcfConfig {
     public static boolean nightmarePerfectStart() { return read(NIGHTMARE_PERFECT_START, () -> false); }
     public static boolean nightmareDarkStormyNight() { return read(NIGHTMARE_DARK_STORMY_NIGHT, () -> false); }
     public static boolean meaEnabled() { return read(MEA_ENABLED, () -> false); }
-    public static boolean meaDriedCrystals() { return read(MEA_DRIED_CRYSTALS, () -> false); }
+    public static boolean meaDriedCrystals() { return read(MEA_DRIED_CRYSTALS, () -> true); }
     public static boolean nightmareFastVillagers() { return read(NIGHTMARE_FAST_VILLAGERS, () -> true); }
     public static boolean nightmareBuffedSquids() { return read(NIGHTMARE_BUFFED_SQUIDS, () -> false); }
     public static boolean nightmareMagicMonsters() { return read(NIGHTMARE_MAGIC_MONSTERS, () -> false); }
