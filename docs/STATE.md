@@ -1,6 +1,6 @@
 # STATE
 
-Current state only. Last updated 2026-12-25 (final docs pass of the finish-everything order). History lives in `docs/STATE_LOG.md`. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
+Current state only. Last updated 2026-12-25 (second docs pass, after PR 340). History lives in `docs/STATE_LOG.md`. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
 
 ## What this is
 
@@ -8,20 +8,21 @@ Current state only. Last updated 2026-12-25 (final docs pass of the finish-every
 
 ## Branches and rules in force
 
-- `dev` is the integration branch. `main` stays at the old start state until the one-time `dev` to `main` merge of the 2026-12-25 finish order (item 8); after that, only after a playtest passes or when the owner says so. Only the coordinator merges `main`.
+- `dev` is the integration branch. `main` got the one-time merge of the 2026-12-25 finish order (PR 313, `9adc1278`); from now on it moves only after a playtest passes or when the owner says so. Only the coordinator merges `main`.
 - The repo is **public** (since 2026-12-19; it stays public). Rules: `CLAUDE.md` (agents) and `docs/DECISIONS.md` Decision 6 (owner decisions after day 1).
 - Threads branch from `dev`, merge into `dev` after build + GameTests + the `--check` tools pass, keep pushes few and big. Playtest zips only when the owner asks.
 - Never: releases, Modrinth or CurseForge uploads, force-push, branch deletes, accepting the Minecraft EULA, other repos, contacting anyone, committing Minecraft, BTW or other mods' jars, Mojang assets or decompiled code.
 
 ## Where the code stands (ran unless noted)
 
-- Tests on `dev`: `./gradlew build` 608 JUnit, `tools/run_gametests.sh` 1177 GameTests, four `--check` tools, all green.
+- Tests on `dev`: `./gradlew build` @JUNIT@ JUnit, `tools/run_gametests.sh` @GAMETESTS@ GameTests, the `--check` tools, all green.
 - CI (`.github/workflows/build.yml`) runs on `dev`, `main`, `claude/**` and pull requests: `--check` tools, build, GameTests, then starts a real client with the built jar up to the title screen.
-- Real mods: `REAL_MODS=all` (or `create`, `tinkers`, `mekanism`, `iaf`) loads Create 6.0.8, Mekanism, Tinkers' Construct and Ice and Fire CE 1.2.7 next to our mod in the headless server (`docs/threads/real-mods.md`). CI runs our mod alone.
+- Real mods: `REAL_MODS=all` (or `create`, `tinkers`, `mekanism`, `iaf`) loads Create 6.0.8, Mekanism (with Generators), Tinkers' Construct and Ice and Fire CE 1.2.7 next to our mod in the headless server (`docs/threads/real-mods.md`). CI runs our mod alone.
 - A production-style client (built jar, Forge 47.4.29, Linux virtual screen) reached a new world alone and with all four mods plus JEI (`docs/threads/client-look.md`, at dev `63f7c782`).
 - Obtainability: `tools/check_obtainable.py` walks from an empty inventory and fails a full test run when a stage or an item loses its source (`docs/threads/obtainable.md`).
-- Feature audit (`python3 -I tools/audit_features.py --check`): 2447 rows: 1930 done, 47 needs-playtest (looks and screens; `docs/PLAYTEST_CHECKS.md` also lists the Nightmare ones), 408 ported-differently, 62 skip, 0 wip, 0 missing. See `docs/GAPS.md`.
-- Nightmare and M.E.A. (`docs/features/nightmare.tsv`, 130 rows): 113 done, 13 needs-playtest, 3 wip (nm013, nm084, nm116), 1 skip, 0 missing.
+- Feature audit (`python3 -I tools/audit_features.py --check`): 2447 rows: 1930 done, 47 needs-playtest (looks and screens; `docs/PLAYTEST_CHECKS.md` also lists the Nightmare ones), 408 ported-differently, 62 skip, 0 wip, 0 missing. See `docs/GAPS.md`. With Nightmare's table: 2577 rows, 2043 done, 62 needs-playtest, 408 ported-differently, 63 skip, 1 wip, 0 missing.
+- Nightmare and M.E.A. (`docs/features/nightmare.tsv`, 130 rows): 113 done, 15 needs-playtest, 1 wip (nm116), 1 skip, 0 missing.
+- Beyond the tables, since PR 313: Nightmare's unreleased Underworld (dimension, biomes, structures, mobs, Void Squid, Awakened Wither, ores, sanity; `docs/threads/underworld.md`; only with Nightmare on, not played), BTW's abandoned structures and village fields, zombie villages, dragon bone blades, Create stress on BTW machines, Mekanism Generators, seared bricks in the brick oven.
 - Advancements: 150 BTW achievements in 5 tabs, 109 Nightmare advancements (`btcf_nightmare`), tech tree tab entries.
 - Not played by a person since the owner's test of 2026-12-20. Feel, sounds, multiplayer, Windows installer and most looks are unchecked (unknown).
 
@@ -37,18 +38,21 @@ Current state only. Last updated 2026-12-25 (final docs pass of the finish-every
 
 - Names: mod "Better Than Catfish", id `btcf`. Licence MIT, BTW CE assets reused with credit.
 - Strata: stone, vanilla deepslate, custom third block. Hand-dug clay = 1 clay + 4 dirt piles. Speed-ups over BTW are on purpose (growth, furnace, trades, brick).
-- Tech tree: Tinkers start to finish, no vanilla tools; Create replaces the BTW saw, mill, hopper, turntable and pulley power; Mekanism after the Wither; Ice and Fire dragons only after the Ender Dragon dies. Changes to tech tree balance or gates need the owner's OK; fixing something broken does not.
+- Tech tree: Tinkers start to finish, no vanilla tools; with Create the BTW saw and mill stone recipes are off, and Create shafts drive BTW machines, which use Create's stress; Mekanism after the Wither, with Generators and the easy generators off; Ice and Fire dragons only after the Ender Dragon dies; an iron pickaxe before the Nether through the Tinkers melter. Changes to tech tree balance or gates need the owner's OK; fixing something broken does not.
 - Nightmare Mode and M.E.A. are both in scope and ship on in the pack (mod defaults stay off). Twins boss dropped. Glitch Creeper never kicks. M.E.A.: MIT per its `fabric.mod.json`, no LICENSE file, source read after the owner's OK, new code. The owner asked Pot_Tx for permission (GitHub issue, 2026-12-25); no public release of the pack until they answer.
 - Playtest zips are built only when the owner asks. The owner cannot download `.jar` from chat; zips only.
 
 ## Finish-everything order (owner, 2026-12-25)
 
-Items 1 to 6 are done (real mods, Nightmare and M.E.A. rows, Nightmare-only recipes, flaky tests and CI, bug hunt, docs). Item 7 (public history check) found no secrets or mod jars; copied Mojang textures and sounds were removed from `dev`, and git history was not rewritten. Item 8 (`dev` to `main`) and item 9 (playtest zip and change list) follow.
+All nine items are done: real mods, Nightmare and M.E.A. rows, Nightmare-only recipes, flaky tests and CI, bug hunt, docs, public history check, `dev` to `main`, and the playtest zip from that merge (`9adc1278`). Everything after that commit is on `dev` only and is in no zip.
 
 ## Open
 
-- Waiting on the owner (current default in brackets): M.E.A. dried End crystals (off); beds in the End as in Nightmare (no); zombie villager golden apple cure besides the soul urn (keep); invisible shadow blazes and splitting eclipsed slimes (keep); remove Tinkers' Eye of Ender cast (remove, not done: tech tree change); natural stone drops BTW rough stone, not only ores (after the next playtest); abandoned structures near spawn (later); hunger numbers where the wiki and the BTW CE source differ (source).
-- Not ported: the `wip` rows of `nightmare.tsv`; Nightmare's Underworld (honey ball); the gaps in `docs/threads/obtainable.md`; vessel XP texture, fat player model and armor, modern bat model (`docs/GAPS.md`).
+- Planned, needs the owner's clicks: a cleaned copy of the repo in a new public repository, this one made private (old Mojang files stay in this history).
+- Waiting on the owner (default in brackets): Create's saw also cutting stone (keep).
+- First picks nobody has played: stress impacts, dragon blade stats, trial dragon XP.
+- Not ported: nm116 (`nightmare.tsv`); Underworld titanium and tungsten gear (the source cannot make it either), its advancements and fear meter; the honey ball; the gaps in `docs/threads/obtainable.md`; vessel XP texture, fat player model and armor, modern bat model (`docs/GAPS.md`).
+- Stress test (long run with all four mods): its lag fixes are in a separate PR.
 
 ## Toolchain (verified in the cloud workspace)
 

@@ -2,7 +2,7 @@
 
 Better Than Wolves, re-made natively for **Minecraft 1.20.1 Forge** as new code, so ordinary 1.20.1 mods run next to it. No compatibility bridge or shim. Fabric comes later.
 
-Status: M1 to M7 are ported, with Nightmare Mode and M.E.A. rules. On `dev` (2026-12-25): 608 JUnit tests and 1177 headless GameTests pass, and a real client starts with the built jar. The owner played two early test builds; most of what came after has not been played by a person. See `docs/STATE.md` for the current state and `docs/FEATURES.md` for the plan.
+Status: M1 to M7 are ported, with Nightmare Mode and M.E.A. rules. On `dev` (2026-12-25): @JUNIT@ JUnit tests and @GAMETESTS@ headless GameTests pass, and a real client starts with the built jar. The owner played two early test builds; most of what came after has not been played by a person. See `docs/STATE.md` for the current state and `docs/FEATURES.md` for the plan.
 
 ## What works now
 
@@ -10,8 +10,8 @@ Status: M1 to M7 are ported, with Nightmare Mode and M.E.A. rules. On `dev` (202
 | --- | --- |
 | Skeleton, build, CI | Forge 1.20.1-47.4.29. GitHub Actions runs the checks, the build, the GameTests and a client start on `dev` |
 | BTW systems (M1 to M7) | Player rules, blocks and items, recipes, power, machines, cooking, mobs and villagers, worldgen, End game, extras and client polish. Feature audit: 1930 done, 47 need eyes on a screen, 408 ported differently, 62 skipped (`docs/GAPS.md`) |
-| Nightmare Mode and M.E.A. | 113 rules done, 13 waiting for a playtest, 3 partial, 1 skipped (`docs/features/nightmare.tsv`). Switches under `nightmare.*` and `mea.*` |
-| Mod pack parts | Optional Tinkers' Construct, Create, Mekanism and Ice and Fire CE integration, loaded together in headless tests (`docs/MODPACK_TECH_TREE.md`); never bundled |
+| Nightmare Mode and M.E.A. | 113 rules done, 15 waiting for a playtest, 1 partial, 1 skipped (`docs/features/nightmare.tsv`), plus Nightmare's unreleased Underworld. Switches under `nightmare.*` and `mea.*` |
+| Mod pack parts | Optional Tinkers' Construct, Create, Mekanism (with Generators) and Ice and Fire CE integration, loaded together in headless tests (`docs/MODPACK_TECH_TREE.md`); never bundled |
 | Achievements | 150 BTW achievements in 5 tabs as 1.20.1 advancements, 109 Nightmare advancements |
 | Config | The 14 BTW options (general, client, server) as Forge config files, plus our own switches |
 | Server pack | `tools/build_server_pack.sh` builds a zip with install and start scripts (not tested on a running server, which needs the EULA) |

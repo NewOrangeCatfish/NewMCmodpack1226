@@ -97,7 +97,7 @@ Read from BTW CE 3.1.1 (CC BY 4.0), decompiled `FoodItem`, `HungerManager`, `Cak
 
 These replace the day 1 rules in `docs/CODE_PROJECT_SETUP.md` ("never merge", "draft PRs only", "never make the repo public", "no textures or sounds"). Sources are the owner's chat messages, recorded in project memory. (read)
 
-1. **Repo is public** (owner, 2026-12-19) and stays public. Actions are free again. Nothing private goes into it. No releases, no Modrinth or CurseForge uploads, no contacting anyone.
+1. **Repo is public** (owner, 2026-12-19) and stays public (see Decision 7, item 19, for the planned cleaned copy). Actions are free again. Nothing private goes into it. No releases, no Modrinth or CurseForge uploads, no contacting anyone.
 2. **Merging** (owner, 2026-12-19 to 2026-12-20): threads merge into `dev` freely after build, GameTests and the `--check` tools pass; keep pushes few and big. `dev` is for everyone. The coordinator decides when `dev` goes to `main`: after a playtest passes, and once on 2026-12-25 (a single approval, items 1 to 7 green first). Playtest fixes then go onto `dev` again. Never force-push, never delete branches, never rewrite history.
 3. **Playtest zips** only when the owner asks (owner, 2026-12-20). The 2026-12-25 finish order asks for exactly one, from the `dev` to `main` merge commit, with Nightmare on and a change list since the last zip the owner played. Zips only, because the owner cannot download `.jar` from chat.
 4. **Assets**: BTW CE art, textures and sounds may be reused with credit (CC BY 4.0, `CREDITS.md`, `docs/assets-register.tsv`). Own art is fine. Minecraft and Mojang files, BTW jars and other mods' jars are never committed.
@@ -110,3 +110,36 @@ These replace the day 1 rules in `docs/CODE_PROJECT_SETUP.md` ("never merge", "d
 11. **Flaky tests** (owner, 2026-12-25) are fixed at the cause, not with reruns.
 12. **Upstream sources** (owner, 2026-12-25): reading the BTW CE, Nightmare Mode and M.E.A. sources is fine.
 13. **Privacy** (owner, 2026-12-25): private notes, names, email addresses and personal details never go in the public repo. The public GitHub name and the credits stay.
+
+## Decision 7: owner answers of 2026-12-25 (after the first merge to `main`)
+
+The owner answered the question lists in chat. Where an answer changed later the same day, the later one is given. (read)
+
+**Feel and difficulty**
+1. Hand digging stays very slow, as in BTW.
+2. Hunger costs follow BTW CE 3.1.1, and Nightmare Mode's costs while Nightmare is on.
+3. Natural stone drops BTW rough stone.
+4. Broken anvils drop metal scrap, as in BTW. Falling anvils stay as in vanilla but take more damage.
+5. The golden apple no longer cures zombie villagers. Only the soul urn does.
+6. Villages start with zombie villagers, as in BTW.
+7. Early hemp stays behind iron (no new hoe).
+
+**Nightmare Mode and M.E.A.**
+8. M.E.A.'s dried End crystals are on.
+9. With Nightmare on, a bed in the End can be slept in.
+10. Invisible shadow blazes and splitting slimes stay. Blaze health follows Nightmare (16 up to 46). Nightmare's stronger skeleton arrows are on.
+11. The Merchant's odd trades are in, as one potion and as buckets. Blood Bones come from the Merchant only.
+12. Nightmare Mode's unreleased Underworld is ported, with credit (`CREDITS.md`, `docs/threads/underworld.md`).
+
+**Tech tree (the owner's OK for gate and balance changes)**
+13. No Eye of Ender cast in Tinkers.
+14. Dragon weapons: new dragon bone blades, optional. Charges come from our own storm block and Mekanism's chamber. Spark is strong against the Ender Dragon.
+15. Create: BTW machines use Create stress (they no longer run free). The stone hand crank costs as much hunger as the BTW crank.
+16. Mekanism Generators is in the pack, with the easy generators off.
+17. An iron pickaxe must be possible before the Nether through the Tinkers melter: seared bricks cook in the brick oven, singly or as a block of 4. The big smeltery stays after the Nether.
+18. The three trial dragons of the End fight give XP and an advancement. (Trial chambers are not in 1.20.1, so there is nothing to do for them.)
+
+**Repository**
+19. Old Mojang files in the git history: the owner chose a cleaned copy in a new public repository, with this one made private before the pack is shown to others. Not done yet. History here is not rewritten.
+
+Open: Create's saw also cuts stone, which BTW's cannot (kept until the owner says otherwise). The XP amount and the blade and stress numbers are first picks. The older defaults not named above (fat indicator, Horde and NITE modes) stay.
