@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "NBN",
+    "NHN"
+  ],
+  "key": {
+    "N": {
+      "item": "btcf:loose_nether_brick"
+    },
+    "B": {
+      "item": "minecraft:blaze_powder"
+    },
+    "H": {
+      "item": "btcf:hellfire_block"
+    }
+  },
+  "result": {
+    "item": "btcf:nm_hellforge"
+  }
+}

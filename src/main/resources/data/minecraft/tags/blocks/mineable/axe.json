@@ -97,6 +97,8 @@
     "btcf:dark_oak_stump",
     "btcf:mangrove_stump",
     "btcf:cherry_stump",
-    "#btcf:mineable_extra/axe"
+    "#btcf:mineable_extra/axe",
+    "btcf:nm_blood_chest",
+    "btcf:nm_steel_locker"
   ]
 }

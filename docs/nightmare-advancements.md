@@ -2,25 +2,10 @@
 
 109 advancements in namespace `btcf_nightmare`, hung under the BTW tab roots. Names and descriptions from Nightmare Mode 1.1.6 (MIT).
 
-- Fired by code now (36): `morning_second_day`, `craft_oven_fast`, `kill_animal`, `gluttony`, `eat_raw_food`, `snowball_mob`, `snowball_mob_kill`, `kill_wither_strata_3`, `mine_lava_pillow`, `greed`, `iron_zombie`, `kill_wandering_trader`, `hardmode`, `first_bloodmoon`, `shadow_jump_scare`, `kill_terrence`, `equip_blood_armor`, `sloth`, `mine_steel`, `wither_bloodmoon`, `wrath`, `lust`, `pride`, `first_eclipse`, `nightmare_merchant`, `kill_eclipse_animal`, `ride_chicken`, `eclipse_cow_knockback`, `nightmare_merchant_level_2`, `eclipse_enderman`, `nightmare_merchant_level_3`, `nightmare_merchant_level_4`, `nightmare_merchant_level_5`, `beacon_all`, `sinner`, `survive_hell`
-- Unlocked by an item or a kill now: 57
-- Waiting for a hook (16), event `nm_<id>`: the feature or the event is not ported yet.
+- Fired by code now (43): `morning_second_day`, `craft_oven_fast`, `kill_animal`, `gluttony`, `make_sky_base`, `eat_raw_food`, `snowball_mob`, `snowball_mob_kill`, `kill_wither_strata_3`, `mine_lava_pillow`, `greed`, `iron_zombie`, `kill_wandering_trader`, `hardmode`, `first_bloodmoon`, `shadow_jump_scare`, `kill_terrence`, `sleep_nether`, `equip_blood_armor`, `sloth`, `alchemy_dust`, `ancient_sand`, `mine_steel`, `wither_bloodmoon`, `wrath`, `lust`, `dung_apple`, `pride`, `first_eclipse`, `nightmare_merchant`, `kill_eclipse_animal`, `ride_chicken`, `eclipse_cow_knockback`, `nightmare_merchant_level_2`, `eclipse_enderman`, `nightmare_merchant_level_3`, `nightmare_merchant_level_4`, `nightmare_merchant_level_5`, `high_damage_arrow`, `high_pierce_arrow`, `beacon_all`, `sinner`, `survive_hell`
+- Unlocked by an item or a kill now: 65
+- Waiting for a hook (1), event `nm_<id>`: the feature or the event is not ported yet.
 
 | Id | Event |
 |---|---|
 | `hit_burning_skeleton` | `nm_hit_burning_skeleton` |
-| `make_sky_base` | `nm_make_sky_base` |
-| `craft_stone_ladder` | `nm_craft_stone_ladder` |
-| `craft_iron_ladder` | `nm_craft_iron_ladder` |
-| `blood_chest` | `nm_blood_chest` |
-| `sleep_nether` | `nm_sleep_nether` |
-| `craft_hellforge` | `nm_craft_hellforge` |
-| `craft_iron_rod` | `nm_craft_iron_rod` |
-| `alchemy_dust` | `nm_alchemy_dust` |
-| `ancient_sand` | `nm_ancient_sand` |
-| `craft_steel_locker` | `nm_craft_steel_locker` |
-| `dung_apple` | `nm_dung_apple` |
-| `eclipse_bow` | `nm_eclipse_bow` |
-| `high_damage_arrow` | `nm_high_damage_arrow` |
-| `high_pierce_arrow` | `nm_high_pierce_arrow` |
-| `rifle_rpg` | `nm_rifle_rpg` |

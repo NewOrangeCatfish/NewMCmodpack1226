@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "btcf:nm_steel_bunch"
+    }
+  ],
+  "result": {
+    "item": "btcf:steel_nugget",
+    "count": 4
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/ladder",
+  "textures": {
+    "texture": "btcf:block/nm_stone_ladder",
+    "particle": "btcf:block/nm_stone_ladder"
+  },
+  "render_type": "minecraft:cutout"
+}

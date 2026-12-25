@@ -68,6 +68,8 @@ public final class NightmareItems {
     public static final RegistryObject<Item> CREEPER_CHOP = ITEMS.register("nm_creeper_chop", () -> food(6, 0.25F, false));
     public static final RegistryObject<Item> BLOOD_MILK = ITEMS.register("nm_blood_milk",
             () -> new net.minecraft.world.item.MilkBucketItem(new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
+    public static final RegistryObject<Item> ECLIPSE_BOW = ITEMS.register("nm_eclipse_bow",
+            () -> new EclipseBowItem(new Item.Properties().durability(EclipseBowItem.ECLIPSE_DURABILITY)));
     public static final RegistryObject<Item> MAGIC_ARROW = ITEMS.register("nm_magic_arrow", () -> new MagicArrowItem(new Item.Properties()));
 
     private static Item food(int nutrition, float saturation, boolean meat) {
@@ -83,6 +85,18 @@ public final class NightmareItems {
     public static final RegistryObject<Item> CRIMSON_BOTTLE = ITEMS.register("nm_crimson_bottle", () -> new CrimsonBottleItem(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
     public static final RegistryObject<Item> KNITTING_NEEDLES = ITEMS.register("nm_knitting_needles", () -> new KnittingNeedlesItem(new Item.Properties()));
     public static final RegistryObject<Item> BLOOD_STAR = ITEMS.register("nm_star_of_the_blood_god", () -> new Item(new Item.Properties().fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)));
+
+    public static final RegistryObject<Item> IRON_FISHING_ROD = ITEMS.register("nm_iron_fishing_rod",
+            () -> new IronFishingRodItem(new Item.Properties().durability(250)));
+    /** Eating it does what the food table says (data/food.json): 6 points and a second of poison that never ticks. */
+    public static final RegistryObject<Item> DUNG_APPLE = ITEMS.register("nm_dung_apple", () -> new Item(new Item.Properties()
+            .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationMod(0.25F).build())));
+    public static final RegistryObject<Item> ALCHEMY_POWDER = ITEMS.register("nm_alchemy_powder", () -> new LocatorItem(
+            net.minecraft.world.level.levelgen.structure.BuiltinStructures.SWAMP_HUT, "nm_alchemy_dust", new Item.Properties()));
+    public static final RegistryObject<Item> ANCIENT_SAND = ITEMS.register("nm_ancient_sand", () -> new LocatorItem(
+            net.minecraft.world.level.levelgen.structure.BuiltinStructures.DESERT_PYRAMID, "nm_ancient_sand", new Item.Properties()));
+    public static final RegistryObject<Item> RIFLE = ITEMS.register("nm_rifle", () -> new RifleItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> ROCKET_LAUNCHER = ITEMS.register("nm_rpg", () -> new RocketLauncherItem(new Item.Properties().stacksTo(1)));
 
     /** Blood tools (Nightmare Mode: emerald class, 1200 uses; diamond-class speed and damage here). */
     public static final Tier BLOOD_TIER = new Tier() {
@@ -133,13 +147,20 @@ public final class NightmareItems {
             event.accept(BLOOD_LEGGINGS);
             event.accept(BLOOD_BOOTS);
             event.accept(BANDAGE);
+            event.accept(RIFLE);
+            event.accept(ROCKET_LAUNCHER);
             event.accept(MAGIC_ARROW);
+            event.accept(ECLIPSE_BOW);
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(KNITTING_NEEDLES);
+            event.accept(IRON_FISHING_ROD);
+            event.accept(ALCHEMY_POWDER);
+            event.accept(ANCIENT_SAND);
         }
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(CRIMSON_BOTTLE);
+            event.accept(DUNG_APPLE);
             event.accept(CALAMARI);
             event.accept(CALAMARI_ROAST);
             event.accept(FRIED_CALAMARI);

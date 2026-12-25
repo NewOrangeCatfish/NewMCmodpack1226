@@ -2,7 +2,7 @@
   "parent": "btcf:automation/traded_with_farmer",
   "display": {
     "icon": {
-      "item": "minecraft:apple"
+      "item": "btcf:nm_dung_apple"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.automation.dung_apple.title"

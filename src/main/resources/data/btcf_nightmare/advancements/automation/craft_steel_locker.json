@@ -2,7 +2,7 @@
   "parent": "btcf_nightmare:automation/mine_steel",
   "display": {
     "icon": {
-      "item": "minecraft:iron_block"
+      "item": "btcf:nm_steel_locker"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.automation.craft_steel_locker.title"
@@ -17,9 +17,11 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "btcf:event",
+      "trigger": "btcf:item_obtained",
       "conditions": {
-        "event": "nm_craft_steel_locker",
+        "items": [
+          "btcf:nm_steel_locker"
+        ],
         "requires": [
           "btcf_nightmare:automation/mine_steel"
         ]

@@ -81,3 +81,24 @@ Never seen on a real client (needs playtest): potion particles, cobweb camera lo
 
 ## Question for the owner
 1. M.E.A. dried End crystals (nm114) are built but switched off, because they change your End fight. a) Leave them off. b) Turn them on in the pack config (`[mea] dried-crystals = true` in `tools/modpack/btcf-server.toml`). Recommendation: a) until you have played the End fight once without them.
+
+## Items that were left (PR 295)
+Built: stone and iron ladders, iron fishing rod, dung apple, alchemy powder and ancient sand locators, rifle and rocket
+launcher, sky base achievement, beds in the Nether, Blood Chest, Steel Locker, Steel Bunch, Ender Chest recipe, Hellforge,
+Eclipse Bow with its two arrow achievements. Only `hit_burning_skeleton` still waits for a hook.
+
+Evidence: (ran) `NightmareGearGameTests`, `NightmareStorageGameTests`, client start with the built jar; screenshots of the
+blocks, the locker screen and the rod's cast on a dev client. (unknown) the bow's draw animation, locator dust in flight,
+guns in play.
+
+Choices that differ from the source, or are inferred:
+- Heat times and fuel are halved, so the Hellforge holds 66000 ticks (netherrack 1600, nethercoal 5000, ground 200).
+- Hellforge: fuel pulled from below counts once (the source adds the whole stack's worth and takes one item).
+- Locators search a radius of 7 structure regions (inferred; the source searches 196 chunks) and show only the nearest.
+- Beds work in the Nether only; the End keeps the game's rule. Endless daytime sleeping is not ported.
+- The Hellforge does not show the item being smelted. The chests have no lid animation.
+- Not ported: the merchant's rifle trade (the millstone route is in), the Blood Chest floating in water.
+
+## More questions for the owner
+2. Should beds also work in the End, as in Nightmare Mode? a) No, keep the End as it is. b) Yes. Recommendation: a), so
+   beds can still be used as bombs in the End fight.

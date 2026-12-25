@@ -493,6 +493,15 @@ src/main/resources/assets/btcf/textures/item/mattock.png	MIT (own drawing, tools
 src/main/resources/assets/btcf/textures/block/nm_steel_ore.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/steel_ore.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/block/nm_deepslate_steel_ore.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/steel_ore_strata_2.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/block/nm_deep_strata_steel_ore.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/steel_ore_strata_3.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/item/nm_alchemy_powder.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmWitchDust.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/item/nm_ancient_sand.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmTempleDust.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/item/nm_rifle.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmRifle.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/item/nm_rpg.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmRPG.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/block/nm_stone_ladder.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
+src/main/resources/assets/btcf/textures/block/nm_iron_ladder.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
+src/main/resources/assets/btcf/textures/item/nm_iron_fishing_rod.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
+src/main/resources/assets/btcf/textures/item/nm_iron_fishing_rod_cast.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
+src/main/resources/assets/btcf/textures/item/nm_dung_apple.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
 src/main/resources/assets/btcf/textures/item/nm_calamari.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmCalamari.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/item/nm_calamari_roast.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmCalamariRoast.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/item/nm_fried_calamari.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmFriedCalamari.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
@@ -501,3 +510,16 @@ src/main/resources/assets/btcf/textures/item/nm_blood_milk.png	MIT (Nightmare Mo
 src/main/resources/assets/btcf/textures/item/nm_magic_arrow.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmMagicArrow.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/block/steel_detector_rail_powered.png	CC BY 4.0	assets/btw/textures/blocks/steel_detector_rail_powered.png	none (file copied, folder renamed)
 src/main/resources/assets/btcf/textures/block/wooden_detector_rail_powered.png	CC BY 4.0	assets/btw/textures/blocks/wooden_detector_rail_powered.png	none (file copied, folder renamed)
+src/main/resources/assets/btcf/textures/item/nm_eclipse_bow.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmEclipseBow_standby.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/item/nm_eclipse_bow_pulling_0.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmEclipseBow_pulling_0.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/item/nm_eclipse_bow_pulling_1.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmEclipseBow_pulling_1.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/item/nm_eclipse_bow_pulling_2.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmEclipseBow_pulling_2.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/block/nm_blood_chest_top.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
+src/main/resources/assets/btcf/textures/block/nm_blood_chest_side.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
+src/main/resources/assets/btcf/textures/block/nm_blood_chest_front.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
+src/main/resources/assets/btcf/textures/block/nm_steel_locker_top.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
+src/main/resources/assets/btcf/textures/block/nm_steel_locker_side.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
+src/main/resources/assets/btcf/textures/block/nm_steel_locker_front.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
+src/main/resources/assets/btcf/textures/block/nm_hellforge_side.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
+src/main/resources/assets/btcf/textures/block/nm_hellforge_front.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
+src/main/resources/assets/btcf/textures/block/nm_hellforge_front_lit.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us

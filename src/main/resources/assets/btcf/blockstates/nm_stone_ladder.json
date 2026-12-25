@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "btcf:block/nm_stone_ladder"
+    },
+    "facing=east": {
+      "model": "btcf:block/nm_stone_ladder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "btcf:block/nm_stone_ladder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "btcf:block/nm_stone_ladder",
+      "y": 270
+    }
+  }
+}
