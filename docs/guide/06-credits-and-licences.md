@@ -12,7 +12,7 @@ The credit line to use in a pack page, mod metadata and in-game credits:
 | Better Than Wolves Community Edition 3.1.1 | BTW Community team | CC BY 4.0 | Specification (names, numbers, rules, recipes, extracted into `data/*.json`) and reused art, textures, sounds (listed in `CREDITS.md`, with changes) |
 | Master Of Time 1.6.0 | Dravigen | CC BY 4.0 | Source read (2026-12-20); the `/tick` world speed command and its keys re-written for 1.20.1, no copied code. Credited in `CREDITS.md` |
 | Nightmare Mode 1.1.6 | elmi2305 (inspired by M.E.A. by Pot_Tx and BTW CE Hostile Difficulty by Arminias) | MIT since 1.1.4 (CC0 before) | Source read; rules and numbers re-written for 1.20.1, no copied code. Credited in `CREDITS.md` ("Other") |
-| M.E.A., Mobs Enhancement Addon 0.3.1 | Pot_Tx | **none found** | Public feature list used as ideas only; no source read, no assets |
+| M.E.A., Mobs Enhancement Addon 0.3.1 | Pot_Tx | MIT as declared in its `fabric.mod.json`; no LICENSE file | Source read (2026-12-19, after the owner's OK); rules and numbers re-written for 1.20.1, no copied code or assets. Permission asked (GitHub issue, 2026-12-25); no public release of the pack until Pot_Tx answers |
 | Better Than Catfish code and data | the project | MIT (`LICENSE`) | New code written from the ideas, not translated (Decision 2) |
 | Minecraft | Mojang / Microsoft | the Minecraft EULA | No jars, textures or sounds are stored. BTW CE's jar carried copies; they were replaced on 2026-12-25 by references to the vanilla files, with a hash test that keeps them out. The EULA is never accepted by automation |
 | JEI | mezz | | Optional compile-only dependency, not bundled |

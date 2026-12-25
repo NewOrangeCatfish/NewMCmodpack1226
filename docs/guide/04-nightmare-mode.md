@@ -2,7 +2,7 @@
 
 Tags: (ran) (read) (inferred) (unknown). Status: **first two slices only.** The full rule list (118 rows) is in `docs/features/nightmare.tsv` and `docs/NIGHTMARE.md`.
 
-Nightmare Mode is a BTW CE add-on by elmi2305 (MIT). We read its source with the owner's approval and wrote new code for 1.20.1; no code is copied. M.E.A. (Mobs Enhancement Addon by Pot_Tx) has **no licence**, so none of its source was read and none of its assets are used; only its public feature list is used as ideas. (read: `docs/NIGHTMARE.md`, `CREDITS.md`)
+Nightmare Mode is a BTW CE add-on by elmi2305 (MIT). We read its source with the owner's approval and wrote new code for 1.20.1; no code is copied. M.E.A. (Mobs Enhancement Addon by Pot_Tx) declares MIT in its `fabric.mod.json` and has no LICENSE file. We read its source after the owner's OK and wrote new code; no M.E.A. code or assets are copied. The owner has asked Pot_Tx for permission, and the pack gets no public release until they answer. (read: `docs/NIGHTMARE.md`, `CREDITS.md`)
 
 ## How to switch it on
 
