@@ -123,9 +123,14 @@ def main():
         import gen_own_art
         own = {"src/main/resources/assets/btcf/textures/" + k for k in gen_own_art.own_files()}
         lines = open(REG, encoding="utf8").read().split("\n")
-        keep = [l for l in lines if l.startswith("path_in_repo") or not l.strip()
-                or (l.split("\t", 1)[0] not in own and os.path.exists(os.path.join(ROOT, l.split("\t", 1)[0])))]
-        keep += ["%s\tMIT (own drawing, tools/gen_own_art.py)\tnone (drawn here; replaces a BTW CE edit of a Mojang texture)\tn/a" % o for o in sorted(own)]
+        keep = [l for l in lines if l.startswith("path_in_repo")
+                or (l.strip() and l.split("\t", 1)[0] not in own and os.path.exists(os.path.join(ROOT, l.split("\t", 1)[0])))]
+        for o in sorted(own):
+            if o.endswith("gui/pulley.png"):
+                why = "the pulley screen, BTW CE's layout"
+            else:
+                why = "replaces a %s edit of a Mojang texture" % ("Nightmare Mode" if "/nm_" in o else "BTW CE")
+            keep.append("%s\tMIT (own drawing, tools/gen_own_art.py)\tnone (drawn here; %s)\tn/a" % (o, why))
         open(REG, "w", encoding="utf8", newline="\n").write("\n".join(keep).rstrip("\n") + "\n")
     if check:
         print("vanilla_refs CHECK", "OK" if not problems else "MISMATCH")

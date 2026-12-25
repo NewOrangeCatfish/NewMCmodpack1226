@@ -16,7 +16,7 @@ Facts from the docs (read, not run):
 
 Name: `NewMCmodpack1218`
 
-Context: add only `NewOrangeCatfish/NewMCmodpack1218`.
+Context: add only `NewOrangeCatfish/NewMCmodpack1226`.
 
 Goal line:
 ```
@@ -65,7 +65,7 @@ EOF
 ## 3. Project settings > Instructions
 
 ```
-Repo: NewOrangeCatfish/NewMCmodpack1218 only. Never touch any other repo or folder.
+Repo: NewOrangeCatfish/NewMCmodpack1226 only. Never touch any other repo or folder.
 Read first: docs/STATE.md, docs/DECISIONS.md, docs/FEATURES.md, docs/features/*.tsv. Update docs/STATE.md at the end of every thread.
 Goal: Better Than Wolves re-made natively for Minecraft 1.20.1 Forge (Forge 47.4.x, Java 17). New code written from the ideas; BTW CE (CC BY 4.0) is the specification and may be read. No compatibility bridge or shim. Fabric comes later.
 Order: run the first wave listed in docs/STATE.md (up to 4 threads). Data extraction (docs/DATA_EXTRACTION.md) comes before porting each system. Then milestones M0 to M7 in docs/FEATURES.md.

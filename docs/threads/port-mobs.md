@@ -4,7 +4,7 @@ Branch `claude/project-thread-sxda4d`, base `dev`. Sources: `data/mobs.json`, `d
 
 ## Result
 
-Mobs and villagers run on Forge 1.20.1. Build and tests (ran, after merging `dev` at `892312f`): JUnit and 20 GameTests, see "Test evidence". Needs a playtest: all rendering (dire wolf model, villager clothes), real spawning, feel of AI.
+Mobs and villagers run on Forge 1.20.1. Build and tests (ran, after merging `dev` at `ed69b6c`): JUnit and 20 GameTests, see "Test evidence". Needs a playtest: all rendering (dire wolf model, villager clothes), real spawning, feel of AI.
 
 ## What was built
 

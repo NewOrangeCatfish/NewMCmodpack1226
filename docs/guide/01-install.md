@@ -29,8 +29,8 @@ Game folder is `%APPDATA%\btcf-playtest`, so your normal profiles and worlds are
 Needs JDK 17, plus a JDK 8 and a JDK 25 for ForgeGradle 7 (`tools/setup-cloud-env.sh` installs them on Ubuntu). (read: `README.md`, `CLAUDE.md`)
 
 ```
-git clone https://github.com/NewOrangeCatfish/NewMCmodpack1218.git
-cd NewMCmodpack1218
+git clone https://github.com/NewOrangeCatfish/NewMCmodpack1226.git
+cd NewMCmodpack1226
 git checkout dev
 JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 PATH=/usr/lib/jvm/java-17-openjdk-amd64/bin:$PATH ./gradlew build --no-daemon
 ls build/libs

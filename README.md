@@ -46,7 +46,7 @@ The built jar is `build/libs/btcf-<version>.jar`. Jars are never committed.
 
 ## Credits and licence
 
-Better Than Wolves by FlowerChild; Community Edition by the BTW Community team (CC BY 4.0). Our code is MIT. Reused BTW CE art, sounds and ideas are credited in `CREDITS.md`.
+Better Than Wolves by FlowerChild; Community Edition by the BTW Community team (CC BY 4.0). [Nightmare Mode](https://modrinth.com/mod/nightmare-mode-btw) by elmi2305 (MIT). [Mobs Enhancement Addon](https://github.com/BTW-Community/Mobs-Enhancement-Addon) (M.E.A.) by Pot_Tx (MIT). Our code is MIT. Reused BTW CE art, sounds and ideas are credited in `CREDITS.md`.
 
 ## Rules for this repo
 
