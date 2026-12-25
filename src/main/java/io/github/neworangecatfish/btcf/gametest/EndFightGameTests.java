@@ -4,18 +4,22 @@ import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.core.endfight.Element;
 import io.github.neworangecatfish.btcf.core.endfight.EndFightMachine;
 import io.github.neworangecatfish.btcf.core.endfight.EndFightPhase;
+import io.github.neworangecatfish.btcf.core.endfight.TrialRewards;
 import io.github.neworangecatfish.btcf.endfight.EndFightController;
 import io.github.neworangecatfish.btcf.endfight.EndFightData;
 import io.github.neworangecatfish.btcf.endfight.EndFightGate;
 import io.github.neworangecatfish.btcf.spawn.WorldProgressData;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
@@ -24,7 +28,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -181,6 +187,70 @@ public class EndFightGameTests {
             helper.assertTrue(!end.getDragons().isEmpty(), "the release creates the Ender Dragon itself, it does not wait for vanilla");
             helper.getLevel().players().remove(player);
         } finally {
+            leave(end, before);
+        }
+        }).thenSucceed();
+    }
+
+    /** XP a set of orbs next to the player is worth. */
+    private static int xpAt(GameTestHelper h, Player player) {
+        return h.getLevel().getEntitiesOfClass(ExperienceOrb.class, player.getBoundingBox().inflate(1.0)).stream()
+                .mapToInt(ExperienceOrb::getValue).sum();
+    }
+
+    private static void clearXp(GameTestHelper h, Player player) {
+        h.getLevel().getEntitiesOfClass(ExperienceOrb.class, player.getBoundingBox().inflate(1.0)).forEach(Entity::discard);
+    }
+
+    @GameTest(template = "empty", batch = "endfight_reward")
+    public static void eachDragonPaysXpOnceAndTheThirdEarnsTheAdvancement(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        EndFightMachine before = enter(end);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(arenaReady(end), "arena chunks tick")).thenExecute(() -> {
+        ServerPlayer player = EndgameGameTests.newPlayer(helper);
+        player.setPos(helper.absoluteVec(new Vec3(1.5, 1.0, 1.5)));
+        try {
+            EndFightData data = EndFightData.get(end.getServer());
+            data.clearXpPaid();
+            EndFightController.useAudience(level -> List.of(player));
+            // the dragons spawn around the players given to the step, so that one stands in the forced arena
+            Player inEnd = helper.makeMockPlayer();
+            inEnd.moveTo(0.5, 70, 0.5);
+            EndFightController.step(end, List.of(inEnd));
+            List<Entity> trial = trialEntities(end);
+            helper.assertTrue(trial.size() == 3, "three trial dragons, got " + trial.size());
+            DamageSource kill = end.damageSources().genericKill();
+            for (int i = 0; i < 3; i++) {
+                clearXp(helper, player);
+                trial.get(i).hurt(kill, Float.MAX_VALUE);
+                helper.assertTrue(xpAt(helper, player) == TrialRewards.XP_PER_DRAGON,
+                        "dragon " + i + " pays " + TrialRewards.XP_PER_DRAGON + ", got " + xpAt(helper, player));
+            }
+            if (ModList.get().isLoaded("iceandfire")) { // the advancement is in the tech tree pack, which needs the mod
+                Advancement won = end.getServer().getAdvancements().getAdvancement(new ResourceLocation("btcf_techtree", "iceandfire/elemental_trio"));
+                helper.assertTrue(won != null, "the advancement is loaded");
+                helper.assertTrue(player.getAdvancements().getOrStartProgress(won).isDone(), "the third kill earns it");
+            }
+            // an operator restarts the trial: the same dragons die again and pay nothing
+            clearXp(helper, player);
+            for (Entity e : trialEntities(end)) {
+                e.discard();
+            }
+            data.dragons().clear();
+            data.setMachine(new EndFightMachine());
+            EndFightController.step(end, List.of(inEnd));
+            List<Entity> again = trialEntities(end);
+            helper.assertTrue(again.size() == 3, "three new dragons, got " + again.size());
+            for (Entity e : again) {
+                e.hurt(kill, Float.MAX_VALUE);
+            }
+            helper.assertTrue(data.machine().phase() == EndFightPhase.INTERLUDE, "the second trial is won too");
+            helper.assertTrue(xpAt(helper, player) == 0, "no XP the second time, got " + xpAt(helper, player));
+            helper.getLevel().players().remove(inEnd);
+        } finally {
+            clearXp(helper, player);
+            EndFightData.get(end.getServer()).clearXpPaid();
+            EndFightController.resetAudience();
             leave(end, before);
         }
         }).thenSucceed();

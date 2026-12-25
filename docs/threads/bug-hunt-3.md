@@ -42,3 +42,11 @@ No item loss, crash or progress block found in 298, 301, 304 or 305 (read). Sent
 For after the playtest (inferred, unchecked in game):
 - Cancer Mode (PR 303): a Wither with no player within 6 blocks hangs still and can be shot safely. Compare with the Nightmare source.
 - A Steel Locker full of written books or filled shulker boxes may be too big to open (network packet limit).
+
+## Pass over PR 314 to 325
+Sent to the Underworld thread and fixed by it (PR 326): a rift could gain a twin on every round trip to an unloaded end; a ritual could finish before its mobs loaded. PR 323 and 324: no crash or item loss found (read).
+
+Fixed, with tests in `BugHunt4GameTests` (they failed before the fix, ran with `REAL_MODS=tinkers`):
+- Endless metal with Tinkers. BTW crafts a bucket, compass, clock, rails, chain armour, anvil, horse armour and flint and steel from far less metal than Tinkers melts them back into (anvil: 7 ingots in, 31 out; compass: 4 nuggets in, 4 ingots out). Each now melts for what the BTW crucible gives back (flint and steel: its one nugget), in `data/tconstruct/`. Found and looted ones melt for the same, so they give less than before. Chain armour no longer gives steel as a by-product, and detector and powered rails follow the crucible's iron.
+
+For the owner (from the BTW numbers, not changed): the crucible gives a gold nugget for three detector rails, though the recipe takes no gold.

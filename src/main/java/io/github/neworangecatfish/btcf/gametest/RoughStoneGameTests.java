@@ -98,4 +98,17 @@ public class RoughStoneGameTests {
         h.assertTrue(items(h, BtcfItems.get("gravel_pile")) == 1, "a gravel pile");
         h.succeed();
     }
+
+    /** The iron chisel's speed is 1, like a bare hand's: it still counts as the tool for wood and stone (seen in the client). */
+    @GameTest(template = "empty", batch = "btcf_chisel_speed")
+    public static void ironChiselDigsStumpsAsATool(GameTestHelper h) {
+        var stump = net.minecraftforge.registries.ForgeRegistries.BLOCKS
+                .getValue(new net.minecraft.resources.ResourceLocation("btcf", "oak_stump")).defaultBlockState();
+        var mode = io.github.neworangecatfish.btcf.core.difficulty.ModeSnapshot.STANDARD;
+        float hand = io.github.neworangecatfish.btcf.tool.BtwMining.factor(h.makeMockPlayer(), stump, mode);
+        float iron = io.github.neworangecatfish.btcf.tool.BtwMining.factor(holding(h, "iron_chisel"), stump, mode);
+        float diamond = io.github.neworangecatfish.btcf.tool.BtwMining.factor(holding(h, "diamond_chisel"), stump, mode);
+        h.assertTrue(iron > hand * 3 && iron == diamond, "iron chisel " + iron + ", diamond " + diamond + ", hand " + hand);
+        h.succeed();
+    }
 }

@@ -8,7 +8,7 @@
  ],
  "key": {
   "#": {
-   "item": "btcf:iron_nugget"
+   "tag": "forge:nuggets/iron"
   },
   "X": {
    "item": "minecraft:redstone"
@@ -19,11 +19,5 @@
  },
  "btcf": {
   "source": "CraftingRecipeList.addAlternateVanillaRecipes"
- },
- "conditions": [
-  {
-   "type": "forge:item_exists",
-   "item": "btcf:iron_nugget"
-  }
- ]
+ }
 }

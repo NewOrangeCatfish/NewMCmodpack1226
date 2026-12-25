@@ -849,6 +849,18 @@
       "frame": "goal",
       "requires": [],
       "era": "T3"
+    },
+    {
+      "mod": "iceandfire",
+      "name": "elemental_trio",
+      "parent": "btcf:end_game/enter_end_root",
+      "event": "elemental_trio_slain",
+      "title": "The Elements Fall",
+      "desc": "Kill the fire, ice and lightning dragons of the End.",
+      "icon": "minecraft:dragon_breath",
+      "frame": "challenge",
+      "requires": [],
+      "era": "T5"
     }
   ]
 }

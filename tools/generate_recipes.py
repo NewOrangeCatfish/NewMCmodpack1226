@@ -100,6 +100,10 @@ def cooking_category(result_id, campfire):
     return "misc"
 
 
+# 1.20 has its own iron nugget next to BTW's (an ingot crafts into the vanilla one), so ingredients take either
+SHARED_TAGS = {"btcf:iron_nugget": "forge:nuggets/iron"}
+
+
 class Gen:
     def __init__(self):
         blocks = [b["name"] for b in jload(os.path.join(ROOT, "data", "blocks.json"))["blocks"]]
@@ -125,6 +129,8 @@ class Gen:
             return [{"item": i} for i in ref["any"]]
         if "nbt" in ref:
             return {"type": "forge:nbt", "item": ref["id"], "nbt": ref["nbt"]}
+        if ref["id"] in SHARED_TAGS:
+            return {"tag": SHARED_TAGS[ref["id"]]}
         return {"item": ref["id"]}
 
     def stack_json(self, r):
@@ -150,6 +156,8 @@ class Gen:
             out["tag"] = ref["tag"]
         elif "any" in ref:
             out["any"] = ref["any"]
+        elif ref["id"] in SHARED_TAGS:
+            out["tag"] = SHARED_TAGS[ref["id"]]
         else:
             out["item"] = ref["id"]
             if "nbt" in ref:

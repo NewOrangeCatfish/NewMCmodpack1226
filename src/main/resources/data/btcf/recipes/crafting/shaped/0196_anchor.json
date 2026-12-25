@@ -7,7 +7,7 @@
  ],
  "key": {
   "X": {
-   "item": "btcf:iron_nugget"
+   "tag": "forge:nuggets/iron"
   },
   "#": {
    "tag": "btcf:bricks/stone"
@@ -23,10 +23,6 @@
   {
    "type": "forge:item_exists",
    "item": "btcf:anchor"
-  },
-  {
-   "type": "forge:item_exists",
-   "item": "btcf:iron_nugget"
   },
   {
    "type": "forge:not",

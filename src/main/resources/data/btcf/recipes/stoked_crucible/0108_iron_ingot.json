@@ -3,7 +3,7 @@
  "order": 108,
  "inputs": [
   {
-   "item": "btcf:iron_nugget",
+   "tag": "forge:nuggets/iron",
    "count": 9
   }
  ],

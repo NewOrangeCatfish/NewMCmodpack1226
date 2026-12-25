@@ -21,6 +21,7 @@ import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
@@ -63,8 +64,15 @@ public final class HardcoreSpawn {
             return;
         }
         d.spawnInitDone = true;
-        if (BtcfConfig.initialSpawnIsHardcore() && p.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)) == 0) {
+        if (p.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)) != 0) {
+            return;
+        }
+        if (BtcfConfig.initialSpawnIsHardcore()) {
             assign(p, p.serverLevel().getSeaLevel(), new Random());
+        }
+        BlockPos dry = outOfPowderSnow(p.serverLevel(), p.blockPosition());
+        if (dry != null) {
+            move(p, p.serverLevel(), dry.getX() + 0.5, dry.getY(), dry.getZ() + 0.5);
         }
     }
 
@@ -281,7 +289,29 @@ public final class HardcoreSpawn {
         if (!level.getFluidState(below).isEmpty() || !level.getFluidState(below.above()).isEmpty()) {
             return null;
         }
+        // the height map looks straight through powder snow (a 1.20 block): a spawn there freezes the player
+        if (level.getBlockState(below.above()).is(Blocks.POWDER_SNOW) || level.getBlockState(below.above(2)).is(Blocks.POWDER_SNOW)) {
+            return null;
+        }
         return below.above();
+    }
+
+    /** Vanilla can put a new player inside powder snow at the world spawn: the nearest dry spot then, or null if none. */
+    public static BlockPos outOfPowderSnow(ServerLevel level, BlockPos at) {
+        if (!level.getBlockState(at).is(Blocks.POWDER_SNOW) && !level.getBlockState(at.above()).is(Blocks.POWDER_SNOW)) {
+            return null;
+        }
+        for (int r = 2; r <= 64; r += 2) {
+            for (int step = 0; step < 16; step++) {
+                double a = step * Math.PI / 8;
+                BlockPos pos = surface(level, at.getX() + (int) Math.round(r * Math.cos(a)), at.getZ() + (int) Math.round(r * Math.sin(a)),
+                        Integer.MIN_VALUE);
+                if (pos != null) {
+                    return pos;
+                }
+            }
+        }
+        return null;
     }
 
     public static boolean isBlacklisted(ServerLevel level, BlockPos pos) {
