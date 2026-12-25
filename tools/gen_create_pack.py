@@ -1,6 +1,6 @@
 """Writes techtree/pack/btcf_techtree_create: the data pack that TechTreePack adds only when Create is installed.
 It switches off the recipes the Create Java replaces (BTW hand crank, saw and mill stone, Create's own hand crank), adds the recipes
-of the stone and andesite hand crank and the kinetic dynamo, and rewires BTW advancements to the Create blocks
+of the stone and andesite hand crank and the kinetic dynamo, lets the Create saw be crafted from iron ingots, and rewires BTW advancements to the Create blocks
 (saw, millstone, windmill, water wheel, hand crank), switches off the BTW axle network recipes and makes Create gearboxes need hemp rope.
 
 Run from the repo root: python3 -I tools/gen_create_pack.py   (--check compares only)
@@ -47,6 +47,13 @@ put("data/create/recipes/crafting/kinetics/gearbox.json", {"conditions": CREATE,
     "key": ANDESITE, "pattern": [" C ", "CBC", "RCR"], "result": {"item": "create:gearbox"}, "show_notification": True})
 put("data/create/recipes/crafting/kinetics/vertical_gearbox.json", {"conditions": CREATE, "type": "minecraft:crafting_shaped", "category": "misc",
     "key": ANDESITE, "pattern": ["C C", "RBR", "C C"], "result": {"item": "create:vertical_gearbox"}, "show_notification": True})
+
+# The Create saw replaces the BTW saw, so it has to be craftable first. BTW makes iron blocks only by piston packing, a piston
+# needs wooden sidings, sidings need a saw, the saw needed iron sheets from a Mechanical Press and the press needs an iron block:
+# a loop with no way in. The saw takes iron ingots in place of its three sheets (the same metal). The press is unchanged.
+put("data/create/recipes/crafting/kinetics/mechanical_saw.json", {"conditions": CREATE, "type": "minecraft:crafting_shaped", "category": "misc",
+    "key": {"A": {"tag": "forge:ingots/iron"}, "C": {"item": "create:andesite_casing"}},
+    "pattern": [" A ", "AAA", " C "], "result": {"item": "create:mechanical_saw"}, "show_notification": True})
 
 # loot tables of the Create blocks (the items exist only with Create, so a table in the main data would fail to parse without it)
 for name in ("stone_hand_crank", "andesite_hand_crank", "kinetic_dynamo"):

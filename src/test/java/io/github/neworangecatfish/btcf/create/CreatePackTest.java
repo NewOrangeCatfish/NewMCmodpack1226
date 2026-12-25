@@ -64,8 +64,8 @@ class CreatePackTest {
                 assertEquals(json(original).getAsJsonArray("requirements"), json(p).getAsJsonArray("requirements"), rel);
             }
         }
-        // 14 own recipes + 1 mill stone recipe off + 19 create:milling + 7 Create milling recipes off (same input as ours, incl. coal and charcoal)
-        assertEquals(41, recipes);
+        // 15 own recipes (the last is the saw from ingots) + 1 mill stone recipe off + 19 create:milling + 7 Create milling recipes off (same input as ours, incl. coal and charcoal)
+        assertEquals(42, recipes);
         assertTrue(Files.exists(PACK.resolve("data/btcf/loot_tables/blocks/kinetic_dynamo.json")));
     }
 
@@ -79,6 +79,14 @@ class CreatePackTest {
             assertEquals("forge:false", o.getAsJsonArray("conditions").get(0).getAsJsonObject().get("type").getAsString(), off);
             assertEquals(1, o.size(), off + " holds nothing but the condition");
         }
+    }
+
+    /** The press needs an iron block, iron blocks need a piston and pistons need sawn sidings: the saw must not need the press. */
+    @Test
+    void theSawNeedsNothingFromThePress() throws IOException {
+        String saw = json(PACK.resolve("data/create/recipes/crafting/kinetics/mechanical_saw.json")).toString();
+        assertFalse(saw.contains("forge:plates"), "no iron sheets in the saw");
+        assertTrue(saw.contains("forge:ingots/iron"), "iron ingots instead");
     }
 
     @Test
