@@ -94,6 +94,49 @@ class V2:
             if isinstance(r, str) and tool.match(r) and j.get("type", "").startswith("minecraft:crafting"):
                 rel = os.path.relpath(f, os.path.join(res, "btcf", "recipes"))[:-5]
                 self.disable(self.tinkers, f"btcf:{rel}", "btcf", "T0", why)
+            elif j.get("type") == "btcf:conditional":  # the BTW stone tools are wrapped in a difficulty condition
+                inner = j.get("recipe", {}).get("result")
+                inner = inner.get("item") if isinstance(inner, dict) else inner
+                if isinstance(inner, str) and tool.match(inner):
+                    rel = os.path.relpath(f, os.path.join(res, "btcf", "recipes"))[:-5]
+                    self.disable(self.tinkers, f"btcf:{rel}", "btcf", "T0", why)
+        self.tinkers_tool_advancements()
+
+    # the Tinkers tools that stand for each vanilla tool kind (hoe: the ones that till, from the tool definitions)
+    TINKERS_TOOLS = {
+        "pickaxe": ["tconstruct:pickaxe", "tconstruct:pickadze", "tconstruct:sledge_hammer", "tconstruct:vein_hammer"],
+        "axe": ["tconstruct:hand_axe", "tconstruct:broad_axe", "tconstruct:mattock"],
+        "shovel": ["btcf:shovel", "tconstruct:mattock", "tconstruct:excavator"],
+        "hoe": ["tconstruct:kama", "tconstruct:mattock", "tconstruct:scythe"],
+        "sword": ["tconstruct:sword", "tconstruct:cleaver", "tconstruct:dagger"],
+    }
+
+    def tinkers_tool_advancements(self):
+        """An achievement that asks for a vanilla tool also takes the Tinkers tool of the same tier. Without this the whole
+        chain behind the stone tools is stuck, because with Tinkers no vanilla tool can be crafted."""
+        res = os.path.join(self.root, "src/main/resources/data")
+        tool = re.compile(r"^minecraft:(wooden|stone|iron|golden|diamond)_(pickaxe|axe|shovel|hoe|sword)$")
+        for f in sorted(glob.glob(os.path.join(res, "btcf*", "advancements", "**", "*.json"), recursive=True)):
+            with open(f, encoding="utf-8") as fh:
+                j = json.load(fh)
+            changed = None
+            for c in j.get("criteria", {}).values():
+                if c.get("trigger") != "btcf:item_obtained":
+                    continue
+                cond = c.get("conditions", {})
+                matches = [tool.match(i) for i in cond.get("items", [])]
+                if not matches or not all(matches):
+                    continue
+                tier, kind = matches[0].group(1), matches[0].group(2)
+                cond["items"] = cond["items"] + self.TINKERS_TOOLS[kind]
+                if tier in ("iron", "diamond"):
+                    cond["min_tier"] = f"minecraft:{tier}"
+                changed = (tier, kind)
+            if changed:
+                ns, rel = os.path.relpath(f, res).replace(os.sep, "/").split("/advancements/")
+                self.put(self.tinkers, f"data/{ns}/advancements/{rel}", j)
+                self.row("T0", "tconstruct", f"{ns}:{rel[:-5]}", "advancement",
+                         f"Also earned with a Tinkers {changed[1]}" + (f" of {changed[0]} tier or better." if changed[0] in ("iron", "diamond") else "."))
 
     def tinkers_core(self):
         mod, T = "tconstruct", "tconstruct"

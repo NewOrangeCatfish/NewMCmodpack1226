@@ -576,20 +576,22 @@ public class EndgameGameTests {
 
     @GameTest(template = "arena", batch = B)
     public static void soulOnWitherBuildSummonsAWither(GameTestHelper h) {
-        BlockPos mid = new BlockPos(3, 3, 3);
-        for (int dz = -1; dz <= 1; dz++) {
-            h.setBlock(mid.offset(0, -1, dz), Blocks.BONE_BLOCK);
-            h.setBlock(mid.offset(0, 0, dz), dz == 0 ? EndgameRegistry.INFUSED_WALL_SKULL.get() : EndgameRegistry.INFUSED_SKULL.get()); // the middle one hangs on a wall
+        try (WitherFlag flag = new WitherFlag(h)) {
+            BlockPos mid = new BlockPos(3, 3, 3);
+            for (int dz = -1; dz <= 1; dz++) {
+                h.setBlock(mid.offset(0, -1, dz), Blocks.BONE_BLOCK);
+                h.setBlock(mid.offset(0, 0, dz), dz == 0 ? EndgameRegistry.INFUSED_WALL_SKULL.get() : EndgameRegistry.INFUSED_SKULL.get()); // the middle one hangs on a wall
+            }
+            h.setBlock(mid.offset(0, -2, 0), Blocks.BONE_BLOCK);
+            h.assertTrue(!SoulStructures.attempt(h.getLevel(), h.absolutePos(mid.offset(0, 0, 5))), "nothing to build away from the pattern");
+            h.assertTrue(SoulStructures.attempt(h.getLevel(), h.absolutePos(mid.offset(0, -2, 0))), "soul on the bottom block builds the wither");
+            h.assertBlock(mid, b -> b == Blocks.AIR, "skull used up");
+            h.assertBlock(mid.offset(0, -1, 1), b -> b == Blocks.AIR, "bone used up");
+            var withers = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.boss.wither.WitherBoss.class, new net.minecraft.world.phys.AABB(h.absolutePos(mid)).inflate(6));
+            h.assertTrue(withers.size() == 1, "one wither");
+            withers.forEach(net.minecraft.world.entity.Entity::discard);
+            h.succeed();
         }
-        h.setBlock(mid.offset(0, -2, 0), Blocks.BONE_BLOCK);
-        h.assertTrue(!SoulStructures.attempt(h.getLevel(), h.absolutePos(mid.offset(0, 0, 5))), "nothing to build away from the pattern");
-        h.assertTrue(SoulStructures.attempt(h.getLevel(), h.absolutePos(mid.offset(0, -2, 0))), "soul on the bottom block builds the wither");
-        h.assertBlock(mid, b -> b == Blocks.AIR, "skull used up");
-        h.assertBlock(mid.offset(0, -1, 1), b -> b == Blocks.AIR, "bone used up");
-        var withers = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.boss.wither.WitherBoss.class, new net.minecraft.world.phys.AABB(h.absolutePos(mid)).inflate(6));
-        h.assertTrue(withers.size() == 1, "one wither");
-        withers.forEach(net.minecraft.world.entity.Entity::discard);
-        h.succeed();
     }
 
     @GameTest(template = "arena", batch = B)

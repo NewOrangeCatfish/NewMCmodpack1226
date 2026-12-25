@@ -51,6 +51,14 @@ public abstract class KineticHostBlockEntity<T extends BlockEntity> extends Kine
         return CreateNumbers.machineRuns(getSpeed());
     }
 
+    /** The chunk tells the host when its block state changes; the hosted entity reads the state too (POWERED), so it hears it at once. */
+    @SuppressWarnings("deprecation")
+    @Override
+    public void setBlockState(BlockState state) {
+        super.setBlockState(state);
+        inner.setBlockState(state);
+    }
+
     @Override
     public void setLevel(Level level) {
         super.setLevel(level);
