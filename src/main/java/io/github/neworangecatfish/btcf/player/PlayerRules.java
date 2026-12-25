@@ -3,7 +3,7 @@ package io.github.neworangecatfish.btcf.player;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode;
 import io.github.neworangecatfish.btcf.core.gloom.GloomModel;
-import io.github.neworangecatfish.btcf.core.hud.FatBar;
+import io.github.neworangecatfish.btcf.core.hud.HungerBar;
 import io.github.neworangecatfish.btcf.core.hunger.ExhaustionRules;
 import io.github.neworangecatfish.btcf.core.status.StatusCategory;
 import io.github.neworangecatfish.btcf.core.status.StatusCombiner;
@@ -196,9 +196,15 @@ public final class PlayerRules {
             return;
         }
         if (p.level().isClientSide) {
-            // The client only blocks sprinting from the synced levels.
-            if (StatusCombiner.combine(d.levels).noSprint() && p.isSprinting()) {
+            // The client blocks sprinting from the synced levels, and slows swimming: its own movement is the one that counts.
+            StatusCombiner own = StatusCombiner.combine(d.levels);
+            if (own.noSprint() && p.isSprinting()) {
                 p.setSprinting(false);
+            }
+            // BTW multiplies the sideways speed in water by the movement factor every tick, on top of the water's own drag.
+            if (own.movement() < 1.0F && p.isInWater() && !p.getAbilities().flying && !p.isPassenger()) {
+                Vec3 m = p.getDeltaMovement();
+                p.setDeltaMovement(m.x * own.movement(), m.y, m.z * own.movement());
             }
             return;
         }
@@ -244,10 +250,12 @@ public final class PlayerRules {
         boolean changed = !Arrays.equals(now, d.levels);
         boolean fatChanged = now[StatusCategory.FAT.ordinal()] != d.levels[StatusCategory.FAT.ordinal()];
         System.arraycopy(now, 0, d.levels, 0, 4);
-        // The hunger bar draws the fat itself, finer than the levels; the vanilla health packet only follows food and health.
-        int fatSteps = FatBar.steps(d.hunger.saturation());
-        boolean fatStepsChanged = fatSteps != d.sentFatSteps;
+        // The hunger bar draws food and fat finer than the levels and finer than the vanilla health packet carries them.
+        int fatSteps = HungerBar.fatSteps(d.hunger.saturation());
+        int barFood = d.hunger.barPoints();
+        boolean barChanged = fatSteps != d.sentFatSteps || barFood != d.sentBarFood;
         d.sentFatSteps = fatSteps;
+        d.sentBarFood = barFood;
 
         StatusCombiner c = StatusCombiner.combine(now);
         setModifier(p.getAttribute(Attributes.MOVEMENT_SPEED), MOVE_ID, "btcf_status_movement", c.movement());
@@ -270,8 +278,8 @@ public final class PlayerRules {
                 }
             }
         }
-        if (changed || fatStepsChanged || p.tickCount % 200 == 0) {
-            BtcfNetwork.sendStatus(sp, now, fatSteps);
+        if (changed || barChanged || p.tickCount % 200 == 0) {
+            BtcfNetwork.sendStatus(sp, now, fatSteps, barFood);
         }
         if (p.tickCount % 100 == 1) {
             BtcfNetwork.sendMode(sp, io.github.neworangecatfish.btcf.core.difficulty.ModeSnapshot.of(mode));
