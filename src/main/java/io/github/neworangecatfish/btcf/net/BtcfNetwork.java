@@ -14,7 +14,13 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 /** One packet: the four status ladder levels of the local player, so the client can block sprint and jump and slow mining. */
 public final class BtcfNetwork {
-    private static final String PROTOCOL = "1";
+    /**
+     * Wire version of the "main" channel. Bump it whenever a packet record below changes its fields or a packet is added, so a client
+     * and a server of different builds are refused at the join screen instead of failing while a packet is decoded (the step to "2"
+     * came late: the status HUD packet grew two fields and the Master of Time packets were added while it was still "1").
+     * {@code NetworkWireFormatTest} pins the byte size of every packet and this value together.
+     */
+    static final String PROTOCOL = "2";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(BtcfInfo.MOD_ID, "main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 

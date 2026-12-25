@@ -26,7 +26,11 @@ public final class CreateBootstrap {
         io.github.neworangecatfish.btcf.power.MechPower.shaftSource = CreateShafts::powers;
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CreateShafts::onLevelTick);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
-                (net.minecraftforge.event.server.ServerStoppedEvent e) -> io.github.neworangecatfish.btcf.create.DynamoWorldCap.clear());
+                (net.minecraftforge.event.server.ServerStoppedEvent e) -> {
+                    io.github.neworangecatfish.btcf.create.DynamoWorldCap.clear();
+                    WaterWheelLimit.clear();
+                });
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(WaterWheelLimit::onLevelUnload);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(WaterWheelLimit::onPlace);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(WaterWheelLimit::onLevelTick);
         if (FMLEnvironment.dist == Dist.CLIENT) {

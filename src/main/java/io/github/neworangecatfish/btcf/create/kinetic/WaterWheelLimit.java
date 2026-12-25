@@ -5,11 +5,11 @@ import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlockEntity;
 import com.simibubi.create.content.kinetics.base.IRotate;
 import io.github.neworangecatfish.btcf.create.CreateConfig;
+import io.github.neworangecatfish.btcf.create.DelayedChecks;
 import io.github.neworangecatfish.btcf.create.CreateNumbers;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
@@ -32,10 +32,10 @@ import net.minecraftforge.event.level.BlockEvent;
  * two chains is caught by the block that joins them, because that block is a placed kinetic block too.
  */
 public final class WaterWheelLimit {
-    private static final List<Pending> PENDING = new ArrayList<>();
+    private static final DelayedChecks<ServerLevel, Pending> PENDING = new DelayedChecks<>();
     static final int DELAY_TICKS = 2;
 
-    private record Pending(ServerLevel level, BlockPos pos, long due, ServerPlayer player) {}
+    private record Pending(ServerLevel level, BlockPos pos, ServerPlayer player) {}
 
     private WaterWheelLimit() {}
 
@@ -45,17 +45,20 @@ public final class WaterWheelLimit {
         BlockState state = event.getPlacedBlock();
         if (!(state.getBlock() instanceof IRotate)) return;
         ServerPlayer player = event.getEntity() instanceof ServerPlayer p ? p : null;
-        PENDING.add(new Pending(level, event.getPos().immutable(), level.getGameTime() + DELAY_TICKS, player));
+        PENDING.add(level, level.getGameTime() + DELAY_TICKS, new Pending(level, event.getPos().immutable(), player));
+    }
+
+    /** Forge bus: a level unloads, so nothing may wait for it any more (the queue would keep the whole level alive). */
+    public static void onLevelUnload(net.minecraftforge.event.level.LevelEvent.Unload event) {
+        if (event.getLevel() instanceof ServerLevel level) {
+            PENDING.dropOwner(level);
+        }
     }
 
     /** Forge bus: run the due checks. */
     public static void onLevelTick(TickEvent.LevelTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || PENDING.isEmpty() || !(event.level instanceof ServerLevel level)) return;
-        long now = level.getGameTime();
-        for (Iterator<Pending> it = PENDING.iterator(); it.hasNext(); ) {
-            Pending p = it.next();
-            if (p.level != level || p.due > now) continue;
-            it.remove();
+        if (event.phase != TickEvent.Phase.END || PENDING.size() == 0 || !(event.level instanceof ServerLevel level)) return;
+        for (Pending p : PENDING.takeDue(level, level.getGameTime())) {
             check(p);
         }
     }
