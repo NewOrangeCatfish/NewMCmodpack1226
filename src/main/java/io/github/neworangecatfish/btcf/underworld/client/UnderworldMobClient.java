@@ -73,6 +73,24 @@ public final class UnderworldMobClient {
             return renderer;
         });
         event.registerEntityRenderer(UnderworldMobs.BLIGHT_GRUB.get(), GrubRenderer::new);
+        event.registerEntityRenderer(UnderworldMobs.AWAKENED_WITHER.get(), ctx -> {
+            var renderer = new net.minecraft.client.renderer.entity.WitherBossRenderer(ctx);
+            var cracks = texture("nm_awakened_wither_cracks");
+            renderer.addLayer(new RenderLayer<net.minecraft.world.entity.boss.wither.WitherBoss,
+                    net.minecraft.client.model.WitherBossModel<net.minecraft.world.entity.boss.wither.WitherBoss>>(renderer) {
+                @Override
+                public void render(PoseStack pose, MultiBufferSource buffers, int light,
+                        net.minecraft.world.entity.boss.wither.WitherBoss boss, float limbSwing, float limbSwingAmount,
+                        float partialTick, float age, float headYaw, float headPitch) {
+                    if (!boss.isInvisible()) {
+                        // drawn at full brightness, so the cracks glow
+                        getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(cracks)), 0xF000F0,
+                                LivingEntityRenderer.getOverlayCoords(boss, 0.0F), 1.0F, 1.0F, 1.0F, 1.0F);
+                    }
+                }
+            });
+            return renderer;
+        });
         event.registerEntityRenderer(UnderworldMobs.VOID_SQUID.get(),
                 ctx -> new net.minecraft.client.renderer.entity.SquidRenderer<io.github.neworangecatfish.btcf.underworld.mob.VoidSquid>(
                         ctx, new net.minecraft.client.model.SquidModel<>(ctx.bakeLayer(net.minecraft.client.model.geom.ModelLayers.SQUID))) {

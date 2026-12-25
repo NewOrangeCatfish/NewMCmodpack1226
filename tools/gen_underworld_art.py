@@ -204,7 +204,24 @@ def void_squid():
     image.save(os.path.join(OUT, "..", "entity", "nm_void_squid.png"))
 
 
+def awakened_wither():
+    """A see-through layer of violet cracks worn over the Wither's own skin."""
+    pick = random.Random("awakened wither")
+    image = Image.new("RGBA", (64, 64))
+    boxes = [(0, 0, 8, 8, 8), (32, 0, 6, 6, 6), (0, 16, 20, 3, 3), (0, 22, 3, 10, 3), (24, 22, 11, 2, 2), (12, 22, 3, 6, 3)]
+    for box in boxes:
+        for x0, y0, w, h in faces(*box):
+            for _ in range(max(1, w * h // 24)):
+                x, y = x0 + pick.randrange(w), y0 + pick.randrange(h)
+                for _ in range(pick.randrange(2, 7)):
+                    image.putpixel((x, y), rgb(pick.choice(["6b1fb8", "8a3ae0", "b77bff"])))
+                    x = min(x0 + w - 1, max(x0, x + pick.choice([-1, 0, 1])))
+                    y = min(y0 + h - 1, max(y0, y + pick.choice([0, 1])))
+    image.save(os.path.join(OUT, "..", "entity", "nm_awakened_wither_cracks.png"))
+
+
 def main():
+    awakened_wither()
     void_squid()
     items()
     mob_layers()

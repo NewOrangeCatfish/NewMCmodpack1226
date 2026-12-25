@@ -43,6 +43,16 @@ public final class UnderworldMobs {
     public static final RegistryObject<EntityType<VoidSquid>> VOID_SQUID = ENTITIES.register("nm_void_squid",
             () -> EntityType.Builder.<VoidSquid>of(VoidSquid::new, MobCategory.MONSTER).sized(0.95F, 0.95F)
                     .clientTrackingRange(8).build("btcf:nm_void_squid"));
+    public static final RegistryObject<EntityType<AwakenedWither>> AWAKENED_WITHER = ENTITIES.register("nm_awakened_wither",
+            () -> EntityType.Builder.<AwakenedWither>of(AwakenedWither::new, MobCategory.MONSTER).sized(0.9F, 3.5F).fireImmune()
+                    .clientTrackingRange(10).build("btcf:nm_awakened_wither"));
+    public static final RegistryObject<Item> AWAKENED_STAR = ITEMS.register("nm_awakened_star",
+            () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON).fireResistant()) {
+                @Override
+                public boolean isFoil(net.minecraft.world.item.ItemStack stack) {
+                    return true;
+                }
+            });
     public static final RegistryObject<EntityType<PollenCloud>> POLLEN_CLOUD = ENTITIES.register("nm_pollen_cloud",
             () -> EntityType.Builder.<PollenCloud>of(PollenCloud::new, MobCategory.MISC).sized(0.1F, 0.1F).fireImmune()
                     .clientTrackingRange(5).updateInterval(20).build("btcf:nm_pollen_cloud"));
@@ -83,6 +93,7 @@ public final class UnderworldMobs {
         event.put(FLOWER_SKELETON.get(), FlowerSkeleton.createAttributes().build());
         event.put(FLOWER_CREEPER.get(), FlowerCreeper.createAttributes().build());
         event.put(BLIGHT_GRUB.get(), BlightGrub.createAttributes().build());
+        event.put(AWAKENED_WITHER.get(), AwakenedWither.createAttributes().build());
         event.put(VOID_SQUID.get(), net.minecraft.world.entity.animal.Squid.createAttributes().build());
     }
 
@@ -113,6 +124,7 @@ public final class UnderworldMobs {
             event.accept(COOKED_GRUB_MEAT);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(BLOOM_POLLEN);
+            event.accept(AWAKENED_STAR);
         }
     }
 }
