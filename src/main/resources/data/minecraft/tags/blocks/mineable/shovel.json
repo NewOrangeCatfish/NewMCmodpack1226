@@ -57,6 +57,7 @@
   "btcf:nm_under_grass",
   "btcf:nm_under_dirt",
   "btcf:nm_flower_grass",
-  "btcf:nm_flower_dirt"
+  "btcf:nm_flower_dirt",
+  "btcf:grout_block"
  ]
 }

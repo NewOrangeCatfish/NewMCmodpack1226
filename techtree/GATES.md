@@ -149,11 +149,16 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T1 | Create | `create:crafting/kinetics/windmill_bearing` | replace | BTW theme: hemp and BTW gears instead of plain planks and dried kelp. |
 | T1 | Create | `create:crafting/materials/andesite_alloy` | replace | Alloy needs a BTW gear (made from sawn wood), so Create opens after the saw. Yields 2. |
 | T1 | Create | `create:crafting/materials/andesite_alloy_from_zinc` | replace | Same gate for the zinc route. |
+| T1 | Tinkers' Construct | `btcf_techtree:tconstruct/grout_block` | add | Seared bricks come before the Nether: the brick oven cooks grout (owner, 2026-12-25). The stoked crucible still does too. |
+| T1 | Tinkers' Construct | `btcf_techtree:tconstruct/grout_from_block` | add | Seared bricks come before the Nether: the brick oven cooks grout (owner, 2026-12-25). The stoked crucible still does too. |
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/melt_gold_ore_chunk` | add | One gold ore chunk melts to one nugget (10 mB). |
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/melt_gold_ore_chunk_storage` | add | Nine chunks (the storage block) melt to one ingot (90 mB). |
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/melt_iron_ore_chunk` | add | One iron ore chunk melts to one nugget (10 mB). |
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/melt_iron_ore_chunk_storage` | add | Nine chunks (the storage block) melt to one ingot (90 mB). |
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/seared_brick` | add | Grout cooks into a seared brick in the stoked crucible. |
+| T1 | Tinkers' Construct | `btcf_techtree:tconstruct/seared_brick_oven` | add | Seared bricks come before the Nether: the brick oven cooks grout (owner, 2026-12-25). The stoked crucible still does too. |
+| T1 | Tinkers' Construct | `btcf_techtree:tconstruct/seared_bricks_crucible` | add | Seared bricks come before the Nether: the brick oven cooks grout (owner, 2026-12-25). The stoked crucible still does too. |
+| T1 | Tinkers' Construct | `btcf_techtree:tconstruct/seared_bricks_oven` | add | Seared bricks come before the Nether: the brick oven cooks grout (owner, 2026-12-25). The stoked crucible still does too. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/casting/scorched/foundry_controller` | disable | The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/fuel/lava` | replace | Smeltery lava fuel: melting rate 6 (was 10) and 50 ticks per 50 mB (was 100). About 1.7x slower and 3.3x the lava per ingot. Solid fuel in the melter is unchanged. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/gold/ore_dense` | replace | gold ore melts 1:1 as in BTW (30 mB), no byproducts. |
@@ -168,7 +173,7 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/fuel_tank` | disable | The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/ingot_tank` | disable | The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/proxy_tank` | disable | The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can. |
-| T1 | Tinkers' Construct | `tconstruct:smeltery/seared/melter` | replace | The melter needs one iron ingot, the same key as the Tinkers iron pickaxe (iron parts cannot be hand-crafted). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/seared/melter` | replace | The melter needs one iron ingot, and a block of seared bricks instead of a gauge (no glass before the Nether): iron parts can be cast before the Nether. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/seared/seared_brick` | disable | The furnace route is off. Seared bricks are made in the BTW stoked crucible (see the added recipe). |
 | T2 | Create | `create:crafting/kinetics/steam_engine` | replace | Steam engine sits on a BTW hibachi: heat comes from the Nether tier. |
 | T2 | Create | `create:crafting/materials/electron_tube` | replace | Electron tubes need hellfire dust, so the electronics line starts after the Nether. |

@@ -325,7 +325,10 @@
     "fire": {"any": ["cap:ignite"], "by": "overworld"},
     "a pickaxe": {"any": ["tool:minecraft:stone_pickaxe", "tool:minecraft:iron_pickaxe"], "by": "overworld"},
     "iron-tier pickaxe": {"any": ["tool:minecraft:iron_pickaxe"], "by": "overworld", "not_mods": "tconstruct"},
-    "iron-tier pickaxe (Tinkers: seared bricks need stoked fire; villagers, who sell iron ones, need a soul urn)": {"any": ["tool:minecraft:iron_pickaxe"], "by": "nether", "mods": "tconstruct"},
+    "seared bricks (brick oven)": {"any": ["tconstruct:seared_brick"], "by": "overworld", "mods": "tconstruct"},
+    "Tinkers melter": {"any": ["tconstruct:seared_melter"], "by": "overworld", "mods": "tconstruct"},
+    "pickaxe head sand cast": {"any": ["tconstruct:pick_head_sand_cast"], "by": "overworld", "mods": "tconstruct"},
+    "iron-tier pickaxe (Tinkers)": {"any": ["tool:minecraft:iron_pickaxe"], "by": "overworld", "mods": "tconstruct"},
     "iron ingot": {"any": ["minecraft:iron_ingot"], "by": "overworld"},
     "3x3 crafting": {"any": ["cap:grid3"], "by": "overworld"},
     "brick oven or furnace": {"any": ["cap:furnace"], "by": "overworld"},
@@ -340,6 +343,7 @@
   },
 
   "expected": [
+    {"items": "btcf:grout_block", "why": "pressed from Tinkers grout", "mods": "alone"},
     {"items": "btcf:(wool_boots|padded_boots|ancient_prophecy|plain_candle|old_bedroll|mould|dung_block|steel_block|cement|lava_pillow)", "why": "BTW CE 3.1.1 has no way to get these either: left-over items, or a block that drops nothing"},
     {"items": "btcf:white_cobble_wall", "why": "a second id for the white cobblestone wall, which is the one the recipes make"},
     {"items": "btcf:((upper|deep)_strata_rough_stone|rough_white_stone)", "why": "a block left after stone or ore is chipped; BTW hides its item from the recipe viewer"},
