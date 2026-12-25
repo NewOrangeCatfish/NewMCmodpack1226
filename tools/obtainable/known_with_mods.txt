@@ -50,6 +50,9 @@ nightmare btcf:nm_deep_strata_steel_ore
 nightmare btcf:nm_deepslate_steel_ore
 nightmare btcf:nm_honey_ball
 nightmare btcf:nm_steel_ore
+nightmare btcf:nm_under_grass
+nightmare btcf:nm_underrock
+nightmare btcf:nm_understone
 nightmare btcf:planter_soil
 nightmare btcf:planter_soil_fertilized
 nightmare btcf:red_mushroom_cap
@@ -1344,6 +1347,3 @@ plain tconstruct:weathered_copper_platform
 plain tconstruct:wire_cast
 plain tconstruct:wire_red_sand_cast
 plain tconstruct:wire_sand_cast
-nightmare btcf:nm_under_grass
-nightmare btcf:nm_underrock
-nightmare btcf:nm_understone

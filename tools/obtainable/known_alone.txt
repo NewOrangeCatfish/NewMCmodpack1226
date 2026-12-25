@@ -10,8 +10,6 @@ nightmare btcf:blight_roots_level_2
 nightmare btcf:blight_roots_level_3
 nightmare btcf:brown_mushroom_cap
 nightmare btcf:chopping_block_dirty
-nightmare btcf:deep_strata_cracked_stone_bricks
-nightmare btcf:deep_strata_mossy_stone_bricks
 nightmare btcf:dragon_bone_club
 nightmare btcf:energy_core_blueprint
 nightmare btcf:falling_netherrack
@@ -45,7 +43,6 @@ nightmare btcf:infested_white_stone_brick
 nightmare btcf:loose_sparse_grass
 nightmare btcf:loose_sparse_grass_slab
 nightmare btcf:metal_fragment
-nightmare btcf:mossy_deepslate_bricks
 nightmare btcf:mycelium_slab
 nightmare btcf:nether_groth
 nightmare btcf:netherrack_with_growth
@@ -53,6 +50,9 @@ nightmare btcf:nm_deep_strata_steel_ore
 nightmare btcf:nm_deepslate_steel_ore
 nightmare btcf:nm_honey_ball
 nightmare btcf:nm_steel_ore
+nightmare btcf:nm_under_grass
+nightmare btcf:nm_underrock
+nightmare btcf:nm_understone
 nightmare btcf:planter_soil
 nightmare btcf:planter_soil_fertilized
 nightmare btcf:red_mushroom_cap
@@ -106,7 +106,6 @@ nightmare minecraft:exposed_cut_copper
 nightmare minecraft:exposed_cut_copper_slab
 nightmare minecraft:exposed_cut_copper_stairs
 nightmare minecraft:farmland
-nightmare minecraft:fermented_spider_eye
 nightmare minecraft:filled_map
 nightmare minecraft:firework_star
 nightmare minecraft:flowering_azalea
@@ -182,7 +181,6 @@ nightmare minecraft:sculk_vein
 nightmare minecraft:scute
 nightmare minecraft:small_dripleaf
 nightmare minecraft:soul_campfire
-nightmare minecraft:stone_sword
 nightmare minecraft:stripped_bamboo_block
 nightmare minecraft:stripped_crimson_hyphae
 nightmare minecraft:stripped_crimson_stem
@@ -191,11 +189,9 @@ nightmare minecraft:stripped_warped_stem
 nightmare minecraft:suspicious_gravel
 nightmare minecraft:suspicious_sand
 nightmare minecraft:tadpole_bucket
-nightmare minecraft:tipped_arrow
 nightmare minecraft:tnt_minecart
 nightmare minecraft:torchflower
 nightmare minecraft:torchflower_seeds
-nightmare minecraft:trident
 nightmare minecraft:tropical_fish_bucket
 nightmare minecraft:turtle_egg
 nightmare minecraft:turtle_helmet
@@ -234,8 +230,6 @@ plain btcf:blight_roots_level_2
 plain btcf:blight_roots_level_3
 plain btcf:brown_mushroom_cap
 plain btcf:chopping_block_dirty
-plain btcf:deep_strata_cracked_stone_bricks
-plain btcf:deep_strata_mossy_stone_bricks
 plain btcf:dragon_bone_club
 plain btcf:energy_core_blueprint
 plain btcf:falling_netherrack
@@ -269,7 +263,6 @@ plain btcf:infested_white_stone_brick
 plain btcf:loose_sparse_grass
 plain btcf:loose_sparse_grass_slab
 plain btcf:metal_fragment
-plain btcf:mossy_deepslate_bricks
 plain btcf:mycelium_slab
 plain btcf:nether_groth
 plain btcf:netherrack_with_growth
@@ -319,19 +312,16 @@ plain minecraft:dead_tube_coral
 plain minecraft:dead_tube_coral_fan
 plain minecraft:dirt_path
 plain minecraft:dropper
-plain minecraft:end_crystal
 plain minecraft:exposed_copper
 plain minecraft:exposed_cut_copper
 plain minecraft:exposed_cut_copper_slab
 plain minecraft:exposed_cut_copper_stairs
 plain minecraft:farmland
-plain minecraft:fermented_spider_eye
 plain minecraft:filled_map
 plain minecraft:firework_star
 plain minecraft:flowering_azalea
 plain minecraft:flowering_azalea_leaves
 plain minecraft:frogspawn
-plain minecraft:ghast_tear
 plain minecraft:globe_banner_pattern
 plain minecraft:glow_lichen
 plain minecraft:grass_block
@@ -402,7 +392,6 @@ plain minecraft:sculk_vein
 plain minecraft:scute
 plain minecraft:small_dripleaf
 plain minecraft:soul_campfire
-plain minecraft:stone_sword
 plain minecraft:stripped_bamboo_block
 plain minecraft:stripped_crimson_hyphae
 plain minecraft:stripped_crimson_stem
@@ -411,11 +400,9 @@ plain minecraft:stripped_warped_stem
 plain minecraft:suspicious_gravel
 plain minecraft:suspicious_sand
 plain minecraft:tadpole_bucket
-plain minecraft:tipped_arrow
 plain minecraft:tnt_minecart
 plain minecraft:torchflower
 plain minecraft:torchflower_seeds
-plain minecraft:trident
 plain minecraft:tropical_fish_bucket
 plain minecraft:turtle_egg
 plain minecraft:turtle_helmet
@@ -445,6 +432,3 @@ plain minecraft:wooden_sword
 plain minecraft:written_book
 plain minecraft:yellow_concrete
 plain minecraft:yellow_shulker_box
-nightmare btcf:nm_under_grass
-nightmare btcf:nm_underrock
-nightmare btcf:nm_understone
