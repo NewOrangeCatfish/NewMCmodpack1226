@@ -67,14 +67,25 @@ public final class NightmareRules {
         return !isNight(dayTime) && dayCount(dayTime) % 2 == 0;
     }
 
+    /** Huge brown mushrooms drop their mushrooms only from the hardmode on (Nightmare Mode MushroomCapBlockMixin, MIT). */
+    public static boolean brownCapDrops(NightmareStage stage) {
+        return stage != NightmareStage.PRE_HARDMODE;
+    }
+
+    /** Food points (BTW scale, 60 is full) a Perfect Start player begins with: 6 of the 10 shanks. */
+    public static final int PERFECT_START_FOOD_POINTS = 36;
+
     /** Start time of a new world: tick 18000, or day 2 (24000) with Perfect Start. */
     public static long startTime(boolean perfectStart) {
         return perfectStart ? 24000L : START_TIME;
     }
 
-    /** Mob spawning stays off for 2100 ticks after the start (2400 with Bloodmare), then the game rule comes back on. */
-    public static long graceEnd(boolean perfectStart, boolean bloodmare) {
-        return startTime(perfectStart) + (bloodmare ? 2400 : 2100);
+    /**
+     * Mob spawning stays off for 2100 ticks after the start (2400 with Bloodmare), and 2000 more on any BTW difficulty but Hostile,
+     * then the game rule comes back on.
+     */
+    public static long graceEnd(boolean perfectStart, boolean bloodmare, boolean hostile) {
+        return startTime(perfectStart) + (bloodmare ? 2400 : 2100) + (hostile ? 0 : 2000);
     }
 
     /** Total Eclipse: it is an eclipse whenever it is not night. */

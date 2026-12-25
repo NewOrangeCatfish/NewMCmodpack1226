@@ -114,8 +114,8 @@ public class SawBlock extends MechanicalConsumerBlock {
             BlockState frontState = level.getBlockState(front);
             boolean clean = frontState.is(MachineTags.CHOPPING_BLOCK_CLEAN);
             boolean chopping = clean || frontState.is(MachineTags.CHOPPING_BLOCK_DIRTY);
-            DamageSource source = new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                    .getHolderOrThrow(chopping ? MachineTags.CHOPPING_BLOCK_DAMAGE : MachineTags.SAW_DAMAGE));
+            DamageSource source = io.github.neworangecatfish.btcf.nightmare.NightmareDamage.sawSource(level,
+                    chopping ? MachineTags.CHOPPING_BLOCK_DAMAGE : MachineTags.SAW_DAMAGE);
             if (chopping && clean) {
                 net.minecraft.world.level.block.Block dirty = net.minecraft.core.registries.BuiltInRegistries.BLOCK
                         .get(new net.minecraft.resources.ResourceLocation("btcf", "chopping_block_dirty"));
