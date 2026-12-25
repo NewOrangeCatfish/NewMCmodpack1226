@@ -2,10 +2,10 @@
  "parent": "minecraft:block/block",
  "textures": {
   "front": "btcf:block/lens_output",
-  "side": "btcf:block/lens",
-  "top": "btcf:block/lens",
-  "bottom": "btcf:block/lens",
-  "particle": "btcf:block/lens",
+  "side": "minecraft:block/gold_block",
+  "top": "minecraft:block/gold_block",
+  "bottom": "minecraft:block/gold_block",
+  "particle": "minecraft:block/gold_block",
   "back": "btcf:block/lens_input"
  },
  "elements": [

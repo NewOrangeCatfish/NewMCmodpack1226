@@ -55,18 +55,18 @@ public final class NightmareToggles {
             return m;
         }
         m |= BtcfConfig.nightmareBloodmare() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.BLOODMARE : 0;
-        m |= BtcfConfig.nightmareTotalEclipse() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.TOTAL_ECLIPSE : 0;
-        m |= BtcfConfig.nightmareEvolvedMobs() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.EVOLVED_MOBS : 0;
+        m |= NightmareState.totalEclipse() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.TOTAL_ECLIPSE : 0;
+        m |= NightmareState.evolvedMobs() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.EVOLVED_MOBS : 0;
         m |= buffedSquids() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.BUFFED_SQUIDS : 0;
         m |= magicMonsters() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.MAGIC_MONSTERS : 0;
         m |= nite() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.NITE : 0;
         m |= noSkybases() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.NO_SKYBASES : 0;
-        m |= BtcfConfig.nightmareUnkillableMobs() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.UNKILLABLE_MOBS : 0;
-        m |= BtcfConfig.nightmareMoreVariants() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.MORE_VARIANTS : 0;
+        m |= NightmareState.unkillableMobs() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.UNKILLABLE_MOBS : 0;
+        m |= NightmareState.moreVariants() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.MORE_VARIANTS : 0;
         m |= cancer() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.CANCER_MODE : 0;
-        m |= BtcfConfig.nightmareDarkStormyNight() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.DARK_STORMY_NIGHT : 0;
+        m |= NightmareState.darkStormyNight() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.DARK_STORMY_NIGHT : 0;
         m |= realTime() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.REAL_TIME : 0;
-        m |= BtcfConfig.nightmareNoHit() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.NO_HIT : 0;
+        m |= NightmareState.noHit() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.NO_HIT : 0;
         m |= horde() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.HORDE_MODE : 0;
         return m;
     }

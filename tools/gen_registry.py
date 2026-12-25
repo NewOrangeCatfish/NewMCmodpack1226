@@ -1560,6 +1560,9 @@ def main():
     fix_block_display.fix()
     print("copied block textures", len(tex.copy_blocks), "item textures", len(tex.copy_items), "sound dirs", len(sdirs),
           "register rows", len(reg_rows))
+    # BTW CE's jar carries Mojang files: delete the copies again and point at the vanilla resources (tools/vanilla_refs.py)
+    import subprocess
+    subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools", "vanilla_refs.py"), "apply"], check=True)
 
 
 if __name__ == "__main__":

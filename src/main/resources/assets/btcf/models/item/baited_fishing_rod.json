@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "btcf:item/baited_fishing_rod_uncast"
+  "layer0": "minecraft:item/fishing_rod"
  }
 }

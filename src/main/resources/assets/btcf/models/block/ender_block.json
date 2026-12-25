@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:block/cube_all",
  "textures": {
-  "all": "btcf:block/ender_block"
+  "all": "minecraft:block/sculk_catalyst_top"
  }
 }

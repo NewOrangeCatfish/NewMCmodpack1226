@@ -9,6 +9,7 @@ Goal: re-make Better Than Wolves (BTW) natively for Minecraft 1.20.1 Forge as ne
 ## Rules (owner's, not negotiable)
 - Work only in this repo. Never read or touch any other repo or any folder outside it. Reading an upstream source the owner named for a thread (Nightmare Mode CE, M.E.A., Ice and Fire CE) is allowed; writing to it is not.
 - The repo is public and stays public. Never put secrets, tokens, personal data or private chat in it.
+- Git identity: never commit with a personal email address, and never write one into a file. The owner has GitHub's email privacy on and blocks pushes that expose it. Check `git config user.email` before the first commit; if it is a personal address, set it for this repo only: `git config user.email 294080427+NewOrangeCatfish@users.noreply.github.com` (a tool's own noreply address, such as `noreply@anthropic.com`, is fine).
 - Branches: one branch per thread, started from `dev`. Merge into `dev` freely once the build, the GameTests and the `--check` tools pass locally (the owner allowed it). Keep pushes few and big. `main` is merged only by the coordinator: after a playtest passes, and the one-time merge the owner approved on 2026-12-25. Never push to `main` yourself.
 - Never force-push. Never delete branches. Never rewrite history.
 - No releases, no Modrinth or CurseForge uploads, no contacting anyone. Playtest zips are built only when the owner asks for one.

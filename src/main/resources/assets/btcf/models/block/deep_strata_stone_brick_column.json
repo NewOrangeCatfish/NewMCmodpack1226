@@ -1,10 +1,10 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "particle": "btcf:block/stonebrick_column_strata_3",
-  "side": "btcf:block/stonebrick_column_strata_3",
-  "top": "btcf:block/stonebrick_strata_3",
-  "bottom": "btcf:block/stonebrick_strata_3"
+  "particle": "minecraft:block/polished_blackstone_bricks",
+  "side": "minecraft:block/polished_blackstone_bricks",
+  "top": "minecraft:block/polished_blackstone_bricks",
+  "bottom": "minecraft:block/polished_blackstone_bricks"
  },
  "elements": [
   {

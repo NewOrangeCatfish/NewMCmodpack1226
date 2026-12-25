@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "btcf:item/iron_ore_chunk"
+  "layer0": "minecraft:item/raw_iron"
  }
 }

@@ -2,969 +2,969 @@
  "block.blood_wood.break": {
   "sounds": [
    {
-    "name": "btcf:block/blood_wood/break1"
+    "name": "minecraft:block/stem/break1"
    },
    {
-    "name": "btcf:block/blood_wood/break2"
+    "name": "minecraft:block/stem/break2"
    },
    {
-    "name": "btcf:block/blood_wood/break3"
+    "name": "minecraft:block/stem/break3"
    },
    {
-    "name": "btcf:block/blood_wood/break4"
+    "name": "minecraft:block/stem/break4"
    },
    {
-    "name": "btcf:block/blood_wood/break5"
+    "name": "minecraft:block/stem/break5"
    },
    {
-    "name": "btcf:block/blood_wood/break6"
+    "name": "minecraft:block/stem/break6"
    }
   ]
  },
  "block.blood_wood.step": {
   "sounds": [
    {
-    "name": "btcf:block/blood_wood/step1"
+    "name": "minecraft:block/stem/step1"
    },
    {
-    "name": "btcf:block/blood_wood/step2"
+    "name": "minecraft:block/stem/step2"
    },
    {
-    "name": "btcf:block/blood_wood/step3"
+    "name": "minecraft:block/stem/step3"
    },
    {
-    "name": "btcf:block/blood_wood/step4"
+    "name": "minecraft:block/stem/step4"
    },
    {
-    "name": "btcf:block/blood_wood/step5"
+    "name": "minecraft:block/stem/step5"
    },
    {
-    "name": "btcf:block/blood_wood/step6"
+    "name": "minecraft:block/stem/step6"
    }
   ]
  },
  "block.blood_wood.place": {
   "sounds": [
    {
-    "name": "btcf:block/blood_wood/break1"
+    "name": "minecraft:block/stem/break1"
    },
    {
-    "name": "btcf:block/blood_wood/break2"
+    "name": "minecraft:block/stem/break2"
    },
    {
-    "name": "btcf:block/blood_wood/break3"
+    "name": "minecraft:block/stem/break3"
    },
    {
-    "name": "btcf:block/blood_wood/break4"
+    "name": "minecraft:block/stem/break4"
    },
    {
-    "name": "btcf:block/blood_wood/break5"
+    "name": "minecraft:block/stem/break5"
    },
    {
-    "name": "btcf:block/blood_wood/break6"
+    "name": "minecraft:block/stem/break6"
    }
   ]
  },
  "block.bone.break": {
   "sounds": [
    {
-    "name": "btcf:block/bone/break1"
+    "name": "minecraft:block/bone_block/break1"
    },
    {
-    "name": "btcf:block/bone/break2"
+    "name": "minecraft:block/bone_block/break2"
    },
    {
-    "name": "btcf:block/bone/break3"
+    "name": "minecraft:block/bone_block/break3"
    },
    {
-    "name": "btcf:block/bone/break4"
+    "name": "minecraft:block/bone_block/break4"
    },
    {
-    "name": "btcf:block/bone/break5"
+    "name": "minecraft:block/bone_block/break5"
    }
   ]
  },
  "block.bone.step": {
   "sounds": [
    {
-    "name": "btcf:block/bone/step1"
+    "name": "minecraft:block/bone_block/step1"
    },
    {
-    "name": "btcf:block/bone/step2"
+    "name": "minecraft:block/bone_block/step2"
    },
    {
-    "name": "btcf:block/bone/step3"
+    "name": "minecraft:block/bone_block/step3"
    },
    {
-    "name": "btcf:block/bone/step4"
+    "name": "minecraft:block/bone_block/step4"
    },
    {
-    "name": "btcf:block/bone/step5"
+    "name": "minecraft:block/bone_block/step5"
    }
   ]
  },
  "block.bone.place": {
   "sounds": [
    {
-    "name": "btcf:block/bone/break1"
+    "name": "minecraft:block/bone_block/break1"
    },
    {
-    "name": "btcf:block/bone/break2"
+    "name": "minecraft:block/bone_block/break2"
    },
    {
-    "name": "btcf:block/bone/break3"
+    "name": "minecraft:block/bone_block/break3"
    },
    {
-    "name": "btcf:block/bone/break4"
+    "name": "minecraft:block/bone_block/break4"
    },
    {
-    "name": "btcf:block/bone/break5"
+    "name": "minecraft:block/bone_block/break5"
    }
   ]
  },
  "block.clay.break": {
   "sounds": [
    {
-    "name": "btcf:block/clay/break1"
+    "name": "minecraft:dig/wet_grass1"
    },
    {
-    "name": "btcf:block/clay/break2"
+    "name": "minecraft:dig/wet_grass2"
    },
    {
-    "name": "btcf:block/clay/break3"
+    "name": "minecraft:dig/wet_grass3"
    },
    {
-    "name": "btcf:block/clay/break4"
+    "name": "minecraft:dig/wet_grass4"
    }
   ]
  },
  "block.clay.step": {
   "sounds": [
    {
-    "name": "btcf:block/clay/step1"
+    "name": "minecraft:step/wet_grass1"
    },
    {
-    "name": "btcf:block/clay/step2"
+    "name": "minecraft:step/wet_grass2"
    },
    {
-    "name": "btcf:block/clay/step3"
+    "name": "minecraft:step/wet_grass3"
    },
    {
-    "name": "btcf:block/clay/step4"
+    "name": "minecraft:step/wet_grass4"
    },
    {
-    "name": "btcf:block/clay/step5"
+    "name": "minecraft:step/wet_grass5"
    },
    {
-    "name": "btcf:block/clay/step6"
+    "name": "minecraft:step/wet_grass6"
    }
   ]
  },
  "block.clay.place": {
   "sounds": [
    {
-    "name": "btcf:block/clay/break1"
+    "name": "minecraft:dig/wet_grass1"
    },
    {
-    "name": "btcf:block/clay/break2"
+    "name": "minecraft:dig/wet_grass2"
    },
    {
-    "name": "btcf:block/clay/break3"
+    "name": "minecraft:dig/wet_grass3"
    },
    {
-    "name": "btcf:block/clay/break4"
+    "name": "minecraft:dig/wet_grass4"
    }
   ]
  },
  "block.clay_brick.break": {
   "sounds": [
    {
-    "name": "btcf:block/clay_brick/break1"
+    "name": "minecraft:block/nether_bricks/break1"
    },
    {
-    "name": "btcf:block/clay_brick/break2"
+    "name": "minecraft:block/nether_bricks/break2"
    },
    {
-    "name": "btcf:block/clay_brick/break3"
+    "name": "minecraft:block/nether_bricks/break3"
    },
    {
-    "name": "btcf:block/clay_brick/break4"
+    "name": "minecraft:block/nether_bricks/break4"
    },
    {
-    "name": "btcf:block/clay_brick/break5"
+    "name": "minecraft:block/nether_bricks/break5"
    },
    {
-    "name": "btcf:block/clay_brick/break6"
+    "name": "minecraft:block/nether_bricks/break6"
    }
   ]
  },
  "block.clay_brick.step": {
   "sounds": [
    {
-    "name": "btcf:block/clay_brick/step1"
+    "name": "minecraft:block/nether_bricks/step1"
    },
    {
-    "name": "btcf:block/clay_brick/step2"
+    "name": "minecraft:block/nether_bricks/step2"
    },
    {
-    "name": "btcf:block/clay_brick/step3"
+    "name": "minecraft:block/nether_bricks/step3"
    },
    {
-    "name": "btcf:block/clay_brick/step4"
+    "name": "minecraft:block/nether_bricks/step4"
    },
    {
-    "name": "btcf:block/clay_brick/step5"
+    "name": "minecraft:block/nether_bricks/step5"
    },
    {
-    "name": "btcf:block/clay_brick/step6"
+    "name": "minecraft:block/nether_bricks/step6"
    }
   ]
  },
  "block.clay_brick.place": {
   "sounds": [
    {
-    "name": "btcf:block/clay_brick/break1"
+    "name": "minecraft:block/nether_bricks/break1"
    },
    {
-    "name": "btcf:block/clay_brick/break2"
+    "name": "minecraft:block/nether_bricks/break2"
    },
    {
-    "name": "btcf:block/clay_brick/break3"
+    "name": "minecraft:block/nether_bricks/break3"
    },
    {
-    "name": "btcf:block/clay_brick/break4"
+    "name": "minecraft:block/nether_bricks/break4"
    },
    {
-    "name": "btcf:block/clay_brick/break5"
+    "name": "minecraft:block/nether_bricks/break5"
    },
    {
-    "name": "btcf:block/clay_brick/break6"
+    "name": "minecraft:block/nether_bricks/break6"
    }
   ]
  },
  "block.dirt.break": {
   "sounds": [
    {
-    "name": "btcf:block/dirt/break1"
+    "name": "minecraft:block/rooted_dirt/break1"
    },
    {
-    "name": "btcf:block/dirt/break2"
+    "name": "minecraft:block/rooted_dirt/break2"
    },
    {
-    "name": "btcf:block/dirt/break3"
+    "name": "minecraft:block/rooted_dirt/break3"
    },
    {
-    "name": "btcf:block/dirt/break4"
+    "name": "minecraft:block/rooted_dirt/break4"
    }
   ]
  },
  "block.dirt.step": {
   "sounds": [
    {
-    "name": "btcf:block/dirt/step1"
+    "name": "minecraft:block/rooted_dirt/step1"
    },
    {
-    "name": "btcf:block/dirt/step2"
+    "name": "minecraft:block/rooted_dirt/step2"
    },
    {
-    "name": "btcf:block/dirt/step3"
+    "name": "minecraft:block/rooted_dirt/step3"
    },
    {
-    "name": "btcf:block/dirt/step4"
+    "name": "minecraft:block/rooted_dirt/step4"
    },
    {
-    "name": "btcf:block/dirt/step5"
+    "name": "minecraft:block/rooted_dirt/step5"
    },
    {
-    "name": "btcf:block/dirt/step6"
+    "name": "minecraft:block/rooted_dirt/step6"
    }
   ]
  },
  "block.dirt.place": {
   "sounds": [
    {
-    "name": "btcf:block/dirt/break1"
+    "name": "minecraft:block/rooted_dirt/break1"
    },
    {
-    "name": "btcf:block/dirt/break2"
+    "name": "minecraft:block/rooted_dirt/break2"
    },
    {
-    "name": "btcf:block/dirt/break3"
+    "name": "minecraft:block/rooted_dirt/break3"
    },
    {
-    "name": "btcf:block/dirt/break4"
+    "name": "minecraft:block/rooted_dirt/break4"
    }
   ]
  },
  "block.gem.break": {
   "sounds": [
    {
-    "name": "btcf:block/gem/break1"
+    "name": "minecraft:block/amethyst/break1"
    },
    {
-    "name": "btcf:block/gem/break2"
+    "name": "minecraft:block/amethyst/break2"
    },
    {
-    "name": "btcf:block/gem/break3"
+    "name": "minecraft:block/amethyst/break3"
    },
    {
-    "name": "btcf:block/gem/break4"
+    "name": "minecraft:block/amethyst/break4"
    }
   ]
  },
  "block.gem.step": {
   "sounds": [
    {
-    "name": "btcf:block/gem/step1"
+    "name": "minecraft:block/amethyst/step1"
    },
    {
-    "name": "btcf:block/gem/step10"
+    "name": "minecraft:block/amethyst/step10"
    },
    {
-    "name": "btcf:block/gem/step11"
+    "name": "minecraft:block/amethyst/step11"
    },
    {
-    "name": "btcf:block/gem/step12"
+    "name": "minecraft:block/amethyst/step12"
    },
    {
-    "name": "btcf:block/gem/step13"
+    "name": "minecraft:block/amethyst/step13"
    },
    {
-    "name": "btcf:block/gem/step14"
+    "name": "minecraft:block/amethyst/step14"
    },
    {
-    "name": "btcf:block/gem/step2"
+    "name": "minecraft:block/amethyst/step2"
    },
    {
-    "name": "btcf:block/gem/step3"
+    "name": "minecraft:block/amethyst/step3"
    },
    {
-    "name": "btcf:block/gem/step4"
+    "name": "minecraft:block/amethyst/step4"
    },
    {
-    "name": "btcf:block/gem/step5"
+    "name": "minecraft:block/amethyst/step5"
    },
    {
-    "name": "btcf:block/gem/step6"
+    "name": "minecraft:block/amethyst/step6"
    },
    {
-    "name": "btcf:block/gem/step7"
+    "name": "minecraft:block/amethyst/step7"
    },
    {
-    "name": "btcf:block/gem/step8"
+    "name": "minecraft:block/amethyst/step8"
    },
    {
-    "name": "btcf:block/gem/step9"
+    "name": "minecraft:block/amethyst/step9"
    }
   ]
  },
  "block.gem.place": {
   "sounds": [
    {
-    "name": "btcf:block/gem/place1"
+    "name": "minecraft:block/amethyst/place1"
    },
    {
-    "name": "btcf:block/gem/place2"
+    "name": "minecraft:mob/horse/idle2"
    },
    {
-    "name": "btcf:block/gem/place3"
+    "name": "minecraft:block/amethyst/place3"
    },
    {
-    "name": "btcf:block/gem/place4"
+    "name": "minecraft:block/amethyst/place4"
    }
   ]
  },
  "block.nether_groth.break": {
   "sounds": [
    {
-    "name": "btcf:block/nether_groth/break1"
+    "name": "minecraft:block/sculk_shrieker/break1"
    },
    {
-    "name": "btcf:block/nether_groth/break2"
+    "name": "minecraft:block/sculk_shrieker/break2"
    },
    {
-    "name": "btcf:block/nether_groth/break3"
+    "name": "minecraft:block/sculk_shrieker/break3"
    },
    {
-    "name": "btcf:block/nether_groth/break4"
+    "name": "minecraft:block/sculk_shrieker/break4"
    },
    {
-    "name": "btcf:block/nether_groth/break5"
+    "name": "minecraft:block/sculk_shrieker/break5"
    },
    {
-    "name": "btcf:block/nether_groth/break6"
+    "name": "minecraft:block/sculk_shrieker/break6"
    }
   ]
  },
  "block.nether_groth.step": {
   "sounds": [
    {
-    "name": "btcf:block/nether_groth/step1"
+    "name": "minecraft:block/sculk/step1"
    },
    {
-    "name": "btcf:block/nether_groth/step2"
+    "name": "minecraft:block/sculk/step2"
    },
    {
-    "name": "btcf:block/nether_groth/step3"
+    "name": "minecraft:block/sculk/step3"
    },
    {
-    "name": "btcf:block/nether_groth/step4"
+    "name": "minecraft:block/sculk/step4"
    },
    {
-    "name": "btcf:block/nether_groth/step5"
+    "name": "minecraft:block/sculk/step5"
    },
    {
-    "name": "btcf:block/nether_groth/step6"
+    "name": "minecraft:block/sculk/step6"
    }
   ]
  },
  "block.nether_groth.place": {
   "sounds": [
    {
-    "name": "btcf:block/nether_groth/break1"
+    "name": "minecraft:block/sculk_shrieker/break1"
    },
    {
-    "name": "btcf:block/nether_groth/break2"
+    "name": "minecraft:block/sculk_shrieker/break2"
    },
    {
-    "name": "btcf:block/nether_groth/break3"
+    "name": "minecraft:block/sculk_shrieker/break3"
    },
    {
-    "name": "btcf:block/nether_groth/break4"
+    "name": "minecraft:block/sculk_shrieker/break4"
    },
    {
-    "name": "btcf:block/nether_groth/break5"
+    "name": "minecraft:block/sculk_shrieker/break5"
    },
    {
-    "name": "btcf:block/nether_groth/break6"
+    "name": "minecraft:block/sculk_shrieker/break6"
    }
   ]
  },
  "block.nether_plants.break": {
   "sounds": [
    {
-    "name": "btcf:block/nether_plants/break1"
+    "name": "minecraft:block/roots/break1"
    },
    {
-    "name": "btcf:block/nether_plants/break2"
+    "name": "minecraft:block/roots/break2"
    },
    {
-    "name": "btcf:block/nether_plants/break3"
+    "name": "minecraft:block/roots/break3"
    },
    {
-    "name": "btcf:block/nether_plants/break4"
+    "name": "minecraft:block/roots/break4"
    },
    {
-    "name": "btcf:block/nether_plants/break5"
+    "name": "minecraft:block/roots/break5"
    },
    {
-    "name": "btcf:block/nether_plants/break6"
+    "name": "minecraft:block/roots/break6"
    }
   ]
  },
  "block.nether_plants.step": {
   "sounds": [
    {
-    "name": "btcf:block/nether_plants/step1"
+    "name": "minecraft:block/roots/step1"
    },
    {
-    "name": "btcf:block/nether_plants/step2"
+    "name": "minecraft:block/roots/step2"
    },
    {
-    "name": "btcf:block/nether_plants/step3"
+    "name": "minecraft:block/roots/step3"
    },
    {
-    "name": "btcf:block/nether_plants/step4"
+    "name": "minecraft:block/roots/step4"
    },
    {
-    "name": "btcf:block/nether_plants/step5"
+    "name": "minecraft:block/roots/step5"
    }
   ]
  },
  "block.nether_plants.place": {
   "sounds": [
    {
-    "name": "btcf:block/nether_plants/break1"
+    "name": "minecraft:block/roots/break1"
    },
    {
-    "name": "btcf:block/nether_plants/break2"
+    "name": "minecraft:block/roots/break2"
    },
    {
-    "name": "btcf:block/nether_plants/break3"
+    "name": "minecraft:block/roots/break3"
    },
    {
-    "name": "btcf:block/nether_plants/break4"
+    "name": "minecraft:block/roots/break4"
    },
    {
-    "name": "btcf:block/nether_plants/break5"
+    "name": "minecraft:block/roots/break5"
    },
    {
-    "name": "btcf:block/nether_plants/break6"
+    "name": "minecraft:block/roots/break6"
    }
   ]
  },
  "block.netherrack.break": {
   "sounds": [
    {
-    "name": "btcf:block/netherrack/break1"
+    "name": "minecraft:block/netherrack/break1"
    },
    {
-    "name": "btcf:block/netherrack/break2"
+    "name": "minecraft:block/netherrack/break2"
    },
    {
-    "name": "btcf:block/netherrack/break3"
+    "name": "minecraft:block/netherrack/break3"
    },
    {
-    "name": "btcf:block/netherrack/break4"
+    "name": "minecraft:block/netherrack/break4"
    },
    {
-    "name": "btcf:block/netherrack/break5"
+    "name": "minecraft:block/netherrack/break5"
    },
    {
-    "name": "btcf:block/netherrack/break6"
+    "name": "minecraft:block/netherrack/break6"
    }
   ]
  },
  "block.netherrack.step": {
   "sounds": [
    {
-    "name": "btcf:block/netherrack/step1"
+    "name": "minecraft:block/netherrack/step1"
    },
    {
-    "name": "btcf:block/netherrack/step2"
+    "name": "minecraft:block/netherrack/step2"
    },
    {
-    "name": "btcf:block/netherrack/step3"
+    "name": "minecraft:block/netherrack/step3"
    },
    {
-    "name": "btcf:block/netherrack/step4"
+    "name": "minecraft:block/netherrack/step4"
    },
    {
-    "name": "btcf:block/netherrack/step5"
+    "name": "minecraft:block/netherrack/step5"
    },
    {
-    "name": "btcf:block/netherrack/step6"
+    "name": "minecraft:block/netherrack/step6"
    }
   ]
  },
  "block.netherrack.place": {
   "sounds": [
    {
-    "name": "btcf:block/netherrack/break1"
+    "name": "minecraft:block/netherrack/break1"
    },
    {
-    "name": "btcf:block/netherrack/break2"
+    "name": "minecraft:block/netherrack/break2"
    },
    {
-    "name": "btcf:block/netherrack/break3"
+    "name": "minecraft:block/netherrack/break3"
    },
    {
-    "name": "btcf:block/netherrack/break4"
+    "name": "minecraft:block/netherrack/break4"
    },
    {
-    "name": "btcf:block/netherrack/break5"
+    "name": "minecraft:block/netherrack/break5"
    },
    {
-    "name": "btcf:block/netherrack/break6"
+    "name": "minecraft:block/netherrack/break6"
    }
   ]
  },
  "block.ore.break": {
   "sounds": [
    {
-    "name": "btcf:block/ore/break1"
+    "name": "minecraft:block/nether_ore/break1"
    },
    {
-    "name": "btcf:block/ore/break2"
+    "name": "minecraft:block/nether_ore/break2"
    },
    {
-    "name": "btcf:block/ore/break3"
+    "name": "minecraft:block/nether_ore/break3"
    },
    {
-    "name": "btcf:block/ore/break4"
+    "name": "minecraft:block/nether_ore/break4"
    }
   ]
  },
  "block.ore.step": {
   "sounds": [
    {
-    "name": "btcf:block/ore/step1"
+    "name": "minecraft:block/nether_ore/step1"
    },
    {
-    "name": "btcf:block/ore/step2"
+    "name": "minecraft:block/nether_ore/step2"
    },
    {
-    "name": "btcf:block/ore/step3"
+    "name": "minecraft:block/nether_ore/step3"
    },
    {
-    "name": "btcf:block/ore/step4"
+    "name": "minecraft:block/nether_ore/step4"
    },
    {
-    "name": "btcf:block/ore/step5"
+    "name": "minecraft:block/nether_ore/step5"
    }
   ]
  },
  "block.ore.place": {
   "sounds": [
    {
-    "name": "btcf:block/ore/break1"
+    "name": "minecraft:block/nether_ore/break1"
    },
    {
-    "name": "btcf:block/ore/break2"
+    "name": "minecraft:block/nether_ore/break2"
    },
    {
-    "name": "btcf:block/ore/break3"
+    "name": "minecraft:block/nether_ore/break3"
    },
    {
-    "name": "btcf:block/ore/break4"
+    "name": "minecraft:block/nether_ore/break4"
    }
   ]
  },
  "block.small_object.break": {
   "sounds": [
    {
-    "name": "btcf:block/small_object/break1"
+    "name": "minecraft:block/candle/break1"
    },
    {
-    "name": "btcf:block/small_object/break2"
+    "name": "minecraft:block/candle/break2"
    },
    {
-    "name": "btcf:block/small_object/break3"
+    "name": "minecraft:block/candle/break3"
    },
    {
-    "name": "btcf:block/small_object/break4"
+    "name": "minecraft:block/candle/break4"
    },
    {
-    "name": "btcf:block/small_object/break5"
+    "name": "minecraft:block/candle/break5"
    }
   ]
  },
  "block.small_object.step": {
   "sounds": [
    {
-    "name": "btcf:block/small_object/step1"
+    "name": "minecraft:block/candle/step1"
    },
    {
-    "name": "btcf:block/small_object/step2"
+    "name": "minecraft:block/candle/step2"
    },
    {
-    "name": "btcf:block/small_object/step3"
+    "name": "minecraft:block/candle/step3"
    },
    {
-    "name": "btcf:block/small_object/step4"
+    "name": "minecraft:block/candle/step4"
    },
    {
-    "name": "btcf:block/small_object/step5"
+    "name": "minecraft:block/candle/step5"
    }
   ]
  },
  "block.small_object.place": {
   "sounds": [
    {
-    "name": "btcf:block/small_object/break1"
+    "name": "minecraft:block/candle/break1"
    },
    {
-    "name": "btcf:block/small_object/break2"
+    "name": "minecraft:block/candle/break2"
    },
    {
-    "name": "btcf:block/small_object/break3"
+    "name": "minecraft:block/candle/break3"
    },
    {
-    "name": "btcf:block/small_object/break4"
+    "name": "minecraft:block/candle/break4"
    },
    {
-    "name": "btcf:block/small_object/break5"
+    "name": "minecraft:block/candle/break5"
    }
   ]
  },
  "block.soulforged_steel.break": {
   "sounds": [
    {
-    "name": "btcf:block/soulforged_steel/break1"
+    "name": "minecraft:block/netherite/break1"
    },
    {
-    "name": "btcf:block/soulforged_steel/break2"
+    "name": "minecraft:block/netherite/break2"
    },
    {
-    "name": "btcf:block/soulforged_steel/break3"
+    "name": "minecraft:block/netherite/break3"
    },
    {
-    "name": "btcf:block/soulforged_steel/break4"
+    "name": "minecraft:block/netherite/break4"
    }
   ]
  },
  "block.soulforged_steel.step": {
   "sounds": [
    {
-    "name": "btcf:block/soulforged_steel/step1"
+    "name": "minecraft:block/netherite/step1"
    },
    {
-    "name": "btcf:block/soulforged_steel/step2"
+    "name": "minecraft:block/netherite/step2"
    },
    {
-    "name": "btcf:block/soulforged_steel/step3"
+    "name": "minecraft:block/netherite/step3"
    },
    {
-    "name": "btcf:block/soulforged_steel/step4"
+    "name": "minecraft:block/netherite/step4"
    },
    {
-    "name": "btcf:block/soulforged_steel/step5"
+    "name": "minecraft:block/netherite/step5"
    },
    {
-    "name": "btcf:block/soulforged_steel/step6"
+    "name": "minecraft:block/netherite/step6"
    }
   ]
  },
  "block.soulforged_steel.place": {
   "sounds": [
    {
-    "name": "btcf:block/soulforged_steel/break1"
+    "name": "minecraft:block/netherite/break1"
    },
    {
-    "name": "btcf:block/soulforged_steel/break2"
+    "name": "minecraft:block/netherite/break2"
    },
    {
-    "name": "btcf:block/soulforged_steel/break3"
+    "name": "minecraft:block/netherite/break3"
    },
    {
-    "name": "btcf:block/soulforged_steel/break4"
+    "name": "minecraft:block/netherite/break4"
    }
   ]
  },
  "block.stone.break": {
   "sounds": [
    {
-    "name": "btcf:block/stone/break1"
+    "name": "minecraft:block/tuff/break1"
    },
    {
-    "name": "btcf:block/stone/break2"
+    "name": "minecraft:block/tuff/break2"
    },
    {
-    "name": "btcf:block/stone/break3"
+    "name": "minecraft:block/tuff/break3"
    },
    {
-    "name": "btcf:block/stone/break4"
+    "name": "minecraft:block/tuff/break4"
    },
    {
-    "name": "btcf:block/stone/break5"
+    "name": "minecraft:block/tuff/break5"
    }
   ]
  },
  "block.stone.step": {
   "sounds": [
    {
-    "name": "btcf:block/stone/step1"
+    "name": "minecraft:block/tuff/step1"
    },
    {
-    "name": "btcf:block/stone/step2"
+    "name": "minecraft:block/tuff/step2"
    },
    {
-    "name": "btcf:block/stone/step3"
+    "name": "minecraft:block/tuff/step3"
    },
    {
-    "name": "btcf:block/stone/step4"
+    "name": "minecraft:block/tuff/step4"
    },
    {
-    "name": "btcf:block/stone/step5"
+    "name": "minecraft:block/tuff/step5"
    },
    {
-    "name": "btcf:block/stone/step6"
+    "name": "minecraft:block/tuff/step6"
    }
   ]
  },
  "block.stone.place": {
   "sounds": [
    {
-    "name": "btcf:block/stone/place1"
+    "name": "minecraft:block/deepslate/place1"
    },
    {
-    "name": "btcf:block/stone/place2"
+    "name": "minecraft:block/deepslate/place2"
    },
    {
-    "name": "btcf:block/stone/place3"
+    "name": "minecraft:block/deepslate/place3"
    },
    {
-    "name": "btcf:block/stone/place4"
+    "name": "minecraft:block/deepslate/place4"
    },
    {
-    "name": "btcf:block/stone/place5"
+    "name": "minecraft:block/deepslate/place5"
    },
    {
-    "name": "btcf:block/stone/place6"
+    "name": "minecraft:block/deepslate/place6"
    }
   ]
  },
  "block.stone_brick.break": {
   "sounds": [
    {
-    "name": "btcf:block/stone_brick/break1"
+    "name": "minecraft:block/deepslate_bricks/place1"
    },
    {
-    "name": "btcf:block/stone_brick/break2"
+    "name": "minecraft:block/deepslate_bricks/place2"
    },
    {
-    "name": "btcf:block/stone_brick/break3"
+    "name": "minecraft:block/deepslate_bricks/place3"
    },
    {
-    "name": "btcf:block/stone_brick/break4"
+    "name": "minecraft:block/deepslate_bricks/place4"
    },
    {
-    "name": "btcf:block/stone_brick/break5"
+    "name": "minecraft:block/deepslate_bricks/place5"
    },
    {
-    "name": "btcf:block/stone_brick/break6"
+    "name": "minecraft:block/deepslate_bricks/place6"
    }
   ]
  },
  "block.stone_brick.step": {
   "sounds": [
    {
-    "name": "btcf:block/stone_brick/step1"
+    "name": "minecraft:block/deepslate_bricks/step1"
    },
    {
-    "name": "btcf:block/stone_brick/step2"
+    "name": "minecraft:block/deepslate_bricks/step2"
    },
    {
-    "name": "btcf:block/stone_brick/step3"
+    "name": "minecraft:block/deepslate_bricks/step3"
    },
    {
-    "name": "btcf:block/stone_brick/step4"
+    "name": "minecraft:block/deepslate_bricks/step4"
    },
    {
-    "name": "btcf:block/stone_brick/step5"
+    "name": "minecraft:block/deepslate_bricks/step5"
    }
   ]
  },
  "block.stone_brick.place": {
   "sounds": [
    {
-    "name": "btcf:block/stone_brick/break1"
+    "name": "minecraft:block/deepslate_bricks/place1"
    },
    {
-    "name": "btcf:block/stone_brick/break2"
+    "name": "minecraft:block/deepslate_bricks/place2"
    },
    {
-    "name": "btcf:block/stone_brick/break3"
+    "name": "minecraft:block/deepslate_bricks/place3"
    },
    {
-    "name": "btcf:block/stone_brick/break4"
+    "name": "minecraft:block/deepslate_bricks/place4"
    },
    {
-    "name": "btcf:block/stone_brick/break5"
+    "name": "minecraft:block/deepslate_bricks/place5"
    },
    {
-    "name": "btcf:block/stone_brick/break6"
+    "name": "minecraft:block/deepslate_bricks/place6"
    }
   ]
  },
  "block.stone_strata_3.break": {
   "sounds": [
    {
-    "name": "btcf:block/stone_strata_3/break1"
+    "name": "minecraft:block/basalt/break1"
    },
    {
-    "name": "btcf:block/stone_strata_3/break2"
+    "name": "minecraft:block/basalt/break2"
    },
    {
-    "name": "btcf:block/stone_strata_3/break3"
+    "name": "minecraft:block/basalt/break3"
    },
    {
-    "name": "btcf:block/stone_strata_3/break4"
+    "name": "minecraft:block/basalt/break4"
    },
    {
-    "name": "btcf:block/stone_strata_3/break5"
+    "name": "minecraft:block/basalt/break5"
    }
   ]
  },
  "block.stone_strata_3.step": {
   "sounds": [
    {
-    "name": "btcf:block/stone_strata_3/step1"
+    "name": "minecraft:block/basalt/step1"
    },
    {
-    "name": "btcf:block/stone_strata_3/step2"
+    "name": "minecraft:block/basalt/step2"
    },
    {
-    "name": "btcf:block/stone_strata_3/step3"
+    "name": "minecraft:block/basalt/step3"
    },
    {
-    "name": "btcf:block/stone_strata_3/step4"
+    "name": "minecraft:block/basalt/step4"
    },
    {
-    "name": "btcf:block/stone_strata_3/step5"
+    "name": "minecraft:block/basalt/step5"
    },
    {
-    "name": "btcf:block/stone_strata_3/step6"
+    "name": "minecraft:block/basalt/step6"
    }
   ]
  },
  "block.stone_strata_3.place": {
   "sounds": [
    {
-    "name": "btcf:block/stone_strata_3/break1"
+    "name": "minecraft:block/basalt/break1"
    },
    {
-    "name": "btcf:block/stone_strata_3/break2"
+    "name": "minecraft:block/basalt/break2"
    },
    {
-    "name": "btcf:block/stone_strata_3/break3"
+    "name": "minecraft:block/basalt/break3"
    },
    {
-    "name": "btcf:block/stone_strata_3/break4"
+    "name": "minecraft:block/basalt/break4"
    },
    {
-    "name": "btcf:block/stone_strata_3/break5"
+    "name": "minecraft:block/basalt/break5"
    }
   ]
  },
  "block.vine.break": {
   "sounds": [
    {
-    "name": "btcf:block/vine/break1"
+    "name": "minecraft:block/vine/break1"
    },
    {
-    "name": "btcf:block/vine/break2"
+    "name": "minecraft:block/vine/break2"
    },
    {
-    "name": "btcf:block/vine/break3"
+    "name": "minecraft:block/vine/break3"
    },
    {
-    "name": "btcf:block/vine/break4"
+    "name": "minecraft:block/vine/break4"
    }
   ]
  },
  "block.vine.step": {
   "sounds": [
    {
-    "name": "btcf:block/vine/step1"
+    "name": "minecraft:block/vine/climb1"
    },
    {
-    "name": "btcf:block/vine/step2"
+    "name": "minecraft:block/vine/climb2"
    },
    {
-    "name": "btcf:block/vine/step3"
+    "name": "minecraft:block/vine/climb3"
    },
    {
-    "name": "btcf:block/vine/step4"
+    "name": "minecraft:block/vine/climb4"
    },
    {
-    "name": "btcf:block/vine/step5"
+    "name": "minecraft:block/vine/climb5"
    }
   ]
  },
  "block.vine.place": {
   "sounds": [
    {
-    "name": "btcf:block/vine/break1"
+    "name": "minecraft:block/vine/break1"
    },
    {
-    "name": "btcf:block/vine/break2"
+    "name": "minecraft:block/vine/break2"
    },
    {
-    "name": "btcf:block/vine/break3"
+    "name": "minecraft:block/vine/break3"
    },
    {
-    "name": "btcf:block/vine/break4"
+    "name": "minecraft:block/vine/break4"
    }
   ]
  }

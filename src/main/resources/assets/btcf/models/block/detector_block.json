@@ -1,11 +1,11 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "front": "btcf:block/detector_block_front",
-  "side": "btcf:block/detector_block",
-  "top": "btcf:block/detector_block_top",
-  "bottom": "btcf:block/detector_block_bottom",
-  "particle": "btcf:block/detector_block"
+  "front": "minecraft:block/observer_front",
+  "side": "minecraft:block/observer_side",
+  "top": "minecraft:block/piston_bottom",
+  "bottom": "minecraft:block/piston_bottom",
+  "particle": "minecraft:block/observer_side"
  },
  "elements": [
   {

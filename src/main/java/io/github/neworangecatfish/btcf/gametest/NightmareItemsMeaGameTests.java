@@ -49,13 +49,25 @@ public class NightmareItemsMeaGameTests {
         return g;
     }
 
+    /**
+     * The Nightmare recipe for the grid. These recipes exist only while Nightmare is on (NightmareRecipeSwap), so they are looked up
+     * in the set the server would use then, without switching the server's recipes for every other running test.
+     */
+    private static java.util.Optional<net.minecraft.world.item.crafting.CraftingRecipe> nightmare(GameTestHelper h, TransientCraftingContainer g) {
+        return io.github.neworangecatfish.btcf.nightmare.NightmareRecipeSwap.visibleRecipes(true).stream()
+                .filter(r -> r.getType() == RecipeType.CRAFTING && r.getId().getPath().startsWith("nightmare_"))
+                .map(r -> (net.minecraft.world.item.crafting.CraftingRecipe) r)
+                .filter(r -> r.matches(g, h.getLevel()))
+                .findFirst();
+    }
+
     @GameTest(template = "empty", batch = "nmNeedlesCraft")
     public static void needlesLoseOneUseAndBreakOnTheLast(GameTestHelper h) {
         ItemStack needles = new ItemStack(NightmareItems.KNITTING_NEEDLES.get());
         h.assertTrue(needles.getMaxDamage() == KnittingNeedlesItem.USES && needles.getMaxStackSize() == 1, "64 uses, stack of one");
         ItemStack web = new ItemStack(io.github.neworangecatfish.btcf.registry.BtcfItems.get("tangled_web"));
         var g = grid(needles, web);
-        var recipe = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, g, h.getLevel());
+        var recipe = nightmare(h, g);
         h.assertTrue(recipe.isPresent(), "needles + tangled web has a recipe");
         h.assertTrue(recipe.get().assemble(g, h.getLevel().registryAccess()).is(Items.STRING), "it gives string");
         var left = recipe.get().getRemainingItems(g);
@@ -72,32 +84,31 @@ public class NightmareItemsMeaGameTests {
         ItemStack needles = new ItemStack(NightmareItems.KNITTING_NEEDLES.get());
         ItemStack piece = new ItemStack(io.github.neworangecatfish.btcf.registry.BtcfItems.get("red_wool_piece"), 1);
         var g = grid(needles, piece, piece.copy());
-        var r = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, g, h.getLevel());
+        var r = nightmare(h, g);
         h.assertTrue(r.isPresent() && r.get().assemble(g, h.getLevel().registryAccess()).is(io.github.neworangecatfish.btcf.registry.BtcfItems.get("red_knit_wool")), "needles + 2 red wool pieces = red knit wool");
         var cane = new ItemStack(Items.SUGAR_CANE);
         var g2 = grid(needles, cane, cane.copy(), cane.copy(), cane.copy());
-        var r2 = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, g2, h.getLevel());
+        var r2 = nightmare(h, g2);
         h.assertTrue(r2.isPresent() && r2.get().assemble(g2, h.getLevel().registryAccess()).is(io.github.neworangecatfish.btcf.registry.BtcfItems.get("legacy_wicker_pane")), "needles + 4 sugar cane = wicker pane");
         h.succeed();
     }
 
     @GameTest(template = "empty", batch = "nmRoadRecipes")
     public static void roadAsphaltAndLayerRecipesWork(GameTestHelper h) {
-        var rm = h.getLevel().getRecipeManager();
         var gravel = new ItemStack(Items.GRAVEL);
         var loose = new ItemStack(io.github.neworangecatfish.btcf.registry.BtcfBlocks.get("loose_cobblestone"));
         var g = grid(gravel, loose, ItemStack.EMPTY, loose.copy(), gravel.copy());
-        var r = rm.getRecipeFor(RecipeType.CRAFTING, g, h.getLevel());
+        var r = nightmare(h, g);
         ItemStack out = r.map(x -> x.assemble(g, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
         h.assertTrue(out.is(NightmareBlocks.ROAD_ITEM.get()) && out.getCount() == 2, "gravel and loose cobblestone make 2 road, got " + out);
         var road = new ItemStack(NightmareBlocks.ROAD_ITEM.get());
         var urn = new ItemStack(io.github.neworangecatfish.btcf.registry.BtcfItems.get("soul_urn"));
         var g2 = grid(road, road.copy(), road.copy(), road.copy(), urn, road.copy(), road.copy(), road.copy(), road.copy());
-        ItemStack out2 = rm.getRecipeFor(RecipeType.CRAFTING, g2, h.getLevel()).map(x -> x.assemble(g2, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+        ItemStack out2 = nightmare(h, g2).map(x -> x.assemble(g2, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
         h.assertTrue(out2.is(NightmareBlocks.ASPHALT_ITEM.get()) && out2.getCount() == 8, "8 road round a soul urn make 8 asphalt, got " + out2);
         var asphalt = new ItemStack(NightmareBlocks.ASPHALT_ITEM.get());
         var g3 = grid(asphalt, asphalt.copy(), asphalt.copy());
-        ItemStack out3 = rm.getRecipeFor(RecipeType.CRAFTING, g3, h.getLevel()).map(x -> x.assemble(g3, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+        ItemStack out3 = nightmare(h, g3).map(x -> x.assemble(g3, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
         h.assertTrue(out3.is(NightmareBlocks.ASPHALT_LAYER_ITEM.get()) && out3.getCount() == 6, "3 asphalt make 6 layers, got " + out3);
         h.succeed();
     }
@@ -136,10 +147,9 @@ public class NightmareItemsMeaGameTests {
     public static void bloodAndDiamondBlocksAreBeaconBases(GameTestHelper h) {
         h.assertTrue(NightmareBlocks.BLOOD_INGOT_BLOCK.get().defaultBlockState().is(BeaconKind.STRENGTH.baseTag), "blood ingot block = strength beacon");
         h.assertTrue(NightmareBlocks.REFINED_DIAMOND_BLOCK.get().defaultBlockState().is(BeaconKind.SPEED.baseTag), "refined diamond block = speed beacon");
-        var recipes = h.getLevel().getRecipeManager();
         var ingot = new ItemStack(NightmareItems.BLOOD_INGOT.get());
         var g = grid(ingot, ingot.copy(), ingot.copy(), ingot.copy(), ingot.copy(), ingot.copy(), ingot.copy(), ingot.copy(), ingot.copy());
-        ItemStack out = recipes.getRecipeFor(RecipeType.CRAFTING, g, h.getLevel()).map(x -> x.assemble(g, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+        ItemStack out = nightmare(h, g).map(x -> x.assemble(g, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
         h.assertTrue(out.is(NightmareBlocks.BLOOD_INGOT_BLOCK_ITEM.get()), "9 blood ingots make the block, got " + out);
         h.succeed();
     }
