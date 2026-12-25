@@ -147,6 +147,8 @@ class V2:
             if self.have_scan(T) and self.original(T, f"recipes/{rid}.json") is None:
                 self.problems.append(f"tconstruct:{rid}: no such recipe in the mod jar")
             self.disable(self.main, f"tconstruct:{rid}", mod, "T1", "The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can.")
+        # --- no cast Eye of Ender (owner, 2026-12-25): the librarian's trade must not be skipped
+        self.disable(self.main, "tconstruct:smeltery/casting/ender/eye", mod, "T3", "No Eye of Ender from molten ender: it comes from the librarian's trade, as in BTW.")
         # --- the seared smeltery (controller, tanks) is allowed but slow and lava hungry, so the BTW crucible stays the early tool
         o = self.original(T, "recipes/smeltery/melting/fuel/lava.json")
         if o is not None:
@@ -418,6 +420,12 @@ class V2:
                          "results": [{k: v for k, v in o.items() if k in ("item", "count")} for o in j["outputs"]], "processingTime": 50},
                         "create", "T1", "add", "The BTW saw recipe on the Create mechanical saw.")
             cut += 1
+        # not a BTW saw recipe: the BTW saw cuts a placed companion cube into slabs (CompanionCubeBlock), which Create's saw
+        # cannot do to a block, so it gets the same result as a cutting recipe
+        self.recipe(self.main, "btcf_techtree:create/cutting/companion_slab",
+                    {"type": "create:cutting", "ingredients": [{"item": "btcf:companion_cube"}],
+                     "results": [{"item": "btcf:companion_slab", "count": 2}], "processingTime": 50},
+                    "create", "T1", "add", "The BTW saw cuts the companion cube into two slabs.")
         # the mill stone recipes live in tools/gen_create_pack.py (merged to 4 result lines, processing time 100); mirroring them here
         # as well gave every input two create:milling recipes, so the result depended on load order
         self.row("T1", "create", "btcf_techtree:create/cutting", "summary", f"{cut} saw recipes mirrored, {skipped} skipped (several inputs). Mill stone recipes: see gen_create_pack.py.")

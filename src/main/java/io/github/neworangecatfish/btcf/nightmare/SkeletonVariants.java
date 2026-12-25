@@ -2,6 +2,7 @@ package io.github.neworangecatfish.btcf.nightmare;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant;
+import io.github.neworangecatfish.btcf.core.nightmare.MobScaling;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
@@ -200,7 +201,8 @@ public final class SkeletonVariants {
 
     /**
      * Nightmare Mode (EntitySkeletonMixin.chanceToSetArrowOnFire, MIT): a skeleton's arrow flies alight 3 plus 2 per stage
-     * times in 60 (the bound shrinks under NITE, never below 20). Ender and ice skeletons shoot no burning arrows.
+     * times in 60 (the bound shrinks under NITE, never below 20). Ender and ice skeletons shoot no burning arrows. An arrow
+     * that does not catch hits harder by world stage instead ({@link MobScaling#skeletonArrowHit}).
      */
     @SubscribeEvent
     public static void onArrowShot(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
@@ -209,12 +211,13 @@ public final class SkeletonVariants {
             return;
         }
         SkeletonVariant v = of(s);
-        if (v == SkeletonVariant.ENDER || v == SkeletonVariant.ICE) {
-            return;
-        }
-        int bound = (int) Math.max(60.0 / NiteMode.mobMultiplier(s), 20.0);
-        if (s.getRandom().nextInt(bound) < 3 + NightmareState.stage().progress() * 2) {
+        int p = NightmareState.stage().progress();
+        double nite = NiteMode.mobMultiplier(s);
+        int bound = (int) Math.max(60.0 / nite, 20.0);
+        if (v != SkeletonVariant.ENDER && v != SkeletonVariant.ICE && s.getRandom().nextInt(bound) < 3 + p * 2) {
             arrow.setSecondsOnFire(400);
+        } else {
+            arrow.setBaseDamage(MobScaling.skeletonArrowBaseDamage(p) * nite);
         }
     }
 
