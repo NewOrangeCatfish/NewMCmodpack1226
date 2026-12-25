@@ -100,7 +100,7 @@
     "#btcf:mineable_extra/axe",
     "btcf:nm_blood_chest",
     "btcf:nm_steel_locker",
-  "btcf:nm_void_log",
-  "btcf:nm_plant_matter"
- ]
+    "btcf:nm_void_log",
+    "btcf:nm_plant_matter"
+  ]
 }

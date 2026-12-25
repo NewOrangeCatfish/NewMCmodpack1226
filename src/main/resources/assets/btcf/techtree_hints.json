@@ -1,5 +1,21 @@
 {
+  "btcf:ember_dragon_blade": {
+    "era": "T3",
+    "needs": []
+  },
   "btcf:gloom_lamp": {
+    "era": "T3",
+    "needs": []
+  },
+  "btcf:rime_dragon_blade": {
+    "era": "T3",
+    "needs": []
+  },
+  "btcf:spark_dragon_blade": {
+    "era": "T3",
+    "needs": []
+  },
+  "btcf:storm_capacitor": {
     "era": "T3",
     "needs": []
   },
