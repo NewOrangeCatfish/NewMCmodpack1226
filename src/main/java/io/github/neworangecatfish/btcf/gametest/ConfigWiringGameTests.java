@@ -24,6 +24,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SnowLayerBlock;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.event.level.LevelEvent;
@@ -54,7 +55,10 @@ public class ConfigWiringGameTests {
         h.setBlock(at.below(), Blocks.STONE);
         h.setBlock(at, snow(3));
         h.setBlock(at.east(), Blocks.LIGHT.defaultBlockState());
-        h.runAfterDelay(3, () -> {
+        // the light engine runs on its own thread: wait for the light to arrive instead of counting ticks
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(
+                h.getLevel().getBrightness(LightLayer.BLOCK, h.absolutePos(at)) > 11, "the light has arrived"))
+                .thenExecute(() -> {
             ServerLevel level = h.getLevel();
             BlockPos abs = h.absolutePos(at);
             boolean old = setBool(BtcfConfig.COMMON_SPEC, "general.enable-snow-rework", false);
@@ -67,8 +71,7 @@ public class ConfigWiringGameTests {
             } finally {
                 setBool(BtcfConfig.COMMON_SPEC, "general.enable-snow-rework", old);
             }
-            h.succeed();
-        });
+        }).thenSucceed();
     }
 
     /** A gear box with no input power turns off after 9 ticks, or after 10 with disable-gear-box-power-drain. */

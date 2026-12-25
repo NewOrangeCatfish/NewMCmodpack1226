@@ -351,16 +351,31 @@ public final class NightmareEvents {
         if (e.getServer().getTickCount() % 32 != 0) {
             return;
         }
+        if (NightmareState.enabled()) {
+            endGraceIfDue(e.getServer());
+        }
+        keepWorldRules(e.getServer());
+    }
+
+    /**
+     * The mob cap and the stack sizes follow the Nightmare switch and the stage, also when the switch is turned while the
+     * server runs. Public for the GameTests.
+     */
+    public static void keepWorldRules(MinecraftServer server) {
         if (!NightmareState.enabled()) {
             if (MobCategory.MONSTER.getMaxInstancesPerChunk() != BASE_MONSTER_CAP) {
                 applyCapValue(BASE_MONSTER_CAP);
             }
-            restoreStackSizes(); // Nightmare was switched off while the server runs: food and potions stack as before
+            if (!ORIGINAL_STACKS.isEmpty()) {
+                restoreStackSizes();
+                setGoldenAppleStack(64);
+            }
             return;
         }
-        endGraceIfDue(e.getServer());
-        if (NightmareState.refresh(e.getServer())) {
+        // No remembered stacks means Nightmare has only just been switched on: apply even without a new stage.
+        if (NightmareState.refresh(server) || ORIGINAL_STACKS.isEmpty()) {
             applyCap(NightmareState.stage());
+            setGoldenAppleStack(MobScaling.GOLDEN_APPLE_STACK);
             applyStackSizes(NightmareState.stage() == NightmareStage.POST_DRAGON);
         }
     }

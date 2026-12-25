@@ -1269,6 +1269,11 @@ src/main/resources/assets/btcf/models/block/stake_block.json
 src/main/resources/assets/btcf/models/block/stake_string.json
 src/main/resources/assets/btcf/models/block/steel_block.json
 src/main/resources/assets/btcf/models/block/steel_detector_rail.json
+src/main/resources/assets/btcf/models/block/steel_detector_rail_powered.json
+src/main/resources/assets/btcf/models/block/steel_detector_rail_powered_raised_ne.json
+src/main/resources/assets/btcf/models/block/steel_detector_rail_powered_raised_sw.json
+src/main/resources/assets/btcf/models/block/steel_detector_rail_raised_ne.json
+src/main/resources/assets/btcf/models/block/steel_detector_rail_raised_sw.json
 src/main/resources/assets/btcf/models/block/steel_pressure_plate.json
 src/main/resources/assets/btcf/models/block/steel_pressure_plate_down.json
 src/main/resources/assets/btcf/models/block/stone_bench.json
@@ -1476,6 +1481,11 @@ src/main/resources/assets/btcf/models/block/wicker_slab_double.json
 src/main/resources/assets/btcf/models/block/wicker_slab_top.json
 src/main/resources/assets/btcf/models/block/wood_cinders.json
 src/main/resources/assets/btcf/models/block/wooden_detector_rail.json
+src/main/resources/assets/btcf/models/block/wooden_detector_rail_powered.json
+src/main/resources/assets/btcf/models/block/wooden_detector_rail_powered_raised_ne.json
+src/main/resources/assets/btcf/models/block/wooden_detector_rail_powered_raised_sw.json
+src/main/resources/assets/btcf/models/block/wooden_detector_rail_raised_ne.json
+src/main/resources/assets/btcf/models/block/wooden_detector_rail_raised_sw.json
 src/main/resources/assets/btcf/models/block/work_stump.json
 src/main/resources/assets/btcf/models/block/yellow_candle.json
 src/main/resources/assets/btcf/models/block/yellow_candle_1.json
@@ -2604,6 +2614,7 @@ src/main/resources/assets/btcf/textures/block/spruce_stump_top.png
 src/main/resources/assets/btcf/textures/block/stake_side.png
 src/main/resources/assets/btcf/textures/block/stake_string.png
 src/main/resources/assets/btcf/textures/block/steel_detector_rail.png
+src/main/resources/assets/btcf/textures/block/steel_detector_rail_powered.png
 src/main/resources/assets/btcf/textures/block/stone_column.png
 src/main/resources/assets/btcf/textures/block/stone_column_strata_2.png
 src/main/resources/assets/btcf/textures/block/stone_column_strata_3.png
@@ -2661,6 +2672,7 @@ src/main/resources/assets/btcf/textures/block/wicker_basket_front.png
 src/main/resources/assets/btcf/textures/block/wicker_basket_top.png
 src/main/resources/assets/btcf/textures/block/wood_cinders.png
 src/main/resources/assets/btcf/textures/block/wooden_detector_rail.png
+src/main/resources/assets/btcf/textures/block/wooden_detector_rail_powered.png
 src/main/resources/assets/btcf/textures/block/yellow_candle.png
 src/main/resources/assets/btcf/textures/block/yellow_candle_lit.png
 src/main/resources/assets/btcf/textures/block/yellow_vase.png

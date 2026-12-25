@@ -11,6 +11,7 @@
 ## CI now
 - JDK 8, 17, 25 from the Ubuntu archive. No Temurin.
 - Runs on PRs and on pushes to `claude/**`, `dev`, `main`. Runs the four `--check` tools from CLAUDE.md.
+- Also starts the built jar in a production Forge client on a virtual display and fails unless the title screen comes up (`tools/client_shots/boot_check.py`). GameTests never run client code, and two client startup crashes got past them. Passed here in under a minute (ran). Not covered: joining a world, and loading with the big mods.
 - The playtest installer's Java fallback is one pinned Azul Zulu JRE 17 with a SHA-256 check. PowerShell parse check only; not run on Windows (unknown).
 
 ## GameTest rules to keep (for STATE.md)

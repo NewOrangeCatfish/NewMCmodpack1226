@@ -15,6 +15,7 @@ Branch `claude/project-thread-j1tqvc`, merged into dev (hemp fix first, on its o
 | Mob drops | Sheep wool blocks, skeleton arrows, witch, spider, pigman, zombie iron odds | BTW drops (ran) |
 | Chisels | Sharp stone dug a log in 20 s and stone like a hand (chisel tag had no vanilla blocks) | Fast on logs, stone, deepslate, cobweb; still no drops it should not give (ran) |
 | Tinkers pickaxe | Below the block's tier it was treated as a bare hand | Counts as a pickaxe; flint kama tills (ran with Tinkers) |
+| Detector rails | Wooden and steel ones were full cubes, no cart could run on them | Real rails: wood any cart, vanilla rail only a loaded cart, steel only a player's (ran) |
 | Hand crank | Hunger cost ignored the mode multiplier | Applied (compiled only) |
 
 Tall grass no longer gives wheat seeds (BTW).
@@ -36,4 +37,6 @@ Walk, sprint, jump, block break, hit, hurt, fire plough, bow drill and flint and
 Nothing was seen in a real client. Speed-ups of 2026-12-20 are untouched (read). No test for farmland snow reversion or the hand crank multiplier.
 
 ## Test results
+After the rail fix: 1090/1090 GameTests pass without other mods. With `REAL_MODS=all`, 5 tests outside this work failed (anchor and rope ladder, hopper clank, dire wolf, bandage and bottle); the hopper and pulley ones cast a Create block entity to the btcf one. Not run on dev without these commits.
+
 1003/1003 GameTests, also with `REAL_MODS=all`, build and the four `--check` tools pass (ran). Two tests were fixed at the cause: great harvest put farmland over air; bedroll sleep could see a monster from a neighbouring test.

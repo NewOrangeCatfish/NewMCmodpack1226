@@ -1,6 +1,7 @@
 {
- "parent": "minecraft:block/cube_all",
+ "parent": "minecraft:block/rail_flat",
+ "render_type": "minecraft:cutout",
  "textures": {
-  "all": "minecraft:block/detector_rail_on"
+  "rail": "minecraft:block/detector_rail_on"
  }
 }
