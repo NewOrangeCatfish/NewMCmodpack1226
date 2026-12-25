@@ -39,7 +39,12 @@ public final class BaitedHooks {
     public static Boolean bootsOverride = null;
 
     public static boolean isBaitedRod(ItemStack s) {
-        return !s.isEmpty() && s.getItem() == BtcfItems.get("baited_fishing_rod");
+        return !s.isEmpty() && (s.getItem() == BtcfItems.get("baited_fishing_rod") || isAlwaysBaited(s));
+    }
+
+    /** Nightmare Mode's iron rod needs no bait and loses none. */
+    private static boolean isAlwaysBaited(ItemStack s) {
+        return s.getItem() instanceof io.github.neworangecatfish.btcf.nightmare.IronFishingRodItem;
     }
 
     public static boolean isBaited(FishingHook hook) {
@@ -107,6 +112,9 @@ public final class BaitedHooks {
 
     /** The baited rod in hand becomes a plain fishing rod with the same wear and tag. */
     public static void loseBait(Player p) {
+        ItemStack main = p.getMainHandItem();
+        ItemStack used = main.getItem() instanceof net.minecraft.world.item.FishingRodItem ? main : p.getOffhandItem();
+        if (!used.isEmpty() && isAlwaysBaited(used)) return;
         for (InteractionHand h : InteractionHand.values()) {
             ItemStack s = p.getItemInHand(h);
             if (!isBaitedRod(s)) continue;

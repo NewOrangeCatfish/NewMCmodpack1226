@@ -337,6 +337,9 @@ public class MeaGameTests {
         player.setPos(at.x, at.y, at.z);
         player.setYRot(0.0F); // looks to +z
         player.setXRot(0.0F);
+        // neighbouring tests can leave Endermen far outside this arena but still within staring range
+        helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.EnderMan.class,
+                player.getBoundingBox().inflate(io.github.neworangecatfish.btcf.core.mea.MeaRules.GLOOM_STARE_RANGE + 8)).forEach(e -> e.discard());
         helper.assertTrue(!io.github.neworangecatfish.btcf.mea.MeaSenses.nearEnd(player), "no gloom with no Enderman");
         net.minecraft.world.entity.monster.EnderMan close = helper.spawn(EntityType.ENDERMAN, new BlockPos(1, 2, 4));
         close.setNoAi(true);

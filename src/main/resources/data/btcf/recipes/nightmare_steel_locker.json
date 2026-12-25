@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "###",
+  "#X#",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:nm_steel_bunch"
+  },
+  "X": {
+   "item": "btcf:nm_blood_chest"
+  }
+ },
+ "result": {
+  "item": "btcf:nm_steel_locker"
+ }
+}

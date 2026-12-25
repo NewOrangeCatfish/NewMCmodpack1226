@@ -2,7 +2,7 @@
   "parent": "btcf_nightmare:end_game/eclipse_bow",
   "display": {
     "icon": {
-      "item": "minecraft:ender_eye"
+      "item": "btcf:nm_magic_arrow"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.end_game.high_damage_arrow.title"

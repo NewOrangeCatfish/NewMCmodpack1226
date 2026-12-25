@@ -270,7 +270,14 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
         BlockPos below = pos.below();
         Container target = HopperBlockEntity.getContainerAt(level, below);
         int moved;
-        if (target != null) {
+        if (target instanceof io.github.neworangecatfish.btcf.nightmare.HellforgeBlockEntity forge) {
+            // Nightmare: the hopper puts one item into an empty Hellforge
+            if (!forge.getItem(0).isEmpty() || !forge.smeltable(portion)) {
+                return;
+            }
+            forge.setItem(0, portion.copyWithCount(1));
+            moved = 1;
+        } else if (target != null) {
             MechanicalHopperBlockEntity other = target instanceof BlockEntityHost host ? BlockEntityHost.unwrap(host.inner(), MechanicalHopperBlockEntity.class)
                     : target instanceof MechanicalHopperBlockEntity direct ? direct : null;
             if (other != null && !other.filter().isEmpty()) {

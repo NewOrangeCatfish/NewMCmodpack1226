@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/iron_age",
   "display": {
     "icon": {
-      "item": "minecraft:iron_bars"
+      "item": "btcf:nm_iron_ladder"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.iron_age.craft_iron_ladder.title"
@@ -17,9 +17,11 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "btcf:event",
+      "trigger": "btcf:item_obtained",
       "conditions": {
-        "event": "nm_craft_iron_ladder",
+        "items": [
+          "btcf:nm_iron_ladder"
+        ],
         "requires": [
           "btcf:iron_age/iron_age"
         ]

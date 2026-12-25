@@ -18,7 +18,9 @@ public final class NightmareRecipeRules {
     /** BTW recipes that Nightmare Mode replaces with a Nightmare-only recipe of its own. */
     public static final Set<String> HIDDEN_IN_NIGHTMARE = Set.of(
             // BTW: one iron nugget and one flint. Nightmare: nightmare_flint_and_steel (2 flint, 3 nuggets).
-            "btcf:crafting/shapeless/0282_flint_and_steel");
+            "btcf:crafting/shapeless/0282_flint_and_steel",
+            // Nightmare: nightmare_ender_chest (needs a Blood Chest).
+            "minecraft:ender_chest");
 
     private NightmareRecipeRules() {}
 

@@ -1,0 +1,23 @@
+{
+  "type": "btcf:stoked_cauldron",
+  "order": 100,
+  "inputs": [
+    {
+      "item": "btcf:sand_pile",
+      "count": 64
+    },
+    {
+      "item": "btcf:nm_obsidian_shard",
+      "count": 4
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "btcf:nm_ancient_sand",
+      "count": 2
+    }
+  ]
+}

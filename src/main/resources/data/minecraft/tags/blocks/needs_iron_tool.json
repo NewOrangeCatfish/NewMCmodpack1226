@@ -107,6 +107,7 @@
   "minecraft:warped_planks",
   "minecraft:warped_pressure_plate",
  "btcf:nm_blood_ingot_block",
- "btcf:nm_refined_diamond_block"
- ]
+ "btcf:nm_refined_diamond_block",
+    "btcf:nm_blood_chest"
+  ]
 }

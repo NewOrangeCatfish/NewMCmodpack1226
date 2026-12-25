@@ -1,0 +1,6 @@
+{
+  "parent": "btcf:item/nm_eclipse_bow",
+  "textures": {
+    "layer0": "btcf:item/nm_eclipse_bow_pulling_2"
+  }
+}

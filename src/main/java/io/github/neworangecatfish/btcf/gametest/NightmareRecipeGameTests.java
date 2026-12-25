@@ -174,7 +174,8 @@ public class NightmareRecipeGameTests {
             h.assertTrue(off == off2, "same recipe count after on and off again: " + off + " vs " + off2);
             h.assertTrue(on > off - 5 && on != off, "Nightmare adds more recipes than it hides: off " + off + ", on " + on);
             h.assertTrue(off + NightmareRecipeSwap.fullRecipes().stream().filter(r -> r.getId().getPath().startsWith("nightmare_")).count()
-                    - 1 == on, "on = off + Nightmare-only recipes - 1 replaced BTW recipe (off " + off + ", on " + on + ")");
+                    - io.github.neworangecatfish.btcf.core.nightmare.NightmareRecipeRules.HIDDEN_IN_NIGHTMARE.size() == on,
+                    "on = off + Nightmare-only recipes - the replaced recipes (off " + off + ", on " + on + ")");
         } finally {
             restore(h);
         }

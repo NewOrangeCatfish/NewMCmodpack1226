@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "#S#",
+  "###",
+  "#S#"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:iron_nugget"
+  },
+  "S": {
+   "item": "btcf:hemp_fibers"
+  }
+ },
+ "result": {
+  "item": "btcf:nm_iron_ladder",
+  "count": 4
+ }
+}
