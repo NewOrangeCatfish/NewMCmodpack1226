@@ -46,3 +46,41 @@ No balance or tech tree gate was changed.
 - A test player from `PathPlayers.join` is marked as a vanilla client, so mod packets are skipped. Set the channel attribute `fml:netversion` to `FML3` to read them (see `FxGameTests`).
 - `docs/features/*.tsv` must start every row with a status (`FeatureAuditTest`), so other tables go in `docs/`.
 - A death message is gone after death; read it from a `LivingDeathEvent` listener.
+
+## Second job: `nightmare.tsv`
+
+### Result
+
+- 130 rows: 112 done, 11 `needs-playtest`, 6 `wip`, 1 skip. (ran)
+- The tests behind the rows are in [`../playtest-evidence.tsv`](../playtest-evidence.tsv) (table `nightmare`, key = row id). `tools/audit_features.py` now applies them to `nightmare.tsv` too. The 11 checks, and done rows that are still worth a look, are in [`../PLAYTEST_CHECKS.md`](../PLAYTEST_CHECKS.md).
+- Full run: build, all 1162 GameTests, the four `--check` tools and the client start (`boot_check.py`) pass. (ran)
+- New: `NightmareProofGameTests`, `MeaProofGameTests` (every test in its own batch), JUnit `NightmareAchievementSourcesTest` (every Nightmare event an advancement waits for has code that sends it).
+
+### Partial rows (`wip`)
+
+- `nm013`: Tree Harvest is not ported.
+- `nm065`: the librarian's needle trade and crucible melting are not ported.
+- `nm077`: the special 5th level merchant trades are not ported.
+- `nm084`: parts of Cancer Mode (worldgen and more) are not ported.
+- `nm024`, `nm116`: unchanged, see [`nightmare-mob-rows.md`](nightmare-mob-rows.md).
+
+### Bugs found and fixed
+
+1. The Dark Stormy Night config did nothing. It does now. A default Nightmare world has it on, so it now stays dry until day time 140000 unless cheats are on (with the option on it storms).
+2. Summoned M.E.A. wither skeletons had no weapon.
+3. The M.E.A. Wither's dash hit for 2 with no knockback. It hits for 10.
+4. With Real Time on, crops, saplings and the hardmode countdown ran on the wrong clock.
+5. M.E.A. mob timers ran at half speed: breaking blocks, the dash delay, the torch search and the keep-distance memory.
+6. Eclipsed animals picked a new path at half the intended rate.
+7. The `hit_burning_skeleton` achievement could not be earned, because flaming skeleton arrows were not ported. They are now.
+8. An existing experience test failed at random when the zombie rolled worn gear (vanilla adds 1 to 3 experience per item). The test now measures the mob bare.
+
+### Question (my pick is used until the owner answers)
+
+2. Nightmare also raises skeleton arrow damage by world stage (4, 6, 8, 10). It is not ported. Options: A, leave it for after the first playtest (my pick, it is a big jump in difficulty); B, port it now.
+
+### Not tested
+
+- Muted thunder under Dark Stormy Night and the status text for it: client code, only the client start was checked.
+- `nm076`: all 109 Nightmare advancements have a trigger, but not each one was unlocked in play.
+- `skeletonsBreakTorches` failed once in a filtered run, then passed alone, six repeated runs and two full runs. Cause unknown; the test now prints the torch, the skeleton and its goals if it fails again.

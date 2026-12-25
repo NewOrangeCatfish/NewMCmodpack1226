@@ -160,7 +160,8 @@ public final class MeaGoals {
                 seen = 0;
                 return false;
             }
-            seen = mob.getSensing().hasLineOfSight(target) ? seen + 1 : 0;
+            // asked every other tick: each call stands for 2 ticks of sight
+            seen = mob.getSensing().hasLineOfSight(target) ? seen + 2 : 0;
             boolean threat = target instanceof Player || (target instanceof net.minecraft.world.entity.Mob other && other.getTarget() == mob);
             if (!MeaRules.shouldKeepDistance(mob.getHealth(), minHealth, threat, mob.distanceToSqr(target), range, seen)) {
                 return false;
@@ -194,7 +195,8 @@ public final class MeaGoals {
 
         public WitherDash(net.minecraft.world.entity.boss.wither.WitherBoss wither) {
             this.wither = wither;
-            this.cooldown = MeaRules.dashDelay(wither.getY(), wither.getRandom().nextInt(40));
+            // canUse is asked every other tick, so the delay counts half as many calls
+            this.cooldown = reducedTickDelay(MeaRules.dashDelay(wither.getY(), wither.getRandom().nextInt(40)));
             setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
         }
 
@@ -223,7 +225,7 @@ public final class MeaGoals {
 
         @Override
         public void stop() {
-            cooldown = MeaRules.dashDelay(wither.getY(), wither.getRandom().nextInt(40));
+            cooldown = reducedTickDelay(MeaRules.dashDelay(wither.getY(), wither.getRandom().nextInt(40)));
             target = null;
         }
 
@@ -305,7 +307,7 @@ public final class MeaGoals {
                     || (cooldown > 0 && cooldown-- > 0)) {
                 return false;
             }
-            cooldown = MeaRules.TORCH_SCAN_INTERVAL;
+            cooldown = reducedTickDelay(MeaRules.TORCH_SCAN_INTERVAL);
             if (mob.getRandom().nextInt(4) != 0) {
                 return false;
             }
@@ -423,6 +425,12 @@ public final class MeaGoals {
             done = false;
         }
 
+        /** The break time is in ticks, like the add-on's: without this it would count every other tick and take twice as long. */
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
         @Override
         public void tick() {
             mob.getNavigation().stop();
@@ -443,7 +451,7 @@ public final class MeaGoals {
 
         @Override
         public void stop() {
-            cooldown = MeaRules.BREAK_COOLDOWN;
+            cooldown = reducedTickDelay(MeaRules.BREAK_COOLDOWN);
             if (pos != null) {
                 mob.level().destroyBlockProgress(mob.getId(), pos, -1);
             }

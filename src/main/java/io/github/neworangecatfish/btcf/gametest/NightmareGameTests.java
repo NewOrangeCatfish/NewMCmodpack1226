@@ -262,16 +262,25 @@ public class NightmareGameTests {
         }
     }
 
+    private static <T extends Mob> T bare(T mob) {
+        for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) {
+            mob.setItemSlot(slot, net.minecraft.world.item.ItemStack.EMPTY);
+        }
+        return mob;
+    }
+
     @GameTest(template = "empty", batch = "nightmareMain")
     public static void bloodMoonMobsGiveMoreExperience(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
             NightmareState.witherSwapEnabled = false;
             NightmareState.force(NightmareStage.POST_WITHER, true, false);
-            Mob z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
+            // a random Nightmare loadout adds 1 to 3 experience for each worn item, so measure the mob bare
+            Mob z = bare(helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS));
             helper.assertTrue(z.getExperienceReward() == 40, "post-wither Blood Moon zombie gives 40, was " + z.getExperienceReward());
             NightmareState.force(NightmareStage.HARDMODE, true, false);
-            helper.assertTrue(helper.spawnWithNoFreeWill(EntityType.SKELETON, POS).getExperienceReward() == 20, "hardmode Blood Moon gives 20");
+            int skeletonXp = bare(helper.spawnWithNoFreeWill(EntityType.SKELETON, POS)).getExperienceReward();
+            helper.assertTrue(skeletonXp == 20, "hardmode Blood Moon gives 20, was " + skeletonXp);
             helper.succeed();
         } finally {
             off();

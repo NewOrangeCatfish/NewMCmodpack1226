@@ -2,10 +2,9 @@
 
 109 advancements in namespace `btcf_nightmare`, hung under the BTW tab roots. Names and descriptions from Nightmare Mode 1.1.6 (MIT).
 
-- Fired by code now (43): `morning_second_day`, `craft_oven_fast`, `kill_animal`, `gluttony`, `make_sky_base`, `eat_raw_food`, `snowball_mob`, `snowball_mob_kill`, `kill_wither_strata_3`, `mine_lava_pillow`, `greed`, `iron_zombie`, `kill_wandering_trader`, `hardmode`, `first_bloodmoon`, `shadow_jump_scare`, `kill_terrence`, `sleep_nether`, `equip_blood_armor`, `sloth`, `alchemy_dust`, `ancient_sand`, `mine_steel`, `wither_bloodmoon`, `wrath`, `lust`, `dung_apple`, `pride`, `first_eclipse`, `nightmare_merchant`, `kill_eclipse_animal`, `ride_chicken`, `eclipse_cow_knockback`, `nightmare_merchant_level_2`, `eclipse_enderman`, `nightmare_merchant_level_3`, `nightmare_merchant_level_4`, `nightmare_merchant_level_5`, `high_damage_arrow`, `high_pierce_arrow`, `beacon_all`, `sinner`, `survive_hell`
+- Fired by code now (44): `morning_second_day`, `craft_oven_fast`, `hit_burning_skeleton`, `kill_animal`, `gluttony`, `make_sky_base`, `eat_raw_food`, `snowball_mob`, `snowball_mob_kill`, `kill_wither_strata_3`, `mine_lava_pillow`, `greed`, `iron_zombie`, `kill_wandering_trader`, `hardmode`, `first_bloodmoon`, `shadow_jump_scare`, `kill_terrence`, `sleep_nether`, `equip_blood_armor`, `sloth`, `alchemy_dust`, `ancient_sand`, `mine_steel`, `wither_bloodmoon`, `wrath`, `lust`, `dung_apple`, `pride`, `first_eclipse`, `nightmare_merchant`, `kill_eclipse_animal`, `ride_chicken`, `eclipse_cow_knockback`, `nightmare_merchant_level_2`, `eclipse_enderman`, `nightmare_merchant_level_3`, `nightmare_merchant_level_4`, `nightmare_merchant_level_5`, `high_damage_arrow`, `high_pierce_arrow`, `beacon_all`, `sinner`, `survive_hell`
 - Unlocked by an item or a kill now: 65
-- Waiting for a hook (1), event `nm_<id>`: the feature or the event is not ported yet.
+- Waiting for a hook (0), event `nm_<id>`: the feature or the event is not ported yet.
 
 | Id | Event |
 |---|---|
-| `hit_burning_skeleton` | `nm_hit_burning_skeleton` |

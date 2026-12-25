@@ -21,6 +21,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.level.Level;
@@ -363,12 +365,31 @@ public final class MeaEvents {
                 skeleton.moveTo(x, y, z, wither.getRandom().nextFloat() * 360.0F, 0.0F);
                 if (level.noCollision(skeleton) && !level.isEmptyBlock(BlockPos.containing(x, y - 1, z))) {
                     skeleton.setTarget(wither.getTarget());
+                    arm(skeleton);
                     level.addFreshEntity(skeleton);
                     return true;
                 }
             }
         }
         return false;
+    }
+
+    /**
+     * A summoned wither skeleton comes armed: a stone sword, or one time in three a soulforged steel sword
+     * (WitherSummonMinionBehavior, MIT). The steel one is never dropped, so the fight is not a new source of steel.
+     */
+    private static void arm(net.minecraft.world.entity.monster.WitherSkeleton skeleton) {
+        boolean steel = skeleton.getRandom().nextInt(MeaRules.WITHER_SUMMON_STEEL_ODDS) == 0;
+        var sword = steel ? ForgeRegistries.ITEMS.getValue(new ResourceLocation(BtcfInfo.MOD_ID, "steel_sword")) : Items.STONE_SWORD;
+        skeleton.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(sword));
+        if (steel) {
+            skeleton.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
+        }
+        var damage = skeleton.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        if (damage != null) {
+            damage.setBaseValue(4.0); // what a naturally spawned wither skeleton has
+        }
+        skeleton.reassessWeaponGoal();
     }
 
     /** Breaking a spawner curses the players close by. */
