@@ -25,7 +25,7 @@ OUT2 = os.path.join(ROOT, "techtree", "pack", "btcf_techtree_tinkers")  # select
 IDS = os.path.join(ROOT, "techtree", "ids")
 SCAN_DIRS = {"create": "create-*", "tconstruct": "TConstruct-*", "mekanism": "Mekanism-*", "iceandfire": "iaf-ce"}
 MODS = ["create", "tconstruct", "mekanism", "iceandfire"]
-MOD_NAMES = {"create": "Create", "tconstruct": "Tinkers' Construct", "mekanism": "Mekanism", "iceandfire": "Ice and Fire", "minecraft": "Vanilla", "btcf": "BTW / btcf"}
+MOD_NAMES = {"create": "Create", "tconstruct": "Tinkers' Construct", "mekanism": "Mekanism", "mekanismgenerators": "Mekanism Generators", "iceandfire": "Ice and Fire", "minecraft": "Vanilla", "btcf": "BTW / btcf"}
 NS = "btcf_techtree"
 # vanilla ids the spec uses (checked by hand against 1.20.1)
 VANILLA = {"glowstone_dust", "andesite", "furnace", "nether_star", "ender_eye", "ender_pearl", "dragon_breath", "beacon", "flint", "gravel", "redstone_block", "snow_block"}

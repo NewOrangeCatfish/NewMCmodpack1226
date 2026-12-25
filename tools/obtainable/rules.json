@@ -132,6 +132,12 @@
   ],
 
   "rules": [
+    {"why": "Mekanism's own tag for Generators' fusion_fuel", "mod": "mekanism", "gives": ["gas:mekanism:fusion_fuel"], "needs": ["gas:mekanismgenerators:fusion_fuel"]},
+    {"why": "Mekanism's own tag for Generators' tritium", "mod": "mekanism", "gives": ["gas:mekanism:tritium"], "needs": ["gas:mekanismgenerators:tritium"]},
+    {"why": "Mekanism's own tag for Generators' deuterium", "mod": "mekanism", "gives": ["gas:mekanism:deuterium"], "needs": ["gas:mekanismgenerators:deuterium"]},
+    {"why": "an electric pump with a filter upgrade draws heavy water from water (done in code)", "mod": "mekanism", "gives": ["fluid:mekanism:heavy_water"], "needs": ["mekanism:electric_pump", "mekanism:upgrade_filter", "fluid:minecraft:water", "cap:fe"]},
+    {"why": "the supercritical phase shifter turns polonium into antimatter (a multiblock, done in code)", "mod": "mekanism", "gives": ["gas:mekanism:antimatter"], "needs": ["mekanism:sps_casing", "mekanism:sps_port", "mekanism:supercharged_coil", "gas:mekanism:polonium", "cap:fe"]},
+    {"why": "a fission reactor burns fissile fuel into nuclear waste (a multiblock, done in code)", "mod": "mekanism", "gives": ["gas:mekanism:nuclear_waste"], "needs": ["mekanismgenerators:fission_reactor_casing", "mekanismgenerators:fission_reactor_port", "mekanismgenerators:fission_fuel_assembly", "mekanismgenerators:control_rod_assembly", "gas:mekanism:fissile_fuel"]},
     {"why": "the plants of a sky slime island (the island builds them in code)", "mod": "tconstruct", "gives": ["block:tconstruct:skyroot_log", "block:tconstruct:sky_slime_leaves", "block:tconstruct:sky_slime_tall_grass", "block:tconstruct:sky_slime_fern", "block:tconstruct:sky_slime_vine"], "needs": []},
     {"why": "the plants of a earth slime island (the island builds them in code)", "mod": "tconstruct", "gives": ["block:tconstruct:greenheart_log", "block:tconstruct:earth_slime_leaves", "block:tconstruct:earth_slime_tall_grass", "block:tconstruct:earth_slime_fern"], "needs": []},
     {"why": "the plants of a ender slime island (the island builds them in code)", "mod": "tconstruct", "gives": ["block:tconstruct:enderbark_log", "block:tconstruct:ender_slime_leaves", "block:tconstruct:ender_slime_tall_grass", "block:tconstruct:ender_slime_fern", "block:tconstruct:ender_slime_vine", "block:tconstruct:enderbark_roots", "block:tconstruct:earth_enderbark_roots", "block:tconstruct:sky_enderbark_roots", "block:tconstruct:ichor_enderbark_roots", "block:tconstruct:ender_enderbark_roots"], "needs": ["dim:end", "stage:dragon"]},
@@ -339,10 +345,16 @@
     "the End": {"any": ["dim:end"], "by": "end", "from": "loot"},
     "Ender Dragon": {"any": ["stage:dragon"], "by": "dragon", "from": "loot"},
     "soulforged steel": {"any": ["btcf:soulforged_steel_ingot"], "by": "end", "from": "loot"},
-    "Mekanism's first machine": {"any": ["mekanism:metallurgic_infuser"], "by": "wither", "from": "structures", "mods": "mekanism"}
+    "Mekanism's first machine": {"any": ["mekanism:metallurgic_infuser"], "by": "wither", "from": "structures", "mods": "mekanism"},
+    "MekaSuit": {"any": ["mekanism:mekasuit_bodyarmor"], "by": "end", "from": "loot", "mods": "mekanism"},
+    "Meka-Tool": {"any": ["mekanism:meka_tool"], "by": "end", "from": "structures", "mods": "mekanism"},
+    "QIO storage": {"any": ["mekanism:qio_drive_array"], "by": "end", "from": "structures", "mods": "mekanism"},
+    "antimatter": {"any": ["mekanism:pellet_antimatter"], "by": "end", "from": "structures", "mods": "mekanism"}
   },
 
   "expected": [
+    {"items": "mekanismgenerators:(advanced_solar|solar|wind|bio|gas_burning|heat)_generator|mekanismgenerators:module_(geothermal_generator|solar_recharging)_unit", "why": "switched off: power comes from Create until late (owner)", "mods": "mekanism", "strict": true},
+    {"items": "mekanismgenerators:bioethanol_bucket", "why": "Mekanism Generators ships no recipe for bioethanol", "mods": "mekanism"},
     {"items": "btcf:grout_block", "why": "pressed from Tinkers grout", "mods": "alone"},
     {"items": "btcf:(wool_boots|padded_boots|ancient_prophecy|plain_candle|old_bedroll|mould|dung_block|steel_block|cement|lava_pillow)", "why": "BTW CE 3.1.1 has no way to get these either: left-over items, or a block that drops nothing"},
     {"items": "btcf:white_cobble_wall", "why": "a second id for the white cobblestone wall, which is the one the recipes make"},
@@ -353,7 +365,6 @@
     {"items": "btcf:nm_blood_(pickaxe|sword|axe|shovel|hoe)", "why": "owner decision: no crafting recipe, they belong to the Tinkers chain"},
     {"items": ".*_spawn_egg", "why": "spawn eggs are creative only"},
     {"items": "minecraft:(air|barrier|bedrock|light|debug_stick|jigsaw|knowledge_book|structure_block|structure_void|command_block|chain_command_block|repeating_command_block|command_block_minecart|spawner|end_portal_frame|petrified_oak_slab|player_head)", "why": "creative or technical items"},
-    {"items": "btcf:(legacy_.*|.*_crop|.*_crop_top|flowering_carrot_crop|hemp_roots|placed_.*|unfired_.*_placed|uncooked_.*_block|.*_placed_stone|.*_chewed_log|.*_log_spike|work_stump|charred_stump|smoldering_log|finite_burning_torch|flaming_ladder|ash_cover_block|milk_fluid|chocolate_milk_fluid)", "why": "states a block takes in the world, not something a player holds"},
-    {"items": "mekanism:(module_.*|mekasuit_.*|meka_tool|modification_station)", "why": "needs Mekanism Generators' nuclear waste chain, which the pack does not ship", "mods": "mekanism"}
+    {"items": "btcf:(legacy_.*|.*_crop|.*_crop_top|flowering_carrot_crop|hemp_roots|placed_.*|unfired_.*_placed|uncooked_.*_block|.*_placed_stone|.*_chewed_log|.*_log_spike|work_stump|charred_stump|smoldering_log|finite_burning_torch|flaming_ladder|ash_cover_block|milk_fluid|chocolate_milk_fluid)", "why": "states a block takes in the world, not something a player holds"}
   ]
 }

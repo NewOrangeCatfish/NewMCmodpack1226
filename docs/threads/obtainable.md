@@ -92,6 +92,16 @@ Faults in the check itself, which hid sources that exist:
 
 `EarlyMelterGameTests` cooks both kinds in a brick oven, then runs a coal-fired melter and pours an iron pickaxe head into a sand cast. The smeltery still needs glass, so it stays behind the Nether.
 
+## Mekanism Generators (owner, 2026-12-25, ran)
+
+Added to the pack (installer and dev runtime, pinned Modrinth version Th4Czz4N, 10.4.16.80).
+
+- Switched off (recipes disabled in `tools/techtree_v2.py`): heat, solar, advanced solar, wind, bio and gas-burning generators, and the MekaSuit geothermal and solar recharging modules.
+- Stays: fission reactor, industrial turbine, fusion reactor and their parts.
+- Now obtainable: MekaSuit (needs the netherite template from a bastion chest), Meka-Tool, QIO, antimatter. All need dragon breath (the existing gate on Ultimate circuits).
+- Bioethanol bucket has no recipe in the add-on itself.
+- Tested: 1259 GameTests with all four mods and with the mod alone, `check_obtainable`, the six `--check` tools. The client start check ran with the mod alone. No reactor was built in a world.
+
 ## Known gaps
 
 About 220 items (mod alone) and 680 (with the mods) per mode are on the lists, and most are **not** proven bugs. Looked at for things a player needs:

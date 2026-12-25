@@ -156,9 +156,10 @@ dependencies {
         runtimeOnly mantleJar
         runtimeOnly tinkersJar
     }
-    // Mekanism 10.4.16.80 (Modrinth uxe1WQp4), core module only (Generators, Tools, Additions are not in the pack).
+    // Mekanism 10.4.16.80 (Modrinth uxe1WQp4) and Mekanism Generators (Th4Czz4N). Tools and Additions are not in the pack.
     if (realMods.contains('mekanism')) {
         runtimeOnly renamer.dependency('maven.modrinth:mekanism:uxe1WQp4')
+        runtimeOnly renamer.dependency('maven.modrinth:mekanism-generators:Th4Czz4N')
     }
     // Create 6.0.8 (Modrinth 8amzvn9x, the version the pack uses).
     if (realMods.contains('create')) {
