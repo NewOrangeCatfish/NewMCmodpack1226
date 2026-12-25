@@ -2,23 +2,23 @@
 
 Better Than Wolves, re-made natively for **Minecraft 1.20.1 Forge** as new code, so ordinary 1.20.1 mods run next to it. No compatibility bridge or shim. Fabric comes later.
 
-Status: M1 to M7 are ported and tested headless on the `dev` branch (last measured 2026-12-20: 542 JUnit, 916 GameTests; refreshed in each docs pass), together with Nightmare Mode and M.E.A. rules. The owner has played two test builds; later changes have only run headless. Tinkers' Construct, Create and Mekanism code is written but not yet tested together with real mods. See `docs/STATE.md` for the current state, `docs/OVERNIGHT_SUMMARY.md` for the last big summary and `docs/FEATURES.md` for the plan.
+Status: M1 to M7 are ported, with Nightmare Mode and M.E.A. rules. On `dev` (2026-12-25): 608 JUnit tests and 1177 headless GameTests pass, and a real client starts with the built jar. The owner played two early test builds; most of what came after has not been played by a person. See `docs/STATE.md` for the current state and `docs/FEATURES.md` for the plan.
 
 ## What works now
 
 | Area | State |
 | --- | --- |
-| Skeleton, build, CI | Builds with Forge 1.20.1-47.4.29, JUnit and headless GameTests run (ran). GitHub Actions workflow `build.yml`; status on `dev` is being checked |
-| BTW systems (M1 to M7) | Player rules, blocks and items, recipes, power, machines, cooking, mobs and villagers, worldgen, End game, extras and client polish. Counts per status: `docs/GAPS.md` |
-| Nightmare Mode and M.E.A. | Many rules ported, config switches under `nightmare.*`; open rows in `docs/features/nightmare.tsv` |
-| Mod pack parts | Optional Tinkers' Construct, Create, Mekanism and Ice and Fire CE integration (`docs/MODPACK_TECH_TREE.md`); never bundled |
-| Achievements | 150 BTW achievements in 5 tabs as 1.20.1 advancements (47 / 45 / 31 / 11 / 16) with custom triggers. Events other features must fire are listed in `docs/advancement-events.md` |
-| Config | The 14 BTW options (general, client, server) as Forge config files |
-| Server pack | `tools/build_server_pack.sh` builds a zip with install and start scripts |
+| Skeleton, build, CI | Forge 1.20.1-47.4.29. GitHub Actions runs the checks, the build, the GameTests and a client start on `dev` |
+| BTW systems (M1 to M7) | Player rules, blocks and items, recipes, power, machines, cooking, mobs and villagers, worldgen, End game, extras and client polish. Feature audit: 1930 done, 47 need eyes on a screen, 408 ported differently, 62 skipped (`docs/GAPS.md`) |
+| Nightmare Mode and M.E.A. | 113 rules done, 13 waiting for a playtest, 3 partial, 1 skipped (`docs/features/nightmare.tsv`). Switches under `nightmare.*` and `mea.*` |
+| Mod pack parts | Optional Tinkers' Construct, Create, Mekanism and Ice and Fire CE integration, loaded together in headless tests (`docs/MODPACK_TECH_TREE.md`); never bundled |
+| Achievements | 150 BTW achievements in 5 tabs as 1.20.1 advancements, 109 Nightmare advancements |
+| Config | The 14 BTW options (general, client, server) as Forge config files, plus our own switches |
+| Server pack | `tools/build_server_pack.sh` builds a zip with install and start scripts (not tested on a running server, which needs the EULA) |
 
 ## For Better Than Wolves players
 
-Coming from BTW CE 3.1.1? Read the [player guide](docs/guide/README.md): install, what differs (ids, the deepslate strata, ported-as and skipped rows), config and difficulty modes, the Nightmare Mode switch, known limits and credits. Parts of it were played in two owner tests; the newest work is headless-tested only.
+Coming from BTW CE 3.1.1? Read the [player guide](docs/guide/README.md): install, what differs (ids, the deepslate strata, ported-as and skipped rows), config and difficulty modes, the Nightmare Mode switch, known limits and credits. Parts of it were played in two owner tests; most of the newer work has only run in automatic tests.
 
 ## Build and test
 
@@ -38,7 +38,7 @@ The built jar is `build/libs/btcf-<version>.jar`. Jars are never committed.
 | --- | --- |
 | `config/btcf-common.toml` | `general.*`: hardcore buoy, End text, gear box drain, ghast spawns, large-biome hardcore spawn, snow rework |
 | `config/btcf-client.toml` | `client.*`: hardcore hearts in survival, nausea strength |
-| `<world>/serverconfig/btcf-server.toml` | `server.*`: hardcore names, initial spawn, spawn together, players per spawn location, local chat and range; `nightmare.*`: Nightmare Mode switch (`enabled`, `bloodmare`), see `docs/guide/04-nightmare-mode.md` |
+| `<world>/serverconfig/btcf-server.toml` | `server.*`: hardcore names, initial spawn, spawn together, players per spawn location, local chat and range; `nightmare.*`: Nightmare Mode switch (`enabled`, `bloodmare`), see `docs/guide/04-nightmare-mode.md`; `mea.*`: Mobs Enhancement Addon; `endfight.*`: the Ice and Fire trial before the Ender Dragon; `btw-mining`: slow hand digging |
 
 ## Generated and extracted data
 
