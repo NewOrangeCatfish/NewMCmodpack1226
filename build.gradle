@@ -46,7 +46,7 @@ minecraft {
             //systemProperty 'forge.logging.markers', 'REGISTRIES'
 
             // Mixin config for the dev runs. In the built jar the manifest attribute MixinConfigs does the same (see jar task).
-            args "-mixin.config=${mod_id}.mixins.json"
+            args "-mixin.config=${mod_id}.mixins.json", "-mixin.config=${mod_id}.create.mixins.json"
 
             // With a real mod on the runtime classpath (-PrealMods, see below): their mixin refmaps name SRG methods; tell Mixin to remap them to the dev names.
             if (realMods.size() > 0 && project.hasProperty('srgMcp')) {
@@ -257,7 +257,7 @@ tasks.named('processResources', ProcessResources) {
 tasks.named('jar', Jar) {
     manifest {
         attributes([
-                'MixinConfigs'            : "${mod_id}.mixins.json",
+                'MixinConfigs'            : "${mod_id}.mixins.json,${mod_id}.create.mixins.json",
                 'Specification-Title'     : mod_id,
                 'Specification-Vendor'    : mod_authors,
                 'Specification-Version'   : '1', // We are version 1 of ourselves
@@ -343,6 +343,12 @@ tasks.register('verifyMixinJar') {
                     // a method or field entry must have been moved to SRG names (m_123_ / f_123_); constructors need none
                     if (!(target ==~ /(?s).*\b[mf]_\d+_.*/)) fail("refmap entry ${cls} ${name} -> ${target} is not an SRG name")
                 }
+            }
+            // the Create mixins: listed in the manifest and present; they name Create's own methods, so they need no refmap
+            if (!manifest.replace('\r\n ', '').contains("${modId}.create.mixins.json")) fail('manifest does not list the Create mixin config')
+            def createCfg = new groovy.json.JsonSlurper().parseText(text("${modId}.create.mixins.json") ?: fail('jar has no Create mixin config'))
+            createCfg.mixins.each { c ->
+                if (zip.getEntry(createCfg.package.replace('.', '/') + '/' + c + '.class') == null) fail("Create mixin ${c} is not in the jar")
             }
             if (count == 0) fail('refmap has no entries: the canary mixin did not register')
             if (!(refText.contains('SmeltingRecipeCanaryMixin'))) fail('canary mixin is missing from the refmap')

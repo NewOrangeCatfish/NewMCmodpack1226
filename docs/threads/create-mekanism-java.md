@@ -53,6 +53,30 @@ The BTW machines keep their tested block entities (`TurntableBlockEntity`, `Mech
 
 - No wrench rotation support for the hopper and pulley axis, no Create goggle stats for them beyond Create's default.
 - Hand crank sound is off for our cranks. Mineable tags for the new blocks are not added (they break by hand).
-- The BTW machines on a Create shaft (bellows, loom and so on) run for free, no stress. If you want them to cost stress, they need the host treatment of the hopper.
+- The BTW machines on a Create shaft now use stress (owner, 2026-12-25; replaces "they run for free"). See "BTW machine stress" below.
 - The butcher bought a BTW saw for 2 emeralds (he buys, he does not sell). With Create he buys `create:mechanical_saw` instead (pack file `btcf_trades/butcher.json`). Placed BTW saws still work.
 - Mekanism: no Java needed beyond the dynamo (FE is Mekanism's native input). The blueprint gate, infuser recipe and advancements are the tech tree pack from before.
+
+## BTW machine stress (owner decision, 2026-12-25)
+
+Impact per RPM, so stress = impact x speed. A stone hand crank gives 64 at 16 RPM, an andesite one 256 at 32 RPM, a Create water wheel about 256. The plain machines' numbers are first picks.
+
+| Machine | Impact |
+| --- | --- |
+| Turntable (hosted) | 1 |
+| Hopper (hosted) | 2 |
+| Pulley (hosted) | 4 |
+| Bellows | 2 |
+| Mill stone | 4 |
+| Saw (only old placed ones) | 4 |
+| Screw pump | 4 |
+| Loom | 2 |
+| Arcane vessel | 2 |
+| Cauldron or crucible next to a shaft end (it tips) | 1 |
+
+- How: `create/kinetic/ShaftLoad` adds the machines around a Create block to that block's impact; `create/mixin` puts it into Create's `calculateStressApplied` (`btcf.create.mixins.json`, applies only with Create). `CreateShafts` tells the network within 10 ticks when a machine is placed or broken.
+- A machine is charged on one shaft only, and it counts whether or not it is working, like Create's own machines.
+- Gear box and clutch listen to BTW axles only, so they add nothing.
+- (ran) GameTest `btwMachinesUseCreateStress`: stone crank carries a mill stone (64), a bellows on top overloads it (96) and stops it, removing the bellows starts it again.
+- (unknown) Not played. Belt pulley as the driver is covered by code but only tested for loading; the goggle numbers on screen are unseen; a save and reload of an overloaded network is untested.
+
