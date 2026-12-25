@@ -441,3 +441,6 @@ plain minecraft:wooden_sword
 plain minecraft:written_book
 plain minecraft:yellow_concrete
 plain minecraft:yellow_shulker_box
+nightmare btcf:nm_under_grass
+nightmare btcf:nm_underrock
+nightmare btcf:nm_understone

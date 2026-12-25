@@ -1652,3 +1652,6 @@ plain tconstruct:weathered_copper_platform
 plain tconstruct:wire_cast
 plain tconstruct:wire_red_sand_cast
 plain tconstruct:wire_sand_cast
+nightmare btcf:nm_under_grass
+nightmare btcf:nm_underrock
+nightmare btcf:nm_understone
