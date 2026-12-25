@@ -40,6 +40,15 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public class ParityWorldGameTests {
 
+    /**
+     * Removes players a failed test left behind. A far away player makes new monsters despawn, and every player online
+     * has a say in things like the crimson bottle. Only for a test that is alone in its batch.
+     */
+    static void removeLeftoverPlayers(GameTestHelper h) {
+        var players = h.getLevel().getServer().getPlayerList();
+        java.util.List.copyOf(players.getPlayers()).forEach(players::remove);
+    }
+
     static ServerPlayer survivalPlayer(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         MinecraftServer server = level.getServer();

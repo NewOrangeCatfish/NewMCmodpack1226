@@ -37,6 +37,9 @@ Walk, sprint, jump, block break, hit, hurt, fire plough, bow drill and flint and
 Nothing was seen in a real client. Speed-ups of 2026-12-20 are untouched (read). No test for farmland snow reversion or the hand crank multiplier.
 
 ## Test results
-After the rail fix: 1090/1090 GameTests pass without other mods. With `REAL_MODS=all`, 5 tests outside this work failed (anchor and rope ladder, hopper clank, dire wolf, bandage and bottle); the hopper and pulley ones cast a Create block entity to the btcf one. Not run on dev without these commits.
+After the rail fix 5 tests failed with `REAL_MODS=all`; all are fixed:
+- Real bug: with Create installed the hopper screen closed as soon as it opened (`MachineBlockEntity.stillValid`). No class-cast crash can happen in game: all mod code goes through `BlockEntityHost.unwrap`; only tests cast directly.
+- Test only: hopper and pulley tests cast to the btcf entity and powered it the non-Create way.
+- Wolf and bandage: a failed test left a player online far away, so the new dire wolf despawned (reproduced) and the bottle waited for that player.
 
 1003/1003 GameTests, also with `REAL_MODS=all`, build and the four `--check` tools pass (ran). Two tests were fixed at the cause: great harvest put farmland over air; bedroll sleep could see a monster from a neighbouring test.

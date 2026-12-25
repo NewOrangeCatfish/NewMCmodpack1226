@@ -117,9 +117,11 @@ public class FxGameTests {
         ServerPlayer p = listener(h, new BlockPos(1, 1, 1));
         BlockPos pos = new BlockPos(3, 3, 3);
         h.setBlock(pos, MachineRegistry.HOPPER.get().defaultBlockState());
-        MechanicalHopperBlockEntity be = (MechanicalHopperBlockEntity) h.getBlockEntity(pos);
+        MechanicalHopperBlockEntity be = io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost.unwrap(h.getBlockEntity(pos), MechanicalHopperBlockEntity.class);
         be.setItem(0, new ItemStack(Items.COBBLESTONE, 4));
-        MachineTestSupport.power(h, pos, true);
+        // with Create the hopper only listens to its shaft, not to forced BTW power
+        if (RealModTestSupport.create()) h.setBlock(pos.west(), RealModTestSupport.motor(Direction.EAST));
+        else MachineTestSupport.power(h, pos, true);
         Set<Integer> seen = new HashSet<>();
         h.succeedWhen(() -> {
             seen.addAll(sent(p));

@@ -1,0 +1,17 @@
+{
+ "type": "btcf:cauldron",
+ "order": 1000,
+ "inputs": [
+  {
+   "item": "btcf:nm_calamari_roast"
+  },
+  {
+   "item": "minecraft:bowl"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:nm_fried_calamari"
+  }
+ ]
+}

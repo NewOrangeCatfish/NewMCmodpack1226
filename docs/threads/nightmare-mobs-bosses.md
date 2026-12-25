@@ -33,3 +33,19 @@ Slime rain, all new attacks in real play, variant skins.
 
 ## Questions for the owner
 1. Merchant 5th level trades (nm024): the source gives no price. a) Leave them out. b) You give prices. Recommendation: a.
+
+## Third batch (eclipse animals, blazes, items)
+
+Built from the Nightmare Mode source (ran: build, 602 JUnit, 1095 GameTests, all --check tools).
+
+- Eclipsed animals: pigs chase, leap and explode; sheep headbutt; chickens shoot lightning at their attacker and can be ridden and flown.
+- Silverfish bites slow and can poison or wither. Eclipsed slimes split when they jump. Eclipsed zombies you kill can burst into silverfish or jungle spiders.
+- Blazes get variants: in an eclipse half are water blazes; otherwise half are invisible shadow blazes that do not shoot.
+- New items: calamari (raw, roast, fried), blood milk, creeper chop, magic arrow. Their recipes are Nightmare-only. Five achievements now unlock.
+- Fixed: the Bloodwither "boss is active" flag was shared between worlds and tests; Blood Moon despawning removed shulkers and wardens. Both have tests.
+- Not tested: the look and feel of all of it in a real client. No new renderers or client mixins.
+
+Questions (my pick is used until you decide):
+
+1. nm024: the Nightmare Merchant's special level 5 trades have no price in the source. a) Leave them out (pick). b) You give prices.
+2. Invisible shadow blazes and splitting slimes are source behaviour but in no row. a) Keep (pick). b) Turn them off.

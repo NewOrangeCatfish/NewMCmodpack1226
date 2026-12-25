@@ -17,6 +17,9 @@ public abstract class ArrowPickupMixin {
         Arrow self = (Arrow) (Object) this;
         if (self.getTags().contains(ArrowItems.BROADHEAD_TAG) && cir.getReturnValue().is(net.minecraft.world.item.Items.ARROW)) {
             cir.setReturnValue(new ItemStack(BtcfItems.get("broadhead_arrow")));
+        } else if (self.getTags().contains(io.github.neworangecatfish.btcf.nightmare.MagicArrowItem.TAG)
+                && cir.getReturnValue().is(net.minecraft.world.item.Items.ARROW)) {
+            cir.setReturnValue(new ItemStack(io.github.neworangecatfish.btcf.nightmare.NightmareItems.MAGIC_ARROW.get()));
         }
     }
 }
