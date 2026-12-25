@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "btcf:block/nm_portal_core_top",
+    "side": "btcf:block/nm_portal_core_side",
+    "bottom": "btcf:block/nm_portal_core_side"
+  }
+}

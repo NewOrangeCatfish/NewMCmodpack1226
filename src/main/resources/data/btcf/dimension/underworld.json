@@ -1,0 +1,11 @@
+{
+  "type": "btcf:underworld",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "btcf:underworld",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "btcf:underworld_blightlands"
+    }
+  }
+}
