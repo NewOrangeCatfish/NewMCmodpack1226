@@ -17,6 +17,7 @@
     },
     "btcf:hand_crank",
     "btcf:gloom_lamp",
+    "btcf:storm_capacitor",
     {
       "id": "btcf:kinetic_dynamo",
       "required": false

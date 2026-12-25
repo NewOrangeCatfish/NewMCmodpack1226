@@ -39,7 +39,7 @@ public final class GuideScreen extends Screen {
     private static final int TEXT_Y = 32;
     private static final int LINE_H = 9;
     private static final int LINES = 14;
-    private static final int ENTRY_H = 17;
+    private static final int ENTRY_H = 16;
 
     private final String bookId;
     private GuideBook book;

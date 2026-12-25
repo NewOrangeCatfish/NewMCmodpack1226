@@ -85,3 +85,27 @@ No balance or tech tree gate was changed.
 - Muted thunder under Dark Stormy Night and the status text for it: client code, only the client start was checked.
 - `nm076`: all 109 Nightmare advancements have a trigger, but not each one was unlocked in play.
 - `skeletonsBreakTorches` failed once in a filtered run. The likely cause (inferred) is the random wither skeleton swap fixed in item 9.
+
+## Owner answers of 2026-12-25 (hunger, stone, apples, anvils)
+
+**Hunger (7a).** BTW 3.1.1's numbers stay. While Nightmare Mode is on, its own numbers replace them (read, Nightmare Mode 1.1.6):
+
+| Action | BTW 3.1.1 | Nightmare on | Bloodmare / NITE / NoHit |
+|---|---|---|---|
+| Jump | 0.2 | 0.17 | 0.15 / 0.2 / 0.09 |
+| Sprint jump | 1.0 | 0.75 | 0.5 / 0.75 / 0.2 |
+| Hit | 0.3 | 0.2 | 0.15 / 0.2 / 0.1 |
+| Hand crank | 1.0 | 3.0 | |
+| Saw damage | 0.3 | 0.5 (was 0.7 here: fixed) | |
+| Fall / generic / fire damage | 0 | 0.1 / 0.2 / 0.02 | |
+| Squid on the head | 0 | 0.1 | |
+
+Jumps and the crank are still multiplied by the difficulty's intensive-action number. The squid's head bite now ignores armour, as in BTW (damage type `btcf:head_crab`). Not changed: the Create stone crank costs 0.5 (the wiki number, a tech tree item).
+
+**Natural stone (8b).** `automation/NaturalStone`, from BTW CE's patched StoneBlock. New blocks `mid_strata_rough_stone` (deepslate's) and `upper_strata_cracked_stone`. A pickaxe (stone, iron, diamond for the three layers) leaves rough stone; chisels and iron picks then chip it step by step. Silk touch and weaker tools break it as before (the weaker-tool case is inferred). Checked: full run alone and with `REAL_MODS=all`, obtainability check finds no new unreachable item, no tech tree recipe needs a change.
+
+**Golden apple (11b).** No longer cures zombie villagers; only the soul urn.
+
+**Anvil (16b).** All three anvil states drop 7 metal fragments; silk touch keeps the anvil. Not ported: BTW's anvil cannot stand without a block under it (ours still falls).
+
+Do not run `tools/gen_registry.py` to look at its options: it has no `--help` and rewrites assets that have drifted from it.

@@ -800,6 +800,55 @@
       "frame": "challenge",
       "requires": [],
       "era": "T5"
+    },
+    {
+      "mod": "mekanism",
+      "also_mods": [
+        "iceandfire"
+      ],
+      "name": "condensed_dragon_bone",
+      "parent": "@mekanism/metallurgic_infuser",
+      "item": "btcf:condensed_dragon_bone",
+      "title": "Old Bones, New Edge",
+      "desc": "Infuse a dragon bone with diamond.",
+      "icon": "btcf:condensed_dragon_bone",
+      "frame": "task",
+      "requires": [],
+      "era": "T3"
+    },
+    {
+      "mod": "mekanism",
+      "also_mods": [
+        "iceandfire"
+      ],
+      "name": "storm_capacitor",
+      "parent": "@mekanism/steel_casing",
+      "item": "btcf:storm_capacitor",
+      "title": "Bottled Storm",
+      "desc": "Craft a Storm Capacitor and put a lightning rod on it.",
+      "icon": "btcf:storm_capacitor",
+      "frame": "task",
+      "requires": [],
+      "era": "T3"
+    },
+    {
+      "mod": "mekanism",
+      "also_mods": [
+        "iceandfire"
+      ],
+      "name": "element_blade",
+      "parent": "@mekanism/condensed_dragon_bone",
+      "item": [
+        "btcf:spark_dragon_blade",
+        "btcf:ember_dragon_blade",
+        "btcf:rime_dragon_blade"
+      ],
+      "title": "Dragon's Bane",
+      "desc": "Craft an element bone blade before you enter the End.",
+      "icon": "btcf:spark_dragon_blade",
+      "frame": "goal",
+      "requires": [],
+      "era": "T3"
     }
   ]
 }

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "charged=false": {
+   "model": "btcf:block/storm_capacitor"
+  },
+  "charged=true": {
+   "model": "btcf:block/storm_capacitor_charged"
+  }
+ }
+}
