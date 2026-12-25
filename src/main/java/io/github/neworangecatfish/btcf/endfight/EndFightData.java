@@ -20,6 +20,8 @@ public class EndFightData extends SavedData {
     private boolean checkedLegacy;
     /** Extra crystal towers placed so far (config endfight.extra-crystals is the target). */
     private int towersPlaced;
+    /** Element bits whose XP was paid. A reset of the trial does not clear it, so no dragon pays twice. */
+    private int xpPaid;
 
     public EndFightMachine machine() {
         return machine;
@@ -52,6 +54,21 @@ public class EndFightData extends SavedData {
         setDirty();
     }
 
+    public boolean xpPaid(Element e) {
+        return (xpPaid & e.bit()) != 0;
+    }
+
+    public void setXpPaid(Element e) {
+        xpPaid |= e.bit();
+        setDirty();
+    }
+
+    /** For the GameTests, which share one world. */
+    public void clearXpPaid() {
+        xpPaid = 0;
+        setDirty();
+    }
+
     public static EndFightData load(CompoundTag t) {
         EndFightData d = new EndFightData();
         EndFightPhase phase;
@@ -63,6 +80,7 @@ public class EndFightData extends SavedData {
         d.machine = EndFightMachine.restore(phase, t.getInt("Killed"), t.getInt("InterludeLeft"), t.getInt("EmptyTicks"));
         d.checkedLegacy = t.getBoolean("CheckedLegacy");
         d.towersPlaced = t.getInt("TowersPlaced");
+        d.xpPaid = t.getInt("XpPaid");
         CompoundTag ids = t.getCompound("Dragons");
         for (Element e : Element.values()) {
             if (ids.hasUUID(e.name())) {
@@ -80,6 +98,7 @@ public class EndFightData extends SavedData {
         t.putInt("EmptyTicks", machine.emptyTicks());
         t.putBoolean("CheckedLegacy", checkedLegacy);
         t.putInt("TowersPlaced", towersPlaced);
+        t.putInt("XpPaid", xpPaid);
         CompoundTag ids = new CompoundTag();
         dragons.forEach((e, id) -> ids.putUUID(e.name(), id));
         t.put("Dragons", ids);

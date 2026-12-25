@@ -89,8 +89,9 @@ class TechTreePackTest {
                 assertTrue(Files.exists(btcf.resolve(parent.substring(5) + ".json")), p + " btcf parent missing: " + parent);
             }
             JsonObject crit = j.getAsJsonObject("criteria").getAsJsonObject("unlock");
-            assertEquals("btcf:item_obtained", crit.get("trigger").getAsString());
             JsonObject cond = crit.getAsJsonObject("conditions");
+            // held items, or a named event our code fires
+            assertEquals(cond.has("event") ? "btcf:event" : "btcf:item_obtained", crit.get("trigger").getAsString());
             for (JsonElement r : cond.has("requires") ? cond.getAsJsonArray("requires") : new JsonArray()) {
                 assertTrue(Files.exists(btcf.resolve(r.getAsString().substring(5) + ".json")), p + " requires missing " + r);
             }

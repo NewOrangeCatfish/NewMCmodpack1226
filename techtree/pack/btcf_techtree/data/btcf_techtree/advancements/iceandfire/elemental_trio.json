@@ -1,0 +1,37 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "parent": "btcf:end_game/enter_end_root",
+ "display": {
+  "icon": {
+   "item": "minecraft:dragon_breath"
+  },
+  "title": {
+   "text": "The Elements Fall"
+  },
+  "description": {
+   "text": "Kill the fire, ice and lightning dragons of the End."
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:event",
+   "conditions": {
+    "event": "elemental_trio_slain"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

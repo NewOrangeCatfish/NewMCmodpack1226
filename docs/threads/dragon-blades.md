@@ -50,3 +50,10 @@ All numbers, here and in the recipes, are first picks (inferred). Which dragons 
 - Nobody has played it: no fight, no thunderstorm, no reaction chamber run by hand.
 - How often a thunderstorm gives a strike, and so how slow Spark is (unknown).
 - How much dragon bone a world gives. The checker reaches it through bone blocks in Ice and Fire's mausoleums; dragon skeleton drops and how often skeletons generate were not checked (unknown).
+
+## Trial dragon rewards (owner decision 8a, 2026-12-25)
+
+- Each of the three trial dragons pays 1000 XP (3000 together, vanilla's first Ender Dragon kill is 12000), shared by the players in the End and dropped on each of them. It is ordinary XP, not the Vessel's dragon XP: a trial dragon often dies over the void. Ice and Fire's own XP is cancelled.
+- Once per element per world (`EndFightData` `XpPaid`); `/endfight reset` does not clear it. Healing a dragon pays nothing.
+- Killing all three earns `btcf_techtree:iceandfire/elemental_trio` ("The Elements Fall"), for players in the End at the third kill. `gen_techtree.py` advancements can now be earned by a btcf event.
+- The number is a first pick (inferred). Test: `eachDragonPaysXpOnceAndTheThirdEarnsTheAdvancement` (stand-in dragons). Not played.
