@@ -11,6 +11,10 @@
       "required": false
     },
     {
+      "id": "btcf:mid_strata_rough_stone",
+      "required": false
+    },
+    {
       "id": "btcf:upper_strata_rough_stone",
       "required": false
     },

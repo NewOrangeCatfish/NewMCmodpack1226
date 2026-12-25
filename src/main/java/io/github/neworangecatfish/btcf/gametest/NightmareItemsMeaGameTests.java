@@ -174,7 +174,7 @@ public class NightmareItemsMeaGameTests {
         p.getFoodData().setExhaustion(0f);
         DamageSource saw = NightmareDamage.sawSource(h.getLevel(), io.github.neworangecatfish.btcf.machine.MachineTags.SAW_DAMAGE);
         NightmareDamage.applyDrain(p, saw);
-        float total = p.getFoodData().getExhaustionLevel() + saw.getFoodExhaustion(); // the game adds the type's own 0.1 by itself
+        float total = p.getFoodData().getExhaustionLevel() + saw.getFoodExhaustion() * 3f; // the game charges the type's 0.1, BTW tops it up to 0.3
         h.assertTrue(Math.abs(total - 0.5F) < 1e-4, "saw drains 0.5 in all, got " + total);
         h.succeed();
     }

@@ -44,7 +44,6 @@ nightmare btcf:infested_white_stone
 nightmare btcf:infested_white_stone_brick
 nightmare btcf:loose_sparse_grass
 nightmare btcf:loose_sparse_grass_slab
-nightmare btcf:metal_fragment
 nightmare btcf:millstone
 nightmare btcf:mossy_deepslate_bricks
 nightmare btcf:mycelium_slab
@@ -873,7 +872,6 @@ plain btcf:infested_white_stone
 plain btcf:infested_white_stone_brick
 plain btcf:loose_sparse_grass
 plain btcf:loose_sparse_grass_slab
-plain btcf:metal_fragment
 plain btcf:millstone
 plain btcf:mossy_deepslate_bricks
 plain btcf:mycelium_slab

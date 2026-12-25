@@ -73,7 +73,7 @@ public class OreConversionGameTests {
         h.assertTrue(mine(h, BtcfBlocks.get("deep_strata_iron_ore").defaultBlockState(), pick), "deep strata ore converts");
         h.assertBlockPresent(BtcfBlocks.get("deep_strata_rough_stone"), P);
         h.assertTrue(mine(h, Blocks.DEEPSLATE_GOLD_ORE.defaultBlockState(), pick), "deepslate ore converts");
-        h.assertBlockPresent(Blocks.DEEPSLATE, P);
+        h.assertBlockPresent(io.github.neworangecatfish.btcf.automation.NaturalStone.MID_ROUGH_STONE.get(), P);
         h.succeed();
     }
 
