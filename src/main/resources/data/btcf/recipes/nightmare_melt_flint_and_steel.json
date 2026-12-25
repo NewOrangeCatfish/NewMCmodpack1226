@@ -1,0 +1,15 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 0,
+ "inputs": [
+  {
+   "item": "minecraft:flint_and_steel"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:iron_nugget",
+   "count": 2
+  }
+ ]
+}
