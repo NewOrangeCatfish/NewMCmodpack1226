@@ -1,0 +1,33 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  },
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "XCX",
+  "XCX",
+  " S "
+ ],
+ "key": {
+  "X": {
+   "item": "btcf:rime_charge"
+  },
+  "C": {
+   "item": "btcf:condensed_dragon_bone"
+  },
+  "S": {
+   "tag": "forge:ingots/steel"
+  }
+ },
+ "result": {
+  "item": "btcf:rime_dragon_blade"
+ }
+}

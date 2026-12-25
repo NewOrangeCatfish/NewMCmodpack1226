@@ -101,6 +101,28 @@
    ]
   },
   {
+    "id": "dragon_blades",
+    "title": "Dragon bone blades",
+    "icon": "btcf:rime_dragon_blade",
+    "text": [
+      "Three blades help against the dragons of the End fight. You can win without them.",
+      "# Before you go",
+      "Once you step into the End, the only way back before the Ender Dragon is dead is to die. Make your blades first.",
+      "# Which blade",
+      "- Rime Bone Blade: more damage to the fire dragon.",
+      "- Ember Bone Blade: more damage to the ice and lightning dragons.",
+      "- Spark Bone Blade: more damage to the Ender Dragon.",
+      "# Dragon bone",
+      "Find a dragon skeleton. In the Metallurgic Infuser, one dragon bone and diamond make condensed dragon bone.",
+      "# Charges",
+      "- Spark: craft a Storm Capacitor and put a lightning rod on it. Every strike in a thunderstorm stores one charge. Use the block to take them.",
+      "- Ember: hellfire dust, lava and oxygen in the Pressurized Reaction Chamber.",
+      "- Rime: snow blocks, water and hydrogen in the same chamber.",
+      "# The blade",
+      "Two condensed dragon bones between four charges of one element, with a steel ingot for the grip. Mekanism steel is fine."
+    ]
+  },
+  {
    "id": "tips",
    "title": "Where next",
    "icon": "minecraft:book",
