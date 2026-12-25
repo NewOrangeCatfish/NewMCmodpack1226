@@ -113,6 +113,10 @@ public class BloodWitherGameTests {
         return h.getLevel().getEntitiesOfClass(type, around(h, r));
     }
 
+    private static List<FallingBlockEntity> anvils(GameTestHelper h) {
+        return all(h, FallingBlockEntity.class, 40).stream().filter(f -> f.getBlockState().is(Blocks.ANVIL)).toList();
+    }
+
     @GameTest(template = "empty", batch = "bwStats")
     public static void bloodWitherHasTheBossNumbers(GameTestHelper h) {
         BloodWither w = wither(h, null);
@@ -160,13 +164,14 @@ public class BloodWitherGameTests {
         try {
             w.startAttack(0);
             w.executeAttack(0, 8);
-            List<FallingBlockEntity> fall = all(h, FallingBlockEntity.class, 40);
+            // only anvils: sand or gravel may be falling somewhere in range
+            List<FallingBlockEntity> fall = anvils(h);
             h.assertTrue(fall.size() == 18, "3 x 3 columns of 2 anvils in phase 0: " + fall.size());
             h.assertTrue(fall.stream().allMatch(f -> !f.dropItem && f.getBlockState().is(Blocks.ANVIL)), "anvils drop no item");
             w.setPhaseForTest(2);
             clean(h);
             w.executeAttack(0, 8);
-            h.assertTrue(all(h, FallingBlockEntity.class, 40).size() == 2 * (3 + 4) * 3, "phase 2 has 7 x 3 columns of 2 anvils");
+            h.assertTrue(anvils(h).size() == 2 * (3 + 4) * 3, "phase 2 has 7 x 3 columns of 2 anvils");
         } finally {
             clean(h);
         }
