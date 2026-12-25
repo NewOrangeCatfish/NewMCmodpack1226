@@ -2,7 +2,7 @@
 
 Better Than Wolves, re-made natively for **Minecraft 1.20.1 Forge** as new code, so ordinary 1.20.1 mods run next to it. No compatibility bridge or shim. Fabric comes later.
 
-Status: M1 to M7 are ported, with Nightmare Mode and M.E.A. rules. On `dev` (2026-12-25): @JUNIT@ JUnit tests and @GAMETESTS@ headless GameTests pass, and a real client starts with the built jar. The owner played two early test builds; most of what came after has not been played by a person. See `docs/STATE.md` for the current state and `docs/FEATURES.md` for the plan.
+Status: M1 to M7 are ported, with Nightmare Mode and M.E.A. rules. On `dev` (2026-12-25): 628 JUnit tests and 1272 headless GameTests pass, and a real client starts with the built jar. The owner played two early test builds; most of what came after has not been played by a person. See `docs/STATE.md` for the current state and `docs/FEATURES.md` for the plan.
 
 ## What works now
 

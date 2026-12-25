@@ -1,6 +1,6 @@
 # STATE
 
-Current state only. Last updated 2026-12-25 (second docs pass, after PR 340). History lives in `docs/STATE_LOG.md`. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
+Current state only. Last updated 2026-12-25 (second docs pass, after PR 341). History lives in `docs/STATE_LOG.md`. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
 
 ## What this is
 
@@ -15,7 +15,7 @@ Current state only. Last updated 2026-12-25 (second docs pass, after PR 340). Hi
 
 ## Where the code stands (ran unless noted)
 
-- Tests on `dev`: `./gradlew build` @JUNIT@ JUnit, `tools/run_gametests.sh` @GAMETESTS@ GameTests, the `--check` tools, all green.
+- Tests on `dev`: `./gradlew build` 628 JUnit, `tools/run_gametests.sh` 1272 GameTests, the `--check` tools, all green.
 - CI (`.github/workflows/build.yml`) runs on `dev`, `main`, `claude/**` and pull requests: `--check` tools, build, GameTests, then starts a real client with the built jar up to the title screen.
 - Real mods: `REAL_MODS=all` (or `create`, `tinkers`, `mekanism`, `iaf`) loads Create 6.0.8, Mekanism (with Generators), Tinkers' Construct and Ice and Fire CE 1.2.7 next to our mod in the headless server (`docs/threads/real-mods.md`). CI runs our mod alone.
 - A production-style client (built jar, Forge 47.4.29, Linux virtual screen) reached a new world alone and with all four mods plus JEI (`docs/threads/client-look.md`, at dev `63f7c782`).
@@ -52,7 +52,7 @@ All nine items are done: real mods, Nightmare and M.E.A. rows, Nightmare-only re
 - Waiting on the owner (default in brackets): Create's saw also cutting stone (keep).
 - First picks nobody has played: stress impacts, dragon blade stats, trial dragon XP.
 - Not ported: nm116 (`nightmare.tsv`); Underworld titanium and tungsten gear (the source cannot make it either), its advancements and fear meter; the honey ball; the gaps in `docs/threads/obtainable.md`; vessel XP texture, fat player model and armor, modern bat model (`docs/GAPS.md`).
-- Stress test (long run with all four mods): its lag fixes are in a separate PR.
+- Stress test (11.5 in-game days, all four mods, `docs/threads/soak.md`): no crash; three faults fixed. Still noticeable: a respawn freeze of up to 2.6 s; the server tick is at its 50 ms limit after the dragons (the End fix was not re-measured); every respawn in that test world fell back to the world spawn (cause not checked).
 
 ## Toolchain (verified in the cloud workspace)
 
