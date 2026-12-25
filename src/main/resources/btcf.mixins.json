@@ -5,6 +5,11 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "btcf.refmap.json",
   "mixins": [
+    "StructureStartAbandonmentMixin",
+    "SinglePoolElementTemplateAccess",
+    "SinglePoolElementAbandonmentMixin",
+    "PumpkinPatchMixin",
+    "LegacyPoolElementAbandonmentMixin",
     "AbstractCookingRecipeMixin",
     "SmeltingRecipeCanaryMixin",
     "TiersMixin",

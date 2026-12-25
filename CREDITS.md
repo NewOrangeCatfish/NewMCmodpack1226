@@ -49,6 +49,9 @@ Owner decision (2026-12-19, see `docs/DECISIONS.md`): BTW CE art, textures, soun
 ## What is reused from Nightmare Mode
 Textures copied from Nightmare Mode 1.1.6 by elmi2305 (MIT, licence text below), renamed, otherwise unchanged: item, block, armour, mob and villager textures. `docs/assets-register.tsv` lists every file with its source path. Nightmare textures that were recolours of Mojang art, and the Blood Chest, Steel Locker and Hellforge, are drawn by us instead (`tools/gen_nightmare_gear_art.py`, MIT).
 
+## Nightmare Mode's Underworld (unreleased)
+The Underworld is ported from elmi2305's work in progress on the `uw-dev` branch of Nightmare Mode (https://github.com/elmi2305/Nightmare-Mode-CE-3.x, MIT, commit 16ca62ff), which is not in any Nightmare Mode release. The project owner decided to port it with credit (2026-12-25). `underworld/*` and `core/underworld/*` follow its rules and numbers in new code for 1.20.1; the textures copied from that branch are listed in `docs/assets-register.tsv`. It is unfinished there, so it can differ from what the author releases later.
+
 ## Minecraft
 Minecraft code, jars, textures and sounds belong to Mojang/Microsoft and are never stored in this repo. The Minecraft EULA is never accepted by automation.
 
@@ -80,7 +83,7 @@ Minecraft code, jars, textures and sounds belong to Mojang/Microsoft and are nev
 ## Third-party licences (MIT)
 Files made by other authors that sit inside BTW CE's jar, and Nightmare Mode files, keep their licence. `docs/assets-register.tsv` lists each file with its licence.
 
-- Nightmare Mode: Copyright (c) elmi2305 (the year was not checked).
+- Nightmare Mode: Copyright (c) 2026 elmi2305.
 - Better with Mods: Copyright (c) 2016-2018 BeetoGuy, primetoxinz, BordListian.
 - Create: Copyright (c) 2019 simibubi.
 - Farmer's Delight: Copyright (c) 2020 vectorwing.
