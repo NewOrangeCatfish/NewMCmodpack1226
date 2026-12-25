@@ -33,7 +33,8 @@ public class ObsidianFish extends Silverfish {
     public static AttributeSupplier.Builder createAttributes() {
         return Silverfish.createAttributes()
                 .add(Attributes.MAX_HEALTH, 12.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.5)
+                // Nightmare Mode sets 0.5 on a 1.6.4 silverfish, whose own speed is 0.6; scaled to today's 0.25
+                .add(Attributes.MOVEMENT_SPEED, 0.25 * 0.5 / 0.6)
                 .add(Attributes.ATTACK_DAMAGE, 4.0)
                 .add(Attributes.ARMOR, 10.0)
                 .add(Attributes.FOLLOW_RANGE, 24.0);

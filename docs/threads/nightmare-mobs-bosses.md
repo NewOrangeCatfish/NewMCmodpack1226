@@ -20,9 +20,16 @@ Numbers come from the Nightmare Mode CE source (MIT), read in a clone outside th
 ## Never seen on a real client
 Slime rain, all new attacks in real play, variant skins.
 
-## Still open (nm rows left `wip` in `docs/features/nightmare.tsv`)
-Each row's note says what is missing: Blood Moon spawn-anywhere and block breaking (nm015), eclipse daylight spawns (nm018), shadow and blood zombie extras (nm022, nm023), Merchant 5th level trades (nm024), Mush Worm cloud (nm043), witch throwing (nm055), enderman teleport (nm056), ghast distance and overworld spawns (nm057), Wither teleport and block breaking (nm059). Creeper skins for Obsidian, Nitro, Lightning, Gel and Dung are still vanilla.
+## Second batch (ran: `gradlew build`, 591 JUnit, 998 GameTests, four `--check` tools)
+- Blood Moon and eclipse spawning: any light, any block, daytime in an eclipse, despawn of monsters nobody is near.
+- Zombies break walls on a Blood Moon or with a pickaxe, with a speed build-up. Long weapons reach further. Zombies and skeletons strike again after 13 to 7 ticks.
+- Witch, creeper, ghast (overworld spawns too), Wither, Shadow Zombie, Blood Zombie, Mush Worm, enderman aura, charged creeper drops.
+- Obsidian Fish and Mush Worm speed: source 0.5 and 0.4 scaled from the 1.6.4 silverfish (0.6, read from the jar) to today's 0.25.
+- Fixed: an eclipsed creeper lit by hand would have blown up over and over after surviving.
+
+## Still open
+- nm018: creeper pig jump, and the eclipse drops whose items do not exist (creeper chop, water and shadow rod, blood milk, calamari, magic arrow).
+- nm024: the Merchant's 5th level trades have no price in the source.
 
 ## Questions for the owner
-1. Obsidian Fish and Mush Worm speed (nm040, nm043) is copied raw from 1.6.4, so they are likely too fast. a) Scale against the silverfish (about 0.21 and 0.17, inferred). b) Keep 0.5 and 0.4. Recommendation: a.
-2. In the add-on, standing within 7 blocks of a calm enderman gives slowness, weakness, mining fatigue and blindness (nm056). a) Port it. b) Skip it. Recommendation: a.
+1. Merchant 5th level trades (nm024): the source gives no price. a) Leave them out. b) You give prices. Recommendation: a.

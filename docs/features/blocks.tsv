@@ -1,52 +1,52 @@
 status	lang_section	lang_key	display_name	group_heuristic
-needs-playtest	BTW Blocks	tile.fcBlockArcaneVessel.name	Vessel of the Dragon	nether-end-magic
+done	BTW Blocks	tile.fcBlockArcaneVessel.name	Vessel of the Dragon	nether-end-magic
 done	BTW Blocks	tile.fcBlockScrewPump.name	Screw Pump	mechanical-power
 done	BTW Blocks	tile.FCBlockFarmlandFertilized.name	Farmland	farming-food
 done	BTW Blocks	tile.fcBlockWoolSlab.name	Wool Slab	materials-metals
 done	BTW Blocks	tile.fcBlockGroth.name	Nether Groth	nether-end-magic
-needs-playtest	BTW Blocks	tile.fcBlockInfernalEnchanter.name	Infernal Enchanter	nether-end-magic
+done	BTW Blocks	tile.fcBlockInfernalEnchanter.name	Infernal Enchanter	nether-end-magic
 done	BTW Blocks	tile.fcBlockSoulforgedSteel.name	Block of Soulforged Steel	nether-end-magic
 done	BTW Blocks	tile.fcBlockDetectorLogicGlowing.name	Glowing Detector Logic	machines-processing
 done	BTW Blocks	tile.fcBlockBloodWoodLeaves.name	Blood Leaves	nether-end-magic
 done	BTW Blocks	tile.fcBlockBloodWood.name	Blood Wood	nether-end-magic
 done	BTW Blocks	tile.fcBlockMiningCharge.name	Mining Charge	tools-weapons-armor
 done	BTW Blocks	tile.fcBlockBuddyBlock.name	Buddy Block	machines-processing
-needs-playtest	BTW Blocks	tile.fcBlockKiln.name	Kiln	machines-processing
-needs-playtest	BTW Blocks	tile.fcBlockAnvil.name	Soulforge	nether-end-magic
+done	BTW Blocks	tile.fcBlockKiln.name	Kiln	machines-processing
+done	BTW Blocks	tile.fcBlockAnvil.name	Soulforge	nether-end-magic
 done	BTW Blocks	tile.fcBlockLightBlock.name	Light Block	other
-needs-playtest	BTW Blocks	tile.fcBlockHibachi.name	Hibachi	other
-needs-playtest	BTW Blocks	tile.fcBlockHopper.name	Hopper	machines-processing
-needs-playtest	BTW Blocks	tile.fcBlockSaw.name	Saw	machines-processing
+done	BTW Blocks	tile.fcBlockHibachi.name	Hibachi	other
+done	BTW Blocks	tile.fcBlockHopper.name	Hopper	machines-processing
+done	BTW Blocks	tile.fcBlockSaw.name	Saw	machines-processing
 done	BTW Blocks	tile.fcBlockPlatform.name	Platform	machines-processing
 done	BTW Blocks	tile.fcBlockCement.name	Cement	materials-metals
 done	BTW Blocks	tile.fcBlockPulley.name	Pulley	mechanical-power
 done	BTW Blocks	tile.fcBlockWoodOakMoulding.name	Old Moulding	building-aesthetic
 done	BTW Blocks	tile.fcBlockWoodOakMoulding.moulding.name	Old Moulding	building-aesthetic
 done	BTW Blocks	tile.fcBlockCorner.name	Old Corner	building-aesthetic
-needs-playtest	BTW Blocks	tile.fcBlockBlockDispenser.name	Block Dispenser	machines-processing
-needs-playtest	BTW Blocks	tile.fcBlockCauldron.name	Cauldron	machines-processing
+done	BTW Blocks	tile.fcBlockBlockDispenser.name	Block Dispenser	machines-processing
+done	BTW Blocks	tile.fcBlockCauldron.name	Cauldron	machines-processing
 done	BTW Blocks	tile.fcBlockDetectorBlock.name	Detector Block	machines-processing
 done	BTW Blocks	tile.fcBlockDetectorLogic.name	Detector Logic	machines-processing
-needs-playtest	BTW Blocks	tile.fcBlockLens.name	Lens	machines-processing
+done	BTW Blocks	tile.fcBlockLens.name	Lens	machines-processing
 done	BTW Blocks	tile.fcBlockHemp.name	Hemp Crop	farming-food
 done	BTW Blocks	tile.fcBlockHandCrank.name	Hand Crank	mechanical-power
-needs-playtest	BTW Blocks	tile.fcBlockMillStone.name	Millstone	machines-processing
+done	BTW Blocks	tile.fcBlockMillStone.name	Millstone	machines-processing
 done	BTW Blocks	tile.fcBlockAnchor.name	Anchor	machines-processing
 done	BTW Blocks	tile.fcBlockRope.name	Rope	materials-metals
 done	BTW Blocks	tile.fcBlockOmniSlab.name	Old Siding	building-aesthetic
 done	BTW Blocks	tile.fcBlockAxle.name	Axle	mechanical-power
 done	BTW Blocks	tile.fcBlockAxlePowerSource.name	Powered Axle	mechanical-power
 done	BTW Blocks	tile.fcBlockGearBox.name	Gear Box	mechanical-power
-needs-playtest	BTW Blocks	tile.fcBlockTurntable.name	Turntable	machines-processing
-needs-playtest	BTW Blocks	tile.fcBlockBellows.name	Bellows	machines-processing
-needs-playtest	BTW Blocks	tile.fcBlockStokedFire.name	Stoked Fire	machines-processing
+done	BTW Blocks	tile.fcBlockTurntable.name	Turntable	machines-processing
+done	BTW Blocks	tile.fcBlockBellows.name	Bellows	machines-processing
+done	BTW Blocks	tile.fcBlockStokedFire.name	Stoked Fire	machines-processing
 ported-differently	BTW Blocks	tile.fcBlockUnfiredPottery.name	Unfired Pottery	other
 done	BTW Blocks	tile.fcBlockUnfiredPottery.crucible.name	Unfired Crucible	machines-processing
 done	BTW Blocks	tile.fcBlockUnfiredPottery.planter.name	Unfired Planter	other
 done	BTW Blocks	tile.fcBlockUnfiredPottery.vase.name	Unfired Vase	building-aesthetic
 done	BTW Blocks	tile.fcBlockUnfiredPottery.urn.name	Unfired Urn	other
 done	BTW Blocks	tile.fcBlockUnfiredPottery.mould.name	Unfired Mould	other
-needs-playtest	BTW Blocks	tile.fcBlockCrucible.name	Crucible	machines-processing
+done	BTW Blocks	tile.fcBlockCrucible.name	Crucible	machines-processing
 done	BTW Blocks	tile.fcBlockPlanter.name	Planter	other
 done	BTW Blocks	tile.fcBlockPlanter.soulSand.name	Planter With Soul Sand	nether-end-magic
 done	BTW Blocks	tile.fcBlockVase.name	Vase	building-aesthetic
@@ -70,10 +70,10 @@ done	BTW Blocks	tile.fcBlockDirtLoose.name	Loose Dirt	building-aesthetic
 done	BTW Blocks	tile.fcBlockDirtLooseSlab.name	Loose Dirt Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockGrassSlabSparseLoose.name	Sparse Loose Grass Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockFarmlandFertilizedNew.name	Farmland	farming-food
-needs-playtest	BTW Blocks	tile.fcBlockCampfire.name	Campfire	machines-processing
+done	BTW Blocks	tile.fcBlockCampfire.name	Campfire	machines-processing
 done	BTW Blocks	tile.fcBlockUnfiredBrick.name	Unfired Brick	building-aesthetic
 done	BTW Blocks	tile.fcBlockCookedBrick.name	Brick	farming-food
-needs-playtest	BTW Blocks	tile.fcBlockBrickLoose.name	Loose Bricks	building-aesthetic
+done	BTW Blocks	tile.fcBlockBrickLoose.name	Loose Bricks	building-aesthetic
 done	BTW Blocks	tile.fcBlockBrickLooseSlab.name	Loose Brick Slab	building-aesthetic
 done	BTW Blocks	tile.bucket.name	Bucket	tools-weapons-armor
 done	BTW Blocks	tile.bucketWater.name	Bucket of Water	tools-weapons-armor
@@ -111,8 +111,8 @@ done	BTW Blocks	tile.fcBlockCobblestoneLoose.blackstone.name	Loose Cobbled Black
 done	BTW Blocks	tile.fcBlockCobblestoneLooseSlab.stone.name	Loose Cobblestone Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockCobblestoneLooseSlab.deepslate.name	Loose Cobbled Deepslate Slab	building-aesthetic
 done	BTW Blocks	tile.fcBlockCobblestoneLooseSlab.blackstone.name	Loose Cobbled Blackstone Slab	building-aesthetic
-needs-playtest	BTW Blocks	tile.fcBlockLooseFurnaceBrick.name	Loose Brick Oven	machines-processing
-needs-playtest	BTW Blocks	tile.fcBlockFurnaceBrick.name	Brick Oven	machines-processing
+done	BTW Blocks	tile.fcBlockLooseFurnaceBrick.name	Loose Brick Oven	machines-processing
+done	BTW Blocks	tile.fcBlockFurnaceBrick.name	Brick Oven	machines-processing
 done	BTW Blocks	tile.fcBlockTorchFiniteIdle.name	Crude Torch	other
 done	BTW Blocks	tile.fcBlockTorchFiniteBurning.name	Burning Crude Torch	other
 done	BTW Blocks	tile.fcBlockStoneRough.name	Rough Stone	building-aesthetic
@@ -247,7 +247,7 @@ done	BTW Blocks	tile.fcBlockWhiteStoneBrick.cracked.name	Cracked White Stone Bri
 done	BTW Blocks	tile.fcBlockWhiteStoneBrick.chiseled.name	Chiseled White Stone Bricks	tools-weapons-armor
 done	BTW Blocks	tile.fcBlockWhiteStoneBrickStairs.name	White Stone Brick Stairs	building-aesthetic
 done	BTW Blocks	tile.fcBlockWhiteStoneBrickSlab.name	White Stone Brick Slab	building-aesthetic
-needs-playtest	BTW Complex Blocks	tile.fcBlockCompanionCube.cube.name	Companion Cube	other
+done	BTW Complex Blocks	tile.fcBlockCompanionCube.cube.name	Companion Cube	other
 done	BTW Complex Blocks	tile.fcBlockCompanionCube.slab.name	Companion Slab	building-aesthetic
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.name	Aesthetic Opaque	other
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaque.wicker.name	Old Block of Wicker	machines-processing
@@ -440,8 +440,8 @@ done	BTW Complex Blocks	tile.fcSandstoneMoulding.column.name	Sandstone Column	bu
 done	BTW Complex Blocks	tile.fcSandstoneMoulding.pedestal.name	Sandstone Pedestal	building-aesthetic
 done	BTW Complex Blocks	tile.fcSandstoneMoulding.table.name	Sandstone Table	building-aesthetic
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.name	Aesthetic Opaque Earth	other
-needs-playtest	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight.name	Blight	other
-needs-playtest	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight3.name	Mature Blight	other
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight.name	Blight	other
+done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.blight3.name	Mature Blight	other
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.packed.name	Packed Earth	other
 done	BTW Complex Blocks	tile.fcBlockAestheticOpaqueEarth.dung.name	Block of Dung	machines-processing
 done	BTW Complex Blocks	tile.fcBlockSlabDirt.name	Dirt Slab	building-aesthetic

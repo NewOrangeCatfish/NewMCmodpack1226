@@ -10,6 +10,8 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import io.github.neworangecatfish.btcf.core.mea.MeaRules;
 import io.github.neworangecatfish.btcf.mea.MeaState;
@@ -49,10 +51,21 @@ public abstract class SwellGoalMixin {
         return Math.max(range, MobScaling.creeperBreachRangeSq(NightmareState.stage().progress(), NightmareState.bloodMoon()) + 13.0D);
     }
 
-    /** M.E.A.: sight is not checked while the fuse burns, a wall does not put the fuse out. */
+    /** Nightmare Mode: a creeper right above its target, 1 to 3.6 blocks up, lights its fuse as well. */
+    @Inject(method = "canUse", at = @At("RETURN"), cancellable = true)
+    private void btcf$fromAbove(CallbackInfoReturnable<Boolean> cir) {
+        net.minecraft.world.entity.LivingEntity target = this.creeper.getTarget();
+        if (!cir.getReturnValue() && target != null && NightmareState.enabled()
+                && MobScaling.creeperDropsOn(this.creeper.getX() - target.getX(), this.creeper.getY() - target.getY(),
+                        this.creeper.getZ() - target.getZ())) {
+            cir.setReturnValue(true);
+        }
+    }
+
+    /** Nightmare Mode and M.E.A.: sight is not checked while the fuse burns, a wall does not put the fuse out. */
     @Redirect(method = "tick", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/ai/sensing/Sensing;hasLineOfSight(Lnet/minecraft/world/entity/Entity;)Z"))
     private boolean btcf$keepFusing(net.minecraft.world.entity.ai.sensing.Sensing sensing, net.minecraft.world.entity.Entity target) {
-        return MeaState.enabled() || sensing.hasLineOfSight(target);
+        return MeaState.enabled() || NightmareState.enabled() || sensing.hasLineOfSight(target);
     }
 }

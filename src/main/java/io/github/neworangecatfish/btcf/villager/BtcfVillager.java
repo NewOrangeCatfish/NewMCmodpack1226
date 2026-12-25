@@ -161,6 +161,11 @@ public class BtcfVillager extends Villager {
         int level = getVillagerData().getLevel();
         int xp = getVillagerXp();
         boolean full = xp >= TradeRules.xpNeeded(level);
+        if (leaf != null && (leaf.id().equals("convert_soulforge") || leaf.id().startsWith("convert_infused_skull"))) {
+            // BTW TradeList: these conversions clang like an anvil and ring the priest's chime (effect 2288)
+            level().playSound(null, blockPosition(), SoundEvents.ANVIL_LAND, net.minecraft.sounds.SoundSource.NEUTRAL, 0.3F, random.nextFloat() * 0.1F + 0.9F);
+            io.github.neworangecatfish.btcf.fx.BtcfFx.play(level(), io.github.neworangecatfish.btcf.fx.BtcfFx.INFUSION, blockPosition(), 0);
+        }
         if (leaf != null) {
             if (!leaf.mandatory() && leaf.level() >= level) {
                 setVillagerXp(Math.min(xp + 1, TradeRules.xpNeeded(level)));

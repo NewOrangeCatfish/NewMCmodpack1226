@@ -30,6 +30,7 @@ public final class PowerBreaks {
 
     /** An overloaded axle breaks into 4 hemp fibres and 2 saw dust, always (power.json axle.break_drops_each). */
     public static void breakAxle(Level level, BlockPos pos) {
+        io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.MECHANICAL_DEVICE_EXPLODE, pos, 0); // BTW effect 2235
         level.destroyBlock(pos, false);
         drop(level, pos, PowerRegistry.HEMP_FIBERS.get(), 4);
         drop(level, pos, PowerRegistry.SAW_DUST.get(), 2);

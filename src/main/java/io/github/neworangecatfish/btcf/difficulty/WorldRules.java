@@ -17,6 +17,7 @@ import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.animal.horse.Llama;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Blocks;
@@ -61,10 +62,11 @@ public final class WorldRules {
 
     // ---- startling ----
 
-    private static boolean startles(Animal a) {
-        // the animals BTW 1.6.4 had; newer ones (bees, llamas, goats) would turn hostile instead of fleeing
+    public static boolean startles(Animal a) {
+        // The animals BTW 1.6.4 had. Newer ones (bees, llamas, goats) would turn hostile instead of fleeing; a llama is
+        // an AbstractHorse, so it needs naming. Wild wolves do turn on the builder in BTW too (WolfEntity's own startle).
         return a instanceof Cow || a instanceof Pig || a instanceof Sheep || a instanceof Chicken || a instanceof Ocelot
-                || a instanceof Wolf || a instanceof AbstractHorse;
+                || a instanceof Wolf || a instanceof AbstractHorse && !(a instanceof Llama);
     }
 
     public static void startle(Player p, BlockPos pos) {

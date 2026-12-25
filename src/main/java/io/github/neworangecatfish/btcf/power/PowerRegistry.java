@@ -58,7 +58,7 @@ public final class PowerRegistry {
     public static final RegistryObject<Item> ANCHOR_ITEM = ITEMS.register("anchor", () -> new BlockItem(ANCHOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> PLATFORM_ITEM = ITEMS.register("platform", () -> new BlockItem(PLATFORM.get(), new Item.Properties()));
     // Items the power rules need. If the items thread registers the same ids, keep one registration (delete these three lines).
-    public static final RegistryObject<Item> ROPE_ITEM = ITEMS.register("rope", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ROPE_ITEM = ITEMS.register("rope", () -> new RopeItem(new Item.Properties()));
     public static final RegistryObject<Item> HEMP_FIBERS = ITEMS.register("hemp_fibers", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> SAW_DUST = ITEMS.register("saw_dust", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> GEAR = ITEMS.register("gear", () -> new Item(new Item.Properties()));

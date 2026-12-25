@@ -10,12 +10,19 @@ final class MillAxles {
     private MillAxles() {}
 
     static void swap(ServerLevel level, BlockPos pos, Direction.Axis axis, boolean toSource) {
-        BlockState cur = level.getBlockState(pos);
-        if (!(cur.getBlock() instanceof AxleBlock a)) return;
-        if (a.isSource() == toSource) return;
-        BlockState ns = (toSource ? PowerRegistry.POWERED_AXLE : PowerRegistry.AXLE).get().defaultBlockState()
-                .setValue(AxleBlock.AXIS, axis);
-        level.setBlock(pos, ns, 3);
-        if (!toSource) AxleBlock.recompute(level, pos);
+        swap(level, java.util.List.of(pos), axis, toSource);
+    }
+
+    /**
+     * Swaps every axle first and only then lets the line settle. Settling after each one would, on a vertical mill,
+     * see a long plain run fed by the sources not yet switched off and break its lower axles.
+     */
+    static void swap(ServerLevel level, java.util.List<BlockPos> cells, Direction.Axis axis, boolean toSource) {
+        for (BlockPos pos : cells) {
+            if (!(level.getBlockState(pos).getBlock() instanceof AxleBlock a) || a.isSource() == toSource) continue;
+            level.setBlock(pos, (toSource ? PowerRegistry.POWERED_AXLE : PowerRegistry.AXLE).get().defaultBlockState()
+                    .setValue(AxleBlock.AXIS, axis), 3);
+        }
+        if (!toSource) cells.forEach(pos -> AxleBlock.recompute(level, pos));
     }
 }

@@ -1,5 +1,9 @@
 package io.github.neworangecatfish.btcf.mob;
 
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.player.Player;
 import io.github.neworangecatfish.btcf.core.nightmare.NightmareRules;
 import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import net.minecraft.core.BlockPos;
@@ -19,8 +23,9 @@ import net.minecraft.world.level.ServerLevelAccessor;
 /**
  * Nightmare Mode Blood Zombie (idea and numbers from Nightmare Mode 1.1.6 by elmi2305, MIT; new code): a fast zombie (speed
  * 0.39, follow range 120, 18 health plus 6 per stage) that spawns at night near players on a Blood Moon or new moon, does not
- * burn in sunlight and drops raw pork half the time. Blood orbs are not ported yet (no such item). It only spawns while
- * Nightmare Mode is enabled.
+ * burn in sunlight and drops raw pork half the time. It does not count toward the monster cap, goes for any player within
+ * 80 blocks whether it sees them or not, does not wander, and breaks blocks very fast. It only spawns while Nightmare Mode is
+ * enabled.
  */
 public class BloodZombie extends Zombie {
     public BloodZombie(EntityType<? extends Zombie> type, Level level) {
@@ -30,6 +35,40 @@ public class BloodZombie extends Zombie {
     public static AttributeSupplier.Builder createAttributes() {
         return Zombie.createAttributes().add(Attributes.MOVEMENT_SPEED, 0.39D).add(Attributes.MAX_HEALTH, 18.0D)
                 .add(Attributes.FOLLOW_RANGE, 120.0D);
+    }
+
+    public static final double HUNT_RANGE = 80.0;
+    private static final double FAR_SQ = 32.0 * 32.0;
+
+    @Override
+    protected void addBehaviourGoals() {
+        super.addBehaviourGoals();
+        goalSelector.removeAllGoals(g -> g instanceof WaterAvoidingRandomStrollGoal);
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false) {
+            @Override
+            protected double getFollowDistance() {
+                return HUNT_RANGE;
+            }
+        });
+    }
+
+    /** Blood Zombies do not fill the monster cap. */
+    @Override
+    public MobCategory getClassification(boolean forSpawnCount) {
+        return forSpawnCount ? MobCategory.MISC : super.getClassification(false);
+    }
+
+    /** More than 32 blocks from its target it only breaks blocks 10 seconds in every 25. */
+    public boolean mayBreakNow() {
+        return getTarget() == null || distanceToSqr(getTarget()) <= FAR_SQ || tickCount % 500 > 300;
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!level().isClientSide && getTarget() != null && getNavigation().isDone() && !isNoAi() && distanceToSqr(getTarget()) > FAR_SQ) {
+            getMoveControl().setWantedPosition(getTarget().getX(), getTarget().getY(), getTarget().getZ(), 1.0);
+        }
     }
 
     @Override

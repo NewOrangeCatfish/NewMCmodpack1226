@@ -1,12 +1,14 @@
 package io.github.neworangecatfish.btcf.machine.menu;
 
 import io.github.neworangecatfish.btcf.machine.MachineRegistry;
+import io.github.neworangecatfish.btcf.machine.entity.BlockDispenserBlockEntity;
 import io.github.neworangecatfish.btcf.machine.entity.MachineBlockEntity;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -15,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 public class MachineMenu extends AbstractContainerMenu {
     private final MachineMenuKind kind;
     private final Container container;
+    private int nextSlot;
 
     /** Client side constructor (called by the menu type). */
     public MachineMenu(MenuType<?> type, int id, Inventory inv, MachineMenuKind kind) {
@@ -27,6 +30,20 @@ public class MachineMenu extends AbstractContainerMenu {
         this.kind = kind;
         this.container = container;
         container.startOpen(inv.player);
+        if (kind == MachineMenuKind.BLOCK_DISPENSER) {
+            // BTW BlockDispenserContainer property 0: the screen marks the slot that goes out next
+            addDataSlot(new DataSlot() {
+                @Override
+                public int get() {
+                    return nextSlot();
+                }
+
+                @Override
+                public void set(int value) {
+                    nextSlot = value;
+                }
+            });
+        }
         int[] shown = kind.displayed();
         for (int d = 0; d < shown.length; d++) {
             addSlot(new MachineSlot(container, shown[d], kind.slotX(d), kind.slotY(d), kind.slotLimit.applyAsInt(shown[d])));
@@ -43,6 +60,14 @@ public class MachineMenu extends AbstractContainerMenu {
 
     public MachineMenuKind kind() {
         return kind;
+    }
+
+    /** The dispenser's next slot to go out (0 when it is empty); on the client, what the server last sent. */
+    public int nextSlot() {
+        if (container instanceof BlockDispenserBlockEntity dispenser) {
+            return Math.max(dispenser.pickSlot(), 0);
+        }
+        return nextSlot;
     }
 
     public Container container() {

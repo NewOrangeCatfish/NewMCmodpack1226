@@ -1296,7 +1296,7 @@ public class NightmareGameTests {
         io.github.neworangecatfish.btcf.mob.MushWorm worm = io.github.neworangecatfish.btcf.mob.MushWorm.spawnAt(helper.getLevel(), helper.absolutePos(new BlockPos(2, 1, 2)), p);
         helper.assertTrue(worm != null && worm.getTarget() == p, "a worm hatches and hunts the player");
         near(helper, 12.0, worm.getMaxHealth(), "mush worm health");
-        near(helper, 0.4, worm.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED), "speed");
+        near(helper, 0.25 * 0.4 / 0.6, worm.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED), "speed");
         worm.discard();
         helper.succeed();
     }

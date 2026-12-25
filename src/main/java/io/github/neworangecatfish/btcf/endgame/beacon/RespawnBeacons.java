@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.endgame.beacon;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.recipe.logic.WoolColors;
 import io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi;
 import io.github.neworangecatfish.btcf.endgame.logic.BeaconRules;
 import io.github.neworangecatfish.btcf.endgame.logic.BeaconRules.RespawnResult;
@@ -78,9 +79,12 @@ public final class RespawnBeacons {
     /** Right click on the beacon. Returns true when a sound should play (bound, or wool boots handed out). */
     public static boolean tryBind(ServerPlayer player, ServerLevel level, BlockPos pos, BtcfBeaconBlockEntity be, ItemStack held) {
         boolean sound = false;
-        if (be.getLevels() == 4 && isWoolKnit(held)) {
+        int woolColour = knitWoolColour(held);
+        if (be.getLevels() == 4 && woolColour >= 0) {
             if (!player.getAbilities().instabuild) held.shrink(1);
             ItemStack boots = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(BtcfInfo.MOD_ID, "wool_boots")));
+            // BTW dyes the boots the colour of the knit wool it took.
+            boots.getOrCreateTagElement("display").putInt("color", WoolColors.RGB[woolColour]);
             if (!boots.isEmpty() && !player.getInventory().add(boots)) player.drop(boots, false);
             sound = true;
         }
@@ -94,9 +98,11 @@ public final class RespawnBeacons {
         return sound;
     }
 
-    private static boolean isWoolKnit(ItemStack s) {
+    /** The colour index of a knit wool item (BTW's one woolKnit item with 16 colours), or -1. */
+    private static int knitWoolColour(ItemStack s) {
         ResourceLocation key = ForgeRegistries.ITEMS.getKey(s.getItem());
-        return key != null && key.getNamespace().equals(BtcfInfo.MOD_ID) && key.getPath().equals("wool_knit");
+        if (key == null || !key.getNamespace().equals(BtcfInfo.MOD_ID) || !key.getPath().endsWith("_knit_wool")) return -1;
+        return WoolColors.indexOfWoolItemPath(key.getPath());
     }
 
     /** Looks at the bound beacon and answers whether a respawn there is possible, plus the level used. */
@@ -125,8 +131,9 @@ public final class RespawnBeacons {
         ServerLevel target = player.server.getLevel(b.dimension());
         BlockPos spot = findSpot(target, b.pos(), lv[0], target.random);
         if (spot == null) return RespawnResult.OBSTRUCTED;
-        boolean cross = target != player.serverLevel();
-        if (cross) {
+        // "across dimensions" is about where the player died: by now the new body already stands in the respawn dimension
+        boolean cross = !data(player).getString("ddim").equals(b.dimension().location().toString());
+        if (target != player.serverLevel()) {
             player.teleportTo(target, spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, player.getYRot(), player.getXRot());
         } else {
             player.teleportTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);

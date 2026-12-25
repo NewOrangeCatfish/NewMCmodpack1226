@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.mixin;
 
+import io.github.neworangecatfish.btcf.item.BlastingOil;
 import io.github.neworangecatfish.btcf.item.SpecialItemEntities;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -24,5 +25,15 @@ public abstract class ItemEntityMixin {
     private void btcf$fireImmuneSapling(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         ItemEntity self = (ItemEntity) (Object) this;
         if (source.is(DamageTypeTags.IS_FIRE) && SpecialItemEntities.isBloodWoodSapling(self)) cir.setReturnValue(false);
+    }
+
+    /** Dropped blasting oil goes off on any damage. */
+    @Inject(method = "hurt", at = @At("HEAD"), cancellable = true)
+    private void btcf$blastingOil(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
+        ItemEntity self = (ItemEntity) (Object) this;
+        if (!self.level().isClientSide && !self.isRemoved() && !self.isInvulnerableTo(source) && BlastingOil.isOil(self.getItem())) {
+            BlastingOil.detonate(self);
+            cir.setReturnValue(false);
+        }
     }
 }

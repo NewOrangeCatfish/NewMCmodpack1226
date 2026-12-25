@@ -276,4 +276,9 @@ public final class MobScaling {
         }
         return belowHalfHealth || p > 1 ? (int) (20 - p * 1.5 - 2) : 24;
     }
+
+    /** A creeper less than 1.41 blocks to the side of its target and 1 to 3.6 blocks above it starts its fuse. */
+    public static boolean creeperDropsOn(double dx, double dy, double dz) {
+        return dx * dx + dz * dz < 2.0 && dy > 1.0 && dy < 3.6;
+    }
 }

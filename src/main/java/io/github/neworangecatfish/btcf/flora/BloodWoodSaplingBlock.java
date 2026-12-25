@@ -77,6 +77,7 @@ public class BloodWoodSaplingBlock extends BushBlock {
             BlockState s = level.getBlockState(p);
             if (s.is(log) && s.getValue(BloodWoodLogBlock.GROW) != 0 && !p.equals(top)) log.grow(level, p, random);
         }
+        io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.GHAST_MOAN, pos, 0); // BTW effect 2228
         return true;
     }
 }
