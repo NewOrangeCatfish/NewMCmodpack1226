@@ -29,6 +29,7 @@
     "LavaFluidMixin",
     "FishingHookMixin",
     "ItemEntityMixin",
+    "EntityFallMixin",
     "EyeOfEnderAccessor",
     "ItemAccessor",
     "MushroomBlockMixin",

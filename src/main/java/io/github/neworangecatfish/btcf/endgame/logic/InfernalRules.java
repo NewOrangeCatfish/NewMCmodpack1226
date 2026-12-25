@@ -49,8 +49,10 @@ public final class InfernalRules {
         return cost > 0 && cost <= playerLevels && cost <= bookshelves;
     }
 
-    /** Level reached by a top-cost enchant of the highest slot of a steel item: BTW's "max infernal enchant" test. */
-    public static boolean isMaxSpend(int xpSpent, int maxNumEnchants, int maxBaseCost) {
-        return xpSpent == maxNumEnchants * maxBaseCost;
+    /** BTW's "max infernal enchant": the dearest rung of a soulforged steel item's last (4th) enchantment, 4 x 30. */
+    public static final int MAX_SPEND = 4 * 30;
+
+    public static boolean isMaxSpend(int xpSpent) {
+        return xpSpent == MAX_SPEND;
     }
 }

@@ -122,7 +122,7 @@ public class InfernalEnchanterMenu extends AbstractContainerMenu {
         table.setChanged();
         player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.BLOCKS, 5.0F, 1.0F - player.level().random.nextFloat() * 0.2F);
         if (player instanceof ServerPlayer sp) {
-            boolean max = InfernalRules.isMaxSpend(price, lim.maxNum(), lim.maxCost());
+            boolean max = InfernalRules.isMaxSpend(price);
             BtcfAdvancementApi.fire(sp, "infernal_enchant", BtcfAdvancementApi.facts("max_power", Boolean.toString(max)));
         }
         return true;

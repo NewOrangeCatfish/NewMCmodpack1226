@@ -90,7 +90,7 @@ class EndgameRulesTest {
         assertFalse(InfernalRules.canAfford(0, 30, 30));
         assertTrue(InfernalRules.hasRoom(3, 4));
         assertFalse(InfernalRules.hasRoom(4, 4));
-        assertTrue(InfernalRules.isMaxSpend(120, 4, 30));
-        assertFalse(InfernalRules.isMaxSpend(90, 4, 30));
+        assertTrue(InfernalRules.isMaxSpend(120));
+        assertFalse(InfernalRules.isMaxSpend(90));
     }
 }

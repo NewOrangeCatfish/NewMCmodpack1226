@@ -505,6 +505,11 @@ def audit_items():
     OUT["items.tsv"] = (head, rows)
 
 
+# BTW achievements whose lang key does not end in the achievement id (data/achievements.json): key -> advancement id
+_ACH = jload(os.path.join(ROOT, "data", "achievements.json"))
+KEY_TO_ADVANCEMENT = {a["key"]: a["id"] for a in (_ACH if isinstance(_ACH, list) else _ACH["achievements"])}
+
+
 def audit_achievements():
     head, rows = read_tsv("achievements.tsv")
     adv = {}
@@ -512,7 +517,7 @@ def audit_achievements():
         adv[os.path.basename(f)[:-5]] = (os.path.basename(os.path.dirname(f)), jload(f))
     for r in rows:
         status, section, key, name, desc = r[:5]
-        aid = key.split(".")[-1]
+        aid = KEY_TO_ADVANCEMENT.get(key, key.split(".")[-1])
         if aid not in adv:
             if aid == "question_mark" or not name.strip():
                 new, note = "skip", "unused lang key in BTW"
