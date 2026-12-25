@@ -96,6 +96,23 @@ public final class UnderworldPlants {
             }
         }
 
+        /** An open bloom broken between dusk marks 12000 and 14000 also gives a petal or two. */
+        @Override
+        public void playerWillDestroy(net.minecraft.world.level.Level level, BlockPos pos, BlockState state,
+                net.minecraft.world.entity.player.Player player) {
+            if (!level.isClientSide && !player.isCreative() && state.getValue(HALF) == DoubleBlockHalf.LOWER
+                    && level.getBlockState(pos.above()).is(this) && petals(level.getDayTime())) {
+                popResource(level, pos, new net.minecraft.world.item.ItemStack(UnderworldBlocks.LUCID_PETAL.get(),
+                        1 + level.random.nextInt(2)));
+            }
+            super.playerWillDestroy(level, pos, state, player);
+        }
+
+        public static boolean petals(long dayTime) {
+            long time = dayTime % 24000L;
+            return time >= 12000L && time <= 14000L;
+        }
+
         public static boolean opens(long dayTime) {
             long time = dayTime % 24000L;
             return time >= 11500L && time <= 13500L;

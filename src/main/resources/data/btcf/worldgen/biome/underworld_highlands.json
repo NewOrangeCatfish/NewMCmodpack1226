@@ -59,7 +59,10 @@
     [],
     [],
     [],
-    [],
+    [
+      "btcf:uw_titanium_ore",
+      "btcf:uw_tungsten_ore"
+    ],
     [],
     [],
     [

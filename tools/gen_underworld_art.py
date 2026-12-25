@@ -147,6 +147,75 @@ def items():
     icon(MEAT, {"a": "a8672f", "b": "cf9150", "c": "7e4a1f", "d": "43260f"}, "nm_cooked_grub_meat")
 
 
+def ore(base, seed, colours, name):
+    """Our own Underworld stone with a few small lumps of metal set in it."""
+    image = Image.open(os.path.join(OUT, base + ".png")).convert("RGBA")
+    pick = random.Random(seed)
+    for cx, cy in ((3, 3), (11, 2), (7, 8), (2, 12), (12, 11)):
+        x, y = cx + pick.randrange(2), cy + pick.randrange(2)
+        for dx, dy, shade in ((0, 0, 0), (1, 0, 1), (0, 1, 1), (1, 1, 2), (-1, 1, 2), (1, -1, 0)):
+            if pick.random() < 0.8:
+                image.putpixel(((x + dx) % 16, (y + dy) % 16), rgb(colours[shade]))
+    save(image, name)
+
+
+DUST = ["................", "................", "................", "................", ".........a......", "....c...........",
+        "......ab....c...", ".....abbc.......", "....abcbbc.a....", "...abbbccbb.....", "..abcbbbbbcb....", "..bbbcbbcbbbc...",
+        ".bbcbbbbbbbcbc..", "..cccccccccccc..", "................", "................"]
+BLOB = ["................", "................", "................", "......dddd......", "....ddabbbd.....", "...dabaabbbd....",
+        "...daaabbbbbd...", "..dabbbbbbbbd...", "..dbbbbbbbbcd...", "..dbbbbbbbccd...", "..dcbbbbbcccd...", "...dccccccdd....",
+        "....ddccddd.....", "......dd........", "................", "................"]
+BONE = ["................", "............dd..", "...........daad.", "...........daabd", "..........dabbd.", ".........dabdd..",
+        "........dab.....", ".......dbd......", "......d.d.......", ".....dab........", "..dddab.........", ".daabbd.........",
+        ".dabbdd.........", "..dbbd..........", "...dd...........", "................"]
+THREAD = ["................", "................", ".........aa.....", "........a..b....", ".......a....b...", ".......a...b....",
+          "........bbb.....", ".......ab.......", "......ab........", ".....ab...aa....", "....ab...a..b...", "...ab....a..b...",
+          "...ab.....bb....", "....abbbbb......", "................", "................"]
+PETAL = ["................", "................", "................", "..........ddd...", "........ddaabd..", ".......daaabbd..",
+         "......daacabbd..", ".....daacabbd...", "....daacabbd....", "....dacabbbd....", "...dcabbbbd.....", "...dabbbbd......",
+         "...dbbddd.......", "..d.dd..........", "................", "................"]
+SEEDS = ["................", "................", "................", "....dd..........", "...dabd.........", "...dbbd...dd....",
+         "....dd...dabd...", ".........dbbd...", "..........dd....", "......dd........", ".....dabd...dd..", "..dd.dbbd..dabd.",
+         ".dabd.dd...dbbd.", ".dbbd.......dd..", "..dd............", "................"]
+FRUIT = ["................", "................", "........e.......", ".......e........", ".....ddedd......", "....daaabbd.....",
+         "...daaabbbbd....", "...daabbbbbd....", "...dabbbbbcd....", "...dbbbbbbcd....", "....dbbbbcd.....", "....dbbbccd.....",
+         ".....ddcdd......", ".......d........", "................", "................"]
+FLASK = ["................", "......eeee......", "......dffd......", ".......ff.......", "......d..d......", "......d..d......",
+         ".....d....d.....", "....daaaaaad....", "...dacaaaabbd...", "...daaaaabbbd...", "...dbaaabbbbd...", "...dbbbbbbbbd...",
+         "....dbbbbbbd....", ".....dddddd.....", "................", "................"]
+HEART = ["................", "................", "...ddd....ddd...", "..daabd..daabd..", ".dacaabddaabbbd.", ".daaaabaaabbbbd.",
+         ".daabbbbbbbbbbd.", ".dabbebbbbbbbcd.", "..dbbbeebbbbcd..", "...dbbbbebbcd...", "....dbbbbecd....", ".....dbbbcd.....",
+         "......dbcd......", ".......dd.......", "................", "................"]
+TORCH = ["................", "................", "................", "................", "................", "................",
+         ".......ab.......", ".......ca.......", ".......de.......", ".......de.......", ".......de.......", ".......de.......",
+         ".......de.......", ".......de.......", ".......de.......", ".......de......."]
+
+
+def materials():
+    ore("nm_undercobble", "titanium", ["dfe6ee", "aab6c8", "6f7d96"], "nm_titanium_ore")
+    ore("nm_underrock", "tungsten", ["9fb59a", "66806a", "3c5142"], "nm_tungsten_ore")
+    icon(BLOB, {"a": "eef2f7", "b": "b4bccb", "c": "7b8498", "d": "454c5e"}, "nm_raw_titanium")
+    icon(DUST, {"a": "c9c2b8", "b": "7d746b", "c": "3f3a36"}, "nm_blast_dust")
+    icon(BLOB, {"a": "ffb057", "b": "c9621d", "c": "8a3510", "d": "4a1a08"}, "nm_cinder_resin")
+    icon(BONE, {"a": "f1ead6", "b": "cfc4a6", "d": "6d634b"}, "nm_brittle_bone")
+    icon(THREAD, {"a": "e7def2", "b": "8d7ba8"}, "nm_underweb_thread")
+    icon(BLOB, {"a": "fff0a0", "b": "d9b52e", "c": "9a7a12", "d": "5c4708"}, "nm_bloom_resin")
+    icon(BLOB, {"a": "f2d7ff", "b": "a760c8", "c": "6c2f8c", "d": "37144a"}, "nm_mycelial_core")
+    icon(PETAL, {"a": "fff1fa", "b": "f2a8da", "c": "c95fa8", "d": "7c2f66"}, "nm_lucid_petal")
+    icon(SEEDS, {"a": "ffd6ee", "b": "b9679c", "d": "4f2642"}, "nm_lucid_bloom_seeds")
+    icon(FRUIT, {"a": "d9f6ff", "b": "79c6e8", "c": "3f7fb0", "d": "1f3f5e", "e": "4f7a2a"}, "nm_lucid_fruit")
+    icon(FLASK, {"a": "bdeeff", "b": "62b4dd", "c": "ffffff", "d": "c9d3da", "e": "8a5a32", "f": "a9713f"}, "nm_clarity_draught")
+    icon(HEART, {"a": "c8f29a", "b": "6fae45", "c": "ecffd0", "d": "264a18", "e": "f2a8da"}, "nm_verdant_heart")
+    icon(HEART, {"a": "e3bdf5", "b": "8f4bb4", "c": "fbefff", "d": "331548", "e": "f4dc12"}, "nm_mycelial_heart")
+    image = Image.new("RGBA", (16, 16))
+    colours = {"a": "9ff5ee", "b": "4fd0c9", "c": "2f9a98", "d": "6b4a30", "e": "4a321f"}
+    for y, row in enumerate(TORCH):
+        for x, letter in enumerate(row):
+            if letter != ".":
+                image.putpixel((x, y), rgb(colours[letter]))
+    save(image, "nm_soul_torch")
+
+
 def faces(u, v, w, h, d):
     """The rectangles of a texture that one box of a model reads."""
     return [(u + d, v, w, d), (u + d + w, v, w, d), (u, v + d, d, h), (u + d, v + d, w, h), (u + d + w, v + d, d, h),
@@ -221,6 +290,7 @@ def awakened_wither():
 
 
 def main():
+    materials()
     awakened_wither()
     void_squid()
     items()

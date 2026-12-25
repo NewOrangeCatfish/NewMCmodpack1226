@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "RMR",
+    "PVP"
+  ],
+  "key": {
+    "P": {
+      "item": "btcf:nm_lucid_petal"
+    },
+    "C": {
+      "item": "btcf:nm_cinder_resin"
+    },
+    "R": {
+      "item": "btcf:nm_bloom_resin"
+    },
+    "M": {
+      "item": "btcf:nm_mycelial_core"
+    },
+    "V": {
+      "item": "btcf:nm_void_membrane"
+    }
+  },
+  "result": {
+    "item": "btcf:nm_mycelial_heart",
+    "count": 1
+  }
+}
