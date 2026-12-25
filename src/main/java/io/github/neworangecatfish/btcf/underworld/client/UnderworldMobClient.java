@@ -73,6 +73,14 @@ public final class UnderworldMobClient {
             return renderer;
         });
         event.registerEntityRenderer(UnderworldMobs.BLIGHT_GRUB.get(), GrubRenderer::new);
+        event.registerEntityRenderer(UnderworldMobs.VOID_SQUID.get(),
+                ctx -> new net.minecraft.client.renderer.entity.SquidRenderer<io.github.neworangecatfish.btcf.underworld.mob.VoidSquid>(
+                        ctx, new net.minecraft.client.model.SquidModel<>(ctx.bakeLayer(net.minecraft.client.model.geom.ModelLayers.SQUID))) {
+                    @Override
+                    public ResourceLocation getTextureLocation(io.github.neworangecatfish.btcf.underworld.mob.VoidSquid squid) {
+                        return texture("nm_void_squid");
+                    }
+                });
         event.registerEntityRenderer(UnderworldMobs.POLLEN_CLOUD.get(), NoopRenderer::new);
         event.registerEntityRenderer(UnderworldMobs.SPORE_ARROW.get(), ctx -> new ArrowRenderer<>(ctx) {
             @Override

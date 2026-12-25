@@ -56,3 +56,11 @@ No Tinkers, Create, Mekanism or Ice and Fire gate changes.
 - Art: the flower mobs wear vanilla skins with our own vines and blossoms; the three item pictures are ours; the grub skin is the source's (MIT).
 - Not done yet: lucid fruit drop from the Mush Worm (slice 4).
 - Checked: 617 JUnit, 1234 GameTests, obtainability, the five --check tools, looks in a real client. Not played by hand, not tried with the big mods.
+
+## Slice 3b: Void Squid
+- Spawns in the Shadow Realm, up to 100 blocks above the ground. Swims through the air, hunts players only, pulls them in with its tentacle and climbs on their head (the hunting and head riding of this mod's other squids).
+- Health 25, then 20 x (stage + 1), times the Buffed Squids bonus. 60 - 10 x stage ticks between tentacle strikes. Drops as the source: ink, void sack 1 in 4, blood orbs on a blood moon, darksun on an eclipse.
+- The player carrying one can hit it (BTW allows that; vanilla would not).
+- Its skin is our own drawing: the source's is a recolour of Mojang's squid.
+- Older squid test fixed: it searched 16 blocks and once found a wolf in the next test area; it now searches 6.
+- Checked: 620 JUnit, 1248 GameTests, obtainability, the --check tools, and a real client (it swims, and it got onto a survival player's head). The tentacle arm was not caught on a picture. Not played by hand, not tried with the big mods.

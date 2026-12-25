@@ -186,7 +186,26 @@ def mob_layers():
     blooms("flower creeper", (64, 32), creeper, 6, 3).save(os.path.join(entity, "nm_flower_creeper_blooms.png"))
 
 
+def void_squid():
+    """Our own skin for the Void Squid: near black with violet mottling and two pale eyes."""
+    pick = random.Random("void squid")
+    image = Image.new("RGBA", (64, 32))
+    for box in ((0, 0, 12, 16, 12), (48, 0, 2, 18, 2)):
+        for x0, y0, w, h in faces(*box):
+            for x in range(x0, x0 + w):
+                for y in range(y0, min(y0 + h, 32)):
+                    image.putpixel((x, y), rgb(pick.choices(["140c1f", "1d1230", "2c1a47", "4d2b78"], [8, 6, 3, 1])[0]))
+    # the front of the body is the 12 by 16 face that starts at (12, 12)
+    for left in (13, 20):
+        for x in range(left, left + 3):
+            for y in range(20, 23):
+                image.putpixel((x, y), rgb("d9c8ff"))
+        image.putpixel((left + 1, 21), rgb("5a1fa0"))
+    image.save(os.path.join(OUT, "..", "entity", "nm_void_squid.png"))
+
+
 def main():
+    void_squid()
     items()
     mob_layers()
     dirt = speckle("flower dirt", *DIRT)
