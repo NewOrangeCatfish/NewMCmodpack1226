@@ -145,7 +145,7 @@ public final class NightmareSquids {
         if (squid.tickCount % SquidNightmareRules.PARRY_FORGET_TICKS == 0) {
             s.recentParries = Math.max(s.recentParries - 1, 0);
         }
-        if (squid.getY() <= 200 && BloodWither.isBossActive()) {
+        if (squid.getY() <= 200 && BloodWither.isBossActive(squid.level())) {
             squid.discard();
             return;
         }
@@ -163,7 +163,7 @@ public final class NightmareSquids {
                 squid.level().playSound(null, squid.blockPosition(), SoundEvents.GHAST_SCREAM, SoundSource.HOSTILE, 0.3F,
                         0.9F + squid.getRandom().nextFloat() * 0.1F);
             }
-            if (s.onHeadTicks > SquidNightmareRules.BLIND_AFTER && !BloodWither.isBossActive()) {
+            if (s.onHeadTicks > SquidNightmareRules.BLIND_AFTER && !BloodWither.isBossActive(squid.level())) {
                 p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, SquidNightmareRules.BLIND_TICKS, 0));
             }
             int ticks = SquidNightmareRules.headEffectTicks(stage(), bonus());
