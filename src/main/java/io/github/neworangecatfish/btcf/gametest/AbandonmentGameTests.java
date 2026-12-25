@@ -4,18 +4,21 @@ import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.core.difficulty.DifficultyModes;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
+import io.github.neworangecatfish.btcf.registry.BtcfItems;
 import io.github.neworangecatfish.btcf.worldgen.Abandonment;
-import io.github.neworangecatfish.btcf.worldgen.AbandonmentProcessor;
+import io.github.neworangecatfish.btcf.worldgen.VillageProcessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.ZombieVillager;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
@@ -36,7 +39,12 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
@@ -44,6 +52,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 
 /**
@@ -140,8 +149,14 @@ public class AbandonmentGameTests {
                 int cPeople = entities(level, empty, Villager.class), cZombies = entities(level, empty, ZombieVillager.class);
                 System.out.println("[abandonment] " + all + "; villagers " + aPeople + "/" + bPeople + "/" + cPeople
                         + ", zombie villagers " + bZombies + "/" + cZombies);
-                for (String key : new String[] {"door", "torch", "farmland", "crop"}) {
-                    h.assertTrue(a.getOrDefault(key, 0) > 0, "a village far enough in Standard keeps " + key + ": " + all);
+                for (String key : new String[] {"door", "torch", "farmland", "crop", "loose dirt"}) {
+                    h.assertTrue(a.getOrDefault(key, 0) > 0, "a village far enough in Standard has " + key + ": " + all);
+                }
+                for (Map<String, Integer> fields : List.of(a, b)) {
+                    h.assertTrue(fields.getOrDefault("loose dirt", 0) > fields.getOrDefault("farmland", 0),
+                            "most plots are bare: " + all);
+                    h.assertTrue(fields.getOrDefault("crop", 0) <= fields.getOrDefault("farmland", 0),
+                            "no crop without its soil: " + all);
                 }
                 h.assertTrue(aPeople > 0, "and its villagers");
                 h.assertTrue(b.getOrDefault("door", 0) > 0 && b.getOrDefault("crop", 0) > 0, "partly: doors and crops stay: " + all);
@@ -270,6 +285,43 @@ public class AbandonmentGameTests {
         h.succeed();
     }
 
+    /** BTW's temple lists, in vanilla's tables: gold gear, worn, and no diamonds, not even in the sand. */
+    @GameTest(batch = BATCH, template = "power_arena")
+    public static void templesHoldBtwLoot(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.ZERO)
+                .create(LootContextParamSets.CHEST);
+        Set<Item> desert = Set.of(Items.GOLDEN_HELMET, Items.GOLDEN_CHESTPLATE, Items.GOLDEN_LEGGINGS, Items.GOLDEN_BOOTS,
+                Items.GOLDEN_SWORD, Items.EMERALD, Items.BONE, Items.ROTTEN_FLESH, Items.SKELETON_SKULL, Items.GOLDEN_HORSE_ARMOR,
+                Items.ENCHANTED_BOOK, Items.DUNE_ARMOR_TRIM_SMITHING_TEMPLATE);
+        Set<Item> jungle = Set.of(Items.GOLDEN_PICKAXE, Items.GOLDEN_SHOVEL, Items.GOLDEN_AXE, Items.GOLDEN_HOE,
+                BtcfItems.get("lightning_rod"), Items.EMERALD, Items.BOWL, Items.BOOK, Items.GOLDEN_HORSE_ARMOR, Items.ENCHANTED_BOOK,
+                Items.WILD_ARMOR_TRIM_SMITHING_TEMPLATE);
+        Map<String, Set<Item>> expected = Map.of("chests/desert_pyramid", desert, "chests/jungle_temple", jungle);
+        expected.forEach((id, items) -> {
+            LootTable table = level.getServer().getLootData().getLootTable(new ResourceLocation("minecraft", id));
+            Set<Item> seen = new java.util.HashSet<>();
+            int worn = 0;
+            for (int i = 0; i < 600; i++) {
+                for (ItemStack s : table.getRandomItems(params, i + 1L)) {
+                    seen.add(s.getItem());
+                    if (s.isDamaged()) worn++;
+                }
+            }
+            h.assertTrue(seen.equals(items), id + " gives " + seen);
+            h.assertTrue(worn > 0, id + " gear is used");
+        });
+        LootParams sand = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.ZERO)
+                .create(LootContextParamSets.CHEST);
+        LootTable dig = level.getServer().getLootData().getLootTable(new ResourceLocation("minecraft", "archaeology/desert_pyramid"));
+        for (int i = 0; i < 300; i++) {
+            for (ItemStack s : dig.getRandomItems(sand, i + 1L)) {
+                h.assertTrue(!s.is(Items.DIAMOND), "no diamonds in the temple's sand");
+            }
+        }
+        h.succeed();
+    }
+
     @GameTest(batch = BATCH, template = "power_arena")
     public static void theRadiiFollowTheMode(GameTestHelper h) {
         double hostile = Abandonment.multiplierOf(DifficultyModes.get().byIdOrDefault("btw:hostile"));
@@ -279,12 +331,28 @@ public class AbandonmentGameTests {
         h.assertTrue(Abandonment.villageLevel(1499, 0, hostile) == Abandonment.ABANDONED, "inside 1500");
         h.assertTrue(Abandonment.villageLevel(1501, 0, hostile) == Abandonment.PARTLY_ABANDONED, "inside 2000");
         h.assertTrue(Abandonment.villageLevel(0, 2001, hostile) == Abandonment.LIVED_IN, "outside");
-        AbandonmentProcessor partly = new AbandonmentProcessor(Abandonment.PARTLY_ABANDONED, false);
-        BlockState carrots = ((CropBlock) Blocks.CARROTS).getStateForAge(7);
-        h.assertTrue(partly.change(carrots) == ((CropBlock) Blocks.WHEAT).getStateForAge(7), "the second crop is wheat");
-        h.assertTrue(new AbandonmentProcessor(Abandonment.ABANDONED, false).change(Blocks.WATER.defaultBlockState())
+        VillageProcessor lived = new VillageProcessor(Abandonment.LIVED_IN, true, 42);
+        VillageProcessor partly = new VillageProcessor(Abandonment.PARTLY_ABANDONED, true, 42);
+        BlockState carrots = ((CropBlock) Blocks.CARROTS).getStateForAge(3);
+        int planted = 0;
+        Map<Integer, Integer> ages = new HashMap<>();
+        for (int x = 0; x < 2000; x++) {
+            BlockPos cell = new BlockPos(x, 64, 3 * x);
+            boolean soil = lived.change(Blocks.FARMLAND.defaultBlockState(), cell).is(Blocks.FARMLAND);
+            BlockState kept = lived.change(carrots, cell.above());
+            h.assertTrue(soil != kept.isAir(), "soil and crop agree at " + cell);
+            if (!soil) continue;
+            planted++;
+            h.assertTrue(kept.is(Blocks.CARROTS), "the second crop stays in a lived in village");
+            h.assertTrue(partly.change(carrots, cell.above()).is(Blocks.WHEAT), "and is wheat in a partly abandoned one");
+            ages.merge(((CropBlock) Blocks.CARROTS).getAge(kept), 1, Integer::sum);
+        }
+        h.assertTrue(planted > 420 && planted < 580, "one plot in four, " + planted + " of 2000");
+        h.assertTrue(ages.keySet().equals(java.util.Set.of(0, 5, 6, 7)), "BTW's growth stages: " + ages);
+        h.assertTrue(lived.change(Blocks.GLASS_PANE.defaultBlockState(), BlockPos.ZERO).is(Blocks.GLASS_PANE), "windows stay");
+        h.assertTrue(new VillageProcessor(Abandonment.ABANDONED, false, 0).change(Blocks.WATER.defaultBlockState(), BlockPos.ZERO)
                 .is(Blocks.WATER), "only farm pieces lose their water");
-        h.assertTrue(new AbandonmentProcessor(Abandonment.ABANDONED, true).change(Blocks.WATER.defaultBlockState())
+        h.assertTrue(new VillageProcessor(Abandonment.ABANDONED, true, 0).change(Blocks.WATER.defaultBlockState(), BlockPos.ZERO)
                 .isAir(), "a dry field");
         h.succeed();
     }

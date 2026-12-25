@@ -529,7 +529,8 @@ final class ObtainDump {
                     Entity entity = type.create(level);
                     if (!(entity instanceof LivingEntity mob) || mob instanceof net.minecraft.world.entity.player.Player) break;
                     living = true;
-                    mob.getRandom().setSeed(1218L * 31 + name.hashCode() + n);
+                    // Scrambled: the first nextInt(8) of neighbouring seeds is nearly the same, so a 1 in 8 drop never showed.
+                    mob.getRandom().setSeed(net.minecraft.world.level.levelgen.RandomSupport.mixStafford13(1218L * 31 + name.hashCode() + n));
                     mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
                     if (mob instanceof Mob m) {
                         m.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null, null);
