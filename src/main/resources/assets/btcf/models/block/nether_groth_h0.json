@@ -2,8 +2,8 @@
  "parent": "minecraft:block/block",
  "textures": {
   "side": "btcf:block/nether_groth",
-  "top": "btcf:block/nether_groth_top",
-  "bottom": "btcf:block/nether_groth_bottom",
+  "top": "minecraft:block/crimson_nylium",
+  "bottom": "minecraft:block/crimson_nylium",
   "particle": "btcf:block/nether_groth"
  },
  "elements": [

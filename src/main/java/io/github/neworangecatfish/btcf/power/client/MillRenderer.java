@@ -26,7 +26,7 @@ public class MillRenderer extends EntityRenderer<MillEntity> {
 
     private static final ResourceLocation WOOD = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/windmill_wood_horizontal.png");
     private static final ResourceLocation WOOD_V = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/windmill_wood_vertical.png");
-    private static final ResourceLocation CLOTH = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/windmill_cloth.png");
+    private static final ResourceLocation CLOTH = new ResourceLocation("minecraft", "textures/block/white_wool.png");
 
     private static final ResourceLocation WATER_WHEEL = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/water_wheel.png");
 

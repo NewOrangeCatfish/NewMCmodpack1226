@@ -1,8 +1,8 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "all": "btcf:block/dormant_soulforge",
-  "particle": "btcf:block/dormant_soulforge"
+  "all": "minecraft:block/gold_block",
+  "particle": "minecraft:block/gold_block"
  },
  "elements": [
   {

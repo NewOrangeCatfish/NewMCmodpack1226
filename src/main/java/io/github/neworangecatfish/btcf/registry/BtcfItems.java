@@ -101,7 +101,19 @@ public final class BtcfItems {
                     case "leggings" -> ArmorItem.Type.LEGGINGS;
                     default -> ArmorItem.Type.BOOTS;
                 };
-                yield new ArmorItem(BtcfArmorMaterials.family(a.family), type, new Item.Properties());
+                var material = BtcfArmorMaterials.family(a.family);
+                if (a.family.equals("plate")) {
+                    yield new ArmorItem(material, type, new Item.Properties()) {
+                        /** BTW CE's plate art is a copy of Mojang's netherite layers; the vanilla files are used by name instead. */
+                        @Override
+                        public String getArmorTexture(net.minecraft.world.item.ItemStack stack, net.minecraft.world.entity.Entity entity,
+                                                      net.minecraft.world.entity.EquipmentSlot slot, String layerType) {
+                            return "minecraft:textures/models/armor/netherite_layer_" + (slot == net.minecraft.world.entity.EquipmentSlot.LEGS ? 2 : 1)
+                                    + (layerType == null ? "" : "_" + layerType) + ".png";
+                        }
+                    };
+                }
+                yield new ArmorItem(material, type, new Item.Properties());
             }
             case "arrow" -> new ArrowItem(props(i, 0));
             case "bow" -> new BowItem(props(i, 384)); // TODO(combat): BTW composite bow numbers

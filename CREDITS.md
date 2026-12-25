@@ -13,7 +13,7 @@ Credit line (use it in the mod metadata, README and in-game credits):
 ## What is reused from BTW CE
 Owner decision (2026-12-19, see `docs/DECISIONS.md`): BTW CE art, textures, sounds and similar assets may be reused, with credit.
 
-- Reused assets stay under CC BY 4.0, not MIT. This file is the register: when an asset is added to the repo, list it here in the same pull request (path, what it is, source, changes made).
+- Reused BTW CE assets stay under CC BY 4.0, not MIT. Only BTW CE's own work is meant: files that are Mojang's are not reused (see "Minecraft" below). This file is the register: when an asset is added to the repo, list it here in the same pull request (path, what it is, source, changes made).
 - Changes to an asset must be stated here ("resized", "recoloured", and so on), as CC BY 4.0 requires.
 - Code is new code written from the ideas, not copied (Decision 2). Small pure-logic pieces that are translated get a path and credit here.
 
@@ -38,7 +38,7 @@ Owner decision (2026-12-19, see `docs/DECISIONS.md`): BTW CE art, textures, soun
 | `src/main/resources/assets/btcf/textures/entity/dire_wolf/beast.png`, `beast_eyes.png` | Dire wolf skin and glowing eyes | BTW CE 3.1.1 `assets/btw/textures/entity/mob/wolf/` (CC BY 4.0) | Copied unchanged; model is our own box layout of the 1.6.4 wolf plus mane |
 | `src/main/resources/assets/btcf/textures/entity/jungle_spider/jungle_spider.png` | Jungle spider skin | BTW CE 3.1.1 `assets/btw/textures/entity/mob/spider/jungle_spider.png` (CC BY 4.0) | Copied unchanged |
 | `src/main/resources/assets/btcf/textures/entity/villager/{peasant_dirty,librarian_,librarian_leveled,priest_leveled,priest_leveled_eyes,butcher_leveled}.png` | Villager skins for farmer, librarian, priest, butcher | BTW CE 3.1.1 `assets/btw/textures/entity/mob/villager/` (CC BY 4.0) | Copied unchanged; which skin goes to which profession is our inference from file names. The blacksmith uses Mojang textures by resource name at run time, none are stored here |
-| `src/main/resources/assets/btcf/textures/{block,item,models/armor}/*`, `src/main/resources/assets/btcf/sounds/block/*` (except the rows above) | All other block and item textures, armour layers and block sounds of the BTW block and item registry | BTW CE 3.1.1 `assets/btw/textures/`, `assets/btw/sound/block/` (CC BY 4.0) | Copied unchanged; folders renamed (`blocks` to `block`, `items` to `item`), files keep their names. 129 files carry per-file MIT notices from other mods (Better with Mods, Create, Create: Crafts and Additions, Farmer's Delight, Variant Crafting Tables); the full per-file list with licence and source path is `docs/assets-register.tsv`, written by `tools/gen_registry.py`. `textures/block/placeholder.png` and the two `legacy_stone_and_oak_*` blocks use a generated stand-in (ours, MIT). Some BTW CE textures may be edits of Mojang textures; that is not checked (unknown). |
+| `src/main/resources/assets/btcf/textures/{block,item,models/armor}/*`, `src/main/resources/assets/btcf/sounds/block/*` (except the rows above) | All other block and item textures, armour layers and block sounds of the BTW block and item registry | BTW CE 3.1.1 `assets/btw/textures/`, `assets/btw/sound/block/` (CC BY 4.0) | Copied unchanged; folders renamed (`blocks` to `block`, `items` to `item`), files keep their names. 129 files carry per-file MIT notices from other mods (Better with Mods, Create, Create: Crafts and Additions, Farmer's Delight, Variant Crafting Tables); the full per-file list with licence and source path is `docs/assets-register.tsv`, written by `tools/gen_registry.py`. `textures/block/placeholder.png` and the two `legacy_stone_and_oak_*` blocks use a generated stand-in (ours, MIT). Files that were copies or close edits of Mojang files (checked against Minecraft 1.20.1, see "Minecraft") are not in the repo any more and their rows are gone from `docs/assets-register.tsv`. |
 | `src/main/resources/assets/btcf/textures/entity/hunger/*.png` (30 files: `cow`, `mooshroom`, `pig`, `sheep`, `chicken`, `donkey`, `mule`, `horse_<colour>` x7 in `_famished` and `_starving`, `wolf_wild_starving`, `wolf_tame_starving`) | Famished and starving animal skins | BTW CE 3.1.1 `assets/btw/textures/entity/mob/<species>/` (CC BY 4.0) | Copied unchanged; drawn over the vanilla model by `client/HungerSkins` |
 | `src/main/resources/assets/btcf/textures/entity/cow/cow_udder.png`, `textures/entity/spider/spider_spit.png` | Full udder overlay and spider web spit sprite | BTW CE 3.1.1 `assets/btw/textures/entity/mob/cow/cow_udder.png`, `.../spider/spider_spit.png` (CC BY 4.0, BTW CE Team) | Copied unchanged |
 | `src/main/resources/assets/btcf_mobs/sounds/entity/squid/{idle,hurt,death}*.ogg`, `witch/{idle,hurt,death,drink,throw}*.ogg`, `villager/priest_level.ogg` (31 files) and `assets/btcf_mobs/sounds.json` | Squid, witch and priest level-up sounds | BTW CE 3.1.1 `assets/btw/sound/entity/` (CC BY 4.0) | Copied unchanged; `sounds.json` is ours and maps vanilla events to them in the resource namespace `btcf_mobs` |
@@ -48,6 +48,10 @@ Owner decision (2026-12-19, see `docs/DECISIONS.md`): BTW CE art, textures, soun
 
 ## Minecraft
 Minecraft code, jars, textures and sounds belong to Mojang/Microsoft and are never stored in this repo. The Minecraft EULA is never accepted by automation.
+
+- BTW CE's jar carries Mojang's textures and sounds next to its own art (its CC BY 4.0 does not cover them). Earlier revisions of this repo copied some of them. They were removed on 2026-12-25 (git history is not rewritten): the models and `sounds.json` now name the vanilla resource of the player's own Minecraft install, so nothing of Mojang's is stored or shipped. The list is `tools/vanilla_refs.json` (names only); `tools/vanilla_refs.py apply` repeats the replacement after a generator run, and `MojangAssetGuardTest` (hashes only, `tools/mojang_asset_hashes.txt`) fails the build when a Mojang file comes back.
+- Textures that BTW CE had edited from a Mojang texture are drawn again by us (`tools/gen_own_art.py`, MIT: the four BTW screens, mattock, battleaxe, cement and chocolate milk buckets, companion cube face, infernal enchanter top, hand crank bottom), replaced by the nearest vanilla texture (stumps, bricks, torches, rails, crop stages, loom front, thatch, sapling and cook overlays, which use the vanilla destroy stages), or drawn from the animal's own skin (famished and starving animals are the vanilla skin darkened, villagers are the vanilla villager with the vanilla profession clothes). They look a little different from BTW.
+- A check by comparing pixels only finds exact copies and close edits of 1.20.1 files. Textures that BTW CE derived from older Mojang art that was redrawn since are not found by it. (unknown)
 
 ## Other
 - JEI (Just Enough Items) is an optional dependency, not bundled.
@@ -64,3 +68,26 @@ Minecraft code, jars, textures and sounds belong to Mojang/Microsoft and are nev
 - `time/*`, `core/time/*`, `mixin/MinecraftServerPaceMixin`, `mixin/ServerLevelFreezeMixin`, `mixin/ServerChunkCacheFreezeMixin`, `mixin/LevelTicksFreezeMixin`, `mixin/LevelBlockEntitiesFreezeMixin`, `mixin/TimerMixin`: the world speed command and keys (`/tick rate`, `reset`, `freeze`, speed tests, the five keys R, G, V, F-as-H, N, `playerAffected`) follow the BTW add-on Master Of Time by Dravigen (`net.dravigen.master_of_time`, CC BY 4.0, https://github.com/BTW-Community/Master-Of-Time, read 2026-12-20). The code is new and works differently: it changes the server loop's tick length and skips the world's work when frozen, instead of the add-on's 1.6.4 timer patch. Add-on version read: 1.6.0.
 - `textures/entity/fire_creeper/fire_creeper.png` is the Fire Creeper skin from Nightmare Mode 1.1.6 by elmi2305 (MIT), unchanged; `mob/FireCreeper` and `mob/BloodZombie` are new code from its numbers.
 - `core/mea/*`, `mea/*`: the Mobs Enhancement Addon rules (health by world level, silverfish split, creeper, ghast, magma cube and piglin rules) follow M.E.A. 0.3.1 by Pot_Tx (MIT as declared in its `fabric.mod.json`, no LICENSE file; the owner will ask the author before the pack is shared); the code is new, no M.E.A. assets are used.
+
+## Source links
+- Better Than Wolves Community Edition: https://github.com/BTW-Community/BTW-Public (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)
+- Master Of Time: https://github.com/BTW-Community/Master-Of-Time (CC BY 4.0)
+- Nightmare Mode (elmi2305): https://modrinth.com/mod/nightmare-mode-btw (MIT)
+
+## Third-party licences (MIT)
+Files made by other authors that sit inside BTW CE's jar, and Nightmare Mode files, keep their licence. `docs/assets-register.tsv` lists each file with its licence.
+
+- Nightmare Mode: Copyright (c) elmi2305 (the year was not checked).
+- Better with Mods: Copyright (c) 2016-2018 BeetoGuy, primetoxinz, BordListian.
+- Create: Copyright (c) 2019 simibubi.
+- Farmer's Delight: Copyright (c) 2020 vectorwing.
+- Variant Crafting Tables: Copyright (c) 2022 Kitteh6660.
+- Create: Crafts and Additions: Copyright (c) 2024 MRH.
+
+The MIT licence text, which applies to each of the files above with the copyright line of its own author:
+
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

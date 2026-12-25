@@ -2,7 +2,7 @@
   "parent": "minecraft:block/orientable",
   "textures": {
     "top": "btcf:block/oven_top",
-    "side": "btcf:block/oven",
+    "side": "minecraft:block/bricks",
     "front": "btcf:block/oven_front"
   }
 }

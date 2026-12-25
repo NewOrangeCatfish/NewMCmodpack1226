@@ -1,8 +1,8 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "t": "btcf:block/orange_candle",
-  "particle": "btcf:block/orange_candle"
+  "t": "minecraft:block/orange_candle",
+  "particle": "minecraft:block/orange_candle"
  },
  "elements": [
   {

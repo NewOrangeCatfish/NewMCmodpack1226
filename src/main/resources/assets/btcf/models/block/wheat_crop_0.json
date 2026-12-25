@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:block/cross",
  "textures": {
-  "cross": "btcf:block/wheat_0"
+  "cross": "minecraft:block/wheat_stage0"
  }
 }
