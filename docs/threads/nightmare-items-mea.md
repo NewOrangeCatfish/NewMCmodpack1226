@@ -75,5 +75,9 @@ Never seen on a real client (needs playtest): potion particles, cobweb camera lo
 | nm116 | wip | the squid head crab view lock: head crabs only take animals in this mod, so it has no player to lock |
 | nm071, nm074 | | another thread's |
 
+## Bug hunt findings fixed (PR 287)
+- A burnt zombie that gets up as a skeleton (M.E.A.) now keeps armour, off hand, drop chances, name and persistence.
+- Switching Nightmare on while the server runs now sets food, potion and golden apple stacks and the mob cap at once.
+
 ## Question for the owner
 1. M.E.A. dried End crystals (nm114) are built but switched off, because they change your End fight. a) Leave them off. b) Turn them on in the pack config (`[mea] dried-crystals = true` in `tools/modpack/btcf-server.toml`). Recommendation: a) until you have played the End fight once without them.
