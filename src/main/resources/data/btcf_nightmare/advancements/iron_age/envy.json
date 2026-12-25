@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/root",
   "display": {
     "icon": {
-      "item": "minecraft:iron_ingot"
+      "item": "minecraft:emerald"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.iron_age.envy.title"
@@ -19,7 +19,10 @@
     "unlock": {
       "trigger": "btcf:event",
       "conditions": {
-        "event": "nm_envy"
+        "event": "entity_killed",
+        "facts": {
+          "entity": "btcf:faux_villager"
+        }
       }
     }
   },

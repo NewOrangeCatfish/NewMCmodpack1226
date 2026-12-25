@@ -2,7 +2,7 @@
   "parent": "btcf:getting_started/root",
   "display": {
     "icon": {
-      "item": "minecraft:paper"
+      "item": "minecraft:cooked_beef"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.getting_started.gluttony.title"
