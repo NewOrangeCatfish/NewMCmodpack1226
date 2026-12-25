@@ -40,7 +40,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public class ParityWorldGameTests {
 
-    private static ServerPlayer survivalPlayer(GameTestHelper h) {
+    static ServerPlayer survivalPlayer(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         MinecraftServer server = level.getServer();
         ServerPlayer p = new ServerPlayer(server, level, new GameProfile(UUID.randomUUID(), "btcf-parity"));

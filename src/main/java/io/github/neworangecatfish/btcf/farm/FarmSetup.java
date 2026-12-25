@@ -28,6 +28,7 @@ public final class FarmSetup {
         BtcfBlocks.overrideFactory("hemp_roots", p -> new BtcfCropBlock(p, BtcfCropBlock.Kind.HEMP_ROOTS));
         BtcfBlocks.overrideFactory("hemp_crop", HempTopBlock::new);
         BtcfBlocks.overrideFactory("weeds", BtcfWeedsBlock::new);
+        BtcfBlocks.overrideFactory("sugar_cane_roots_block", SugarCaneRootsBlock::new);
         BtcfBlocks.overrideFactory("planter", p -> new PlanterBlock(p, false));
         BtcfBlocks.overrideFactory("planter_soul_sand", p -> new PlanterBlock(p, true));
         BtcfBlocks.overrideFactory("planter_soil", p -> new SoilPlanterBlock(p, false));
