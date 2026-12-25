@@ -72,6 +72,10 @@
       "minecraft:ender_eye"
     ]
   },
+  "mekanism:fuelwood_heater": {
+    "era": "T4",
+    "needs": []
+  },
   "mekanism:metallurgic_infuser": {
     "era": "T3",
     "needs": [
