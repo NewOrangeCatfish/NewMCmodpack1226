@@ -99,6 +99,7 @@ public final class SquidEvents {
     public static void join(EntityJoinLevelEvent event) {
         if (!event.getLevel().isClientSide() && event.getEntity() instanceof Squid squid && isBtwSquid(squid)) {
             squid.goalSelector.addGoal(5, new SquidHuntGoal(squid));
+            io.github.neworangecatfish.btcf.nightmare.NightmareSquids.onJoin(squid, event.loadedFromDisk());
         }
     }
 
@@ -122,7 +123,8 @@ public final class SquidEvents {
             return;
         }
         SquidState s = stateOrCreate(squid);
-        s.tentacleCooldown--;
+        s.tentacleCooldown -= io.github.neworangecatfish.btcf.nightmare.NightmareSquids.cooldownDrain();
+        io.github.neworangecatfish.btcf.nightmare.NightmareSquids.tick(squid, s);
         updateTentacle(squid, s);
         if (s.leapCountdown > 0) {
             s.leapCountdown--;
@@ -141,23 +143,25 @@ public final class SquidEvents {
     // ------------------------------------------------------------------ target choice
 
     private static void huntTick(Squid squid, SquidState s) {
-        boolean night = !squid.level().isDay();
+        boolean night = !squid.level().isDay() || io.github.neworangecatfish.btcf.nightmare.NightmareSquids.alwaysHostile();
         boolean dark = night || squid.level().getMaxLocalRawBrightness(squid.blockPosition()) <= 1;
+        double range = io.github.neworangecatfish.btcf.nightmare.NightmareSquids.aggroRange(squid, SquidRules.AGGRESSION_RANGE);
         if (s.target == null) {
             if (dark) {
-                s.target = findTarget(squid, SquidRules.AGGRESSION_RANGE);
+                s.target = findTarget(squid, range);
             }
             if (s.target == null && SquidRules.secondarySearchTick(squid.level().getGameTime(), squid.getId())) {
-                s.target = findSecondaryTarget(squid, SquidRules.AGGRESSION_RANGE);
+                s.target = findSecondaryTarget(squid, range);
             }
-        } else if (!s.target.isAlive() || squid.distanceTo(s.target) > SquidRules.AGGRESSION_RANGE
+        } else if (!s.target.isAlive() || squid.distanceTo(s.target) > range
                 || (s.target instanceof Player p && (p.isCreative() || p.isSpectator()))) {
             s.target = null;
         } else if (squid.getRandom().nextInt(400) == 0) {
-            s.target = findTarget(squid, SquidRules.AGGRESSION_RANGE);
+            s.target = findTarget(squid, range);
         }
         LivingEntity t = s.target;
-        if (t != null && squid.isInWater() && (!t.isInWater() || t.isPassenger()) && s.tentacleTick < 0 && s.tentacleCooldown <= 0
+        if (t != null && squid.isInWater() && (!t.isInWater() || t.isPassenger() || io.github.neworangecatfish.btcf.nightmare.NightmareSquids.attacksSwimmers())
+                && s.tentacleTick < 0 && s.tentacleCooldown <= 0
                 && squid.getRandom().nextInt(20) == 0) {
             attemptTentacle(squid, s, t);
         }
@@ -166,7 +170,7 @@ public final class SquidEvents {
     private static LivingEntity findTarget(Squid squid, double range) {
         Player best = null;
         double bestD = range * range;
-        boolean night = !squid.level().isDay();
+        boolean night = !squid.level().isDay() || io.github.neworangecatfish.btcf.nightmare.NightmareSquids.alwaysHostile();
         for (Player p : squid.level().players()) {
             if (p.isCreative() || p.isSpectator() || !p.isAlive() || p.isPassenger()) {
                 continue;
@@ -175,7 +179,8 @@ public final class SquidEvents {
             if (d >= bestD) {
                 continue;
             }
-            boolean dark = p.level().getMaxLocalRawBrightness(p.blockPosition()) <= 1;
+            boolean dark = p.level().getMaxLocalRawBrightness(p.blockPosition()) <= 1
+                    || io.github.neworangecatfish.btcf.nightmare.NightmareSquids.alwaysHostile();
             if (SquidRules.validPlayerTarget(night, MobRules.squidsAttackDryPlayers(), squid.hasLineOfSight(p), dark, p.isInWater())) {
                 best = p;
                 bestD = d;
@@ -243,10 +248,13 @@ public final class SquidEvents {
     private static void attemptTentacle(Squid squid, SquidState s, LivingEntity t) {
         Vec3 from = squid.position().add(0, squid.getBbHeight() / 2.0, 0);
         Vec3 to = t.position().add(0, t.getBbHeight() / 2.0, 0);
-        if (from.distanceToSqr(to) >= SquidRules.TENTACLE_RANGE * SquidRules.TENTACLE_RANGE) {
+        if (from.distanceToSqr(to) >= io.github.neworangecatfish.btcf.nightmare.NightmareSquids.startRangeSq(squid)) {
             return;
         }
-        if (!squid.hasLineOfSight(t)) {
+        if (!squid.hasLineOfSight(t) && !io.github.neworangecatfish.btcf.nightmare.NightmareSquids.seesThroughWalls()) {
+            return;
+        }
+        if (io.github.neworangecatfish.btcf.nightmare.NightmareSquids.skipHeadCrabbed(t)) {
             return;
         }
         launchTentacle(squid, s, to.subtract(from).normalize());
@@ -254,9 +262,9 @@ public final class SquidEvents {
 
     public static void launchTentacle(Squid squid, SquidState s, Vec3 unit) {
         s.tentacleTick = 0;
-        s.tentacleCooldown = SquidRules.TENTACLE_COOLDOWN;
+        s.tentacleCooldown = io.github.neworangecatfish.btcf.nightmare.NightmareSquids.cooldown();
         Vec3 center = squid.position().add(0, squid.getBbHeight() / 2.0, 0);
-        s.tentacleTip = center.add(unit.scale(SquidRules.TENTACLE_RANGE));
+        s.tentacleTip = center.add(unit.scale(io.github.neworangecatfish.btcf.nightmare.NightmareSquids.tentacleLength(squid)));
         io.github.neworangecatfish.btcf.mob.MobNetwork.sendTentacle(squid, 0, s.tentacleTip);
         if (squid.level() instanceof ServerLevel level) {
             level.playSound(null, squid.blockPosition(), SoundEvents.CROSSBOW_SHOOT, SoundSource.HOSTILE, 1.0F, 0.5F);
@@ -291,9 +299,16 @@ public final class SquidEvents {
             if (e instanceof Squid || e == squid.getVehicle()) {
                 continue;
             }
+            if (io.github.neworangecatfish.btcf.nightmare.NightmareSquids.parried(squid, s, e)) {
+                s.tentacleTick = SquidRules.retractTick(s.tentacleTick);
+                io.github.neworangecatfish.btcf.mob.MobNetwork.sendTentacle(squid, s.tentacleTick, s.tentacleTip);
+                break;
+            }
             s.tentacleTick = SquidRules.retractTick(s.tentacleTick);
             io.github.neworangecatfish.btcf.mob.MobNetwork.sendTentacle(squid, s.tentacleTick, s.tentacleTip);
-            fling(squid, e, true);
+            if (!io.github.neworangecatfish.btcf.nightmare.NightmareSquids.teleportInstead(squid, e)) {
+                fling(squid, e, true);
+            }
             break;
         }
     }
@@ -354,7 +369,7 @@ public final class SquidEvents {
             if (canBeHeadCrabbed(e, inWater) && e != s.noReCrab && squid.hasLineOfSight(e)) {
                 squid.startRiding(e);
                 squid.playSound(SoundEvents.SLIME_ATTACK, 1.0F, 1.0F + (squid.getRandom().nextFloat() - squid.getRandom().nextFloat()) * 0.2F);
-                s.headCrabCounter = SquidRules.HEAD_CRAB_DELAY;
+                s.headCrabCounter = io.github.neworangecatfish.btcf.nightmare.NightmareSquids.headDelay();
                 return;
             }
         }
@@ -375,7 +390,7 @@ public final class SquidEvents {
             if (!(vehicle instanceof Zombie)) {
                 vehicle.hurt(squid.damageSources().mobAttack(squid), 1.0F);
             }
-            s.headCrabCounter = SquidRules.HEAD_CRAB_PERIOD;
+            s.headCrabCounter = io.github.neworangecatfish.btcf.nightmare.NightmareSquids.headPeriod();
         }
         LivingEntity shared = vehicle instanceof Mob m && m.getTarget() != squid ? m.getTarget() : null;
         s.target = shared;

@@ -3,7 +3,9 @@ package io.github.neworangecatfish.btcf.mixin;
 import io.github.neworangecatfish.btcf.core.nightmare.MobScaling;
 import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
@@ -24,5 +26,19 @@ public abstract class AbstractSkeletonMixin {
         if (io.github.neworangecatfish.btcf.nightmare.SkeletonVariants.shootFireballs((AbstractSkeleton) (Object) this, target)) {
             ci.cancel();
         }
+    }
+
+    /** Blood Moon: half the shots are followed by a second arrow, and half of those by a third. */
+    @Inject(method = "performRangedAttack", at = @At("TAIL"))
+    private void btcf$bloodMoonVolley(net.minecraft.world.entity.LivingEntity target, float power, CallbackInfo ci) {
+        io.github.neworangecatfish.btcf.nightmare.SkeletonTactics.volley((AbstractSkeleton) (Object) this, target, power);
+    }
+
+    @Shadow @Final private net.minecraft.world.entity.ai.goal.RangedBowAttackGoal<AbstractSkeleton> bowGoal;
+
+    /** Nightmare Mode fire rate and bow range by world stage. */
+    @Inject(method = "reassessWeaponGoal", at = @At("TAIL"))
+    private void btcf$bowTuning(CallbackInfo ci) {
+        io.github.neworangecatfish.btcf.nightmare.SkeletonTactics.tune((AbstractSkeleton) (Object) this, bowGoal);
     }
 }

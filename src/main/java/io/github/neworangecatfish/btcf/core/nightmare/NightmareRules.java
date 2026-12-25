@@ -135,12 +135,16 @@ public final class NightmareRules {
     /** Distance squared a Blood Moon lets a mob spawn near a player (5 blocks; normally 24). */
     public static final double BLOOD_MOON_SPAWN_EXCLUSION_SQ = 25.0;
 
-    /** Zombified piglin notice range: 8 blocks, halved for each gold armour piece the player wears; 30 on a Blood Moon. */
+    /** Zombified piglin notice range: 8 blocks (11 eclipsed), halved for each gold armour piece the player wears; 30 on a Blood Moon. */
     public static double pigmanAggroRange(int goldPieces, boolean bloodMoon) {
+        return pigmanAggroRange(goldPieces, bloodMoon, false);
+    }
+
+    public static double pigmanAggroRange(int goldPieces, boolean bloodMoon, boolean eclipsed) {
         if (bloodMoon) {
             return 30.0;
         }
-        return 8.0 / (1 << Math.min(Math.max(goldPieces, 0), 4));
+        return (eclipsed ? 11.0 : 8.0) / (1 << Math.min(Math.max(goldPieces, 0), 4));
     }
 
     /** Squared distance inside which a zombie lunges (30, about 5.4 blocks). */
@@ -272,4 +276,19 @@ public final class NightmareRules {
 
     /** NoHit challenge: a player has half a heart. */
     public static final double NO_HIT_MAX_HEALTH = 1.0;
+
+    /**
+     * Records a Crimson Bottle drinker. True once every online player has drunk within {@link #BOTTLE_WINDOW_TICKS}; the record
+     * is then cleared. Players who left and drinks that are too old are forgotten.
+     */
+    public static <T> boolean everyoneDrank(java.util.Map<T, Long> drinkers, java.util.Set<T> online, T drinker, long gameTime) {
+        drinkers.keySet().retainAll(online);
+        drinkers.entrySet().removeIf(e -> gameTime - e.getValue() > BOTTLE_WINDOW_TICKS);
+        drinkers.put(drinker, gameTime);
+        if (!drinkers.keySet().containsAll(online)) {
+            return false;
+        }
+        drinkers.clear();
+        return true;
+    }
 }

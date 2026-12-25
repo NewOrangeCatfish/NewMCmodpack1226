@@ -3,6 +3,9 @@ package io.github.neworangecatfish.btcf.nightmare;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.core.nightmare.MobScaling;
 import io.github.neworangecatfish.btcf.mixin.GhastAccessor;
+import io.github.neworangecatfish.btcf.mob.CreeperGhast;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.monster.Ghast;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.LargeFireball;
@@ -14,8 +17,9 @@ import net.minecraftforge.fml.common.Mod;
 
 /**
  * Nightmare Mode ghast rules (numbers from Nightmare Mode 1.1.6 by elmi2305, MIT; new code): health 20 plus 8 per stage,
- * fireballs of power 3 on a Blood Moon, and a rage of 100 ticks after a player hurts it (a fireball every 4 ticks at the
- * nearest player within 100 blocks). Not ported: keeping its distance, overworld spawn rules, eclipse behaviour.
+ * fireballs of power 3 on a Blood Moon, a slower fire rate that depends on the dimension and stage, a reflected fireball that
+ * does 5 damage instead of killing, and after such a hit a rage of 100 ticks (a fireball every 4 ticks at the nearest
+ * player within 100 blocks). Not ported: keeping its distance, overworld spawn rules.
  */
 @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID)
 public final class GhastRules {
@@ -38,9 +42,28 @@ public final class GhastRules {
     @SubscribeEvent
     public static void onHurt(LivingHurtEvent e) {
         if (e.getEntity() instanceof Ghast ghast && !ghast.level().isClientSide && NightmareState.enabled()
-                && e.getSource().getEntity() instanceof Player && rage(ghast) == 0) {
+                && !(ghast instanceof CreeperGhast) && isReflected(e.getSource()) && rage(ghast) == 0) {
             startRage(ghast);
         }
+    }
+
+    /** A large fireball a player hit back. */
+    public static boolean isReflected(DamageSource source) {
+        return source.getDirectEntity() instanceof LargeFireball && source.getEntity() instanceof Player;
+    }
+
+    /** Damage of a reflected fireball: 5 under Nightmare Mode, otherwise the vanilla 1000. */
+    public static float reflectedDamage(float vanilla) {
+        return NightmareState.enabled() ? MobScaling.GHAST_REFLECTED_DAMAGE : vanilla;
+    }
+
+    /** The charge time at which a ghast fires (vanilla 20). */
+    public static int fireThreshold(Ghast ghast, int vanilla) {
+        if (!NightmareState.enabled()) {
+            return vanilla;
+        }
+        return MobScaling.ghastFireThreshold(ghast.level().dimension() == Level.OVERWORLD, ghast.level().dimension() == Level.NETHER,
+                NightmareMobs.isEclipsed(ghast), NightmareState.stage().progress(), ghast.getHealth() <= ghast.getMaxHealth() * 0.5F);
     }
 
     @SubscribeEvent

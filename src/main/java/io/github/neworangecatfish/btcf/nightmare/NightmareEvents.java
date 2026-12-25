@@ -441,7 +441,7 @@ public final class NightmareEvents {
             return;
         }
         boolean bm = NightmareState.bloodMoon();
-        net.minecraft.world.entity.player.Player nearest = piglin.level().getNearestPlayer(piglin, bm ? 30.0 : 8.0);
+        net.minecraft.world.entity.player.Player nearest = piglin.level().getNearestPlayer(piglin, bm ? 30.0 : 11.0);
         if (nearest != null) {
             NightmareMobs.pigmanConsider(piglin, nearest, bm);
         }
