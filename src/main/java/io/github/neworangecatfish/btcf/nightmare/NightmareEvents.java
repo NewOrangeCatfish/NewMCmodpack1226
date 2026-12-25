@@ -348,6 +348,7 @@ public final class NightmareEvents {
             if (MobCategory.MONSTER.getMaxInstancesPerChunk() != BASE_MONSTER_CAP) {
                 applyCapValue(BASE_MONSTER_CAP);
             }
+            restoreStackSizes(); // Nightmare was switched off while the server runs: food and potions stack as before
             return;
         }
         endGraceIfDue(e.getServer());

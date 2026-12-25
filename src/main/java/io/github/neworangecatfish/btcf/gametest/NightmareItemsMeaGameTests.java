@@ -215,6 +215,7 @@ public class NightmareItemsMeaGameTests {
 
     @GameTest(template = "empty", batch = "nmStackSizes")
     public static void foodAndPotionStacksFollowTheDragon(GameTestHelper h) {
+        io.github.neworangecatfish.btcf.nightmare.NightmareEvents.restoreStackSizes(); // a test that forced Nightmare over a server tick may have left them
         int bread = Items.BREAD.getMaxStackSize();
         int golden = Items.GOLDEN_APPLE.getMaxStackSize();
         int potion = Items.POTION.getMaxStackSize();
