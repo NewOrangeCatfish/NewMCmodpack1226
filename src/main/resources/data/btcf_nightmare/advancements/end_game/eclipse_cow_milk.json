@@ -2,7 +2,7 @@
   "parent": "btcf_nightmare:end_game/kill_eclipse_animal",
   "display": {
     "icon": {
-      "item": "minecraft:ender_eye"
+      "item": "btcf:nm_blood_milk"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.end_game.eclipse_cow_milk.title"
@@ -17,9 +17,11 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "btcf:event",
+      "trigger": "btcf:item_obtained",
       "conditions": {
-        "event": "nm_eclipse_cow_milk",
+        "items": [
+          "btcf:nm_blood_milk"
+        ],
         "requires": [
           "btcf_nightmare:end_game/kill_eclipse_animal"
         ]
