@@ -1,9 +1,5 @@
 {
  "parent": "minecraft:block/block",
- "texture_size": [
-  64,
-  32
- ],
  "textures": {
   "skull": "btcf:entity/infused_skull",
   "particle": "btcf:entity/infused_skull"
@@ -23,9 +19,9 @@
    "faces": {
     "north": {
      "uv": [
+      4,
       8,
       8,
-      16,
       16
      ],
      "texture": "#skull"
@@ -34,43 +30,43 @@
      "uv": [
       0,
       8,
-      8,
+      4,
       16
      ],
      "texture": "#skull"
     },
     "south": {
      "uv": [
-      24,
+      12,
       8,
-      32,
+      16,
       16
      ],
      "texture": "#skull"
     },
     "west": {
      "uv": [
-      16,
       8,
-      24,
+      8,
+      12,
       16
      ],
      "texture": "#skull"
     },
     "up": {
      "uv": [
-      8,
+      4,
       0,
-      16,
+      8,
       8
      ],
      "texture": "#skull"
     },
     "down": {
      "uv": [
-      16,
+      4,
       0,
-      24,
+      8,
       8
      ],
      "texture": "#skull"

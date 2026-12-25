@@ -120,6 +120,40 @@ public final class NightmareDrops {
         return n;
     }
 
+    /** Calamari from a squid a player kills: {@code 2 * looting + 1} rolls, each one in {@code 4 + progress}. */
+    public static int calamariCount(RandomSource random, int progress, int looting) {
+        int n = 0;
+        for (int i = 0; i < looting * 2 + 1; i++) {
+            if (random.nextInt(4 + progress) == 0) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    /** The meals an eclipsed slime may have swallowed. */
+    public static final String[] SLIME_FOODS = {"minecraft:cake", "minecraft:pumpkin_pie", "minecraft:cookie", "minecraft:cooked_porkchop",
+            "minecraft:cooked_beef", "minecraft:cooked_chicken", "minecraft:cooked_cod", "btcf:cooked_cheval", "btcf:cooked_kebab",
+            "btcf:cooked_mutton", "btcf:cooked_mystery_meat", "btcf:cooked_scrambled_eggs", "btcf:cooked_wolf_chop", "btcf:donut",
+            "btcf:cooked_carrot", "btcf:chocolate", "minecraft:baked_potato", "btcf:pork_dinner", "btcf:steak_dinner", "btcf:wolf_dinner",
+            "btcf:ham_and_eggs", "btcf:chowder", "btcf:hearty_stew", "btcf:chicken_soup", "minecraft:golden_carrot", "minecraft:bread",
+            "btcf:tasty_sandwich", "btcf:steak_and_potatoes"};
+
+    /** Two rolls per size, each one in 12, for one of {@link #SLIME_FOODS}. */
+    public static java.util.List<ItemStack> slimeFoods(RandomSource random, int size) {
+        java.util.List<ItemStack> out = new java.util.ArrayList<>();
+        for (int i = 0; i < size * 2; i++) {
+            if (random.nextInt(12) == 0) {
+                var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                        new net.minecraft.resources.ResourceLocation(SLIME_FOODS[random.nextInt(SLIME_FOODS.length)]));
+                if (item != null && item != net.minecraft.world.item.Items.AIR) {
+                    out.add(new ItemStack(item));
+                }
+            }
+        }
+        return out;
+    }
+
     /** A zombie in diamond armour drops one diamond whoever kills it (Nightmare Mode). */
     @SubscribeEvent
     public static void diamondArmourDrop(LivingDropsEvent e) {
@@ -152,6 +186,17 @@ public final class NightmareDrops {
         }
         eclipseDrops(mob, e.getLootingLevel()).forEach(stack ->
                 e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(), stack)));
+        if (mob instanceof net.minecraft.world.entity.animal.Squid) {
+            int n = calamariCount(mob.level().random, NightmareState.stage().progress(), e.getLootingLevel());
+            if (n > 0) {
+                e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(), new ItemStack(NightmareItems.CALAMARI.get(), n)));
+            }
+        }
+        if (mob instanceof net.minecraft.world.entity.monster.Slime slime && slime.getType() == net.minecraft.world.entity.EntityType.SLIME
+                && NightmareMobs.isEclipsed(slime)) {
+            slimeFoods(slime.getRandom(), slime.getSize()).forEach(stack ->
+                    e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(), stack)));
+        }
         if (mob instanceof ObsidianCreeper) {
             e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(),
                     new ItemStack(NightmareItems.OBSIDIAN_SHARD.get(), mob.level().random.nextInt(4) + 2)));
@@ -182,7 +227,11 @@ public final class NightmareDrops {
         }
         add(out, NightmareItems.DARKSUN_FRAGMENT.get(), darksunCount(r, looting));
         int nether = mob.level().dimension() == Level.NETHER ? 4 : 0;
-        if (mob instanceof Witch) {
+        if (mob instanceof net.minecraft.world.entity.animal.Pig) {
+            add(out, NightmareItems.CREEPER_CHOP.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
+        } else if (mob instanceof net.minecraft.world.entity.animal.Chicken) {
+            add(out, NightmareItems.MAGIC_FEATHER.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
+        } else if (mob instanceof Witch) {
             add(out, NightmareItems.VOID_MEMBRANE.get(), EclipseLootRules.materials(r::nextInt, 5, 1, looting, 3));
         } else if (mob instanceof Zombie) {
             add(out, NightmareItems.DECAYED_FLESH.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
@@ -195,7 +244,12 @@ public final class NightmareDrops {
         } else if (mob instanceof Silverfish) {
             add(out, NightmareItems.SILVER_LUMP.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
         } else if (mob instanceof Blaze) {
-            add(out, NightmareItems.HELL_FIRE_ROD.get(), EclipseLootRules.materials(r::nextInt, 3, nether, looting, 3));
+            net.minecraft.world.item.Item rod = switch (NightmareBlazes.variant(mob)) {
+                case NightmareBlazes.WATER -> NightmareItems.WATER_ROD.get();
+                case NightmareBlazes.SHADOW -> NightmareItems.SHADOW_ROD.get();
+                default -> NightmareItems.HELL_FIRE_ROD.get();
+            };
+            add(out, rod, EclipseLootRules.materials(r::nextInt, 3, nether, looting, 3));
         } else if (mob instanceof Ghast) {
             add(out, NightmareItems.GHAST_TENTACLE.get(), EclipseLootRules.materials(r::nextInt, 6, nether, looting, 2));
         } else if (mob instanceof Squid) {

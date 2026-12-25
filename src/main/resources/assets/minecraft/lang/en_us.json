@@ -14,7 +14,7 @@
   "item.minecraft.cod": "Raw Fish",
   "item.minecraft.cooked_cod": "Cooked Fish",
   "item.minecraft.shears": "Iron Shears",
-  "selectWorld.gameMode": "Mode:",
+  "selectWorld.gameMode": "Mode",
   "selectWorld.gameMode.survival.info": "Respawn in a random area when you die. Get a compass to make it back to spawn.",
   "selectWorld.gameMode.survival.line1": "Respawn in a random area",
   "selectWorld.gameMode.survival.line2": "when you die. Get a compass",

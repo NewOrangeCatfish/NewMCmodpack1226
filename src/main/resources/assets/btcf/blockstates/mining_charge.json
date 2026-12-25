@@ -1,7 +1,30 @@
 {
  "variants": {
-  "": {
+  "facing=down": {
    "model": "btcf:block/mining_charge"
+  },
+  "facing=up": {
+   "model": "btcf:block/mining_charge",
+   "x": 180
+  },
+  "facing=south": {
+   "model": "btcf:block/mining_charge",
+   "x": 90
+  },
+  "facing=west": {
+   "model": "btcf:block/mining_charge",
+   "x": 90,
+   "y": 90
+  },
+  "facing=north": {
+   "model": "btcf:block/mining_charge",
+   "x": 90,
+   "y": 180
+  },
+  "facing=east": {
+   "model": "btcf:block/mining_charge",
+   "x": 90,
+   "y": 270
   }
  }
 }

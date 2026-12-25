@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/orientable",
+  "parent": "btcf:block/template_oven",
   "textures": {
     "top": "minecraft:block/bricks",
     "side": "minecraft:block/bricks",

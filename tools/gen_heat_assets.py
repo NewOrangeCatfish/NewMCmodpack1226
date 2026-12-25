@@ -128,10 +128,11 @@ w("blockstates/kiln.json", {"variants": kv})
 w("models/item/kiln.json", {"parent": "btcf:block/kiln"})
 
 # ---- oven: btcf:oven is the mortared brick oven, btcf:loose_oven the loose one (plain textures)
+# models/block/template_oven.json is written by hand: the front textures have an open mouth, so it needs inner walls
 for reg, suffix in (("oven", "_mortared"), ("loose_oven", "")):
     for lit in ("", "_lit"):
         front = "oven_front_lit" if lit else "oven_front"
-        w(f"models/block/{reg}{lit}.json", {"parent": "minecraft:block/orientable",
+        w(f"models/block/{reg}{lit}.json", {"parent": "btcf:block/template_oven",
            "textures": {"top": tex("oven_top" + suffix), "side": tex("oven" + suffix), "front": tex(front + suffix)}})
     w(f"blockstates/{reg}.json", {"variants": {
        f"facing={f},lit={l}": {"model": "btcf:block/" + reg + ("_lit" if l == "true" else ""), "y": y}

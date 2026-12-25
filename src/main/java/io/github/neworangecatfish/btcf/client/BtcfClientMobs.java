@@ -7,6 +7,7 @@ import io.github.neworangecatfish.btcf.mob.JungleSpider;
 import io.github.neworangecatfish.btcf.villager.BtcfVillagers;
 import io.github.neworangecatfish.btcf.villager.BtcfVillager;
 import net.minecraft.client.model.VillagerModel;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -332,6 +333,10 @@ public final class BtcfClientMobs {
                 if (v.isInvisible()) {
                     return;
                 }
+                // vanilla's robe is a layer of its own (by biome type), under the profession's apron or hat
+                String type = BuiltInRegistries.VILLAGER_TYPE.getKey(v.getVillagerData().getType()).getPath();
+                renderColoredCutoutModel(getParentModel(), new ResourceLocation("minecraft", "textures/entity/villager/type/" + type + ".png"),
+                        stack, buffer, light, v, 1.0F, 1.0F, 1.0F);
                 String p = v.btcfProfessionName();
                 ResourceLocation clothes = p == null ? null : switch (p) {
                     case "blacksmith" -> ARMORER;

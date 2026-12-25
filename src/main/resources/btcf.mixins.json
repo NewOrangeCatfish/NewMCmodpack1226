@@ -49,6 +49,7 @@
     "AbstractSkeletonMixin",
     "AbstractSkeletonAccessor",
     "LivingEntityDeadAccessor",
+    "LivingEntityJumpingAccessor",
     "MonsterLightMixin",
     "WitchNightmareMixin",
     "WitherBlinkMixin",
