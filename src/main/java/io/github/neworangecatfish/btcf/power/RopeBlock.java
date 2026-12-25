@@ -15,7 +15,7 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** The rope that hangs from a pulley. Climbable, no collision, breaks when nothing holds it from above. */
+/** The rope that hangs from a pulley or an anchor. Climbable, no collision, breaks when nothing holds it from above. */
 public class RopeBlock extends Block {
     private static final VoxelShape SHAPE = Block.box(6, 0, 6, 10, 16, 10);
 
@@ -31,7 +31,7 @@ public class RopeBlock extends Block {
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockState above = level.getBlockState(pos.above());
-        return above.getBlock() instanceof RopeBlock || above.getBlock() instanceof PulleyBlock;
+        return above.getBlock() instanceof RopeBlock || above.getBlock() instanceof PulleyBlock || above.getBlock() instanceof AnchorBlock;
     }
 
     @Override

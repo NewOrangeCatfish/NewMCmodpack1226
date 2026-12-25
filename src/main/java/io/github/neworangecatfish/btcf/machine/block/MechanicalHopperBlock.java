@@ -70,6 +70,12 @@ public class MechanicalHopperBlock extends PoweredEntityBlock {
         return new MechanicalHopperBlockEntity(pos, state);
     }
 
+    /** BTW effect 2233: the hopper clanks as its trap door opens or shuts with the power. */
+    @Override
+    protected void onPoweredChanged(net.minecraft.server.level.ServerLevel level, BlockPos pos, BlockState state, boolean powered) {
+        io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.HOPPER_CLOSE, pos, 0);
+    }
+
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return level.isClientSide ? null : createTickerHelper(type, MachineRegistry.HOPPER_BE.get(), MechanicalHopperBlockEntity::serverTick);

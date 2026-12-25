@@ -91,6 +91,8 @@ public class MovingPlatformEntity extends Entity {
         if (!(level.getBlockState(p).getBlock() instanceof AnchorBlock)) return;
         if (dir < 0 && be.getRope() < ropeNeeded(pulley, p)) return;
         List<Member> members = collect(level, p);
+        // BTW only lowers an anchor with air or a platform under it: a rope ladder hung from it holds it where it is
+        if (dir < 0 && level.getBlockState(p.below()).getBlock() instanceof RopeBlock) return;
         if (!canStep(level, p, members, dir)) return;
         MovingPlatformEntity e = PowerRegistry.MOVING_PLATFORM_ENTITY.get().create(level);
         if (e == null) return;
@@ -99,6 +101,8 @@ public class MovingPlatformEntity extends Entity {
         e.pulley = pulley;
         e.dir = dir;
         for (Member m : members) level.setBlock(p.offset(m.rel), Blocks.AIR.defaultBlockState(), 2 | 16);
+        // a rope hung under a rising anchor has lost its support (the removal above sends no shape updates)
+        if (level.getBlockState(p.below()).getBlock() instanceof RopeBlock) level.destroyBlock(p.below(), true);
         e.syncMembers();
         e.setPos(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
         level.addFreshEntity(e);

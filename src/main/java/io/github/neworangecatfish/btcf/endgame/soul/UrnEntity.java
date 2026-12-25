@@ -52,7 +52,8 @@ public class UrnEntity extends ThrowableItemProjectile {
         ServerPlayer cause = getOwner() instanceof ServerPlayer p ? p : null;
         boolean loose = true;
         if (hit instanceof EntityHitResult ehr) {
-            if (ehr.getEntity() instanceof Mob m && Possession.possess(m, cause, Possession.SRC_URN)) loose = false;
+            if (ehr.getEntity() instanceof net.minecraft.world.entity.monster.ZombieVillager zv && SoulCure.start(zv, cause)) loose = false;
+            else if (ehr.getEntity() instanceof Mob m && Possession.possess(m, cause, Possession.SRC_URN)) loose = false;
         } else if (hit instanceof BlockHitResult bhr) {
             if (io.github.neworangecatfish.btcf.groth.NetherGrothBlock.fertilizeWithSoul(level, bhr.getBlockPos())) loose = false;
             else if (io.github.neworangecatfish.btcf.flora.BloodWoodSaplingBlock.fertilizeWithSoul(level, bhr.getBlockPos())) loose = false;

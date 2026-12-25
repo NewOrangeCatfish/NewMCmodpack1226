@@ -1,10 +1,12 @@
 package io.github.neworangecatfish.btcf.item;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi;
 import io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
 import io.github.neworangecatfish.btcf.recipe.logic.WoolColors;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -102,7 +104,10 @@ public class ProgressiveCraftingItem extends Item {
         player.stopUsingItem();
         level.playSound(null, player.blockPosition(), kind.finish, SoundSource.PLAYERS, 0.5F,
                 0.9F + level.random.nextFloat() * 0.1F);
+        ItemStack used = stack.copy();
         player.setItemInHand(hand, finish(stack, player));
+        // BTW's "finishes eating" event is how Capt'n Hook and Soft and Warm are earned; these items are not food in 1.20.
+        if (player instanceof ServerPlayer sp) BtcfAdvancementApi.fire(sp, "item_eaten", BtcfAdvancementApi.facts(), used);
     }
 
     /** What replaces the held stack. Knitting overrides this to hand out the wool and return the needles. */

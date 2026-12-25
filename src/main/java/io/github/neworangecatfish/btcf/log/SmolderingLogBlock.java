@@ -79,6 +79,7 @@ public class SmolderingLogBlock extends FallingBlock {
         if (Smoulder.landingExplodes(fell, level.random.nextInt(5), replaced.getFluidState().is(FluidTags.WATER))) {
             level.setBlock(pos, replaced, 3);
             level.explode(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 1.0F, true, Level.ExplosionInteraction.BLOCK);
+            io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.SMOLDERING_LOG_EXPLOSION, pos, 0); // BTW effect 2277: cinders
         }
     }
 }

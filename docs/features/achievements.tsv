@@ -5,21 +5,21 @@ done	Achievements	achievement.btw.craft_wicker	Weave Me Alone	Weave some Sugar C
 done	Achievements	achievement.btw.craft_basket	Time for a Picnic!	Make a Basket out of Wicker
 done	Achievements	achievement.btw.find_bones	Get Boned	Find some Bones
 done	Achievements	achievement.btw.craft_bone_club	Let's Go Clubbing!	One plus one equals SMASH
-needs-playtest	Achievements	achievement.btw.killed_skeleton_with_club	That Was My Friend!	Kill a Skeleton using a Bone Club
-needs-playtest	Achievements	achievement.btw.craft_bone_hook	Capt'n Hook	Break down a Bone
-needs-playtest	Achievements	achievement.btw.bait_fishing_rod	Fishy Business	Instantly bait a fishing rod by using a fishing rod while bait is on the hotbar
+done	Achievements	achievement.btw.killed_skeleton_with_club	That Was My Friend!	Kill a Skeleton using a Bone Club
+done	Achievements	achievement.btw.craft_bone_hook	Capt'n Hook	Break down a Bone
+done	Achievements	achievement.btw.bait_fishing_rod	Fishy Business	Instantly bait a fishing rod by using a fishing rod while bait is on the hotbar
 done	Achievements	achievement.btw.find_shaft	You Got Shafted	Just keep punching that tree!
 done	Achievements	achievement.btw.craft_wooden_club	My First Weapon	Obtain a Wooden Club
 done	Achievements	achievement.btw.craft_fire_plough	Rub Them Hard, Rub Them Good	Obtain a Fire Plough for starting fires
 done	Achievements	achievement.btw.craft_campfire	BBQ Time	Obtain a Campfire to cook meat
 done	Achievements	achievement.btw.craft_pointy_stick	Don't Poke Your Eyes Out!	Sharpen your Shaft
-skip	Achievements	achievement.btw.cook_meat	What's Cooking Doc?	Roast meat on a Campfire or Oven
+done	Achievements	achievement.btw.cook_meat	What's Cooking Doc?	Roast meat on a Campfire or Oven
 done	Achievements	achievement.btw.craft_knitting_needles	Granny Mode Unlocked	Use Pointy Sticks to make a pair of Knitting Needles
-needs-playtest	Achievements	achievement.btw.craft_wool_knit	Soft and Warm	Put those Knitting Needles to work!
-needs-playtest	Achievements	achievement.btw.equip_wool_armor	Getting Out of the Cold	Wear some clothes made from Wool Knit
+done	Achievements	achievement.btw.craft_wool_knit	Soft and Warm	Put those Knitting Needles to work!
+done	Achievements	achievement.btw.equip_wool_armor	Getting Out of the Cold	Wear some clothes made from Wool Knit
 done	Achievements	achievement.btw.craft_sharp_stone	Sharpen Your Stone	Obtain a Sharp Stone
 done	Achievements	achievement.btw.find_string	A Sticky Situation	Get some String from a Spider
-needs-playtest	Achievements	achievement.btw.place_tool	Stickin It In	Place a tool in a suitable block to store it by using ctrl right click
+done	Achievements	achievement.btw.place_tool	Stickin It In	Place a tool in a suitable block to store it by using ctrl right click
 done	Achievements	achievement.btw.craft_bedroll	A Good Nights' Rest	Obtain a Bedroll to pass the time at night
 done	Achievements	achievement.btw.craft_stone_shovel	Everyday I'm Shovelin'	Obtain a Stone Shovel
 done	Achievements	achievement.btw.craft_wet_bricks	Moulding the Future	Mould a clay ball into a crude clay brick
@@ -33,16 +33,16 @@ done	Achievements	achievement.btw.craft_oven	Oven Fired	Construct a Brick Oven o
 done	Achievements	achievement.btw.mine_iron_ore	Chunked	Obtain a Chunk of Iron Ore
 done	Achievements	achievement.btw.smelt_iron	Is That All?	Smelt an Iron Chunk
 done	Achievements	achievement.btw.craft_iron_chisel	My First Iron Tool	Obtain an iron chisel
-needs-playtest	Achievements	achievement.btw.make_work_stump	Benchmarking	Create a Work Stump by using an Iron Chisel on a Tree Stump
+done	Achievements	achievement.btw.make_work_stump	Benchmarking	Create a Work Stump by using an Iron Chisel on a Tree Stump
 done	Achievements	achievement.btw.find_stone_brick	A Squared One	Use an Iron Chisel to carve out stone
 done	Achievements	achievement.btw.craft_stone_pickaxe	Time to Mine	Obtain a Stone Pickaxe
 done	Achievements	achievement.btw.craft_iron_ingot	Acquire Hardware	Obtain an Iron Ingot
 done	Achievements	achievement.btw.mine_diamond_ore	Diamonds!	Mine some Diamonds
 done	Achievements	achievement.btw.mine_redstone_ore	Sparky!	Mine some Redstone
-needs-playtest	Achievements	achievement.btw.power_the_cake	You Know You Want To	Power the Cake
+done	Achievements	achievement.btw.power_the_cake	You Know You Want To	Power the Cake
 done	Achievements	achievement.btw.craft_compass	Recovery	Obtain a Compass to find your original Spawn Point
 done	Iron Age Tab	achievement.btw.iron_age	The Iron Age	Obtain an Iron Ingot
-needs-playtest	Iron Age Tab	achievement.btw.equip_iron_armor	Suit Up	Protect yourself with a piece of Iron Armor
+done	Iron Age Tab	achievement.btw.equip_iron_armor	Suit Up	Protect yourself with a piece of Iron Armor
 done	Iron Age Tab	achievement.btw.craft_iron_pickaxe	Isn't It Iron Pick	Obtain an Iron Pickaxe
 done	Iron Age Tab	achievement.btw.craft_iron_axe	Amateur Carpenter	Use iron and shafts to make an axe
 done	Iron Age Tab	achievement.btw.craft_iron_hoe	Time to Farm	Obtain an Iron Hoe
@@ -57,7 +57,7 @@ done	Iron Age Tab	achievement.btw.craft_hand_crank	Cranky Business	Obtain a Hand
 done	Iron Age Tab	achievement.btw.grind_hemp_fibers	High Fiber Content	Grind Hemp in a Millstone
 done	Iron Age Tab	achievement.btw.craft_sail	Chasing the Wind	Obtain a Sail from Fabric
 done	Iron Age Tab	achievement.btw.craft_windmill	You Spin My Head Right Round	Obtain a Windmill
-needs-playtest	Iron Age Tab	achievement.btw.boat_with_sail	The High Seas	Use a Sail to travel faster in a Boat
+done	Iron Age Tab	achievement.btw.boat_with_sail	The High Seas	Use a Sail to travel faster in a Boat
 done	Iron Age Tab	achievement.btw.craft_cauldron	Don't Mind the Bones in the Soup	Obtain a Cauldron
 done	Iron Age Tab	achievement.btw.find_dung	Gross!	Find a piece of Dung from a Wolf
 done	Iron Age Tab	achievement.btw.craft_tanned_leather	Getting That Summer Tan	Make a piece of Tanned Leather
@@ -66,23 +66,23 @@ done	Iron Age Tab	achievement.btw.craft_chest	Look At All That Space	Obtain a Ch
 done	Iron Age Tab	achievement.btw.find_creeper_oysters	Deez Nuts	Snip an Oyster off a Creeper
 done	Iron Age Tab	achievement.btw.find_diamonds	Diamonds!	Mine some Diamonds
 done	Iron Age Tab	achievement.btw.craft_diamond_ingot	Shiny!	Obtain a Diamond Ingot
-needs-playtest	Iron Age Tab	achievement.btw.listen_to_music	Time to Raise Hell	Listen to a music disc
-skip	Iron Age Tab	achievement.btw.craft_diamond_pick	Digging Deep	Obtain a Diamond Pickaxe
-needs-playtest	Iron Age Tab	achievement.btw.equip_diamond_armor	Cover Me With Diamonds	Equip a piece of Diamond Armor
+done	Iron Age Tab	achievement.btw.listen_to_music	Time to Raise Hell	Listen to a music disc
+done	Iron Age Tab	achievement.btw.craft_diamond_pick	Digging Deep	Obtain a Diamond Pickaxe
+done	Iron Age Tab	achievement.btw.equip_diamond_armor	Cover Me With Diamonds	Equip a piece of Diamond Armor
 done	Iron Age Tab	achievement.btw.find_obsidian	Ice Bucket Challenge	Obtain a block of Obsidian
-needs-playtest	Iron Age Tab	achievement.btw.enter_nether	We Need to Go Deeper	Travel to the Nether
+done	Iron Age Tab	achievement.btw.enter_nether	We Need to Go Deeper	Travel to the Nether
 done	Iron Age Tab	achievement.btw.craft_hopper	Hop on It	Obtain a Hopper
 done	Iron Age Tab	achievement.btw.make_hellfire_dust	Free Range Souls	Filter Ground Netherrack into Hellfire Dust
 done	Iron Age Tab	achievement.btw.find_blaze_rod	Into Fire	Relieve a Blaze of its Rod
-needs-playtest	Iron Age Tab	achievement.btw.locate_fortress_with_pile	Whispers of the Fortress	Use a Pile of Soul Sand to locate a nearby Fortress in the nether
-needs-playtest	Iron Age Tab	achievement.btw.locate_fortress_bounds_with_pile	Scorched Domain	Use a Pile of Soul Sand to visualize a Fortress' spawning area
-needs-playtest	Iron Age Tab	achievement.btw.use_emerald_pile	Trail of Trades	Use a Pile of Emerald Dust to Locate nearby Villages in the overworld
-needs-playtest	Iron Age Tab	achievement.btw.use_diamond_pile	Trail of Treasures	Use a Pile of Diamond Dust to Locate nearby Temples and Witch huts in the overworld
+done	Iron Age Tab	achievement.btw.locate_fortress_with_pile	Whispers of the Fortress	Use a Pile of Soul Sand to locate a nearby Fortress in the nether
+done	Iron Age Tab	achievement.btw.locate_fortress_bounds_with_pile	Scorched Domain	Use a Pile of Soul Sand to visualize a Fortress' spawning area
+done	Iron Age Tab	achievement.btw.use_emerald_pile	Trail of Trades	Use a Pile of Emerald Dust to Locate nearby Villages in the overworld
+done	Iron Age Tab	achievement.btw.use_diamond_pile	Trail of Treasures	Use a Pile of Diamond Dust to Locate nearby Temples and Witch huts in the overworld
 done	Iron Age Tab	achievement.btw.craft_nether_coal	Better Torches	Obtain some Nethercoal
 done	Iron Age Tab	achievement.btw.craft_hibachi	Fire on Demand	Obtain a Hibachi
 done	Iron Age Tab	achievement.btw.craft_turntable	Getting Dizzy	Obtain a Turntable
 done	Iron Age Tab	achievement.btw.craft_bellows	Blow Me Away	Obtain a Bellows
-needs-playtest	Iron Age Tab	achievement.btw.stoke_fire	Stoking the Flames	Use Bellows and Hibachis to stoke Fire
+done	Iron Age Tab	achievement.btw.stoke_fire	Stoking the Flames	Use Bellows and Hibachis to stoke Fire
 done	Iron Age Tab	achievement.btw.spin_pottery	Potter's Talent	Turn clay on a Turntable into a piece of pottery
 done	Iron Age Tab	achievement.btw.craft_crucible	Recycling Time!	Cook an unfired Crucible in a Kiln
 done	Iron Age Tab	achievement.btw.craft_planter	Weed-less Hemp Growth?!	Put loose dirt in a cooked Planter to grow crops without weeds
@@ -90,66 +90,66 @@ done	Iron Age Tab	achievement.btw.craft_urn	Prepared to Contain	Cook an unfired 
 done	Iron Age Tab	achievement.btw.craft_soul_urn	Bottles Up!	Place an Urn below a powered hopper to capture filtered Souls
 done	Iron Age Tab	achievement.btw.craft_water_wheel	Water Power	Obtain a Water Wheel
 done	Iron Age Tab	achievement.btw.craft_dynamite	With a Laser Beam!	Obtain Dynamite
-needs-playtest	Iron Age Tab	achievement.btw.redneck_fishing	Yeehaw!	Throw Dynamite into a Lake to get Fish
-skip	Iron Age Tab	achievement.btw.blew_up_with_blasting_oil	Blasted Away	Blow yourself up with Blasting Oil. Oops!
+done	Iron Age Tab	achievement.btw.redneck_fishing	Yeehaw!	Throw Dynamite into a Lake to get Fish
+done	Iron Age Tab	achievement.btw.blew_up_with_blasting_oil	Blasted Away	Blow yourself up with Blasting Oil. Oops!
 done	Automation Tab	achievement.btw.craft_piston	Pushover	Obtain a Piston
-needs-playtest	Automation Tab	achievement.btw.make_packed_earth	Solid Floating Dirt!	Use a Piston to pack 2 Loose Dirt Blocks into a Packed Earth Block
-needs-playtest	Automation Tab	achievement.btw.use_piston_shovel	Shoveling It In	Use a Piston Shovel to pick up a block
+done	Automation Tab	achievement.btw.make_packed_earth	Solid Floating Dirt!	Use a Piston to pack 2 Loose Dirt Blocks into a Packed Earth Block
+done	Automation Tab	achievement.btw.use_piston_shovel	Shoveling It In	Use a Piston Shovel to pick up a block
 done	Automation Tab	achievement.btw.craft_nether_plant	It's... Alive!	Create new life
-needs-playtest	Automation Tab	achievement.btw.fertilize_nether_plant	Nourishing Souls	Fertilize your new creation with a Soul Urn
-needs-playtest	Automation Tab	achievement.btw.anger_pigmen_with_plants	It Stinks and They Don't Like It	Anger a zombie pigman by planting Nether Groth or Blood Wood
-needs-playtest	Automation Tab	achievement.btw.cure_villager	Zombie Doctor	Put the soul back into a Zombie Villager
-needs-playtest	Automation Tab	achievement.btw.traded_with_butcher	Apprentice Butcher	Trade with a Butcher
-needs-playtest	Automation Tab	achievement.btw.max_level_butcher	Master Butcher	Get a Butcher to the maximum level
-needs-playtest	Automation Tab	achievement.btw.traded_with_priest	Apprentice Priest	Trade with a Priest
-needs-playtest	Automation Tab	achievement.btw.max_level_priest	Master Priest	Get a Priest to the maximum level
-needs-playtest	Automation Tab	achievement.btw.traded_with_librarian	Apprentice Librarian	Trade with a Librarian
-needs-playtest	Automation Tab	achievement.btw.max_level_librarian	Master Librarian	Get a Librarian to the maximum level
-needs-playtest	Automation Tab	achievement.btw.make_companion_cube	Best Friends Forever	Turn a Wolf into a Companion Cube
+done	Automation Tab	achievement.btw.fertilize_nether_plant	Nourishing Souls	Fertilize your new creation with a Soul Urn
+done	Automation Tab	achievement.btw.anger_pigmen_with_plants	It Stinks and They Don't Like It	Anger a zombie pigman by planting Nether Groth or Blood Wood
+done	Automation Tab	achievement.btw.cure_villager	Zombie Doctor	Put the soul back into a Zombie Villager
+done	Automation Tab	achievement.btw.traded_with_butcher	Apprentice Butcher	Trade with a Butcher
+done	Automation Tab	achievement.btw.max_level_butcher	Master Butcher	Get a Butcher to the maximum level
+done	Automation Tab	achievement.btw.traded_with_priest	Apprentice Priest	Trade with a Priest
+done	Automation Tab	achievement.btw.max_level_priest	Master Priest	Get a Priest to the maximum level
+done	Automation Tab	achievement.btw.traded_with_librarian	Apprentice Librarian	Trade with a Librarian
+done	Automation Tab	achievement.btw.max_level_librarian	Master Librarian	Get a Librarian to the maximum level
+done	Automation Tab	achievement.btw.make_companion_cube	Best Friends Forever	Turn a Wolf into a Companion Cube
 done	Automation Tab	achievement.btw.make_companion_slab	A More Compact Friend	Turn your friend into a slab
-needs-playtest	Automation Tab	achievement.btw.poke_companion	A Thrust-worthy Friend	Make your best friend hold your sword for you.
-needs-playtest	Automation Tab	achievement.btw.traded_with_blacksmith	Apprentice Blacksmith	Trade with a Blacksmith
-needs-playtest	Automation Tab	achievement.btw.max_level_blacksmith	Master Blacksmith	Get a Blacksmith to the maximum level
-needs-playtest	Automation Tab	achievement.btw.traded_with_farmer	Apprentice Farmer	Trade with a Farmer
-needs-playtest	Automation Tab	achievement.btw.max_level_farmer	Master Farmer	Get a Farmer to the maximum level
-needs-playtest	Automation Tab	achievement.btw.toss_the_milk	Toss the Milk	Toss the Milk
+done	Automation Tab	achievement.btw.poke_companion	A Thrust-worthy Friend	Make your best friend hold your sword for you.
+done	Automation Tab	achievement.btw.traded_with_blacksmith	Apprentice Blacksmith	Trade with a Blacksmith
+done	Automation Tab	achievement.btw.max_level_blacksmith	Master Blacksmith	Get a Blacksmith to the maximum level
+done	Automation Tab	achievement.btw.traded_with_farmer	Apprentice Farmer	Trade with a Farmer
+done	Automation Tab	achievement.btw.max_level_farmer	Master Farmer	Get a Farmer to the maximum level
+done	Automation Tab	achievement.btw.toss_the_milk	Toss the Milk	Toss the Milk
 done	Automation Tab	achievement.btw.get_runed_skull	Spooky Scary Skeleton	Get a Runed Skull
 done	Automation Tab	achievement.btw.get_infused_skull	Now With Glowing Eyes!	Turn a Runed Skull into an Infused Skull
-needs-playtest	Automation Tab	achievement.btw.summon_wither	Withering Heights	Summon the Wither
+done	Automation Tab	achievement.btw.summon_wither	Withering Heights	Summon the Wither
 done	Automation Tab	achievement.btw.killed_wither	Withered Away	Defeat the Wither
 done	Automation Tab	achievement.btw.crafted_beacon	Bring Home the Beacon	Obtain a Beacon
 done	Automation Tab	achievement.btw.find_dormant_soulforge	Shhhh It's Sleeping	Find a Dormant Soulforge
 done	Automation Tab	achievement.btw.convert_soulforge	Awaken the Forge	Awaken a Dormant Soulforge
 done	Automation Tab	achievement.btw.convert_eyes_of_ender	The All Seeing Eye	Trade Ender Pearls for Eyes of Ender
-needs-playtest	Automation Tab	achievement.btw.enter_end	The End?	Enter the End
-needs-playtest	End Game Tab	achievement.btw.killed_dragon	Free the End	Defeat the Ender Dragon
+done	Automation Tab	achievement.btw.enter_end	The End?	Enter the End
+done	End Game Tab	achievement.btw.killed_dragon	Free the End	Defeat the Ender Dragon
 done	End Game Tab	achievement.btw.craft_steel	Tougher Than Diamonds	Obtain a Soulforged Steel Ingot
 done	End Game Tab	achievement.btw.craft_steel_combo_tool	Refined Tools!	Obtain a Mattock or a Battleaxe to save inventory space
-needs-playtest	End Game Tab	achievement.btw.equip_steel_armor	Cover Me in Souls	Equip a piece of Plate Armor
+done	End Game Tab	achievement.btw.equip_steel_armor	Cover Me in Souls	Equip a piece of Plate Armor
 done	End Game Tab	achievement.btw.craft_infernal_enchanter	Dark Rituals	Obtain an Infernal Enchanter
-needs-playtest	End Game Tab	achievement.btw.use_infernal_enchanter	Scroll Apprentice	Use an Arcane Scroll at an Infernal Enchanter
-needs-playtest	End Game Tab	achievement.btw.max_infernal_enchant	Scroll Master	Enchant an item to maximum power using the Infernal Enchanter
-needs-playtest	End Game Tab	achievement.btw.max_steel_beacon	Endgame	Construct a tier 4 Steel Beacon
-needs-playtest	End Game Tab	achievement.btw.steel_beacon_respawn_across_dimensions	Across the 2nd Dimension	Respawn at a Steel Beacon in a different dimension than you died
+done	End Game Tab	achievement.btw.use_infernal_enchanter	Scroll Apprentice	Use an Arcane Scroll at an Infernal Enchanter
+done	End Game Tab	achievement.btw.max_infernal_enchant	Scroll Master	Enchant an item to maximum power using the Infernal Enchanter
+done	End Game Tab	achievement.btw.max_steel_beacon	Endgame	Construct a tier 4 Steel Beacon
+done	End Game Tab	achievement.btw.steel_beacon_respawn_across_dimensions	Across the 2nd Dimension	Respawn at a Steel Beacon in a different dimension than you died
 done	End Game Tab	achievement.btw.get_bootsies	Better Than Socks	Obtain a pair of Bootsies
 skip	End Game Tab	achievement.btw.eatOysters	Spicy Snack	
 skip	End Game Tab	achievement.btw.eatOysters.name	Eat some Creeper Oysters	
 skip	End Game Tab	achievement.btw.cleanFarmer	Don't Drop it!	Sell soap to a dirty Farmer to clean him up
 skip	End Game Tab	achievement.btw.milkBucket	MilkBucket%	Drink a bucket of milk
 skip	End Game Tab	achievement.btw.eatMysteryMeat	Soylent Green	"You tell everybody. Listen to me Hatcher! You've gotta tell 'em!"
-needs-playtest	Extras Tab	achievement.btw.possess_entity	Souls Just Want a Home	Possess an animal (or Villager, we don't judge) with a soul of the damned
-needs-playtest	Extras Tab	achievement.btw.possess_entity_with_death	Host Hopping	Kill a possessed animal and have its soul find a new host
-needs-playtest	Extras Tab	achievement.btw.possess_chicken	Wait For It...	Possess a Chicken
-needs-playtest	Extras Tab	achievement.btw.possessed_chicken_explodes	Kaboom!	Detonate a Chicken into far too many feathers
-needs-playtest	Extras Tab	achievement.btw.possess_cow	This Milk Tastes Funny...	Possess a Cow
-needs-playtest	Extras Tab	achievement.btw.cow_mutant_birth	Lovecraft Would Be Proud	Birth a mutant from a possessed Cow
-needs-playtest	Extras Tab	achievement.btw.possess_wolf	Is Its Head Supposed to Do That?	Possess a Wolf
-needs-playtest	Extras Tab	achievement.btw.possess_squid_with_wolf	Now You're Thinking With Souls	Possess a Squid using a Wolf... hopefully that was on purpose!
-needs-playtest	Extras Tab	achievement.btw.squid_transforms_into_ghast	These Ones Aren't Happy	Transform a Squid into a Ghast by possessing it
-needs-playtest	Extras Tab	achievement.btw.possess_sheep	Lighter Than Air	Possess a Sheep
-needs-playtest	Extras Tab	achievement.btw.shear_possessed_sheep_with_block_dispenser	The Mechanical Shearing Marvel	Shear a possessed Sheep with a Block Dispenser while it is floating
-needs-playtest	Extras Tab	achievement.btw.lead_possessed_sheep	Balloon Man	Lead a floating Sheep
-needs-playtest	Extras Tab	achievement.btw.sheep_dive_bomb	Nature is Healing	Witness a Sheep donate its possessing soul
-needs-playtest	Extras Tab	achievement.btw.possess_pig	Oinking Mad	Possess a Pig
-needs-playtest	Extras Tab	achievement.btw.possess_horse	Off to the Glue Factory	Possess a Horse
-needs-playtest	Extras Tab	achievement.btw.possess_villager	That's Wicked	Possess a Villager
+done	Extras Tab	achievement.btw.possess_entity	Souls Just Want a Home	Possess an animal (or Villager, we don't judge) with a soul of the damned
+done	Extras Tab	achievement.btw.possess_entity_with_death	Host Hopping	Kill a possessed animal and have its soul find a new host
+done	Extras Tab	achievement.btw.possess_chicken	Wait For It...	Possess a Chicken
+done	Extras Tab	achievement.btw.possessed_chicken_explodes	Kaboom!	Detonate a Chicken into far too many feathers
+done	Extras Tab	achievement.btw.possess_cow	This Milk Tastes Funny...	Possess a Cow
+done	Extras Tab	achievement.btw.cow_mutant_birth	Lovecraft Would Be Proud	Birth a mutant from a possessed Cow
+done	Extras Tab	achievement.btw.possess_wolf	Is Its Head Supposed to Do That?	Possess a Wolf
+done	Extras Tab	achievement.btw.possess_squid_with_wolf	Now You're Thinking With Souls	Possess a Squid using a Wolf... hopefully that was on purpose!
+done	Extras Tab	achievement.btw.squid_transforms_into_ghast	These Ones Aren't Happy	Transform a Squid into a Ghast by possessing it
+done	Extras Tab	achievement.btw.possess_sheep	Lighter Than Air	Possess a Sheep
+done	Extras Tab	achievement.btw.shear_possessed_sheep_with_block_dispenser	The Mechanical Shearing Marvel	Shear a possessed Sheep with a Block Dispenser while it is floating
+done	Extras Tab	achievement.btw.lead_possessed_sheep	Balloon Man	Lead a floating Sheep
+done	Extras Tab	achievement.btw.sheep_dive_bomb	Nature is Healing	Witness a Sheep donate its possessing soul
+done	Extras Tab	achievement.btw.possess_pig	Oinking Mad	Possess a Pig
+done	Extras Tab	achievement.btw.possess_horse	Off to the Glue Factory	Possess a Horse
+done	Extras Tab	achievement.btw.possess_villager	That's Wicked	Possess a Villager

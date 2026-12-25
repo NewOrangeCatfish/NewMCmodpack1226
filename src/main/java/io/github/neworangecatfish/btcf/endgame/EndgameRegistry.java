@@ -81,6 +81,9 @@ public final class EndgameRegistry {
             () -> BlockEntityType.Builder.of(BtcfBeaconBlockEntity::new, BEACON.get()).build(null));
     public static final RegistryObject<BlockEntityType<ArcaneVesselBlockEntity>> VESSEL_BE = BLOCK_ENTITIES.register("dragon_vessel",
             () -> BlockEntityType.Builder.of(ArcaneVesselBlockEntity::new, BtcfBlocks.get("dragon_vessel")).build(null));
+    public static final RegistryObject<BlockEntityType<io.github.neworangecatfish.btcf.endgame.enchant.InfernalEnchanterBlockEntity>> ENCHANTER_BE =
+            BLOCK_ENTITIES.register("infernal_enchanter", () -> BlockEntityType.Builder.of(
+                    io.github.neworangecatfish.btcf.endgame.enchant.InfernalEnchanterBlockEntity::new, BtcfBlocks.get("infernal_enchanter")).build(null));
 
     public static final RegistryObject<MenuType<InfernalEnchanterMenu>> INFERNAL_MENU = MENUS.register("infernal_enchanter",
             () -> IForgeMenuType.create((id, inv, buf) -> new InfernalEnchanterMenu(id, inv)));
@@ -113,6 +116,13 @@ public final class EndgameRegistry {
     public static void register(IEventBus bus) {
         BtcfBlocks.overrideFactory("infernal_enchanter", InfernalEnchanterBlock::new);
         BtcfBlocks.overrideFactory("dragon_vessel", ArcaneVesselBlock::new);
+        BtcfBlocks.overrideFactory("falling_netherrack", p -> new net.minecraft.world.level.block.FallingBlock(p) {
+            @Override
+            protected void falling(net.minecraft.world.entity.item.FallingBlockEntity entity) {
+                // BTW NetherrackBlockFalling.onStartFalling, effect 2228: a ghast moans as it lets go
+                io.github.neworangecatfish.btcf.fx.BtcfFx.play(entity.level(), io.github.neworangecatfish.btcf.fx.BtcfFx.GHAST_MOAN, entity.blockPosition(), 0);
+            }
+        });
         BtcfItems.overrideFactory("soul_urn", SoulUrnItem::new);
         BtcfItems.overrideFactory("arcane_scroll", ArcaneScrollItem::new);
         BtcfItems.overrideFactory("dynamite", io.github.neworangecatfish.btcf.endgame.explosive.DynamiteItem::new);

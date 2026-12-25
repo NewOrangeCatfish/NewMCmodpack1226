@@ -24,6 +24,7 @@ public interface MechanicalConsumer {
 
     /** Called when a thunderstorm mill overpowers the axle line that ends at this machine. Default: it breaks. */
     default void onOverpower(Level level, BlockPos pos, BlockState state) {
+        io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.MECHANICAL_DEVICE_EXPLODE, pos, 0); // BTW effect 2235
         level.destroyBlock(pos, true);
     }
 

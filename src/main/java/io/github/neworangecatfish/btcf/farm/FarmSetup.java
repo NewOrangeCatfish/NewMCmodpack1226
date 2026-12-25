@@ -65,7 +65,7 @@ public final class FarmSetup {
     public static final int HEMP_SEED_ODDS = 10;
 
     /**
-     * BTW tills in two steps: dirt, grass and mycelium break up into loose dirt first (grass may give hemp seeds), and
+     * BTW tills in two steps: dirt, dirt paths, grass and mycelium break up into loose dirt first (grass may give hemp seeds), and
      * loose dirt becomes farmland, wet at once for an iron or better hoe next to water or wet farmland.
      */
     @SubscribeEvent
@@ -77,7 +77,9 @@ public final class FarmSetup {
         if (!level.isEmptyBlock(pos.above()) && !level.getBlockState(pos.above()).canBeReplaced()) return;
         Block looseDirt = BtcfBlocks.get("loose_dirt");
         boolean grass = state.is(Blocks.GRASS_BLOCK) || state.is(BtcfBlocks.get("loose_sparse_grass"));
-        if (grass || state.is(Blocks.DIRT) || state.is(Blocks.MYCELIUM) || state.is(BtcfBlocks.get("sparse_mycelium"))) {
+        // a dirt path is dirt too: left out, vanilla tilled it straight into vanilla farmland
+        if (grass || state.is(Blocks.DIRT) || state.is(Blocks.DIRT_PATH) || state.is(Blocks.MYCELIUM)
+                || state.is(BtcfBlocks.get("sparse_mycelium"))) {
             event.setFinalState(looseDirt.defaultBlockState());
             if (grass && level instanceof ServerLevel server && server.random.nextInt(HEMP_SEED_ODDS) == 0) {
                 Block.popResource(server, pos.above(), new ItemStack(BtcfItems.get("hemp_seeds")));
