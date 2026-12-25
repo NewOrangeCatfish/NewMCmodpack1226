@@ -10,7 +10,28 @@
     "grass_color": 2105376,
     "foliage_color": 2105376
   },
-  "spawners": {},
+  "spawners": {
+    "monster": [
+      {
+        "type": "btcf:shadow_zombie",
+        "weight": 15,
+        "minCount": 2,
+        "maxCount": 6
+      },
+      {
+        "type": "minecraft:wither_skeleton",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "minecraft:enderman",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 4
+      }
+    ]
+  },
   "spawn_costs": {},
   "carvers": {
     "air": [

@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "category": "food",
+ "ingredient": {
+  "item": "btcf:nm_raw_grub_meat"
+ },
+ "result": "btcf:nm_cooked_grub_meat",
+ "experience": 0.0,
+ "cookingtime": 4800
+}

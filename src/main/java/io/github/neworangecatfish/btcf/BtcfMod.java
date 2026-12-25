@@ -76,6 +76,7 @@ public class BtcfMod {
         io.github.neworangecatfish.btcf.nightmare.NightmareBlocks.register(bus); // Nightmare Mode road, asphalt, blood and refined diamond blocks
         io.github.neworangecatfish.btcf.underworld.UnderworldFeatures.register(bus); // the Underworld: trees
         io.github.neworangecatfish.btcf.underworld.UnderworldBlocks.register(bus); // the Underworld: ground, Portal Core, rift
+        io.github.neworangecatfish.btcf.underworld.mob.UnderworldMobs.register(bus); // the Underworld: creatures
         io.github.neworangecatfish.btcf.fx.BtcfParticles.register(bus);
         BtcfVillagers.register(bus);
         MachineRegistry.register(bus);

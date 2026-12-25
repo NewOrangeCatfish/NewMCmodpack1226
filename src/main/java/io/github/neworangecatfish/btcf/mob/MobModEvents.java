@@ -124,7 +124,10 @@ public final class MobModEvents {
         event.register(BtcfMobs.RADIOACTIVE_ENDERMAN.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 RadioactiveEnderman::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BtcfMobs.MUSH_WORM.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                (type, level, reason, pos, random) -> reason == net.minecraft.world.entity.MobSpawnType.SPAWN_EGG || reason == net.minecraft.world.entity.MobSpawnType.COMMAND,
+                (type, level, reason, pos, random) -> reason == net.minecraft.world.entity.MobSpawnType.SPAWN_EGG || reason == net.minecraft.world.entity.MobSpawnType.COMMAND
+                        // the Underworld's flower fields have them of their own
+                        || level.getLevel().dimension() == io.github.neworangecatfish.btcf.underworld.UnderworldTravel.UNDERWORLD
+                        && net.minecraft.world.entity.monster.Monster.checkMonsterSpawnRules(type, level, reason, pos, random),
                 SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BtcfMobs.OBSIDIAN_FISH.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, reason, pos, random) -> reason == net.minecraft.world.entity.MobSpawnType.SPAWN_EGG || reason == net.minecraft.world.entity.MobSpawnType.COMMAND,

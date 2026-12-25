@@ -417,7 +417,9 @@ public final class NightmareEvents {
         if (e.getLevel().isClientSide || !(e.getEntity() instanceof LivingEntity mob) || !NightmareState.enabled()) {
             return;
         }
-        if (mob instanceof net.minecraft.world.entity.monster.Zombie z && !(mob instanceof io.github.neworangecatfish.btcf.mob.ShadowZombie)) {
+        // the flower zombie has its own tricks instead of the lunge
+        if (mob instanceof net.minecraft.world.entity.monster.Zombie z && !(mob instanceof io.github.neworangecatfish.btcf.mob.ShadowZombie)
+                && !(mob instanceof io.github.neworangecatfish.btcf.underworld.mob.FlowerZombie)) {
             z.goalSelector.addGoal(3, new LungeGoal(z));
         }
         if (mob instanceof net.minecraft.world.entity.monster.Spider spider) {
