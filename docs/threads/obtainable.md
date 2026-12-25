@@ -33,20 +33,22 @@ Walks from an empty inventory in a new world and reports items and stages nothin
 | BTW carrot, red mushroom, saplings, cocoa beans had no source | one-slot conversion from the vanilla item (BTW has these, except cocoa, which its pods drop) |
 | Metallurgic Infuser and Fuelwood Heater needed a vanilla furnace, which BTW cannot craft | the loose brick oven also counts |
 | The gold lightning rod melted into 12 steel nuggets (two BTW blocks mixed up) | gives gold only |
+| No enchanting table, so no Infernal Enchanter | one on the floor of every desert temple, as BTW |
+| No refined diamond, so no blood ingot or blood armour | stoked crucible: diamond ingot and 4 quartz, as Nightmare Mode (with its elemental rod recipe, the Wither's soul, and the rod of a Shadow Blaze killed in an eclipse) |
 | With Create, the rifle, rocket launcher and alchemy powder had no recipe (PR 295 added BTW mill stone recipes, which Create switches off) | the Create millstone makes them |
 
 ## Open, owner decides
 
-1. **Enchanting table has no source**, so no Infernal Enchanter. BTW CE removes the vanilla recipe and I found no other. Pick: restore the vanilla recipe.
-2. **Tinkers casts an Eye of Ender** from molten ender, which skips the librarian chain. Pick: remove that cast.
+1. **Tinkers casts an Eye of Ender** from molten ender, which skips the librarian chain. Pick: remove that cast.
 
 ## Known gaps
 
-About 344 items (mod alone) and 949 (with the mods) are on the lists, and most are **not** proven bugs:
+About 325 items (mod alone) and 930 (with the mods) are on the lists, and most are **not** proven bugs:
 
 - Ice and Fire and Tinkers: many come from drops or block states made in code, which the check does not model yet.
 - Blocks that only exist placed or with silk touch, and vanilla items the pack leaves out (inferred).
-- Real gaps that need porting: the Nightmare materials with no source yet (refined diamond; the elemental, shadow and water rods; honey ball; wither soul; blood ingot, and so the blood tools and armour).
+- Real gaps: Nightmare's honey ball (needs its Underworld dimension, not ported); steel ore blocks (silk touch only). Blood tools have no recipe by owner decision.
+- Not ported: Nightmare's priest also sells an enchanting table; its crucible recipes that melt blood gear back into refined diamond; its diamond gear recipes from refined diamond.
 
 ## Limits
 
