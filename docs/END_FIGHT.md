@@ -26,7 +26,7 @@ Our idea replaces the "second dragon" with three Ice and Fire dragons first. Dec
 
 ## 4. Ice and Fire facts that matter (CE 1.2.7, read)
 
-- Two forks share mod id `iceandfire`: **Ice and Fire CE** (IAFEnvoy, Modrinth `VpmCsizY`, 1.20.1 Forge, LGPL-3.0, versions up to 1.2.7 of 2026-07-18, requires the libraries Uranus and Jupiter) and the original **Ice and Fire: Dragons** (Alexthe666, CurseForge 264231, LGPL-3.0, last 1.20.1 build 2.1.13 beta 5 of 2024-08-15). Which one the MooMods pack uses is (unknown).
+- Two forks share mod id `iceandfire`: **Ice and Fire CE** (IAFEnvoy, Modrinth `VpmCsizY`, 1.20.1 Forge, LGPL-3.0, versions up to 1.2.7 of 2026-07-18, requires the libraries Uranus and Jupiter) and the original **Ice and Fire: Dragons** (Alexthe666, CurseForge 264231, LGPL-3.0, last 1.20.1 build 2.1.13 beta 5 of 2024-08-15). Which one the owner's earlier pack uses is (unknown).
 - Entity ids from the lang file: `iceandfire:fire_dragon`, `iceandfire:ice_dragon`, `iceandfire:lightning_dragon` (the original uses the same names (inferred)). All extend `EntityDragonBase` extends `TamableAnimal`. They are multipart entities with `IafDragonLogic`.
 - Stages 1 to 5 by age; stage 5 is 404 to 500 HP (wiki); stage 4 and 5 normally spawn only in caves.
 - NBT keys seen in the class (read): `Stage` (the saved value is not the stage: ran, it reads 0 after load; the stage comes from `AgeTicks`), `AgeTicks`, `AgingDisabled`, `Variant` (colour), `Gender`, `HasHomePosition`, `HomeAreaX/Y/Z`, `Hunger`, `Sleeping`, `Command`, `TamedDragon`, `Flying`, `Hovering`. Public methods: `getDragonStage`, `getAgeInDays/setAgeInDays`, `growDragon`, `updateAttributes`, `isBreathingFire`, `setBreathingFire`, `setFlying`, `setVariant`, `setGender`, `homePos`, `hasHomePosition`.
