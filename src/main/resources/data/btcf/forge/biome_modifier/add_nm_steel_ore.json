@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "btcf:nm_steel_ore_exposed",
+    "btcf:nm_steel_ore"
+  ],
+  "step": "underground_ores"
+}

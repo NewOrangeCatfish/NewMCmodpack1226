@@ -37,7 +37,7 @@ public final class EndDarknessClient {
     public static void overlays(RegisterGuiOverlaysEvent e) {
         e.registerAbove(VanillaGuiOverlay.VIGNETTE.id(), "nightmare_blood_moon_tint", (gui, g, partial, w, h) -> {
             LocalPlayer p = Minecraft.getInstance().player;
-            if (p != null && tint(io.github.neworangecatfish.btcf.client.StatusHud.bloodMoonOn(), p.level().dimension() == Level.OVERWORLD)) {
+            if (p != null && io.github.neworangecatfish.btcf.config.BtcfConfig.bloodmoonColors() && tint(io.github.neworangecatfish.btcf.client.StatusHud.bloodMoonOn(), p.level().dimension() == Level.OVERWORLD)) {
                 g.fill(0, 0, w, h, BLOOD_TINT);
             }
         });

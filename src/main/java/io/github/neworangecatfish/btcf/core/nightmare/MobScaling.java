@@ -32,6 +32,20 @@ public final class MobScaling {
         return (int) Math.max(Math.min(base, 10) * (p + 1) / 1.5F, base);
     }
 
+    /** Food stacks to 16 in Nightmare Mode before the Dragon falls, 32 after it (NMUtils.setItemStackSizes, MIT); potions stack to half of that. */
+    public static int foodStack(boolean dragonDefeated) {
+        return dragonDefeated ? 32 : 16;
+    }
+
+    public static int potionStack(boolean dragonDefeated) {
+        return foodStack(dragonDefeated) / 2;
+    }
+
+    /** Only food that stacks to more than 4 is cut down (the source's {@code getMaxStackSize() > 4} test). */
+    public static boolean foodStackApplies(int currentMax) {
+        return currentMax > 4;
+    }
+
     /** Golden apples stack to 1 in Nightmare Mode (vanilla 64). */
     public static final int GOLDEN_APPLE_STACK = 1;
 
