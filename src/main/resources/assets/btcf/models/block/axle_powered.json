@@ -21,38 +21,42 @@
     "north": {
      "texture": "#side",
      "uv": [
-      6,
       0,
-      10,
-      16
-     ]
+      6,
+      16,
+      10
+     ],
+     "rotation": 90
     },
     "south": {
      "texture": "#side",
      "uv": [
-      6,
       0,
-      10,
-      16
-     ]
+      6,
+      16,
+      10
+     ],
+     "rotation": 90
     },
     "east": {
      "texture": "#side",
      "uv": [
-      6,
       0,
-      10,
-      16
-     ]
+      6,
+      16,
+      10
+     ],
+     "rotation": 90
     },
     "west": {
      "texture": "#side",
      "uv": [
-      6,
       0,
-      10,
-      16
-     ]
+      6,
+      16,
+      10
+     ],
+     "rotation": 90
     },
     "up": {
      "texture": "#end",
