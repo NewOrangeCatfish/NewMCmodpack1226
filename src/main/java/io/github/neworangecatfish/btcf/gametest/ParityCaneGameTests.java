@@ -141,4 +141,15 @@ public class ParityCaneGameTests {
         h.assertTrue(!generates(h, "forest", "patch_pumpkin") && !generates(h, "swamp", "patch_pumpkin"), "no pumpkins elsewhere");
         h.succeed();
     }
+
+    @GameTest(template = "arena", batch = "parityfarmland")
+    public static void farmlandWithNothingUnderItTurnsToLooseDirt(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 3, 3);
+        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at, BtcfBlocks.get("farmland"));
+        h.assertBlockPresent(BtcfBlocks.get("farmland"), at);
+        h.setBlock(at.below(), Blocks.AIR);
+        h.assertBlockNotPresent(BtcfBlocks.get("farmland"), at);
+        h.succeed();
+    }
 }
