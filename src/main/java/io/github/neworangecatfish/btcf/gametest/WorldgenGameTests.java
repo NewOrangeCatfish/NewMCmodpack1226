@@ -215,11 +215,14 @@ public class WorldgenGameTests {
 
     @GameTest(template = "empty")
     public static void mobCapsFollowBtw(GameTestHelper helper) {
-        helper.assertTrue(MobCategory.MONSTER.getMaxInstancesPerChunk() == 90, "monster cap 90, was " + MobCategory.MONSTER.getMaxInstancesPerChunk());
-        helper.assertTrue(MobCategory.WATER_CREATURE.getMaxInstancesPerChunk() == 10, "water creature cap 10, was " + MobCategory.WATER_CREATURE.getMaxInstancesPerChunk());
-        helper.assertTrue(MobCategory.CREATURE.getMaxInstancesPerChunk() == 10, "creature cap stays 10");
-        helper.assertTrue(MobCategory.AMBIENT.getMaxInstancesPerChunk() == 15, "ambient cap stays 15");
-        helper.succeed();
+        // A Nightmare test that just ended can leave its higher monster cap up until the next server tick puts it back.
+        helper.runAfterDelay(2, () -> {
+            helper.assertTrue(MobCategory.MONSTER.getMaxInstancesPerChunk() == 90, "monster cap 90, was " + MobCategory.MONSTER.getMaxInstancesPerChunk());
+            helper.assertTrue(MobCategory.WATER_CREATURE.getMaxInstancesPerChunk() == 10, "water creature cap 10, was " + MobCategory.WATER_CREATURE.getMaxInstancesPerChunk());
+            helper.assertTrue(MobCategory.CREATURE.getMaxInstancesPerChunk() == 10, "creature cap stays 10");
+            helper.assertTrue(MobCategory.AMBIENT.getMaxInstancesPerChunk() == 15, "ambient cap stays 15");
+            helper.succeed();
+        });
     }
 
     @GameTest(template = "empty")
