@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.bed;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.Level;
@@ -19,6 +20,10 @@ public final class BedRules {
 
     /** True when a bed must refuse here: the dimension does not let beds work. */
     public static boolean refuses(Level level) {
+        // Nightmare Mode: beds work in the Nether (NetherBedMixin, NetherSleepMixin)
+        if (level.dimension() == Level.NETHER && NightmareState.enabled()) {
+            return false;
+        }
         return !level.dimensionType().bedWorks();
     }
 
