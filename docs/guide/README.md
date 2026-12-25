@@ -2,7 +2,7 @@
 
 Better Than Catfish (mod id `btcf`) is a new, native re-make of Better Than Wolves for **Minecraft 1.20.1 on Forge**. It is not a port of the BTW CE jar and has no compatibility layer: ordinary 1.20.1 Forge mods run next to it. This guide is for people who already know BTW CE 3.1.1 and want to know what is the same, what changed and what is not there yet.
 
-Tags used everywhere: **(ran)** a test or command was run, **(read)** read from a file in this repo, **(inferred)** reasoning, **(unknown)** not checked. **Nobody has played this in a real client yet.** Every "done" below means a headless test passed (JUnit or GameTest), not that it looks or feels right.
+Tags used everywhere: **(ran)** a test or command was run, **(read)** read from a file in this repo, **(inferred)** reasoning, **(unknown)** not checked. **Only parts of it were played in a real client (two owner test builds).** Every "done" below means a headless test passed (JUnit or GameTest), not that it looks or feels right.
 
 | Page | What it covers |
 |---|---|
