@@ -20,12 +20,16 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.ForgeEventFactory;
@@ -68,6 +72,8 @@ public class CraftAndUseGameTests {
         h.assertTrue(star.equals(List.of(SoundEvents.AMBIENT_CAVE.get())), "a nether star in the grid moans: " + star.size());
         List<SoundEvent> forge = craft(p, new ItemStack(HeatRegistry.SOULFORGE.get().asItem()), new ItemStack(Items.IRON_INGOT));
         h.assertTrue(forge.equals(List.of(SoundEvents.ANVIL_LAND)), "the soulforge rings: " + forge.size());
+        List<SoundEvent> wet = craft(p, new ItemStack(BtcfItems.get("unfired_nether_brick")), new ItemStack(BtcfItems.get("nether_sludge")));
+        h.assertTrue(wet.equals(List.of(SoundEvents.SLIME_ATTACK)), "a wet nether brick squelches: " + wet.size());
         succeed(h, p);
     }
 
@@ -118,5 +124,40 @@ public class CraftAndUseGameTests {
     public static void bloodWoodLogsCannotBeFedToACampfire(GameTestHelper h) {
         h.assertTrue(!CampfireBlockEntity.canBeFedDirectly(new ItemStack(BtcfItems.get("blood_wood_log"))), "no blood wood log on the fire");
         h.succeed();
+    }
+
+    /** Draws the bow for 25 ticks and lets go, as holding and releasing right click does; returns the arrows that left. */
+    private static List<Arrow> shoot(GameTestHelper h, ServerPlayer p, ItemStack bow, ItemStack ammo) {
+        p.getInventory().clearContent();
+        p.getInventory().setItem(1, ammo);
+        p.setItemInHand(InteractionHand.MAIN_HAND, bow);
+        AABB near = new AABB(h.absolutePos(new BlockPos(3, 3, 3))).inflate(8);
+        h.getLevel().getEntitiesOfClass(Arrow.class, near).forEach(Entity::discard);
+        p.gameMode.useItem(p, h.getLevel(), p.getMainHandItem(), InteractionHand.MAIN_HAND);
+        for (int i = 0; i < 25; i++) p.doTick();
+        p.releaseUsingItem();
+        return h.getLevel().getEntitiesOfClass(Arrow.class, near);
+    }
+
+    @GameTest(template = "arena", batch = "rotten_bow", timeoutTicks = 100)
+    public static void rottedArrowsFlySlowBreakOnLandingAndSnapInACompositeBow(GameTestHelper h) {
+        for (int x = 0; x < 7; x++) for (int y = 1; y < 6; y++) h.setBlock(new BlockPos(x, y, 6), Blocks.STONE);
+        ServerPlayer p = join(h, new BlockPos(3, 1, 0));
+        ItemStack composite = new ItemStack(BtcfItems.get("composite_bow"));
+        List<Arrow> snapped = shoot(h, p, composite, new ItemStack(BtcfItems.get("rotten_arrow"), 3));
+        h.assertTrue(snapped.isEmpty(), "a composite bow only breaks it");
+        h.assertTrue(p.getInventory().getItem(1).getCount() == 2, "the arrow is gone all the same: " + p.getInventory().getItem(1));
+        List<Arrow> plain = shoot(h, p, new ItemStack(Items.BOW), new ItemStack(Items.ARROW));
+        h.assertTrue(plain.size() == 1, "a plain arrow flies");
+        double fast = plain.get(0).getDeltaMovement().length();
+        List<Arrow> rotten = shoot(h, p, new ItemStack(Items.BOW), new ItemStack(BtcfItems.get("rotten_arrow")));
+        h.assertTrue(rotten.size() == 1, "a rotted arrow flies from a short bow");
+        Arrow arrow = rotten.get(0);
+        h.assertTrue(arrow.getDeltaMovement().length() < fast * 0.75, "much slower: " + arrow.getDeltaMovement().length() + " to " + fast);
+        h.assertTrue(arrow.pickup == AbstractArrow.Pickup.DISALLOWED, "cannot be picked up");
+        h.succeedWhen(() -> {
+            h.assertTrue(arrow.isRemoved(), "it breaks up on the wall");
+            PathPlayers.leave(p);
+        });
     }
 }

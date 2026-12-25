@@ -143,4 +143,21 @@ public class BlockStateGameTests {
                 "wheat seeds are chicken food");
         h.succeed();
     }
+
+    /** Gears, hemp fibers and saw dust do nothing by themselves: what matters is that a recipe takes each of them. */
+    @GameTest(template = "empty", batch = "plain_ingredients")
+    public static void plainBtwIngredientsAreMadeAndUsed(GameTestHelper h) {
+        var recipes = h.getLevel().getServer().getRecipeManager().getRecipes();
+        var access = h.getLevel().registryAccess();
+        for (var item : List.of(io.github.neworangecatfish.btcf.power.PowerRegistry.GEAR,
+                io.github.neworangecatfish.btcf.power.PowerRegistry.HEMP_FIBERS, io.github.neworangecatfish.btcf.power.PowerRegistry.SAW_DUST)) {
+            String name = item.getId().getPath();
+            ItemStack stack = new ItemStack(item.get());
+            var used = recipes.stream().filter(r -> r.getIngredients().stream().anyMatch(i -> !i.isEmpty() && i.test(stack))).toList();
+            var made = recipes.stream().filter(r -> r.getResultItem(access).is(stack.getItem())).toList();
+            h.assertTrue(!made.isEmpty(), "a recipe makes " + name);
+            h.assertTrue(!used.isEmpty(), "a recipe uses " + name);
+        }
+        h.succeed();
+    }
 }
