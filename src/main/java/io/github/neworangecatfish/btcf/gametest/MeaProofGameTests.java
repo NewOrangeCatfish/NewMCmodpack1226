@@ -292,6 +292,7 @@ public class MeaProofGameTests {
             h.getLevel().setDayTime(7000L);
         }).thenIdle(3).thenExecute(() -> {
             int fastUses = villager.getOffers().get(0).getUses();
+            h.assertTrue(fastUses == 0, "Fast Villagers restock within the same day, uses " + fastUses);
             fast.set(false);
             h.getLevel().setDayTime(7100L);
         }).thenIdle(3).thenExecute(() -> {
@@ -803,6 +804,8 @@ public class MeaProofGameTests {
             mea(2);
             WitherBoss wither = EntityType.WITHER.create(h.getLevel());
             wither.moveTo(h.absoluteVec(Vec3.atBottomCenterOf(new BlockPos(1, 2, 1))));
+            // no goals: an idle stroll would add its own movement; the pull toward the target is in aiStep and stays
+            wither.setNoAi(true);
             h.getLevel().addFreshEntity(wither);
             var cow = h.spawnWithNoFreeWill(EntityType.COW, new BlockPos(1, 2, 1));
             double near = Math.sqrt(MeaRules.WITHER_STOP_DISTANCE_SQ) - 0.5;
