@@ -335,6 +335,23 @@ public class RecipeGameTests {
         return g;
     }
 
+    // 1.20 has its own iron nugget (from an ingot) next to BTW's (from iron ore chunks): both must work
+    @GameTest(template = "empty", batch = "btcf_iron_nuggets")
+    public static void bothIronNuggetsMakeAChisel(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var bt = BuiltInRegistries.ITEM.get(new ResourceLocation(BtcfInfo.MOD_ID, "iron_nugget"));
+        for (var nugget : new net.minecraft.world.item.Item[]{Items.IRON_NUGGET, bt}) {
+            var g = grid(new ItemStack(nugget), new ItemStack(nugget), ItemStack.EMPTY, new ItemStack(nugget), new ItemStack(nugget));
+            var out = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, g, level)
+                    .map(r -> r.assemble(g, level.registryAccess())).orElse(ItemStack.EMPTY);
+            helper.assertTrue(BuiltInRegistries.ITEM.getKey(out.getItem()).getPath().equals("iron_chisel"),
+                    "four " + nugget + " gave " + out);
+        }
+        helper.assertTrue(new ItemStack(bt).is(TagKey.create(Registries.ITEM, new ResourceLocation("forge", "nuggets/iron"))),
+                "BTW's iron nugget is in forge:nuggets/iron, so Create and Tinkers recipes take it");
+        helper.succeed();
+    }
+
     @SuppressWarnings({"unchecked", "rawtypes"})
     private static Recipe<?> roundTrip(Recipe<?> r) {
         RecipeSerializer ser = r.getSerializer();

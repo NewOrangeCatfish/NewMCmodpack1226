@@ -7,6 +7,8 @@ import io.github.neworangecatfish.btcf.core.mining.MiningSpeed;
 import io.github.neworangecatfish.btcf.difficulty.Modes;
 import io.github.neworangecatfish.btcf.endgame.NetherMisc;
 import io.github.neworangecatfish.btcf.item.ToolKinds;
+import io.github.neworangecatfish.btcf.item.ChiselItem;
+import io.github.neworangecatfish.btcf.registry.BtcfTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -42,7 +44,10 @@ public final class BtwMining {
         boolean rightTool = !held.isEmpty()
                 && (held.getDestroySpeed(state) != 1f || held.isCorrectToolForDrops(state)
                         // a Tinkers pickaxe below the block's tier reports hand speed; BTW still counts it as a pickaxe
-                        || ToolKinds.isPickaxe(held) && state.is(BlockTags.MINEABLE_WITH_PICKAXE))
+                        || ToolKinds.isPickaxe(held) && state.is(BlockTags.MINEABLE_WITH_PICKAXE)
+                        // BTW's iron chisel is made for wood and stone although its speed is 1, the hand's number
+                        || held.getItem() instanceof ChiselItem
+                                && (state.is(BtcfTags.MINEABLE_WITH_CHISEL) || state.is(BtcfTags.CHISEL_SPEEDS_UP)))
                 && !NetherMisc.tooSoftForNetherrack(held, state);
         float factor = MiningSpeed.factor(rightTool, ForgeHooks.isCorrectToolForDrops(state, player), mode.noToolHardness());
         if (rightTool && held.getItem() instanceof TieredItem tiered && tiered.getTier() == Tiers.STONE) {
