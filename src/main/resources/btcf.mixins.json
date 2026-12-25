@@ -83,7 +83,8 @@
     "EnderDragonCrystalMixin",
     "LadderClimbMixin",
     "NetherBedMixin",
-    "NetherSleepMixin"
+    "NetherSleepMixin",
+    "BlendedNoiseCancerMixin"
   ],
   "client": [
     "PotionParticlesMixin",
@@ -103,7 +104,9 @@
     "AdvancementTabMixin",
     "AdvancementWidgetMixin",
     "TimerMixin",
-    "ClientLevelSkyMixin"
+    "ClientLevelSkyMixin",
+    "LevelRendererSlimeRainMixin",
+    "WaterDropParticleSlimeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

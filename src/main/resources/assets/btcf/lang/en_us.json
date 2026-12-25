@@ -1,4 +1,12 @@
 {
+  "gui.btcf.cancer.singleplayer": "Skibidiplayer",
+  "gui.btcf.cancer.multiplayer": "Rizz your friends",
+  "gui.btcf.cancer.worldgen": "Cancer Gen: %s",
+  "gui.btcf.cancer.worldgen.tooltip": "Toggle Cancer Worldgen: corrupt every spot of the terrain on its own, not chunk by chunk",
+  "gui.btcf.cancer.squids": "Buff Squids",
+  "gui.btcf.cancer.squids.once": "You have buffed squids %s time.",
+  "gui.btcf.cancer.squids.times": "You have buffed squids %s times.",
+  "gui.btcf.cancer.squids.strength": "Squid strength multiplier: %sx",
   "advancements.btcf.automation.anger_pigmen_with_plants.description": "Anger a zombie pigman by planting Nether Groth or Blood Wood",
   "advancements.btcf.automation.anger_pigmen_with_plants.title": "It Stinks and They Don't Like It",
   "advancements.btcf.automation.convert_eyes_of_ender.description": "Trade Ender Pearls for Eyes of Ender",

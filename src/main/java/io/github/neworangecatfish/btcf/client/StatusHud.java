@@ -66,6 +66,11 @@ public final class StatusHud {
         return (modes & io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.DARK_STORMY_NIGHT) != 0;
     }
 
+    /** Whether the server's Slime Rain event is on, synced by the HUD packet. */
+    public static boolean slimeRainOn() {
+        return (modes & io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.SLIME_RAIN) != 0;
+    }
+
     public static void setModes(int mask) {
         modes = mask;
     }

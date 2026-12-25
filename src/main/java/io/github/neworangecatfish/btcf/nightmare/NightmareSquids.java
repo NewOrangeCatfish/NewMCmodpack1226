@@ -28,9 +28,9 @@ public final class NightmareSquids {
         return NightmareState.stage().progress();
     }
 
-    /** 1, or 2 with the challenge Buffed Squids. */
+    /** 1, or 2 with the challenge Buffed Squids; Cancer Mode's "Buff Squids" button adds 0.013 a press. */
     public static double bonus() {
-        return NightmareToggles.buffedSquids() ? 2.0 : 1.0;
+        return (NightmareToggles.buffedSquids() ? 2.0 : 1.0) * (NightmareToggles.cancer() ? CancerSession.squidStrength() : 1.0);
     }
 
     private static boolean on() {
