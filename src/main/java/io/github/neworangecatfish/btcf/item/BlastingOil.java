@@ -2,6 +2,9 @@ package io.github.neworangecatfish.btcf.item;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.registry.BtcfItems;
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -13,6 +16,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -68,6 +72,19 @@ public final class BlastingOil {
         return n;
     }
 
+    /**
+     * Players already killed here. The hurt() that raised the event sees no health left and calls die() again with the
+     * original damage, which would announce and count the death twice, so that second death is cancelled.
+     */
+    private static final Set<ServerPlayer> BLOWN_UP = Collections.newSetFromMap(new WeakHashMap<>());
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onSecondDeath(LivingDeathEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && !e.getSource().is(DAMAGE) && BLOWN_UP.remove(p)) {
+            e.setCanceled(true);
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onPlayerHurt(LivingHurtEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getAmount() <= 0.0F || p.fireImmune() || p.getAbilities().invulnerable
@@ -81,6 +98,7 @@ public final class BlastingOil {
         p.getCombatTracker().recordDamage(source, p.getHealth());
         p.setHealth(0.0F);
         p.die(source);
+        BLOWN_UP.add(p);
         p.level().explode(null, p.getX(), p.getY(), p.getZ(), power, Level.ExplosionInteraction.TNT);
     }
 }
