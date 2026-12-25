@@ -25,3 +25,6 @@ eula.txt
 # Python bytecode
 __pycache__/
 *.pyc
+
+# game and test logs
+logs/
