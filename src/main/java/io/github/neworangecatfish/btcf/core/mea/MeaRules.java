@@ -321,4 +321,17 @@ public final class MeaRules {
     public static boolean refusesToTrade(int reputation) {
         return reputation < REPUTATION_REFUSE_BELOW;
     }
+
+    /** Skeletons and witches walk at 0.375 instead of 0.25 (EntitySkeletonMixin / EntityWitchMixin moveSpeed). */
+    public static final double SKELETON_SPEED = 0.375D;
+    public static final double WITCH_SPEED = 0.375D;
+    /** Skeletons and witches hunt villagers they can see within 24 blocks. */
+    public static final double VILLAGER_HUNT_RANGE = 24.0D;
+    /** A creeper blows up from half its height, not from its feet. */
+    public static final double CREEPER_BLAST_HEIGHT = 0.5D;
+    /** The Wither stops closing in at 8 blocks (vanilla 3) and closes in two thirds as fast (EntityWitherMixin.keepFartherDistance). */
+    public static final double WITHER_STOP_DISTANCE_SQ = 64.0D;
+    public static final double WITHER_APPROACH_SCALE = 1.0D / 1.5D;
+    /** Ghast alpha of the M.E.A. texture (191 of 255). */
+    public static final float GHAST_ALPHA = 191.0F / 255.0F;
 }

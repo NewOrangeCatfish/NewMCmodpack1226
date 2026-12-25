@@ -40,6 +40,7 @@
     "MobSunBurnMixin",
     "CreeperMixin",
     "SwellGoalMixin",
+    "WitherKeepDistanceMixin",
     "SquidWaterMixin",
     "SensingAccessor",
     "SensingMixin",
@@ -62,6 +63,7 @@
   "client": [
     "PotionParticlesMixin",
     "MouseHandlerMixin",
+    "GhastTranslucentMixin",
     "CreativeModeInventoryScreenMixin",
     "InventoryScreenGuideMixin",
     "RecipeBookComponentAccessor",

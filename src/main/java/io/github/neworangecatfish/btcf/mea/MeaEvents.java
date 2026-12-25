@@ -99,12 +99,46 @@ public final class MeaEvents {
 
     /** After the first Nether portal a new overworld skeleton below Y 32 is replaced by a wither skeleton when the roll (0 to 3) is 0. */
     public static boolean swapDeepSkeleton(net.minecraft.world.entity.Entity entity, net.minecraft.server.level.ServerLevel level, int roll4) {
-        if (entity.getType() != net.minecraft.world.entity.EntityType.SKELETON || level.dimension() != net.minecraft.world.level.Level.OVERWORLD
+        if (entity.getPersistentData().getBoolean(NO_SWAP) || entity.getType() != net.minecraft.world.entity.EntityType.SKELETON || level.dimension() != net.minecraft.world.level.Level.OVERWORLD
                 || !MeaRules.lowSkeletonIsWither(MeaState.level(), entity.getY(), roll4)) {
             return false;
         }
         io.github.neworangecatfish.btcf.nightmare.NightmareMobs.replaceWithWitherSkeleton((Skeleton) entity, level);
         return true;
+    }
+
+    /** Marks a skeleton that must stay what it is (a sun-killed zombie gets up as a plain skeleton). */
+    private static final String NO_SWAP = "btcf_mea_no_swap";
+
+    /**
+     * A plain zombie that burns to death gets up as a skeleton with half its health, holding what the zombie held
+     * (ZombieEntityMixin.onKilledBySun). With Nightmare Mode on, its own sun rule runs instead.
+     */
+    @SubscribeEvent
+    public static void onZombieBurnsUp(net.minecraftforge.event.entity.living.LivingHurtEvent e) {
+        if (MeaState.enabled() && !io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()
+                && e.getEntity() instanceof net.minecraft.world.entity.monster.Zombie zombie
+                && zombie.getType() == net.minecraft.world.entity.EntityType.ZOMBIE
+                && zombie.level() instanceof net.minecraft.server.level.ServerLevel sl
+                && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.ON_FIRE) && zombie.getHealth() <= e.getAmount()) {
+            e.setCanceled(true);
+            burnToSkeleton(zombie, sl);
+        }
+    }
+
+    public static Skeleton burnToSkeleton(net.minecraft.world.entity.monster.Zombie zombie, net.minecraft.server.level.ServerLevel level) {
+        Skeleton skeleton = net.minecraft.world.entity.EntityType.SKELETON.create(level);
+        if (skeleton == null) {
+            return null;
+        }
+        skeleton.moveTo(zombie.getX(), zombie.getY(), zombie.getZ(), zombie.getYRot(), zombie.getXRot());
+        skeleton.getPersistentData().putBoolean(NO_SWAP, true);
+        level.addFreshEntity(skeleton);
+        // set after the join handler, which would otherwise hand it a weapon of its own
+        skeleton.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, zombie.getMainHandItem().copy());
+        skeleton.setHealth((float) Math.ceil(skeleton.getMaxHealth() / 2.0F));
+        zombie.discard();
+        return skeleton;
     }
 
     /** Each shot costs the skeleton's bow one use; a broken bow leaves the skeleton empty handed. */

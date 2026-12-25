@@ -32,6 +32,17 @@ public abstract class CreeperMixin {
         return io.github.neworangecatfish.btcf.nightmare.NightmareMobs.blastRadius((Creeper) (Object) this);
     }
 
+    /** M.E.A.: a creeper's blast starts at its middle, not at its feet. */
+    @ModifyArg(method = "explodeCreeper", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/level/Level;explode(Lnet/minecraft/world/entity/Entity;DDDFLnet/minecraft/world/level/Level$ExplosionInteraction;)Lnet/minecraft/world/level/Explosion;"),
+            index = 2)
+    private double btcf$meaBlastHeight(double y) {
+        if (!io.github.neworangecatfish.btcf.mea.MeaState.enabled()) {
+            return y;
+        }
+        return y + ((Creeper) (Object) this).getBbHeight() * io.github.neworangecatfish.btcf.core.mea.MeaRules.CREEPER_BLAST_HEIGHT;
+    }
+
     /** Nightmare creeper variants (Fire, Nitro, Obsidian, ...) blow up their own way instead of the vanilla blast. */
     @Inject(method = "explodeCreeper", at = @At("HEAD"), cancellable = true)
     private void btcf$variantBlast(CallbackInfo ci) {

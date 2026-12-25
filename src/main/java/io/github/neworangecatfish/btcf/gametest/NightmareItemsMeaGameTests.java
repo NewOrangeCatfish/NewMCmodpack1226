@@ -316,4 +316,47 @@ public class NightmareItemsMeaGameTests {
         }
         h.succeed();
     }
+
+    @GameTest(template = "empty", batch = "meaSunZombie")
+    public static void meaBurnedZombieGetsUpAsASkeleton(GameTestHelper h) {
+        var zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(h.getLevel());
+        BlockPos at = h.absolutePos(new BlockPos(2, 2, 2));
+        zombie.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        h.getLevel().addFreshEntity(zombie);
+        zombie.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SHOVEL));
+        io.github.neworangecatfish.btcf.mea.MeaState.forceEnabled(true);
+        NightmareState.forceEnabled(false);
+        try {
+            var e = new net.minecraftforge.event.entity.living.LivingHurtEvent(zombie, h.getLevel().damageSources().onFire(), 100.0F);
+            var before = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Skeleton.class, zombie.getBoundingBox().inflate(1.0));
+            io.github.neworangecatfish.btcf.mea.MeaEvents.onZombieBurnsUp(e);
+            h.assertTrue(e.isCanceled() && zombie.isRemoved(), "the zombie is replaced");
+            var after = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Skeleton.class, zombie.getBoundingBox().inflate(1.0));
+            after.removeAll(before);
+            h.assertTrue(after.size() == 1, "one skeleton gets up, got " + after.size());
+            var sk = after.get(0);
+            h.assertTrue(sk.getMainHandItem().is(Items.IRON_SHOVEL), "it holds the zombie's shovel");
+            h.assertTrue(sk.getHealth() == (float) Math.ceil(sk.getMaxHealth() / 2.0F), "half health, got " + sk.getHealth() + " of " + sk.getMaxHealth());
+            sk.discard();
+        } finally {
+            NightmareState.forceEnabled(null);
+            io.github.neworangecatfish.btcf.mea.MeaState.forceEnabled(null);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "meaRangedMobs")
+    public static void meaSkeletonsAndWitchesWalkFasterAndHuntVillagers(GameTestHelper h) {
+        var sk = net.minecraft.world.entity.EntityType.SKELETON.create(h.getLevel());
+        var witch = net.minecraft.world.entity.EntityType.WITCH.create(h.getLevel());
+        for (net.minecraft.world.entity.Mob mob : new net.minecraft.world.entity.Mob[] {sk, witch}) {
+            io.github.neworangecatfish.btcf.mea.MeaMobs.apply(mob, 0);
+            io.github.neworangecatfish.btcf.mea.MeaMobs.behaviours(mob);
+            double speed = mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).getBaseValue();
+            h.assertTrue(speed == 0.375, "walks at 0.375, got " + speed);
+            h.assertTrue(mob.targetSelector.getAvailableGoals().stream()
+                    .anyMatch(g -> g.getGoal() instanceof io.github.neworangecatfish.btcf.mea.MeaMobs.HuntVillagers), "hunts villagers");
+        }
+        h.succeed();
+    }
 }
