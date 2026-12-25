@@ -32,7 +32,7 @@ import net.minecraftforge.fml.common.Mod;
 
 /**
  * Nightmare Mode drops (numbers from Nightmare Mode 1.1.6 by elmi2305, MIT): blood orbs from mobs a player kills on a Blood
- * Moon, obsidian shards from the Obsidian Creeper.
+ * Moon, obsidian shards from the Obsidian Creeper, a soul from the Wither.
  */
 @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID)
 public final class NightmareDrops {
@@ -162,6 +162,15 @@ public final class NightmareDrops {
         }
     }
 
+    /** The Wither drops one Wither Soul however it dies (Nightmare Mode). */
+    @SubscribeEvent
+    public static void witherSoulDrop(LivingDropsEvent e) {
+        Entity mob = e.getEntity();
+        if (!mob.level().isClientSide && NightmareState.enabled() && mob.getType() == net.minecraft.world.entity.EntityType.WITHER) {
+            e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(), new ItemStack(NightmareItems.WITHER_SOUL.get())));
+        }
+    }
+
     @SubscribeEvent
     public static void onDrops(LivingDropsEvent e) {
         Entity mob = e.getEntity();
@@ -222,7 +231,9 @@ public final class NightmareDrops {
             return out;
         }
         boolean animal = NightmareState.eclipse() && EclipseEvents.animalHealthFactor(living) > 0;
-        if (!animal && !NightmareMobs.isEclipsed(living)) {
+        // the source asks the sky, not the mob: a Shadow Blaze, which never spawns eclipsed, drops its rod during an eclipse
+        boolean blazeUnderEclipse = mob instanceof Blaze && EclipseBeasts.eclipsed(living);
+        if (!animal && !blazeUnderEclipse && !NightmareMobs.isEclipsed(living)) {
             return out;
         }
         add(out, NightmareItems.DARKSUN_FRAGMENT.get(), darksunCount(r, looting));

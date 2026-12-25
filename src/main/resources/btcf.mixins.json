@@ -32,6 +32,7 @@
     "FireBlockMixin",
     "LavaFluidMixin",
     "FishingHookMixin",
+    "DesertPyramidTableMixin",
     "FortressSoulforgeMixin",
     "ThrownEggMixin",
     "ItemEntityMixin",

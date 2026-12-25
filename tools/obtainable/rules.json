@@ -204,6 +204,9 @@
     {"why": "eclipse drop of a spider", "mode": "nightmare", "gives": ["btcf:nm_spider_fangs"], "needs": ["entity:minecraft:spider", "dim:nether"]},
     {"why": "eclipse drop of a silverfish", "mode": "nightmare", "gives": ["btcf:nm_silver_lump"], "needs": ["entity:minecraft:silverfish", "dim:nether"]},
     {"why": "eclipse drop of a witch", "mode": "nightmare", "gives": ["btcf:nm_void_membrane"], "needs": ["entity:minecraft:witch", "dim:nether"]},
+    {"why": "eclipse drop of a water blaze or a shadow blaze (NightmareDrops)", "mode": "nightmare", "gives": ["btcf:nm_water_rod", "btcf:nm_shadow_rod"], "needs": ["entity:minecraft:blaze", "dim:nether"]},
+    {"why": "the Wither's soul (NightmareDrops)", "mode": "nightmare", "gives": ["btcf:nm_wither_soul"], "needs": ["stage:wither"]},
+    {"why": "BTW's desert temple holds an enchanting table (DesertPyramidTableMixin)", "gives": ["block:minecraft:enchanting_table"], "needs": []},
     {"why": "eclipse drop of a blaze", "mode": "nightmare", "gives": ["btcf:nm_hell_fire_rod"], "needs": ["entity:minecraft:blaze", "dim:nether"]},
     {"why": "eclipse drop of a ghast", "mode": "nightmare", "gives": ["btcf:nm_ghast_tentacle"], "needs": ["entity:minecraft:ghast", "dim:nether"]},
     {"why": "eclipse drop of a squid", "mode": "nightmare", "gives": ["btcf:nm_void_sack"], "needs": ["entity:minecraft:squid", "dim:nether"]},
@@ -262,6 +265,7 @@
 
   "expected": [
     {"items": "btcf:nm_.*", "mode": "plain", "why": "Nightmare Mode items, not meant to be had with it off"},
+    {"items": "btcf:nm_blood_(pickaxe|sword|axe|shovel|hoe)", "why": "owner decision: no crafting recipe, they belong to the Tinkers chain"},
     {"items": ".*_spawn_egg", "why": "spawn eggs are creative only"},
     {"items": "minecraft:(air|barrier|bedrock|light|debug_stick|jigsaw|knowledge_book|structure_block|structure_void|command_block|chain_command_block|repeating_command_block|command_block_minecart|spawner|end_portal_frame|petrified_oak_slab|player_head)", "why": "creative or technical items"},
     {"items": "btcf:(legacy_.*|.*_crop|.*_crop_top|flowering_carrot_crop|hemp_roots|placed_.*|unfired_.*_placed|uncooked_.*_block|.*_placed_stone|.*_chewed_log|.*_log_spike|work_stump|charred_stump|smoldering_log|finite_burning_torch|flaming_ladder|ash_cover_block|milk_fluid|chocolate_milk_fluid)", "why": "states a block takes in the world, not something a player holds"},
