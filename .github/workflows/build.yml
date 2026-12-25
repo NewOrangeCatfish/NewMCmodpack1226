@@ -1,0 +1,103 @@
+name: build
+
+# Builds the mod, runs JUnit and the Forge GameTest server headless, starts the client up to the title
+# screen, uploads the jar as a workflow artifact. No release, no publish, no secrets. Jars are never committed.
+on:
+  pull_request:
+  push:
+    branches: ['claude/**', dev, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to a thread branch or PR cancels the older run. Every dev and main commit gets its own group, because a
+# shared group would also drop the run that is still waiting.
+concurrency:
+  group: build-${{ github.event_name }}-${{ (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main') && github.sha || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      # ForgeGradle 7 needs JDK 8 and JDK 25 for its own tools; the mod itself targets Java 17.
+      # These are Ubuntu's own OpenJDK packages (apt checks their signatures). Not Adoptium/Temurin: its
+      # release accounts were compromised on 2026-12-24 and its API went offline. Gradle is told to use
+      # only these three, so it cannot pick up the Temurin JDKs preinstalled on the runner.
+      - name: Install JDK 8, 17 and 25 from the Ubuntu archive
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends openjdk-8-jdk-headless openjdk-17-jdk-headless openjdk-25-jdk-headless
+          mkdir -p ~/.gradle
+          {
+            echo "org.gradle.java.installations.auto-detect=false"
+            echo "org.gradle.java.installations.auto-download=false"
+            echo "org.gradle.java.installations.paths=/usr/lib/jvm/java-8-openjdk-amd64,/usr/lib/jvm/java-17-openjdk-amd64,/usr/lib/jvm/java-25-openjdk-amd64"
+          } >> ~/.gradle/gradle.properties
+          echo "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64" >> "$GITHUB_ENV"
+          echo "/usr/lib/jvm/java-17-openjdk-amd64/bin" >> "$GITHUB_PATH"
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Generated data and docs are up to date (the --check tools from CLAUDE.md)
+        run: |
+          python3 -I tools/audit_features.py --check
+          python3 -I tools/generate_recipes.py --check
+          python3 -I tools/gen_advancements.py --check
+          python3 -I tools/gen_nightmare_advancements.py --check
+
+      - name: Build and run JUnit tests
+        id: build
+        run: ./gradlew build --no-daemon
+
+      - name: Run GameTests headless (fails on 0 tests)
+        run: tools/run_gametests.sh
+
+      # GameTests only start a server, so client-only code (mixins, screens) can crash at startup and still pass.
+      # This puts the built jar in a production Forge client on a virtual display and waits for the title screen.
+      # No account and no EULA. It runs even when the GameTests failed, so one run reports both.
+      - name: Start the game client with the built jar, up to the title screen
+        id: boot
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 10
+        run: |
+          sudo apt-get install -y xvfb libgl1-mesa-dri
+          python3 -I tools/client_shots/boot_check.py
+
+      - name: Upload the client log
+        if: ${{ !cancelled() && steps.boot.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-boot-log
+          path: build/client-boot/game.log
+          if-no-files-found: warn
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            build/reports/tests
+            build/test-results
+            build/gametest.log
+          if-no-files-found: warn
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: btcf-jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-unobfuscated.jar
+          if-no-files-found: error

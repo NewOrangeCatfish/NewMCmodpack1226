@@ -1,0 +1,43 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "btcf:block/brick_column",
+  "side": "btcf:block/brick_column",
+  "top": "minecraft:block/bricks",
+  "bottom": "minecraft:block/bricks"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    16,
+    13
+   ],
+   "faces": {
+    "down": {
+     "texture": "#bottom"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    }
+   }
+  }
+ ]
+}

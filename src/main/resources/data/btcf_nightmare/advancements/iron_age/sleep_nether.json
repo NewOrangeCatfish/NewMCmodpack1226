@@ -1,0 +1,34 @@
+{
+  "parent": "btcf:iron_age/enter_nether",
+  "display": {
+    "icon": {
+      "item": "minecraft:red_bed"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.iron_age.sleep_nether.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.iron_age.sleep_nether.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_sleep_nether",
+        "requires": [
+          "btcf:iron_age/enter_nether"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

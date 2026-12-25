@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "half=bottom": {
+   "model": "btcf:block/stone_pedestal"
+  },
+  "half=top": {
+   "model": "btcf:block/stone_pedestal",
+   "x": 180
+  }
+ }
+}

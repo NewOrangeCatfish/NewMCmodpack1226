@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:getting_started/craft_wet_bricks",
+  "display": {
+    "icon": {
+      "item": "minecraft:brick"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.dry_bricks.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.dry_bricks.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "minecraft:brick"
+        ],
+        "requires": [
+          "btcf:getting_started/craft_wet_bricks"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

@@ -1,0 +1,76 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "front": "btcf:block/saw_front",
+  "back": "btcf:block/saw_back",
+  "side": "btcf:block/saw",
+  "blade": "btcf:block/saw_blade_powered",
+  "particle": "btcf:block/saw"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    4
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#front"
+    },
+    "south": {
+     "texture": "#back"
+    },
+    "east": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "up": {
+     "texture": "#side"
+    },
+    "down": {
+     "texture": "#side"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    7.9,
+    0
+   ],
+   "to": [
+    13,
+    8.1,
+    4
+   ],
+   "faces": {
+    "up": {
+     "texture": "#blade",
+     "uv": [
+      3,
+      0,
+      13,
+      4
+     ]
+    },
+    "down": {
+     "texture": "#blade",
+     "uv": [
+      3,
+      0,
+      13,
+      4
+     ]
+    }
+   }
+  }
+ ]
+}

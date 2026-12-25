@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 34,
+ "inputs": [
+  {
+   "item": "btcf:stone_brick_piece",
+   "count": 4
+  }
+ ],
+ "output_block": "btcf:loose_stone_brick",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

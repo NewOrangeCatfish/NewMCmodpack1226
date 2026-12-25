@@ -1,0 +1,115 @@
+{
+ "order": [
+  "getting_started",
+  "iron_age",
+  "automation",
+  "end_game",
+  "extras"
+ ],
+ "links": {
+  "btcf:automation/convert_soulforge": [
+   "btcf:automation/find_dormant_soulforge",
+   "btcf:automation/traded_with_librarian"
+  ],
+  "btcf:automation/get_infused_skull": [
+   "btcf:automation/get_runed_skull"
+  ],
+  "btcf:automation/max_level_librarian": [
+   "btcf:automation/convert_soulforge"
+  ],
+  "btcf:getting_started/cook_food": [
+   "btcf:getting_started/craft_pointy_stick"
+  ],
+  "btcf:getting_started/craft_basket": [
+   "btcf:getting_started/grind_hemp_fibers"
+  ],
+  "btcf:getting_started/craft_bedroll": [
+   "btcf:getting_started/craft_wool_knit"
+  ],
+  "btcf:getting_started/craft_gear": [
+   "btcf:getting_started/make_work_stump"
+  ],
+  "btcf:getting_started/grind_hemp_fibers": [
+   "btcf:getting_started/craft_millstone"
+  ],
+  "btcf:getting_started/harvest_hemp": [
+   "btcf:getting_started/craft_millstone"
+  ],
+  "btcf:getting_started/smelt_iron": [
+   "btcf:getting_started/mine_iron_ore"
+  ],
+  "btcf:iron_age/craft_crucible": [
+   "btcf:iron_age/spin_pottery"
+  ],
+  "btcf:iron_age/craft_diamond_ingot": [
+   "btcf:iron_age/find_creeper_oysters",
+   "btcf:iron_age/iron_age"
+  ],
+  "btcf:iron_age/craft_hibachi": [
+   "btcf:iron_age/make_hellfire_dust"
+  ],
+  "btcf:iron_age/craft_planter": [
+   "btcf:iron_age/spin_pottery"
+  ],
+  "btcf:iron_age/craft_saw": [
+   "btcf:iron_age/craft_tanned_leather"
+  ],
+  "btcf:iron_age/craft_tanned_leather": [
+   "btcf:iron_age/find_dung"
+  ],
+  "btcf:iron_age/craft_urn": [
+   "btcf:iron_age/spin_pottery"
+  ],
+  "btcf:iron_age/make_hellfire_dust": [
+   "btcf:iron_age/enter_nether"
+  ],
+  "btcf:iron_age/stoke_fire": [
+   "btcf:iron_age/craft_hibachi"
+  ],
+  "btcf_nightmare:automation/steel_battleaxe": [
+   "btcf_nightmare:automation/steel_sword"
+  ],
+  "btcf_nightmare:automation/steel_mattock": [
+   "btcf_nightmare:automation/steel_pickaxe"
+  ],
+  "btcf_nightmare:end_game/beacon_all": [
+   "btcf_nightmare:end_game/beacon_diamond",
+   "btcf_nightmare:end_game/beacon_dung",
+   "btcf_nightmare:end_game/beacon_emerald",
+   "btcf_nightmare:end_game/beacon_ender_block",
+   "btcf_nightmare:end_game/beacon_glass",
+   "btcf_nightmare:end_game/beacon_glowstone",
+   "btcf_nightmare:end_game/beacon_gold",
+   "btcf_nightmare:end_game/beacon_hellfire",
+   "btcf_nightmare:end_game/beacon_iron",
+   "btcf_nightmare:end_game/beacon_lapis",
+   "btcf_nightmare:end_game/beacon_spider"
+  ],
+  "btcf_nightmare:end_game/eclipse_bow": [
+   "btcf_nightmare:end_game/magic_arrow"
+  ],
+  "btcf_nightmare:end_game/eclipse_witch": [
+   "btcf_nightmare:end_game/eclipse_enderman",
+   "btcf_nightmare:end_game/eclipse_ghast",
+   "btcf_nightmare:end_game/eclipse_shadow_zombie"
+  ],
+  "btcf_nightmare:end_game/kill_bloodwither": [
+   "btcf_nightmare:end_game/nightmare_merchant_level_4"
+  ],
+  "btcf_nightmare:end_game/nightmare_merchant": [
+   "btcf:end_game/killed_dragon"
+  ],
+  "btcf_nightmare:end_game/nightmare_merchant_level_5": [
+   "btcf_nightmare:end_game/kill_bloodwither"
+  ],
+  "btcf_nightmare:end_game/rifle_rpg": [
+   "btcf_nightmare:end_game/nightmare_merchant_level_5"
+  ],
+  "btcf_nightmare:getting_started/cook_squid": [
+   "btcf_nightmare:getting_started/kill_squid"
+  ],
+  "btcf_techtree:mekanism/elite_tier_installer": [
+   "btcf:automation/enter_end"
+  ]
+ }
+}

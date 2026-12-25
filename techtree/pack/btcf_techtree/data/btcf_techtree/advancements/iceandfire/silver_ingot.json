@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "parent": "btcf_techtree:iceandfire/bestiary",
+ "display": {
+  "icon": {
+   "item": "iceandfire:silver_ingot"
+  },
+  "title": {
+   "text": "Silver"
+  },
+  "description": {
+   "text": "Smelt a silver ingot."
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "iceandfire:silver_ingot"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

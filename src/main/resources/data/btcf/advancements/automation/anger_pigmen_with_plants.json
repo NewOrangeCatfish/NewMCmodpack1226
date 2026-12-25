@@ -1,0 +1,34 @@
+{
+  "parent": "btcf:automation/craft_nether_plant",
+  "display": {
+    "icon": {
+      "item": "minecraft:golden_sword"
+    },
+    "title": {
+      "translate": "advancements.btcf.automation.anger_pigmen_with_plants.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.automation.anger_pigmen_with_plants.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "anger_pigmen_with_plants",
+        "requires": [
+          "btcf:automation/craft_nether_plant"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

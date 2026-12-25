@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "X X",
+  "X X"
+ ],
+ "key": {
+  "X": {
+   "item": "btcf:diamond_ingot"
+  }
+ },
+ "result": {
+  "item": "minecraft:diamond_boots"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:diamond_ingot"
+  }
+ ]
+}

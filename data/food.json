@@ -1,0 +1,1059 @@
+{
+ "_meta": {
+  "generated_by": "tools/extract_food.py",
+  "source": "BTW CE 3.1.1 (CC BY 4.0): FoodItem, HungerManager, CakeBlock, Item.<clinit> patches; btw.item.*",
+  "evidence": "(read) decompiled bytecode and source, no game run"
+ },
+ "scale": {
+  "max_food": 60,
+  "points_per_vanilla_shank": 3,
+  "rule": "FoodItem.getHungerRestored returns hunger_healed * 3; classes MushroomItem, CocoaBeanItem, SeedFoodItem and HighResolutionFoodItem return hunger_healed unchanged (already points)",
+  "excess_rule": "HungerManager.add: food = min(food + gain, 60); excess = gain - actual gain; saturation = min(saturation + excess * itemSaturation / 3, 20)",
+  "eat_ticks": 32,
+  "can_eat": "no while the Hunger effect is active; otherwise food below 60 or always_edible",
+  "can_drink": "not while the Hunger effect is active"
+ },
+ "raw_point_classes": [
+  "MushroomItem",
+  "CocoaBeanItem",
+  "SeedFoodItem",
+  "HighResolutionFoodItem"
+ ],
+ "cake": {
+  "always_edible": true,
+  "points": 4,
+  "saturation": 4.0,
+  "slices": 6,
+  "source": "CakeBlock.eatCakeSliceLocal (patch), FoodValues.CAKE_SLICE_* are 4 and 1.0 but unused (read)"
+ },
+ "btw_items": [
+  {
+   "btw_name": "rawWolfChop",
+   "id": "btcf:raw_wolf_chop",
+   "class": "RawWolfChopItem",
+   "hunger_healed": 4,
+   "points": 12,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "zombies_consume": true,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "btw_name": "cookedWolfChop",
+   "id": "btcf:cooked_wolf_chop",
+   "class": "CookedWolfChopItem",
+   "hunger_healed": 5,
+   "points": 15,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "donut",
+   "id": "btcf:donut",
+   "class": "FoodItem",
+   "hunger_healed": 1,
+   "points": 3,
+   "points_scale": "x3",
+   "saturation": 0.5,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": true,
+   "effects": []
+  },
+  {
+   "btw_name": "foulFood",
+   "id": "btcf:foul_food",
+   "class": "FoulFoodItem",
+   "hunger_healed": 1,
+   "points": 3,
+   "points_scale": "x3",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.8
+    }
+   ]
+  },
+  {
+   "btw_name": "hardBoiledEgg",
+   "id": "btcf:hard_boiled_egg",
+   "class": "HardBoiledEggItem",
+   "hunger_healed": 3,
+   "points": 9,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "kibble",
+   "id": "btcf:kibble",
+   "class": "FoodItem",
+   "hunger_healed": 3,
+   "points": 9,
+   "points_scale": "x3",
+   "saturation": 0.0,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "btw_name": "rawEgg",
+   "id": "btcf:raw_egg",
+   "class": "FoodItem",
+   "hunger_healed": 2,
+   "points": 6,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "btw_name": "friedEgg",
+   "id": "btcf:fried_egg",
+   "class": "FoodItem",
+   "hunger_healed": 3,
+   "points": 9,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "boiledPotato",
+   "id": "btcf:boiled_potato",
+   "class": "FoodItem",
+   "hunger_healed": 2,
+   "points": 6,
+   "points_scale": "x3",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "rawMutton",
+   "id": "btcf:raw_mutton",
+   "class": "FoodItem",
+   "hunger_healed": 3,
+   "points": 9,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": true,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "btw_name": "cookedMutton",
+   "id": "btcf:cooked_mutton",
+   "class": "FoodItem",
+   "hunger_healed": 4,
+   "points": 12,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "cookedCarrot",
+   "id": "btcf:cooked_carrot",
+   "class": "FoodItem",
+   "hunger_healed": 2,
+   "points": 6,
+   "points_scale": "x3",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "tastySandwich",
+   "id": "btcf:tasty_sandwich",
+   "class": "FoodItem",
+   "hunger_healed": 6,
+   "points": 18,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "steakAndPotatoes",
+   "id": "btcf:steak_and_potatoes",
+   "class": "FoodItem",
+   "hunger_healed": 6,
+   "points": 18,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "hamAndEggs",
+   "id": "btcf:ham_and_eggs",
+   "class": "FoodItem",
+   "hunger_healed": 6,
+   "points": 18,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "steakDinner",
+   "id": "btcf:steak_dinner",
+   "class": "FoodItem",
+   "hunger_healed": 8,
+   "points": 24,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "porkDinner",
+   "id": "btcf:pork_dinner",
+   "class": "FoodItem",
+   "hunger_healed": 8,
+   "points": 24,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "wolfDinner",
+   "id": "btcf:wolf_dinner",
+   "class": "FoodItem",
+   "hunger_healed": 8,
+   "points": 24,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "rawKebab",
+   "id": "btcf:raw_kebab",
+   "class": "FoodItem",
+   "hunger_healed": 6,
+   "points": 18,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "btw_name": "cookedKebab",
+   "id": "btcf:cooked_kebab",
+   "class": "FoodItem",
+   "hunger_healed": 8,
+   "points": 24,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "chickenSoup",
+   "id": "btcf:chicken_soup",
+   "class": "SoupItem",
+   "hunger_healed": 8,
+   "points": 24,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "chowder",
+   "id": "btcf:chowder",
+   "class": "SoupItem",
+   "hunger_healed": 4,
+   "points": 12,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "heartyStew",
+   "id": "btcf:hearty_stew",
+   "class": "SoupItem",
+   "hunger_healed": 10,
+   "points": 30,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "redMushroom",
+   "id": "btcf:red_mushroom",
+   "class": "MushroomItem",
+   "hunger_healed": 1,
+   "points": 1,
+   "points_scale": "raw (class overrides getHungerRestored)",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "poison",
+     "seconds": 5,
+     "amplifier": 0,
+     "chance": 1.0
+    }
+   ]
+  },
+  {
+   "btw_name": "brownMushroom",
+   "id": "btcf:brown_mushroom",
+   "class": "MushroomItem",
+   "hunger_healed": 1,
+   "points": 1,
+   "points_scale": "raw (class overrides getHungerRestored)",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "rawMysteryMeat",
+   "id": "btcf:raw_mystery_meat",
+   "class": "RawMysteryMeatItem",
+   "hunger_healed": 4,
+   "points": 12,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": true,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "btw_name": "cookedMysteryMeat",
+   "id": "btcf:cooked_mystery_meat",
+   "class": "CookedMysteryMeatItem",
+   "hunger_healed": 5,
+   "points": 15,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "rawCheval",
+   "id": "btcf:raw_cheval",
+   "class": "FoodItem",
+   "hunger_healed": 4,
+   "points": 12,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": true,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "btw_name": "cookedCheval",
+   "id": "btcf:cooked_cheval",
+   "class": "FoodItem",
+   "hunger_healed": 5,
+   "points": 15,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": true,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "rawMushroomOmelet",
+   "id": "btcf:raw_mushroom_omelet",
+   "class": "FoodItem",
+   "hunger_healed": 3,
+   "points": 9,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "btw_name": "cookedMushroomOmelet",
+   "id": "btcf:cooked_mushroom_omelet",
+   "class": "FoodItem",
+   "hunger_healed": 4,
+   "points": 12,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "rawScrambledEggs",
+   "id": "btcf:raw_scrambled_eggs",
+   "class": "FoodItem",
+   "hunger_healed": 3,
+   "points": 9,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "btw_name": "cookedScrambledEggs",
+   "id": "btcf:cooked_scrambled_eggs",
+   "class": "FoodItem",
+   "hunger_healed": 4,
+   "points": 12,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "creeperOysters",
+   "id": "btcf:creeper_oysters",
+   "class": "CreeperOysterItem",
+   "hunger_healed": 2,
+   "points": 6,
+   "points_scale": "x3",
+   "saturation": 0.8,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "poison",
+     "seconds": 5,
+     "amplifier": 0,
+     "chance": 1.0
+    }
+   ]
+  },
+  {
+   "btw_name": "batWing",
+   "id": "btcf:bat_wing",
+   "class": "FoodItem",
+   "hunger_healed": 1,
+   "points": 3,
+   "points_scale": "x3",
+   "saturation": 0.8,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "btw_name": "cocoaBeans",
+   "id": "btcf:cocoa_beans",
+   "class": "CocoaBeanItem",
+   "hunger_healed": 1,
+   "points": 1,
+   "points_scale": "raw (class overrides getHungerRestored)",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "chocolate",
+   "id": "btcf:chocolate",
+   "class": "FoodItem",
+   "hunger_healed": 2,
+   "points": 6,
+   "points_scale": "x3",
+   "saturation": 0.5,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": true,
+   "effects": []
+  },
+  {
+   "btw_name": "rawLiver",
+   "id": "btcf:raw_liver",
+   "class": "FoodItem",
+   "hunger_healed": 5,
+   "points": 15,
+   "points_scale": "x3",
+   "saturation": 0.5,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "btw_name": "cookedLiver",
+   "id": "btcf:cooked_liver",
+   "class": "FoodItem",
+   "hunger_healed": 6,
+   "points": 18,
+   "points_scale": "x3",
+   "saturation": 0.5,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "curedMeat",
+   "id": "btcf:cured_meat",
+   "class": "CuredFoodItem",
+   "hunger_healed": 3,
+   "points": 9,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "burnedMeat",
+   "id": "btcf:burned_meat",
+   "class": "FoodItem",
+   "hunger_healed": 2,
+   "points": 6,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "carrot",
+   "id": "btcf:carrot",
+   "class": "SeedFoodItem",
+   "hunger_healed": 3,
+   "points": 3,
+   "points_scale": "raw (class overrides getHungerRestored)",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "btw_name": "mashedMelon",
+   "id": "btcf:mashed_melon",
+   "class": "HighResolutionFoodItem",
+   "hunger_healed": 2,
+   "points": 2,
+   "points_scale": "raw (class overrides getHungerRestored)",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "zombies_consume": false,
+   "always_edible": false,
+   "effects": []
+  }
+ ],
+ "vanilla_overrides": [
+  {
+   "id": "minecraft:apple",
+   "btw_texture": "apple",
+   "java": "FoodItem",
+   "hunger_healed": 1,
+   "points": 3,
+   "points_scale": "x3",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "id": "minecraft:mushroom_stew",
+   "btw_texture": "mushroom_stew",
+   "java": "MushroomSoupItem",
+   "hunger_healed": 3,
+   "points": 9,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "id": "minecraft:bread",
+   "btw_texture": "bread",
+   "java": "FoodItem",
+   "hunger_healed": 3,
+   "points": 9,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "id": "minecraft:porkchop",
+   "btw_texture": "porkchop_raw",
+   "java": "FoodItem",
+   "hunger_healed": 4,
+   "points": 12,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "minecraft:cooked_porkchop",
+   "btw_texture": "porkchop_cooked",
+   "java": "FoodItem",
+   "hunger_healed": 5,
+   "points": 15,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "id": "minecraft:golden_apple",
+   "btw_texture": "apple_golden",
+   "java": "FoodItem",
+   "hunger_healed": 1,
+   "points": 3,
+   "points_scale": "x3",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "always_edible": true,
+   "effects": [
+    {
+     "effect": "regeneration",
+     "seconds": 5,
+     "amplifier": 0,
+     "chance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "minecraft:cod",
+   "btw_texture": "fish_raw",
+   "java": "FoodItem",
+   "hunger_healed": 3,
+   "points": 9,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "minecraft:salmon",
+   "btw_texture": "fish_raw",
+   "java": "FoodItem",
+   "hunger_healed": 3,
+   "points": 9,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "minecraft:cooked_cod",
+   "btw_texture": "fish_cooked",
+   "java": "FoodItem",
+   "hunger_healed": 4,
+   "points": 12,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "id": "minecraft:cooked_salmon",
+   "btw_texture": "fish_cooked",
+   "java": "FoodItem",
+   "hunger_healed": 4,
+   "points": 12,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "id": "minecraft:cookie",
+   "btw_texture": "cookie",
+   "java": "FoodItem",
+   "hunger_healed": 1,
+   "points": 3,
+   "points_scale": "x3",
+   "saturation": 1.0,
+   "wolf_meat": false,
+   "always_edible": true,
+   "effects": []
+  },
+  {
+   "id": "minecraft:melon_slice",
+   "btw_texture": "melon",
+   "java": "HighResolutionFoodItem",
+   "hunger_healed": 2,
+   "points": 2,
+   "points_scale": "raw",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "id": "minecraft:pumpkin_seeds",
+   "btw_texture": "seeds_pumpkin",
+   "java": "SeedFoodItem",
+   "hunger_healed": 1,
+   "points": 1,
+   "points_scale": "raw",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "id": "minecraft:beef",
+   "btw_texture": "beef_raw",
+   "java": "FoodItem",
+   "hunger_healed": 4,
+   "points": 12,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "minecraft:cooked_beef",
+   "btw_texture": "beef_cooked",
+   "java": "FoodItem",
+   "hunger_healed": 5,
+   "points": 15,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "id": "minecraft:chicken",
+   "btw_texture": "chicken_raw",
+   "java": "FoodItem",
+   "hunger_healed": 3,
+   "points": 9,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "minecraft:cooked_chicken",
+   "btw_texture": "chicken_cooked",
+   "java": "FoodItem",
+   "hunger_healed": 4,
+   "points": 12,
+   "points_scale": "x3",
+   "saturation": 0.25,
+   "wolf_meat": true,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "id": "minecraft:rotten_flesh",
+   "btw_texture": "rotten_flesh",
+   "java": "RottenFleshItem",
+   "hunger_healed": 3,
+   "points": 9,
+   "points_scale": "x3",
+   "saturation": 0.0,
+   "wolf_meat": true,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "hunger",
+     "seconds": 60,
+     "amplifier": 0,
+     "chance": 0.8
+    }
+   ]
+  },
+  {
+   "id": "minecraft:spider_eye",
+   "btw_texture": "spider_eye",
+   "java": "FoodItem",
+   "hunger_healed": 2,
+   "points": 6,
+   "points_scale": "x3",
+   "saturation": 0.8,
+   "wolf_meat": false,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "poison",
+     "seconds": 5,
+     "amplifier": 0,
+     "chance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "minecraft:carrot",
+   "btw_texture": "carrot",
+   "java": "SeedFoodItem",
+   "hunger_healed": 3,
+   "points": 3,
+   "points_scale": "raw",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "id": "minecraft:potato",
+   "btw_texture": "potato",
+   "java": "SeedFoodItem",
+   "hunger_healed": 3,
+   "points": 3,
+   "points_scale": "raw",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "id": "minecraft:baked_potato",
+   "btw_texture": "potato_baked",
+   "java": "FoodItem",
+   "hunger_healed": 2,
+   "points": 6,
+   "points_scale": "x3",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "id": "minecraft:poisonous_potato",
+   "btw_texture": "potato_poisonous",
+   "java": "FoodItem",
+   "hunger_healed": 1,
+   "points": 3,
+   "points_scale": "x3",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "always_edible": false,
+   "effects": [
+    {
+     "effect": "poison",
+     "seconds": 5,
+     "amplifier": 0,
+     "chance": 0.6
+    }
+   ]
+  },
+  {
+   "id": "minecraft:golden_carrot",
+   "btw_texture": "carrot_golden",
+   "java": "FoodItem",
+   "hunger_healed": 1,
+   "points": 3,
+   "points_scale": "x3",
+   "saturation": 0.0,
+   "wolf_meat": false,
+   "always_edible": false,
+   "effects": []
+  },
+  {
+   "id": "minecraft:pumpkin_pie",
+   "btw_texture": "pumpkin_pie",
+   "java": "FoodItem",
+   "hunger_healed": 2,
+   "points": 6,
+   "points_scale": "x3",
+   "saturation": 2.5,
+   "wolf_meat": false,
+   "always_edible": true,
+   "effects": []
+  }
+ ],
+ "vanilla_foods_not_mapped": [],
+ "fallback": "every other food (other mods, 1.20.1-only vanilla foods): nutrition x 3 points, vanilla saturation modifier, vanilla effects",
+ "note": "skull, potion, bucket of milk and other non-food items are not in the table",
+ "addon_items": [
+  {"id": "btcf:nm_dung_apple", "source": "Nightmare Mode 1.1.6 (MIT)", "hunger_healed": 2, "points": 6, "points_scale": "x3", "saturation": 0.25, "wolf_meat": false, "always_edible": false, "effects": [{"effect": "poison", "seconds": 1, "amplifier": 128, "chance": 1.0}]}
+ ]
+}

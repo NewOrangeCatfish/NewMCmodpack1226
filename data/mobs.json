@@ -1,0 +1,4542 @@
+{
+ "_meta": {
+  "what": "Mob stats, drops, AI goals and spawn lists for BTW CE 3.1.1: BTW's own mobs and the vanilla mobs BTW changes",
+  "license": "Facts extracted from BTW Community Edition 3.1.1 (CC BY 4.0), own format",
+  "extractor": "tools/extract_mobs_data.py (+ tools/extract_mobs_patch_decompile.py, tools/mobs_notes.json for the words)",
+  "how_to_read": {
+   "attributes_set": "attribute base values written by this class's attribute method. 'registered' = the attribute is created on the entity here. Values with a letter (0.8F) are Java float literals; expressions name a difficulty parameter.",
+   "attributes_effective": "(inferred) base values merged from the root class down to the mob, using only classes BTW changed. Missing attributes fall back to vanilla defaults, see systems.attribute_defaults.",
+   "goals / target_goals": "AI goals in registration order: lower priority number runs first. Goal names are Legacy Fabric Yarn 1.6.4 class names. 'only_if' = registered only when that condition holds. Empty means BTW did not change this class's constructor, so the vanilla list applies (unknown content).",
+   "drops": "automatically extracted item references of the drop methods (item names are BTW names or Yarn constant names). The meaning, counts and conditions are in drop_rules_in_words.",
+   "scroll_drop": "chance 1 in N of an arcane scroll of the named enchantment, read from checkForScrollDrop",
+   "size": "hitbox width and height set in the constructor, when BTW sets it",
+   "difficulty_params": "difficulty parameter classes this mob reads. Values are E7's job."
+  },
+  "evidence": "(read) unless marked. Vanilla methods read through the BTW ASM-delta patch (output-server-release.patch), only added or changed methods exist there; anything else about vanilla mobs is (unknown)."
+ },
+ "systems": {
+  "animal_hunger": {
+   "applies_to": [
+    "ChickenEntity",
+    "CowEntity",
+    "PigEntity",
+    "SheepEntity",
+    "HorseBaseEntity",
+    "WolfEntity",
+    "OcelotEntity",
+    "MooshroomEntity"
+   ],
+   "rules": [
+    "Animals carry a hunger level (0 fully fed, 1 famished, 2 or more starving) and a hunger countdown. The countdown drops 1 per tick, or 2 per tick when the animal is a baby. When it reaches 0 the level goes up by one and the countdown resets. (read: AnimalEntity.updateHungerState)",
+    "One food period is 24000 ticks (FULL_HUNGER_COUNT). Eating adds food value to the countdown; once the countdown passes 25500 and the level is above 0, the level drops by one and 24000 is subtracted. (read: AnimalEntity.addToHungerCount, LEVEL_UP_HUNGER_COUNT)",
+    "Food value of an item = the item's herbivore food value x the species multiplier (2 for the base class). (read: getItemFoodValue, getFoodValueMultiplier)",
+    "A hungry-enough animal (not fully fed, or countdown at or below 24000) eats loose food items near it. (read: isHungryEnoughToEatLooseFood)",
+    "Healing: while not starving-too-hungry to heal, the animal regains 1 health every 24000 ticks (healing countdown). (read: updateHealing, MAX_HEALING_COUNT)",
+    "Starving animals move slower (starving and famished speed modifiers with fixed UUIDs). If the difficulty parameter ShouldAnimalsStarveToDeath is on and the countdown hits 0 while already starving, the animal takes starvation damage 1.0. (read)",
+    "Animals graze (eat grass or other blocks) to refill hunger; grazing takes 40 ticks by default and species override the block rules. (read: getGrazeDuration; per-species block rules not decoded) (unknown for details)",
+    "Drops scale with hunger: famished animals drop half the usual count, starving animals drop no meat or hides. Animals riding a squid head ('head-crabbed') drop no meat. (read: dropLoot of pig, cow, chicken, sheep, horse)"
+   ]
+  },
+  "cooked_meat_rule": "Burning animals drop cooked meat when the difficulty parameter ShouldBurningAnimalsDropCookedMeat is on, otherwise 'burnedMeat'. Applies to pig, cow, chicken, sheep, wolf, villager, horse. (read)",
+  "arcane_scroll_drops": "Every mob with a scroll_drop entry has a 1 in N chance per kill of dropping an arcane scroll of one fixed enchantment, N and the enchantment are listed per mob (read: checkForScrollDrop). Chance per kill (not per tick) is (inferred) from the call site name; the call site was not traced.",
+  "head_drops": "Creeper, skeleton (normal and wither), zombie have a dropHead method that drops a mob head (skull item, meta 4 creeper, 0 skeleton, 1 wither skeleton, 2 zombie). Zombie pigmen override it to drop nothing. When it is called is decided in LivingEntity.checkForHeadDrop (recently-on-chopping-block rule, see docs/vanilla-changes/mobs.md); not traced here. (read for item and meta; unknown for the trigger)",
+  "attribute_defaults": "When BTW does not set a value, these vanilla 1.6.4 defaults apply: max health 20, movement speed 0.7, knockback resistance 0, attack damage 2, follow range 32 (MobEntity sets 16 in BTW). Also BTW adds three attributes to every living entity: armor, armorWeight, hungerCost. (inferred for the defaults, read for BTW's registrations)",
+  "difficulty_parameters": "BTW reads many tunables through getDifficultyParameter(<Name>.class); the parameter names each mob uses are listed under difficulty_params. Their values per difficulty belong to E7 (data/player-systems.json). (read for names, unknown for values)"
+ },
+ "entity_registry": [
+  {
+   "name": "Item",
+   "id": 1,
+   "class": "ItemEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "XPOrb",
+   "id": 2,
+   "class": "ExperienceOrbEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "LeashKnot",
+   "id": 8,
+   "class": "LeashKnotEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "Painting",
+   "id": 9,
+   "class": "PaintingEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "Arrow",
+   "id": 10,
+   "class": "AbstractArrowEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "Snowball",
+   "id": 11,
+   "class": "SnowballEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "Fireball",
+   "id": 12,
+   "class": "FireballEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "SmallFireball",
+   "id": 13,
+   "class": "SmallFireballEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "ThrownEnderpearl",
+   "id": 14,
+   "class": "EnderPearlEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "EyeOfEnderSignal",
+   "id": 15,
+   "class": "EyeOfEnderEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "ThrownPotion",
+   "id": 16,
+   "class": "PotionEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "ThrownExpBottle",
+   "id": 17,
+   "class": "ExperienceBottleEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "ItemFrame",
+   "id": 18,
+   "class": "ItemFrameEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "WitherSkull",
+   "id": 19,
+   "class": "WitherSkullEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "PrimedTnt",
+   "id": 20,
+   "class": "TntEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "FallingSand",
+   "id": 21,
+   "class": "FallingBlockEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "FireworksRocketEntity",
+   "id": 22,
+   "class": "FireworkRocketEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "Boat",
+   "id": 41,
+   "class": "BoatEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "MinecartRideable",
+   "id": 42,
+   "class": "MinecartEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "MinecartChest",
+   "id": 43,
+   "class": "ChestMinecartEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "MinecartFurnace",
+   "id": 44,
+   "class": "FurnaceMinecartEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "MinecartTNT",
+   "id": 45,
+   "class": "TntMinecartEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "MinecartHopper",
+   "id": 46,
+   "class": "HopperMinecartEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "MinecartSpawner",
+   "id": 47,
+   "class": "SpawnerMinecartEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "Mob",
+   "id": 48,
+   "class": "MobEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "Monster",
+   "id": 49,
+   "class": "HostileEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "Creeper",
+   "id": 50,
+   "class": "CreeperEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    894731,
+    0
+   ]
+  },
+  {
+   "name": "Skeleton",
+   "id": 51,
+   "class": "SkeletonEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    12698049,
+    4802889
+   ]
+  },
+  {
+   "name": "Spider",
+   "id": 52,
+   "class": "SpiderEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    3419431,
+    11013646
+   ]
+  },
+  {
+   "name": "Giant",
+   "id": 53,
+   "class": "GiantEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "Zombie",
+   "id": 54,
+   "class": "ZombieEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    44975,
+    7969893
+   ]
+  },
+  {
+   "name": "Slime",
+   "id": 55,
+   "class": "SlimeEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    5349438,
+    8306542
+   ]
+  },
+  {
+   "name": "Ghast",
+   "id": 56,
+   "class": "GhastEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    16382457,
+    12369084
+   ]
+  },
+  {
+   "name": "PigZombie",
+   "id": 57,
+   "class": "ZombiePigmanEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    15373203,
+    5009705
+   ]
+  },
+  {
+   "name": "Enderman",
+   "id": 58,
+   "class": "EndermanEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    1447446,
+    0
+   ]
+  },
+  {
+   "name": "CaveSpider",
+   "id": 59,
+   "class": "BTWCaveSpiderEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    803406,
+    11013646
+   ]
+  },
+  {
+   "name": "Silverfish",
+   "id": 60,
+   "class": "SilverfishEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    7237230,
+    3158064
+   ]
+  },
+  {
+   "name": "Blaze",
+   "id": 61,
+   "class": "BlazeEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    16167425,
+    16775294
+   ]
+  },
+  {
+   "name": "LavaSlime",
+   "id": 62,
+   "class": "MagmaCubeEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    3407872,
+    16579584
+   ]
+  },
+  {
+   "name": "EnderDragon",
+   "id": 63,
+   "class": "EnderDragonEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    0,
+    11342246
+   ]
+  },
+  {
+   "name": "WitherBoss",
+   "id": 64,
+   "class": "WitherEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    3551805,
+    6113391
+   ]
+  },
+  {
+   "name": "Bat",
+   "id": 65,
+   "class": "BatEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    4996656,
+    986895
+   ]
+  },
+  {
+   "name": "Witch",
+   "id": 66,
+   "class": "WitchEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    3407872,
+    5349438
+   ]
+  },
+  {
+   "name": "Pig",
+   "id": 90,
+   "class": "PigEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    15771042,
+    14377823
+   ]
+  },
+  {
+   "name": "Sheep",
+   "id": 91,
+   "class": "SheepEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    15198183,
+    16758197
+   ]
+  },
+  {
+   "name": "Cow",
+   "id": 92,
+   "class": "CowEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    4470310,
+    10592673
+   ]
+  },
+  {
+   "name": "Chicken",
+   "id": 93,
+   "class": "ChickenEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    10592673,
+    16711680
+   ]
+  },
+  {
+   "name": "Squid",
+   "id": 94,
+   "class": "BTWSquidEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    2243405,
+    7375001
+   ]
+  },
+  {
+   "name": "Wolf",
+   "id": 95,
+   "class": "WolfEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    14144467,
+    13545366
+   ]
+  },
+  {
+   "name": "MushroomCow",
+   "id": 96,
+   "class": "MooshroomEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    10489616,
+    12040119
+   ]
+  },
+  {
+   "name": "SnowMan",
+   "id": 97,
+   "class": "SnowGolemEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    16777215,
+    16764776
+   ]
+  },
+  {
+   "name": "Ozelot",
+   "id": 98,
+   "class": "OcelotEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    15720061,
+    5653556
+   ]
+  },
+  {
+   "name": "VillagerGolem",
+   "id": 99,
+   "class": "IronGolemEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    11447982,
+    13741228
+   ]
+  },
+  {
+   "name": "EntityHorse",
+   "id": 100,
+   "class": "HorseBaseEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    12623485,
+    15656192
+   ]
+  },
+  {
+   "name": "Villager",
+   "id": 120,
+   "class": "VillagerEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "vanilla patch class_867.<clinit>",
+   "egg_colors": [
+    5651507,
+    12422002
+   ]
+  },
+  {
+   "name": "EnderCrystal",
+   "id": 200,
+   "class": "EndCrystalEntity",
+   "kind": "entity",
+   "source": "vanilla patch class_867.<clinit>"
+  },
+  {
+   "name": "WaterWheel",
+   "id": 222,
+   "class": "WaterWheelEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "WindMill",
+   "id": 223,
+   "class": "WindMillEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "MovingAnchor",
+   "id": 224,
+   "class": "MovingAnchorEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "MovingPlatform",
+   "id": 225,
+   "class": "MovingPlatformEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "BlockLiftedByPlatform",
+   "id": 226,
+   "class": "BlockLiftedByPlatformEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "BroadheadArrow",
+   "id": 227,
+   "class": "BroadheadArrowEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "Urn",
+   "id": 228,
+   "class": "UrnEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "Dynamite",
+   "id": 229,
+   "class": "DynamiteEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "MiningCharge",
+   "id": 230,
+   "class": "MiningChargeEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "fcInfiniteArrow",
+   "id": 231,
+   "class": "InfiniteArrowEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "fcItemFloating",
+   "id": 232,
+   "class": "FloatingItemEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "fcItemBloodWoodSapling",
+   "id": 233,
+   "class": "BloodWoodSaplingItemEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "fcCanvas",
+   "id": 234,
+   "class": "CanvasEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "fcRottenArrow",
+   "id": 235,
+   "class": "RottenArrowEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "fcWindMillVertical",
+   "id": 236,
+   "class": "VerticalWindMillEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "fcSpiderWeb",
+   "id": 237,
+   "class": "SpiderWebEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "fcDireWolf",
+   "id": 238,
+   "class": "DireWolfEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "btw.entity.util.BTWEntityMapper",
+   "egg_colors": [
+    1841177,
+    6770483
+   ]
+  },
+  {
+   "name": "fcEntitySoulSand",
+   "id": 239,
+   "class": "SoulSandEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "fcJungleSpider",
+   "id": 240,
+   "class": "JungleSpiderEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "btw.entity.util.BTWEntityMapper",
+   "egg_colors": [
+    1847581,
+    1775889
+   ]
+  },
+  {
+   "name": "fcCorpseEye",
+   "id": 242,
+   "class": "CorpseEyeEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "fcEmeraldPile",
+   "id": 243,
+   "class": "LocatorPileEntity",
+   "kind": "entity",
+   "source": "btw.entity.util.BTWEntityMapper"
+  },
+  {
+   "name": "addonVillagerFarmer",
+   "id": 600,
+   "class": "FarmerVillagerEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "btw.entity.util.BTWEntityMapper",
+   "egg_colors": [
+    5651507,
+    12422002
+   ]
+  },
+  {
+   "name": "addonVillagerLibrarian",
+   "id": 601,
+   "class": "LibrarianVillagerEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "btw.entity.util.BTWEntityMapper",
+   "egg_colors": [
+    14342874,
+    16179719
+   ]
+  },
+  {
+   "name": "addonVillagerPriest",
+   "id": 602,
+   "class": "PriestVillagerEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "btw.entity.util.BTWEntityMapper",
+   "egg_colors": [
+    8470879,
+    12422002
+   ]
+  },
+  {
+   "name": "addonVillagerBlacksmith",
+   "id": 603,
+   "class": "BlacksmithVillagerEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "btw.entity.util.BTWEntityMapper",
+   "egg_colors": [
+    4802889,
+    12422002
+   ]
+  },
+  {
+   "name": "addonVillagerButcher",
+   "id": 604,
+   "class": "ButcherVillagerEntity",
+   "kind": "mob (has spawn egg)",
+   "source": "btw.entity.util.BTWEntityMapper",
+   "egg_colors": [
+    11447982,
+    12422002
+   ]
+  }
+ ],
+ "spawn_lists": {
+  "note": "Entries BTW's patch adds to each biome class constructor. The base Biome class lists apply to every biome first; each subclass row then clears or adds on top. Weights and group sizes are as in vanilla's spawn entries (weight, min group, max group). The Nether biome's own list is not in the patch, so it is vanilla's and unread (unknown).",
+  "rows": [
+   {
+    "biome": "BeachBiome",
+    "list": "passive",
+    "op": "clear"
+   },
+   {
+    "biome": "Biome",
+    "list": "passive",
+    "op": "add",
+    "mob": "SheepEntity",
+    "weight": 12,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "Biome",
+    "list": "passive",
+    "op": "add",
+    "mob": "PigEntity",
+    "weight": 10,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "Biome",
+    "list": "passive",
+    "op": "add",
+    "mob": "ChickenEntity",
+    "weight": 10,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "Biome",
+    "list": "passive",
+    "op": "add",
+    "mob": "CowEntity",
+    "weight": 8,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "Biome",
+    "list": "monster",
+    "op": "add",
+    "mob": "SpiderEntity",
+    "weight": 10,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "Biome",
+    "list": "monster",
+    "op": "add",
+    "mob": "ZombieEntity",
+    "weight": 10,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "Biome",
+    "list": "monster",
+    "op": "add",
+    "mob": "SkeletonEntity",
+    "weight": 10,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "Biome",
+    "list": "monster",
+    "op": "add",
+    "mob": "CreeperEntity",
+    "weight": 10,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "Biome",
+    "list": "monster",
+    "op": "add",
+    "mob": "SlimeEntity",
+    "weight": 10,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "Biome",
+    "list": "monster",
+    "op": "add",
+    "mob": "EndermanEntity",
+    "weight": 1,
+    "min_group": 1,
+    "max_group": 4
+   },
+   {
+    "biome": "Biome",
+    "list": "water",
+    "op": "add",
+    "mob": "BTWSquidEntity",
+    "weight": 10,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "Biome",
+    "list": "ambient_flying",
+    "op": "add",
+    "mob": "BatEntity",
+    "weight": 10,
+    "min_group": 8,
+    "max_group": 8
+   },
+   {
+    "biome": "DesertBiome",
+    "list": "passive",
+    "op": "clear"
+   },
+   {
+    "biome": "ExtremeHillsBiome",
+    "list": "passive",
+    "op": "add",
+    "mob": "HorseBaseEntity",
+    "weight": 5,
+    "min_group": 2,
+    "max_group": 6
+   },
+   {
+    "biome": "IceBiome",
+    "list": "passive",
+    "op": "add",
+    "mob": "HorseBaseEntity",
+    "weight": 5,
+    "min_group": 2,
+    "max_group": 6
+   },
+   {
+    "biome": "JungleBiome",
+    "list": "passive",
+    "op": "clear"
+   },
+   {
+    "biome": "JungleBiome",
+    "list": "passive",
+    "op": "add",
+    "mob": "ChickenEntity",
+    "weight": 10,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "JungleBiome",
+    "list": "passive",
+    "op": "add",
+    "mob": "PigEntity",
+    "weight": 10,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "JungleBiome",
+    "list": "passive",
+    "op": "add",
+    "mob": "ChickenEntity",
+    "weight": 10,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "JungleBiome",
+    "list": "monster",
+    "op": "add",
+    "mob": "JungleSpiderEntity",
+    "weight": 2,
+    "min_group": 1,
+    "max_group": 1
+   },
+   {
+    "biome": "JungleBiome",
+    "list": "monster",
+    "op": "add",
+    "mob": "OcelotEntity",
+    "weight": 2,
+    "min_group": 1,
+    "max_group": 1
+   },
+   {
+    "biome": "MushroomBiome",
+    "list": "passive",
+    "op": "clear"
+   },
+   {
+    "biome": "MushroomBiome",
+    "list": "water",
+    "op": "clear"
+   },
+   {
+    "biome": "MushroomBiome",
+    "list": "passive",
+    "op": "add",
+    "mob": "MooshroomEntity",
+    "weight": 8,
+    "min_group": 4,
+    "max_group": 8
+   },
+   {
+    "biome": "RiverBiome",
+    "list": "passive",
+    "op": "clear"
+   },
+   {
+    "biome": "SwampBiome",
+    "list": "monster",
+    "op": "add",
+    "mob": "SlimeEntity",
+    "weight": 1,
+    "min_group": 1,
+    "max_group": 1
+   },
+   {
+    "biome": "SwampBiome",
+    "list": "monster",
+    "op": "add",
+    "mob": "WitchEntity",
+    "weight": 1,
+    "min_group": 1,
+    "max_group": 1
+   },
+   {
+    "biome": "SwampBiome",
+    "list": "passive",
+    "op": "clear"
+   },
+   {
+    "biome": "SwampBiome",
+    "list": "passive",
+    "op": "add",
+    "mob": "ChickenEntity",
+    "weight": 10,
+    "min_group": 2,
+    "max_group": 2
+   },
+   {
+    "biome": "SwampBiome",
+    "list": "passive",
+    "op": "add",
+    "mob": "PigEntity",
+    "weight": 10,
+    "min_group": 2,
+    "max_group": 2
+   },
+   {
+    "biome": "EndBiome",
+    "list": "monster",
+    "op": "clear"
+   },
+   {
+    "biome": "EndBiome",
+    "list": "passive",
+    "op": "clear"
+   },
+   {
+    "biome": "EndBiome",
+    "list": "water",
+    "op": "clear"
+   },
+   {
+    "biome": "EndBiome",
+    "list": "ambient_flying",
+    "op": "clear"
+   },
+   {
+    "biome": "EndBiome",
+    "list": "monster",
+    "op": "add",
+    "mob": "EndermanEntity",
+    "weight": 10,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "(Nether fortress structure)",
+    "list": "monster",
+    "op": "add",
+    "mob": "BlazeEntity",
+    "weight": 10,
+    "min_group": 2,
+    "max_group": 3
+   },
+   {
+    "biome": "(Nether fortress structure)",
+    "list": "monster",
+    "op": "add",
+    "mob": "ZombiePigmanEntity",
+    "weight": 5,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "(Nether fortress structure)",
+    "list": "monster",
+    "op": "add",
+    "mob": "SkeletonEntity",
+    "weight": 10,
+    "min_group": 4,
+    "max_group": 4
+   },
+   {
+    "biome": "(Nether fortress structure)",
+    "list": "monster",
+    "op": "add",
+    "mob": "MagmaCubeEntity",
+    "weight": 3,
+    "min_group": 4,
+    "max_group": 4
+   }
+  ]
+ },
+ "mobs": {
+  "CreeperEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_969",
+   "entity_name": "Creeper",
+   "entity_id": 50,
+   "parent_chain_yarn": [
+    "HostileEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.25"
+    },
+    {
+     "attribute": "follow_range",
+     "base_value": "followDistance"
+    }
+   ],
+   "goals": [
+    {
+     "priority": 1,
+     "goal": "SwimGoal",
+     "args": ""
+    },
+    {
+     "priority": 2,
+     "goal": "CreeperIgniteGoal",
+     "args": ""
+    },
+    {
+     "priority": 3,
+     "goal": "FleeEntityGoal",
+     "args": "OcelotEntity, 6.0F, 1.0, 1.2"
+    },
+    {
+     "priority": 4,
+     "goal": "MeleeAttackGoal",
+     "args": "1.0, false"
+    },
+    {
+     "priority": 5,
+     "goal": "SimpleWanderBehavior",
+     "args": "0.8F"
+    },
+    {
+     "priority": 6,
+     "goal": "LookAtEntityGoal",
+     "args": "PlayerEntity, 8.0F"
+    },
+    {
+     "priority": 6,
+     "goal": "LookAroundGoal",
+     "args": ""
+    }
+   ],
+   "target_goals": [
+    {
+     "priority": 1,
+     "goal": "FollowTargetGoal",
+     "args": "PlayerEntity, 0, true"
+    },
+    {
+     "priority": 2,
+     "goal": "RevengeGoal",
+     "args": "false"
+    },
+    {
+     "priority": 3,
+     "goal": "FollowTargetGoal",
+     "args": "PlayerEntity, 0, false",
+     "only_if": "par1World != null && (Boolean)par1World.getDifficultyParameter(CanCreepersBreachWalls.class)"
+    }
+   ],
+   "drops": [
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "creeperOysters",
+       "count": "1"
+      }
+     ]
+    },
+    {
+     "method": "dropHead",
+     "items": [
+      {
+       "item": "skull",
+       "count": "1",
+       "meta": "4"
+      }
+     ]
+    },
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": "nitre",
+       "role": "main drop id"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "death_sound": "mob.creeper.death",
+    "hurt_sound": "mob.creeper.say"
+   },
+   "size": null,
+   "difficulty_params": [
+    "CanCreepersBreachWalls",
+    "CreeperFollowDistanceMultiplier"
+   ],
+   "btw_methods": [
+    "checkForScrollDrop",
+    "dropHead",
+    "getIsDeterminedToExplode",
+    "getNeuteredState",
+    "getSpawnPacketForThisEntity",
+    "getTrackMotion",
+    "getTrackerUpdateFrequency",
+    "getTrackerViewDistance",
+    "onKickedByAnimal",
+    "setNeuteredState",
+    "setTimeSinceIgnited",
+    "shouldServerTreatAsOversized"
+   ],
+   "scroll_drop": {
+    "one_in": 1000,
+    "enchantment": "blast_protection"
+   },
+   "attributes_effective": {
+    "movement_speed": "0.25",
+    "follow_range": "followDistance"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_969",
+   "drop_rules_in_words": [
+    "Creeper oysters x1 if not neutered, with chance 1/3, or if a looting roll rand(1+looting) is above 0. (read)",
+    "Default drop item is nitre (not gunpowder) via the default drop path. (read: getDropItemId; count rule of the default path was not read, (inferred) vanilla-style)",
+    "Head drop: creeper head (skull meta 4). Scroll drop 1/1000 blast protection. (read)"
+   ],
+   "behaviour_notes": [
+    "Speed 0.25, follow range 16 times the difficulty parameter CreeperFollowDistanceMultiplier. (read)",
+    "Goal list: swim, ignite, flee from ocelots (6 blocks, speeds 1.0/1.2), melee attack, own wander behaviour, look at player, look idle. Targets: nearest player (reach not required), revenge. A third target goal (nearest player, no sight needed) is added only when the difficulty parameter CanCreepersBreachWalls is on. (read)",
+    "Has a 'neutered' state (data watcher 25), patience counter starting at 100, fuse time 30 and explosion radius 3 (fields set in the constructor). (read)"
+   ],
+   "has_notes": true
+  },
+  "SkeletonEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_978",
+   "entity_name": "Skeleton",
+   "entity_id": 51,
+   "parent_chain_yarn": [
+    "HostileEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.25"
+    }
+   ],
+   "goals": [
+    {
+     "priority": 1,
+     "goal": "SwimGoal",
+     "args": ""
+    },
+    {
+     "priority": 2,
+     "goal": "AvoidSunlightGoal",
+     "args": ""
+    },
+    {
+     "priority": 3,
+     "goal": "EscapeSunlightGoal",
+     "args": "1.0"
+    },
+    {
+     "priority": 4,
+     "goal": "SkeletonMountBehavior",
+     "args": "SpiderEntity, 1.0, 16.0F",
+     "only_if": "super.field_3248 != null && (Boolean)super.field_3248.getDifficultyParameter(ShouldSkeletonsSeekSpiderMounts.class)"
+    },
+    {
+     "priority": 5,
+     "goal": "WanderAroundGoal",
+     "args": "1.0"
+    },
+    {
+     "priority": 6,
+     "goal": "LookAtEntityGoal",
+     "args": "PlayerEntity, 8.0F"
+    },
+    {
+     "priority": 6,
+     "goal": "LookAroundGoal",
+     "args": ""
+    },
+    {
+     "priority": 5,
+     "goal": "SimpleWanderBehavior",
+     "args": "1.0F"
+    }
+   ],
+   "target_goals": [
+    {
+     "priority": 1,
+     "goal": "RevengeGoal",
+     "args": "false"
+    },
+    {
+     "priority": 2,
+     "goal": "FollowTargetGoal",
+     "args": "PlayerEntity, 0, true"
+    }
+   ],
+   "drops": [
+    {
+     "method": "dropHead",
+     "items": [
+      {
+       "item": "skull",
+       "count": "1",
+       "meta": "1"
+      },
+      {
+       "item": "skull",
+       "count": "1",
+       "meta": "0"
+      }
+     ]
+    },
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "rottenArrow",
+       "count": "1"
+      },
+      {
+       "item": "bone",
+       "count": "1"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "hurt_sound": "mob.skeleton.hurt",
+    "ambient_sound": "mob.skeleton.say",
+    "death_sound": "mob.skeleton.death"
+   },
+   "size": {
+    "width": 0.72,
+    "height": 2.34
+   },
+   "difficulty_params": [
+    "AreSkeletonsPyromaniacs",
+    "ShouldSkeletonsSeekSpiderMounts",
+    "ShouldWitherSkeletonsSpawnUnderground",
+    "SkeletonTargetDistanceMultiplier"
+   ],
+   "btw_methods": [
+    "checkForScrollDrop",
+    "dropHead",
+    "getSkeletonType",
+    "initComponents",
+    "preInitCreature",
+    "setSkeletonType",
+    "spawnerInitCreature"
+   ],
+   "scroll_drop": {
+    "one_in": 1000,
+    "enchantment": "infinity"
+   },
+   "attributes_effective": {
+    "movement_speed": "0.25",
+    "follow_range": "16.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_978",
+   "drop_rules_in_words": [
+    "Bones: rand(3+looting) each kill. (read)",
+    "Rotten arrows: rand(3+looting), only for the normal variant, only outside the Nether (dimension id not -1), only while holding a bow. (read)",
+    "Head drop: skeleton skull (meta 0) or wither skull (meta 1) by variant. Scroll drop 1/1000 infinity. (read)"
+   ],
+   "behaviour_notes": [
+    "Two variants through a component (normal 0, wither 1). Separate melee and ranged behaviours, arrows use BTW's rotten arrow, 'AreSkeletonsPyromaniacs' parameter. (read)",
+    "Speed 0.25. Size 0.72 x 2.34 (wither variant size). (read)"
+   ],
+   "has_notes": true
+  },
+  "SpiderEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_980",
+   "entity_name": "Spider",
+   "entity_id": 52,
+   "parent_chain_yarn": [
+    "HostileEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "16.0"
+    },
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.8F"
+    }
+   ],
+   "goals": [],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "spider_eye",
+       "count": "1"
+      }
+     ]
+    },
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": "string",
+       "role": "main drop id"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "death_sound": "mob.spider.death",
+    "hurt_sound": "mob.spider.say",
+    "ambient_sound": "mob.spider.say"
+   },
+   "size": {
+    "width": 1.4,
+    "height": 0.9
+   },
+   "difficulty_params": [],
+   "btw_methods": [
+    "checkForLooseFood",
+    "checkForScrollDrop",
+    "checkForSpiderSkeletonMounting",
+    "doEyesGlow",
+    "doesLightAffectAggessiveness",
+    "dropsSpiderEyes",
+    "getSpiderJockeyCollisionBoxFromPool",
+    "hasWeb",
+    "isAffectedByMovementModifiers",
+    "isAlwaysNeutral",
+    "isEntityInWeb",
+    "shouldContinueAttacking",
+    "spawnerInitCreature",
+    "spitWeb"
+   ],
+   "scroll_drop": {
+    "one_in": 1000,
+    "enchantment": "bane_of_arthropods"
+   },
+   "attributes_effective": {
+    "movement_speed": "0.8F",
+    "follow_range": "16.0",
+    "max_health": "16.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_980",
+   "drop_rules_in_words": [
+    "Default drop (string) happens only if the spider still has its web (hasWeb). (read)",
+    "Spider eye: chance when rand(8) - 2*looting <= 0, only if dropsSpiderEyes (jungle and cave variants return false). (read)",
+    "Scroll drop 1/1000 bane of arthropods. (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 16, speed 0.8. Spawns webs on a timer (spitWeb, timeToNextWeb) and counts down each tick; jockey mounting check each tick. Light affects aggressiveness unless overridden. (read)",
+    "Goal list was not changed by BTW's patch (no constructor stub), so it is vanilla's. (read: no <init> entry in the patch for this class) (unknown for vanilla content)"
+   ],
+   "has_notes": true
+  },
+  "GiantEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_973",
+   "entity_name": "Giant",
+   "entity_id": 53,
+   "parent_chain_yarn": [
+    "HostileEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [],
+   "goals": [],
+   "target_goals": [],
+   "drops": [],
+   "sounds": {},
+   "size": null,
+   "difficulty_params": [],
+   "btw_methods": [],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.1F",
+    "follow_range": "16.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_973",
+   "drop_rules_in_words": [],
+   "behaviour_notes": [
+    "Only one method changed (1 stub), nothing else read. (read)"
+   ],
+   "has_notes": true
+  },
+  "ZombieEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_982",
+   "entity_name": "Zombie",
+   "entity_id": 54,
+   "parent_chain_yarn": [
+    "HostileEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.23F"
+    },
+    {
+     "attribute": "attack_damage",
+     "base_value": "3.0"
+    },
+    {
+     "attribute": "btw:armor",
+     "base_value": "2.0"
+    },
+    {
+     "attribute": "follow_range",
+     "base_value": "followDistance"
+    }
+   ],
+   "goals": [
+    {
+     "priority": 0,
+     "goal": "SwimGoal",
+     "args": ""
+    },
+    {
+     "priority": 4,
+     "goal": "GoToWalkTargetGoal",
+     "args": "1.0"
+    },
+    {
+     "priority": 5,
+     "goal": "MoveThroughVillageGoal",
+     "args": "1.0, false"
+    },
+    {
+     "priority": 7,
+     "goal": "LookAtEntityGoal",
+     "args": "PlayerEntity, 8.0F"
+    },
+    {
+     "priority": 7,
+     "goal": "LookAroundGoal",
+     "args": ""
+    },
+    {
+     "priority": 2,
+     "goal": "MeleeAttackGoal",
+     "args": "PlayerEntity, 1.0, false"
+    },
+    {
+     "priority": 3,
+     "goal": "ZombieSecondaryAttackBehavior",
+     "args": ""
+    },
+    {
+     "priority": 6,
+     "goal": "SimpleWanderBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 1,
+     "goal": "ZombieBreakBarricadeBehaviorHostile",
+     "args": "",
+     "only_if": "setAdvanced"
+    },
+    {
+     "priority": 1,
+     "goal": "ZombieBreakBarricadeBehavior",
+     "args": "",
+     "only_if": "setAdvanced"
+    }
+   ],
+   "target_goals": [
+    {
+     "priority": 1,
+     "goal": "RevengeGoal",
+     "args": "true"
+    },
+    {
+     "priority": 2,
+     "goal": "FollowTargetGoal",
+     "args": "PlayerEntity, 0, false, false, null, false",
+     "only_if": "setAdvanced"
+    },
+    {
+     "priority": 2,
+     "goal": "FollowTargetGoal",
+     "args": "PlayerEntity, 0, true, false, null, false",
+     "only_if": "setAdvanced"
+    },
+    {
+     "priority": 2,
+     "goal": "FollowTargetGoal",
+     "args": "PathAwareEntity, 0, false, false, super.targetEntitySelector"
+    }
+   ],
+   "drops": [
+    {
+     "method": "dropHead",
+     "items": [
+      {
+       "item": "skull",
+       "count": "1",
+       "meta": "2"
+      }
+     ]
+    },
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": "rawMysteryMeat",
+       "role": "main drop id (branch A)"
+      },
+      {
+       "item": "rotten_flesh",
+       "role": "main drop id (branch B)"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "death_sound": "mob.zombie.death",
+    "ambient_sound": "mob.zombie.say",
+    "hurt_sound": "mob.zombie.hurt"
+   },
+   "size": null,
+   "difficulty_params": [
+    "CanCreepersBreachWalls",
+    "CanZombieVillagersBreakBlocks",
+    "CanZombiesBreakBlocks",
+    "ZombieFollowDistanceMultiplier"
+   ],
+   "btw_methods": [
+    "attemptToStartCure",
+    "canSoulAffectEntity",
+    "checkForLooseFood",
+    "checkForScrollDrop",
+    "checkLostFromHome",
+    "dropHead",
+    "getCanBeHeadCrabbed",
+    "getHeadCrabSharedAttackTarget",
+    "getSpeedModifier",
+    "isImmuneToHeadCrabDamage",
+    "isWeightedByHeadCrab",
+    "modSpecificOnLivingUpdate",
+    "onHeadCrabbedBySquid",
+    "setZombiesAdvancedAI",
+    "spawnerInitCreature"
+   ],
+   "scroll_drop": {
+    "one_in": 1000,
+    "enchantment": "smite"
+   },
+   "attributes_effective": {
+    "movement_speed": "0.23F",
+    "follow_range": "followDistance",
+    "attack_damage": "3.0",
+    "btw:armor": "2.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_982",
+   "drop_rules_in_words": [
+    "Default drop item: raw mystery meat if the zombie is a villager zombie (predicate method_4561), otherwise rotten flesh. (read)",
+    "Head drop: zombie head (skull meta 2). Scroll drop 1/1000 smite. (read)"
+   ],
+   "behaviour_notes": [
+    "Speed 0.23, attack damage 3, BTW armor 2, follow range 16 times the difficulty parameter ZombieFollowDistanceMultiplier. (read)",
+    "Can break barricade blocks (ZombieBreakBarricadeBehavior), eat loose food (checkForLooseFood), and a villager zombie can be cured (attemptToStartCure). (read)"
+   ],
+   "has_notes": true
+  },
+  "SlimeEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_979",
+   "entity_name": "Slime",
+   "entity_id": 55,
+   "parent_chain_yarn": [
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [],
+   "goals": [],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "getDropItemId",
+     "items": []
+    }
+   ],
+   "sounds": {
+    "death_sound": "mob.slime.",
+    "hurt_sound": "mob.slime."
+   },
+   "size": {
+    "width": 0.6,
+    "height": 0.4
+   },
+   "difficulty_params": [],
+   "btw_methods": [
+    "canSpawnOnBlockInSlimeChunk",
+    "canSwim",
+    "checkForScrollDrop",
+    "getDefaultSlipperinessOnGround",
+    "getSlipperinessRelativeToBlock",
+    "isAffectedByMovementModifiers",
+    "isValidLightLevel",
+    "minDistFromPlayerForDespawn",
+    "playJumpSound"
+   ],
+   "scroll_drop": {
+    "one_in": 1000,
+    "enchantment": "protection"
+   },
+   "attributes_effective": {
+    "movement_speed": "0.1F",
+    "follow_range": "16.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_979",
+   "drop_rules_in_words": [
+    "Slimeball only from size 1 slimes (returns nothing otherwise). Scroll drop 1/1000 protection. (read)"
+   ],
+   "behaviour_notes": [
+    "Spawns only in slime chunks and on certain blocks (canSpawnOnBlockInSlimeChunk). Size 0.6 x 0.4 per size step. (read)"
+   ],
+   "has_notes": true
+  },
+  "GhastEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_972",
+   "entity_name": "Ghast",
+   "entity_id": 56,
+   "parent_chain_yarn": [
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "20.0"
+    }
+   ],
+   "goals": [],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": "fireball",
+       "role": "main drop id"
+      }
+     ]
+    },
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "ghast_tear",
+       "count": "1"
+      },
+      {
+       "item": "fireball",
+       "count": "1"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "hurt_sound": "mob.ghast.scream",
+    "ambient_sound": "mob.ghast.moan",
+    "death_sound": "mob.ghast.death"
+   },
+   "size": {
+    "width": 4.0,
+    "height": 4.0
+   },
+   "difficulty_params": [],
+   "btw_methods": [
+    "attractsLightning",
+    "checkForScrollDrop",
+    "doesEntityApplyToSquidPossessionCap",
+    "fireAtTarget",
+    "getCanSpawnHereNoPlayerDistanceRestrictions",
+    "minDistFromPlayerForDespawn",
+    "setMouthOpen",
+    "updateAttackStateClient"
+   ],
+   "scroll_drop": {
+    "one_in": 500,
+    "enchantment": "punch"
+   },
+   "attributes_effective": {
+    "movement_speed": "0.1F",
+    "follow_range": "16.0",
+    "max_health": "20.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_972",
+   "drop_rules_in_words": [
+    "Ghast tears rand(2)+rand(1+looting); fire charges rand(3)+rand(1+looting). Scroll drop 1/500 punch. (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 20. Size 4 x 4. Has fireball range and spawn-count rules (see vanilla-changes). (read)"
+   ],
+   "has_notes": true
+  },
+  "ZombiePigmanEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_976",
+   "entity_name": "PigZombie",
+   "entity_id": 57,
+   "parent_chain_yarn": [
+    "ZombieEntity",
+    "HostileEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.5"
+    },
+    {
+     "attribute": "attack_damage",
+     "base_value": "5.0"
+    }
+   ],
+   "goals": [],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "dropHead",
+     "items": []
+    },
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": "rotten_flesh",
+       "role": "main drop id"
+      }
+     ]
+    },
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "rotten_flesh",
+       "count": "1"
+      },
+      {
+       "item": "gold_nugget",
+       "count": "1"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "ambient_sound": "mob.zombiepig.zpig",
+    "death_sound": "mob.zombiepig.zpigdeath",
+    "hurt_sound": "mob.zombiepig.zpighurt"
+   },
+   "size": null,
+   "difficulty_params": [
+    "ShouldGhastFireballsAngerPigmen"
+   ],
+   "btw_methods": [
+    "angerNearbyPigmen",
+    "becomeAngryWhenPigAttacked",
+    "checkForScrollDrop",
+    "dropHead",
+    "shouldBeAngeredByDamage"
+   ],
+   "scroll_drop": {
+    "one_in": 1000,
+    "enchantment": "fire_protection"
+   },
+   "attributes_effective": {
+    "movement_speed": "0.5",
+    "follow_range": "followDistance",
+    "attack_damage": "5.0",
+    "btw:armor": "2.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_976",
+   "drop_rules_in_words": [
+    "Rotten flesh rand(2+looting). Gold nuggets rand(2+looting) with 10% chance, always when in the Nether. (read)",
+    "No head drop. Scroll drop 1/1000 fire protection. (read)"
+   ],
+   "behaviour_notes": [
+    "Speed 0.5, attack damage 5; inherits zombie armor 2 and follow range expression. Anger from ghast fireballs depends on ShouldGhastFireballsAngerPigmen. (read)"
+   ],
+   "has_notes": true
+  },
+  "EndermanEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_970",
+   "entity_name": "Enderman",
+   "entity_id": 58,
+   "parent_chain_yarn": [
+    "HostileEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "40.0"
+    },
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.3F"
+    },
+    {
+     "attribute": "attack_damage",
+     "base_value": "7.0"
+    }
+   ],
+   "goals": [],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": null,
+       "count": "1"
+      }
+     ]
+    },
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": "ender_pearl",
+       "role": "main drop id"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "hurt_sound": "mob.endermen.hit",
+    "death_sound": "mob.endermen.death"
+   },
+   "size": {
+    "width": 0.6,
+    "height": 2.9
+   },
+   "difficulty_params": [
+    "CanEndermenMovePlayers"
+   ],
+   "btw_methods": [
+    "angerNearbyEndermen",
+    "canPickUpBlock",
+    "checkForScrollDrop",
+    "doesBlockBlockPickingUp",
+    "dropCarriedBlock",
+    "emitParticles",
+    "getPlaceEndstoneWeight",
+    "isPlayerStaringAtMe",
+    "panic",
+    "teleportTo",
+    "updateWithCarriedBlock",
+    "updateWithoutCarriedBlock"
+   ],
+   "scroll_drop": {
+    "one_in": 1000,
+    "enchantment": "silk_touch"
+   },
+   "attributes_effective": {
+    "movement_speed": "0.3F",
+    "follow_range": "16.0",
+    "max_health": "40.0",
+    "attack_damage": "7.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_970",
+   "drop_rules_in_words": [
+    "Ender pearl rand(2+looting), plus the carried block. Scroll drop 1/1000 silk touch. (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 40, speed 0.3, attack damage 7, size 0.6 x 2.9. Biome spawn weight 1 (group 1 to 4) in default biomes, and the End biome spawns them with weight 10 (group 4). (read)"
+   ],
+   "has_notes": true
+  },
+  "SilverfishEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_977",
+   "entity_name": "Silverfish",
+   "entity_id": 60,
+   "parent_chain_yarn": [
+    "HostileEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "8.0"
+    },
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.6F"
+    },
+    {
+     "attribute": "attack_damage",
+     "base_value": "1.0"
+    }
+   ],
+   "goals": [],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": null,
+       "role": "no default drop (returns 0)"
+      }
+     ]
+    },
+    {
+     "method": "dropRare",
+     "items": []
+    }
+   ],
+   "sounds": {
+    "ambient_sound": "mob.silverfish.say",
+    "death_sound": "mob.silverfish.kill",
+    "hurt_sound": "mob.silverfish.hit"
+   },
+   "size": {
+    "width": 0.3,
+    "height": 0.7
+   },
+   "difficulty_params": [],
+   "btw_methods": [
+    "checkForScrollDrop"
+   ],
+   "scroll_drop": {
+    "one_in": 250,
+    "enchantment": "efficiency"
+   },
+   "attributes_effective": {
+    "movement_speed": "0.6F",
+    "follow_range": "16.0",
+    "max_health": "8.0",
+    "attack_damage": "1.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_977",
+   "drop_rules_in_words": [
+    "No drops (default drop id 0, rare drop disabled). Scroll drop 1/250 efficiency. (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 8, speed 0.6, attack damage 1, size 0.3 x 0.7. (read)"
+   ],
+   "has_notes": true
+  },
+  "BlazeEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_967",
+   "entity_name": "Blaze",
+   "entity_id": 61,
+   "parent_chain_yarn": [
+    "HostileEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "attack_damage",
+     "base_value": "6.0"
+    },
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.7"
+    }
+   ],
+   "goals": [],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": "blaze_rod",
+       "role": "main drop id"
+      }
+     ]
+    },
+    {
+     "method": "dropLoot",
+     "items": []
+    }
+   ],
+   "sounds": {
+    "ambient_sound": "mob.blaze.breathe",
+    "death_sound": "mob.blaze.death",
+    "hurt_sound": "mob.blaze.hit"
+   },
+   "size": null,
+   "difficulty_params": [],
+   "btw_methods": [
+    "checkForScrollDrop"
+   ],
+   "scroll_drop": {
+    "one_in": 500,
+    "enchantment": "flame"
+   },
+   "attributes_effective": {
+    "movement_speed": "0.7",
+    "follow_range": "16.0",
+    "attack_damage": "6.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_967",
+   "drop_rules_in_words": [
+    "Blaze rod via the default path, always as if killed by a player. Scroll drop 1/500 flame. (read)"
+   ],
+   "behaviour_notes": [
+    "Attack damage 6, speed 0.7. Nether fortress spawn weight 10, group 2 to 3. (read)"
+   ],
+   "has_notes": true
+  },
+  "MagmaCubeEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_974",
+   "entity_name": "LavaSlime",
+   "entity_id": 62,
+   "parent_chain_yarn": [
+    "SlimeEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.5"
+    }
+   ],
+   "goals": [],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": "magma_cream",
+       "role": "main drop id"
+      }
+     ]
+    },
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": null,
+       "count": "1"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "death_sound": "mob.slime.",
+    "hurt_sound": "mob.slime."
+   },
+   "size": null,
+   "difficulty_params": [],
+   "btw_methods": [
+    "checkForScrollDrop"
+   ],
+   "scroll_drop": {
+    "one_in": 250,
+    "enchantment": "fire_aspect"
+   },
+   "attributes_effective": {
+    "movement_speed": "0.5",
+    "follow_range": "16.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_974",
+   "drop_rules_in_words": [
+    "Magma cream only from size above 1: count rand(4)-2, plus rand(looting+1) if looting; negative counts drop nothing. Scroll drop 1/250 fire aspect. (read)"
+   ],
+   "behaviour_notes": [
+    "Speed 0.5. Nether fortress spawn weight 3, group 4. (read)"
+   ],
+   "has_notes": true
+  },
+  "EnderDragonEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_959",
+   "entity_name": "EnderDragon",
+   "entity_id": 63,
+   "parent_chain_yarn": [
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "200.0"
+    }
+   ],
+   "goals": [],
+   "target_goals": [],
+   "drops": [],
+   "sounds": {
+    "ambient_sound": "mob.enderdragon.growl",
+    "hurt_sound": "mob.enderdragon.hit"
+   },
+   "size": {
+    "width": 16.0,
+    "height": 8.0
+   },
+   "difficulty_params": [],
+   "btw_methods": [],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.1F",
+    "follow_range": "16.0",
+    "max_health": "200.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_959",
+   "drop_rules_in_words": [
+    "No drop methods changed by BTW. (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 200, size 16 x 8. Gets a grace period when switching dimensions. (read)"
+   ],
+   "has_notes": true
+  },
+  "WitherEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_1410",
+   "entity_name": "WitherBoss",
+   "entity_id": 64,
+   "parent_chain_yarn": [
+    "HostileEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "300.0"
+    },
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.6F"
+    },
+    {
+     "attribute": "follow_range",
+     "base_value": "40.0"
+    },
+    {
+     "attribute": "btw:armor",
+     "base_value": "4.0"
+    }
+   ],
+   "goals": [
+    {
+     "priority": 0,
+     "goal": "SwimGoal",
+     "args": ""
+    },
+    {
+     "priority": 2,
+     "goal": "ProjectileAttackGoal",
+     "args": "1.0, 40, 20.0F"
+    },
+    {
+     "priority": 5,
+     "goal": "SimpleWanderBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 6,
+     "goal": "LookAtEntityGoal",
+     "args": "PlayerEntity, 8.0F"
+    },
+    {
+     "priority": 7,
+     "goal": "LookAroundGoal",
+     "args": ""
+    }
+   ],
+   "target_goals": [
+    {
+     "priority": 1,
+     "goal": "RevengeGoal",
+     "args": "false"
+    },
+    {
+     "priority": 2,
+     "goal": "FollowTargetGoal",
+     "args": "MobEntity, 0, false, false, class_1410.field_5371"
+    }
+   ],
+   "drops": [
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "nether_star",
+       "count": "1"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "ambient_sound": "mob.wither.idle",
+    "death_sound": "mob.wither.death",
+    "hurt_sound": "mob.wither.hurt"
+   },
+   "size": {
+    "width": 0.9,
+    "height": 4.0
+   },
+   "difficulty_params": [],
+   "btw_methods": [
+    "checkForScrollDrop",
+    "modSpecificOnLivingUpdate",
+    "summonWitherAtLocation"
+   ],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.6F",
+    "follow_range": "40.0",
+    "max_health": "300.0",
+    "btw:armor": "4.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_1410",
+   "drop_rules_in_words": [
+    "Always drops 1 nether star (the vanilla dropLoot is replaced). (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 300, speed 0.6, follow range 40, BTW armor 4, size 0.9 x 4. Summoned through a BTW urn, marks a world progress flag. Has 5 goals and 2 target goals listed. (read)"
+   ],
+   "has_notes": true
+  },
+  "BatEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_1402",
+   "entity_name": "Bat",
+   "entity_id": 65,
+   "parent_chain_yarn": [
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "6.0"
+    }
+   ],
+   "goals": [],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "batWing",
+       "count": "1"
+      }
+     ]
+    },
+    {
+     "method": "dropRare",
+     "items": []
+    }
+   ],
+   "sounds": {
+    "death_sound": "mob.bat.death",
+    "hurt_sound": "mob.bat.hurt"
+   },
+   "size": {
+    "width": 0.5,
+    "height": 0.9
+   },
+   "difficulty_params": [],
+   "btw_methods": [
+    "attractsLightning",
+    "checkForScrollDrop"
+   ],
+   "scroll_drop": {
+    "one_in": 250,
+    "enchantment": "feather_falling"
+   },
+   "attributes_effective": {
+    "movement_speed": "0.1F",
+    "follow_range": "16.0",
+    "max_health": "6.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_1402",
+   "drop_rules_in_words": [
+    "Bat wing x1, x2 if rand(4) - looting <= 0; no rare drop. Scroll drop 1/250 feather falling. (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 6, size 0.5 x 0.9. Spawns in the ambient flying list: weight 10, group 8. (read)"
+   ],
+   "has_notes": true
+  },
+  "WitchEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_1414",
+   "entity_name": "Witch",
+   "entity_id": 66,
+   "parent_chain_yarn": [
+    "HostileEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "26.0"
+    },
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.25"
+    }
+   ],
+   "goals": [
+    {
+     "priority": 1,
+     "goal": "SwimGoal",
+     "args": ""
+    },
+    {
+     "priority": 2,
+     "goal": "ProjectileAttackGoal",
+     "args": "1.0, 60, 10.0F"
+    },
+    {
+     "priority": 2,
+     "goal": "SimpleWanderBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 3,
+     "goal": "LookAtEntityGoal",
+     "args": "PlayerEntity, 8.0F"
+    },
+    {
+     "priority": 3,
+     "goal": "LookAroundGoal",
+     "args": ""
+    }
+   ],
+   "target_goals": [
+    {
+     "priority": 1,
+     "goal": "RevengeGoal",
+     "args": "false"
+    },
+    {
+     "priority": 2,
+     "goal": "FollowTargetGoal",
+     "args": "PlayerEntity, 0, true"
+    }
+   ],
+   "drops": [
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": null,
+       "count": "1"
+      }
+     ]
+    }
+   ],
+   "sounds": {},
+   "size": null,
+   "difficulty_params": [],
+   "btw_methods": [
+    "checkForScrollDrop",
+    "isConsumingPotion"
+   ],
+   "scroll_drop": {
+    "one_in": 1000,
+    "enchantment": "aqua_affinity"
+   },
+   "attributes_effective": {
+    "movement_speed": "0.25",
+    "follow_range": "16.0",
+    "max_health": "26.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_1414",
+   "drop_rules_in_words": [
+    "1 to 3 rolls; each roll picks one of witch wart, glass bottle, stick and drops rand(3) + rand(looting+1) of it. Scroll drop 1/1000 aqua affinity. (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 26, speed 0.25. Spawns only through WitchSpawnBehavior during world generation: needs a solid or log (not leaves) block, the block above free of that, and a non-ice-like block below; also spawns in swamps (weight 1). (read)"
+   ],
+   "has_notes": true
+  },
+  "PigEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_948",
+   "entity_name": "Pig",
+   "entity_id": 90,
+   "parent_chain_yarn": [
+    "AnimalEntity",
+    "PassiveEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "10.0"
+    },
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.25"
+    }
+   ],
+   "goals": [
+    {
+     "priority": 0,
+     "goal": "SwimGoal",
+     "args": ""
+    },
+    {
+     "priority": 1,
+     "goal": "AnimalFleeBehavior",
+     "args": "1.52F"
+    },
+    {
+     "priority": 3,
+     "goal": "BreedGoal",
+     "args": "1.0"
+    },
+    {
+     "priority": 4,
+     "goal": "MultiTemptBehavior",
+     "args": "1.2F"
+    },
+    {
+     "priority": 5,
+     "goal": "GrazeBehavior",
+     "args": ""
+    },
+    {
+     "priority": 6,
+     "goal": "MoveToLooseFoodBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 7,
+     "goal": "MoveToGrazeBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 8,
+     "goal": "FollowParentGoal",
+     "args": "1.125"
+    },
+    {
+     "priority": 9,
+     "goal": "SimpleWanderBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 10,
+     "goal": "LookAtEntityGoal",
+     "args": "PlayerEntity, 6.0F"
+    },
+    {
+     "priority": 11,
+     "goal": "LookAroundGoal",
+     "args": ""
+    }
+   ],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": "cooked_porkchop",
+       "role": "main drop id (branch A)"
+      },
+      {
+       "item": "porkchop",
+       "role": "main drop id (branch B)"
+      }
+     ]
+    },
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "cooked_porkchop",
+       "count": "1"
+      },
+      {
+       "item": "burnedMeat",
+       "count": "1"
+      },
+      {
+       "item": "porkchop",
+       "count": "1"
+      },
+      {
+       "item": "saddle",
+       "count": "1"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "hurt_sound": "mob.pig.say",
+    "death_sound": "mob.pig.death"
+   },
+   "size": {
+    "width": 0.9,
+    "height": 0.9
+   },
+   "difficulty_params": [
+    "ShouldBurningAnimalsDropCookedMeat"
+   ],
+   "btw_methods": [
+    "canGrazeOnRoughVegetation",
+    "getCanCreatureTypeBePossessed",
+    "getDisruptsEarthOnGraze",
+    "getFoodValueMultiplier",
+    "getGrazeDuration",
+    "getGrazeHeadRotationMagnitudeDivisor",
+    "getGrazeHeadRotationRateMultiplier",
+    "getItemFoodValue",
+    "isAffectedByMovementModifiers",
+    "isSubjectToHunger",
+    "isValidZombieSecondaryTarget",
+    "onFullPossession"
+   ],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.25",
+    "follow_range": "16.0",
+    "max_health": "10.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_948",
+   "drop_rules_in_words": [
+    "Porkchop (raw, or cooked/burned if burning, see cooked_meat_rule) x (rand(2)+1+rand(1+looting)), halved if famished, none if starving or squid-crabbed. Saddle x1 if saddled. (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 10, speed 0.25, size 0.9 x 0.9. Grazes rough vegetation and disrupts earth when grazing. (read)"
+   ],
+   "has_notes": true
+  },
+  "SheepEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_949",
+   "entity_name": "Sheep",
+   "entity_id": 91,
+   "parent_chain_yarn": [
+    "AnimalEntity",
+    "PassiveEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "8.0"
+    },
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.23F"
+    }
+   ],
+   "goals": [
+    {
+     "priority": 0,
+     "goal": "SwimGoal",
+     "args": ""
+    },
+    {
+     "priority": 1,
+     "goal": "AnimalFleeBehavior",
+     "args": "1.652F"
+    },
+    {
+     "priority": 2,
+     "goal": "BreedGoal",
+     "args": "1.0"
+    },
+    {
+     "priority": 3,
+     "goal": "MultiTemptBehavior",
+     "args": "1.087F"
+    },
+    {
+     "priority": 4,
+     "goal": "GrazeBehavior",
+     "args": ""
+    },
+    {
+     "priority": 5,
+     "goal": "MoveToLooseFoodBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 6,
+     "goal": "MoveToGrazeBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 7,
+     "goal": "FollowParentGoal",
+     "args": "1.087F"
+    },
+    {
+     "priority": 8,
+     "goal": "SimpleWanderBehavior",
+     "args": "1.087F"
+    },
+    {
+     "priority": 9,
+     "goal": "LookAtEntityGoal",
+     "args": "PlayerEntity, 6.0F"
+    },
+    {
+     "priority": 10,
+     "goal": "LookAroundGoal",
+     "args": ""
+    }
+   ],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": "wool",
+       "role": "main drop id"
+      }
+     ]
+    },
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "wool",
+       "count": "1",
+       "meta": "class_1591.method_5540(this.method_2866("
+      }
+     ]
+    },
+    {
+     "method": "dropMutton",
+     "items": [
+      {
+       "item": "cookedMutton",
+       "count": "1"
+      },
+      {
+       "item": "burnedMeat",
+       "count": "1"
+      },
+      {
+       "item": "rawMutton",
+       "count": "1"
+      }
+     ]
+    },
+    {
+     "method": "dropRare",
+     "items": []
+    }
+   ],
+   "sounds": {
+    "ambient_sound": "mob.sheep.say",
+    "death_sound": "mob.sheep.say",
+    "hurt_sound": "mob.sheep.say"
+   },
+   "size": {
+    "width": 0.9,
+    "height": 1.3
+   },
+   "difficulty_params": [
+    "ShouldBurningAnimalsDropCookedMeat"
+   ],
+   "btw_methods": [
+    "blendParentColors",
+    "checkForWolfBomb",
+    "dropMutton",
+    "getCanCreatureTypeBePossessed",
+    "getFoodValueMultiplier",
+    "getMutantColor",
+    "getOriginalFleeceColor",
+    "initiateWolfBomb",
+    "isPossessableWolfWithinRangeOfBlock",
+    "isSubjectToHunger",
+    "isTooHungryToProduceWool",
+    "isValidZombieSecondaryTarget",
+    "modSpecificOnLivingUpdate",
+    "onBecomeFamished",
+    "onBlockDispenserConsume",
+    "setOriginalFleeceColor",
+    "setSuperficialFleeceColor",
+    "spawnHardcoreBaby",
+    "updateHungerState"
+   ],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.23F",
+    "follow_range": "16.0",
+    "max_health": "8.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_949",
+   "drop_rules_in_words": [
+    "Wool x1 in the sheep's colour only if not sheared and fully fed. Mutton (raw, cooked or burned) x (rand(2)+1+rand(1+looting)), halved if famished, none if starving or squid-crabbed. (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 8, speed 0.23, size 0.9 x 1.3. Wool grows back through accumulation; wolf-bomb event (checkForWolfBomb). (read)"
+   ],
+   "has_notes": true
+  },
+  "CowEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_944",
+   "entity_name": "Cow",
+   "entity_id": 92,
+   "parent_chain_yarn": [
+    "AnimalEntity",
+    "PassiveEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "15.0"
+    },
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.2F"
+    }
+   ],
+   "goals": [
+    {
+     "priority": 0,
+     "goal": "SwimGoal",
+     "args": ""
+    },
+    {
+     "priority": 1,
+     "goal": "AnimalFleeBehavior",
+     "args": "1.9F"
+    },
+    {
+     "priority": 2,
+     "goal": "BreedGoal",
+     "args": "1.0"
+    },
+    {
+     "priority": 3,
+     "goal": "MultiTemptBehavior",
+     "args": "1.25F"
+    },
+    {
+     "priority": 4,
+     "goal": "GrazeBehavior",
+     "args": ""
+    },
+    {
+     "priority": 5,
+     "goal": "MoveToLooseFoodBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 6,
+     "goal": "MoveToGrazeBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 7,
+     "goal": "FollowParentGoal",
+     "args": "1.25"
+    },
+    {
+     "priority": 8,
+     "goal": "SimpleWanderBehavior",
+     "args": "1.25F"
+    },
+    {
+     "priority": 9,
+     "goal": "LookAtEntityGoal",
+     "args": "PlayerEntity, 6.0F"
+    },
+    {
+     "priority": 10,
+     "goal": "LookAroundGoal",
+     "args": ""
+    }
+   ],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": null,
+       "role": "no default drop (returns 0)"
+      }
+     ]
+    },
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "steak",
+       "count": "1"
+      },
+      {
+       "item": "burnedMeat",
+       "count": "1"
+      },
+      {
+       "item": "meat",
+       "count": "1"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "death_sound": "mob.cow.hurt",
+    "hurt_sound": "mob.cow.hurt"
+   },
+   "size": {
+    "width": 0.9,
+    "height": 1.3
+   },
+   "difficulty_params": [
+    "ShouldBurningAnimalsDropCookedMeat",
+    "ShouldIncorrectMilkingStartleCows"
+   ],
+   "btw_methods": [
+    "birthMutant",
+    "canGrazeMycelium",
+    "checkForGrazeSideEffects",
+    "convertToMooshroom",
+    "getCanCreatureTypeBePossessed",
+    "giveBirthAtTargetLocation",
+    "gotMilk",
+    "isSubjectToHunger",
+    "isValidZombieSecondaryTarget",
+    "knockbackMagnitude",
+    "moveEntityByPiston",
+    "onBecomeFamished",
+    "onGrazeBlock",
+    "setGotMilk",
+    "squirtMilk",
+    "stillBirth",
+    "updateHungerState"
+   ],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.2F",
+    "follow_range": "16.0",
+    "max_health": "15.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_944",
+   "drop_rules_in_words": [
+    "Beef (raw, cooked or burned) x (rand(3)+1+rand(1+looting)), halved if famished, none if starving or squid-crabbed. Default drop id is 0, so no leather from the default path; the loop that was meant for leather is not present in this method. (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 15, speed 0.2, size 0.9 x 1.3. Milk accumulates and can be squirted; can birth a mutant; becomes a mooshroom on mycelium. (read)"
+   ],
+   "has_notes": true
+  },
+  "ChickenEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_943",
+   "entity_name": "Chicken",
+   "entity_id": 93,
+   "parent_chain_yarn": [
+    "AnimalEntity",
+    "PassiveEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "4.0"
+    },
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.25"
+    }
+   ],
+   "goals": [
+    {
+     "priority": 0,
+     "goal": "SwimGoal",
+     "args": ""
+    },
+    {
+     "priority": 1,
+     "goal": "EscapeDangerGoal",
+     "args": "1.52F"
+    },
+    {
+     "priority": 2,
+     "goal": "BreedGoal",
+     "args": "1.0"
+    },
+    {
+     "priority": 3,
+     "goal": "MultiTemptBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 4,
+     "goal": "GrazeBehavior",
+     "args": ""
+    },
+    {
+     "priority": 5,
+     "goal": "MoveToLooseFoodBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 6,
+     "goal": "MoveToGrazeBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 7,
+     "goal": "FollowParentGoal",
+     "args": "1.125"
+    },
+    {
+     "priority": 8,
+     "goal": "SimpleWanderBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 9,
+     "goal": "LookAtEntityGoal",
+     "args": "PlayerEntity, 6.0F"
+    },
+    {
+     "priority": 10,
+     "goal": "LookAroundGoal",
+     "args": ""
+    }
+   ],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "feather",
+       "count": "1"
+      },
+      {
+       "item": "chicken_cooked",
+       "count": "1"
+      },
+      {
+       "item": "burnedMeat",
+       "count": "1"
+      },
+      {
+       "item": "chicken",
+       "count": "1"
+      }
+     ]
+    },
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": "feather",
+       "role": "main drop id"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "death_sound": "mob.chicken.hurt",
+    "hurt_sound": "mob.chicken.hurt"
+   },
+   "size": {
+    "width": 0.3,
+    "height": 0.7
+   },
+   "difficulty_params": [
+    "ShouldBurningAnimalsDropCookedMeat"
+   ],
+   "btw_methods": [
+    "getCanCreatureTypeBePossessed",
+    "getFoodValueMultiplier",
+    "getGrazeBlockForPos",
+    "getGrazeDuration",
+    "getGrazeHeadRotationMagnitudeDivisor",
+    "getGrazeHeadRotationRateMultiplier",
+    "getItemFoodValue",
+    "isAffectedByMovementModifiers",
+    "isHungryEnoughToForceMoveToGraze",
+    "isReadyToEatBreedingItem",
+    "isSubjectToHunger",
+    "onBecomeFamished",
+    "onBlockDispenserConsume",
+    "onEatBreedingItem",
+    "onFullPossession",
+    "playGrazeFX",
+    "shouldNotifyBlockOnGraze",
+    "shouldStayInPlaceToGraze",
+    "updateHungerState",
+    "validateTimeToLayEgg"
+   ],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.25",
+    "follow_range": "16.0",
+    "max_health": "4.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_943",
+   "drop_rules_in_words": [
+    "Feathers x (rand(3)+rand(1+looting)+1), halved if famished, only if not starving. Chicken meat x1 (raw, cooked or burned) only if fully fed and not squid-crabbed. (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 4, speed 0.25, size 0.3 x 0.7. Lays eggs on a timer (timeToLayEgg); can explode (see vanilla-changes). (read)"
+   ],
+   "has_notes": true
+  },
+  "WolfEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_954",
+   "entity_name": "Wolf",
+   "entity_id": 95,
+   "parent_chain_yarn": [
+    "TameableEntity",
+    "AnimalEntity",
+    "PassiveEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.45F"
+    },
+    {
+     "attribute": "max_health",
+     "base_value": "20.0"
+    },
+    {
+     "attribute": "attack_damage",
+     "base_value": "4.0"
+    }
+   ],
+   "goals": [
+    {
+     "priority": 1,
+     "goal": "SwimGoal",
+     "args": ""
+    },
+    {
+     "priority": 2,
+     "goal": "PanicOnHeadCrabBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 4,
+     "goal": "PounceAtTargetGoal",
+     "args": "0.4F"
+    },
+    {
+     "priority": 5,
+     "goal": "MeleeAttackGoal",
+     "args": "0.75, true"
+    },
+    {
+     "priority": 6,
+     "goal": "FollowOwnerGoal",
+     "args": "0.75, 10.0F, 2.0F"
+    },
+    {
+     "priority": 7,
+     "goal": "BreedGoal",
+     "args": "0.75"
+    },
+    {
+     "priority": 7,
+     "goal": "MultiTemptBehavior",
+     "args": "0.75F"
+    },
+    {
+     "priority": 8,
+     "goal": "WolfHowlBehavior",
+     "args": ""
+    },
+    {
+     "priority": 8,
+     "goal": "SittingWolfHowlBehavior",
+     "args": ""
+    },
+    {
+     "priority": 9,
+     "goal": "MoveToLooseFoodBehavior",
+     "args": "0.75F"
+    },
+    {
+     "priority": 10,
+     "goal": "SimpleWanderBehavior",
+     "args": "0.75F"
+    },
+    {
+     "priority": 11,
+     "goal": "WolfBegGoal",
+     "args": "8.0F"
+    },
+    {
+     "priority": 12,
+     "goal": "LookAtEntityGoal",
+     "args": "PlayerEntity, 8.0F"
+    },
+    {
+     "priority": 13,
+     "goal": "LookAroundGoal",
+     "args": ""
+    }
+   ],
+   "target_goals": [
+    {
+     "priority": 1,
+     "goal": "TrackOwnerAttackerGoal",
+     "args": ""
+    },
+    {
+     "priority": 2,
+     "goal": "AttackWithOwnerGoal",
+     "args": ""
+    },
+    {
+     "priority": 3,
+     "goal": "RevengeGoal",
+     "args": "true"
+    },
+    {
+     "priority": 4,
+     "goal": "WildWolfTargetIfStarvingOrHostileBehavior",
+     "args": "VillagerEntity, 16.0F, 0, false"
+    },
+    {
+     "priority": 4,
+     "goal": "WildWolfTargetIfStarvingOrHostileBehavior",
+     "args": "PlayerEntity, 16.0F, 0, false"
+    },
+    {
+     "priority": 4,
+     "goal": "WildWolfTargetIfHungryBehavior",
+     "args": "ChickenEntity, 16.0F, 0, false"
+    },
+    {
+     "priority": 4,
+     "goal": "WildWolfTargetIfHungryBehavior",
+     "args": "SheepEntity, 16.0F, 0, false"
+    },
+    {
+     "priority": 4,
+     "goal": "WildWolfTargetIfHungryBehavior",
+     "args": "PigEntity, 16.0F, 0, false"
+    },
+    {
+     "priority": 4,
+     "goal": "WildWolfTargetIfStarvingBehavior",
+     "args": "CowEntity, 16.0F, 0, false"
+    }
+   ],
+   "drops": [
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": "cookedWolfChop",
+       "count": "1"
+      },
+      {
+       "item": "burnedMeat",
+       "count": "1"
+      },
+      {
+       "item": "rawWolfChop",
+       "role": "main drop id"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "death_sound": "mob.wolf.death",
+    "ambient_sound": "mob.wolf.growl",
+    "hurt_sound": "mob.wolf.hurt"
+   },
+   "size": {
+    "width": 0.6,
+    "height": 0.8
+   },
+   "difficulty_params": [
+    "ShouldAnimalsStarveToDeath",
+    "ShouldBurningAnimalsDropCookedMeat"
+   ],
+   "btw_methods": [
+    "areEyesGlowing",
+    "attemptToBeHandFedItem",
+    "attemptToEatLooseItem",
+    "attemptToShit",
+    "attemptUseStackOn",
+    "getCanBeHeadCrabbed",
+    "getCanCreatureTypeBePossessed",
+    "getGrazeHeadRotation",
+    "getGrazeHeadVerticalOffset",
+    "getHungerSpeedModifier",
+    "getItemFoodValue",
+    "getMeleeAttackStrength",
+    "getPossessionHeadRotation",
+    "handlePossession",
+    "isBlockOpenToShitting",
+    "isDarkEnoughToAffectShitting",
+    "isEdibleItem",
+    "isEngagedInPossessionAttempt",
+    "isHungryEnoughToEatFood",
+    "isHungryEnoughToEatLooseFood",
+    "isPathToBlockOpenToShitting",
+    "isReadyToEatLooseItem",
+    "isSubjectToHunger",
+    "isTooHungryToGrow",
+    "isTooHungryToHeal",
+    "isWildAndHostile",
+    "isWildAndHungry",
+    "isWildAndStarving",
+    "notifyOfWolfHowl",
+    "onBlockDispenserConsume",
+    "onChocolateEaten",
+    "onEat",
+    "onEatBreedingItem",
+    "onNearbyAnimalAttacked",
+    "onNearbyPlayerBlockAddOrRemove",
+    "onNearbyPlayerStartles",
+    "onRottenFleshEaten",
+    "onStarvingCountExpired",
+    "resetHungerCountdown",
+    "setEngagedInPossessionAttempt",
+    "transformToDire",
+    "updateHeadSpin",
+    "updateHungerState",
+    "updateShitState"
+   ],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.45F",
+    "follow_range": "16.0",
+    "max_health": "20.0",
+    "attack_damage": "4.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_954",
+   "drop_rules_in_words": [
+    "Server side only: raw wolf chop if not burning; if burning, cooked wolf chop or burned meat (dropped directly). (read)"
+   ],
+   "behaviour_notes": [
+    "Speed 0.45, max health 20, attack damage 4. Eats loose food, howls, possession, hunger speed modifiers. 14 goals and 9 target goals listed. (read)",
+    "Infection: a wolf that eats rotten flesh starts an infection countdown of 12000 + rand(12000) ticks (saved as 'fcInfection'); at 0 it transforms into a dire wolf at the same place, with a world event (id 2257). (read: onRottenFleshEaten, transformToDire)"
+   ],
+   "has_notes": true
+  },
+  "MooshroomEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_946",
+   "entity_name": "MushroomCow",
+   "entity_id": 96,
+   "parent_chain_yarn": [
+    "CowEntity",
+    "AnimalEntity",
+    "PassiveEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [],
+   "goals": [],
+   "target_goals": [],
+   "drops": [],
+   "sounds": {},
+   "size": {
+    "width": 0.9,
+    "height": 1.3
+   },
+   "difficulty_params": [
+    "ShouldIncorrectMilkingStartleCows"
+   ],
+   "btw_methods": [
+    "checkForGrazeSideEffects",
+    "checkForMyceliumSpread",
+    "convertToMooshroom",
+    "squirtMilk"
+   ],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.2F",
+    "follow_range": "16.0",
+    "max_health": "15.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_946",
+   "drop_rules_in_words": [
+    "No drop method of its own in the patch: inherits the cow's. (read)"
+   ],
+   "behaviour_notes": [
+    "Spawns only in mushroom island biomes: passive list cleared, mooshroom weight 8, group 4 to 8, water list cleared. Spreads mycelium. (read)"
+   ],
+   "has_notes": true
+  },
+  "SnowGolemEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_950",
+   "entity_name": "SnowMan",
+   "entity_id": 97,
+   "parent_chain_yarn": [
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "4.0"
+    },
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.2F"
+    }
+   ],
+   "goals": [
+    {
+     "priority": 1,
+     "goal": "ProjectileAttackGoal",
+     "args": "1.25, 20, 10.0F"
+    },
+    {
+     "priority": 2,
+     "goal": "SimpleWanderBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 3,
+     "goal": "LookAtEntityGoal",
+     "args": "PlayerEntity, 6.0F"
+    },
+    {
+     "priority": 4,
+     "goal": "LookAroundGoal",
+     "args": ""
+    }
+   ],
+   "target_goals": [
+    {
+     "priority": 1,
+     "goal": "FollowTargetGoal",
+     "args": "MobEntity, 0, true, false, class_971.field_5388"
+    }
+   ],
+   "drops": [
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "snowball",
+       "count": "1"
+      }
+     ]
+    },
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": "snowball",
+       "role": "main drop id"
+      }
+     ]
+    }
+   ],
+   "sounds": {},
+   "size": {
+    "width": 0.4,
+    "height": 1.8
+   },
+   "difficulty_params": [],
+   "btw_methods": [],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.2F",
+    "follow_range": "16.0",
+    "max_health": "4.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_950",
+   "drop_rules_in_words": [
+    "0 to 15 snowballs. (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 4, speed 0.2, size 0.4 x 1.8. (read)"
+   ],
+   "has_notes": true
+  },
+  "OcelotEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_947",
+   "entity_name": "Ozelot",
+   "entity_id": 98,
+   "parent_chain_yarn": [
+    "TameableEntity",
+    "AnimalEntity",
+    "PassiveEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.3"
+    },
+    {
+     "attribute": "max_health",
+     "base_value": "10.0"
+    },
+    {
+     "attribute": "follow_range",
+     "base_value": "14.0"
+    },
+    {
+     "attribute": "attack_damage",
+     "base_value": "3.0"
+    }
+   ],
+   "goals": [
+    {
+     "priority": 1,
+     "goal": "SwimGoal",
+     "args": ""
+    },
+    {
+     "priority": 4,
+     "goal": "FleeEntityGoal",
+     "args": "PlayerEntity, 16.0F, 0.8, 1.33"
+    },
+    {
+     "priority": 5,
+     "goal": "FollowOwnerGoal",
+     "args": "1.0, 10.0F, 5.0F"
+    },
+    {
+     "priority": 6,
+     "goal": "CatSitOnBlockGoal",
+     "args": "1.33"
+    },
+    {
+     "priority": 7,
+     "goal": "PounceAtTargetGoal",
+     "args": "0.3F"
+    },
+    {
+     "priority": 8,
+     "goal": "AttackGoal",
+     "args": ""
+    },
+    {
+     "priority": 9,
+     "goal": "BreedGoal",
+     "args": "0.8"
+    },
+    {
+     "priority": 10,
+     "goal": "SimpleWanderBehavior",
+     "args": "0.767F"
+    },
+    {
+     "priority": 11,
+     "goal": "LookAtEntityGoal",
+     "args": "PlayerEntity, 10.0F"
+    }
+   ],
+   "target_goals": [
+    {
+     "priority": 1,
+     "goal": "FollowTargetIfTamedGoal",
+     "args": "ChickenEntity, 750, false"
+    }
+   ],
+   "drops": [
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": "leather",
+       "role": "main drop id"
+      }
+     ]
+    },
+    {
+     "method": "dropLoot",
+     "items": []
+    }
+   ],
+   "sounds": {
+    "hurt_sound": "mob.cat.hitt",
+    "death_sound": "mob.cat.hitt"
+   },
+   "size": {
+    "width": 0.6,
+    "height": 0.8
+   },
+   "difficulty_params": [],
+   "btw_methods": [
+    "checkForLooseFood",
+    "getItemFoodValue",
+    "getMeleeAttackStrength",
+    "isAffectedByMovementModifiers",
+    "isTooHungryToHeal",
+    "onNearbyAnimalAttacked",
+    "onNearbyPlayerStartles"
+   ],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.3",
+    "follow_range": "14.0",
+    "max_health": "10.0",
+    "attack_damage": "3.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_947",
+   "drop_rules_in_words": [
+    "No loot method (empty); default drop item is leather. (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 10, speed 0.3, follow range 14, attack damage 3. Jungle spawn weight 2, group 1. (read)"
+   ],
+   "has_notes": true
+  },
+  "IronGolemEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_952",
+   "entity_name": "VillagerGolem",
+   "entity_id": 99,
+   "parent_chain_yarn": [
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "100.0"
+    },
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.25"
+    }
+   ],
+   "goals": [
+    {
+     "priority": 1,
+     "goal": "MeleeAttackGoal",
+     "args": "1.0, true"
+    },
+    {
+     "priority": 2,
+     "goal": "GoToEntityTargetGoal",
+     "args": "0.9, 32.0F"
+    },
+    {
+     "priority": 3,
+     "goal": "MoveThroughVillageGoal",
+     "args": "0.6, true"
+    },
+    {
+     "priority": 4,
+     "goal": "GoToWalkTargetGoal",
+     "args": "1.0"
+    },
+    {
+     "priority": 5,
+     "goal": "IronGolemLookGoal",
+     "args": ""
+    },
+    {
+     "priority": 6,
+     "goal": "WanderAroundGoal",
+     "args": "0.6"
+    },
+    {
+     "priority": 7,
+     "goal": "LookAtEntityGoal",
+     "args": "PlayerEntity, 6.0F"
+    },
+    {
+     "priority": 8,
+     "goal": "LookAroundGoal",
+     "args": ""
+    }
+   ],
+   "target_goals": [
+    {
+     "priority": 1,
+     "goal": "TrackIronGolemTargetGoal",
+     "args": ""
+    },
+    {
+     "priority": 2,
+     "goal": "RevengeGoal",
+     "args": "false"
+    },
+    {
+     "priority": 3,
+     "goal": "FollowTargetGoal",
+     "args": "MobEntity, 0, false, true, class_971.field_5388"
+    }
+   ],
+   "drops": [
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "block:red_flower",
+       "count": "1"
+      },
+      {
+       "item": "iron_ingot",
+       "count": "1"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "ambient_sound": "none",
+    "death_sound": "mob.irongolem.death",
+    "hurt_sound": "mob.irongolem.hit"
+   },
+   "size": {
+    "width": 1.4,
+    "height": 2.9
+   },
+   "difficulty_params": [],
+   "btw_methods": [],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.25",
+    "follow_range": "16.0",
+    "max_health": "100.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_952",
+   "drop_rules_in_words": [
+    "0 to 2 red flowers and 3 to 5 iron ingots. (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 100, speed 0.25, size 1.4 x 2.9. (read)"
+   ],
+   "has_notes": true
+  },
+  "VillagerEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_985",
+   "entity_name": "Villager",
+   "entity_id": 120,
+   "parent_chain_yarn": [
+    "PassiveEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.5"
+    }
+   ],
+   "goals": [
+    {
+     "priority": 0,
+     "goal": "SwimGoal",
+     "args": ""
+    },
+    {
+     "priority": 1,
+     "goal": "FleeEntityGoal",
+     "args": "ZombieEntity, 8.0F, 0.6F, 0.7F"
+    },
+    {
+     "priority": 1,
+     "goal": "FleeEntityGoal",
+     "args": "WolfEntity, 8.0F, 0.6F, 0.7F"
+    },
+    {
+     "priority": 1,
+     "goal": "StopFollowingCustomerGoal",
+     "args": ""
+    },
+    {
+     "priority": 1,
+     "goal": "LookAtCustomerGoal",
+     "args": ""
+    },
+    {
+     "priority": 1,
+     "goal": "VillagerBreedBehavior",
+     "args": ""
+    },
+    {
+     "priority": 2,
+     "goal": "StayIndoorsGoal",
+     "args": ""
+    },
+    {
+     "priority": 2,
+     "goal": "MultiTemptBehavior",
+     "args": "0.6F"
+    },
+    {
+     "priority": 3,
+     "goal": "RestrictOpenDoorGoal",
+     "args": ""
+    },
+    {
+     "priority": 4,
+     "goal": "LongDoorInteractGoal",
+     "args": "true"
+    },
+    {
+     "priority": 5,
+     "goal": "GoToWalkTargetGoal",
+     "args": "0.6"
+    },
+    {
+     "priority": 7,
+     "goal": "FollowGolemGoal",
+     "args": ""
+    },
+    {
+     "priority": 8,
+     "goal": "FormCaravanGoal",
+     "args": "0.32"
+    },
+    {
+     "priority": 9,
+     "goal": "StopAndLookAtEntityGoal",
+     "args": "PlayerEntity, 3.0F, 1.0F"
+    },
+    {
+     "priority": 9,
+     "goal": "StopAndLookAtEntityGoal",
+     "args": "VillagerEntity, 5.0F, 0.02F"
+    },
+    {
+     "priority": 9,
+     "goal": "WanderAroundGoal",
+     "args": "0.6"
+    },
+    {
+     "priority": 10,
+     "goal": "LookAtEntityGoal",
+     "args": "MobEntity, 8.0F"
+    }
+   ],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": null,
+       "count": "1"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "death_sound": "mob.villager.death",
+    "hurt_sound": "mob.villager.hit"
+   },
+   "size": {
+    "width": 0.6,
+    "height": 1.8
+   },
+   "difficulty_params": [
+    "ShouldBurningAnimalsDropCookedMeat"
+   ],
+   "btw_methods": [
+    "addCustomLevelUpTrade",
+    "addCustomTrade",
+    "checkForInvalidTrades",
+    "checkForLevelUpTrade",
+    "checkForLooseMilk",
+    "checkForNewTrades",
+    "checkForProfessionMandatoryTrades",
+    "checkForProfessionTrades",
+    "createVillager",
+    "createVillagerFromProfession",
+    "customInteract",
+    "doesRecipeListAlreadyContainRecipe",
+    "getCanCreatureTypeBePossessed",
+    "getCasteFromProfession",
+    "getCurrentMaxNumTrades",
+    "getCurrentTradeLevel",
+    "getCurrentTradeMaxXP",
+    "getCurrentTradeXP",
+    "getDirtyPeasant",
+    "getInLove",
+    "getProfessionDefaultTrade",
+    "getProfessionFromClass",
+    "getProfessionLevelUpTrade",
+    "getRandomTradeFromAdjustedWeight",
+    "getTradeFromName",
+    "isInvalidProfessionTrade",
+    "isSecondaryTargetForSquid",
+    "isTemptingItem",
+    "isValidZombieSecondaryTarget",
+    "onFullPossession",
+    "playEffectsForLevelUp",
+    "playEffectsForTrade",
+    "registerEffectForLevelUp",
+    "registerEffectForTrade",
+    "removeCustomTrade",
+    "removeEffectForLevelUp",
+    "removeEffectForTrade",
+    "removeLevelUpTrade",
+    "scheduleImmediateTradelistRefresh",
+    "setDirtyPeasant",
+    "setInLove",
+    "setTradeExperience",
+    "setTradeLevel",
+    "spawnBabyVillagerWithProfession",
+    "spawnCustomParticles",
+    "updateStatusParticles"
+   ],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.5",
+    "follow_range": "16.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_985",
+   "drop_rules_in_words": [
+    "Raw mystery meat (cooked or burned if burning) x (rand(3)+1+rand(1+looting)); none if squid-crabbed. (read)"
+   ],
+   "behaviour_notes": [
+    "Speed 0.5, size 0.6 x 1.8. Five professions (see data/trades.json) with BTW classes FarmerVillagerEntity and so on, entity ids 600 to 604 (vanilla id 120 removed). Eggs colours are per profession. 17 goals listed. Priest gets a particle effect and a different texture at trade level 5 and special level-up sound. Farmers carry a 'dirty peasant' flag (data watcher 26) cleared by buying soap. (read)"
+   ],
+   "has_notes": true
+  },
+  "HorseBaseEntity": {
+   "origin": "vanilla mob changed by BTW",
+   "intermediary": "class_1712",
+   "entity_name": "EntityHorse",
+   "entity_id": 100,
+   "parent_chain_yarn": [
+    "AnimalEntity",
+    "PassiveEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "20.0"
+    },
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.225F"
+    },
+    {
+     "attribute": "class_1712.field_6903",
+     "registered": true
+    }
+   ],
+   "goals": [
+    {
+     "priority": 0,
+     "goal": "SwimGoal",
+     "args": ""
+    },
+    {
+     "priority": 1,
+     "goal": "AnimalFleeBehavior",
+     "args": "1.9F"
+    },
+    {
+     "priority": 2,
+     "goal": "FleeEntityGoal",
+     "args": "ZombieEntity, 8.0F, 0.6F, 0.7F"
+    },
+    {
+     "priority": 3,
+     "goal": "BreedGoal",
+     "args": "1.0"
+    },
+    {
+     "priority": 4,
+     "goal": "MultiTemptBehavior",
+     "args": "1.25F"
+    },
+    {
+     "priority": 5,
+     "goal": "GrazeBehavior",
+     "args": ""
+    },
+    {
+     "priority": 6,
+     "goal": "MoveToLooseFoodBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 7,
+     "goal": "MoveToGrazeBehavior",
+     "args": "1.0F"
+    },
+    {
+     "priority": 8,
+     "goal": "FollowParentGoal",
+     "args": "1.25"
+    },
+    {
+     "priority": 9,
+     "goal": "SimpleWanderBehavior",
+     "args": "1.25F"
+    },
+    {
+     "priority": 10,
+     "goal": "LookAtEntityGoal",
+     "args": "PlayerEntity, 6.0F"
+    },
+    {
+     "priority": 11,
+     "goal": "LookAroundGoal",
+     "args": ""
+    }
+   ],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "leather",
+       "count": "1"
+      },
+      {
+       "item": "cookedCheval",
+       "count": "1"
+      },
+      {
+       "item": "burnedMeat",
+       "count": "1"
+      },
+      {
+       "item": "rawCheval",
+       "count": "1"
+      }
+     ]
+    },
+    {
+     "method": "getDropItemId",
+     "items": []
+    }
+   ],
+   "sounds": {},
+   "size": {
+    "width": 1.4,
+    "height": 1.6
+   },
+   "difficulty_params": [
+    "ShouldBurningAnimalsDropCookedMeat"
+   ],
+   "btw_methods": [
+    "birthMutant",
+    "getCanCreatureTypeBePossessed",
+    "giveBirthAtTargetLocation",
+    "isSubjectToHunger",
+    "isValidZombieSecondaryTarget",
+    "stillBirth"
+   ],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.225F",
+    "follow_range": "16.0",
+    "max_health": "20.0"
+   },
+   "source": "vanilla patch (output-server-release.patch), class class_1712",
+   "drop_rules_in_words": [
+    "Leather x (rand(3)+rand(1+looting)+1), halved if famished; horse meat (raw cheval, cooked cheval or burned) x (rand(3)+1+rand(1+looting)), halved if famished, none if starving or squid-crabbed. Default drop by horse type: type 4 bone, type 3 rotten flesh (1 in 4 nothing), otherwise leather. (read)"
+   ],
+   "behaviour_notes": [
+    "Max health 20, speed 0.225, size 1.4 x 1.6. Biome spawns: extreme hills and ice biomes weight 5, group 2 to 6. (read)"
+   ],
+   "has_notes": true
+  },
+  "DireWolfEntity": {
+   "origin": "BTW mob",
+   "entity_name": "fcDireWolf",
+   "entity_id": 238,
+   "parent_chain_yarn": [
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "40.0"
+    },
+    {
+     "attribute": "movement_speed",
+     "base_value": "0.45F"
+    },
+    {
+     "attribute": "attack_damage",
+     "base_value": "6.0"
+    },
+    {
+     "attribute": "follow_range",
+     "base_value": "32.0"
+    }
+   ],
+   "goals": [
+    {
+     "priority": 0,
+     "goal": "SwimGoal",
+     "args": ""
+    },
+    {
+     "priority": 1,
+     "goal": "ZombieBreakBarricadeBehavior",
+     "args": ""
+    },
+    {
+     "priority": 1,
+     "goal": "PounceAtTargetGoal",
+     "args": "0.4F"
+    },
+    {
+     "priority": 2,
+     "goal": "MeleeAttackGoal",
+     "args": "1.0, true"
+    },
+    {
+     "priority": 3,
+     "goal": "RestrictSunWithoutTargetBehavior",
+     "args": ""
+    },
+    {
+     "priority": 4,
+     "goal": "FindShadeBehavior",
+     "args": "1.0, 24, 6"
+    },
+    {
+     "priority": 5,
+     "goal": "DireWolfHowlBehavior",
+     "args": ""
+    },
+    {
+     "priority": 7,
+     "goal": "SimpleWanderBehavior",
+     "args": "0.6666667F"
+    },
+    {
+     "priority": 9,
+     "goal": "LookAtEntityGoal",
+     "args": "PlayerEntity, 8.0F"
+    },
+    {
+     "priority": 9,
+     "goal": "LookAroundGoal",
+     "args": ""
+    }
+   ],
+   "target_goals": [
+    {
+     "priority": 2,
+     "goal": "RevengeGoal",
+     "args": "true"
+    },
+    {
+     "priority": 3,
+     "goal": "FollowTargetGoal",
+     "args": "PlayerEntity, 32.0F, 0, false"
+    },
+    {
+     "priority": 4,
+     "goal": "FollowTargetGoal",
+     "args": "VillagerEntity, 16.0F, 0, false"
+    },
+    {
+     "priority": 4,
+     "goal": "FollowTargetGoal",
+     "args": "ChickenEntity, 16.0F, 0, false"
+    },
+    {
+     "priority": 4,
+     "goal": "FollowTargetGoal",
+     "args": "CowEntity, 16.0F, 0, false"
+    },
+    {
+     "priority": 4,
+     "goal": "FollowTargetGoal",
+     "args": "PigEntity, 16.0F, 0, false"
+    },
+    {
+     "priority": 4,
+     "goal": "FollowTargetGoal",
+     "args": "SheepEntity, 16.0F, 0, false"
+    }
+   ],
+   "drops": [
+    {
+     "method": "getDropItemId",
+     "items": []
+    },
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "rawLiver",
+       "count": "1"
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "ambient_sound": "mob.wolf.growl",
+    "hurt_sound": "mob.wolf.growl",
+    "death_sound": "mob.wolf.death"
+   },
+   "size": {
+    "width": 0.9,
+    "height": 1.2
+   },
+   "difficulty_params": [],
+   "btw_methods": [
+    "checkForLooseFood",
+    "getHeadRotation",
+    "getHeadRotationPointOffset",
+    "getMeleeAttackStrength",
+    "getTailRotation"
+   ],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.45F",
+    "follow_range": "32.0",
+    "max_health": "40.0",
+    "attack_damage": "6.0"
+   },
+   "source": "btw.entity.mob.DireWolfEntity",
+   "drop_rules_in_words": [
+    "Rotten flesh via the default path (server side only), plus raw liver x1 always. (read)"
+   ],
+   "behaviour_notes": [
+    "BTW mob, entity name fcDireWolf, id 238, egg colours 1841177 and 6770483. Extends the pathing mob base (not the wolf). Max health 40, speed 0.45, attack damage 6, follow range 32; size 0.9 x 1.2; melee strength 6; always hostile (AI enabled); only walks at 0.45 when aggressive and 0.3 when passive (constants). (read)",
+    "Targets: players within 32, villagers, chickens, cows, pigs, sheep within 16 (no sight needed). Shade seeking and sun restriction behaviours, howls (howling countdown 80 ticks), breaks barricades, eats loose rotten flesh or similar food. It is in no biome spawn list; it appears when an infected wolf transforms (see WolfEntity). (read)",
+    "Light level preference: prefers dark places (spawn weighting returns 0.5 minus light). (read)"
+   ],
+   "has_notes": true
+  },
+  "JungleSpiderEntity": {
+   "origin": "BTW mob",
+   "entity_name": "fcJungleSpider",
+   "entity_id": 240,
+   "parent_chain_yarn": [
+    "SpiderEntity",
+    "HostileEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "10.0"
+    }
+   ],
+   "goals": [],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "fermented_spider_eye",
+       "count": "1"
+      }
+     ]
+    }
+   ],
+   "sounds": {},
+   "size": {
+    "width": 0.7,
+    "height": 0.5
+   },
+   "difficulty_params": [
+    "AreJungleSpidersNeutral",
+    "JungleSpiderFoodPoisoningDurationMultiplier"
+   ],
+   "btw_methods": [
+    "canSpawnOnBlock",
+    "canSpiderCollideWithLeavesBlock",
+    "checkForSpiderSkeletonMounting",
+    "doEyesGlow",
+    "doesLightAffectAggessiveness",
+    "dropsSpiderEyes",
+    "isAlwaysNeutral"
+   ],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.8F",
+    "follow_range": "16.0",
+    "max_health": "10.0"
+   },
+   "source": "btw.entity.mob.JungleSpiderEntity",
+   "drop_rules_in_words": [
+    "Inherits spider drops, no spider eyes; fermented spider eye 1 in 16 reduced by 2 per looting level. (read)"
+   ],
+   "behaviour_notes": [
+    "BTW mob, fcJungleSpider id 240, egg colours 1847581 and 1775889, extends the spider. Max health 10, size 0.7 x 0.5. Bite adds poison by world difficulty: 1 s on easy (and peaceful), 3 s on normal, 7 s on hard, plus hunger for 30 s times JungleSpiderFoodPoisoningDurationMultiplier. (read)",
+    "Spawns on leaf blocks only, only above sea level minus 5, never near a jungle-spider repellent beacon effect, neutral if the difficulty parameter AreJungleSpidersNeutral is on, not affected by light, immune to fall damage, does not make jockeys. Jungle biome spawn weight 2, group 1. (read)"
+   ],
+   "has_notes": true
+  },
+  "BTWCaveSpiderEntity": {
+   "origin": "BTW mob",
+   "entity_name": "CaveSpider",
+   "entity_id": 59,
+   "parent_chain_yarn": [
+    "SpiderEntity",
+    "HostileEntity",
+    "PathAwareEntity",
+    "MobEntity",
+    "LivingEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "12.0"
+    }
+   ],
+   "goals": [],
+   "target_goals": [],
+   "drops": [],
+   "sounds": {},
+   "size": {
+    "width": 0.7,
+    "height": 0.5
+   },
+   "difficulty_params": [],
+   "btw_methods": [
+    "checkForSpiderSkeletonMounting",
+    "doesLightAffectAggessiveness",
+    "dropsSpiderEyes"
+   ],
+   "scroll_drop": null,
+   "attributes_effective": {
+    "movement_speed": "0.8F",
+    "follow_range": "16.0",
+    "max_health": "12.0"
+   },
+   "source": "btw.entity.mob.BTWCaveSpiderEntity",
+   "drop_rules_in_words": [
+    "Inherits spider drops without spider eyes. (read)"
+   ],
+   "behaviour_notes": [
+    "Replaces the vanilla cave spider (registry name CaveSpider, id 59). Max health 12, size 0.7 x 0.5, bite poison 140 ticks, not affected by light, no spider eyes, no jockeys. (read)"
+   ],
+   "has_notes": true
+  },
+  "BTWSquidEntity": {
+   "origin": "BTW mob",
+   "entity_name": "Squid",
+   "entity_id": 94,
+   "parent_chain_yarn": [
+    "WaterCreatureEntity"
+   ],
+   "attributes_set": [
+    {
+     "attribute": "max_health",
+     "base_value": "20.0"
+    }
+   ],
+   "goals": [],
+   "target_goals": [],
+   "drops": [
+    {
+     "method": "getDropItemId",
+     "items": [
+      {
+       "item": null,
+       "role": "no default drop (returns 0)"
+      }
+     ]
+    },
+    {
+     "method": "dropLoot",
+     "items": [
+      {
+       "item": "mysteriousGland",
+       "count": "1"
+      },
+      {
+       "item": "dyes",
+       "count": "1",
+       "meta": "0"
+      }
+     ]
+    }
+   ],
+   "sounds": {},
+   "size": {
+    "width": 0.95,
+    "height": 0.95
+   },
+   "difficulty_params": [
+    "ShouldSquidsAttackDryPlayers"
+   ],
+   "btw_methods": [
+    "attemptTentacleAttackOnTarget",
+    "attractsLightning",
+    "capFlingMotionOfEntity",
+    "checkForHeadCrab",
+    "checkForScrollDrop",
+    "computeTentacleAttackTip",
+    "doesEntityApplyToSquidPossessionCap",
+    "doesNotDismountInWater",
+    "findClosestValidAttackTargetWithinRange",
+    "getAttackProgressSin",
+    "getCanCreatureBePossessedFromDistance",
+    "getCanCreatureTypeBePossessed",
+    "getDepthBeneathSurface",
+    "getGhastConversionCollisionBoxFromPool",
+    "getValidHeadCrabTargetInRange",
+    "getVisualBoundingBox",
+    "handlePossession",
+    "initiatePossession",
+    "interpolateAngle",
+    "isHeadCrab",
+    "isSurroundedByWater",
+    "isValidZombieSecondaryTarget",
+    "isWaterBlockID",
+    "launchTentacleAttackInDirection",
+    "minDistFromPlayerForDespawn",
+    "onClientNotifiedOfTentacleAttack",
+    "onPossessedRidingEntityDeath",
+    "orientToEntity",
+    "orientToMotion",
+    "orientToTentacleAttackPoint",
+    "possessedLeap",
+    "retractTentacleAttackOnCollision",
+    "tentacleAttackFlingTarget",
+    "transmitTentacleAttackToClients",
+    "updateHeadCrab",
+    "updateHeadCrabActionState",
+    "updateTentacleAttack"
+   ],
+   "scroll_drop": {
+    "one_in": 250,
+    "enchantment": "respiration"
+   },
+   "attributes_effective": {
+    "max_health": "20.0"
+   },
+   "source": "btw.entity.mob.BTWSquidEntity",
+   "drop_rules_in_words": [
+    "Ink sacs x (1 + rand(3+looting)), dye meta 0; mysterious gland x1 when rand(8) - looting <= 0. Default drop id is 0. Scroll drop 1/250 respiration. (read)"
+   ],
+   "behaviour_notes": [
+    "Replaces the vanilla squid (registry name Squid, id 94). Max health 20, size 0.95 x 0.95. About 1000 lines: possession, head-crab (riding on animal heads) and steering behaviour not decoded in this pass. Biome water-list spawn weight 10, group 4. (read for the numbers; unknown for the behaviour details)"
+   ],
+   "has_notes": true
+  }
+ },
+ "completeness_check": {
+  "mob_records": 31,
+  "vanilla_mob_classes_patched_in_entity_mob_passive_boss_packages": 33,
+  "of_those_covered_as_records": 27,
+  "of_those_base_classes_not_a_mob": [
+   "AnimalEntity",
+   "HostileEntity",
+   "MobEntity",
+   "PassiveEntity",
+   "TameableEntity"
+  ],
+  "patched_classes_without_a_record": [],
+  "patched_classes_superseded_by_a_btw_class": [
+   "CaveSpiderEntity: the registry maps the name CaveSpider (id 59) to BTWCaveSpiderEntity, so the vanilla class is only the parent of the BTW one"
+  ],
+  "registry_mobs_with_spawn_egg": 35,
+  "registry_mobs_without_a_record": [],
+  "records_without_hand_written_notes": [],
+  "records_with_no_attribute_set_in_patch": [
+   "GiantEntity",
+   "MooshroomEntity",
+   "SlimeEntity"
+  ],
+  "records_with_no_goal_list_in_patch": [
+   "BTWCaveSpiderEntity",
+   "BTWSquidEntity",
+   "BatEntity",
+   "BlazeEntity",
+   "EnderDragonEntity",
+   "EndermanEntity",
+   "GhastEntity",
+   "GiantEntity",
+   "JungleSpiderEntity",
+   "MagmaCubeEntity",
+   "MooshroomEntity",
+   "SilverfishEntity",
+   "SlimeEntity",
+   "SpiderEntity",
+   "ZombiePigmanEntity"
+  ],
+  "spawn_list_rows": 40
+ }
+}

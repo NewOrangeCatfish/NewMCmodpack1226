@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  " X "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:jungle_siding"
+  },
+  "X": {
+   "item": "btcf:jungle_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:jungle_siding",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:jungle_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:jungle_siding"
+  }
+ ]
+}

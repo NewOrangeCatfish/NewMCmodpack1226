@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:blood_wood_planks"
+  }
+ },
+ "result": {
+  "item": "btcf:blood_wood_slab",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addClusteredRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:blood_wood_planks"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:blood_wood_slab"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "parent": "btcf:automation/killed_wither",
+  "display": {
+    "icon": {
+      "item": "btcf:soulforge"
+    },
+    "title": {
+      "translate": "advancements.btcf.automation.convert_soulforge.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.automation.convert_soulforge.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:soulforge"
+        ],
+        "requires": [
+          "btcf:automation/killed_wither",
+          "btcf:automation/traded_with_librarian",
+          "btcf:automation/find_dormant_soulforge"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

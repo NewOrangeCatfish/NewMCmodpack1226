@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:smelting",
+ "category": "food",
+ "ingredient": {
+  "item": "btcf:unbaked_cake"
+ },
+ "result": "minecraft:cake",
+ "experience": 0.0,
+ "cookingtime": 200,
+ "btcf": {
+  "source": "SmeltingRecipeList.addSmeltingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:unbaked_cake"
+  }
+ ]
+}

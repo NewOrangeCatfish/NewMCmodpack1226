@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "##",
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:wooden_sidings"
+  }
+ },
+ "result": {
+  "item": "minecraft:oak_door"
+ },
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_sidings"
+   }
+  }
+ ]
+}

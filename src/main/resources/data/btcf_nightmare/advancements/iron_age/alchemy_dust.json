@@ -1,0 +1,34 @@
+{
+  "parent": "btcf:getting_started/craft_millstone",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_alchemy_powder"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.iron_age.alchemy_dust.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.iron_age.alchemy_dust.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_alchemy_dust",
+        "requires": [
+          "btcf:getting_started/craft_millstone"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

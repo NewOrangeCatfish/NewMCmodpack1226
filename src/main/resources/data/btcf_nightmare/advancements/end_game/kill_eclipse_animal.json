@@ -1,0 +1,34 @@
+{
+  "parent": "btcf_nightmare:end_game/first_eclipse",
+  "display": {
+    "icon": {
+      "item": "minecraft:beef"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.kill_eclipse_animal.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.kill_eclipse_animal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_kill_eclipse_animal",
+        "requires": [
+          "btcf_nightmare:end_game/first_eclipse"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

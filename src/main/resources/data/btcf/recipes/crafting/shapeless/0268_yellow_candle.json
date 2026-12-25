@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "btcf:dyes/blue"
+  },
+  {
+   "item": "btcf:candle"
+  }
+ ],
+ "result": {
+  "item": "btcf:yellow_candle"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addDyeRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:candle"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:yellow_candle"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:dyes/blue"
+   }
+  }
+ ]
+}

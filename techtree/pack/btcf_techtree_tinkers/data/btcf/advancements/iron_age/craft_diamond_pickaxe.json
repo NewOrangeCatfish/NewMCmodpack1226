@@ -1,0 +1,41 @@
+{
+ "parent": "btcf:iron_age/craft_diamond_ingot",
+ "display": {
+  "icon": {
+   "item": "minecraft:diamond_pickaxe"
+  },
+  "title": {
+   "translate": "advancements.btcf.iron_age.craft_diamond_pickaxe.title"
+  },
+  "description": {
+   "translate": "advancements.btcf.iron_age.craft_diamond_pickaxe.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "minecraft:diamond_pickaxe",
+     "tconstruct:pickaxe",
+     "tconstruct:pickadze",
+     "tconstruct:sledge_hammer",
+     "tconstruct:vein_hammer"
+    ],
+    "requires": [
+     "btcf:iron_age/craft_diamond_ingot"
+    ],
+    "min_tier": "minecraft:diamond"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

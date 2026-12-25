@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "btcf:leathers/raw"
+  },
+  {
+   "item": "btcf:rope"
+  }
+ ],
+ "result": {
+  "item": "minecraft:name_tag"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:rope"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:leathers/raw"
+   }
+  }
+ ]
+}

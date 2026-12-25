@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:deepslate_brick_moulding"
+  }
+ },
+ "result": {
+  "item": "minecraft:deepslate_brick_slab"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_brick_moulding"
+  }
+ ]
+}

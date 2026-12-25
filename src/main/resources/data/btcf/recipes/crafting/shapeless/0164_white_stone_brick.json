@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:loose_white_stone_brick_slab"
+  }
+ ],
+ "result": {
+  "item": "btcf:white_stone_brick",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWhiteStoneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_white_stone_brick_slab"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_brick"
+  }
+ ]
+}

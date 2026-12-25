@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 59,
+ "inputs": [
+  {
+   "tag": "btcf:dyes/lime"
+  },
+  {
+   "item": "btcf:white_wool_slab",
+   "count": 16
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:lime_wool_slab",
+   "count": 16
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

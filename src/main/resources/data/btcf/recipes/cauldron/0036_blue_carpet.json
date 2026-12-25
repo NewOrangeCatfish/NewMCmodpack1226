@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 36,
+ "inputs": [
+  {
+   "tag": "btcf:dyes/blue"
+  },
+  {
+   "item": "minecraft:white_carpet",
+   "count": 12
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:blue_carpet",
+   "count": 12
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

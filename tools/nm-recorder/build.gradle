@@ -1,0 +1,55 @@
+// Nightmare stat recorder: a small BTW CE 3.1.1 add-on (Legacy Fabric, Minecraft 1.6.4).
+// Build with ./build.sh (fills ./repo with the mapping jar first). Own code, MIT.
+plugins {
+    id 'fabric-loom' version '1.6-SNAPSHOT'
+}
+
+version = project.mod_version
+group = 'btcf.nmrecorder'
+archivesBaseName = 'nm-recorder'
+
+repositories {
+    maven { name = 'local mappings'; url = uri("${projectDir}/repo") }
+    maven { name = 'legacy-fabric'; url = 'https://maven.legacyfabric.net' }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    mavenCentral()
+}
+
+loom {
+    setIntermediaryUrl('https://maven.legacyfabric.net/net/legacyfabric/intermediary/%1$s/intermediary-%1$s-v2.jar')
+}
+
+def lwjglVersion = System.getProperty('os.name').toLowerCase().contains('mac') ? '2.9.1' : '2.9.0'
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings 'btw.community:mappings:1.0.3'
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modCompileOnly "maven.modrinth:btwce:${project.btw_version}"
+    implementation 'com.google.guava:guava:14.0.1'
+    implementation 'com.google.code.gson:gson:2.2.2'
+    implementation "org.lwjgl.lwjgl:lwjgl:${lwjglVersion}"
+    implementation "org.lwjgl.lwjgl:lwjgl_util:${lwjglVersion}"
+}
+
+configurations.all {
+    resolutionStrategy {
+        dependencySubstitution {
+            substitute module('org.lwjgl.lwjgl:lwjgl_util:2.9.1-nightly-20130708-debug3') using module("org.lwjgl.lwjgl:lwjgl_util:${lwjglVersion}")
+            substitute module('org.lwjgl.lwjgl:lwjgl:2.9.1-nightly-20130708-debug3') using module("org.lwjgl.lwjgl:lwjgl:${lwjglVersion}")
+        }
+        force "org.lwjgl.lwjgl:lwjgl-platform:${lwjglVersion}"
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

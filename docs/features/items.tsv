@@ -1,231 +1,231 @@
 status	lang_section	lang_key	display_name	group_heuristic
-todo	BTW Items	item.fcItemBucketCement.name	Cement Bucket	tools-weapons-armor
-todo	BTW Items	item.fcItemWolfChopRaw.name	Raw Wolfchop	farming-food
-todo	BTW Items	item.fcItemWolfChopCooked.name	Cooked Wolfchop	farming-food
-todo	BTW Items	item.fcItemNethercoal.name	Nethercoal	nether-end-magic
-todo	BTW Items	item.fcItemSeedsHemp.name	Hemp Seeds	farming-food
-todo	BTW Items	item.fcItemHemp.name	Hemp	farming-food
-todo	BTW Items	item.fcItemGear.name	Gear	mechanical-power
-todo	BTW Items	item.fcItemFlour.name	Flour	farming-food
-todo	BTW Items	item.fcItemFibersHemp.name	Hemp Fibers	farming-food
-todo	BTW Items	item.fcItemLeatherScoured.name	Scoured Leather	materials-metals
-todo	BTW Items	item.fcItemDonut.name	Donut	other
-todo	BTW Items	item.fcItemRope.name	Rope	materials-metals
-todo	BTW Items	item.fcItemSlats.name	Old Slats	other
-todo	BTW Items	item.fcItemDung.name	Dung	other
-todo	BTW Items	item.fcItemWaterWheel.name	Water Wheel	mechanical-power
-todo	BTW Items	item.fcItemBladeWindMill.name	Sail	mechanical-power
-todo	BTW Items	item.fcItemWindMill.name	Windmill	mechanical-power
-todo	BTW Items	item.fcItempFabric.name	Fabric	materials-metals
-todo	BTW Items	item.fcItemGrate.name	Old Grate	other
-todo	BTW Items	item.btw:grate.name	Old Grate	other
-todo	BTW Items	item.fcItemWicker.name	Old Wicker Pane	other
-todo	BTW Items	item.fcItemLeatherTanned.name	Tanned Leather	materials-metals
-todo	BTW Items	item.fcItemStrap.name	Strap	other
-todo	BTW Items	item.fcItemBelt.name	Belt	mechanical-power
-todo	BTW Items	item.fcItemFoulFood.name	Foul Food	farming-food
-todo	BTW Items	item.fcItemBladeWood.name	Wood Blade	building-aesthetic
-todo	BTW Items	item.fcItemGlue.name	Glue	materials-metals
-todo	BTW Items	item.fcItemTallow.name	Tallow	materials-metals
-todo	BTW Items	item.fcItemHaft.name	Haft	other
-todo	BTW Items	item.fcItemIngotSteel.name	Soulforged Steel Ingot	nether-end-magic
-todo	BTW Items	item.fcItemPickAxeRefined.name	Refined Pickaxe	tools-weapons-armor
-todo	BTW Items	item.fcItemShovelRefined.name	Refined Shovel	tools-weapons-armor
-todo	BTW Items	item.fcItemHoeRefined.name	Refined Hoe	tools-weapons-armor
-todo	BTW Items	item.fcItemAxeBattle.name	Battle Axe	tools-weapons-armor
-todo	BTW Items	item.fcItemSwordRefined.name	Refined Sword	tools-weapons-armor
-todo	BTW Items	item.fcItemNetherrackGround.name	Ground Netherrack	nether-end-magic
-todo	BTW Items	item.fcItemDustHellfire.name	Hellfire Dust	nether-end-magic
-todo	BTW Items	item.fcItemConcentratedHellfire.name	Concentrated Hellfire	nether-end-magic
-todo	BTW Items	item.fcItemArmorPlate.name	Steel Armor Plate	tools-weapons-armor
-todo	BTW Items	item.fcItemHelmetPlate.name	Plate Helm	tools-weapons-armor
-todo	BTW Items	item.fcItemChestplatePlate.name	Breastplate	tools-weapons-armor
-todo	BTW Items	item.fcItemLeggingsPlate.name	Plate Leggings	farming-food
-todo	BTW Items	item.fcItemBootsPlate.name	Plate Boots	tools-weapons-armor
-todo	BTW Items	item.fcItemBowComposite.name	Composite Bow	tools-weapons-armor
-todo	BTW Items	item.fcItemArrowheadBroadhead.name	Broadhead	tools-weapons-armor
-todo	BTW Items	item.fcItemArrowBroadhead.name	Broadhead Arrow	tools-weapons-armor
-todo	BTW Items	item.fcItemDustCoal.name	Pile of Coal Dust	materials-metals
-todo	BTW Items	item.fcItemPadding.name	Padding	other
-todo	BTW Items	item.fcItemFilament.name	Filament	other
-todo	BTW Items	item.fcItemRedstoneEye.name	Redstone Eye	building-aesthetic
-todo	BTW Items	item.fcItemUrn.name	Urn	other
-todo	BTW Items	item.fcItemUrnSoul.name	Soul Urn	nether-end-magic
-todo	BTW Items	item.fcItemEggPoached.name	Poached Egg	farming-food
-todo	BTW Items	item.fcItemPotash.name	Potash	materials-metals
-todo	BTW Items	item.fcItemSoap.name	Soap	other
-todo	BTW Items	item.fcItemDustSaw.name	Saw Dust	machines-processing
-todo	BTW Items	item.fcItemGimpHelm.name	Gimp Mask	other
-todo	BTW Items	item.fcItemGimpChest.name	Leather Vest	materials-metals
-todo	BTW Items	item.fcItemGimpLeggings.name	Chaps	farming-food
-todo	BTW Items	item.fcItemGimpBoots.name	Biker Boots	tools-weapons-armor
-todo	BTW Items	item.fcItemDynamite.name	Dynamite	tools-weapons-armor
-todo	BTW Items	item.fcItemHarnessBreeding.name	Breeding Harness	other
-todo	BTW Items	item.fcItemDustSoul.name	Soul Dust	nether-end-magic
-todo	BTW Items	item.fcItemMattock.name	Mattock	tools-weapons-armor
-todo	BTW Items	item.fcItemHatchetRefined.name	Refined Axe	tools-weapons-armor
-todo	BTW Items	item.fcItemNetherSludge.name	Nether Sludge	nether-end-magic
-todo	BTW Items	item.fcItemBrickNether.name	Nether Brick	nether-end-magic
-todo	BTW Items	item.fcItemTuningFork.name	Tuning Fork	other
-todo	BTW Items	item.fcItemScrollArcane.name	Arcane Scroll	nether-end-magic
-todo	BTW Items	item.fcItemCandle.name	Candle	building-aesthetic
-todo	BTW Items	item.fcItemSporesNetherGroth.name	Nether Groth Spores	nether-end-magic
-todo	BTW Items	item.fcItemMould.name	Mould	other
-todo	BTW Items	item.fcItemCanvas.name	Canvas	other
-todo	BTW Items	item.fcItemKibble.name	Kibble	farming-food
-todo	BTW Items	item.fcItemEggRaw.name	Raw Egg	farming-food
-todo	BTW Items	item.fcItemEggFried.name	Fried Egg	farming-food
-todo	BTW Items	item.fcItemScrew.name	Screw	mechanical-power
-todo	BTW Items	item.fcItemArrowRotten.name	Rotted Arrow	tools-weapons-armor
-todo	BTW Items	item.fcItemOcularOfEnder.name	Ocular of Ender	nether-end-magic
-todo	BTW Items	item.fcItemEnderSpectacles.name	Ender Spectacles	nether-end-magic
-todo	BTW Items	item.fcItemStake.name	Stake	other
-todo	BTW Items	item.fcItemBrimstone.name	Brimstone	nether-end-magic
-todo	BTW Items	item.fcItemNitre.name	Nitre	materials-metals
-todo	BTW Items	item.fcItemElement.name	Element	other
-todo	BTW Items	item.fcItemFuse.name	Fuse	other
-todo	BTW Items	item.fcItemBlastingOil.name	Blasting Oil	other
-todo	BTW Items	item.fcItemWindMillVertical.name	Vertical Windmill	mechanical-power
-todo	BTW Items	item.fcItemPotatoBoiled.name	Boiled Potato	farming-food
-todo	BTW Items	item.fcItemMuttonRaw.name	Raw Mutton	farming-food
-todo	BTW Items	item.fcItemMuttonCooked.name	Cooked Mutton	farming-food
-todo	BTW Items	item.fcItemWitchWart.name	Witch Wart	mobs-world
-todo	BTW Items	item.fcItemCarrotCooked.name	Cooked Carrot	farming-food
-todo	BTW Items	item.fcItemSandwichTasty.name	Tasty Sandwich	building-aesthetic
-todo	BTW Items	item.fcItemSteakAndPotatoes.name	Steak and Potatoes	farming-food
-todo	BTW Items	item.fcItemHamAndEggs.name	Ham and Eggs	farming-food
-todo	BTW Items	item.fcItemDinnerSteak.name	Steak Dinner	farming-food
-todo	BTW Items	item.fcItemDinnerPork.name	Pork Dinner	farming-food
-todo	BTW Items	item.fcItemDinnerWolf.name	Wolf Dinner	mobs-world
-todo	BTW Items	item.fcItemKebabRaw.name	Raw Kebab	farming-food
-todo	BTW Items	item.fcItemKebabCooked.name	Cooked Kebab	farming-food
-todo	BTW Items	item.fcItemSoupChicken.name	Chicken Soup	farming-food
-todo	BTW Items	item.fcItemChowder.name	Chowder	other
-todo	BTW Items	item.fcItemStewHearty.name	Hearty Stew	farming-food
-todo	BTW Items	item.fcItemMushroomRed.name	Mushroom	farming-food
-todo	BTW Items	item.fcItemMushroomBrown.name	Mushroom	farming-food
-todo	BTW Items	item.fcItemNuggetIron.name	Iron Nugget	materials-metals
-todo	BTW Items	item.fcItemMail.name	Mail	other
-todo	BTW Items	item.fcItemMysteryMeatRaw.name	Raw Mystery Meat	farming-food
-todo	BTW Items	item.fcItemMysteryMeatCooked.name	Cooked Mystery Meat	farming-food
-todo	BTW Items	item.fcItemMushroomOmletRaw.name	Raw Mushroom Omelet	farming-food
-todo	BTW Items	item.fcItemMushroomOmletCooked.name	Cooked Mushroom Omelet	farming-food
-todo	BTW Items	item.fcItemEggScrambledRaw.name	Raw Scrambled Egg	farming-food
-todo	BTW Items	item.fcItemEggScrambledCooked.name	Cooked Scrambled Egg	farming-food
-todo	BTW Items	item.fcItemCreeperOysters.name	Creeper Oysters	mobs-world
-todo	BTW Items	item.fcItemWoolHelm.name	Tuque	materials-metals
-todo	BTW Items	item.fcItemWoolChest.name	Wool Jacket	materials-metals
-todo	BTW Items	item.fcItemWoolLeggings.name	Wool Britches	farming-food
-todo	BTW Items	item.fcItemWoolBoots.name	Bootsies	tools-weapons-armor
-todo	BTW Items	item.fcItemPaddedHelm.name	Padded Cap	other
-todo	BTW Items	item.fcItemPaddedChest.name	Padded Tunic	building-aesthetic
-todo	BTW Items	item.fcItemPaddedLeggings.name	Padded Pants	farming-food
-todo	BTW Items	item.fcItemPaddedBoots.name	Padded Boots	tools-weapons-armor
-todo	BTW Items	item.fcItemTannedHelm.name	Tanned Leather Cap	materials-metals
-todo	BTW Items	item.fcItemTannedChest.name	Tanned Leather Tunic	materials-metals
-todo	BTW Items	item.fcItemTannedLeggings.name	Tanned Leather Pants	farming-food
-todo	BTW Items	item.fcItemTannedBoots.name	Tanned Leather Boots	tools-weapons-armor
-todo	BTW Items	item.fcItemIngotDiamond.name	Diamond Ingot	materials-metals
-todo	BTW Items	item.fcItemLeatherCut.name	Cut Leather	materials-metals
-todo	BTW Items	item.fcItemLeatherTannedCut.name	Cut Tanned Leather	materials-metals
-todo	BTW Items	item.fcItemLeatherScouredCut.name	Cut Scoured Leather	materials-metals
-todo	BTW Items	item.fcItemFishingRodBaited.name	Baited Fishing Rod	farming-food
-todo	BTW Items	item.fcItemPileDirt.name	Pile of Dirt	building-aesthetic
-todo	BTW Items	item.fcItemPileSand.name	Pile of Sand	building-aesthetic
-todo	BTW Items	item.fcItemPileGravel.name	Pile of Gravel	other
-todo	BTW Items	item.fcItemBatWing.name	Bat Wing	mobs-world
-todo	BTW Items	item.fcItemDungGolden.name	Golden Dung	materials-metals
-todo	BTW Items	item.fcItemPileSoulSand.name	Pile of Soul Sand	nether-end-magic
-todo	BTW Items	item.fcItemPileEmerald.name	Pile of Emerald Dust	materials-metals
-todo	BTW Items	item.fcItemPileDiamond.name	Pile of Diamond Dust	materials-metals
-todo	BTW Items	item.fcItemRedstoneLatch.name	Redstone Latch	building-aesthetic
-todo	BTW Items	item.fcItemNuggetSteel.name	Soulforged Steel Nugget	nether-end-magic
-todo	BTW Items	item.fcItemWool.name	Wool	materials-metals
-todo	BTW Items	item.fcItemCocoaBeans.name	Cocoa Beans	farming-food
-todo	BTW Items	item.fcItemChocolate.name	Chocolate	farming-food
-todo	BTW Items	item.fcItemBucketChocolateMilk.name	Chocolate Milk	farming-food
-todo	BTW Items	item.fcItemSoulFlux.name	Soul Flux	nether-end-magic
-todo	BTW Items	item.fcItemEnderSlag.name	Ender Slag	nether-end-magic
-todo	BTW Items	item.fcItemPastryUncookedCake.name	Cake Batter	farming-food
-todo	BTW Items	item.fcItemPastryUncookedCookies.name	Cookie Dough	farming-food
-todo	BTW Items	item.fcItemPastryUncookedPumpkinPie.name	Oven Ready Pumpkin Pie	machines-processing
-todo	BTW Items	item.fcItemMysteriousGland.name	Mysterious Gland	other
-todo	BTW Items	item.fcItemBeastLiverRaw.name	Liver of the Beast	farming-food
-todo	BTW Items	item.fcItemBeastLiverCooked.name	Cooked Liver	farming-food
-todo	BTW Items	item.fcItemAncientProphecy.name	Prophecy Fragment	other
-todo	BTW Items	item.fcItemStumpRemover.name	Stump Remover	other
-todo	BTW Items	item.fcItemChiselWood.name	Pointy Stick	tools-weapons-armor
-todo	BTW Items	item.fcItemStone.stone.name	Loose Rock	building-aesthetic
-todo	BTW Items	item.fcItemStone.deepslate.name	Loose Deepslate Rock	building-aesthetic
-todo	BTW Items	item.fcItemStone.blackstone.name	Loose Blackstone Rock	building-aesthetic
-todo	BTW Items	item.fcItemWhiteStone.name	Loose White Stone Rock	building-aesthetic
-todo	BTW Items	item.fcItemChiselStone.name	Sharp Stone	tools-weapons-armor
-todo	BTW Items	item.fcItemClub.name	Wood Club	tools-weapons-armor
-todo	BTW Items	item.fcItemFireStarterSticks.name	Fire Plough	other
-todo	BTW Items	item.fcItemFireStarterBow.name	Bow Drill	tools-weapons-armor
-todo	BTW Items	item.fcItemChunkIronOre.name	Chunk of Iron Ore	materials-metals
-todo	BTW Items	item.fcItemPileIronOre.name	Pile of Iron Ore	materials-metals
-todo	BTW Items	item.fcItemChiselIron.name	Iron Chisel	tools-weapons-armor
-todo	BTW Items	item.fcItemChunkGoldOre.name	Chunk of Gold Ore	materials-metals
-todo	BTW Items	item.fcItemPileGoldOre.name	Pile of Gold Ore	materials-metals
-todo	BTW Items	item.fcItemWickerPiece.name	Wicker	farming-food
-todo	BTW Items	item.fcItemKnittingNeedles.name	Knitting Needles	other
-todo	BTW Items	item.fcItemKnitting.name	Knitting	other
-todo	BTW Items	item.fcItemWoolKnit.name	Wool Knit	materials-metals
-todo	BTW Items	item.fcItemClubBone.name	Bone Club	tools-weapons-armor
-todo	BTW Items	item.fcItemMeatCured.name	Cured Meat	farming-food
-todo	BTW Items	item.fcItemMetalFragment.name	Metal Fragment	other
-todo	BTW Items	item.fcItemPileClay.name	Pile of Clay	materials-metals
-todo	BTW Items	item.fcItemMeatBurned.name	Burned Meat	farming-food
-todo	BTW Items	item.fcItemChickenFeed.name	Chicken Feed	farming-food
-todo	BTW Items	item.fcItemFishHookBone.name	Bone Fish Hook	farming-food
-todo	BTW Items	item.fcItemCarvingBone.name	Unfinished Fish Hook	farming-food
-todo	BTW Items	item.fcItemBrickStone.stone.name	Stone Brick	building-aesthetic
-todo	BTW Items	item.fcItemBrickStone.deepslate.name	Deepslate Brick	building-aesthetic
-todo	BTW Items	item.fcItemBrickStone.blackstone.name	Blackstone Brick	building-aesthetic
-todo	BTW Items	item.fcItemBrickWhiteStone.name	White Stone Brick	building-aesthetic
-todo	BTW Items	item.fcItemWickerWeaving.name	Wicker Weaving	other
-todo	BTW Items	item.fcItemWheat.name	Wheat	farming-food
-todo	BTW Items	item.fcItemWheatSeeds.name	Wheat Seeds	farming-food
-todo	BTW Items	item.fcItemBreadDough.name	Bread Dough	farming-food
-todo	BTW Items	item.fcItemStraw.name	Straw	farming-food
-todo	BTW Items	item.fcItemBrickUnfired.name	Wet Brick	building-aesthetic
-todo	BTW Items	item.fcItemBrickCrudeUnfired.name	Wet Crude Brick	building-aesthetic
-todo	BTW Items	item.fcItemBrickNetherUnfired.name	Wet Nether Brick	nether-end-magic
-todo	BTW Items	item.fcItemChiselDiamond.name	Diamond Chisel	tools-weapons-armor
-todo	BTW Items	item.fcItemShearsDiamond.name	Diamond Shears	tools-weapons-armor
-todo	BTW Items	item.fcItemReedRoots.name	Sugar Cane Roots	farming-food
-todo	BTW Items	item.fcItemCarrot.name	Carrot	farming-food
-todo	BTW Items	item.fcItemCarrotSeeds.name	Carrot Seeds	farming-food
-todo	BTW Items	item.fcItemDiamondPlate.name	Diamond Armor Plate	tools-weapons-armor
-todo	BTW Items	item.fcItemMelonMashed.name	Mashed Melon	farming-food
-todo	BTW Items	item.fcItemBedroll.name	Bedroll	building-aesthetic
-todo	BTW Items	item.fcItemCorpseEye.name	Corpse Eye	other
-todo	BTW Items	item.fcItemTangledWeb.name	Tangled Web	other
-todo	BTW Items	item.fcItemWebUntangling.name	Web Untangling	other
-todo	BTW Items	item.fcItemSinew.name	Sinew	other
-todo	BTW Items	item.fcItemSinewExtractingBeef.name	Sinew Extracting	farming-food
-todo	BTW Items	item.fcItemSinewExtractingWolf.name	Sinew Extracting	mobs-world
-todo	BTW Items	item.fcItemRawCheval.name	Raw Cheval	farming-food
-todo	BTW Items	item.fcItemCookedCheval.name	Cooked Cheval	farming-food
-todo	BTW Complex Items	item.fcItemBark.name	Bark	other
-todo	BTW Complex Items	item.fcItemBark.oak.name	Oak Bark	other
-todo	BTW Complex Items	item.fcItemBark.spruce.name	Spruce Bark	other
-todo	BTW Complex Items	item.fcItemBark.birch.name	Birch Bark	other
-todo	BTW Complex Items	item.fcItemBark.jungle.name	Jungle Bark	other
-todo	BTW Complex Items	item.fcItemBark.bloodwood.name	Blood Bark	nether-end-magic
-todo	Vanilla Items Renamed	item.cauldron.name	Cistern	machines-processing
-todo	Vanilla Items Renamed	item.mushroomStew.name	Cream of Mushroom	farming-food
-todo	Vanilla Items Renamed	item.enchantedBook.name	Ancient Manuscript	nether-end-magic
-todo	Vanilla Items Renamed	item.fireworks.name	Damp Firework	other
-todo	Vanilla Items Renamed	item.stick.name	Shaft	other
-todo	Vanilla Items Renamed	item.fermentedSpiderEye.name	Venom Sac	mobs-world
-todo	Vanilla Items Renamed	item.dyePowder.brown.name	Cocoa Powder	farming-food
-todo	Vanilla Items Renamed	item.skull.wither.name	Runed Skull	nether-end-magic
-todo	Vanilla Items Renamed	item.skull.infused.name	Infused Skull	nether-end-magic
-todo	Vanilla Items Renamed	item.wheat.name	Old Wheat	farming-food
-todo	Vanilla Items Renamed	item.seeds.name	Old Seeds	farming-food
-todo	Vanilla Items Renamed	item.carrots.name	Old Carrot	farming-food
-todo	Vanilla Items Renamed	item.fishRaw.name	Raw Fish	farming-food
-todo	Vanilla Items Renamed	item.fishCooked.name	Cooked Fish	farming-food
-todo	Vanilla Items Renamed	item.shears.name	Iron Shears	tools-weapons-armor
+done	BTW Items	item.fcItemBucketCement.name	Cement Bucket	tools-weapons-armor
+done	BTW Items	item.fcItemWolfChopRaw.name	Raw Wolfchop	farming-food
+done	BTW Items	item.fcItemWolfChopCooked.name	Cooked Wolfchop	farming-food
+done	BTW Items	item.fcItemNethercoal.name	Nethercoal	nether-end-magic
+done	BTW Items	item.fcItemSeedsHemp.name	Hemp Seeds	farming-food
+done	BTW Items	item.fcItemHemp.name	Hemp	farming-food
+done	BTW Items	item.fcItemGear.name	Gear	mechanical-power
+done	BTW Items	item.fcItemFlour.name	Flour	farming-food
+done	BTW Items	item.fcItemFibersHemp.name	Hemp Fibers	farming-food
+done	BTW Items	item.fcItemLeatherScoured.name	Scoured Leather	materials-metals
+done	BTW Items	item.fcItemDonut.name	Donut	other
+done	BTW Items	item.fcItemRope.name	Rope	materials-metals
+ported-differently	BTW Items	item.fcItemSlats.name	Old Slats	other
+done	BTW Items	item.fcItemDung.name	Dung	other
+done	BTW Items	item.fcItemWaterWheel.name	Water Wheel	mechanical-power
+done	BTW Items	item.fcItemBladeWindMill.name	Sail	mechanical-power
+done	BTW Items	item.fcItemWindMill.name	Windmill	mechanical-power
+done	BTW Items	item.fcItempFabric.name	Fabric	materials-metals
+ported-differently	BTW Items	item.fcItemGrate.name	Old Grate	other
+ported-differently	BTW Items	item.btw:grate.name	Old Grate	other
+ported-differently	BTW Items	item.fcItemWicker.name	Old Wicker Pane	other
+done	BTW Items	item.fcItemLeatherTanned.name	Tanned Leather	materials-metals
+done	BTW Items	item.fcItemStrap.name	Strap	other
+done	BTW Items	item.fcItemBelt.name	Belt	mechanical-power
+done	BTW Items	item.fcItemFoulFood.name	Foul Food	farming-food
+done	BTW Items	item.fcItemBladeWood.name	Wood Blade	building-aesthetic
+done	BTW Items	item.fcItemGlue.name	Glue	materials-metals
+done	BTW Items	item.fcItemTallow.name	Tallow	materials-metals
+done	BTW Items	item.fcItemHaft.name	Haft	other
+done	BTW Items	item.fcItemIngotSteel.name	Soulforged Steel Ingot	nether-end-magic
+done	BTW Items	item.fcItemPickAxeRefined.name	Refined Pickaxe	tools-weapons-armor
+done	BTW Items	item.fcItemShovelRefined.name	Refined Shovel	tools-weapons-armor
+done	BTW Items	item.fcItemHoeRefined.name	Refined Hoe	tools-weapons-armor
+done	BTW Items	item.fcItemAxeBattle.name	Battle Axe	tools-weapons-armor
+done	BTW Items	item.fcItemSwordRefined.name	Refined Sword	tools-weapons-armor
+done	BTW Items	item.fcItemNetherrackGround.name	Ground Netherrack	nether-end-magic
+done	BTW Items	item.fcItemDustHellfire.name	Hellfire Dust	nether-end-magic
+done	BTW Items	item.fcItemConcentratedHellfire.name	Concentrated Hellfire	nether-end-magic
+done	BTW Items	item.fcItemArmorPlate.name	Steel Armor Plate	tools-weapons-armor
+done	BTW Items	item.fcItemHelmetPlate.name	Plate Helm	tools-weapons-armor
+done	BTW Items	item.fcItemChestplatePlate.name	Breastplate	tools-weapons-armor
+done	BTW Items	item.fcItemLeggingsPlate.name	Plate Leggings	farming-food
+done	BTW Items	item.fcItemBootsPlate.name	Plate Boots	tools-weapons-armor
+done	BTW Items	item.fcItemBowComposite.name	Composite Bow	tools-weapons-armor
+done	BTW Items	item.fcItemArrowheadBroadhead.name	Broadhead	tools-weapons-armor
+done	BTW Items	item.fcItemArrowBroadhead.name	Broadhead Arrow	tools-weapons-armor
+done	BTW Items	item.fcItemDustCoal.name	Pile of Coal Dust	materials-metals
+done	BTW Items	item.fcItemPadding.name	Padding	other
+done	BTW Items	item.fcItemFilament.name	Filament	other
+done	BTW Items	item.fcItemRedstoneEye.name	Redstone Eye	building-aesthetic
+done	BTW Items	item.fcItemUrn.name	Urn	other
+done	BTW Items	item.fcItemUrnSoul.name	Soul Urn	nether-end-magic
+done	BTW Items	item.fcItemEggPoached.name	Poached Egg	farming-food
+done	BTW Items	item.fcItemPotash.name	Potash	materials-metals
+done	BTW Items	item.fcItemSoap.name	Soap	other
+done	BTW Items	item.fcItemDustSaw.name	Saw Dust	machines-processing
+done	BTW Items	item.fcItemGimpHelm.name	Gimp Mask	other
+done	BTW Items	item.fcItemGimpChest.name	Leather Vest	materials-metals
+done	BTW Items	item.fcItemGimpLeggings.name	Chaps	farming-food
+done	BTW Items	item.fcItemGimpBoots.name	Biker Boots	tools-weapons-armor
+done	BTW Items	item.fcItemDynamite.name	Dynamite	tools-weapons-armor
+done	BTW Items	item.fcItemHarnessBreeding.name	Breeding Harness	other
+done	BTW Items	item.fcItemDustSoul.name	Soul Dust	nether-end-magic
+done	BTW Items	item.fcItemMattock.name	Mattock	tools-weapons-armor
+done	BTW Items	item.fcItemHatchetRefined.name	Refined Axe	tools-weapons-armor
+done	BTW Items	item.fcItemNetherSludge.name	Nether Sludge	nether-end-magic
+done	BTW Items	item.fcItemBrickNether.name	Nether Brick	nether-end-magic
+done	BTW Items	item.fcItemTuningFork.name	Tuning Fork	other
+done	BTW Items	item.fcItemScrollArcane.name	Arcane Scroll	nether-end-magic
+done	BTW Items	item.fcItemCandle.name	Candle	building-aesthetic
+done	BTW Items	item.fcItemSporesNetherGroth.name	Nether Groth Spores	nether-end-magic
+done	BTW Items	item.fcItemMould.name	Mould	other
+done	BTW Items	item.fcItemCanvas.name	Canvas	other
+done	BTW Items	item.fcItemKibble.name	Kibble	farming-food
+done	BTW Items	item.fcItemEggRaw.name	Raw Egg	farming-food
+done	BTW Items	item.fcItemEggFried.name	Fried Egg	farming-food
+done	BTW Items	item.fcItemScrew.name	Screw	mechanical-power
+done	BTW Items	item.fcItemArrowRotten.name	Rotted Arrow	tools-weapons-armor
+done	BTW Items	item.fcItemOcularOfEnder.name	Ocular of Ender	nether-end-magic
+done	BTW Items	item.fcItemEnderSpectacles.name	Ender Spectacles	nether-end-magic
+done	BTW Items	item.fcItemStake.name	Stake	other
+done	BTW Items	item.fcItemBrimstone.name	Brimstone	nether-end-magic
+done	BTW Items	item.fcItemNitre.name	Nitre	materials-metals
+done	BTW Items	item.fcItemElement.name	Element	other
+done	BTW Items	item.fcItemFuse.name	Fuse	other
+done	BTW Items	item.fcItemBlastingOil.name	Blasting Oil	other
+done	BTW Items	item.fcItemWindMillVertical.name	Vertical Windmill	mechanical-power
+done	BTW Items	item.fcItemPotatoBoiled.name	Boiled Potato	farming-food
+done	BTW Items	item.fcItemMuttonRaw.name	Raw Mutton	farming-food
+done	BTW Items	item.fcItemMuttonCooked.name	Cooked Mutton	farming-food
+done	BTW Items	item.fcItemWitchWart.name	Witch Wart	mobs-world
+done	BTW Items	item.fcItemCarrotCooked.name	Cooked Carrot	farming-food
+done	BTW Items	item.fcItemSandwichTasty.name	Tasty Sandwich	building-aesthetic
+done	BTW Items	item.fcItemSteakAndPotatoes.name	Steak and Potatoes	farming-food
+done	BTW Items	item.fcItemHamAndEggs.name	Ham and Eggs	farming-food
+done	BTW Items	item.fcItemDinnerSteak.name	Steak Dinner	farming-food
+done	BTW Items	item.fcItemDinnerPork.name	Pork Dinner	farming-food
+done	BTW Items	item.fcItemDinnerWolf.name	Wolf Dinner	mobs-world
+done	BTW Items	item.fcItemKebabRaw.name	Raw Kebab	farming-food
+done	BTW Items	item.fcItemKebabCooked.name	Cooked Kebab	farming-food
+done	BTW Items	item.fcItemSoupChicken.name	Chicken Soup	farming-food
+done	BTW Items	item.fcItemChowder.name	Chowder	other
+done	BTW Items	item.fcItemStewHearty.name	Hearty Stew	farming-food
+done	BTW Items	item.fcItemMushroomRed.name	Mushroom	farming-food
+done	BTW Items	item.fcItemMushroomBrown.name	Mushroom	farming-food
+done	BTW Items	item.fcItemNuggetIron.name	Iron Nugget	materials-metals
+done	BTW Items	item.fcItemMail.name	Mail	other
+done	BTW Items	item.fcItemMysteryMeatRaw.name	Raw Mystery Meat	farming-food
+done	BTW Items	item.fcItemMysteryMeatCooked.name	Cooked Mystery Meat	farming-food
+done	BTW Items	item.fcItemMushroomOmletRaw.name	Raw Mushroom Omelet	farming-food
+done	BTW Items	item.fcItemMushroomOmletCooked.name	Cooked Mushroom Omelet	farming-food
+done	BTW Items	item.fcItemEggScrambledRaw.name	Raw Scrambled Egg	farming-food
+done	BTW Items	item.fcItemEggScrambledCooked.name	Cooked Scrambled Egg	farming-food
+done	BTW Items	item.fcItemCreeperOysters.name	Creeper Oysters	mobs-world
+done	BTW Items	item.fcItemWoolHelm.name	Tuque	materials-metals
+done	BTW Items	item.fcItemWoolChest.name	Wool Jacket	materials-metals
+done	BTW Items	item.fcItemWoolLeggings.name	Wool Britches	farming-food
+done	BTW Items	item.fcItemWoolBoots.name	Bootsies	tools-weapons-armor
+done	BTW Items	item.fcItemPaddedHelm.name	Padded Cap	other
+done	BTW Items	item.fcItemPaddedChest.name	Padded Tunic	building-aesthetic
+done	BTW Items	item.fcItemPaddedLeggings.name	Padded Pants	farming-food
+done	BTW Items	item.fcItemPaddedBoots.name	Padded Boots	tools-weapons-armor
+done	BTW Items	item.fcItemTannedHelm.name	Tanned Leather Cap	materials-metals
+done	BTW Items	item.fcItemTannedChest.name	Tanned Leather Tunic	materials-metals
+done	BTW Items	item.fcItemTannedLeggings.name	Tanned Leather Pants	farming-food
+done	BTW Items	item.fcItemTannedBoots.name	Tanned Leather Boots	tools-weapons-armor
+done	BTW Items	item.fcItemIngotDiamond.name	Diamond Ingot	materials-metals
+done	BTW Items	item.fcItemLeatherCut.name	Cut Leather	materials-metals
+done	BTW Items	item.fcItemLeatherTannedCut.name	Cut Tanned Leather	materials-metals
+done	BTW Items	item.fcItemLeatherScouredCut.name	Cut Scoured Leather	materials-metals
+done	BTW Items	item.fcItemFishingRodBaited.name	Baited Fishing Rod	farming-food
+done	BTW Items	item.fcItemPileDirt.name	Pile of Dirt	building-aesthetic
+done	BTW Items	item.fcItemPileSand.name	Pile of Sand	building-aesthetic
+done	BTW Items	item.fcItemPileGravel.name	Pile of Gravel	other
+done	BTW Items	item.fcItemBatWing.name	Bat Wing	mobs-world
+done	BTW Items	item.fcItemDungGolden.name	Golden Dung	materials-metals
+done	BTW Items	item.fcItemPileSoulSand.name	Pile of Soul Sand	nether-end-magic
+done	BTW Items	item.fcItemPileEmerald.name	Pile of Emerald Dust	materials-metals
+done	BTW Items	item.fcItemPileDiamond.name	Pile of Diamond Dust	materials-metals
+done	BTW Items	item.fcItemRedstoneLatch.name	Redstone Latch	building-aesthetic
+done	BTW Items	item.fcItemNuggetSteel.name	Soulforged Steel Nugget	nether-end-magic
+done	BTW Items	item.fcItemWool.name	Wool	materials-metals
+done	BTW Items	item.fcItemCocoaBeans.name	Cocoa Beans	farming-food
+done	BTW Items	item.fcItemChocolate.name	Chocolate	farming-food
+done	BTW Items	item.fcItemBucketChocolateMilk.name	Chocolate Milk	farming-food
+done	BTW Items	item.fcItemSoulFlux.name	Soul Flux	nether-end-magic
+done	BTW Items	item.fcItemEnderSlag.name	Ender Slag	nether-end-magic
+done	BTW Items	item.fcItemPastryUncookedCake.name	Cake Batter	farming-food
+done	BTW Items	item.fcItemPastryUncookedCookies.name	Cookie Dough	farming-food
+done	BTW Items	item.fcItemPastryUncookedPumpkinPie.name	Oven Ready Pumpkin Pie	machines-processing
+done	BTW Items	item.fcItemMysteriousGland.name	Mysterious Gland	other
+done	BTW Items	item.fcItemBeastLiverRaw.name	Liver of the Beast	farming-food
+done	BTW Items	item.fcItemBeastLiverCooked.name	Cooked Liver	farming-food
+ported-differently	BTW Items	item.fcItemAncientProphecy.name	Prophecy Fragment	other
+done	BTW Items	item.fcItemStumpRemover.name	Stump Remover	other
+done	BTW Items	item.fcItemChiselWood.name	Pointy Stick	tools-weapons-armor
+done	BTW Items	item.fcItemStone.stone.name	Loose Rock	building-aesthetic
+done	BTW Items	item.fcItemStone.deepslate.name	Loose Deepslate Rock	building-aesthetic
+done	BTW Items	item.fcItemStone.blackstone.name	Loose Blackstone Rock	building-aesthetic
+done	BTW Items	item.fcItemWhiteStone.name	Loose White Stone Rock	building-aesthetic
+done	BTW Items	item.fcItemChiselStone.name	Sharp Stone	tools-weapons-armor
+done	BTW Items	item.fcItemClub.name	Wood Club	tools-weapons-armor
+done	BTW Items	item.fcItemFireStarterSticks.name	Fire Plough	other
+done	BTW Items	item.fcItemFireStarterBow.name	Bow Drill	tools-weapons-armor
+done	BTW Items	item.fcItemChunkIronOre.name	Chunk of Iron Ore	materials-metals
+done	BTW Items	item.fcItemPileIronOre.name	Pile of Iron Ore	materials-metals
+done	BTW Items	item.fcItemChiselIron.name	Iron Chisel	tools-weapons-armor
+done	BTW Items	item.fcItemChunkGoldOre.name	Chunk of Gold Ore	materials-metals
+done	BTW Items	item.fcItemPileGoldOre.name	Pile of Gold Ore	materials-metals
+done	BTW Items	item.fcItemWickerPiece.name	Wicker	farming-food
+done	BTW Items	item.fcItemKnittingNeedles.name	Knitting Needles	other
+done	BTW Items	item.fcItemKnitting.name	Knitting	other
+done	BTW Items	item.fcItemWoolKnit.name	Wool Knit	materials-metals
+done	BTW Items	item.fcItemClubBone.name	Bone Club	tools-weapons-armor
+done	BTW Items	item.fcItemMeatCured.name	Cured Meat	farming-food
+done	BTW Items	item.fcItemMetalFragment.name	Metal Fragment	other
+done	BTW Items	item.fcItemPileClay.name	Pile of Clay	materials-metals
+done	BTW Items	item.fcItemMeatBurned.name	Burned Meat	farming-food
+done	BTW Items	item.fcItemChickenFeed.name	Chicken Feed	farming-food
+done	BTW Items	item.fcItemFishHookBone.name	Bone Fish Hook	farming-food
+done	BTW Items	item.fcItemCarvingBone.name	Unfinished Fish Hook	farming-food
+done	BTW Items	item.fcItemBrickStone.stone.name	Stone Brick	building-aesthetic
+done	BTW Items	item.fcItemBrickStone.deepslate.name	Deepslate Brick	building-aesthetic
+done	BTW Items	item.fcItemBrickStone.blackstone.name	Blackstone Brick	building-aesthetic
+done	BTW Items	item.fcItemBrickWhiteStone.name	White Stone Brick	building-aesthetic
+done	BTW Items	item.fcItemWickerWeaving.name	Wicker Weaving	other
+done	BTW Items	item.fcItemWheat.name	Wheat	farming-food
+done	BTW Items	item.fcItemWheatSeeds.name	Wheat Seeds	farming-food
+done	BTW Items	item.fcItemBreadDough.name	Bread Dough	farming-food
+done	BTW Items	item.fcItemStraw.name	Straw	farming-food
+done	BTW Items	item.fcItemBrickUnfired.name	Wet Brick	building-aesthetic
+done	BTW Items	item.fcItemBrickCrudeUnfired.name	Wet Crude Brick	building-aesthetic
+done	BTW Items	item.fcItemBrickNetherUnfired.name	Wet Nether Brick	nether-end-magic
+done	BTW Items	item.fcItemChiselDiamond.name	Diamond Chisel	tools-weapons-armor
+done	BTW Items	item.fcItemShearsDiamond.name	Diamond Shears	tools-weapons-armor
+done	BTW Items	item.fcItemReedRoots.name	Sugar Cane Roots	farming-food
+done	BTW Items	item.fcItemCarrot.name	Carrot	farming-food
+done	BTW Items	item.fcItemCarrotSeeds.name	Carrot Seeds	farming-food
+done	BTW Items	item.fcItemDiamondPlate.name	Diamond Armor Plate	tools-weapons-armor
+done	BTW Items	item.fcItemMelonMashed.name	Mashed Melon	farming-food
+done	BTW Items	item.fcItemBedroll.name	Bedroll	building-aesthetic
+done	BTW Items	item.fcItemCorpseEye.name	Corpse Eye	other
+done	BTW Items	item.fcItemTangledWeb.name	Tangled Web	other
+done	BTW Items	item.fcItemWebUntangling.name	Web Untangling	other
+done	BTW Items	item.fcItemSinew.name	Sinew	other
+done	BTW Items	item.fcItemSinewExtractingBeef.name	Sinew Extracting	farming-food
+done	BTW Items	item.fcItemSinewExtractingWolf.name	Sinew Extracting	mobs-world
+done	BTW Items	item.fcItemRawCheval.name	Raw Cheval	farming-food
+done	BTW Items	item.fcItemCookedCheval.name	Cooked Cheval	farming-food
+done	BTW Complex Items	item.fcItemBark.name	Bark	other
+done	BTW Complex Items	item.fcItemBark.oak.name	Oak Bark	other
+done	BTW Complex Items	item.fcItemBark.spruce.name	Spruce Bark	other
+done	BTW Complex Items	item.fcItemBark.birch.name	Birch Bark	other
+done	BTW Complex Items	item.fcItemBark.jungle.name	Jungle Bark	other
+done	BTW Complex Items	item.fcItemBark.bloodwood.name	Blood Bark	nether-end-magic
+done	Vanilla Items Renamed	item.cauldron.name	Cistern	machines-processing
+done	Vanilla Items Renamed	item.mushroomStew.name	Cream of Mushroom	farming-food
+done	Vanilla Items Renamed	item.enchantedBook.name	Ancient Manuscript	nether-end-magic
+done	Vanilla Items Renamed	item.fireworks.name	Damp Firework	other
+done	Vanilla Items Renamed	item.stick.name	Shaft	other
+done	Vanilla Items Renamed	item.fermentedSpiderEye.name	Venom Sac	mobs-world
+done	Vanilla Items Renamed	item.dyePowder.brown.name	Cocoa Powder	farming-food
+done	Vanilla Items Renamed	item.skull.wither.name	Runed Skull	nether-end-magic
+done	Vanilla Items Renamed	item.skull.infused.name	Infused Skull	nether-end-magic
+skip	Vanilla Items Renamed	item.wheat.name	Old Wheat	farming-food
+skip	Vanilla Items Renamed	item.seeds.name	Old Seeds	farming-food
+skip	Vanilla Items Renamed	item.carrots.name	Old Carrot	farming-food
+done	Vanilla Items Renamed	item.fishRaw.name	Raw Fish	farming-food
+done	Vanilla Items Renamed	item.fishCooked.name	Cooked Fish	farming-food
+done	Vanilla Items Renamed	item.shears.name	Iron Shears	tools-weapons-armor

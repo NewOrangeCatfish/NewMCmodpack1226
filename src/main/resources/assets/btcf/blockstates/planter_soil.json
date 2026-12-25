@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "hydrated=false": {
+   "model": "btcf:block/planter_soil_dry"
+  },
+  "hydrated=true": {
+   "model": "btcf:block/planter_soil_wet"
+  }
+ }
+}

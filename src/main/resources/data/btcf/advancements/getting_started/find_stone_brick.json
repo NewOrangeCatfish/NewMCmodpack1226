@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:getting_started/craft_iron_chisel",
+  "display": {
+    "icon": {
+      "item": "minecraft:brick"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.find_stone_brick.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.find_stone_brick.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "tags": [
+          "btcf:bricks/stone"
+        ],
+        "requires": [
+          "btcf:getting_started/craft_iron_chisel"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

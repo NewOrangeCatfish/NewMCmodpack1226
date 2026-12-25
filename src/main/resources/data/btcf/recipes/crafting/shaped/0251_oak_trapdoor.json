@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "WW#",
+  "WW#"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:stick"
+  },
+  "W": {
+   "tag": "btcf:wooden_sidings"
+  }
+ },
+ "result": {
+  "item": "minecraft:oak_trapdoor",
+  "count": 2
+ },
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_sidings"
+   }
+  }
+ ]
+}

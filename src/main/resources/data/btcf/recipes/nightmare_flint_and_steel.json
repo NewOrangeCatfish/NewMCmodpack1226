@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "## ",
+  "#  ",
+  " SS"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:iron_nugget"
+  },
+  "S": {
+   "item": "minecraft:flint"
+  }
+ },
+ "result": {
+  "item": "minecraft:flint_and_steel"
+ }
+}

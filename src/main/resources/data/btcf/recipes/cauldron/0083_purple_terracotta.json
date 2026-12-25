@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 83,
+ "inputs": [
+  {
+   "tag": "btcf:dyes/purple"
+  },
+  {
+   "item": "minecraft:terracotta",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:purple_terracotta",
+   "count": 8
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

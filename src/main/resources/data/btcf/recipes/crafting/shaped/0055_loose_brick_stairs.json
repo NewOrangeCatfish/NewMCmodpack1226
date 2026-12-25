@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "# ",
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:loose_brick_slab"
+  }
+ },
+ "result": {
+  "item": "btcf:loose_brick_stairs",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseBrickRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_brick_slab"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_brick_stairs"
+  }
+ ]
+}

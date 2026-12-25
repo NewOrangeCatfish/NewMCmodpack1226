@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:automation/root",
+  "display": {
+    "icon": {
+      "item": "btcf:soul_urn"
+    },
+    "title": {
+      "translate": "advancements.btcf.automation.craft_soul_urn_root.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.automation.craft_soul_urn_root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:soul_urn"
+        ],
+        "requires": [
+          "btcf:iron_age/craft_urn"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

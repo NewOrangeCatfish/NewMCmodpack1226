@@ -1,0 +1,31 @@
+{
+  "parent": "btcf:end_game/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:leather_chestplate"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.pride.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.pride.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_pride"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

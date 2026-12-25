@@ -1,0 +1,118 @@
+{
+ "system": "turntable",
+ "description": "Turntable recipes: a block turned a number of times becomes another block.",
+ "semantics": [
+  "rotations is how many turns are needed; ejected_items are dropped when it completes; output_block null means the block is removed (read: TurntableRecipe).",
+  "effect custom means a sound or particle callback is attached; its content is not data here."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.TurntableRecipeList"
+ ],
+ "row_count": 6,
+ "distinct_call_sites": 6,
+ "rows": [
+  {
+   "input_block": "btw:unfiredClay",
+   "metas": [
+    32767
+   ],
+   "output_block": "btw:unfiredPottery",
+   "output_meta": 0,
+   "rotations": 8,
+   "ejected_items": [
+    {
+     "item": "vanilla:clay",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.TurntableRecipeList.addRecipes",
+   "effect": "custom"
+  },
+  {
+   "input_block": "btw:unfiredPottery",
+   "metas": [
+    0
+   ],
+   "output_block": "btw:unfiredPottery",
+   "output_meta": 1,
+   "rotations": 8,
+   "ejected_items": [
+    {
+     "item": "vanilla:clay",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.TurntableRecipeList.addRecipes",
+   "effect": "custom"
+  },
+  {
+   "input_block": "btw:unfiredPottery",
+   "metas": [
+    1
+   ],
+   "output_block": "btw:unfiredPottery",
+   "output_meta": 2,
+   "rotations": 8,
+   "ejected_items": [
+    {
+     "item": "vanilla:clay",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.TurntableRecipeList.addRecipes",
+   "effect": "custom"
+  },
+  {
+   "input_block": "btw:unfiredPottery",
+   "metas": [
+    2
+   ],
+   "output_block": "btw:unfiredPottery",
+   "output_meta": 3,
+   "rotations": 8,
+   "ejected_items": [
+    {
+     "item": "vanilla:clay",
+     "count": 2
+    }
+   ],
+   "source": "btw.crafting.recipe.TurntableRecipeList.addRecipes",
+   "effect": "custom"
+  },
+  {
+   "input_block": "btw:unfiredPottery",
+   "metas": [
+    3
+   ],
+   "output_block": "btw:unfiredPottery",
+   "output_meta": 5,
+   "rotations": 8,
+   "ejected_items": [
+    {
+     "item": "vanilla:clay",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.TurntableRecipeList.addRecipes",
+   "effect": "custom"
+  },
+  {
+   "input_block": "btw:unfiredPottery",
+   "metas": [
+    5,
+    6
+   ],
+   "output_block": null,
+   "output_meta": 0,
+   "rotations": 8,
+   "ejected_items": [
+    {
+     "item": "vanilla:clay",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.TurntableRecipeList.addRecipes",
+   "effect": "custom"
+  }
+ ]
+}

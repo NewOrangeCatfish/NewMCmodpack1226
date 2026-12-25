@@ -1,0 +1,194 @@
+{
+ "misc.gloom.bite": {
+  "sounds": [
+   "minecraft:mob/phantom/bite1",
+   "minecraft:mob/phantom/bite2"
+  ]
+ },
+ "misc.soul.scream": {
+  "sounds": [
+   "minecraft:mob/phantom/idle1",
+   "minecraft:mob/phantom/idle2",
+   "minecraft:mob/phantom/idle3",
+   "minecraft:mob/phantom/idle4",
+   "minecraft:mob/phantom/idle5"
+  ]
+ },
+ "misc.soul.spread": {
+  "sounds": [
+   "minecraft:enchant/soulspeed/soulspeed1",
+   "minecraft:enchant/soulspeed/soulspeed10",
+   "minecraft:enchant/soulspeed/soulspeed11",
+   "minecraft:enchant/soulspeed/soulspeed12",
+   "minecraft:enchant/soulspeed/soulspeed13",
+   "minecraft:enchant/soulspeed/soulspeed2",
+   "minecraft:enchant/soulspeed/soulspeed3",
+   "minecraft:enchant/soulspeed/soulspeed4",
+   "minecraft:enchant/soulspeed/soulspeed5",
+   "minecraft:enchant/soulspeed/soulspeed6",
+   "minecraft:enchant/soulspeed/soulspeed7",
+   "minecraft:enchant/soulspeed/soulspeed8",
+   "minecraft:enchant/soulspeed/soulspeed9"
+  ]
+ },
+ "misc.soul.possession_complete": {
+  "sounds": [
+   "btcf_fx:misc/soul/possession_complete"
+  ]
+ },
+ "item.chisel.stone": {
+  "sounds": [
+   "minecraft:ui/stonecutter/cut1",
+   "minecraft:ui/stonecutter/cut2"
+  ]
+ },
+ "item.chisel.wood": {
+  "sounds": [
+   "minecraft:item/axe/strip1",
+   "minecraft:item/axe/strip2",
+   "minecraft:item/axe/strip3",
+   "minecraft:item/axe/strip4"
+  ]
+ },
+ "item.hoe.till": {
+  "sounds": [
+   "minecraft:item/hoe/till1",
+   "minecraft:item/hoe/till2",
+   "minecraft:item/hoe/till3",
+   "minecraft:item/hoe/till4"
+  ]
+ },
+ "block.loom.working": {
+  "sounds": [
+   "btcf_fx:block/loom/working"
+  ]
+ },
+ "block.loom.finished": {
+  "sounds": [
+   "btcf_fx:block/loom/finished1",
+   "btcf_fx:block/loom/finished2"
+  ]
+ },
+ "block.door.open": {
+  "sounds": [
+   "minecraft:block/chest/open_locked",
+   "btcf_fx:block/door/open2",
+   "minecraft:block/wooden_door/open1",
+   "minecraft:block/wooden_door/open2"
+  ]
+ },
+ "block.door.close": {
+  "sounds": [
+   "minecraft:block/chest/close_locked",
+   "minecraft:block/wooden_door/close1",
+   "btcf_fx:block/door/close3",
+   "btcf_fx:block/door/close4",
+   "minecraft:block/wooden_door/close2",
+   "minecraft:block/wooden_door/close3"
+  ]
+ },
+ "block.iron_door.open": {
+  "sounds": [
+   "minecraft:block/iron_door/open1",
+   "minecraft:block/iron_door/open2",
+   "minecraft:block/iron_door/open3",
+   "minecraft:block/iron_door/open4"
+  ]
+ },
+ "block.iron_door.close": {
+  "sounds": [
+   "minecraft:block/iron_door/close1",
+   "minecraft:block/iron_door/close2",
+   "minecraft:block/iron_door/close3",
+   "minecraft:block/iron_door/close4"
+  ]
+ },
+ "block.trapdoor.open": {
+  "sounds": [
+   "minecraft:block/wooden_trapdoor/open1",
+   "minecraft:block/wooden_trapdoor/open2",
+   "minecraft:block/wooden_trapdoor/open3",
+   "minecraft:block/wooden_trapdoor/open4",
+   "minecraft:block/wooden_trapdoor/open5"
+  ]
+ },
+ "block.trapdoor.close": {
+  "sounds": [
+   "minecraft:block/wooden_trapdoor/close1",
+   "minecraft:block/wooden_trapdoor/close2",
+   "minecraft:block/wooden_trapdoor/close3"
+  ]
+ },
+ "block.chest.open": {
+  "sounds": [
+   "minecraft:block/chest/open"
+  ]
+ },
+ "block.chest.close": {
+  "sounds": [
+   "minecraft:block/chest/close1",
+   "minecraft:block/chest/close2",
+   "minecraft:block/chest/close3"
+  ]
+ },
+ "entity.itemframe.add_item": {
+  "sounds": [
+   "btcf_fx:entity/itemframe/add_item1",
+   "btcf_fx:entity/itemframe/add_item2",
+   "btcf_fx:entity/itemframe/add_item3",
+   "btcf_fx:entity/itemframe/add_item4"
+  ]
+ },
+ "entity.itemframe.break": {
+  "sounds": [
+   "btcf_fx:entity/itemframe/break1",
+   "btcf_fx:entity/itemframe/break2",
+   "btcf_fx:entity/itemframe/break3"
+  ]
+ },
+ "entity.itemframe.place": {
+  "sounds": [
+   "btcf_fx:entity/itemframe/place1",
+   "btcf_fx:entity/itemframe/place2",
+   "btcf_fx:entity/itemframe/place3",
+   "btcf_fx:entity/itemframe/place4"
+  ]
+ },
+ "entity.itemframe.remove_item": {
+  "sounds": [
+   "btcf_fx:entity/itemframe/remove_item1",
+   "btcf_fx:entity/itemframe/remove_item2",
+   "btcf_fx:entity/itemframe/remove_item3",
+   "btcf_fx:entity/itemframe/remove_item4"
+  ]
+ },
+ "entity.itemframe.rotate_item": {
+  "sounds": [
+   "btcf_fx:entity/itemframe/rotate_item1",
+   "btcf_fx:entity/itemframe/rotate_item2",
+   "btcf_fx:entity/itemframe/rotate_item3",
+   "btcf_fx:entity/itemframe/rotate_item4"
+  ]
+ },
+ "entity.painting.break": {
+  "sounds": [
+   "btcf_fx:entity/painting/break1",
+   "btcf_fx:entity/painting/break2",
+   "btcf_fx:entity/painting/break3"
+  ]
+ },
+ "entity.painting.place": {
+  "sounds": [
+   "btcf_fx:entity/painting/place1",
+   "btcf_fx:entity/painting/place2",
+   "btcf_fx:entity/painting/place3",
+   "btcf_fx:entity/painting/place4"
+  ]
+ },
+ "entity.enderman.change_dimension": {
+  "sounds": [
+   "btcf_fx:entity/enderman/change_dimension1",
+   "btcf_fx:entity/enderman/change_dimension2"
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:loose_cobbled_deepslate"
+  }
+ ],
+ "result": {
+  "item": "btcf:deepslate_piece",
+  "count": 8
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_cobbled_deepslate"
+  }
+ ]
+}

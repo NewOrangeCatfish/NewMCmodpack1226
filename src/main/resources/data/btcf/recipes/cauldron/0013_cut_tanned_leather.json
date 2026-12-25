@@ -1,0 +1,26 @@
+{
+ "type": "btcf:cauldron",
+ "order": 13,
+ "inputs": [
+  {
+   "item": "btcf:dung"
+  },
+  {
+   "item": "btcf:cut_scoured_leather",
+   "count": 2
+  },
+  {
+   "tag": "btcf:barks/low_tannin",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:cut_tanned_leather",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

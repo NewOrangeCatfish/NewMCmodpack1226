@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#",
+  "#"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:deepslate_brick_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:deepslate_brick_siding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_brick_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_brick_siding"
+  }
+ ]
+}

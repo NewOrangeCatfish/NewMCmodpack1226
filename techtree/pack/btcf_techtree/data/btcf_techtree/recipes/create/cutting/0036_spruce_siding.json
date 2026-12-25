@@ -1,0 +1,23 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "minecraft:spruce_stairs"
+  }
+ ],
+ "results": [
+  {
+   "item": "btcf:spruce_siding"
+  },
+  {
+   "item": "btcf:spruce_moulding"
+  }
+ ],
+ "processingTime": 50
+}

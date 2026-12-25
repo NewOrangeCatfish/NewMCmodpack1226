@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "# ",
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:loose_cobbled_deepslate"
+  }
+ },
+ "result": {
+  "item": "btcf:loose_cobbled_deepslate_stairs",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_cobbled_deepslate"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_cobbled_deepslate_stairs"
+  }
+ ]
+}

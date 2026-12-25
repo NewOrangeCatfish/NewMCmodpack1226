@@ -1,0 +1,56 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "#I#",
+  "XYX",
+  "XZX"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:wooden_sidings"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "X": {
+   "tag": "btcf:bricks/stone"
+  },
+  "Y": {
+   "item": "btcf:soul_urn"
+  },
+  "Z": {
+   "item": "btcf:redstone_latch"
+  }
+ },
+ "result": {
+  "item": "minecraft:piston"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:redstone_latch"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:soul_urn"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:bricks/stone"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_sidings"
+   }
+  }
+ ]
+}

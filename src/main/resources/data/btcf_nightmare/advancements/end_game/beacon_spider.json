@@ -1,0 +1,40 @@
+{
+  "parent": "btcf:automation/crafted_beacon",
+  "display": {
+    "icon": {
+      "item": "btcf:spider_eye_block"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.beacon_spider.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.beacon_spider.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "beacon",
+        "facts": {
+          "effect": "btcf:jungle_repel",
+          "level": {
+            "min": 4
+          }
+        },
+        "requires": [
+          "btcf:automation/crafted_beacon"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

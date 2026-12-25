@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#btcf:tools/weapons/bows",
+   "required": false
+  },
+  {
+   "id": "#btcf:tools/weapons/melee",
+   "required": false
+  }
+ ]
+}

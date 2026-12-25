@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "parent": "btcf_techtree:create/millstone",
+ "display": {
+  "icon": {
+   "item": "create:mechanical_mixer"
+  },
+  "title": {
+   "text": "Mix Master"
+  },
+  "description": {
+   "text": "Craft a mechanical mixer."
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "create:mechanical_mixer"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

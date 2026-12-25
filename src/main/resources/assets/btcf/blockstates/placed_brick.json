@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "btcf:block/placed_brick_x"
+    },
+    "axis=z": {
+      "model": "btcf:block/placed_brick_z"
+    }
+  }
+}

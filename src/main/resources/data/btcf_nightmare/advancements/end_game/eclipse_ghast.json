@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:automation/enter_end",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_ghast_tentacle"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.eclipse_ghast.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.eclipse_ghast.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_ghast_tentacle",
+          "btcf:nm_creeper_tear"
+        ],
+        "requires": [
+          "btcf:automation/enter_end"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

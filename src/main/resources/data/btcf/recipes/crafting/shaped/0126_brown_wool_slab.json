@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:brown_wool"
+  }
+ },
+ "result": {
+  "item": "btcf:brown_wool_slab",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoolAndKnittingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:brown_wool_slab"
+  }
+ ]
+}

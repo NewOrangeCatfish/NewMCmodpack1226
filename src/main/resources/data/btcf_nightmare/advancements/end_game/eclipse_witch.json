@@ -1,0 +1,39 @@
+{
+  "parent": "btcf_nightmare:end_game/eclipse_squid",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_void_membrane"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.eclipse_witch.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.eclipse_witch.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_void_membrane"
+        ],
+        "requires": [
+          "btcf_nightmare:end_game/eclipse_squid",
+          "btcf_nightmare:end_game/eclipse_shadow_zombie",
+          "btcf_nightmare:end_game/eclipse_ghast",
+          "btcf_nightmare:end_game/eclipse_enderman"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

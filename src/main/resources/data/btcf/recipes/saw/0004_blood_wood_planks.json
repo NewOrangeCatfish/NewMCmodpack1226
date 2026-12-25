@@ -1,0 +1,28 @@
+{
+ "type": "btcf:saw",
+ "order": 4,
+ "input": {
+  "blocks": [
+   "btcf:blood_wood_log"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:blood_wood_planks",
+   "count": 4
+  },
+  {
+   "item": "btcf:soul_dust",
+   "count": 2
+  },
+  {
+   "item": "btcf:blood_wood_bark"
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "SawRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "btcf:potatoes/cooked"
+  },
+  {
+   "item": "btcf:cooked_carrot"
+  },
+  {
+   "item": "btcf:cooked_wolf_chop"
+  }
+ ],
+ "result": {
+  "item": "btcf:wolf_dinner",
+  "count": 3
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:cooked_carrot"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:cooked_wolf_chop"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wolf_dinner"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:potatoes/cooked"
+   }
+  }
+ ]
+}

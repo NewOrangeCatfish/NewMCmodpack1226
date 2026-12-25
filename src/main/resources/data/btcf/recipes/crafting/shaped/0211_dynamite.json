@@ -1,0 +1,51 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PF",
+  "PN",
+  "PS"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "F": {
+   "item": "btcf:fuse"
+  },
+  "N": {
+   "item": "btcf:blasting_oil"
+  },
+  "S": {
+   "tag": "btcf:sawdusts"
+  }
+ },
+ "result": {
+  "item": "btcf:dynamite",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:blasting_oil"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:dynamite"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:fuse"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:sawdusts"
+   }
+  }
+ ]
+}

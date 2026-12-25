@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "parent": "btcf_techtree:mekanism/energy_core_blueprint",
+ "display": {
+  "icon": {
+   "item": "mekanism:metallurgic_infuser"
+  },
+  "title": {
+   "text": "Infuser"
+  },
+  "description": {
+   "text": "Craft a metallurgic infuser. It needs a nether star."
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "mekanism:metallurgic_infuser"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

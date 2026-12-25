@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  " X ",
+  " X "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:stone_brick_siding"
+  },
+  "X": {
+   "item": "btcf:stone_brick_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:stone_brick_table",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_brick_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_brick_siding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_brick_table"
+  }
+ ]
+}

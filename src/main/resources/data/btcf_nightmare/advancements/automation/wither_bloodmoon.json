@@ -1,0 +1,34 @@
+{
+  "parent": "btcf:automation/killed_wither",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_blood_orb"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.automation.wither_bloodmoon.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.automation.wither_bloodmoon.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_wither_bloodmoon",
+        "requires": [
+          "btcf:automation/killed_wither"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

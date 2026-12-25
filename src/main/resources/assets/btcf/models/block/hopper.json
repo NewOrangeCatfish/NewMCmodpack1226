@@ -1,0 +1,103 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "side": "btcf:block/hopper",
+  "top": "btcf:block/hopper_top",
+  "inside": "btcf:block/hopper_interior",
+  "bottom": "btcf:block/hopper_bottom",
+  "nozzle": "btcf:block/hopper_nozzle",
+  "particle": "btcf:block/hopper"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    10,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "down": {
+     "texture": "#bottom"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    4,
+    4
+   ],
+   "to": [
+    12,
+    10,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "down": {
+     "texture": "#bottom"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    0,
+    6
+   ],
+   "to": [
+    10,
+    4,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#nozzle"
+    },
+    "south": {
+     "texture": "#nozzle"
+    },
+    "east": {
+     "texture": "#nozzle"
+    },
+    "west": {
+     "texture": "#nozzle"
+    },
+    "down": {
+     "texture": "#nozzle"
+    }
+   }
+  }
+ ]
+}

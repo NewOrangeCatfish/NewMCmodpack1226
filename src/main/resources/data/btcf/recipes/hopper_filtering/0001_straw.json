@@ -1,0 +1,23 @@
+{
+ "type": "btcf:hopper_filtering",
+ "order": 1,
+ "input": {
+  "item": "btcf:wheat"
+ },
+ "filter": {
+  "blocks": [
+   "btcf:wicker_pane_block"
+  ]
+ },
+ "hopper_output": {
+  "item": "btcf:wheat_seeds",
+  "count": 2
+ },
+ "filtered_output": {
+  "item": "btcf:straw"
+ },
+ "soul_recipe": false,
+ "btcf": {
+  "source": "HopperRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 54,
+ "inputs": [
+  {
+   "tag": "btcf:dyes/pink"
+  },
+  {
+   "item": "minecraft:white_wool",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:pink_wool",
+   "count": 8
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

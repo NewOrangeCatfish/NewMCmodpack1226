@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:birch_moulding"
+  }
+ },
+ "result": {
+  "item": "minecraft:birch_slab"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:birch_moulding"
+  }
+ ]
+}

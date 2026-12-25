@@ -1,0 +1,43 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:brown_mushroom"
+  },
+  {
+   "item": "btcf:carrot"
+  },
+  {
+   "item": "btcf:raw_mutton"
+  },
+  {
+   "item": "minecraft:stick"
+  }
+ ],
+ "result": {
+  "item": "btcf:raw_kebab",
+  "count": 3
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:brown_mushroom"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:carrot"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:raw_kebab"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:raw_mutton"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+  "parent": "btcf_nightmare:end_game/get_eclipse_shard",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_eclipse_bow"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.eclipse_bow.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.eclipse_bow.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_eclipse_bow"
+        ],
+        "requires": [
+          "btcf_nightmare:end_game/get_eclipse_shard",
+          "btcf_nightmare:end_game/magic_arrow"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

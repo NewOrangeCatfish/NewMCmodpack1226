@@ -1,5 +1,7 @@
 # Claude Code Project setup (copy-paste values)
 
+> **Historical (2026-12-18).** The project instructions in section 3 are the day 1 values. Several rules changed later (repo public, merging into `dev`, assets, zips). Current rules: `CLAUDE.md` and `docs/DECISIONS.md` Decision 6. Do not copy section 3 back into the project settings.
+
 Written 2026-12-18 from the Claude Code docs (Projects beta, cloud environments). Owner decision: no scheduled tasks; use a Code-tab Project (coordinator chat plus cloud threads) instead.
 
 Facts from the docs (read, not run):
@@ -52,10 +54,10 @@ Setup script (same as tools/setup-cloud-env.sh):
 #!/bin/bash
 set -e
 apt-get update -qq
-apt-get install -y -qq openjdk-8-jdk-headless openjdk-17-jdk-headless
+apt-get install -y -qq openjdk-8-jdk-headless openjdk-17-jdk-headless openjdk-25-jdk-headless
 mkdir -p "$HOME/.gradle"
 cat > "$HOME/.gradle/gradle.properties" <<'EOF'
-org.gradle.java.installations.paths=/usr/lib/jvm/java-8-openjdk-amd64,/usr/lib/jvm/java-17-openjdk-amd64
+org.gradle.java.installations.paths=/usr/lib/jvm/java-8-openjdk-amd64,/usr/lib/jvm/java-17-openjdk-amd64,/usr/lib/jvm/java-25-openjdk-amd64
 org.gradle.java.installations.auto-download=false
 EOF
 ```
@@ -74,6 +76,10 @@ A feature row flips to done only when a headless test or server boot passed. A t
 Do not accept the Minecraft EULA; if a test needs it, stop and ask in the thread.
 Secrets: none in chat or repo.
 Run up to 4 threads at once. Each thread owns different files; no two threads edit the same file. Start without asking me; ask only for decisions that cannot be undone.
-If ForgeGradle cannot find Java 8, put org.gradle.java.installations.paths in the repo's gradle.properties.
+If ForgeGradle cannot find Java 8 or Java 25, put org.gradle.java.installations.paths in the repo's gradle.properties.
 Report with evidence tags: (ran), (read), (inferred), (unknown).
 ```
+
+## JDK 25 note (2026-12-18)
+
+ForgeGradle 7.0.42 needs a JDK 25 next to JDK 8 (thread A, PR 2: the first build failed with `Cannot find a Java installation ... languageVersion=25`; installing `openjdk-25-jdk-headless` fixed it, (ran)). The updated setup script above is unproven until a fresh session starts with it (unknown). GitHub Actions already installs 8, 17 and 25 via `actions/setup-java` (ran, PR 2).

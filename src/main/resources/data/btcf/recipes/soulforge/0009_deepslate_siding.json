@@ -1,0 +1,20 @@
+{
+ "type": "btcf:soulforge",
+ "order": 9,
+ "shaped": true,
+ "pattern": [
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:deepslate"
+  }
+ },
+ "result": {
+  "item": "btcf:deepslate_siding",
+  "count": 8
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ }
+}

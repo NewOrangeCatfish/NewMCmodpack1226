@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " # ",
+  "#X#",
+  " # "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:iron_nugget"
+  },
+  "X": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "minecraft:compass"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:iron_nugget"
+  }
+ ]
+}

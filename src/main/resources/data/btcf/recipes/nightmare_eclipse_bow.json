@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "###",
+  "#X#",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:nm_darksun_fragment"
+  },
+  "X": {
+   "item": "btcf:composite_bow"
+  }
+ },
+ "result": {
+  "item": "btcf:nm_eclipse_bow"
+ }
+}

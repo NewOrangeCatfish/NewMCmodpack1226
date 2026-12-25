@@ -1,0 +1,29 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "btcf:block/jungle_log_spike_model"
+  },
+  "facing=down": {
+   "model": "btcf:block/jungle_log_spike_model",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "btcf:block/jungle_log_spike_model",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "btcf:block/jungle_log_spike_model",
+   "x": 270
+  },
+  "facing=east": {
+   "model": "btcf:block/jungle_log_spike_model",
+   "x": 90,
+   "y": 90
+  },
+  "facing=west": {
+   "model": "btcf:block/jungle_log_spike_model",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "B": {
+   "item": "btcf:gear"
+  },
+  "C": {
+   "tag": "forge:stone"
+  },
+  "I": {
+   "item": "create:shaft"
+  }
+ },
+ "pattern": [
+  "B",
+  "C",
+  "I"
+ ],
+ "result": {
+  "item": "create:windmill_bearing"
+ },
+ "show_notification": true
+}

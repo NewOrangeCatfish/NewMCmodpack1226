@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SLS",
+  "LLL",
+  "SLS"
+ ],
+ "key": {
+  "S": {
+   "item": "btcf:leather_strap"
+  },
+  "L": {
+   "tag": "btcf:leathers/tanned"
+  }
+ },
+ "result": {
+  "item": "btcf:breeding_harness"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:breeding_harness"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:leather_strap"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:leathers/tanned"
+   }
+  }
+ ]
+}

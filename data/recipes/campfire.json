@@ -1,0 +1,140 @@
+{
+ "system": "campfire",
+ "description": "Campfire cooking: one input item id to one output stack.",
+ "semantics": [
+  "Input is an item id, no meta (read: CampfireCraftingManager keys a map by item id)."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.SmeltingRecipeList"
+ ],
+ "row_count": 9,
+ "distinct_call_sites": 9,
+ "rows": [
+  {
+   "inputs": [
+    {
+     "item": "btw:rawWolfChop"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cookedWolfChop",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addCampfireRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawMutton"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cookedMutton",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addCampfireRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawMysteryMeat"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cookedMysteryMeat",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addCampfireRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawLiver"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cookedLiver",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addCampfireRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawCheval"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cookedCheval",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addCampfireRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:porkchop"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:cooked_porkchop",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addCampfireRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:meat"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:steak",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addCampfireRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:chicken"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:chicken_cooked",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addCampfireRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "vanilla:fish"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:fish_cooked",
+     "count": 1
+    }
+   ],
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addCampfireRecipes"
+  }
+ ]
+}

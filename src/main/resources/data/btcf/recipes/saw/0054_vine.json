@@ -1,0 +1,17 @@
+{
+ "type": "btcf:saw",
+ "order": 54,
+ "input": {
+  "blocks": [
+   "minecraft:vine"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:vine"
+  }
+ ],
+ "btcf": {
+  "source": "SawRecipeList.addRecipes"
+ }
+}

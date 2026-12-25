@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "#",
+  "r"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:wooden_sidings"
+  },
+  "r": {
+   "item": "btcf:redstone_latch"
+  }
+ },
+ "result": {
+  "item": "minecraft:oak_pressure_plate"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:redstone_latch"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_sidings"
+   }
+  }
+ ]
+}

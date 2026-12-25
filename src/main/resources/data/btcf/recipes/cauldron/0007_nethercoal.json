@@ -1,0 +1,20 @@
+{
+ "type": "btcf:cauldron",
+ "order": 7,
+ "inputs": [
+  {
+   "item": "btcf:hellfire_dust"
+  },
+  {
+   "item": "btcf:coal_dust"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:nethercoal"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

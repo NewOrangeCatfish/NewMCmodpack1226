@@ -1,0 +1,47 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "S#S",
+  "#P#",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:wicker_pane"
+  },
+  "P": {
+   "tag": "btcf:planks"
+  },
+  "S": {
+   "item": "btcf:rope"
+  }
+ },
+ "result": {
+  "item": "btcf:hamper"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWickerRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:hamper"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:rope"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wicker_pane"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:planks"
+   }
+  }
+ ]
+}

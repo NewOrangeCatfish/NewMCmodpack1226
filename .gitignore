@@ -10,6 +10,7 @@ out/
 *.zip
 *.patch
 *.log
+logs/
 eula.txt
 # IDE
 .idea/
@@ -18,3 +19,13 @@ eula.txt
 .classpath
 .project
 .settings/
+
+# The Gradle wrapper jar is the one jar we do commit (needed for ./gradlew).
+!gradle/wrapper/gradle-wrapper.jar
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# game and test logs
+logs/

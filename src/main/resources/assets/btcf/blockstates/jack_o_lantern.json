@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "btcf:block/jack_o_lantern"
+  },
+  "facing=east": {
+   "model": "btcf:block/jack_o_lantern",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "btcf:block/jack_o_lantern",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "btcf:block/jack_o_lantern",
+   "y": 270
+  }
+ }
+}

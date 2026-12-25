@@ -1,0 +1,252 @@
+{
+ "system": "log_chopping",
+ "description": "Log chopping in the crafting grid: one axe plus one input.",
+ "semantics": [
+  "Any axe plus exactly one input stack in the grid (read: LogChoppingRecipe.matches).",
+  "output_low_quality and secondary_outputs_low_quality apply when the axe's tool material level is 1 or below (read: isLowQualityAxe)."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.CraftingRecipeList"
+ ],
+ "row_count": 6,
+ "distinct_call_sites": 3,
+ "rows": [
+  {
+   "output": {
+    "item": "btw:mashedMelon",
+    "count": 2
+   },
+   "secondary_outputs": [],
+   "input": {
+    "block": "vanilla:melon",
+    "count": 1
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addEarlyGameRecipes"
+  },
+  {
+   "output": {
+    "block": "vanilla:planks",
+    "count": 2,
+    "meta": 0
+   },
+   "secondary_outputs": [
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:sawDust",
+     "count": 2,
+     "meta": 0
+    }
+   ],
+   "output_low_quality": {
+    "item": "vanilla:stick",
+    "count": 2
+   },
+   "secondary_outputs_low_quality": [
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 0
+    },
+    {
+     "item": "btw:sawDust",
+     "count": 4,
+     "meta": 0
+    }
+   ],
+   "input": {
+    "block": "vanilla:log",
+    "count": 1,
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLogChoppingRecipes",
+   "unlock": {
+    "default_until_achievement": "CRAFT_SAW"
+   }
+  },
+  {
+   "output": {
+    "block": "vanilla:planks",
+    "count": 2,
+    "meta": 1
+   },
+   "secondary_outputs": [
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:sawDust",
+     "count": 2,
+     "meta": 0
+    }
+   ],
+   "output_low_quality": {
+    "item": "vanilla:stick",
+    "count": 2
+   },
+   "secondary_outputs_low_quality": [
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 1
+    },
+    {
+     "item": "btw:sawDust",
+     "count": 4,
+     "meta": 0
+    }
+   ],
+   "input": {
+    "block": "vanilla:log",
+    "count": 1,
+    "meta": 1
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLogChoppingRecipes",
+   "unlock": {
+    "default_until_achievement": "CRAFT_SAW"
+   }
+  },
+  {
+   "output": {
+    "block": "vanilla:planks",
+    "count": 2,
+    "meta": 2
+   },
+   "secondary_outputs": [
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:sawDust",
+     "count": 2,
+     "meta": 0
+    }
+   ],
+   "output_low_quality": {
+    "item": "vanilla:stick",
+    "count": 2
+   },
+   "secondary_outputs_low_quality": [
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 2
+    },
+    {
+     "item": "btw:sawDust",
+     "count": 4,
+     "meta": 0
+    }
+   ],
+   "input": {
+    "block": "vanilla:log",
+    "count": 1,
+    "meta": 2
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLogChoppingRecipes",
+   "unlock": {
+    "default_until_achievement": "CRAFT_SAW"
+   }
+  },
+  {
+   "output": {
+    "block": "vanilla:planks",
+    "count": 2,
+    "meta": 3
+   },
+   "secondary_outputs": [
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 3
+    },
+    {
+     "item": "btw:sawDust",
+     "count": 2,
+     "meta": 0
+    }
+   ],
+   "output_low_quality": {
+    "item": "vanilla:stick",
+    "count": 2
+   },
+   "secondary_outputs_low_quality": [
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 3
+    },
+    {
+     "item": "btw:sawDust",
+     "count": 4,
+     "meta": 0
+    }
+   ],
+   "input": {
+    "block": "vanilla:log",
+    "count": 1,
+    "meta": 3
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLogChoppingRecipes",
+   "unlock": {
+    "default_until_achievement": "CRAFT_SAW"
+   }
+  },
+  {
+   "output": {
+    "block": "vanilla:planks",
+    "count": 2,
+    "meta": 4
+   },
+   "secondary_outputs": [
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 4
+    },
+    {
+     "item": "btw:soulDust",
+     "count": 2,
+     "meta": 0
+    }
+   ],
+   "output_low_quality": {
+    "item": "vanilla:stick",
+    "count": 2
+   },
+   "secondary_outputs_low_quality": [
+    {
+     "item": "btw:bark",
+     "count": 1,
+     "meta": 4
+    },
+    {
+     "item": "btw:sawDust",
+     "count": 2,
+     "meta": 0
+    },
+    {
+     "item": "btw:soulDust",
+     "count": 2,
+     "meta": 0
+    }
+   ],
+   "input": {
+    "block": "btw:bloodWoodLog",
+    "count": 1,
+    "meta": 0
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addLogChoppingRecipes",
+   "unlock": {
+    "default_until_achievement": "CRAFT_SAW"
+   }
+  }
+ ]
+}

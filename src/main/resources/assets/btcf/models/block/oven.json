@@ -1,0 +1,8 @@
+{
+  "parent": "btcf:block/template_oven",
+  "textures": {
+    "top": "minecraft:block/bricks",
+    "side": "minecraft:block/bricks",
+    "front": "btcf:block/oven_front_mortared"
+  }
+}

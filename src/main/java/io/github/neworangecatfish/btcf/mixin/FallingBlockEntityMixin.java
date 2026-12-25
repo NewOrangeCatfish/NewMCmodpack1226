@@ -1,0 +1,52 @@
+package io.github.neworangecatfish.btcf.mixin;
+
+import io.github.neworangecatfish.btcf.farm.GourdBlock;
+import io.github.neworangecatfish.btcf.registry.BtcfItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.item.FallingBlockEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/** BTW flowers and unlit torches can be crushed by a falling block (canBeCrushedByFallingEntity): they break and drop before the block lands. */
+@Mixin(FallingBlockEntity.class)
+public abstract class FallingBlockEntityMixin {
+    /** Fall distance seen at the start of the last tick (the move of the landing tick resets it). */
+    @Unique
+    private float btcf$lastFall;
+
+    @Inject(method = "tick", at = @At("HEAD"))
+    private void btcf$rememberFall(CallbackInfo ci) {
+        FallingBlockEntity self = (FallingBlockEntity) (Object) this;
+        if (self.fallDistance > 0) btcf$lastFall = self.fallDistance;
+    }
+
+    /** A landed vanilla melon follows the BTW gourd rule (damage under it, bursts into mashed melon after a long fall). */
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void btcf$melonLanded(CallbackInfo ci) {
+        FallingBlockEntity self = (FallingBlockEntity) (Object) this;
+        Level level = self.level();
+        if (level.isClientSide || !self.isRemoved() || btcf$lastFall <= 0 || !self.getBlockState().is(Blocks.MELON)) return;
+        BlockPos pos = self.blockPosition();
+        if (level.getBlockState(pos).is(Blocks.MELON)) {
+            GourdBlock.landed(level, pos, btcf$lastFall, GourdBlock.MELON_DAMAGE, BtcfItems.get("mashed_melon"), 2, false);
+        }
+        btcf$lastFall = 0;
+    }
+
+    @Inject(method = "tick", at = @At("HEAD"))
+    private void btcf$crushFlowers(CallbackInfo ci) {
+        FallingBlockEntity self = (FallingBlockEntity) (Object) this;
+        Level level = self.level();
+        if (level.isClientSide) return;
+        BlockPos pos = self.blockPosition();
+        BlockState s = level.getBlockState(pos);
+        if (s.is(BlockTags.SMALL_FLOWERS) || io.github.neworangecatfish.btcf.torch.TorchPairs.isUnlit(s)) level.destroyBlock(pos, true);
+    }
+}

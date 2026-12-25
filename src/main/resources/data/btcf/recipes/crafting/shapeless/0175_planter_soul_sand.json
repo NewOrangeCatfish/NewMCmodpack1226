@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:planter"
+  },
+  {
+   "item": "minecraft:soul_sand"
+  }
+ ],
+ "result": {
+  "item": "btcf:planter_soul_sand"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:planter"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:planter_soul_sand"
+  }
+ ]
+}

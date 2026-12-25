@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  " X ",
+  " X "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:sandstone_siding"
+  },
+  "X": {
+   "item": "btcf:sandstone_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:sandstone_table",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sandstone_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sandstone_siding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sandstone_table"
+  }
+ ]
+}

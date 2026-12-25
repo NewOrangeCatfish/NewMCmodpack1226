@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "btcf:unbaked_pumpkin_pie"
+ },
+ "result": "minecraft:pumpkin_pie",
+ "experience": 0.0,
+ "cookingtime": 200,
+ "btcf": {
+  "source": "SmeltingRecipeList.addSmeltingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:unbaked_pumpkin_pie"
+  }
+ ]
+}

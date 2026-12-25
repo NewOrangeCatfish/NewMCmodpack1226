@@ -1,0 +1,17 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 94,
+ "inputs": [
+  {
+   "item": "btcf:steel_shovel"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:soulforged_steel_ingot"
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

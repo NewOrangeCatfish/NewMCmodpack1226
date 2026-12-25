@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "X X",
+  "XSX",
+  "XRX"
+ ],
+ "key": {
+  "X": {
+   "item": "btcf:iron_nugget"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "R": {
+   "item": "btcf:redstone_latch"
+  }
+ },
+ "result": {
+  "item": "minecraft:powered_rail",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:iron_nugget"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:redstone_latch"
+  }
+ ]
+}

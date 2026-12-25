@@ -1,0 +1,36 @@
+{
+  "parent": "btcf_nightmare:end_game/kill_eclipse_animal",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_blood_milk"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.eclipse_cow_milk.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.eclipse_cow_milk.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_blood_milk"
+        ],
+        "requires": [
+          "btcf_nightmare:end_game/kill_eclipse_animal"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 34,
+ "inputs": [
+  {
+   "tag": "btcf:dyes/blue"
+  },
+  {
+   "item": "minecraft:white_wool",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:blue_wool",
+   "count": 8
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

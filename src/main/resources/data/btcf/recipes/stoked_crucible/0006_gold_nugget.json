@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 6,
+ "inputs": [
+  {
+   "item": "minecraft:golden_chestplate"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:gold_nugget",
+   "count": 48
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

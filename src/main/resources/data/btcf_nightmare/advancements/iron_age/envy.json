@@ -1,0 +1,34 @@
+{
+  "parent": "btcf:iron_age/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.iron_age.envy.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.iron_age.envy.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "entity_killed",
+        "facts": {
+          "entity": "btcf:faux_villager"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

@@ -1,0 +1,131 @@
+{
+ "entity.squid.ambient": {
+  "sounds": [
+   {
+    "name": "minecraft:entity/squid/ambient1"
+   },
+   {
+    "name": "minecraft:entity/squid/ambient2"
+   },
+   {
+    "name": "minecraft:entity/squid/ambient3"
+   },
+   {
+    "name": "minecraft:entity/squid/ambient4"
+   },
+   {
+    "name": "minecraft:entity/squid/ambient5"
+   }
+  ]
+ },
+ "entity.squid.hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:entity/squid/hurt1"
+   },
+   {
+    "name": "minecraft:entity/squid/hurt2"
+   },
+   {
+    "name": "minecraft:entity/squid/hurt3"
+   },
+   {
+    "name": "minecraft:entity/squid/hurt4"
+   }
+  ]
+ },
+ "entity.squid.death": {
+  "sounds": [
+   {
+    "name": "minecraft:entity/squid/death1"
+   },
+   {
+    "name": "minecraft:entity/squid/death2"
+   },
+   {
+    "name": "minecraft:entity/squid/death3"
+   }
+  ]
+ },
+ "entity.witch.ambient": {
+  "sounds": [
+   {
+    "name": "minecraft:entity/witch/ambient1"
+   },
+   {
+    "name": "minecraft:entity/witch/ambient2"
+   },
+   {
+    "name": "minecraft:entity/witch/ambient3"
+   },
+   {
+    "name": "minecraft:entity/witch/ambient4"
+   },
+   {
+    "name": "minecraft:entity/witch/ambient5"
+   }
+  ]
+ },
+ "entity.witch.hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:entity/witch/hurt1"
+   },
+   {
+    "name": "minecraft:entity/witch/hurt2"
+   },
+   {
+    "name": "minecraft:entity/witch/hurt3"
+   }
+  ]
+ },
+ "entity.witch.death": {
+  "sounds": [
+   {
+    "name": "minecraft:entity/witch/death1"
+   },
+   {
+    "name": "minecraft:entity/witch/death2"
+   },
+   {
+    "name": "minecraft:entity/witch/death3"
+   }
+  ]
+ },
+ "entity.witch.drink": {
+  "sounds": [
+   {
+    "name": "minecraft:entity/witch/drink1"
+   },
+   {
+    "name": "minecraft:entity/witch/drink2"
+   },
+   {
+    "name": "minecraft:entity/witch/drink3"
+   },
+   {
+    "name": "minecraft:entity/witch/drink4"
+   }
+  ]
+ },
+ "entity.witch.throw": {
+  "sounds": [
+   {
+    "name": "minecraft:entity/witch/throw1"
+   },
+   {
+    "name": "minecraft:entity/witch/throw2"
+   },
+   {
+    "name": "minecraft:entity/witch/throw3"
+   }
+  ]
+ },
+ "entity.villager.priest_level": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/evocation_illager/prepare_summon"
+   }
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:fabric"
+  }
+ ],
+ "result": {
+  "item": "btcf:hemp_fibers",
+  "count": 9
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:fabric"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:hemp_fibers"
+  }
+ ]
+}

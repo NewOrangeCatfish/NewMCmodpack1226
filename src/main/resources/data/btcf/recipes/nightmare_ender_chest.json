@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "OEO",
+  "OBO",
+  "OOO"
+ ],
+ "key": {
+  "O": {
+   "item": "minecraft:obsidian"
+  },
+  "E": {
+   "item": "minecraft:ender_pearl"
+  },
+  "B": {
+   "item": "btcf:nm_blood_chest"
+  }
+ },
+ "result": {
+  "item": "minecraft:ender_chest"
+ }
+}

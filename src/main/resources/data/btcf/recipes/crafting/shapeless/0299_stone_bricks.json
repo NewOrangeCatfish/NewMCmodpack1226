@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "minecraft:stone_brick_slab"
+  },
+  {
+   "item": "minecraft:stone_brick_slab"
+  }
+ ],
+ "result": {
+  "item": "minecraft:stone_bricks"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ }
+}

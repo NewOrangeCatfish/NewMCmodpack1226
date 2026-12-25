@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:stone_brick_piece"
+  },
+  {
+   "item": "btcf:stone_brick_piece"
+  },
+  {
+   "item": "btcf:stone_brick_piece"
+  },
+  {
+   "item": "btcf:stone_brick_piece"
+  }
+ ],
+ "result": {
+  "item": "btcf:loose_stone_brick"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneBrickRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_stone_brick"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_brick_piece"
+  }
+ ]
+}

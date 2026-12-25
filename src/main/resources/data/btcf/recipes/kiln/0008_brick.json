@@ -1,0 +1,18 @@
+{
+ "type": "btcf:kiln",
+ "order": 8,
+ "input": {
+  "blocks": [
+   "btcf:placed_unfired_crude_brick"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:brick"
+  }
+ ],
+ "cook_time_multiplier": 4,
+ "btcf": {
+  "source": "KilnRecipeList.addRecipes"
+ }
+}

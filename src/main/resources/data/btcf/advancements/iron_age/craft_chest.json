@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/craft_saw",
+  "display": {
+    "icon": {
+      "item": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.craft_chest.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.craft_chest.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "minecraft:chest"
+        ],
+        "requires": [
+          "btcf:iron_age/craft_saw"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

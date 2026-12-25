@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "M",
+  "M",
+  "M"
+ ],
+ "key": {
+  "M": {
+   "item": "btcf:white_stone_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:white_stone_column"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_column"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_moulding"
+  }
+ ]
+}

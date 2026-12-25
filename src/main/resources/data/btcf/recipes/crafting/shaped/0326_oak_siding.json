@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#",
+  "#"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:oak_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:oak_siding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:oak_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:oak_siding"
+  }
+ ]
+}

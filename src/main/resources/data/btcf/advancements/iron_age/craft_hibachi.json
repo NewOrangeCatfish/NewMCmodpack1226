@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:iron_age/find_blaze_rod",
+  "display": {
+    "icon": {
+      "item": "btcf:hibachi"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.craft_hibachi.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.craft_hibachi.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:hibachi"
+        ],
+        "requires": [
+          "btcf:iron_age/find_blaze_rod",
+          "btcf:iron_age/make_hellfire_dust"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

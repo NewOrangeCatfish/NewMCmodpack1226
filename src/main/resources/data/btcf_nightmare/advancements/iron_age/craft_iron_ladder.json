@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/iron_age",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_iron_ladder"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.iron_age.craft_iron_ladder.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.iron_age.craft_iron_ladder.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_iron_ladder"
+        ],
+        "requires": [
+          "btcf:iron_age/iron_age"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

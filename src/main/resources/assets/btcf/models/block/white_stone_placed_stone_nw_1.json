@@ -1,0 +1,41 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "all": "btcf:block/white_stone",
+  "particle": "btcf:block/white_stone"
+ },
+ "elements": [
+  {
+   "from": [
+    1.0,
+    0,
+    1.0
+   ],
+   "to": [
+    5.0,
+    2.0,
+    7.0
+   ],
+   "faces": {
+    "down": {
+     "texture": "#all"
+    },
+    "up": {
+     "texture": "#all"
+    },
+    "north": {
+     "texture": "#all"
+    },
+    "south": {
+     "texture": "#all"
+    },
+    "west": {
+     "texture": "#all"
+    },
+    "east": {
+     "texture": "#all"
+    }
+   }
+  }
+ ]
+}

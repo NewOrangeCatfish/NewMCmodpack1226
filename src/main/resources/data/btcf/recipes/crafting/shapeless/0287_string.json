@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:tangled_web"
+  },
+  {
+   "tag": "btcf:tools/shears"
+  }
+ ],
+ "result": {
+  "item": "minecraft:string",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:tangled_web"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:tools/shears"
+   }
+  }
+ ]
+}

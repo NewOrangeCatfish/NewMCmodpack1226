@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A",
+  "B"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:chest"
+  },
+  "B": {
+   "item": "minecraft:minecart"
+  }
+ },
+ "result": {
+  "item": "minecraft:chest_minecart"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ }
+}

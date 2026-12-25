@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:stone"
+  }
+ },
+ "result": {
+  "item": "btcf:stone_stairs",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addClusteredRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_stairs"
+  }
+ ]
+}

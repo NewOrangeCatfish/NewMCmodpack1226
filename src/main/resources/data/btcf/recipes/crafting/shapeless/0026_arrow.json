@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "minecraft:feather"
+  },
+  {
+   "item": "minecraft:stick"
+  },
+  {
+   "tag": "btcf:strings"
+  },
+  {
+   "item": "minecraft:flint"
+  }
+ ],
+ "result": {
+  "item": "minecraft:arrow",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addEarlyGameRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:strings"
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/craft_saw",
+  "display": {
+    "icon": {
+      "item": "btcf:hopper"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.craft_hopper.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.craft_hopper.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:hopper"
+        ],
+        "requires": [
+          "btcf:iron_age/craft_saw"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

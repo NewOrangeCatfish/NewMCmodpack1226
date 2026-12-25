@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:deepslate"
+  }
+ },
+ "result": {
+  "item": "minecraft:polished_deepslate_slab",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ }
+}

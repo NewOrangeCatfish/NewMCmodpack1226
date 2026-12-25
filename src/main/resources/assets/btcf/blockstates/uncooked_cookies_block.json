@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "btcf:block/uncooked_cookies_block_x"
+  },
+  "axis=z": {
+   "model": "btcf:block/uncooked_cookies_block_z"
+  }
+ }
+}

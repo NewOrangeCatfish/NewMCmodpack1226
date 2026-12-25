@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:loose_cobblestone"
+  }
+ ],
+ "result": {
+  "item": "btcf:stone_piece",
+  "count": 8
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_cobblestone"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_piece"
+  }
+ ]
+}

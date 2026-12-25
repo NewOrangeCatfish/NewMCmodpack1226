@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "btcf:spruce_corner"
+  }
+ ],
+ "results": [
+  {
+   "item": "btcf:gear",
+   "count": 2
+  }
+ ],
+ "processingTime": 50
+}

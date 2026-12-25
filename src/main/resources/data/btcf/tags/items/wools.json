@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "btcf:white_wool_piece",
+   "required": false
+  },
+  {
+   "id": "#btcf:wools/colored",
+   "required": false
+  }
+ ]
+}

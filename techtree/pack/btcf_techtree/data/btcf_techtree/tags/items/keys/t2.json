@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "btcf:hellfire_dust",
+   "required": false
+  },
+  {
+   "id": "btcf:nethercoal",
+   "required": false
+  },
+  {
+   "id": "btcf:hibachi",
+   "required": false
+  }
+ ]
+}

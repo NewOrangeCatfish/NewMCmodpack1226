@@ -1,0 +1,39 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  " R ",
+  "RER",
+  "SSS"
+ ],
+ "key": {
+  "E": {
+   "item": "btcf:redstone_eye"
+  },
+  "S": {
+   "tag": "btcf:bricks/stone"
+  },
+  "R": {
+   "item": "minecraft:redstone_torch"
+  }
+ },
+ "result": {
+  "item": "minecraft:comparator"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:redstone_eye"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:bricks/stone"
+   }
+  }
+ ]
+}

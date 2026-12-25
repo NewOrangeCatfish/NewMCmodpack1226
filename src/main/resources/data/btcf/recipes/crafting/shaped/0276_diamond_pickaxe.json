@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "XXX",
+  " # ",
+  " # "
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:tool_handles/low_quality"
+  },
+  "X": {
+   "item": "btcf:diamond_ingot"
+  }
+ },
+ "result": {
+  "item": "minecraft:diamond_pickaxe"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:diamond_ingot"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:tool_handles/low_quality"
+   }
+  }
+ ]
+}

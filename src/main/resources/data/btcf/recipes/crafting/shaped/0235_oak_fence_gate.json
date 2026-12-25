@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "#X#"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:wooden_mouldings"
+  },
+  "X": {
+   "tag": "btcf:wooden_sidings"
+  }
+ },
+ "result": {
+  "item": "minecraft:oak_fence_gate"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_mouldings"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_sidings"
+   }
+  }
+ ]
+}

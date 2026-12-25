@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:rotten_flesh_block"
+  }
+ },
+ "result": {
+  "item": "btcf:rotten_flesh_slab",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addClusteredRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:rotten_flesh_block"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:rotten_flesh_slab"
+  }
+ ]
+}

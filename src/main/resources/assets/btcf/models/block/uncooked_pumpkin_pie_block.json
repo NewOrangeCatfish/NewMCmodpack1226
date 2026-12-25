@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "all": "btcf:block/uncooked_pastry",
+  "top": "btcf:block/uncooked_pumpkin_pie_top",
+  "particle": "btcf:block/uncooked_pastry"
+ },
+ "elements": [
+  {
+   "from": [
+    2.0,
+    0,
+    2.0
+   ],
+   "to": [
+    14.0,
+    4.0,
+    14.0
+   ],
+   "faces": {
+    "down": {
+     "texture": "#all"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "north": {
+     "texture": "#all"
+    },
+    "south": {
+     "texture": "#all"
+    },
+    "west": {
+     "texture": "#all"
+    },
+    "east": {
+     "texture": "#all"
+    }
+   }
+  }
+ ]
+}

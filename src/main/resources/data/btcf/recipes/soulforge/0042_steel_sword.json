@@ -1,0 +1,25 @@
+{
+ "type": "btcf:soulforge",
+ "order": 42,
+ "shaped": true,
+ "pattern": [
+  "#",
+  "#",
+  "#",
+  "X"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:soulforged_steel_ingot"
+  },
+  "X": {
+   "tag": "btcf:tool_handles/high_quality"
+  }
+ },
+ "result": {
+  "item": "btcf:steel_sword"
+ },
+ "btcf": {
+  "source": "SoulforgeRecipeList.addRecipes"
+ }
+}

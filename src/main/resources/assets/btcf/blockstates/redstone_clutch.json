@@ -1,0 +1,40 @@
+{
+ "variants": {
+  "facing=down,on=true": {
+   "model": "btcf:block/redstone_clutch_down"
+  },
+  "facing=down,on=false": {
+   "model": "btcf:block/redstone_clutch_down"
+  },
+  "facing=up,on=true": {
+   "model": "btcf:block/redstone_clutch_up"
+  },
+  "facing=up,on=false": {
+   "model": "btcf:block/redstone_clutch_up"
+  },
+  "facing=north,on=true": {
+   "model": "btcf:block/redstone_clutch_north"
+  },
+  "facing=north,on=false": {
+   "model": "btcf:block/redstone_clutch_north"
+  },
+  "facing=south,on=true": {
+   "model": "btcf:block/redstone_clutch_south"
+  },
+  "facing=south,on=false": {
+   "model": "btcf:block/redstone_clutch_south"
+  },
+  "facing=west,on=true": {
+   "model": "btcf:block/redstone_clutch_west"
+  },
+  "facing=west,on=false": {
+   "model": "btcf:block/redstone_clutch_west"
+  },
+  "facing=east,on=true": {
+   "model": "btcf:block/redstone_clutch_east"
+  },
+  "facing=east,on=false": {
+   "model": "btcf:block/redstone_clutch_east"
+  }
+ }
+}

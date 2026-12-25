@@ -1,0 +1,13 @@
+{
+ "values": [
+  {
+   "id": "btcf:carrot",
+   "required": false
+  },
+  {
+   "id": "btcf:cooked_carrot",
+   "required": false
+  },
+  "minecraft:golden_carrot"
+ ]
+}

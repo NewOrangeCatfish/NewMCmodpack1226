@@ -1,0 +1,2879 @@
+{
+ "_meta": {
+  "what": "Player-state rules of Better Than Wolves CE 3.1.1 (hunger, health, fat and gloom ladders, regeneration, starvation, gloom, difficulty modes, commands, beacons, hardcore spawn, sleep).",
+  "generated_by": "tools/extract_player_systems.py (bash tools/extract_player_systems.sh)",
+  "source_licence": "BTW CE 3.1.1, CC BY 4.0; facts only, no code",
+  "units": {
+   "ticks": "20 per second",
+   "health": "half hearts (20 = full)",
+   "food_level": "0 to 60 (3 per vanilla shank)",
+   "saturation": "0 to 20",
+   "exhaustion": "float, capped at 40"
+  },
+  "evidence_tags": {
+   "read": "read from decompiled BTW source or from patched-method bytecode by script",
+   "inferred": "reasoning, marked as such",
+   "unknown": "not checked"
+  },
+  "method": "every number is bound to a source line or patched method by a regex that must match; see bytecode_bound_values in checks",
+  "vanilla_names": "Legacy Fabric Yarn 1.6.4"
+ },
+ "status_ladders": {
+  "categories": [
+   "gloom",
+   "hunger",
+   "health",
+   "fat"
+  ],
+  "effects": [
+   {
+    "category": "gloom",
+    "level": 1,
+    "name": "gloom",
+    "lang_key": "status.gloom.gloom",
+    "effectiveness_multiplier": 0.5,
+    "multiplicative": true,
+    "affects_movement": true,
+    "affects_mining_speed": true,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": false,
+    "attached_potion": null,
+    "source_constant": "GLOOM"
+   },
+   {
+    "category": "gloom",
+    "level": 2,
+    "name": "dread",
+    "lang_key": "status.gloom.dread",
+    "effectiveness_multiplier": 0.5,
+    "multiplicative": true,
+    "affects_movement": true,
+    "affects_mining_speed": true,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": false,
+    "attached_potion": null,
+    "source_constant": "DREAD"
+   },
+   {
+    "category": "gloom",
+    "level": 3,
+    "name": "terror",
+    "lang_key": "status.gloom.terror",
+    "effectiveness_multiplier": 0.5,
+    "multiplicative": true,
+    "affects_movement": true,
+    "affects_mining_speed": true,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": false,
+    "attached_potion": null,
+    "source_constant": "TERROR"
+   },
+   {
+    "category": "hunger",
+    "level": 1,
+    "name": "peckish",
+    "lang_key": "status.hunger.peckish",
+    "effectiveness_multiplier": 1.0,
+    "multiplicative": false,
+    "affects_movement": false,
+    "affects_mining_speed": false,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": false,
+    "attached_potion": null,
+    "source_constant": "PECKISH"
+   },
+   {
+    "category": "hunger",
+    "level": 2,
+    "name": "hungry",
+    "lang_key": "status.hunger.hungry",
+    "effectiveness_multiplier": 0.75,
+    "multiplicative": false,
+    "affects_movement": false,
+    "affects_mining_speed": false,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": false,
+    "attached_potion": null,
+    "source_constant": "HUNGRY"
+   },
+   {
+    "category": "hunger",
+    "level": 3,
+    "name": "famished",
+    "lang_key": "status.hunger.famished",
+    "effectiveness_multiplier": 0.5,
+    "multiplicative": false,
+    "affects_movement": false,
+    "affects_mining_speed": false,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": true,
+    "attached_potion": null,
+    "source_constant": "FAMISHED"
+   },
+   {
+    "category": "hunger",
+    "level": 4,
+    "name": "emaciated",
+    "lang_key": "status.hunger.emaciated",
+    "effectiveness_multiplier": 0.25,
+    "multiplicative": false,
+    "affects_movement": false,
+    "affects_mining_speed": false,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": true,
+    "attached_potion": null,
+    "source_constant": "EMACIATED"
+   },
+   {
+    "category": "hunger",
+    "level": 5,
+    "name": "starving",
+    "lang_key": "status.hunger.starving",
+    "effectiveness_multiplier": 0.25,
+    "multiplicative": false,
+    "affects_movement": false,
+    "affects_mining_speed": false,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": true,
+    "attached_potion": {
+     "effect": "nausea",
+     "amplifier": 0,
+     "duration_ticks": 80,
+     "source": "StatusEffectBuilder.setPotionEffect"
+    },
+    "source_constant": "STARVING"
+   },
+   {
+    "category": "health",
+    "level": 1,
+    "name": "hurt",
+    "lang_key": "status.health.hurt",
+    "effectiveness_multiplier": 1.0,
+    "multiplicative": false,
+    "affects_movement": false,
+    "affects_mining_speed": false,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": false,
+    "attached_potion": null,
+    "source_constant": "HURT"
+   },
+   {
+    "category": "health",
+    "level": 2,
+    "name": "injured",
+    "lang_key": "status.health.injured",
+    "effectiveness_multiplier": 0.75,
+    "multiplicative": false,
+    "affects_movement": false,
+    "affects_mining_speed": false,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": false,
+    "attached_potion": null,
+    "source_constant": "INJURED"
+   },
+   {
+    "category": "health",
+    "level": 3,
+    "name": "wounded",
+    "lang_key": "status.health.wounded",
+    "effectiveness_multiplier": 0.5,
+    "multiplicative": false,
+    "affects_movement": false,
+    "affects_mining_speed": false,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": false,
+    "attached_potion": null,
+    "source_constant": "WOUNDED"
+   },
+   {
+    "category": "health",
+    "level": 4,
+    "name": "crippled",
+    "lang_key": "status.health.crippled",
+    "effectiveness_multiplier": 0.25,
+    "multiplicative": false,
+    "affects_movement": false,
+    "affects_mining_speed": false,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": true,
+    "attached_potion": null,
+    "source_constant": "CRIPPLED"
+   },
+   {
+    "category": "health",
+    "level": 5,
+    "name": "dying",
+    "lang_key": "status.health.dying",
+    "effectiveness_multiplier": 0.25,
+    "multiplicative": false,
+    "affects_movement": false,
+    "affects_mining_speed": false,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": true,
+    "attached_potion": {
+     "effect": "blindness",
+     "amplifier": 0,
+     "duration_ticks": 80,
+     "source": "StatusEffectBuilder.setPotionEffect"
+    },
+    "source_constant": "DYING"
+   },
+   {
+    "category": "fat",
+    "level": 1,
+    "name": "plump",
+    "lang_key": "status.fat.plump",
+    "effectiveness_multiplier": 1.0,
+    "multiplicative": false,
+    "affects_movement": false,
+    "affects_mining_speed": false,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": false,
+    "attached_potion": null,
+    "source_constant": "PLUMP"
+   },
+   {
+    "category": "fat",
+    "level": 2,
+    "name": "chubby",
+    "lang_key": "status.fat.chubby",
+    "effectiveness_multiplier": 0.75,
+    "multiplicative": false,
+    "affects_movement": false,
+    "affects_mining_speed": false,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": false,
+    "attached_potion": null,
+    "source_constant": "CHUBBY"
+   },
+   {
+    "category": "fat",
+    "level": 3,
+    "name": "fat",
+    "lang_key": "status.fat.fat",
+    "effectiveness_multiplier": 0.5,
+    "multiplicative": false,
+    "affects_movement": false,
+    "affects_mining_speed": false,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": false,
+    "attached_potion": null,
+    "source_constant": "FAT"
+   },
+   {
+    "category": "fat",
+    "level": 4,
+    "name": "obese",
+    "lang_key": "status.fat.obese",
+    "effectiveness_multiplier": 0.25,
+    "multiplicative": false,
+    "affects_movement": false,
+    "affects_mining_speed": false,
+    "affects_attack_damage": false,
+    "prevents_sprinting": false,
+    "prevents_jumping": true,
+    "attached_potion": null,
+    "source_constant": "OBESE"
+   }
+  ],
+  "properties_gloom": {
+   "effectiveness_multiplier": 0.5,
+   "affects_mining_speed": true,
+   "affects_movement": true,
+   "multiplicative": true,
+   "affects_attack_damage": false,
+   "prevents_sprinting": false,
+   "evaluator": "player gloom level equals the effect level"
+  },
+  "properties_hunger_health_fat": {
+   "affects_attack_damage": false,
+   "affects_mining_speed": false,
+   "affects_movement": false,
+   "prevents_sprinting": false,
+   "multiplicative": false
+  },
+  "evaluator_formulas": {
+   "hunger": {
+    "start": 24,
+    "offset_scale": 6,
+    "gap_scale": 6,
+    "reads": "food level (0 to 60, HungerManager.getFoodLevel)"
+   },
+   "health": {
+    "start": 10,
+    "offset_scale": 2,
+    "gap_scale": 2,
+    "reads": "player health in half hearts (0 to 20)"
+   },
+   "fat": {
+    "start": 12,
+    "offset_scale": 6,
+    "gap_scale": 2,
+    "reads": "saturation level (0 to 20, HungerManager.getSaturationLevel)"
+   }
+  },
+  "formula_text": {
+   "hunger_health": "level L is active when value <= start - gap*scale*(L-1) and value > start - gap*scale*L, where start = base - offset*offset_scale",
+   "fat": "level L is active when value > start + gap*gap_scale*(L-1) and value <= start + gap*gap_scale*L, where start = base + offset*offset_scale"
+  },
+  "scalars": {
+   "HUNGER_SCALAR": 6,
+   "HUNGER_EFFECT_START": 24,
+   "HEALTH_SCALAR": 2,
+   "HEALTH_EFFECT_START": 10,
+   "FAT_SCALAR": 2,
+   "FAT_EFFECT_START": 12
+  },
+  "ladder_levels_all_modes": "see difficulty.modes[*].status_ladder_bounds",
+  "source": "btw.util.status.BTWPlayerStatuses, BTWStatusCategories, api.util.status.*"
+ },
+ "hunger": {
+  "scale": {
+   "max_food_level": 60,
+   "food_points_per_vanilla_shank": 3,
+   "max_saturation": 20.0,
+   "saturation_gain_divisor": 3.0,
+   "old_save_conversion": "a save without the marker fcFoodLevelAdjusted gets food times the factor above and saturation 0"
+  },
+  "exhaustion": {
+   "cap": 40.0,
+   "per_food_point": 1.33,
+   "fat_burn_exhaustion_step": 0.5,
+   "saturation_burned_per_step": 0.125,
+   "peaceful_rule": "exhaustion is reset to 0 each tick when the vanilla difficulty is peaceful (0), so hunger does not drain",
+   "time_exhaustion": {
+    "ticks": 600,
+    "amount": 0.5,
+    "skipped_for": "invulnerable players"
+   },
+   "jump": {
+    "base": 0.2,
+    "sprinting": 1.0,
+    "scaled_by": "DifficultyParam HungerIntensiveActionCostMultiplier"
+   },
+   "harvest_block_default": 0.025,
+   "harvest_block_note": "replaced per item by Item.getExhaustionOnUsedToHarvestBlock when a stack is held; skipped when the value is 0 or less",
+   "armor_modifier": "every addExhaustion call on the server is multiplied by the entity attribute generic.hungerCost (base value read from BTWAttributes, default 1.0); skipped for invulnerable players",
+   "damage_exhaustion": "DamageSource.getExhaustion is added when the player takes damage (per-source numbers: see unknowns)"
+  },
+  "fat": {
+   "burn_fat_first_when": "saturation > 2 * ((food level + 5) / 6) with integer division",
+   "constants": {
+    "food_add": 5,
+    "food_divisor": 6,
+    "saturation_multiplier": 2
+   },
+   "effect": "while burning fat, each 0.5 exhaustion removes 0.125 saturation instead of removing food; level is re-read from the status ladder at the end of every hunger update and stored as the fat penalty level"
+  },
+  "regeneration": {
+   "min_food_exclusive": 24,
+   "needs": [
+    "naturalRegeneration game rule",
+    "health above 0 and below max (canFoodHeal)"
+   ],
+   "base_delay_ticks": 400.0,
+   "delay_scaled_by": "DifficultyParam HealthRegenDelayMultiplier (delay = int(400 * multiplier))",
+   "heal_amount_half_hearts": 1,
+   "sleeping_rule": "if the player is sleeping, healing happens only when the bed block is a BTW bed that does not block healing"
+  },
+  "starvation": {
+   "condition": "food level 0 and saturation at most 0.01",
+   "saturation_threshold": 0.01,
+   "interval_ticks": 80,
+   "damage_half_hearts": 1,
+   "only_if_vanilla_difficulty_above": 0
+  },
+  "eating": {
+   "can_consume": "false while the vanilla Hunger potion effect is active; otherwise true when food is below the maximum and the player is not invulnerable (or the item always allows eating)",
+   "can_drink": "true only while the player does NOT have the Hunger potion effect (PlayerEntity.canDrink)",
+   "food_gain": "HungerManager.eat adds FoodItem.getHungerRestored points and saturation gain = missing-points-gained * item saturation / divisor",
+   "source": "PlayerEntity.canConsume, PlayerEntity.canDrink, HungerManager.add"
+  }
+ },
+ "gloom": {
+  "level_max": 3,
+  "ticks_per_level": 1200,
+  "first_level_on_first_dark_tick": true,
+  "level_up_rule": "each tick spent in gloom adds 1 to a counter; the level goes up by 1 when the level is 0, or when the counter is above ticks_per_level and the level is below the maximum; the counter then resets to 0",
+  "reset_rule": "when the player is not in gloom (or is creative) the level and the counter go back to 0 at once",
+  "level3_effects": {
+   "nausea_every_ticks": 80,
+   "nausea_duration_ticks": 180,
+   "nausea_amplifier": 0,
+   "bite_chance_min": 0.01,
+   "bite_chance_scale": 0.04,
+   "bite_damage_half_hearts": 1,
+   "bite_rule": "each tick at level 3: chance = min + scale * min(counter / ticks_per_level, 1); on success the player takes bypass-armor damage from the gloom source; a world event plays the bite sound and, if health is 0 or less, the death sound",
+   "bite_world_event_ids": {
+    "bite": 2292,
+    "death": 2226
+   }
+  },
+  "darkness_test": {
+   "skipped_if": [
+    "invulnerable abilities",
+    "night vision effect active",
+    "dimension is not the Overworld and ShouldNetherHaveGloom is false"
+   ],
+   "samples_light_at": "feet block and the block above; takes the brighter",
+   "dark_when_brightness_below": 0.001,
+   "sun_brightness_cutoff": 0.02,
+   "ambient_darkness_when_sun_below_cutoff": 15,
+   "ambient_darkness_scale": 11.9,
+   "note": "the world's ambient darkness is set for the test (15 when the sun is nearly gone, else int((1 - sunBrightness) * 11.9)) and restored afterwards, so daylight counts as light and the test only trips in true darkness"
+  },
+  "damage_source": {
+   "name": "fcGloom",
+   "bypasses_armor": true
+  },
+  "status_effect_multiplier": 0.5,
+  "client": {
+   "minimum_gloom_cave_sound_chance": 0.01,
+   "maximum_gloom_cave_sound_chance": 0.05,
+   "minimum_gloom_cave_sound_volume": 0.1,
+   "maximum_gloom_cave_sound_volume": 4.0,
+   "minimum_gloom_growl_sound_chance": 0.01,
+   "maximum_gloom_growl_sound_chance": 0.05,
+   "minimum_gloom_growl_sound_volume": 0.1,
+   "maximum_gloom_growl_sound_volume": 4.0,
+   "maximum_gloom_fov_multiplier": 1.5,
+   "gloom_fov_multiplier_time_for_transition_in": 10.0,
+   "gloom_fov_multiplier_time_for_transition_out": 2.0,
+   "gloom_fov_multiplier_delta_in_per_tick": 0.0025,
+   "gloom_fov_multiplier_delta_out_per_tick": 0.0125,
+   "level3_entry_sound": "mob.endermen.stare",
+   "growl_sound": "mob.wolf.growl",
+   "cave_sound": "ambient.cave.cave",
+   "note": "cave sounds play at gloom level 1 and up, growls at level 2 and up; chance and volume rise with the counter; the field of view widens while any gloom level is active and eases back out"
+  }
+ },
+ "difficulty": {
+  "parameters": [
+   {
+    "name": "AbandonedStructureRangeMultiplier",
+    "type": "Float",
+    "default": 1.0
+   },
+   {
+    "name": "AnimalKickStrengthMultiplier",
+    "type": "Float",
+    "default": 1.0
+   },
+   {
+    "name": "AreJungleSpidersNeutral",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "AreSkeletonsPyromaniacs",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "CanCraftTorchesFromCoal",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "CanCreepersBreachWalls",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "CanDifficultyBeChanged",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "CanEndermenMovePlayers",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "CanMakeEasyStoneTools",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "CanPlaceBlocksInAir",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "CanPlayersSpawnTogether",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "CanZombieVillagersBreakBlocks",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "CanZombiesBreakBlocks",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "CreeperFollowDistanceMultiplier",
+    "type": "Float",
+    "default": 1.0
+   },
+   {
+    "name": "DeathCountForItemDespawn",
+    "type": "Integer",
+    "default": 1
+   },
+   {
+    "name": "DoesStonePickBreakStone",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "DoesStoneShovelDropPiles",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "HealthRegenDelayMultiplier",
+    "type": "Float",
+    "default": 1.0
+   },
+   {
+    "name": "HungerIntensiveActionCostMultiplier",
+    "type": "Float",
+    "default": 1.0
+   },
+   {
+    "name": "IsRestricted",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "JungleSpiderFoodPoisoningDurationMultiplier",
+    "type": "Float",
+    "default": 1.0
+   },
+   {
+    "name": "NoToolBlockHardnessMultiplier",
+    "type": "Float",
+    "default": 1.0
+   },
+   {
+    "name": "ProgressiveCraftingAdditionalProgressPerTick",
+    "type": "Integer",
+    "default": 0
+   },
+   {
+    "name": "ShouldAnimalsStarveToDeath",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldBurningAnimalsDropCookedMeat",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "ShouldBurningEntitiesSetFires",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "ShouldCampfiresBeTrampled",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "ShouldCrudeClayBricksBeTrampled",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldFarmlandRequireReTilling",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldGhastFireballsAngerPigmen",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldGrassLoosenWhenDigging",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldHardcoreSpawnRadiusIncreaseWithProgress",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldHempRequireShears",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldIncorrectMilkingStartleCows",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldLargeAnimalsKick",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldLightningStartFires",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldNetherCoalTorchesStartFires",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldNetherHaveGloom",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "ShouldOresDropPilesWhenChiseled",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldOvensDropThemselves",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "ShouldPlacingBreakingBlocksStartleAnimals",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldPlayersHardcoreSpawn",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldRedneckFishingBurnFish",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldSkeletonsSeekSpiderMounts",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "ShouldSquidsAttackDryPlayers",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldStructuresBeAbandoned",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "ShouldTallGrassDropWheatSeeds",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "ShouldWeedsGrow",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldWeedsKillPlants",
+    "type": "Boolean",
+    "default": true
+   },
+   {
+    "name": "ShouldWitherSkeletonsSpawnUnderground",
+    "type": "Boolean",
+    "default": false
+   },
+   {
+    "name": "SkeletonTargetDistanceMultiplier",
+    "type": "Float",
+    "default": 1.0
+   },
+   {
+    "name": "StatusEffectGap",
+    "type": "Integer",
+    "default": 1
+   },
+   {
+    "name": "StatusEffectOffset",
+    "type": "Integer",
+    "default": 0
+   },
+   {
+    "name": "StoneToolSpeedMultiplier",
+    "type": "Float",
+    "default": 1.0
+   },
+   {
+    "name": "VerticalTargetDistance",
+    "type": "Double",
+    "default": 4.0
+   },
+   {
+    "name": "VillageSecondaryCropChance",
+    "type": "Integer",
+    "default": 4
+   },
+   {
+    "name": "ZombieFollowDistanceMultiplier",
+    "type": "Float",
+    "default": 1.0
+   }
+  ],
+  "modes": [
+   {
+    "id": "btw:standard",
+    "constant": "STANDARD",
+    "extends": null,
+    "own_overrides": {},
+    "effective_non_default": {},
+    "effective": {
+     "AbandonedStructureRangeMultiplier": 1.0,
+     "AnimalKickStrengthMultiplier": 1.0,
+     "AreJungleSpidersNeutral": false,
+     "AreSkeletonsPyromaniacs": false,
+     "CanCraftTorchesFromCoal": false,
+     "CanCreepersBreachWalls": false,
+     "CanDifficultyBeChanged": true,
+     "CanEndermenMovePlayers": false,
+     "CanMakeEasyStoneTools": false,
+     "CanPlaceBlocksInAir": false,
+     "CanPlayersSpawnTogether": true,
+     "CanZombieVillagersBreakBlocks": true,
+     "CanZombiesBreakBlocks": false,
+     "CreeperFollowDistanceMultiplier": 1.0,
+     "DeathCountForItemDespawn": 1,
+     "DoesStonePickBreakStone": false,
+     "DoesStoneShovelDropPiles": true,
+     "HealthRegenDelayMultiplier": 1.0,
+     "HungerIntensiveActionCostMultiplier": 1.0,
+     "IsRestricted": false,
+     "JungleSpiderFoodPoisoningDurationMultiplier": 1.0,
+     "NoToolBlockHardnessMultiplier": 1.0,
+     "ProgressiveCraftingAdditionalProgressPerTick": 0,
+     "ShouldAnimalsStarveToDeath": true,
+     "ShouldBurningAnimalsDropCookedMeat": false,
+     "ShouldBurningEntitiesSetFires": false,
+     "ShouldCampfiresBeTrampled": false,
+     "ShouldCrudeClayBricksBeTrampled": true,
+     "ShouldFarmlandRequireReTilling": true,
+     "ShouldGhastFireballsAngerPigmen": true,
+     "ShouldGrassLoosenWhenDigging": true,
+     "ShouldHardcoreSpawnRadiusIncreaseWithProgress": true,
+     "ShouldHempRequireShears": true,
+     "ShouldIncorrectMilkingStartleCows": true,
+     "ShouldLargeAnimalsKick": true,
+     "ShouldLightningStartFires": true,
+     "ShouldNetherCoalTorchesStartFires": true,
+     "ShouldNetherHaveGloom": false,
+     "ShouldOresDropPilesWhenChiseled": true,
+     "ShouldOvensDropThemselves": false,
+     "ShouldPlacingBreakingBlocksStartleAnimals": true,
+     "ShouldPlayersHardcoreSpawn": true,
+     "ShouldRedneckFishingBurnFish": true,
+     "ShouldSkeletonsSeekSpiderMounts": false,
+     "ShouldSquidsAttackDryPlayers": true,
+     "ShouldStructuresBeAbandoned": false,
+     "ShouldTallGrassDropWheatSeeds": false,
+     "ShouldWeedsGrow": true,
+     "ShouldWeedsKillPlants": true,
+     "ShouldWitherSkeletonsSpawnUnderground": false,
+     "SkeletonTargetDistanceMultiplier": 1.0,
+     "StatusEffectGap": 1,
+     "StatusEffectOffset": 0,
+     "StoneToolSpeedMultiplier": 1.0,
+     "VerticalTargetDistance": 4.0,
+     "VillageSecondaryCropChance": 4,
+     "ZombieFollowDistanceMultiplier": 1.0
+    },
+    "status_ladder_bounds": {
+     "hunger": [
+      {
+       "level": 1,
+       "name": "peckish",
+       "value_above": 18,
+       "value_at_most": 24
+      },
+      {
+       "level": 2,
+       "name": "hungry",
+       "value_above": 12,
+       "value_at_most": 18
+      },
+      {
+       "level": 3,
+       "name": "famished",
+       "value_above": 6,
+       "value_at_most": 12
+      },
+      {
+       "level": 4,
+       "name": "emaciated",
+       "value_above": 0,
+       "value_at_most": 6
+      },
+      {
+       "level": 5,
+       "name": "starving",
+       "value_above": -6,
+       "value_at_most": 0
+      }
+     ],
+     "health": [
+      {
+       "level": 1,
+       "name": "hurt",
+       "value_above": 8,
+       "value_at_most": 10
+      },
+      {
+       "level": 2,
+       "name": "injured",
+       "value_above": 6,
+       "value_at_most": 8
+      },
+      {
+       "level": 3,
+       "name": "wounded",
+       "value_above": 4,
+       "value_at_most": 6
+      },
+      {
+       "level": 4,
+       "name": "crippled",
+       "value_above": 2,
+       "value_at_most": 4
+      },
+      {
+       "level": 5,
+       "name": "dying",
+       "value_above": 0,
+       "value_at_most": 2
+      }
+     ],
+     "fat": [
+      {
+       "level": 1,
+       "name": "plump",
+       "value_above": 12,
+       "value_at_most": 14
+      },
+      {
+       "level": 2,
+       "name": "chubby",
+       "value_above": 14,
+       "value_at_most": 16
+      },
+      {
+       "level": 3,
+       "name": "fat",
+       "value_above": 16,
+       "value_at_most": 18
+      },
+      {
+       "level": 4,
+       "name": "obese",
+       "value_above": 18,
+       "value_at_most": 20
+      }
+     ]
+    }
+   },
+   {
+    "id": "btw:relaxed",
+    "constant": "RELAXED",
+    "extends": null,
+    "own_overrides": {
+     "ShouldGrassLoosenWhenDigging": false,
+     "ShouldNetherCoalTorchesStartFires": false,
+     "NoToolBlockHardnessMultiplier": 0.75,
+     "CanZombieVillagersBreakBlocks": false,
+     "ShouldBurningAnimalsDropCookedMeat": true,
+     "AnimalKickStrengthMultiplier": 0.5,
+     "ShouldIncorrectMilkingStartleCows": false,
+     "ShouldAnimalsStarveToDeath": false,
+     "ShouldPlacingBreakingBlocksStartleAnimals": false,
+     "AreJungleSpidersNeutral": true,
+     "JungleSpiderFoodPoisoningDurationMultiplier": 0.3333,
+     "ShouldSquidsAttackDryPlayers": false,
+     "ShouldGhastFireballsAngerPigmen": false,
+     "HungerIntensiveActionCostMultiplier": 0.5,
+     "DeathCountForItemDespawn": -1,
+     "HealthRegenDelayMultiplier": 0.6,
+     "StatusEffectOffset": 0,
+     "StatusEffectGap": 2,
+     "CanPlaceBlocksInAir": true,
+     "ShouldWeedsKillPlants": false,
+     "ShouldLightningStartFires": false,
+     "ShouldHardcoreSpawnRadiusIncreaseWithProgress": false
+    },
+    "effective_non_default": {
+     "ShouldGrassLoosenWhenDigging": false,
+     "ShouldNetherCoalTorchesStartFires": false,
+     "NoToolBlockHardnessMultiplier": 0.75,
+     "CanZombieVillagersBreakBlocks": false,
+     "ShouldBurningAnimalsDropCookedMeat": true,
+     "AnimalKickStrengthMultiplier": 0.5,
+     "ShouldIncorrectMilkingStartleCows": false,
+     "ShouldAnimalsStarveToDeath": false,
+     "ShouldPlacingBreakingBlocksStartleAnimals": false,
+     "AreJungleSpidersNeutral": true,
+     "JungleSpiderFoodPoisoningDurationMultiplier": 0.3333,
+     "ShouldSquidsAttackDryPlayers": false,
+     "ShouldGhastFireballsAngerPigmen": false,
+     "HungerIntensiveActionCostMultiplier": 0.5,
+     "DeathCountForItemDespawn": -1,
+     "HealthRegenDelayMultiplier": 0.6,
+     "StatusEffectGap": 2,
+     "CanPlaceBlocksInAir": true,
+     "ShouldWeedsKillPlants": false,
+     "ShouldLightningStartFires": false,
+     "ShouldHardcoreSpawnRadiusIncreaseWithProgress": false
+    },
+    "effective": {
+     "AbandonedStructureRangeMultiplier": 1.0,
+     "AnimalKickStrengthMultiplier": 0.5,
+     "AreJungleSpidersNeutral": true,
+     "AreSkeletonsPyromaniacs": false,
+     "CanCraftTorchesFromCoal": false,
+     "CanCreepersBreachWalls": false,
+     "CanDifficultyBeChanged": true,
+     "CanEndermenMovePlayers": false,
+     "CanMakeEasyStoneTools": false,
+     "CanPlaceBlocksInAir": true,
+     "CanPlayersSpawnTogether": true,
+     "CanZombieVillagersBreakBlocks": false,
+     "CanZombiesBreakBlocks": false,
+     "CreeperFollowDistanceMultiplier": 1.0,
+     "DeathCountForItemDespawn": -1,
+     "DoesStonePickBreakStone": false,
+     "DoesStoneShovelDropPiles": true,
+     "HealthRegenDelayMultiplier": 0.6,
+     "HungerIntensiveActionCostMultiplier": 0.5,
+     "IsRestricted": false,
+     "JungleSpiderFoodPoisoningDurationMultiplier": 0.3333,
+     "NoToolBlockHardnessMultiplier": 0.75,
+     "ProgressiveCraftingAdditionalProgressPerTick": 0,
+     "ShouldAnimalsStarveToDeath": false,
+     "ShouldBurningAnimalsDropCookedMeat": true,
+     "ShouldBurningEntitiesSetFires": false,
+     "ShouldCampfiresBeTrampled": false,
+     "ShouldCrudeClayBricksBeTrampled": true,
+     "ShouldFarmlandRequireReTilling": true,
+     "ShouldGhastFireballsAngerPigmen": false,
+     "ShouldGrassLoosenWhenDigging": false,
+     "ShouldHardcoreSpawnRadiusIncreaseWithProgress": false,
+     "ShouldHempRequireShears": true,
+     "ShouldIncorrectMilkingStartleCows": false,
+     "ShouldLargeAnimalsKick": true,
+     "ShouldLightningStartFires": false,
+     "ShouldNetherCoalTorchesStartFires": false,
+     "ShouldNetherHaveGloom": false,
+     "ShouldOresDropPilesWhenChiseled": true,
+     "ShouldOvensDropThemselves": false,
+     "ShouldPlacingBreakingBlocksStartleAnimals": false,
+     "ShouldPlayersHardcoreSpawn": true,
+     "ShouldRedneckFishingBurnFish": true,
+     "ShouldSkeletonsSeekSpiderMounts": false,
+     "ShouldSquidsAttackDryPlayers": false,
+     "ShouldStructuresBeAbandoned": false,
+     "ShouldTallGrassDropWheatSeeds": false,
+     "ShouldWeedsGrow": true,
+     "ShouldWeedsKillPlants": false,
+     "ShouldWitherSkeletonsSpawnUnderground": false,
+     "SkeletonTargetDistanceMultiplier": 1.0,
+     "StatusEffectGap": 2,
+     "StatusEffectOffset": 0,
+     "StoneToolSpeedMultiplier": 1.0,
+     "VerticalTargetDistance": 4.0,
+     "VillageSecondaryCropChance": 4,
+     "ZombieFollowDistanceMultiplier": 1.0
+    },
+    "status_ladder_bounds": {
+     "hunger": [
+      {
+       "level": 1,
+       "name": "peckish",
+       "value_above": 12,
+       "value_at_most": 24
+      },
+      {
+       "level": 2,
+       "name": "hungry",
+       "value_above": 0,
+       "value_at_most": 12
+      },
+      {
+       "level": 3,
+       "name": "famished",
+       "value_above": -12,
+       "value_at_most": 0
+      },
+      {
+       "level": 4,
+       "name": "emaciated",
+       "value_above": -24,
+       "value_at_most": -12
+      },
+      {
+       "level": 5,
+       "name": "starving",
+       "value_above": -36,
+       "value_at_most": -24
+      }
+     ],
+     "health": [
+      {
+       "level": 1,
+       "name": "hurt",
+       "value_above": 6,
+       "value_at_most": 10
+      },
+      {
+       "level": 2,
+       "name": "injured",
+       "value_above": 2,
+       "value_at_most": 6
+      },
+      {
+       "level": 3,
+       "name": "wounded",
+       "value_above": -2,
+       "value_at_most": 2
+      },
+      {
+       "level": 4,
+       "name": "crippled",
+       "value_above": -6,
+       "value_at_most": -2
+      },
+      {
+       "level": 5,
+       "name": "dying",
+       "value_above": -10,
+       "value_at_most": -6
+      }
+     ],
+     "fat": [
+      {
+       "level": 1,
+       "name": "plump",
+       "value_above": 12,
+       "value_at_most": 16
+      },
+      {
+       "level": 2,
+       "name": "chubby",
+       "value_above": 16,
+       "value_at_most": 20
+      },
+      {
+       "level": 3,
+       "name": "fat",
+       "value_above": 20,
+       "value_at_most": 24
+      },
+      {
+       "level": 4,
+       "name": "obese",
+       "value_above": 24,
+       "value_at_most": 28
+      }
+     ]
+    }
+   },
+   {
+    "id": "btw:hostile",
+    "constant": "HOSTILE",
+    "extends": null,
+    "own_overrides": {
+     "CanZombiesBreakBlocks": true,
+     "ZombieFollowDistanceMultiplier": 2.5,
+     "CanCreepersBreachWalls": true,
+     "CreeperFollowDistanceMultiplier": 2.5,
+     "CanEndermenMovePlayers": true,
+     "ShouldSkeletonsSeekSpiderMounts": true,
+     "ShouldWitherSkeletonsSpawnUnderground": true,
+     "ShouldNetherHaveGloom": true,
+     "AbandonedStructureRangeMultiplier": 0.6666,
+     "ShouldStructuresBeAbandoned": true,
+     "ShouldCampfiresBeTrampled": true,
+     "VerticalTargetDistance": 15.0,
+     "ShouldBurningEntitiesSetFires": true,
+     "SkeletonTargetDistanceMultiplier": 3.5,
+     "AreSkeletonsPyromaniacs": true
+    },
+    "effective_non_default": {
+     "CanZombiesBreakBlocks": true,
+     "ZombieFollowDistanceMultiplier": 2.5,
+     "CanCreepersBreachWalls": true,
+     "CreeperFollowDistanceMultiplier": 2.5,
+     "CanEndermenMovePlayers": true,
+     "ShouldSkeletonsSeekSpiderMounts": true,
+     "ShouldWitherSkeletonsSpawnUnderground": true,
+     "ShouldNetherHaveGloom": true,
+     "AbandonedStructureRangeMultiplier": 0.6666,
+     "ShouldStructuresBeAbandoned": true,
+     "ShouldCampfiresBeTrampled": true,
+     "VerticalTargetDistance": 15.0,
+     "ShouldBurningEntitiesSetFires": true,
+     "SkeletonTargetDistanceMultiplier": 3.5,
+     "AreSkeletonsPyromaniacs": true
+    },
+    "effective": {
+     "AbandonedStructureRangeMultiplier": 0.6666,
+     "AnimalKickStrengthMultiplier": 1.0,
+     "AreJungleSpidersNeutral": false,
+     "AreSkeletonsPyromaniacs": true,
+     "CanCraftTorchesFromCoal": false,
+     "CanCreepersBreachWalls": true,
+     "CanDifficultyBeChanged": true,
+     "CanEndermenMovePlayers": true,
+     "CanMakeEasyStoneTools": false,
+     "CanPlaceBlocksInAir": false,
+     "CanPlayersSpawnTogether": true,
+     "CanZombieVillagersBreakBlocks": true,
+     "CanZombiesBreakBlocks": true,
+     "CreeperFollowDistanceMultiplier": 2.5,
+     "DeathCountForItemDespawn": 1,
+     "DoesStonePickBreakStone": false,
+     "DoesStoneShovelDropPiles": true,
+     "HealthRegenDelayMultiplier": 1.0,
+     "HungerIntensiveActionCostMultiplier": 1.0,
+     "IsRestricted": false,
+     "JungleSpiderFoodPoisoningDurationMultiplier": 1.0,
+     "NoToolBlockHardnessMultiplier": 1.0,
+     "ProgressiveCraftingAdditionalProgressPerTick": 0,
+     "ShouldAnimalsStarveToDeath": true,
+     "ShouldBurningAnimalsDropCookedMeat": false,
+     "ShouldBurningEntitiesSetFires": true,
+     "ShouldCampfiresBeTrampled": true,
+     "ShouldCrudeClayBricksBeTrampled": true,
+     "ShouldFarmlandRequireReTilling": true,
+     "ShouldGhastFireballsAngerPigmen": true,
+     "ShouldGrassLoosenWhenDigging": true,
+     "ShouldHardcoreSpawnRadiusIncreaseWithProgress": true,
+     "ShouldHempRequireShears": true,
+     "ShouldIncorrectMilkingStartleCows": true,
+     "ShouldLargeAnimalsKick": true,
+     "ShouldLightningStartFires": true,
+     "ShouldNetherCoalTorchesStartFires": true,
+     "ShouldNetherHaveGloom": true,
+     "ShouldOresDropPilesWhenChiseled": true,
+     "ShouldOvensDropThemselves": false,
+     "ShouldPlacingBreakingBlocksStartleAnimals": true,
+     "ShouldPlayersHardcoreSpawn": true,
+     "ShouldRedneckFishingBurnFish": true,
+     "ShouldSkeletonsSeekSpiderMounts": true,
+     "ShouldSquidsAttackDryPlayers": true,
+     "ShouldStructuresBeAbandoned": true,
+     "ShouldTallGrassDropWheatSeeds": false,
+     "ShouldWeedsGrow": true,
+     "ShouldWeedsKillPlants": true,
+     "ShouldWitherSkeletonsSpawnUnderground": true,
+     "SkeletonTargetDistanceMultiplier": 3.5,
+     "StatusEffectGap": 1,
+     "StatusEffectOffset": 0,
+     "StoneToolSpeedMultiplier": 1.0,
+     "VerticalTargetDistance": 15.0,
+     "VillageSecondaryCropChance": 4,
+     "ZombieFollowDistanceMultiplier": 2.5
+    },
+    "status_ladder_bounds": {
+     "hunger": [
+      {
+       "level": 1,
+       "name": "peckish",
+       "value_above": 18,
+       "value_at_most": 24
+      },
+      {
+       "level": 2,
+       "name": "hungry",
+       "value_above": 12,
+       "value_at_most": 18
+      },
+      {
+       "level": 3,
+       "name": "famished",
+       "value_above": 6,
+       "value_at_most": 12
+      },
+      {
+       "level": 4,
+       "name": "emaciated",
+       "value_above": 0,
+       "value_at_most": 6
+      },
+      {
+       "level": 5,
+       "name": "starving",
+       "value_above": -6,
+       "value_at_most": 0
+      }
+     ],
+     "health": [
+      {
+       "level": 1,
+       "name": "hurt",
+       "value_above": 8,
+       "value_at_most": 10
+      },
+      {
+       "level": 2,
+       "name": "injured",
+       "value_above": 6,
+       "value_at_most": 8
+      },
+      {
+       "level": 3,
+       "name": "wounded",
+       "value_above": 4,
+       "value_at_most": 6
+      },
+      {
+       "level": 4,
+       "name": "crippled",
+       "value_above": 2,
+       "value_at_most": 4
+      },
+      {
+       "level": 5,
+       "name": "dying",
+       "value_above": 0,
+       "value_at_most": 2
+      }
+     ],
+     "fat": [
+      {
+       "level": 1,
+       "name": "plump",
+       "value_above": 12,
+       "value_at_most": 14
+      },
+      {
+       "level": 2,
+       "name": "chubby",
+       "value_above": 14,
+       "value_at_most": 16
+      },
+      {
+       "level": 3,
+       "name": "fat",
+       "value_above": 16,
+       "value_at_most": 18
+      },
+      {
+       "level": 4,
+       "name": "obese",
+       "value_above": 18,
+       "value_at_most": 20
+      }
+     ]
+    }
+   },
+   {
+    "id": "btw:classic",
+    "constant": "CLASSIC",
+    "extends": "RELAXED",
+    "own_overrides": {
+     "CanCraftTorchesFromCoal": true,
+     "CanMakeEasyStoneTools": true,
+     "ShouldRedneckFishingBurnFish": false,
+     "HungerIntensiveActionCostMultiplier": 0.2,
+     "NoToolBlockHardnessMultiplier": 0.5,
+     "ShouldOresDropPilesWhenChiseled": false,
+     "ShouldOvensDropThemselves": true,
+     "DoesStonePickBreakStone": true,
+     "DoesStoneShovelDropPiles": false,
+     "StoneToolSpeedMultiplier": 2.0,
+     "ProgressiveCraftingAdditionalProgressPerTick": 1,
+     "ShouldLargeAnimalsKick": false,
+     "HealthRegenDelayMultiplier": 0.4,
+     "StatusEffectOffset": 2,
+     "StatusEffectGap": 10,
+     "ShouldWeedsGrow": false,
+     "ShouldFarmlandRequireReTilling": false,
+     "ShouldTallGrassDropWheatSeeds": true,
+     "ShouldHempRequireShears": false,
+     "ShouldPlayersHardcoreSpawn": false,
+     "ShouldCrudeClayBricksBeTrampled": false,
+     "CanDifficultyBeChanged": false
+    },
+    "effective_non_default": {
+     "ShouldGrassLoosenWhenDigging": false,
+     "ShouldNetherCoalTorchesStartFires": false,
+     "NoToolBlockHardnessMultiplier": 0.5,
+     "CanZombieVillagersBreakBlocks": false,
+     "ShouldBurningAnimalsDropCookedMeat": true,
+     "AnimalKickStrengthMultiplier": 0.5,
+     "ShouldIncorrectMilkingStartleCows": false,
+     "ShouldAnimalsStarveToDeath": false,
+     "ShouldPlacingBreakingBlocksStartleAnimals": false,
+     "AreJungleSpidersNeutral": true,
+     "JungleSpiderFoodPoisoningDurationMultiplier": 0.3333,
+     "ShouldSquidsAttackDryPlayers": false,
+     "ShouldGhastFireballsAngerPigmen": false,
+     "HungerIntensiveActionCostMultiplier": 0.2,
+     "DeathCountForItemDespawn": -1,
+     "HealthRegenDelayMultiplier": 0.4,
+     "StatusEffectOffset": 2,
+     "StatusEffectGap": 10,
+     "CanPlaceBlocksInAir": true,
+     "ShouldWeedsKillPlants": false,
+     "ShouldLightningStartFires": false,
+     "ShouldHardcoreSpawnRadiusIncreaseWithProgress": false,
+     "CanCraftTorchesFromCoal": true,
+     "CanMakeEasyStoneTools": true,
+     "ShouldRedneckFishingBurnFish": false,
+     "ShouldOresDropPilesWhenChiseled": false,
+     "ShouldOvensDropThemselves": true,
+     "DoesStonePickBreakStone": true,
+     "DoesStoneShovelDropPiles": false,
+     "StoneToolSpeedMultiplier": 2.0,
+     "ProgressiveCraftingAdditionalProgressPerTick": 1,
+     "ShouldLargeAnimalsKick": false,
+     "ShouldWeedsGrow": false,
+     "ShouldFarmlandRequireReTilling": false,
+     "ShouldTallGrassDropWheatSeeds": true,
+     "ShouldHempRequireShears": false,
+     "ShouldPlayersHardcoreSpawn": false,
+     "ShouldCrudeClayBricksBeTrampled": false,
+     "CanDifficultyBeChanged": false
+    },
+    "effective": {
+     "AbandonedStructureRangeMultiplier": 1.0,
+     "AnimalKickStrengthMultiplier": 0.5,
+     "AreJungleSpidersNeutral": true,
+     "AreSkeletonsPyromaniacs": false,
+     "CanCraftTorchesFromCoal": true,
+     "CanCreepersBreachWalls": false,
+     "CanDifficultyBeChanged": false,
+     "CanEndermenMovePlayers": false,
+     "CanMakeEasyStoneTools": true,
+     "CanPlaceBlocksInAir": true,
+     "CanPlayersSpawnTogether": true,
+     "CanZombieVillagersBreakBlocks": false,
+     "CanZombiesBreakBlocks": false,
+     "CreeperFollowDistanceMultiplier": 1.0,
+     "DeathCountForItemDespawn": -1,
+     "DoesStonePickBreakStone": true,
+     "DoesStoneShovelDropPiles": false,
+     "HealthRegenDelayMultiplier": 0.4,
+     "HungerIntensiveActionCostMultiplier": 0.2,
+     "IsRestricted": false,
+     "JungleSpiderFoodPoisoningDurationMultiplier": 0.3333,
+     "NoToolBlockHardnessMultiplier": 0.5,
+     "ProgressiveCraftingAdditionalProgressPerTick": 1,
+     "ShouldAnimalsStarveToDeath": false,
+     "ShouldBurningAnimalsDropCookedMeat": true,
+     "ShouldBurningEntitiesSetFires": false,
+     "ShouldCampfiresBeTrampled": false,
+     "ShouldCrudeClayBricksBeTrampled": false,
+     "ShouldFarmlandRequireReTilling": false,
+     "ShouldGhastFireballsAngerPigmen": false,
+     "ShouldGrassLoosenWhenDigging": false,
+     "ShouldHardcoreSpawnRadiusIncreaseWithProgress": false,
+     "ShouldHempRequireShears": false,
+     "ShouldIncorrectMilkingStartleCows": false,
+     "ShouldLargeAnimalsKick": false,
+     "ShouldLightningStartFires": false,
+     "ShouldNetherCoalTorchesStartFires": false,
+     "ShouldNetherHaveGloom": false,
+     "ShouldOresDropPilesWhenChiseled": false,
+     "ShouldOvensDropThemselves": true,
+     "ShouldPlacingBreakingBlocksStartleAnimals": false,
+     "ShouldPlayersHardcoreSpawn": false,
+     "ShouldRedneckFishingBurnFish": false,
+     "ShouldSkeletonsSeekSpiderMounts": false,
+     "ShouldSquidsAttackDryPlayers": false,
+     "ShouldStructuresBeAbandoned": false,
+     "ShouldTallGrassDropWheatSeeds": true,
+     "ShouldWeedsGrow": false,
+     "ShouldWeedsKillPlants": false,
+     "ShouldWitherSkeletonsSpawnUnderground": false,
+     "SkeletonTargetDistanceMultiplier": 1.0,
+     "StatusEffectGap": 10,
+     "StatusEffectOffset": 2,
+     "StoneToolSpeedMultiplier": 2.0,
+     "VerticalTargetDistance": 4.0,
+     "VillageSecondaryCropChance": 4,
+     "ZombieFollowDistanceMultiplier": 1.0
+    },
+    "status_ladder_bounds": {
+     "hunger": [
+      {
+       "level": 1,
+       "name": "peckish",
+       "value_above": -48,
+       "value_at_most": 12
+      },
+      {
+       "level": 2,
+       "name": "hungry",
+       "value_above": -108,
+       "value_at_most": -48
+      },
+      {
+       "level": 3,
+       "name": "famished",
+       "value_above": -168,
+       "value_at_most": -108
+      },
+      {
+       "level": 4,
+       "name": "emaciated",
+       "value_above": -228,
+       "value_at_most": -168
+      },
+      {
+       "level": 5,
+       "name": "starving",
+       "value_above": -288,
+       "value_at_most": -228
+      }
+     ],
+     "health": [
+      {
+       "level": 1,
+       "name": "hurt",
+       "value_above": -14,
+       "value_at_most": 6
+      },
+      {
+       "level": 2,
+       "name": "injured",
+       "value_above": -34,
+       "value_at_most": -14
+      },
+      {
+       "level": 3,
+       "name": "wounded",
+       "value_above": -54,
+       "value_at_most": -34
+      },
+      {
+       "level": 4,
+       "name": "crippled",
+       "value_above": -74,
+       "value_at_most": -54
+      },
+      {
+       "level": 5,
+       "name": "dying",
+       "value_above": -94,
+       "value_at_most": -74
+      }
+     ],
+     "fat": [
+      {
+       "level": 1,
+       "name": "plump",
+       "value_above": 24,
+       "value_at_most": 44
+      },
+      {
+       "level": 2,
+       "name": "chubby",
+       "value_above": 44,
+       "value_at_most": 64
+      },
+      {
+       "level": 3,
+       "name": "fat",
+       "value_above": 64,
+       "value_at_most": 84
+      },
+      {
+       "level": 4,
+       "name": "obese",
+       "value_above": 84,
+       "value_at_most": 104
+      }
+     ]
+    }
+   },
+   {
+    "id": "btw:hostile_locked",
+    "constant": "HOSTILE_LOCKED",
+    "extends": "HOSTILE",
+    "own_overrides": {
+     "IsRestricted": true
+    },
+    "effective_non_default": {
+     "CanZombiesBreakBlocks": true,
+     "ZombieFollowDistanceMultiplier": 2.5,
+     "CanCreepersBreachWalls": true,
+     "CreeperFollowDistanceMultiplier": 2.5,
+     "CanEndermenMovePlayers": true,
+     "ShouldSkeletonsSeekSpiderMounts": true,
+     "ShouldWitherSkeletonsSpawnUnderground": true,
+     "ShouldNetherHaveGloom": true,
+     "AbandonedStructureRangeMultiplier": 0.6666,
+     "ShouldStructuresBeAbandoned": true,
+     "ShouldCampfiresBeTrampled": true,
+     "VerticalTargetDistance": 15.0,
+     "ShouldBurningEntitiesSetFires": true,
+     "SkeletonTargetDistanceMultiplier": 3.5,
+     "AreSkeletonsPyromaniacs": true,
+     "IsRestricted": true
+    },
+    "effective": {
+     "AbandonedStructureRangeMultiplier": 0.6666,
+     "AnimalKickStrengthMultiplier": 1.0,
+     "AreJungleSpidersNeutral": false,
+     "AreSkeletonsPyromaniacs": true,
+     "CanCraftTorchesFromCoal": false,
+     "CanCreepersBreachWalls": true,
+     "CanDifficultyBeChanged": true,
+     "CanEndermenMovePlayers": true,
+     "CanMakeEasyStoneTools": false,
+     "CanPlaceBlocksInAir": false,
+     "CanPlayersSpawnTogether": true,
+     "CanZombieVillagersBreakBlocks": true,
+     "CanZombiesBreakBlocks": true,
+     "CreeperFollowDistanceMultiplier": 2.5,
+     "DeathCountForItemDespawn": 1,
+     "DoesStonePickBreakStone": false,
+     "DoesStoneShovelDropPiles": true,
+     "HealthRegenDelayMultiplier": 1.0,
+     "HungerIntensiveActionCostMultiplier": 1.0,
+     "IsRestricted": true,
+     "JungleSpiderFoodPoisoningDurationMultiplier": 1.0,
+     "NoToolBlockHardnessMultiplier": 1.0,
+     "ProgressiveCraftingAdditionalProgressPerTick": 0,
+     "ShouldAnimalsStarveToDeath": true,
+     "ShouldBurningAnimalsDropCookedMeat": false,
+     "ShouldBurningEntitiesSetFires": true,
+     "ShouldCampfiresBeTrampled": true,
+     "ShouldCrudeClayBricksBeTrampled": true,
+     "ShouldFarmlandRequireReTilling": true,
+     "ShouldGhastFireballsAngerPigmen": true,
+     "ShouldGrassLoosenWhenDigging": true,
+     "ShouldHardcoreSpawnRadiusIncreaseWithProgress": true,
+     "ShouldHempRequireShears": true,
+     "ShouldIncorrectMilkingStartleCows": true,
+     "ShouldLargeAnimalsKick": true,
+     "ShouldLightningStartFires": true,
+     "ShouldNetherCoalTorchesStartFires": true,
+     "ShouldNetherHaveGloom": true,
+     "ShouldOresDropPilesWhenChiseled": true,
+     "ShouldOvensDropThemselves": false,
+     "ShouldPlacingBreakingBlocksStartleAnimals": true,
+     "ShouldPlayersHardcoreSpawn": true,
+     "ShouldRedneckFishingBurnFish": true,
+     "ShouldSkeletonsSeekSpiderMounts": true,
+     "ShouldSquidsAttackDryPlayers": true,
+     "ShouldStructuresBeAbandoned": true,
+     "ShouldTallGrassDropWheatSeeds": false,
+     "ShouldWeedsGrow": true,
+     "ShouldWeedsKillPlants": true,
+     "ShouldWitherSkeletonsSpawnUnderground": true,
+     "SkeletonTargetDistanceMultiplier": 3.5,
+     "StatusEffectGap": 1,
+     "StatusEffectOffset": 0,
+     "StoneToolSpeedMultiplier": 1.0,
+     "VerticalTargetDistance": 15.0,
+     "VillageSecondaryCropChance": 4,
+     "ZombieFollowDistanceMultiplier": 2.5
+    },
+    "status_ladder_bounds": {
+     "hunger": [
+      {
+       "level": 1,
+       "name": "peckish",
+       "value_above": 18,
+       "value_at_most": 24
+      },
+      {
+       "level": 2,
+       "name": "hungry",
+       "value_above": 12,
+       "value_at_most": 18
+      },
+      {
+       "level": 3,
+       "name": "famished",
+       "value_above": 6,
+       "value_at_most": 12
+      },
+      {
+       "level": 4,
+       "name": "emaciated",
+       "value_above": 0,
+       "value_at_most": 6
+      },
+      {
+       "level": 5,
+       "name": "starving",
+       "value_above": -6,
+       "value_at_most": 0
+      }
+     ],
+     "health": [
+      {
+       "level": 1,
+       "name": "hurt",
+       "value_above": 8,
+       "value_at_most": 10
+      },
+      {
+       "level": 2,
+       "name": "injured",
+       "value_above": 6,
+       "value_at_most": 8
+      },
+      {
+       "level": 3,
+       "name": "wounded",
+       "value_above": 4,
+       "value_at_most": 6
+      },
+      {
+       "level": 4,
+       "name": "crippled",
+       "value_above": 2,
+       "value_at_most": 4
+      },
+      {
+       "level": 5,
+       "name": "dying",
+       "value_above": 0,
+       "value_at_most": 2
+      }
+     ],
+     "fat": [
+      {
+       "level": 1,
+       "name": "plump",
+       "value_above": 12,
+       "value_at_most": 14
+      },
+      {
+       "level": 2,
+       "name": "chubby",
+       "value_above": 14,
+       "value_at_most": 16
+      },
+      {
+       "level": 3,
+       "name": "fat",
+       "value_above": 16,
+       "value_at_most": 18
+      },
+      {
+       "level": 4,
+       "name": "obese",
+       "value_above": 18,
+       "value_at_most": 20
+      }
+     ]
+    }
+   }
+  ],
+  "world_data": {
+   "world_data_key": "Difficulty",
+   "locked_flag_key": "DifficultyLocked",
+   "default_mode": "btw:standard",
+   "unknown_id_falls_back_to": "partial match on the id path, else btw:standard"
+  }
+ },
+ "commands": [
+  {
+   "name": "setworldspawn",
+   "permission_level": 2,
+   "aliases": [],
+   "usage_key": "commands.setworldspawn.usage",
+   "available": "always",
+   "client_only": false,
+   "source": "btw.command.SetWorldSpawnCommand"
+  },
+  {
+   "name": "global",
+   "permission_level": 0,
+   "aliases": [
+    "g"
+   ],
+   "usage_key": "commands.global.usage",
+   "available": "config server.enable-local-chat",
+   "client_only": false,
+   "source": "btw.command.GlobalChatCommand"
+  },
+  {
+   "name": "panorama",
+   "permission_level": 0,
+   "aliases": [],
+   "usage_key": "/panorama",
+   "available": "client only",
+   "client_only": true,
+   "source": "btw.command.PanoramaCommand"
+  },
+  {
+   "name": "loc",
+   "permission_level": 0,
+   "aliases": [],
+   "usage_key": "command.serverLoc.usage",
+   "available": "always (registered by the vanilla CommandManager constructor patch)",
+   "client_only": false,
+   "source": "btw.command.ServerLocCommand"
+  },
+  {
+   "name": "difficulty",
+   "permission_level": 2,
+   "aliases": [],
+   "usage_key": "commands.difficulty.usage",
+   "available": "always (vanilla command, rewritten)",
+   "client_only": false,
+   "source": "net.minecraft.server.command.DifficultyCommand (patched)",
+   "behaviour": "no argument: print the current mode; one argument: BTW difficulty id (partial path match allowed); refused when the current or the requested mode has IsRestricted; sets the mode in all worlds"
+  }
+ ],
+ "beacons": {
+  "range_per_level_blocks": [
+   0,
+   20,
+   40,
+   80,
+   160
+  ],
+  "ambient_defaults": {
+   "is_global": false,
+   "has_cooldown": true,
+   "cooldown_ticks": 80,
+   "effect_duration_ticks": 180
+  },
+  "potion_defaults": {
+   "is_global": false,
+   "has_cooldown": true,
+   "cooldown_ticks": 80,
+   "effect_duration_ticks": 180
+  },
+  "custom_potions": {
+   "potionFortune": {
+    "id": 31,
+    "name": "potion.fcFortune"
+   },
+   "potionLooting": {
+    "id": 30,
+    "name": "potion.fcLooting"
+   },
+   "potionTrueSight": {
+    "id": 29,
+    "name": "potion.fcTrueSight"
+   }
+  },
+  "effects": [
+   {
+    "constant": "HASTE_EFFECT",
+    "class": "PotionBeaconEffect",
+    "name": "Haste",
+    "potion": "haste",
+    "scales_with_level": true,
+    "is_global": false,
+    "has_cooldown": true,
+    "cooldown_ticks": 80,
+    "effect_duration_ticks": 180
+   },
+   {
+    "constant": "FORTUNE_EFFECT",
+    "class": "PotionBeaconEffect",
+    "name": "Fortune",
+    "potion": "potion.fcFortune",
+    "custom_potion_id": 31,
+    "scales_with_level": true,
+    "is_global": false,
+    "has_cooldown": true,
+    "cooldown_ticks": 80,
+    "effect_duration_ticks": 180
+   },
+   {
+    "constant": "TRUE_SIGHT_EFFECT",
+    "class": "PotionBeaconEffect",
+    "name": "TrueSight",
+    "potion": "potion.fcTrueSight",
+    "custom_potion_id": 29,
+    "scales_with_level": false,
+    "is_global": false,
+    "has_cooldown": true,
+    "cooldown_ticks": 80,
+    "effect_duration_ticks": 180
+   },
+   {
+    "constant": "NIGHT_VISION_EFFECT",
+    "class": "PotionBeaconEffect",
+    "name": "NightVision",
+    "potion": "nightvision",
+    "scales_with_level": false,
+    "is_global": false,
+    "has_cooldown": true,
+    "cooldown_ticks": 80,
+    "effect_duration_ticks": 180
+   },
+   {
+    "constant": "FIRE_RESIST_EFFECT",
+    "class": "HellfireBeaconEffect",
+    "name": "Hellfire",
+    "potion": "fire_resistance",
+    "scales_with_level": false,
+    "is_global": false,
+    "has_cooldown": true,
+    "cooldown_ticks": 80,
+    "effect_duration_ticks": 180
+   },
+   {
+    "constant": "MAGNETIC_POLE_EFFECT",
+    "class": "MagneticPointBeaconEffect",
+    "name": null
+   },
+   {
+    "constant": "SPAWN_ANCHOR_EFFECT",
+    "class": "SpawnAnchorBeaconEffect",
+    "name": "SoulforgedEffect",
+    "is_global": false,
+    "has_cooldown": true,
+    "cooldown_ticks": 80,
+    "effect_duration_ticks": 180
+   },
+   {
+    "constant": "DECORATIVE_EFFECT",
+    "class": "DecorativeBeaconEffect",
+    "name": null
+   },
+   {
+    "constant": "NAUSEA_EFFECT",
+    "class": "NauseaBeaconEffect",
+    "name": "Nausea",
+    "is_global": false,
+    "has_cooldown": true,
+    "cooldown_ticks": 80,
+    "effect_duration_ticks": 180
+   },
+   {
+    "constant": "ENDER_ANTENNA_EFFECT",
+    "class": "EnderAntennaBeaconEffect",
+    "name": "EnderEffect",
+    "is_global": false,
+    "has_cooldown": true,
+    "cooldown_ticks": 80,
+    "effect_duration_ticks": 180
+   },
+   {
+    "constant": "LOOTING_EFFECT",
+    "class": "PotionBeaconEffect",
+    "name": "Looting",
+    "potion": "potion.fcLooting",
+    "custom_potion_id": 30,
+    "scales_with_level": true,
+    "is_global": false,
+    "has_cooldown": true,
+    "cooldown_ticks": 80,
+    "effect_duration_ticks": 180
+   },
+   {
+    "constant": "COMPANION_EFFECT",
+    "class": "CompanionBeaconEffect",
+    "name": "Companion",
+    "is_global": true,
+    "has_cooldown": false,
+    "cooldown_ticks": 80,
+    "effect_duration_ticks": 180
+   },
+   {
+    "constant": "JUNGLE_SPIDER_REPELLENT",
+    "class": "AmbientBeaconEffect",
+    "name": "JungleRepel",
+    "is_global": false,
+    "has_cooldown": true,
+    "cooldown_ticks": 80,
+    "effect_duration_ticks": 180
+   }
+  ],
+  "block_effects": [
+   {
+    "block": "vanilla:GOLD_BLOCK",
+    "metadata": null,
+    "effect": "HASTE_EFFECT"
+   },
+   {
+    "block": "vanilla:DIAMOND_BLOCK",
+    "metadata": null,
+    "effect": "FORTUNE_EFFECT"
+   },
+   {
+    "block": "btw:diamondIngot",
+    "metadata": null,
+    "effect": "FORTUNE_EFFECT"
+   },
+   {
+    "block": "vanilla:EMERALD_BLOCK",
+    "metadata": null,
+    "effect": "LOOTING_EFFECT"
+   },
+   {
+    "block": "vanilla:LAPIS_BLOCK",
+    "metadata": null,
+    "effect": "TRUE_SIGHT_EFFECT"
+   },
+   {
+    "block": "vanilla:GLOWSTONE",
+    "metadata": null,
+    "effect": "NIGHT_VISION_EFFECT"
+   },
+   {
+    "block": "btw:aestheticOpaque",
+    "metadata": 3,
+    "effect": "FIRE_RESIST_EFFECT",
+    "metadata_name": "hellfire"
+   },
+   {
+    "block": "vanilla:IRON_BLOCK",
+    "metadata": null,
+    "effect": "MAGNETIC_POLE_EFFECT"
+   },
+   {
+    "block": "btw:soulforgedSteelBlock",
+    "metadata": null,
+    "effect": "SPAWN_ANCHOR_EFFECT"
+   },
+   {
+    "block": "vanilla:GLASS_BLOCK",
+    "metadata": null,
+    "effect": "DECORATIVE_EFFECT"
+   },
+   {
+    "block": "btw:aestheticEarth",
+    "metadata": 7,
+    "effect": "NAUSEA_EFFECT",
+    "metadata_name": "dung"
+   },
+   {
+    "block": "btw:aestheticOpaque",
+    "metadata": 14,
+    "effect": "ENDER_ANTENNA_EFFECT",
+    "metadata_name": "ender_block"
+   },
+   {
+    "block": "btw:companionCube",
+    "metadata": null,
+    "effect": "COMPANION_EFFECT"
+   },
+   {
+    "block": "btw:spiderEyeBlock",
+    "metadata": null,
+    "effect": "JUNGLE_SPIDER_REPELLENT"
+   }
+  ],
+  "special": {
+   "hellfire_pyramid": {
+    "note": "On a power change, every empty block on the visible outer shell of the pyramid (and the ring just outside the bottom level) is set on fire; plays a ghast fireball sound.",
+    "source": "HellfireBeaconEffect.igniteIfHellfirePyramid"
+   },
+   "nausea_beacon": {
+    "applies": "nausea at amplifier 0 for the effect duration, plus poison when the world tick is a multiple of the poison base tick interval; skipped for creative players and players in the full soulforged steel armor suit",
+    "source": "NauseaBeaconEffect.onPlayerEffectUpdate"
+   },
+   "companion_beacon": {
+    "global": true,
+    "level_needed": 4,
+    "chance_denominator_per_check": 5000,
+    "result": "the player drops one dung item behind them (needs open space); plays an explosion sound and smoke",
+    "source": "CompanionBeaconEffect"
+   },
+   "spawn_anchor_beacon": {
+    "blight_spread_range_per_level": [
+     0,
+     8,
+     16,
+     32,
+     64
+    ],
+    "blight_spread_chance_denominator": 10000,
+    "blight_spread_effect": "turns one random grass block in range (random height 0 to 255) into blight level 0 (aestheticEarth metadata 0)",
+    "magnetic_field_level": "twice the beacon level",
+    "source": "SpawnAnchorBeaconEffect"
+   },
+   "ender_antenna_beacon": {
+    "spawn_range_per_level": [
+     0,
+     8,
+     16,
+     32,
+     64
+    ],
+    "enderman_spawn_chance_per_level": [
+     0,
+     1,
+     8,
+     27,
+     64
+    ],
+    "silverfish_spawn_chance_per_level": [
+     0,
+     1,
+     8,
+     27,
+     64
+    ],
+    "spawn_roll_denominator": 1200,
+    "rule": "each ambient update rolls nextInt(denominator) < chance for the level; outside the End it may spawn an enderman, in the End a silverfish; only if the monster count is under the monster spawn cap plus a quarter",
+    "source": "EnderAntennaBeaconEffect"
+   },
+   "magnetic_point": {
+    "field_strength_multiplier_per_level": [
+     0.0,
+     1.0,
+     8.0,
+     27.0,
+     64.0,
+     125.0,
+     216.0,
+     343.0,
+     4096.0
+    ],
+    "max_range_squared_with_noise_per_level": [
+     "       0.0",
+     " 100.0",
+     " 400.0",
+     " 1600.0",
+     " 6400.0",
+     " 25600.0",
+     " 102400.0",
+     " 409600.0",
+     "inf"
+    ],
+    "iron_block_beacon_field_level": "twice the beacon level",
+    "source": "MagneticPoint, MagneticPointBeaconEffect"
+   }
+  },
+  "pyramid": {
+   "update_interval_ticks": 80,
+   "levels": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "layer_rule": "level L needs the square of side 2L+1 centred under the beacon, L blocks down, all the same block id as the block directly below the beacon (and the same metadata when the effect descriptor names one); the highest consecutive valid level counts",
+   "sky_rule": "Nether: every block above the beacon up to the roof is air or bedrock; elsewhere the block above and the column above must be open sky",
+   "needs_region_loaded_within_blocks": 4,
+   "achievement_event": "a beacon event is sent to players within 16 blocks when an effect powers on",
+   "source": "BeaconBlockEntity.updatePowerState, isPyramidLevelValid, canBeaconSeeSky"
+  }
+ },
+ "respawn_beacon": {
+  "needs": "a beacon at the stored respawn position with the spawn-anchor effect (soulforged steel block base) and at least 1 pyramid level",
+  "range_by_level": [
+   {
+    "levels": 1,
+    "max_distance_each_axis_blocks": 160,
+    "same_dimension_needed": true
+   },
+   {
+    "levels": 2,
+    "max_distance_each_axis_blocks": 2000,
+    "same_dimension_needed": true
+   },
+   {
+    "levels": 3,
+    "max_distance_each_axis_blocks": null,
+    "same_dimension_needed": true,
+    "other_dimension_result": "wrong dimension"
+   },
+   {
+    "levels": 4,
+    "max_distance_each_axis_blocks": null,
+    "same_dimension_needed": false
+   }
+  ],
+  "distance_measure": "separate limits on x and z (a square, not a circle), measured from the death position",
+  "result_codes": [
+   "VALID",
+   "INVALID (forced spawn point not valid)",
+   "MISSING (no beacon)",
+   "OUT_OF_RANGE",
+   "OBSTRUCTED (no free spot found)",
+   "WRONG_DIMENSION"
+  ],
+  "spot_search": {
+   "attempts": 20,
+   "rule": "random offset from the beacon (distance 1 to the pyramid level count, random sign on each axis, one or two random offsets), needs a solid top block below and two non-solid non-fluid blocks above"
+  },
+  "on_success": "the beacon plays the respawn effect (world event 2225 and a wither spawn sound)",
+  "also_affects": "mystery meat drops on death depend on bound-beacon status being not MISSING (see death_drops)",
+  "source": "PlayerEntity.validateBoundRespawnBeacon, getValidatedRespawnCoordinates, getRandomValidSpawnAroundBeaconLocation, SpawnAnchorBeaconEffect"
+ },
+ "hardcore_spawn": {
+  "radii_blocks": {
+   "base_spawn_radius": 2000.0,
+   "exclusion_radius": 1000.0,
+   "rapid_respawn_radius": 100.0,
+   "abandoned_village_radius": 2250.0,
+   "partially_abandoned_village_radius": 3000.0,
+   "looted_temple_radius": 2000.0,
+   "fresh_pumpkin_radius": 2500.0
+  },
+  "large_biomes_multiplier": 4.0,
+  "large_biomes_applies_when_config": "general.increase-large-biome-HCS",
+  "progress_multiplier": {
+   "default": 1.0,
+   "nether_reached": 1.5,
+   "wither_summoned": 2.0,
+   "end_reached": 2.5,
+   "only_if_param": "ShouldHardcoreSpawnRadiusIncreaseWithProgress",
+   "note": "order in the source: end 2.5, wither 2.0, nether 1.5, else 1.0"
+  },
+  "structure_radius_scales_with": "ShouldStructuresBeAbandoned (0 when false) times AbandonedStructureRangeMultiplier, times the large-biomes multiplier",
+  "reassignment_window_ticks": 10800,
+  "attempts_per_assignment": 20,
+  "soft_respawn": {
+   "when": "less than the reassignment window since the last spawn assignment (and the last assignment time is above 0)",
+   "health_half_hearts": 10.0,
+   "food_penalty_points": 6,
+   "food_floor": 24,
+   "no_death_counted": true
+  },
+  "respawn_near_other_players": {
+   "needs": "CanPlayersSpawnTogether, Nether not yet reached (or config always-spawn-together), most recent spawn location younger than the window and with fewer players than the config maximum",
+   "radius_blocks": 100.0
+  },
+  "new_assignment": "random point in the ring between exclusion radius and spawn radius around the world spawn (uniform by area); needs a non-fluid surface at or above the dimension's average Y; up to the attempt count; blacklisted biomes are accepted only if no other attempt succeeds",
+  "blacklisted_biomes": [
+   "JUNGLE",
+   "JUNGLE_HILLS",
+   "OCEAN",
+   "FROZEN_OCEAN",
+   "RIVER",
+   "BEACH",
+   "MUSHROOM_ISLAND",
+   "MUSHROOM_ISLAND_SHORE"
+  ],
+  "fallback": "return to the world spawn with +/-10 block jitter (not in the Nether or when adventure mode); time of last assignment reset to 0",
+  "dragon_killed_rule": "a player who killed the ender dragon respawns at the original world spawn",
+  "difficulty_params_used": [
+   "ShouldPlayersHardcoreSpawn",
+   "ShouldHardcoreSpawnRadiusIncreaseWithProgress",
+   "CanPlayersSpawnTogether",
+   "ShouldStructuresBeAbandoned",
+   "AbandonedStructureRangeMultiplier"
+  ],
+  "empty_server_time_skip": "when the spawning player is the only one online (or single player not on LAN) the world time jumps to the next dawn and thunder stops",
+  "death_bookkeeping": [
+   "death count",
+   "last death dimension",
+   "last death position"
+  ],
+  "config_keys_used": [
+   "server.always-spawn-together",
+   "server.max-players-per-hardcore-spawn-location",
+   "general.increase-large-biome-HCS",
+   "server.initial-spawn-is-hardcore"
+  ],
+  "source": "btw.util.hardcorespawn.HardcoreSpawnUtils"
+ },
+ "other": {
+  "status_effect_combination": {
+   "movement_mining_attack": {
+    "rule": "for each of the three stats: take the smallest effectiveness multiplier among active non-multiplicative effects that touch that stat (start at 1.0), multiply by the product of the multiplicative effects (gloom) that touch it",
+    "source": "PlayerEntity.getMovementSpeedModifierFromEffects, getMiningSpeedModifierFromEffects, getAttackDamageModifierFromEffects"
+   },
+   "one_effect_per_category": "within a category the highest level whose evaluator passes wins (PlayerEntity.getStatusForCategory)",
+   "sprinting": "blocked while any active effect prevents sprinting (all ladder levels do)",
+   "jumping": "blocked while any active effect prevents jumping (hunger levels 3-5, health levels 4-5, fat level 4)",
+   "creative": "hunger, health and fat ladders return no level for players with creative abilities",
+   "potion_refresh": {
+    "every_ticks": 40,
+    "note": "the potion attached to an active level (nausea for starving, blindness for dying) is re-applied for 80 ticks, amplifier 0"
+   }
+  },
+  "armor_weight": {
+   "heavy_threshold_exclusive": 10.0,
+   "effect": "weighted entities cannot swim (PlayerEntity.canSwim also needs canJump); attribute generic.armorWeight sums armor weight (per-item values are E4)"
+  },
+  "sleep": {
+   "timer_cap_ticks": 100,
+   "time_speed_modifier_after_cap": 50.0,
+   "only_in_btw_beds": "the speed-up and staying asleep need a BTW bed block (BedBlockBase); in any other bed the player is woken at once",
+   "wake_rule": "server wakes the player when it is day (bed time speed-up active), or immediately for non-BTW beds",
+   "can_sleep_checks": {
+    "horizontal_reach": 3.0,
+    "vertical_reach": 2.0,
+    "refusals": [
+     "dimension forbids sleeping",
+     "it is day",
+     "bed too far away"
+    ]
+   },
+   "monster_check": "(unknown) the vanilla nearby-monster refusal was not found in the patched method; not claimed either way"
+  },
+  "fast_sleep_note": "sleep speed-up is a client and server timer-speed value pushed with a packet (PlayerEntity.setTimerSpeedModifier)"
+ },
+ "death_drops": {
+  "head_drop": {
+   "chance_denominator": 200,
+   "extra_path": "the same method also tests: attacker holds the battleaxe and the damage source is the chopping block; that branch contains a counter loop up to loop_count before dropHead (exact meaning not confirmed)",
+   "confidence": "partial",
+   "loop_count": 5,
+   "drops": "a skull item with the dead player's name as owner (PlayerEntity.dropHead)"
+  },
+  "mystery_meat": {
+   "window_ticks": 10800,
+   "item_choice": "raw mystery meat by default; rotten flesh when a bound respawn beacon exists (status not MISSING); cooked mystery meat or burned meat when the player is on fire (cooked only if ShouldBurningAnimalsDropCookedMeat)",
+   "count_term_from_fat_level": "fat penalty level / 2 + 2 appears in the count expression (read from bytecode order; exact structure with looting not confirmed)",
+   "skipped_if": "the player has a head-crabbed squid",
+   "confidence": "partial"
+  }
+ },
+ "config_options": [
+  {
+   "key": "general.hardcore-buoy",
+   "type": "boolean",
+   "default": true
+  },
+  {
+   "key": "general.disable-end-text",
+   "type": "boolean",
+   "default": true
+  },
+  {
+   "key": "general.disable-gear-box-power-drain",
+   "type": "boolean",
+   "default": false
+  },
+  {
+   "key": "general.increase-ghast-spawns",
+   "type": "boolean",
+   "default": false
+  },
+  {
+   "key": "general.increase-large-biome-HCS",
+   "type": "boolean",
+   "default": true
+  },
+  {
+   "key": "general.enable-snow-rework",
+   "type": "boolean",
+   "default": false
+  },
+  {
+   "key": "client.use-hardcore-hearts-in-survival",
+   "type": "boolean",
+   "default": true
+  },
+  {
+   "key": "client.nausea-strength",
+   "type": "int",
+   "default": 3
+  },
+  {
+   "key": "server.enable-hardcore-player-names",
+   "type": "int",
+   "default": 2
+  },
+  {
+   "key": "server.initial-spawn-is-hardcore",
+   "type": "boolean",
+   "default": false
+  },
+  {
+   "key": "server.always-spawn-together",
+   "type": "boolean",
+   "default": false
+  },
+  {
+   "key": "server.max-players-per-hardcore-spawn-location",
+   "type": "int",
+   "default": 4
+  },
+  {
+   "key": "server.enable-local-chat",
+   "type": "boolean",
+   "default": false
+  },
+  {
+   "key": "server.local-chat-range",
+   "type": "int",
+   "default": 128
+  }
+ ],
+ "lang": {
+  "potion.fcFortune": "Fortune",
+  "potion.fcLooting": "Looting",
+  "potion.fcTrueSight": "True Sight",
+  "message.death.newSpawn": "You have been cast to the winds...",
+  "message.death.newSpawnNearPlayers": "You have been cast to the winds, but someone seems to be near...",
+  "message.death.oldSpawn": "This area feels familiar...",
+  "chat.type.global": "[Global] <%s> %s",
+  "death.attack.fcSaw": "%1$s rests in pieces",
+  "death.attack.fcChoppingBlock": "%1$s was put on the chopping block",
+  "death.attack.fcGroth": "%1$s became one with the Groth",
+  "death.attack.fcGrothSpores": "%1$s succumbed to the Groth menace",
+  "death.attack.fcMelon": "%1$s was smothered in melons",
+  "death.attack.fcPumpkin": "%1$s took wearing a pumpkin a bit too far",
+  "death.attack.fcGloom": "%1$s was consumed by the darkness",
+  "status.invalid": "Invalid",
+  "status.gloom.gloom": "Gloom",
+  "status.gloom.dread": "Dread",
+  "status.gloom.terror": "Terror",
+  "status.hunger.peckish": "Peckish",
+  "status.hunger.hungry": "Hungry",
+  "status.hunger.famished": "Famished",
+  "status.hunger.emaciated": "Emaciated",
+  "status.hunger.starving": "Starving",
+  "status.health.hurt": "Hurt",
+  "status.health.injured": "Injured",
+  "status.health.wounded": "Wounded",
+  "status.health.crippled": "Crippled",
+  "status.health.dying": "Dying",
+  "status.fat.plump": "Plump",
+  "status.fat.chubby": "Chubby",
+  "status.fat.fat": "Fat",
+  "status.fat.obese": "Obese",
+  "commands.difficulty.usage": "/difficulty [new difficulty]",
+  "commands.difficulty.unknown": "Unrecognized difficulty mode",
+  "commands.difficulty.current": "Current difficulty mode is",
+  "commands.difficulty.set": "Set difficulty mode to",
+  "commands.global.usage": "/g or /global <your message ...>",
+  "command.serverLoc.current": "Current Location",
+  "command.serverLoc.usage": "/loc",
+  "commands.setworldspawn.usage": "/setworldspawn OR /setworldspawn <x> <y> <z>",
+  "commands.setworldspawn.success": "Set the world spawn point to (%d, %d, %d)",
+  "difficulty.btw.standard.name": "Standard",
+  "difficulty.btw.standard.description": "The standard experience.",
+  "difficulty.btw.standard.description2": "Recommended for those looking",
+  "difficulty.btw.standard.description3": "for a moderate challenge.",
+  "difficulty.btw.relaxed.name": "Relaxed",
+  "difficulty.btw.relaxed.description": "A more relaxed experience.",
+  "difficulty.btw.relaxed.description2": "Recommended for those looking",
+  "difficulty.btw.relaxed.description3": "for lower pressure survival.",
+  "difficulty.btw.hostile.name": "Hostile",
+  "difficulty.btw.hostile.description": "A much more difficult experience.",
+  "difficulty.btw.hostile.description2": "Recommended for those looking",
+  "difficulty.btw.hostile.description3": "for the greatest challenge.",
+  "difficulty.btw.hostile_restricted.name": "Hostile",
+  "difficulty.btw.classic.name": "Classic",
+  "difficulty.btw.classic.description": "The old-school BTW experience.",
+  "difficulty.btw.classic.description2": "Returns BTW to its tech roots.",
+  "difficulty.btw.classic.description3": "Provides little survival challenge."
+ },
+ "unknowns": [
+  "Per-damage-source exhaustion values (DamageSource.getExhaustion bodies) not read.",
+  "Death drops: mystery meat count and the exact head-drop conditions were read only in part (see death_drops, confidence partial).",
+  "Difficulty chooser at world creation and how btw:hostile_locked is picked (lang has a key for hostile_restricted, not for hostile_locked).",
+  "Which vanilla food items change saturation and hunger values: owned by data/items.json (E4).",
+  "Per-item armor weight and hunger-cost attribute values: owned by data/items.json (E4).",
+  "Light-level brightness mapping used by the gloom test (World.getBrightness table) not read; test is 'brightness below 0.001 with daylight counted'.",
+  "Server-declared fields minimumGloomBiteChance 0.01 and maximumGloomBiteChance 0.05 exist; the method uses 0.01 + 0.04 * ratio, which equals them at the extremes.",
+  "Whether BTW still refuses sleep when monsters are near: not found in the patched method; unknown.",
+  "Hunger-effect plus HUNGER potion interplay beyond canConsume/canDrink not read.",
+  "Magnetic point use by compasses and the client display of status icons not extracted (client rendering)."
+ ],
+ "checks": {
+  "beacon_classes_in_package": [
+   "BTWBeaconEffects",
+   "CompanionBeaconEffect",
+   "DecorativeBeaconEffect",
+   "EnderAntennaBeaconEffect",
+   "HellfireBeaconEffect",
+   "MagneticPoint",
+   "MagneticPointBeaconEffect",
+   "MagneticPointList",
+   "NauseaBeaconEffect",
+   "SpawnAnchorBeaconEffect"
+  ],
+  "difficulty_modes_without_lang_name": [
+   "btw:hostile_locked"
+  ],
+  "counts": {
+   "difficulty_parameters": 57,
+   "difficulty_modes": 5,
+   "status_effects": 17,
+   "commands": 5,
+   "beacon_effects": 13,
+   "beacon_block_rows": 14,
+   "bytecode_bound_values": 51,
+   "hardcore_constants": 11
+  },
+  "bytecode_bound_values": [
+   {
+    "id": "food-max",
+    "source": "HungerManager.add",
+    "side": "server",
+    "value": 60
+   },
+   {
+    "id": "food-legacy-factor",
+    "source": "HungerManager.deserialize",
+    "side": "server",
+    "value": 3
+   },
+   {
+    "id": "sat-max",
+    "source": "HungerManager.add",
+    "side": "server",
+    "value": 20.0
+   },
+   {
+    "id": "sat-gain-div",
+    "source": "HungerManager.add",
+    "side": "server",
+    "value": 3.0
+   },
+   {
+    "id": "exh-cap",
+    "source": "HungerManager.addExhaustion",
+    "side": "server",
+    "value": 40.0
+   },
+   {
+    "id": "exh-per-food",
+    "source": "HungerManager.update",
+    "side": "server",
+    "value": 1.33
+   },
+   {
+    "id": "exh-fat-step",
+    "source": "HungerManager.update",
+    "side": "server",
+    "value": 0.5
+   },
+   {
+    "id": "sat-burn",
+    "source": "HungerManager.update",
+    "side": "server",
+    "value": 0.125
+   },
+   {
+    "id": "exh-time-ticks",
+    "source": "ServerPlayerEntity.updateExhaustionWithTime",
+    "side": "server",
+    "value": 600
+   },
+   {
+    "id": "exh-time-amount",
+    "source": "ServerPlayerEntity.updateExhaustionWithTime",
+    "side": "server",
+    "value": 0.5
+   },
+   {
+    "id": "exh-jump-base",
+    "source": "PlayerEntity.addExhaustionForJump",
+    "side": "server",
+    "value": 0.2
+   },
+   {
+    "id": "exh-jump-sprint",
+    "source": "PlayerEntity.addExhaustionForJump",
+    "side": "server",
+    "value": 1
+   },
+   {
+    "id": "exh-harvest",
+    "source": "PlayerEntity.addHarvestBlockExhaustion",
+    "side": "server",
+    "value": 0.025
+   },
+   {
+    "id": "fat-test",
+    "source": "HungerManager.shouldBurnFatBeforeHunger",
+    "side": "server",
+    "value": [
+     5,
+     6,
+     2
+    ]
+   },
+   {
+    "id": "regen-food",
+    "source": "HungerManager.update",
+    "side": "server",
+    "value": 24
+   },
+   {
+    "id": "regen-delay",
+    "source": "HungerManager.update",
+    "side": "server",
+    "value": 400.0
+   },
+   {
+    "id": "regen-heal",
+    "source": "HungerManager.update",
+    "side": "server",
+    "value": 1
+   },
+   {
+    "id": "starve-sat",
+    "source": "HungerManager.update",
+    "side": "server",
+    "value": 0.01
+   },
+   {
+    "id": "starve-interval",
+    "source": "HungerManager.update",
+    "side": "server",
+    "value": 80
+   },
+   {
+    "id": "starve-damage",
+    "source": "HungerManager.update",
+    "side": "server",
+    "value": 1
+   },
+   {
+    "id": "regen-food-test",
+    "source": "HungerManager.isNotFull",
+    "side": "server",
+    "value": true
+   },
+   {
+    "id": "gloom-max",
+    "source": "ServerPlayerEntity.updateGloomState",
+    "side": "server",
+    "value": 3
+   },
+   {
+    "id": "gloom-ticks",
+    "source": "ServerPlayerEntity.updateGloomState",
+    "side": "server",
+    "value": 1200
+   },
+   {
+    "id": "gloom-nausea-period",
+    "source": "ServerPlayerEntity.updateGloomState",
+    "side": "server",
+    "value": 80
+   },
+   {
+    "id": "gloom-nausea-dur",
+    "source": "ServerPlayerEntity.updateGloomState",
+    "side": "server",
+    "value": 180
+   },
+   {
+    "id": "gloom-bite-min",
+    "source": "ServerPlayerEntity.updateGloomState",
+    "side": "server",
+    "value": [
+     0.01,
+     0.04
+    ]
+   },
+   {
+    "id": "gloom-bite-dmg",
+    "source": "ServerPlayerEntity.updateGloomState",
+    "side": "server",
+    "value": 1
+   },
+   {
+    "id": "gloom-ev-bite",
+    "source": "ServerPlayerEntity.updateGloomState",
+    "side": "server",
+    "value": 2292
+   },
+   {
+    "id": "gloom-ev-death",
+    "source": "ServerPlayerEntity.updateGloomState",
+    "side": "server",
+    "value": 2226
+   },
+   {
+    "id": "gloom-dark",
+    "source": "ServerPlayerEntity.isInGloom",
+    "side": "server",
+    "value": 0.001
+   },
+   {
+    "id": "gloom-sun-cut",
+    "source": "ServerPlayerEntity.isInGloom",
+    "side": "server",
+    "value": 0.02
+   },
+   {
+    "id": "gloom-amb-max",
+    "source": "ServerPlayerEntity.isInGloom",
+    "side": "server",
+    "value": 15
+   },
+   {
+    "id": "gloom-amb-scale",
+    "source": "ServerPlayerEntity.isInGloom",
+    "side": "server",
+    "value": 11.9
+   },
+   {
+    "id": "gloom-sound",
+    "source": "ClientPlayerEntity.updateGloomState",
+    "side": "client",
+    "value": "mob.endermen.stare"
+   },
+   {
+    "id": "gloom-growl",
+    "source": "ClientPlayerEntity.updateGloomState",
+    "side": "client",
+    "value": "mob.wolf.growl"
+   },
+   {
+    "id": "gloom-cave",
+    "source": "ClientPlayerEntity.updateGloomState",
+    "side": "client",
+    "value": "ambient.cave.cave"
+   },
+   {
+    "id": "status-refresh",
+    "source": "ServerPlayerEntity.updatePotionEffectsFromStatus",
+    "side": "server",
+    "value": 40
+   },
+   {
+    "id": "weight-limit",
+    "source": "LivingEntity.isWeighted",
+    "side": "server",
+    "value": 10.0
+   },
+   {
+    "id": "sleep-cap",
+    "source": "PlayerEntity.tick",
+    "side": "server",
+    "value": 100
+   },
+   {
+    "id": "sleep-speed",
+    "source": "PlayerEntity.tick",
+    "side": "server",
+    "value": 50.0
+   },
+   {
+    "id": "sleep-reach-h",
+    "source": "PlayerEntity.method_3152",
+    "side": "server",
+    "value": 3.0
+   },
+   {
+    "id": "sleep-reach-v",
+    "source": "PlayerEntity.method_3152",
+    "side": "server",
+    "value": 2.0
+   },
+   {
+    "id": "loc-registered",
+    "source": "CommandManager.<init>",
+    "side": "server",
+    "value": true
+   },
+   {
+    "id": "difficulty-restricted",
+    "source": "DifficultyCommand.execute",
+    "side": "server",
+    "value": true
+   },
+   {
+    "id": "beacon-interval",
+    "source": "BeaconBlockEntity.method_545",
+    "side": "server",
+    "value": 80
+   },
+   {
+    "id": "beacon-region",
+    "source": "BeaconBlockEntity.updatePowerState",
+    "side": "server",
+    "value": 4
+   },
+   {
+    "id": "respawn-beacon-ranges",
+    "source": "PlayerEntity.validateBoundRespawnBeacon",
+    "side": "server",
+    "value": [
+     160,
+     2000
+    ]
+   },
+   {
+    "id": "respawn-attempts",
+    "source": "PlayerEntity.getRandomValidSpawnAroundBeaconLocation",
+    "side": "server",
+    "value": 20
+   },
+   {
+    "id": "head-chance",
+    "source": "ServerPlayerEntity.checkForHeadDrop",
+    "side": "server",
+    "value": 200
+   },
+   {
+    "id": "head-loop",
+    "source": "ServerPlayerEntity.checkForHeadDrop",
+    "side": "server",
+    "value": 5
+   },
+   {
+    "id": "meat-window",
+    "source": "ServerPlayerEntity.dropMysteryMeat",
+    "side": "server",
+    "value": 10800
+   }
+  ],
+  "result": "OK"
+ },
+ "coverage_of_patched_player_classes": {
+  "EntityAttributeInstanceImpl": {
+   "client": {
+    "methods_patched": 14,
+    "fields_added": 0
+   },
+   "server": {
+    "methods_patched": 14,
+    "fields_added": 0
+   }
+  },
+  "DamageSource": {
+   "client": {
+    "methods_patched": 28,
+    "fields_added": 0
+   },
+   "server": {
+    "methods_patched": 28,
+    "fields_added": 0
+   }
+  },
+  "StatusEffect": {
+   "client": {
+    "methods_patched": 25,
+    "fields_added": 2
+   },
+   "server": {
+    "methods_patched": 25,
+    "fields_added": 2
+   }
+  },
+  "StatusEffectStrings": {
+   "client": {
+    "methods_patched": 18,
+    "fields_added": 0
+   },
+   "server": {
+    "methods_patched": 18,
+    "fields_added": 0
+   }
+  },
+  "ClientPlayerEntity": {
+   "client": {
+    "methods_patched": 50,
+    "fields_added": 17
+   },
+   "server": {
+    "methods_patched": 0,
+    "fields_added": 0
+   }
+  },
+  "ControllablePlayerEntity": {
+   "client": {
+    "methods_patched": 22,
+    "fields_added": 1
+   },
+   "server": {
+    "methods_patched": 0,
+    "fields_added": 0
+   }
+  },
+  "HungerManager": {
+   "client": {
+    "methods_patched": 14,
+    "fields_added": 0
+   },
+   "server": {
+    "methods_patched": 14,
+    "fields_added": 0
+   }
+  },
+  "OtherClientPlayerEntity": {
+   "client": {
+    "methods_patched": 15,
+    "fields_added": 1
+   },
+   "server": {
+    "methods_patched": 0,
+    "fields_added": 0
+   }
+  },
+  "PlayerEntity": {
+   "client": {
+    "methods_patched": 216,
+    "fields_added": 33
+   },
+   "server": {
+    "methods_patched": 216,
+    "fields_added": 34
+   }
+  },
+  "PlayerInventory": {
+   "client": {
+    "methods_patched": 44,
+    "fields_added": 0
+   },
+   "server": {
+    "methods_patched": 44,
+    "fields_added": 1
+   }
+  },
+  "ServerPlayerEntity": {
+   "client": {
+    "methods_patched": 85,
+    "fields_added": 12
+   },
+   "server": {
+    "methods_patched": 85,
+    "fields_added": 12
+   }
+  },
+  "FoodItem": {
+   "client": {
+    "methods_patched": 18,
+    "fields_added": 1
+   },
+   "server": {
+    "methods_patched": 18,
+    "fields_added": 1
+   }
+  },
+  "CanSleepEnum": {
+   "client": {
+    "methods_patched": 4,
+    "fields_added": 0
+   },
+   "server": {
+    "methods_patched": 4,
+    "fields_added": 0
+   }
+  }
+ }
+}

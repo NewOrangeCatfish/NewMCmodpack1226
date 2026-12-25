@@ -1,0 +1,3 @@
+// The MDK's foojay toolchain resolver is removed on purpose: api.foojay.io is blocked in the cloud
+// workspace. Toolchains (Java 8 for ForgeGradle, Java 17 for the mod) must be installed locally.
+rootProject.name = 'btcf'

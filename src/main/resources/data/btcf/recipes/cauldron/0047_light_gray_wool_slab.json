@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 47,
+ "inputs": [
+  {
+   "tag": "btcf:dyes/light_gray"
+  },
+  {
+   "item": "btcf:white_wool_slab",
+   "count": 16
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:light_gray_wool_slab",
+   "count": 16
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

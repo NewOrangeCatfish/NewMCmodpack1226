@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:deepslate_siding"
+  },
+  {
+   "item": "btcf:deepslate_siding"
+  }
+ ],
+ "result": {
+  "item": "minecraft:deepslate"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_siding"
+  }
+ ]
+}

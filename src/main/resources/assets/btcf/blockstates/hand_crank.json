@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "btcf:block/hand_crank"
+  },
+  "stage=1": {
+   "model": "btcf:block/hand_crank_on"
+  },
+  "stage=2": {
+   "model": "btcf:block/hand_crank_on"
+  },
+  "stage=3": {
+   "model": "btcf:block/hand_crank_on"
+  },
+  "stage=4": {
+   "model": "btcf:block/hand_crank_on"
+  },
+  "stage=5": {
+   "model": "btcf:block/hand_crank_on"
+  },
+  "stage=6": {
+   "model": "btcf:block/hand_crank_on"
+  },
+  "stage=7": {
+   "model": "btcf:block/hand_crank_on"
+  }
+ }
+}

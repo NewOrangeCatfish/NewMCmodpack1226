@@ -1,0 +1,725 @@
+{
+ "_about": "BTW CE 3.1.1 changes to vanilla blocks, written by tools/gen_vanilla_block_rules.py (read from patched vanilla block classes)",
+ "blocks": {
+  "minecraft:acacia_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:acacia_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:acacia_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:acacia_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:acacia_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:bamboo_block": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:bamboo_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:bamboo_mosaic": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:bamboo_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:bamboo_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:birch_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:birch_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:birch_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:birch_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:birch_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:bookshelf": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:bricks": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:carved_pumpkin": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:cherry_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:cherry_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:cherry_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:cherry_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:cherry_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:chest": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:chiseled_quartz_block": {
+   "hardness": 1.0,
+   "resistance": 3.0,
+   "level": null,
+   "wrongToolDrops": false
+  },
+  "minecraft:chiseled_sandstone": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 3,
+   "wrongToolDrops": true
+  },
+  "minecraft:chiseled_stone_bricks": {
+   "hardness": 2.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": false
+  },
+  "minecraft:clay": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:coarse_dirt": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:cobbled_deepslate": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:cobblestone": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:cracked_stone_bricks": {
+   "hardness": 2.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": false
+  },
+  "minecraft:crafting_table": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:crimson_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:crimson_hyphae": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:crimson_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:crimson_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:crimson_stem": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:cut_sandstone": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 3,
+   "wrongToolDrops": true
+  },
+  "minecraft:dark_oak_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:dark_oak_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:dark_oak_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:dark_oak_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:dark_oak_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:deepslate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": false
+  },
+  "minecraft:dirt": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:dirt_path": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:enchanting_table": {
+   "hardness": null,
+   "resistance": null,
+   "level": 3,
+   "wrongToolDrops": true
+  },
+  "minecraft:furnace": {
+   "hardness": 3.0,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": false
+  },
+  "minecraft:grass_block": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:gravel": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:jack_o_lantern": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:jukebox": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": false
+  },
+  "minecraft:jungle_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:jungle_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:jungle_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:jungle_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:jungle_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:mangrove_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:mangrove_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:mangrove_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:mangrove_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:mangrove_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:mossy_cobblestone": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:mossy_stone_bricks": {
+   "hardness": 2.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": false
+  },
+  "minecraft:mycelium": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:nether_bricks": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:nether_quartz_ore": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": false
+  },
+  "minecraft:netherrack": {
+   "hardness": 0.6,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": false
+  },
+  "minecraft:oak_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:oak_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:oak_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:oak_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:oak_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:piston": {
+   "hardness": 0.5,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": false
+  },
+  "minecraft:piston_head": {
+   "hardness": 0.5,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": false
+  },
+  "minecraft:podzol": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:pumpkin": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:quartz_block": {
+   "hardness": 1.0,
+   "resistance": 3.0,
+   "level": null,
+   "wrongToolDrops": false
+  },
+  "minecraft:quartz_pillar": {
+   "hardness": 1.0,
+   "resistance": 3.0,
+   "level": null,
+   "wrongToolDrops": false
+  },
+  "minecraft:red_sand": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:rooted_dirt": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:sand": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:sandstone": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 3,
+   "wrongToolDrops": true
+  },
+  "minecraft:soul_sand": {
+   "hardness": null,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:spruce_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:spruce_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:spruce_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:spruce_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:spruce_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:sticky_piston": {
+   "hardness": 0.5,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": false
+  },
+  "minecraft:stone": {
+   "hardness": 2.25,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:stone_bricks": {
+   "hardness": 2.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": false
+  },
+  "minecraft:stripped_acacia_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_acacia_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_bamboo_block": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_birch_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_birch_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_cherry_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_cherry_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_crimson_hyphae": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_crimson_stem": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_dark_oak_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_dark_oak_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_jungle_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_jungle_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_mangrove_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_mangrove_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_oak_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_oak_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_spruce_log": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_spruce_wood": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_warped_hyphae": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:stripped_warped_stem": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:trapped_chest": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:warped_fence_gate": {
+   "hardness": 1.5,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:warped_hyphae": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  },
+  "minecraft:warped_planks": {
+   "hardness": 1.0,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:warped_pressure_plate": {
+   "hardness": null,
+   "resistance": null,
+   "level": 2,
+   "wrongToolDrops": true
+  },
+  "minecraft:warped_stem": {
+   "hardness": 1.25,
+   "resistance": null,
+   "level": null,
+   "wrongToolDrops": true
+  }
+ }
+}

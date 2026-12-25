@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:wicker_pane_block"
+  }
+ },
+ "result": {
+  "item": "btcf:wicker_slab"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWickerRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wicker_pane_block"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:wicker_slab"
+  }
+ ]
+}

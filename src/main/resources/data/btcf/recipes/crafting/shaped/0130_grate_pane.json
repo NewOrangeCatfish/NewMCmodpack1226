@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "S#S",
+  "###",
+  "S#S"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:stick"
+  },
+  "S": {
+   "tag": "btcf:strings"
+  }
+ },
+ "result": {
+  "item": "btcf:grate_pane"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addPaneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:grate_pane"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:strings"
+   }
+  }
+ ]
+}

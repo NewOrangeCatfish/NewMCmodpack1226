@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "bottom": "minecraft:block/dirt",
+  "top": "btcf:block/blight_level_1_top",
+  "side": "minecraft:block/grass_block_side",
+  "particle": "minecraft:block/grass_block_side"
+ }
+}

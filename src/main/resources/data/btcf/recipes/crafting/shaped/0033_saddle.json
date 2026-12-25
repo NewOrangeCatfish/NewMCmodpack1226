@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LLL",
+  "RLR"
+ ],
+ "key": {
+  "L": {
+   "tag": "btcf:leathers/raw"
+  },
+  "R": {
+   "item": "btcf:rope"
+  }
+ },
+ "result": {
+  "item": "minecraft:saddle"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addToolRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:rope"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:leathers/raw"
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "btcf:soul_urn"
+  },
+  {
+   "item": "btcf:soul_flux"
+  },
+  {
+   "item": "minecraft:wither_skeleton_skull"
+  }
+ ],
+ "result": {
+  "item": "btcf:infused_skull"
+ }
+}

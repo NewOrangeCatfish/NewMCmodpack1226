@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lava_cracks=false": {
+   "model": "btcf:block/loose_deep_strata_stone_brick"
+  },
+  "lava_cracks=true": {
+   "model": "btcf:block/loose_deep_strata_stone_brick_lava"
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "type": "forge:nbt",
+   "item": "btcf:tuning_fork",
+   "nbt": "{Note:17}"
+  }
+ ],
+ "result": {
+  "item": "btcf:tuning_fork",
+  "nbt": "{Note:18}"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addTuningForkRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:tuning_fork"
+  }
+ ]
+}

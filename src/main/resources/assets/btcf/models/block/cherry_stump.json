@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "btcf:block/cherry_stump",
+  "top": "btcf:block/cherry_stump_top",
+  "bottom": "btcf:block/cherry_stump_top"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "btcf:block/unfired_crude_brick_placed_x"
+  },
+  "axis=z": {
+   "model": "btcf:block/unfired_crude_brick_placed_z"
+  }
+ }
+}

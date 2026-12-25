@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=down,powered=false": {
+      "model": "btcf:block/saw",
+      "x": 90
+    },
+    "facing=down,powered=true": {
+      "model": "btcf:block/saw_powered",
+      "x": 90
+    },
+    "facing=up,powered=false": {
+      "model": "btcf:block/saw",
+      "x": 270
+    },
+    "facing=up,powered=true": {
+      "model": "btcf:block/saw_powered",
+      "x": 270
+    },
+    "facing=north,powered=false": {
+      "model": "btcf:block/saw"
+    },
+    "facing=north,powered=true": {
+      "model": "btcf:block/saw_powered"
+    },
+    "facing=south,powered=false": {
+      "model": "btcf:block/saw",
+      "y": 180
+    },
+    "facing=south,powered=true": {
+      "model": "btcf:block/saw_powered",
+      "y": 180
+    },
+    "facing=west,powered=false": {
+      "model": "btcf:block/saw",
+      "y": 270
+    },
+    "facing=west,powered=true": {
+      "model": "btcf:block/saw_powered",
+      "y": 270
+    },
+    "facing=east,powered=false": {
+      "model": "btcf:block/saw",
+      "y": 90
+    },
+    "facing=east,powered=true": {
+      "model": "btcf:block/saw_powered",
+      "y": 90
+    }
+  }
+}

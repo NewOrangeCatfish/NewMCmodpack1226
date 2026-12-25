@@ -1,0 +1,21 @@
+{
+ "type": "btcf:saw",
+ "order": 9,
+ "input": {
+  "blocks": [
+   "btcf:oak_wall"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:oak_corner",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "SawRecipeList.addRecipes"
+ }
+}

@@ -1,0 +1,53 @@
+{
+  "comment": "The ladder. 'entry' is the btcf advancement that opens the era (read from the achievement tree in src/main/resources/data/btcf/advancements). 'nm_stage' is the Nightmare Mode world stage (core/nightmare NightmareStage). 'keys' are BTW items that the gated recipes ask for.",
+  "eras": [
+    {
+      "id": "T0",
+      "name": "Stone Age",
+      "entry": "btcf:getting_started/root",
+      "nm_stage": 0,
+      "btw": "Pointy sticks, bow drill, wicker, clay bricks, hand tools. Nothing from the four mods is craftable on purpose.",
+      "keys": []
+    },
+    {
+      "id": "T1",
+      "name": "Iron Age",
+      "entry": "btcf:iron_age/craft_crucible",
+      "nm_stage": 0,
+      "btw": "Crucible, saw, windmill, water wheel, hopper, iron tools, diamond ingot.",
+      "keys": ["btcf:gear", "btcf:crucible", "btcf:saw"]
+    },
+    {
+      "id": "T2",
+      "name": "Nether Age",
+      "entry": "btcf:iron_age/enter_nether",
+      "nm_stage": 1,
+      "btw": "Nether reached: blaze rods, hellfire dust, nether coal, hibachi.",
+      "keys": ["btcf:hellfire_dust", "btcf:nethercoal", "btcf:hibachi"]
+    },
+    {
+      "id": "T3",
+      "name": "Wither Age",
+      "entry": "btcf:automation/killed_wither",
+      "nm_stage": 2,
+      "btw": "Wither killed: nether star, soulforge, beacon.",
+      "keys": ["minecraft:nether_star", "btcf:soulforge"]
+    },
+    {
+      "id": "T4",
+      "name": "End Age",
+      "entry": "btcf:automation/enter_end",
+      "nm_stage": 2,
+      "btw": "Eyes of ender, the End.",
+      "keys": ["minecraft:ender_eye", "minecraft:ender_pearl"]
+    },
+    {
+      "id": "T5",
+      "name": "Dragon Age",
+      "entry": "btcf:end_game/killed_dragon",
+      "nm_stage": 3,
+      "btw": "Dragon dead: soulforged steel, infernal enchanter, dragon breath.",
+      "keys": ["btcf:soulforged_steel_ingot", "minecraft:dragon_breath", "btcf:infernal_enchanter"]
+    }
+  ]
+}

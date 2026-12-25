@@ -1,0 +1,8 @@
+{
+ "parent": "btcf:block/unfired_vase",
+ "textures": {
+  "particle": "btcf:block/lime_vase",
+  "all": "btcf:block/lime_vase",
+  "top": "btcf:block/lime_vase"
+ }
+}

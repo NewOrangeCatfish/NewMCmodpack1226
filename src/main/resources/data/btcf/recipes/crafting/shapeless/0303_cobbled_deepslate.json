@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "minecraft:cobbled_deepslate_slab"
+  },
+  {
+   "item": "minecraft:cobbled_deepslate_slab"
+  }
+ ],
+ "result": {
+  "item": "minecraft:cobbled_deepslate"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ }
+}

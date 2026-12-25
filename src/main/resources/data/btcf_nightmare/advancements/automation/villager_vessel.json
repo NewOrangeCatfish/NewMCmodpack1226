@@ -1,0 +1,37 @@
+{
+  "parent": "btcf:automation/make_companion_cube",
+  "display": {
+    "icon": {
+      "item": "btcf:dragon_vessel"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.automation.villager_vessel.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.automation.villager_vessel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "entity_eaten_by_block_dispenser",
+        "facts": {
+          "entity": "btcf:villager"
+        },
+        "requires": [
+          "btcf:automation/make_companion_cube"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

@@ -1,0 +1,376 @@
+// Don't see a feature you're wanting to use?
+// See our MDKExamples repository for minimal examples for features like JarInJar
+// https://github.com/MinecraftForge/MDKExamples
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'java'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[7.0,8)'
+    id 'net.minecraftforge.renamer' version '1.1.8+' // Required on all versions which use SRG maps at runtime.
+}
+
+version = mod_version
+group = mod_group_id
+base.archivesName = mod_id
+
+// Mojang ships Java 17 to end users in 1.18+, so your mod should target Java 17.
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+println "Java: ${providers.systemProperty('java.version').get()}, " +
+        "JVM: ${providers.systemProperty('java.vm.version').get()} (${providers.systemProperty('java.vendor').get()}), " +
+        "Arch: ${providers.systemProperty('os.arch').get()}"
+
+// Optional real-mod runs (docs/threads/real-mods.md): `-PrealMods=tinkers,create,mekanism,iaf` (or `all`) puts those mods on the dev runtime
+// classpath of runGameTestServer and the other run configs. Off by default, so the normal build and tests never see them. `-PwithIaf` is the old
+// spelling of `-PrealMods=iaf`. tools/run_gametests.sh sets this up (it finds the srg-mcp file for -PsrgMcp). Jars are downloaded from the Modrinth maven
+// into the Gradle cache and are never committed.
+def realMods = ((project.findProperty('realMods') ?: '') as String).split(',').collect { it.trim().toLowerCase() }.findAll { it }.toSet()
+if (project.hasProperty('withIaf')) realMods.add('iaf')
+if (realMods.contains('all')) realMods.addAll(['tinkers', 'create', 'mekanism', 'iaf'])
+
+minecraft {
+    // Declare which mappings to use
+    mappings channel: mapping_channel, version: minecraft_version
+
+    // Access Transformer files may now be automatically detected, or explicitly declared.
+    // Setting the below flag will cause ForgeGradle to look for META-INF/accesstransformer.cfg
+    // Alternatively, provide it a file(<path>) or files(<paths>) for explicitly declared files. If you use any
+    // explicitly declared access transformers, all transformers must be also declared in the mods.toml
+    // accessTransformer = true
+
+    runs {
+        configureEach {
+            workingDir.convention layout.projectDirectory.dir('run')
+
+            //systemProperty 'forge.logging.markers', 'REGISTRIES'
+
+            // Mixin config for the dev runs. In the built jar the manifest attribute MixinConfigs does the same (see jar task).
+            args "-mixin.config=${mod_id}.mixins.json"
+
+            // With a real mod on the runtime classpath (-PrealMods, see below): their mixin refmaps name SRG methods; tell Mixin to remap them to the dev names.
+            if (realMods.size() > 0 && project.hasProperty('srgMcp')) {
+                systemProperty 'mixin.env.remapRefMap', 'true'
+                systemProperty 'mixin.env.refMapRemappingFile', project.property('srgMcp')
+            }
+        }
+
+        register('client') {
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+        }
+
+        register('server') {
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            args '--nogui'
+        }
+
+        register('gameTestServer') {
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+        }
+
+        register('data') {
+            workingDir = layout.projectDirectory.dir('run-data')
+
+            args '--mod', mod_id, '--all', '--output', layout.projectDirectory.dir('src/generated/resources'), '--existing', layout.projectDirectory.dir('src/main/resources')
+        }
+    }
+}
+
+repositories {
+    // LWJGL natives: in the cloud workspace Maven Central answers the pom but 404s lwjgl-*-natives-linux.jar, and Gradle then does not ask
+    // another repo, so the dev runtime classpath failed to resolve (ran 2026-12-25). Mojang's library server has the same files.
+    maven { name = 'MojangLibsLwjgl'; url = 'https://libraries.minecraft.net/'; content { includeGroup 'org.lwjgl' } }
+    mavenCentral()
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    // JEI (optional dependency) comes from the Modrinth maven (maven.blamejared.com is not reachable from the cloud workspace).
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+    // Create (compile only, never bundled): modmaven.dev serves the 1.20.1 builds. The jarjar'd libraries (Ponder, Flywheel,
+    // Registrate) sit inside the "all" jar and are unpacked by the extractCreateLibs task below.
+    exclusiveContent {
+        forRepository { maven { name = 'ModMaven'; url = 'https://modmaven.dev' } }
+        filter { includeGroup 'com.simibubi.create' }
+    }
+}
+
+// Real Create run (-PrealMods=create): Create's own jar-in-jar libraries are SRG named like the jar itself, so they need renaming too. They sit
+// in build/createlibs (extractCreateLibs) and are fed to the renamer through this flat directory.
+repositories {
+    flatDir { name = 'createLibsFlat'; dirs layout.buildDirectory.dir('createlibs') }
+}
+
+configurations {
+    // the raw (SRG named) Create jar, only to read the libraries inside it
+    createRaw { canBeConsumed = false; canBeResolved = true }
+}
+
+// Unpacks Create's jarjar'd libraries (Ponder, Flywheel, Registrate, MixinExtras) for compile only. Their class names are all javac needs.
+tasks.register('extractCreateLibs', Sync) {
+    from(zipTree(configurations.createRaw.singleFile)) { include 'META-INF/jarjar/*.jar'; eachFile { it.path = it.name } }
+    includeEmptyDirs = false
+    into layout.buildDirectory.dir('createlibs')
+    doLast { println 'extractCreateLibs: ' + destinationDir.list().sort().join(', ') }
+}
+
+dependencies {
+    // Minecraft/Forge itself
+    implementation minecraft.dependency("net.minecraftforge:forge:$minecraft_version-$forge_version")
+    // JEI is an OPTIONAL dependency (owner decision, docs/DECISIONS.md). compileOnly: the built jar never bundles it and
+    // mods.toml does not require it. No mod code may touch JEI classes outside one optional plugin class.
+    // The Modrinth jar is SRG-named, so it goes through the renamer. 8v3RFqan = JEI 15.75.0.244 for 1.20.1 Forge.
+    // Only ONE renamer.dependency call: a second call makes a second rename task that compileJava does not depend on.
+    // Not on the dev runtime classpath: JEI 15.75 needs a second mod (mezz_config) and the headless GameTest run failed
+    // without it (ran). To see JEI in a dev client, put the JEI and mezz_config jars into run/mods by hand.
+    compileOnly renamer.dependency('maven.modrinth:jei:8v3RFqan')
+    // Tinkers' Construct and Mantle (owner tech tree, docs/TINKERS_JAVA.md): compileOnly, never bundled, never on the dev runtime
+    // classpath. Every class that names them lives in package btcf.tinkers and loads only behind ModList.isLoaded("tconstruct").
+    // modmaven.dev has no 1.20.1 build of Tinkers, so they come from the Modrinth maven (rxIIYO6c = Tinkers 3.12.1.231, Cg6Uc79H = Mantle 1.11.128).
+    // One renamer.dependency call per jar: the same notation twice makes two rename tasks with one output file (compileJava then fails the implicit-dependency check).
+    def mantleJar = renamer.dependency('maven.modrinth:Cg6Uc79H:1.11.128')
+    def tinkersJar = renamer.dependency('maven.modrinth:rxIIYO6c:3.12.1.231')
+    compileOnly mantleJar
+    compileOnly tinkersJar
+    // Create 6.0.x for 1.20.1, compile only: btcf.create.* is the only code that touches it and loads only behind ModList.isLoaded.
+    createRaw 'maven.modrinth:create:8amzvn9x@jar'
+    compileOnly fileTree(layout.buildDirectory.dir('createlibs')) { include '*.jar'; exclude '*-renamed.jar'; builtBy tasks.named('extractCreateLibs') }
+    def createJar = renamer.dependency('maven.modrinth:create:8amzvn9x')
+    compileOnly createJar
+    // Optional runtime test with Ice and Fire CE (docs/END_FIGHT.md): `GRADLE_EXTRA="-PwithIaf -PsrgMcp=<srg-mcp.srg>" tools/run_gametests.sh`.
+    // Off by default, so the normal build and tests never see it. The jars are SRG-named (their mixins say m_129940_), so they go
+    // through the renamer, and Mixin remaps their refmaps with the srg-mcp file (run config below).
+    // 1.20.1 Forge versions on the Modrinth maven: iceandfire-ce 1.2.7 (er2PNtdp), uranus 2.2.6-bugfix.2 (py0cld87),
+    // jupiter 2.3.7 (m0j5CMqc), cloth-config 11.1.165 (XDxq18VI), architectury 9.2.14 (1MKTLiiG, also nested in uranus).
+    if (realMods.contains('iaf')) {
+        runtimeOnly renamer.dependency('maven.modrinth:iceandfire-ce:er2PNtdp')
+        runtimeOnly renamer.dependency('maven.modrinth:uranus:py0cld87')
+        runtimeOnly renamer.dependency('maven.modrinth:jupiter:m0j5CMqc')
+        runtimeOnly renamer.dependency('maven.modrinth:cloth-config:XDxq18VI')
+        runtimeOnly renamer.dependency('maven.modrinth:architectury-api:1MKTLiiG')
+    }
+    // Tinkers' Construct 3.12.1.231 + Mantle 1.11.128 (no Mixins, so they load once renamed).
+    if (realMods.contains('tinkers')) {
+        runtimeOnly mantleJar
+        runtimeOnly tinkersJar
+    }
+    // Mekanism 10.4.16.80 (Modrinth uxe1WQp4), core module only (Generators, Tools, Additions are not in the pack).
+    if (realMods.contains('mekanism')) {
+        runtimeOnly renamer.dependency('maven.modrinth:mekanism:uxe1WQp4')
+    }
+    // Create 6.0.8 (Modrinth 8amzvn9x, the version the pack uses).
+    if (realMods.contains('create')) {
+        // The renamed Create jar still carries its own jar-in-jar copies of the libraries (SRG named). Forge would load those next to the renamed ones
+        // and refuse to start (two modules export one package), so the jarjar folder is cut out and the four libraries are renamed and added as plain jars.
+        configurations.create('createRenamedOnly') { canBeConsumed = false; canBeResolved = true }
+        dependencies.add('createRenamedOnly', createJar)
+        def stripTask = tasks.register('stripCreateJarJar') {
+            def outFile = layout.buildDirectory.file('realmods/create-6.0.8-nojarjar.jar')
+            def cfg = configurations.named('createRenamedOnly')
+            inputs.files(cfg)
+            outputs.file(outFile)
+            doLast {
+                def target = outFile.get().asFile
+                target.parentFile.mkdirs()
+                def zin = new java.util.zip.ZipFile(cfg.get().singleFile)
+                def zout = new java.util.zip.ZipOutputStream(new FileOutputStream(target))
+                try {
+                    zin.entries().each { e ->
+                        if (e.name.startsWith('META-INF/jarjar')) return
+                        zout.putNextEntry(new java.util.zip.ZipEntry(e.name))
+                        if (!e.isDirectory()) zin.getInputStream(e).withCloseable { zout << it }
+                        zout.closeEntry()
+                    }
+                } finally { zout.close(); zin.close() }
+            }
+        }
+        runtimeOnly files(layout.buildDirectory.file('realmods/create-6.0.8-nojarjar.jar')) { builtBy stripTask }
+        // Create's libraries (Flywheel, Ponder, Registrate, MixinExtras) renamed to dev names; without this Registrate dies with NoSuchFieldError f_256750_.
+        ['createlibs:Registrate-MC1.20:1.3.3', 'createlibs:Ponder-Forge-1.20.1:1.0.91', 'createlibs:flywheel-forge-1.20.1:1.0.5', 'createlibs:mixinextras-forge:0.4.1'].each {
+            runtimeOnly renamer.dependency(it)
+        }
+        tasks.matching { it.name.startsWith('_rename_dep_') }.configureEach { dependsOn tasks.named('extractCreateLibs') }
+    }
+    // Mixin annotation processor: writes btcf.refmap.json (Mojang names to SRG names) so method-target mixins work in the built jar
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+    // Plain JUnit tests for pure logic (no Minecraft classes, so no game bootstrap needed).
+    testImplementation 'com.google.code.gson:gson:2.10.1'
+    testImplementation 'org.ow2.asm:asm-tree:9.9.1' // EventHandlerNameTest reads the compiled classes without loading them
+    testImplementation platform('org.junit:junit-bom:5.10.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        showStandardStreams = false
+    }
+    // A run that executes 0 tests counts as failed (project rule). failOnNoMatchingTests is the
+    // Gradle default; the afterSuite check below also fails an empty suite.
+    afterSuite { desc, result ->
+        if (desc.parent == null) {
+            println "JUnit: ${result.testCount} tests, ${result.successfulTestCount} passed, " +
+                    "${result.failedTestCount} failed, ${result.skippedTestCount} skipped"
+            if (result.testCount == 0) {
+                throw new GradleException('JUnit ran 0 tests. A run with 0 tests counts as failed.')
+            }
+        }
+    }
+}
+
+// This block of code expands all declared replace properties in the specified resource targets.
+// A missing property will result in an error. Properties are expanded using ${} Groovy notation.
+// When "copyIdeResources" is enabled, this will also run before the game launches in IDE environments.
+// See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
+tasks.named('processResources', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+            forge_version: forge_version, forge_version_range: forge_version_range,
+            loader_version_range: loader_version_range,
+            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+            mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.property('replaceProperties', replaceProperties)
+
+    // Modpack tech tree data pack (techtree/, generated by tools/gen_techtree.py). Registered at runtime by TechTreePack.
+    from('techtree/pack/btcf_techtree') {
+        into 'btcf_techtree'
+    }
+    from('techtree/pack/btcf_techtree_tinkers') {
+        into 'btcf_techtree_tinkers'
+    }
+    from('techtree/pack/btcf_techtree_create') {
+        into 'btcf_techtree_create'
+    }
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+}
+
+// Example for how to get properties into the manifest for reading at runtime.
+tasks.named('jar', Jar) {
+    manifest {
+        attributes([
+                'MixinConfigs'            : "${mod_id}.mixins.json",
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : '1', // We are version 1 of ourselves
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors
+        ])
+    }
+    // This artifact will not be renamed. While this will not launch in production
+    // the artifact may be helpful for other developers if your mod is used as a library.
+    // By assigning this archive classifier, jar file name will end in '-unobfuscated'
+    // e.g. 'examplemod-1.0-unobfuscated.jar'
+    archiveClassifier = 'unobfuscated'
+}
+
+// Set the default mappings file to our default minecraft dependency
+// This must be done after `minecraft.dependency('coords')` has been done so that gradle knows what dependency we want
+// This mapping will be used by default for all renamer tasks, including deobfuscating dependencies
+// You can still override each specific task, this is just to save repeating yourself in your buildscript.
+renamer.mappings.from minecraft.dependency.toSrgFile
+
+// If you are choosing to use mixins, you must give Renamer the additional information for it to handle the refmaps.
+renamer.enableMixinRefmaps {
+    config "${mod_id}.mixins.json"
+    source(sourceSets.main, mod_id)
+    jar(tasks.named('jar', Jar))
+}
+
+// Creates a task named 'renameJar'
+renamer.classes(tasks.named('jar', Jar)) {
+    // This artifact will be remapped according to the provided mappings file
+    // Setting the classifier to '' will attach no extra details to the file name.
+    // e.g. 'examplemod-1.0.jar'
+    archiveClassifier = ''
+    // Unless set globally like above, You need to point to the mappings you wish to apply, typically this is
+    // the Mapped names to SRG for older versions.
+    // ForgeGradle/Mavenizer generate these files for the dependencies you declare. So you can use the helper.
+    // Or you can specify the file or dependency if you host them yourself.
+    // map.from minecraft.dependency.toSrgFile
+
+    // The mixin AP does not include all annotated entries, instead containing some in the augmented mappings.
+    // So, if you are using mixins or have dependencies which use them, uncomment the below line to tell renamer
+    // that the generated mappings are available. See the MDKExample for more details.
+    mappings renamer.mixin.generatedMappings
+}
+
+// Production check for mixins: the renamed jar (the one players get) must carry the manifest entry, the mixin config,
+// every mixin class it lists and a refmap whose entries are SRG names. The canary mixin (SmeltingRecipeCanaryMixin) is a
+// method-target mixin, so a missing or wrong refmap fails here instead of at game start. Runs as part of `check`/`build`.
+tasks.register('verifyMixinJar') {
+    group = 'verification'
+    description = 'Checks the production jar for mixin config, mixin classes and an SRG refmap'
+    def jarFile = tasks.named('renameJar', net.minecraftforge.renamer.gradle.RenameJar).flatMap { it.output }
+    def modId = mod_id
+    inputs.file(jarFile)
+    doLast {
+        def fail = { String why -> throw new GradleException('verifyMixinJar: ' + why) }
+        def zip = new java.util.zip.ZipFile(jarFile.get().asFile)
+        try {
+            def text = { String n ->
+                def e = zip.getEntry(n)
+                e == null ? null : zip.getInputStream(e).getText('UTF-8')
+            }
+            def manifest = text('META-INF/MANIFEST.MF') ?: fail('no manifest')
+            if (!manifest.contains("MixinConfigs: ${modId}.mixins.json")) fail('manifest has no MixinConfigs attribute')
+            def cfgText = text("${modId}.mixins.json") ?: fail("jar has no ${modId}.mixins.json")
+            def cfg = new groovy.json.JsonSlurper().parseText(cfgText)
+            def classes = (cfg.mixins ?: []) + (cfg.client ?: []) + (cfg.server ?: [])
+            if (classes.isEmpty()) fail('mixin config lists no mixin classes')
+            classes.each { c ->
+                def path = cfg.package.replace('.', '/') + '/' + c + '.class'
+                if (zip.getEntry(path) == null) fail("mixin class ${c} is listed but not in the jar (${path})")
+            }
+            if (!cfg.refmap) fail('mixin config names no refmap')
+            def refText = text(cfg.refmap) ?: fail("refmap ${cfg.refmap} is not in the jar (renamer or processor did not write it)")
+            def ref = new groovy.json.JsonSlurper().parseText(refText)
+            def count = 0
+            ref.mappings.each { cls, members ->
+                members.each { name, target ->
+                    count++
+                    // a mixin that names its target class as a string: class names are the same in SRG, nothing to move
+                    if (name ==~ /net\.minecraft\.[\w.$]+/ && target == name.replace('.', '/')) return
+                    // a method or field entry must have been moved to SRG names (m_123_ / f_123_); constructors need none
+                    if (!(target ==~ /(?s).*\b[mf]_\d+_.*/)) fail("refmap entry ${cls} ${name} -> ${target} is not an SRG name")
+                }
+            }
+            if (count == 0) fail('refmap has no entries: the canary mixin did not register')
+            if (!(refText.contains('SmeltingRecipeCanaryMixin'))) fail('canary mixin is missing from the refmap')
+            println "verifyMixinJar: ${classes.size()} mixin classes, ${count} refmap entries, all SRG (ran)"
+        } finally {
+            zip.close()
+        }
+    }
+}
+tasks.named('check') { dependsOn tasks.named('verifyMixinJar') }
+
+// Example configuration to allow publishing using the maven-publish plugin
+// We recommend publishing all of your artifacts to publicly accessible maven so that others can easily consume them as dependencies
+publishing {
+    repositories {
+        // Publishing to a local folder makes it easy to see exactly what you would publish to a real server
+        maven { url = layout.projectDirectory.dir('repo').asFile.toURI() }
+    }
+
+    publications.register('mavenJava', MavenPublication) {
+        from components.java // Publish the normal jar
+        artifact renameJar // Publish the renamed jar in addition
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+// IntelliJ no longer downloads javadocs and sources by default, this tells Gradle to force IntelliJ to do it.
+idea.module { downloadJavadoc = downloadSources = true }

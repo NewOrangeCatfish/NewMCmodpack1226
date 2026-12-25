@@ -1,0 +1,3233 @@
+{
+ "generated_by": "tools/gen_registry.py",
+ "source": "data/blocks.json, data/items.json",
+ "evidence": "(read) generated from our extracted data",
+ "count": 236,
+ "items": [
+  {
+   "name": "cement_bucket",
+   "bw": "cementBucket",
+   "id16": 222,
+   "display": "Cement Bucket",
+   "tab": "misc",
+   "stack": 1,
+   "kind": "item",
+   "todo": [],
+   "texture": "cement_bucket"
+  },
+  {
+   "name": "raw_wolf_chop",
+   "bw": "rawWolfChop",
+   "id16": 223,
+   "display": "Raw Wolfchop",
+   "tab": null,
+   "food": {
+    "nutrition": 4,
+    "saturation": 0.25,
+    "meat": false,
+    "always_edible": false,
+    "effects": [
+     {
+      "effect": "HUNGER",
+      "ticks": 1200,
+      "amplifier": 0,
+      "chance": 0.5
+     }
+    ],
+    "poisoning_todo": true
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "raw_wolfchop"
+  },
+  {
+   "name": "cooked_wolf_chop",
+   "bw": "cookedWolfChop",
+   "id16": 224,
+   "display": "Cooked Wolfchop",
+   "tab": null,
+   "food": {
+    "nutrition": 5,
+    "saturation": 0.25,
+    "meat": false,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "cooked_wolfchop"
+  },
+  {
+   "name": "nethercoal",
+   "bw": "nethercoal",
+   "id16": 225,
+   "display": "Nethercoal",
+   "tab": "materials",
+   "burn": 3200,
+   "kind": "item",
+   "todo": [],
+   "texture": "nethercoal"
+  },
+  {
+   "name": "hemp_seeds",
+   "bw": "hempSeeds",
+   "id16": 226,
+   "display": "Hemp Seeds",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "hemp_seeds"
+  },
+  {
+   "name": "hemp",
+   "bw": "hemp",
+   "id16": 227,
+   "display": "Hemp",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "hemp"
+  },
+  {
+   "name": "flour",
+   "bw": "flour",
+   "id16": 229,
+   "display": "Flour",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "flour"
+  },
+  {
+   "name": "scoured_leather",
+   "bw": "scouredLeather",
+   "id16": 231,
+   "display": "Scoured Leather",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "scoured_leather"
+  },
+  {
+   "name": "donut",
+   "bw": "donut",
+   "id16": 232,
+   "display": "Donut",
+   "tab": null,
+   "food": {
+    "nutrition": 1,
+    "saturation": 0.5,
+    "meat": false,
+    "always_edible": true,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "donut"
+  },
+  {
+   "name": "legacy_slats",
+   "bw": "legacySlats",
+   "id16": 234,
+   "display": "Old Slats",
+   "tab": null,
+   "kind": "item",
+   "todo": [],
+   "texture": "slats"
+  },
+  {
+   "name": "dung",
+   "bw": "dung",
+   "id16": 235,
+   "display": "Dung",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "dung"
+  },
+  {
+   "name": "fabric",
+   "bw": "fabric",
+   "id16": 239,
+   "display": "Fabric",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "fabric"
+  },
+  {
+   "name": "legacy_grate",
+   "bw": "legacyGrate",
+   "id16": 240,
+   "display": "Old Grate",
+   "tab": null,
+   "kind": "item",
+   "todo": [],
+   "texture": "grate"
+  },
+  {
+   "name": "legacy_wicker_pane",
+   "bw": "legacyWickerPane",
+   "id16": 241,
+   "display": "Old Wicker Pane",
+   "tab": null,
+   "kind": "item",
+   "todo": [],
+   "texture": "wicker_pane"
+  },
+  {
+   "name": "tanned_leather",
+   "bw": "tannedLeather",
+   "id16": 242,
+   "display": "Tanned Leather",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "tanned_leather"
+  },
+  {
+   "name": "leather_strap",
+   "bw": "leatherStrap",
+   "id16": 243,
+   "display": "Strap",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "strap"
+  },
+  {
+   "name": "belt",
+   "bw": "belt",
+   "id16": 244,
+   "display": "Belt",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "belt"
+  },
+  {
+   "name": "foul_food",
+   "bw": "foulFood",
+   "id16": 245,
+   "display": "Foul Food",
+   "tab": null,
+   "food": {
+    "nutrition": 1,
+    "saturation": 0.0,
+    "meat": false,
+    "always_edible": false,
+    "effects": [
+     {
+      "effect": "HUNGER",
+      "ticks": 1200,
+      "amplifier": 0,
+      "chance": 0.8
+     }
+    ]
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "foul_food"
+  },
+  {
+   "name": "wooden_blade",
+   "bw": "woodenBlade",
+   "id16": 246,
+   "display": "Wood Blade",
+   "tab": "materials",
+   "stack": 1,
+   "kind": "item",
+   "todo": [],
+   "texture": "wood_blade"
+  },
+  {
+   "name": "glue",
+   "bw": "glue",
+   "id16": 247,
+   "display": "Glue",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "glue"
+  },
+  {
+   "name": "tallow",
+   "bw": "tallow",
+   "id16": 248,
+   "display": "Tallow",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "tallow"
+  },
+  {
+   "name": "haft",
+   "bw": "haft",
+   "id16": 249,
+   "display": "Haft",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "haft"
+  },
+  {
+   "name": "soulforged_steel_ingot",
+   "bw": "soulforgedSteelIngot",
+   "id16": 250,
+   "display": "Soulforged Steel Ingot",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "minecraft:item/netherite_ingot"
+  },
+  {
+   "name": "steel_pickaxe",
+   "bw": "steelPickaxe",
+   "id16": 251,
+   "display": "Refined Pickaxe",
+   "tab": "tools",
+   "stack": 1,
+   "durability": 2250,
+   "tool": {
+    "class": "pickaxe",
+    "material": "soulforged_steel",
+    "damage": 5.0,
+    "efficiency": 12.0
+   },
+   "kind": "tool",
+   "todo": [],
+   "texture": "minecraft:item/netherite_pickaxe"
+  },
+  {
+   "name": "steel_shovel",
+   "bw": "steelShovel",
+   "id16": 252,
+   "display": "Refined Shovel",
+   "tab": "tools",
+   "stack": 1,
+   "durability": 2250,
+   "tool": {
+    "class": "shovel",
+    "material": "soulforged_steel",
+    "damage": 4.0,
+    "efficiency": 12.0
+   },
+   "kind": "tool",
+   "todo": [],
+   "texture": "minecraft:item/netherite_shovel"
+  },
+  {
+   "name": "steel_hoe",
+   "bw": "steelHoe",
+   "id16": 253,
+   "display": "Refined Hoe",
+   "tab": "tools",
+   "stack": 1,
+   "durability": 2250,
+   "tool": {
+    "class": "hoe",
+    "material": "soulforged_steel",
+    "damage": 4.0,
+    "efficiency": 12.0
+   },
+   "kind": "tool",
+   "todo": [],
+   "texture": "minecraft:item/netherite_hoe"
+  },
+  {
+   "name": "battleaxe",
+   "bw": "battleaxe",
+   "id16": 254,
+   "display": "Battle Axe",
+   "tab": "tools",
+   "stack": 1,
+   "durability": 2250,
+   "tool": {
+    "class": "axe",
+    "material": "soulforged_steel",
+    "damage": 7.0,
+    "efficiency": 12.0
+   },
+   "kind": "tool",
+   "todo": [],
+   "texture": "battleaxe"
+  },
+  {
+   "name": "steel_sword",
+   "bw": "steelSword",
+   "id16": 255,
+   "display": "Refined Sword",
+   "tab": null,
+   "durability": 2250,
+   "tool": {
+    "class": "sword",
+    "material": "soulforged_steel",
+    "damage": 8.0,
+    "efficiency": 12.0
+   },
+   "kind": "tool",
+   "todo": [],
+   "texture": "minecraft:item/netherite_sword"
+  },
+  {
+   "name": "ground_netherrack",
+   "bw": "groundNetherrack",
+   "id16": 256,
+   "display": "Ground Netherrack",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "ground_netherrack"
+  },
+  {
+   "name": "hellfire_dust",
+   "bw": "hellfireDust",
+   "id16": 257,
+   "display": "Hellfire Dust",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "hellfire_dust"
+  },
+  {
+   "name": "concentrated_hellfire",
+   "bw": "concentratedHellfire",
+   "id16": 258,
+   "display": "Concentrated Hellfire",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "concentrated_hellfire"
+  },
+  {
+   "name": "steel_armor_plate",
+   "bw": "steelArmorPlate",
+   "id16": 259,
+   "display": "Steel Armor Plate",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "steel_armor_plate"
+  },
+  {
+   "name": "plate_helmet",
+   "bw": "plateHelmet",
+   "id16": 260,
+   "display": "Plate Helm",
+   "tab": null,
+   "stack": 1,
+   "durability": 576,
+   "armor": {
+    "family": "plate",
+    "slot": "helmet",
+    "points": 3,
+    "weight": 10,
+    "knockback_resistance": 0.1,
+    "enchantability": 10,
+    "durability": 576
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "minecraft:item/netherite_helmet"
+  },
+  {
+   "name": "plate_breastplate",
+   "bw": "plateBreastplate",
+   "id16": 261,
+   "display": "Breastplate",
+   "tab": null,
+   "stack": 1,
+   "durability": 576,
+   "armor": {
+    "family": "plate",
+    "slot": "chestplate",
+    "points": 8,
+    "weight": 14,
+    "knockback_resistance": 0.1,
+    "enchantability": 10,
+    "durability": 576
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "minecraft:item/netherite_chestplate"
+  },
+  {
+   "name": "plate_leggings",
+   "bw": "plateLeggings",
+   "id16": 262,
+   "display": "Plate Leggings",
+   "tab": null,
+   "stack": 1,
+   "durability": 576,
+   "armor": {
+    "family": "plate",
+    "slot": "leggings",
+    "points": 6,
+    "weight": 12,
+    "knockback_resistance": 0.1,
+    "enchantability": 10,
+    "durability": 576
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "minecraft:item/netherite_leggings"
+  },
+  {
+   "name": "plate_boots",
+   "bw": "plateBoots",
+   "id16": 263,
+   "display": "Plate Boots",
+   "tab": null,
+   "stack": 1,
+   "durability": 576,
+   "armor": {
+    "family": "plate",
+    "slot": "boots",
+    "points": 3,
+    "weight": 8,
+    "knockback_resistance": 0.1,
+    "enchantability": 10,
+    "durability": 576
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "minecraft:item/netherite_boots"
+  },
+  {
+   "name": "composite_bow",
+   "bw": "compositeBow",
+   "id16": 264,
+   "display": "Composite Bow",
+   "tab": null,
+   "kind": "bow",
+   "todo": [],
+   "texture": "composite_bow_standby"
+  },
+  {
+   "name": "broadhead_arrow_head",
+   "bw": "broadheadArrowHead",
+   "id16": 265,
+   "display": "Broadhead",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "broadhead"
+  },
+  {
+   "name": "broadhead_arrow",
+   "bw": "broadheadArrow",
+   "id16": 266,
+   "display": "Broadhead Arrow",
+   "tab": "combat",
+   "burn": 0,
+   "kind": "arrow",
+   "todo": [],
+   "texture": "broadhead_arrow"
+  },
+  {
+   "name": "coal_dust",
+   "bw": "coalDust",
+   "id16": 267,
+   "display": "Pile of Coal Dust",
+   "tab": "materials",
+   "burn": 800,
+   "kind": "item",
+   "todo": [],
+   "texture": "coal_dust"
+  },
+  {
+   "name": "padding",
+   "bw": "padding",
+   "id16": 268,
+   "display": "Padding",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "padding"
+  },
+  {
+   "name": "filament",
+   "bw": "filament",
+   "id16": 269,
+   "display": "Filament",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "filament"
+  },
+  {
+   "name": "redstone_eye",
+   "bw": "redstoneEye",
+   "id16": 270,
+   "display": "Redstone Eye",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "redstone_eye"
+  },
+  {
+   "name": "urn",
+   "bw": "urn",
+   "id16": 271,
+   "display": "Urn",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "urn"
+  },
+  {
+   "name": "soul_urn",
+   "bw": "soulUrn",
+   "id16": 272,
+   "display": "Soul Urn",
+   "tab": "materials",
+   "stack": 16,
+   "kind": "item",
+   "todo": [],
+   "texture": "soul_urn"
+  },
+  {
+   "name": "hard_boiled_egg",
+   "bw": "hardBoiledEgg",
+   "id16": 273,
+   "display": "Poached Egg",
+   "tab": null,
+   "food": {
+    "nutrition": 3,
+    "saturation": 0.25,
+    "meat": false,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "poached_egg"
+  },
+  {
+   "name": "potash",
+   "bw": "potash",
+   "id16": 274,
+   "display": "Potash",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "potash"
+  },
+  {
+   "name": "soap",
+   "bw": "soap",
+   "id16": 275,
+   "display": "Soap",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "soap"
+  },
+  {
+   "name": "gimp_helmet",
+   "bw": "gimpHelmet",
+   "id16": 277,
+   "display": "Gimp Mask",
+   "tab": null,
+   "stack": 1,
+   "durability": 320,
+   "armor": {
+    "family": "gimp",
+    "slot": "helmet",
+    "points": 1,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 320
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "gimp_helmet"
+  },
+  {
+   "name": "gimp_chest",
+   "bw": "gimpChest",
+   "id16": 278,
+   "display": "Leather Vest",
+   "tab": null,
+   "stack": 1,
+   "durability": 320,
+   "armor": {
+    "family": "gimp",
+    "slot": "chestplate",
+    "points": 3,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 320
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "gimp_chestplate"
+  },
+  {
+   "name": "gimp_leggings",
+   "bw": "gimpLeggings",
+   "id16": 279,
+   "display": "Chaps",
+   "tab": null,
+   "stack": 1,
+   "durability": 320,
+   "armor": {
+    "family": "gimp",
+    "slot": "leggings",
+    "points": 2,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 320
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "gimp_leggings"
+  },
+  {
+   "name": "gimp_boots",
+   "bw": "gimpBoots",
+   "id16": 280,
+   "display": "Biker Boots",
+   "tab": null,
+   "stack": 1,
+   "durability": 320,
+   "armor": {
+    "family": "gimp",
+    "slot": "boots",
+    "points": 1,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 320
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "gimp_boots"
+  },
+  {
+   "name": "dynamite",
+   "bw": "dynamite",
+   "id16": 281,
+   "display": "Dynamite",
+   "tab": "combat",
+   "kind": "item",
+   "todo": [],
+   "texture": "dynamite"
+  },
+  {
+   "name": "breeding_harness",
+   "bw": "breedingHarness",
+   "id16": 282,
+   "display": "Breeding Harness",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "breeding_harness"
+  },
+  {
+   "name": "soul_dust",
+   "bw": "soulDust",
+   "id16": 283,
+   "display": "Soul Dust",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "texture": "soul_dust"
+  },
+  {
+   "name": "mattock",
+   "bw": "mattock",
+   "id16": 284,
+   "display": "Mattock",
+   "tab": "tools",
+   "stack": 1,
+   "durability": 2250,
+   "tool": {
+    "class": "pickaxe",
+    "material": "soulforged_steel",
+    "damage": 5.0,
+    "efficiency": 12.0
+   },
+   "kind": "tool",
+   "todo": [],
+   "texture": "mattock"
+  },
+  {
+   "name": "steel_axe",
+   "bw": "steelAxe",
+   "id16": 285,
+   "display": "Refined Axe",
+   "tab": "tools",
+   "stack": 1,
+   "durability": 2250,
+   "tool": {
+    "class": "axe",
+    "material": "soulforged_steel",
+    "damage": 6.0,
+    "efficiency": 12.0
+   },
+   "kind": "tool",
+   "todo": [],
+   "texture": "minecraft:item/netherite_axe"
+  },
+  {
+   "name": "nether_sludge",
+   "bw": "netherSludge",
+   "id16": 286,
+   "display": "Nether Sludge",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "nether_sludge"
+  },
+  {
+   "name": "nether_brick",
+   "bw": "netherBrick",
+   "id16": 287,
+   "display": "Nether Brick",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "minecraft:item/nether_brick"
+  },
+  {
+   "name": "tuning_fork",
+   "bw": "tuningFork",
+   "id16": 22222,
+   "display": "Tuning Fork",
+   "tab": "misc",
+   "kind": "item",
+   "todo": [],
+   "texture": "tuning_fork"
+  },
+  {
+   "name": "arcane_scroll",
+   "bw": "arcaneScroll",
+   "id16": 22223,
+   "display": "Arcane Scroll",
+   "tab": null,
+   "kind": "item",
+   "todo": [],
+   "texture": "arcane_scroll"
+  },
+  {
+   "name": "legacy_candle",
+   "bw": "legacyCandle",
+   "id16": 22224,
+   "display": "Candle",
+   "tab": null,
+   "kind": "item",
+   "todo": [],
+   "texture": "legacy_candle"
+  },
+  {
+   "name": "nether_groth_spores",
+   "bw": "netherGrothSpores",
+   "id16": 22225,
+   "display": "Nether Groth Spores",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "nether_groth_spores"
+  },
+  {
+   "name": "mould",
+   "bw": "mould",
+   "id16": 22226,
+   "display": "Mould",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "mould"
+  },
+  {
+   "name": "canvas",
+   "bw": "canvas",
+   "id16": 22227,
+   "display": "Canvas",
+   "tab": "decoration",
+   "kind": "item",
+   "todo": [],
+   "texture": "canvas"
+  },
+  {
+   "name": "kibble",
+   "bw": "kibble",
+   "id16": 22228,
+   "display": "Kibble",
+   "tab": null,
+   "food": {
+    "nutrition": 3,
+    "saturation": 0.0,
+    "meat": true,
+    "always_edible": false,
+    "effects": [
+     {
+      "effect": "HUNGER",
+      "ticks": 1200,
+      "amplifier": 0,
+      "chance": 0.5
+     }
+    ],
+    "poisoning_todo": true
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "kibble"
+  },
+  {
+   "name": "raw_egg",
+   "bw": "rawEgg",
+   "id16": 22229,
+   "display": "Raw Egg",
+   "tab": null,
+   "food": {
+    "nutrition": 2,
+    "saturation": 0.25,
+    "meat": false,
+    "always_edible": false,
+    "effects": [
+     {
+      "effect": "HUNGER",
+      "ticks": 1200,
+      "amplifier": 0,
+      "chance": 0.5
+     }
+    ],
+    "poisoning_todo": true
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "raw_egg"
+  },
+  {
+   "name": "fried_egg",
+   "bw": "friedEgg",
+   "id16": 22230,
+   "display": "Fried Egg",
+   "tab": null,
+   "food": {
+    "nutrition": 3,
+    "saturation": 0.25,
+    "meat": false,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "fried_egg"
+  },
+  {
+   "name": "screw",
+   "bw": "screw",
+   "id16": 22231,
+   "display": "Screw",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "screw"
+  },
+  {
+   "name": "rotten_arrow",
+   "bw": "rottenArrow",
+   "id16": 22232,
+   "display": "Rotted Arrow",
+   "tab": "combat",
+   "burn": 50,
+   "kind": "arrow",
+   "todo": [],
+   "texture": "rotten_arrow"
+  },
+  {
+   "name": "ocular_of_ender",
+   "bw": "ocularOfEnder",
+   "id16": 22233,
+   "display": "Ocular of Ender",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "ocular_of_ender"
+  },
+  {
+   "name": "ender_spectacles",
+   "bw": "enderSpectacles",
+   "id16": 22234,
+   "display": "Ender Spectacles",
+   "tab": "combat",
+   "stack": 1,
+   "durability": 12,
+   "armor": {
+    "family": "special",
+    "slot": "helmet",
+    "points": 0,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 10,
+    "durability": 12
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "ender_spectacles"
+  },
+  {
+   "name": "stake",
+   "bw": "stake",
+   "id16": 22235,
+   "display": "Stake",
+   "tab": "tools",
+   "block": "stake_block",
+   "kind": "block_item",
+   "todo": [],
+   "texture": "stake"
+  },
+  {
+   "name": "brimstone",
+   "bw": "brimstone",
+   "id16": 22236,
+   "display": "Brimstone",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "brimstone"
+  },
+  {
+   "name": "nitre",
+   "bw": "nitre",
+   "id16": 22237,
+   "display": "Nitre",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "nitre"
+  },
+  {
+   "name": "element",
+   "bw": "element",
+   "id16": 22238,
+   "display": "Element",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "element"
+  },
+  {
+   "name": "fuse",
+   "bw": "fuse",
+   "id16": 22239,
+   "display": "Fuse",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "fuse"
+  },
+  {
+   "name": "blasting_oil",
+   "bw": "blastingOil",
+   "id16": 22240,
+   "display": "Blasting Oil",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "blasting_oil"
+  },
+  {
+   "name": "boiled_potato",
+   "bw": "boiledPotato",
+   "id16": 22242,
+   "display": "Boiled Potato",
+   "tab": null,
+   "food": {
+    "nutrition": 2,
+    "saturation": 0.0,
+    "meat": false,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "boiled_potato"
+  },
+  {
+   "name": "raw_mutton",
+   "bw": "rawMutton",
+   "id16": 22243,
+   "display": "Raw Mutton",
+   "tab": null,
+   "food": {
+    "nutrition": 3,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": [
+     {
+      "effect": "HUNGER",
+      "ticks": 1200,
+      "amplifier": 0,
+      "chance": 0.5
+     }
+    ],
+    "poisoning_todo": true
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "minecraft:item/mutton"
+  },
+  {
+   "name": "cooked_mutton",
+   "bw": "cookedMutton",
+   "id16": 22244,
+   "display": "Cooked Mutton",
+   "tab": null,
+   "food": {
+    "nutrition": 4,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "minecraft:item/cooked_mutton"
+  },
+  {
+   "name": "witch_wart",
+   "bw": "witchWart",
+   "id16": 22245,
+   "display": "Witch Wart",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "witch_wart"
+  },
+  {
+   "name": "cooked_carrot",
+   "bw": "cookedCarrot",
+   "id16": 22246,
+   "display": "Cooked Carrot",
+   "tab": null,
+   "food": {
+    "nutrition": 2,
+    "saturation": 0.0,
+    "meat": false,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "cooked_carrot"
+  },
+  {
+   "name": "tasty_sandwich",
+   "bw": "tastySandwich",
+   "id16": 22247,
+   "display": "Tasty Sandwich",
+   "tab": null,
+   "food": {
+    "nutrition": 6,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "tasty_sandwich"
+  },
+  {
+   "name": "steak_and_potatoes",
+   "bw": "steakAndPotatoes",
+   "id16": 22248,
+   "display": "Steak and Potatoes",
+   "tab": null,
+   "food": {
+    "nutrition": 6,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "steak_and_potatoes"
+  },
+  {
+   "name": "ham_and_eggs",
+   "bw": "hamAndEggs",
+   "id16": 22249,
+   "display": "Ham and Eggs",
+   "tab": null,
+   "food": {
+    "nutrition": 6,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "ham_and_eggs"
+  },
+  {
+   "name": "steak_dinner",
+   "bw": "steakDinner",
+   "id16": 22250,
+   "display": "Steak Dinner",
+   "tab": null,
+   "food": {
+    "nutrition": 8,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "steak_dinner"
+  },
+  {
+   "name": "pork_dinner",
+   "bw": "porkDinner",
+   "id16": 22251,
+   "display": "Pork Dinner",
+   "tab": null,
+   "food": {
+    "nutrition": 8,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "pork_dinner"
+  },
+  {
+   "name": "wolf_dinner",
+   "bw": "wolfDinner",
+   "id16": 22252,
+   "display": "Wolf Dinner",
+   "tab": null,
+   "food": {
+    "nutrition": 8,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "wolf_dinner"
+  },
+  {
+   "name": "raw_kebab",
+   "bw": "rawKebab",
+   "id16": 22253,
+   "display": "Raw Kebab",
+   "tab": null,
+   "food": {
+    "nutrition": 6,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": [
+     {
+      "effect": "HUNGER",
+      "ticks": 1200,
+      "amplifier": 0,
+      "chance": 0.5
+     }
+    ],
+    "poisoning_todo": true
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "raw_kebab"
+  },
+  {
+   "name": "cooked_kebab",
+   "bw": "cookedKebab",
+   "id16": 22254,
+   "display": "Cooked Kebab",
+   "tab": null,
+   "food": {
+    "nutrition": 8,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "cooked_kebab"
+  },
+  {
+   "name": "chicken_soup",
+   "bw": "chickenSoup",
+   "id16": 22255,
+   "display": "Chicken Soup",
+   "tab": null,
+   "food": {
+    "nutrition": 8,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": [],
+    "remainder": "BOWL"
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "chicken_soup"
+  },
+  {
+   "name": "chowder",
+   "bw": "chowder",
+   "id16": 22256,
+   "display": "Chowder",
+   "tab": null,
+   "food": {
+    "nutrition": 4,
+    "saturation": 0.25,
+    "meat": false,
+    "always_edible": false,
+    "effects": [],
+    "remainder": "BOWL"
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "chowder"
+  },
+  {
+   "name": "hearty_stew",
+   "bw": "heartyStew",
+   "id16": 22257,
+   "display": "Hearty Stew",
+   "tab": null,
+   "food": {
+    "nutrition": 10,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": [],
+    "remainder": "BOWL"
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "hearty_stew"
+  },
+  {
+   "name": "red_mushroom",
+   "bw": "redMushroom",
+   "id16": 22258,
+   "display": "Mushroom",
+   "tab": null,
+   "food": {
+    "nutrition": 1,
+    "saturation": 0.0,
+    "meat": false,
+    "always_edible": false,
+    "effects": [
+     {
+      "effect": "POISON",
+      "ticks": 100,
+      "amplifier": 0,
+      "chance": 1.0
+     }
+    ]
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "minecraft:block/red_mushroom"
+  },
+  {
+   "name": "brown_mushroom",
+   "bw": "brownMushroom",
+   "id16": 22259,
+   "display": "Mushroom",
+   "tab": null,
+   "food": {
+    "nutrition": 1,
+    "saturation": 0.0,
+    "meat": false,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "minecraft:block/brown_mushroom"
+  },
+  {
+   "name": "iron_nugget",
+   "bw": "ironNugget",
+   "id16": 22260,
+   "display": "Iron Nugget",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "iron_nugget"
+  },
+  {
+   "name": "mail",
+   "bw": "mail",
+   "id16": 22261,
+   "display": "Mail",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "mail"
+  },
+  {
+   "name": "raw_mystery_meat",
+   "bw": "rawMysteryMeat",
+   "id16": 22262,
+   "display": "Raw Mystery Meat",
+   "tab": null,
+   "food": {
+    "nutrition": 4,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": [
+     {
+      "effect": "HUNGER",
+      "ticks": 1200,
+      "amplifier": 0,
+      "chance": 0.5
+     }
+    ],
+    "poisoning_todo": true
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "raw_mystery_meat"
+  },
+  {
+   "name": "cooked_mystery_meat",
+   "bw": "cookedMysteryMeat",
+   "id16": 22263,
+   "display": "Cooked Mystery Meat",
+   "tab": null,
+   "food": {
+    "nutrition": 5,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "cooked_mystery_meat"
+  },
+  {
+   "name": "raw_cheval",
+   "bw": "rawCheval",
+   "id16": 22353,
+   "display": "Raw Cheval",
+   "tab": null,
+   "food": {
+    "nutrition": 4,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": [
+     {
+      "effect": "HUNGER",
+      "ticks": 1200,
+      "amplifier": 0,
+      "chance": 0.5
+     }
+    ],
+    "poisoning_todo": true
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "raw_cheval"
+  },
+  {
+   "name": "cooked_cheval",
+   "bw": "cookedCheval",
+   "id16": 22354,
+   "display": "Cooked Cheval",
+   "tab": null,
+   "food": {
+    "nutrition": 5,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "cooked_cheval"
+  },
+  {
+   "name": "raw_mushroom_omelet",
+   "bw": "rawMushroomOmelet",
+   "id16": 22264,
+   "display": "Raw Mushroom Omelet",
+   "tab": null,
+   "food": {
+    "nutrition": 3,
+    "saturation": 0.25,
+    "meat": false,
+    "always_edible": false,
+    "effects": [
+     {
+      "effect": "HUNGER",
+      "ticks": 1200,
+      "amplifier": 0,
+      "chance": 0.5
+     }
+    ],
+    "poisoning_todo": true
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "raw_mushroom_omelet"
+  },
+  {
+   "name": "cooked_mushroom_omelet",
+   "bw": "cookedMushroomOmelet",
+   "id16": 22265,
+   "display": "Cooked Mushroom Omelet",
+   "tab": null,
+   "food": {
+    "nutrition": 4,
+    "saturation": 0.25,
+    "meat": false,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "cooked_mushroom_omelet"
+  },
+  {
+   "name": "raw_scrambled_eggs",
+   "bw": "rawScrambledEggs",
+   "id16": 22266,
+   "display": "Raw Scrambled Egg",
+   "tab": null,
+   "food": {
+    "nutrition": 3,
+    "saturation": 0.25,
+    "meat": false,
+    "always_edible": false,
+    "effects": [
+     {
+      "effect": "HUNGER",
+      "ticks": 1200,
+      "amplifier": 0,
+      "chance": 0.5
+     }
+    ],
+    "poisoning_todo": true
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "raw_scrambled_eggs"
+  },
+  {
+   "name": "cooked_scrambled_eggs",
+   "bw": "cookedScrambledEggs",
+   "id16": 22267,
+   "display": "Cooked Scrambled Egg",
+   "tab": null,
+   "food": {
+    "nutrition": 4,
+    "saturation": 0.25,
+    "meat": false,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "cooked_scrambled_eggs"
+  },
+  {
+   "name": "creeper_oysters",
+   "bw": "creeperOysters",
+   "id16": 22268,
+   "display": "Creeper Oysters",
+   "tab": null,
+   "food": {
+    "nutrition": 2,
+    "saturation": 0.8,
+    "meat": false,
+    "always_edible": false,
+    "effects": [
+     {
+      "effect": "POISON",
+      "ticks": 100,
+      "amplifier": 0,
+      "chance": 1.0
+     }
+    ]
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "creeper_oysters"
+  },
+  {
+   "name": "wool_helmet",
+   "bw": "woolHelmet",
+   "id16": 22269,
+   "display": "Tuque",
+   "tab": null,
+   "stack": 1,
+   "durability": 40,
+   "burn": 50,
+   "armor": {
+    "family": "wool",
+    "slot": "helmet",
+    "points": 1,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 40
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "wool_helmet"
+  },
+  {
+   "name": "wool_chest",
+   "bw": "woolChest",
+   "id16": 22270,
+   "display": "Wool Jacket",
+   "tab": null,
+   "stack": 1,
+   "durability": 40,
+   "burn": 100,
+   "armor": {
+    "family": "wool",
+    "slot": "chestplate",
+    "points": 1,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 40
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "wool_chestplate"
+  },
+  {
+   "name": "wool_leggings",
+   "bw": "woolLeggings",
+   "id16": 22271,
+   "display": "Wool Britches",
+   "tab": null,
+   "stack": 1,
+   "durability": 40,
+   "burn": 75,
+   "armor": {
+    "family": "wool",
+    "slot": "leggings",
+    "points": 1,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 40
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "wool_leggings"
+  },
+  {
+   "name": "wool_boots",
+   "bw": "woolBoots",
+   "id16": 22272,
+   "display": "Bootsies",
+   "tab": null,
+   "stack": 1,
+   "durability": 40,
+   "burn": 50,
+   "armor": {
+    "family": "wool",
+    "slot": "boots",
+    "points": 1,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 40
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "wool_boots"
+  },
+  {
+   "name": "padded_helmet",
+   "bw": "paddedHelmet",
+   "id16": 22273,
+   "display": "Padded Cap",
+   "tab": null,
+   "stack": 1,
+   "durability": 80,
+   "armor": {
+    "family": "padded",
+    "slot": "helmet",
+    "points": 1,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 80
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "padded_helmet"
+  },
+  {
+   "name": "padded_chest",
+   "bw": "paddedChest",
+   "id16": 22274,
+   "display": "Padded Tunic",
+   "tab": null,
+   "stack": 1,
+   "durability": 80,
+   "armor": {
+    "family": "padded",
+    "slot": "chestplate",
+    "points": 3,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 80
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "padded_chestplate"
+  },
+  {
+   "name": "padded_leggings",
+   "bw": "paddedLeggings",
+   "id16": 22275,
+   "display": "Padded Pants",
+   "tab": null,
+   "stack": 1,
+   "durability": 80,
+   "armor": {
+    "family": "padded",
+    "slot": "leggings",
+    "points": 2,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 80
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "padded_leggings"
+  },
+  {
+   "name": "padded_boots",
+   "bw": "paddedBoots",
+   "id16": 22276,
+   "display": "Padded Boots",
+   "tab": null,
+   "stack": 1,
+   "durability": 80,
+   "armor": {
+    "family": "padded",
+    "slot": "boots",
+    "points": 1,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 80
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "padded_boots"
+  },
+  {
+   "name": "tanned_leather_helmet",
+   "bw": "tannedLeatherHelmet",
+   "id16": 22277,
+   "display": "Tanned Leather Cap",
+   "tab": null,
+   "stack": 1,
+   "durability": 320,
+   "armor": {
+    "family": "tanned_leather",
+    "slot": "helmet",
+    "points": 1,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 320
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "tanned_leather_helmet"
+  },
+  {
+   "name": "tanned_leather_chest",
+   "bw": "tannedLeatherChest",
+   "id16": 22278,
+   "display": "Tanned Leather Tunic",
+   "tab": null,
+   "stack": 1,
+   "durability": 320,
+   "armor": {
+    "family": "tanned_leather",
+    "slot": "chestplate",
+    "points": 3,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 320
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "tanned_leather_chestplate"
+  },
+  {
+   "name": "tanned_leather_leggings",
+   "bw": "tannedLeatherLeggings",
+   "id16": 22279,
+   "display": "Tanned Leather Pants",
+   "tab": null,
+   "stack": 1,
+   "durability": 320,
+   "armor": {
+    "family": "tanned_leather",
+    "slot": "leggings",
+    "points": 2,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 320
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "tanned_leather_leggings"
+  },
+  {
+   "name": "tanned_leather_boots",
+   "bw": "tannedLeatherBoots",
+   "id16": 22280,
+   "display": "Tanned Leather Boots",
+   "tab": null,
+   "stack": 1,
+   "durability": 320,
+   "armor": {
+    "family": "tanned_leather",
+    "slot": "boots",
+    "points": 1,
+    "weight": 0,
+    "knockback_resistance": 0.0,
+    "enchantability": 15,
+    "durability": 320
+   },
+   "kind": "armor",
+   "todo": [],
+   "texture": "tanned_leather_boots"
+  },
+  {
+   "name": "diamond_ingot",
+   "bw": "diamondIngot",
+   "id16": 22281,
+   "display": "Diamond Ingot",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "diamond_ingot"
+  },
+  {
+   "name": "cut_leather",
+   "bw": "cutLeather",
+   "id16": 22282,
+   "display": "Cut Leather",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "cut_leather"
+  },
+  {
+   "name": "cut_tanned_leather",
+   "bw": "cutTannedLeather",
+   "id16": 22283,
+   "display": "Cut Tanned Leather",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "cut_tanned_leather"
+  },
+  {
+   "name": "cut_scoured_leather",
+   "bw": "cutScouredLeather",
+   "id16": 22284,
+   "display": "Cut Scoured Leather",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "cut_scoured_leather"
+  },
+  {
+   "name": "baited_fishing_rod",
+   "bw": "baitedFishingRod",
+   "id16": 22285,
+   "display": "Baited Fishing Rod",
+   "tab": null,
+   "kind": "fishing_rod",
+   "todo": [],
+   "texture": "minecraft:item/fishing_rod"
+  },
+  {
+   "name": "dirt_pile",
+   "bw": "dirtPile",
+   "id16": 22286,
+   "display": "Pile of Dirt",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "dirt_pile"
+  },
+  {
+   "name": "sand_pile",
+   "bw": "sandPile",
+   "id16": 22287,
+   "display": "Pile of Sand",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "sand_pile"
+  },
+  {
+   "name": "gravel_pile",
+   "bw": "gravelPile",
+   "id16": 22288,
+   "display": "Pile of Gravel",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "gravel_pile"
+  },
+  {
+   "name": "bat_wing",
+   "bw": "batWing",
+   "id16": 22289,
+   "display": "Bat Wing",
+   "tab": null,
+   "food": {
+    "nutrition": 1,
+    "saturation": 0.8,
+    "meat": false,
+    "always_edible": false,
+    "effects": [
+     {
+      "effect": "HUNGER",
+      "ticks": 1200,
+      "amplifier": 0,
+      "chance": 0.5
+     }
+    ],
+    "poisoning_todo": true
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "bat_wing"
+  },
+  {
+   "name": "golden_dung",
+   "bw": "goldenDung",
+   "id16": 22290,
+   "display": "Golden Dung",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "golden_dung"
+  },
+  {
+   "name": "soul_sand_pile",
+   "bw": "soulSandPile",
+   "id16": 22292,
+   "display": "Pile of Soul Sand",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "soul_sand_pile"
+  },
+  {
+   "name": "emerald_pile",
+   "bw": "emeraldPile",
+   "id16": 22295,
+   "display": "Pile of Emerald Dust",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "emerald_pile"
+  },
+  {
+   "name": "diamond_pile",
+   "bw": "diamondPile",
+   "id16": 22356,
+   "display": "Pile of Diamond Dust",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "diamond_pile"
+  },
+  {
+   "name": "redstone_latch",
+   "bw": "redstoneLatch",
+   "id16": 22293,
+   "display": "Redstone Latch",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "redstone_latch"
+  },
+  {
+   "name": "steel_nugget",
+   "bw": "steelNugget",
+   "id16": 22294,
+   "display": "Soulforged Steel Nugget",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "soulforged_steel_nugget"
+  },
+  {
+   "name": "cocoa_beans",
+   "bw": "cocoaBeans",
+   "id16": 2296,
+   "display": "Cocoa Beans",
+   "tab": null,
+   "food": {
+    "nutrition": 1,
+    "saturation": 0.0,
+    "meat": false,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "cocoa_powder"
+  },
+  {
+   "name": "chocolate",
+   "bw": "chocolate",
+   "id16": 2297,
+   "display": "Chocolate",
+   "tab": null,
+   "food": {
+    "nutrition": 2,
+    "saturation": 0.5,
+    "meat": true,
+    "always_edible": true,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "chocolate"
+  },
+  {
+   "name": "milk_chocolate_bucket",
+   "bw": "milkChocolateBucket",
+   "id16": 2298,
+   "display": "Chocolate Milk",
+   "tab": "misc",
+   "stack": 1,
+   "kind": "item",
+   "todo": [],
+   "texture": "chocolate_milk_bucket"
+  },
+  {
+   "name": "soul_flux",
+   "bw": "soulFlux",
+   "id16": 2299,
+   "display": "Soul Flux",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "soul_flux"
+  },
+  {
+   "name": "ender_slag",
+   "bw": "enderSlag",
+   "id16": 2300,
+   "display": "Ender Slag",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "ender_slag"
+  },
+  {
+   "name": "unbaked_cake",
+   "bw": "unbakedCake",
+   "id16": 2301,
+   "display": "Cake Batter",
+   "tab": "food",
+   "stack": 16,
+   "kind": "item",
+   "todo": [],
+   "texture": "unbaked_cake"
+  },
+  {
+   "name": "unbaked_cookies",
+   "bw": "unbakedCookies",
+   "id16": 2302,
+   "display": "Cookie Dough",
+   "tab": "food",
+   "stack": 16,
+   "kind": "item",
+   "todo": [],
+   "texture": "cookie_dough"
+  },
+  {
+   "name": "unbaked_pumpkin_pie",
+   "bw": "unbakedPumpkinPie",
+   "id16": 2303,
+   "display": "Oven Ready Pumpkin Pie",
+   "tab": "food",
+   "stack": 16,
+   "kind": "item",
+   "todo": [],
+   "texture": "unbaked_pumpkin_pie"
+  },
+  {
+   "name": "mysterious_gland",
+   "bw": "mysteriousGland",
+   "id16": 2304,
+   "display": "Mysterious Gland",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "mysterious_gland"
+  },
+  {
+   "name": "raw_liver",
+   "bw": "rawLiver",
+   "id16": 2305,
+   "display": "Liver of the Beast",
+   "tab": null,
+   "food": {
+    "nutrition": 5,
+    "saturation": 0.5,
+    "meat": true,
+    "always_edible": false,
+    "effects": [
+     {
+      "effect": "HUNGER",
+      "ticks": 1200,
+      "amplifier": 0,
+      "chance": 0.5
+     }
+    ],
+    "poisoning_todo": true
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "raw_beast_liver"
+  },
+  {
+   "name": "cooked_liver",
+   "bw": "cookedLiver",
+   "id16": 2306,
+   "display": "Cooked Liver",
+   "tab": null,
+   "food": {
+    "nutrition": 6,
+    "saturation": 0.5,
+    "meat": true,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "cooked_beast_liver"
+  },
+  {
+   "name": "ancient_prophecy",
+   "bw": "ancientProphecy",
+   "id16": 2307,
+   "display": "Prophecy Fragment",
+   "tab": null,
+   "kind": "item",
+   "todo": [],
+   "texture": "arcane_scroll"
+  },
+  {
+   "name": "stump_remover",
+   "bw": "stumpRemover",
+   "id16": 2308,
+   "display": "Stump Remover",
+   "tab": "tools",
+   "stack": 16,
+   "kind": "item",
+   "todo": [],
+   "texture": "stump_remover"
+  },
+  {
+   "name": "pointy_stick",
+   "bw": "pointyStick",
+   "id16": 22309,
+   "display": "Pointy Stick",
+   "tab": "tools",
+   "stack": 1,
+   "durability": 2,
+   "burn": 25,
+   "tool": {
+    "class": "chisel",
+    "material": "wood",
+    "damage": 0.0,
+    "efficiency": 1.01
+   },
+   "kind": "tool",
+   "todo": [],
+   "texture": "pointy_stick"
+  },
+  {
+   "name": "white_stone",
+   "bw": "whiteStone",
+   "id16": 22357,
+   "display": "Loose White Stone Rock",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "white_stone"
+  },
+  {
+   "name": "sharp_stone",
+   "bw": "sharpStone",
+   "id16": 22311,
+   "display": "Sharp Stone",
+   "tab": "tools",
+   "stack": 1,
+   "durability": 8,
+   "tool": {
+    "class": "chisel",
+    "material": "stone",
+    "damage": 0.0,
+    "efficiency": 1.01
+   },
+   "kind": "tool",
+   "todo": [],
+   "texture": "sharp_stone"
+  },
+  {
+   "name": "wooden_club",
+   "bw": "woodenClub",
+   "id16": 22312,
+   "display": "Wood Club",
+   "tab": "combat",
+   "stack": 1,
+   "durability": 10,
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "texture": "wooden_club"
+  },
+  {
+   "name": "fire_plough",
+   "bw": "firePlough",
+   "id16": 22313,
+   "display": "Fire Plough",
+   "tab": "tools",
+   "stack": 1,
+   "durability": 250,
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "texture": "fire_plough"
+  },
+  {
+   "name": "bow_drill",
+   "bw": "bowDrill",
+   "id16": 22314,
+   "display": "Bow Drill",
+   "tab": "tools",
+   "stack": 1,
+   "durability": 250,
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "texture": "bow_drill"
+  },
+  {
+   "name": "iron_ore_chunk",
+   "bw": "ironOreChunk",
+   "id16": 22315,
+   "display": "Chunk of Iron Ore",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "minecraft:item/raw_iron"
+  },
+  {
+   "name": "iron_ore_pile",
+   "bw": "ironOrePile",
+   "id16": 22316,
+   "display": "Pile of Iron Ore",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "iron_ore_pile"
+  },
+  {
+   "name": "iron_chisel",
+   "bw": "ironChisel",
+   "id16": 22317,
+   "display": "Iron Chisel",
+   "tab": "tools",
+   "stack": 1,
+   "durability": 50,
+   "tool": {
+    "class": "chisel",
+    "material": "iron",
+    "damage": 0.0,
+    "efficiency": 6.0
+   },
+   "kind": "tool",
+   "todo": [],
+   "texture": "iron_chisel"
+  },
+  {
+   "name": "diamond_chisel",
+   "bw": "diamondChisel",
+   "id16": 30050,
+   "display": "Diamond Chisel",
+   "tab": "tools",
+   "stack": 1,
+   "durability": 500,
+   "tool": {
+    "class": "chisel",
+    "material": "diamond",
+    "damage": 0.0,
+    "efficiency": 8.0
+   },
+   "kind": "tool",
+   "todo": [],
+   "texture": "diamond_chisel"
+  },
+  {
+   "name": "gold_ore_chunk",
+   "bw": "goldOreChunk",
+   "id16": 22318,
+   "display": "Chunk of Gold Ore",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "minecraft:item/raw_gold"
+  },
+  {
+   "name": "gold_ore_pile",
+   "bw": "goldOrePile",
+   "id16": 22319,
+   "display": "Pile of Gold Ore",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "gold_ore_pile"
+  },
+  {
+   "name": "wicker_pane",
+   "bw": "wickerPane",
+   "id16": 22320,
+   "display": "Wicker",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "texture": "wicker"
+  },
+  {
+   "name": "knitting_needles",
+   "bw": "knittingNeedles",
+   "id16": 22321,
+   "display": "Knitting Needles",
+   "tab": "tools",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "texture": "knitting_needles"
+  },
+  {
+   "name": "knitting",
+   "bw": "knitting",
+   "id16": 22322,
+   "display": "Knitting",
+   "tab": null,
+   "stack": 1,
+   "durability": 600,
+   "burn": 100,
+   "kind": "item",
+   "todo": [],
+   "texture": "knitting"
+  },
+  {
+   "name": "bone_club",
+   "bw": "boneClub",
+   "id16": 22324,
+   "display": "Bone Club",
+   "tab": "combat",
+   "stack": 1,
+   "durability": 20,
+   "kind": "item",
+   "todo": [],
+   "texture": "bone_club"
+  },
+  {
+   "name": "cured_meat",
+   "bw": "curedMeat",
+   "id16": 22325,
+   "display": "Cured Meat",
+   "tab": null,
+   "stack": 32,
+   "food": {
+    "nutrition": 3,
+    "saturation": 0.25,
+    "meat": false,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "cured_meat"
+  },
+  {
+   "name": "metal_fragment",
+   "bw": "metalFragment",
+   "id16": 22326,
+   "display": "Metal Fragment",
+   "tab": "misc",
+   "kind": "item",
+   "todo": [],
+   "texture": "minecraft:item/netherite_scrap"
+  },
+  {
+   "name": "clay_pile",
+   "bw": "clayPile",
+   "id16": 22327,
+   "display": "Pile of Clay",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "clay_pile"
+  },
+  {
+   "name": "burned_meat",
+   "bw": "burnedMeat",
+   "id16": 22328,
+   "display": "Burned Meat",
+   "tab": null,
+   "food": {
+    "nutrition": 2,
+    "saturation": 0.25,
+    "meat": true,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "minecraft:item/dried_kelp"
+  },
+  {
+   "name": "chicken_feed",
+   "bw": "chickenFeed",
+   "id16": 22329,
+   "display": "Chicken Feed",
+   "tab": "food",
+   "kind": "item",
+   "todo": [],
+   "texture": "chicken_feed"
+  },
+  {
+   "name": "bone_fish_hook",
+   "bw": "boneFishHook",
+   "id16": 22330,
+   "display": "Bone Fish Hook",
+   "tab": "misc",
+   "kind": "item",
+   "todo": [],
+   "texture": "bone_fish_hook"
+  },
+  {
+   "name": "bone_carving",
+   "bw": "boneCarving",
+   "id16": 22331,
+   "display": "Unfinished Fish Hook",
+   "tab": null,
+   "stack": 1,
+   "durability": 600,
+   "kind": "item",
+   "todo": [],
+   "texture": "bone_carving"
+  },
+  {
+   "name": "white_stone_brick",
+   "bw": "whiteStoneBrick",
+   "id16": 22358,
+   "display": "White Stone Brick",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "white_stone_brick"
+  },
+  {
+   "name": "wicker_weaving",
+   "bw": "wickerWeaving",
+   "id16": 22333,
+   "display": "Wicker Weaving",
+   "tab": null,
+   "stack": 1,
+   "durability": 300,
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "texture": "wicker_weaving"
+  },
+  {
+   "name": "wheat",
+   "bw": "wheat",
+   "id16": 22334,
+   "display": "Wheat",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "minecraft:item/wheat"
+  },
+  {
+   "name": "wheat_seeds",
+   "bw": "wheatSeeds",
+   "id16": 22335,
+   "display": "Wheat Seeds",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "wheat_seeds"
+  },
+  {
+   "name": "bread_dough",
+   "bw": "breadDough",
+   "id16": 22336,
+   "display": "Bread Dough",
+   "tab": "food",
+   "stack": 16,
+   "kind": "item",
+   "todo": [],
+   "texture": "bread_dough"
+  },
+  {
+   "name": "straw",
+   "bw": "straw",
+   "id16": 22337,
+   "display": "Straw",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "texture": "straw"
+  },
+  {
+   "name": "unfired_brick",
+   "bw": "unfiredBrick",
+   "id16": 22338,
+   "display": "Wet Brick",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "unfired_brick"
+  },
+  {
+   "name": "unfired_crude_brick",
+   "bw": "unfiredCrudeBrick",
+   "id16": 22355,
+   "display": "Wet Crude Brick",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "unfired_crude_brick"
+  },
+  {
+   "name": "unfired_nether_brick",
+   "bw": "unfiredNetherBrick",
+   "id16": 22339,
+   "display": "Wet Nether Brick",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "unfired_nether_brick"
+  },
+  {
+   "name": "diamond_shears",
+   "bw": "diamondShears",
+   "id16": 30006,
+   "display": "Diamond Shears",
+   "tab": null,
+   "durability": 500,
+   "kind": "shears",
+   "todo": [],
+   "texture": "diamond_shears"
+  },
+  {
+   "name": "sugar_cane_roots",
+   "bw": "sugarCaneRoots",
+   "id16": 22340,
+   "display": "Sugar Cane Roots",
+   "tab": "materials",
+   "burn": 25,
+   "block": "sugar_cane_roots_block",
+   "kind": "block_item",
+   "todo": [],
+   "texture": "minecraft:item/sugar_cane"
+  },
+  {
+   "name": "carrot",
+   "bw": "carrot",
+   "id16": 22341,
+   "display": "Carrot",
+   "tab": null,
+   "food": {
+    "nutrition": 3,
+    "saturation": 0.0,
+    "meat": false,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "minecraft:item/carrot"
+  },
+  {
+   "name": "carrot_seeds",
+   "bw": "carrotSeeds",
+   "id16": 22342,
+   "display": "Carrot Seeds",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "carrot_seeds"
+  },
+  {
+   "name": "diamond_armor_plate",
+   "bw": "diamondArmorPlate",
+   "id16": 22343,
+   "display": "Diamond Armor Plate",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "diamond_armor_plate"
+  },
+  {
+   "name": "mashed_melon",
+   "bw": "mashedMelon",
+   "id16": 22344,
+   "display": "Mashed Melon",
+   "tab": null,
+   "food": {
+    "nutrition": 2,
+    "saturation": 0.0,
+    "meat": false,
+    "always_edible": false,
+    "effects": []
+   },
+   "kind": "food",
+   "todo": [],
+   "texture": "mashed_melon"
+  },
+  {
+   "name": "bedroll",
+   "bw": "bedroll",
+   "id16": 22345,
+   "display": "Bedroll",
+   "tab": "decoration",
+   "stack": 1,
+   "kind": "item",
+   "todo": [],
+   "texture": "bedroll"
+  },
+  {
+   "name": "candle",
+   "bw": "candle",
+   "id16": 22346,
+   "display": "Candle",
+   "tab": "decoration",
+   "kind": "item",
+   "todo": [],
+   "texture": "minecraft:item/candle"
+  },
+  {
+   "name": "corpse_eye",
+   "bw": "corpseEye",
+   "id16": 22347,
+   "display": "Corpse Eye",
+   "tab": "misc",
+   "durability": 9,
+   "kind": "item",
+   "todo": [],
+   "texture": "corpse_eye"
+  },
+  {
+   "name": "tangled_web",
+   "bw": "tangledWeb",
+   "id16": 22348,
+   "display": "Tangled Web",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "tangled_web"
+  },
+  {
+   "name": "web_untangling",
+   "bw": "webUntangling",
+   "id16": 22349,
+   "display": "Web Untangling",
+   "tab": null,
+   "stack": 1,
+   "durability": 600,
+   "kind": "item",
+   "todo": [],
+   "texture": "web_untangling"
+  },
+  {
+   "name": "sinew",
+   "bw": "sinew",
+   "id16": 22350,
+   "display": "Sinew",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "texture": "sinew"
+  },
+  {
+   "name": "sinew_extracting_beef",
+   "bw": "sinewExtractingBeef",
+   "id16": 22351,
+   "display": "Sinew Extracting",
+   "tab": null,
+   "stack": 1,
+   "durability": 600,
+   "kind": "item",
+   "todo": [],
+   "texture": "sinew_extracting_beef"
+  },
+  {
+   "name": "sinew_extracting_wolf",
+   "bw": "sinewExtractingWolf",
+   "id16": 22352,
+   "display": "Sinew Extracting",
+   "tab": null,
+   "stack": 1,
+   "durability": 600,
+   "kind": "item",
+   "todo": [],
+   "texture": "sinew_extracting_wolf"
+  },
+  {
+   "name": "oak_bark",
+   "bw": "bark",
+   "id16": 22291,
+   "display": "Oak Bark",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "oak_bark"
+  },
+  {
+   "name": "spruce_bark",
+   "bw": "bark",
+   "id16": 22291,
+   "display": "Spruce Bark",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "spruce_bark"
+  },
+  {
+   "name": "birch_bark",
+   "bw": "bark",
+   "id16": 22291,
+   "display": "Birch Bark",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "birch_bark"
+  },
+  {
+   "name": "jungle_bark",
+   "bw": "bark",
+   "id16": 22291,
+   "display": "Jungle Bark",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "jungle_bark"
+  },
+  {
+   "name": "blood_wood_bark",
+   "bw": "bark",
+   "id16": 22291,
+   "display": "Blood Wood Bark",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "blood_wood_bark"
+  },
+  {
+   "name": "white_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "White Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "white_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "White Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "orange_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "Orange Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "orange_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "Orange Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "magenta_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "Magenta Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "magenta_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "Magenta Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "light_blue_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "Light Blue Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "light_blue_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "Light Blue Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "yellow_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "Yellow Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "yellow_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "Yellow Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "lime_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "Lime Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "lime_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "Lime Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "pink_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "Pink Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "pink_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "Pink Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "gray_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "Gray Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "gray_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "Gray Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "light_gray_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "Light Gray Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "light_gray_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "Light Gray Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "cyan_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "Cyan Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "cyan_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "Cyan Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "purple_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "Purple Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "purple_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "Purple Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "blue_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "Blue Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "blue_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "Blue Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "brown_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "Brown Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "brown_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "Brown Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "green_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "Green Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "green_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "Green Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "red_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "Red Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "red_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "Red Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "black_wool_piece",
+   "bw": "wool",
+   "id16": 2295,
+   "display": "Black Wool Piece",
+   "tab": "materials",
+   "burn": 25,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool"
+  },
+  {
+   "name": "black_knit_wool",
+   "bw": "woolKnit",
+   "id16": 22323,
+   "display": "Black Knit Wool",
+   "tab": "materials",
+   "burn": 50,
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "wool_knit"
+  },
+  {
+   "name": "stone_piece",
+   "bw": "stone",
+   "id16": 22310,
+   "display": "Stone Piece",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "stone"
+  },
+  {
+   "name": "deepslate_piece",
+   "bw": "stone",
+   "id16": 22310,
+   "display": "Deepslate Piece",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "stone_strata_2"
+  },
+  {
+   "name": "deep_strata_stone_piece",
+   "bw": "stone",
+   "id16": 22310,
+   "display": "Deep Strata Stone Piece",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "stone_strata_3"
+  },
+  {
+   "name": "stone_brick_piece",
+   "bw": "stoneBrick",
+   "id16": 22332,
+   "display": "Stone Brick Piece",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "stone_brick"
+  },
+  {
+   "name": "deepslate_brick_piece",
+   "bw": "stoneBrick",
+   "id16": 22332,
+   "display": "Deepslate Brick Piece",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "stone_brick_strata_2"
+  },
+  {
+   "name": "deep_strata_stone_brick_piece",
+   "bw": "stoneBrick",
+   "id16": 22332,
+   "display": "Deep Strata Stone Brick Piece",
+   "tab": "materials",
+   "kind": "item",
+   "todo": [],
+   "extra": true,
+   "texture": "stone_brick_strata_3"
+  }
+ ]
+}

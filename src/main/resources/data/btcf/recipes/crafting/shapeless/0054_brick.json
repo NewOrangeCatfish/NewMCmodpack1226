@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:loose_brick_stairs"
+  }
+ ],
+ "result": {
+  "item": "minecraft:brick",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseBrickRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_brick_stairs"
+  }
+ ]
+}

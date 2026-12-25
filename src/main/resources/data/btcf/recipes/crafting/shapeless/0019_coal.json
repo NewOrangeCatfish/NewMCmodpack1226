@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:coal_dust"
+  },
+  {
+   "item": "btcf:coal_dust"
+  }
+ ],
+ "result": {
+  "item": "minecraft:coal"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addEarlyGameRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:coal_dust"
+  }
+ ]
+}

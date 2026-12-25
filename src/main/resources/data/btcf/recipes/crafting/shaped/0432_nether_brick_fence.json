@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:nether_brick_moulding"
+  }
+ },
+ "result": {
+  "item": "minecraft:nether_brick_fence",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nether_brick_moulding"
+  }
+ ]
+}

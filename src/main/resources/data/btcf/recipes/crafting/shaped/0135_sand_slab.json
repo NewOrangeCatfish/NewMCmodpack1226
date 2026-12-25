@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:gravel"
+  }
+ },
+ "result": {
+  "item": "btcf:sand_slab",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addGravelRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sand_slab"
+  }
+ ]
+}

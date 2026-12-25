@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "all": "btcf:block/nether_sludge",
+  "top": "btcf:block/nether_sludge",
+  "particle": "btcf:block/nether_sludge"
+ },
+ "elements": [
+  {
+   "from": [
+    2.0,
+    0,
+    5.0
+   ],
+   "to": [
+    14.0,
+    4.0,
+    11.0
+   ],
+   "faces": {
+    "down": {
+     "texture": "#all"
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "north": {
+     "texture": "#all"
+    },
+    "south": {
+     "texture": "#all"
+    },
+    "west": {
+     "texture": "#all"
+    },
+    "east": {
+     "texture": "#all"
+    }
+   }
+  }
+ ]
+}

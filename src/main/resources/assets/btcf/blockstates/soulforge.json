@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "btcf:block/soulforge",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "btcf:block/soulforge",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "btcf:block/soulforge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "btcf:block/soulforge",
+      "y": 270
+    }
+  }
+}

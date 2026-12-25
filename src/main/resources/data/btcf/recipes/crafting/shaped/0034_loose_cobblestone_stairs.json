@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:stone_piece"
+  }
+ },
+ "result": {
+  "item": "btcf:loose_cobblestone_stairs"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_cobblestone_stairs"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_piece"
+  }
+ ]
+}

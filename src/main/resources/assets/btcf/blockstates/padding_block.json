@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "": {
+   "model": "btcf:block/padding_block"
+  }
+ }
+}

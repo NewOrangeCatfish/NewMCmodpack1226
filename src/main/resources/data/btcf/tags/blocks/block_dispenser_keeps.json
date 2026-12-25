@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bedrock",
+    {
+      "id": "btcf:cement",
+      "required": false
+    },
+    {
+      "id": "btcf:placed_cement_bucket",
+      "required": false
+    },
+    {
+      "id": "btcf:upper_strata_rough_stone",
+      "required": false
+    },
+    {
+      "id": "btcf:deep_strata_rough_stone",
+      "required": false
+    },
+    "btcf:nm_steel_ore",
+    "btcf:nm_deepslate_steel_ore",
+    "btcf:nm_deep_strata_steel_ore"
+  ]
+}

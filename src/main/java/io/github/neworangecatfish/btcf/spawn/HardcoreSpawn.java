@@ -1,0 +1,299 @@
+package io.github.neworangecatfish.btcf.spawn;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.config.BtcfConfig;
+import io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode;
+import io.github.neworangecatfish.btcf.core.spawn.HardcoreSpawnMath;
+import io.github.neworangecatfish.btcf.core.spawn.RespawnKind;
+import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
+import io.github.neworangecatfish.btcf.player.BtcfPlayerData;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/**
+ * BTW's hardcore spawn: after death a player is cast to a random place in a ring around the world spawn
+ * instead of the spawn point. Rules from E7 data "hardcore_spawn" (BTW CE 3.1.1, CC BY 4.0), written new.
+ */
+@Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID)
+public final class HardcoreSpawn {
+
+    public enum Outcome { NOT_APPLICABLE, SOFT, TOGETHER, NEW, FALLBACK }
+
+    @SubscribeEvent
+    public static void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.isEndConquered()) {
+            return;   // a player who killed the dragon respawns at the world spawn
+        }
+        if (p.getRespawnPosition() != null) {
+            return;   // an explicit respawn point (bed) wins
+        }
+        if (io.github.neworangecatfish.btcf.endgame.beacon.BeaconEvents.hasWorkingBeacon(p)) {
+            return;   // a bound spawn anchor decides (its own handler moves the player)
+        }
+        assign(p, p.serverLevel().getSeaLevel(), new Random());
+    }
+
+    @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) {
+            return;
+        }
+        BtcfPlayerData d = BtcfPlayerData.get(p);
+        if (d == null || d.spawnInitDone) {
+            return;
+        }
+        d.spawnInitDone = true;
+        if (BtcfConfig.initialSpawnIsHardcore() && p.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)) == 0) {
+            assign(p, p.serverLevel().getSeaLevel(), new Random());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onDimension(PlayerEvent.PlayerChangedDimensionEvent e) {
+        MinecraftServer s = e.getEntity().getServer();
+        if (s == null) {
+            return;
+        }
+        WorldProgressData w = WorldProgressData.get(s);
+        if (e.getTo() == Level.NETHER && !w.netherReached) {
+            HardmodeCountdown.start(s); // a Nether visit with no lit portal on record (e.g. a portal from /setblock) also starts the countdown
+        } else if (e.getTo() == Level.END && !w.endReached) {
+            w.endReached = true;
+            w.setDirty();
+        }
+    }
+
+    @SubscribeEvent
+    public static void onJoin(EntityJoinLevelEvent e) {
+        if (e.getEntity() instanceof WitherBoss && !e.loadedFromDisk() && !e.getLevel().isClientSide
+                && e.getLevel().getServer() != null) {
+            WorldProgressData w = WorldProgressData.get(e.getLevel().getServer());
+            if (!w.witherSummoned && io.github.neworangecatfish.btcf.core.nightmare.CancerRules.witherCountsAsSummoned(
+                    io.github.neworangecatfish.btcf.nightmare.NightmareToggles.cancer(), w.netherReached)) {
+                w.witherSummoned = true;
+                w.setDirty();
+            }
+        }
+    }
+
+    /**
+     * BTW sends a player who dies within 10800 ticks of the last assignment back to the same place (the "soft respawn"). The
+     * owner's playtest 1 (2026-12-19) showed this as "respawned twice at the exact same spot" and asked for a new place every
+     * time, so it is off by default. Tests of the old rule switch it on.
+     */
+    public static volatile boolean softRespawnEnabled = false;
+    /** A new random spawn keeps at least this far from the player's previous one (blocks), so two deaths never share a place. */
+    public static final double MIN_DISTANCE_FROM_PREVIOUS = 128.0;
+
+    /**
+     * Gives the player a hardcore spawn and moves them there.
+     *
+     * @param minSurfaceY lowest surface height accepted for a new assignment (the sea level in a real world)
+     */
+    public static Outcome assign(ServerPlayer p, int minSurfaceY, Random rng) {
+        MinecraftServer server = p.getServer();
+        BtcfPlayerData d = BtcfPlayerData.get(p);
+        DifficultyMode mode = DifficultyData.current(server);
+        if (server == null || d == null || !mode.getBool(DifficultyMode.SHOULD_PLAYERS_HARDCORE_SPAWN)) {
+            return Outcome.NOT_APPLICABLE;
+        }
+        ServerLevel level = p.serverLevel();
+        long now = server.overworld().getGameTime();
+        WorldProgressData prog = WorldProgressData.get(server);
+
+        // 1. soft respawn: shortly after the last assignment, go back to the same place with a small penalty
+        if (softRespawnEnabled && d.hasSpawn && d.spawnDimension.equals(level.dimension().location().toString())
+                && HardcoreSpawnMath.isSoftRespawn(now, d.lastAssignTime)) {
+            move(p, level, d.spawnX, d.spawnY, d.spawnZ);
+            p.setHealth(HardcoreSpawnMath.SOFT_RESPAWN_HEALTH);
+            int food = d.foodAtDeath >= 0 ? d.foodAtDeath : d.hunger.food();
+            d.hunger.setFood(HardcoreSpawnMath.softRespawnFood(food));
+            p.sendSystemMessage(Component.translatable("message.death.oldSpawn"));
+            return Outcome.SOFT;
+        }
+
+        // 2. near other players who were cast out recently
+        BtcfPlayerData anchor = togetherAnchor(server, p, level, now, prog, mode);
+        if (anchor != null) {
+            for (int i = 0; i < HardcoreSpawnMath.ATTEMPTS; i++) {
+                double[] o = HardcoreSpawnMath.pointInRing(0, HardcoreSpawnMath.RAPID_RESPAWN_RADIUS, rng.nextDouble(), rng.nextDouble());
+                BlockPos pos = surface(level, (int) Math.floor(anchor.spawnX + o[0]), (int) Math.floor(anchor.spawnZ + o[1]), minSurfaceY);
+                if (pos != null) {
+                    record(d, level, now, pos);
+                    move(p, level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+                    p.sendSystemMessage(Component.translatable("message.death.newSpawnNearPlayers"));
+                    return Outcome.TOGETHER;
+                }
+            }
+        }
+
+        // 3. a new random place in the ring around the world spawn
+        BlockPos center = level.getSharedSpawnPos();
+        double progress = HardcoreSpawnMath.progressMultiplier(prog.netherReached, prog.witherSummoned, prog.endReached,
+                mode.getBool(DifficultyMode.SHOULD_HC_RADIUS_INCREASE));
+        boolean large = isLargeBiomes(level);
+        boolean largeCfg = BtcfConfig.increaseLargeBiomeHcs();
+        double rMin = HardcoreSpawnMath.innerRadius(progress, large, largeCfg);
+        double rMax = HardcoreSpawnMath.outerRadius(progress, large, largeCfg);
+        BlockPos blacklisted = null;
+        for (int i = 0; i < HardcoreSpawnMath.ATTEMPTS; i++) {
+            double[] o = HardcoreSpawnMath.pointInRing(rMin, rMax, rng.nextDouble(), rng.nextDouble());
+            BlockPos pos = surface(level, center.getX() + (int) o[0], center.getZ() + (int) o[1], minSurfaceY);
+            if (pos == null || tooCloseToPrevious(d, level, pos)) {
+                continue;
+            }
+            if (isBlacklisted(level, pos)) {
+                if (blacklisted == null) {
+                    blacklisted = pos;
+                }
+                continue;
+            }
+            return finish(p, level, d, now, pos);
+        }
+        if (blacklisted != null) {
+            return finish(p, level, d, now, blacklisted);
+        }
+
+        // 4. fallback: the world spawn with a little jitter, and the assignment time reset
+        int jx = center.getX() + rng.nextInt(21) - 10;
+        int jz = center.getZ() + rng.nextInt(21) - 10;
+        BlockPos pos = surface(level, jx, jz, Integer.MIN_VALUE);
+        if (pos == null) {
+            pos = center;
+        }
+        move(p, level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        d.lastAssignTime = 0;
+        d.hasSpawn = false;
+        p.sendSystemMessage(Component.translatable("message.death.newSpawn"));
+        return Outcome.FALLBACK;
+    }
+
+    /** True when the player has an earlier spawn in this dimension and {@code pos} is within {@link #MIN_DISTANCE_FROM_PREVIOUS} of it. */
+    static boolean tooCloseToPrevious(BtcfPlayerData d, ServerLevel level, BlockPos pos) {
+        return d.hasSpawn && d.spawnDimension.equals(level.dimension().location().toString())
+                && Math.hypot(d.spawnX - (pos.getX() + 0.5), d.spawnZ - (pos.getZ() + 0.5)) < MIN_DISTANCE_FROM_PREVIOUS;
+    }
+
+    /**
+     * The spawn data of the player a respawning player would be put next to, or null: the mode lets players spawn
+     * together, the Nether is not reached (or the config says always), and a recent spawn location has room.
+     */
+    private static BtcfPlayerData togetherAnchor(MinecraftServer server, ServerPlayer p, ServerLevel level, long now,
+            WorldProgressData prog, DifficultyMode mode) {
+        if (!(mode.getBool(DifficultyMode.CAN_PLAYERS_SPAWN_TOGETHER) && (!prog.netherReached || BtcfConfig.alwaysSpawnTogether()))) {
+            return null;
+        }
+        BtcfPlayerData best = null;
+        List<BtcfPlayerData> recent = new ArrayList<>();
+        for (ServerPlayer o : server.getPlayerList().getPlayers()) {
+            BtcfPlayerData od = BtcfPlayerData.get(o);
+            if (o != p && od != null && od.hasSpawn && od.spawnDimension.equals(level.dimension().location().toString())
+                    && HardcoreSpawnMath.isSoftRespawn(now, od.lastAssignTime)) {
+                recent.add(od);
+                if (best == null || od.lastAssignTime > best.lastAssignTime) {
+                    best = od;
+                }
+            }
+        }
+        if (best == null) {
+            return null;
+        }
+        final BtcfPlayerData anchor = best;
+        long sharing = recent.stream().filter(od -> Math.hypot(od.spawnX - anchor.spawnX, od.spawnZ - anchor.spawnZ)
+                <= HardcoreSpawnMath.RAPID_RESPAWN_RADIUS).count();
+        return sharing < BtcfConfig.maxPlayersPerHardcoreSpawnLocation() ? anchor : null;
+    }
+
+    /** What the death screen's respawn button should say for this player (BTW DeathScreen.init: Respawn, Respawn Randomly, Respawn Nearby). */
+    public static RespawnKind respawnKind(ServerPlayer p) {
+        MinecraftServer server = p.getServer();
+        BtcfPlayerData d = BtcfPlayerData.get(p);
+        if (server == null || d == null) {
+            return RespawnKind.NORMAL;
+        }
+        DifficultyMode mode = DifficultyData.current(server);
+        long now = server.overworld().getGameTime();
+        return RespawnKind.decide(mode.getBool(DifficultyMode.SHOULD_PLAYERS_HARDCORE_SPAWN),
+                softRespawnEnabled && HardcoreSpawnMath.isSoftRespawn(now, d.lastAssignTime));
+    }
+
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST, receiveCanceled = false)
+    public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p) {
+            io.github.neworangecatfish.btcf.net.BtcfNetwork.sendRespawnKind(p, respawnKind(p));
+        }
+    }
+
+    private static Outcome finish(ServerPlayer p, ServerLevel level, BtcfPlayerData d, long now, BlockPos pos) {
+        record(d, level, now, pos);
+        move(p, level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        p.sendSystemMessage(Component.translatable("message.death.newSpawn"));
+        return Outcome.NEW;
+    }
+
+    private static void record(BtcfPlayerData d, ServerLevel level, long now, BlockPos pos) {
+        d.lastAssignTime = now;
+        d.hasSpawn = true;
+        d.spawnDimension = level.dimension().location().toString();
+        d.spawnX = pos.getX() + 0.5;
+        d.spawnY = pos.getY();
+        d.spawnZ = pos.getZ() + 0.5;
+        if (level.getServer() != null) {
+            io.github.neworangecatfish.btcf.endgame.pile.SpawnLocations.get(level.getServer()).addIfNew(pos); // soul sand piles point here
+        }
+    }
+
+    private static void move(ServerPlayer p, ServerLevel level, double x, double y, double z) {
+        p.teleportTo(level, x, y, z, p.getYRot(), p.getXRot());
+    }
+
+    /** First free block above a non-fluid surface at x, z (loads the chunk), or null if unusable. */
+    public static BlockPos surface(ServerLevel level, int x, int z, int minY) {
+        if (!level.getWorldBorder().isWithinBounds(x, z)) {
+            return null;
+        }
+        level.getChunk(x >> 4, z >> 4);
+        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+        if (y <= level.getMinBuildHeight() || y < minY) {
+            return null;
+        }
+        BlockPos below = new BlockPos(x, y - 1, z);
+        if (!level.getFluidState(below).isEmpty() || !level.getFluidState(below.above()).isEmpty()) {
+            return null;
+        }
+        return below.above();
+    }
+
+    public static boolean isBlacklisted(ServerLevel level, BlockPos pos) {
+        var biome = level.getBiome(pos);
+        return biome.is(BiomeTags.IS_JUNGLE) || biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER)
+                || biome.is(BiomeTags.IS_BEACH) || biome.is(Biomes.MUSHROOM_FIELDS);
+    }
+
+    public static boolean isLargeBiomes(ServerLevel level) {
+        ChunkGenerator g = level.getChunkSource().getGenerator();
+        return g instanceof NoiseBasedChunkGenerator n && n.generatorSettings().is(NoiseGeneratorSettings.LARGE_BIOMES);
+    }
+
+    private HardcoreSpawn() {}
+}

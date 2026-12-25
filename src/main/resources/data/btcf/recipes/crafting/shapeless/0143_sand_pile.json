@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:gravel_slab"
+  }
+ ],
+ "result": {
+  "item": "btcf:sand_pile",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSandRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gravel_slab"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sand_pile"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:iron_ingot"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.iron_age.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.iron_age.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "minecraft:iron_ingot"
+        ],
+        "requires": [
+          "btcf:getting_started/craft_stone_pickaxe"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

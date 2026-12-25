@@ -1,0 +1,14 @@
+{
+ "values": [
+  "minecraft:stone_brick_stairs",
+  "minecraft:deepslate_brick_stairs",
+  {
+   "id": "btcf:deep_strata_stone_brick_stairs",
+   "required": false
+  },
+  {
+   "id": "btcf:white_stone_brick_stairs",
+   "required": false
+  }
+ ]
+}

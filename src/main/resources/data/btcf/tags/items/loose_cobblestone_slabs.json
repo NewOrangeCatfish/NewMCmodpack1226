@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "btcf:loose_cobblestone_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:loose_cobbled_deepslate_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:loose_deep_strata_cobblestone_slab",
+   "required": false
+  },
+  {
+   "id": "btcf:loose_white_cobble_slab",
+   "required": false
+  }
+ ]
+}

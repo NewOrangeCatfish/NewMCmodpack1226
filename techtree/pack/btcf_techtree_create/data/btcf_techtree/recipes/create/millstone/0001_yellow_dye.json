@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:milling",
+ "ingredients": [
+  {
+   "item": "minecraft:dandelion"
+  }
+ ],
+ "processingTime": 100,
+ "results": [
+  {
+   "item": "minecraft:yellow_dye",
+   "count": 2
+  }
+ ]
+}

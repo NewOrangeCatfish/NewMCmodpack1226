@@ -1,0 +1,15 @@
+{
+ "type": "btcf:log_chopping",
+ "order": 0,
+ "input": {
+  "item": "minecraft:melon"
+ },
+ "result": {
+  "item": "btcf:mashed_melon",
+  "count": 2
+ },
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "CraftingRecipeList.addEarlyGameRecipes"
+ }
+}

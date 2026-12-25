@@ -1,0 +1,76 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#btcf:leathers",
+      "required": false
+    },
+    {
+      "id": "#btcf:knit_wools",
+      "required": false
+    },
+    "minecraft:map",
+    {
+      "id": "btcf:fabric",
+      "required": false
+    },
+    {
+      "id": "btcf:hemp",
+      "required": false
+    },
+    "minecraft:filled_map",
+    {
+      "id": "btcf:padding",
+      "required": false
+    },
+    {
+      "id": "btcf:wicker_pane",
+      "required": false
+    },
+    {
+      "id": "btcf:wicker_weaving",
+      "required": false
+    },
+    {
+      "id": "btcf:leather_strap",
+      "required": false
+    },
+    {
+      "id": "#btcf:arcane_scrolls",
+      "required": false
+    },
+    {
+      "id": "#btcf:barks",
+      "required": false
+    },
+    {
+      "id": "#btcf:gravels",
+      "required": false
+    },
+    {
+      "id": "#btcf:gravel_slabs",
+      "required": false
+    },
+    {
+      "id": "#btcf:strings",
+      "required": false
+    },
+    {
+      "id": "#btcf:wools",
+      "required": false
+    },
+    {
+      "id": "btcf:bat_wing",
+      "required": false
+    },
+    {
+      "id": "btcf:fuse",
+      "required": false
+    },
+    {
+      "id": "btcf:mashed_melon",
+      "required": false
+    },
+    "minecraft:paper"
+  ]
+}

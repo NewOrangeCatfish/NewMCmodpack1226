@@ -1,0 +1,290 @@
+{
+ "system": "smelting",
+ "description": "Furnace and oven smelting inputs (by item id) after BTW removed vanilla entries.",
+ "semantics": [
+  "inputs are given by item id in the source, so there is no meta or count (read).",
+  "xp is the experience float passed in the call (all 0.0 in BTW).",
+  "extra_int is a 4th argument of the registry call: 2 for brick-like items, 3 for ore chunks. Its meaning is declared in the patched vanilla class, which is not in btw/** (unknown); probably a cook-time factor (inferred)."
+ ],
+ "source_classes": [
+  "btw.crafting.recipe.SmeltingRecipeList"
+ ],
+ "row_count": 18,
+ "distinct_call_sites": 18,
+ "rows": [
+  {
+   "inputs": [
+    {
+     "item": "btw:rawWolfChop"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cookedWolfChop",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:breadDough"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:bread",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawEgg"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:friedEgg",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawMutton"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cookedMutton",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:carrot"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cookedCarrot",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawKebab"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cookedKebab",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawMysteryMeat"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cookedMysteryMeat",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawCheval"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cookedCheval",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawScrambledEggs"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cookedScrambledEggs",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawMushroomOmelet"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cookedMushroomOmelet",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:unbakedCake"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:cake",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:unbakedCookies"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:cookie",
+     "count": 8
+    }
+   ],
+   "xp": 0.0,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:unbakedPumpkinPie"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:pumpkin_pie",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:rawLiver"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:cookedLiver",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:unfiredNetherBrick"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:netherBrick",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "extra_int": 2,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:unfiredCrudeBrick"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:brick",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "extra_int": 2,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:ironOreChunk"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "btw:ironNugget",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "extra_int": 3,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  },
+  {
+   "inputs": [
+    {
+     "item": "btw:goldOreChunk"
+    }
+   ],
+   "outputs": [
+    {
+     "item": "vanilla:gold_nugget",
+     "count": 1
+    }
+   ],
+   "xp": 0.0,
+   "extra_int": 3,
+   "source": "btw.crafting.recipe.SmeltingRecipeList.addSmeltingRecipes"
+  }
+ ]
+}

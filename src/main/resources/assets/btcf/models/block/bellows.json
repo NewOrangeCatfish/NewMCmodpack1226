@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "btcf:block/bellows_top",
+    "side": "btcf:block/bellows",
+    "front": "btcf:block/bellows_front"
+  }
+}

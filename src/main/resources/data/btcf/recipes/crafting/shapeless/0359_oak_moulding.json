@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:oak_corner"
+  },
+  {
+   "item": "btcf:oak_corner"
+  }
+ ],
+ "result": {
+  "item": "btcf:oak_moulding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:oak_corner"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:oak_moulding"
+  }
+ ]
+}

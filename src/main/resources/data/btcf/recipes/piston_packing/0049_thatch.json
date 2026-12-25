@@ -1,0 +1,15 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 49,
+ "inputs": [
+  {
+   "item": "btcf:straw",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:thatch",
+ "secondary_outputs": [],
+ "btcf": {
+  "source": "PistonPackingRecipeList.addRecipes"
+ }
+}

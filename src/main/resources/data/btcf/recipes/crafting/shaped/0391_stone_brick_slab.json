@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:stone_brick_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:stone_brick_slab"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_brick_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_brick_slab"
+  }
+ ]
+}

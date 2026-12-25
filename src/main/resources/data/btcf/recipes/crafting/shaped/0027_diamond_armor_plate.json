@@ -1,0 +1,43 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "#X#",
+  " Y "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:leather_strap"
+  },
+  "X": {
+   "item": "btcf:diamond_ingot"
+  },
+  "Y": {
+   "item": "btcf:padding"
+  }
+ },
+ "result": {
+  "item": "btcf:diamond_armor_plate"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addToolRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:diamond_armor_plate"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:diamond_ingot"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:leather_strap"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:padding"
+  }
+ ]
+}

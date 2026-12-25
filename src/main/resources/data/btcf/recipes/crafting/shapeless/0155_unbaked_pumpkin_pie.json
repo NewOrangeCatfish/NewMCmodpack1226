@@ -1,0 +1,48 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "btcf:fresh_pumpkin"
+  },
+  {
+   "item": "btcf:raw_egg"
+  },
+  {
+   "item": "btcf:flour"
+  },
+  {
+   "item": "btcf:flour"
+  },
+  {
+   "item": "btcf:flour"
+  }
+ ],
+ "result": {
+  "item": "btcf:unbaked_pumpkin_pie"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addPastryRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:flour"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:fresh_pumpkin"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:raw_egg"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:unbaked_pumpkin_pie"
+  }
+ ]
+}

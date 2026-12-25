@@ -1,0 +1,46 @@
+{
+  "parent": "btcf:automation/crafted_beacon",
+  "display": {
+    "icon": {
+      "item": "minecraft:beacon"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.beacon_all.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.beacon_all.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_beacon_all",
+        "requires": [
+          "btcf:automation/crafted_beacon",
+          "btcf_nightmare:end_game/beacon_gold",
+          "btcf_nightmare:end_game/beacon_hellfire",
+          "btcf_nightmare:end_game/beacon_diamond",
+          "btcf_nightmare:end_game/beacon_dung",
+          "btcf_nightmare:end_game/beacon_emerald",
+          "btcf_nightmare:end_game/beacon_ender_block",
+          "btcf_nightmare:end_game/beacon_glass",
+          "btcf_nightmare:end_game/beacon_glowstone",
+          "btcf_nightmare:end_game/beacon_lapis",
+          "btcf_nightmare:end_game/beacon_iron",
+          "btcf_nightmare:end_game/beacon_spider",
+          "btcf:end_game/max_steel_beacon"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

@@ -1,0 +1,18 @@
+{
+ "type": "btcf:kiln",
+ "order": 2,
+ "input": {
+  "blocks": [
+   "minecraft:gold_ore"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:gold_nugget"
+  }
+ ],
+ "cook_time_multiplier": 4,
+ "btcf": {
+  "source": "KilnRecipeList.addRecipes"
+ }
+}

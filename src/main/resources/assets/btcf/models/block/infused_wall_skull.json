@@ -1,0 +1,77 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "skull": "btcf:entity/infused_skull",
+  "particle": "btcf:entity/infused_skull"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    4,
+    8
+   ],
+   "to": [
+    12,
+    12,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      8,
+      8,
+      16
+     ],
+     "texture": "#skull"
+    },
+    "east": {
+     "uv": [
+      0,
+      8,
+      4,
+      16
+     ],
+     "texture": "#skull"
+    },
+    "south": {
+     "uv": [
+      12,
+      8,
+      16,
+      16
+     ],
+     "texture": "#skull"
+    },
+    "west": {
+     "uv": [
+      8,
+      8,
+      12,
+      16
+     ],
+     "texture": "#skull"
+    },
+    "up": {
+     "uv": [
+      4,
+      0,
+      8,
+      8
+     ],
+     "texture": "#skull"
+    },
+    "down": {
+     "uv": [
+      4,
+      0,
+      8,
+      8
+     ],
+     "texture": "#skull"
+    }
+   }
+  }
+ ]
+}

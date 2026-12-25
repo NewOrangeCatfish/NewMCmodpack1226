@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "height=0": {
+   "model": "btcf:block/nether_groth_h0"
+  },
+  "height=1": {
+   "model": "btcf:block/nether_groth_h1"
+  },
+  "height=2": {
+   "model": "btcf:block/nether_groth_h2"
+  },
+  "height=3": {
+   "model": "btcf:block/nether_groth_h3"
+  },
+  "height=4": {
+   "model": "btcf:block/nether_groth_h4"
+  },
+  "height=5": {
+   "model": "btcf:block/nether_groth_h5"
+  },
+  "height=6": {
+   "model": "btcf:block/nether_groth_h6"
+  },
+  "height=7": {
+   "model": "btcf:block/nether_groth_h7"
+  }
+ }
+}

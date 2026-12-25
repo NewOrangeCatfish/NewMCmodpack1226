@@ -1,51 +1,71 @@
 # STATE
 
-Current state only. Last updated 2026-12-18, 23:30 local (day 1). Tags: (ran) tested, (read) read from a doc or page, (inferred) reasoning, (unknown) not checked.
+Current state only. Last updated 2026-12-25 (final docs pass of the finish-everything order). History lives in `docs/STATE_LOG.md`. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
 
-## Where we are
+## What this is
 
-- Owner decisions (all confirmed in chat): Minecraft 1.20.1 on Forge first, Fabric and other versions later; new code written from the ideas, BTW CE 3.1.1 (CC BY 4.0) is the specification (decision 2); the feature list in `docs/FEATURES.md` is correct as written, everything is in scope.
-- Run mode: a Claude Code Project (coordinator chat plus cloud threads), configured by the owner: environment with Limited network, allowed domains and a setup script (JDK 8 and 17), project instructions, project memory. No scheduled tasks. Owner is on the Max 5x plan and allows up to 4 threads at once. Owner will send the kickoff message.
-- Done: decision and environment report; Forge 1.20.1 smoke build; BTW CE feature inventory (names and counts); extraction pipeline (`tools/decompile_btw.sh`); `CLAUDE.md`; `docs/LICENSES.md`; `docs/DATA_EXTRACTION.md`; `docs/CODE_PROJECT_SETUP.md`.
-- Not started: mod code, the Forge project skeleton, any extraction data, any test.
-- No public action taken. Nothing outside this repo was touched. `main` was fast-forwarded to the day-1 branch at the owner's request (2026-12-18); all later work goes through draft pull requests.
+**Better Than Catfish** (`btcf`): Better Than Wolves re-made as new code for Minecraft 1.20.1 Forge 47.4.29, Java 17, so ordinary 1.20.1 mods run next to it. No compatibility bridge. Fabric comes later (not now). BTW CE 3.1.1 (CC BY 4.0) is the specification. Our code is MIT. Goal: a playable BTW Nightmare Mode (plus the M.E.A. add-on) pack with new tech paths (Tinkers, Create, Mekanism, Ice and Fire), then the owner shares it with the BTW community.
 
-## Environments
+## Branches and rules in force
 
-Chat workspace (where day 1 was measured): 2 cores, 8 GB RAM, Ubuntu 24.04, Java 8, 17, 21 from apt. (ran)
+- `dev` is the integration branch. `main` stays at the old start state until the one-time `dev` to `main` merge of the 2026-12-25 finish order (item 8); after that, only after a playtest passes or when the owner says so. Only the coordinator merges `main`.
+- The repo is **public** (since 2026-12-19; it stays public). Rules: `CLAUDE.md` (agents) and `docs/DECISIONS.md` Decision 6 (owner decisions after day 1).
+- Threads branch from `dev`, merge into `dev` after build + GameTests + the `--check` tools pass, keep pushes few and big. Playtest zips only when the owner asks.
+- Never: releases, Modrinth or CurseForge uploads, force-push, branch deletes, accepting the Minecraft EULA, other repos, contacting anyone, committing Minecraft, BTW or other mods' jars, Mojang assets or decompiled code.
 
-Code Project cloud environment (per the Claude Code docs, not yet measured in a thread): Ubuntu 24.04, 4 vCPU, 16 GB RAM, 30 GB disk, OpenJDK 21 and Gradle preinstalled, setup script runs as root and is cached only if it finishes within about 5 minutes, foreground commands wait 2 minutes by default and up to 10. (read)
+## Where the code stands (ran unless noted)
 
-**First thread must verify and record here:** java versions present after the setup script, whether `JAVA_HOME` for Gradle needs forcing to 17 (use the build command in `CLAUDE.md`), reachability of every allowed host, whether the setup script was cached, build time on 4 vCPU. (unknown)
+- Tests on `dev`: `./gradlew build` 608 JUnit, `tools/run_gametests.sh` 1177 GameTests, four `--check` tools, all green.
+- CI (`.github/workflows/build.yml`) runs on `dev`, `main`, `claude/**` and pull requests: `--check` tools, build, GameTests, then starts a real client with the built jar up to the title screen.
+- Real mods: `REAL_MODS=all` (or `create`, `tinkers`, `mekanism`, `iaf`) loads Create 6.0.8, Mekanism, Tinkers' Construct and Ice and Fire CE 1.2.7 next to our mod in the headless server (`docs/threads/real-mods.md`). CI runs our mod alone.
+- A production-style client (built jar, Forge 47.4.29, Linux virtual screen) reached a new world alone and with all four mods plus JEI (`docs/threads/client-look.md`, at dev `63f7c782`).
+- Obtainability: `tools/check_obtainable.py` walks from an empty inventory and fails a full test run when a stage or an item loses its source (`docs/threads/obtainable.md`).
+- Feature audit (`python3 -I tools/audit_features.py --check`): 2447 rows: 1930 done, 47 needs-playtest (looks and screens; `docs/PLAYTEST_CHECKS.md` also lists the Nightmare ones), 408 ported-differently, 62 skip, 0 wip, 0 missing. See `docs/GAPS.md`.
+- Nightmare and M.E.A. (`docs/features/nightmare.tsv`, 130 rows): 113 done, 13 needs-playtest, 3 wip (nm013, nm084, nm116), 1 skip, 0 missing.
+- Advancements: 150 BTW achievements in 5 tabs, 109 Nightmare advancements (`btcf_nightmare`), tech tree tab entries.
+- Not played by a person since the owner's test of 2026-12-20. Feel, sounds, multiplayer, Windows installer and most looks are unchecked (unknown).
 
-Hosts reachable from the chat workspace (ran): maven.fabricmc.net, maven.minecraftforge.net, piston-meta.mojang.com, libraries.minecraft.net, api.modrinth.com, cdn.modrinth.com, repo.maven.apache.org, plugins.gradle.org, services.gradle.org, repo.legacyfabric.net, meta.legacyfabric.net, github.com. Blocked there (403): api.foojay.io, maven.neoforged.net, files.minecraftforge.net, api.curseforge.com. wiki.btwce.com was not fetchable. (ran)
+## Map of the code
 
-## Smoke builds (chat workspace)
+- Mod code `src/main/java/io/github/neworangecatfish/btcf/`; pure rules in `core/` with JUnit tests; GameTests in `gametest/`; data in `src/main/resources/data/btcf/`; extracted BTW facts in `data/*.json` (names, numbers, rules, no code).
+- Generators (never edit their output by hand; each has `--check`): `tools/generate_recipes.py`, `tools/gen_registry.py`, `tools/gen_advancements.py`, `tools/gen_nightmare_advancements.py`, `tools/audit_features.py`. Hand-written recipes go in `data/recipes_extra/btcf/`.
+- Client checks: `tools/client_shots/boot_check.py` (start check), `tools/client_shots/run.sh` (screenshots).
+- Systems by doc: power `docs/power-rules.md`; recipes `docs/recipes.md`; mixins `docs/MIXINS.md`; End fight `docs/END_FIGHT.md`; Nightmare `docs/NIGHTMARE.md`, `docs/NIGHTMARE_DATA.md`, `docs/nightmare-advancements.md`; tech tree `docs/MODPACK_TECH_TREE.md`, `docs/TINKERS_JAVA.md`; wood and 1.20 block rules `docs/POST_1_6_AUDIT.md`; advancement events `docs/advancement-events.md`; player guide `docs/guide/`; credits `CREDITS.md`, `docs/LICENSES.md`, `docs/assets-register.tsv`.
+- Per-thread reports: `docs/threads/<id>.md`. Full history: `docs/STATE_LOG.md`.
 
-1. Fabric example mod, Minecraft 26.4, Java 25, Gradle 9.8.2, Loom 1.19.7: BUILD SUCCESSFUL in 1m 7s. (ran)
-2. Forge 1.20.1-47.4.29 MDK, Java 17 toolchain, ForgeGradle 7, Gradle 9.8.2: MDK checksums match the published files (ran). First run failed because ForgeGradle needs a Java 8 and tried `api.foojay.io` (403). Fix: JDK 8 and 17 from apt plus `org.gradle.java.installations.paths` in `~/.gradle/gradle.properties` (`tools/setup-cloud-env.sh`). Second run: BUILD SUCCESSFUL in 5m 39s, class major 61. Zero tests exist in the MDK. (ran)
-3. Not tried: `runServer`, `runClient`, GameTest, project-level `gradle.properties` instead of the home-folder file. (unknown)
+## Owner decisions that shape the work (full list in `docs/DECISIONS.md`)
 
-## Data we have
+- Names: mod "Better Than Catfish", id `btcf`. Licence MIT, BTW CE assets reused with credit.
+- Strata: stone, vanilla deepslate, custom third block. Hand-dug clay = 1 clay + 4 dirt piles. Speed-ups over BTW are on purpose (growth, furnace, trades, brick).
+- Tech tree: Tinkers start to finish, no vanilla tools; Create replaces the BTW saw, mill, hopper, turntable and pulley power; Mekanism after the Wither; Ice and Fire dragons only after the Ender Dragon dies. Changes to tech tree balance or gates need the owner's OK; fixing something broken does not.
+- Nightmare Mode and M.E.A. are both in scope and ship on in the pack (mod defaults stay off). Twins boss dropped. Glitch Creeper never kicks. M.E.A.: MIT per its `fabric.mod.json`, no LICENSE file, source read after the owner's OK, new code. The owner asked Pot_Tx for permission (GitHub issue, 2026-12-25); no public release of the pack until they answer.
+- Playtest zips are built only when the owner asks. The owner cannot download `.jar` from chat; zips only.
 
-- Names and counts from BTW CE 3.1.1: 513 block names, 230 item names, 154 achievements, 118 system strings, 14 crafting systems, 734 own classes (`docs/features/*.tsv`). (ran)
-- Achievement tab split is uncertain: 42/51/30/15/16 by one count, 46/43/30/10/16 plus 9 unplaced by another. Package E10 settles it. (ran)
-- Extraction pipeline tested: 734 classes decompile to 84,058 lines in 24 s with no errors; recipes are readable calls such as `addMillStoneRecipe(...)`; two vanilla patch files (6.2 MB, 6.0 MB) hold BTW's changes to vanilla. (ran)
-- Vanilla names appear as intermediary names; the Yarn remap (Legacy Fabric Yarn 1.6.4+build.604) is planned and not run. (unknown)
-- Still missing: recipes, numbers, world generation, vanilla changes as data. See `docs/DATA_EXTRACTION.md`.
+## Finish-everything order (owner, 2026-12-25)
 
-## Open items
+Items 1 to 6 are done (real mods, Nightmare and M.E.A. rows, Nightmare-only recipes, flaky tests and CI, bug hunt, docs). Item 7 (public history check) found no secrets or mod jars; copied Mojang textures and sounds were removed from `dev`, and git history was not rewritten. Item 8 (`dev` to `main`) and item 9 (playtest zip and change list) follow.
 
-1. Package I1: list of ideas from BTWR, Better Than Ocelots and the Forge 1.20.1 port ("Better Than Wolves [MODERN PORT]"), study only, no code copied, for the owner to review. Write it to `docs/IDEAS.md`.
-2. Placeholder mod id: pick one, record it in `docs/DECISIONS.md`; the owner may rename it.
-3. Check the exact Forge licence before any release (unknown). No release is planned.
-4. Headless test approach for Forge 1.20.1 (GameTest or server boot). A server boot needs the EULA, which automation must not accept, so start with GameTest. (unknown)
-5. Playtests need the owner's PC and a built jar. Features stay `needs-playtest` until then. A thread can propose a GitHub Actions workflow that builds the jar as a downloadable artifact; do not commit jars.
+## Open
 
-## Next: first wave (coordinator may change it)
+- Waiting on the owner (current default in brackets): M.E.A. dried End crystals (off); beds in the End as in Nightmare (no); zombie villager golden apple cure besides the soul urn (keep); invisible shadow blazes and splitting eclipsed slimes (keep); remove Tinkers' Eye of Ender cast (remove, not done: tech tree change); natural stone drops BTW rough stone, not only ores (after the next playtest); abandoned structures near spawn (later); hunger numbers where the wiki and the BTW CE source differ (source).
+- Not ported: the `wip` rows of `nightmare.tsv`; Nightmare's Underworld (honey ball); the gaps in `docs/threads/obtainable.md`; vessel XP texture, fat player model and armor, modern bat model (`docs/GAPS.md`).
 
-- Thread A: repo skeleton and M0 (Forge 1.20.1 project from the MDK, placeholder mod id, a headless test that really runs at least one test).
-- Thread B: E0 then E1 (remap step, then all recipe systems).
-- Thread C: E3 and E4 (block and item numbers).
-- Thread D: E8 (vanilla patches in own words) and E10 (achievements), then I1.
-- Then E2, E5, E6, E7, E9. Up to 4 threads at once, each owning different files. After extraction for a system lands, port it in milestone order (`docs/FEATURES.md`).
+## Toolchain (verified in the cloud workspace)
+
+- Forge 1.20.1-47.4.29, ForgeGradle 7.0.42, Gradle 9.8.2, Java 17 toolchain. ForgeGradle also needs a JDK 8 and a JDK 25 (it runs its Mavenizer tool on 25); `tools/setup-cloud-env.sh` installs them (`api.foojay.io` is blocked). If it cannot find them, put `org.gradle.java.installations.paths` in `gradle.properties`.
+- Build: `JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 PATH=/usr/lib/jvm/java-17-openjdk-amd64/bin:$PATH ./gradlew build --no-daemon`. Headless GameTests: `tools/run_gametests.sh` (fails on 0 tests, needs no EULA; it clears `run/world`, plain `runGameTestServer` on an old world gives bogus failures).
+- Merge routine: `git fetch origin dev && git merge origin/dev`, build, GameTests, the four `--check` tools (`audit_features.py`, `generate_recipes.py`, `gen_advancements.py`, `gen_nightmare_advancements.py`), push once, PR into `dev`.
+- If Maven Central answers 404 through the proxy, delete `~/.gradle/caches/modules-2/metadata-*` and retry, or point `mavenCentral` at `maven-central.storage-download.googleapis.com` in `~/.gradle/init.d`.
+- BTW data: `tools/decompile_btw.sh`, see `docs/DATA_EXTRACTION.md`. `work/` is gitignored and never committed.
+
+## GameTest rules (cost the project many flaky runs)
+
+- Every new GameTest sets its own `batch`; the default batch of about 100 tests shifts timing for others.
+- The test world is flat with a fixed seed. Lay your own floor and walls when a mob walks or jumps; load chunks before placing outside the test area.
+- Tests in one batch share `NightmareState.force*` and `MeaState.force*`: one forcing test per batch, use `NightmareToggles.forceModes`, never force `NightmareState` globally.
+- Never add a real Wither without restoring the world flag (`WitherFlag`); never leave a test player online.
+- Mock players (`makeMockPlayer`) are creative and not in `level.players()`; pass them to helpers directly. `floor(entity.getY())` of a resting mob can be 0.99999. Filter entity counts to what the test added. Run `tools/run_gametests.sh` as its own command.
+
+## Evidence-tag rule
+
+A feature row flips to `done` only after a headless test or server boot passed. A run that ran 0 tests is failed. Anything that needs a human in a client is `needs-playtest`.

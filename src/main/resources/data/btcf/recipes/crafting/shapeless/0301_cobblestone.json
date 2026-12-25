@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:cobblestone_slab"
+  },
+  {
+   "item": "btcf:cobblestone_slab"
+  }
+ ],
+ "result": {
+  "item": "minecraft:cobblestone"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:cobblestone_slab"
+  }
+ ]
+}

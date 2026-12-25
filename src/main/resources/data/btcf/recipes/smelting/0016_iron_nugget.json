@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "btcf:iron_ore_chunk"
+ },
+ "result": "btcf:iron_nugget",
+ "experience": 0.0,
+ "cookingtime": 1600,
+ "btcf": {
+  "source": "SmeltingRecipeList.addSmeltingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:iron_ore_chunk"
+  }
+ ]
+}

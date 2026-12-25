@@ -1,0 +1,23 @@
+{
+ "type": "btcf:soulforge",
+ "order": 62,
+ "shaped": true,
+ "pattern": [
+  " # #",
+  "# # ",
+  " # #",
+  "# # "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:iron_nugget"
+  }
+ },
+ "result": {
+  "item": "btcf:mail",
+  "count": 2
+ },
+ "btcf": {
+  "source": "SoulforgeRecipeList.addRecipes"
+ }
+}

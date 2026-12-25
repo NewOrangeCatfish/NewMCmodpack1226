@@ -1,0 +1,34 @@
+{
+ "type": "btcf:soulforge",
+ "order": 56,
+ "shaped": true,
+ "pattern": [
+  "####",
+  "#ZZ#",
+  "YTTY",
+  "YXXY"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:mossy_cobblestones"
+  },
+  "X": {
+   "item": "minecraft:redstone"
+  },
+  "Y": {
+   "tag": "btcf:bricks/stone"
+  },
+  "Z": {
+   "item": "btcf:soul_urn"
+  },
+  "T": {
+   "item": "minecraft:redstone_torch"
+  }
+ },
+ "result": {
+  "item": "btcf:block_dispenser"
+ },
+ "btcf": {
+  "source": "SoulforgeRecipeList.addRecipes"
+ }
+}

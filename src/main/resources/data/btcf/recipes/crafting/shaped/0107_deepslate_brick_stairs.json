@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:deepslate_bricks"
+  }
+ },
+ "result": {
+  "item": "minecraft:deepslate_brick_stairs",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addStairRecipes"
+ }
+}

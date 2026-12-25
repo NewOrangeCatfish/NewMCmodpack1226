@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "#btcf:meals/raw",
+   "required": false
+  },
+  {
+   "id": "#btcf:meals/small",
+   "required": false
+  },
+  {
+   "id": "#btcf:meals/normal",
+   "required": false
+  },
+  {
+   "id": "#btcf:meals/hearty",
+   "required": false
+  }
+ ]
+}

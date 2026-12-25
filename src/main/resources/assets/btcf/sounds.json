@@ -1,0 +1,971 @@
+{
+ "block.blood_wood.break": {
+  "sounds": [
+   {
+    "name": "minecraft:block/stem/break1"
+   },
+   {
+    "name": "minecraft:block/stem/break2"
+   },
+   {
+    "name": "minecraft:block/stem/break3"
+   },
+   {
+    "name": "minecraft:block/stem/break4"
+   },
+   {
+    "name": "minecraft:block/stem/break5"
+   },
+   {
+    "name": "minecraft:block/stem/break6"
+   }
+  ]
+ },
+ "block.blood_wood.step": {
+  "sounds": [
+   {
+    "name": "minecraft:block/stem/step1"
+   },
+   {
+    "name": "minecraft:block/stem/step2"
+   },
+   {
+    "name": "minecraft:block/stem/step3"
+   },
+   {
+    "name": "minecraft:block/stem/step4"
+   },
+   {
+    "name": "minecraft:block/stem/step5"
+   },
+   {
+    "name": "minecraft:block/stem/step6"
+   }
+  ]
+ },
+ "block.blood_wood.place": {
+  "sounds": [
+   {
+    "name": "minecraft:block/stem/break1"
+   },
+   {
+    "name": "minecraft:block/stem/break2"
+   },
+   {
+    "name": "minecraft:block/stem/break3"
+   },
+   {
+    "name": "minecraft:block/stem/break4"
+   },
+   {
+    "name": "minecraft:block/stem/break5"
+   },
+   {
+    "name": "minecraft:block/stem/break6"
+   }
+  ]
+ },
+ "block.bone.break": {
+  "sounds": [
+   {
+    "name": "minecraft:block/bone_block/break1"
+   },
+   {
+    "name": "minecraft:block/bone_block/break2"
+   },
+   {
+    "name": "minecraft:block/bone_block/break3"
+   },
+   {
+    "name": "minecraft:block/bone_block/break4"
+   },
+   {
+    "name": "minecraft:block/bone_block/break5"
+   }
+  ]
+ },
+ "block.bone.step": {
+  "sounds": [
+   {
+    "name": "minecraft:block/bone_block/step1"
+   },
+   {
+    "name": "minecraft:block/bone_block/step2"
+   },
+   {
+    "name": "minecraft:block/bone_block/step3"
+   },
+   {
+    "name": "minecraft:block/bone_block/step4"
+   },
+   {
+    "name": "minecraft:block/bone_block/step5"
+   }
+  ]
+ },
+ "block.bone.place": {
+  "sounds": [
+   {
+    "name": "minecraft:block/bone_block/break1"
+   },
+   {
+    "name": "minecraft:block/bone_block/break2"
+   },
+   {
+    "name": "minecraft:block/bone_block/break3"
+   },
+   {
+    "name": "minecraft:block/bone_block/break4"
+   },
+   {
+    "name": "minecraft:block/bone_block/break5"
+   }
+  ]
+ },
+ "block.clay.break": {
+  "sounds": [
+   {
+    "name": "minecraft:dig/wet_grass1"
+   },
+   {
+    "name": "minecraft:dig/wet_grass2"
+   },
+   {
+    "name": "minecraft:dig/wet_grass3"
+   },
+   {
+    "name": "minecraft:dig/wet_grass4"
+   }
+  ]
+ },
+ "block.clay.step": {
+  "sounds": [
+   {
+    "name": "minecraft:step/wet_grass1"
+   },
+   {
+    "name": "minecraft:step/wet_grass2"
+   },
+   {
+    "name": "minecraft:step/wet_grass3"
+   },
+   {
+    "name": "minecraft:step/wet_grass4"
+   },
+   {
+    "name": "minecraft:step/wet_grass5"
+   },
+   {
+    "name": "minecraft:step/wet_grass6"
+   }
+  ]
+ },
+ "block.clay.place": {
+  "sounds": [
+   {
+    "name": "minecraft:dig/wet_grass1"
+   },
+   {
+    "name": "minecraft:dig/wet_grass2"
+   },
+   {
+    "name": "minecraft:dig/wet_grass3"
+   },
+   {
+    "name": "minecraft:dig/wet_grass4"
+   }
+  ]
+ },
+ "block.clay_brick.break": {
+  "sounds": [
+   {
+    "name": "minecraft:block/nether_bricks/break1"
+   },
+   {
+    "name": "minecraft:block/nether_bricks/break2"
+   },
+   {
+    "name": "minecraft:block/nether_bricks/break3"
+   },
+   {
+    "name": "minecraft:block/nether_bricks/break4"
+   },
+   {
+    "name": "minecraft:block/nether_bricks/break5"
+   },
+   {
+    "name": "minecraft:block/nether_bricks/break6"
+   }
+  ]
+ },
+ "block.clay_brick.step": {
+  "sounds": [
+   {
+    "name": "minecraft:block/nether_bricks/step1"
+   },
+   {
+    "name": "minecraft:block/nether_bricks/step2"
+   },
+   {
+    "name": "minecraft:block/nether_bricks/step3"
+   },
+   {
+    "name": "minecraft:block/nether_bricks/step4"
+   },
+   {
+    "name": "minecraft:block/nether_bricks/step5"
+   },
+   {
+    "name": "minecraft:block/nether_bricks/step6"
+   }
+  ]
+ },
+ "block.clay_brick.place": {
+  "sounds": [
+   {
+    "name": "minecraft:block/nether_bricks/break1"
+   },
+   {
+    "name": "minecraft:block/nether_bricks/break2"
+   },
+   {
+    "name": "minecraft:block/nether_bricks/break3"
+   },
+   {
+    "name": "minecraft:block/nether_bricks/break4"
+   },
+   {
+    "name": "minecraft:block/nether_bricks/break5"
+   },
+   {
+    "name": "minecraft:block/nether_bricks/break6"
+   }
+  ]
+ },
+ "block.dirt.break": {
+  "sounds": [
+   {
+    "name": "minecraft:block/rooted_dirt/break1"
+   },
+   {
+    "name": "minecraft:block/rooted_dirt/break2"
+   },
+   {
+    "name": "minecraft:block/rooted_dirt/break3"
+   },
+   {
+    "name": "minecraft:block/rooted_dirt/break4"
+   }
+  ]
+ },
+ "block.dirt.step": {
+  "sounds": [
+   {
+    "name": "minecraft:block/rooted_dirt/step1"
+   },
+   {
+    "name": "minecraft:block/rooted_dirt/step2"
+   },
+   {
+    "name": "minecraft:block/rooted_dirt/step3"
+   },
+   {
+    "name": "minecraft:block/rooted_dirt/step4"
+   },
+   {
+    "name": "minecraft:block/rooted_dirt/step5"
+   },
+   {
+    "name": "minecraft:block/rooted_dirt/step6"
+   }
+  ]
+ },
+ "block.dirt.place": {
+  "sounds": [
+   {
+    "name": "minecraft:block/rooted_dirt/break1"
+   },
+   {
+    "name": "minecraft:block/rooted_dirt/break2"
+   },
+   {
+    "name": "minecraft:block/rooted_dirt/break3"
+   },
+   {
+    "name": "minecraft:block/rooted_dirt/break4"
+   }
+  ]
+ },
+ "block.gem.break": {
+  "sounds": [
+   {
+    "name": "minecraft:block/amethyst/break1"
+   },
+   {
+    "name": "minecraft:block/amethyst/break2"
+   },
+   {
+    "name": "minecraft:block/amethyst/break3"
+   },
+   {
+    "name": "minecraft:block/amethyst/break4"
+   }
+  ]
+ },
+ "block.gem.step": {
+  "sounds": [
+   {
+    "name": "minecraft:block/amethyst/step1"
+   },
+   {
+    "name": "minecraft:block/amethyst/step10"
+   },
+   {
+    "name": "minecraft:block/amethyst/step11"
+   },
+   {
+    "name": "minecraft:block/amethyst/step12"
+   },
+   {
+    "name": "minecraft:block/amethyst/step13"
+   },
+   {
+    "name": "minecraft:block/amethyst/step14"
+   },
+   {
+    "name": "minecraft:block/amethyst/step2"
+   },
+   {
+    "name": "minecraft:block/amethyst/step3"
+   },
+   {
+    "name": "minecraft:block/amethyst/step4"
+   },
+   {
+    "name": "minecraft:block/amethyst/step5"
+   },
+   {
+    "name": "minecraft:block/amethyst/step6"
+   },
+   {
+    "name": "minecraft:block/amethyst/step7"
+   },
+   {
+    "name": "minecraft:block/amethyst/step8"
+   },
+   {
+    "name": "minecraft:block/amethyst/step9"
+   }
+  ]
+ },
+ "block.gem.place": {
+  "sounds": [
+   {
+    "name": "minecraft:block/amethyst/place1"
+   },
+   {
+    "name": "minecraft:mob/horse/idle2"
+   },
+   {
+    "name": "minecraft:block/amethyst/place3"
+   },
+   {
+    "name": "minecraft:block/amethyst/place4"
+   }
+  ]
+ },
+ "block.nether_groth.break": {
+  "sounds": [
+   {
+    "name": "minecraft:block/sculk_shrieker/break1"
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/break2"
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/break3"
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/break4"
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/break5"
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/break6"
+   }
+  ]
+ },
+ "block.nether_groth.step": {
+  "sounds": [
+   {
+    "name": "minecraft:block/sculk/step1"
+   },
+   {
+    "name": "minecraft:block/sculk/step2"
+   },
+   {
+    "name": "minecraft:block/sculk/step3"
+   },
+   {
+    "name": "minecraft:block/sculk/step4"
+   },
+   {
+    "name": "minecraft:block/sculk/step5"
+   },
+   {
+    "name": "minecraft:block/sculk/step6"
+   }
+  ]
+ },
+ "block.nether_groth.place": {
+  "sounds": [
+   {
+    "name": "minecraft:block/sculk_shrieker/break1"
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/break2"
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/break3"
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/break4"
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/break5"
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/break6"
+   }
+  ]
+ },
+ "block.nether_plants.break": {
+  "sounds": [
+   {
+    "name": "minecraft:block/roots/break1"
+   },
+   {
+    "name": "minecraft:block/roots/break2"
+   },
+   {
+    "name": "minecraft:block/roots/break3"
+   },
+   {
+    "name": "minecraft:block/roots/break4"
+   },
+   {
+    "name": "minecraft:block/roots/break5"
+   },
+   {
+    "name": "minecraft:block/roots/break6"
+   }
+  ]
+ },
+ "block.nether_plants.step": {
+  "sounds": [
+   {
+    "name": "minecraft:block/roots/step1"
+   },
+   {
+    "name": "minecraft:block/roots/step2"
+   },
+   {
+    "name": "minecraft:block/roots/step3"
+   },
+   {
+    "name": "minecraft:block/roots/step4"
+   },
+   {
+    "name": "minecraft:block/roots/step5"
+   }
+  ]
+ },
+ "block.nether_plants.place": {
+  "sounds": [
+   {
+    "name": "minecraft:block/roots/break1"
+   },
+   {
+    "name": "minecraft:block/roots/break2"
+   },
+   {
+    "name": "minecraft:block/roots/break3"
+   },
+   {
+    "name": "minecraft:block/roots/break4"
+   },
+   {
+    "name": "minecraft:block/roots/break5"
+   },
+   {
+    "name": "minecraft:block/roots/break6"
+   }
+  ]
+ },
+ "block.netherrack.break": {
+  "sounds": [
+   {
+    "name": "minecraft:block/netherrack/break1"
+   },
+   {
+    "name": "minecraft:block/netherrack/break2"
+   },
+   {
+    "name": "minecraft:block/netherrack/break3"
+   },
+   {
+    "name": "minecraft:block/netherrack/break4"
+   },
+   {
+    "name": "minecraft:block/netherrack/break5"
+   },
+   {
+    "name": "minecraft:block/netherrack/break6"
+   }
+  ]
+ },
+ "block.netherrack.step": {
+  "sounds": [
+   {
+    "name": "minecraft:block/netherrack/step1"
+   },
+   {
+    "name": "minecraft:block/netherrack/step2"
+   },
+   {
+    "name": "minecraft:block/netherrack/step3"
+   },
+   {
+    "name": "minecraft:block/netherrack/step4"
+   },
+   {
+    "name": "minecraft:block/netherrack/step5"
+   },
+   {
+    "name": "minecraft:block/netherrack/step6"
+   }
+  ]
+ },
+ "block.netherrack.place": {
+  "sounds": [
+   {
+    "name": "minecraft:block/netherrack/break1"
+   },
+   {
+    "name": "minecraft:block/netherrack/break2"
+   },
+   {
+    "name": "minecraft:block/netherrack/break3"
+   },
+   {
+    "name": "minecraft:block/netherrack/break4"
+   },
+   {
+    "name": "minecraft:block/netherrack/break5"
+   },
+   {
+    "name": "minecraft:block/netherrack/break6"
+   }
+  ]
+ },
+ "block.ore.break": {
+  "sounds": [
+   {
+    "name": "minecraft:block/nether_ore/break1"
+   },
+   {
+    "name": "minecraft:block/nether_ore/break2"
+   },
+   {
+    "name": "minecraft:block/nether_ore/break3"
+   },
+   {
+    "name": "minecraft:block/nether_ore/break4"
+   }
+  ]
+ },
+ "block.ore.step": {
+  "sounds": [
+   {
+    "name": "minecraft:block/nether_ore/step1"
+   },
+   {
+    "name": "minecraft:block/nether_ore/step2"
+   },
+   {
+    "name": "minecraft:block/nether_ore/step3"
+   },
+   {
+    "name": "minecraft:block/nether_ore/step4"
+   },
+   {
+    "name": "minecraft:block/nether_ore/step5"
+   }
+  ]
+ },
+ "block.ore.place": {
+  "sounds": [
+   {
+    "name": "minecraft:block/nether_ore/break1"
+   },
+   {
+    "name": "minecraft:block/nether_ore/break2"
+   },
+   {
+    "name": "minecraft:block/nether_ore/break3"
+   },
+   {
+    "name": "minecraft:block/nether_ore/break4"
+   }
+  ]
+ },
+ "block.small_object.break": {
+  "sounds": [
+   {
+    "name": "minecraft:block/candle/break1"
+   },
+   {
+    "name": "minecraft:block/candle/break2"
+   },
+   {
+    "name": "minecraft:block/candle/break3"
+   },
+   {
+    "name": "minecraft:block/candle/break4"
+   },
+   {
+    "name": "minecraft:block/candle/break5"
+   }
+  ]
+ },
+ "block.small_object.step": {
+  "sounds": [
+   {
+    "name": "minecraft:block/candle/step1"
+   },
+   {
+    "name": "minecraft:block/candle/step2"
+   },
+   {
+    "name": "minecraft:block/candle/step3"
+   },
+   {
+    "name": "minecraft:block/candle/step4"
+   },
+   {
+    "name": "minecraft:block/candle/step5"
+   }
+  ]
+ },
+ "block.small_object.place": {
+  "sounds": [
+   {
+    "name": "minecraft:block/candle/break1"
+   },
+   {
+    "name": "minecraft:block/candle/break2"
+   },
+   {
+    "name": "minecraft:block/candle/break3"
+   },
+   {
+    "name": "minecraft:block/candle/break4"
+   },
+   {
+    "name": "minecraft:block/candle/break5"
+   }
+  ]
+ },
+ "block.soulforged_steel.break": {
+  "sounds": [
+   {
+    "name": "minecraft:block/netherite/break1"
+   },
+   {
+    "name": "minecraft:block/netherite/break2"
+   },
+   {
+    "name": "minecraft:block/netherite/break3"
+   },
+   {
+    "name": "minecraft:block/netherite/break4"
+   }
+  ]
+ },
+ "block.soulforged_steel.step": {
+  "sounds": [
+   {
+    "name": "minecraft:block/netherite/step1"
+   },
+   {
+    "name": "minecraft:block/netherite/step2"
+   },
+   {
+    "name": "minecraft:block/netherite/step3"
+   },
+   {
+    "name": "minecraft:block/netherite/step4"
+   },
+   {
+    "name": "minecraft:block/netherite/step5"
+   },
+   {
+    "name": "minecraft:block/netherite/step6"
+   }
+  ]
+ },
+ "block.soulforged_steel.place": {
+  "sounds": [
+   {
+    "name": "minecraft:block/netherite/break1"
+   },
+   {
+    "name": "minecraft:block/netherite/break2"
+   },
+   {
+    "name": "minecraft:block/netherite/break3"
+   },
+   {
+    "name": "minecraft:block/netherite/break4"
+   }
+  ]
+ },
+ "block.stone.break": {
+  "sounds": [
+   {
+    "name": "minecraft:block/tuff/break1"
+   },
+   {
+    "name": "minecraft:block/tuff/break2"
+   },
+   {
+    "name": "minecraft:block/tuff/break3"
+   },
+   {
+    "name": "minecraft:block/tuff/break4"
+   },
+   {
+    "name": "minecraft:block/tuff/break5"
+   }
+  ]
+ },
+ "block.stone.step": {
+  "sounds": [
+   {
+    "name": "minecraft:block/tuff/step1"
+   },
+   {
+    "name": "minecraft:block/tuff/step2"
+   },
+   {
+    "name": "minecraft:block/tuff/step3"
+   },
+   {
+    "name": "minecraft:block/tuff/step4"
+   },
+   {
+    "name": "minecraft:block/tuff/step5"
+   },
+   {
+    "name": "minecraft:block/tuff/step6"
+   }
+  ]
+ },
+ "block.stone.place": {
+  "sounds": [
+   {
+    "name": "minecraft:block/deepslate/place1"
+   },
+   {
+    "name": "minecraft:block/deepslate/place2"
+   },
+   {
+    "name": "minecraft:block/deepslate/place3"
+   },
+   {
+    "name": "minecraft:block/deepslate/place4"
+   },
+   {
+    "name": "minecraft:block/deepslate/place5"
+   },
+   {
+    "name": "minecraft:block/deepslate/place6"
+   }
+  ]
+ },
+ "block.stone_brick.break": {
+  "sounds": [
+   {
+    "name": "minecraft:block/deepslate_bricks/place1"
+   },
+   {
+    "name": "minecraft:block/deepslate_bricks/place2"
+   },
+   {
+    "name": "minecraft:block/deepslate_bricks/place3"
+   },
+   {
+    "name": "minecraft:block/deepslate_bricks/place4"
+   },
+   {
+    "name": "minecraft:block/deepslate_bricks/place5"
+   },
+   {
+    "name": "minecraft:block/deepslate_bricks/place6"
+   }
+  ]
+ },
+ "block.stone_brick.step": {
+  "sounds": [
+   {
+    "name": "minecraft:block/deepslate_bricks/step1"
+   },
+   {
+    "name": "minecraft:block/deepslate_bricks/step2"
+   },
+   {
+    "name": "minecraft:block/deepslate_bricks/step3"
+   },
+   {
+    "name": "minecraft:block/deepslate_bricks/step4"
+   },
+   {
+    "name": "minecraft:block/deepslate_bricks/step5"
+   }
+  ]
+ },
+ "block.stone_brick.place": {
+  "sounds": [
+   {
+    "name": "minecraft:block/deepslate_bricks/place1"
+   },
+   {
+    "name": "minecraft:block/deepslate_bricks/place2"
+   },
+   {
+    "name": "minecraft:block/deepslate_bricks/place3"
+   },
+   {
+    "name": "minecraft:block/deepslate_bricks/place4"
+   },
+   {
+    "name": "minecraft:block/deepslate_bricks/place5"
+   },
+   {
+    "name": "minecraft:block/deepslate_bricks/place6"
+   }
+  ]
+ },
+ "block.stone_strata_3.break": {
+  "sounds": [
+   {
+    "name": "minecraft:block/basalt/break1"
+   },
+   {
+    "name": "minecraft:block/basalt/break2"
+   },
+   {
+    "name": "minecraft:block/basalt/break3"
+   },
+   {
+    "name": "minecraft:block/basalt/break4"
+   },
+   {
+    "name": "minecraft:block/basalt/break5"
+   }
+  ]
+ },
+ "block.stone_strata_3.step": {
+  "sounds": [
+   {
+    "name": "minecraft:block/basalt/step1"
+   },
+   {
+    "name": "minecraft:block/basalt/step2"
+   },
+   {
+    "name": "minecraft:block/basalt/step3"
+   },
+   {
+    "name": "minecraft:block/basalt/step4"
+   },
+   {
+    "name": "minecraft:block/basalt/step5"
+   },
+   {
+    "name": "minecraft:block/basalt/step6"
+   }
+  ]
+ },
+ "block.stone_strata_3.place": {
+  "sounds": [
+   {
+    "name": "minecraft:block/basalt/break1"
+   },
+   {
+    "name": "minecraft:block/basalt/break2"
+   },
+   {
+    "name": "minecraft:block/basalt/break3"
+   },
+   {
+    "name": "minecraft:block/basalt/break4"
+   },
+   {
+    "name": "minecraft:block/basalt/break5"
+   }
+  ]
+ },
+ "block.vine.break": {
+  "sounds": [
+   {
+    "name": "minecraft:block/vine/break1"
+   },
+   {
+    "name": "minecraft:block/vine/break2"
+   },
+   {
+    "name": "minecraft:block/vine/break3"
+   },
+   {
+    "name": "minecraft:block/vine/break4"
+   }
+  ]
+ },
+ "block.vine.step": {
+  "sounds": [
+   {
+    "name": "minecraft:block/vine/climb1"
+   },
+   {
+    "name": "minecraft:block/vine/climb2"
+   },
+   {
+    "name": "minecraft:block/vine/climb3"
+   },
+   {
+    "name": "minecraft:block/vine/climb4"
+   },
+   {
+    "name": "minecraft:block/vine/climb5"
+   }
+  ]
+ },
+ "block.vine.place": {
+  "sounds": [
+   {
+    "name": "minecraft:block/vine/break1"
+   },
+   {
+    "name": "minecraft:block/vine/break2"
+   },
+   {
+    "name": "minecraft:block/vine/break3"
+   },
+   {
+    "name": "minecraft:block/vine/break4"
+   }
+  ]
+ }
+}

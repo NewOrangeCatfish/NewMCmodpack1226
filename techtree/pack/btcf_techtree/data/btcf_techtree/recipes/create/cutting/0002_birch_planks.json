@@ -1,0 +1,28 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "minecraft:birch_log"
+  }
+ ],
+ "results": [
+  {
+   "item": "minecraft:birch_planks",
+   "count": 4
+  },
+  {
+   "item": "btcf:saw_dust",
+   "count": 2
+  },
+  {
+   "item": "btcf:birch_bark"
+  }
+ ],
+ "processingTime": 50
+}

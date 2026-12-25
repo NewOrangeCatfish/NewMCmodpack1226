@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "M",
+  "M",
+  "M"
+ ],
+ "key": {
+  "M": {
+   "item": "btcf:nether_brick_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:nether_brick_column"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nether_brick_column"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nether_brick_moulding"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "type": "btcf:saw",
+ "order": 42,
+ "input": {
+  "blocks": [
+   "btcf:wicker_slab"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:wicker_pane_block",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "SawRecipeList.addRecipes"
+ }
+}

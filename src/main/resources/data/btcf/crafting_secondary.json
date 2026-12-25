@@ -1,0 +1,44 @@
+{
+ "btcf:crafting/shapeless/0018_string": [
+  {
+   "item": "minecraft:stick"
+  }
+ ],
+ "btcf:crafting/shapeless/0061_stone_brick_piece": [
+  {
+   "item": "btcf:gravel_pile"
+  }
+ ],
+ "btcf:crafting/shapeless/0068_deepslate_brick_piece": [
+  {
+   "item": "btcf:gravel_pile"
+  }
+ ],
+ "btcf:crafting/shapeless/0075_deep_strata_stone_brick_piece": [
+  {
+   "item": "btcf:gravel_pile"
+  }
+ ],
+ "btcf:crafting/shapeless/0165_white_stone_brick": [
+  {
+   "item": "btcf:gravel_pile"
+  }
+ ],
+ "btcf:crafting/shapeless/0178_sail": [
+  {
+   "item": "btcf:sail",
+   "count": 3
+  }
+ ],
+ "btcf:crafting/shapeless/0179_sail": [
+  {
+   "item": "btcf:sail",
+   "count": 7
+  }
+ ],
+ "btcf:crafting/shapeless/0322_wheat_seeds": [
+  {
+   "item": "btcf:straw"
+  }
+ ]
+}

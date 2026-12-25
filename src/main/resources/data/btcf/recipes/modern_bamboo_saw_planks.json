@@ -1,0 +1,25 @@
+{
+ "type": "btcf:saw",
+ "order": 0,
+ "input": {
+  "blocks": [
+   "minecraft:bamboo_block"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:bamboo_planks",
+   "count": 4
+  },
+  {
+   "item": "btcf:saw_dust",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "gen_modern_woods.py (oak rows of SawRecipeList.addRecipes)"
+ }
+}

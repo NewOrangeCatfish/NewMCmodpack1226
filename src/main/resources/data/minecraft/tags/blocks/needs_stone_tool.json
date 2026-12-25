@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "btcf:deep_strata_copper_ore",
+  "btcf:deep_strata_iron_ore",
+  "btcf:deep_strata_lapis_ore",
+  "btcf:grate_pane",
+  "btcf:wicker_pane_block"
+ ]
+}

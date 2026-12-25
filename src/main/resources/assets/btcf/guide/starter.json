@@ -1,0 +1,115 @@
+{
+ "title": "The Catfish Guide",
+ "chapters": [
+  {
+   "id": "welcome",
+   "title": "Read this first",
+   "icon": "btcf:starter_guide",
+   "text": [
+    "This book comes with every new player. It lives in your guide slot, the box left of your inventory, so it takes no normal slot and you keep it when you die.",
+    "- Press G (changeable in Controls) to open it from anywhere.",
+    "- Drop any other instruction book into the guide slot and G opens that one instead. Tinkers' Construct books work too.",
+    "# What this pack is",
+    "Better Than Wolves rebuilt for Minecraft 1.20.1, with Tinkers' Construct, Create and Mekanism woven into its ladder of progress. Nothing is quick. Every step has to be prepared.",
+    "Open the advancement screen (L) now and then. It is laid out like BTW's and shows the next goals of each age."
+   ]
+  },
+  {
+   "id": "first_night",
+   "title": "The first night",
+   "icon": "minecraft:torch",
+   "text": [
+    "# Before dark",
+    "- Collect sticks, loose stone pieces and dirt. Break leaves for sticks.",
+    "- A stone piece crafts into a sharp stone, your first tool. A sharp stone with a tangled web makes a tool that frees string.",
+    "- An axe fells a log. Anything else only chews it, which is slow and leaves a stump.",
+    "- Two sticks make a fire plough. Two sticks and string make a bow drill. Hold use on a block to light a fire. Four sticks in a square make a campfire.",
+    "# Torches and light",
+    "Torches burn out. An unlit torch needs a flame to light it. Darkness is dangerous: stand in the dark for too long and gloom sets in and grows worse (Dread, then Terror). Keep light around you.",
+    "# Surviving the night",
+    "- Do not wander. Dig into a hillside and plug the hole with dirt.",
+    "- Creepers hop before they blow. Zombies lunge. Spiders hunt in daylight. Skeletons shoot from range.",
+    "- A bedroll (two knit wool and string) lets you sleep. When you die you come back at a random spot, never the same one twice.",
+    "- Eat when you read Peckish. Hunger words show at the right of the hotbar: Peckish, Hungry, Famished, Starving. A full belly makes you Plump, then Fat, and fat slows you."
+   ]
+  },
+  {
+   "id": "hardmode",
+   "title": "Hardmode and the Blood Moon",
+   "icon": "minecraft:obsidian",
+   "text": [
+    "The world gets harder in stages. Stage zero is the quiet start. The first stage is the hardmode.",
+    "# How the hardmode starts",
+    "When someone first lights a Nether portal, a warning appears in chat: the hardmode begins in 3 days. A red line over the hotbar counts the days down.",
+    "Use those days. Gear up, stock food, and know where your base is. When the days are gone the hardmode begins at once.",
+    "# After that",
+    "- Hostile mobs get stronger and there are more of them.",
+    "- New moon nights are gloom nights: only block light counts, so the sky does not help you.",
+    "- The red line over the hotbar now counts down to the next Blood Moon. On that night the mobs are far worse than on a normal night. Bring light and a roof.",
+    "The Wither and the Ender Dragon each raise the world a stage again, with their own new threats."
+   ]
+  },
+  {
+   "id": "tinkers_start",
+   "title": "Tinkers: the first tools",
+   "icon": "minecraft:flint",
+   "text": [
+    "Vanilla tool recipes are gone. Every tool is a Tinkers tool built from parts. Tools you find still work and can be melted.",
+    "# Patterns",
+    "Two flint and two sticks in a 2 by 2 square give 3 patterns. Patterns pick the part you want to make.",
+    "# Part builder",
+    "Logs count as planks for Tinkers tables. The part builder fits the 2 by 2 inventory grid, so build it from logs right away. It turns flint, stone pieces, sharp stones and cobblestone into parts. Wooden heads do not exist: wood is only for handles.",
+    "# Tinker station",
+    "The tinker station is a bigger table. It needs a work stump (a bench made from a stump). There you join head, handle and binding into a tool.",
+    "# Beginner tools",
+    "A flint or stone pickaxe, hand axe or shovel can be made in the 2 by 2 grid, with a stick, so you do not need the tables at once. The shovel head costs 2 units of material.",
+    "# Metal",
+    "- Seared bricks and scorched bricks are cooked in the stoked crucible, not in a furnace.",
+    "- The melter needs one iron ingot. A smeltery is allowed, but lava burns slowly and costs a lot: the stoked crucible and the melter stay the early way. The foundry waits for the Nether.",
+    "- One iron or gold chunk melts to one nugget. Tinkers' own books explain smelting, casting and modifiers: drop one into the guide slot."
+   ]
+  },
+  {
+   "id": "ladder",
+   "title": "The tech ladder",
+   "icon": "btcf:gear_box",
+   "text": [
+    "BTW has ages. Each age asks for an item that exists only there, so you cannot skip ahead.",
+    "# Stone age",
+    "Sharp stone, campfire, bedroll, wicker, dirt and stone tools. Hemp, brick oven, bellows, the kiln.",
+    "# Iron age",
+    "Crucible, hibachi, mill stone, gear box and axle power (hand crank, windmill, water wheel). Andesite alloy for Create needs a BTW gear.",
+    "# Nether age",
+    "Portal, hellfire dust, the soul forge. Create brass, Tinkers cobalt and manyullyn. This is where the hardmode begins.",
+    "# Wither age",
+    "Kill the Wither. Mekanism opens with an energy core blueprint. Beacons, soulforged steel, the infernal enchanter.",
+    "# End and the dragon",
+    "Enter the End, take down the dragons. Elite and ultimate Mekanism parts, Ice and Fire dragon gear, and the long game begin there."
+   ]
+  },
+  {
+   "id": "create",
+   "title": "Create and Mekanism",
+   "icon": "minecraft:redstone",
+   "text": [
+    "# Create",
+    "Create runs next to BTW. Stone and andesite hand cranks turn Create shafts. A converter links Create power to electricity at a loss, so spamming wheels buys little. Create's saw and mill replace the BTW saw and mill stone once Create is installed.",
+    "Create's hopper, turntable and pulley are wired to BTW's rules.",
+    "# Mekanism",
+    "Mekanism needs an energy core blueprint for its metallurgic infuser, which you only get after the Wither. Its energy is separate from axle power.",
+    "The Gloom Lamp (Mekanism parts) runs on Forge Energy: light 15, never burns out, no gloom within 16 blocks, and no hostile spawns in the 3x3 blocks around it (the rest of the area stays dangerous). Mekanism speed upgrades widen the gloom ward, energy upgrades cut its draw."
+   ]
+  },
+  {
+   "id": "tips",
+   "title": "Where next",
+   "icon": "minecraft:book",
+   "text": [
+    "- The advancement screen lists the next step of each age. A greyed one is a hint.",
+    "- JEI (if installed) shows every recipe: press R or U on an item.",
+    "- Config files are in the config folder: btcf-client.toml for screen options, serverconfig/btcf-server.toml for the world rules.",
+    "- If you lose or ruin this book, craft a new one from a book and a stick."
+   ]
+  }
+ ]
+}

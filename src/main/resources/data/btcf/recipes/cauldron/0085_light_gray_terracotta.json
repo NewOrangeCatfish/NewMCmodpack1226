@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 85,
+ "inputs": [
+  {
+   "tag": "btcf:dyes/light_gray"
+  },
+  {
+   "item": "minecraft:terracotta",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:light_gray_terracotta",
+   "count": 8
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

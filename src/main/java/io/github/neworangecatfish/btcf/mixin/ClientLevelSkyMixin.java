@@ -1,0 +1,38 @@
+package io.github.neworangecatfish.btcf.mixin;
+
+import io.github.neworangecatfish.btcf.nightmare.client.GloomSky;
+import io.github.neworangecatfish.btcf.nightmare.client.HellClient;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.world.phys.Vec3;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/**
+ * The client sky in Nightmare Mode, two rules:
+ * <ul>
+ *   <li>Hell event: the sky is red (colour of the Nightmare Mode Hell sky) while the server says Hell is on.</li>
+ *   <li>Gloom night (new moon, or any night between the Wither and the dragon): the lightmap reads the sky brightness from
+ *       {@code ClientLevel.getSkyDarken(partialTick)}; it reads 0, so the moon lights nothing, as the server rule says.
+ *       The server's light engine and mob spawning are not touched.</li>
+ * </ul>
+ * The target is {@code ClientLevel}: {@code Level.getSkyDarken()} is a different method (no argument, returns an int) and an
+ * injector aimed at it stops the client at startup. {@code MixinTargetGuardTest} checks every injector against its target.
+ */
+@Mixin(ClientLevel.class)
+public abstract class ClientLevelSkyMixin {
+    @Inject(method = "getSkyColor", at = @At("RETURN"), cancellable = true)
+    private void btcf$hellSky(Vec3 pos, float partialTick, CallbackInfoReturnable<Vec3> cir) {
+        if (HellClient.on()) {
+            cir.setReturnValue(HellClient.tintSky(cir.getReturnValue()));
+        }
+    }
+
+    @Inject(method = "getSkyDarken", at = @At("HEAD"), cancellable = true)
+    private void btcf$gloomNight(float partialTick, CallbackInfoReturnable<Float> cir) {
+        if (GloomSky.active((ClientLevel) (Object) this)) {
+            cir.setReturnValue(0.0F);
+        }
+    }
+}

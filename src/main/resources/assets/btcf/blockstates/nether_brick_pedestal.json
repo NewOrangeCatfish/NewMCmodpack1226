@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "half=bottom": {
+   "model": "btcf:block/nether_brick_pedestal"
+  },
+  "half=top": {
+   "model": "btcf:block/nether_brick_pedestal",
+   "x": 180
+  }
+ }
+}

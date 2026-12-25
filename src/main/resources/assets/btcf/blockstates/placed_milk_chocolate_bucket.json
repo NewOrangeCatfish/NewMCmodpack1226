@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "btcf:block/placed_milk_chocolate_bucket"
+  },
+  "facing=down": {
+   "model": "btcf:block/placed_milk_chocolate_bucket",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "btcf:block/placed_milk_chocolate_bucket",
+   "x": 90
+  },
+  "facing=east": {
+   "model": "btcf:block/placed_milk_chocolate_bucket",
+   "x": 90,
+   "y": 90
+  },
+  "facing=south": {
+   "model": "btcf:block/placed_milk_chocolate_bucket",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west": {
+   "model": "btcf:block/placed_milk_chocolate_bucket",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

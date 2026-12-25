@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "counter=0": [
+      {
+        "model": "btcf:block/stoked_fire_floor0"
+      },
+      {
+        "model": "btcf:block/stoked_fire_floor1"
+      }
+    ],
+    "counter=1": [
+      {
+        "model": "btcf:block/stoked_fire_floor0"
+      },
+      {
+        "model": "btcf:block/stoked_fire_floor1"
+      }
+    ],
+    "counter=2": [
+      {
+        "model": "btcf:block/stoked_fire_floor0"
+      },
+      {
+        "model": "btcf:block/stoked_fire_floor1"
+      }
+    ]
+  }
+}

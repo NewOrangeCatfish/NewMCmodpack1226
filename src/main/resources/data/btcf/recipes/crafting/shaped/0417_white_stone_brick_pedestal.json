@@ -1,0 +1,41 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  " S ",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:white_stone_brick_block"
+  },
+  "S": {
+   "item": "btcf:white_stone_brick_siding"
+  }
+ },
+ "result": {
+  "item": "btcf:white_stone_brick_pedestal",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType",
+  "notes": [
+   "slot count 8 ignored"
+  ]
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_brick_block"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_brick_pedestal"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_brick_siding"
+  }
+ ]
+}

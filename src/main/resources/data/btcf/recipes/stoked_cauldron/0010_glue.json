@@ -1,0 +1,17 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 10,
+ "inputs": [
+  {
+   "item": "btcf:gimp_boots"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:glue"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

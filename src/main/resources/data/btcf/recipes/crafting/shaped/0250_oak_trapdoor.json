@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "WW#",
+  "WW#"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:stick"
+  },
+  "W": {
+   "tag": "btcf:planks"
+  }
+ },
+ "result": {
+  "item": "minecraft:oak_trapdoor"
+ },
+ "btcf": {
+  "unlock": {
+   "default_until_achievement": "CRAFT_SAW"
+  },
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:planks"
+   }
+  }
+ ]
+}

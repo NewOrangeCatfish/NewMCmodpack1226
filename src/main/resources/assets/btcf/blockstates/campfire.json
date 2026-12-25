@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "btcf:block/campfire_0"
+    },
+    "level=1": {
+      "model": "btcf:block/campfire_1"
+    },
+    "level=2": {
+      "model": "btcf:block/campfire_2"
+    },
+    "level=3": {
+      "model": "btcf:block/campfire_3"
+    }
+  }
+}

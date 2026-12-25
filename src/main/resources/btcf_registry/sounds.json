@@ -1,0 +1,103 @@
+{
+ "generated_by": "tools/gen_registry.py",
+ "source": "data/blocks.json, data/items.json",
+ "evidence": "(read) generated from our extracted data",
+ "dirs": [
+  {
+   "dir": "blood_wood",
+   "break": 6,
+   "step": 6,
+   "place": 0
+  },
+  {
+   "dir": "bone",
+   "break": 5,
+   "step": 5,
+   "place": 0
+  },
+  {
+   "dir": "clay",
+   "break": 4,
+   "step": 6,
+   "place": 0
+  },
+  {
+   "dir": "clay_brick",
+   "break": 6,
+   "step": 6,
+   "place": 0
+  },
+  {
+   "dir": "dirt",
+   "break": 4,
+   "step": 6,
+   "place": 0
+  },
+  {
+   "dir": "gem",
+   "break": 4,
+   "step": 14,
+   "place": 4
+  },
+  {
+   "dir": "nether_groth",
+   "break": 6,
+   "step": 6,
+   "place": 0
+  },
+  {
+   "dir": "nether_plants",
+   "break": 6,
+   "step": 5,
+   "place": 0
+  },
+  {
+   "dir": "netherrack",
+   "break": 6,
+   "step": 6,
+   "place": 0
+  },
+  {
+   "dir": "ore",
+   "break": 4,
+   "step": 5,
+   "place": 0
+  },
+  {
+   "dir": "small_object",
+   "break": 5,
+   "step": 5,
+   "place": 0
+  },
+  {
+   "dir": "soulforged_steel",
+   "break": 4,
+   "step": 6,
+   "place": 0
+  },
+  {
+   "dir": "stone",
+   "break": 5,
+   "step": 6,
+   "place": 6
+  },
+  {
+   "dir": "stone_brick",
+   "break": 6,
+   "step": 5,
+   "place": 0
+  },
+  {
+   "dir": "stone_strata_3",
+   "break": 5,
+   "step": 6,
+   "place": 0
+  },
+  {
+   "dir": "vine",
+   "break": 4,
+   "step": 5,
+   "place": 0
+  }
+ ]
+}

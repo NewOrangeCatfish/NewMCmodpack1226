@@ -1,0 +1,124 @@
+# Nightmare Mode 1.1.6 achievements (MIT, elmi2305). Names and descriptions from assets/nightmare/lang/en_US.lang; event class and tab read from NMAchievements.java. Our own table, no code.
+const	key	name	description	event	tab	parents	flags
+MORNING_SECOND_DAY	morningSecondDay	And So It Begins...	Survive Your First Night	TimeEvent	TAB_GETTING_STARTED		
+CRAFT_OVEN_FAST	sludge	Sludge!	Craft a Brick Oven on the first Day	TimeItemEvent	TAB_GETTING_STARTED	MORNING_SECOND_DAY	secret
+CRAFT_BASKET_NM	craft_basket			ItemEvent	TAB_GETTING_STARTED	CRAFT_WICKER	
+HIT_BURNING_SKELETON	hitBurningSkeleton	Now That's Just Unnecessary	Get hit by a Skeleton's flaming arrow	DamageSourceEvent	TAB_GETTING_STARTED	MORNING_SECOND_DAY	
+KILL_ANIMAL	killRunningAnimal	Why Are You Running?	Kill a running Animal with your Club	EntityKilledEvent	TAB_GETTING_STARTED	CRAFT_WOODEN_CLUB	
+GLUTTONY	gluttony	Gluttony	The Void cried for more, and you fed it	MiscPlayerEvent	TAB_GETTING_STARTED		secret special
+CRAFT_IRON_NEEDLES	ironNeedles	Turbo Granny	Craft upgraded Knitting Needles!	ItemEvent	TAB_GETTING_STARTED	SMELT_IRON	
+CRAFT_BANDAGE	bandage	I Need Healing	Craft a Bandage	ItemEvent	TAB_GETTING_STARTED	FIND_STRING	
+MAKE_SKY_BASE	skyBase	Head In The Clouds	Make a Sky Base that is at least 8 Blocks off the ground	SkybaseScoreEvent	TAB_GETTING_STARTED	FIND_LOGS	
+EAT_RAW_FOOD	eatRawFood	Let's Go Gambling	Eat Raw Food without getting Food Poisoning	PlayerPoisonedEvent	TAB_GETTING_STARTED	KILL_ANIMAL	
+SNOWBALL_MOB	snowballMob	Chilly Reception	Hit an Animal or Monster with a Snowball	MobSnowballedByPlayerEvent	TAB_GETTING_STARTED	MORNING_SECOND_DAY	
+SNOWBALL_MOB_KILL	snowballMobKill	The Bigger They Are...	Kill an Animal or Monster with Fall Damage using a Snowball	MobSnowballedByPlayerEvent	TAB_GETTING_STARTED	SNOWBALL_MOB	special
+KILL_SQUID	calamariGet	Blood In The Water	Kill a Squid for Calamari	ItemEvent	TAB_GETTING_STARTED		
+COOK_SQUID	calamariCook	Sweet Revenge	Cook Calamari Roast on a Campfire or a Brick Oven	ItemEvent	TAB_GETTING_STARTED	CRAFT_OVEN, KILL_SQUID	
+KILL_BLOODZOMBIE	bloodZombieKill	What The Hell Was That?!	Kill a Blood Zombie	EntityKilledEvent	TAB_GETTING_STARTED	CRAFT_WOODEN_CLUB	secret
+KILL_WITHER_STRATA_3	witherSkeletonKillOverworld	Smells Like Coal	Kill a Wither Skeleton in the Depths of Strata 3	EntityKilledEvent	TAB_GETTING_STARTED	CRAFT_STONE_PICKAXE	
+MINE_LAVA_PILLOW	breakLavaPillow	Warm And Comfy	Mine a Lava Pillow in the Depths of Strata 3	BlockBrokenEvent	TAB_GETTING_STARTED	CRAFT_STONE_PICKAXE	
+GREED	greed	Greed	Greed whispers from The Abyss, and you listened	MiscPlayerEvent	TAB_GETTING_STARTED		secret special
+IRON_ZOMBIE	ironZombie	Mr. Chrome	Kill a Monster bearing Iron Gear	EntityKilledEvent	TAB_GETTING_STARTED		
+CRAFT_LADDER	ladderWood	One Must Go Up	Craft some Ladders	ItemEvent	TAB_GETTING_STARTED	FIND_STRING	
+CRAFT_ROAD	roadStandard	Rush Hour	Craft Road with Cobblestone and Gravel	ItemEvent	TAB_GETTING_STARTED	CRAFT_STONE_PICKAXE	
+CRAFT_STONE_LADDER	ladderStone	Climbing The Ranks	Craft a Stone Ladder	ItemEvent	TAB_GETTING_STARTED	CRAFT_STONE_PICKAXE	
+KILL_WANDERING_TRADER	wanderingTraderKill	Trust Issues	Kill a "Wandering Trader"	EntityKilledEvent	TAB_GETTING_STARTED		
+CRAFT_PLANTER	craftPlanter	Enter Agriculture	Craft a Planter with 7 Bricks	ItemEvent	TAB_IRON_AGE	FIND_HEMP_SEEDS	
+GET_FRIED_CALAMARI	calamariFried	Ocean's Delight	Cook Fried Calamari, the Best Food Item	ItemEvent	TAB_IRON_AGE	CRAFT_CAULDRON	
+GET_IRON_SWORD	ironSword	Chrome Blade	Obtain an Iron Sword	ItemEvent	TAB_IRON_AGE	IRON_AGE	
+CRAFT_IRON_LADDER	ladderIron	Peak Performance	Craft an Iron Ladder	ItemEvent	TAB_IRON_AGE	IRON_AGE	
+HARDMODE	hardmode	That Was The Easy Part?	Enter Hardmode	MiscPlayerEvent	TAB_IRON_AGE	ENTER_NETHER	special
+FIRST_BLOODMOON	bloodMoon	Bloodmoon Conqueror	Survive your first Blood Moon	BloodMoonEvent	TAB_IRON_AGE	HARDMODE	
+BLOOD_ORB	bloodOrb	Not For Emergency Transfusions!	Obtain a Blood Orb	ItemEvent	TAB_IRON_AGE	FIRST_BLOODMOON	
+BLOOD_INGOT	bloodIngot	Forged in Blood	Craft a Blood Ingot	ItemEvent	TAB_IRON_AGE	BLOOD_ORB	
+BLOOD_SWORD	bloodSword	There Will Be Bloodshed!	Craft a Blood Sword	ItemEvent	TAB_IRON_AGE	BLOOD_INGOT	
+BLOOD_PICK	bloodPickaxe	Vein Miner	Craft a Blood Pickaxe, allowing you to mine Netherrack	ItemEvent	TAB_IRON_AGE	BLOOD_INGOT	
+BLOOD_AXE	bloodAxe	Butcher Vanity	Craft a Blood Axe	ItemEvent	TAB_IRON_AGE	BLOOD_INGOT	
+BLOOD_SHOVEL	bloodShovel	Grave Digger	Craft a Blood Shovel	ItemEvent	TAB_IRON_AGE	BLOOD_INGOT	
+BLOOD_HOE	bloodHoe	Harbinger Of Hemp	Craft a Blood Hoe	ItemEvent	TAB_IRON_AGE	BLOOD_INGOT	
+SHADOW_JUMP_SCARE	shadowJumpScare	Boo!	Get Jump-scared by a Shadow Zombie	DamageSourcePlayerEvent	TAB_IRON_AGE	HARDMODE	secret
+BLOOD_CHEST	bloodChest	Crimson Mimic	Craft a Blood Chest	ItemEvent	TAB_IRON_AGE	CRAFT_CHEST	
+KILL_TERRENCE	killTerrence	Ayo Terrence	Find and Kill Terrence	EntityKilledEvent	TAB_IRON_AGE	HARDMODE	secret
+SLEEP_NETHER	netherSleep	Fever Dream	Sleep in The Nether	MiscPlayerEvent	TAB_IRON_AGE	ENTER_NETHER	
+EQUIP_BLOOD_ARMOR	equipBloodArmor	Cover Me In... Corpses?	Equip a full set of Blood Armor	MiscPlayerEvent	TAB_IRON_AGE	BLOOD_INGOT	
+ENVY	envy	Envy	You desired what was theirs, and you took it	EntityKilledEvent	TAB_IRON_AGE		secret special
+CRAFT_FABRIC	fabric	Better Than Forge	Craft Fabric	ItemEvent	TAB_IRON_AGE	GRIND_HEMP_FIBERS	
+CRAFT_BED	bed	Nocturnal	Craft a Bed	ItemEvent	TAB_IRON_AGE	CRAFT_FABRIC	
+SLOTH	sloth	Sloth	The World moved on, and you did nothing	PlayerSleepEvent	TAB_IRON_AGE		secret special
+FILTER_BRIMSTONE	brimstone	Sulfurous Secrets	Filter Glowstone into Brimstone using a Soul Sand Hopper	ItemEvent	TAB_IRON_AGE	ENTER_NETHER	
+CRAFT_GUNPOWDER	gunpowder	Now We're Cooking	Create Gunpowder in a Cauldron	ItemEvent	TAB_IRON_AGE	FILTER_BRIMSTONE	
+CRAFT_TNT	tnt	I Am Become Death	Obtain a Powder Keg	ItemEvent	TAB_IRON_AGE	CRAFT_GUNPOWDER	
+GET_GROUND_NETHERRACK	groundNetherrack	Pulverized Hell	Explode Netherrack with a Powder Keg to get Ground Netherrack	ItemEvent	TAB_IRON_AGE	CRAFT_TNT	
+CRAFT_HELLFORGE	craftHellforge	Endless Flame	Craft a Hellforge, an upgrade to the Brick Oven	ItemEvent	TAB_IRON_AGE	CRAFT_NETHER_COAL	
+CRAFT_REFINED_DIAMOND	craftRefinedDiamond	Bulletproof	Refine a Diamond Ingot	ItemEvent	TAB_IRON_AGE	CRAFT_DIAMOND_INGOT	
+CRAFT_IRON_ROD	craftIronFishingRod	Bait Used to be Believable	Craft an Iron Fishing Rod. It is more durable and doesn't need bait	ItemEvent	TAB_IRON_AGE	IRON_AGE	
+CRAFT_CHAIN_ARMOR	chainArmor	I'm Made of Fire	Protect yourself from flames with a piece of Chain Armor	ItemEvent	TAB_IRON_AGE	IRON_AGE	
+ALCHEMY_DUST	alchemyDust	Minced Warts	Use Alchemy Powder to locate Witch Huts	ItemUsedEvent	TAB_IRON_AGE	CRAFT_MILLSTONE	
+ANCIENT_SAND	ancientSand	Like a True Alchemist	Use Ancient Sand to locate Desert Temple	ItemUsedEvent	TAB_IRON_AGE	CRAFT_CRUCIBLE	
+MINE_STEEL	mineSteelOre	Better Than Diamonds	Mine Steel Ore After Defeating The Wither	BlockBrokenEvent	TAB_AUTOMATION	KILLED_WITHER	
+WITHER_BLOODMOON	bloodMoonWither	A God Does Not Fear Death	Survive a Post-Wither Blood Moon	BloodMoonEvent	TAB_AUTOMATION	KILLED_WITHER	
+CRAFT_CORPSE_EYE	corpseEye	Eye Of Desolation	Craft a Corpse Eye	ItemEvent	TAB_AUTOMATION	WITHER_BLOODMOON	
+CRAFT_ASPHALT	roadAsphalt	Running In The 90s	Craft Asphalt	ItemEvent	TAB_AUTOMATION	CRAFT_SOUL_URN_ROOT	
+CRAFT_STEEL_LOCKER	steelLocker	Beyond Lock And Key	Craft a Steel Locker, The Ultimate Storage Unit	ItemEvent	TAB_AUTOMATION	MINE_STEEL	
+WRATH	wrath	Wrath	The voices screamed for blood, and you obeyed	PlayerAttackEvent	TAB_AUTOMATION		secret special
+CRAFT_STEEL_INGOT	steelIngot	Better Than Netherite	Craft a Steel Ingot	ItemEvent	TAB_AUTOMATION	MINE_STEEL	
+STEEL_SWORD	steelSword	Blade Of Eternity	Craft a Refined Sword	ItemEvent	TAB_AUTOMATION	CRAFT_STEEL_INGOT	
+STEEL_AXE	steelAxe	Soulforged Slicer	Craft a Refined Axe	ItemEvent	TAB_AUTOMATION	CRAFT_STEEL_INGOT	
+STEEL_BATTLEAXE	steelBattleAxe	MEN! WITH ME!	Craft a Battle Axe	ItemEvent	TAB_AUTOMATION	STEEL_AXE, STEEL_SWORD	
+STEEL_PICKAXE	steelPickaxe	Bedrock Breaker	Craft a Refined Pickaxe	ItemEvent	TAB_AUTOMATION	CRAFT_STEEL_INGOT	
+STEEL_SHOVEL	steelShovel	Ash and Dust	Craft a Refined Shovel	ItemEvent	TAB_AUTOMATION	CRAFT_STEEL_INGOT	
+STEEL_MATTOCK	steelMattock	Handheld Excavator	Craft a Mattock	ItemEvent	TAB_AUTOMATION	STEEL_SHOVEL, STEEL_PICKAXE	
+STEEL_HOE	steelHoe	Harvester of Souls	Craft a Refined Hoe	ItemEvent	TAB_AUTOMATION	CRAFT_STEEL_INGOT	
+LUST	lust	Lust	The desire consumed you, and you embraced it	LustEvent	TAB_AUTOMATION		secret special
+DUNG_APPLE	dungApple	Absolutely Disgusting	Eat a Dung Apple. But why?	EatenEvent	TAB_AUTOMATION	TRADED_WITH_FARMER	
+VILLAGER_VESSEL	makeVillagerVessel	Boxed and Ready	Turn a Villager into a Villager Vessel	EatEntityWithBlockDispenserEvent	TAB_AUTOMATION	MAKE_COMPANION_CUBE	
+PRIDE	pride	Pride	The Depths threatened your end, and you dared them	ArmorLessEvent	TAB_END_GAME		secret special
+FIRST_ECLIPSE	eclipse	Eclipse Conqueror	Survive your first Solar Eclipse	EclipseEvent	TAB_END_GAME	KILLED_DRAGON	special
+GET_ECLIPSE_SHARD	eclipseShard	Dark Sun Fragment	Obtain an Eclipse Shard by killing a Monster during an Eclipse	ItemEvent	TAB_END_GAME	FIRST_ECLIPSE	
+NIGHTMARE_MERCHANT	nightmareMerchant	Librarian Transformation	Have your Librarian Villager transform under the effects of the Eclipse	NightmareMerchantEvent	TAB_END_GAME	FIRST_ECLIPSE,KILLED_DRAGON	
+KILL_ECLIPSE_ANIMAL	killEclipseAnimal	Slaughter Under the Dark Sun	Kill an Animal during an Eclipse	EntityKilledEvent	TAB_END_GAME	FIRST_ECLIPSE	
+GET_MAGIC_FEATHER	magicFeather	So... Fluffy...	Obtain a Magic Feather by killing a Chicken during an Eclipse	ItemEvent	TAB_END_GAME	KILL_ECLIPSE_ANIMAL	
+RIDE_CHICKEN	rideEclipseChicken	I Can Fly!	Mount an Eclipse Chicken and take flight!	EntityInteractedEvent	TAB_END_GAME	GET_MAGIC_FEATHER	
+ECLIPSE_COW_MILK	eclipseCowMilk	Blood Or Milk?	Milk an Eclipse Cow for Blood Milk. How disgusting	ItemEvent	TAB_END_GAME	KILL_ECLIPSE_ANIMAL	
+ECLIPSE_COW_KNOCKBACK	eclipseCowKick	Ouch, That Hurt	Get kicked by an Eclipse Cow	DamageSourceEvent	TAB_END_GAME	ECLIPSE_COW_MILK	
+MAGIC_ARROW	magicArrow	Enhanced Munitions	Obtain a Magic Arrow	ItemEvent	TAB_END_GAME	GET_MAGIC_FEATHER	
+ECLIPSE_BOW	eclipseBow	Sun-forged!	Craft an Eclipse Bow	ItemEvent	TAB_END_GAME	GET_ECLIPSE_SHARD, MAGIC_ARROW	special
+NIGHTMARE_MERCHANT_LEVEL_2	nightmareMerchantLevel2	Black Market	Appease the Nightmare Merchant	EntityInteractedEvent	TAB_END_GAME	NIGHTMARE_MERCHANT	
+ECLIPSE_SHADOW_ZOMBIE	eclipseShadowZombie	You Look Familiar...	Defeat an Eclipse Shadow Zombie	ItemEvent	TAB_END_GAME	ENTER_END	
+ECLIPSE_SQUID	eclipseSquid	Eldritch Horrors	Defeat an Eclipse Squid	ItemEvent	TAB_END_GAME	ENTER_END	
+ECLIPSE_GHAST	eclipseGhast	Angels In The Sky	Defeat an Eclipse Ghast	ItemEvent	TAB_END_GAME	ENTER_END	
+ECLIPSE_ENDERMAN	eclipseEnderman	Dragon's Revenge	Defeat an Eclipse Enderman	EntityKilledEvent	TAB_END_GAME	ENTER_END	
+ECLIPSE_WITCH	eclipseWitch	Devil Incarnate	Defeat an Eclipse Witch. Good luck!	ItemEvent	TAB_END_GAME	ECLIPSE_SQUID, ECLIPSE_SHADOW_ZOMBIE, ECLIPSE_GHAST, ECLIPSE_ENDERMAN	
+NIGHTMARE_MERCHANT_LEVEL_3	nightmareMerchantLevel3	Dark Ritual	Appease the Nightmare Merchant	EntityInteractedEvent	TAB_END_GAME	NIGHTMARE_MERCHANT_LEVEL_2, ECLIPSE_WITCH	
+NIGHTMARE_MERCHANT_LEVEL_4	nightmareMerchantLevel4	A Worthy Sacrifice	Appease the Nightmare Merchant	EntityInteractedEvent	TAB_END_GAME	NIGHTMARE_MERCHANT_LEVEL_3	
+KILL_BLOODWITHER	killBloodWither	Skill Issued	Defeat ???	EntityKilledEvent	TAB_END_GAME	ECLIPSE_BOW, NIGHTMARE_MERCHANT_LEVEL_4	special
+NIGHTMARE_MERCHANT_LEVEL_5	nightmareMerchantLevel5	Blood God's Wrath		EntityInteractedEvent	TAB_END_GAME	NIGHTMARE_MERCHANT_LEVEL_4, KILL_BLOODWITHER	special
+HIGH_DAMAGE_ARROW	arrowDamage	Headshot!	Deal over 50 damage with a single Magic Arrow	ArrowDamageEvent	TAB_END_GAME	ECLIPSE_BOW	
+HIGH_PIERCE_ARROW	arrowPierce	Arbalistic	Pierce 5 or more enemies with a single Magic Arrow	ArrowEnemyHitEvent	TAB_END_GAME	ECLIPSE_BOW	
+BEACON_HELLFIRE	beaconHellfire	Hell’s Lantern	Construct a tier 4 Hellfire Beacon	BeaconEvent	TAB_END_GAME	CRAFTED_BEACON	
+BEACON_DIAMOND	beaconDiamond	Crown Jewel	Construct a tier 4 Diamond Beacon	BeaconEvent	TAB_END_GAME	CRAFTED_BEACON	
+BEACON_DUNG	beaconDung	The Great Mighty Poo	Construct a tier 4 Dung Beacon	BeaconEvent	TAB_END_GAME	CRAFTED_BEACON	
+BEACON_EMERALD	beaconEmerald	Treasure!	Construct a tier 4 Emerald Beacon	BeaconEvent	TAB_END_GAME	CRAFTED_BEACON	
+BEACON_GLASS	beaconGlass	Last Prism	Construct a tier 4 Glass Beacon	BeaconEvent	TAB_END_GAME	CRAFTED_BEACON	
+BEACON_GLOWSTONE	beaconGlowstone	Gloom Eternal	Construct a tier 4 Glowstone Beacon	BeaconEvent	TAB_END_GAME	CRAFTED_BEACON	
+BEACON_GOLD	beaconGold	Shining Glory	Construct a tier 4 Gold Beacon	BeaconEvent	TAB_END_GAME	CRAFTED_BEACON	
+BEACON_IRON	beaconIron	The North Star	Construct a tier 4 Iron Beacon	BeaconEvent	TAB_END_GAME	CRAFTED_BEACON	
+BEACON_LAPIS	beaconLapis	The All-Seeing Eye	Construct a tier 4 Lapis Beacon	BeaconEvent	TAB_END_GAME	CRAFTED_BEACON	
+BEACON_ENDER_BLOCK	beaconEnderBlock	Interdimensional Transportation	Construct a tier 4 Ender Beacon	BeaconEvent	TAB_END_GAME	CRAFTED_BEACON	
+BEACON_SPIDER	beaconSpider	Pest Control	Construct a tier 4 Spider Eye Beacon	BeaconEvent	TAB_END_GAME	CRAFTED_BEACON	
+BEACON_ALL	beaconAll	Full Spectrum	Construct a tier 4 Beacon of every type	MiscPlayerEvent	TAB_END_GAME	CRAFTED_BEACON,
+                            BEACON_GOLD,
+                            BEACON_HELLFIRE,
+                            BEACON_DIAMOND,
+                            BEACON_DUNG,
+                            BEACON_EMERALD,
+                            BEACON_ENDER_BLOCK,
+                            BEACON_GLASS,
+                            BEACON_GLOWSTONE,
+                            BEACON_LAPIS,
+                            BEACON_IRON,
+                            BEACON_SPIDER,
+                            MAX_STEEL_BEACON	special
+RIFLE_RPG	rifleRpg	Absolute Cinema	Solve your problems the right way	ItemEvent	TAB_END_GAME	KILL_BLOODWITHER,NIGHTMARE_MERCHANT_LEVEL_5	
+SINNER	sinner	Highway To Hell	Commit all 7 Deadly Sins	MiscPlayerEvent	TAB_END_GAME		secret special
+SURVIVE_HELL	surviveHell	Day of Reckoning	Survive Hell and earn a Hell Gem	TimeItemEvent	TAB_EXTRAS		

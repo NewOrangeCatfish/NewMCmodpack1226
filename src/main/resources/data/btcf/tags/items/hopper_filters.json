@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#btcf:hopper_filters/soul",
+    "#btcf:hopper_filters/powdery",
+    "#btcf:hopper_filters/thin",
+    "#btcf:hopper_filters/small",
+    "#btcf:hopper_filters/narrow",
+    "#btcf:hopper_filters/stackable",
+    "#btcf:hopper_filters/items"
+  ]
+}

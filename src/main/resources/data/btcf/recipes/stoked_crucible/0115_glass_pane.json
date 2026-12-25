@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 115,
+ "inputs": [
+  {
+   "item": "minecraft:glass_bottle"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:glass_pane",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

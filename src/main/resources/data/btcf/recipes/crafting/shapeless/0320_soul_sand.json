@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:soul_sand_pile"
+  },
+  {
+   "item": "btcf:soul_sand_pile"
+  },
+  {
+   "item": "btcf:soul_sand_pile"
+  },
+  {
+   "item": "btcf:soul_sand_pile"
+  }
+ ],
+ "result": {
+  "item": "minecraft:soul_sand"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:soul_sand_pile"
+  }
+ ]
+}

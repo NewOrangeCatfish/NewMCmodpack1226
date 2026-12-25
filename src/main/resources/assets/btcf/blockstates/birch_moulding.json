@@ -1,0 +1,53 @@
+{
+ "variants": {
+  "facing=north,edge=bottom": {
+   "model": "btcf:block/birch_moulding"
+  },
+  "facing=north,edge=top": {
+   "model": "btcf:block/birch_moulding",
+   "x": 180
+  },
+  "facing=north,edge=vertical": {
+   "model": "btcf:block/birch_moulding_vertical"
+  },
+  "facing=east,edge=bottom": {
+   "model": "btcf:block/birch_moulding",
+   "y": 90
+  },
+  "facing=east,edge=top": {
+   "model": "btcf:block/birch_moulding",
+   "x": 180,
+   "y": 90
+  },
+  "facing=east,edge=vertical": {
+   "model": "btcf:block/birch_moulding_vertical",
+   "y": 90
+  },
+  "facing=south,edge=bottom": {
+   "model": "btcf:block/birch_moulding",
+   "y": 180
+  },
+  "facing=south,edge=top": {
+   "model": "btcf:block/birch_moulding",
+   "x": 180,
+   "y": 180
+  },
+  "facing=south,edge=vertical": {
+   "model": "btcf:block/birch_moulding_vertical",
+   "y": 180
+  },
+  "facing=west,edge=bottom": {
+   "model": "btcf:block/birch_moulding",
+   "y": 270
+  },
+  "facing=west,edge=top": {
+   "model": "btcf:block/birch_moulding",
+   "x": 180,
+   "y": 270
+  },
+  "facing=west,edge=vertical": {
+   "model": "btcf:block/birch_moulding_vertical",
+   "y": 270
+  }
+ }
+}

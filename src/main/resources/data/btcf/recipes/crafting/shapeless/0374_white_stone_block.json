@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:white_stone_siding"
+  },
+  {
+   "item": "btcf:white_stone_siding"
+  }
+ ],
+ "result": {
+  "item": "btcf:white_stone_block"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_block"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_siding"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "XX",
+  "SS"
+ ],
+ "key": {
+  "X": {
+   "item": "btcf:stone_piece"
+  },
+  "S": {
+   "tag": "forge:rods/wooden"
+  }
+ },
+ "result": {
+  "item": "tconstruct:pickaxe",
+  "nbt": "{tic_materials:[\"tconstruct:rock#stone\",\"tconstruct:wood\",\"tconstruct:wood\"]}"
+ }
+}

@@ -1,0 +1,3316 @@
+{
+ "description": "Vanilla recipes that BTW removes at start-up (so ports must not offer them).",
+ "semantics": [
+  "kind shaped_crafting or shapeless_crafting rows give the removed grid recipe in the same shape as the add rows.",
+  "kind smelting rows give the removed vanilla furnace input by item or block id (read: SmeltingRecipeList.removeVanillaSmeltingRecipes)."
+ ],
+ "row_count": 174,
+ "rows": [
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:redstone_lamp",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    " R ",
+    "RGR",
+    " R "
+   ],
+   "key": {
+    "R": {
+     "item": "vanilla:redstone"
+    },
+    "G": {
+     "block": "vanilla:glowstone"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:redstone_block",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "RRR",
+    "RRR",
+    "RRR"
+   ],
+   "key": {
+    "R": {
+     "item": "vanilla:redstone"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:gold_block",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:gold_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:iron_block",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:iron_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:diamond_block",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:diamond"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:emerald_block",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:emerald"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:lapis_block",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:dyes",
+     "count": 1,
+     "meta": 4
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:coal_block",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:coal"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:diamond_block",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:diamond"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:emerald_block",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:emerald"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:iron_pickaxe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    " # ",
+    " # "
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:iron_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:iron_shovel",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X",
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:iron_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:iron_sword",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X",
+    "X",
+    "#"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:iron_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:gold_pickaxe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    " # ",
+    " # "
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:gold_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:gold_shovel",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X",
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:gold_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:gold_sword",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X",
+    "X",
+    "#"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:gold_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:bookshelf",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "XXX",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:planks",
+     "count": 1,
+     "meta": 32767
+    },
+    "X": {
+     "item": "vanilla:book"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:boat",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "# #",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:planks",
+     "count": 1,
+     "meta": 32767
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:fence_gate",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#W#",
+    "#W#"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "W": {
+     "block": "vanilla:planks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:leather_helmet",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "# #"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:leather"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:leather_chestplate",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "# #",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:leather"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:leather_leggings",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "# #",
+    "# #"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:leather"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:leather_boots",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "# #",
+    "# #"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:leather"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:item_frame",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "mmm",
+    "mlm",
+    "mmm"
+   ],
+   "key": {
+    "m": {
+     "item": "vanilla:stick"
+    },
+    "l": {
+     "item": "vanilla:leather"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:bread",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:wheat"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shapeless_crafting",
+   "output": {
+    "item": "vanilla:dyes",
+    "count": 3,
+    "meta": 15
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:bone"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:sugar",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:sugarcane"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:cake",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "AAA",
+    "BEB",
+    "CCC"
+   ],
+   "key": {
+    "A": {
+     "item": "vanilla:milk_bucket"
+    },
+    "B": {
+     "item": "vanilla:sugar"
+    },
+    "C": {
+     "item": "vanilla:wheat"
+    },
+    "E": {
+     "item": "vanilla:egg"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shapeless_crafting",
+   "output": {
+    "item": "vanilla:dyes",
+    "count": 2,
+    "meta": 11
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:yellow_flower"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shapeless_crafting",
+   "output": {
+    "item": "vanilla:dyes",
+    "count": 2,
+    "meta": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:red_flower"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:tnt",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X#X",
+    "#X#",
+    "X#X"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:gunpowder"
+    },
+    "#": {
+     "block": "vanilla:sand_block"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:cookie",
+    "count": 8
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#X#"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:dyes",
+     "count": 1,
+     "meta": 3
+    },
+    "#": {
+     "item": "vanilla:wheat"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:anvil_block",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "III",
+    " i ",
+    "iii"
+   ],
+   "key": {
+    "I": {
+     "block": "vanilla:iron_block"
+    },
+    "i": {
+     "item": "vanilla:iron_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shapeless_crafting",
+   "output": {
+    "item": "vanilla:mushroom_stew",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:brown_mushroom"
+    },
+    {
+     "block": "vanilla:red_mushroom"
+    },
+    {
+     "item": "vanilla:bowl"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:melon",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "MMM",
+    "MMM",
+    "MMM"
+   ],
+   "key": {
+    "M": {
+     "item": "vanilla:melon"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shapeless_crafting",
+   "output": {
+    "item": "vanilla:pumpkin_pie",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "block": "vanilla:pumpkin"
+    },
+    {
+     "item": "vanilla:sugar"
+    },
+    {
+     "item": "vanilla:egg"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:pumpkin_seeds",
+    "count": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "M"
+   ],
+   "key": {
+    "M": {
+     "block": "vanilla:pumpkin"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:compass",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    " # ",
+    "#X#",
+    " # "
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:iron_ingot"
+    },
+    "X": {
+     "item": "vanilla:redstone"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:clock",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    " # ",
+    "#X#",
+    " # "
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:gold_ingot"
+    },
+    "X": {
+     "item": "vanilla:redstone"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:flint_and_steel",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "A ",
+    " B"
+   ],
+   "key": {
+    "A": {
+     "item": "vanilla:iron_ingot"
+    },
+    "B": {
+     "item": "vanilla:flint"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shapeless_crafting",
+   "output": {
+    "item": "vanilla:fermented_spider_eye",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:spider_eye"
+    },
+    {
+     "block": "vanilla:brown_mushroom"
+    },
+    {
+     "item": "vanilla:sugar"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:torch",
+    "count": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X",
+    "#"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:coal"
+    },
+    "#": {
+     "item": "vanilla:stick"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:torch",
+    "count": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X",
+    "#"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:coal",
+     "count": 1,
+     "meta": 1
+    },
+    "#": {
+     "item": "vanilla:stick"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:bucket",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "# #",
+    " # "
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:iron_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:redstone_lamp",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#X#",
+    "III"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:lit_redstone_torch"
+    },
+    "X": {
+     "item": "vanilla:redstone"
+    },
+    "I": {
+     "block": "vanilla:stone_block"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:snow_layer",
+    "count": 6
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:snow_block"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:dropper",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "# #",
+    "#R#"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_bricks"
+    },
+    "R": {
+     "item": "vanilla:redstone"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:stone_button",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_block"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:wooden_button",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:planks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:stone_pressure_plate",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_block"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:wooden_pressure_plate",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:planks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:heavy_weighted_pressure_plate",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:iron_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:light_weighted_pressure_plate",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:gold_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:daylight_detector",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "GGG",
+    "QQQ",
+    "WWW"
+   ],
+   "key": {
+    "G": {
+     "block": "vanilla:glass_block"
+    },
+    "Q": {
+     "item": "vanilla:nether_quartz"
+    },
+    "W": {
+     "block": "vanilla:wooden_slab"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:hopper",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "I I",
+    "ICI",
+    " I "
+   ],
+   "key": {
+    "I": {
+     "item": "vanilla:iron_ingot"
+    },
+    "C": {
+     "block": "vanilla:chest"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:rail_block",
+    "count": 16
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X X",
+    "XSX",
+    "X X"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:iron_ingot"
+    },
+    "S": {
+     "item": "vanilla:stick"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:powered_rail",
+    "count": 6
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X X",
+    "XSX",
+    "XRX"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:gold_ingot"
+    },
+    "R": {
+     "item": "vanilla:redstone"
+    },
+    "S": {
+     "item": "vanilla:stick"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:detector_rail",
+    "count": 6
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X X",
+    "XSX",
+    "XRX"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:iron_ingot"
+    },
+    "R": {
+     "item": "vanilla:redstone"
+    },
+    "S": {
+     "block": "vanilla:stone_pressure_plate"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:activator_rail",
+    "count": 6
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XSX",
+    "X#X",
+    "XSX"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:iron_ingot"
+    },
+    "#": {
+     "block": "vanilla:lit_redstone_torch"
+    },
+    "S": {
+     "item": "vanilla:stick"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:comparator",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    " # ",
+    "#X#",
+    "III"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:lit_redstone_torch"
+    },
+    "X": {
+     "item": "vanilla:nether_quartz"
+    },
+    "I": {
+     "block": "vanilla:stone_block"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:minecarttnt",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "A",
+    "B"
+   ],
+   "key": {
+    "A": {
+     "block": "vanilla:tnt"
+    },
+    "B": {
+     "item": "vanilla:minecart"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:minecart_hopper",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "A",
+    "B"
+   ],
+   "key": {
+    "A": {
+     "block": "vanilla:hopper"
+    },
+    "B": {
+     "item": "vanilla:minecart"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:trapped_chest",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#-"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:chest"
+    },
+    "-": {
+     "block": "vanilla:tripwire_hook"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:chain_helmet",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    "X X"
+   ],
+   "key": {
+    "X": {
+     "block": "vanilla:fire"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:chain_chestplate",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X X",
+    "XXX",
+    "XXX"
+   ],
+   "key": {
+    "X": {
+     "block": "vanilla:fire"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:chain_leggings",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    "X X",
+    "X X"
+   ],
+   "key": {
+    "X": {
+     "block": "vanilla:fire"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:chain_boots",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X X",
+    "X X"
+   ],
+   "key": {
+    "X": {
+     "block": "vanilla:fire"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:diamond_helmet",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    "X X"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:diamond"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:diamond_chestplate",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X X",
+    "XXX",
+    "XXX"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:diamond"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:diamond_leggings",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    "X X",
+    "X X"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:diamond"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:diamond_boots",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X X",
+    "X X"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:diamond"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:diamond_sword",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X",
+    "X",
+    "#"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:diamond"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:diamond_pickaxe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    " # ",
+    " # "
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:diamond"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:diamond_shovel",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X",
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:diamond"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:diamond_hoe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XX",
+    " #",
+    " #"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:diamond"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:fishing_rod",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "  #",
+    " #X",
+    "# X"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:string"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:wool",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:string"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:planks",
+    "count": 4,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:log",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:planks",
+    "count": 4,
+    "meta": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:log",
+     "count": 1,
+     "meta": 1
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:planks",
+    "count": 4,
+    "meta": 2
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:log",
+     "count": 1,
+     "meta": 2
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:planks",
+    "count": 4,
+    "meta": 3
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:log",
+     "count": 1,
+     "meta": 3
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:lever",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X",
+    "#"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_bricks"
+    },
+    "X": {
+     "item": "vanilla:stick"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:iron_door",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:iron_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:tripwire_hook",
+    "count": 2
+   },
+   "shape": "shaped",
+   "pattern": [
+    "I",
+    "S",
+    "#"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:planks"
+    },
+    "S": {
+     "item": "vanilla:stick"
+    },
+    "I": {
+     "item": "vanilla:iron_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:dispenser",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "#X#",
+    "#R#"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_bricks"
+    },
+    "X": {
+     "item": "vanilla:bow"
+    },
+    "R": {
+     "item": "vanilla:redstone"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:noteblock",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:planks"
+    },
+    "X": {
+     "item": "vanilla:redstone"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:enchanting_table",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    " B ",
+    "D#D",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:obsidian"
+    },
+    "B": {
+     "item": "vanilla:book"
+    },
+    "D": {
+     "item": "vanilla:diamond"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:wood_sword",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X",
+    "X",
+    "#"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "block": "vanilla:planks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:wood_axe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XX",
+    "X#",
+    " #"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "block": "vanilla:planks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:wood_pickaxe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    " # ",
+    " # "
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "block": "vanilla:planks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:wood_shovel",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X",
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "block": "vanilla:planks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:wood_hoe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XX",
+    " #",
+    " #"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "block": "vanilla:planks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:stone_sword",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X",
+    "X",
+    "#"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "block": "vanilla:stone_bricks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:stone_axe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XX",
+    "X#",
+    " #"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "block": "vanilla:stone_bricks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:stone_pickaxe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XXX",
+    " # ",
+    " # "
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "block": "vanilla:stone_bricks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:stone_shovel",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X",
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "block": "vanilla:stone_bricks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:stone_hoe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XX",
+    " #",
+    " #"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "block": "vanilla:stone_bricks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:iron_axe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XX",
+    "X#",
+    " #"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:iron_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:iron_hoe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XX",
+    " #",
+    " #"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:iron_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:gold_axe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XX",
+    "X#",
+    " #"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:gold_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:gold_hoe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XX",
+    " #",
+    " #"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:gold_ingot"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:diamond_axe",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "XX",
+    "X#",
+    " #"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    },
+    "X": {
+     "item": "vanilla:diamond"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:arrow",
+    "count": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "X",
+    "#",
+    "Y"
+   ],
+   "key": {
+    "Y": {
+     "item": "vanilla:feather"
+    },
+    "X": {
+     "item": "vanilla:flint"
+    },
+    "#": {
+     "item": "vanilla:stick"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:piston",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "TTT",
+    "#X#",
+    "#R#"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_bricks"
+    },
+    "X": {
+     "item": "vanilla:iron_ingot"
+    },
+    "R": {
+     "item": "vanilla:redstone"
+    },
+    "T": {
+     "block": "vanilla:planks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:brewing_stand",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    " B ",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_bricks"
+    },
+    "B": {
+     "item": "vanilla:blaze_rod"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:empty_map",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:paper"
+    },
+    "X": {
+     "item": "vanilla:compass"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shapeless_crafting",
+   "output": {
+    "item": "vanilla:eye_of_ender",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:ender_pearl"
+    },
+    {
+     "item": "vanilla:blaze_powder"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shapeless_crafting",
+   "output": {
+    "item": "vanilla:blaze_powder",
+    "count": 2
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:blaze_rod"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:bed",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool"
+    },
+    "X": {
+     "block": "vanilla:planks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:wooden_fence",
+    "count": 2
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:trapdoor",
+    "count": 2
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:planks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:jack_o_lantern",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "A",
+    "B"
+   ],
+   "key": {
+    "A": {
+     "block": "vanilla:pumpkin"
+    },
+    "B": {
+     "block": "vanilla:torch"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:clay",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:clay"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:bricks",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:brick"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:ladder_block",
+    "count": 3
+   },
+   "shape": "shaped",
+   "pattern": [
+    "# #",
+    "###",
+    "# #"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:stick"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:furnace",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "# #",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_bricks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:sandstone",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:sand_block"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:snow_block",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:snowball"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:wooden_stairs",
+    "count": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:planks",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:birch_stairs",
+    "count": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:planks",
+     "count": 1,
+     "meta": 2
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:spruce_stairs",
+    "count": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:planks",
+     "count": 1,
+     "meta": 1
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:jungle_stairs",
+    "count": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:planks",
+     "count": 1,
+     "meta": 3
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:brick_stairs",
+    "count": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:bricks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:stone_stairs",
+    "count": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_bricks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:nether_brick_stairs",
+    "count": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:nether_bricks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:quartz_stairs",
+    "count": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:quartz_block"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:sandstone_stairs",
+    "count": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:sandstone"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:stone_brick_stairs",
+    "count": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_brick"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:crafting_table",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:planks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:chest",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "# #",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:planks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shapeless_crafting",
+   "output": {
+    "item": "vanilla:book",
+    "count": 1
+   },
+   "shape": "shapeless",
+   "inputs": [
+    {
+     "item": "vanilla:paper"
+    },
+    {
+     "item": "vanilla:paper"
+    },
+    {
+     "item": "vanilla:paper"
+    },
+    {
+     "item": "vanilla:leather"
+    }
+   ],
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:stone_brick",
+    "count": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_block"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:carrot_on_a_stick",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "# ",
+    " X"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:fishing_rod"
+    },
+    "X": {
+     "item": "vanilla:carrots"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:lead",
+    "count": 2
+   },
+   "shape": "shaped",
+   "pattern": [
+    "~~ ",
+    "~O ",
+    "  ~"
+   ],
+   "key": {
+    "~": {
+     "item": "vanilla:string"
+    },
+    "O": {
+     "item": "vanilla:slimeball"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:hay",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:wheat",
+     "count": 9
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:wheat",
+    "count": 9
+   },
+   "shape": "shaped",
+   "pattern": [
+    "#"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:hay"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:golden_carrot",
+    "count": 1,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "item": "vanilla:gold_nugget"
+    },
+    "X": {
+     "item": "vanilla:carrots"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 0
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 1
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 2
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 2
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 3
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 3
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 4
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 4
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 5
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 5
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 6
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 6
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 7
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 7
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 8
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 8
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 9
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 9
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 10
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 10
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 11
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 11
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 12
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 12
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 13
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 13
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 14
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 14
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:carpet",
+    "count": 3,
+    "meta": 15
+   },
+   "shape": "shaped",
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:wool",
+     "count": 1,
+     "meta": 15
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "item": "vanilla:bow",
+    "count": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    " #X",
+    "# X",
+    " #X"
+   ],
+   "key": {
+    "X": {
+     "item": "vanilla:string"
+    },
+    "#": {
+     "item": "vanilla:stick"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.removeVanillaRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:stone_slab",
+    "count": 6,
+    "meta": 3
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_bricks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:stone_slab",
+    "count": 6,
+    "meta": 5
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_brick"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:stone_slab",
+    "count": 6,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_block"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:cobblestone_wall",
+    "count": 6,
+    "meta": 0
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:stone_bricks"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "kind": "shaped_crafting",
+   "output": {
+    "block": "vanilla:cobblestone_wall",
+    "count": 6,
+    "meta": 1
+   },
+   "shape": "shaped",
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": {
+     "block": "vanilla:mossy_cobblestone"
+    }
+   },
+   "source": "btw.crafting.recipe.CraftingRecipeList.addConversionRecipes"
+  },
+  {
+   "kind": "smelting",
+   "block": "vanilla:iron_ore",
+   "source": "btw.crafting.recipe.SmeltingRecipeList.removeVanillaSmeltingRecipes"
+  },
+  {
+   "kind": "smelting",
+   "block": "vanilla:gold_ore",
+   "source": "btw.crafting.recipe.SmeltingRecipeList.removeVanillaSmeltingRecipes"
+  },
+  {
+   "kind": "smelting",
+   "block": "vanilla:diamond_ore",
+   "source": "btw.crafting.recipe.SmeltingRecipeList.removeVanillaSmeltingRecipes"
+  },
+  {
+   "kind": "smelting",
+   "block": "vanilla:sand_block",
+   "source": "btw.crafting.recipe.SmeltingRecipeList.removeVanillaSmeltingRecipes"
+  },
+  {
+   "kind": "smelting",
+   "block": "vanilla:stone_bricks",
+   "source": "btw.crafting.recipe.SmeltingRecipeList.removeVanillaSmeltingRecipes"
+  },
+  {
+   "kind": "smelting",
+   "item": "vanilla:clay",
+   "source": "btw.crafting.recipe.SmeltingRecipeList.removeVanillaSmeltingRecipes"
+  },
+  {
+   "kind": "smelting",
+   "block": "vanilla:log",
+   "source": "btw.crafting.recipe.SmeltingRecipeList.removeVanillaSmeltingRecipes"
+  },
+  {
+   "kind": "smelting",
+   "block": "vanilla:emerald_ore",
+   "source": "btw.crafting.recipe.SmeltingRecipeList.removeVanillaSmeltingRecipes"
+  },
+  {
+   "kind": "smelting",
+   "block": "vanilla:netherrack",
+   "source": "btw.crafting.recipe.SmeltingRecipeList.removeVanillaSmeltingRecipes"
+  },
+  {
+   "kind": "smelting",
+   "block": "vanilla:coal_ore",
+   "source": "btw.crafting.recipe.SmeltingRecipeList.removeVanillaSmeltingRecipes"
+  },
+  {
+   "kind": "smelting",
+   "block": "vanilla:redstone_ore",
+   "source": "btw.crafting.recipe.SmeltingRecipeList.removeVanillaSmeltingRecipes"
+  },
+  {
+   "kind": "smelting",
+   "block": "vanilla:lapis_ore",
+   "source": "btw.crafting.recipe.SmeltingRecipeList.removeVanillaSmeltingRecipes"
+  },
+  {
+   "kind": "smelting",
+   "block": "vanilla:nether_quartz_ore",
+   "source": "btw.crafting.recipe.SmeltingRecipeList.removeVanillaSmeltingRecipes"
+  },
+  {
+   "kind": "smelting",
+   "block": "vanilla:glass_block",
+   "source": "btw.crafting.recipe.SmeltingRecipeList.removeVanillaSmeltingRecipes"
+  },
+  {
+   "kind": "smelting",
+   "block": "vanilla:clay",
+   "source": "btw.crafting.recipe.SmeltingRecipeList.removeVanillaSmeltingRecipes"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "btcf:nm_magic_feather"
+  },
+  {
+   "item": "minecraft:stick"
+  },
+  {
+   "item": "btcf:soul_flux"
+  },
+  {
+   "item": "btcf:broadhead_arrow_head"
+  }
+ ],
+ "result": {
+  "item": "btcf:nm_magic_arrow",
+  "count": 4
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:birch_corner"
+  },
+  {
+   "item": "btcf:birch_corner"
+  }
+ ],
+ "result": {
+  "item": "btcf:birch_moulding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:birch_corner"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:birch_moulding"
+  }
+ ]
+}

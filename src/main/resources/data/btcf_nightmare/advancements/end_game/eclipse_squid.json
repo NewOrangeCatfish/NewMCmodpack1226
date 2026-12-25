@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:automation/enter_end",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_void_sack"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.eclipse_squid.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.eclipse_squid.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_void_sack"
+        ],
+        "requires": [
+          "btcf:automation/enter_end"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

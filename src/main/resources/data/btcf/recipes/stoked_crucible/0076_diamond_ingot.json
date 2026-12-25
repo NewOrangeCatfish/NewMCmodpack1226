@@ -1,0 +1,18 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 76,
+ "inputs": [
+  {
+   "item": "btcf:diamond_shears"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:diamond_ingot",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "source": "CrucibleRecipeList.addRecipes"
+ }
+}

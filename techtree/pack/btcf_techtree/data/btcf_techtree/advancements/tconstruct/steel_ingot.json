@@ -1,0 +1,42 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "parent": "btcf_techtree:tconstruct/seared_melter",
+ "display": {
+  "icon": {
+   "item": "tconstruct:steel_ingot"
+  },
+  "title": {
+   "text": "Two Steels"
+  },
+  "description": {
+   "text": "Melt soulforged steel and cast a Tinkers steel ingot."
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "tconstruct:steel_ingot"
+    ],
+    "requires": [
+     "btcf:end_game/craft_steel"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

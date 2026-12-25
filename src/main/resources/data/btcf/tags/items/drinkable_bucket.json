@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:milk_bucket",
+  {
+   "id": "btcf:milk_chocolate_bucket",
+   "required": false
+  }
+ ]
+}

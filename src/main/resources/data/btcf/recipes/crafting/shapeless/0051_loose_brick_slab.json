@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "minecraft:brick"
+  },
+  {
+   "item": "minecraft:brick"
+  },
+  {
+   "item": "minecraft:brick"
+  },
+  {
+   "item": "minecraft:brick"
+  }
+ ],
+ "result": {
+  "item": "btcf:loose_brick_slab"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseBrickRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_brick_slab"
+  }
+ ]
+}

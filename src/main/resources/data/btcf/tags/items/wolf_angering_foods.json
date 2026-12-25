@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "btcf:raw_wolf_chop",
+   "required": false
+  },
+  {
+   "id": "btcf:cooked_wolf_chop",
+   "required": false
+  },
+  {
+   "id": "btcf:wolf_dinner",
+   "required": false
+  }
+ ]
+}

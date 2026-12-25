@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:automation/enter_end",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_charred_flesh"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.eclipse_shadow_zombie.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.eclipse_shadow_zombie.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_charred_flesh"
+        ],
+        "requires": [
+          "btcf:automation/enter_end"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

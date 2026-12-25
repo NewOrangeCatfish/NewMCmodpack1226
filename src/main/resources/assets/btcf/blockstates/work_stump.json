@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "finished=true,wood=0": {
+   "model": "btcf:block/work_stump_oak"
+  },
+  "finished=false,wood=0": {
+   "model": "btcf:block/work_stump_oak_unfinished"
+  },
+  "finished=true,wood=1": {
+   "model": "btcf:block/work_stump_spruce"
+  },
+  "finished=false,wood=1": {
+   "model": "btcf:block/work_stump_spruce_unfinished"
+  },
+  "finished=true,wood=2": {
+   "model": "btcf:block/work_stump_birch"
+  },
+  "finished=false,wood=2": {
+   "model": "btcf:block/work_stump_birch_unfinished"
+  },
+  "finished=true,wood=3": {
+   "model": "btcf:block/work_stump_jungle"
+  },
+  "finished=false,wood=3": {
+   "model": "btcf:block/work_stump_jungle_unfinished"
+  }
+ }
+}

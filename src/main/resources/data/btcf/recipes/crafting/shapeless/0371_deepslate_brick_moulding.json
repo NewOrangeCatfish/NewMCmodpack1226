@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:deepslate_brick_corner"
+  },
+  {
+   "item": "btcf:deepslate_brick_corner"
+  }
+ ],
+ "result": {
+  "item": "btcf:deepslate_brick_moulding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_brick_corner"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_brick_moulding"
+  }
+ ]
+}

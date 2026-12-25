@@ -1,0 +1,15 @@
+{
+  "type": "btcf:mill_stone",
+  "order": 100,
+  "inputs": [
+    {
+      "item": "btcf:witch_wart"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "btcf:nm_alchemy_powder",
+      "count": 4
+    }
+  ]
+}

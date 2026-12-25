@@ -1,0 +1,15 @@
+{
+ "replace": false,
+ "values": [
+  "btcf:work_stump",
+  "btcf:charred_stump",
+  "btcf:oak_stump",
+  "btcf:spruce_stump",
+  "btcf:birch_stump",
+  "btcf:jungle_stump",
+  "btcf:acacia_stump",
+  "btcf:dark_oak_stump",
+  "btcf:mangrove_stump",
+  "btcf:cherry_stump"
+ ]
+}

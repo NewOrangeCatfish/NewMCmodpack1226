@@ -1,0 +1,52 @@
+Better Than Catfish @VER@ - playtest pack (Windows)
+Minecraft @MC@, Forge @FORGE@. Work in progress: tested by automatic tests and a client start on a Linux test machine, not yet played on Windows.
+
+HOW TO USE
+1. Install the official Minecraft Launcher (minecraft.net) and own Minecraft Java Edition. Close the launcher.
+2. Extract this whole zip into a normal folder (not inside the zip viewer), for example your Desktop.
+3. Double-click  Install-BetterThanCatfish.bat
+   - If Windows says "Windows protected your PC", click "More info" then "Run anyway".
+   - It needs internet. It downloads Forge, JEI (recipe viewer) and the tech tree mods Tinkers' Construct (+ Mantle), Create and Mekanism from Modrinth (pinned versions, hash checked). A few minutes.
+   - The tech tree mods open a world together with btcf on the test machine; playing with them is untested. To leave them out, run install.ps1 with -NoTechTree.
+   - It uses the Java that comes with the launcher, or downloads a portable Java 17 (Azul Zulu) if there is none.
+4. Open the Minecraft Launcher, log in with your own account (the launcher shows the Minecraft EULA; accepting it is
+   your own choice, this pack never does it for you).
+5. Pick the profile "Better Than Catfish (playtest)" and press Play. The first start downloads game files.
+6. Make a NEW world. If Minecraft warns about experimental features, choose to proceed.
+
+END FIGHT TRIAL (optional): run Install-BetterThanCatfish-WithIceAndFire.bat instead. It also downloads Ice and Fire CE 1.2.7 and its libraries (Uranus, Jupiter, Cloth Config, Architectury) and turns the Elemental Trial on for NEW worlds.
+  Ice and Fire's own creatures and structures stay away until the Ender Dragon is dead.
+  Test: go to the End (or /execute in minecraft:the_end run tp @s 0 70 0). The fire, ice and lightning dragons appear around you and three boss bars show. Kill all three; about 10 seconds later the Ender Dragon comes. Dying keeps the kills.
+  Commands (cheats on): /kill @e[tag=btcf_trial]  kills the three dragons;  /endfight status  shows the phase;  /endfight skip  releases the Ender Dragon at once;  /endfight reset  restarts the trial.
+  Elemental dragons use special attacks (fire: Ember Rain and Scorched Ring; ice: Frost Nova and Glacier Spikes; lightning: Chain Lightning; all three alive: Convergence, which a block of obsidian stops). Each attack shows particles for 2 seconds first: move.
+  The Ender Dragon follows Nightmare rules (emperor-rules): a fireball every 25 ticks, often with a rider, hits over 20 count a sixth, breaking a crystal by hand or arrow strikes you with lightning. It also charges at you.
+  Dragons are red (fire), blue (ice) and amethyst (lightning). End crystals heal them. 10 extra crystals appear when the Ender Dragon is released.
+  To change it: <world>\serverconfig\btcf-server.toml, section [endfight].
+
+WHAT IT CHANGES
+- Adds Forge @FORGE@ to your launcher folder (%APPDATA%\.minecraft\versions) and ONE new launcher profile.
+- Puts the mods in their OWN game folder: %APPDATA%\btcf-playtest (worlds, screenshots, logs live there).
+  Your normal Minecraft profiles, worlds and mods are not touched.
+- Saves a backup of your profile list: %APPDATA%\.minecraft\launcher_profiles.json.btcf-backup (first run only).
+
+NIGHTMARE MODE and M.E.A. (smarter, tougher mobs): both ON for every NEW world (the pack writes %APPDATA%\btcf-playtest\defaultconfigs\btcf-server.toml).
+  Stage scaling, Blood Moon, death lightning and so on only exist in worlds created after install. An old world keeps
+  its own setting: edit <world>\serverconfig\btcf-server.toml, section [nightmare]. To turn it OFF: set enabled = false
+  there (world closed), or in defaultconfigs\btcf-server.toml before making a new world. M.E.A. has its own switch: section [mea], enabled = false. Challenge options
+  (bloodmare, more-variants, evolved-mobs, unkillable-mobs) are in the same section and default off.
+The separate "Nightmare recorder" jar (nm-recorder) is NOT part of this pack: it is only for your old Better Than Wolves install.
+
+UPDATING: download the new zip, extract it, run the .bat again. It replaces the btcf jar.
+NO JEI: delete jei-*.jar and mezz_config-*.jar from %APPDATA%\btcf-playtest\mods (JEI is optional).
+UNINSTALL: delete the folder %APPDATA%\btcf-playtest and remove the profile in the launcher.
+WINDOW SIZE: the profile opens the game at 1600x900. Change it in the launcher: Installations > the profile > More options > Resolution.
+  In game, F11 is fullscreen; the video settings also have a Borderless Fullscreen button.
+MORE RAM: launcher > Installations > the profile > More options > JVM arguments (default: half of your RAM, 3 to 6 GB, written when you ran the installer).
+
+If something fails, the file install-log.txt appears next to the .bat. Send it to the project thread.
+In game: the mod's items are in the "BTCF ..." creative tabs, or /give @s btcf:<id>. The create-world screen has a
+Difficulty button. G opens the guide book; B, V, H, N and R speed up, slow, freeze, step and reset the world.
+If the game crashes, send %APPDATA%\btcf-playtest\logs\latest.log and the newest file in crash-reports.
+
+Mod jar: mods/btcf-@VER@.jar  sha256 @SHA@
+Licence: mod code MIT. BTW CE art, sounds and ideas are CC BY 4.0 (CREDITS.md in the project).

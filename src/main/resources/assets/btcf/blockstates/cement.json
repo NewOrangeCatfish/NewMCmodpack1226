@@ -1,0 +1,667 @@
+{
+ "variants": {
+  "dist=0,dry=0": {
+   "model": "btcf:block/cement_16_wet"
+  },
+  "dist=0,dry=1": {
+   "model": "btcf:block/cement_16_wet"
+  },
+  "dist=0,dry=2": {
+   "model": "btcf:block/cement_16_wet"
+  },
+  "dist=0,dry=3": {
+   "model": "btcf:block/cement_16_wet"
+  },
+  "dist=0,dry=4": {
+   "model": "btcf:block/cement_16_wet"
+  },
+  "dist=0,dry=5": {
+   "model": "btcf:block/cement_16_wet"
+  },
+  "dist=0,dry=6": {
+   "model": "btcf:block/cement_16_wet"
+  },
+  "dist=0,dry=7": {
+   "model": "btcf:block/cement_16_wet"
+  },
+  "dist=0,dry=8": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=0,dry=9": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=0,dry=10": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=0,dry=11": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=0,dry=12": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=1,dry=0": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=1,dry=1": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=1,dry=2": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=1,dry=3": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=1,dry=4": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=1,dry=5": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=1,dry=6": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=1,dry=7": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=1,dry=8": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=1,dry=9": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=1,dry=10": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=1,dry=11": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=1,dry=12": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=2,dry=0": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=2,dry=1": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=2,dry=2": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=2,dry=3": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=2,dry=4": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=2,dry=5": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=2,dry=6": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=2,dry=7": {
+   "model": "btcf:block/cement_15_wet"
+  },
+  "dist=2,dry=8": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=2,dry=9": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=2,dry=10": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=2,dry=11": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=2,dry=12": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=3,dry=0": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=3,dry=1": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=3,dry=2": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=3,dry=3": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=3,dry=4": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=3,dry=5": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=3,dry=6": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=3,dry=7": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=3,dry=8": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=3,dry=9": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=3,dry=10": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=3,dry=11": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=3,dry=12": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=4,dry=0": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=4,dry=1": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=4,dry=2": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=4,dry=3": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=4,dry=4": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=4,dry=5": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=4,dry=6": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=4,dry=7": {
+   "model": "btcf:block/cement_14_wet"
+  },
+  "dist=4,dry=8": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=4,dry=9": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=4,dry=10": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=4,dry=11": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=4,dry=12": {
+   "model": "btcf:block/cement_16_dry"
+  },
+  "dist=5,dry=0": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=5,dry=1": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=5,dry=2": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=5,dry=3": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=5,dry=4": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=5,dry=5": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=5,dry=6": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=5,dry=7": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=5,dry=8": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=5,dry=9": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=5,dry=10": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=5,dry=11": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=5,dry=12": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=6,dry=0": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=6,dry=1": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=6,dry=2": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=6,dry=3": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=6,dry=4": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=6,dry=5": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=6,dry=6": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=6,dry=7": {
+   "model": "btcf:block/cement_13_wet"
+  },
+  "dist=6,dry=8": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=6,dry=9": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=6,dry=10": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=6,dry=11": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=6,dry=12": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=7,dry=0": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=7,dry=1": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=7,dry=2": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=7,dry=3": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=7,dry=4": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=7,dry=5": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=7,dry=6": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=7,dry=7": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=7,dry=8": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=7,dry=9": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=7,dry=10": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=7,dry=11": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=7,dry=12": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=8,dry=0": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=8,dry=1": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=8,dry=2": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=8,dry=3": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=8,dry=4": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=8,dry=5": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=8,dry=6": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=8,dry=7": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=8,dry=8": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=8,dry=9": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=8,dry=10": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=8,dry=11": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=8,dry=12": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=9,dry=0": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=9,dry=1": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=9,dry=2": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=9,dry=3": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=9,dry=4": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=9,dry=5": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=9,dry=6": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=9,dry=7": {
+   "model": "btcf:block/cement_12_wet"
+  },
+  "dist=9,dry=8": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=9,dry=9": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=9,dry=10": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=9,dry=11": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=9,dry=12": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=10,dry=0": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=10,dry=1": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=10,dry=2": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=10,dry=3": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=10,dry=4": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=10,dry=5": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=10,dry=6": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=10,dry=7": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=10,dry=8": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=10,dry=9": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=10,dry=10": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=10,dry=11": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=10,dry=12": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=11,dry=0": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=11,dry=1": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=11,dry=2": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=11,dry=3": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=11,dry=4": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=11,dry=5": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=11,dry=6": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=11,dry=7": {
+   "model": "btcf:block/cement_11_wet"
+  },
+  "dist=11,dry=8": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=11,dry=9": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=11,dry=10": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=11,dry=11": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=11,dry=12": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=12,dry=0": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=12,dry=1": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=12,dry=2": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=12,dry=3": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=12,dry=4": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=12,dry=5": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=12,dry=6": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=12,dry=7": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=12,dry=8": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=12,dry=9": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=12,dry=10": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=12,dry=11": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=12,dry=12": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=13,dry=0": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=13,dry=1": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=13,dry=2": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=13,dry=3": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=13,dry=4": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=13,dry=5": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=13,dry=6": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=13,dry=7": {
+   "model": "btcf:block/cement_10_wet"
+  },
+  "dist=13,dry=8": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=13,dry=9": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=13,dry=10": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=13,dry=11": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=13,dry=12": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=14,dry=0": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=14,dry=1": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=14,dry=2": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=14,dry=3": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=14,dry=4": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=14,dry=5": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=14,dry=6": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=14,dry=7": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=14,dry=8": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=14,dry=9": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=14,dry=10": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=14,dry=11": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=14,dry=12": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=15,dry=0": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=15,dry=1": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=15,dry=2": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=15,dry=3": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=15,dry=4": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=15,dry=5": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=15,dry=6": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=15,dry=7": {
+   "model": "btcf:block/cement_9_wet"
+  },
+  "dist=15,dry=8": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=15,dry=9": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=15,dry=10": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=15,dry=11": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=15,dry=12": {
+   "model": "btcf:block/cement_15_dry"
+  },
+  "dist=16,dry=0": {
+   "model": "btcf:block/cement_8_wet"
+  },
+  "dist=16,dry=1": {
+   "model": "btcf:block/cement_8_wet"
+  },
+  "dist=16,dry=2": {
+   "model": "btcf:block/cement_8_wet"
+  },
+  "dist=16,dry=3": {
+   "model": "btcf:block/cement_8_wet"
+  },
+  "dist=16,dry=4": {
+   "model": "btcf:block/cement_8_wet"
+  },
+  "dist=16,dry=5": {
+   "model": "btcf:block/cement_8_wet"
+  },
+  "dist=16,dry=6": {
+   "model": "btcf:block/cement_8_wet"
+  },
+  "dist=16,dry=7": {
+   "model": "btcf:block/cement_8_wet"
+  },
+  "dist=16,dry=8": {
+   "model": "btcf:block/cement_14_dry"
+  },
+  "dist=16,dry=9": {
+   "model": "btcf:block/cement_14_dry"
+  },
+  "dist=16,dry=10": {
+   "model": "btcf:block/cement_14_dry"
+  },
+  "dist=16,dry=11": {
+   "model": "btcf:block/cement_14_dry"
+  },
+  "dist=16,dry=12": {
+   "model": "btcf:block/cement_14_dry"
+  }
+ }
+}

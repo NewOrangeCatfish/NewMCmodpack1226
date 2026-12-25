@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#btcf:planks",
+   "required": false
+  },
+  {
+   "id": "#btcf:wooden_sidings",
+   "required": false
+  }
+ ]
+}

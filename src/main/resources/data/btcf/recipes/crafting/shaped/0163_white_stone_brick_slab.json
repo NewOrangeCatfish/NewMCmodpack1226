@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:white_stone_brick_block"
+  }
+ },
+ "result": {
+  "item": "btcf:white_stone_brick_slab",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWhiteStoneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_brick_block"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_brick_slab"
+  }
+ ]
+}

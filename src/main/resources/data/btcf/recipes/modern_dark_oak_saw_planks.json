@@ -1,0 +1,28 @@
+{
+ "type": "btcf:saw",
+ "order": 0,
+ "input": {
+  "blocks": [
+   "minecraft:dark_oak_log"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:dark_oak_planks",
+   "count": 4
+  },
+  {
+   "item": "btcf:saw_dust",
+   "count": 2
+  },
+  {
+   "item": "btcf:dark_oak_bark"
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "gen_modern_woods.py (oak rows of SawRecipeList.addRecipes)"
+ }
+}

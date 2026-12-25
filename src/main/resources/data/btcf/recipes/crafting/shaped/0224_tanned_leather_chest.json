@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "# #",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:leathers/tanned"
+  }
+ },
+ "result": {
+  "item": "btcf:tanned_leather_chest"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:tanned_leather_chest"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:leathers/tanned"
+   }
+  }
+ ]
+}

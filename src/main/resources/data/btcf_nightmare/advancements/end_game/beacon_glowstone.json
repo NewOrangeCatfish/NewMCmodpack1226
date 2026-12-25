@@ -1,0 +1,40 @@
+{
+  "parent": "btcf:automation/crafted_beacon",
+  "display": {
+    "icon": {
+      "item": "minecraft:glowstone"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.beacon_glowstone.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.beacon_glowstone.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "beacon",
+        "facts": {
+          "effect": "btcf:night_vision",
+          "level": {
+            "min": 4
+          }
+        },
+        "requires": [
+          "btcf:automation/crafted_beacon"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

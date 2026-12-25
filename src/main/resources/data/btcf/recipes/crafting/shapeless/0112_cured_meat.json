@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "btcf:meats/raw"
+  },
+  {
+   "item": "btcf:nitre"
+  }
+ ],
+ "result": {
+  "item": "btcf:cured_meat"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addMeatCuringRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:cured_meat"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:nitre"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:meats/raw"
+   }
+  }
+ ]
+}

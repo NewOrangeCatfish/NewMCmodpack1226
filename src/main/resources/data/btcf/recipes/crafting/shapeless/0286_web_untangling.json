@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:tangled_web"
+  },
+  {
+   "item": "btcf:sharp_stone"
+  }
+ ],
+ "result": {
+  "item": "btcf:web_untangling",
+  "nbt": "{Damage:599}"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:sharp_stone"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:tangled_web"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:web_untangling"
+  }
+ ]
+}

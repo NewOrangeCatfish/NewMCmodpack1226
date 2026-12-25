@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:stone_brick_siding"
+  },
+  {
+   "item": "btcf:stone_brick_siding"
+  }
+ ],
+ "result": {
+  "item": "minecraft:stone_bricks"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_brick_siding"
+  }
+ ]
+}

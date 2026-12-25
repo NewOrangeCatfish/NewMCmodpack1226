@@ -1,0 +1,53 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "X#Y",
+  "ZX#",
+  "X#Y"
+ ],
+ "key": {
+  "X": {
+   "item": "minecraft:bone"
+  },
+  "#": {
+   "tag": "btcf:wooden_mouldings"
+  },
+  "Y": {
+   "item": "btcf:glue"
+  },
+  "Z": {
+   "tag": "btcf:strings/fine"
+  }
+ },
+ "result": {
+  "item": "btcf:composite_bow"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:composite_bow"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:glue"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:strings/fine"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:wooden_mouldings"
+   }
+  }
+ ]
+}

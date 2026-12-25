@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:blood_wood_slab"
+  },
+  {
+   "item": "btcf:blood_wood_slab"
+  }
+ ],
+ "result": {
+  "item": "btcf:blood_wood_planks"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:blood_wood_planks"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:blood_wood_slab"
+  }
+ ]
+}

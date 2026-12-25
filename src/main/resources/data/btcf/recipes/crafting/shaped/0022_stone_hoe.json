@@ -1,0 +1,48 @@
+{
+ "type": "btcf:conditional",
+ "condition": "CanMakeEasyStoneTools",
+ "must_be": true,
+ "recipe": {
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+   "X#",
+   " #",
+   " #"
+  ],
+  "key": {
+   "#": {
+    "tag": "btcf:tool_handles/low_quality"
+   },
+   "X": {
+    "tag": "btcf:loose_rocks"
+   }
+  },
+  "result": {
+   "item": "minecraft:stone_hoe"
+  }
+ },
+ "btcf": {
+  "condition": {
+   "difficulty_parameter": "CanMakeEasyStoneTools",
+   "must_be": true
+  },
+  "source": "CraftingRecipeList.addStoneToolRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:loose_rocks"
+   }
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:tool_handles/low_quality"
+   }
+  }
+ ]
+}

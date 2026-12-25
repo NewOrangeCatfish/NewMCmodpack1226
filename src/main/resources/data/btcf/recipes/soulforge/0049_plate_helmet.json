@@ -1,0 +1,25 @@
+{
+ "type": "btcf:soulforge",
+ "order": 49,
+ "shaped": true,
+ "pattern": [
+  "####",
+  "#  #",
+  "#  #",
+  " XX "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:soulforged_steel_ingot"
+  },
+  "X": {
+   "item": "btcf:steel_armor_plate"
+  }
+ },
+ "result": {
+  "item": "btcf:plate_helmet"
+ },
+ "btcf": {
+  "source": "SoulforgeRecipeList.addRecipes"
+ }
+}

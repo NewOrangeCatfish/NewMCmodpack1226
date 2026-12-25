@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:spruce_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:spruce_bench",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:spruce_bench"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:spruce_moulding"
+  }
+ ]
+}

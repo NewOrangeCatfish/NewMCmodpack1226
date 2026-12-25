@@ -1,0 +1,34 @@
+{
+  "parent": "btcf:getting_started/craft_bone_hook",
+  "display": {
+    "icon": {
+      "item": "minecraft:fishing_rod"
+    },
+    "title": {
+      "translate": "advancements.btcf.getting_started.bait_fishing_rod.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.getting_started.bait_fishing_rod.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "bait_fishing_rod",
+        "requires": [
+          "btcf:getting_started/craft_bone_hook"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

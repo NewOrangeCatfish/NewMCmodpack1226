@@ -1,0 +1,42 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "minecraft:feather"
+  },
+  {
+   "item": "minecraft:stick"
+  },
+  {
+   "tag": "btcf:strings"
+  },
+  {
+   "item": "btcf:broadhead_arrow_head"
+  }
+ ],
+ "result": {
+  "item": "btcf:broadhead_arrow",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:broadhead_arrow"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:broadhead_arrow_head"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:strings"
+   }
+  }
+ ]
+}

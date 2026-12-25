@@ -1,0 +1,38 @@
+{
+  "parent": "btcf_nightmare:end_game/kill_bloodwither",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_rpg"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.rifle_rpg.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.rifle_rpg.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_rifle",
+          "btcf:nm_rpg"
+        ],
+        "requires": [
+          "btcf_nightmare:end_game/kill_bloodwither",
+          "btcf_nightmare:end_game/nightmare_merchant_level_5"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

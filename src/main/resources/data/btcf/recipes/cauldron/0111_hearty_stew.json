@@ -1,0 +1,35 @@
+{
+ "type": "btcf:cauldron",
+ "order": 111,
+ "inputs": [
+  {
+   "tag": "btcf:potatoes/cooked"
+  },
+  {
+   "item": "btcf:cooked_carrot"
+  },
+  {
+   "item": "btcf:brown_mushroom",
+   "count": 3
+  },
+  {
+   "item": "btcf:flour"
+  },
+  {
+   "tag": "btcf:meats/hearty"
+  },
+  {
+   "item": "minecraft:bowl",
+   "count": 5
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:hearty_stew",
+   "count": 5
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

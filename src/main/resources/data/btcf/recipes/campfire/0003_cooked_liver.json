@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "category": "food",
+ "ingredient": {
+  "item": "btcf:raw_liver"
+ },
+ "result": "btcf:cooked_liver",
+ "experience": 0.0,
+ "cookingtime": 4800,
+ "btcf": {
+  "source": "SmeltingRecipeList.addCampfireRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:raw_liver"
+  }
+ ]
+}

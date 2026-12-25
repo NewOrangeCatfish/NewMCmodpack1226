@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "btcf:block/turntable_top",
+    "bottom": "btcf:block/turntable_bottom",
+    "side": "btcf:block/turntable",
+    "particle": "btcf:block/turntable"
+  }
+}

@@ -1,0 +1,72 @@
+{
+ "values": [
+  {
+   "id": "btcf:white_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:orange_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:magenta_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:light_blue_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:yellow_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:lime_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:pink_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:gray_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:light_gray_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:cyan_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:purple_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:blue_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:brown_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:green_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:red_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:black_candle",
+   "required": false
+  },
+  {
+   "id": "btcf:candle",
+   "required": false
+  }
+ ]
+}

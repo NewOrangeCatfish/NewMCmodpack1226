@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:mossy_cobbled_deepslate"
+  }
+ },
+ "result": {
+  "item": "btcf:mossy_cobbled_deepslate_wall",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addConversionRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mossy_cobbled_deepslate"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mossy_cobbled_deepslate_wall"
+  }
+ ]
+}

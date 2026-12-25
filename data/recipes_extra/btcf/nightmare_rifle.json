@@ -1,0 +1,17 @@
+{
+  "type": "btcf:mill_stone",
+  "order": 101,
+  "inputs": [
+    {
+      "item": "minecraft:dragon_egg"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "btcf:nm_rifle"
+    },
+    {
+      "item": "btcf:nm_rpg"
+    }
+  ]
+}

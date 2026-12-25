@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "half=bottom": {
+   "model": "btcf:block/jungle_pedestal"
+  },
+  "half=top": {
+   "model": "btcf:block/jungle_pedestal",
+   "x": 180
+  }
+ }
+}

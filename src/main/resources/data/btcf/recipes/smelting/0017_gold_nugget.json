@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "btcf:gold_ore_chunk"
+ },
+ "result": "minecraft:gold_nugget",
+ "experience": 0.0,
+ "cookingtime": 1600,
+ "btcf": {
+  "source": "SmeltingRecipeList.addSmeltingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:gold_ore_chunk"
+  }
+ ]
+}

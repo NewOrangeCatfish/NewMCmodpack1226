@@ -1,0 +1,39 @@
+{
+  "parent": "btcf:end_game/craft_steel",
+  "display": {
+    "icon": {
+      "item": "minecraft:iron_chestplate"
+    },
+    "title": {
+      "translate": "advancements.btcf.end_game.equip_steel_armor.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.end_game.equip_steel_armor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "equip_armor",
+        "item": {
+          "tags": [
+            "btcf:armor/steel"
+          ]
+        },
+        "requires": [
+          "btcf:end_game/craft_steel"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

@@ -1,0 +1,50 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "XXX",
+  "#Z#",
+  "#Y#"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:bricks/stone"
+  },
+  "X": {
+   "item": "btcf:concentrated_hellfire"
+  },
+  "Y": {
+   "item": "minecraft:redstone"
+  },
+  "Z": {
+   "item": "btcf:element"
+  }
+ },
+ "result": {
+  "item": "btcf:hibachi"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:concentrated_hellfire"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:element"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:hibachi"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:bricks/stone"
+   }
+  }
+ ]
+}

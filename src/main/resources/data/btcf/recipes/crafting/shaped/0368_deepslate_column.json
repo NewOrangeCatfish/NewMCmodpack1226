@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "M",
+  "M",
+  "M"
+ ],
+ "key": {
+  "M": {
+   "item": "btcf:deepslate_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:deepslate_column"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_column"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deepslate_moulding"
+  }
+ ]
+}

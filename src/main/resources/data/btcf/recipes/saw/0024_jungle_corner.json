@@ -1,0 +1,21 @@
+{
+ "type": "btcf:saw",
+ "order": 24,
+ "input": {
+  "blocks": [
+   "btcf:jungle_wall"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:jungle_corner",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "SawRecipeList.addRecipes"
+ }
+}

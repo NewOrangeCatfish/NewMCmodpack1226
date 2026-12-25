@@ -1,0 +1,28 @@
+{
+ "type": "btcf:cauldron",
+ "order": 110,
+ "inputs": [
+  {
+   "item": "minecraft:milk_bucket"
+  },
+  {
+   "item": "minecraft:cooked_cod"
+  },
+  {
+   "item": "minecraft:bowl",
+   "count": 2
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:chowder",
+   "count": 2
+  },
+  {
+   "item": "minecraft:bucket"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

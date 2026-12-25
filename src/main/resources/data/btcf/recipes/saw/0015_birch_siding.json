@@ -1,0 +1,21 @@
+{
+ "type": "btcf:saw",
+ "order": 15,
+ "input": {
+  "blocks": [
+   "minecraft:birch_planks"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:birch_siding",
+   "count": 2
+  }
+ ],
+ "btcf": {
+  "unlock": {
+   "default_after_achievement": "CRAFT_SAW"
+  },
+  "source": "SawRecipeList.addRecipes"
+ }
+}

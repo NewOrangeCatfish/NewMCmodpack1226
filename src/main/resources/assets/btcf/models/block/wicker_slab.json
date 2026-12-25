@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "btcf:block/wicker",
+  "top": "btcf:block/wicker",
+  "side": "btcf:block/wicker"
+ }
+}

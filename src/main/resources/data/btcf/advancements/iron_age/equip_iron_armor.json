@@ -1,0 +1,39 @@
+{
+  "parent": "btcf:iron_age/iron_age",
+  "display": {
+    "icon": {
+      "item": "minecraft:iron_chestplate"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.equip_iron_armor.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.equip_iron_armor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "equip_armor",
+        "item": {
+          "tags": [
+            "btcf:iron_armor"
+          ]
+        },
+        "requires": [
+          "btcf:iron_age/iron_age"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

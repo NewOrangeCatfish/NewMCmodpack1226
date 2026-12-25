@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  " X "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:stone_siding"
+  },
+  "X": {
+   "item": "btcf:stone_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:stone_bench",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_bench"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_siding"
+  }
+ ]
+}

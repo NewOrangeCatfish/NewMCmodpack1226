@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "half=bottom": {
+   "model": "btcf:block/deepslate_pedestal"
+  },
+  "half=top": {
+   "model": "btcf:block/deepslate_pedestal",
+   "x": 180
+  }
+ }
+}

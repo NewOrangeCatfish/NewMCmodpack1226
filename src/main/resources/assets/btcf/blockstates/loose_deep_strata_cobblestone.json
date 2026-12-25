@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lava_cracks=false": {
+   "model": "btcf:block/loose_deep_strata_cobblestone"
+  },
+  "lava_cracks=true": {
+   "model": "btcf:block/loose_deep_strata_cobblestone_lava"
+  }
+ }
+}

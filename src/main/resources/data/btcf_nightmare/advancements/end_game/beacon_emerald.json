@@ -1,0 +1,40 @@
+{
+  "parent": "btcf:automation/crafted_beacon",
+  "display": {
+    "icon": {
+      "item": "minecraft:emerald_block"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.beacon_emerald.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.beacon_emerald.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "beacon",
+        "facts": {
+          "effect": "btcf:looting",
+          "level": {
+            "min": 4
+          }
+        },
+        "requires": [
+          "btcf:automation/crafted_beacon"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

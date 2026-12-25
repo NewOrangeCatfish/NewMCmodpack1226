@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/craft_iron_axe",
+  "display": {
+    "icon": {
+      "item": "minecraft:oak_planks"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.craft_planks.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.craft_planks.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "tags": [
+          "minecraft:planks"
+        ],
+        "requires": [
+          "btcf:iron_age/craft_iron_axe"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

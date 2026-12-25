@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:smelting",
+ "category": "blocks",
+ "ingredient": {
+  "item": "btcf:unfired_crude_brick"
+ },
+ "result": "minecraft:brick",
+ "experience": 0.0,
+ "cookingtime": 800,
+ "btcf": {
+  "source": "SmeltingRecipeList.addSmeltingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:unfired_crude_brick"
+  }
+ ]
+}

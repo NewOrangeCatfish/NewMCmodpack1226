@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:loose_deep_strata_stone_brick"
+  }
+ },
+ "result": {
+  "item": "btcf:loose_blackstone_brick_stairs",
+  "count": 8
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneBrickRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_blackstone_brick_stairs"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_deep_strata_stone_brick"
+  }
+ ]
+}

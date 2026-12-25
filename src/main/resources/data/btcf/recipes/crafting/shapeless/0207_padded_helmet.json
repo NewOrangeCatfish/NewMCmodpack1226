@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "btcf:padding"
+  },
+  {
+   "item": "btcf:padding"
+  }
+ ],
+ "result": {
+  "item": "btcf:padded_helmet"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addItemRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:padded_helmet"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:padding"
+  }
+ ]
+}

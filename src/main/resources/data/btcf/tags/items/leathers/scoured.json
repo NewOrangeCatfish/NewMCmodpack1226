@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "btcf:scoured_leather",
+   "required": false
+  },
+  {
+   "id": "btcf:cut_scoured_leather",
+   "required": false
+  }
+ ]
+}

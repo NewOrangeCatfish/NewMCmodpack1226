@@ -1,0 +1,40 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "I#I",
+  "ROR",
+  "INI"
+ ],
+ "key": {
+  "#": [
+   {
+    "item": "minecraft:furnace"
+   },
+   {
+    "item": "btcf:loose_oven"
+   }
+  ],
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "O": {
+   "tag": "forge:ingots/osmium"
+  },
+  "R": {
+   "tag": "forge:dusts/redstone"
+  },
+  "N": {
+   "item": "btcf:energy_core_blueprint"
+  }
+ },
+ "result": {
+  "item": "mekanism:metallurgic_infuser"
+ }
+}

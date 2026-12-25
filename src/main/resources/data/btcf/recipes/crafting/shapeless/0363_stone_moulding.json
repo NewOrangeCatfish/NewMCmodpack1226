@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:stone_corner"
+  },
+  {
+   "item": "btcf:stone_corner"
+  }
+ ],
+ "result": {
+  "item": "btcf:stone_moulding"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_corner"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:stone_moulding"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "btcf:axle",
+   "required": false
+  },
+  {
+   "id": "btcf:gear_box",
+   "required": false
+  },
+  {
+   "id": "btcf:redstone_clutch",
+   "required": false
+  }
+ ]
+}

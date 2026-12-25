@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "btcf:oak_corner",
+   "required": false
+  },
+  {
+   "id": "btcf:spruce_corner",
+   "required": false
+  },
+  {
+   "id": "btcf:birch_corner",
+   "required": false
+  },
+  {
+   "id": "btcf:jungle_corner",
+   "required": false
+  }
+ ]
+}

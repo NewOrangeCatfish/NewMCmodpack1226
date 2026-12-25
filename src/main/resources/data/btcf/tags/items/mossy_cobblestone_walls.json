@@ -1,0 +1,17 @@
+{
+ "values": [
+  "minecraft:mossy_cobblestone_wall",
+  {
+   "id": "btcf:mossy_cobbled_deepslate_wall",
+   "required": false
+  },
+  {
+   "id": "btcf:deep_strata_mossy_cobblestone_wall",
+   "required": false
+  },
+  {
+   "id": "btcf:white_cobblestone_wall",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "tag": "btcf:dyes/light_blue"
+  },
+  {
+   "item": "btcf:white_wool_slab"
+  }
+ ],
+ "result": {
+  "item": "btcf:light_blue_wool_slab"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addDyeRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:light_blue_wool_slab"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_wool_slab"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:dyes/light_blue"
+   }
+  }
+ ]
+}

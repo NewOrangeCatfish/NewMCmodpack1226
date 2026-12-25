@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 70,
+ "inputs": [
+  {
+   "tag": "btcf:dyes/magenta"
+  },
+  {
+   "item": "minecraft:white_wool",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:magenta_wool",
+   "count": 8
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

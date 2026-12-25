@@ -1,0 +1,31 @@
+{
+  "parent": "btcf:extras/root",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_hell_gem"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.extras.survive_hell.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.extras.survive_hell.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_survive_hell"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:bone_meal"
+  },
+  {
+   "tag": "btcf:seeds"
+  }
+ ],
+ "result": {
+  "item": "btcf:chicken_feed"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addChickenFeedRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:chicken_feed"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:seeds"
+   }
+  }
+ ]
+}

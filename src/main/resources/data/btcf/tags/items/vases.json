@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#btcf:vases/colored",
+   "required": false
+  },
+  {
+   "id": "btcf:vase",
+   "required": false
+  }
+ ]
+}

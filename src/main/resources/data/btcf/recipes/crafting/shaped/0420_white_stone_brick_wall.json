@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:white_stone_brick_block"
+  }
+ },
+ "result": {
+  "item": "btcf:white_stone_brick_wall",
+  "count": 6
+ },
+ "btcf": {
+  "unlock": {
+   "default_until_achievement": "CRAFT_SAW"
+  },
+  "source": "CraftingRecipeList.addSubBlockRecipesOfType"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_brick_block"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_stone_brick_wall"
+  }
+ ]
+}

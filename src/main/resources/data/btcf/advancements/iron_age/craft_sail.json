@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:iron_age/craft_planks",
+  "display": {
+    "icon": {
+      "item": "btcf:sail"
+    },
+    "title": {
+      "translate": "advancements.btcf.iron_age.craft_sail.title"
+    },
+    "description": {
+      "translate": "advancements.btcf.iron_age.craft_sail.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:sail"
+        ],
+        "requires": [
+          "btcf:iron_age/craft_planks"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

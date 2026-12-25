@@ -1,0 +1,18 @@
+{
+ "type": "btcf:kiln",
+ "order": 6,
+ "input": {
+  "blocks": [
+   "btcf:blood_wood_log"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "minecraft:charcoal"
+  }
+ ],
+ "cook_time_multiplier": 4,
+ "btcf": {
+  "source": "KilnRecipeList.addRecipes"
+ }
+}

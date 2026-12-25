@@ -1,0 +1,36 @@
+{
+ "variants": {
+  "facing=north,open=false": {
+   "model": "btcf:block/birch_bark_box",
+   "y": 0
+  },
+  "facing=north,open=true": {
+   "model": "btcf:block/birch_bark_box_open",
+   "y": 0
+  },
+  "facing=east,open=false": {
+   "model": "btcf:block/birch_bark_box",
+   "y": 90
+  },
+  "facing=east,open=true": {
+   "model": "btcf:block/birch_bark_box_open",
+   "y": 90
+  },
+  "facing=south,open=false": {
+   "model": "btcf:block/birch_bark_box",
+   "y": 180
+  },
+  "facing=south,open=true": {
+   "model": "btcf:block/birch_bark_box_open",
+   "y": 180
+  },
+  "facing=west,open=false": {
+   "model": "btcf:block/birch_bark_box",
+   "y": 270
+  },
+  "facing=west,open=true": {
+   "model": "btcf:block/birch_bark_box_open",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "btcf:loom",
+ "order": 14,
+ "inputs": [
+  {
+   "item": "btcf:cyan_wool_piece"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:cyan_knit_wool"
+  }
+ ],
+ "btcf": {
+  "source": "LoomRecipeList.addRecipes"
+ }
+}

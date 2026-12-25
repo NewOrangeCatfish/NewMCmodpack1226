@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:white_cobblestone"
+  }
+ },
+ "result": {
+  "item": "btcf:white_cobblestone_slab",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_cobblestone"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:white_cobblestone_slab"
+  }
+ ]
+}

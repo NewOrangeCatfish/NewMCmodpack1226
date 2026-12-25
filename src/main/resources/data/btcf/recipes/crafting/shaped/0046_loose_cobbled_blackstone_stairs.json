@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  "## ",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:deep_strata_stone_piece"
+  }
+ },
+ "result": {
+  "item": "btcf:loose_cobbled_blackstone_stairs"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:deep_strata_stone_piece"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_cobbled_blackstone_stairs"
+  }
+ ]
+}

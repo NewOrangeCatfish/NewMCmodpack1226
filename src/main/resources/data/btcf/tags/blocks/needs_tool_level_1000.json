@@ -1,0 +1,23 @@
+{
+ "replace": false,
+ "values": [
+  "btcf:birch_chewed_log",
+  "btcf:birch_log_spike",
+  "btcf:charred_stump",
+  "btcf:jungle_chewed_log",
+  "btcf:jungle_log_spike",
+  "btcf:oak_chewed_log",
+  "btcf:oak_log_spike",
+  "btcf:smoldering_log",
+  "btcf:spruce_chewed_log",
+  "btcf:spruce_log_spike",
+  "btcf:acacia_chewed_log",
+  "btcf:dark_oak_chewed_log",
+  "btcf:mangrove_chewed_log",
+  "btcf:cherry_chewed_log",
+  "btcf:acacia_log_spike",
+  "btcf:dark_oak_log_spike",
+  "btcf:mangrove_log_spike",
+  "btcf:cherry_log_spike"
+ ]
+}

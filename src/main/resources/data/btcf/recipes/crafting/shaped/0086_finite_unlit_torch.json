@@ -1,0 +1,44 @@
+{
+ "type": "btcf:conditional",
+ "condition": "CanCraftTorchesFromCoal",
+ "must_be": false,
+ "recipe": {
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+   "#",
+   "X"
+  ],
+  "key": {
+   "#": {
+    "tag": "btcf:coals/normal"
+   },
+   "X": {
+    "item": "minecraft:stick"
+   }
+  },
+  "result": {
+   "item": "btcf:finite_unlit_torch"
+  }
+ },
+ "btcf": {
+  "condition": {
+   "difficulty_parameter": "CanCraftTorchesFromCoal",
+   "must_be": false
+  },
+  "source": "CraftingRecipeList.addTorchRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:finite_unlit_torch"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:coals/normal"
+   }
+  }
+ ]
+}

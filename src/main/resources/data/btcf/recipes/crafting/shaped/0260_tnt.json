@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "GFG",
+  "GBG",
+  "GGG"
+ ],
+ "key": {
+  "B": {
+   "item": "btcf:barrel"
+  },
+  "G": {
+   "item": "minecraft:gunpowder"
+  },
+  "F": {
+   "item": "btcf:fuse"
+  }
+ },
+ "result": {
+  "item": "minecraft:tnt"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addAlternateVanillaRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:barrel"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:fuse"
+  }
+ ]
+}

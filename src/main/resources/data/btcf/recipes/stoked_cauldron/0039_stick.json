@@ -1,0 +1,24 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 39,
+ "inputs": [
+  {
+   "item": "btcf:composite_bow"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:stick",
+   "count": 2
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:bone"
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

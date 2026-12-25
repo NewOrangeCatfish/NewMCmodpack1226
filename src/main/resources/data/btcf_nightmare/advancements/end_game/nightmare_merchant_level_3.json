@@ -1,0 +1,35 @@
+{
+  "parent": "btcf_nightmare:end_game/nightmare_merchant_level_2",
+  "display": {
+    "icon": {
+      "item": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.end_game.nightmare_merchant_level_3.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.end_game.nightmare_merchant_level_3.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_nightmare_merchant_level_3",
+        "requires": [
+          "btcf_nightmare:end_game/nightmare_merchant_level_2",
+          "btcf_nightmare:end_game/eclipse_witch"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

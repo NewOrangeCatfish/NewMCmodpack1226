@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "btcf:yellow_wool_slab"
+  },
+  {
+   "item": "btcf:yellow_wool_slab"
+  }
+ ],
+ "result": {
+  "item": "minecraft:yellow_wool"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoolAndKnittingRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:yellow_wool_slab"
+  }
+ ]
+}

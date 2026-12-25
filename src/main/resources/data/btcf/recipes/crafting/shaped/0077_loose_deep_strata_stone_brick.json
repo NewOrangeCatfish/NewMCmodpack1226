@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "X",
+  "X"
+ ],
+ "key": {
+  "X": {
+   "item": "btcf:loose_deep_strata_stone_brick_slab"
+  }
+ },
+ "result": {
+  "item": "btcf:loose_deep_strata_stone_brick"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addLooseStoneBrickRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_deep_strata_stone_brick"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:loose_deep_strata_stone_brick_slab"
+  }
+ ]
+}

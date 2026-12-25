@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 92,
+ "inputs": [
+  {
+   "tag": "btcf:dyes/orange"
+  },
+  {
+   "item": "minecraft:terracotta",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:orange_terracotta",
+   "count": 8
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

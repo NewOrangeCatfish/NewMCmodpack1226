@@ -1,0 +1,22 @@
+{
+ "type": "btcf:cauldron",
+ "order": 105,
+ "inputs": [
+  {
+   "item": "btcf:soap"
+  },
+  {
+   "tag": "btcf:terracotta/colored",
+   "count": 4
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:terracotta",
+   "count": 4
+  }
+ ],
+ "btcf": {
+  "source": "CauldronRecipeList.addRecipes"
+ }
+}

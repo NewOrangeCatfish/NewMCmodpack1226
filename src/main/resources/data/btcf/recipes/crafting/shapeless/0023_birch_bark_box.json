@@ -1,0 +1,41 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:birch_bark"
+  },
+  {
+   "item": "btcf:birch_bark"
+  },
+  {
+   "item": "btcf:birch_bark"
+  },
+  {
+   "tag": "btcf:strings"
+  }
+ ],
+ "result": {
+  "item": "btcf:birch_bark_box"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addEarlyGameRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:birch_bark"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:birch_bark_box"
+  },
+  {
+   "type": "forge:not",
+   "value": {
+    "type": "forge:tag_empty",
+    "tag": "btcf:strings"
+   }
+  }
+ ]
+}
