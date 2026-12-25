@@ -2,7 +2,7 @@
   "parent": "btcf_nightmare:getting_started/morning_second_day",
   "display": {
     "icon": {
-      "item": "minecraft:bow"
+      "item": "minecraft:arrow"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.getting_started.hit_burning_skeleton.title"

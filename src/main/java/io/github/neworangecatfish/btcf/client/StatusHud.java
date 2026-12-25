@@ -61,6 +61,11 @@ public final class StatusHud {
         return (modes & io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.MEA) != 0;
     }
 
+    /** Whether the server runs Dark Stormy Night, synced by the HUD packet. */
+    public static boolean darkStormy() {
+        return (modes & io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.DARK_STORMY_NIGHT) != 0;
+    }
+
     public static void setModes(int mask) {
         modes = mask;
     }

@@ -198,6 +198,26 @@ public final class SkeletonVariants {
         }
     }
 
+    /**
+     * Nightmare Mode (EntitySkeletonMixin.chanceToSetArrowOnFire, MIT): a skeleton's arrow flies alight 3 plus 2 per stage
+     * times in 60 (the bound shrinks under NITE, never below 20). Ender and ice skeletons shoot no burning arrows.
+     */
+    @SubscribeEvent
+    public static void onArrowShot(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
+        if (e.getLevel().isClientSide() || e.loadedFromDisk() || !NightmareState.enabled()
+                || !(e.getEntity() instanceof AbstractArrow arrow) || !(arrow.getOwner() instanceof AbstractSkeleton s)) {
+            return;
+        }
+        SkeletonVariant v = of(s);
+        if (v == SkeletonVariant.ENDER || v == SkeletonVariant.ICE) {
+            return;
+        }
+        int bound = (int) Math.max(60.0 / NiteMode.mobMultiplier(s), 20.0);
+        if (s.getRandom().nextInt(bound) < 3 + NightmareState.stage().progress() * 2) {
+            arrow.setSecondsOnFire(400);
+        }
+    }
+
     /** Arrow effects of the variants: the arrow came from a variant skeleton and hit a living thing. */
     @SubscribeEvent
     public static void onHurt(LivingHurtEvent e) {

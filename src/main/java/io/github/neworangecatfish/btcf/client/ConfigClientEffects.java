@@ -12,13 +12,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderNameTagEvent;
 import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.client.event.sound.PlaySoundEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * Client effects of four config options: {@code general.disable-end-text} (no poem or credits after the dragon),
+ * Client effects of config options: {@code general.disable-end-text} (no poem or credits after the dragon),
  * {@code client.nausea-strength} (scales the nausea screen spin), {@code server.enable-hardcore-player-names} (no name tag
  * over other players). The hardcore hearts option is in {@code GuiHeartsMixin}.
  */
@@ -57,6 +58,14 @@ public final class ConfigClientEffects {
             p.spinningEffectIntensity = savedSpin;
             p.oSpinningEffectIntensity = savedOldSpin;
             scaled = false;
+        }
+    }
+
+    /** Nightmare Mode (NM WorldClientMixin, MIT): under Dark Stormy Night the endless thunder is all but silent. */
+    @SubscribeEvent
+    public static void onThunder(PlaySoundEvent event) {
+        if (StatusHud.darkStormy() && event.getName().equals("entity.lightning_bolt.thunder")) {
+            event.setSound(null);
         }
     }
 

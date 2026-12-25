@@ -24,7 +24,9 @@ public final class HardmodeCountdown {
 
     /** Called when a portal is lit or the Nether is first entered; does nothing when a countdown runs or the hardmode is on. */
     public static void start(MinecraftServer server) {
-        start(server, BtcfConfig.hardmodeWarningDays());
+        int days = BtcfConfig.hardmodeWarningDays();
+        // Nightmare Mode's Real Time, where a day lasts 12 hours, waits one day instead of three (BlockPortalMixin, MIT)
+        start(server, io.github.neworangecatfish.btcf.nightmare.NightmareToggles.realTime() ? Math.min(days, 1) : days);
     }
 
     /** The same with an explicit number of days. */

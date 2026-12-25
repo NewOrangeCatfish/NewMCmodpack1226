@@ -127,6 +127,10 @@ public final class NightmareAchievementHooks {
         if (event.getSource().getDirectEntity() instanceof Cow cow && eclipsed(cow)) {
             fire(p, "eclipse_cow_knockback");
         }
+        if (event.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow
+                && arrow.isOnFire() && arrow.getOwner() instanceof net.minecraft.world.entity.monster.AbstractSkeleton) {
+            fire(p, "hit_burning_skeleton");
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
