@@ -164,13 +164,15 @@ public class SpikeGameTests {
             BlockPos at = bolt.blockPosition();
             h.assertTrue(at.equals(h.absolutePos(ROD.above())), "bolt moved above the rod, was " + at + " rod " + h.absolutePos(ROD));
             bolt.discard();
+            h.setBlock(ROD, Blocks.AIR); // a rod left standing pulls the bolts of later tests
         } finally {
             io.github.neworangecatfish.btcf.automation.LightningRods.requireSky = old;
         }
         h.succeed();
     }
 
-    @GameTest(template = "arena", timeoutTicks = 60)
+    /** A batch of its own: the rod tests above run together and their rods reach across arenas. */
+    @GameTest(template = "arena", batch = "lightningNoRod", timeoutTicks = 60)
     public static void withoutARodABoltStaysWhereItStruck(GameTestHelper h) {
         var level = h.getLevel();
         net.minecraft.world.entity.LightningBolt bolt = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(level);
