@@ -456,7 +456,7 @@ nightmare	nm110	done	blazeFireballsExplodeAfterTheWither
 nightmare	nm111	needs-playtest	ghastsIgnoreArrowsAndSwords	Look at a ghast with M.E.A. on: it should be see-through.
 nightmare	nm112	done	meaWithersDashSummonAndHitHard,meaWithersFollowFromFarther,woundedWitherDashesThroughBlocks,witherSummonsSkeletonsOnGround	
 nightmare	nm113	done	endermenPullUnreachableTargets,endermenBringGloomWhenCloseOrStaredAt	
-nightmare	nm114	done	hitCrystalDriesAndAHealthyOneChargesItBack,standingByTheDragonIsGloom	Only with mea.dried-crystals on: a hit End crystal smokes and later gets a beam back.
+nightmare	nm114	done	hitCrystalDriesAndAHealthyOneChargesItBack,standingByTheDragonIsGloom	With M.E.A. on (mea.dried-crystals is on by default): a hit End crystal smokes and later gets a beam back.
 nightmare	nm115	done	spawnerCurseHitsClosePlayersOnly	
 nightmare	nm117	done	aBeatenVillagerRefusesToTrade,pigsHitBackAndVillagersRememberHits	
 nightmare	nm118	done	meaMobStatsFollowTheLevel	
