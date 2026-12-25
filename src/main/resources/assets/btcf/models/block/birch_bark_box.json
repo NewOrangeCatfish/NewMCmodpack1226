@@ -1,10 +1,10 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "particle": "btcf:block/hamper",
-  "side": "btcf:block/hamper",
-  "top": "btcf:block/hamper_top",
-  "bottom": "btcf:block/hamper_bottom"
+  "particle": "minecraft:block/birch_log",
+  "side": "minecraft:block/birch_log",
+  "top": "minecraft:block/birch_log",
+  "bottom": "minecraft:block/birch_log"
  },
  "elements": [
   {

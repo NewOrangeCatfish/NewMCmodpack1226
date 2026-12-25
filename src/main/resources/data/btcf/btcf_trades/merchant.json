@@ -536,6 +536,386 @@
    }
   },
   {
+   "id": "scroll_power",
+   "level": 1,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "minecraft:paper",
+    "min": 1,
+    "max": 1
+   },
+   "input2": {
+    "item": "btcf:nm_blood_orb",
+    "min": 16,
+    "max": 24
+   },
+   "output": {
+    "item": "btcf:arcane_scroll",
+    "min": 1,
+    "max": 1,
+    "enchantment": "minecraft:power"
+   }
+  },
+  {
+   "id": "scroll_infinity",
+   "level": 2,
+   "weight": 0.7,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "minecraft:paper",
+    "min": 1,
+    "max": 1
+   },
+   "input2": {
+    "item": "btcf:nm_darksun_fragment",
+    "min": 4,
+    "max": 8
+   },
+   "output": {
+    "item": "btcf:arcane_scroll",
+    "min": 1,
+    "max": 1,
+    "enchantment": "minecraft:infinity"
+   }
+  },
+  {
+   "id": "scroll_blast",
+   "level": 2,
+   "weight": 0.55,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "minecraft:paper",
+    "min": 1,
+    "max": 1
+   },
+   "input2": {
+    "item": "btcf:nm_darksun_fragment",
+    "min": 1,
+    "max": 2
+   },
+   "output": {
+    "item": "btcf:arcane_scroll",
+    "min": 1,
+    "max": 1,
+    "enchantment": "minecraft:blast_protection"
+   }
+  },
+  {
+   "id": "scroll_sharpness",
+   "level": 3,
+   "weight": 0.55,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "minecraft:paper",
+    "min": 1,
+    "max": 1
+   },
+   "input2": {
+    "item": "btcf:nm_darksun_fragment",
+    "min": 4,
+    "max": 8
+   },
+   "output": {
+    "item": "btcf:arcane_scroll",
+    "min": 1,
+    "max": 1,
+    "enchantment": "minecraft:sharpness"
+   }
+  },
+  {
+   "id": "soul_flux",
+   "level": 2,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_sells",
+   "input": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "btcf:soul_flux",
+    "min": 4,
+    "max": 8
+   }
+  },
+  {
+   "id": "creeper_tear_4",
+   "level": 4,
+   "weight": 0.2,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "btcf:nm_creeper_tear",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "blood_bones_3",
+   "level": 3,
+   "weight": 0.02,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_sells",
+   "input": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "btcf:nm_blood_bones",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "blood_bones_4",
+   "level": 4,
+   "weight": 1.2,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_sells",
+   "input": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "btcf:nm_blood_bones",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "level_5_goods",
+   "level": 5,
+   "weight": 1.0,
+   "mandatory": true,
+   "default": false,
+   "level_up": false,
+   "mode": "variants",
+   "variants": [
+    {
+     "id": "level_5_ender_pearl",
+     "level": 5,
+     "weight": 1.0,
+     "mandatory": false,
+     "default": false,
+     "level_up": false,
+     "mode": "villager_sells",
+     "input": {
+      "item": "minecraft:emerald",
+      "min": 1,
+      "max": 1
+     },
+     "output": {
+      "item": "minecraft:ender_pearl",
+      "min": 32,
+      "max": 64
+     }
+    },
+    {
+     "id": "level_5_nm_rifle",
+     "level": 5,
+     "weight": 1.0,
+     "mandatory": false,
+     "default": false,
+     "level_up": false,
+     "mode": "villager_sells",
+     "input": {
+      "item": "minecraft:emerald",
+      "min": 1,
+      "max": 1
+     },
+     "output": {
+      "item": "btcf:nm_rifle",
+      "min": 1,
+      "max": 1
+     }
+    },
+    {
+     "id": "level_5_nm_rpg",
+     "level": 5,
+     "weight": 1.0,
+     "mandatory": false,
+     "default": false,
+     "level_up": false,
+     "mode": "villager_sells",
+     "input": {
+      "item": "minecraft:emerald",
+      "min": 1,
+      "max": 1
+     },
+     "output": {
+      "item": "btcf:nm_rpg",
+      "min": 1,
+      "max": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "level_5_nm_time_bottle",
+   "level": 5,
+   "weight": 1.0,
+   "mandatory": true,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_sells",
+   "input": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "btcf:nm_time_bottle",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "level_5_world",
+   "level": 5,
+   "weight": 1.0,
+   "mandatory": true,
+   "default": false,
+   "level_up": false,
+   "mode": "variants",
+   "variants": [
+    {
+     "id": "level_5_bedrock",
+     "level": 5,
+     "weight": 1.0,
+     "mandatory": false,
+     "default": false,
+     "level_up": false,
+     "mode": "villager_sells",
+     "input": {
+      "item": "minecraft:emerald",
+      "min": 1,
+      "max": 1
+     },
+     "output": {
+      "item": "minecraft:bedrock",
+      "min": 1,
+      "max": 1
+     }
+    },
+    {
+     "id": "level_5_end_portal_frame",
+     "level": 5,
+     "weight": 1.0,
+     "mandatory": false,
+     "default": false,
+     "level_up": false,
+     "mode": "villager_sells",
+     "input": {
+      "item": "minecraft:emerald",
+      "min": 1,
+      "max": 1
+     },
+     "output": {
+      "item": "minecraft:end_portal_frame",
+      "min": 12,
+      "max": 12
+     }
+    }
+   ]
+  },
+  {
+   "id": "level_5_relics",
+   "level": 5,
+   "weight": 1.0,
+   "mandatory": true,
+   "default": false,
+   "level_up": false,
+   "mode": "variants",
+   "variants": [
+    {
+     "id": "level_5_spawner",
+     "level": 5,
+     "weight": 1.0,
+     "mandatory": false,
+     "default": false,
+     "level_up": false,
+     "mode": "villager_sells",
+     "input": {
+      "item": "minecraft:emerald",
+      "min": 1,
+      "max": 1
+     },
+     "output": {
+      "item": "minecraft:spawner",
+      "min": 1,
+      "max": 1
+     }
+    },
+    {
+     "id": "level_5_dragon_egg",
+     "level": 5,
+     "weight": 1.0,
+     "mandatory": false,
+     "default": false,
+     "level_up": false,
+     "mode": "villager_sells",
+     "input": {
+      "item": "minecraft:emerald",
+      "min": 1,
+      "max": 1
+     },
+     "output": {
+      "item": "minecraft:dragon_egg",
+      "min": 1,
+      "max": 1
+     }
+    },
+    {
+     "id": "level_5_crafting_table",
+     "level": 5,
+     "weight": 1.0,
+     "mandatory": false,
+     "default": false,
+     "level_up": false,
+     "mode": "villager_sells",
+     "input": {
+      "item": "minecraft:emerald",
+      "min": 1,
+      "max": 1
+     },
+     "output": {
+      "item": "minecraft:crafting_table",
+      "min": 1,
+      "max": 1
+     }
+    }
+   ]
+  },
+  {
    "id": "level_up_dragon_egg",
    "level": 1,
    "weight": 1.0,

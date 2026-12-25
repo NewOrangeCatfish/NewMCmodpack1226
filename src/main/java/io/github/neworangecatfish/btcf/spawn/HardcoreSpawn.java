@@ -88,7 +88,8 @@ public final class HardcoreSpawn {
         if (e.getEntity() instanceof WitherBoss && !e.loadedFromDisk() && !e.getLevel().isClientSide
                 && e.getLevel().getServer() != null) {
             WorldProgressData w = WorldProgressData.get(e.getLevel().getServer());
-            if (!w.witherSummoned) {
+            if (!w.witherSummoned && io.github.neworangecatfish.btcf.core.nightmare.CancerRules.witherCountsAsSummoned(
+                    io.github.neworangecatfish.btcf.nightmare.NightmareToggles.cancer(), w.netherReached)) {
                 w.witherSummoned = true;
                 w.setDirty();
             }

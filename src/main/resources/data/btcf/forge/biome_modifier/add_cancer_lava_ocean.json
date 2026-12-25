@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "btcf:cancer_lava_ocean",
+  "step": "top_layer_modification"
+}

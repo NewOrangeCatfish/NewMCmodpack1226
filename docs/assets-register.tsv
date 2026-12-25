@@ -484,6 +484,7 @@ src/main/resources/assets/btcf/textures/block/oak_stump.png	MIT (own drawing, to
 src/main/resources/assets/btcf/textures/block/spruce_stump.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
 src/main/resources/assets/btcf/textures/gui/block_dispenser.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
 src/main/resources/assets/btcf/textures/gui/hamper.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/gui/pulley.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; the pulley screen, BTW CE's layout)	n/a
 src/main/resources/assets/btcf/textures/gui/millstone.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
 src/main/resources/assets/btcf/textures/gui/soulforge.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
 src/main/resources/assets/btcf/textures/item/battleaxe.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
@@ -523,3 +524,5 @@ src/main/resources/assets/btcf/textures/block/nm_steel_locker_front.png	MIT (thi
 src/main/resources/assets/btcf/textures/block/nm_hellforge_side.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
 src/main/resources/assets/btcf/textures/block/nm_hellforge_front.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
 src/main/resources/assets/btcf/textures/block/nm_hellforge_front_lit.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
+src/main/resources/assets/btcf/textures/item/nm_time_bottle.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmTimeBottle.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/item/nm_creeper_oyster_stew.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmOysterSoup.png (Nightmare Mode 1.1.6)	none (file copied, renamed)

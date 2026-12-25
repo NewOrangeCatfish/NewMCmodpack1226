@@ -91,6 +91,14 @@ public final class NightmareItems {
     /** Eating it does what the food table says (data/food.json): 6 points and a second of poison that never ticks. */
     public static final RegistryObject<Item> DUNG_APPLE = ITEMS.register("nm_dung_apple", () -> new Item(new Item.Properties()
             .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationMod(0.25F).build())));
+    /** Nightmare Mode's Bottle of Time: drinking it grants two achievements. The level 5 Merchant sells it. */
+    public static final RegistryObject<Item> TIME_BOTTLE = ITEMS.register("nm_time_bottle", () -> new TimeBottleItem(new Item.Properties()
+            .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(0).saturationMod(0.0F).alwaysEat().build())));
+    /** Creeper Oyster Stew: 6 half shanks and 10 seconds of Regeneration V. Cancer Mode hands one out at the start. */
+    public static final RegistryObject<Item> CREEPER_STEW = ITEMS.register("nm_creeper_oyster_stew", () -> new Item(new Item.Properties()
+            .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(6).saturationMod(1.0F)
+                    .effect(() -> new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 200, 4), 1.0F)
+                    .build())));
     public static final RegistryObject<Item> ALCHEMY_POWDER = ITEMS.register("nm_alchemy_powder", () -> new LocatorItem(
             net.minecraft.world.level.levelgen.structure.BuiltinStructures.SWAMP_HUT, "nm_alchemy_dust", new Item.Properties()));
     public static final RegistryObject<Item> ANCIENT_SAND = ITEMS.register("nm_ancient_sand", () -> new LocatorItem(
@@ -161,6 +169,8 @@ public final class NightmareItems {
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(CRIMSON_BOTTLE);
             event.accept(DUNG_APPLE);
+            event.accept(TIME_BOTTLE);
+            event.accept(CREEPER_STEW);
             event.accept(CALAMARI);
             event.accept(CALAMARI_ROAST);
             event.accept(FRIED_CALAMARI);

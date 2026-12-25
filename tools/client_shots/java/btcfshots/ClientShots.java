@@ -162,10 +162,53 @@ public final class ClientShots {
             }
             case "newworld" -> net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.openFresh(mc, mc.screen);
             case "shapes" -> shapes(mc);
+            case "options" -> mc.setScreen(new net.minecraft.client.gui.screens.OptionsScreen(new PauseScreen(true), mc.options));
+            case "click" -> { // click x y [button], in GUI-scaled pixels of the open screen
+                String[] a = arg.split(" ");
+                double x = Double.parseDouble(a[0]);
+                double y = Double.parseDouble(a[1]);
+                int button = a.length > 2 ? Integer.parseInt(a[2]) : 0;
+                mc.screen.mouseClicked(x, y, button);
+                mc.screen.mouseReleased(x, y, button);
+            }
+            case "press" -> { // presses the first button of the open screen whose class or text contains the argument
+                for (net.minecraft.client.gui.components.events.GuiEventListener child : mc.screen.children()) {
+                    if (child instanceof net.minecraft.client.gui.components.Button b
+                            && (b.getClass().getSimpleName().contains(arg) || b.getMessage().getString().contains(arg))) {
+                        b.onPress();
+                        break;
+                    }
+                }
+            }
+            case "skins" -> { // what the client was told about each animal, skeleton and cow near the player
+                for (var e : mc.level.entitiesForRendering()) {
+                    if (e instanceof net.minecraft.world.entity.animal.Animal || e instanceof net.minecraft.world.entity.monster.AbstractSkeleton) {
+                        System.out.println("SHOTS skin " + e.getType().toShortString() + " " + e.blockPosition().toShortString()
+                                + " hunger=" + io.github.neworangecatfish.btcf.client.ClientHunger.level(e.getId())
+                                + " variant=" + io.github.neworangecatfish.btcf.client.SkeletonSkins.variant(e.getId())
+                                + " udder=" + io.github.neworangecatfish.btcf.client.CowUdder.has(e.getId()) + " layers=" + layers(mc, e));
+                    }
+                }
+            }
+            case "fly" -> { // creative flight, so the camera stays where a tp put it
+                mc.player.getAbilities().flying = true;
+                mc.player.onUpdateAbilities();
+            }
             case "quit" -> mc.stop();
             default -> System.out.println("SHOTS unknown command " + line);
         }
         return true;
+    }
+
+    private static String layers(Minecraft mc, net.minecraft.world.entity.Entity e) {
+        try {
+            var r = mc.getEntityRenderDispatcher().getRenderer(e);
+            var f = net.minecraft.client.renderer.entity.LivingEntityRenderer.class.getDeclaredField("layers");
+            f.setAccessible(true);
+            return ((List<?>) f.get(r)).stream().map(l -> l.getClass().getName().replaceAll("^.*\\.", "")).toList().toString();
+        } catch (ReflectiveOperationException ex) {
+            return ex.toString();
+        }
     }
 
     /** Prints every btcf block whose model does not fill the same box as its outline shape (default state). */
