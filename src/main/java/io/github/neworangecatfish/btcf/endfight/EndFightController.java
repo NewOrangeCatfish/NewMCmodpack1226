@@ -503,7 +503,7 @@ public final class EndFightController {
         for (var c : end.getEntitiesOfClass(net.minecraft.world.entity.boss.enderdragon.EndCrystal.class,
                 dragon.getBoundingBox().inflate(CRYSTAL_RANGE))) {
             double d = c.distanceToSqr(dragon);
-            if (c.isAlive() && d < bestD) {
+            if (c.isAlive() && !io.github.neworangecatfish.btcf.mea.DriedCrystal.is(c) && d < bestD) {
                 bestD = d;
                 best = c;
             }
