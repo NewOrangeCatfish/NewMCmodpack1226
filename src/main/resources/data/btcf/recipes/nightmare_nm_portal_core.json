@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "OSO",
+  "SNS",
+  "OSO"
+ ],
+ "key": {
+  "O": {
+   "item": "btcf:nm_obsidian_shard"
+  },
+  "S": {
+   "item": "btcf:soulforged_steel_ingot"
+  },
+  "N": {
+   "item": "minecraft:nether_star"
+  }
+ },
+ "result": {
+  "item": "btcf:nm_portal_core"
+ }
+}

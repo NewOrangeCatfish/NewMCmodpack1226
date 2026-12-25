@@ -53,6 +53,8 @@
   "btcf:unfired_pottery",
   "btcf:unfired_urn",
   "btcf:unfired_vase",
-  "#btcf:mineable_extra/shovel"
+  "#btcf:mineable_extra/shovel",
+  "btcf:nm_under_grass",
+  "btcf:nm_under_dirt"
  ]
 }
