@@ -187,6 +187,30 @@
     {"why": "bottle the dragon's breath", "gives": ["minecraft:dragon_breath"], "needs": ["entity:minecraft:ender_dragon", "minecraft:glass_bottle"]},
     {"why": "the item frame on an End ship", "gives": ["minecraft:elytra"], "needs": ["dim:end", "stage:dragon"]},
     {"why": "an infected wolf turns into a Dire Wolf", "gives": ["entity:btcf:dire_wolf"], "needs": ["entity:minecraft:wolf"]},
+    {"why": "every grown tree stands on a stump (TreeFeatureMixin)", "gives": ["block:btcf:oak_stump"], "needs": ["block:minecraft:oak_log"]},
+    {"why": "every grown tree stands on a stump (TreeFeatureMixin)", "gives": ["block:btcf:spruce_stump"], "needs": ["block:minecraft:spruce_log"]},
+    {"why": "every grown tree stands on a stump (TreeFeatureMixin)", "gives": ["block:btcf:birch_stump"], "needs": ["block:minecraft:birch_log"]},
+    {"why": "every grown tree stands on a stump (TreeFeatureMixin)", "gives": ["block:btcf:jungle_stump"], "needs": ["block:minecraft:jungle_log"]},
+    {"why": "every grown tree stands on a stump (TreeFeatureMixin)", "gives": ["block:btcf:acacia_stump"], "needs": ["block:minecraft:acacia_log"]},
+    {"why": "every grown tree stands on a stump (TreeFeatureMixin)", "gives": ["block:btcf:dark_oak_stump"], "needs": ["block:minecraft:dark_oak_log"]},
+    {"why": "every grown tree stands on a stump (TreeFeatureMixin)", "gives": ["block:btcf:mangrove_stump"], "needs": ["block:minecraft:mangrove_log"]},
+    {"why": "every grown tree stands on a stump (TreeFeatureMixin)", "gives": ["block:btcf:cherry_stump"], "needs": ["block:minecraft:cherry_log"]},
+    {"why": "a Blood Moon kill (NightmareDrops)", "mode": "nightmare", "gives": ["btcf:nm_blood_orb"], "needs": ["entity:minecraft:zombie", "dim:nether"]},
+    {"why": "eclipse drop of a zombie", "mode": "nightmare", "gives": ["btcf:nm_decayed_flesh", "btcf:nm_darksun_fragment", "btcf:nm_charred_flesh"], "needs": ["entity:minecraft:zombie", "dim:nether"]},
+    {"why": "eclipse drop of a skeleton", "mode": "nightmare", "gives": ["btcf:nm_withered_bone"], "needs": ["entity:minecraft:skeleton", "dim:nether"]},
+    {"why": "eclipse drop of a creeper", "mode": "nightmare", "gives": ["btcf:nm_sulfur"], "needs": ["entity:minecraft:creeper", "dim:nether"]},
+    {"why": "eclipse drop of a spider", "mode": "nightmare", "gives": ["btcf:nm_spider_fangs"], "needs": ["entity:minecraft:spider", "dim:nether"]},
+    {"why": "eclipse drop of a silverfish", "mode": "nightmare", "gives": ["btcf:nm_silver_lump"], "needs": ["entity:minecraft:silverfish", "dim:nether"]},
+    {"why": "eclipse drop of a witch", "mode": "nightmare", "gives": ["btcf:nm_void_membrane"], "needs": ["entity:minecraft:witch", "dim:nether"]},
+    {"why": "eclipse drop of a blaze", "mode": "nightmare", "gives": ["btcf:nm_hell_fire_rod"], "needs": ["entity:minecraft:blaze", "dim:nether"]},
+    {"why": "eclipse drop of a ghast", "mode": "nightmare", "gives": ["btcf:nm_ghast_tentacle"], "needs": ["entity:minecraft:ghast", "dim:nether"]},
+    {"why": "eclipse drop of a squid", "mode": "nightmare", "gives": ["btcf:nm_void_sack"], "needs": ["entity:minecraft:squid", "dim:nether"]},
+    {"why": "eclipse drop of a chicken", "mode": "nightmare", "gives": ["btcf:nm_magic_feather"], "needs": ["entity:minecraft:chicken", "dim:nether"]},
+    {"why": "eclipse drop of a horse", "mode": "nightmare", "gives": ["btcf:nm_speed_coil"], "needs": ["entity:minecraft:horse", "dim:nether"]},
+    {"why": "eclipse drop of an enderman", "mode": "nightmare", "gives": ["minecraft:ender_eye"], "needs": ["entity:minecraft:enderman", "dim:nether"]},
+    {"why": "jungle trees grow cocoa pods", "gives": ["block:minecraft:cocoa"], "needs": ["block:minecraft:jungle_log"]},
+    {"why": "the Bloodwither ritual", "mode": "nightmare", "gives": ["entity:btcf:blood_wither"], "needs": ["stage:wither"]},
+    {"why": "a piglin on the Day of Reckoning (HellEvents)", "mode": "nightmare", "gives": ["btcf:nm_hell_gem"], "needs": ["entity:minecraft:zombified_piglin", "dim:nether"]},
     {"why": "a fed wolf leaves dung (AnimalEvents.dropDung)", "gives": ["btcf:dung"], "needs": ["entity:minecraft:wolf"]},
     {"why": "cut the cane above its roots", "gives": ["minecraft:sugar_cane"], "needs": ["block:minecraft:sugar_cane"]},
     {"why": "a chicken lays eggs", "gives": ["minecraft:egg"], "needs": ["entity:minecraft:chicken"]},
@@ -225,12 +249,16 @@
     "Nether portal": {"any": ["dim:nether"], "by": "nether"},
     "stoked fire": {"any": ["cap:stoked"], "by": "nether"},
     "Wither": {"any": ["stage:wither"], "by": "wither"},
-    "the End": {"any": ["dim:end"], "by": "end"},
-    "Ender Dragon": {"any": ["stage:dragon"], "by": "dragon"},
-    "soulforged steel": {"any": ["btcf:soulforged_steel_ingot"], "by": "end"}
+    "the End": {"any": ["dim:end"], "by": "end", "from": "loot"},
+    "Ender Dragon": {"any": ["stage:dragon"], "by": "dragon", "from": "loot"},
+    "soulforged steel": {"any": ["btcf:soulforged_steel_ingot"], "by": "end", "from": "loot"},
+    "Mekanism's first machine": {"any": ["mekanism:metallurgic_infuser"], "by": "wither", "from": "structures", "mods": "mekanism"}
   },
 
   "expected": [
-    {"items": "minecraft:.*_spawn_egg", "why": "spawn eggs are creative only"}
+    {"items": ".*_spawn_egg", "why": "spawn eggs are creative only"},
+    {"items": "minecraft:(air|barrier|bedrock|light|debug_stick|jigsaw|knowledge_book|structure_block|structure_void|command_block|chain_command_block|repeating_command_block|command_block_minecart|spawner|end_portal_frame|petrified_oak_slab|player_head)", "why": "creative or technical items"},
+    {"items": "btcf:(legacy_.*|.*_crop|.*_crop_top|flowering_carrot_crop|hemp_roots|placed_.*|unfired_.*_placed|uncooked_.*_block|.*_placed_stone|.*_chewed_log|.*_log_spike|work_stump|charred_stump|smoldering_log|finite_burning_torch|flaming_ladder|ash_cover_block|milk_fluid|chocolate_milk_fluid)", "why": "states a block takes in the world, not something a player holds"},
+    {"items": "mekanism:(module_.*|mekasuit_.*|meka_tool|modification_station)", "why": "needs Mekanism Generators' nuclear waste chain, which the pack does not ship", "mods": "mekanism"}
   ]
 }

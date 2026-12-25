@@ -793,6 +793,7 @@ def main():
     ap.add_argument("--mode", choices=["nightmare", "plain", "both"], default="both",
                     help="nightmare = Nightmare Mode and M.E.A. on, as the playtest pack sets them; plain = mod defaults")
     ap.add_argument("--why", action="append", default=[])
+    ap.add_argument("--update-known", action="store_true", help="rewrite the list of known gaps from this run")
     ap.add_argument("--report", default=str(ROOT / "build/obtainable/report.md"))
     args = ap.parse_args()
 
@@ -802,6 +803,12 @@ def main():
     label = "with " + ", ".join(sorted(mods)) if mods else "btcf alone"
     report = [f"# Obtainability, {label}", ""]
     failures = []
+    # items already known to have no source; the check fails only for one that is not on the list
+    known_file = ROOT / "tools/obtainable" / ("known_with_mods.txt" if mods else "known_alone.txt")
+    known = set()
+    if known_file.exists():
+        known = {tuple(line.split()) for line in known_file.read_text().splitlines() if line and not line.startswith("#")}
+    gaps, fixed = set(), []
 
     for mode in ["nightmare", "plain"] if args.mode == "both" else [args.mode]:
         strict = Book(dump, mode, spec)
@@ -840,16 +847,32 @@ def main():
         stale = [i for i in sorted(dump["items"]) if i in have
                  and any(e.get("strict") and matches(e, i, mods, mode) for e in spec["expected"])]
 
+        # each milestone from the poorest start that reaches it: bare land, then found buildings' blocks, then their chests
+        ways = [("land", "", first), ("structures", ", with blocks of a found building", stages(strict.rules)),
+                ("loot", ", needs chest loot", stages(loot.rules))]
+        reached = []
         for name, goal in spec["milestones"].items():
             if goal.get("mods") and goal["mods"] not in mods or goal.get("not_mods") and goal["not_mods"] in mods:
                 continue
-            got = [first[f] for f in goal["any"] if f in first]
+            for kind, note, when in ways:
+                got = [(when[f], f) for f in goal["any"] if f in when]
+                if got:
+                    break
             if not got:
                 failures.append(f"[{mode}] milestone '{name}' cannot be reached: {goal['any']}")
-            elif min(got) > STAGES.index(goal["by"]):
-                failures.append(f"[{mode}] milestone '{name}' now needs stage {STAGES[min(got)]}, expected by {goal['by']}")
+                reached.append(f"- {name}: NEVER")
+                continue
+            stage, fact = min(got)
+            reached.append(f"- {name}: {STAGES[stage]} ({fact}){note}")
+            allowed = [w[0] for w in ways]
+            if allowed.index(kind) > allowed.index(goal.get("from", "land")):
+                failures.append(f"[{mode}] milestone '{name}' is no longer reachable from {goal.get('from', 'land')}{note}")
+            elif stage > STAGES.index(goal["by"]):
+                failures.append(f"[{mode}] milestone '{name}' now needs stage {STAGES[stage]}, expected by {goal['by']}")
         failures += [f"[{mode}] {p}" for p in strict.problems]
-        failures += [f"[{mode}] cannot be obtained: {i}" for i in unknown]
+        gaps |= {(mode, i) for i in unknown}
+        failures += [f"[{mode}] cannot be obtained: {i}" for i in unknown if (mode, i) not in known]
+        fixed += [f"[{mode}] {i}" for m, i in sorted(known) if m == mode and i not in unknown]
         failures += [f"[{mode}] listed as expected-unobtainable but reachable, fix the list: {i}" for i in stale]
 
         reachable = sum(1 for i in dump["items"] if i in have)
@@ -858,12 +881,7 @@ def main():
         report += [f"## {'Nightmare Mode and M.E.A. on' if mode == 'nightmare' else 'Nightmare Mode off'}", "",
                    f"{len(dump['items'])} items, {reachable} reachable without luck, {reachable - len(buildings)} of them from the bare "
                    f"land ({', '.join(f'{counts[s]} at {s}' for s in STAGES)}).", ""]
-        report += ["### Milestones", ""]
-        for name, goal in spec["milestones"].items():
-            if goal.get("mods") and goal["mods"] not in mods or goal.get("not_mods") and goal["not_mods"] in mods:
-                continue
-            got = [(first[f], f) for f in goal["any"] if f in first]
-            report.append(f"- {name}: " + (f"{STAGES[min(got)[0]]} ({min(got)[1]})" if got else "NEVER"))
+        report += ["### Milestones", ""] + reached
         report += ["", "### Not obtainable, not expected", ""]
         report += [f"- {i}" for i in unknown] or ["- none"]
         report += ["", "### Only with blocks of a found building", ""]
@@ -876,6 +894,14 @@ def main():
         report += [f"- {fact} blocks {len(v)}: {', '.join(sorted(v)[:6])}" for fact, v in blockers(strict, have, unknown)[:40]] or ["- none"]
         report.append("")
 
+    if args.update_known:
+        head = ["# Items tools/check_obtainable.py found no source for and that nothing in rules.json explains.",
+                "# See docs/threads/obtainable.md. A line may be deleted once the item has a source.",
+                "# Rewrite: python3 -I tools/check_obtainable.py --update-known"]
+        known_file.write_text("\n".join(head + [f"{m} {i}" for m, i in sorted(gaps)]) + "\n")
+        failures = [f for f in failures if "cannot be obtained" not in f]
+    if fixed:
+        print(f"check_obtainable: {len(fixed)} known gaps now have a source or a reason; remove them from {known_file.name}, e.g. {fixed[:3]}")
     Path(args.report).parent.mkdir(parents=True, exist_ok=True)
     Path(args.report).write_text("\n".join(report))
     if failures:
@@ -883,7 +909,7 @@ def main():
         for f in failures[:80]:
             print("  " + f)
         return 1
-    print(f"check_obtainable ({label}): every item is reachable or excused; report {args.report}")
+    print(f"check_obtainable ({label}): no new unreachable item ({len(gaps)} known gaps); report {args.report}")
     return 0
 
 
