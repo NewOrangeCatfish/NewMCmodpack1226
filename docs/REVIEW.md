@@ -8,7 +8,7 @@ Short version for the owner. `main` is still `fe2bfb3` (untouched). `dev` is abo
 
 - `./gradlew build`: 317 JUnit tests passed. `tools/run_gametests.sh`: 645 GameTests passed. (ran)
 - Generators are current: `tools/gen_registry.py --check` (441 blocks, 236 items), `generate_recipes.py --check` (1,905 files), `gen_advancements.py --check` (160 files), `audit_features.py --check`. (ran)
-- GitHub Actions: the `build` job never starts a step (red on every PR and on `dev`). Cause is the account billing, not code. Local build plus tests gated every merge. Fix the billing and CI turns green again. (inferred)
+- GitHub Actions: the `build` job never starts a step (red on every PR and on `dev`). Cause is an account limit on Actions, not code. Local build plus tests gated every merge. (inferred)
 - Nobody has opened a real client yet. Everything below is tested headless only. (unknown: looks, sounds, feel)
 
 ## 2. What dev adds, by milestone
@@ -78,5 +78,5 @@ Make a new world first: on the create-world screen there is a **Difficulty** but
 
 1. Merge `dev` into `main`? Nothing was merged into `main`. (yours)
 2. Licence: MIT for our code was picked on your "every permission"; check Forge's licence before any release. No release is planned.
-3. Fix the GitHub billing so CI runs.
+3. Get CI running again.
 4. Everything marked `needs-playtest` needs your eyes in a client; `docs/features/*.tsv` has the rows.

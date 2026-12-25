@@ -93,7 +93,7 @@ Owner call (2026-12-20): cut the grind, keep mob and era gates. Everything below
 - Creeper drops confirmed (read `btcf_mob_drops/creeper.json`, ran GameTest `killedCreepersDropNitreAndOysters`): nitre (`btcf:nitre`, the owner's "niter") and creeper oysters 1 time in 3 (or a looting roll). Oysters go into diamond ingots (`0210_diamond_ingot.json`). So a single creeper without oysters is normal.
 - Not touched: End fight, blocks and textures, advancements, HUD (other threads).
 
-## Handover (2026-12-20 01:45 local, Nightmare/M.E.A. thread; read this first)
+## Handover (2026-12-19 23:45 UTC, Nightmare/M.E.A. thread; read this first)
 
 - State of `dev` (ran, 2026-12-19 23:45Z): no open pull requests; my branch `claude/project-thread-p7m6au` merged with dev builds green, 421 JUnit and 793 GameTests pass locally. `main` is untouched and stays the owner's to merge.
 - Goal: playable BTW Nightmare Mode and M.E.A. on 1.20.1, then the owner publishes the pack to the BTW community (tech tree thread adds new paths on top of the Nightmare advancements). Pack config ships with `nightmare.enabled = true` and `mea.enabled = true`; the mod defaults stay off.
@@ -123,7 +123,7 @@ Owner call (2026-12-20): cut the grind, keep mob and era gates. Everything below
 - (ran) Background: `tools/gen_advancement_background.py` writes own 16x16 dark stone tile (`btw_stone.png`) used by all five tabs. Not ported: the scattered ore decoration of BTW's background (vanilla tiles a 16x16 picture), "?" boxes for secret nodes, green lines for finished prerequisites.
 - (ran) Tests: 3 JUnit (`AdvancementLayoutTest`: every id has a position, no shared cell, BTW positions kept, links valid), 2 GameTests in batch `advancementLayout` (BTW positions on a real server, whole tab visible at start, no secret node shown). `SideSeparationTest` knows the three client mixins.
 
-## Overnight summary (thread "Write the overnight morning summary", 2026-12-20 06:30 local)
+## Overnight summary (thread "Write the overnight morning summary", 2026-12-20 04:30 UTC)
 
 (read) `docs/OVERNIGHT_SUMMARY.md` lists what PRs 199 to 247 did, what needs the owner's opinion, review and playtest, and the known flaky tests. No PR was open at 04:30Z; `main` untouched. Newest playtest zip (`9aec4443`, 22:56Z) lacks the Bloodwither, NITE/Cancer/Horde, Glitch Creeper, part models and Create round 2: build a new zip first. CI state of the last `dev` commit is (unknown), the run list could not be read from the cloud workspace.
 
@@ -156,7 +156,7 @@ Owner call (2026-12-20): cut the grind, keep mob and era gates. Everything below
 ## Where we are
 
 - Owner decisions (all confirmed in chat): Minecraft 1.20.1 on Forge first, Fabric and other versions later; new code written from the ideas, BTW CE 3.1.1 (CC BY 4.0) is the specification (decision 2); the feature list in `docs/FEATURES.md` is correct as written, everything is in scope. Standing order from the owner (2026-12-18): run waves without asking, review PRs, keep going until told to stop, ask only about irreversible decisions.
-- Run mode: a Claude Code Project (coordinator chat plus cloud threads), configured by the owner: environment with Limited network, allowed domains, setup script, project instructions, project memory. Owner is on the Max 5x plan. Each thread writes `docs/threads/<id>.md` on its own branch; this file is updated by one fold-in thread.
+- Run mode: a Claude Code Project (coordinator chat plus cloud threads), configured by the owner: environment with Limited network, allowed domains, setup script, project instructions, project memory. Each thread writes `docs/threads/<id>.md` on its own branch; this file is updated by one fold-in thread.
 - **Integration branch `dev` exists** (created from `main`). All ten wave PRs (1 to 10) are merged into `dev`, none into `main` (`main` is still `fe2bfb3`) (ran). New work branches from `dev`. Merges into `main` are not confirmed by the owner, so none are done. No public action taken. Nothing outside this repo was touched.
 - Mod is now **Better Than Catfish**, id `btcf`, package `io.github.neworangecatfish.btcf`, licence MIT (code) plus CC BY 4.0 for reused BTW CE assets (`CREDITS.md`). Owner answers are in `docs/DECISIONS.md` Decision 4.
 - M1 core rules is in progress (separate thread). All E data items (E0 to E10) are done and on `dev`.
