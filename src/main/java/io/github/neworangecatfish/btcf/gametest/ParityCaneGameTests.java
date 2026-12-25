@@ -15,6 +15,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -150,6 +152,28 @@ public class ParityCaneGameTests {
         h.assertBlockPresent(BtcfBlocks.get("farmland"), at);
         h.setBlock(at.below(), Blocks.AIR);
         h.assertBlockNotPresent(BtcfBlocks.get("farmland"), at);
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", batch = "paritytill")
+    public static void hoeingBreaksGrassUpFirstAndShakesOutHempSeeds(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at.below(), Blocks.STONE);
+        ServerPlayer p = ParityWorldGameTests.survivalPlayer(h);
+        AABB box = new AABB(h.absolutePos(at)).inflate(4);
+        for (int i = 0; i < 100; i++) {
+            h.setBlock(at, Blocks.GRASS_BLOCK);
+            use(h, p, new ItemStack(Items.IRON_HOE), at);
+            h.assertBlockPresent(BtcfBlocks.get("loose_dirt"), at);
+        }
+        int seeds = h.getLevel().getEntitiesOfClass(ItemEntity.class, box).stream()
+                .filter(e -> e.getItem().is(BtcfItems.get("hemp_seeds"))).mapToInt(e -> e.getItem().getCount()).sum()
+                + p.getInventory().countItem(BtcfItems.get("hemp_seeds"));
+        h.assertTrue(seeds > 0 && seeds < 40, "hemp seeds from 100 grass blocks: " + seeds);
+        h.getLevel().getEntitiesOfClass(ItemEntity.class, box).forEach(ItemEntity::discard);
+        use(h, p, new ItemStack(Items.IRON_HOE), at);
+        h.assertBlockPresent(BtcfBlocks.get("farmland"), at);
+        h.getLevel().getServer().getPlayerList().remove(p);
         h.succeed();
     }
 }

@@ -1,5 +1,14 @@
 package io.github.neworangecatfish.btcf.farm;
 
+import io.github.neworangecatfish.btcf.item.ToolKinds;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.Direction;
+import net.minecraft.core.BlockPos;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import io.github.neworangecatfish.btcf.registry.BtcfItems;
 import net.minecraft.world.item.ItemNameBlockItem;
@@ -52,13 +61,43 @@ public final class FarmSetup {
         MinecraftForge.EVENT_BUS.register(new PotatoPlanting());
     }
 
-    /** Hoes make btcf farmland instead of vanilla farmland. */
+    /** BTW: a hoe on grass knocks hemp seeds loose 1 time in 10. */
+    public static final int HEMP_SEED_ODDS = 10;
+
+    /**
+     * BTW tills in two steps: dirt, grass and mycelium break up into loose dirt first (grass may give hemp seeds), and
+     * loose dirt becomes farmland, wet at once for an iron or better hoe next to water or wet farmland.
+     */
     @SubscribeEvent
     public void onTill(BlockEvent.BlockToolModificationEvent event) {
         if (event.getToolAction() != ToolActions.HOE_TILL || event.isSimulated()) return;
-        var b = event.getState().getBlock();
-        if (b == Blocks.DIRT || b == Blocks.GRASS_BLOCK) {
-            event.setFinalState(BtcfBlocks.get("farmland").defaultBlockState());
+        BlockState state = event.getState();
+        LevelAccessor level = event.getLevel();
+        BlockPos pos = event.getPos();
+        if (!level.isEmptyBlock(pos.above()) && !level.getBlockState(pos.above()).canBeReplaced()) return;
+        Block looseDirt = BtcfBlocks.get("loose_dirt");
+        boolean grass = state.is(Blocks.GRASS_BLOCK) || state.is(BtcfBlocks.get("loose_sparse_grass"));
+        if (grass || state.is(Blocks.DIRT) || state.is(Blocks.MYCELIUM) || state.is(BtcfBlocks.get("sparse_mycelium"))) {
+            event.setFinalState(looseDirt.defaultBlockState());
+            if (grass && level instanceof ServerLevel server && server.random.nextInt(HEMP_SEED_ODDS) == 0) {
+                Block.popResource(server, pos.above(), new ItemStack(BtcfItems.get("hemp_seeds")));
+            }
+        } else if (state.is(looseDirt)) {
+            BlockState farmland = BtcfBlocks.get("farmland").defaultBlockState();
+            if (ToolKinds.level(event.getHeldItemStack()) >= 2 && wetNeighbour(level, pos)) {
+                farmland = farmland.setValue(BtcfFarmlandBlock.HYDRATED, true);
+            }
+            event.setFinalState(farmland);
         }
+    }
+
+    private static boolean wetNeighbour(LevelAccessor level, BlockPos pos) {
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            BlockPos n = pos.relative(d);
+            if (level.getFluidState(n).is(FluidTags.WATER)) return true;
+            BlockState s = level.getBlockState(n);
+            if (s.getBlock() instanceof BtcfFarmlandBlock && s.getValue(BtcfFarmlandBlock.HYDRATED)) return true;
+        }
+        return false;
     }
 }
