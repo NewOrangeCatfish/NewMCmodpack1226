@@ -34,6 +34,11 @@ Playtest checks (third round):
 - A moving pulley platform had a gap between its anchor and the rope.
 - All four bark boxes looked the same; each now uses its wood's bark (the game's own texture, nothing copied).
 
+Fourth round, built game with all four mods and JEI (the dev client has no Create, so these had never been seen):
+- With Create, the BTW hopper, turntable and pulley drew a magenta and black cube: the shaft stub model was made after model baking. Fixed; the stub now also reaches the hopper's neck.
+- The mod's JEI pages used vanilla stand-in icons (a jukebox for the turntable) and had no slot boxes, and "uses" on a BTW machine showed no recipes. Fixed.
+- Looked right: Create-style hand cranks, kinetic dynamo, BTW hopper screen, Tinkers shovel heads, shovels, casts and dragon bone club.
+
 Tests added: `ModelTextureTest` (every model picture exists, no face cut from empty pixels), `KeyDefaultsTest`, `MixinTargetGuardTest`, `EventHandlerNameTest`, and GameTests for the Nether water clouds and the late rope.
 
 ## What was run
@@ -41,7 +46,7 @@ Tests added: `ModelTextureTest` (every model picture exists, no face cut from em
 - Dev client for every picture in the second round.
 
 ## Not checked
-- The second round's fixes in the production-style client (planned on the frozen commit before the merge to main).
+- The second and third rounds' fixes in the production-style client, apart from the client start check (planned on the frozen commit before the merge to main).
 - Anything that needs hands: movement feel, sounds (no audio device), shaders, multiplayer.
 - Ghast translucency, beacon beam tint.
 - The squid's tentacle (no attack happened while filming).
