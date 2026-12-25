@@ -200,6 +200,29 @@ public class PotteryGameTests {
         h.assertTrue(count(h, cooked, urn) == 1, "one fired urn dropped");
         h.succeed();
     }
+    // a wet urn is multiplier 4: one step is 640 ticks with no fire ring, so after 700 ticks exactly one step has passed
+    @GameTest(template = "arena", batch = "btcf_kiln_pace", timeoutTicks = 800)
+    public static void kilnKeepsTheRecipesPace(GameTestHelper h) {
+        h.setBlock(new BlockPos(2, 1, 3), Blocks.REDSTONE_BLOCK); // keeps the hibachi lit
+        h.setBlock(new BlockPos(3, 1, 3), HeatRegistry.HIBACHI.get().defaultBlockState().setValue(HibachiBlock.LIT, true));
+        BlockPos fire = new BlockPos(3, 2, 3), kiln = new BlockPos(3, 3, 3), cooked = new BlockPos(3, 4, 3);
+        h.setBlock(fire, HeatRegistry.STOKED_FIRE.get().defaultBlockState());
+        h.setBlock(new BlockPos(2, 4, 3), HeatRegistry.LOOSE_BRICK.get());
+        h.setBlock(new BlockPos(4, 4, 3), HeatRegistry.LOOSE_BRICK.get());
+        h.setBlock(new BlockPos(3, 4, 2), HeatRegistry.LOOSE_BRICK.get());
+        h.setBlock(kiln, HeatRegistry.KILN.get().defaultBlockState());
+        h.setBlock(cooked, block("unfired_urn"));
+        for (int t = 20; t < 700; t += 20) {
+            h.runAtTickTime(t, () -> h.setBlock(fire, HeatRegistry.STOKED_FIRE.get().defaultBlockState()));
+        }
+        h.runAtTickTime(700, () -> {
+            BlockState now = h.getBlockState(kiln);
+            h.assertTrue(now.is(HeatRegistry.KILN.get()), "still a kiln, got " + now);
+            h.assertTrue(now.getValue(KilnBlock.COOK) == 1, "one step after 700 ticks, got " + now.getValue(KilnBlock.COOK));
+            h.succeed();
+        });
+    }
+
     @GameTest(template = "arena", batch = BATCH)
     public static void uncookedFoodItemsPlaceDropAndKeepBtwShapes(GameTestHelper h) {
         Player p = h.makeMockPlayer();

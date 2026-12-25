@@ -86,7 +86,7 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T0 | Tinkers' Construct | `tconstruct:tools/materials/copper/ingot` | disable | No copper tools: material recipe off. |
 | T0 | Tinkers' Construct | `tconstruct:tools/materials/copper/nugget` | disable | No copper tools: material recipe off. |
 | T0 | Tinkers' Construct | `tconstruct:tools/materials/copper/oxidized` | disable | No copper tools: material recipe off. |
-| T1 | Create | `btcf_techtree:create/cutting` | summary | 55 saw recipes mirrored, 0 skipped (several inputs). Mill stone recipes: see gen_create_pack.py. |
+| T1 | Create | `btcf_techtree:create/cutting` | summary | 62 saw recipes mirrored, 0 skipped (several inputs). Mill stone recipes: see gen_create_pack.py. |
 | T1 | Create | `btcf_techtree:create/cutting/0000_oak_planks` | add | The BTW saw recipe on the Create mechanical saw. |
 | T1 | Create | `btcf_techtree:create/cutting/0001_spruce_planks` | add | The BTW saw recipe on the Create mechanical saw. |
 | T1 | Create | `btcf_techtree:create/cutting/0002_birch_planks` | add | The BTW saw recipe on the Create mechanical saw. |
@@ -143,6 +143,13 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T1 | Create | `btcf_techtree:create/cutting/0053_melon_slice` | add | The BTW saw recipe on the Create mechanical saw. |
 | T1 | Create | `btcf_techtree:create/cutting/0054_vine` | add | The BTW saw recipe on the Create mechanical saw. |
 | T1 | Create | `btcf_techtree:create/cutting/companion_slab` | add | The BTW saw cuts the companion cube into two slabs. |
+| T1 | Create | `btcf_techtree:create/cutting/modern_acacia_saw_planks` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/modern_bamboo_saw_planks` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/modern_cherry_saw_planks` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/modern_crimson_saw_planks` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/modern_dark_oak_saw_planks` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/modern_mangrove_saw_planks` | add | The BTW saw recipe on the Create mechanical saw. |
+| T1 | Create | `btcf_techtree:create/cutting/modern_warped_saw_planks` | add | The BTW saw recipe on the Create mechanical saw. |
 | T1 | Create | `create:crafting/kinetics/belt_connector` | replace | BTW theme: hemp and BTW gears instead of plain planks and dried kelp. |
 | T1 | Create | `create:crafting/kinetics/water_wheel` | replace | BTW theme: hemp and BTW gears instead of plain planks and dried kelp. |
 | T1 | Create | `create:crafting/kinetics/white_sail` | replace | BTW theme: hemp and BTW gears instead of plain planks and dried kelp. |

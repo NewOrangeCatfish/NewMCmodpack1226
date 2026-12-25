@@ -1,0 +1,25 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "minecraft:warped_stem"
+  }
+ ],
+ "results": [
+  {
+   "item": "minecraft:warped_planks",
+   "count": 4
+  },
+  {
+   "item": "btcf:saw_dust",
+   "count": 2
+  }
+ ],
+ "processingTime": 50
+}

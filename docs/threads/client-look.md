@@ -68,3 +68,16 @@ Tests added: `ModelTextureTest` (every model picture exists, no face cut from em
 - Hemp needs a Tinkers mattock, which needs iron. The owner chose to leave it so; the guide book now lists hemp under the Iron age.
 - First night (Nightmare on, Hostile): no monsters until the Nightmare grace period ends, then they spawn. Standing in the open the player was not attacked for about a minute, so combat was not tested. (ran)
 - Not tested: fighting and sheltering through a night, Create past andesite alloy, anything with sound.
+
+## Create, Nether and villager route (built client, all four mods and JEI)
+- Worked by hand: BTW gear, andesite alloy, casing (log stripped with a Tinkers hatchet), shaft, press with an andesite hand crank, saw, turntable (clay to urn), stoked fire and kiln forming, powered hopper with soul sand (ground netherrack to hellfire dust, urn to soul urn). (ran)
+- The Create saw cycled through recipes Create writes for every wood: stripped log, then six planks from it, or a door, stair, trapdoor and so on from one plank. Removed for vanilla and btcf woods. GameTest `createSawCutsWoodTheBtwWay` (needs `REAL_MODS`). (ran)
+- With Create, the 1.20 woods (acacia to warped) had no saw recipe at all. Added. (ran)
+- The turntable keeps turning a finished urn into a crude brick and then a clay ball, as BTW: stop it at the pot you want.
+- The kiln ignored each recipe's cook time: every cooking step booked a new, faster tick, so pots fired 4 times too fast. Fixed: an urn now takes about 8.5 minutes over one fire with no ring of kilns, so the bellows must keep pumping. GameTest `kilnKeepsTheRecipesPace`. (ran)
+- A zombie villager with a vanilla job (natural spawns) cured into a villager with no trades and a raw name. It now takes the matching BTW job. GameTest `aCuredVanillaProfessionBecomesABtwOne`. (ran)
+- Also by hand: a thrown soul urn cured a zombie villager, the librarian traded and reached level 2, and a top-level librarian sold an Eye of Ender. (ran)
+- Storm Capacitor and Spark Dragon Blade crafted in the grid, two lightning strikes on the rod gave two charges, and the Ember Charge recipe shows in JEI. (ran)
+- Flint and steel lit a portal (1 try in 4 works, as BTW), the countdown message showed, and the player arrived in the Nether. (ran)
+- With the saw's log-to-stripped-log recipes gone, stripped logs and stems come from an axe (Tinkers hatchet or an axe). The obtainability rules now say that for crimson, warped and bamboo too. (ran)
+- Not tried: bellows pumped by its own drive (the motor was switched by command), the Reaction Chamber actually running, sound. (unknown)

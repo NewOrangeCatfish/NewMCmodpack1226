@@ -1,0 +1,28 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "minecraft:dark_oak_log"
+  }
+ ],
+ "results": [
+  {
+   "item": "minecraft:dark_oak_planks",
+   "count": 4
+  },
+  {
+   "item": "btcf:saw_dust",
+   "count": 2
+  },
+  {
+   "item": "btcf:dark_oak_bark"
+  }
+ ],
+ "processingTime": 50
+}

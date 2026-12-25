@@ -39,7 +39,9 @@ public class KilnBlock extends Block {
 
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
-        if (level instanceof ServerLevel sl) schedule(sl, pos, state);
+        // only a new kiln: a cooking step changes this block's own state, and a tick booked here would win over the
+        // longer one tick() books next, so every recipe cooked at multiplier 1
+        if (level instanceof ServerLevel sl && !old.is(this)) schedule(sl, pos, state);
     }
 
     @Override
@@ -49,7 +51,8 @@ public class KilnBlock extends Block {
 
     private static void schedule(ServerLevel level, BlockPos pos, BlockState state) {
         if (!level.getBlockTicks().hasScheduledTick(pos, state.getBlock())) {
-            level.scheduleTick(pos, state.getBlock(), stepTicks(level, pos, 1));
+            int multiplier = HeatRecipes.findKiln(level, level.getBlockState(pos.above())).map(HeatRecipes.KilnMatch::multiplier).orElse(1);
+            level.scheduleTick(pos, state.getBlock(), stepTicks(level, pos, multiplier));
         }
     }
 

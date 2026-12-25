@@ -290,7 +290,8 @@ public class BtcfVillager extends Villager {
     protected void customServerAiStep() {
         super.customServerAiStep();
         LooseMilk.check(this);
-        if (getVillagerData().getProfession() == VillagerProfession.NONE && !isBaby()) {
+        // a cured zombie villager (vanilla gives a spawned one any profession) can arrive with a job BTW does not have
+        if (!isBaby() && BtcfVillagers.nameOf(getVillagerData().getProfession()) == null) {
             assignProfession();
         }
         if (levelUpTimer >= 0 && !isTrading() && --levelUpTimer < 0) {
@@ -307,8 +308,13 @@ public class BtcfVillager extends Villager {
         }
     }
 
+    /** The BTW profession nearest to a vanilla one, or a random one for no profession or one with no counterpart. */
     private void assignProfession() {
-        String name = BtcfVillagers.PROFESSIONS[getRandom().nextInt(BtcfVillagers.PROFESSIONS.length)];
+        VillagerProfession old = getVillagerData().getProfession();
+        String name = BtcfVillagers.counterpart(old);
+        if (name == null) {
+            name = BtcfVillagers.PROFESSIONS[getRandom().nextInt(BtcfVillagers.PROFESSIONS.length)];
+        }
         setVillagerData(getVillagerData().setProfession(BtcfVillagers.PROFESSION.get(name).get()).setLevel(1));
         setVillagerXp(0);
     }
@@ -371,6 +377,11 @@ public class BtcfVillager extends Villager {
         }
         restockDay = tag.contains(TAG_RESTOCK_DAY) ? tag.getLong(TAG_RESTOCK_DAY) : -1;
         inLove = tag.getInt("BtcfInLove");
+        // a vanilla job (cured natural zombie, another mod's villager) becomes BTW's at once: vanilla's brain would wipe it
+        // on the first tick and leave a random one
+        if (BtcfVillagers.counterpart(getVillagerData().getProfession()) != null) {
+            assignProfession();
+        }
     }
 
     /** For tests: the leaf trade id of each offer. */

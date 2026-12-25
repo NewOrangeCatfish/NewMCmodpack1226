@@ -255,6 +255,42 @@ public class RealModsGameTests {
         finish(h, problems);
     }
 
+    /**
+     * The Create saw stands in for the BTW saw: one recipe for a wooden input, never Create's generated extras (six planks
+     * from a stripped log, a door from one plank), which the saw would cycle through.
+     */
+    @GameTest(template = "empty", batch = "btcf_create_saw")
+    public static void createSawCutsWoodTheBtwWay(GameTestHelper h) {
+        List<String> problems = new ArrayList<>();
+        if (ModList.get().isLoaded("create")) {
+            MinecraftServer server = h.getLevel().getServer();
+            var cutting = net.minecraft.core.registries.BuiltInRegistries.RECIPE_TYPE.get(new ResourceLocation("create", "cutting"));
+            var cuts = allRecipes(server).stream().filter(r -> r.getType() == cutting).toList();
+            var expected = new java.util.LinkedHashMap<String, String>();
+            for (String wood : List.of("oak", "acacia", "dark_oak", "mangrove", "cherry")) {
+                expected.put("minecraft:" + wood + "_log", "minecraft:" + wood + "_planks");
+            }
+            expected.put("minecraft:crimson_stem", "minecraft:crimson_planks");
+            expected.put("minecraft:warped_stem", "minecraft:warped_planks");
+            expected.put("minecraft:bamboo_block", "minecraft:bamboo_planks");
+            expected.put("btcf:blood_wood_log", "btcf:blood_wood_planks");
+            expected.put("minecraft:oak_planks", "btcf:oak_siding");
+            expected.put("minecraft:stripped_oak_log", "");
+            expected.put("minecraft:acacia_planks", "");
+            expected.put("minecraft:bamboo_planks", "");
+            for (var e : expected.entrySet()) {
+                var in = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(e.getKey())));
+                var outs = cuts.stream().filter(r -> !r.getIngredients().isEmpty() && r.getIngredients().get(0).test(in))
+                        .map(r -> ForgeRegistries.ITEMS.getKey(result(server, r).getItem()).toString()).toList();
+                var want = e.getValue().isEmpty() ? List.<String>of() : List.of(e.getValue());
+                if (in.isEmpty() || !outs.equals(want)) {
+                    problems.add(e.getKey() + " on the saw gives " + outs + ", not " + want);
+                }
+            }
+        }
+        finish(h, problems);
+    }
+
     private static List<String> problemsIf(boolean check, List<String> problems) {
         return check ? problems : new ArrayList<>();
     }

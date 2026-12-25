@@ -118,6 +118,13 @@ data/btcf_techtree/recipes/create/cutting/0052_nitre.json
 data/btcf_techtree/recipes/create/cutting/0053_melon_slice.json
 data/btcf_techtree/recipes/create/cutting/0054_vine.json
 data/btcf_techtree/recipes/create/cutting/companion_slab.json
+data/btcf_techtree/recipes/create/cutting/modern_acacia_saw_planks.json
+data/btcf_techtree/recipes/create/cutting/modern_bamboo_saw_planks.json
+data/btcf_techtree/recipes/create/cutting/modern_cherry_saw_planks.json
+data/btcf_techtree/recipes/create/cutting/modern_crimson_saw_planks.json
+data/btcf_techtree/recipes/create/cutting/modern_dark_oak_saw_planks.json
+data/btcf_techtree/recipes/create/cutting/modern_mangrove_saw_planks.json
+data/btcf_techtree/recipes/create/cutting/modern_warped_saw_planks.json
 data/btcf_techtree/recipes/mekanism/energy_core_blueprint.json
 data/btcf_techtree/recipes/tconstruct/beginner_flint_hand_axe.json
 data/btcf_techtree/recipes/tconstruct/beginner_flint_pickaxe.json

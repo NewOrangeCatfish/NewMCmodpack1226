@@ -3,6 +3,7 @@ package io.github.neworangecatfish.btcf.gametest;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.endgame.soul.UrnEntity;
 import io.github.neworangecatfish.btcf.villager.BtcfVillager;
+import io.github.neworangecatfish.btcf.villager.BtcfVillagers;
 import io.github.neworangecatfish.btcf.villager.VillageZombies;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -108,6 +109,42 @@ public class VillageZombieGameTests {
                 v.resetTrades();
                 h.assertTrue(v.getOffers().stream().anyMatch(o -> o.getResult().is(Items.ENDER_EYE)),
                         "at the top level it sells Eyes of Ender");
+            } finally {
+                cured.forEach(e -> e.discard());
+                zombie.discard();
+            }
+            h.succeed();
+        });
+    }
+
+    // vanilla gives a naturally spawned zombie villager any profession, and only BTW's have trades
+    @GameTest(batch = "villagezombies_vanilla", template = "power_arena", timeoutTicks = 200)
+    public static void aCuredVanillaProfessionBecomesABtwOne(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        // the job is mapped as the villager loads, before vanilla's brain can wipe a job with no job site
+        CompoundTag job = new CompoundTag();
+        job.putString("profession", "minecraft:armorer");
+        job.putString("type", "minecraft:plains");
+        job.putInt("level", 1);
+        CompoundTag data = new CompoundTag();
+        data.put("VillagerData", job);
+        BtcfVillager loaded = BtcfVillagers.VILLAGER.get().create(level);
+        loaded.readAdditionalSaveData(data);
+        h.assertTrue("blacksmith".equals(loaded.btcfProfessionName()), "an armorer loads as a blacksmith: " + loaded.btcfProfessionName());
+        ZombieVillager zombie = villageZombie(h, new BlockPos(3, 1, 3), "minecraft:cartographer");
+        AABB area = new AABB(h.absolutePos(new BlockPos(3, 1, 3))).inflate(24);
+        new UrnEntity(level, zombie.getX(), zombie.getY() + 1, zombie.getZ()).onHit(new EntityHitResult(zombie));
+        CompoundTag tag = new CompoundTag();
+        zombie.addAdditionalSaveData(tag);
+        tag.putInt("ConversionTime", 20);
+        zombie.readAdditionalSaveData(tag);
+        h.runAfterDelay(80, () -> {
+            List<BtcfVillager> cured = level.getEntitiesOfClass(BtcfVillager.class, area);
+            try {
+                h.assertTrue(cured.size() == 1, "one villager comes back: " + cured.size());
+                BtcfVillager v = cured.get(0);
+                h.assertTrue("librarian".equals(v.btcfProfessionName()), "a map maker is BTW's librarian: " + v.btcfProfessionName());
+                h.assertTrue(!v.getOffers().isEmpty(), "with trades");
             } finally {
                 cured.forEach(e -> e.discard());
                 zombie.discard();
