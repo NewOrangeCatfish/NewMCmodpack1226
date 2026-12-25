@@ -74,6 +74,23 @@ public final class UnderworldBlocks {
             () -> new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder()
                     .nutrition(2).saturationMod(0.1F).build())));
 
+    // the giant mushrooms of the flower fields: tungsten-hard like the deep stones, so they drop nothing yet
+    public static final RegistryObject<Block> MUSH_STEM = mushroom("nm_mush_stem");
+    public static final RegistryObject<Block> MUSH_CAP_YELLOW = mushroom("nm_mush_cap_yellow");
+    public static final RegistryObject<Block> MUSH_CAP_WHITE = mushroom("nm_mush_cap_white");
+    public static final RegistryObject<Block> MUSH_WALL_YELLOW = mushroom("nm_mush_wall_yellow");
+    public static final RegistryObject<Block> MUSH_WALL_PURPLE = mushroom("nm_mush_wall_purple");
+    public static final RegistryObject<Block> MUSH_FLOOR_YELLOW = mushroom("nm_mush_floor_yellow");
+    public static final RegistryObject<Block> MUSH_FLOOR_PURPLE = mushroom("nm_mush_floor_purple");
+    public static final RegistryObject<Block> MUSH_UPPER_FLOOR_YELLOW = mushroom("nm_mush_upper_floor_yellow");
+    public static final RegistryObject<Block> MUSH_UPPER_FLOOR_PURPLE = mushroom("nm_mush_upper_floor_purple");
+    public static final RegistryObject<Block> MUSH_INNARDS = block("nm_mush_innards",
+            () -> new Block(rock(5.0F, 6.0F)));
+    public static final RegistryObject<Block> MUSH_INNARDS_EXPLOSIVE = block("nm_mush_innards_explosive",
+            () -> new MushroomInnardsBlock(rock(2.0F, 0.0F)));
+    public static final RegistryObject<Block> MUSH_BOOKSHELF = block("nm_mush_bookshelf",
+            () -> new Block(BlockBehaviour.Properties.of().strength(-1.0F, 6.0F).sound(SoundType.WOOD).noLootTable()));
+
     public static final RegistryObject<Block> PORTAL_CORE = block("nm_portal_core",
             () -> new PortalCoreBlock(BlockBehaviour.Properties.of().strength(4.0F, 120.0F).sound(SoundType.STONE)
                     .requiresCorrectToolForDrops().noOcclusion()));
@@ -87,6 +104,10 @@ public final class UnderworldBlocks {
 
     private static BlockBehaviour.Properties rock(float hardness, float resistance) {
         return BlockBehaviour.Properties.of().strength(hardness, resistance).sound(SoundType.STONE).requiresCorrectToolForDrops();
+    }
+
+    private static RegistryObject<Block> mushroom(String name) {
+        return block(name, () -> new Block(rock(25.0F, 600.0F)));
     }
 
     private static BlockBehaviour.Properties plant() {

@@ -3,7 +3,7 @@
  "category": "equipment",
  "ingredients": [
   {
-   "item": "btcf:iron_nugget"
+   "tag": "forge:nuggets/iron"
   },
   {
    "item": "minecraft:flint"
@@ -14,11 +14,5 @@
  },
  "btcf": {
   "source": "CraftingRecipeList.addAlternateVanillaRecipes"
- },
- "conditions": [
-  {
-   "type": "forge:item_exists",
-   "item": "btcf:iron_nugget"
-  }
- ]
+ }
 }

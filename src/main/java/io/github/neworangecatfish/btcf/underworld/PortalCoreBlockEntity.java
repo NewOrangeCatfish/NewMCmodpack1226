@@ -20,6 +20,7 @@ import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -141,7 +142,12 @@ public class PortalCoreBlockEntity extends BlockEntity {
                     to(level, State.INVALID);
                 }
             }
-            case ACTIVE -> ritual(level, check);
+            case ACTIVE -> {
+                // wave mobs that are not loaded yet would count as dead, so the ritual waits for them
+                if (wavesLoaded(level)) {
+                    ritual(level, check);
+                }
+            }
             case FAILED -> {
                 if (++failedTicks >= RitualRules.FAILED_COOLDOWN) {
                     failedTicks = 0;
@@ -154,6 +160,19 @@ public class PortalCoreBlockEntity extends BlockEntity {
                 }
             }
         }
+    }
+
+    /** True when the entities of every chunk a wave can stand in are there. */
+    private boolean wavesLoaded(ServerLevel level) {
+        int reach = (int) Math.ceil(RitualRules.WAVE_MIN_RADIUS + RitualRules.WAVE_RADIUS_SPREAD) + 16;
+        for (int x = (worldPosition.getX() - reach) >> 4; x <= (worldPosition.getX() + reach) >> 4; x++) {
+            for (int z = (worldPosition.getZ() - reach) >> 4; z <= (worldPosition.getZ() + reach) >> 4; z++) {
+                if (!level.areEntitiesLoaded(ChunkPos.asLong(x, z))) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     private void ritual(ServerLevel level, boolean check) {
