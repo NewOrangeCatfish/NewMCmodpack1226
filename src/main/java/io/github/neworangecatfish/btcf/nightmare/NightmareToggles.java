@@ -48,6 +48,11 @@ public final class NightmareToggles {
 
     private NightmareToggles() {}
 
+    /** Forgets the queued blocks (the server stopped). */
+    public static void clearPending() {
+        PENDING.clear();
+    }
+
     /** The challenge modes that are on right now, as bits of {@link io.github.neworangecatfish.btcf.core.nightmare.ModeFlags} (only the M.E.A. bit when Nightmare Mode is off). */
     public static int modeMask() {
         int m = io.github.neworangecatfish.btcf.mea.MeaState.enabled() ? io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.MEA : 0;

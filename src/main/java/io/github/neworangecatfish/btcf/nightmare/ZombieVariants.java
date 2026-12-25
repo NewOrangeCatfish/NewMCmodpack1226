@@ -203,6 +203,11 @@ public final class ZombieVariants {
     public static final String CRYSTAL_TAG = "btcf_nm_head_crystal";
     private static final java.util.Set<EndCrystal> HEAD_CRYSTALS = java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
 
+    /** Forgets the crystals of a server that has stopped. */
+    public static void clearTracked() {
+        HEAD_CRYSTALS.clear();
+    }
+
     /** Marks a crystal that was mounted on a zombie so a tick check can remove it once its zombie is gone. */
     public static void trackCrystal(EndCrystal crystal) {
         crystal.getPersistentData().putBoolean(CRYSTAL_TAG, true);

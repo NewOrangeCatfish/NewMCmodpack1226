@@ -37,7 +37,11 @@ import java.util.List;
 public final class EndRules {
     private EndRules() {}
 
-    /** Replaces every Enderman in the dragon death box around {@code center} by a Shadow Zombie. Returns how many were replaced. */
+    /**
+     * Replaces every Enderman in the dragon death box around {@code center} by a Shadow Zombie. Returns how many were replaced.
+     * The new zombie is an ordinary monster, as in the add-on: it counts toward the monster cap and can despawn. Marked
+     * persistent it would not count, the End would fill up with a second cap's worth of monsters, and they would stay forever.
+     */
     public static int convertEndermen(ServerLevel level, Vec3 center) {
         int[] box = NightmareRules.DRAGON_DEATH_BOX;
         AABB area = AABB.ofSize(center, box[0], box[1], box[2]);
@@ -51,7 +55,6 @@ public final class EndRules {
             sz.moveTo(man.getX(), man.getY(), man.getZ(), man.getYRot(), 0.0F);
             sz.getAttribute(Attributes.MAX_HEALTH).setBaseValue(NightmareRules.dragonDeathShadowHealth(man.getRandom().nextInt(10)));
             sz.setHealth(sz.getMaxHealth());
-            sz.setPersistenceRequired();
             man.discard();
             level.addFreshEntity(sz);
             n++;
