@@ -31,6 +31,7 @@ Playtest checks (third round):
 - A pulley given rope more than a second after its screen opened never moved.
 - A turning mill stone puffed once per item instead of all the time.
 - Water poured in the Nether from a vanilla bucket made black smoke instead of white clouds.
+- A moving pulley platform had a gap between its anchor and the rope.
 - All four bark boxes looked the same; each now uses its wood's bark (the game's own texture, nothing copied).
 
 Tests added: `ModelTextureTest` (every model picture exists, no face cut from empty pixels), `KeyDefaultsTest`, `MixinTargetGuardTest`, `EventHandlerNameTest`, and GameTests for the Nether water clouds and the late rope.
@@ -43,5 +44,6 @@ Tests added: `ModelTextureTest` (every model picture exists, no face cut from em
 - The second round's fixes in the production-style client (planned on the frozen commit before the merge to main).
 - Anything that needs hands: movement feel, sounds (no audio device), shaders, multiplayer.
 - Ghast translucency, beacon beam tint.
-- The squid's tentacle (no attack happened while filming) and platforms seen while they move.
+- The squid's tentacle (no attack happened while filming).
+- Of the 47 visual checks: 35 looked right, 9 were wrong and are fixed, 3 cannot be judged here (sounds, the squid's two tentacle checks).
 - The status words on the HUD while hurt or hungry (checked separately if listed in a later note).
