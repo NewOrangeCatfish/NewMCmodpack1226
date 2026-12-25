@@ -35,7 +35,7 @@ JEI is compile-only: it is not on the dev runtime classpath because JEI 15.75 ne
 
 ## Build and CI
 
-- GitHub Actions stopped starting jobs overnight because of account billing (the repo is public now, so this may be fixed (unknown)). Merges into `dev` were gated on a local build plus tests. (read: REVIEW, memory)
+- GitHub Actions stopped starting jobs overnight because of an Actions limit on the private repo (the repo is public now, so this may be fixed (unknown)). Merges into `dev` were gated on a local build plus tests. (read: REVIEW, memory)
 - Build needs JDK 17 plus a JDK 8 and a JDK 25 (ForgeGradle 7). `api.foojay.io` is blocked in the cloud workspace. (read: README, CLAUDE.md)
 - `main` is not updated: all work is on `dev`. (read: REVIEW) This guide is on `dev` too.
 

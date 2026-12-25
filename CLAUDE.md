@@ -4,20 +4,21 @@ Goal: re-make Better Than Wolves (BTW) natively for Minecraft 1.20.1 Forge as ne
 
 ## Start here
 1. Read `docs/STATE.md` (current state, open work), then `docs/DECISIONS.md` (owner decisions, Decision 6 has the standing rules), `docs/FEATURES.md`, `docs/DATA_EXTRACTION.md`.
-2. Write your report to `docs/threads/<id>.md`. Only the docs thread edits `docs/STATE.md`, `README.md` and this file.
+2. Up to 8 threads run at once. Each writes its report to `docs/threads/<id>.md`. Only the docs thread edits `docs/STATE.md`, `README.md` and this file.
 
 ## Rules (owner's, not negotiable)
-- Work only in this repo. Never read or touch any other repo or any folder outside it. Reading an upstream source the owner named for a thread (Nightmare Mode CE, M.E.A., Ice and Fire CE) is allowed; writing to it is not.
-- The repo is public and stays public. Never put secrets, tokens, personal data or private chat in it.
+- Work only in this repo. Never read or touch any other repo or any folder outside it. Reading the BTW CE, Nightmare Mode and M.E.A. sources is fine (Ice and Fire CE too); writing to them is not.
+- The repo is public and stays public. Secrets, tokens, private notes, private chat, names, email addresses and personal details (location, user folder paths, device or player names) never go in it. The public GitHub name and the credits stay.
 - Git identity: never commit with a personal email address, and never write one into a file. The owner has GitHub's email privacy on and blocks pushes that expose it. Check `git config user.email` before the first commit; if it is a personal address, set it for this repo only: `git config user.email 294080427+NewOrangeCatfish@users.noreply.github.com` (a tool's own noreply address, such as `noreply@anthropic.com`, is fine).
 - Branches: one branch per thread, started from `dev`. Merge into `dev` freely once the build, the GameTests and the `--check` tools pass locally (the owner allowed it). Keep pushes few and big. `main` is merged only by the coordinator: after a playtest passes, and the one-time merge the owner approved on 2026-12-25. Never push to `main` yourself.
 - Never force-push. Never delete branches. Never rewrite history.
 - No releases, no Modrinth or CurseForge uploads, no contacting anyone. Playtest zips are built only when the owner asks for one.
 - Never commit Minecraft jars or assets, BTW jars, other mods' jars, patches, or decompiled code (`work/` is gitignored). Allowed: names, counts, data we extracted in our own format, our own code, and BTW CE art, textures and sounds reused with credit (CC BY 4.0, listed in `CREDITS.md` and `docs/assets-register.tsv`). Mojang files are never committed.
-- Do not accept the Minecraft EULA. If a test needs it, stop and ask in the thread.
+- Never accept the Minecraft EULA. If a test needs it, skip that test and report it.
 - A feature row flips to `done` only after a headless test or server boot passed. A test run that ran 0 tests counts as failed. Features that need a human playtest become `needs-playtest`.
 - Changes to tech tree balance or gates (Tinkers, Create, Mekanism, Ice and Fire) need the owner's OK. Fixing something broken does not.
 - If a number is not in the source (BTW CE, Nightmare Mode, M.E.A.), do not invent it. Use a marked guess `(inferred)` and put it on the owner's question list.
+- Fix flaky tests at the cause, not with reruns.
 - Every new GameTest sets its own `batch`. Run `tools/run_gametests.sh` as its own command (see `docs/STATE.md`, "GameTest rules").
 - Report with evidence tags: (ran) measured, (read) read from a file, (inferred) reasoning, (unknown) not checked.
 - Decision 2: write new code from the ideas. BTW CE (CC BY 4.0) is the specification and may be read. Translate only small self-contained pure-logic pieces, with credit.
