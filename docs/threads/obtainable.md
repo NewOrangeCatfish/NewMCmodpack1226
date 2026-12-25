@@ -41,7 +41,7 @@ Walks from an empty inventory in a new world and reports items and stages nothin
 
 ## Known gaps
 
-About 370 items (mod alone) and 975 (with the mods) are on the lists, and most are **not** proven bugs:
+About 346 items (mod alone) and 951 (with the mods) are on the lists, and most are **not** proven bugs:
 
 - Ice and Fire and Tinkers: many come from drops or block states made in code, which the check does not model yet.
 - Blocks that only exist placed or with silk touch, and vanilla items the pack leaves out (inferred).
