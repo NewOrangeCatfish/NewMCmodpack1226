@@ -499,3 +499,5 @@ src/main/resources/assets/btcf/textures/item/nm_fried_calamari.png	MIT (Nightmar
 src/main/resources/assets/btcf/textures/item/nm_creeper_chop.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmCreeperChop.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/item/nm_blood_milk.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmBloodMilk.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/item/nm_magic_arrow.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmMagicArrow.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/block/steel_detector_rail_powered.png	CC BY 4.0	assets/btw/textures/blocks/steel_detector_rail_powered.png	none (file copied, folder renamed)
+src/main/resources/assets/btcf/textures/block/wooden_detector_rail_powered.png	CC BY 4.0	assets/btw/textures/blocks/wooden_detector_rail_powered.png	none (file copied, folder renamed)

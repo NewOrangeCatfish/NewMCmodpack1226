@@ -1255,6 +1255,26 @@ def main():
                    "up": {"texture": "#all"}, "down": {"texture": "#all", "cullface": "down"},
                    "north": side_uv, "south": side_uv, "east": side_uv, "west": side_uv}}]})
             wj(bs, {"variants": {"decay=0": {"model": "btcf:block/" + n}, "decay=1": {"model": "btcf:block/" + n}}})
+        elif n in ("wooden_detector_rail", "steel_detector_rail"):
+            # BTW DetectorRailBlock (class in rail/DetectorRails): a straight or sloped rail with a powered texture
+            variants = {}
+            for powered, suffix in (("false", ""), ("true", "_powered")):
+                # BTW's unpowered pictures are vanilla's own (texture_overrides), its powered ones are copied
+                if suffix:
+                    tex.copy_blocks.add(n + suffix)
+                rail = "btcf:block/" + n + suffix if suffix else faces["side"]
+                for model, parent in (("", "rail_flat"), ("_raised_ne", "template_rail_raised_ne"), ("_raised_sw", "template_rail_raised_sw")):
+                    wj(os.path.join(ms, n + suffix + model + ".json"), {"parent": "minecraft:block/" + parent,
+                       "render_type": "minecraft:cutout", "textures": {"rail": rail}})
+                for shape, model, turn in (("north_south", "", 0), ("east_west", "", 90), ("ascending_east", "_raised_ne", 90),
+                                           ("ascending_west", "_raised_sw", 90), ("ascending_north", "_raised_ne", 0),
+                                           ("ascending_south", "_raised_sw", 0)):
+                    entry = {"model": "btcf:block/" + n + suffix + model}
+                    if turn:
+                        entry["y"] = turn
+                    variants["powered=%s,shape=%s" % (powered, shape)] = entry
+            wj(bs, {"variants": variants})
+            item_generated = faces["side"]
         elif k in ("full", "falling", "machine", "leaves"):
             wj(os.path.join(ms, n + ".json"), cube_model(faces))
             wj(bs, {"variants": {"": {"model": "btcf:block/" + n}}})
