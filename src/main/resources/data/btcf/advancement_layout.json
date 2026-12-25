@@ -1182,23 +1182,31 @@
   ],
   "btcf_techtree:mekanism/atomic_disassembler": [
    13,
-   -4
+   -5
   ],
   "btcf_techtree:mekanism/basic_energy_cube": [
-   9,
+   10,
    -4
   ],
-  "btcf_techtree:mekanism/crusher": [
+  "btcf_techtree:mekanism/condensed_dragon_bone": [
    7,
-   -3
+   -2
+  ],
+  "btcf_techtree:mekanism/crusher": [
+   11,
+   -4
   ],
   "btcf_techtree:mekanism/digital_miner": [
    15,
-   -4
+   -5
+  ],
+  "btcf_techtree:mekanism/element_blade": [
+   6,
+   -2
   ],
   "btcf_techtree:mekanism/elite_tier_installer": [
    12,
-   -4
+   -5
   ],
   "btcf_techtree:mekanism/energy_core_blueprint": [
    9,
@@ -1206,15 +1214,15 @@
   ],
   "btcf_techtree:mekanism/enrichment_chamber": [
    10,
-   -4
+   -5
   ],
   "btcf_techtree:mekanism/jetpack": [
-   8,
+   12,
    -4
   ],
   "btcf_techtree:mekanism/mekasuit_helmet": [
    15,
-   -3
+   -4
   ],
   "btcf_techtree:mekanism/metallurgic_infuser": [
    8,
@@ -1226,27 +1234,31 @@
   ],
   "btcf_techtree:mekanism/purification_chamber": [
    11,
-   -4
+   -5
   ],
   "btcf_techtree:mekanism/qio_dashboard": [
    16,
-   -3
+   -4
   ],
   "btcf_techtree:mekanism/steel_casing": [
+   9,
+   -4
+  ],
+  "btcf_techtree:mekanism/steel_ingot": [
    8,
    -3
   ],
-  "btcf_techtree:mekanism/steel_ingot": [
-   7,
-   -2
+  "btcf_techtree:mekanism/storm_capacitor": [
+   8,
+   -4
   ],
   "btcf_techtree:mekanism/teleporter": [
    14,
-   -4
+   -5
   ],
   "btcf_techtree:mekanism/ultimate_control_circuit": [
    14,
-   -3
+   -4
   ],
   "btcf_techtree:tconstruct/cobalt_ingot": [
    13,

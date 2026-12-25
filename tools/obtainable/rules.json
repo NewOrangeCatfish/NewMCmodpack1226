@@ -133,6 +133,7 @@
 
   "rules": [
     {"mode": "nightmare", "why": "Cancer Mode puts one in the start kit (NightmareEvents)", "gives": ["btcf:nm_creeper_oyster_stew"], "needs": []},
+    {"why": "a lightning strike on a rod standing on a Storm Capacitor stores a charge (dragonblade/StormStrikes)", "gives": ["btcf:spark_charge"], "needs": ["btcf:storm_capacitor", ["btcf:lightning_rod", "minecraft:lightning_rod"]]},
     {"//": "---- capabilities"},
     {"why": "a fire starter", "gives": ["cap:ignite"], "needs": [["minecraft:flint_and_steel", "btcf:fire_plough", "btcf:bow_drill", "minecraft:fire_charge"]]},
     {"why": "a lit fire needs something that burns", "gives": ["cap:fire"], "needs": ["cap:ignite"]},

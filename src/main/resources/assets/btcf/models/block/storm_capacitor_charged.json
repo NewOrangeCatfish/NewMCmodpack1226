@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "btcf:block/storm_capacitor_top_charged",
+  "side": "btcf:block/storm_capacitor_side",
+  "bottom": "btcf:block/storm_capacitor_bottom"
+ }
+}

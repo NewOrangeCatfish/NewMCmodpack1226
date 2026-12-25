@@ -28,7 +28,7 @@ MODS = ["create", "tconstruct", "mekanism", "iceandfire"]
 MOD_NAMES = {"create": "Create", "tconstruct": "Tinkers' Construct", "mekanism": "Mekanism", "iceandfire": "Ice and Fire", "minecraft": "Vanilla", "btcf": "BTW / btcf"}
 NS = "btcf_techtree"
 # vanilla ids the spec uses (checked by hand against 1.20.1)
-VANILLA = {"glowstone_dust", "andesite", "furnace", "nether_star", "ender_eye", "ender_pearl", "dragon_breath", "beacon", "flint", "gravel", "redstone_block"}
+VANILLA = {"glowstone_dust", "andesite", "furnace", "nether_star", "ender_eye", "ender_pearl", "dragon_breath", "beacon", "flint", "gravel", "redstone_block", "snow_block"}
 
 
 def load(name):
@@ -36,8 +36,8 @@ def load(name):
         return json.load(f)
 
 
-def cond(mod):
-    return [{"type": "forge:mod_loaded", "modid": mod}]
+def cond(mod, also=()):
+    return [{"type": "forge:mod_loaded", "modid": m} for m in (mod, *also)]
 
 
 def dump(obj):
@@ -159,7 +159,7 @@ def build():
         r = dict(g["recipe"])
         for i in ids_in(r):
             check_id(i, g["id"])
-        out = {"conditions": cond(mod)}
+        out = {"conditions": cond(mod, g.get("also_mods", ()))}
         out.update(r)
         files[recipe_path(g["id"])] = dump(out)
 
@@ -168,7 +168,9 @@ def build():
         key = f'{a["mod"]}/{a["name"]}'
         seen.add(key)
     for a in advs:
-        check_id(a["item"], a["name"])
+        items = a["item"] if isinstance(a["item"], list) else [a["item"]]  # a list: any one of them earns it
+        for i in items:
+            check_id(i, a["name"])
         check_id(a["icon"], a["name"])
         parent = a["parent"]
         if parent.startswith("@"):
@@ -181,11 +183,11 @@ def build():
         for r in a["requires"]:
             if not os.path.exists(os.path.join(ROOT, "src/main/resources/data/btcf/advancements", r.split(":")[1] + ".json")):
                 problems.append(f'{a["name"]}: requires {r} does not exist')
-        c = {"items": [a["item"]]}
+        c = {"items": items}
         if a["requires"]:
             c["requires"] = a["requires"]
         adv = {
-            "conditions": cond(a["mod"]),
+            "conditions": cond(a["mod"], a.get("also_mods", ())),
             "parent": parent,
             "display": {
                 "icon": {"item": a["icon"]},

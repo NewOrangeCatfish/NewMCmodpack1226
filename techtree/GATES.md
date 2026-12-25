@@ -173,8 +173,15 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T2 | Create | `create:crafting/materials/electron_tube` | replace | Electron tubes need hellfire dust, so the electronics line starts after the Nether. |
 | T2 | Tinkers' Construct | `btcf_techtree:tconstruct/scorched_brick` | add | Nether grout cooks into a scorched brick in the stoked crucible. |
 | T2 | Tinkers' Construct | `tconstruct:smeltery/scorched/scorched_brick` | disable | Furnace route off for scorched bricks too. |
+| T3 | Mekanism | `btcf_techtree:mekanism/condensed_dragon_bone` | add | Dragon bone infused with diamond: the stock of the element blades. |
+| T3 | Mekanism | `btcf_techtree:mekanism/ember_charge` | add | Ember Charge: hellfire dust, lava and oxygen in the reaction chamber. |
+| T3 | Mekanism | `btcf_techtree:mekanism/ember_dragon_blade` | add | The Ember Bone Blade (owner: a new bone blade per element, optional for the End fight). |
 | T3 | Mekanism | `btcf_techtree:mekanism/energy_core_blueprint` | add | Blueprint: nether star, four BTW steel ingots, two redstone blocks and an eye of ender. Needs the Wither. |
 | T3 | Mekanism | `btcf_techtree:mekanism/gloom_lamp` | add | The Gloom Lamp (own block): powered light 15 that never burns out, with a gloom and hostile spawn ward. Needs Mekanism parts and the energy core blueprint era. |
+| T3 | Mekanism | `btcf_techtree:mekanism/rime_charge` | add | Rime Charge: snow blocks, water and hydrogen in the reaction chamber. |
+| T3 | Mekanism | `btcf_techtree:mekanism/rime_dragon_blade` | add | The Rime Bone Blade (owner: a new bone blade per element, optional for the End fight). |
+| T3 | Mekanism | `btcf_techtree:mekanism/spark_dragon_blade` | add | The Spark Bone Blade (owner: a new bone blade per element, optional for the End fight). |
+| T3 | Mekanism | `btcf_techtree:mekanism/storm_capacitor` | add | The Storm Capacitor (own block) stores Spark Charges from lightning strikes. |
 | T3 | Mekanism | `mekanism:metallurgic_infuser` | replace | Mekanism opens after the Wither: the first machine needs the energy core blueprint (nether star, steel, redstone blocks, eye of ender). |
 | T3 | Mekanism | `mekanism:processing/copper/clump/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain clump). |
 | T3 | Mekanism | `mekanism:processing/copper/shard/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain shard). |
@@ -293,11 +300,11 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T5 | Mekanism | `mekanism:control_circuit/ultimate` | replace | Ultimate circuits (Meka suit, QIO, antimatter) need dragon breath. |
 | T5 | Mekanism | `mekanism:tier_installer/ultimate` | replace | Ultimate tier needs dragon breath. |
 
-Advancements: 64
+Advancements: 67
 
 | Mod | Count |
 | --- | --- |
 | Create | 17 |
 | Tinkers' Construct | 16 |
-| Mekanism | 18 |
+| Mekanism | 21 |
 | Ice and Fire | 13 |
