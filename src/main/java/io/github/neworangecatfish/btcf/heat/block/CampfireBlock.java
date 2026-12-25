@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -32,16 +33,18 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class CampfireBlock extends BaseEntityBlock {
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 3);
+    /** Set once the fire has been lit: BTW draws a fresh campfire as wood and a used one as ash. */
+    public static final BooleanProperty BURNED = BooleanProperty.create("burned");
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 7, 16);
 
     public CampfireBlock(Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(LEVEL, 0));
+        registerDefaultState(stateDefinition.any().setValue(LEVEL, 0).setValue(BURNED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(LEVEL);
+        b.add(LEVEL, BURNED);
     }
 
     @Override

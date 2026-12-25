@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "btcf:block/nm_lucid_bloom"
+    },
+    "half=upper": {
+      "model": "btcf:block/nm_lucid_bloom_top"
+    }
+  }
+}
