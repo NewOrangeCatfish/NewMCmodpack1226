@@ -4,7 +4,7 @@ Tags: (ran) (read) (inferred) (unknown). Sources: `docs/REVIEW.md`, `docs/GAPS.m
 
 ## Read this first
 
-1. **Nobody has opened a real client yet.** All checks are JUnit (317 at the morning review, 8 more since) and headless GameTests (655 at the last report) on a flat test world, plus a few server-boot checks that stop at the EULA (we never accept it). Looks, sounds, feel, GUI layout, particles, and the create-world difficulty button are all unverified. (read: REVIEW, ran for the test counts)
+1. **Only parts have been seen in a real client.** The owner played two test builds (2026-12-19 and 2026-12-20); everything newer is checked only by JUnit and headless GameTests on a flat test world (counts in `docs/STATE.md`), plus a few server-boot checks that stop at the EULA (we never accept it). Looks, sounds, feel, GUI layout, particles, and the create-world difficulty button are all unverified. (read: REVIEW, ran for the test counts)
 2. **`done` means a headless test passed.** 330 feature rows are `needs-playtest`. (ran: audit count)
 3. **No release exists.** No jar is published anywhere. No Modrinth or CurseForge page. The repo is public (owner did it) but there is no release. (read)
 4. **No saves from BTW CE.** New worlds only.
@@ -41,6 +41,6 @@ JEI is compile-only: it is not on the dev runtime classpath because JEI 15.75 ne
 
 ## Licences you must check before you publish a pack
 
-- **M.E.A. has no licence** (no LICENSE file). Do not copy M.E.A. code or assets into a pack. Ask Pot_Tx (author) first. (read: `docs/NIGHTMARE.md`)
+- **M.E.A. permission is pending.** Its `fabric.mod.json` declares MIT, but there is no LICENSE file. The owner asked Pot_Tx (author) for permission (GitHub issue, 2026-12-25). No public release of the pack until they answer. (read: `CREDITS.md`)
 - Our MIT choice for our own code was picked by the coordinator after the owner said "every permission"; the owner reviews. Forge's licence has not been checked for a release. (read: REVIEW decision list)
 - 129 reused texture files carry MIT notices from other mods; the full list is `docs/assets-register.tsv`. Some BTW CE textures may be edits of Mojang textures; not checked. (read: CREDITS.md)

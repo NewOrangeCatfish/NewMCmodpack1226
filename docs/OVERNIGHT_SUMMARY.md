@@ -2,6 +2,8 @@
 
 Written 2026-12-20 04:30Z (06:30 local). Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
 
+> **Update 2026-12-25 (docs clean-up thread).** This summary is from 2026-12-20 and its facts are kept as written. Status changes since: more PRs merged into `dev` (to PR 266), the owner played test 2 and playtest 2 fixes are in, the repo is public, and the owner's 2026-12-25 finish order is running (see `docs/STATE.md`). Section 2 below has a **Status** tag on every question. Where a question is still open, the default written in it is what the work uses. Sections 3 and 4 are outdated where marked.
+
 **Short version:** PRs 199 to 247 are all merged into `dev` (ran, GitHub). No PR is open. `main` is untouched. Last full run on the merged tree: 482 JUnit and 859 GameTests passed (ran, Nightmare thread, at PR 247). Almost nothing from the night has been seen in a real client, so most of it needs your playtest.
 
 ## 1. Done (merged into dev)
@@ -33,29 +35,29 @@ Written 2026-12-20 04:30Z (06:30 local). Tags: (ran) tested, (read) read from a 
 
 ## 2. Needs your opinion
 
-1. **Zombie lunge** works in tests but the hop is small (0.2 sideways, 0.34 up). Default: keep. Say "bigger" and I make it bigger.
-2. **Kick damage and creeper leap numbers** are guesses, not from NM code. Default: keep until you feel them.
-3. **Fat indicator on the hunger bar:** not drawn, nobody knows what BTW shows. A screenshot from BTW would settle it. Default: leave.
-4. **Master of Time:** only its clock and timer block were copied, not the add-on. Default: leave.
-5. **Blood Bones** has no recipe or trade. Default: leave it as ritual-only for now, or tell me a recipe.
-6. **Create machines on a shaft cost no stress.** Default: free. They would need the hopper treatment to cost stress.
-7. **Horde Mode and NITE** have inferred parts (Horde numbers, NITE regen share and HUD stretch). Default: keep.
-8. **M.E.A. publishing:** MIT, but you wanted to ask the author before sharing the pack. Not done by me.
-9. **Dragon XP and advancements for the three trial dragons** are not built. Default: later.
-10. **Wiki:** `wiki.btwce.com` answered 403 earlier. The host is now on the allow list, retry may work.
+1. **Zombie lunge** works in tests but the hop is small (0.2 sideways, 0.34 up). Default: keep. Say "bigger" and I make it bigger. **Status: answered by playtest 2.** Lunge is now 0.8 horizontal (PR 254, `NightmareRules.LUNGE_HORIZONTAL`). (read)
+2. **Kick damage and creeper leap numbers** are guesses, not from NM code. Default: keep until you feel them. **Status: partly answered.** The creeper hop now uses the NM source numbers (8 ticks before the blast, 0.54 horizontal, 0.6 up; PR 254). Cow kick is 7 damage, still (inferred). Never seen in a client (unknown).
+3. **Fat indicator on the hunger bar:** not drawn, nobody knows what BTW shows. A screenshot from BTW would settle it. Default: leave. **Status: still open**, no screenshot in the repo. Stays on the question list.
+4. **Master of Time:** only its clock and timer block were copied, not the add-on. Default: leave. **Status: answered.** `/tick` world speed and the Hell event with Day of Reckoning were added (PR 259, CC BY 4.0, credited). (read)
+5. **Blood Bones** has no recipe or trade. Default: leave it as ritual-only for now, or tell me a recipe. **Status: still open**, default in force.
+6. **Create machines on a shaft cost no stress.** Default: free. They would need the hopper treatment to cost stress. **Status: still open**, default in force. Related balance since then: dynamos on one network count 75 percent each beyond the first (PR 257, 266), stress still taken in full.
+7. **Horde Mode and NITE** have inferred parts (Horde numbers, NITE regen share and HUD stretch). Default: keep. **Status: still open**, default in force.
+8. **M.E.A. publishing:** MIT, but you wanted to ask the author before sharing the pack. Not done by me. **Status: asked, waiting.** The owner posted the permission request to Pot_Tx as a GitHub issue on the M.E.A. repository (2026-12-25). No public release of the pack until the owner says Pot_Tx answered. M.E.A.'s source was read on 2026-12-19 after the owner's OK; its `fabric.mod.json` declares MIT, there is no LICENSE file.
+9. **Dragon XP and advancements for the three trial dragons** are not built. Default: later. **Status: still open**, `DragonXp` only covers the Ender Dragon (read, 2026-12-25).
+10. **Wiki:** `wiki.btwce.com` answered 403 earlier. The host is now on the allow list, retry may work. **Status: unchanged.** Host is allowed (and `forum.btwce.com`); no thread has retried yet (unknown).
 
 ## 3. Needs your review
 
 - **Open PRs: none.** Everything was merged into `dev` overnight (you allowed it).
-- **`dev` to `main` merge is yours.** Not done.
-- **CI:** GitHub showed red on many merged PRs (billing and flaky tests). I could not read the run list from here, so CI status of the last `dev` commit is (unknown). Local builds were green.
+- **`dev` to `main` merge.** Not done on 2026-12-20. **Outdated:** the owner approved one `dev` to `main` merge on 2026-12-25, once finish-order items 1 to 7 are green (`docs/DECISIONS.md` Decision 6).
+- **CI:** GitHub showed red on many merged PRs (billing and flaky tests). I could not read the run list from here, so CI status of the last `dev` commit is (unknown). Local builds were green. **Update 2026-12-25:** the repo is public, so Actions run again; the CI thread is making it run on `dev` and green.
 - **Merges with thin testing (read, thread reports):** PR 222 (Create round 2) had a build after the last dev merge but no second GameTest run. PR 224 merged while its CI build was still running. PR 209 and 219 passed one rerun of `asidewayssawhalvesthecube`.
 - **Unseen in a client (unknown):** every look and feel item below. The rows are `needs-playtest` or `wip` in `docs/features/*.tsv`.
 - Feature rows (ran, count): Nightmare 129 rows: 2 done, 4 needs-playtest, 102 wip, 20 missing, 1 skip. Blocks 513: 416 done, 22 needs-playtest. Items 230: 207 done, 15 needs-playtest.
 
 ## 4. Playtest list
 
-Newest zip in `/mnt/project-files/modpack/` is `btcf-playtest-0.0.1-9aec4443.zip` (built 22:56Z). **It does not have** the Bloodwither, NITE/Cancer/Horde, Glitch Creeper, part models, Create round 2 or slices after about 40. A new zip is needed first. Old zips `41a8d3f7` and `f6912296` are stale.
+**Outdated (2026-12-20):** later zips exist in `/mnt/project-files/modpack/` (the owner played test 2 on one of them) and a new one is built at the end of the 2026-12-25 finish order with a change list. As written then: newest zip was `btcf-playtest-0.0.1-9aec4443.zip` (built 22:56Z). **It does not have** the Bloodwither, NITE/Cancer/Horde, Glitch Creeper, part models, Create round 2 or slices after about 40. A new zip is needed first. Old zips `41a8d3f7` and `f6912296` are stale.
 
 Create, Tinkers and Mekanism are not in the zip: add those jars yourself (Create 6.0.8) for the Create list.
 
