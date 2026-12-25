@@ -534,7 +534,6 @@ nightmare minecraft:dead_tube_coral
 nightmare minecraft:dead_tube_coral_fan
 nightmare minecraft:dropper
 nightmare minecraft:farmland
-nightmare minecraft:fermented_spider_eye
 nightmare minecraft:filled_map
 nightmare minecraft:firework_star
 nightmare minecraft:flowering_azalea
@@ -1356,15 +1355,12 @@ plain minecraft:dead_horn_coral_fan
 plain minecraft:dead_tube_coral
 plain minecraft:dead_tube_coral_fan
 plain minecraft:dropper
-plain minecraft:end_crystal
 plain minecraft:farmland
-plain minecraft:fermented_spider_eye
 plain minecraft:filled_map
 plain minecraft:firework_star
 plain minecraft:flowering_azalea
 plain minecraft:flowering_azalea_leaves
 plain minecraft:frogspawn
-plain minecraft:ghast_tear
 plain minecraft:globe_banner_pattern
 plain minecraft:glow_lichen
 plain minecraft:gray_shulker_box
@@ -1654,3 +1650,6 @@ plain tconstruct:weathered_copper_platform
 plain tconstruct:wire_cast
 plain tconstruct:wire_red_sand_cast
 plain tconstruct:wire_sand_cast
+nightmare btcf:nm_under_grass
+nightmare btcf:nm_underrock
+nightmare btcf:nm_understone
