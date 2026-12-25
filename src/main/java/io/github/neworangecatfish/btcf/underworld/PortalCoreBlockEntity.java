@@ -46,6 +46,13 @@ public class PortalCoreBlockEntity extends BlockEntity {
 
     private static final ResourceLocation STEEL = new ResourceLocation("btcf", "soulforged_steel_block");
 
+    /** Marks the ritual's own mobs, so Nightmare's spawn swaps leave their kind alone and the ritual can count them. */
+    public static final String WAVE_TAG = "btcf:ritual_wave";
+
+    public static boolean isWaveMob(Entity entity) {
+        return entity.getPersistentData().getBoolean(WAVE_TAG);
+    }
+
     private State state = State.INVALID;
     private int ritualTicks;
     private int failedTicks;
@@ -199,6 +206,7 @@ public class PortalCoreBlockEntity extends BlockEntity {
             int y = Math.max(worldPosition.getY() + 1, level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z));
             Entity made = kinds[(waves + i) % kinds.length].create(level);
             if (made instanceof Mob mob) {
+                mob.getPersistentData().putBoolean(WAVE_TAG, true);
                 mob.moveTo(x + 0.5, y, z + 0.5, level.random.nextFloat() * 360.0F, 0.0F);
                 net.minecraftforge.event.ForgeEventFactory.onFinalizeSpawn(mob, level,
                         level.getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.EVENT, null, null);

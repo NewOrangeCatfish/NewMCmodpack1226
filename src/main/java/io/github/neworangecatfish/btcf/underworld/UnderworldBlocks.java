@@ -42,6 +42,38 @@ public final class UnderworldBlocks {
             () -> new Block(BlockBehaviour.Properties.of().strength(0.6F).sound(SoundType.GRASS)));
     public static final RegistryObject<Block> UNDER_DIRT = block("nm_under_dirt",
             () -> new Block(BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.GRAVEL)));
+    public static final RegistryObject<Block> FLOWER_GRASS = block("nm_flower_grass",
+            () -> new Block(BlockBehaviour.Properties.of().strength(0.6F).sound(SoundType.GRASS)));
+    public static final RegistryObject<Block> FLOWER_DIRT = block("nm_flower_dirt",
+            () -> new Block(BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.GRAVEL)));
+    public static final RegistryObject<Block> VOID_STONE = block("nm_void_stone", () -> new Block(rock(25.0F, 15.0F)));
+    public static final RegistryObject<Block> HELLSTONE = block("nm_hellstone", () -> new Block(rock(25.0F, 15.0F)));
+    public static final RegistryObject<Block> PLANT_MATTER = block("nm_plant_matter",
+            () -> new Block(BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD)));
+    public static final RegistryObject<Block> VOID_LOG = block("nm_void_log",
+            () -> new net.minecraft.world.level.block.RotatedPillarBlock(
+                    BlockBehaviour.Properties.of().strength(1000.0F, 600.0F).sound(SoundType.WOOD)));
+    public static final RegistryObject<Block> GOLD_LEAVES = block("nm_gold_leaves",
+            () -> new UnderworldPlants.UnderworldLeavesBlock(leaves()));
+    public static final RegistryObject<Block> SHADOW_LEAVES = block("nm_shadow_leaves",
+            () -> new UnderworldPlants.UnderworldLeavesBlock(leaves()));
+    public static final RegistryObject<Block> VOID_SHRUB = block("nm_void_shrub",
+            () -> new UnderworldPlants.VoidShrubBlock(plant()));
+    public static final RegistryObject<Block> BERRY_SHRUB = block("nm_berry_shrub",
+            () -> new UnderworldPlants.VoidShrubBlock(plant()) {
+                @Override
+                public void entityInside(BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
+                        net.minecraft.world.entity.Entity entity) {
+                }
+            });
+    public static final RegistryObject<Block> LUCID_BLOOM = block("nm_lucid_bloom",
+            () -> new UnderworldPlants.LucidBloomBlock(plant()));
+    public static final RegistryObject<Block> BLIGHT_FRUIT_BUSH = block("nm_blight_fruit_bush",
+            () -> new UnderworldPlants.BlightFruitBushBlock(plant()));
+    public static final RegistryObject<Item> BLIGHT_FRUIT = ITEMS.register("nm_blight_fruit",
+            () -> new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder()
+                    .nutrition(2).saturationMod(0.1F).build())));
+
     public static final RegistryObject<Block> PORTAL_CORE = block("nm_portal_core",
             () -> new PortalCoreBlock(BlockBehaviour.Properties.of().strength(4.0F, 120.0F).sound(SoundType.STONE)
                     .requiresCorrectToolForDrops().noOcclusion()));
@@ -55,6 +87,17 @@ public final class UnderworldBlocks {
 
     private static BlockBehaviour.Properties rock(float hardness, float resistance) {
         return BlockBehaviour.Properties.of().strength(hardness, resistance).sound(SoundType.STONE).requiresCorrectToolForDrops();
+    }
+
+    private static BlockBehaviour.Properties plant() {
+        return BlockBehaviour.Properties.of().noCollission().instabreak().noOcclusion().sound(SoundType.GRASS)
+                .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
+    }
+
+    private static BlockBehaviour.Properties leaves() {
+        return BlockBehaviour.Properties.of().strength(0.2F).sound(SoundType.GRASS).noOcclusion()
+                .isViewBlocking((state, level, pos) -> false).isSuffocating((state, level, pos) -> false)
+                .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
     }
 
     private static RegistryObject<Block> block(String name, java.util.function.Supplier<Block> make) {

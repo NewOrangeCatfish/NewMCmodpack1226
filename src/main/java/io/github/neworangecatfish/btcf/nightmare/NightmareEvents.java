@@ -433,7 +433,10 @@ public final class NightmareEvents {
             return;
         }
         boolean fireSkeleton = false;
-        if (NightmareState.witherSwapEnabled && mob.getType() == EntityType.SKELETON && e.getLevel() instanceof ServerLevel nether
+        // the Underworld ritual counts the mobs it spawned: they keep their kind (a swapped one would leave the count)
+        boolean swaps = NightmareState.witherSwapEnabled
+                && !io.github.neworangecatfish.btcf.underworld.PortalCoreBlockEntity.isWaveMob(mob);
+        if (swaps && mob.getType() == EntityType.SKELETON && e.getLevel() instanceof ServerLevel nether
                 && nether.dimension() == net.minecraft.world.level.Level.NETHER && NightmareState.bloodMoon()) {
             // the Blood Moon Skeleton of the Nether: 3 in 4 wither skeleton, 1 in 4 Fire Skeleton
             if (io.github.neworangecatfish.btcf.core.nightmare.MobScaling.bloodMoonNetherSkeletonIsFire(mob.getRandom().nextInt(4))) {
@@ -444,7 +447,7 @@ public final class NightmareEvents {
                 return;
             }
         }
-        if (NightmareState.witherSwapEnabled && mob.getType() == EntityType.SKELETON && e.getLevel() instanceof ServerLevel sl
+        if (swaps && mob.getType() == EntityType.SKELETON && e.getLevel() instanceof ServerLevel sl
                 && (NightmareMobs.shouldBeWitherSkeleton(mob.getRandom(), NightmareState.stage().progress(), NightmareState.bloodMoon())
                     || NightmareState.undergroundWitherEnabled && NightmareMobs.shouldBeUndergroundWither(mob.getRandom(), NightmareState.stage().progress(), mob.getY(),
                         sl.dimension() == net.minecraft.world.level.Level.OVERWORLD))) {
@@ -452,7 +455,7 @@ public final class NightmareEvents {
             NightmareMobs.replaceWithWitherSkeleton((net.minecraft.world.entity.monster.Skeleton) mob, sl);
             return;
         }
-        if (NightmareState.witherSwapEnabled && mob.getType() == EntityType.SPIDER && e.getLevel() instanceof ServerLevel sl
+        if (swaps && mob.getType() == EntityType.SPIDER && e.getLevel() instanceof ServerLevel sl
                 && SpiderRules.shouldBeJungleSpider(mob.getRandom(), NightmareState.stage().progress())) {
             e.setCanceled(true);
             SpiderRules.replaceWithJungleSpider((net.minecraft.world.entity.monster.Spider) mob, sl);

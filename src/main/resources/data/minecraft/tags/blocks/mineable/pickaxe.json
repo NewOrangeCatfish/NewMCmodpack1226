@@ -278,6 +278,8 @@
   "btcf:nm_underrock",
   "btcf:nm_understone",
   "btcf:nm_undercobble",
-  "btcf:nm_portal_core"
+  "btcf:nm_portal_core",
+  "btcf:nm_void_stone",
+  "btcf:nm_hellstone"
  ]
 }

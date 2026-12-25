@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "features": [
+      {
+        "chance": 0.75,
+        "feature": {
+          "feature": {
+            "type": "btcf:nm_giant_tulip",
+            "config": {}
+          },
+          "placement": []
+        }
+      }
+    ],
+    "default": {
+      "feature": {
+        "type": "btcf:nm_giant_bulb",
+        "config": {}
+      },
+      "placement": []
+    }
+  }
+}

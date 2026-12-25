@@ -537,3 +537,14 @@ src/main/resources/assets/btcf/textures/block/nm_under_dirt.png	MIT (Nightmare M
 src/main/resources/assets/btcf/textures/block/nm_portal_core_side.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/nmPortalCoreSide.png (Nightmare Mode, branch uw-dev)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/block/nm_portal_core_top.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/nmPortalCoreTop.png (Nightmare Mode, branch uw-dev)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/block/nm_portal_core_top_filled.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/nmPortalCoreTopFilled.png (Nightmare Mode, branch uw-dev)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/block/nm_flower_grass_top.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/nmFlowerGrassTop.png (Nightmare Mode, branch uw-dev)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/block/nm_void_stone.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/nmVoidStone.png (Nightmare Mode, branch uw-dev)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/block/nm_hellstone.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/hellfire.png (Nightmare Mode, branch uw-dev)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/block/nm_plant_matter.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/nmPlantMatter.png (Nightmare Mode, branch uw-dev)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/block/nm_blight_fruit_bush.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/nmBlightFruitBush.png (Nightmare Mode, branch uw-dev)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/block/nm_blight_fruit_bush_ripe.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/nmBlightFruitBush_ripe.png (Nightmare Mode, branch uw-dev)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/item/nm_blight_fruit.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmBlightFruit.png (Nightmare Mode, branch uw-dev)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/block/nm_flower_dirt.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; the original recolours Mojang art
+src/main/resources/assets/btcf/textures/block/nm_flower_grass_side.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; the original recolours Mojang art
+src/main/resources/assets/btcf/textures/block/nm_void_log.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; the original recolours Mojang art
+src/main/resources/assets/btcf/textures/block/nm_void_log_top.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; the original recolours Mojang art
