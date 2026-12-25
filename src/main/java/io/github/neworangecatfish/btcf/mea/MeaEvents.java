@@ -111,7 +111,7 @@ public final class MeaEvents {
     private static final String NO_SWAP = "btcf_mea_no_swap";
 
     /**
-     * A plain zombie that burns to death gets up as a skeleton with half its health, holding what the zombie held
+     * A plain zombie that burns to death gets up as a skeleton with half its health, with what the zombie held and wore
      * (ZombieEntityMixin.onKilledBySun). With Nightmare Mode on, its own sun rule runs instead.
      */
     @SubscribeEvent
@@ -135,7 +135,18 @@ public final class MeaEvents {
         skeleton.getPersistentData().putBoolean(NO_SWAP, true);
         level.addFreshEntity(skeleton);
         // set after the join handler, which would otherwise hand it a weapon of its own
-        skeleton.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, zombie.getMainHandItem().copy());
+        // everything the zombie wore or picked up goes along, with its chance to drop
+        for (net.minecraft.world.entity.EquipmentSlot slot : net.minecraft.world.entity.EquipmentSlot.values()) {
+            skeleton.setItemSlot(slot, zombie.getItemBySlot(slot).copy());
+            skeleton.setDropChance(slot, io.github.neworangecatfish.btcf.nightmare.SkeletonVariants.dropChance(zombie, slot));
+        }
+        if (zombie.hasCustomName()) {
+            skeleton.setCustomName(zombie.getCustomName());
+            skeleton.setCustomNameVisible(zombie.isCustomNameVisible());
+        }
+        if (zombie.isPersistenceRequired()) {
+            skeleton.setPersistenceRequired();
+        }
         skeleton.setHealth((float) Math.ceil(skeleton.getMaxHealth() / 2.0F));
         zombie.discard();
         return skeleton;

@@ -70,7 +70,9 @@
     "ServerChunkCacheFreezeMixin",
     "LevelTicksFreezeMixin",
     "LevelBlockEntitiesFreezeMixin",
-    "InventoryMenuMixin"
+    "InventoryMenuMixin",
+    "EndCrystalMixin",
+    "EnderDragonCrystalMixin"
   ],
   "client": [
     "PotionParticlesMixin",

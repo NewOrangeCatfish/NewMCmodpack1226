@@ -71,9 +71,13 @@ Never seen on a real client (needs playtest): potion particles, cobweb camera lo
 | id | status | why |
 |---|---|---|
 | nm013 | missing | built by the mob-rows thread (PR 279) |
-| nm114 | missing | question 1 |
+| nm114 | needs-playtest | built behind `mea.dried-crystals` (off by default); (ran) meaCrystals on CI. The dried texture is not copied from the add-on: a dried crystal smokes and shows the game's own beam to its charger. Seen on no real client |
 | nm116 | wip | the squid head crab view lock: head crabs only take animals in this mod, so it has no player to lock |
 | nm071, nm074 | | another thread's |
 
+## Bug hunt findings fixed (PR 287)
+- A burnt zombie that gets up as a skeleton (M.E.A.) now keeps armour, off hand, drop chances, name and persistence.
+- Switching Nightmare on while the server runs now sets food, potion and golden apple stacks and the mob cap at once.
+
 ## Question for the owner
-1. M.E.A. dried End crystals (nm114) would change your End fight. a) Skip. b) Add behind a config that is off by default. c) Add it on. Recommendation: b.
+1. M.E.A. dried End crystals (nm114) are built but switched off, because they change your End fight. a) Leave them off. b) Turn them on in the pack config (`[mea] dried-crystals = true` in `tools/modpack/btcf-server.toml`). Recommendation: a) until you have played the End fight once without them.
