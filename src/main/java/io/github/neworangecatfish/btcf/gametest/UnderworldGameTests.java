@@ -64,6 +64,17 @@ public class UnderworldGameTests {
         return player;
     }
 
+    /**
+     * Does a little of another world's chunk work. A test run never has time to spare between ticks, so the server would
+     * otherwise leave a far chunk half loaded for a long while.
+     */
+    private static void pump(ServerLevel level) {
+        for (int i = 0; i < 200 && level.getChunkSource().pollTask(); i++) {
+            // each call runs one queued task
+        }
+        java.util.concurrent.locks.LockSupport.parkNanos(2_000_000L);
+    }
+
     private static void clear(GameTestHelper h) {
         h.setBlock(CORE, Blocks.AIR);
         for (int[] o : RitualRules.steelOffsets()) {
@@ -221,6 +232,7 @@ public class UnderworldGameTests {
                     "on the new landing");
         }).thenWaitUntil(() -> {
             // the far chunk shows its entities once it is fully there, which can take a few ticks
+            pump(under);
             var twins = under.getEntitiesOfClass(RiftEntity.class, new AABB(rift.target()).inflate(8.0));
             h.assertTrue(twins.size() == 1 && twins.get(0).destination() == Level.OVERWORLD, "a twin leads back");
             twin[0] = twins.get(0);
@@ -455,6 +467,7 @@ public class UnderworldGameTests {
         boolean crossed = rift.cross(player);
         under.setChunkForced(far.getX() >> 4, far.getZ() >> 4, true);
         h.succeedWhen(() -> {
+            pump(under);
             h.assertTrue(under.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(far)), "the far end loads");
             int rifts = under.getEntitiesOfClass(RiftEntity.class, new AABB(far).inflate(8.0)).size();
             h.assertTrue(crossed, "the player crossed");
