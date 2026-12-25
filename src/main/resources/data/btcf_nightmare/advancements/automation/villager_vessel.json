@@ -19,7 +19,10 @@
     "unlock": {
       "trigger": "btcf:event",
       "conditions": {
-        "event": "nm_villager_vessel",
+        "event": "entity_eaten_by_block_dispenser",
+        "facts": {
+          "entity": "btcf:villager"
+        },
         "requires": [
           "btcf:automation/make_companion_cube"
         ]

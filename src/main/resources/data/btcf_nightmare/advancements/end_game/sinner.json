@@ -2,7 +2,7 @@
   "parent": "btcf:end_game/root",
   "display": {
     "icon": {
-      "item": "minecraft:ender_eye"
+      "item": "minecraft:skeleton_skull"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.end_game.sinner.title"

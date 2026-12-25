@@ -2,81 +2,30 @@
 
 109 advancements in namespace `btcf_nightmare`, hung under the BTW tab roots. Names and descriptions from Nightmare Mode 1.1.6 (MIT).
 
-- Fired by code now (8): `morning_second_day`, `kill_wandering_trader`, `hardmode`, `first_bloodmoon`, `mine_steel`, `wither_bloodmoon`, `first_eclipse`, `survive_hell`
-- Unlocked by an item or a kill now: 29
-- Waiting for a hook (72), event `nm_<id>`: the feature or the event is not ported yet.
+- Fired by code now (36): `morning_second_day`, `craft_oven_fast`, `kill_animal`, `gluttony`, `eat_raw_food`, `snowball_mob`, `snowball_mob_kill`, `kill_wither_strata_3`, `mine_lava_pillow`, `greed`, `iron_zombie`, `kill_wandering_trader`, `hardmode`, `first_bloodmoon`, `shadow_jump_scare`, `kill_terrence`, `equip_blood_armor`, `sloth`, `mine_steel`, `wither_bloodmoon`, `wrath`, `lust`, `pride`, `first_eclipse`, `nightmare_merchant`, `kill_eclipse_animal`, `ride_chicken`, `eclipse_cow_knockback`, `nightmare_merchant_level_2`, `eclipse_enderman`, `nightmare_merchant_level_3`, `nightmare_merchant_level_4`, `nightmare_merchant_level_5`, `beacon_all`, `sinner`, `survive_hell`
+- Unlocked by an item or a kill now: 52
+- Waiting for a hook (21), event `nm_<id>`: the feature or the event is not ported yet.
 
 | Id | Event |
 |---|---|
-| `craft_oven_fast` | `nm_craft_oven_fast` |
 | `hit_burning_skeleton` | `nm_hit_burning_skeleton` |
-| `kill_animal` | `nm_kill_animal` |
-| `gluttony` | `nm_gluttony` |
-| `craft_iron_needles` | `nm_craft_iron_needles` |
 | `make_sky_base` | `nm_make_sky_base` |
-| `eat_raw_food` | `nm_eat_raw_food` |
-| `snowball_mob` | `nm_snowball_mob` |
-| `snowball_mob_kill` | `nm_snowball_mob_kill` |
 | `kill_squid` | `nm_kill_squid` |
 | `cook_squid` | `nm_cook_squid` |
-| `kill_wither_strata_3` | `nm_kill_wither_strata_3` |
-| `mine_lava_pillow` | `nm_mine_lava_pillow` |
-| `greed` | `nm_greed` |
-| `iron_zombie` | `nm_iron_zombie` |
-| `craft_road` | `nm_craft_road` |
 | `craft_stone_ladder` | `nm_craft_stone_ladder` |
 | `get_fried_calamari` | `nm_get_fried_calamari` |
 | `craft_iron_ladder` | `nm_craft_iron_ladder` |
-| `shadow_jump_scare` | `nm_shadow_jump_scare` |
 | `blood_chest` | `nm_blood_chest` |
-| `kill_terrence` | `nm_kill_terrence` |
 | `sleep_nether` | `nm_sleep_nether` |
-| `equip_blood_armor` | `nm_equip_blood_armor` |
-| `envy` | `nm_envy` |
-| `sloth` | `nm_sloth` |
-| `craft_tnt` | `nm_craft_tnt` |
 | `craft_hellforge` | `nm_craft_hellforge` |
 | `craft_iron_rod` | `nm_craft_iron_rod` |
-| `craft_chain_armor` | `nm_craft_chain_armor` |
 | `alchemy_dust` | `nm_alchemy_dust` |
 | `ancient_sand` | `nm_ancient_sand` |
-| `craft_asphalt` | `nm_craft_asphalt` |
 | `craft_steel_locker` | `nm_craft_steel_locker` |
-| `wrath` | `nm_wrath` |
-| `lust` | `nm_lust` |
 | `dung_apple` | `nm_dung_apple` |
-| `villager_vessel` | `nm_villager_vessel` |
-| `pride` | `nm_pride` |
-| `nightmare_merchant` | `nm_nightmare_merchant` |
-| `kill_eclipse_animal` | `nm_kill_eclipse_animal` |
-| `ride_chicken` | `nm_ride_chicken` |
 | `eclipse_cow_milk` | `nm_eclipse_cow_milk` |
-| `eclipse_cow_knockback` | `nm_eclipse_cow_knockback` |
 | `magic_arrow` | `nm_magic_arrow` |
 | `eclipse_bow` | `nm_eclipse_bow` |
-| `nightmare_merchant_level_2` | `nm_nightmare_merchant_level_2` |
-| `eclipse_shadow_zombie` | `nm_eclipse_shadow_zombie` |
-| `eclipse_squid` | `nm_eclipse_squid` |
-| `eclipse_ghast` | `nm_eclipse_ghast` |
-| `eclipse_enderman` | `nm_eclipse_enderman` |
-| `eclipse_witch` | `nm_eclipse_witch` |
-| `nightmare_merchant_level_3` | `nm_nightmare_merchant_level_3` |
-| `nightmare_merchant_level_4` | `nm_nightmare_merchant_level_4` |
-| `kill_bloodwither` | `nm_kill_bloodwither` |
-| `nightmare_merchant_level_5` | `nm_nightmare_merchant_level_5` |
 | `high_damage_arrow` | `nm_high_damage_arrow` |
 | `high_pierce_arrow` | `nm_high_pierce_arrow` |
-| `beacon_hellfire` | `nm_beacon_hellfire` |
-| `beacon_diamond` | `nm_beacon_diamond` |
-| `beacon_dung` | `nm_beacon_dung` |
-| `beacon_emerald` | `nm_beacon_emerald` |
-| `beacon_glass` | `nm_beacon_glass` |
-| `beacon_glowstone` | `nm_beacon_glowstone` |
-| `beacon_gold` | `nm_beacon_gold` |
-| `beacon_iron` | `nm_beacon_iron` |
-| `beacon_lapis` | `nm_beacon_lapis` |
-| `beacon_ender_block` | `nm_beacon_ender_block` |
-| `beacon_spider` | `nm_beacon_spider` |
-| `beacon_all` | `nm_beacon_all` |
 | `rifle_rpg` | `nm_rifle_rpg` |
-| `sinner` | `nm_sinner` |

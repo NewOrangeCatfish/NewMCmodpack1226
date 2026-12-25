@@ -2,7 +2,7 @@
   "parent": "btcf:automation/crafted_beacon",
   "display": {
     "icon": {
-      "item": "minecraft:ender_eye"
+      "item": "btcf:ender_block"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.end_game.beacon_ender_block.title"
@@ -19,7 +19,13 @@
     "unlock": {
       "trigger": "btcf:event",
       "conditions": {
-        "event": "nm_beacon_ender_block",
+        "event": "beacon",
+        "facts": {
+          "effect": "btcf:ender_antenna",
+          "level": {
+            "min": 4
+          }
+        },
         "requires": [
           "btcf:automation/crafted_beacon"
         ]

@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/root",
   "display": {
     "icon": {
-      "item": "minecraft:iron_ingot"
+      "item": "btcf:bed"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.iron_age.sloth.title"

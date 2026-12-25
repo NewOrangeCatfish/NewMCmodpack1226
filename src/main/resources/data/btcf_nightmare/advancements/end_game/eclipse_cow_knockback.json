@@ -2,7 +2,7 @@
   "parent": "btcf_nightmare:end_game/eclipse_cow_milk",
   "display": {
     "icon": {
-      "item": "minecraft:ender_eye"
+      "item": "minecraft:leather"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.end_game.eclipse_cow_knockback.title"
