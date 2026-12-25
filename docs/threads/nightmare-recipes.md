@@ -18,10 +18,26 @@ Recipes are read by the server's `RecipeManager` while the datapacks load, befor
 - Machine recipes (btcf types) work the same way, because `BtcfRecipes.ordered` reads the manager on each lookup (read). The stoked crucible changes stay in `NightmareRecipes` (runtime check, no change needed).
 
 ## Row changes (nightmare.tsv is owned by the mob-rows thread; apply these there)
-- nm071: missing -> wip. Flint and Steel part built (ran, GameTests above). Not built: "comes after the crafting table" (meaning unclear in the changelog line, (unknown)) and "raw and cooked crops heal much less food" (no numbers, it is a food value change, not a recipe).
-- nm074: stays missing. The swap is ready, but the changelog line ("empty planter and potion recipes added; vine trap and carpet recipes restored") gives no ingredients and the NM source is not readable in this session (other repos off limits), so nothing was invented. Question for the owner list: allow reading the NM recipe list again, or give the four recipes.
+- nm071: superseded, see the next section.
+- nm074: superseded, see the next section.
 
 ## Notes
 - (ran) Maven Central returns 404 with a long retry-after for this sandbox's IP; builds here need a Gradle init script that points `mavenCentral` at `maven-central.storage-download.googleapis.com` (kept in `~/.gradle/init.d`, not in the repo; the host is covered by `*.googleapis.com`).
 - (ran) `tools/gen_nightmare_advancements.py --check` says the lang file is stale on dev already (key order only), not touched here.
 - (ran) Gate on this branch: `gradlew build` green (552 JUnit), `tools/run_gametests.sh` 923 of 923 on the second run. The first run failed one test, `aTurntableTurnsCornersAndTheFloorIsNeeded` (ClusterGameTests, counts dropped `stone_piece` items near the cell, no recipes involved); it passed on the rerun with no code change. That is a flaky test for the flaky-test thread (item 4), cause not investigated here (unknown).
+
+## Second pass: numbers from the add-on source (supersedes the two row notes above)
+Nightmare Mode CE (MIT) was read in a clone outside this repo: `util/NMInitializer.java`, `mixin/ItemMixin.java`, `mixin/BTWItemsMixin.java`. Nothing was copied.
+
+Built (ran, GameTests in `NightmareRecipeGameTests`):
+- Flint and steel: shaped, 3 iron nuggets + 2 flint (replaces the shapeless guess above); the stoked crucible melts it back to 2 nuggets.
+- Planter from 7 bricks; soil planter and soul sand planter back to an empty planter; potion or splash potion to glass bottle; vine trap from 3 vines in a row; 2 wool to 3 carpet (16 colours).
+- Crops while Nightmare is on: raw carrot and potato 1 point (BTW 3); cooked carrot, boiled potato, baked potato 3 points (BTW 6). The add-on sets hunger 1 (read); the x3 for cooked baked potato follows the BTW food table (inferred).
+
+Row changes for the owner of nightmare.tsv:
+- nm071: -> needs-playtest. Every number is built. The changelog's "comes after the crafting table" has no matching gate in the flint and steel code (read), nothing added for it.
+- nm074: -> needs-playtest. All four built.
+
+Not part of these rows: `addCraftingRecipes` in the add-on changes many more recipes (refined diamond armour and tools, gears, sails, hamper, chest, ender chest, sinew, sandwiches, book, mail, TNT, road, ladders). Whether each is covered by another row is not checked (unknown). The swap now makes adding them a one-file job.
+
+Test note: `nightmareSpiderHuntsAChicken` used template `empty` (3x3x3) with its chicken at (6,1,6), inside a neighbour test's blocks; adding tests moved the neighbour and it failed (ran). It now uses `arena`.
