@@ -27,13 +27,14 @@ import org.objectweb.asm.tree.MethodNode;
  * Checks every mixin of the mod against the class it changes, without starting the game. A wrong injector compiles, and a
  * client mixin is never applied by the headless server, so only a real client would notice: a gloom night mixin aimed at
  * {@code Level.getSkyDarken()} (int, no argument) instead of {@code ClientLevel.getSkyDarken(float)} stopped every client at
- * startup while all server tests passed. Class files are read as bytes, never loaded, so client classes are fine here.
+ * startup while all server tests passed. So did an {@code @ModifyArgs}, which Forge cannot run. Class files are read as bytes, never loaded, so client classes are fine here.
  */
 class MixinTargetGuardTest {
     private static final String ANNOTATIONS = "Lorg/spongepowered/asm/mixin/";
     private static final String INJECT = ANNOTATIONS + "injection/Inject;";
     private static final String REDIRECT = ANNOTATIONS + "injection/Redirect;";
     private static final String SHADOW = ANNOTATIONS + "Shadow;";
+    private static final String MODIFY_ARGS = ANNOTATIONS + "injection/ModifyArgs;";
     private static final String CI = "org/spongepowered/asm/mixin/injection/callback/CallbackInfo";
     private static final Map<Integer, String> BOXED = Map.of(Type.BOOLEAN, "java/lang/Boolean", Type.BYTE, "java/lang/Byte",
             Type.CHAR, "java/lang/Character", Type.SHORT, "java/lang/Short", Type.INT, "java/lang/Integer",
@@ -73,6 +74,10 @@ class MixinTargetGuardTest {
             if (handler.visibleAnnotations != null) all.addAll(handler.visibleAnnotations);
             if (handler.invisibleAnnotations != null) all.addAll(handler.invisibleAnnotations);
             for (AnnotationNode a : all) {
+                if (a.desc.equals(MODIFY_ARGS)) {
+                    // the Args class Mixin generates cannot be loaded under Forge: NoClassDefFoundError when the target runs
+                    bad.add(name + "." + handler.name + ": @ModifyArgs does not work on Forge, use @ModifyArg");
+                }
                 if (a.desc.equals(SHADOW)) {
                     if (target.methods.stream().noneMatch(m -> m.name.equals(handler.name) && m.desc.equals(handler.desc))) {
                         bad.add(name + ": no method " + handler.name + handler.desc + " in " + target.name);
