@@ -356,7 +356,7 @@ nightmare	nm009	done	zombieAndSkeletonScaleWithTheStage,creeperSpiderPigmanScale
 nightmare	nm010	done	aMobWithAToolReachesFurther,swordsReachFurther	
 nightmare	nm011	done	experienceGrowsAndEnchantingGetsCheaper,monstersGiveMoreXpWithTheStage	
 nightmare	nm012	done	damageSourcesDrainTheHungerBarAsInTheSource,sawIgnoresArmourOnlyWhileNightmareIsOn	
-nightmare	nm013	wip		three of the random events are built and tested; Tree Harvest (leaves tick faster every 50th day) is not ported
+nightmare	nm013	wip		Slime Rain, Jelly Slimes, Great Harvest and Spider Rain are tested; Tree Harvest has nothing to port; only the green rain look during Slime Rain is missing
 nightmare	nm014	done	theCrimsonBottleWaitsForEveryOnlinePlayer	
 nightmare	nm015	done	bloodMoonMobsGiveMoreExperience,bloodMoonSpawnsInTorchlightAndOnGlass,bloodMoonClearsMonstersNobodyIsNear,bloodMoonBringsRain,bloodMoonZombieBreaksStoneFast	
 nightmare	nm016	needs-playtest		After the Nether, drink a Crimson Bottle: the screen tints red on the Blood Moon and the next-moon helper shows.
@@ -406,7 +406,7 @@ nightmare	nm061	done	aNightmareMooshroomCannotBeMilked,nightmareGivesMooshroomsT
 nightmare	nm062	done	aNetherSpawnerSurvivesAnExplosion	
 nightmare	nm063	done	villagersFollowARefinedDiamondAndTakeItAsAGift	
 nightmare	nm064	done	bandageHealsAndCrimsonBottleMovesTheClock	
-nightmare	nm065	wip	needlesLoseOneUseAndBreakOnTheLast,needlesKnitWoolAndWeaveWicker	needles work (tested); the librarian trade for them and melting them in the crucible are not ported
+nightmare	nm065	done	needlesLoseOneUseAndBreakOnTheLast,needlesKnitWoolAndWeaveWicker,needlesMeltAndTheLibrarianBuysThem	
 nightmare	nm066	done	roadAsphaltAndLayerRecipesWork,roadFallsLikeGravelAndWalksFaster,asphaltLayerBreaksWithoutSupport	Lay Road and Asphalt and look at both, then walk on them.
 nightmare	nm067	done	bloodToolsAndArmourWork,bloodOrbCountsFollowTheSource,witherSkeletonsAndGhastsGiveBloodOrbs	
 nightmare	nm068	done	bloodAndDiamondBlocksAreBeaconBases	
@@ -418,14 +418,14 @@ nightmare	nm073	done	nightmareVesselHolds100000AndEjectsBigOrbs,nightmareHoppers
 nightmare	nm074	done	nightmareAddsPlanterBottleVineTrapAndCarpetRecipes	
 nightmare	nm075	done	arrowsCannotBeCopiedWithInfinityOrMelting	
 nightmare	nm076	done	allNightmareAchievementsLoadWithRealTriggers,everyNightmareAchievementEventIsSentByTheCode,hookedAchievementsExistAndUnlock,skeletonArrowsSometimesBurn,nightmareAdvancementsLoadWithRealParentsAndItems	Open the advancements screen and page through the Nightmare achievements in all five tabs.
-nightmare	nm077	wip	eclipseTurnsALibrarianIntoAMerchantThatHitsBack,fastVillagersRestockFourTimesADay	Merchant levels 1 to 4 and fast restocking are tested; the special 5th level trades are not ported
+nightmare	nm077	needs-playtest	eclipseTurnsALibrarianIntoAMerchantThatHitsBack,fastVillagersRestockFourTimesADay,merchantHasTheLevelFiveTrades	trade with a level 5 Merchant; ender pearls come 16 at a time and the blocks with no 1.20 item are left out
 nightmare	nm078	done	moreVariantsGatesNitroAndGelSpawns	
 nightmare	nm079	done	evolvedMobsAllowVariantsAtStageZero	
 nightmare	nm080	done	buffedSquidsAlwaysSwim,squidHealthFollowsTheStage	
 nightmare	nm081	done	niteSizesFoodAndHealthFromTheLevel,niteExhaustionIsPaidInProportionToThePool,niteMakesRawFoodSafe,niteMobsGrowWithWorldTime	With NITE on, look at the hunger and health bars.
 nightmare	nm082	done	darkStormyNightKeepsAThunderstormUp,theSkyStaysDryEarlyInANightmareWorldWithoutCheats,bricksDryUnderAStormAndDuringAnEclipse,cropsGrowInTheDarkUnderAStormAndInRealTime,aNewNightmareWorldStartsAtNightWhenTheServerStarts	With Dark Stormy Night on: it pours, and you hear no thunder.
 nightmare	nm083	done	noSkybasesLetsHangingWoodFall	
-nightmare	nm084	wip	cancerCraftsDamagedToolsAndAllowsMoreVariants,cancerShufflesTheHotbarWithoutLosingItems,cancerCreeperJumpsOntoAPlayerWhoLooksAway,cancerWitherLeavesWhenItHasNoTarget,cancerBreakExplosionDestroysBlocks	the tested parts work; its world generation changes and a few smaller effects are not ported
+nightmare	nm084	wip	cancerCraftsDamagedToolsAndAllowsMoreVariants,cancerShufflesTheHotbarWithoutLosingItems,cancerCreeperJumpsOntoAPlayerWhoLooksAway,cancerWitherLeavesWhenItHasNoTarget,cancerBreakExplosionDestroysBlocks,cancerWitherThinksOnlyWithAPlayerClose,cancerOceansHoldSomeLava,bottleOfTimeAndStew	the tested parts work; the corrupted terrain noise, the main menu logo and the world select buttons are not ported
 nightmare	nm085	done	realTimeShortensTheCountdownAndStartsTheStages,realTimeSlowsTheClock,cropsGrowInTheDarkUnderAStormAndInRealTime	
 nightmare	nm086	done	totalEclipseCoversEveryDay	
 nightmare	nm087	done	bloodmareMakesAnOrdinaryNightABloodMoon	
