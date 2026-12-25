@@ -29,6 +29,7 @@ Set up in the cooking thread (round 3). Evidence tags: (ran) measured, (read) re
 - `FallingBlockEntityMixin` (`tick` HEAD and TAIL): a falling block crushes small flowers in its way; a landed vanilla melon runs the gourd landing rule (`farm/GourdBlock.landed`).
 - `LavaFluidMixin` (`LavaFluid.randomTick` HEAD): lava lights unlit torches next to it (`torch/TorchPairs`).
 
+- `DesertPyramidTableMixin` (tail of `DesertPyramidPiece.postProcess`): BTW's enchanting table on the desert temple floor.
 - `FortressSoulforgeMixin` (tail of `NetherFortressPieces.CastleEntrance.postProcess`): BTW's dormant soulforge beside the fortress lava well.
 - `ThrownEggMixin` (redirect of the hatch roll in `ThrownEgg.onHit`): an egg that hatches nothing leaves a BTW raw egg.
 
