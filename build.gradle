@@ -21,6 +21,14 @@ println "Java: ${providers.systemProperty('java.version').get()}, " +
         "JVM: ${providers.systemProperty('java.vm.version').get()} (${providers.systemProperty('java.vendor').get()}), " +
         "Arch: ${providers.systemProperty('os.arch').get()}"
 
+// Optional real-mod runs (docs/threads/real-mods.md): `-PrealMods=tinkers,create,mekanism,iaf` (or `all`) puts those mods on the dev runtime
+// classpath of runGameTestServer and the other run configs. Off by default, so the normal build and tests never see them. `-PwithIaf` is the old
+// spelling of `-PrealMods=iaf`. tools/run_gametests.sh sets this up (it finds the srg-mcp file for -PsrgMcp). Jars are downloaded from the Modrinth maven
+// into the Gradle cache and are never committed.
+def realMods = ((project.findProperty('realMods') ?: '') as String).split(',').collect { it.trim().toLowerCase() }.findAll { it }.toSet()
+if (project.hasProperty('withIaf')) realMods.add('iaf')
+if (realMods.contains('all')) realMods.addAll(['tinkers', 'create', 'mekanism', 'iaf'])
+
 minecraft {
     // Declare which mappings to use
     mappings channel: mapping_channel, version: minecraft_version
@@ -40,8 +48,8 @@ minecraft {
             // Mixin config for the dev runs. In the built jar the manifest attribute MixinConfigs does the same (see jar task).
             args "-mixin.config=${mod_id}.mixins.json"
 
-            // With -PwithIaf: Ice and Fire's mixin refmaps name SRG methods; tell Mixin to remap them to the dev names.
-            if (project.hasProperty('withIaf') && project.hasProperty('srgMcp')) {
+            // With a real mod on the runtime classpath (-PrealMods, see below): their mixin refmaps name SRG methods; tell Mixin to remap them to the dev names.
+            if (realMods.size() > 0 && project.hasProperty('srgMcp')) {
                 systemProperty 'mixin.env.remapRefMap', 'true'
                 systemProperty 'mixin.env.refMapRemappingFile', project.property('srgMcp')
             }
@@ -69,6 +77,9 @@ minecraft {
 }
 
 repositories {
+    // LWJGL natives: in the cloud workspace Maven Central answers the pom but 404s lwjgl-*-natives-linux.jar, and Gradle then does not ask
+    // another repo, so the dev runtime classpath failed to resolve (ran 2026-12-25). Mojang's library server has the same files.
+    maven { name = 'MojangLibsLwjgl'; url = 'https://libraries.minecraft.net/'; content { includeGroup 'org.lwjgl' } }
     mavenCentral()
     minecraft.mavenizer(it)
     maven fg.forgeMaven
@@ -84,6 +95,12 @@ repositories {
         forRepository { maven { name = 'ModMaven'; url = 'https://modmaven.dev' } }
         filter { includeGroup 'com.simibubi.create' }
     }
+}
+
+// Real Create run (-PrealMods=create): Create's own jar-in-jar libraries are SRG named like the jar itself, so they need renaming too. They sit
+// in build/createlibs (extractCreateLibs) and are fed to the renamer through this flat directory.
+repositories {
+    flatDir { name = 'createLibsFlat'; dirs layout.buildDirectory.dir('createlibs') }
 }
 
 configurations {
@@ -112,23 +129,69 @@ dependencies {
     // Tinkers' Construct and Mantle (owner tech tree, docs/TINKERS_JAVA.md): compileOnly, never bundled, never on the dev runtime
     // classpath. Every class that names them lives in package btcf.tinkers and loads only behind ModList.isLoaded("tconstruct").
     // modmaven.dev has no 1.20.1 build of Tinkers, so they come from the Modrinth maven (rxIIYO6c = Tinkers 3.12.1.231, Cg6Uc79H = Mantle 1.11.128).
-    compileOnly renamer.dependency('maven.modrinth:Cg6Uc79H:1.11.128')
-    compileOnly renamer.dependency('maven.modrinth:rxIIYO6c:3.12.1.231')
+    // One renamer.dependency call per jar: the same notation twice makes two rename tasks with one output file (compileJava then fails the implicit-dependency check).
+    def mantleJar = renamer.dependency('maven.modrinth:Cg6Uc79H:1.11.128')
+    def tinkersJar = renamer.dependency('maven.modrinth:rxIIYO6c:3.12.1.231')
+    compileOnly mantleJar
+    compileOnly tinkersJar
     // Create 6.0.x for 1.20.1, compile only: btcf.create.* is the only code that touches it and loads only behind ModList.isLoaded.
     createRaw 'maven.modrinth:create:8amzvn9x@jar'
-    compileOnly fileTree(layout.buildDirectory.dir('createlibs')) { include '*.jar'; builtBy tasks.named('extractCreateLibs') }
-    compileOnly renamer.dependency('maven.modrinth:create:8amzvn9x')
+    compileOnly fileTree(layout.buildDirectory.dir('createlibs')) { include '*.jar'; exclude '*-renamed.jar'; builtBy tasks.named('extractCreateLibs') }
+    def createJar = renamer.dependency('maven.modrinth:create:8amzvn9x')
+    compileOnly createJar
     // Optional runtime test with Ice and Fire CE (docs/END_FIGHT.md): `GRADLE_EXTRA="-PwithIaf -PsrgMcp=<srg-mcp.srg>" tools/run_gametests.sh`.
     // Off by default, so the normal build and tests never see it. The jars are SRG-named (their mixins say m_129940_), so they go
     // through the renamer, and Mixin remaps their refmaps with the srg-mcp file (run config below).
     // 1.20.1 Forge versions on the Modrinth maven: iceandfire-ce 1.2.7 (er2PNtdp), uranus 2.2.6-bugfix.2 (py0cld87),
     // jupiter 2.3.7 (m0j5CMqc), cloth-config 11.1.165 (XDxq18VI), architectury 9.2.14 (1MKTLiiG, also nested in uranus).
-    if (project.hasProperty('withIaf')) {
+    if (realMods.contains('iaf')) {
         runtimeOnly renamer.dependency('maven.modrinth:iceandfire-ce:er2PNtdp')
         runtimeOnly renamer.dependency('maven.modrinth:uranus:py0cld87')
         runtimeOnly renamer.dependency('maven.modrinth:jupiter:m0j5CMqc')
         runtimeOnly renamer.dependency('maven.modrinth:cloth-config:XDxq18VI')
         runtimeOnly renamer.dependency('maven.modrinth:architectury-api:1MKTLiiG')
+    }
+    // Tinkers' Construct 3.12.1.231 + Mantle 1.11.128 (no Mixins, so they load once renamed).
+    if (realMods.contains('tinkers')) {
+        runtimeOnly mantleJar
+        runtimeOnly tinkersJar
+    }
+    // Mekanism 10.4.16.80 (Modrinth uxe1WQp4), core module only (Generators, Tools, Additions are not in the pack).
+    if (realMods.contains('mekanism')) {
+        runtimeOnly renamer.dependency('maven.modrinth:mekanism:uxe1WQp4')
+    }
+    // Create 6.0.8 (Modrinth 8amzvn9x, the version the pack uses).
+    if (realMods.contains('create')) {
+        // The renamed Create jar still carries its own jar-in-jar copies of the libraries (SRG named). Forge would load those next to the renamed ones
+        // and refuse to start (two modules export one package), so the jarjar folder is cut out and the four libraries are renamed and added as plain jars.
+        configurations.create('createRenamedOnly') { canBeConsumed = false; canBeResolved = true }
+        dependencies.add('createRenamedOnly', createJar)
+        def stripTask = tasks.register('stripCreateJarJar') {
+            def outFile = layout.buildDirectory.file('realmods/create-6.0.8-nojarjar.jar')
+            def cfg = configurations.named('createRenamedOnly')
+            inputs.files(cfg)
+            outputs.file(outFile)
+            doLast {
+                def target = outFile.get().asFile
+                target.parentFile.mkdirs()
+                def zin = new java.util.zip.ZipFile(cfg.get().singleFile)
+                def zout = new java.util.zip.ZipOutputStream(new FileOutputStream(target))
+                try {
+                    zin.entries().each { e ->
+                        if (e.name.startsWith('META-INF/jarjar')) return
+                        zout.putNextEntry(new java.util.zip.ZipEntry(e.name))
+                        if (!e.isDirectory()) zin.getInputStream(e).withCloseable { zout << it }
+                        zout.closeEntry()
+                    }
+                } finally { zout.close(); zin.close() }
+            }
+        }
+        runtimeOnly files(layout.buildDirectory.file('realmods/create-6.0.8-nojarjar.jar')) { builtBy stripTask }
+        // Create's libraries (Flywheel, Ponder, Registrate, MixinExtras) renamed to dev names; without this Registrate dies with NoSuchFieldError f_256750_.
+        ['createlibs:Registrate-MC1.20:1.3.3', 'createlibs:Ponder-Forge-1.20.1:1.0.91', 'createlibs:flywheel-forge-1.20.1:1.0.5', 'createlibs:mixinextras-forge:0.4.1'].each {
+            runtimeOnly renamer.dependency(it)
+        }
+        tasks.matching { it.name.startsWith('_rename_dep_') }.configureEach { dependsOn tasks.named('extractCreateLibs') }
     }
     // Mixin annotation processor: writes btcf.refmap.json (Mojang names to SRG names) so method-target mixins work in the built jar
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'

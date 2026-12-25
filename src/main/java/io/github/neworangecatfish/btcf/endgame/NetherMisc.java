@@ -14,7 +14,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -77,7 +76,7 @@ public final class NetherMisc {
 
     public static float netherrackSpeed(float speed, ItemStack tool, BlockState state) {
         if (!state.is(Blocks.NETHERRACK) && !state.is(BtcfBlocks.get("falling_netherrack"))) return speed;
-        if (!(tool.getItem() instanceof PickaxeItem pick) || pick.getTier().getLevel() >= NETHERRACK_PICK_LEVEL) return speed;
+        if (!io.github.neworangecatfish.btcf.item.ToolKinds.isPickaxe(tool) || io.github.neworangecatfish.btcf.item.ToolKinds.level(tool) >= NETHERRACK_PICK_LEVEL) return speed;
         float toolSpeed = tool.getDestroySpeed(state);
         return toolSpeed > 1.0F ? speed / toolSpeed : speed;
     }

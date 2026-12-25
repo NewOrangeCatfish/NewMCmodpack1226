@@ -246,7 +246,7 @@ public class FamilyRowGameTests {
     private static MechanicalHopperBlockEntity soulHopper(GameTestHelper h, BlockPos pos) {
         MachineTestSupport.clean(h);
         h.setBlock(pos, MachineRegistry.HOPPER.get());
-        MechanicalHopperBlockEntity be = (MechanicalHopperBlockEntity) h.getBlockEntity(pos);
+        MechanicalHopperBlockEntity be = io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost.unwrap(h.getBlockEntity(pos), MechanicalHopperBlockEntity.class);
         be.setItem(MechanicalHopperBlockEntity.FILTER_SLOT, new ItemStack(Items.SOUL_SAND));
         return be;
     }

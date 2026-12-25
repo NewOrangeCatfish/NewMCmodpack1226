@@ -212,4 +212,11 @@ public final class TinkersChecks {
         return bad;
     }
 
+
+    /** A real three part Tinkers tool ({@code head}, then wood for the other two parts), stats filled in. */
+    public static ItemStack tool(String toolId, String head) {
+        var item = (IModifiable) net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(toolId));
+        IMaterial wood = MaterialRegistry.getMaterial(new MaterialId("tconstruct:wood"));
+        return ToolBuildHandler.buildItemFromMaterials(item, MaterialNBT.of(MaterialRegistry.getMaterial(new MaterialId(head)), wood, wood));
+    }
 }
