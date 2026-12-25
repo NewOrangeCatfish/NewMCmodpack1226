@@ -58,6 +58,14 @@ public final class ClassicTitle {
         }
     }
 
+    /** One log line per title screen: tools/client_shots/boot_check.py waits for it to know the client started. */
+    @SubscribeEvent
+    public static void onTitleReady(ScreenEvent.Init.Post event) {
+        if (event.getScreen() instanceof TitleScreen) {
+            LOG.info("btcf: title screen reached");
+        }
+    }
+
     /** Sets Ice and Fire's {@code customMainMenu} entry to false. Safe to call without that mod; failures are logged once. */
     static void switchOffIceAndFireMenu() {
         if (!ModList.get().isLoaded(IAF_MOD)) {
