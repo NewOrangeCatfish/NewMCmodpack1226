@@ -43,7 +43,7 @@ import net.minecraftforge.fml.common.Mod;
  * folder to the source set. It reads one command per line from the file in the BTCF_SHOTS environment variable (appended
  * while the game runs), runs them in order and prints "SHOTS done <line>" to the log.
  * Commands: title | world <name> <flat|normal> <seed> | cmd <command without slash> | wait <ticks> | shot <name> |
- * inventory | advancements | pause | close | hud <on|off> | food <points> <saturation> | look <yaw> <pitch> | slot <0-8> | use | openat <x> <y> <z> [face] | useitem | camera <CameraType> | key <mapping> | netherreached | leave | worlds | open <world> | quit
+ * inventory | advancements | pause | close | hud <on|off> | food <points> <saturation> | hold <mapping> <on|off> | pos <label> | bodyturn <degrees>|off | fov <30-110> | look <yaw> <pitch> | slot <0-8> | use | openat <x> <y> <z> [face] | useitem | camera <CameraType> | key <mapping> | netherreached | leave | worlds | open <world> | quit
  */
 @Mod.EventBusSubscriber(modid = "btcf", bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class ClientShots {
@@ -52,11 +52,20 @@ public final class ClientShots {
     private static final String FILE = System.getenv("BTCF_SHOTS");
     private static int next;
     private static int wait;
+    private static Float turn;
 
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent e) {
         if (FILE == null || e.phase != TickEvent.Phase.END) {
             return;
+        }
+        var self = Minecraft.getInstance().player;
+        if (turn != null && self != null) {
+            float yaw = self.getYRot() + turn;
+            self.yBodyRot = yaw;
+            self.yBodyRotO = yaw;
+            self.yHeadRot = yaw;
+            self.yHeadRotO = yaw;
         }
         if (wait > 0) {
             wait--;
@@ -202,6 +211,20 @@ public final class ClientShots {
                     data.hunger.setFood(Integer.parseInt(a[0]));
                     data.hunger.setSaturation(Float.parseFloat(a[1]));
                 });
+            }
+            case "hold" -> { // hold <mapping> <on|off>: keeps a movement key down
+                String[] a = arg.split(" ");
+                for (KeyMapping k : mc.options.keyMappings) {
+                    if (k.getName().equals(a[0])) {
+                        k.setDown(a[1].equals("on"));
+                    }
+                }
+            }
+            case "pos" -> System.out.println("SHOTS pos " + arg + " " + mc.player.getX() + " " + mc.player.getY() + " " + mc.player.getZ());
+            case "bodyturn" -> turn = arg.equals("off") ? null : Float.parseFloat(arg); // keeps the body turned this far from the camera
+            case "fov" -> {
+                mc.options.fovEffectScale().set(0.0);
+                mc.options.fov().set(Integer.parseInt(arg));
             }
             case "netherreached" -> { // the world as if a Nether portal had been lit (hardmode)
                 var server = mc.getSingleplayerServer();

@@ -1,22 +1,29 @@
-# Body fat on the hunger bar
+# Body fat, the fat levels and the hunger bar
 
-The hunger bar now draws body fat as BTW CE does: a white outline round the drumsticks.
+Read: BTW CE 3.1.1 `BTWPlayerStatuses`, `PlayerEntity` and `InGameHud` patches, `PlayerModel`, `PlayerArmorModel`.
 
-Rule (read: BTW CE 3.1.1 `InGameHud.drawFoodOverlay`, from the client patch): fat is the saturation (0 to 20), 2 points a drumstick in 8 steps,
-`steps = (int) ((saturation + 0.124) * 4)`, rightmost drumstick first, a part drumstick is outlined from its right edge (rest + 1 pixel columns),
-nothing while the Hunger effect (food poisoning) is on.
+## Fat levels
+| Level | Fat (saturation) | Walk, swim, climb, air, mine, attack, bow | Also |
+| --- | --- | --- | --- |
+| Plump | over 12 | 100% | no sprint |
+| Chubby | over 14 | 75% | no sprint |
+| Fat | over 16 | 50% | no sprint |
+| Obese | over 18 | 25% | no sprint, jump, swim up or climbing; hurt sound on each step |
 
-- Picture: the game's own white outlined food sprite (`icons.png` at 25,27), the one BTW uses. Taken from the player's resources; no image added.
-- Code: `core/hud/FatBar` (rule), `client/FatBarHud` (drawn after the vanilla food bar).
-- Sync: vanilla re-sends saturation only with a food or health change, and clients guess it when eating, so the server sends the steps in
-  `StatusSync` (network protocol 5).
+The thresholds are BTW's for gap 1; other difficulty modes move them. Names, thresholds, multipliers, torso and armor scale already matched.
+Added now (they apply to every status with the same flags, so also to hunger, health and gloom): swimming, ladder and air speed
+(`StatusClimbMixin`, `PlayerStatusMixin`, `PlayerRules` client tick), no swim up (`client/StatusInput`), no climbing, hurt footsteps.
+
+## Hunger bar
+Drawn by `client/HungerBarHud` in place of the vanilla one (`ForgeGuiFoodMixin`, so Forge's overlay events still fire): food in 60 steps,
+fat as a white outline (2 points a drumstick in 8 steps), no outline under food poisoning, jitter while there is a hunger status. Only the
+game's own icon sheet is used. `StatusSync` carries food (0 to 60) and fat steps (network protocol 6).
 
 ## Checks
-- (ran) build with 630 unit tests, 1272 GameTests, the four `--check` tools, `boot_check.py`.
-- (ran) real dev client: 3 outlined drumsticks after `/effect give @s saturation 1 5` with food full, a part outline with status words
-  "Peckish" and "Fat", outline gone under food poisoning and after death and respawn. Test command added to the screenshot driver:
-  `food <points> <saturation>`.
-- (unknown) with other HUD mods that redraw the food bar.
+- (ran) build with unit tests, GameTests, the four `--check` tools, `boot_check.py`.
+- (ran) real dev client, each level: walk, jump-walk, ladder and swim distances measured, swim up, pictures of bar, body and armor.
+- Fixed a random failure in `snowMeltsOneLayerAtATimeInLight` (a random tick could melt a layer before the test did).
+- (unknown) the footstep sound by ear; other HUD mods that redraw the food bar.
 
 ## Not done
-BTW draws food itself in finer steps (60 points, part drumsticks); ours still shows vanilla half drumsticks.
+BTW also twitches the bar just after you spend effort; ours does not.

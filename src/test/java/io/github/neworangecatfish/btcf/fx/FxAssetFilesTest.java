@@ -34,7 +34,7 @@ class FxAssetFilesTest {
                 files++;
             }
         }
-        assertEquals(92, files, "92 sounds, BTW CE files or the vanilla sound it copied");
+        assertEquals(93, files, "93 sounds, BTW CE files or the vanilla sound it copied");
     }
 
     @Test

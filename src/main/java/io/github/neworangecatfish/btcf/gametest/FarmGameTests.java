@@ -598,8 +598,10 @@ public class FarmGameTests {
         h.runAfterDelay(5, () -> {
             var level = h.getLevel();
             var abs = h.absolutePos(at);
+            // a random tick may have melted a layer already, so count from what is there now
+            int layers = level.getBlockState(abs).getValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS);
             if (!io.github.neworangecatfish.btcf.snow.SnowRework.reworkTick(level, abs, level.getBlockState(abs))) h.fail("melt should handle the tick");
-            h.assertBlockState(at, st -> st.getValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS) == 2, () -> "3 layers melt to 2");
+            h.assertBlockState(at, st -> st.getValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS) == layers - 1, () -> "one layer melts from " + layers);
             h.succeed();
         });
     }
