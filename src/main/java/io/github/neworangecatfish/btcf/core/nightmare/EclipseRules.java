@@ -11,6 +11,7 @@ public final class EclipseRules {
 
     public static final double ZOMBIE_HEALTH = 20.0;
     public static final double PIGMAN_HEALTH = 10.0;
+    public static final double BLAZE_HEALTH = 10.0;
     public static final double SKELETON_HEALTH = 15.0;
     public static final double SPIDER_HEALTH = 20.0;
     public static final double CREEPER_HEALTH = 20.0;

@@ -7,6 +7,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.player.PlayerSetSpawnEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -18,13 +19,25 @@ import net.minecraftforge.fml.common.Mod;
 public final class BedRules {
     private BedRules() {}
 
+    /** Nightmare Mode: one can sleep in a bed in the Nether and the End (NetherBedMixin, NetherSleepMixin). */
+    public static boolean nightmareBed(Level level) {
+        return (level.dimension() == Level.NETHER || level.dimension() == Level.END) && NightmareState.enabled();
+    }
+
     /** True when a bed must refuse here: the dimension does not let beds work. */
     public static boolean refuses(Level level) {
-        // Nightmare Mode: beds work in the Nether (NetherBedMixin, NetherSleepMixin)
-        if (level.dimension() == Level.NETHER && NightmareState.enabled()) {
-            return false;
+        return !nightmareBed(level) && !level.dimensionType().bedWorks();
+    }
+
+    /**
+     * A bed in the End does not move the spawn point: the source can never respawn a player there, and in 1.20 the way out of
+     * the End leads to the respawn point, so a bed there would keep the player in the End.
+     */
+    @SubscribeEvent
+    public static void onSetSpawn(PlayerSetSpawnEvent event) {
+        if (!event.isForced() && event.getSpawnLevel() == Level.END && event.getNewSpawn() != null && NightmareState.enabled()) {
+            event.setCanceled(true);
         }
-        return !level.dimensionType().bedWorks();
     }
 
     @SubscribeEvent

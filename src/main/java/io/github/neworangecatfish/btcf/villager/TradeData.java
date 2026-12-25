@@ -18,7 +18,7 @@ import java.util.Optional;
 public final class TradeData {
     private TradeData() {}
 
-    public record Stack(String item, int min, int max, String enchantment, int[] enchantRandom) {
+    public record Stack(String item, int min, int max, String enchantment, int[] enchantRandom, String potion) {
         static Stack parse(JsonObject o) {
             if (o == null) {
                 return null;
@@ -29,7 +29,8 @@ public final class TradeData {
                 er = new int[] {a.get(0).getAsInt(), a.get(1).getAsInt()};
             }
             return new Stack(GsonHelper.getAsString(o, "item"), GsonHelper.getAsInt(o, "min"), GsonHelper.getAsInt(o, "max"),
-                    o.has("enchantment") ? GsonHelper.getAsString(o, "enchantment") : null, er);
+                    o.has("enchantment") ? GsonHelper.getAsString(o, "enchantment") : null, er,
+                    o.has("potion") ? GsonHelper.getAsString(o, "potion") : null);
         }
 
         public Optional<Item> resolve() {

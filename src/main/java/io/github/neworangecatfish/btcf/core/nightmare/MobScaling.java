@@ -119,6 +119,22 @@ public final class MobScaling {
         return 24 + p * 4;
     }
 
+    /** 16, 26, 36, 46 (EntityBlazeMixin). */
+    public static double blazeHealth(int p) {
+        return 16 + p * 10;
+    }
+
+    /** What a skeleton's arrow that is not alight hits for before armour: 4, 6, 8, 10 by world stage. */
+    public static double skeletonArrowHit(int p) {
+        return 4 + p * 2;
+    }
+
+    /** The arrow's damage factor for that hit: the game multiplies it by the arrow's speed (1.6 off the bow, less after
+     * a few blocks) and rounds up, so dividing by a little over 1.6 keeps the hit on the number. */
+    public static double skeletonArrowBaseDamage(int p) {
+        return skeletonArrowHit(p) / 1.65;
+    }
+
     public static double skeletonFollowRange(int p, boolean bloodMoon) {
         return bloodMoon ? 24 : Math.floor(20.0 + p * 1.5);
     }
