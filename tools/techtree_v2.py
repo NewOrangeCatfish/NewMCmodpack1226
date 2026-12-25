@@ -149,6 +149,21 @@ class V2:
             self.disable(self.main, f"tconstruct:{rid}", mod, "T1", "The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can.")
         # --- no cast Eye of Ender (owner, 2026-12-25): the librarian's trade must not be skipped
         self.disable(self.main, "tconstruct:smeltery/casting/ender/eye", mod, "T3", "No Eye of Ender from molten ender: it comes from the librarian's trade, as in BTW.")
+        # --- seared bricks before the Nether (owner, 2026-12-25): the brick oven cooks grout, one by one or four pressed into a block
+        T1 = "Seared bricks come before the Nether: the brick oven cooks grout (owner, 2026-12-25). The stoked crucible still does too."
+        grout = {"item": "tconstruct:grout"}
+        for rid, obj in (
+                ("seared_brick_oven", {"type": "minecraft:smelting", "category": "blocks", "ingredient": grout,
+                                       "result": "tconstruct:seared_brick", "experience": 0.0, "cookingtime": 800}),
+                ("grout_block", {"type": "minecraft:crafting_shaped", "category": "building", "pattern": ["GG", "GG"],
+                                 "key": {"G": grout}, "result": {"item": "btcf:grout_block"}}),
+                ("grout_from_block", {"type": "minecraft:crafting_shapeless", "category": "building",
+                                      "ingredients": [{"item": "btcf:grout_block"}], "result": {"item": "tconstruct:grout", "count": 4}}),
+                ("seared_bricks_oven", {"type": "minecraft:smelting", "category": "blocks", "ingredient": {"item": "btcf:grout_block"},
+                                        "result": "tconstruct:seared_bricks", "experience": 0.0, "cookingtime": 3200}),
+                ("seared_bricks_crucible", {"type": "btcf:stoked_crucible", "order": 1000, "inputs": [{"item": "btcf:grout_block"}],
+                                            "outputs": [{"item": "tconstruct:seared_bricks"}], "btcf": {"source": "techtree"}})):
+            self.recipe(self.main, f"btcf_techtree:tconstruct/{rid}", obj, mod, "T1", "add", T1)
         # --- the seared smeltery (controller, tanks) is allowed but slow and lava hungry, so the BTW crucible stays the early tool
         o = self.original(T, "recipes/smeltery/melting/fuel/lava.json")
         if o is not None:
@@ -164,8 +179,11 @@ class V2:
             r["pattern"] = ["BGB", "BIB"]
             r["key"] = dict(o["key"])
             r["key"]["I"] = {"tag": "forge:ingots/iron"}
+            # a gauge needs glass, and BTW glass comes from the stoked crucible: a block of seared bricks stands in for it
+            # (owner asked for an iron pickaxe before the Nether, 2026-12-25; to undo, drop this line)
+            r["key"]["G"] = {"item": "tconstruct:seared_bricks"}
             self.recipe(self.main, "tconstruct:smeltery/seared/melter", r, mod, "T1", "replace",
-                        "The melter needs one iron ingot, the same key as the Tinkers iron pickaxe (iron parts cannot be hand-crafted).", True)
+                        "The melter needs one iron ingot, and a block of seared bricks instead of a gauge (no glass before the Nether): iron parts can be cast before the Nether.", True)
         # --- patterns from flint and sticks, no planks in the Stone Age
         o = self.original(T, "recipes/tables/pattern.json")
         if o is not None:

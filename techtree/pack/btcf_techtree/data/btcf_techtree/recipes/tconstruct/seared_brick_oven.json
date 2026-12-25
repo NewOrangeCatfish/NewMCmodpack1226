@@ -1,0 +1,16 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "minecraft:smelting",
+ "category": "blocks",
+ "ingredient": {
+  "item": "tconstruct:grout"
+ },
+ "result": "tconstruct:seared_brick",
+ "experience": 0.0,
+ "cookingtime": 800
+}

@@ -28,7 +28,7 @@ public final class BtcfCreativeTabs {
     private static final Map<String, List<String>> EXTERNAL = Map.of(
             "mechanical", List.of("hand_crank", "axle", "gear_box", "redstone_clutch", "gear", "windmill", "vertical_windmill",
                     "water_wheel", "pulley", "anchor", "platform", "rope", "mechanical_indicator", "hibachi", "bellows", "campfire",
-                    "kiln", "loose_brick", "oven", "loose_oven", "cauldron", "crucible", "soulforge"),
+                    "kiln", "loose_brick", "oven", "loose_oven", "grout_block", "cauldron", "crucible", "soulforge"),
             "transport", List.of("sail"),
             "building", List.of("deep_strata_coal_ore", "deep_strata_copper_ore", "deep_strata_diamond_ore", "deep_strata_emerald_ore",
                     "deep_strata_gold_ore", "deep_strata_iron_ore", "deep_strata_lapis_ore", "deep_strata_redstone_ore"),
