@@ -149,9 +149,6 @@ public class PlaytestFixGameTests {
         for (int x = 0; x <= 7; x++) {
             for (int z2 = 0; z2 <= 2; z2++) {
                 h.setBlock(new BlockPos(x, 0, z2), net.minecraft.world.level.block.Blocks.STONE);
-                for (int y = 1; y <= 3; y++) {
-                    h.setBlock(new BlockPos(x, y, z2), net.minecraft.world.level.block.Blocks.AIR);
-                }
             }
         }
         var p = realPlayer(h, 6); // 5 blocks away, inside the lunge range but far enough that the zombie walks for a while with a path
@@ -170,19 +167,12 @@ public class PlaytestFixGameTests {
                 })
                 .thenExecute(() -> groundY[0] = z.getY())
                 .thenWaitUntil(() -> {
-                    // once it has reached the player it has no path left and never lunges again, and in time it kills the player:
-                    // keep the player alive and send the zombie back to run up again
-                    p.setHealth(p.getMaxHealth());
-                    if (h.getTick() % 60 == 0) {
-                        Vec3 start = h.absoluteVec(Vec3.atBottomCenterOf(POS));
-                        z.teleportTo(start.x, start.y, start.z);
-                    }
                     z.setTarget(p);
                     var v = z.getDeltaMovement();
                     // the horizontal speed tells a lunge (0.8 at take off) from an ordinary jump over a ledge
                     h.assertTrue(z.getY() > groundY[0] + 0.15 && Math.hypot(v.x, v.z) > 0.3,
                             "the zombie lunged, y " + z.getY() + " from " + groundY[0] + ", speed " + Math.hypot(v.x, v.z)
-                            + ", at " + z.position() + ", onGround " + z.onGround() + ", target " + z.getTarget() + ", navDone " + z.getNavigation().isDone()
+                            + ", onGround " + z.onGround() + ", target " + z.getTarget() + ", navDone " + z.getNavigation().isDone()
                             + ", goals " + z.goalSelector.getRunningGoals().map(g -> g.getGoal().getClass().getSimpleName()).toList());
                 })
                 .thenExecute(() -> {
