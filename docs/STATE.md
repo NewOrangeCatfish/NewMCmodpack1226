@@ -37,7 +37,7 @@ Numbers marked "last measured" were taken by threads on 2026-12-20 and are refre
 - Names: mod "Better Than Catfish", id `btcf`. Licence MIT, BTW CE assets reused with credit.
 - Strata: stone, vanilla deepslate, custom third block. Hand-dug clay = 1 clay + 4 dirt piles. Speed-ups over BTW are on purpose (growth, furnace, trades, brick; `docs/STATE_LOG.md`, "Grind cut and Create balance").
 - Tech tree: Tinkers start to finish, no vanilla tools; Create replaces the BTW saw, mill, hopper, turntable and pulley power; Mekanism after the Wither; Ice and Fire dragons only after the Ender Dragon dies. Changes to tech tree balance or gates need the owner's OK; fixing something broken does not.
-- Nightmare Mode and M.E.A. are both in scope and ship on in the pack (mod defaults stay off). Twins boss dropped. Glitch Creeper never kicks. M.E.A. is MIT (per its `fabric.mod.json`); the owner asks its author before sharing a pack.
+- Nightmare Mode and M.E.A. are both in scope and ship on in the pack (mod defaults stay off). Twins boss dropped. Glitch Creeper never kicks. M.E.A.: MIT per its `fabric.mod.json`, no LICENSE file, source read after the owner's OK, new code. The owner asked Pot_Tx for permission (GitHub issue, 2026-12-25); no public release of the pack until they answer.
 - Playtest zips are built only when the owner asks. Owner can't download `.jar` from chat; zips only.
 
 ## Open work (owner's finish order, 2026-12-25)

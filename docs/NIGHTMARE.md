@@ -7,7 +7,7 @@ Goal (owner, 2026-12-19): play BTW Nightmare Mode on 1.20.1, then publish the fi
 | Add-on | What | Licence | What we may do |
 |---|---|---|---|
 | Nightmare Mode (elmi2305), v1.1.6 for BTW CE 3.1.1 | Big difficulty add-on: 4 world stages, Blood Moon, eclipse, about 30 new mobs, bosses, items, 100+ achievements, 27 configs | MIT since 1.1.4 (CC0 before) (read: Modrinth, README) | Read source, translate pieces with credit. Assets reusable with credit (MIT). |
-| M.E.A., Mobs Enhancement Addon (Pot_Tx, BTW-Community org), 0.3.1 | Smarter, scaling vanilla mobs | **No licence found**: no LICENSE file in the repo (raw URLs 404), none on the releases page (read) | Use the public feature list as an idea only. Do not read its source, do not copy assets. Ask the author for a licence before publishing. |
+| M.E.A., Mobs Enhancement Addon (Pot_Tx, BTW-Community org), 0.3.1 | Smarter, scaling vanilla mobs | **MIT** as declared in its `fabric.mod.json`; no LICENSE file in the repo (read) | Source read 2026-12-19 after the owner's OK; new code, no code or assets copied. Owner asked Pot_Tx for permission (GitHub issue, 2026-12-25); no public release of the pack until they answer. |
 
 Nightmare Mode itself says it draws on M.E.A. and on BTW CE Hostile Difficulty (Arminias), so many NM mob rules overlap M.E.A. (read: README).
 
@@ -38,7 +38,7 @@ Source read (MIT, `elmi2305/Nightmare-Mode-CE-3.x` v1.1.6, cloned shallow into t
 
 ## How the list was made
 
-From public text only: Modrinth page, README, GitHub release notes (M.E.A. 0.1.0 to 0.3.1, NM 1.1.5 to 1.1.6), the NM wiki (Mobs, Configurations, Achievements, Versions), and a community changelog guide. Rows were first written from the public pages only. After the owner's yes the Nightmare Mode source was read for the numbers of the ported slice (see Status). No M.E.A. source was read. Where a number is in the table it came from those pages. The owner approved reading the MIT Nightmare Mode source on 2026-12-19.
+From public text only: Modrinth page, README, GitHub release notes (M.E.A. 0.1.0 to 0.3.1, NM 1.1.5 to 1.1.6), the NM wiki (Mobs, Configurations, Achievements, Versions), and a community changelog guide. Rows were first written from the public pages only. After the owner's yes the Nightmare Mode source was read for the numbers of the ported slice (see Status). M.E.A. followed the same way: its rows (nm101 to nm118) were first written from the public README and releases, when we had found no LICENSE file and took it to have no licence. On 2026-12-19 (23:21 UTC) the owner said to port everything anyway and to ask for permission before sharing the pack; the M.E.A. source was then read, the code was written from it, and the MIT line in its `fabric.mod.json` was found. Where a number is in the table it came from those pages. The owner approved reading the MIT Nightmare Mode source on 2026-12-19.
 
 ## Compared with `dev`
 
@@ -59,7 +59,7 @@ Exception from the owner: hand-dug clay stays 1 clay + 4 dirt piles (already so 
 ## Open questions
 
 1. Numbers still needed from the BTW Discord or the NM author are listed in the thread report (eclipse mob modifiers, Day of Reckoning, the Twins and Bloodwither fights, achievement list).
-2. M.E.A. has no licence: either ask Pot_Tx for one, or rely on NM (MIT) for the same behaviours. NM already carries most of them.
+2. M.E.A.: its `fabric.mod.json` declares MIT, there is no LICENSE file. The owner asked Pot_Tx for permission (GitHub issue, 2026-12-25). No public release of the pack until they answer.
 3. Fabric and the big new bosses (Twins, Bloodwither) are far off; propose T1 to T2 first, then playtest.
 
 ## Recorder add-on (for the missing numbers)
