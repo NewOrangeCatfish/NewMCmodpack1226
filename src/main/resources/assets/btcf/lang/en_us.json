@@ -896,6 +896,8 @@
   "container.btcf.oven": "Brick Oven",
   "container.btcf.rename": "Rename",
   "container.btcf.soulforge": "Soulforge",
+  "death.attack.btcf.blasting_oil": "%1$s was blown up by their own blasting oil",
+  "death.attack.btcf.blasting_oil.player": "%1$s was blown up by their own blasting oil whilst fighting %2$s",
   "death.attack.btcf.saw": "%1$s rests in pieces",
   "death.attack.btcf.saw.player": "%1$s rests in pieces whilst fighting %2$s",
   "death.attack.btcf_chopping_block": "%1$s was put on the chopping block",

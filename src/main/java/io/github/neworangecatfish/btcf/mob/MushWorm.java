@@ -31,7 +31,8 @@ public class MushWorm extends Silverfish {
     public static AttributeSupplier.Builder createAttributes() {
         return Silverfish.createAttributes()
                 .add(Attributes.MAX_HEALTH, 12.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.4)
+                // Nightmare Mode sets 0.4 on a 1.6.4 silverfish, whose own speed is 0.6; scaled to today's 0.25
+                .add(Attributes.MOVEMENT_SPEED, 0.25 * 0.4 / 0.6)
                 .add(Attributes.ATTACK_DAMAGE, 2.0);
     }
 

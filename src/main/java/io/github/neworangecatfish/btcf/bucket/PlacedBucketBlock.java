@@ -144,7 +144,8 @@ public class PlacedBucketBlock extends FallingBlock implements LiquidBlockContai
         switch (content) {
             case WATER -> {
                 if (level.dimensionType().ultraWarm()) {
-                    level.playSound(null, target, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 2.6F);
+                    // BTW effect 2278: a hiss and white clouds where the water boils away
+                    io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.WATER_EVAPORATION, target, 0);
                 } else if (at.getFluidState().is(Fluids.LAVA) || at.getFluidState().is(Fluids.FLOWING_LAVA)) {
                     level.setBlockAndUpdate(target, at.getFluidState().isSource() ? Blocks.OBSIDIAN.defaultBlockState() : Blocks.COBBLESTONE.defaultBlockState());
                     level.playSound(null, target, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 2.6F);

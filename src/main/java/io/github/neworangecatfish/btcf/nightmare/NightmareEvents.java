@@ -316,12 +316,12 @@ public final class NightmareEvents {
         if (NightmareState.bloodMoon() && e.getSource().is(DamageTypes.DROWN)) {
             e.setCanceled(true);
         } else if (e.getSource().is(DamageTypeTags.IS_FIRE) && creeper.level().dimension() != Level.NETHER
-                && !NightmareState.bloodMoon() && !creeper.hasEffect(MobEffects.FIRE_RESISTANCE)) {
+                && !NightmareState.bloodMoon() && !creeper.hasEffect(MobEffects.FIRE_RESISTANCE) && !NightmareMobs.isEclipsed(creeper)) {
             creeper.ignite();
         }
     }
 
-    /** Shears set a creeper off at once: power 3, charged 8, times 1.25 on a Blood Moon; the creeper is gone. */
+    /** Shears set a creeper off at once: power 3, charged 8, times 1.25 on a Blood Moon; the creeper is gone unless eclipsed. */
     @SubscribeEvent
     public static void onShearCreeper(PlayerInteractEvent.EntityInteract e) {
         if (NightmareState.enabled() && e.getTarget() instanceof Creeper creeper && !e.getLevel().isClientSide
@@ -337,7 +337,9 @@ public final class NightmareEvents {
         creeper.level().explode(creeper, creeper.getX(), creeper.getEyeY(), creeper.getZ(),
                 (float) MobScaling.shearedCreeperPower(creeper.isPowered(), NightmareState.bloodMoon()),
                 grief ? Level.ExplosionInteraction.MOB : Level.ExplosionInteraction.NONE);
-        creeper.discard();
+        if (!NightmareMobs.isEclipsed(creeper)) {
+            creeper.discard();
+        }
     }
 
     @SubscribeEvent

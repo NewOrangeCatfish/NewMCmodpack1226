@@ -38,6 +38,10 @@ public final class BtcfAdvancementApi {
     }
 
     public static void fire(ServerPlayer player, String event, Map<String, String> facts, ItemStack stack) {
+        // BTW checks parents before children, so one event can earn both (first possession of a chicken is "Souls Just Want
+        // a Home" and the chicken one; a level 5 trade is the first trade and the mastery). The listeners have no order
+        // here, so a second pass catches a child that was looked at before its parent.
+        BtcfTriggers.EVENT.trigger(player, event, facts, stack);
         BtcfTriggers.EVENT.trigger(player, event, facts, stack);
     }
 

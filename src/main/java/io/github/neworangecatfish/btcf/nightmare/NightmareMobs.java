@@ -150,6 +150,11 @@ public final class NightmareMobs {
         if (mob instanceof ZombifiedPiglin) {
             addBase(mob, Attributes.MAX_HEALTH, EclipseRules.PIGMAN_HEALTH);
         } else if (mob instanceof Zombie) {
+            if (mob instanceof io.github.neworangecatfish.btcf.mob.ShadowZombie shadow && shadow.getRandom().nextInt(20) == 0) {
+                shadow.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(
+                        shadow.getRandom().nextInt(3) == 0 ? net.minecraft.world.item.Items.IRON_SWORD : net.minecraft.world.item.Items.IRON_SHOVEL));
+                shadow.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 1.0F);
+            }
             addBase(mob, Attributes.MAX_HEALTH, EclipseRules.ZOMBIE_HEALTH);
             addBase(mob, Attributes.ARMOR, EclipseRules.zombieArmorBonus(mob.getRandom().nextInt(3)));
         } else if (mob instanceof Skeleton || mob instanceof WitherSkeleton) {
@@ -163,6 +168,10 @@ public final class NightmareMobs {
         } else if (mob instanceof Creeper creeper) {
             addBase(mob, Attributes.MAX_HEALTH, EclipseRules.CREEPER_HEALTH);
             scale(mob, Attributes.MOVEMENT_SPEED, EclipseRules.CREEPER_SPEED_FACTOR);
+            if (mob.getRandom().nextInt(3) == 0) {
+                creeper.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE,
+                        net.minecraft.world.effect.MobEffectInstance.INFINITE_DURATION));
+            }
             if (mob.getRandom().nextInt(EclipseRules.CREEPER_CHARGE_ODDS) == 0) {
                 creeper.getEntityData().set(CreeperAccessor.btcf$dataIsPowered(), true);
             }

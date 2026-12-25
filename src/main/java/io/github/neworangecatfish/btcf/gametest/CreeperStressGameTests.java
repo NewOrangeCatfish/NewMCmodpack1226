@@ -1,5 +1,7 @@
 package io.github.neworangecatfish.btcf.gametest;
 
+import io.github.neworangecatfish.btcf.nightmare.MobRemainders;
+import io.github.neworangecatfish.btcf.nightmare.NightmareMobs;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.core.nightmare.NightmareStage;
 import io.github.neworangecatfish.btcf.mob.BtcfMobs;
@@ -110,10 +112,14 @@ public class CreeperStressGameTests {
             c.setTarget(p);
             c.ignite();
             int guard = 0;
-            while (!c.isRemoved() && guard++ < 200) {
+            boolean outlived = false;
+            while (!c.isRemoved() && !outlived && guard++ < 200) {
                 c.tick();
+                // an eclipsed plain creeper lives through its blast and arms a shorter fuse (MobRemainders.survivesBlast)
+                outlived = NightmareMobs.isEclipsed(c)
+                        && ((io.github.neworangecatfish.btcf.mixin.CreeperAccessor) c).btcf$getMaxSwell() == MobRemainders.SECOND_FUSE;
             }
-            if (!c.isRemoved()) {
+            if (!c.isRemoved() && !outlived) {
                 return label + ": did not blow up in 200 ticks";
             }
             return null;

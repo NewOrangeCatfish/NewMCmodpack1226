@@ -124,8 +124,10 @@ public class InfernalEnchanterMenu extends AbstractContainerMenu {
         table.setChanged();
         player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.BLOCKS, 5.0F, 1.0F - player.level().random.nextFloat() * 0.2F);
         if (player instanceof ServerPlayer sp) {
-            int top = io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() ? InfernalRules.nightmareMaxCost(lim.maxCost()) : lim.maxCost();
-            boolean max = InfernalRules.isMaxSpend(price, lim.maxNum(), top);
+            // BTW MAX_INFERNAL_ENCHANT compares with soulforged steel's limits whatever the item is: 4 x 30 (4 x 20 in Nightmare)
+            var steel = InfernalLimits.STEEL_TOOL;
+            int top = io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() ? InfernalRules.nightmareMaxCost(steel.maxCost()) : steel.maxCost();
+            boolean max = InfernalRules.isMaxSpend(price, steel.maxNum(), top);
             BtcfAdvancementApi.fire(sp, "infernal_enchant", BtcfAdvancementApi.facts("max_power", Boolean.toString(max)));
         }
         return true;

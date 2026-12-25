@@ -65,7 +65,8 @@ public final class NetherMisc {
      */
     public static void startleNearbyAnimals(Player p) {
         for (Animal a : p.level().getEntitiesOfClass(Animal.class, p.getBoundingBox().inflate(STARTLE_RANGE))) {
-            if (a.isAlive()) a.setLastHurtByMob(p);
+            // the same species as building and digging: a llama or a bee would attack the player instead of fleeing
+            if (a.isAlive() && io.github.neworangecatfish.btcf.difficulty.WorldRules.startles(a)) a.setLastHurtByMob(p);
         }
     }
 
