@@ -159,10 +159,12 @@ public class EndgameGameTests {
         BtcfBeaconBlockEntity.forceSky(h.getLevel(), h.absolutePos(BEACON), false);
         update(h, be);
         h.assertTrue(be.getLevels() == 0, "no sky: off");
-        // real check, underground arena: the column above does not reach the sky
+        // real check under a roof of its own: the column above does not reach the sky. Sky light follows a few ticks later.
         BtcfBeaconBlockEntity.forceSky(h.getLevel(), h.absolutePos(BEACON), null);
-        h.assertTrue(!BtcfBeaconBlockEntity.canSeeSky(h.getLevel(), h.absolutePos(BEACON)), "real check fails underground");
-        h.succeed();
+        h.setBlock(BEACON.above(4), Blocks.STONE);
+        h.succeedWhen(() -> {
+            h.assertTrue(!BtcfBeaconBlockEntity.canSeeSky(h.getLevel(), h.absolutePos(BEACON)), "real check fails under a roof");
+        });
     }
 
     @GameTest(template = "endgame_arena", batch = B)

@@ -434,6 +434,8 @@ public class EndgameFollowupGameTests {
         ServerLevel level = h.getLevel();
         BlockPos spot = new BlockPos(3, 3, 3);
         h.setBlock(spot.below(), Blocks.STONE);
+        // the antenna picks a height below the top block of the column, so the column needs a top above the spot
+        h.setBlock(spot.above(5), Blocks.STONE);
         var point = new BeaconLocations.Point(h.absolutePos(new BlockPos(3, 9, 3)), BeaconKind.ENDER_ANTENNA, 1);
         int range = io.github.neworangecatfish.btcf.endgame.logic.BeaconRules.ENDER_SPAWN_RANGE[1];
         Mob none = BeaconEffects.enderAntenna(level, point, new Scripted(5, range, range, h.absolutePos(spot).getY() - level.getMinBuildHeight()), 0);
