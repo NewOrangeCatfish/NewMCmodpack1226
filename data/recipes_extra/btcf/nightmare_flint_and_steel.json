@@ -1,23 +1,19 @@
 {
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "equipment",
- "ingredients": [
-  {
-   "item": "minecraft:flint"
-  },
-  {
-   "item": "minecraft:flint"
-  },
-  {
-   "item": "btcf:iron_nugget"
-  },
-  {
-   "item": "btcf:iron_nugget"
-  },
-  {
-   "item": "btcf:iron_nugget"
-  }
+ "pattern": [
+  "## ",
+  "#  ",
+  " SS"
  ],
+ "key": {
+  "#": {
+   "item": "btcf:iron_nugget"
+  },
+  "S": {
+   "item": "minecraft:flint"
+  }
+ },
  "result": {
   "item": "minecraft:flint_and_steel"
  }
