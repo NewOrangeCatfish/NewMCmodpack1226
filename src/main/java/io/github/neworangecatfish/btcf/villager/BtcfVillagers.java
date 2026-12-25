@@ -61,6 +61,27 @@ public final class BtcfVillagers {
     }
 
     /** Short name (farmer, ...) of a BTW profession, or null for any other. */
+    public static String counterpart(VillagerProfession p) {
+        if (p == VillagerProfession.LIBRARIAN || p == VillagerProfession.CARTOGRAPHER) {
+            return "librarian";
+        }
+        if (p == VillagerProfession.FARMER || p == VillagerProfession.FISHERMAN || p == VillagerProfession.SHEPHERD
+                || p == VillagerProfession.FLETCHER) {
+            return "farmer";
+        }
+        if (p == VillagerProfession.CLERIC) {
+            return "priest";
+        }
+        if (p == VillagerProfession.ARMORER || p == VillagerProfession.WEAPONSMITH || p == VillagerProfession.TOOLSMITH
+                || p == VillagerProfession.MASON) {
+            return "blacksmith";
+        }
+        if (p == VillagerProfession.BUTCHER || p == VillagerProfession.LEATHERWORKER) {
+            return "butcher";
+        }
+        return null;
+    }
+
     public static String nameOf(VillagerProfession p) {
         for (Map.Entry<String, RegistryObject<VillagerProfession>> e : PROFESSION.entrySet()) {
             if (e.getValue().isPresent() && e.getValue().get() == p) {

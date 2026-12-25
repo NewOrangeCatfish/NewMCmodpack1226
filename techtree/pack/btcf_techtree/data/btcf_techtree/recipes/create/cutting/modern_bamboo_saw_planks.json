@@ -1,0 +1,25 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "minecraft:bamboo_block"
+  }
+ ],
+ "results": [
+  {
+   "item": "minecraft:bamboo_planks",
+   "count": 4
+  },
+  {
+   "item": "btcf:saw_dust",
+   "count": 2
+  }
+ ],
+ "processingTime": 50
+}

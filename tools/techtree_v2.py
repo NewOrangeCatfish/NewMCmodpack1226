@@ -408,7 +408,9 @@ class V2:
         """The BTW saw and mill stone recipes also run on the Create mechanical saw and millstone (the BTW machines stay)."""
         res = os.path.join(self.root, "src/main/resources/data/btcf/recipes")
         cut = skipped = 0
-        for f in sorted(glob.glob(os.path.join(res, "saw", "*.json"))):
+        # the woods BTW never had keep their saw recipes next to the others, not in saw/
+        modern = glob.glob(os.path.join(res, "modern_*_saw_planks.json"))
+        for f in sorted(glob.glob(os.path.join(res, "saw", "*.json"))) + sorted(modern):
             j = json.load(open(f, encoding="utf-8"))
             blocks = j.get("input", {}).get("blocks", [])
             if not blocks:

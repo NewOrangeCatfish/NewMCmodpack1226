@@ -115,4 +115,30 @@ public class VillageZombieGameTests {
             h.succeed();
         });
     }
+
+    // vanilla gives a naturally spawned zombie villager any profession, and only BTW's have trades
+    @GameTest(batch = "villagezombies_vanilla", template = "power_arena", timeoutTicks = 200)
+    public static void aCuredVanillaProfessionBecomesABtwOne(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        ZombieVillager zombie = villageZombie(h, new BlockPos(3, 1, 3), "minecraft:cartographer");
+        AABB area = new AABB(h.absolutePos(new BlockPos(3, 1, 3))).inflate(24);
+        new UrnEntity(level, zombie.getX(), zombie.getY() + 1, zombie.getZ()).onHit(new EntityHitResult(zombie));
+        CompoundTag tag = new CompoundTag();
+        zombie.addAdditionalSaveData(tag);
+        tag.putInt("ConversionTime", 20);
+        zombie.readAdditionalSaveData(tag);
+        h.runAfterDelay(80, () -> {
+            List<BtcfVillager> cured = level.getEntitiesOfClass(BtcfVillager.class, area);
+            try {
+                h.assertTrue(cured.size() == 1, "one villager comes back: " + cured.size());
+                BtcfVillager v = cured.get(0);
+                h.assertTrue("librarian".equals(v.btcfProfessionName()), "a map maker is BTW's librarian: " + v.btcfProfessionName());
+                h.assertTrue(!v.getOffers().isEmpty(), "with trades");
+            } finally {
+                cured.forEach(e -> e.discard());
+                zombie.discard();
+            }
+            h.succeed();
+        });
+    }
 }
