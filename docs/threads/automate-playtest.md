@@ -53,7 +53,7 @@ No balance or tech tree gate was changed.
 
 - 130 rows: 112 done, 11 `needs-playtest`, 6 `wip`, 1 skip. (ran)
 - The tests behind the rows are in [`../playtest-evidence.tsv`](../playtest-evidence.tsv) (table `nightmare`, key = row id). `tools/audit_features.py` now applies them to `nightmare.tsv` too. The 11 checks, and done rows that are still worth a look, are in [`../PLAYTEST_CHECKS.md`](../PLAYTEST_CHECKS.md).
-- Full run: build, all 1162 GameTests, the four `--check` tools and the client start (`boot_check.py`) pass. (ran)
+- Full run: build, all 1163 GameTests, the four `--check` tools and the client start (`boot_check.py`) pass. (ran)
 - New: `NightmareProofGameTests`, `MeaProofGameTests` (every test in its own batch), JUnit `NightmareAchievementSourcesTest` (every Nightmare event an advancement waits for has code that sends it).
 
 ### Partial rows (`wip`)
@@ -74,6 +74,7 @@ No balance or tech tree gate was changed.
 6. Eclipsed animals picked a new path at half the intended rate.
 7. The `hit_burning_skeleton` achievement could not be earned, because flaming skeleton arrows were not ported. They are now.
 8. An existing experience test failed at random when the zombie rolled worn gear (vanilla adds 1 to 3 experience per item). The test now measures the mob bare.
+9. More random or order-dependent tests, seen in full runs: a Shadow Zombie swap replacing the zombie under test, a wither skeleton swap replacing the skeleton under test, and the monster cap test waiting 2 ticks for something done every 32. All fixed in the tests.
 
 ### Question (my pick is used until the owner answers)
 
@@ -83,4 +84,4 @@ No balance or tech tree gate was changed.
 
 - Muted thunder under Dark Stormy Night and the status text for it: client code, only the client start was checked.
 - `nm076`: all 109 Nightmare advancements have a trigger, but not each one was unlocked in play.
-- `skeletonsBreakTorches` failed once in a filtered run, then passed alone, six repeated runs and two full runs. Cause unknown; the test now prints the torch, the skeleton and its goals if it fails again.
+- `skeletonsBreakTorches` failed once in a filtered run. The likely cause (inferred) is the random wither skeleton swap fixed in item 9.

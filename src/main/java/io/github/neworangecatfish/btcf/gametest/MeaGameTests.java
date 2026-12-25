@@ -176,6 +176,7 @@ public class MeaGameTests {
     public static void meaGoalsAreAddedAndTntIsFeared(GameTestHelper helper) {
         MeaState.forceEnabled(true);
         MeaState.forceLevel(1);
+        io.github.neworangecatfish.btcf.nightmare.NightmareState.undergroundWitherEnabled = false; // the test world is below Y 32, where M.E.A. swaps 1 skeleton in 4 for a wither skeleton
         try {
             net.minecraft.world.entity.monster.Skeleton sk = helper.spawn(EntityType.SKELETON, new BlockPos(1, 1, 1));
             long fleeGoals = sk.goalSelector.getAvailableGoals().stream().filter(g -> g.getGoal() instanceof io.github.neworangecatfish.btcf.mea.MeaGoals.FleeFromExplosion).count();
@@ -198,6 +199,7 @@ public class MeaGameTests {
             helper.assertTrue(io.github.neworangecatfish.btcf.mea.MeaGoals.isTorch(net.minecraft.world.level.block.Blocks.WALL_TORCH.defaultBlockState()), "a wall torch is a torch");
             helper.assertTrue(!io.github.neworangecatfish.btcf.mea.MeaGoals.isTorch(net.minecraft.world.level.block.Blocks.STONE.defaultBlockState()), "stone is not");
         } finally {
+            io.github.neworangecatfish.btcf.nightmare.NightmareState.undergroundWitherEnabled = true;
             MeaState.forceEnabled(null);
             MeaState.forceLevel(null);
         }

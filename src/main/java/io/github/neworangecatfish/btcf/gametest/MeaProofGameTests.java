@@ -75,6 +75,7 @@ public class MeaProofGameTests {
     private static void mea(int level) {
         MeaState.forceEnabled(true);
         MeaState.forceLevel(level);
+        NightmareState.undergroundWitherEnabled = false; // the test world is below Y 32, where M.E.A. swaps 1 skeleton in 4 for a wither skeleton
     }
 
     private static void nightmare(NightmareStage stage, boolean bloodMoon) {
@@ -93,6 +94,7 @@ public class MeaProofGameTests {
         NightmareState.witherSwapEnabled = true;
         NightmareState.skeletonVariantsEnabled = true;
         NightmareState.zombieVariantsEnabled = true;
+        NightmareState.undergroundWitherEnabled = true;
         NightmareState.forceChallenges2(null, null);
         NightmareState.forceQol(null, null, null);
         NightmareState.forceEnabled(null);

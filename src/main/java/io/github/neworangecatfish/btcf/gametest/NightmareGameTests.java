@@ -37,6 +37,7 @@ public class NightmareGameTests {
     private static void off() {
         NightmareState.witherSwapEnabled = true;
         NightmareState.skeletonVariantsEnabled = true;
+        NightmareState.zombieVariantsEnabled = true;
         NightmareState.forceMoreVariants(null);
         NightmareState.forceChallenges(null, null);
         NightmareState.forceChallenges2(null, null);
@@ -65,6 +66,7 @@ public class NightmareGameTests {
             NightmareState.forceEnabled(true);
             NightmareState.witherSwapEnabled = false;
             NightmareState.skeletonVariantsEnabled = false;
+            NightmareState.zombieVariantsEnabled = false; // a random Shadow Zombie swap would replace the zombie under test
             NightmareState.force(NightmareStage.POST_WITHER, false, false);
             Mob z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
             near(helper, 32.0, z.getMaxHealth(), "zombie health post-wither");
@@ -274,6 +276,7 @@ public class NightmareGameTests {
         try {
             NightmareState.forceEnabled(true);
             NightmareState.witherSwapEnabled = false;
+            NightmareState.zombieVariantsEnabled = false; // a random Shadow Zombie swap would replace the zombie under test
             NightmareState.force(NightmareStage.POST_WITHER, true, false);
             // a random Nightmare loadout adds 1 to 3 experience for each worn item, so measure the mob bare
             Mob z = bare(helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS));
@@ -409,6 +412,7 @@ public class NightmareGameTests {
     public static void zombieLungesAndWitchScales(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
+            NightmareState.zombieVariantsEnabled = false; // a random Shadow Zombie swap would replace the zombie under test
             NightmareState.force(NightmareStage.POST_WITHER, false, false);
             Player target = helper.makeMockPlayer();
             net.minecraft.world.entity.monster.Zombie z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
@@ -434,6 +438,7 @@ public class NightmareGameTests {
     public static void sunKilledZombieBecomesASkeleton(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
+            NightmareState.zombieVariantsEnabled = false; // a random Shadow Zombie swap would replace the zombie under test
             NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
             net.minecraft.world.entity.monster.Zombie z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
             z.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
@@ -535,6 +540,7 @@ public class NightmareGameTests {
     public static void iceSkeletonArrowSlowsWhatItHits(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
+            NightmareState.witherSwapEnabled = false; // or the skeleton is at random swapped for a wither skeleton
             net.minecraft.world.entity.monster.Skeleton sk = helper.spawnWithNoFreeWill(EntityType.SKELETON, POS);
             io.github.neworangecatfish.btcf.nightmare.SkeletonVariants.set(sk, io.github.neworangecatfish.btcf.core.nightmare.SkeletonVariant.ICE);
             Mob victim = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 1, 2));
@@ -570,6 +576,7 @@ public class NightmareGameTests {
     public static void everySkeletonIgnoresFireDamageInNightmare(GameTestHelper helper) {
         try {
             NightmareState.forceEnabled(true);
+            NightmareState.witherSwapEnabled = false; // or the skeleton is at random swapped for a wither skeleton
             Mob sk = helper.spawnWithNoFreeWill(EntityType.SKELETON, POS);
             float before = sk.getHealth();
             sk.hurt(sk.damageSources().onFire(), 4.0F);
@@ -669,6 +676,7 @@ public class NightmareGameTests {
         try {
             NightmareState.forceEnabled(true);
             NightmareState.witherSwapEnabled = false;
+            NightmareState.zombieVariantsEnabled = false; // a random Shadow Zombie swap would replace the zombie under test
             NightmareState.force(NightmareStage.POST_WITHER, false, false);
             Mob z = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
             int xp = ((io.github.neworangecatfish.btcf.mixin.MobXpAccessor) z).btcf$getXpReward();
@@ -1001,6 +1009,7 @@ public class NightmareGameTests {
         off();
         NightmareState.forceEnabled(true);
         NightmareState.witherSwapEnabled = false;
+        NightmareState.zombieVariantsEnabled = false; // a random Shadow Zombie swap would replace the zombie under test
         NightmareState.force(NightmareStage.POST_DRAGON, false, true);
         var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(3, 2, 3));
         NightmareMobs.apply(zombie, 3, false);

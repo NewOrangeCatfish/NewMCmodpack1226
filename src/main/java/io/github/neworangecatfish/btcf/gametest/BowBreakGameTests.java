@@ -26,7 +26,9 @@ public class BowBreakGameTests {
                 helper.setBlock(new BlockPos(x, 0, z), net.minecraft.world.level.block.Blocks.STONE);
             }
         }
+        io.github.neworangecatfish.btcf.nightmare.NightmareState.undergroundWitherEnabled = false; // the test world is below Y 32, where M.E.A. swaps 1 skeleton in 4 for a wither skeleton
         Skeleton skeleton = helper.spawn(EntityType.SKELETON, floor);
+        io.github.neworangecatfish.btcf.nightmare.NightmareState.undergroundWitherEnabled = true;
         ItemStack bow = new ItemStack(Items.BOW);
         bow.setDamageValue(bow.getMaxDamage() - 1); // one shot left
         skeleton.setItemSlot(EquipmentSlot.MAINHAND, bow);
