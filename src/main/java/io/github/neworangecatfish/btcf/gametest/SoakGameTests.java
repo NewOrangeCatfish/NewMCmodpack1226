@@ -99,8 +99,8 @@ public class SoakGameTests {
         private final long[] sample = new long[6000];
         private final long[] wallSample = new long[6000];
         private int sampled;
-        private long tickStart;
-        private long lastEnd;
+        private volatile long tickStart;
+        private volatile long lastEnd;
         private long ran;
         /** Ticks played on this world over all runs; the script and the report count days from it. */
         private long total;
@@ -141,7 +141,8 @@ public class SoakGameTests {
                 // The game time is not put back: the GameTest runner counts its own ticks from it.
                 say("world came back with gameTime " + overworld.getGameTime() + " (saved " + old.getProperty("gameTime") + "), dayTime "
                         + overworld.getDayTime() + " (saved " + old.getProperty("dayTime") + ")");
-                overworld.setDayTime(Long.parseLong(old.getProperty("dayTime")));
+                String at = System.getenv("BTCF_SOAK_DAYTIME");
+                overworld.setDayTime(Long.parseLong(at != null ? at : old.getProperty("dayTime")));
                 rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(true, server);
                 io.github.neworangecatfish.btcf.nightmare.NightmareEvents.graceActive = false;
                 say("continuing at day " + days(total) + " dayTime " + overworld.getDayTime() + " step " + step
@@ -250,7 +251,37 @@ public class SoakGameTests {
         private void tickStart(TickEvent.ServerTickEvent e) {
             if (e.phase == TickEvent.Phase.START) {
                 tickStart = System.nanoTime();
+                if (watchdog == null) {
+                    watch(Thread.currentThread());
+                }
             }
+        }
+
+        private Thread watchdog;
+
+        /** A stall is over before the tick can report it, so another thread looks at where the server thread is. */
+        private void watch(Thread serverThread) {
+            watchdog = new Thread(() -> {
+                while (serverThread.isAlive()) {
+                    long began = tickStart;
+                    long ms = (System.nanoTime() - began) / 1_000_000;
+                    if (began != 0 && ms > 4000 && lastEnd < began) {
+                        StringBuilder stack = new StringBuilder("stall: " + ms + " ms in one tick, " + serverThread.getState());
+                        StackTraceElement[] frames = serverThread.getStackTrace();
+                        for (int i = 0; i < Math.min(frames.length, 45); i++) {
+                            stack.append("\n[soak]     at ").append(frames[i]);
+                        }
+                        say(stack.toString());
+                    }
+                    try {
+                        Thread.sleep(3000);
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                }
+            }, "soak-watchdog");
+            watchdog.setDaemon(true);
+            watchdog.start();
         }
 
         private void tickEnd(TickEvent.ServerTickEvent e) {
@@ -303,6 +334,8 @@ public class SoakGameTests {
                         long t = System.nanoTime();
                         s.player = server.getPlayerList().respawn(p, false);
                         s.player.connection.player = s.player;
+                        // The position logged below is still the world spawn: the hardcore spawn's teleport waits for a
+                        // client to confirm it, and a stand-in has none. The time includes choosing and loading it.
                         say("respawn took " + (System.nanoTime() - t) / 1_000_000 + " ms at " + s.player.blockPosition().toShortString());
                         // Stand-ins do not swim, and a world can have its spawn under the sea: back to a spot above water.
                         move(s, server.overworld(), -119.5, surface(server.overworld(), -120, 0) + 1, 0.5);
@@ -425,6 +458,7 @@ public class SoakGameTests {
                 join("soak-end", false, end, 40.5, 80, 0.5);
             }
             if (step >= 5 && step < 8 && stand("soak-end") == null) {
+                platform(end, 40, 79, 0);
                 join("soak-end", false, end, 40.5, 80, 0.5);
             }
             // After a day in the End the dragons are hurt until dead, first the trial dragons, then the Ender Dragon.
@@ -439,6 +473,11 @@ public class SoakGameTests {
                     say("killing the Bloodwither in phase " + w.phase() + " health " + w.getHealth());
                     w.kill();
                 }
+            }
+            if (step >= 6 && stand("soak-under") == null) {
+                ServerLevel under = server.getLevel(io.github.neworangecatfish.btcf.underworld.UnderworldTravel.UNDERWORLD);
+                platform(under, 0, 99, 0);
+                join("soak-under", false, under, 0.5, 100, 0.5);
             }
             if (at(14.0, 6)) {
                 long d = overworld.getDayTime() / 24000;

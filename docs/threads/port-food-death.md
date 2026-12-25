@@ -4,7 +4,7 @@ Branch `claude/project-thread-ncmpxo`, base `dev`. Sources: BTW CE 3.1.1 (CC BY 
 
 ## Result
 
-Food values, eating rules, cake and the player death drops run on Forge 1.20.1 and are tested headless. (ran, after merging `dev` at `acda34d`) `./gradlew build`: 183 JUnit tests passed. `tools/run_gametests.sh`: "All 161 required tests passed", 14 of them new (`FoodDeathGameTests`). Not tested: the cake and eating feel in a client, the chopping block head path (no chopping block damage type exists yet), beacon respawn and squid possession (hooks only).
+Food values, eating rules, cake and the player death drops run on Forge 1.20.1 and are tested headless. (ran, after merging `dev` at `26daba1`) `./gradlew build`: 183 JUnit tests passed. `tools/run_gametests.sh`: "All 161 required tests passed", 14 of them new (`FoodDeathGameTests`). Not tested: the cake and eating feel in a client, the chopping block head path (no chopping block damage type exists yet), beacon respawn and squid possession (hooks only).
 
 ## Decisions (full text in `docs/DECISIONS.md`, Decision 5)
 

@@ -7,7 +7,7 @@ Goal (owner, 2026-12-19): play BTW Nightmare Mode on 1.20.1, then publish the fi
 | Add-on | What | Licence | What we may do |
 |---|---|---|---|
 | Nightmare Mode (elmi2305), v1.1.6 for BTW CE 3.1.1 | Big difficulty add-on: 4 world stages, Blood Moon, eclipse, about 30 new mobs, bosses, items, 100+ achievements, 27 configs | MIT since 1.1.4 (CC0 before) (read: Modrinth, README) | Read source, translate pieces with credit. Assets reusable with credit (MIT). |
-| M.E.A., Mobs Enhancement Addon (Pot_Tx, BTW-Community org), 0.3.1 | Smarter, scaling vanilla mobs | **MIT** as declared in its `fabric.mod.json`; no LICENSE file in the repo (read) | Source read 2026-12-19 after the owner's OK; new code, no code or assets copied. Owner asked Pot_Tx for permission (GitHub issue, 2026-12-25); no public release of the pack until they answer. |
+| M.E.A., Mobs Enhancement Addon (Pot_Tx, BTW-Community org), 0.3.1 | Smarter, scaling vanilla mobs | **MIT** as declared in its `fabric.mod.json`; no LICENSE file in the repo (read) | Source read 2026-12-19 after the owner's OK; new code, no code or assets copied. Pot_Tx agreed on 2026-12-25 ([issue 17](https://github.com/BTW-Community/Mobs-Enhancement-Addon/issues/17)) to public sharing with credit and a link to [M.E.A.](https://github.com/BTW-Community/Mobs-Enhancement-Addon), and said a LICENSE file (MIT) is coming. A release still needs the owner to ask. |
 
 Nightmare Mode itself says it draws on M.E.A. and on BTW CE Hostile Difficulty (Arminias), so many NM mob rules overlap M.E.A. (read: README).
 
@@ -59,7 +59,7 @@ Exception from the owner: hand-dug clay stays 1 clay + 4 dirt piles (already so 
 ## Open questions
 
 1. Numbers still needed from the BTW Discord or the NM author are listed in the thread report (eclipse mob modifiers, Day of Reckoning, the Twins and Bloodwither fights, achievement list).
-2. M.E.A.: its `fabric.mod.json` declares MIT, there is no LICENSE file. The owner asked Pot_Tx for permission (GitHub issue, 2026-12-25). No public release of the pack until they answer.
+2. M.E.A.: its `fabric.mod.json` declares MIT, there is no LICENSE file. Pot_Tx agreed on 2026-12-25 ([issue 17](https://github.com/BTW-Community/Mobs-Enhancement-Addon/issues/17)) to public sharing with credit and a link to [M.E.A.](https://github.com/BTW-Community/Mobs-Enhancement-Addon), and said a LICENSE file (MIT) is coming. A release still needs the owner to ask.
 3. Fabric and the big new bosses (Twins, Bloodwither) are far off; propose T1 to T2 first, then playtest.
 
 ## Recorder add-on (for the missing numbers)

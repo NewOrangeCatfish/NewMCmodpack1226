@@ -94,7 +94,7 @@ M4 "missing" is now 0 (ran: `docs/GAPS.md` has no M4 missing section; it was 16 
 - My own placed tool block was dropped before merging: the blocks thread landed theirs (`placedtool` package) while I worked, and the two
   registered the same block entity id (the server refused to start). I kept only the vase side.
 - **Mob tests**: `hungryWildWolfHuntsAPig` and `squidSecondaryTargetNeedsNightAndSight` passed in every one of about 10 full GameTest runs after
-  dev got the 7x7x7 arena fix (`5c4258b`), so nothing changed there. (ran)
+  dev got the 7x7x7 arena fix (`2132fa7`), so nothing changed there. (ran)
 
 ## Round 3: multi-block shapes and connections (PR 111, 118, 122, 124, 127 on dev)
 

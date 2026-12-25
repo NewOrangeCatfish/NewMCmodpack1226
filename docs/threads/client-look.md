@@ -42,7 +42,7 @@ Fourth round, built game with all four mods and JEI (the dev client has no Creat
 Tests added: `ModelTextureTest` (every model picture exists, no face cut from empty pixels), `KeyDefaultsTest`, `MixinTargetGuardTest`, `EventHandlerNameTest`, and GameTests for the Nether water clouds and the late rope.
 
 ## What was run
-- Production-style client (the built, remapped jar in an installed Forge 47.4.29), at dev 63f7c782: title screen, new Nightmare world, minutes in it, alone and with Create 6.0.8, Mekanism, Tinkers, Ice and Fire CE and JEI. No crash.
+- Production-style client (the built, remapped jar in an installed Forge 47.4.29), at dev d02b52fe: title screen, new Nightmare world, minutes in it, alone and with Create 6.0.8, Mekanism, Tinkers, Ice and Fire CE and JEI. No crash.
 - Dev client for every picture in the second round.
 
 ## Not checked

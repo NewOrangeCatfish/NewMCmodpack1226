@@ -473,26 +473,7 @@ src/main/resources/assets/btcf/textures/block/nm_asphalt.png	MIT (Nightmare Mode
 src/main/resources/assets/btcf/textures/block/nm_blood_ingot_block.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/nmBloodIngotBlock.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/block/nm_refined_diamond_block.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/nmRefinedDiamondBlock.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/item/nm_knitting_needles.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmNeedles.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
-
-
-src/main/resources/assets/btcf/textures/block/birch_stump.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
-src/main/resources/assets/btcf/textures/block/companion_cube_front.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
-src/main/resources/assets/btcf/textures/block/hand_crank_bottom.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
-src/main/resources/assets/btcf/textures/block/infernal_enchanter_top.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
-src/main/resources/assets/btcf/textures/block/jungle_stump.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
-src/main/resources/assets/btcf/textures/block/oak_stump.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
-src/main/resources/assets/btcf/textures/block/spruce_stump.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
-src/main/resources/assets/btcf/textures/gui/block_dispenser.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
-src/main/resources/assets/btcf/textures/gui/hamper.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
-src/main/resources/assets/btcf/textures/gui/pulley.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; the pulley screen, BTW CE's layout)	n/a
-src/main/resources/assets/btcf/textures/gui/millstone.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
-src/main/resources/assets/btcf/textures/gui/soulforge.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
-src/main/resources/assets/btcf/textures/item/battleaxe.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
-src/main/resources/assets/btcf/textures/item/cement_bucket.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
-src/main/resources/assets/btcf/textures/item/chocolate_milk_bucket.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
-src/main/resources/assets/btcf/textures/item/mattock.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
 src/main/resources/assets/btcf/textures/block/nm_steel_ore.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/steel_ore.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
-src/main/resources/assets/btcf/textures/block/nm_deepslate_steel_ore.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/steel_ore_strata_2.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/block/nm_deep_strata_steel_ore.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/steel_ore_strata_3.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/item/nm_alchemy_powder.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmWitchDust.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/item/nm_ancient_sand.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmTempleDust.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
@@ -507,10 +488,7 @@ src/main/resources/assets/btcf/textures/item/nm_calamari.png	MIT (Nightmare Mode
 src/main/resources/assets/btcf/textures/item/nm_calamari_roast.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmCalamariRoast.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/item/nm_fried_calamari.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmFriedCalamari.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/item/nm_creeper_chop.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmCreeperChop.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
-src/main/resources/assets/btcf/textures/item/nm_blood_milk.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmBloodMilk.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/item/nm_magic_arrow.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmMagicArrow.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
-src/main/resources/assets/btcf/textures/block/steel_detector_rail_powered.png	CC BY 4.0	assets/btw/textures/blocks/steel_detector_rail_powered.png	none (file copied, folder renamed)
-src/main/resources/assets/btcf/textures/block/wooden_detector_rail_powered.png	CC BY 4.0	assets/btw/textures/blocks/wooden_detector_rail_powered.png	none (file copied, folder renamed)
 src/main/resources/assets/btcf/textures/item/nm_eclipse_bow.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmEclipseBow_standby.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/item/nm_eclipse_bow_pulling_0.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmEclipseBow_pulling_0.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/item/nm_eclipse_bow_pulling_1.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmEclipseBow_pulling_1.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
@@ -584,3 +562,23 @@ src/main/resources/assets/btcf/textures/item/nm_lucid_fruit.png	MIT (own art, to
 src/main/resources/assets/btcf/textures/item/nm_clarity_draught.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing
 src/main/resources/assets/btcf/textures/item/nm_verdant_heart.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing
 src/main/resources/assets/btcf/textures/item/nm_mycelial_heart.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing
+src/main/resources/assets/btcf/textures/block/birch_stump.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/block/companion_cube_front.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/block/hand_crank_bottom.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/block/infernal_enchanter_top.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/block/jungle_stump.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/block/nm_deepslate_steel_ore.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a Nightmare Mode edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/block/oak_stump.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/block/spruce_stump.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/block/steel_detector_rail_powered.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/block/wooden_detector_rail_powered.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/gui/block_dispenser.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/gui/hamper.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/gui/millstone.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/gui/pulley.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; the pulley screen, BTW CE's layout)	n/a
+src/main/resources/assets/btcf/textures/gui/soulforge.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/item/battleaxe.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/item/cement_bucket.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/item/chocolate_milk_bucket.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/item/mattock.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/item/nm_blood_milk.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a Nightmare Mode edit of a Mojang texture)	n/a

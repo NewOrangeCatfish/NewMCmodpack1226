@@ -4,7 +4,7 @@
   "version": "${version}",
   "name": "Nightmare Stat Recorder",
   "description": "Logs mob stats, events, boss attacks, achievements and mob regen to a JSON-lines file, for porting Nightmare Mode.",
-  "authors": ["NewMCmodpack1218"],
+  "authors": ["NewOrangeCatfish"],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
