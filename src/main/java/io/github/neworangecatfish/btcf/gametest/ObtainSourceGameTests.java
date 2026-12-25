@@ -1,13 +1,21 @@
 package io.github.neworangecatfish.btcf.gametest;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import java.util.ArrayList;
+import io.github.neworangecatfish.btcf.core.nightmare.NightmareStage;
 import io.github.neworangecatfish.btcf.mob.AnimalEvents;
+import io.github.neworangecatfish.btcf.nightmare.NightmareBlazes;
+import io.github.neworangecatfish.btcf.nightmare.NightmareDrops;
+import io.github.neworangecatfish.btcf.nightmare.NightmareItems;
+import io.github.neworangecatfish.btcf.nightmare.NightmareRecipeSwap;
+import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import io.github.neworangecatfish.btcf.registry.BtcfItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -18,13 +26,15 @@ import net.minecraft.world.entity.projectile.ThrownEgg;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.structures.DesertPyramidPiece;
 import net.minecraft.world.level.levelgen.structure.structures.NetherFortressPieces;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
-/** Sources the obtainability check found missing: the fortress soulforge, the raw egg and dung. */
+/** Sources the obtainability check found missing: the fortress soulforge, the raw egg, dung and the later Nightmare ones. */
 @GameTestHolder(BtcfInfo.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class ObtainSourceGameTests {
@@ -80,6 +90,59 @@ public class ObtainSourceGameTests {
         h.assertItemEntityPresent(BtcfItems.get("dung"), new BlockPos(1, 1, 0), 1.5D);
         h.killAllEntitiesOfClass(ItemEntity.class);
         wolf.discard();
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "obtainTemple")
+    public static void aDesertTempleHoldsAnEnchantingTable(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        // far from every other test: the temple settles on the ground and is 21 blocks wide
+        BlockPos at = h.absolutePos(BlockPos.ZERO).offset(4000, 0, 4000);
+        // load the ground first: a chunk that is not there yet reports height -64 and the temple can end up under the world
+        for (int cx = (at.getX() - 1) >> 4; cx <= (at.getX() + 21) >> 4; cx++) {
+            for (int cz = (at.getZ() - 1) >> 4; cz <= (at.getZ() + 21) >> 4; cz++) {
+                level.getChunk(cx, cz);
+            }
+        }
+        DesertPyramidPiece temple = new DesertPyramidPiece(level.random, at.getX(), at.getZ());
+        BoundingBox box = new BoundingBox(at.getX() - 1, level.getMinBuildHeight(), at.getZ() - 1,
+                at.getX() + 21, level.getMaxBuildHeight() - 1, at.getZ() + 21);
+        temple.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.random, box,
+                new ChunkPos(at), at);
+        BoundingBox built = temple.getBoundingBox();
+        BlockPos middle = new BlockPos(built.minX() + 10, built.minY() + 1, built.minZ() + 10);
+        h.assertTrue(level.getBlockState(middle).is(Blocks.ENCHANTING_TABLE), "no enchanting table at " + middle);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "obtainNightmare")
+    public static void shadowRodsWitherSoulsAndRefinedDiamondHaveASource(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        try {
+            NightmareState.forceEnabled(true);
+            NightmareState.force(NightmareStage.POST_DRAGON, false, false);
+            for (String name : new String[] {"nightmare_refined_diamond_ingot", "nightmare_elemental_rod"}) {
+                h.assertTrue(NightmareRecipeSwap.visibleRecipes(true).stream()
+                        .anyMatch(r -> r.getId().equals(new ResourceLocation(BtcfInfo.MOD_ID, name))), "no recipe " + name);
+            }
+            // a Shadow Blaze from before the eclipse, still alive during it
+            var blaze = EntityType.BLAZE.create(level);
+            NightmareBlazes.become(blaze, NightmareBlazes.SHADOW);
+            NightmareState.force(NightmareStage.POST_DRAGON, false, true);
+            boolean rod = false;
+            for (int i = 0; i < 100 && !rod; i++) {
+                rod = NightmareDrops.eclipseDrops(blaze, 3).stream().anyMatch(s -> s.is(NightmareItems.SHADOW_ROD.get()));
+            }
+            h.assertTrue(rod, "a shadow blaze never dropped its rod");
+            // never added to the level: a real Wither would move the world on
+            var drops = new ArrayList<ItemEntity>();
+            var wither = EntityType.WITHER.create(level);
+            NightmareDrops.witherSoulDrop(new LivingDropsEvent(wither, level.damageSources().generic(), drops, 0, false));
+            h.assertTrue(drops.size() == 1 && drops.get(0).getItem().is(NightmareItems.WITHER_SOUL.get()), "no wither soul");
+        } finally {
+            NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
+            NightmareState.forceEnabled(null);
+        }
         h.succeed();
     }
 }
