@@ -215,8 +215,9 @@ public class WorldgenGameTests {
 
     @GameTest(template = "empty")
     public static void mobCapsFollowBtw(GameTestHelper helper) {
-        // A Nightmare test that just ended can leave its higher monster cap up until the next server tick puts it back.
-        helper.runAfterDelay(2, () -> {
+        // A Nightmare test that just ended can leave its higher monster cap up. NightmareEvents puts it back on every
+        // 32nd server tick, so wait longer than that.
+        helper.runAfterDelay(33, () -> {
             helper.assertTrue(MobCategory.MONSTER.getMaxInstancesPerChunk() == 90, "monster cap 90, was " + MobCategory.MONSTER.getMaxInstancesPerChunk());
             helper.assertTrue(MobCategory.WATER_CREATURE.getMaxInstancesPerChunk() == 10, "water creature cap 10, was " + MobCategory.WATER_CREATURE.getMaxInstancesPerChunk());
             helper.assertTrue(MobCategory.CREATURE.getMaxInstancesPerChunk() == 10, "creature cap stays 10");

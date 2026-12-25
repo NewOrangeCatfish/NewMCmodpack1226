@@ -33,6 +33,7 @@ Walks from an empty inventory in a new world and reports items and stages nothin
 | BTW carrot, red mushroom, saplings, cocoa beans had no source | one-slot conversion from the vanilla item (BTW has these, except cocoa, which its pods drop) |
 | Metallurgic Infuser and Fuelwood Heater needed a vanilla furnace, which BTW cannot craft | the loose brick oven also counts |
 | The gold lightning rod melted into 12 steel nuggets (two BTW blocks mixed up) | gives gold only |
+| With Create, the rifle, rocket launcher and alchemy powder had no recipe (PR 295 added BTW mill stone recipes, which Create switches off) | the Create millstone makes them |
 
 ## Open, owner decides
 
@@ -41,11 +42,11 @@ Walks from an empty inventory in a new world and reports items and stages nothin
 
 ## Known gaps
 
-About 346 items (mod alone) and 951 (with the mods) are on the lists, and most are **not** proven bugs:
+About 344 items (mod alone) and 949 (with the mods) are on the lists, and most are **not** proven bugs:
 
 - Ice and Fire and Tinkers: many come from drops or block states made in code, which the check does not model yet.
 - Blocks that only exist placed or with silk touch, and vanilla items the pack leaves out (inferred).
-- Real gaps that need porting: the Nightmare materials with no drop yet (refined diamond, and so the blood armour; elemental rods; honey ball; wither soul; steel bunch).
+- Real gaps that need porting: the Nightmare materials with no source yet (refined diamond; the elemental, shadow and water rods; honey ball; wither soul; blood ingot, and so the blood tools and armour).
 
 ## Limits
 

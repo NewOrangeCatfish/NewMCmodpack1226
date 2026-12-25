@@ -65,7 +65,8 @@ class CreatePackTest {
             }
         }
         // 15 own recipes (the last is the saw from ingots) + 1 mill stone recipe off + 19 create:milling + 7 Create milling recipes off (same input as ours, incl. coal and charcoal)
-        assertEquals(42, recipes);
+        // + 2 Nightmare mill stone recipes replaced under their own id
+        assertEquals(44, recipes);
         assertTrue(Files.exists(PACK.resolve("data/btcf/loot_tables/blocks/kinetic_dynamo.json")));
     }
 
@@ -109,6 +110,20 @@ class CreatePackTest {
             }
         }
         assertEquals(19, n);
+        // and every mill stone recipe outside that folder (the Nightmare ones) is replaced under its own id
+        int loose = 0;
+        try (var files = Files.list(RES.resolve("data/btcf/recipes"))) {
+            for (Path src : (Iterable<Path>) files::iterator) {
+                if (!Files.isRegularFile(src) || !json(src).get("type").getAsString().equals("btcf:mill_stone")) {
+                    continue;
+                }
+                JsonObject o = json(PACK.resolve("data/btcf/recipes/" + src.getFileName()));
+                assertEquals("create:milling", o.get("type").getAsString());
+                assertEquals(json(src).getAsJsonArray("inputs"), o.getAsJsonArray("ingredients"), src.getFileName().toString());
+                loose++;
+            }
+        }
+        assertEquals(2, loose);
         // Create's own recipe for wheat is off, so wheat gives BTW flour
         assertEquals("forge:false", json(PACK.resolve("data/create/recipes/milling/wheat.json")).getAsJsonArray("conditions").get(0).getAsJsonObject().get("type").getAsString());
         JsonArray items = json(PACK.resolve("data/btcf/advancements/getting_started/craft_millstone.json"))

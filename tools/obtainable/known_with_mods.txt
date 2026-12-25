@@ -122,7 +122,6 @@ nightmare btcf:nm_honey_ball
 nightmare btcf:nm_refined_diamond_block
 nightmare btcf:nm_refined_diamond_ingot
 nightmare btcf:nm_shadow_rod
-nightmare btcf:nm_steel_bunch
 nightmare btcf:nm_steel_ore
 nightmare btcf:nm_water_rod
 nightmare btcf:nm_wither_soul
@@ -651,10 +650,8 @@ nightmare minecraft:dead_horn_coral
 nightmare minecraft:dead_horn_coral_fan
 nightmare minecraft:dead_tube_coral
 nightmare minecraft:dead_tube_coral_fan
-nightmare minecraft:dragon_egg
 nightmare minecraft:dropper
 nightmare minecraft:enchanting_table
-nightmare minecraft:end_crystal
 nightmare minecraft:farmland
 nightmare minecraft:fermented_spider_eye
 nightmare minecraft:filled_map
@@ -662,7 +659,6 @@ nightmare minecraft:firework_star
 nightmare minecraft:flowering_azalea
 nightmare minecraft:flowering_azalea_leaves
 nightmare minecraft:frogspawn
-nightmare minecraft:ghast_tear
 nightmare minecraft:globe_banner_pattern
 nightmare minecraft:glow_lichen
 nightmare minecraft:gray_shulker_box
@@ -1578,7 +1574,6 @@ plain minecraft:dead_horn_coral
 plain minecraft:dead_horn_coral_fan
 plain minecraft:dead_tube_coral
 plain minecraft:dead_tube_coral_fan
-plain minecraft:dragon_egg
 plain minecraft:dropper
 plain minecraft:enchanting_table
 plain minecraft:end_crystal

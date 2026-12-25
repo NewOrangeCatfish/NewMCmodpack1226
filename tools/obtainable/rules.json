@@ -184,6 +184,7 @@
     {"why": "bee nests hang on trees", "gives": ["block:minecraft:bee_nest", "entity:minecraft:bee"], "needs": []},
     {"why": "shear a full nest", "gives": ["minecraft:honeycomb"], "needs": ["block:minecraft:bee_nest", ["minecraft:shears", "tool:minecraft:shears", "btcf:diamond_shears"]]},
     {"why": "bottle a full nest", "gives": ["minecraft:honey_bottle"], "needs": ["block:minecraft:bee_nest", "minecraft:glass_bottle"]},
+    {"why": "the egg vanilla puts on the exit portal after the first dragon kill", "gives": ["minecraft:dragon_egg"], "needs": ["stage:dragon"]},
     {"why": "bottle the dragon's breath", "gives": ["minecraft:dragon_breath"], "needs": ["entity:minecraft:ender_dragon", "minecraft:glass_bottle"]},
     {"why": "the item frame on an End ship", "gives": ["minecraft:elytra"], "needs": ["dim:end", "stage:dragon"]},
     {"why": "an infected wolf turns into a Dire Wolf", "gives": ["entity:btcf:dire_wolf"], "needs": ["entity:minecraft:wolf"]},
