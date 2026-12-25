@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "btcf:planter_with_soil"
+  }
+ ],
+ "result": {
+  "item": "btcf:planter"
+ }
+}
