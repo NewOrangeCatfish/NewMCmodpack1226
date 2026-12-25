@@ -100,6 +100,7 @@ public class ClusterGameTests {
 
     @GameTest(template = "arena", batch = BATCH)
     public static void aTurntableTurnsCornersAndTheFloorIsNeeded(GameTestHelper h) {
+        for (int probe = 0; probe < 4; probe++) { BlockPos at = h.absolutePos(new BlockPos(3,2,3)); System.out.println("[probe] turntable " + probe + " loaded=" + h.getLevel().areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(at)) + " ticking=" + h.getLevel().isPositionEntityTicking(at)); break; }
         BlockPos floor = new BlockPos(3, 1, 3), cell = floor.above();
         h.setBlock(floor, Blocks.STONE);
         BlockState one = BtcfBlocks.get("upper_strata_placed_stone").defaultBlockState(); // sw
@@ -111,7 +112,7 @@ public class ClusterGameTests {
         h.setBlock(cell, one);
         h.setBlock(floor, Blocks.AIR);
         h.assertBlock(cell, b -> b == Blocks.AIR, () -> "the cluster breaks when the floor goes");
-        h.assertTrue(dropped(h, cell, BtcfItems.get("stone_piece")) == 1, "and drops its piece");
+        h.assertTrue(dropped(h, cell, BtcfItems.get("stone_piece")) == 1, "and drops its piece, items near: " + h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(cell)).inflate(3)));
         h.succeed();
     }
     @GameTest(template = "arena", batch = BATCH)

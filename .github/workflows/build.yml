@@ -5,47 +5,57 @@ name: build
 on:
   pull_request:
   push:
-    branches: ['claude/**']
+    branches: ['claude/**', dev, main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# A newer push to the same branch cancels the older run; dev and main runs are always finished.
+concurrency:
+  group: build-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/dev' && github.ref != 'refs/heads/main' }}
+
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
       # ForgeGradle 7 needs JDK 8 and JDK 25 for its own tools; the mod itself targets Java 17.
-      - uses: actions/setup-java@v4
+      # These are Ubuntu's own OpenJDK packages (apt checks their signatures). Not Adoptium/Temurin: its
+      # release accounts were compromised on 2026-12-24 and its API went offline. Gradle is told to use
+      # only these three, so it cannot pick up the Temurin JDKs preinstalled on the runner.
+      - name: Install JDK 8, 17 and 25 from the Ubuntu archive
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends openjdk-8-jdk-headless openjdk-17-jdk-headless openjdk-25-jdk-headless
+          mkdir -p ~/.gradle
+          {
+            echo "org.gradle.java.installations.auto-detect=false"
+            echo "org.gradle.java.installations.auto-download=false"
+            echo "org.gradle.java.installations.paths=/usr/lib/jvm/java-8-openjdk-amd64,/usr/lib/jvm/java-17-openjdk-amd64,/usr/lib/jvm/java-25-openjdk-amd64"
+          } >> ~/.gradle/gradle.properties
+          echo "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64" >> "$GITHUB_ENV"
+          echo "/usr/lib/jvm/java-17-openjdk-amd64/bin" >> "$GITHUB_PATH"
+
+      - uses: actions/cache@v4
         with:
-          distribution: temurin
-          java-version: |
-            8
-            25
-            17
-          cache: gradle
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
 
       - name: Generated recipe data is up to date
         run: python3 -I tools/generate_recipes.py --check
 
       - name: Build and run JUnit tests
-        env:
-          GRADLE_OPTS: -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_25_X64 -Dorg.gradle.java.installations.auto-download=false
-        run: |
-          export JAVA_HOME="$JAVA_HOME_17_X64"
-          export PATH="$JAVA_HOME/bin:$PATH"
-          ./gradlew build --no-daemon
+        run: ./gradlew build --no-daemon
 
       - name: Run GameTests headless (fails on 0 tests)
-        env:
-          GRADLE_OPTS: -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_25_X64 -Dorg.gradle.java.installations.auto-download=false
-        run: |
-          export JAVA_HOME="$JAVA_HOME_17_X64"
-          export PATH="$JAVA_HOME/bin:$PATH"
-          tools/run_gametests.sh
+        run: tools/run_gametests.sh
 
       - name: Upload test reports
         if: always()

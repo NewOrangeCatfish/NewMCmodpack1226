@@ -74,8 +74,8 @@ public class BrickGameTests {
         h.assertTrue(be.counter() == 500, "dry shade keeps the counter, got " + be.counter());
         h.setBlock(new BlockPos(3, 3, 3), Blocks.STONE);
         h.setBlock(new BlockPos(3, 4, 3), Blocks.STONE);
-        h.assertTrue(!CrudeBrickBlockEntity.isSunny(h.getLevel(), h.absolutePos(pos)), "a stone roof blocks the sun");
-        h.succeed();
+        // sky light is updated a few ticks after the roof goes up
+        h.succeedWhen(() -> h.assertTrue(!CrudeBrickBlockEntity.isSunny(h.getLevel(), h.absolutePos(pos)), "a stone roof blocks the sun"));
     }
 
     @GameTest(template = "arena", batch = "brick")
