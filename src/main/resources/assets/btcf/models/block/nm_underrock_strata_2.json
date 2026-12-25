@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "btcf:block/nm_underrock_strata_2"
+  }
+}
