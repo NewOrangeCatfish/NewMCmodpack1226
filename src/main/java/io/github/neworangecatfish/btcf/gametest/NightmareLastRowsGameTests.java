@@ -2,9 +2,12 @@ package io.github.neworangecatfish.btcf.gametest;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.core.nightmare.CancerRules;
+import io.github.neworangecatfish.btcf.core.nightmare.CancerTerrain;
 import io.github.neworangecatfish.btcf.nightmare.CancerMode;
+import io.github.neworangecatfish.btcf.nightmare.CancerSession;
 import io.github.neworangecatfish.btcf.nightmare.NightmareItems;
 import io.github.neworangecatfish.btcf.nightmare.NightmareRecipes;
+import io.github.neworangecatfish.btcf.nightmare.NightmareSquids;
 import io.github.neworangecatfish.btcf.nightmare.NightmareToggles;
 import io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither;
 import io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWitherMobs;
@@ -21,6 +24,8 @@ import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.synth.BlendedNoise;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -138,6 +143,45 @@ public class NightmareLastRowsGameTests {
         h.assertTrue(stew.getNutrition() == 6 && stew.getEffects().size() == 1
                 && stew.getEffects().get(0).getFirst().getDuration() == 200
                 && stew.getEffects().get(0).getFirst().getAmplifier() == 4, "stew: 6 half shanks, Regeneration V for 10 seconds");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "lastRowsTerrain")
+    public static void cancerModeCorruptsTheTerrainNoise(GameTestHelper h) {
+        BlendedNoise noise = BlendedNoise.createUnseeded(0.25, 0.125, 80.0, 160.0, 8.0);
+        boolean changed = false;
+        boolean left = true;
+        try {
+            for (int i = 0; i < 40; i++) {
+                DensityFunction.FunctionContext at = new DensityFunction.SinglePointContext(i * 16 + 3, 40 + i, i * 7);
+                NightmareToggles.forceModes(null, false, null);
+                double plain = noise.compute(at);
+                NightmareToggles.forceModes(null, true, null);
+                double corrupted = noise.compute(at);
+                changed |= corrupted != plain;
+                left &= corrupted == CancerTerrain.at(plain, at.blockX(), at.blockY(), at.blockZ(), false);
+            }
+        } finally {
+            NightmareToggles.forceModes(null, null, null);
+        }
+        h.assertTrue(changed, "the noise differs in Cancer Mode");
+        h.assertTrue(left, "and by exactly the source's rules");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "lastRowsButtons")
+    public static void buffSquidsButtonCountsInCancerModeOnly(GameTestHelper h) {
+        try {
+            CancerSession.setSquidBuffs(2);
+            NightmareToggles.forceModes(null, false, null);
+            double off = NightmareSquids.bonus();
+            NightmareToggles.forceModes(null, true, null);
+            double on = NightmareSquids.bonus();
+            h.assertTrue(Math.abs(on - off * 1.026) < 1e-9, "two presses add 0.026, got " + off + " and " + on);
+        } finally {
+            CancerSession.setSquidBuffs(0);
+            NightmareToggles.forceModes(null, null, null);
+        }
         h.succeed();
     }
 }
