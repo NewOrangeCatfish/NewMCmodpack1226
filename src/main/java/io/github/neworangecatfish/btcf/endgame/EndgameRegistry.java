@@ -81,6 +81,9 @@ public final class EndgameRegistry {
             () -> BlockEntityType.Builder.of(BtcfBeaconBlockEntity::new, BEACON.get()).build(null));
     public static final RegistryObject<BlockEntityType<ArcaneVesselBlockEntity>> VESSEL_BE = BLOCK_ENTITIES.register("dragon_vessel",
             () -> BlockEntityType.Builder.of(ArcaneVesselBlockEntity::new, BtcfBlocks.get("dragon_vessel")).build(null));
+    public static final RegistryObject<BlockEntityType<io.github.neworangecatfish.btcf.endgame.enchant.InfernalEnchanterBlockEntity>> ENCHANTER_BE =
+            BLOCK_ENTITIES.register("infernal_enchanter", () -> BlockEntityType.Builder.of(
+                    io.github.neworangecatfish.btcf.endgame.enchant.InfernalEnchanterBlockEntity::new, BtcfBlocks.get("infernal_enchanter")).build(null));
 
     public static final RegistryObject<MenuType<InfernalEnchanterMenu>> INFERNAL_MENU = MENUS.register("infernal_enchanter",
             () -> IForgeMenuType.create((id, inv, buf) -> new InfernalEnchanterMenu(id, inv)));
