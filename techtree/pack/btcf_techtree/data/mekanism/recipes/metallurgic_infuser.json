@@ -13,9 +13,14 @@
   "INI"
  ],
  "key": {
-  "#": {
-   "item": "minecraft:furnace"
-  },
+  "#": [
+   {
+    "item": "minecraft:furnace"
+   },
+   {
+    "item": "btcf:loose_oven"
+   }
+  ],
   "I": {
    "tag": "forge:ingots/iron"
   },

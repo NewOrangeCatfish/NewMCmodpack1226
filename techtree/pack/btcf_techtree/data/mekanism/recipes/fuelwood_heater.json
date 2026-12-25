@@ -1,0 +1,37 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SCS",
+  "#X#",
+  "SSS"
+ ],
+ "key": {
+  "#": [
+   {
+    "item": "minecraft:furnace"
+   },
+   {
+    "item": "btcf:loose_oven"
+   }
+  ],
+  "C": {
+   "tag": "forge:circuits/basic"
+  },
+  "S": {
+   "tag": "forge:ingots/steel"
+  },
+  "X": {
+   "item": "mekanism:steel_casing"
+  }
+ },
+ "result": {
+  "item": "mekanism:fuelwood_heater"
+ }
+}

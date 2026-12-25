@@ -29,6 +29,9 @@ Set up in the cooking thread (round 3). Evidence tags: (ran) measured, (read) re
 - `FallingBlockEntityMixin` (`tick` HEAD and TAIL): a falling block crushes small flowers in its way; a landed vanilla melon runs the gourd landing rule (`farm/GourdBlock.landed`).
 - `LavaFluidMixin` (`LavaFluid.randomTick` HEAD): lava lights unlit torches next to it (`torch/TorchPairs`).
 
+- `FortressSoulforgeMixin` (tail of `NetherFortressPieces.CastleEntrance.postProcess`): BTW's dormant soulforge beside the fortress lava well.
+- `ThrownEggMixin` (redirect of the hatch roll in `ThrownEgg.onHit`): an egg that hatches nothing leaves a BTW raw egg.
+
 ## Rules for new mixins
 - Constructor targets (`<init>`) need no refmap entry and work everywhere.
 - Prefer a Forge event or a registry hook over a mixin when one exists.
