@@ -490,3 +490,6 @@ src/main/resources/assets/btcf/textures/item/battleaxe.png	MIT (own drawing, too
 src/main/resources/assets/btcf/textures/item/cement_bucket.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
 src/main/resources/assets/btcf/textures/item/chocolate_milk_bucket.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
 src/main/resources/assets/btcf/textures/item/mattock.png	MIT (own drawing, tools/gen_own_art.py)	none (drawn here; replaces a BTW CE edit of a Mojang texture)	n/a
+src/main/resources/assets/btcf/textures/block/nm_steel_ore.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/steel_ore.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/block/nm_deepslate_steel_ore.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/steel_ore_strata_2.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/block/nm_deep_strata_steel_ore.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/steel_ore_strata_3.png (Nightmare Mode 1.1.6)	none (file copied, renamed)

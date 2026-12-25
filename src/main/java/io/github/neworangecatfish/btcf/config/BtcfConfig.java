@@ -68,6 +68,7 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_EXTRA_ARMOR;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_DARK_STORMY_NIGHT;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_NO_HIT;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_FISHING_ALERTS;
     private static final ForgeConfigSpec.BooleanValue MEA_ENABLED;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_BUFFED_SQUIDS;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_FAST_VILLAGERS;
@@ -185,6 +186,8 @@ public final class BtcfConfig {
                 .define("dark-stormy-night", false);
         NIGHTMARE_NO_HIT = s.comment("Nightmare Mode challenge NoHit: every player has half a heart, so any hit kills.")
                 .define("no-hit", false);
+        NIGHTMARE_FISHING_ALERTS = s.comment("Nightmare Mode: tell the player what special thing came up on the fishing line and how rare it is.")
+                .define("fishing-alerts", true);
         NIGHTMARE_BUFFED_SQUIDS = s.comment("Nightmare Mode challenge Buffed Squids: squids swim as if everything around them were water, also on land.")
                 .define("buffed-squids", false);
         NIGHTMARE_FAST_VILLAGERS = s.comment("Nightmare Mode quality of life Fast Villagers: villagers restock their trades four times a day (every 6000 ticks) instead of once. On by default in this pack, also with Nightmare Mode off.")
@@ -294,6 +297,7 @@ public final class BtcfConfig {
     public static boolean cancerWarpedRendering() { return read(CANCER_WARPED_RENDERING, () -> true); }
     public static boolean nightmareRealTime() { return read(NIGHTMARE_REAL_TIME, () -> false); }
     public static boolean nightmareNoHit() { return read(NIGHTMARE_NO_HIT, () -> false); }
+    public static boolean nightmareFishingAlerts() { return read(NIGHTMARE_FISHING_ALERTS, () -> true); }
     public static boolean nightmareExtraArmor() { return read(NIGHTMARE_EXTRA_ARMOR, () -> false); }
     public static boolean nightmareBloodmare() { return read(NIGHTMARE_BLOODMARE, () -> false); }
     public static boolean endfightElementalTrial() { return read(ENDFIGHT_ELEMENTAL_ENABLED, () -> false); }

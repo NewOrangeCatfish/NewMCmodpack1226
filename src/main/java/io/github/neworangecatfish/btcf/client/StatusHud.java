@@ -68,6 +68,7 @@ public final class StatusHud {
     public static void setNightmare(boolean on, int st, boolean blood) {
         nightmare = on;
         stage = st;
+        io.github.neworangecatfish.btcf.core.nightmare.ClientStage.stage = st;
         bloodMoon = blood;
     }
 

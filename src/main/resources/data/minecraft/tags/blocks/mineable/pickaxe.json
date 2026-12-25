@@ -267,6 +267,9 @@
   "btcf:nm_asphalt",
   "btcf:nm_asphalt_layer",
   "btcf:nm_blood_ingot_block",
-  "btcf:nm_refined_diamond_block"
+  "btcf:nm_refined_diamond_block",
+    "btcf:nm_steel_ore",
+    "btcf:nm_deepslate_steel_ore",
+    "btcf:nm_deep_strata_steel_ore"
   ]
 }

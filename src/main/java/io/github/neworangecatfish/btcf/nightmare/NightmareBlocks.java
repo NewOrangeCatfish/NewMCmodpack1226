@@ -1,11 +1,16 @@
 package io.github.neworangecatfish.btcf.nightmare;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.core.nightmare.ClientStage;
+import io.github.neworangecatfish.btcf.core.nightmare.NightmareStage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.TieredItem;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -60,6 +65,22 @@ public final class NightmareBlocks {
     public static final RegistryObject<Item> BLOOD_INGOT_BLOCK_ITEM = ITEMS.register("nm_blood_ingot_block", () -> new BlockItem(BLOOD_INGOT_BLOCK.get(), new Item.Properties()));
     public static final RegistryObject<Item> REFINED_DIAMOND_BLOCK_ITEM = ITEMS.register("nm_refined_diamond_block", () -> new BlockItem(REFINED_DIAMOND_BLOCK.get(), new Item.Properties()));
 
+    /** Steel Ore (hardness 13, blast 200 in 1.6 units = 120 here), one block for each strata look. */
+    public static final RegistryObject<Block> STEEL_ORE = BLOCKS.register("nm_steel_ore", () -> new SteelOreBlock(steelOre(SoundType.STONE)));
+    public static final RegistryObject<Block> DEEPSLATE_STEEL_ORE = BLOCKS.register("nm_deepslate_steel_ore",
+            () -> new SteelOreBlock(steelOre(SoundType.DEEPSLATE)));
+    public static final RegistryObject<Block> DEEP_STRATA_STEEL_ORE = BLOCKS.register("nm_deep_strata_steel_ore",
+            () -> new SteelOreBlock(steelOre(SoundType.DEEPSLATE)));
+    public static final RegistryObject<Item> STEEL_ORE_ITEM = ITEMS.register("nm_steel_ore", () -> new BlockItem(STEEL_ORE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DEEPSLATE_STEEL_ORE_ITEM = ITEMS.register("nm_deepslate_steel_ore",
+            () -> new BlockItem(DEEPSLATE_STEEL_ORE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DEEP_STRATA_STEEL_ORE_ITEM = ITEMS.register("nm_deep_strata_steel_ore",
+            () -> new BlockItem(DEEP_STRATA_STEEL_ORE.get(), new Item.Properties()));
+
+    private static BlockBehaviour.Properties steelOre(SoundType sound) {
+        return BlockBehaviour.Properties.of().strength(13.0F, 120.0F).sound(sound).requiresCorrectToolForDrops();
+    }
+
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);
         ITEMS.register(bus);
@@ -73,6 +94,32 @@ public final class NightmareBlocks {
             event.accept(ASPHALT_LAYER_ITEM);
             event.accept(BLOOD_INGOT_BLOCK_ITEM);
             event.accept(REFINED_DIAMOND_BLOCK_ITEM);
+        }
+        if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            event.accept(STEEL_ORE_ITEM);
+            event.accept(DEEPSLATE_STEEL_ORE_ITEM);
+            event.accept(DEEP_STRATA_STEEL_ORE_ITEM);
+        }
+    }
+
+    /**
+     * Steel Ore: a diamond pickaxe mines it once the Wither has fallen. Before that only a tool of level 4 (soulforged steel or
+     * netherite) does (the source's getRequiredToolLevelForOre: 4, then 3).
+     */
+    public static class SteelOreBlock extends Block {
+        public SteelOreBlock(BlockBehaviour.Properties props) {
+            super(props);
+        }
+
+        @Override
+        public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
+            if (!super.canHarvestBlock(state, level, pos, player)) {
+                return false;
+            }
+            boolean client = level instanceof Level l && l.isClientSide;
+            int stage = client ? ClientStage.stage : NightmareState.stage().progress();
+            return stage >= NightmareStage.POST_WITHER.progress()
+                    || player.getMainHandItem().getItem() instanceof TieredItem t && t.getTier().getLevel() >= 4;
         }
     }
 
