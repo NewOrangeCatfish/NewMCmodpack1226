@@ -50,3 +50,17 @@ Fixed, with tests in `BugHunt4GameTests` (they failed before the fix, ran with `
 - Endless metal with Tinkers. BTW crafts a bucket, compass, clock, rails, chain armour, anvil, horse armour and flint and steel from far less metal than Tinkers melts them back into (anvil: 7 ingots in, 31 out; compass: 4 nuggets in, 4 ingots out). Each now melts for what the BTW crucible gives back (flint and steel: its one nugget), in `data/tconstruct/`. Found and looted ones melt for the same, so they give less than before. Chain armour no longer gives steel as a by-product, and detector and powered rails follow the crucible's iron.
 
 For the owner (from the BTW numbers, not changed): the crucible gives a gold nugget for three detector rails, though the recipe takes no gold.
+
+## Pass over the finished Underworld, PR 328 to 339 (2026-12-25)
+
+(ran) 1269 GameTests pass with and without Create, Mekanism, Tinkers and Ice and Fire. This is the first run of the Underworld with the four mods.
+
+Fixed here:
+- (read) A second rift from the same altar rebuilds its landing on the same spot and cleared whatever stood there, chests and shulker boxes included. The landing now leaves blocks that hold something (`BugHunt5GameTests`).
+- `fastVillagersRestockFourTimesADay` failed once in dev CI. (ran) The villager ticks a steady 3 times per step, and logging clock jumps over a full run showed none. (inferred) Something moved the shared world clock during the test's 12 ticks; which writer was not identified. The test now hands the villager the times itself (`BtcfVillager.restockAt`) and no longer moves the clock.
+
+Left as they are, small (read):
+- A Flower Zombie killed while calling its babies leaves them to fall through the ground. A burrowing flower mob saved underground is stuck or suffocates on reload.
+- The Awakened Wither's second phase drains maximum health from every player in the Underworld, however far. (unknown) whether the source does the same.
+- The Awakened Wither breaks blocks without drops; chests still spill their contents, shulker boxes are lost.
+- `tools/modpack/install.ps1` with Mekanism Generators is not run on Windows.
