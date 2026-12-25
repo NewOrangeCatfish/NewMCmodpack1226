@@ -17,6 +17,8 @@ import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
@@ -133,12 +135,15 @@ public class BtcfVillager extends Villager {
         tradeIds.set(offers.size() - 1, leaf.id());
     }
 
-    static ItemStack roll(TradeData.Stack s, RandomSource rnd) {
+    public static ItemStack roll(TradeData.Stack s, RandomSource rnd) {
         Optional<net.minecraft.world.item.Item> item = s.resolve();
         int n = s.min() + (s.max() > s.min() ? rnd.nextInt(s.max() - s.min() + 1) : 0);
         ItemStack stack = new ItemStack(item.orElseThrow(), Math.min(n, item.get().getMaxStackSize()));
         if (s.enchantment() != null) {
             stack.getOrCreateTag().putString("BtcfEnchantment", s.enchantment()); // contract with the items port: arcane scroll tag
+        }
+        if (s.potion() != null) {
+            PotionUtils.setPotion(stack, Potion.byName(s.potion()));
         }
         return stack;
     }

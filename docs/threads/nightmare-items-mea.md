@@ -115,3 +115,11 @@ Choices that differ from the source, or are inferred:
 - The source's title pictures are collages of other people's images, so they were not copied: the words are drawn as coloured text.
 - The title look follows the last world joined (client config `cancer-menu`).
 - (unknown) Slime Rain look in multiplayer and with Embeddium or shaders.
+
+## The owner's answers of 2026-12-25 (9b, 10b, 13b, 14b, 15b)
+- `mea.dried-crystals` is on by default. A world made before keeps the `false` written in its `serverconfig/btcf-server.toml`.
+- Beds in the End: Nightmare Mode lets one sleep there. They do not set the spawn point: the source never respawns a player in the End, and in 1.20 the exit portal would lead back to the bed.
+- Blaze health 16 + 10 per stage (+10 eclipsed) with Nightmare on; M.E.A. alone keeps 20 and 24.
+- Skeleton arrows hit for 4, 6, 8, 10 by stage. The source's code sets the arrow's damage to 2 to 8, which would hit for 4 to 13; the owner was asked about 4 to 10 and that is what is built.
+- Merchant level 5: one splash potion of Healing II in the goods group, and a new group with a water or a lava bucket.
+- (ran) GameTests `NightmareAnswersGameTests`. Not played.
