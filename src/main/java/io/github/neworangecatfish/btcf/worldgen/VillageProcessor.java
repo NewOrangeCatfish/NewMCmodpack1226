@@ -1,6 +1,9 @@
 package io.github.neworangecatfish.btcf.worldgen;
 
+import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
+import io.github.neworangecatfish.btcf.villager.BtcfVillagers;
+import io.github.neworangecatfish.btcf.villager.VillageZombies;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -28,10 +31,10 @@ import net.minecraftforge.common.Tags;
 
 /**
  * What BTW's village pieces do differently (CE 3.1.1). In every village about one farm plot in four is planted and the rest is
- * loose dirt. Near the spawn (see {@link Abandonment}) a partly abandoned one also has no glass or loot chest and only wheat,
- * and an abandoned one no doors, torches, water or crops, and one piece in twenty keeps its villager. Whoever is left in
- * either is a zombie villager. BTW's pieces are built in code and 1.20's from templates, so this runs over every template
- * block and entity instead. It is added only while a village is being placed.
+ * loose dirt, the inhabitants are zombie villagers (see {@link VillageZombies}) and there is no iron golem. Near the spawn (see
+ * {@link Abandonment}) a partly abandoned one also has no glass or loot chest and only wheat, and an abandoned one no doors,
+ * torches, water or crops, and one piece in twenty keeps its inhabitant. BTW's pieces are built in code and 1.20's from
+ * templates, so this runs over every template block and entity instead. It is added only while a village is being placed.
  */
 public final class VillageProcessor extends StructureProcessor {
     /** BTW: {@code world.rand.nextInt(20) != 0} skips a piece's villagers in an abandoned village. */
@@ -90,16 +93,28 @@ public final class VillageProcessor extends StructureProcessor {
             StructureTemplate.StructureEntityInfo raw, StructureTemplate.StructureEntityInfo info,
             StructurePlaceSettings settings, StructureTemplate template) {
         String id = info.nbt.getString("id");
-        if (level < Abandonment.PARTLY_ABANDONED) return info;
+        // golems would kill the inhabitants; BTW's villages are built without one
         if (id.equals(key(EntityType.IRON_GOLEM))) return null;
-        if (!id.equals(key(EntityType.VILLAGER))) return info;
-        if (level >= Abandonment.ABANDONED
-                && RandomSource.create(Mth.getSeed(info.blockPos)).nextInt(VILLAGER_SURVIVAL) != 0) {
+        boolean villager = id.equals(key(EntityType.VILLAGER));
+        if (!villager && !id.equals(key(EntityType.ZOMBIE_VILLAGER))) return info;
+        RandomSource draw = RandomSource.create(Mth.getSeed(info.blockPos) ^ seed);
+        if (level >= Abandonment.ABANDONED && draw.nextInt(VILLAGER_SURVIVAL) != 0) {
             return null;
         }
         CompoundTag nbt = info.nbt.copy();
         nbt.putString("id", key(EntityType.ZOMBIE_VILLAGER));
         nbt.putBoolean("PersistenceRequired", true);
+        // BTW gives each the profession of its building; 1.20's villager pieces do not know theirs, so it is drawn
+        CompoundTag job = nbt.getCompound("VillagerData");
+        String profession = job.getString("profession");
+        if (profession.isEmpty() || profession.equals("minecraft:none")) {
+            String[] all = BtcfVillagers.PROFESSIONS;
+            job.putString("profession", BtcfInfo.MOD_ID + ":" + all[draw.nextInt(all.length)]);
+            job.putInt("level", 1);
+            if (!job.contains("type")) job.putString("type", "minecraft:plains");
+            nbt.put("VillagerData", job);
+        }
+        VillageZombies.markAtHome(nbt, info.blockPos);
         return new StructureTemplate.StructureEntityInfo(info.pos, info.blockPos, nbt);
     }
 

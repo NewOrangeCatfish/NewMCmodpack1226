@@ -28,8 +28,7 @@ Walk, sprint, jump, block break, hit, hurt, fire plough, bow drill and flint and
 
 ## Open
 1. Natural stone to BTW rough stone is only done for ores. Big yield change, owner decides.
-2. Every village inhabitant in BTW is a zombie villager (cure with a soul urn). btcf villages have live villagers outside Hostile's radius; owner decides.
-   Temples in BTW use hampers; btcf keeps vanilla chests.
+2. Temples in BTW use hampers; btcf keeps vanilla chests.
 3. Mode settings read by nothing: large animal kick strength, skeleton fire, creeper breach, endermen moving players, zombie villagers breaking blocks, follow distances, burning entities lighting fires, campfire trampling, ghast fire angering pigmen, wither skeletons underground, village second crop.
 4. Bone meal thrown on farmland does not fertilize.
 
@@ -43,11 +42,18 @@ BTW 3.0.0 removed them from Standard and brought them back in Hostile only (its 
 
 How it differs from BTW: 1.20 villages are templates, so every chest is removed (BTW had only the smithy's), and BTW's per-profession rules are not copied (1.20 villagers have no job at generation). The 1.20 desert temple's sand room with suspicious sand stays. Tests: `AbandonmentGameTests` (villages, temples, pumpkins placed for real), 1185/1185 with and without the four mods, client reaches the title screen (ran). Nobody has seen it in a game.
 
+## Villages of zombie villagers (2026-12-25, owner's choice)
+All modes, newly generated chunks. Every village inhabitant is a zombie villager, and no village has an iron golem. A soul urn is the only cure. Each gets one of the five BTW professions at generation (drawn, because 1.20's houses do not say), keeps it through the cure, stays within 16 blocks of home and does not burn in the sun (BTW puts them indoors; many 1.20 village spots are outdoors). A mixin draws the matching vanilla clothes (seen in the dev client: `checks_zombie_villagers.png` in the project files). The guide book says how to cure one.
+
+The route to the End was walked by `check_obtainable`, in both modes, alone and with the four mods: zombie villager, soul urn (Nether first: soul sand, netherrack, rotation), librarian, Eye of Ender. One change with the four mods: an iron-tier pickaxe now waits for the Nether. Tinkers iron already did (seared bricks need stoked fire); the early one was bought from a village blacksmith.
+
+Not built: BTW's zombies turn a killed villager into a zombie villager every time (1.20: half the time on Normal, always on Hard). Cured villagers can raise an iron golem, which attacks the zombie villagers still around. The igloo basement still has a live villager. Not played by hand.
+
 ## Village fields and temple loot (2026-12-25)
 All modes, newly generated chunks. In every village about one plot in four is planted (growth stage 5, 6, 7 or 0, as BTW's code gives), the rest is loose dirt. Desert and jungle temple chests use BTW's lists (worn gold gear, emeralds, bones, books, lightning rod; no diamonds, iron, saddle or golden apples), plus 1.20's armour trim roll. The desert temple's suspicious sand no longer holds diamonds. The enchanting table stays. BTW's second-crop chance per village is still not read. `check_obtainable` sampled mob drops with neighbouring seeds, so it never saw the 1 in 8 spider eye; fixed, four known gaps gone.
 
 ## Untested
-Nothing was seen in a real client. Speed-ups of 2026-12-20 are untouched (read). No test for farmland snow reversion or the hand crank multiplier.
+Apart from the zombie villagers' clothes, nothing was seen in a real client. Speed-ups of 2026-12-20 are untouched (read). No test for farmland snow reversion or the hand crank multiplier.
 
 ## Test results
 After the rail fix 5 tests failed with `REAL_MODS=all`; all are fixed:

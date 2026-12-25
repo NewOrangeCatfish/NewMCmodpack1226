@@ -5,9 +5,11 @@ import io.github.neworangecatfish.btcf.core.difficulty.DifficultyModes;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import io.github.neworangecatfish.btcf.registry.BtcfItems;
+import io.github.neworangecatfish.btcf.villager.VillageZombies;
 import io.github.neworangecatfish.btcf.worldgen.Abandonment;
 import io.github.neworangecatfish.btcf.worldgen.VillageProcessor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -144,11 +146,11 @@ public class AbandonmentGameTests {
             try {
                 Map<String, Integer> a = count(level, lived), b = count(level, partly), c = count(level, empty);
                 String all = "lived in " + a + ", partly " + b + ", abandoned " + c;
-                int aPeople = entities(level, lived, Villager.class);
+                int aPeople = entities(level, lived, Villager.class), aZombies = entities(level, lived, ZombieVillager.class);
                 int bPeople = entities(level, partly, Villager.class), bZombies = entities(level, partly, ZombieVillager.class);
                 int cPeople = entities(level, empty, Villager.class), cZombies = entities(level, empty, ZombieVillager.class);
                 System.out.println("[abandonment] " + all + "; villagers " + aPeople + "/" + bPeople + "/" + cPeople
-                        + ", zombie villagers " + bZombies + "/" + cZombies);
+                        + ", zombie villagers " + aZombies + "/" + bZombies + "/" + cZombies);
                 for (String key : new String[] {"door", "torch", "farmland", "crop", "loose dirt"}) {
                     h.assertTrue(a.getOrDefault(key, 0) > 0, "a village far enough in Standard has " + key + ": " + all);
                 }
@@ -158,7 +160,12 @@ public class AbandonmentGameTests {
                     h.assertTrue(fields.getOrDefault("crop", 0) <= fields.getOrDefault("farmland", 0),
                             "no crop without its soil: " + all);
                 }
-                h.assertTrue(aPeople > 0, "and its villagers");
+                h.assertTrue(aPeople == 0 && aZombies > 0, "lived in by zombie villagers only: " + aPeople + " villagers, " + aZombies);
+                h.assertTrue(level.getEntitiesOfClass(ZombieVillager.class, aabb(lived)).stream().allMatch(z ->
+                        z.isPersistenceRequired() && VillageZombies.isFromVillage(z) && z.hasRestriction()
+                                && BtcfInfo.MOD_ID.equals(BuiltInRegistries.VILLAGER_PROFESSION
+                                        .getKey(z.getVillagerData().getProfession()).getNamespace())),
+                        "who stay, keep to home and have a job each");
                 h.assertTrue(b.getOrDefault("door", 0) > 0 && b.getOrDefault("crop", 0) > 0, "partly: doors and crops stay: " + all);
                 for (String key : new String[] {"pane", "chest", "other crop"}) {
                     h.assertTrue(b.getOrDefault(key, 0) == 0, "partly: no " + key + ": " + all);
@@ -169,7 +176,7 @@ public class AbandonmentGameTests {
                 }
                 h.assertTrue(c.getOrDefault("loose dirt", 0) > 0 && c.getOrDefault("wall", 0) > 0, "walls stand, fields are loose dirt: " + all);
                 h.assertTrue(cPeople == 0 && cZombies < bZombies, "abandoned: hardly anyone, " + cPeople + " villagers, " + cZombies);
-                h.assertTrue(entities(level, partly, IronGolem.class) + entities(level, empty, IronGolem.class) == 0, "no golem");
+                h.assertTrue(entities(level, lived, IronGolem.class) + entities(level, partly, IronGolem.class) + entities(level, empty, IronGolem.class) == 0, "no golem");
             } finally {
                 release(level, lived);
                 release(level, partly);

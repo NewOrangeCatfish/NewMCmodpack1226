@@ -93,6 +93,7 @@
     "BlendedNoiseCancerMixin"
   ],
   "client": [
+    "VillagerProfessionLayerMixin",
     "PotionParticlesMixin",
     "MouseHandlerMixin",
     "GhastTranslucentMixin",
