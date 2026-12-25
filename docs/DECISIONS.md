@@ -92,3 +92,16 @@ Read from BTW CE 3.1.1 (CC BY 4.0), decompiled `FoodItem`, `HungerManager`, `Cak
 5. **Cake**: 4 points per slice at saturation 4.0, always edible, 6 slices (vanilla has 7). Implemented on the right-click event; the vanilla cake code is skipped.
 6. **No spoilage timer.** BTW has none: food does not rot with time. The only "spoilage" is the cauldron turning food into foul food (heat port).
 7. **Death drops** (`data/death-drops.json`): a dying player always runs `customModDrops` (also with keepInventory). Mystery meat: unless the last hardcore spawn assignment was within 10800 ticks, `2 + fat level / 2` single items of raw mystery meat; rotten flesh if a respawn beacon is bound; cooked mystery meat (relaxed mode) or burned meat when burning. Head: roll 0 to 199 minus looting, below 5 drops a player head with the owner's name; always with the battleaxe or the chopping block.
+
+## Decision 6: standing rules after day 1 (consolidated 2026-12-25, docs clean-up thread)
+
+These replace the day 1 rules in `docs/CODE_PROJECT_SETUP.md` ("never merge", "draft PRs only", "never make the repo public", "no textures or sounds"). Sources are the owner's chat messages, recorded in project memory. (read)
+
+1. **Repo is public** (owner, 2026-12-19) and stays public. Actions are free again. Nothing private goes into it. No releases, no Modrinth or CurseForge uploads, no contacting anyone.
+2. **Merging** (owner, 2026-12-19 to 2026-12-20): threads merge into `dev` freely after build, GameTests and the `--check` tools pass; keep pushes few and big. `dev` is for everyone. The coordinator decides when `dev` goes to `main`: after a playtest passes, and once on 2026-12-25 ("one-time yes for main", items 1 to 7 green first). Playtest fixes then go onto `dev` again. Never force-push, never delete branches, never rewrite history.
+3. **Playtest zips** only when the owner asks (owner, 2026-12-20: "never build zips unless I ask"). The 2026-12-25 finish order asks for exactly one, from the `dev` to `main` merge commit, with Nightmare on and a change list since the last zip the owner played. Zips only, because the owner cannot download `.jar` from chat.
+4. **Assets**: BTW CE art, textures and sounds may be reused with credit (CC BY 4.0, `CREDITS.md`, `docs/assets-register.tsv`). Own art is fine. Minecraft and Mojang files, BTW jars and other mods' jars are never committed.
+5. **Other mods** (Tinkers, Create, Mekanism, Ice and Fire CE, JEI) are optional, compileOnly or test-only, never bundled. Tech tree balance and gate changes need the owner's OK; fixing something broken does not.
+6. **Nightmare Mode and M.E.A.** are in scope and ship on in the pack. M.E.A.: its `fabric.mod.json` declares MIT and there is no LICENSE file; its source was read on 2026-12-19 after the owner's OK and the code is new. The owner asked Pot_Tx for permission (GitHub issue, 2026-12-25); **no public release of the pack until the owner says Pot_Tx answered**. Numbers that are not in the source are not invented: they go on the owner's question list.
+7. **Hand-dug clay** = 1 clay + 4 dirt piles. **Twins** boss dropped. **Glitch Creeper** never kicks. Speed-ups over BTW listed in `docs/STATE_LOG.md` ("Grind cut and Create balance") are on purpose.
+8. **Not now**: Fabric, the friends' server.
