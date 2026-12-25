@@ -98,13 +98,19 @@ public final class TradeData {
         private final Map<String, Trade> topOfLeaf = new HashMap<>();
         private final Map<String, Trade> leafById = new HashMap<>();
 
-        Profession(String name, String caste, List<Trade> trades) {
+        /** Trades Nightmare Mode adds to a BTW profession: in the pool only while Nightmare is on, not in the BTW counts. */
+        public final List<Trade> nightmareTrades;
+
+        Profession(String name, String caste, List<Trade> trades, List<Trade> nightmareTrades) {
             this.name = name;
             this.caste = caste;
             this.trades = trades;
-            for (Trade t : trades) {
-                topById.put(t.id(), t);
-                index(t, t);
+            this.nightmareTrades = nightmareTrades;
+            for (List<Trade> list : List.of(trades, nightmareTrades)) {
+                for (Trade t : list) {
+                    topById.put(t.id(), t);
+                    index(t, t);
+                }
             }
         }
 
@@ -127,8 +133,16 @@ public final class TradeData {
 
         /** Pool entries the villager can draw from now: top-level trades with at least one playable leaf. */
         public List<TradeRules.Entry> playablePool() {
+            return playablePool(false);
+        }
+
+        public List<TradeRules.Entry> playablePool(boolean nightmare) {
+            List<Trade> all = new ArrayList<>(trades);
+            if (nightmare) {
+                all.addAll(nightmareTrades);
+            }
             List<TradeRules.Entry> pool = new ArrayList<>();
-            for (Trade t : trades) {
+            for (Trade t : all) {
                 if (t.playable()) {
                     pool.add(new TradeRules.Entry(t.id(), t.level(), t.weight(), t.mandatory(), t.levelUp()));
                 }
@@ -163,7 +177,13 @@ public final class TradeData {
                 defaults.add(GsonHelper.getAsString(o, "id"));
             }
         }
-        Profession p = new Profession(name, GsonHelper.getAsString(root, "caste"), trades);
+        List<Trade> nightmare = new ArrayList<>();
+        if (root.has("nightmare_trades")) {
+            for (JsonElement e : root.getAsJsonArray("nightmare_trades")) {
+                nightmare.add(Trade.parse(e.getAsJsonObject(), null));
+            }
+        }
+        Profession p = new Profession(name, GsonHelper.getAsString(root, "caste"), trades, nightmare);
         defaults.forEach(p::markDefault);
         return p;
     }

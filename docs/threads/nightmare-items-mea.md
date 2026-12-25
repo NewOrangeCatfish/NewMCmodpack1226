@@ -102,3 +102,9 @@ Choices that differ from the source, or are inferred:
 ## More questions for the owner
 2. Should beds also work in the End, as in Nightmare Mode? a) No, keep the End as it is. b) Yes. Recommendation: a), so
    beds can still be used as bombs in the End fight.
+
+## Last four rows (2026-12-25)
+
+- nm065 wip to done, nm077 wip to needs-playtest; nm013 and nm084 stay wip (what is left is in nightmare.tsv).
+- New: librarian `nightmare_trades` list (in the pool only with Nightmare on), needle melting, Merchant level 5 trades, Bottle of Time, Creeper Oyster Stew, Cancer Mode lava oceans and Wither AI range.
+- Not run: a real client, real Cancer Mode world generation, the Merchant screen.

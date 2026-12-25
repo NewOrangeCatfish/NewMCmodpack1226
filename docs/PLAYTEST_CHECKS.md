@@ -52,6 +52,7 @@ Everything else that was `needs-playtest` in docs/features/*.tsv now has a headl
 - btw.entity.model.WindMillVerticalShaftsModel: Vertical windmill: the shafts line up with the axle column.
 - nm016 Blood Moon red screen tint, next-moon helper HUD: After the Nether, drink a Crimson Bottle: the screen tints red on the Blood Moon and the next-moon helper shows.
 - nm044 New mob: Glitch Creeper: With More Variants on, find a Glitch Creeper and let it go off: a scare on screen, no damage, no kick.
+- nm077 Nightmare Merchant and Wandering Trader trades; Fast Villagers config resets trades 4 times a day: trade with a level 5 Merchant; ender pearls come 16 at a time and the blocks with no 1.20 item are left out
 - nm094 QoL config: Full Bright (does not bypass gloom): With full-bright on in the config, caves look lit, but standing in real darkness still gives Gloom.
 - nm096 QoL config: Date Timer: Turn the date timer on in the config and read the date on screen.
 - nm097 QoL config: Real Timer: Turn the real timer on in the config and check that it counts real time.

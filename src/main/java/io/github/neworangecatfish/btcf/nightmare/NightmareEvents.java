@@ -240,6 +240,7 @@ public final class NightmareEvents {
             player.getFoodData().setFoodLevel(NightmareRules.PERFECT_START_FOOD_POINTS / 3);
         }
         if (NightmareToggles.cancer()) {
+            give(player, "btcf:nm_creeper_oyster_stew", 1);
             give(player, "btcf:bedroll", 64);
         }
         if (NightmareState.extraArmor()) {

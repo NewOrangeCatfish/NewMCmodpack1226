@@ -3,7 +3,7 @@
 
 Rules (read from Nightmare Mode 1.1.6, MIT, util/NMInitializer.addNightmareVillagerTrades): villager level 1 to 4 trade
 tables with "buy" (the villager buys from the player for emeralds) and "sell" rows; level-up trades hand over a rare item.
-Items our port does not have yet (dung apple, ...) are left out. Run: python3 -I tools/gen_nightmare_merchant.py [--check]
+Items our port does not have yet are left out. Run: python3 -I tools/gen_nightmare_merchant.py [--check]
 """
 import json, os, sys
 
@@ -23,6 +23,24 @@ def buy(tid, level, item, lo, hi, weight=1.0, emeralds=(1, 1), level_up=False, m
 def sell(tid, level, item, lo, hi, weight=1.0, emeralds=(1, 1)):
     return {"id": tid, "level": level, "weight": weight, "mandatory": False, "default": False, "level_up": False,
             "mode": "villager_sells", "input": stack("minecraft:emerald", *emeralds), "output": stack(item, lo, hi)}
+
+
+def scroll(tid, level, material, lo, hi, enchantment, weight=1.0):
+    """Paper plus a Nightmare drop converts into an arcane scroll."""
+    out = stack("btcf:arcane_scroll", 1)
+    out["enchantment"] = "minecraft:" + enchantment
+    return {"id": tid, "level": level, "weight": weight, "mandatory": False, "default": False, "level_up": False,
+            "mode": "convert", "input": stack("minecraft:paper", 1), "input2": stack(material, lo, hi), "output": out}
+
+
+def one_of(tid, *variants):
+    """A mandatory level 5 trade: one of the variants, picked when the Merchant reaches level 5."""
+    return {"id": tid, "level": 5, "weight": 1.0, "mandatory": True, "default": False, "level_up": False,
+            "mode": "variants", "variants": list(variants)}
+
+
+def rare(item, lo=1, hi=None):
+    return sell("level_5_" + item.split(":")[1], 5, item, lo, lo if hi is None else hi)
 
 
 NM = lambda n: "btcf:nm_" + n
@@ -56,6 +74,20 @@ TRADES = [
     buy("creeper_chop", 4, NM("creeper_chop"), 1, 1),
     buy("darksun_fragment", 4, NM("darksun_fragment"), 1, 1),
     buy("eye_of_ender", 4, "minecraft:ender_eye", 1, 1),
+    scroll("scroll_power", 1, NM("blood_orb"), 16, 24, "power"),
+    scroll("scroll_infinity", 2, NM("darksun_fragment"), 4, 8, "infinity", 0.7),
+    scroll("scroll_blast", 2, NM("darksun_fragment"), 1, 2, "blast_protection", 0.55),
+    scroll("scroll_sharpness", 3, NM("darksun_fragment"), 4, 8, "sharpness", 0.55),
+    sell("soul_flux", 2, "btcf:soul_flux", 4, 8),
+    buy("creeper_tear_4", 4, NM("creeper_tear"), 1, 1, 0.2),
+    sell("blood_bones_3", 3, NM("blood_bones"), 1, 1, 0.02),
+    sell("blood_bones_4", 4, NM("blood_bones"), 1, 1, 1.2),
+    # level 5: one of each group. Left out: the splash potion stack and the still water, still lava, fire, portal,
+    # end portal and powered axle blocks, which have no 1.20 item.
+    one_of("level_5_goods", rare("minecraft:ender_pearl", 32, 64), rare(NM("rifle")), rare(NM("rpg"))),
+    {**rare(NM("time_bottle")), "mandatory": True},
+    one_of("level_5_world", rare("minecraft:bedrock"), rare("minecraft:end_portal_frame", 12)),
+    one_of("level_5_relics", rare("minecraft:spawner"), rare("minecraft:dragon_egg"), rare("minecraft:crafting_table")),
     # level-up trades: the villager asks for one rare item before it learns more
     buy("level_up_dragon_egg", 1, "minecraft:dragon_egg", 1, 1, level_up=True),
     buy("level_up_void_membrane", 2, NM("void_membrane"), 3, 3, level_up=True),

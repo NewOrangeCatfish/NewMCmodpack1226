@@ -39,6 +39,15 @@ public final class CancerRules {
     public static final int WITHER_DESPAWN_Y = 63;
     public static final int WITHER_DESPAWN_TICKS = 5000;
     public static final int WITHER_PRIMED_TNT_FUSE = 80;
+    /** A Wither only thinks while a player it could hurt is this close. */
+    public static final double WITHER_AI_RANGE = 6.0;
+    /** One ocean water block in this many is generated as lava. */
+    public static final int LAVA_OCEAN_ODDS = 8;
+
+    /** A Wither summoned before hardmode does not count as the world's first Wither in Cancer Mode. */
+    public static boolean witherCountsAsSummoned(boolean cancer, boolean netherReached) {
+        return !cancer || netherReached;
+    }
 
     /** Damage a crafted tool starts with: the absolute value of half a normal random number times its durability, minus 1; never breaks it. */
     public static int craftDamage(double gaussian, int maxDamage) {
