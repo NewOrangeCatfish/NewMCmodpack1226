@@ -30,6 +30,8 @@ public final class FxSounds {
     public static final SoundEvent GLOOM_BITE = event("misc.gloom.bite");
     public static final SoundEvent SOUL_SCREAM = event("misc.soul.scream");
     public static final SoundEvent SOUL_SPREAD = event("misc.soul.spread");
+    /** BTW's hurt sound on every step of a badly hindered player (the vanilla "classic hurt" file). */
+    public static final SoundEvent LIMP = event("entity.player.limp");
     public static final SoundEvent SOUL_POSSESSION_COMPLETE = event("misc.soul.possession_complete");
     public static final SoundEvent CHISEL_STONE = event("item.chisel.stone");
     public static final SoundEvent CHISEL_WOOD = event("item.chisel.wood");

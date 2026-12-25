@@ -133,6 +133,11 @@ public final class HungerModel {
         return (food + POINTS_PER_SHANK - 1) / POINTS_PER_SHANK;
     }
 
+    /** The food points the hunger bar shows, 0 to 60: the food, stretched like {@link #vanillaFoodLevel} when the cap is lower. */
+    public int barPoints() {
+        return cap < MAX_FOOD ? (food * MAX_FOOD + cap - 1) / cap : food;
+    }
+
     public Result tick(Input in) {
         if (in.peaceful()) {
             exhaustion = 0f;

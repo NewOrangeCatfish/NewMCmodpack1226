@@ -32,7 +32,19 @@ public final class ClientFat {
         return ownSteps;
     }
 
+    /** This player's own food in hunger bar points (0 to 60), or -1 before the server has said: vanilla packets only carry thirds. */
+    private static volatile int ownFood = -1;
+
+    public static void setOwnFood(int points) {
+        ownFood = points;
+    }
+
+    public static int ownFood() {
+        return ownFood;
+    }
+
     public static void clear() {
+        ownFood = -1;
         ownSteps = 0;
         LEVELS.clear();
     }

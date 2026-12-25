@@ -32,6 +32,8 @@ Set up in the cooking thread (round 3). Evidence tags: (ran) measured, (read) re
 - `DesertPyramidTableMixin` (tail of `DesertPyramidPiece.postProcess`): BTW's enchanting table on the desert temple floor.
 - `FortressSoulforgeMixin` (tail of `NetherFortressPieces.CastleEntrance.postProcess`): BTW's dormant soulforge beside the fortress lava well.
 - `ThrownEggMixin` (redirect of the hatch roll in `ThrownEgg.onHit`): an egg that hatches nothing leaves a BTW raw egg.
+- `ForgeGuiFoodMixin` (client, `remap = false`, `ForgeGui.renderFood` HEAD): BTW's hunger bar in place of the vanilla one.
+- `StatusClimbMixin`, `PlayerStatusMixin` (`onClimbable`, `handleOnClimbable`, `getFlyingSpeed`, `playStepSound`): the status limits on climbing, air speed and footsteps.
 
 ## Rules for new mixins
 - Constructor targets (`<init>`) need no refmap entry and work everywhere.
