@@ -28,7 +28,8 @@
    "chance": {
     "bound": 10,
     "looting_mult": 0
-   }
+   },
+   "always_in_nether": true
   }
  ],
  "arcane_scroll": {

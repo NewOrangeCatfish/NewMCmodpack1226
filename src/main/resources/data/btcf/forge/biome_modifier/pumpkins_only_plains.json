@@ -1,0 +1,14 @@
+{
+  "type": "forge:remove_features",
+  "biomes": {
+    "type": "forge:not",
+    "value": [
+      "minecraft:plains",
+      "minecraft:sunflower_plains"
+    ]
+  },
+  "features": [
+    "minecraft:patch_pumpkin"
+  ],
+  "steps": "vegetal_decoration"
+}

@@ -49,6 +49,7 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.IntValue HARDMODE_WARNING_DAYS;
     private static final ForgeConfigSpec.BooleanValue GIVE_STARTER_GUIDE;
     private static final ForgeConfigSpec.IntValue MAX_PLAYERS_PER_HARDCORE_SPAWN_LOCATION;
+    private static final ForgeConfigSpec.BooleanValue BTW_MINING;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_ENABLED;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_BLOODMARE;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_DEATH_EXPLOSION;
@@ -158,6 +159,9 @@ public final class BtcfConfig {
                 .define("enable-local-chat", false);
         LOCAL_CHAT_RANGE = s.comment("Local chat range in blocks (BTW server.local-chat-range).")
                 .defineInRange("local-chat-range", 128, 1, 30_000_000);
+        BTW_MINING = s.comment("BTW mining: digging without a tool made for the block is very slow (about 7 times slower than vanilla on dirt), "
+                + "and stone tools are weak. false = vanilla digging speeds.")
+                .define("btw-mining", true);
         s.pop();
         s.push("nightmare");
         NIGHTMARE_ENABLED = s.comment("Nightmare Mode (after the add-on by elmi2305, MIT): world stages scale hostile mobs, night start, Blood Moon, mob cap. Off by default.")
@@ -227,6 +231,8 @@ public final class BtcfConfig {
     }
 
     private BtcfConfig() {}
+
+    public static boolean btwMining() { return read(BTW_MINING, () -> true); }
 
     /** Call once from the mod constructor: {@code BtcfConfig.register(ModLoadingContext.get())}. */
     public static void register(ModLoadingContext ctx) {
