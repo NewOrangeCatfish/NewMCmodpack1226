@@ -1,6 +1,6 @@
 # Overnight summary (2026-12-19 22:00Z to 2026-12-20 03:00Z)
 
-Written 2026-12-20 04:30Z (06:30 local). Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
+Written 2026-12-20 04:30Z. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
 
 > **Update 2026-12-25 (docs clean-up thread).** This summary is from 2026-12-20 and its facts are kept as written. Status changes since: more PRs merged into `dev` (to PR 266), the owner played test 2 and playtest 2 fixes are in, the repo is public, and the owner's 2026-12-25 finish order is running (see `docs/STATE.md`). Section 2 below has a **Status** tag on every question. Where a question is still open, the default written in it is what the work uses. Sections 3 and 4 are outdated where marked.
 
@@ -17,7 +17,7 @@ Written 2026-12-20 04:30Z (06:30 local). Tags: (ran) tested, (read) read from a 
 
 **End fight (PR 170, 218)**
 - Fire, ice and lightning dragons fight together, with 5 special attacks plus Convergence. Then the Ender Dragon comes with Nightmare rules: fireballs with riders, charge, lightning when a crystal breaks. The dragons do not fight each other. Your death rule is the default: killed dragons stay dead, wounded ones heal after everyone has left the End for about 2.5 minutes.
-- Doc: `docs/END_FIGHT.md` and [the End fight page](https://claude.ai/artifact/TJB16zCX3evv7yLhX7oBk9).
+- Doc: `docs/END_FIGHT.md`.
 
 **Nightmare Mode and M.E.A. (slices 18 to 53, PRs 195 to 247)**
 - Nightmare: Void Creeper, Creeper Ghast, Wither rules, four variant mobs, Bandage, Crimson Bottle, Blood Star, material items, grace period, eclipse mob and animal bonuses, mob regen, End darkness and gloom, Ender Flesh, 109 Nightmare advancements (`btcf_nightmare`), Dark Stormy Night, NoHit, Blood Moon tint, Hell event, Obsidian Fish, Mush Worm, Merchant, 100000 XP dragon vessel, cheaper anvil repairs, deep skeletons become wither skeletons, Blood Moon Skeleton, Faux Villager, Zombie Imposter, mooshroom 30 HP and no milk, Drowned and Melted Skeletons, skeleton skins.
@@ -50,7 +50,7 @@ Written 2026-12-20 04:30Z (06:30 local). Tags: (ran) tested, (read) read from a 
 
 - **Open PRs: none.** Everything was merged into `dev` overnight (you allowed it).
 - **`dev` to `main` merge.** Not done on 2026-12-20. **Outdated:** the owner approved one `dev` to `main` merge on 2026-12-25, once finish-order items 1 to 7 are green (`docs/DECISIONS.md` Decision 6).
-- **CI:** GitHub showed red on many merged PRs (billing and flaky tests). I could not read the run list from here, so CI status of the last `dev` commit is (unknown). Local builds were green. **Update 2026-12-25:** the repo is public, so Actions run again; the CI thread is making it run on `dev` and green.
+- **CI:** GitHub showed red on many merged PRs (an Actions limit while the repo was private, and flaky tests). I could not read the run list from here, so CI status of the last `dev` commit is (unknown). Local builds were green. **Update 2026-12-25:** the repo is public, so Actions run again; the CI thread is making it run on `dev` and green.
 - **Merges with thin testing (read, thread reports):** PR 222 (Create round 2) had a build after the last dev merge but no second GameTest run. PR 224 merged while its CI build was still running. PR 209 and 219 passed one rerun of `asidewayssawhalvesthecube`.
 - **Unseen in a client (unknown):** every look and feel item below. The rows are `needs-playtest` or `wip` in `docs/features/*.tsv`.
 - Feature rows (ran, count): Nightmare 129 rows: 2 done, 4 needs-playtest, 102 wip, 20 missing, 1 skip. Blocks 513: 416 done, 22 needs-playtest. Items 230: 207 done, 15 needs-playtest.
