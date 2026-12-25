@@ -51,8 +51,23 @@ public class CrudeBrickBlockEntity extends BlockEntity {
     }
 
     public static boolean isSunny(Level level, BlockPos pos) {
+        if (driesInTheDark(level) && !level.getBlockState(pos.above()).is(Blocks.SNOW)) return true;
         boolean full = level.getBrightness(LightLayer.SKY, pos) - level.getSkyDarken() >= 15;
         return full && !level.getBlockState(pos.above()).is(Blocks.SNOW);
+    }
+
+    /**
+     * Nightmare Mode (NM UnfiredBrickTileEntityMixin, MIT): bricks still dry during an eclipse, and through the daytime under
+     * Dark Stormy Night, whatever the sky looks like.
+     */
+    public static boolean driesInTheDark(Level level) {
+        if (level.isClientSide || level.dimension() != Level.OVERWORLD
+                || !io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()) {
+            return false;
+        }
+        if (io.github.neworangecatfish.btcf.nightmare.NightmareState.eclipse()) return true;
+        long time = Math.floorMod(level.getDayTime(), 24000L);
+        return io.github.neworangecatfish.btcf.nightmare.NightmareState.darkStormyNight() && time > 0 && time < 13000;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, CrudeBrickBlockEntity be) {

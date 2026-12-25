@@ -29,6 +29,7 @@ public final class ClientStateReset {
     public static void resetHud() {
         StatusHud.setNightmare(false, 0, false);
         StatusHud.setHardmodeDays(0);
+        StatusHud.setModes(0);
         HellClient.setOn(false);
     }
 

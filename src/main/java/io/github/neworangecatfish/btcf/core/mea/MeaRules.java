@@ -246,6 +246,11 @@ public final class MeaRules {
     }
 
     public static final int WITHER_SUMMON_COUNT = 3;
+    /** What a Wither's touch does in its dash (WitherEntityMixin.meleeAttack): damage 10 and knockback 2. */
+    public static final double WITHER_HIT_DAMAGE = 10.0;
+    public static final double WITHER_HIT_KNOCKBACK = 2.0;
+    /** One summoned wither skeleton in this many carries a soulforged steel sword instead of a stone one. */
+    public static final int WITHER_SUMMON_STEEL_ODDS = 3;
 
     /** Core slimes: 1 in 4 slimes smaller than size 4 spawn as a core. After 40 ticks a core calls ordinary slimes of its size from 12x6x12 blocks; with two of them next to it they merge into it and it doubles in size. */
     public static final int SLIME_CORE_ODDS = 4;
