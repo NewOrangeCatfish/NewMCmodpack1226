@@ -200,32 +200,41 @@ public class UnderworldGameTests {
         ServerPlayer player = join(over, "btcf-rift");
         RiftEntity rift = UnderworldBlocks.RIFT.get().create(over);
         RiftEntity[] twin = new RiftEntity[1];
-        try {
-            Vec3 at = h.absoluteVec(new Vec3(1.5, 30.0, 1.5));
-            rift.moveTo(at.x, at.y, at.z);
-            over.addFreshEntity(rift);
-            // a floor beside the rift to step out on when coming back
-            h.setBlock(new BlockPos(3, 29, 1), Blocks.STONE);
-            h.assertTrue(rift.cross(player), "the way down is open");
-            ServerLevel under = server.getLevel(UnderworldTravel.UNDERWORLD);
-            h.assertTrue(player.level() == under, "the player is in the Underworld");
-            h.assertTrue(under.getBlockState(player.blockPosition().below()).is(UnderworldBlocks.UNDERCOBBLE.get()),
-                    "on the new landing");
-            var twins = under.getEntitiesOfClass(RiftEntity.class, new AABB(rift.target()).inflate(8.0));
-            h.assertTrue(twins.size() == 1 && twins.get(0).destination() == Level.OVERWORLD, "a twin leads back");
-            twin[0] = twins.get(0);
-            h.assertTrue(twin[0].link().equals(rift.link()) && twin[0].target().equals(rift.blockPosition()), "to where the first one is");
-            h.assertTrue(twin[0].cross(player), "the way back is open");
-            h.assertTrue(player.level() == over && player.blockPosition().closerThan(rift.blockPosition(), 6.0), "back beside the first rift");
-        } finally {
+        Runnable cleanUp = () -> {
             server.getPlayerList().remove(player);
             rift.discard();
             if (twin[0] != null) {
                 twin[0].discard();
             }
             h.setBlock(new BlockPos(3, 29, 1), Blocks.AIR);
-        }
-        h.succeed();
+        };
+        Vec3 at = h.absoluteVec(new Vec3(1.5, 30.0, 1.5));
+        rift.moveTo(at.x, at.y, at.z);
+        over.addFreshEntity(rift);
+        // a floor beside the rift to step out on when coming back
+        h.setBlock(new BlockPos(3, 29, 1), Blocks.STONE);
+        ServerLevel under = server.getLevel(UnderworldTravel.UNDERWORLD);
+        h.startSequence().thenExecute(() -> {
+            h.assertTrue(rift.cross(player), "the way down is open");
+            h.assertTrue(player.level() == under, "the player is in the Underworld");
+            h.assertTrue(under.getBlockState(player.blockPosition().below()).is(UnderworldBlocks.UNDERCOBBLE.get()),
+                    "on the new landing");
+        }).thenWaitUntil(() -> {
+            // the far chunk shows its entities once it is fully there, which can take a few ticks
+            var twins = under.getEntitiesOfClass(RiftEntity.class, new AABB(rift.target()).inflate(8.0));
+            h.assertTrue(twins.size() == 1 && twins.get(0).destination() == Level.OVERWORLD, "a twin leads back");
+            twin[0] = twins.get(0);
+        }).thenExecute(() -> {
+            try {
+                h.assertTrue(twin[0].link().equals(rift.link()) && twin[0].target().equals(rift.blockPosition()),
+                        "to where the first one is");
+                h.assertTrue(twin[0].cross(player), "the way back is open");
+                h.assertTrue(player.level() == over && player.blockPosition().closerThan(rift.blockPosition(), 6.0),
+                        "back beside the first rift");
+            } finally {
+                cleanUp.run();
+            }
+        }).thenSucceed();
     }
 
     private static final String[] BIOMES = {"blightlands", "highlands", "flower_fields", "shadow_realm", "underhell"};
