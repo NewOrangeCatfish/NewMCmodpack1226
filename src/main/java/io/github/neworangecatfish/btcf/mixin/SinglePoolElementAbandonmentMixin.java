@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Village pieces near the spawn lose their doors, glass and so on. The legacy elements have their own mixin. */
+/** Village pieces get BTW's changes (see VillageProcessor). The legacy elements have their own mixin. */
 @Mixin(SinglePoolElement.class)
 public abstract class SinglePoolElementAbandonmentMixin {
     @Shadow @Final protected Either<ResourceLocation, StructureTemplate> template;
