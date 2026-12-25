@@ -149,12 +149,23 @@ public class PlaytestFixGameTests {
         Zombie z = h.spawn(EntityType.ZOMBIE, POS);
         z.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
         z.setTarget(p);
-        double startY = z.getY();
+        // POS is one block above the ground, so the zombie first falls: the hop is measured from where it lands, not from
+        // where it spawned. Measured from the spawn point the lunge (0.6 blocks high at most) could never be seen, and the
+        // test only passed when some other jump happened to be high enough.
+        double[] groundY = {Double.NaN};
         h.startSequence()
                 .thenWaitUntil(() -> {
                     z.setTarget(p);
-                    h.assertTrue(z.getY() > startY + 0.15, "the zombie left the ground, y " + z.getY() + ", onGround " + z.onGround()
-                            + ", target " + z.getTarget() + ", navDone " + z.getNavigation().isDone() + ", hand " + z.getMainHandItem()
+                    h.assertTrue(z.onGround(), "the zombie landed, y " + z.getY());
+                })
+                .thenExecute(() -> groundY[0] = z.getY())
+                .thenWaitUntil(() -> {
+                    z.setTarget(p);
+                    var v = z.getDeltaMovement();
+                    // the horizontal speed tells a lunge (0.8 at take off) from an ordinary jump over a ledge
+                    h.assertTrue(z.getY() > groundY[0] + 0.15 && Math.hypot(v.x, v.z) > 0.3,
+                            "the zombie lunged, y " + z.getY() + " from " + groundY[0] + ", speed " + Math.hypot(v.x, v.z)
+                            + ", onGround " + z.onGround() + ", target " + z.getTarget() + ", navDone " + z.getNavigation().isDone()
                             + ", goals " + z.goalSelector.getRunningGoals().map(g -> g.getGoal().getClass().getSimpleName()).toList());
                 })
                 .thenExecute(() -> {

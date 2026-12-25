@@ -111,7 +111,7 @@ public class ClusterGameTests {
         h.setBlock(cell, one);
         h.setBlock(floor, Blocks.AIR);
         h.assertBlock(cell, b -> b == Blocks.AIR, () -> "the cluster breaks when the floor goes");
-        h.assertTrue(dropped(h, cell, BtcfItems.get("stone_piece")) == 1, "and drops its piece");
+        h.assertTrue(dropped(h, cell, BtcfItems.get("stone_piece")) == 1, "and drops its piece, items near: " + h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(cell)).inflate(3)));
         h.succeed();
     }
     @GameTest(template = "arena", batch = BATCH)

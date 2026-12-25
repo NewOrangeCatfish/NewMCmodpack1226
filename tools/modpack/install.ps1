@@ -93,9 +93,17 @@ function Find-Java {
 }
 
 function Install-PortableJava {
-    Say 'No Java 17 found. Downloading a portable Java 17 (Temurin JRE, about 45 MB)...'
-    $zip = Join-Path $work 'temurin17.zip'
-    Download 'https://api.adoptium.net/v3/binary/latest/17/ga/windows/x64/jre/hotspot/normal/eclipse' $zip
+    # Azul Zulu, one pinned build, checked against Azul's published SHA-256 before anything in it is run.
+    $javaUrl = 'https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jre17.0.21.1-win_x64.zip'
+    $javaSha256 = '7ac4b62ed405c724dfd5731442f77a655d0bfc8dd3e92921702292280aa75f55'
+    Say 'No Java 17 found. Downloading a portable Java 17 (Azul Zulu JRE 17.0.21.1, about 45 MB)...'
+    $zip = Join-Path $work 'zulu17.zip'
+    Download $javaUrl $zip
+    $got = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash
+    if ($got -ne $javaSha256) {
+        Remove-Item -Force -LiteralPath $zip
+        throw "The Java download has the wrong SHA-256 (got $got, expected $javaSha256). Nothing was run. Install Java 17 yourself and start the installer again."
+    }
     $dest = Join-Path $work 'java17'
     if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
     Expand-Archive -Path $zip -DestinationPath $dest -Force
