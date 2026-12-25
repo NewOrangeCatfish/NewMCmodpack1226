@@ -77,7 +77,6 @@
     "AdvancementsScreenMixin",
     "AdvancementTabMixin",
     "AdvancementWidgetMixin",
-    "LevelSkyDarkenMixin",
     "TimerMixin",
     "ClientLevelSkyMixin"
   ],

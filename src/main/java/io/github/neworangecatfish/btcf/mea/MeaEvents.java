@@ -141,7 +141,6 @@ public final class MeaEvents {
         return skeleton;
     }
 
-    /** Each shot costs the skeleton's bow one use; a broken bow leaves the skeleton empty handed. */
     /** Points a freshly shot projectile at where the target will be when it arrives. */
     static void aimAhead(net.minecraft.world.entity.projectile.Projectile shot, net.minecraft.world.entity.Mob shooter, double speed, float spread, boolean arc) {
         LivingEntity target = shooter.getTarget();
@@ -167,11 +166,24 @@ public final class MeaEvents {
         shot.shoot(dx, dy + horizontal * 0.2, dz, (float) speed, spread);
     }
 
+    /** Each shot costs the skeleton's bow one use. The worn out bow is thrown away by {@link #dropWornBow}, never here. */
     static void wearBow(Skeleton sk) {
         ItemStack bow = sk.getItemBySlot(EquipmentSlot.MAINHAND);
         if (bow.is(Items.BOW)) {
             bow.setDamageValue(bow.getDamageValue() + 1);
-            if (bow.getDamageValue() >= bow.getMaxDamage()) {
+        }
+    }
+
+    /**
+     * A worn out bow leaves the skeleton empty handed, at the start of its next tick. Changing a skeleton's hand item rebuilds
+     * its attack goals, and this runs before the goals do. {@link #wearBow} is called while the bow goal is shooting; changing
+     * the item there crashed the server with a ConcurrentModificationException ("Ticking entity") whenever a bow broke.
+     */
+    @SubscribeEvent
+    public static void dropWornBow(LivingEvent.LivingTickEvent e) {
+        if (e.getEntity() instanceof Skeleton sk && !sk.level().isClientSide) {
+            ItemStack bow = sk.getItemBySlot(EquipmentSlot.MAINHAND);
+            if (bow.is(Items.BOW) && bow.getDamageValue() >= bow.getMaxDamage()) {
                 sk.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
             }
         }
