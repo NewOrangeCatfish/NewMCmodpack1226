@@ -566,3 +566,4 @@ src/main/resources/assets/btcf/textures/entity/nm_flower_creeper_blooms.png	MIT 
 src/main/resources/assets/btcf/textures/item/nm_bloom_pollen.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing
 src/main/resources/assets/btcf/textures/item/nm_raw_grub_meat.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing
 src/main/resources/assets/btcf/textures/item/nm_cooked_grub_meat.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing
+src/main/resources/assets/btcf/textures/entity/nm_void_squid.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing

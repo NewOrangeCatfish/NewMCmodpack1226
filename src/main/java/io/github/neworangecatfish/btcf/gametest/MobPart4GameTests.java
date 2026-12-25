@@ -68,19 +68,22 @@ public class MobPart4GameTests {
         }
     }
 
+    /** Past the prey four blocks off, short of the animals in the test areas next door (a wolf there was once found). */
+    private static final double REACH = 6.0;
+
     @GameTest(template = "arena")
     public static void squidSecondaryTargetNeedsNightAndSight(GameTestHelper helper) {
         tank(helper);
         Squid squid = helper.spawnWithNoFreeWill(EntityType.SQUID, new BlockPos(2, 3, 2));
         Rabbit cow = helper.spawnWithNoFreeWill(EntityType.RABBIT, new BlockPos(6, 1, 2));
         cow.setNoAi(true);
-        helper.assertTrue(SquidEvents.findSecondaryTarget(squid, 16.0, true) == cow, "a cow in clear sight at night is a target");
+        helper.assertTrue(SquidEvents.findSecondaryTarget(squid, REACH, true) == cow, "a cow in clear sight at night is a target");
         // the arena may sit in the dark (cave) or in the light depending on where the harness puts it: only the lit case can show "no target by day"
         if (helper.getLevel().getMaxLocalRawBrightness(cow.blockPosition()) > 1) {
-            helper.assertTrue(SquidEvents.findSecondaryTarget(squid, 16.0, false) == null, "by day and in the light there is no target");
+            helper.assertTrue(SquidEvents.findSecondaryTarget(squid, REACH, false) == null, "by day and in the light there is no target");
         }
         wall(helper);
-        helper.assertTrue(SquidEvents.findSecondaryTarget(squid, 16.0, true) == null, "a wall hides the cow");
+        helper.assertTrue(SquidEvents.findSecondaryTarget(squid, REACH, true) == null, "a wall hides the cow");
         helper.succeed();
     }
 
@@ -95,7 +98,7 @@ public class MobPart4GameTests {
         villager.setNoAi(true);
         helper.runAfterDelay(2, () -> {
             helper.assertTrue(villager.isInWater(), "the animal stands in water");
-            helper.assertTrue(SquidEvents.findSecondaryTarget(squid, 16.0, true) == villager, "an animal or villager in water needs no clear sight");
+            helper.assertTrue(SquidEvents.findSecondaryTarget(squid, REACH, true) == villager, "an animal or villager in water needs no clear sight");
             helper.succeed();
         });
     }

@@ -1542,6 +1542,8 @@
   "entity.btcf.nm_blight_grub": "Blight Grub",
   "entity.btcf.nm_pollen_cloud": "Pollen Cloud",
   "entity.btcf.nm_spore_arrow": "Spore Arrow",
+  "entity.btcf.nm_void_squid": "Void Squid",
+  "item.btcf.nm_void_squid_spawn_egg": "Void Squid Spawn Egg",
   "advancements.btcf_nightmare.getting_started.morning_second_day.title": "And So It Begins...",
   "advancements.btcf_nightmare.getting_started.morning_second_day.description": "Survive Your First Night",
   "advancements.btcf_nightmare.getting_started.craft_oven_fast.title": "Sludge!",
