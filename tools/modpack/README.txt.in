@@ -1,5 +1,5 @@
 Better Than Catfish @VER@ - playtest pack (Windows)
-Minecraft @MC@, Forge @FORGE@. Work in progress: everything was tested headless only.
+Minecraft @MC@, Forge @FORGE@. Work in progress: tested by automatic tests and a client start on a Linux test machine, not yet played on Windows.
 
 HOW TO USE
 1. Install the official Minecraft Launcher (minecraft.net) and own Minecraft Java Edition. Close the launcher.
@@ -7,18 +7,19 @@ HOW TO USE
 3. Double-click  Install-BetterThanCatfish.bat
    - If Windows says "Windows protected your PC", click "More info" then "Run anyway".
    - It needs internet. It downloads Forge, JEI (recipe viewer) and the tech tree mods Tinkers' Construct (+ Mantle), Create and Mekanism from Modrinth (pinned versions, hash checked). A few minutes.
-   - The tech tree mods are untested together with btcf in a real client. To leave them out, run install.ps1 with -NoTechTree.
-   - It uses the Java that comes with the launcher, or downloads a portable Java 17 if there is none.
+   - The tech tree mods open a world together with btcf on the test machine; playing with them is untested. To leave them out, run install.ps1 with -NoTechTree.
+   - It uses the Java that comes with the launcher, or downloads a portable Java 17 (Azul Zulu) if there is none.
 4. Open the Minecraft Launcher, log in with your own account (the launcher shows the Minecraft EULA; accepting it is
    your own choice, this pack never does it for you).
 5. Pick the profile "Better Than Catfish (playtest)" and press Play. The first start downloads game files.
+6. Make a NEW world. If Minecraft warns about experimental features, choose to proceed.
 
 END FIGHT TRIAL (optional): run Install-BetterThanCatfish-WithIceAndFire.bat instead. It also downloads Ice and Fire CE 1.2.7 and its libraries (Uranus, Jupiter, Cloth Config, Architectury) and turns the Elemental Trial on for NEW worlds.
-  Warning: Ice and Fire also spawns its own dragons in the world; the pack does not hide them yet.
+  Ice and Fire's own creatures and structures stay away until the Ender Dragon is dead.
   Test: go to the End (or /execute in minecraft:the_end run tp @s 0 70 0). The fire, ice and lightning dragons appear around you and three boss bars show. Kill all three; about 10 seconds later the Ender Dragon comes. Dying keeps the kills.
   Commands (cheats on): /kill @e[tag=btcf_trial]  kills the three dragons;  /endfight status  shows the phase;  /endfight skip  releases the Ender Dragon at once;  /endfight reset  restarts the trial.
   Elemental dragons use special attacks (fire: Ember Rain and Scorched Ring; ice: Frost Nova and Glacier Spikes; lightning: Chain Lightning; all three alive: Convergence, which a block of obsidian stops). Each attack shows particles for 2 seconds first: move.
-  The Ender Dragon follows Nightmare rules (emperor-rules): a fireball every 25 ticks, often with a rider, hits over 20 count a sixth, breaking a crystal by hand or arrow strikes you with lightning. Not done yet: the charge.
+  The Ender Dragon follows Nightmare rules (emperor-rules): a fireball every 25 ticks, often with a rider, hits over 20 count a sixth, breaking a crystal by hand or arrow strikes you with lightning. It also charges at you.
   Dragons are red (fire), blue (ice) and amethyst (lightning). End crystals heal them. 10 extra crystals appear when the Ender Dragon is released.
   To change it: <world>\serverconfig\btcf-server.toml, section [endfight].
 
@@ -43,8 +44,9 @@ WINDOW SIZE: the profile opens the game at 1600x900. Change it in the launcher: 
 MORE RAM: launcher > Installations > the profile > More options > JVM arguments (default: half of your RAM, 3 to 6 GB, written when you ran the installer).
 
 If something fails, the file install-log.txt appears next to the .bat. Send it to the project thread.
-In game: the mod's items are in the "BTCF ..." creative tabs, or /give @s btcf:<id>. Make a new world and use the
-Difficulty button on the create-world screen. Playtest checklist: docs/REVIEW.md in the project repo, section 5.
+In game: the mod's items are in the "BTCF ..." creative tabs, or /give @s btcf:<id>. The create-world screen has a
+Difficulty button. G opens the guide book; B, V, H, N and R speed up, slow, freeze, step and reset the world.
+If the game crashes, send %APPDATA%\btcf-playtest\logs\latest.log and the newest file in crash-reports.
 
 Mod jar: mods/btcf-@VER@.jar  sha256 @SHA@
 Licence: mod code MIT. BTW CE art, sounds and ideas are CC BY 4.0 (CREDITS.md in the project).

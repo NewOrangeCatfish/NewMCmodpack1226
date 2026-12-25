@@ -46,6 +46,9 @@ Owner decision (2026-12-19, see `docs/DECISIONS.md`): BTW CE art, textures, soun
 | `src/main/resources/assets/btcf/textures/gui/block_dispenser.png` | Block dispenser screen background (4 by 4 slots) | BTW CE 3.1.1 `assets/btw/textures/gui/block_dispenser.png` (CC BY 4.0, BTW CE Team) | Copied unchanged; `MachineMenuKind` puts the slots where the picture draws them |
 | `src/main/resources/assets/btcf/textures/gui/{hopper,hamper,anvil}.png`, `textures/gui/millstone.png` | Hopper, hamper and anvil crafting screens; millstone screen | BTW CE 3.1.1 `assets/btw/textures/gui/{hopper,hamper,anvil}.png` (CC BY 4.0, BTW CE Team); `millstone.png` is the block dispenser picture with the slot grid painted out and one slot added (`tools/gen_millstone_gui.py`) | Three copied unchanged, one edited (BTW CE has no millstone screen) |
 
+## What is reused from Nightmare Mode
+Textures copied from Nightmare Mode 1.1.6 by elmi2305 (MIT, licence text below), renamed, otherwise unchanged: item, block, armour, mob and villager textures. `docs/assets-register.tsv` lists every file with its source path. Nightmare textures that were recolours of Mojang art, and the Blood Chest, Steel Locker and Hellforge, are drawn by us instead (`tools/gen_nightmare_gear_art.py`, MIT).
+
 ## Minecraft
 Minecraft code, jars, textures and sounds belong to Mojang/Microsoft and are never stored in this repo. The Minecraft EULA is never accepted by automation.
 
