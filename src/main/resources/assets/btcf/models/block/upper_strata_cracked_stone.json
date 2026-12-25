@@ -1,0 +1,87 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "minecraft:block/stone",
+  "base": "minecraft:block/stone",
+  "crack": "minecraft:block/destroy_stage_5"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#base",
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#base",
+     "cullface": "up"
+    },
+    "north": {
+     "texture": "#base",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#base",
+     "cullface": "south"
+    },
+    "west": {
+     "texture": "#base",
+     "cullface": "west"
+    },
+    "east": {
+     "texture": "#base",
+     "cullface": "east"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#crack",
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#crack",
+     "cullface": "up"
+    },
+    "north": {
+     "texture": "#crack",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#crack",
+     "cullface": "south"
+    },
+    "west": {
+     "texture": "#crack",
+     "cullface": "west"
+    },
+    "east": {
+     "texture": "#crack",
+     "cullface": "east"
+    }
+   }
+  }
+ ]
+}

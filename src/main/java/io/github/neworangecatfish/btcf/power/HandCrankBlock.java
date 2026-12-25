@@ -85,7 +85,8 @@ public class HandCrankBlock extends Block {
             }
             double intensive = io.github.neworangecatfish.btcf.difficulty.DifficultyData.current(level.getServer())
                     .getDouble(io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode.HUNGER_INTENSIVE_ACTION_COST_MULTIPLIER);
-            player.causeFoodExhaustion((float) (PowerRules.CRANK_EXHAUSTION * intensive));
+            player.causeFoodExhaustion((float) (PowerRules.CRANK_EXHAUSTION * intensive)
+                    * io.github.neworangecatfish.btcf.nightmare.NightmareActionCosts.crankFactor());
             level.setBlock(pos, state.setValue(STAGE, 1), 3);
             level.scheduleTick(pos, this, PowerRules.CRANK_FIRST_DELAY);
         }

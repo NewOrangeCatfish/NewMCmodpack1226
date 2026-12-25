@@ -12,6 +12,8 @@ public final class DamageHunger {
     public static final float FALL = 0.1F;
     public static final float GENERIC = 0.2F;
     public static final float ON_FIRE = 0.02F;
+    /** A squid on the head biting (BTW: nothing). */
+    public static final float HEAD_CRAB = 0.1F;
 
     /** Exhaustion Nightmare Mode wants for a damage type id ({@code minecraft:fall}, {@code btcf:gloom}...), 0 when it changes nothing. */
     public static float drain(String damageTypeId) {
@@ -21,11 +23,12 @@ public final class DamageHunger {
             case "minecraft:fall" -> FALL;
             case "minecraft:generic" -> GENERIC;
             case "minecraft:on_fire" -> ON_FIRE;
+            case "btcf:head_crab" -> HEAD_CRAB;
             default -> 0.0F;
         };
     }
 
-    /** What to add on top of what the damage type already costs (the game adds the type's own exhaustion itself). */
+    /** What to add on top of what was already charged for the hit (the type's own exhaustion, tripled as in BTW). */
     public static float extra(String damageTypeId, float alreadyCharged) {
         return Math.max(0.0F, drain(damageTypeId) - alreadyCharged);
     }
