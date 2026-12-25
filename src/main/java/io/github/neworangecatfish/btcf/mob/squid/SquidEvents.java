@@ -59,6 +59,33 @@ public final class SquidEvents {
         }
     }
 
+    /** How many squids have a state right now (tests). */
+    public static int stateCount() {
+        synchronized (STATES) {
+            return STATES.size();
+        }
+    }
+
+    /**
+     * Drops every squid's state. A state holds the squid's target, the target holds its world, and the world holds the
+     * squid, so the weak map alone would keep a closed world in memory.
+     */
+    public static void clear() {
+        synchronized (STATES) {
+            STATES.clear();
+        }
+    }
+
+    /** A squid that leaves a world (died, unloaded, changed dimension) takes its state with it, for the same reason. */
+    @SubscribeEvent
+    public static void onLeave(net.minecraftforge.event.entity.EntityLeaveLevelEvent e) {
+        if (!e.getLevel().isClientSide() && e.getEntity() instanceof Squid squid) {
+            synchronized (STATES) {
+                STATES.remove(squid);
+            }
+        }
+    }
+
     private static boolean isBtwSquid(Entity e) {
         return e.getType() == EntityType.SQUID || e instanceof VoidSquid; // the Underworld's squid shares the hunting
     }

@@ -264,6 +264,13 @@ public final class NightmareEvents {
 
     private static final List<Pending> PENDING = new ArrayList<>();
 
+    /** Forgets the queued death explosions (the server stopped). */
+    public static void clearPending() {
+        synchronized (PENDING) {
+            PENDING.clear();
+        }
+    }
+
     public static int pendingCount() {
         synchronized (PENDING) {
             return PENDING.size();

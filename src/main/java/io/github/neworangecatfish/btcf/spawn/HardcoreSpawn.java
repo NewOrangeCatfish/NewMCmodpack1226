@@ -5,12 +5,15 @@ import io.github.neworangecatfish.btcf.config.BtcfConfig;
 import io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode;
 import io.github.neworangecatfish.btcf.core.spawn.HardcoreSpawnMath;
 import io.github.neworangecatfish.btcf.core.spawn.RespawnKind;
+import io.github.neworangecatfish.btcf.core.spawn.SpawnPick;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
 import io.github.neworangecatfish.btcf.player.BtcfPlayerData;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -164,23 +167,21 @@ public final class HardcoreSpawn {
         boolean largeCfg = BtcfConfig.increaseLargeBiomeHcs();
         double rMin = HardcoreSpawnMath.innerRadius(progress, large, largeCfg);
         double rMax = HardcoreSpawnMath.outerRadius(progress, large, largeCfg);
-        BlockPos blacklisted = null;
-        for (int i = 0; i < HardcoreSpawnMath.ATTEMPTS; i++) {
-            double[] o = HardcoreSpawnMath.pointInRing(rMin, rMax, rng.nextDouble(), rng.nextDouble());
-            BlockPos pos = surface(level, center.getX() + (int) o[0], center.getZ() + (int) o[1], minSurfaceY);
-            if (pos == null || tooCloseToPrevious(d, level, pos)) {
-                continue;
-            }
-            if (isBlacklisted(level, pos)) {
-                if (blacklisted == null) {
-                    blacklisted = pos;
-                }
-                continue;
-            }
-            return finish(p, level, d, now, pos);
-        }
-        if (blacklisted != null) {
-            return finish(p, level, d, now, blacklisted);
+        BlockPos found = SpawnPick.pick(HardcoreSpawnMath.ATTEMPTS,
+                () -> {
+                    double[] o = HardcoreSpawnMath.pointInRing(rMin, rMax, rng.nextDouble(), rng.nextDouble());
+                    return new BlockPos(center.getX() + (int) o[0], level.getSeaLevel(), center.getZ() + (int) o[1]);
+                },
+                column -> isBlacklisted(roughBiome(level, column)),
+                column -> !roughBiome(level, column).is(BiomeTags.IS_OCEAN),
+                column -> {
+                    BlockPos pos = surface(level, column.getX(), column.getZ(), minSurfaceY);
+                    return pos == null || tooCloseToPrevious(d, level, pos) ? null : pos;
+                },
+                pos -> isBlacklisted(level, pos),
+                LAST_RESORT_COLUMNS);
+        if (found != null) {
+            return finish(p, level, d, now, found);
         }
 
         // 4. fallback: the world spawn with a little jitter, and the assignment time reset
@@ -315,8 +316,20 @@ public final class HardcoreSpawn {
         return null;
     }
 
+    /** How many set-aside river, beach, jungle or mushroom columns are looked at when no better place was found. */
+    private static final int LAST_RESORT_COLUMNS = 3;
+
+    /** The biome of a column as the world generator sees it, without making any chunk. */
+    private static Holder<Biome> roughBiome(ServerLevel level, BlockPos column) {
+        return level.getUncachedNoiseBiome(QuartPos.fromBlock(column.getX()), QuartPos.fromBlock(column.getY()),
+                QuartPos.fromBlock(column.getZ()));
+    }
+
     public static boolean isBlacklisted(ServerLevel level, BlockPos pos) {
-        var biome = level.getBiome(pos);
+        return isBlacklisted(level.getBiome(pos));
+    }
+
+    private static boolean isBlacklisted(Holder<Biome> biome) {
         return biome.is(BiomeTags.IS_JUNGLE) || biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER)
                 || biome.is(BiomeTags.IS_BEACH) || biome.is(Biomes.MUSHROOM_FIELDS);
     }

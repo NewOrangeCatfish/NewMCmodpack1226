@@ -58,6 +58,11 @@ public class CrimsonBottleItem extends Item {
         return stack;
     }
 
+    /** Forgets who drank (the server stopped). */
+    public static void clear() {
+        DRINKERS.clear();
+    }
+
     /** Records a drinker; sets the clock when every online player drank within the window. Returns true if the clock moved. */
     public static boolean drink(MinecraftServer server, UUID drinker, long gameTime) {
         Set<UUID> online = server.getPlayerList().getPlayers().stream().map(ServerPlayer::getUUID).collect(Collectors.toSet());
