@@ -84,4 +84,35 @@ public final class WitchNightmareRules {
     public static boolean hopsWhenHit(int roll4, boolean eclipsed) {
         return eclipsed && roll4 == 0;
     }
+
+    /** Magic Monsters drop tables, names and weights as in the source; an empty name is an item the port does not have. */
+    public static final String[] OVERWORLD_DROPS = {"btcf:nitre", "minecraft:rotten_flesh", "minecraft:spider_eye",
+            "minecraft:fire_charge", "minecraft:clay_ball", "minecraft:ender_pearl", "btcf:witch_wart", "btcf:mysterious_gland", "",
+            "minecraft:bone", "minecraft:slime_ball", "minecraft:potion", "minecraft:fermented_spider_eye", "minecraft:ink_sac",
+            "minecraft:skeleton_skull", "minecraft:arrow", "minecraft:bow", "minecraft:iron_chestplate", "minecraft:iron_boots",
+            "minecraft:iron_leggings", "minecraft:iron_helmet", "btcf:creeper_oysters", "minecraft:string"};
+    public static final int[] OVERWORLD_WEIGHTS = {18, 20, 12, 4, 13, 4, 8, 7, 9, 15, 7, 9, 6, 9, 3, 12, 4, 2, 3, 2, 4, 14, 14};
+    public static final String[] NETHER_DROPS = {"minecraft:blaze_rod", "minecraft:magma_cream", "minecraft:ghast_tear",
+            "minecraft:gold_nugget", "minecraft:golden_sword", "minecraft:golden_chestplate", "minecraft:golden_leggings"};
+    public static final int[] NETHER_WEIGHTS = {12, 12, 5, 5, 1, 1, 1};
+    public static final String[] ECLIPSE_DROPS = {"btcf:nm_magic_feather", "", "", "", "", "btcf:nm_silver_lump", "btcf:soul_flux",
+            "btcf:nm_void_membrane", "btcf:nm_void_sack", "btcf:nm_charred_flesh", "btcf:nm_ghast_tentacle", "btcf:nm_creeper_tear",
+            "btcf:nm_spider_fangs", "btcf:nm_speed_coil", "btcf:nm_water_rod", "btcf:nm_elemental_rod", "btcf:nm_decayed_flesh"};
+    public static final int[] ECLIPSE_WEIGHTS = {5, 5, 5, 2, 6, 7, 9, 4, 5, 3, 4, 3, 4, 3, 9, 2, 4};
+
+    /** The index a weighted roll lands on. */
+    public static int weighted(int[] weights, java.util.function.IntUnaryOperator roll) {
+        int total = 0;
+        for (int w : weights) {
+            total += w;
+        }
+        int r = roll.applyAsInt(total);
+        for (int i = 0; i < weights.length; i++) {
+            r -= weights[i];
+            if (r < 0) {
+                return i;
+            }
+        }
+        return 0;
+    }
 }

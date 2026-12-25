@@ -64,6 +64,40 @@ public final class NightmareWitches {
         tickWitch(w, w.getRandom().nextInt(WitchNightmareRules.countdownBound(NightmareState.stage().progress())));
     }
 
+    /** A witch that sees a player within 24 blocks calls lightning onto an uncharged creeper near it, at most every 10 seconds. */
+    @SubscribeEvent
+    public static void onStrikeTick(LivingEvent.LivingTickEvent e) {
+        if (e.getEntity() instanceof Witch w && !w.level().isClientSide() && NightmareState.enabled()
+                && w.getTarget() instanceof Player p && w.distanceToSqr(p) < 576.0 && w.getSensing().hasLineOfSight(p)) {
+            strikeStep(w);
+        }
+    }
+
+    private static final String CHARGE = "btcf_nm_witch_strike";
+    public static final int STRIKE_COOLDOWN = 200;
+
+    /** One tick of the strike counter; true when lightning fell. */
+    public static boolean strikeStep(Witch w) {
+        int wait = Math.min(w.getPersistentData().getInt(CHARGE) + 1, STRIKE_COOLDOWN);
+        w.getPersistentData().putInt(CHARGE, wait);
+        if (wait < STRIKE_COOLDOWN || w.tickCount % 20 != 0 || !(w.level() instanceof ServerLevel level)) {
+            return false;
+        }
+        for (Creeper creeper : level.getEntitiesOfClass(Creeper.class, w.getBoundingBox().inflate(10.0, 4.0, 10.0),
+                c -> c.isAlive() && !c.isPowered())) {
+            var bolt = EntityType.LIGHTNING_BOLT.create(level);
+            if (bolt == null) {
+                return false;
+            }
+            creeper.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 1000));
+            bolt.moveTo(creeper.getX(), creeper.getY(), creeper.getZ());
+            level.addFreshEntity(bolt);
+            w.getPersistentData().putInt(CHARGE, 0);
+            return true;
+        }
+        return false;
+    }
+
     /** One tick of the summon counter with a given gain. Returns true when it summoned. */
     public static boolean tickWitch(Witch w, int gain) {
         int count = w.getPersistentData().getInt(COUNTDOWN) + gain;
@@ -222,6 +256,27 @@ public final class NightmareWitches {
         return true;
     }
 
+    /** One of the three extra Magic Monsters drops; empty when the roll lands on an item the port does not have. */
+    public static ItemStack magicDrop(Witch w, java.util.function.IntUnaryOperator roll) {
+        String[] names = NightmareMobs.isEclipsed(w) ? WitchNightmareRules.ECLIPSE_DROPS
+                : w.level().dimension() == Level.NETHER ? WitchNightmareRules.NETHER_DROPS : WitchNightmareRules.OVERWORLD_DROPS;
+        int[] weights = NightmareMobs.isEclipsed(w) ? WitchNightmareRules.ECLIPSE_WEIGHTS
+                : w.level().dimension() == Level.NETHER ? WitchNightmareRules.NETHER_WEIGHTS : WitchNightmareRules.OVERWORLD_WEIGHTS;
+        String name = names[WitchNightmareRules.weighted(weights, roll)];
+        if (name.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(name));
+        if (item == null || item == Items.AIR) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack stack = new ItemStack(item);
+        if (item == Items.POTION) {
+            net.minecraft.world.item.alchemy.PotionUtils.setPotion(stack, net.minecraft.world.item.alchemy.Potions.WATER);
+        }
+        return stack;
+    }
+
     /** Experience bottles and witch wart for every witch a player kills; blood orbs on a Blood Moon are added by {@link NightmareDrops}. */
     @SubscribeEvent
     public static void onDrops(LivingDropsEvent e) {
@@ -238,6 +293,14 @@ public final class NightmareWitches {
         }
         if (bottles > 0) {
             e.getDrops().add(new ItemEntity(w.level(), w.getX(), w.getY(), w.getZ(), new ItemStack(Items.EXPERIENCE_BOTTLE, bottles)));
+        }
+        if (NightmareToggles.magicMonsters()) {
+            for (int i = 0; i < 3; i++) {
+                ItemStack extra = magicDrop(w, w.getRandom()::nextInt);
+                if (!extra.isEmpty()) {
+                    e.getDrops().add(new ItemEntity(w.level(), w.getX(), w.getY(), w.getZ(), extra));
+                }
+            }
         }
         if (w.getRandom().nextInt(WitchNightmareRules.wartBound(NightmareState.bloodMoon())) == 0) {
             int n = w.getRandom().nextInt(2);
