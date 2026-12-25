@@ -1,6 +1,10 @@
 {
- "parent": "minecraft:block/cube_all",
+ "parent": "minecraft:block/grass_block",
  "textures": {
-  "all": "btcf:block/grass_slab"
+  "particle": "minecraft:block/dirt",
+  "bottom": "minecraft:block/dirt",
+  "top": "minecraft:block/grass_block_top",
+  "side": "minecraft:block/grass_block_side",
+  "overlay": "minecraft:block/grass_block_side_overlay"
  }
 }

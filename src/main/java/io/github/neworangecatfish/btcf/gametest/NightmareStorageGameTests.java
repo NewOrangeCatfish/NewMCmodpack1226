@@ -72,7 +72,7 @@ public class NightmareStorageGameTests {
         var right = Block.getDrops(state, level, at, null, null, new ItemStack(Items.IRON_AXE));
         helper.assertTrue(right.size() == 1 && right.get(0).is(NightmareBlocks.BLOOD_CHEST_ITEM.get()), "an iron axe takes it whole");
         helper.assertTrue(wrong.stream().noneMatch(s -> s.is(NightmareBlocks.BLOOD_CHEST_ITEM.get()))
-                && wrong.stream().anyMatch(s -> s.is(BtcfItems.get("saw_dust"))), "anything else breaks it apart: " + wrong);
+                && wrong.stream().anyMatch(s -> s.is(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "saw_dust")))), "anything else breaks it apart: " + wrong);
         helper.setBlock(blood, Blocks.AIR);
 
         var on = NightmareRecipeSwap.visibleRecipes(true).stream().map(r -> r.getId().toString()).toList();
@@ -107,9 +107,9 @@ public class NightmareStorageGameTests {
         p.setItemInHand(InteractionHand.MAIN_HAND, netherrack);
         helper.assertTrue(forge.click(p, InteractionHand.MAIN_HAND, false), "fuel goes in below");
         helper.assertTrue(forge.fuel() == 40 * 1600 && netherrack.getCount() == 24, "as much as fits: " + forge.fuel());
-        ItemStack sand = new ItemStack(Items.SAND, 2);
-        p.setItemInHand(InteractionHand.MAIN_HAND, sand);
-        helper.assertTrue(forge.click(p, InteractionHand.MAIN_HAND, true) && sand.getCount() == 1, "one sand goes in above");
+        ItemStack beef = new ItemStack(Items.BEEF, 2);
+        p.setItemInHand(InteractionHand.MAIN_HAND, beef);
+        helper.assertTrue(forge.click(p, InteractionHand.MAIN_HAND, true) && beef.getCount() == 1, "one beef goes in above");
 
         var barrel = (net.minecraft.world.level.block.entity.BarrelBlockEntity) helper.getBlockEntity(below);
         forge.setFuel(30000);
@@ -120,12 +120,12 @@ public class NightmareStorageGameTests {
             forge.tickOnce(level);
             ticks++;
         }
-        helper.assertTrue(chest.getItem(0).is(Items.GLASS) && forge.isEmpty(), "the glass is in the chest on its left after " + ticks);
+        helper.assertTrue(chest.getItem(0).is(Items.COOKED_BEEF) && forge.isEmpty(), "the steak is in the chest on its left after " + ticks);
         helper.assertTrue(barrel.getItem(0).getCount() == 1, "one netherrack was taken from underneath");
         helper.assertTrue(forge.fuel() > 30000 - ticks && forge.fuel() < 30000 + 1600 + 1, "and added once: " + forge.fuel());
 
         // a vanilla hopper cannot reach it
-        ItemStack rest = HopperBlockEntity.addItem(null, forge, new ItemStack(Items.SAND), Direction.UP);
+        ItemStack rest = HopperBlockEntity.addItem(null, forge, new ItemStack(Items.BEEF), Direction.UP);
         helper.assertTrue(rest.getCount() == 1 && forge.isEmpty(), "no vanilla hopper input");
         helper.setBlock(at, Blocks.AIR);
         helper.setBlock(left, Blocks.AIR);
