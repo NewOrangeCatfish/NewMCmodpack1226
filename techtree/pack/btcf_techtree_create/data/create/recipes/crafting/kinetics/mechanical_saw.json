@@ -1,0 +1,27 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "A": {
+   "tag": "forge:ingots/iron"
+  },
+  "C": {
+   "item": "create:andesite_casing"
+  }
+ },
+ "pattern": [
+  " A ",
+  "AAA",
+  " C "
+ ],
+ "result": {
+  "item": "create:mechanical_saw"
+ },
+ "show_notification": true
+}
