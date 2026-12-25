@@ -28,7 +28,7 @@ public final class MobDropManager extends SimpleJsonResourceReloadListener {
     public static final MobDropManager INSTANCE = new MobDropManager();
 
     public record Entry(String item, int base, int[][] dice, String cooked, String burned, String hunger,
-                        int chanceBound, int chanceMult, boolean orLootingRoll, boolean playerKillOnly) {}
+                        int chanceBound, int chanceMult, boolean orLootingRoll, boolean playerKillOnly, boolean alwaysInNether) {}
 
     public record Rule(ResourceLocation entity, Set<ResourceLocation> removeVanilla, List<Entry> drops, int scrollOneIn, String scrollEnchantment) {}
 
@@ -72,7 +72,8 @@ public final class MobDropManager extends SimpleJsonResourceReloadListener {
                     GsonHelper.getAsString(d, "cooked", null), GsonHelper.getAsString(d, "burned", null),
                     GsonHelper.getAsString(d, "hunger", null),
                     ch == null ? 0 : ch.get("bound").getAsInt(), ch == null ? 0 : ch.get("looting_mult").getAsInt(),
-                    GsonHelper.getAsBoolean(d, "or_looting_roll", false), GsonHelper.getAsBoolean(d, "player_kill_only", false)));
+                    GsonHelper.getAsBoolean(d, "or_looting_roll", false), GsonHelper.getAsBoolean(d, "player_kill_only", false),
+                    GsonHelper.getAsBoolean(d, "always_in_nether", false)));
         }
         JsonObject scroll = o.has("arcane_scroll") ? o.getAsJsonObject("arcane_scroll") : null;
         return new Rule(new ResourceLocation(GsonHelper.getAsString(o, "entity")), remove, drops,
