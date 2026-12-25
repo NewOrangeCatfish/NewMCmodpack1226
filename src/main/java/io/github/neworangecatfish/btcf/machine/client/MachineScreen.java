@@ -37,7 +37,10 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         if (menu.kind() == MachineMenuKind.BLOCK_DISPENSER) {
             // BTW BlockDispenserGui: a 20 by 20 frame around the next slot to go out (BTW's picture of it is not used here)
             int next = menu.nextSlot();
-            graphics.renderOutline(x + menu.kind().slotX(next) - 2, y + menu.kind().slotY(next) - 2, 20, 20, 0xFFFFFFFF);
+            int fx = x + menu.kind().slotX(next) - 2;
+            int fy = y + menu.kind().slotY(next) - 2;
+            graphics.renderOutline(fx, fy, 20, 20, 0xFF3F5A3A);
+            graphics.renderOutline(fx + 1, fy + 1, 18, 18, 0xFF8FCB7A);
         }
     }
 }
