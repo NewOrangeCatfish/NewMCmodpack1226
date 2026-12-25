@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.nightmare;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.item.BossTrophyItem;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
@@ -54,7 +55,7 @@ public final class NightmareItems {
     public static final RegistryObject<Item> OBSIDIAN_SHARD = ITEMS.register("nm_obsidian_shard", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> REFINED_DIAMOND_INGOT = ITEMS.register("nm_refined_diamond_ingot", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> HONEY_BALL = ITEMS.register("nm_honey_ball", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> WITHER_SOUL = ITEMS.register("nm_wither_soul", () -> new Item(new Item.Properties().fireResistant()));
+    public static final RegistryObject<Item> WITHER_SOUL = ITEMS.register("nm_wither_soul", () -> new BossTrophyItem(new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> HELL_GEM = ITEMS.register("nm_hell_gem", () -> new Item(new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> CHARRED_FLESH = ITEMS.register("nm_charred_flesh", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> DECAYED_FLESH = ITEMS.register("nm_decayed_flesh", () -> new Item(new Item.Properties()));
@@ -84,7 +85,7 @@ public final class NightmareItems {
     public static final RegistryObject<Item> BANDAGE = ITEMS.register("nm_bandage", () -> new BandageItem(new Item.Properties()));
     public static final RegistryObject<Item> CRIMSON_BOTTLE = ITEMS.register("nm_crimson_bottle", () -> new CrimsonBottleItem(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
     public static final RegistryObject<Item> KNITTING_NEEDLES = ITEMS.register("nm_knitting_needles", () -> new KnittingNeedlesItem(new Item.Properties()));
-    public static final RegistryObject<Item> BLOOD_STAR = ITEMS.register("nm_star_of_the_blood_god", () -> new Item(new Item.Properties().fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)));
+    public static final RegistryObject<Item> BLOOD_STAR = ITEMS.register("nm_star_of_the_blood_god", () -> new BossTrophyItem(new Item.Properties().fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)));
 
     public static final RegistryObject<Item> IRON_FISHING_ROD = ITEMS.register("nm_iron_fishing_rod",
             () -> new IronFishingRodItem(new Item.Properties().durability(250)));

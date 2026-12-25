@@ -150,6 +150,14 @@ public class OvenBlockEntity extends BaseContainerBlockEntity {
 
     /** One tick; public for GameTests. */
     public void tickOnce(ServerLevel sl, BlockPos pos) {
+        int fuelBefore = fuel;
+        int progressBefore = progress;
+        burnAndCook(sl, pos);
+        // saved with the chunk only if the chunk is marked (a cook takes minutes)
+        if (fuel != fuelBefore || progress != progressBefore) sl.blockEntityChanged(pos);
+    }
+
+    private void burnAndCook(ServerLevel sl, BlockPos pos) {
         // 1. load fuel from the fuel slot into the reserve (not burning yet)
         ItemStack fuelStack = items.get(FUEL);
         if (!fuelStack.isEmpty()) {

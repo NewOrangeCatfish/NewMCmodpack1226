@@ -116,6 +116,8 @@ public class MillstoneBlockEntity extends MachineBlockEntity {
             return;
         }
         be.progress++;
+        // saved with the chunk only if the chunk is marked; not setChanged(), which would look the recipe up again
+        level.blockEntityChanged(pos);
         // BTW emits the puffs and the rumble from the block's random display tick for as long as it turns
         if (be.progress % PUFF_INTERVAL == 1) {
             io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.MILLSTONE_GRIND, pos,
