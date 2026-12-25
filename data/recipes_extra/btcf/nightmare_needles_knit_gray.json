@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "btcf:nm_knitting_needles"
+  },
+  {
+   "item": "btcf:gray_wool_piece"
+  },
+  {
+   "item": "btcf:gray_wool_piece"
+  }
+ ],
+ "result": {
+  "item": "btcf:gray_knit_wool"
+ }
+}

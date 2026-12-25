@@ -90,7 +90,7 @@ public class BugHunt2GameTests {
         AABB near = new AABB(spot).inflate(12.0);
         var before = h.getLevel().getEntitiesOfClass(Ghast.class, near);
 
-        fill(h, spot, 9, Blocks.AIR); // clears liquid and rock around the spot, so only the player check could refuse
+        fill(h, spot, 13, Blocks.AIR); // the liquid check reaches 12 blocks above and 10 to the sides: clear past it, so only a player could refuse
         boolean inAir = HellEvents.swap(h.getLevel(), zombie, HellRules.Replacement.GHAST);
         boolean playerNear = h.getLevel().getNearestPlayer(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, 16.0, false) != null;
         h.assertTrue(inAir || playerNear, "in open air the ghast swap works (no player is within 16 blocks)");

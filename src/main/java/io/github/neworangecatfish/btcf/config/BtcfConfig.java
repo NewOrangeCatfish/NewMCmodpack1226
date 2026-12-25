@@ -34,7 +34,11 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.IntValue NAUSEA_STRENGTH;
     private static final ForgeConfigSpec.BooleanValue SHOW_STATUS_WORDS;
     private static final ForgeConfigSpec.BooleanValue SHOW_DATE_TIMER;
+    private static final ForgeConfigSpec.BooleanValue BLOODMOON_COLORS;
+    private static final ForgeConfigSpec.BooleanValue BLOOD_MOON_HELPER;
     private static final ForgeConfigSpec.BooleanValue SHOW_REAL_TIMER;
+    private static final ForgeConfigSpec.BooleanValue SHOW_CONFIG_ON_HUD;
+    private static final ForgeConfigSpec.BooleanValue POTION_PARTICLES;
     private static final ForgeConfigSpec.BooleanValue FULL_BRIGHT;
     private static final ForgeConfigSpec.BooleanValue CLASSIC_TITLE_SCREEN;
     private static final ForgeConfigSpec.BooleanValue ADVANCEMENTS_BTW_TABS_ONLY;
@@ -64,6 +68,7 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_EXTRA_ARMOR;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_DARK_STORMY_NIGHT;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_NO_HIT;
+    private static final ForgeConfigSpec.BooleanValue NIGHTMARE_FISHING_ALERTS;
     private static final ForgeConfigSpec.BooleanValue MEA_ENABLED;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_BUFFED_SQUIDS;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_FAST_VILLAGERS;
@@ -110,6 +115,14 @@ public final class BtcfConfig {
                 .define("show-date-timer", true);
         SHOW_REAL_TIMER = cl.comment("Also show the real time played (days:hours:minutes:seconds) under the date.")
                 .define("show-real-timer", false);
+        SHOW_CONFIG_ON_HUD = cl.comment("Nightmare Mode quality of life Config on HUD: a line of short letters above the hotbar for the challenge modes the server runs (BM Bloodmare, TE Total Eclipse, EM Evolved Mobs, BS Buffed Squids, MM Magic Monsters, NITE, NS No Skybases, UM Unkillable Mobs, MV More Variants, CM Cancer Mode, DSN Dark Stormy Night, RT Real Time, HM Horde Mode, NoHit).")
+                .define("show-config-on-hud", true);
+        BLOODMOON_COLORS = cl.comment("Nightmare Mode Bloodmoon Colors: tint the screen red during a Blood Moon.")
+                .define("bloodmoon-colors", true);
+        BLOOD_MOON_HELPER = cl.comment("Nightmare Mode Blood Moon Helper: show when the next Blood Moon is, with the date.")
+                .define("blood-moon-helper", true);
+        POTION_PARTICLES = cl.comment("Nightmare Mode quality of life Potion Particles: false hides the swirling particles that potion effects put around living things (yours and others').")
+                .define("potion-particles", true);
         CANCER_WARPED_RENDERING = cl.comment("Nightmare Mode Cancer Mode: mobs and players are drawn bent, flipped and wobbling for a few seconds at a time (the add-on's AprilFoolsWarpedRendering). Only does something while the server runs Cancer Mode.")
                 .define("cancer-warped-rendering", true);
         MOT_UP_SPEED = cl.comment("Master of Time: the world speed the speed up key sets (default key G), as a multiplier of normal (1.01 to 250). Also set with /tickkeys up <value>.")
@@ -173,6 +186,8 @@ public final class BtcfConfig {
                 .define("dark-stormy-night", false);
         NIGHTMARE_NO_HIT = s.comment("Nightmare Mode challenge NoHit: every player has half a heart, so any hit kills.")
                 .define("no-hit", false);
+        NIGHTMARE_FISHING_ALERTS = s.comment("Nightmare Mode: tell the player what special thing came up on the fishing line and how rare it is.")
+                .define("fishing-alerts", true);
         NIGHTMARE_BUFFED_SQUIDS = s.comment("Nightmare Mode challenge Buffed Squids: squids swim as if everything around them were water, also on land.")
                 .define("buffed-squids", false);
         NIGHTMARE_FAST_VILLAGERS = s.comment("Nightmare Mode quality of life Fast Villagers: villagers restock their trades four times a day (every 6000 ticks) instead of once. On by default in this pack, also with Nightmare Mode off.")
@@ -238,6 +253,10 @@ public final class BtcfConfig {
     public static boolean useHardcoreHeartsInSurvival() { return read(USE_HARDCORE_HEARTS_IN_SURVIVAL, () -> true); }
     public static int nauseaStrength() { return read(NAUSEA_STRENGTH, () -> 3); }
     public static boolean showStatusWords() { return read(SHOW_STATUS_WORDS, () -> true); }
+    public static boolean bloodmoonColors() { return read(BLOODMOON_COLORS, () -> true); }
+
+    public static boolean bloodMoonHelper() { return read(BLOOD_MOON_HELPER, () -> true); }
+
     public static boolean showDateTimer() { return read(SHOW_DATE_TIMER, () -> true); }
     public static float motUpSpeed() { return read(MOT_UP_SPEED, () -> 10.0).floatValue(); }
     public static float motDownSpeed() { return read(MOT_DOWN_SPEED, () -> 0.25).floatValue(); }
@@ -249,6 +268,8 @@ public final class BtcfConfig {
     public static boolean classicTitleScreen() { return read(CLASSIC_TITLE_SCREEN, () -> true); }
     public static boolean advancementsBtwTabsOnly() { return read(ADVANCEMENTS_BTW_TABS_ONLY, () -> true); }
     public static boolean showRealTimer() { return read(SHOW_REAL_TIMER, () -> false); }
+    public static boolean showConfigOnHud() { return read(SHOW_CONFIG_ON_HUD, () -> true); }
+    public static boolean potionParticles() { return read(POTION_PARTICLES, () -> true); }
     public static int enableHardcorePlayerNames() { return read(ENABLE_HARDCORE_PLAYER_NAMES, () -> 2); }
     public static boolean initialSpawnIsHardcore() { return read(INITIAL_SPAWN_IS_HARDCORE, () -> false); }
     public static int hardmodeWarningDays() { return read(HARDMODE_WARNING_DAYS, () -> 3); }
@@ -276,6 +297,7 @@ public final class BtcfConfig {
     public static boolean cancerWarpedRendering() { return read(CANCER_WARPED_RENDERING, () -> true); }
     public static boolean nightmareRealTime() { return read(NIGHTMARE_REAL_TIME, () -> false); }
     public static boolean nightmareNoHit() { return read(NIGHTMARE_NO_HIT, () -> false); }
+    public static boolean nightmareFishingAlerts() { return read(NIGHTMARE_FISHING_ALERTS, () -> true); }
     public static boolean nightmareExtraArmor() { return read(NIGHTMARE_EXTRA_ARMOR, () -> false); }
     public static boolean nightmareBloodmare() { return read(NIGHTMARE_BLOODMARE, () -> false); }
     public static boolean endfightElementalTrial() { return read(ENDFIGHT_ELEMENTAL_ENABLED, () -> false); }

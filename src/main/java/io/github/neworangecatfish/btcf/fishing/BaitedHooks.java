@@ -60,7 +60,9 @@ public final class BaitedHooks {
         if (!isBaited(hook) || !(hook.level() instanceof ServerLevel level)) return false;
         if (level.getRandom().nextInt(denominator(level, pos)) != 0) return false;
         boolean sky = skyOverride != null ? skyOverride : level.canSeeSky(pos.above());
-        return sky && pond(level, pos);
+        boolean bite = sky && pond(level, pos);
+        if (bite) NightmareFishing.onBite(hook, level);
+        return bite;
     }
 
     public static int denominator(Level level, BlockPos pos) {
@@ -87,6 +89,8 @@ public final class BaitedHooks {
             catchStack = new ItemStack(Items.LEATHER_BOOTS);
             catchStack.setDamageValue(BaitedFishing.bootsDamage(level.getRandom(), Items.LEATHER_BOOTS.getMaxDamage()));
         }
+        ItemStack special = NightmareFishing.take(hook, p, level.getMoonPhase());
+        if (catchStack.is(Items.COD) && !special.isEmpty()) catchStack = special;
         ItemEntity e = new ItemEntity(level, hook.getX(), hook.getY(), hook.getZ(), catchStack);
         Vec3 d = p.position().subtract(hook.position());
         e.setDeltaMovement(d.x * 0.1, d.y * 0.1 + Math.sqrt(d.length()) * 0.08, d.z * 0.1);

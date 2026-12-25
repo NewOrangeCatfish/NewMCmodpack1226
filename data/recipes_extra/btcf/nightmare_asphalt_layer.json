@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "AAA"
+ ],
+ "key": {
+  "A": {
+   "item": "btcf:nm_asphalt"
+  }
+ },
+ "result": {
+  "item": "btcf:nm_asphalt_layer",
+  "count": 6
+ }
+}

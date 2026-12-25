@@ -46,6 +46,8 @@ public final class BeaconEffects {
             case TRUE_SIGHT -> potion(player, EndgameRegistry.TRUE_SIGHT.get(), kind.effectDuration(), 0);
             case NIGHT_VISION -> potion(player, MobEffects.NIGHT_VISION, NIGHT_VISION_DURATION, 0);
             case HELLFIRE -> potion(player, MobEffects.FIRE_RESISTANCE, kind.effectDuration(), 0);
+            case STRENGTH -> potion(player, MobEffects.DAMAGE_BOOST, kind.effectDuration(), level - 1);
+            case SPEED -> potion(player, MobEffects.MOVEMENT_SPEED, kind.effectDuration(), level - 1);
             case NAUSEA -> nausea(player, kind);
             case COMPANION -> {
                 if (level >= BeaconRules.COMPANION_MIN_LEVEL && player.getRandom().nextInt(BeaconRules.COMPANION_ROLL) == 0) {

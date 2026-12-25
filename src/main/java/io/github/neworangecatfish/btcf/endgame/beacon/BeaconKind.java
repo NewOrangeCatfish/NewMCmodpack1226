@@ -24,7 +24,10 @@ public enum BeaconKind {
     ENDER_ANTENNA("ender_antenna", false, false, true),
     LOOTING("looting", true, false, true),
     COMPANION("companion", false, true, true),
-    JUNGLE_REPEL("jungle_repel", false, false, true);
+    JUNGLE_REPEL("jungle_repel", false, false, true),
+    /** Nightmare Mode: a pyramid of Blood Ingot blocks gives Strength, one of Refined Diamond blocks gives Speed (levels I to IV). */
+    STRENGTH("strength", true, false, true),
+    SPEED("speed", true, false, true);
 
     public final String id;
     public final boolean scalesWithLevel;

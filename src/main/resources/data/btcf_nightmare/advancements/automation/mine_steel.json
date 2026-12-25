@@ -2,7 +2,7 @@
   "parent": "btcf:automation/killed_wither",
   "display": {
     "icon": {
-      "item": "btcf:soulforged_steel_ingot"
+      "item": "btcf:steel_nugget"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.automation.mine_steel.title"

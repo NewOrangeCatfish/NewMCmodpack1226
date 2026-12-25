@@ -9,25 +9,50 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import io.github.neworangecatfish.btcf.core.mea.MeaRules;
+import io.github.neworangecatfish.btcf.mea.MeaState;
 
-/** Nightmare Mode: creepers start their fuse from farther away as the world progresses (squared range 36, 81, 121). */
+/**
+ * Nightmare Mode: creepers start their fuse from farther away as the world progresses (squared range 36, 81, 121).
+ * M.E.A. (CreeperSwellBehaviorMixin, MIT): a creeper that cannot see its target starts from 4 blocks (squared 16) instead of 3,
+ * keeps fusing without a line of sight and counts its target one block closer when it is behind a wall.
+ */
 @Mixin(SwellGoal.class)
 public abstract class SwellGoalMixin {
     @Shadow @Final private Creeper creeper;
 
     @ModifyConstant(method = "canUse", constant = @Constant(doubleValue = 9.0D))
     private double btcf$startRange(double original) {
-        if (!NightmareState.enabled()) {
-            return original;
+        double range = original;
+        if (MeaState.enabled()) {
+            net.minecraft.world.entity.LivingEntity target = this.creeper.getTarget();
+            range = target != null && !this.creeper.getSensing().hasLineOfSight(target) ? MeaRules.CREEPER_START_RANGE_SQ_BEHIND_WALL : original;
         }
-        return MobScaling.creeperBreachRangeSq(NightmareState.stage().progress(), NightmareState.bloodMoon());
+        if (!NightmareState.enabled()) {
+            return range;
+        }
+        return Math.max(range, MobScaling.creeperBreachRangeSq(NightmareState.stage().progress(), NightmareState.bloodMoon()));
     }
 
     @ModifyConstant(method = "tick", constant = @Constant(doubleValue = 49.0D))
     private double btcf$stopRange(double original) {
-        if (!NightmareState.enabled()) {
-            return original;
+        double range = original;
+        if (MeaState.enabled()) {
+            net.minecraft.world.entity.LivingEntity target = this.creeper.getTarget();
+            range = target != null && !this.creeper.getSensing().hasLineOfSight(target) ? original + 1.0D : original;
         }
-        return MobScaling.creeperBreachRangeSq(NightmareState.stage().progress(), NightmareState.bloodMoon()) + 13.0D;
+        if (!NightmareState.enabled()) {
+            return range;
+        }
+        return Math.max(range, MobScaling.creeperBreachRangeSq(NightmareState.stage().progress(), NightmareState.bloodMoon()) + 13.0D);
+    }
+
+    /** M.E.A.: sight is not checked while the fuse burns, a wall does not put the fuse out. */
+    @Redirect(method = "tick", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/ai/sensing/Sensing;hasLineOfSight(Lnet/minecraft/world/entity/Entity;)Z"))
+    private boolean btcf$keepFusing(net.minecraft.world.entity.ai.sensing.Sensing sensing, net.minecraft.world.entity.Entity target) {
+        return MeaState.enabled() || sensing.hasLineOfSight(target);
     }
 }
