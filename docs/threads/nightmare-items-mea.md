@@ -42,6 +42,7 @@ Never seen on a real client (needs playtest): potion particles, cobweb camera lo
 | nm072 | wip | needs-playtest | (ran) anvil (earlier), cementTicksTwiceAsFastInNightmare |
 | nm073 | wip | needs-playtest | (ran) vessel (earlier), nightmareHoppersHoldAndPassMoreExperience |
 | nm075 | missing | needs-playtest | (read) 1.20.1 Infinity arrows cannot be picked up and no recipe melts arrows |
+| nm076 | wip | needs-playtest | (ran) build; 36 of 109 fire from code and about 37 more unlock by item or kill (second pull request). 21 wait for items or blocks this mod does not have (`docs/nightmare-advancements.md`) |
 | nm077 | wip | needs-playtest | (read) the merchant trades were in; NM's Wandering Trader has no trades |
 | nm078 to nm082, nm084 to nm091, nm093 | wip | needs-playtest | (read) config and code exist, earlier GameTests and JUnit |
 | nm083 | wip | needs-playtest | (read) logs and planks fall; the source covers planks and trapdoors |
@@ -70,7 +71,6 @@ Never seen on a real client (needs playtest): potion particles, cobweb camera lo
 | id | status | why |
 |---|---|---|
 | nm013 | missing | built by the mob-rows thread (PR 279) |
-| nm076 | wip | many achievements still wait for a hook; next pull request of this thread |
 | nm114 | missing | question 1 |
 | nm116 | wip | the squid head crab view lock: head crabs only take animals in this mod, so it has no player to lock |
 | nm071, nm074 | | another thread's |
