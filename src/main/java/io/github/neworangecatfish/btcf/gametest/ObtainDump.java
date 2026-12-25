@@ -142,6 +142,7 @@ final class ObtainDump {
         out.add("itemTags", tags(BuiltInRegistries.ITEM));
         out.add("blockTags", tags(BuiltInRegistries.BLOCK));
         out.add("fluidTags", tags(BuiltInRegistries.FLUID));
+        out.add("entityTags", tags(BuiltInRegistries.ENTITY_TYPE));
         out.add("lootTables", jsonFiles("loot_tables"));
         out.add("trades", jsonFiles("btcf_trades"));
         out.add("toolDefinitions", jsonFiles("tinkering/tool_definitions"));
@@ -421,7 +422,7 @@ final class ObtainDump {
                     Set<String> got = new TreeSet<>();
                     Set<String> turned = new TreeSet<>();
                     boolean breaks = false;
-                    level.random.setSeed(1218L + 31L * i + name.hashCode());
+                    level.random.setSeed((1218L + 31L * i + name.hashCode() * 1000L) * 0x9E3779B97F4A7C15L);
                     for (int s = 0; s < states.size(); s++) {
                         BlockState state = states.get(s);
                         int reps = random && (s == 0 || states.size() <= 8) ? 120 : random ? 12 : 1;
@@ -524,12 +525,13 @@ final class ObtainDump {
             Set<String> got = new TreeSet<>();
             boolean living = false;
             try {
-                level.random.setSeed(1218L + name.hashCode());
+                level.random.setSeed((1218L + name.hashCode() * 1000L) * 0x9E3779B97F4A7C15L);
                 for (int n = 0; n < 300; n++) {
                     Entity entity = type.create(level);
                     if (!(entity instanceof LivingEntity mob) || mob instanceof net.minecraft.world.entity.player.Player) break;
                     living = true;
-                    mob.getRandom().setSeed(1218L * 31 + name.hashCode() + n);
+                    // spread out: neighbouring seeds give the same first nextInt(2), which hid every one-in-two drop
+                    mob.getRandom().setSeed((1218L * 31 + name.hashCode() * 1000L + n) * 0x9E3779B97F4A7C15L);
                     mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
                     if (mob instanceof Mob m) {
                         m.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null, null);
@@ -537,6 +539,7 @@ final class ObtainDump {
                     if (n % 2 == 1) mob.setSecondsOnFire(5);
                     caught.clear();
                     catching = true;
+                    mob.tickCount = 100; // setLastHurtByPlayer stores it as the timer: at 0 no drop counts as a player's kill
                     mob.setLastHurtByPlayer(player);
                     mob.setHealth(0.0F);
                     mob.die(level.damageSources().playerAttack(player));

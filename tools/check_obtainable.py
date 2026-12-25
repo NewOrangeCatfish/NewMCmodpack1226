@@ -191,6 +191,10 @@ class Book:
             elif kind.startswith("mekanism:"):
                 self.mekanism(rid, kind, j, station)
             elif kind.startswith("tconstruct:"):
+                # casts name their item by tag; the game says which item that is (a melting result is a fluid, keep it)
+                res = j.get("result")
+                if isinstance(res, dict) and "tag" in res and r.get("result") and not kind.endswith(("melting", "alloying")):
+                    j = dict(j, result=r["result"])
                 self.tinkers(rid, r.get("serializer", kind), kind, j, station)
             elif kind == "iceandfire:dragonforge":
                 self.add(self.stack(j.get("result")), [self.ing(j.get("input")), self.ing(j.get("blood"))] + station, rid)
@@ -427,7 +431,7 @@ class Book:
             return x["types"]
         if "type" in x:
             return [x["type"]]
-        return self.spec["entity_tags"].get(x.get("tag"), [])
+        return self.dump.get("entityTags", {}).get(x.get("tag")) or self.spec["entity_tags"].get(x.get("tag"), [])
 
     def outputs_fluid(self, x):
         if "fluid" in x:
@@ -477,7 +481,8 @@ class Book:
         for name, s in self.dump["structures"].items() if with_structures else []:
             if name.startswith(tuple(self.spec["not_worldgen"])):
                 continue
-            need = ["dim:nether"] if re.search(r":(bastion|nether)", name) else ["dim:end", "stage:dragon"] if ":end_city" in name else []
+            need = ["dim:nether"] if re.search(r":(bastion|nether|islands/blood)", name) \
+                else ["dim:end", "stage:dragon"] if re.search(r":(end_city|islands/ender)", name) else []
             for block in s["blocks"]:
                 self.add("block:" + block, need, f"structure {name}")
 

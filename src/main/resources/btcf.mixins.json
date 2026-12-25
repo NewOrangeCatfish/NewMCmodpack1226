@@ -35,6 +35,7 @@
     "FishingHookMixin",
     "DesertPyramidTableMixin",
     "JunglePyramidVesselMixin",
+    "SwampHutBrewingStandMixin",
     "SpawnerMossMixin",
     "FortressSoulforgeMixin",
     "ThrownEggMixin",
