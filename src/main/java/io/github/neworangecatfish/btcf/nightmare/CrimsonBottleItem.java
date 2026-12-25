@@ -61,13 +61,9 @@ public class CrimsonBottleItem extends Item {
     /** Records a drinker; sets the clock when every online player drank within the window. Returns true if the clock moved. */
     public static boolean drink(MinecraftServer server, UUID drinker, long gameTime) {
         Set<UUID> online = server.getPlayerList().getPlayers().stream().map(ServerPlayer::getUUID).collect(Collectors.toSet());
-        DRINKERS.keySet().retainAll(online);
-        DRINKERS.entrySet().removeIf(e -> gameTime - e.getValue() > NightmareRules.BOTTLE_WINDOW_TICKS);
-        DRINKERS.put(drinker, gameTime);
-        if (!DRINKERS.keySet().containsAll(online)) {
+        if (!NightmareRules.everyoneDrank(DRINKERS, online, drinker, gameTime)) {
             return false;
         }
-        DRINKERS.clear();
         ServerLevel overworld = server.overworld();
         long time = overworld.getDayTime();
         overworld.setDayTime(NightmareRules.crimsonBottleTime(time, NightmareState.bloodMoon()));

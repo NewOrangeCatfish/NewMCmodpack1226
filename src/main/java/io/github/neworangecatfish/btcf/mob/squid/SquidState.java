@@ -17,4 +17,7 @@ public final class SquidState {
     public int leapCountdown;
     public int leapPropulsion;
     public float ghastRoll = 1.0F;
+    /** Nightmare Mode: tentacles the squid had parried lately, and ticks it has ridden a head. */
+    public int recentParries;
+    public int onHeadTicks;
 }
