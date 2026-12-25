@@ -234,6 +234,7 @@ public class SawBlock extends MechanicalConsumerBlock {
 
     /** The saw breaks into its parts (overpower, or the saw cutting into a block that breaks it). */
     public void breakSaw(Level level, BlockPos pos) {
+        io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.MECHANICAL_DEVICE_EXPLODE, pos, 0); // BTW effect 2235
         level.removeBlock(pos, false);
         for (String[] part : PARTS) {
             net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(new net.minecraft.resources.ResourceLocation(part[0]))

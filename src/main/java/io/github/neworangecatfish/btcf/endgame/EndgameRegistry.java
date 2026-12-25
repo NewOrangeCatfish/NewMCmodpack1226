@@ -116,6 +116,13 @@ public final class EndgameRegistry {
     public static void register(IEventBus bus) {
         BtcfBlocks.overrideFactory("infernal_enchanter", InfernalEnchanterBlock::new);
         BtcfBlocks.overrideFactory("dragon_vessel", ArcaneVesselBlock::new);
+        BtcfBlocks.overrideFactory("falling_netherrack", p -> new net.minecraft.world.level.block.FallingBlock(p) {
+            @Override
+            protected void falling(net.minecraft.world.entity.item.FallingBlockEntity entity) {
+                // BTW NetherrackBlockFalling.onStartFalling, effect 2228: a ghast moans as it lets go
+                io.github.neworangecatfish.btcf.fx.BtcfFx.play(entity.level(), io.github.neworangecatfish.btcf.fx.BtcfFx.GHAST_MOAN, entity.blockPosition(), 0);
+            }
+        });
         BtcfItems.overrideFactory("soul_urn", SoulUrnItem::new);
         BtcfItems.overrideFactory("arcane_scroll", ArcaneScrollItem::new);
         BtcfItems.overrideFactory("dynamite", io.github.neworangecatfish.btcf.endgame.explosive.DynamiteItem::new);

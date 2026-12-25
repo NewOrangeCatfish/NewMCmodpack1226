@@ -124,6 +124,7 @@ public class DetectorBlock extends Block {
     }
 
     private void setOn(Level level, BlockPos pos, BlockState state, boolean on) {
+        if (on && !state.getValue(ON)) io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.REDSTONE_CLICK, pos, 0); // BTW effect 2234
         level.setBlock(pos, state.setValue(ON, on), 3);
         level.updateNeighborsAt(pos, this);
         for (Direction d : Direction.values()) {

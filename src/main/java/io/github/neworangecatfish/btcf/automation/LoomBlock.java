@@ -132,6 +132,7 @@ public class LoomBlock extends BaseEntityBlock implements MechanicalConsumer {
         if (be.isEmpty()) {
             if (held.isEmpty()) return InteractionResult.PASS;
             be.setItem(0, held.split(1));
+            io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.ITEM_COLLECTION_POP, pos, 0); // BTW effect 2231
         } else {
             LoomBlockEntity.eject(level, pos, state.getValue(FACING), be.removeItemNoUpdate(0));
             be.setChanged();

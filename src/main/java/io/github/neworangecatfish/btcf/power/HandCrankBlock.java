@@ -103,6 +103,7 @@ public class HandCrankBlock extends Block {
     }
 
     private static void breakOverloaded(Level level, BlockPos pos) {
+        io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.MECHANICAL_DEVICE_EXPLODE, pos, 0); // BTW effect 2235
         level.destroyBlock(pos, false);
         PowerBreaks.drop(level, pos, Items.STICK, 1);
         PowerBreaks.drop(level, pos, PowerRegistry.GEAR.get(), 1);

@@ -277,6 +277,7 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
             return; // blocked
         }
         if (moved > 0) {
+            io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.ITEM_COLLECTION_POP, pos, 0); // BTW effect 2231
             stack.shrink(moved);
             if (stack.isEmpty()) {
                 setItem(slot, ItemStack.EMPTY);
@@ -299,6 +300,7 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
         if (other != null) {
             if (other.hasSoulSandFilter() && other.swallowXp(unit)) {
                 xp -= unit;
+                io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.XP_EJECT_POP, pos, 0); // BTW effect 2232
                 setChanged();
             }
             return;
@@ -314,6 +316,7 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
         if (level.getBlockState(below).getCollisionShape(level, below).isEmpty()) {
             xp -= unit;
             level.addFreshEntity(new ExperienceOrb(level, pos.getX() + 0.5, pos.getY() - 0.3, pos.getZ() + 0.5, unit));
+            io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.HOPPER_EJECT_XP, pos, 0); // BTW effect 2230
             setChanged();
         }
     }
