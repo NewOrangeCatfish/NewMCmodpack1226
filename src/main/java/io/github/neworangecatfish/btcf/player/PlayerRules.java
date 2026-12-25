@@ -3,6 +3,7 @@ package io.github.neworangecatfish.btcf.player;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode;
 import io.github.neworangecatfish.btcf.core.gloom.GloomModel;
+import io.github.neworangecatfish.btcf.core.hunger.ExhaustionRules;
 import io.github.neworangecatfish.btcf.core.status.StatusCategory;
 import io.github.neworangecatfish.btcf.core.status.StatusCombiner;
 import io.github.neworangecatfish.btcf.core.status.StatusEffectDef;
@@ -28,15 +29,18 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
@@ -203,6 +207,12 @@ public final class PlayerRules {
         DifficultyMode mode = DifficultyData.current(sp.getServer());
         boolean creative = p.getAbilities().invulnerable;
 
+        // food poisoning drains five times as fast as vanilla's Hunger effect
+        MobEffectInstance poisoned = p.getEffect(MobEffects.HUNGER);
+        if (poisoned != null) {
+            p.causeFoodExhaustion(ExhaustionRules.hungerEffectExtra(poisoned.getAmplifier()));
+        }
+
         // gloom
         boolean inGloom = isInGloom(p, mode);
         GloomModel.Result g = d.gloom.tick(inGloom, p.getRandom().nextDouble());
@@ -304,6 +314,14 @@ public final class PlayerRules {
 
     // ---- mining speed, jumping and exhaustion costs ----
 
+    /** BTW: armor-affected damage costs 0.3 exhaustion, three times vanilla's. Other mods' damage types scale alike. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void damaged(LivingDamageEvent e) {
+        if (e.getEntity() instanceof Player p && !p.level().isClientSide && e.getAmount() > 0f) {
+            p.causeFoodExhaustion(ExhaustionRules.damageExtra(e.getSource().getFoodExhaustion()));
+        }
+    }
+
     @SubscribeEvent
     public static void breakSpeed(PlayerEvent.BreakSpeed e) {
         BtcfPlayerData d = BtcfPlayerData.get(e.getEntity());
@@ -339,7 +357,10 @@ public final class PlayerRules {
     @SubscribeEvent
     public static void harvest(BlockEvent.BreakEvent e) {
         // BTW default 0.025 per harvested block; vanilla 1.20.1 charges 0.005 itself.
-        if (!e.getPlayer().level().isClientSide) {
+        // BTW axes cut zero-hardness plants for free.
+        boolean freeCut = e.getPlayer().getMainHandItem().getItem() instanceof AxeItem
+                && e.getState().getDestroySpeed(e.getLevel(), e.getPos()) == 0f;
+        if (!e.getPlayer().level().isClientSide && !freeCut) {
             e.getPlayer().causeFoodExhaustion(0.025f - 0.005f);
         }
     }

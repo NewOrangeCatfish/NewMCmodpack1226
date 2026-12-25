@@ -18,6 +18,8 @@
     "ProjectileWeaponItemMixin",
     "PlayerMixin",
     "PlayerExhaustionMixin",
+    "PlayerAttackMixin",
+    "PlayerMovementMixin",
     "PlayerEdgeMixin",
     "BowItemMixin",
     "SwordBlockMixin",
