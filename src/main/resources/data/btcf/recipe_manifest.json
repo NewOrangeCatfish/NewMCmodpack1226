@@ -452,21 +452,21 @@
     "btcf:saw/0022_jungle_corner",
     "btcf:saw/0023_gear",
     "btcf:saw/0024_jungle_corner",
-    "btcf:saw/0025_oak_siding",
-    "btcf:saw/0026_oak_moulding",
-    "btcf:saw/0027_oak_corner",
+    "btcf:saw/0025_blood_wood_siding",
+    "btcf:saw/0026_blood_wood_moulding",
+    "btcf:saw/0027_blood_wood_corner",
     "btcf:saw/0028_gear",
-    "btcf:saw/0029_oak_corner",
+    "btcf:saw/0029_blood_wood_corner",
     "btcf:saw/0030_oak_moulding",
     "btcf:saw/0031_spruce_moulding",
     "btcf:saw/0032_birch_moulding",
     "btcf:saw/0033_jungle_moulding",
-    "btcf:saw/0034_oak_moulding",
+    "btcf:saw/0034_blood_wood_moulding",
     "btcf:saw/0035_oak_siding",
     "btcf:saw/0036_spruce_siding",
     "btcf:saw/0037_birch_siding",
     "btcf:saw/0038_jungle_siding",
-    "btcf:saw/0039_oak_siding",
+    "btcf:saw/0039_blood_wood_siding",
     "btcf:saw/0040_wicker_slab",
     "btcf:saw/0041_wicker_slab",
     "btcf:saw/0042_wicker_pane_block",
@@ -842,7 +842,7 @@
     "btcf:crafting/shaped/0163_white_stone_brick_slab",
     "btcf:crafting/shaped/0164_white_cobble_stairs",
     "btcf:crafting/shaped/0165_white_cobblestone_wall",
-    "btcf:crafting/shaped/0166_white_cobblestone_wall",
+    "btcf:crafting/shaped/0166_mossy_white_cobble_wall",
     "btcf:crafting/shaped/0167_white_stone_slab",
     "btcf:crafting/shaped/0168_mining_charge",
     "btcf:crafting/shaped/0169_light_block",
@@ -996,45 +996,45 @@
     "btcf:crafting/shaped/0317_deep_strata_stone_brick_slab",
     "btcf:crafting/shaped/0318_iron_ingot",
     "btcf:crafting/shaped/0319_soulforged_steel_ingot",
-    "btcf:crafting/shaped/0320_oak_column",
-    "btcf:crafting/shaped/0321_oak_moulding",
-    "btcf:crafting/shaped/0322_oak_pedestal",
-    "btcf:crafting/shaped/0323_oak_siding",
-    "btcf:crafting/shaped/0324_oak_bench",
-    "btcf:crafting/shaped/0325_oak_bench",
+    "btcf:crafting/shaped/0320_oak_pedestal",
+    "btcf:crafting/shaped/0321_oak_column",
+    "btcf:crafting/shaped/0322_oak_table",
+    "btcf:crafting/shaped/0323_oak_bench",
+    "btcf:crafting/shaped/0324_oak_wall",
+    "btcf:crafting/shaped/0325_oak_wall",
     "btcf:crafting/shaped/0326_oak_siding",
     "btcf:crafting/shaped/0327_oak_slab",
-    "btcf:crafting/shaped/0328_spruce_column",
-    "btcf:crafting/shaped/0329_spruce_moulding",
-    "btcf:crafting/shaped/0330_spruce_pedestal",
-    "btcf:crafting/shaped/0331_spruce_siding",
-    "btcf:crafting/shaped/0332_spruce_bench",
-    "btcf:crafting/shaped/0333_spruce_bench",
+    "btcf:crafting/shaped/0328_spruce_pedestal",
+    "btcf:crafting/shaped/0329_spruce_column",
+    "btcf:crafting/shaped/0330_spruce_table",
+    "btcf:crafting/shaped/0331_spruce_bench",
+    "btcf:crafting/shaped/0332_spruce_wall",
+    "btcf:crafting/shaped/0333_spruce_wall",
     "btcf:crafting/shaped/0334_spruce_siding",
     "btcf:crafting/shaped/0335_spruce_slab",
-    "btcf:crafting/shaped/0336_birch_column",
-    "btcf:crafting/shaped/0337_birch_moulding",
-    "btcf:crafting/shaped/0338_birch_pedestal",
-    "btcf:crafting/shaped/0339_birch_siding",
-    "btcf:crafting/shaped/0340_birch_bench",
-    "btcf:crafting/shaped/0341_birch_bench",
+    "btcf:crafting/shaped/0336_birch_pedestal",
+    "btcf:crafting/shaped/0337_birch_column",
+    "btcf:crafting/shaped/0338_birch_table",
+    "btcf:crafting/shaped/0339_birch_bench",
+    "btcf:crafting/shaped/0340_birch_wall",
+    "btcf:crafting/shaped/0341_birch_wall",
     "btcf:crafting/shaped/0342_birch_siding",
     "btcf:crafting/shaped/0343_birch_slab",
-    "btcf:crafting/shaped/0344_jungle_column",
-    "btcf:crafting/shaped/0345_jungle_moulding",
-    "btcf:crafting/shaped/0346_jungle_pedestal",
-    "btcf:crafting/shaped/0347_jungle_siding",
-    "btcf:crafting/shaped/0348_jungle_bench",
-    "btcf:crafting/shaped/0349_jungle_bench",
+    "btcf:crafting/shaped/0344_jungle_pedestal",
+    "btcf:crafting/shaped/0345_jungle_column",
+    "btcf:crafting/shaped/0346_jungle_table",
+    "btcf:crafting/shaped/0347_jungle_bench",
+    "btcf:crafting/shaped/0348_jungle_wall",
+    "btcf:crafting/shaped/0349_jungle_wall",
     "btcf:crafting/shaped/0350_jungle_siding",
     "btcf:crafting/shaped/0351_jungle_slab",
-    "btcf:crafting/shaped/0352_blood_wood_column",
-    "btcf:crafting/shaped/0353_blood_wood_moulding",
-    "btcf:crafting/shaped/0354_blood_wood_pedestal",
-    "btcf:crafting/shaped/0355_blood_wood_siding",
-    "btcf:crafting/shaped/0356_blood_wood_bench",
-    "btcf:crafting/shaped/0357_blood_wood_bench",
-    "btcf:crafting/shaped/0358_oak_siding",
+    "btcf:crafting/shaped/0352_blood_wood_pedestal",
+    "btcf:crafting/shaped/0353_blood_wood_column",
+    "btcf:crafting/shaped/0354_blood_wood_table",
+    "btcf:crafting/shaped/0355_blood_wood_bench",
+    "btcf:crafting/shaped/0356_blood_wood_wall",
+    "btcf:crafting/shaped/0357_blood_wood_wall",
+    "btcf:crafting/shaped/0358_blood_wood_siding",
     "btcf:crafting/shaped/0359_blood_wood_slab",
     "btcf:crafting/shaped/0360_stone_column",
     "btcf:crafting/shaped/0361_stone_pedestal",
@@ -1196,8 +1196,8 @@
     },
     "btcf:crafting/shaped/0009_blood_wood_stairs": {
      "items": [
-      "btcf:blood_wood_stairs",
-      "btcf:oak_moulding"
+      "btcf:blood_wood_moulding",
+      "btcf:blood_wood_stairs"
      ],
      "tags": []
     },
@@ -2333,10 +2333,10 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0166_white_cobblestone_wall": {
+    "btcf:crafting/shaped/0166_mossy_white_cobble_wall": {
      "items": [
       "btcf:mossy_white_cobble",
-      "btcf:white_cobblestone_wall"
+      "btcf:mossy_white_cobble_wall"
      ],
      "tags": []
     },
@@ -3407,44 +3407,46 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0320_oak_column": {
+    "btcf:crafting/shaped/0320_oak_pedestal": {
      "items": [
-      "btcf:oak_column",
-      "btcf:oak_siding"
-     ],
-     "tags": []
-    },
-    "btcf:crafting/shaped/0321_oak_moulding": {
-     "items": [
-      "btcf:oak_moulding"
-     ],
-     "tags": []
-    },
-    "btcf:crafting/shaped/0322_oak_pedestal": {
-     "items": [
-      "btcf:oak_moulding",
       "btcf:oak_pedestal",
       "btcf:oak_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0323_oak_siding": {
+    "btcf:crafting/shaped/0321_oak_column": {
      "items": [
+      "btcf:oak_column",
+      "btcf:oak_moulding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0322_oak_table": {
+     "items": [
+      "btcf:oak_moulding",
+      "btcf:oak_siding",
+      "btcf:oak_table"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0323_oak_bench": {
+     "items": [
+      "btcf:oak_bench",
       "btcf:oak_moulding",
       "btcf:oak_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0324_oak_bench": {
+    "btcf:crafting/shaped/0324_oak_wall": {
      "items": [
-      "btcf:oak_bench"
+      "btcf:oak_wall"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0325_oak_bench": {
+    "btcf:crafting/shaped/0325_oak_wall": {
      "items": [
-      "btcf:oak_bench",
-      "btcf:oak_moulding"
+      "btcf:oak_moulding",
+      "btcf:oak_wall"
      ],
      "tags": []
     },
@@ -3461,44 +3463,46 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0328_spruce_column": {
+    "btcf:crafting/shaped/0328_spruce_pedestal": {
      "items": [
-      "btcf:spruce_column",
-      "btcf:spruce_siding"
-     ],
-     "tags": []
-    },
-    "btcf:crafting/shaped/0329_spruce_moulding": {
-     "items": [
-      "btcf:spruce_moulding"
-     ],
-     "tags": []
-    },
-    "btcf:crafting/shaped/0330_spruce_pedestal": {
-     "items": [
-      "btcf:spruce_moulding",
       "btcf:spruce_pedestal",
       "btcf:spruce_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0331_spruce_siding": {
+    "btcf:crafting/shaped/0329_spruce_column": {
      "items": [
+      "btcf:spruce_column",
+      "btcf:spruce_moulding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0330_spruce_table": {
+     "items": [
+      "btcf:spruce_moulding",
+      "btcf:spruce_siding",
+      "btcf:spruce_table"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0331_spruce_bench": {
+     "items": [
+      "btcf:spruce_bench",
       "btcf:spruce_moulding",
       "btcf:spruce_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0332_spruce_bench": {
+    "btcf:crafting/shaped/0332_spruce_wall": {
      "items": [
-      "btcf:spruce_bench"
+      "btcf:spruce_wall"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0333_spruce_bench": {
+    "btcf:crafting/shaped/0333_spruce_wall": {
      "items": [
-      "btcf:spruce_bench",
-      "btcf:spruce_moulding"
+      "btcf:spruce_moulding",
+      "btcf:spruce_wall"
      ],
      "tags": []
     },
@@ -3515,44 +3519,46 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0336_birch_column": {
+    "btcf:crafting/shaped/0336_birch_pedestal": {
      "items": [
-      "btcf:birch_column",
-      "btcf:birch_siding"
-     ],
-     "tags": []
-    },
-    "btcf:crafting/shaped/0337_birch_moulding": {
-     "items": [
-      "btcf:birch_moulding"
-     ],
-     "tags": []
-    },
-    "btcf:crafting/shaped/0338_birch_pedestal": {
-     "items": [
-      "btcf:birch_moulding",
       "btcf:birch_pedestal",
       "btcf:birch_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0339_birch_siding": {
+    "btcf:crafting/shaped/0337_birch_column": {
      "items": [
+      "btcf:birch_column",
+      "btcf:birch_moulding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0338_birch_table": {
+     "items": [
+      "btcf:birch_moulding",
+      "btcf:birch_siding",
+      "btcf:birch_table"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0339_birch_bench": {
+     "items": [
+      "btcf:birch_bench",
       "btcf:birch_moulding",
       "btcf:birch_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0340_birch_bench": {
+    "btcf:crafting/shaped/0340_birch_wall": {
      "items": [
-      "btcf:birch_bench"
+      "btcf:birch_wall"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0341_birch_bench": {
+    "btcf:crafting/shaped/0341_birch_wall": {
      "items": [
-      "btcf:birch_bench",
-      "btcf:birch_moulding"
+      "btcf:birch_moulding",
+      "btcf:birch_wall"
      ],
      "tags": []
     },
@@ -3569,44 +3575,46 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0344_jungle_column": {
+    "btcf:crafting/shaped/0344_jungle_pedestal": {
      "items": [
-      "btcf:jungle_column",
-      "btcf:jungle_siding"
-     ],
-     "tags": []
-    },
-    "btcf:crafting/shaped/0345_jungle_moulding": {
-     "items": [
-      "btcf:jungle_moulding"
-     ],
-     "tags": []
-    },
-    "btcf:crafting/shaped/0346_jungle_pedestal": {
-     "items": [
-      "btcf:jungle_moulding",
       "btcf:jungle_pedestal",
       "btcf:jungle_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0347_jungle_siding": {
+    "btcf:crafting/shaped/0345_jungle_column": {
      "items": [
+      "btcf:jungle_column",
+      "btcf:jungle_moulding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0346_jungle_table": {
+     "items": [
+      "btcf:jungle_moulding",
+      "btcf:jungle_siding",
+      "btcf:jungle_table"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0347_jungle_bench": {
+     "items": [
+      "btcf:jungle_bench",
       "btcf:jungle_moulding",
       "btcf:jungle_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0348_jungle_bench": {
+    "btcf:crafting/shaped/0348_jungle_wall": {
      "items": [
-      "btcf:jungle_bench"
+      "btcf:jungle_wall"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0349_jungle_bench": {
+    "btcf:crafting/shaped/0349_jungle_wall": {
      "items": [
-      "btcf:jungle_bench",
-      "btcf:jungle_moulding"
+      "btcf:jungle_moulding",
+      "btcf:jungle_wall"
      ],
      "tags": []
     },
@@ -3623,62 +3631,62 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0352_blood_wood_column": {
-     "items": [
-      "btcf:blood_wood_column",
-      "btcf:blood_wood_planks",
-      "btcf:oak_siding"
-     ],
-     "tags": []
-    },
-    "btcf:crafting/shaped/0353_blood_wood_moulding": {
-     "items": [
-      "btcf:blood_wood_moulding",
-      "btcf:oak_moulding"
-     ],
-     "tags": []
-    },
-    "btcf:crafting/shaped/0354_blood_wood_pedestal": {
+    "btcf:crafting/shaped/0352_blood_wood_pedestal": {
      "items": [
       "btcf:blood_wood_pedestal",
-      "btcf:oak_moulding",
-      "btcf:oak_siding"
+      "btcf:blood_wood_planks",
+      "btcf:blood_wood_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0355_blood_wood_siding": {
+    "btcf:crafting/shaped/0353_blood_wood_column": {
      "items": [
+      "btcf:blood_wood_column",
+      "btcf:blood_wood_moulding"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0354_blood_wood_table": {
+     "items": [
+      "btcf:blood_wood_moulding",
       "btcf:blood_wood_siding",
-      "btcf:oak_moulding",
-      "btcf:oak_siding"
+      "btcf:blood_wood_table"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0356_blood_wood_bench": {
+    "btcf:crafting/shaped/0355_blood_wood_bench": {
      "items": [
       "btcf:blood_wood_bench",
-      "btcf:blood_wood_planks"
+      "btcf:blood_wood_moulding",
+      "btcf:blood_wood_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0357_blood_wood_bench": {
+    "btcf:crafting/shaped/0356_blood_wood_wall": {
      "items": [
-      "btcf:blood_wood_bench",
-      "btcf:oak_moulding"
+      "btcf:blood_wood_planks",
+      "btcf:blood_wood_wall"
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0358_oak_siding": {
+    "btcf:crafting/shaped/0357_blood_wood_wall": {
      "items": [
-      "btcf:oak_moulding",
-      "btcf:oak_siding"
+      "btcf:blood_wood_moulding",
+      "btcf:blood_wood_wall"
+     ],
+     "tags": []
+    },
+    "btcf:crafting/shaped/0358_blood_wood_siding": {
+     "items": [
+      "btcf:blood_wood_moulding",
+      "btcf:blood_wood_siding"
      ],
      "tags": []
     },
     "btcf:crafting/shaped/0359_blood_wood_slab": {
      "items": [
-      "btcf:blood_wood_slab",
-      "btcf:oak_moulding"
+      "btcf:blood_wood_moulding",
+      "btcf:blood_wood_slab"
      ],
      "tags": []
     },
@@ -4728,7 +4736,7 @@
     "btcf:crafting/shapeless/0346_tuning_fork",
     "btcf:crafting/shapeless/0347_tuning_fork",
     "btcf:crafting/shapeless/0348_tuning_fork",
-    "btcf:crafting/shapeless/0349_oak_bench",
+    "btcf:crafting/shapeless/0349_oak_wall",
     "btcf:crafting/shapeless/0350_oak_planks",
     "btcf:crafting/shapeless/0351_oak_moulding",
     "btcf:crafting/shapeless/0352_spruce_planks",
@@ -4738,7 +4746,7 @@
     "btcf:crafting/shapeless/0356_jungle_planks",
     "btcf:crafting/shapeless/0357_jungle_moulding",
     "btcf:crafting/shapeless/0358_blood_wood_planks",
-    "btcf:crafting/shapeless/0359_oak_moulding",
+    "btcf:crafting/shapeless/0359_blood_wood_moulding",
     "btcf:crafting/shapeless/0361_jack_o_lantern",
     "btcf:crafting/shapeless/0362_stone",
     "btcf:crafting/shapeless/0363_stone_moulding",
@@ -7257,9 +7265,9 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shapeless/0349_oak_bench": {
+    "btcf:crafting/shapeless/0349_oak_wall": {
      "items": [
-      "btcf:oak_bench"
+      "btcf:oak_wall"
      ],
      "tags": []
     },
@@ -7318,14 +7326,14 @@
     "btcf:crafting/shapeless/0358_blood_wood_planks": {
      "items": [
       "btcf:blood_wood_planks",
-      "btcf:oak_siding"
+      "btcf:blood_wood_siding"
      ],
      "tags": []
     },
-    "btcf:crafting/shapeless/0359_oak_moulding": {
+    "btcf:crafting/shapeless/0359_blood_wood_moulding": {
      "items": [
-      "btcf:oak_corner",
-      "btcf:oak_moulding"
+      "btcf:blood_wood_corner",
+      "btcf:blood_wood_moulding"
      ],
      "tags": []
     },
@@ -8301,14 +8309,15 @@
   "btcf:belt": 6,
   "btcf:birch_bark": 7,
   "btcf:birch_bark_box": 3,
-  "btcf:birch_bench": 4,
+  "btcf:birch_bench": 2,
   "btcf:birch_column": 2,
   "btcf:birch_corner": 13,
-  "btcf:birch_moulding": 27,
+  "btcf:birch_moulding": 25,
   "btcf:birch_pedestal": 2,
   "btcf:birch_sapling": 3,
-  "btcf:birch_siding": 18,
-  "btcf:birch_wall": 1,
+  "btcf:birch_siding": 16,
+  "btcf:birch_table": 2,
+  "btcf:birch_wall": 5,
   "btcf:black_candle": 3,
   "btcf:black_knit_wool": 8,
   "btcf:black_vase": 3,
@@ -8323,19 +8332,20 @@
   "btcf:blight_roots_level_3": 1,
   "btcf:block_dispenser": 1,
   "btcf:blood_wood_bark": 4,
-  "btcf:blood_wood_bench": 4,
+  "btcf:blood_wood_bench": 2,
   "btcf:blood_wood_column": 2,
-  "btcf:blood_wood_corner": 8,
+  "btcf:blood_wood_corner": 13,
   "btcf:blood_wood_leaves": 1,
   "btcf:blood_wood_log": 4,
-  "btcf:blood_wood_moulding": 14,
+  "btcf:blood_wood_moulding": 25,
   "btcf:blood_wood_pedestal": 2,
   "btcf:blood_wood_planks": 12,
   "btcf:blood_wood_sapling": 2,
-  "btcf:blood_wood_siding": 8,
+  "btcf:blood_wood_siding": 16,
   "btcf:blood_wood_slab": 9,
   "btcf:blood_wood_stairs": 5,
-  "btcf:blood_wood_wall": 1,
+  "btcf:blood_wood_table": 2,
+  "btcf:blood_wood_wall": 5,
   "btcf:blue_candle": 3,
   "btcf:blue_knit_wool": 8,
   "btcf:blue_vase": 3,
@@ -8549,14 +8559,15 @@
   "btcf:jack_o_lantern": 4,
   "btcf:jungle_bark": 7,
   "btcf:jungle_bark_box": 3,
-  "btcf:jungle_bench": 4,
+  "btcf:jungle_bench": 2,
   "btcf:jungle_column": 2,
   "btcf:jungle_corner": 13,
-  "btcf:jungle_moulding": 27,
+  "btcf:jungle_moulding": 25,
   "btcf:jungle_pedestal": 2,
   "btcf:jungle_sapling": 3,
-  "btcf:jungle_siding": 18,
-  "btcf:jungle_wall": 1,
+  "btcf:jungle_siding": 16,
+  "btcf:jungle_table": 2,
+  "btcf:jungle_wall": 5,
   "btcf:kibble": 4,
   "btcf:knitting": 2,
   "btcf:knitting_needles": 4,
@@ -8636,6 +8647,7 @@
   "btcf:mossy_cobbled_deepslate_wall": 3,
   "btcf:mossy_deepslate_bricks": 1,
   "btcf:mossy_white_cobble": 2,
+  "btcf:mossy_white_cobble_wall": 3,
   "btcf:mycelium_slab": 1,
   "btcf:nether_brick": 23,
   "btcf:nether_brick_bench": 2,
@@ -8656,14 +8668,15 @@
   "btcf:nitre_slab": 6,
   "btcf:oak_bark": 7,
   "btcf:oak_bark_box": 3,
-  "btcf:oak_bench": 6,
+  "btcf:oak_bench": 2,
   "btcf:oak_column": 2,
-  "btcf:oak_corner": 18,
-  "btcf:oak_moulding": 40,
+  "btcf:oak_corner": 13,
+  "btcf:oak_moulding": 25,
   "btcf:oak_pedestal": 2,
   "btcf:oak_sapling": 3,
-  "btcf:oak_siding": 28,
-  "btcf:oak_wall": 1,
+  "btcf:oak_siding": 16,
+  "btcf:oak_table": 2,
+  "btcf:oak_wall": 7,
   "btcf:ocular_of_ender": 4,
   "btcf:orange_candle": 3,
   "btcf:orange_knit_wool": 8,
@@ -8770,14 +8783,15 @@
   "btcf:spider_eye_slab": 6,
   "btcf:spruce_bark": 7,
   "btcf:spruce_bark_box": 3,
-  "btcf:spruce_bench": 4,
+  "btcf:spruce_bench": 2,
   "btcf:spruce_column": 2,
   "btcf:spruce_corner": 13,
-  "btcf:spruce_moulding": 27,
+  "btcf:spruce_moulding": 25,
   "btcf:spruce_pedestal": 2,
   "btcf:spruce_sapling": 3,
-  "btcf:spruce_siding": 18,
-  "btcf:spruce_wall": 1,
+  "btcf:spruce_siding": 16,
+  "btcf:spruce_table": 2,
+  "btcf:spruce_wall": 5,
   "btcf:stake": 2,
   "btcf:steak_and_potatoes": 6,
   "btcf:steak_dinner": 6,
@@ -8855,7 +8869,7 @@
   "btcf:white_cobble_stairs": 3,
   "btcf:white_cobblestone": 7,
   "btcf:white_cobblestone_slab": 4,
-  "btcf:white_cobblestone_wall": 6,
+  "btcf:white_cobblestone_wall": 3,
   "btcf:white_knit_wool": 9,
   "btcf:white_stone": 21,
   "btcf:white_stone_bench": 3,

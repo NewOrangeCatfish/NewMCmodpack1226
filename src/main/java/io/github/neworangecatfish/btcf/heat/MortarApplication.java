@@ -40,29 +40,28 @@ public final class MortarApplication {
     public static final TagKey<Item> MORTARS = ItemTags.create(new ResourceLocation(BtcfInfo.MOD_ID, "mortar"));
 
     /**
-     * Loose block to the block it becomes. Strata blocks follow BTW: strata 0 is the vanilla block, mid and deep strata
-     * have their own blocks. The loose stairs of the strata variants are registered under vanilla-flavoured names by the
-     * variants generator (cobbled deepslate is the mid strata, cobbled blackstone the deep strata); that pairing is inferred.
-     * Entries whose blocks do not exist are skipped.
+     * Loose block to the block it becomes. Strata blocks follow BTW: strata 0 is the vanilla block, the mid strata is vanilla
+     * deepslate, the deep strata has its own blocks. The deep strata loose stairs are registered under a vanilla-flavoured name
+     * by the variants generator (cobbled blackstone); that pairing is inferred. Entries whose blocks do not exist are skipped.
      */
     private static final String[][] PAIRS = {
             {"loose_cobblestone", "minecraft:cobblestone"},
-            {"loose_mid_strata_cobblestone", "mid_strata_cobblestone"},
+            {"loose_cobbled_deepslate", "minecraft:cobbled_deepslate"},
             {"loose_deep_strata_cobblestone", "deep_strata_cobblestone"},
             {"loose_cobblestone_slab", "cobblestone_slab"},
-            {"loose_mid_strata_cobblestone_slab", "mid_strata_cobblestone_slab"},
+            {"loose_cobbled_deepslate_slab", "minecraft:cobbled_deepslate_slab"},
             {"loose_deep_strata_cobblestone_slab", "deep_strata_cobblestone_slab"},
             {"loose_cobblestone_stairs", "minecraft:cobblestone_stairs"},
-            {"loose_cobbled_deepslate_stairs", "mid_strata_cobblestone_stairs"},
+            {"loose_cobbled_deepslate_stairs", "minecraft:cobbled_deepslate_stairs"},
             {"loose_cobbled_blackstone_stairs", "deep_strata_cobblestone_stairs"},
             {"loose_stone_brick", "minecraft:stone_bricks"},
-            {"loose_mid_strata_stone_brick", "mid_strata_stone_bricks"},
+            {"loose_deepslate_brick", "minecraft:deepslate_bricks"},
             {"loose_deep_strata_stone_brick", "deep_strata_stone_bricks"},
             {"loose_stone_brick_slab", "stone_brick_slab"},
-            {"loose_mid_strata_stone_brick_slab", "mid_strata_stone_brick_slab"},
+            {"loose_deepslate_brick_slab", "minecraft:deepslate_brick_slab"},
             {"loose_deep_strata_stone_brick_slab", "deep_strata_stone_brick_slab"},
             {"loose_stone_brick_stairs", "minecraft:stone_brick_stairs"},
-            {"loose_deepslate_brick_stairs", "mid_strata_stone_brick_stairs"},
+            {"loose_deepslate_brick_stairs", "minecraft:deepslate_brick_stairs"},
             {"loose_blackstone_brick_stairs", "deep_strata_stone_brick_stairs"},
             {"loose_brick", "minecraft:bricks"},
             {"loose_brick_slab", "minecraft:brick_slab"},

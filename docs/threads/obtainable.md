@@ -41,13 +41,46 @@ Walks from an empty inventory in a new world and reports items and stages nothin
 
 1. **Tinkers casts an Eye of Ender** from molten ender, which skips the librarian chain. Pick: remove that cast.
 
+## Second pass: the 97 missing mod items (ran)
+
+The 72 decorative ones (white stone, strata stone, wooden tables and walls) and 25 others.
+
+| Result | Count |
+| --- | --- |
+| Were really missing, fixed now | 22 |
+| Fixed by the first pass (blood bones) | 1 |
+| Could be made already; the check did not know how (mortar, lava, dispenser, blood wood growth, baiting) | 51 |
+| BTW 3.1.1 has no way either, a block state, a second id, or our own test block | 17 |
+| Still missing | 6 |
+
+Fixed:
+
+| Was | Now |
+| --- | --- |
+| Wooden decorative recipes were shifted by one: the pedestal shape made a column, the table shape a pedestal, and no recipe made a wooden table or wall | each shape makes BTW's item (column, moulding, pedestal, table, bench, wall) |
+| Sawing blood wood planks and parts gave **oak** parts, and three blood wood recipes used oak parts | blood wood parts |
+| The mossy white cobble wall recipe made the plain wall | makes the mossy wall |
+| No mossy strata or white cobblestone anywhere | a mob spawner slowly turns cobblestone near it mossy, as BTW |
+| No Vessel of the Dragon, which a priest needs to level up | one with some experience, and a hand crank, in every jungle temple, as BTW |
+| Nothing gave BTW's fresh pumpkin, so no pumpkin pie the BTW way | a vanilla pumpkin converts into one (stems still grow vanilla pumpkins) |
+| Mortar did nothing to loose cobbled deepslate or loose deepslate bricks | it sets them |
+
+Still missing:
+
+- `deep_strata_cracked_stone_bricks`, `deep_strata_mossy_stone_bricks`, `mossy_deepslate_bricks`: BTW gets these from structures deep underground that use the deep layer's bricks. Our structures do not.
+- `metal_fragment`: in BTW a vanilla anvil drops it instead of itself. Not changed (owner decides).
+- `nm_honey_ball`: needs Nightmare's Underworld.
+- `companion_slab`: only the BTW saw cuts it, and Create replaces that saw in the pack.
+
+The strata sets do **not** wait for the open question about mined stone turning into rough stone: chipping strata ores already leaves rough stone, which gives the stone pieces.
+
 ## Known gaps
 
-About 325 items (mod alone) and 930 (with the mods) are on the lists, and most are **not** proven bugs:
+About 230 items (mod alone) and 830 (with the mods) are on the lists, and most are **not** proven bugs:
 
 - Ice and Fire and Tinkers: many come from drops or block states made in code, which the check does not model yet.
 - Blocks that only exist placed or with silk touch, and vanilla items the pack leaves out (inferred).
-- Real gaps: Nightmare's honey ball (needs its Underworld dimension, not ported); steel ore blocks (silk touch only). Blood tools have no recipe by owner decision.
+- Real gaps: the six above; steel ore blocks (silk touch only). Blood tools have no recipe by owner decision.
 - Not ported: Nightmare's priest also sells an enchanting table; its crucible recipes that melt blood gear back into refined diamond; its diamond gear recipes from refined diamond.
 
 ## Limits

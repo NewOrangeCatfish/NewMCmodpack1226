@@ -6,7 +6,7 @@
  ],
  "key": {
   "#": {
-   "item": "btcf:oak_moulding"
+   "item": "btcf:blood_wood_moulding"
   }
  },
  "result": {
@@ -18,11 +18,11 @@
  "conditions": [
   {
    "type": "forge:item_exists",
-   "item": "btcf:blood_wood_slab"
+   "item": "btcf:blood_wood_moulding"
   },
   {
    "type": "forge:item_exists",
-   "item": "btcf:oak_moulding"
+   "item": "btcf:blood_wood_slab"
   }
  ]
 }

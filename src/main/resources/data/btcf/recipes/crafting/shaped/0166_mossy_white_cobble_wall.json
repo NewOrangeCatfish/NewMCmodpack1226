@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:mossy_white_cobble"
+  }
+ },
+ "result": {
+  "item": "btcf:mossy_white_cobble_wall",
+  "count": 6
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWhiteStoneRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mossy_white_cobble"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:mossy_white_cobble_wall"
+  }
+ ]
+}

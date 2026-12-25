@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "M",
+  "M",
+  "M"
+ ],
+ "key": {
+  "M": {
+   "item": "btcf:birch_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:birch_column"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:birch_column"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:birch_moulding"
+  }
+ ]
+}

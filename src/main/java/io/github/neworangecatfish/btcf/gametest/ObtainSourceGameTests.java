@@ -2,7 +2,11 @@ package io.github.neworangecatfish.btcf.gametest;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import java.util.ArrayList;
+import java.util.List;
 import io.github.neworangecatfish.btcf.core.nightmare.NightmareStage;
+import io.github.neworangecatfish.btcf.endgame.vessel.ArcaneVesselBlockEntity;
+import io.github.neworangecatfish.btcf.heat.MortarApplication;
+import io.github.neworangecatfish.btcf.worldgen.SpawnerMoss;
 import io.github.neworangecatfish.btcf.mob.AnimalEvents;
 import io.github.neworangecatfish.btcf.nightmare.NightmareBlazes;
 import io.github.neworangecatfish.btcf.nightmare.NightmareDrops;
@@ -25,8 +29,10 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.ThrownEgg;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.structures.DesertPyramidPiece;
+import net.minecraft.world.level.levelgen.structure.structures.JungleTemplePiece;
 import net.minecraft.world.level.levelgen.structure.structures.NetherFortressPieces;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -112,6 +118,67 @@ public class ObtainSourceGameTests {
         BoundingBox built = temple.getBoundingBox();
         BlockPos middle = new BlockPos(built.minX() + 10, built.minY() + 1, built.minZ() + 10);
         h.assertTrue(level.getBlockState(middle).is(Blocks.ENCHANTING_TABLE), "no enchanting table at " + middle);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "obtainJungle")
+    public static void aJungleTempleHoldsAVesselAndACrank(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos at = h.absolutePos(BlockPos.ZERO).offset(4400, 0, 4400);
+        for (int cx = (at.getX() - 1) >> 4; cx <= (at.getX() + 16) >> 4; cx++) {
+            for (int cz = (at.getZ() - 1) >> 4; cz <= (at.getZ() + 16) >> 4; cz++) {
+                level.getChunk(cx, cz);
+            }
+        }
+        JungleTemplePiece temple = new JungleTemplePiece(level.random, at.getX(), at.getZ());
+        BoundingBox box = new BoundingBox(at.getX() - 1, level.getMinBuildHeight(), at.getZ() - 1,
+                at.getX() + 16, level.getMaxBuildHeight() - 1, at.getZ() + 16);
+        temple.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.random, box,
+                new ChunkPos(at), at);
+        BoundingBox built = temple.getBoundingBox();
+        ArcaneVesselBlockEntity vessel = null;
+        int cranks = 0;
+        for (BlockPos p : BlockPos.betweenClosed(built.minX(), built.minY(), built.minZ(), built.maxX(), built.maxY(), built.maxZ())) {
+            if (level.getBlockEntity(p) instanceof ArcaneVesselBlockEntity v) vessel = v;
+            if (level.getBlockState(p).is(BtcfBlocks.get("hand_crank"))) cranks++;
+        }
+        h.assertTrue(vessel != null, "no vessel in the temple");
+        h.assertTrue(cranks == 1, "expected one hand crank, found " + cranks);
+        h.assertTrue(vessel.regularXp() >= 200 && vessel.regularXp() < 256, "vessel holds " + vessel.regularXp());
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "obtainStrata")
+    public static void aSpawnerTurnsCobblestoneMossy(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        h.assertTrue(SpawnerMoss.map().size() == 8, "pairs that resolve: " + SpawnerMoss.map().size());
+        // high above the test area, a room of cobblestone around a spawner, all cleared again in the same tick
+        BlockPos spawner = h.absolutePos(new BlockPos(0, 60, 0));
+        level.setBlock(spawner, Blocks.SPAWNER.defaultBlockState(), 2);
+        List<BlockPos> room = new ArrayList<>();
+        for (BlockPos p : BlockPos.betweenClosed(spawner.offset(-4, -1, -4), spawner.offset(4, 4, 4))) {
+            if (p.equals(spawner)) continue;
+            room.add(p.immutable());
+            level.setBlock(p, Blocks.COBBLESTONE.defaultBlockState(), 2);
+        }
+        SpawnerBlockEntity be = (SpawnerBlockEntity) level.getBlockEntity(spawner);
+        // 40000 ticks make about 33 tries, so finding none is practically impossible
+        for (int i = 0; i < 40000; i++) {
+            SpawnerBlockEntity.serverTick(level, spawner, level.getBlockState(spawner), be);
+        }
+        boolean mossy = room.stream().anyMatch(p -> level.getBlockState(p).is(Blocks.MOSSY_COBBLESTONE));
+        room.forEach(p -> level.setBlock(p, Blocks.AIR.defaultBlockState(), 2));
+        level.setBlock(spawner, Blocks.AIR.defaultBlockState(), 2);
+        h.assertTrue(mossy, "no cobblestone turned mossy");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "obtainStrata")
+    public static void mortarKnowsTheDeepslateLooseBlocks(GameTestHelper h) {
+        for (String name : new String[] {"loose_cobbled_deepslate", "loose_cobbled_deepslate_slab", "loose_cobbled_deepslate_stairs",
+                "loose_deepslate_brick", "loose_deepslate_brick_slab", "loose_deepslate_brick_stairs"}) {
+            h.assertTrue(MortarApplication.map().containsKey(BtcfBlocks.get(name)), "mortar does nothing to " + name);
+        }
         h.succeed();
     }
 

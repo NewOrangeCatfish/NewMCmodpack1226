@@ -1,0 +1,20 @@
+{
+ "type": "btcf:saw",
+ "order": 39,
+ "input": {
+  "blocks": [
+   "btcf:blood_wood_stairs"
+  ]
+ },
+ "outputs": [
+  {
+   "item": "btcf:blood_wood_siding"
+  },
+  {
+   "item": "btcf:blood_wood_moulding"
+  }
+ ],
+ "btcf": {
+  "source": "SawRecipeList.addRecipes"
+ }
+}

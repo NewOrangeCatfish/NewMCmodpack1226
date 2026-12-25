@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:blood_wood_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:blood_wood_wall",
+  "count": 2
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:blood_wood_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:blood_wood_wall"
+  }
+ ]
+}

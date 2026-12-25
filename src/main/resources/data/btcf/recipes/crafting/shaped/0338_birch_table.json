@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  " X ",
+  " X "
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:birch_siding"
+  },
+  "X": {
+   "item": "btcf:birch_moulding"
+  }
+ },
+ "result": {
+  "item": "btcf:birch_table",
+  "count": 4
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addWoodSubBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:birch_moulding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:birch_siding"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:birch_table"
+  }
+ ]
+}
