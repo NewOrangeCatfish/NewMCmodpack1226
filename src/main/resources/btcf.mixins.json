@@ -21,6 +21,7 @@
     "PlayerAttackMixin",
     "PlayerMovementMixin",
     "SheepShearMixin",
+    "DetectorRailMixin",
     "PlayerEdgeMixin",
     "BowItemMixin",
     "SwordBlockMixin",
