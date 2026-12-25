@@ -190,6 +190,10 @@ public final class ClientShots {
                     }
                 }
             }
+            case "fly" -> { // creative flight, so the camera stays where a tp put it
+                mc.player.getAbilities().flying = true;
+                mc.player.onUpdateAbilities();
+            }
             case "quit" -> mc.stop();
             default -> System.out.println("SHOTS unknown command " + line);
         }

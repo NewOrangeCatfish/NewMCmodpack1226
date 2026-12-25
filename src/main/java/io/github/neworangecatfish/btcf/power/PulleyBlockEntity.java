@@ -27,6 +27,8 @@ public class PulleyBlockEntity extends BlockEntity {
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();
+            // BTW's pulley looks every second; ours moves on events, so new or removed rope has to wake it
+            if (level != null && !level.isClientSide) level.scheduleTick(worldPosition, level.getBlockState(worldPosition).getBlock(), 2);
         }
     };
     private final LazyOptional<IItemHandler> handlerOpt = LazyOptional.of(() -> items);

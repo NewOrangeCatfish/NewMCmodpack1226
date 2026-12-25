@@ -23,7 +23,17 @@ Looks (second round):
 - One press of G opened the guide and also sped the world up. Speed-up is now B (nm130 in `docs/features/nightmare.tsv` still says G; that file belongs to another thread).
 - A missing axle, skull and Tinkers shovel picture; "Mode::" on the Create World screen.
 
-Tests added: `ModelTextureTest` (every model picture exists, no face cut from empty pixels), `KeyDefaultsTest`, `MixinTargetGuardTest`.
+Playtest checks (third round):
+- Hungry animals never looked hungry and skeleton variants never showed their skins: three nested classes called `Register` (and four called `Cleanup`) in one package shared one generated event handler, so only one of each ran. Renamed; `EventHandlerNameTest` guards the whole mod.
+- A mining charge never flashed (the client's fuse stayed frozen between syncs).
+- The crafting table's green "+" (recipe hands something else back) never appeared.
+- The pulley screen showed five hopper slots for four. It now has BTW's layout with the power gear.
+- A pulley given rope more than a second after its screen opened never moved.
+- A turning mill stone puffed once per item instead of all the time.
+- Water poured in the Nether from a vanilla bucket made black smoke instead of white clouds.
+- All four bark boxes looked the same; each now uses its wood's bark (the game's own texture, nothing copied).
+
+Tests added: `ModelTextureTest` (every model picture exists, no face cut from empty pixels), `KeyDefaultsTest`, `MixinTargetGuardTest`, `EventHandlerNameTest`, and GameTests for the Nether water clouds and the late rope.
 
 ## What was run
 - Production-style client (the built, remapped jar in an installed Forge 47.4.29), at dev 63f7c782: title screen, new Nightmare world, minutes in it, alone and with Create 6.0.8, Mekanism, Tinkers, Ice and Fire CE and JEI. No crash.
@@ -32,5 +42,6 @@ Tests added: `ModelTextureTest` (every model picture exists, no face cut from em
 ## Not checked
 - The second round's fixes in the production-style client (planned on the frozen commit before the merge to main).
 - Anything that needs hands: movement feel, sounds (no audio device), shaders, multiplayer.
-- Hungry animal skins, ghast translucency, beacon beam tint, moving windmills over time.
+- Ghast translucency, beacon beam tint.
+- The squid's tentacle (no attack happened while filming) and platforms seen while they move.
 - The status words on the HUD while hurt or hungry (checked separately if listed in a later note).

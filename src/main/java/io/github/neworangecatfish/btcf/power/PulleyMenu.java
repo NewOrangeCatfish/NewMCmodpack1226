@@ -5,6 +5,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.items.IItemHandler;
@@ -13,10 +14,8 @@ import net.minecraftforge.items.SlotItemHandler;
 
 /** The pulley GUI: 4 rope slots and the player inventory. */
 public class PulleyMenu extends AbstractContainerMenu {
-    /** Left edge of the first rope slot: four slots centred in the 176 wide screen. */
-    public static final int FIRST_SLOT_X = 53;
-
     private final ContainerLevelAccess access;
+    private int powered;
 
     /** Client side: the handler is filled by the server through slot syncing. */
     public PulleyMenu(int id, Inventory inv, BlockPos pos) {
@@ -31,9 +30,25 @@ public class PulleyMenu extends AbstractContainerMenu {
     public PulleyMenu(int id, Inventory inv, IItemHandler handler, ContainerLevelAccess access) {
         super(PowerRegistry.PULLEY_MENU.get(), id);
         this.access = access;
-        for (int i = 0; i < PulleyBlockEntity.SLOTS; i++) addSlot(new SlotItemHandler(handler, i, FIRST_SLOT_X + i * 18, 20));
-        for (int y = 0; y < 3; y++) for (int x = 0; x < 9; x++) addSlot(new Slot(inv, x + y * 9 + 9, 8 + x * 18, 51 + y * 18));
-        for (int x = 0; x < 9; x++) addSlot(new Slot(inv, x, 8 + x * 18, 109));
+        addDataSlot(new DataSlot() {
+            @Override
+            public int get() {
+                return access.evaluate((level, pos) -> MechPower.isPowered(level, pos, level.getBlockState(pos)) ? 1 : 0).orElse(powered);
+            }
+
+            @Override
+            public void set(int value) {
+                powered = value;
+            }
+        });
+        for (int i = 0; i < PulleyBlockEntity.SLOTS; i++) addSlot(new SlotItemHandler(handler, i, 71 + i % 2 * 18, 43 + i / 2 * 18));
+        for (int y = 0; y < 3; y++) for (int x = 0; x < 9; x++) addSlot(new Slot(inv, x + y * 9 + 9, 8 + x * 18, 93 + y * 18));
+        for (int x = 0; x < 9; x++) addSlot(new Slot(inv, x, 8 + x * 18, 151));
+    }
+
+    /** For the screen: the gear lights up while the pulley has mechanical power. */
+    public boolean powered() {
+        return powered != 0;
     }
 
     @Override
