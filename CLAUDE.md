@@ -19,6 +19,8 @@ Goal: re-make Better Than Wolves (BTW) natively for Minecraft 1.20.1 Forge as ne
 - Changes to tech tree balance or gates (Tinkers, Create, Mekanism, Ice and Fire) need the owner's OK. Fixing something broken does not.
 - If a number is not in the source (BTW CE, Nightmare Mode, M.E.A.), do not invent it. Use a marked guess `(inferred)` and put it on the owner's question list.
 - Fix flaky tests at the cause, not with reruns.
+- Never use `@ModifyArgs`: Forge cannot run it and the client dies at startup. Use `@ModifyArg` or another injector.
+- GameTests never load client mixins or client code. A client change counts as tested only after `tools/client_shots/boot_check.py` passes (after `./gradlew build`; it starts a real client with the built jar up to the title screen).
 - Every new GameTest sets its own `batch`. Run `tools/run_gametests.sh` as its own command (see `docs/STATE.md`, "GameTest rules").
 - Report with evidence tags: (ran) measured, (read) read from a file, (inferred) reasoning, (unknown) not checked.
 - Decision 2: write new code from the ideas. BTW CE (CC BY 4.0) is the specification and may be read. Translate only small self-contained pure-logic pieces, with credit.
