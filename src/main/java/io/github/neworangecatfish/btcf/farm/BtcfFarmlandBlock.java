@@ -66,7 +66,23 @@ public class BtcfFarmlandBlock extends Block {
             level.setBlockAndUpdate(pos, BtcfBlocks.get("loose_dirt").defaultBlockState());
         }
         BlockState now = level.getBlockState(pos);
-        if (now.is(this) && FarmRules.flag(level, "ShouldWeedsGrow")) updateWeeds(now, level, pos, random);
+        if (now.is(this) && !snowedOn(level, pos, random) && FarmRules.flag(level, "ShouldWeedsGrow")) updateWeeds(now, level, pos, random);
+    }
+
+    /** BTW checkForSnowReversion: while snow falls on it, unlit farmland turns into loose dirt under snow (1 in 2). */
+    private static boolean snowedOn(ServerLevel level, BlockPos pos, RandomSource random) {
+        BlockPos above = pos.above();
+        if (!level.isRaining() || !openSky(level, above)
+                || level.getBiome(above).value().getPrecipitationAt(above) != net.minecraft.world.level.biome.Biome.Precipitation.SNOW) {
+            return false;
+        }
+        if (random.nextInt(2) == 0 && level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, above) < 10) {
+            level.setBlockAndUpdate(pos, BtcfBlocks.get("loose_dirt").defaultBlockState());
+            if (level.isEmptyBlock(above) && Blocks.SNOW.defaultBlockState().canSurvive(level, above)) {
+                level.setBlockAndUpdate(above, Blocks.SNOW.defaultBlockState());
+            }
+        }
+        return true;
     }
 
     /**
@@ -102,7 +118,7 @@ public class BtcfFarmlandBlock extends Block {
 
     /** Whether a position sees the sky (BTW "natural light"). Tests replace it, their arenas sit under other structures. */
     public static java.util.function.BiPredicate<net.minecraft.world.level.LevelReader, BlockPos> skyTest =
-            net.minecraft.world.level.LevelReader::canSeeSky;
+            (level, pos) -> level.getBrightness(net.minecraft.world.level.LightLayer.SKY, pos) >= 11; // BTW: natural light 11
 
     private static boolean openSky(net.minecraft.world.level.LevelReader level, BlockPos pos) {
         return skyTest.test(level, pos);
@@ -141,7 +157,9 @@ public class BtcfFarmlandBlock extends Block {
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moving) {
         BlockState above = level.getBlockState(pos.above());
-        if (above.isSolidRender(level, pos.above()) || above.isFaceSturdy(level, pos.above(), net.minecraft.core.Direction.DOWN)) {
+        // BTW: a solid block on top, or nothing underneath to hold it up, turns farmland back into loose dirt
+        if (above.isSolidRender(level, pos.above()) || above.isFaceSturdy(level, pos.above(), net.minecraft.core.Direction.DOWN)
+                || net.minecraft.world.level.block.FallingBlock.isFree(level.getBlockState(pos.below()))) {
             level.setBlockAndUpdate(pos, BtcfBlocks.get("loose_dirt").defaultBlockState());
         }
     }

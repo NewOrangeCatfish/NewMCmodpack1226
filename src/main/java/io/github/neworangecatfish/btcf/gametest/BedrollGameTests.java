@@ -122,6 +122,10 @@ public class BedrollGameTests {
         h.getLevel().setDayTime(14000L);
         h.getLevel().updateSkyBrightness();
         try {
+            // monsters left in neighbouring test areas would make the bed unsafe
+            h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class,
+                    new net.minecraft.world.phys.AABB(h.absolutePos(new BlockPos(3, 1, 3))).inflate(10, 7, 10))
+                    .forEach(net.minecraft.world.entity.Entity::discard);
             p.setPos(h.absoluteVec(new Vec3(3.5, 1.2, 3.5)));
             var r = p.startSleepInBed(h.absolutePos(new BlockPos(3, 1, 3)));
             h.assertTrue(r.left().isEmpty(), "sleep problem: " + r.left());

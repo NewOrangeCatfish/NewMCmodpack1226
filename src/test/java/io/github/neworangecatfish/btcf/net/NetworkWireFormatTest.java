@@ -27,6 +27,7 @@ class NetworkWireFormatTest {
         assertEquals(5, size(b -> new BtcfNetwork.TimeSync(10.0F, false).encode(b)), "TimeSync");
         assertEquals(5, size(b -> new BtcfNetwork.TimeKey(BtcfNetwork.TimeKey.RATE, 10.0F).encode(b)), "TimeKey");
         assertEquals(1, size(b -> new BtcfNetwork.CancerSync(true).encode(b)), "CancerSync");
+        assertEquals(9, size(b -> new BtcfNetwork.ModeSync(1f, 2f, true).encode(b)), "ModeSync");
     }
 
     @Test

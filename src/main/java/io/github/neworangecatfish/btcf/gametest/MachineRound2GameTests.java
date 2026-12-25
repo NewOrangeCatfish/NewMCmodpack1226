@@ -284,7 +284,7 @@ public class MachineRound2GameTests {
         pulseDown(helper, redstone, 5, 15);
         helper.runAfterDelay(30, () -> {
             helper.assertTrue(sheep.isSheared(), "the sheep is sheared");
-            helper.assertTrue(countInside(be, Items.WHITE_WOOL) == 2, "2 wool inside");
+            helper.assertTrue(countInside(be, io.github.neworangecatfish.btcf.registry.BtcfItems.get("white_wool_piece")) == 2, "2 wool pieces inside");
             helper.assertTrue(countItems(helper, Items.STRING, new BlockPos(3, 1, 4), 4.0) == 2, "two strings are spat out");
             helper.succeed();
         });

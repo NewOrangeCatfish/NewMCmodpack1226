@@ -212,4 +212,23 @@ class HungerModelTest {
         h.tick(t);
         assertEquals(0.5f, h.exhaustion(), 1e-6);
     }
+
+    @Test
+    void aBurstOfExhaustionIsSpentAtOnce() {
+        HungerModel h = new HungerModel();
+        h.setFood(30);
+        h.setExhaustion(4.0f);  // three food points of 1.33
+        h.tick(in(20f, false));
+        assertEquals(27, h.food());
+        assertEquals(0.01f, h.exhaustion(), 1e-4);
+    }
+
+    @Test
+    void starvingPlayersRunUpNoExhaustionDebt() {
+        HungerModel h = new HungerModel();
+        h.setFood(0);
+        h.addExhaustion(10f);
+        h.tick(in(20f, false));
+        assertEquals(0f, h.exhaustion());
+    }
 }

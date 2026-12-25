@@ -20,6 +20,8 @@ public final class ClientStateReset {
     /** Back to the state of a client that has not heard from a server yet. */
     public static void resetAll() {
         resetHud();
+        io.github.neworangecatfish.btcf.core.difficulty.ModeSnapshot.setClient(
+                io.github.neworangecatfish.btcf.core.difficulty.ModeSnapshot.STANDARD);
         CancerMode.clientOn = false; // CancerMode needs the game's sound registry, so JUnit cannot load it; the HUD part below is tested
     }
 

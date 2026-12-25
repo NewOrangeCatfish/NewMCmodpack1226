@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "btcf:axle",
+    "btcf:powered_axle",
+    "btcf:gear_box",
+    "btcf:redstone_clutch",
+    "btcf:platform",
+    "btcf:pulley",
+    "btcf:hamper",
+    "btcf:wicker_basket",
+    "btcf:oak_bark_box",
+    "btcf:spruce_bark_box",
+    "btcf:birch_bark_box",
+    "btcf:jungle_bark_box",
+    "btcf:wooden_detector_rail",
+    "btcf:thatch",
+    {
+      "id": "btcf:andesite_hand_crank",
+      "required": false
+    },
+    "btcf:brown_mushroom_cap",
+    "btcf:red_mushroom_cap"
+  ]
+}

@@ -299,7 +299,8 @@ public final class AnimalEvents {
         event.getDrops().removeIf(ie -> rule.removeVanilla().contains(ForgeRegistries.ITEMS.getKey(ie.getItem().getItem())));
         int hunger = cap(e).map(c -> c.hunger.level()).orElse(0);
         for (ItemStack s : roll(rule, e.getRandom()::nextInt, event.getLootingLevel(), hunger, e.isOnFire(),
-                event.getSource().getEntity() instanceof Player)) {
+                event.getSource().getEntity() instanceof Player,
+                e.level().dimension() == net.minecraft.world.level.Level.NETHER)) {
             ItemEntity ie = new ItemEntity(e.level(), e.getX(), e.getY(), e.getZ(), s);
             ie.setDefaultPickUpDelay();
             event.getDrops().add(ie);
@@ -348,12 +349,17 @@ public final class AnimalEvents {
     /** Rolls one rule. Entries whose item is not registered (BTW items not ported yet) are skipped. */
     public static List<ItemStack> roll(MobDropManager.Rule rule, java.util.function.IntUnaryOperator rng, int looting, int hungerLevel,
                                        boolean burning, boolean playerKill) {
+        return roll(rule, rng, looting, hungerLevel, burning, playerKill, false);
+    }
+
+    public static List<ItemStack> roll(MobDropManager.Rule rule, java.util.function.IntUnaryOperator rng, int looting, int hungerLevel,
+                                       boolean burning, boolean playerKill, boolean nether) {
         java.util.ArrayList<ItemStack> out = new java.util.ArrayList<>();
         for (MobDropManager.Entry d : rule.drops()) {
             if (d.playerKillOnly() && !playerKill) {
                 continue;
             }
-            if (d.chanceBound() > 0 && !DropRoll.chance(d.chanceBound(), d.chanceMult(), looting, rng)
+            if (d.chanceBound() > 0 && !(nether && d.alwaysInNether()) && !DropRoll.chance(d.chanceBound(), d.chanceMult(), looting, rng)
                     && !(d.orLootingRoll() && looting > 0 && rng.applyAsInt(1 + looting) > 0)) {
                 continue;
             }

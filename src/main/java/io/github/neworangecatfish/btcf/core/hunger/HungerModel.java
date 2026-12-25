@@ -3,8 +3,7 @@ package io.github.neworangecatfish.btcf.core.hunger;
 /**
  * BTW hunger rules on a 0 to 60 food scale (3 points per vanilla shank). Pure Java.
  * Numbers from E7 data/player-systems.json section "hunger" (read from BTW CE 3.1.1, CC BY 4.0).
- * The order of steps inside {@link #tick} follows the vanilla food loop shape (inferred; the exact
- * BTW method body was read only as bytecode constants).
+ * The order of steps inside {@link #tick} follows BTW's {@code HungerManager.update} (read).
  */
 public final class HungerModel {
     public static final int MAX_FOOD = 60;
@@ -144,16 +143,15 @@ public final class HungerModel {
                 addExhaustion(TIME_EXHAUSTION_AMOUNT);
             }
         }
-        // spend exhaustion
-        if (burnsFatFirst()) {
-            if (exhaustion > FAT_BURN_STEP) {
+        // spend exhaustion: all of it at once, fat first while there is plenty
+        if (!in.peaceful()) {
+            while (food > 0 && exhaustion >= EXHAUSTION_PER_FOOD_POINT && !burnsFatFirst()) {
+                exhaustion -= EXHAUSTION_PER_FOOD_POINT;
+                food--;
+            }
+            while (exhaustion >= FAT_BURN_STEP && burnsFatFirst()) {
                 exhaustion -= FAT_BURN_STEP;
                 saturation = Math.max(saturation - FAT_BURN_SATURATION, 0f);
-            }
-        } else if (exhaustion > EXHAUSTION_PER_FOOD_POINT) {
-            exhaustion -= EXHAUSTION_PER_FOOD_POINT;
-            if (!in.peaceful()) {
-                food = Math.max(food - 1, 0);
             }
         }
         // regeneration and starvation share one timer, as in vanilla
@@ -174,6 +172,7 @@ public final class HungerModel {
                 }
                 regenTimer = 0;
             }
+            exhaustion = 0f; // a starving player runs up no debt
         } else {
             regenTimer = 0;
         }
