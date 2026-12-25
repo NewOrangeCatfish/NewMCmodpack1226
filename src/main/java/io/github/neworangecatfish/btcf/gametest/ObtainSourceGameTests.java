@@ -98,7 +98,7 @@ public class ObtainSourceGameTests {
         ServerLevel level = h.getLevel();
         // far from every other test: the temple settles on the ground and is 21 blocks wide
         BlockPos at = h.absolutePos(BlockPos.ZERO).offset(4000, 0, 4000);
-        // load the chunks first: the temple measures the ground height, and an unloaded chunk counts as the bottom of the world
+        // load the ground first: a chunk that is not there yet reports height -64 and the temple can end up under the world
         for (int cx = (at.getX() - 1) >> 4; cx <= (at.getX() + 21) >> 4; cx++) {
             for (int cz = (at.getZ() - 1) >> 4; cz <= (at.getZ() + 21) >> 4; cz++) {
                 level.getChunk(cx, cz);
