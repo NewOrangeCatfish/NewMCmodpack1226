@@ -20,19 +20,20 @@ public final class BtcfNetwork {
      * came late: the status HUD packet grew two fields and the Master of Time packets were added while it was still "1").
      * {@code NetworkWireFormatTest} pins the byte size of every packet and this value together.
      */
-    static final String PROTOCOL = "4";
+    static final String PROTOCOL = "5";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(BtcfInfo.MOD_ID, "main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
     private static boolean registered;
 
-    public record StatusSync(int gloom, int hunger, int health, int fat) {
+    /** The four ladder levels, and the fat itself in the steps the hunger bar draws (see {@code FatBar}), 0 to 80. */
+    public record StatusSync(int gloom, int hunger, int health, int fat, int fatSteps) {
         void encode(FriendlyByteBuf buf) {
-            buf.writeByte(gloom).writeByte(hunger).writeByte(health).writeByte(fat);
+            buf.writeByte(gloom).writeByte(hunger).writeByte(health).writeByte(fat).writeByte(fatSteps);
         }
 
         static StatusSync decode(FriendlyByteBuf buf) {
-            return new StatusSync(buf.readByte(), buf.readByte(), buf.readByte(), buf.readByte());
+            return new StatusSync(buf.readByte(), buf.readByte(), buf.readByte(), buf.readByte(), buf.readByte());
         }
     }
 
@@ -275,9 +276,9 @@ public final class BtcfNetwork {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new CancerSync(on));
     }
 
-    public static void sendStatus(ServerPlayer player, int[] levels) {
+    public static void sendStatus(ServerPlayer player, int[] levels, int fatSteps) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
-                new StatusSync(levels[0], levels[1], levels[2], levels[3]));
+                new StatusSync(levels[0], levels[1], levels[2], levels[3], fatSteps));
     }
 
     private BtcfNetwork() {}
