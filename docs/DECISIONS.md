@@ -2,9 +2,9 @@
 
 Written 2026-12-18 (day 1, step 1). Tags: (ran) tested today, (read) read from a doc or page, (inferred) my reasoning, (unknown) not checked.
 
-## Goal (owner's words, condensed)
+## Goal (from the owner)
 
-Re-make Better Than Wolves (BTW) as a native mod for a modern Minecraft version, so ordinary mods for that version run next to it and the pack works "perfectly". No compatibility bridge or shim layer (the existing Forge 1.20.1 port uses one; the owner does not want that). Both loaders eventually ("both styles"). Source is either translated from the old code or re-written from the ideas; see decision 2.
+Re-make Better Than Wolves (BTW) as a native mod for a modern Minecraft version, so ordinary mods for that version run next to it and the pack works without problems. No compatibility bridge or shim layer (the existing Forge 1.20.1 port uses one; the owner does not want that). Both loaders eventually. Source is either translated from the old code or re-written from the ideas; see decision 2.
 
 ## Decision 1: Minecraft version and loader
 
@@ -14,7 +14,7 @@ Re-make Better Than Wolves (BTW) as a native mod for a modern Minecraft version,
 |---|---|---|---|
 | A | 1.20.1 Forge 47.4.x | The owner's earlier mod pack (63 jars) is Forge 1.20.1 (read: earlier notes). 15 of 15 of its headline mods have a Forge build for 1.20.1 (ran: Modrinth API). Java 17 is in apt (read: apt-cache). | Forge 1.20.1 now builds in the cloud (ran, 2026-12-18 evening: see STATE.md). Needs `maven.minecraftforge.net` (owner allowed it) and a local Java 8 because `api.foojay.io` is blocked. |
 | B | 1.20.1 Fabric | Cloud builds work today (ran: maven.fabricmc.net 200; Fabric API 0.92.13+1.20.1 exists on it). | Only 7 of those 15 mods have a Fabric build. Missing: Tinkers', Mekanism, Create, Ice and Fire, Origins, Iron's Spells, Farmer's Delight, Sophisticated Backpacks (ran: Modrinth API; Tinkers' and Ice and Fire from search categories). The owner's pack would not run on it. |
-| C | 1.20.1, both loaders, shared game logic | Gives "both styles". Game logic lives in loader-neutral code; Forge and Fabric adapters are thin (registration, events, networking, config). Official Mojang names exist on both loaders for 1.20.1 (inferred), so logic code can be shared. | More build setup than A or B. Both halves can now be built online (Forge: ran; Fabric: ran for 26.4, 1.20.1 not yet). |
+| C | 1.20.1, both loaders, shared game logic | Gives both loaders. Game logic lives in loader-neutral code; Forge and Fabric adapters are thin (registration, events, networking, config). Official Mojang names exist on both loaders for 1.20.1 (inferred), so logic code can be shared. | More build setup than A or B. Both halves can now be built online (Forge: ran; Fabric: ran for 26.4, 1.20.1 not yet). |
 | D | 1.21.1 NeoForge or Fabric | Largest current mod library; Java 21 already in the cloud (read: planning notes). | The earlier pack would have to be rebuilt; the owner asked for 1.20.1 mods. |
 | E | 26.1.2 NeoForge | Newest library of the 26.x line (read: planning notes). | Java 25, few third-party mods, NeoForge host blocked (ran). Does not fit "install 1.20.1 mods". |
 | F | 26.4.1 Fabric | Newest release (ran: Mojang manifest says latest release 26.4.1). | Most third-party mods not ported (read: planning notes). Does not fit the goal. |
@@ -28,7 +28,7 @@ Re-make Better Than Wolves (BTW) as a native mod for a modern Minecraft version,
 
 ### Owner decision (stated in chat, 2026-12-18 19:50 UTC)
 
-"1.20.1 Forge first, then Fabric or other versions later." Applies to point 1 and 3 above.
+1.20.1 on Forge first; Fabric or other versions later. Applies to point 1 and 3 above.
 
 ### Forge access (was the open question, now answered)
 
@@ -38,7 +38,7 @@ Owner allowed `maven.minecraftforge.net`; it returns 200 (ran). The first Forge 
 
 ### Owner decision (2026-12-18, 20:07 UTC): CONFIRMED. Write new code from the ideas, using the old code as the specification. Translate only small self-contained pieces.
 
-Owner's words: new code from the ideas; the old code may be read or not, as needed; program absolutely everything about how the modpack works from scratch. The owner also asked for a list of every idea from the other ports (BTWR, Better Than Ocelots, the Forge 1.20.1 port) for him to review; study only, no copying of their code.
+The owner's decision: new code from the ideas; the old code may be read or not, as needed; program absolutely everything about how the modpack works from scratch. The owner also asked for a list of every idea from the other ports (BTWR, Better Than Ocelots, the Forge 1.20.1 port) for him to review; study only, no copying of their code.
 
 Reasons:
 
@@ -71,7 +71,7 @@ Owner plans to message authors; do that before any of their code goes in. No pub
 
 Recorded from the owner's chat answers (2026-12-18 22:21 UTC), the coordinator picked the details marked (inferred).
 
-1. **Merging.** Allowed in this repo, as often as needed, "just record all the changes". Used: integration branch `dev`, created from `main`. Draft PRs are retargeted to `dev` and merged there. Merging into `main` is not confirmed, so nothing goes to `main`. Every merge is listed in `docs/STATE.md`. (read, inferred for the `dev` name)
+1. **Merging.** Allowed in this repo, as often as needed, as long as every change is recorded. Used: integration branch `dev`, created from `main`. Draft PRs are retargeted to `dev` and merged there. Merging into `main` is not confirmed, so nothing goes to `main`. Every merge is listed in `docs/STATE.md`. (read, inferred for the `dev` name)
 2. **Mod id and name.** `btcf`, "Better Than Catfish" (Decision 3). (read)
 3. **Licence.** The owner said permissions are in hand and left the choice open; the coordinator picked **MIT for our own code and data** (`LICENSE`, `mod_license=MIT`). Reused BTW CE assets stay CC BY 4.0 and are registered in `CREDITS.md`. (inferred)
 4. **Art, textures, sounds.** Reuse BTW CE art, textures, sounds and similar assets, with credit. Credit goes in `CREDITS.md`, the mod metadata, README and in-game credits. Minecraft and Mojang assets are still never committed. (read)
@@ -98,7 +98,7 @@ Read from BTW CE 3.1.1 (CC BY 4.0), decompiled `FoodItem`, `HungerManager`, `Cak
 These replace the day 1 rules in `docs/CODE_PROJECT_SETUP.md` ("never merge", "draft PRs only", "never make the repo public", "no textures or sounds"). Sources are the owner's chat messages, recorded in project memory. (read)
 
 1. **Repo is public** (owner, 2026-12-19) and stays public. Actions are free again. Nothing private goes into it. No releases, no Modrinth or CurseForge uploads, no contacting anyone.
-2. **Merging** (owner, 2026-12-19 to 2026-12-20): threads merge into `dev` freely after build, GameTests and the `--check` tools pass; keep pushes few and big. `dev` is for everyone. The coordinator decides when `dev` goes to `main`: after a playtest passes, and once on 2026-12-25 ("one-time yes for main", items 1 to 7 green first). Playtest fixes then go onto `dev` again. Never force-push, never delete branches, never rewrite history.
+2. **Merging** (owner, 2026-12-19 to 2026-12-20): threads merge into `dev` freely after build, GameTests and the `--check` tools pass; keep pushes few and big. `dev` is for everyone. The coordinator decides when `dev` goes to `main`: after a playtest passes, and once on 2026-12-25 (a single approval, items 1 to 7 green first). Playtest fixes then go onto `dev` again. Never force-push, never delete branches, never rewrite history.
 3. **Playtest zips** only when the owner asks (owner, 2026-12-20). The 2026-12-25 finish order asks for exactly one, from the `dev` to `main` merge commit, with Nightmare on and a change list since the last zip the owner played. Zips only, because the owner cannot download `.jar` from chat.
 4. **Assets**: BTW CE art, textures and sounds may be reused with credit (CC BY 4.0, `CREDITS.md`, `docs/assets-register.tsv`). Own art is fine. Minecraft and Mojang files, BTW jars and other mods' jars are never committed.
 5. **Other mods** (Tinkers, Create, Mekanism, Ice and Fire CE, JEI) are optional, compileOnly or test-only, never bundled. Tech tree balance and gate changes need the owner's OK; fixing something broken does not.
