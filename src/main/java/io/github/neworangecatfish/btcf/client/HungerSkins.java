@@ -79,7 +79,7 @@ public final class HungerSkins {
     }
 
     @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-    public static final class Register {
+    public static final class HungerRegister {
         @SubscribeEvent
         @SuppressWarnings({"unchecked", "rawtypes"})
         public static void addLayers(EntityRenderersEvent.AddLayers event) {
@@ -94,7 +94,7 @@ public final class HungerSkins {
     }
 
     @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
-    public static final class Cleanup {
+    public static final class HungerCleanup {
         @SubscribeEvent
         public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut event) {
             ClientHunger.clear();

@@ -27,6 +27,8 @@ import net.minecraft.world.phys.Vec3;
  */
 public class MillstoneBlockEntity extends MachineBlockEntity {
     public static final int GRIND_TICKS = 200;
+    /** Ticks between two puffs while grinding (inferred: BTW's random display tick comes about this often). */
+    public static final int PUFF_INTERVAL = 30;
     public static final int NAUSEA_INTERVAL = 40;
     public static final int NAUSEA_DURATION = 120;
     public static final double NAUSEA_RANGE = 10.0;
@@ -114,7 +116,8 @@ public class MillstoneBlockEntity extends MachineBlockEntity {
             return;
         }
         be.progress++;
-        if (be.progress == 1) {
+        // BTW emits the puffs and the rumble from the block's random display tick for as long as it turns
+        if (be.progress % PUFF_INTERVAL == 1) {
             io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.MILLSTONE_GRIND, pos,
                     be.contents == Contents.NETHERRACK ? 4 : 1);
         }

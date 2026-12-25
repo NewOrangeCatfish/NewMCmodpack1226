@@ -56,7 +56,7 @@ public final class ClientKick {
     }
 
     @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
-    public static final class Cleanup {
+    public static final class KickCleanup {
         @SubscribeEvent
         public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut event) {
             START.clear();

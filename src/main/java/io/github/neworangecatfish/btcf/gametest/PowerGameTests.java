@@ -390,6 +390,20 @@ public class PowerGameTests {
         });
     }
 
+    /** Rope put in long after the pulley was placed (through its screen or a hopper) still starts it. */
+    @GameTest(template = ARENA, timeoutTicks = 200, batch = "pulley_late_rope")
+    public static void ropeAddedLaterStartsThePulley(GameTestHelper h) {
+        BlockPos pulley = new BlockPos(3, 4, 3);
+        for (int x = 2; x <= 4; x++) h.setBlock(new BlockPos(x, 0, 3), Blocks.STONE);
+        buildHangingPlatform(h, pulley, 0, 3);
+        h.runAfterDelay(60, () -> {
+            h.assertBlockPresent(PowerRegistry.ANCHOR.get(), new BlockPos(3, 3, 3));
+            var be = io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost.unwrap(h.getBlockEntity(pulley), io.github.neworangecatfish.btcf.power.PulleyBlockEntity.class);
+            be.getItems().insertItem(0, new net.minecraft.world.item.ItemStack(PowerRegistry.ROPE_ITEM.get(), 5), false);
+            h.succeedWhen(() -> h.assertBlockPresent(PowerRegistry.ANCHOR.get(), new BlockPos(3, 2, 3)));
+        });
+    }
+
     /** Redstone on the pulley freezes it, with or without power. */
     @GameTest(template = ARENA, timeoutTicks = 300)
     public static void redstoneFreezesPulley(GameTestHelper h) {

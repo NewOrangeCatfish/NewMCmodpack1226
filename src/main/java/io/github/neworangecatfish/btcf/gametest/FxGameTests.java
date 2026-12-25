@@ -202,6 +202,27 @@ public class FxGameTests {
         }
     }
 
+    @GameTest(template = "arena", batch = "fx_pour", timeoutTicks = 100)
+    public static void aVanillaWaterBucketPouredInTheNetherGoesUpInWhiteClouds(GameTestHelper h) {
+        Runnable restore = PathPlayers.keepWorldProgress(h);
+        try {
+            ServerPlayer p = listener(h, new BlockPos(1, 1, 1));
+            ServerLevel nether = p.server.getLevel(Level.NETHER);
+            BlockPos target = new BlockPos(24, 100, 8);
+            nether.getChunk(target);
+            nether.setBlockAndUpdate(target, Blocks.AIR.defaultBlockState());
+            p.teleportTo(nether, target.getX() + 2.5, target.getY(), target.getZ() + 0.5, 0f, 0f);
+            sent(p);
+            h.assertTrue(((net.minecraft.world.item.BucketItem) net.minecraft.world.item.Items.WATER_BUCKET)
+                    .emptyContents(p, nether, target, null, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WATER_BUCKET)), "the bucket pours");
+            expect(h, p, BtcfFx.WATER_EVAPORATION, "water boiling away");
+            h.assertTrue(nether.getBlockState(target).isAir(), "no water stays in the Nether");
+            succeed(h, p);
+        } finally {
+            restore.run();
+        }
+    }
+
     @GameTest(template = "arena", batch = "fx_infusion")
     public static void awakeningASoulforgeClangsAndChimes(GameTestHelper h) {
         ServerPlayer p = listener(h, new BlockPos(1, 1, 1));
