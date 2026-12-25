@@ -90,7 +90,7 @@ public class BtcfVillager extends Villager {
             }
         }
         RandomSource rnd = getRandom();
-        List<String> add = TradeRules.select(data.playablePool(), level, present, rnd::nextDouble, rnd::nextInt);
+        List<String> add = TradeRules.select(data.playablePool(io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()), level, present, rnd::nextDouble, rnd::nextInt);
         for (String topId : add) {
             addOffer(offers, pickLeaf(data.top(topId), rnd));
         }

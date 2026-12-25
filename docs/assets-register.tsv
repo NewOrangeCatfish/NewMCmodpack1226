@@ -523,3 +523,5 @@ src/main/resources/assets/btcf/textures/block/nm_steel_locker_front.png	MIT (thi
 src/main/resources/assets/btcf/textures/block/nm_hellforge_side.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
 src/main/resources/assets/btcf/textures/block/nm_hellforge_front.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
 src/main/resources/assets/btcf/textures/block/nm_hellforge_front_lit.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
+src/main/resources/assets/btcf/textures/item/nm_time_bottle.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmTimeBottle.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/item/nm_creeper_oyster_stew.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmOysterSoup.png (Nightmare Mode 1.1.6)	none (file copied, renamed)

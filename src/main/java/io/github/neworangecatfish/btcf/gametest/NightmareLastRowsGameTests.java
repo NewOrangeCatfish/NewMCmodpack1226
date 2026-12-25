@@ -1,0 +1,118 @@
+package io.github.neworangecatfish.btcf.gametest;
+
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.core.nightmare.CancerRules;
+import io.github.neworangecatfish.btcf.nightmare.CancerMode;
+import io.github.neworangecatfish.btcf.nightmare.NightmareItems;
+import io.github.neworangecatfish.btcf.nightmare.NightmareRecipes;
+import io.github.neworangecatfish.btcf.villager.TradeData;
+import io.github.neworangecatfish.btcf.villager.TradeManager;
+import io.github.neworangecatfish.btcf.worldgen.CancerLavaOceanFeature;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+/** The last Nightmare Mode rows: needle trade and melting, the Merchant's level 5 trades, parts of Cancer Mode. */
+@GameTestHolder(BtcfInfo.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class NightmareLastRowsGameTests {
+    @GameTest(template = "empty", batch = "lastRowsNeedles")
+    public static void needlesMeltAndTheLibrarianBuysThem(GameTestHelper h) {
+        List<ItemStack> in = List.of(new ItemStack(NightmareItems.KNITTING_NEEDLES.get()));
+        var match = NightmareRecipes.find(in);
+        h.assertTrue(match.isPresent(), "needles have a Nightmare crucible recipe");
+        List<ItemStack> out = match.get().outputs();
+        h.assertTrue(out.size() == 1 && out.get(0).is(Items.IRON_NUGGET) && out.get(0).getCount() == 2, "2 iron nuggets, got " + out);
+
+        TradeData.Profession librarian = TradeManager.INSTANCE.profession("librarian");
+        h.assertTrue(librarian.playablePool(true).stream().anyMatch(e -> e.id().equals("nm_buy_knitting_needles") && e.level() == 1),
+                "with Nightmare the librarian may buy needles at level 1");
+        h.assertTrue(librarian.playablePool(false).stream().noneMatch(e -> e.id().startsWith("nm_")), "not without Nightmare");
+        TradeData.Trade t = librarian.leaf("nm_buy_knitting_needles");
+        h.assertTrue(t.playable() && t.input().min() == 1 && t.output().min() == 2 && t.output().max() == 3, "1 needles for 2 to 3 emeralds");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "lastRowsMerchant")
+    public static void merchantHasTheLevelFiveTrades(GameTestHelper h) {
+        TradeData.Profession merchant = TradeManager.INSTANCE.profession("merchant");
+        for (String id : new String[] {"level_5_goods", "level_5_nm_time_bottle", "level_5_world", "level_5_relics"}) {
+            h.assertTrue(merchant.playablePool().stream().anyMatch(e -> e.id().equals(id) && e.level() == 5 && e.mandatory()),
+                    "a mandatory level 5 trade " + id);
+            h.assertTrue(merchant.top(id).playableLeaves().size() == merchant.top(id).leafCount(), "every item of " + id + " exists");
+        }
+        h.assertTrue(merchant.leaf("scroll_power") != null && merchant.leaf("scroll_power").playable(), "the Merchant trades scrolls");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "lastRowsWither")
+    public static void cancerWitherThinksOnlyWithAPlayerClose(GameTestHelper h) {
+        // never added to the level: it does not count as the world's first Wither
+        WitherBoss w = new WitherBoss(EntityType.WITHER, h.getLevel());
+        CancerMode.witherAi(w, true, false);
+        h.assertTrue(w.isNoAi(), "nobody within 6 blocks: no AI");
+        CancerMode.witherAi(w, true, true);
+        h.assertTrue(!w.isNoAi(), "a player within 6 blocks: AI back");
+        CancerMode.witherAi(w, true, false);
+        CancerMode.witherAi(w, false, false);
+        h.assertTrue(!w.isNoAi(), "Cancer Mode off: AI back");
+        h.assertTrue(!CancerRules.witherCountsAsSummoned(true, false) && CancerRules.witherCountsAsSummoned(true, true)
+                && CancerRules.witherCountsAsSummoned(false, false), "a pre-hardmode Wither does not start the endgame in Cancer Mode");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "lastRowsLava")
+    public static void cancerOceansHoldSomeLava(GameTestHelper h) {
+        // an 8 by 8 column of water, 3 deep, in stone so that nothing flows
+        for (int x = 0; x < 10; x++) {
+            for (int z = 0; z < 10; z++) {
+                for (int y = 1; y <= 4; y++) {
+                    boolean inside = x > 0 && x < 9 && z > 0 && z < 9 && y > 1;
+                    h.setBlock(new BlockPos(x, y, z), inside ? Blocks.WATER : Blocks.STONE);
+                }
+            }
+        }
+        BlockPos top = h.absolutePos(new BlockPos(1, 4, 1));
+        int made = CancerLavaOceanFeature.flood(h.getLevel(), new BlockPos(top.getX(), 0, top.getZ()), 8, top.getY(), RandomSource.create(1));
+        int lava = 0;
+        for (int x = 1; x <= 8; x++) {
+            for (int z = 1; z <= 8; z++) {
+                for (int y = 2; y <= 4; y++) {
+                    if (h.getBlockState(new BlockPos(x, y, z)).is(Blocks.LAVA)) {
+                        lava++;
+                    }
+                }
+            }
+        }
+        boolean fine = made == lava && lava > 8 && lava < 48; // 192 water blocks, one in eight expected
+        for (int x = 0; x < 10; x++) {
+            for (int z = 0; z < 10; z++) {
+                for (int y = 4; y >= 1; y--) {
+                    h.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+                }
+            }
+        }
+        h.assertTrue(fine, "about one block in eight is lava, got " + lava + " (made " + made + ")");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "lastRowsFood")
+    public static void bottleOfTimeAndStew(GameTestHelper h) {
+        ItemStack bottle = new ItemStack(NightmareItems.TIME_BOTTLE.get());
+        h.assertTrue(bottle.getUseDuration() == 128, "drunk four times slower than food");
+        var stew = NightmareItems.CREEPER_STEW.get().getFoodProperties();
+        h.assertTrue(stew.getNutrition() == 6 && stew.getEffects().size() == 1
+                && stew.getEffects().get(0).getFirst().getDuration() == 200
+                && stew.getEffects().get(0).getFirst().getAmplifier() == 4, "stew: 6 half shanks, Regeneration V for 10 seconds");
+        h.succeed();
+    }
+}

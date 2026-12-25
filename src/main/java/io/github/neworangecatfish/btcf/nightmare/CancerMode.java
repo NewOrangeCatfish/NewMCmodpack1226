@@ -243,10 +243,34 @@ public final class CancerMode {
 
     // ---- Withers ----
 
+    private static final String WITHER_AI_OFF = "btcf_nm_cancer_no_ai";
+
+    private static boolean playerWithinAiRange(WitherBoss w) {
+        return w.level().players().stream().anyMatch(p -> p.isAlive() && !p.isCreative() && !p.isSpectator()
+                && p.distanceToSqr(w) <= CancerRules.WITHER_AI_RANGE * CancerRules.WITHER_AI_RANGE);
+    }
+
+    /** Switches a Wither's AI off while nobody is near; gives it back (also after Cancer Mode was turned off). */
+    public static void witherAi(WitherBoss w, boolean cancer, boolean playerNear) {
+        boolean off = cancer && !playerNear;
+        if (off && !w.isNoAi()) {
+            w.setNoAi(true);
+            w.getPersistentData().putBoolean(WITHER_AI_OFF, true);
+        } else if (!off && w.getPersistentData().getBoolean(WITHER_AI_OFF)) {
+            w.setNoAi(false);
+            w.getPersistentData().remove(WITHER_AI_OFF);
+        }
+    }
+
     /** A Wither without a target goes away at height 63 or lower, or after 5000 ticks. */
     @SubscribeEvent
     public static void onWitherTick(LivingEvent.LivingTickEvent e) {
-        if (!(e.getEntity() instanceof WitherBoss w) || w.level().isClientSide || !NightmareToggles.cancer()) {
+        if (!(e.getEntity() instanceof WitherBoss w) || w.level().isClientSide) {
+            return;
+        }
+        boolean cancer = NightmareToggles.cancer();
+        witherAi(w, cancer, cancer && playerWithinAiRange(w));
+        if (!cancer) {
             return;
         }
         if (w.getTarget() == null && (w.getY() <= CancerRules.WITHER_DESPAWN_Y || w.tickCount >= CancerRules.WITHER_DESPAWN_TICKS)) {

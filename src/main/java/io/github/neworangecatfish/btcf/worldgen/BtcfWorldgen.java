@@ -94,6 +94,7 @@ public final class BtcfWorldgen {
             h.register(WorldgenIds.EXPOSED_ORE_FEATURE, EXPOSED_ORE_FEATURE);
             BONUS_BASKET_FEATURE = new BonusBasketFeature();
             h.register(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "bonus_basket"), BONUS_BASKET_FEATURE);
+            h.register(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "cancer_lava_ocean"), new CancerLavaOceanFeature());
         });
     }
 
