@@ -2,6 +2,7 @@ package io.github.neworangecatfish.btcf.heat.block;
 
 import io.github.neworangecatfish.btcf.heat.HeatRegistry;
 import io.github.neworangecatfish.btcf.heat.entity.OvenBlockEntity;
+import io.github.neworangecatfish.btcf.item.FireStarterItem;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -79,6 +80,8 @@ public class OvenBlock extends BaseEntityBlock {
                 return InteractionResult.CONSUME;
             }
         }
+        // A fire starter on a loaded, cold oven is used (BTW lights it), not swallowed by the screen
+        if (in.getItem() instanceof FireStarterItem && !be.lit() && be.fuel() > 0) return InteractionResult.PASS;
         if (player instanceof ServerPlayer sp) NetworkHooks.openScreen(sp, be, pos);
         return InteractionResult.CONSUME;
     }

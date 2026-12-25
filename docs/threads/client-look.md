@@ -52,3 +52,10 @@ Tests added: `ModelTextureTest` (every model picture exists, no face cut from em
 - The squid's tentacle (no attack happened while filming).
 - Of the 47 visual checks: 35 looked right, 9 were wrong and are fixed, 3 cannot be judged here (sounds, the squid's two tentacle checks).
 - The status words on the HUD while hurt or hungry (checked separately if listed in a later note).
+
+## First hour in survival (built client, all four mods and JEI)
+- A plain right-click on a cold campfire with the fire plough or bow drill burned the tool as fuel; a loaded brick oven opened its screen instead of lighting. Zip 9adc1278 has this (sneaking first works around it). Fixed: a campfire takes fuel only while burning or smouldering, as in BTW, and a fire starter on a loaded cold oven is used. GameTest `rightClickWithAFireStarterLightsInsteadOfFeeding`.
+- A freshly placed campfire looked burned out. It now shows wood until it has been lit.
+- The guide book said the beginner tools need one stick; they need two or three.
+- Worked: chewing logs, patterns, part builder, the 2 by 2 flint pickaxe and hand axe, lighting with the fire plough (100 uses before it can catch, BTW numbers), food on the campfire.
+- Not done: shelter, a full night, hemp, the first Create step.

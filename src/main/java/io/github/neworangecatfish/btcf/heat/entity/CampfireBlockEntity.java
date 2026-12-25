@@ -94,7 +94,10 @@ public class CampfireBlockEntity extends BlockEntity {
             if (in.is(Items.FLINT_AND_STEEL)) in.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand)); else in.shrink(1);
             return true;
         }
-        int vanilla = canBeFedDirectly(in) ? ForgeHooks.getBurnTime(in, null) : 0;
+        // BTW: fuel goes in only while the fire burns or smoulders. On a fresh or dead fire the click must fall
+        // through to the item, or a fire starter (which has a burn time) is eaten instead of lighting it. (read)
+        boolean takesFuel = (fire.lit() || fire.smoulder() > 0) && canBeFedDirectly(in);
+        int vanilla = takesFuel ? ForgeHooks.getBurnTime(in, null) : 0;
         if (vanilla > 0) {
             addFuel(vanilla);
             in.shrink(1);
@@ -128,7 +131,8 @@ public class CampfireBlockEntity extends BlockEntity {
         if (level == null) return;
         BlockState st = getBlockState();
         if (st.getBlock() instanceof CampfireBlock && st.getValue(CampfireBlock.LEVEL) != fire.level()) {
-            level.setBlock(worldPosition, st.setValue(CampfireBlock.LEVEL, fire.level()), 3);
+            // the level only ever changes on a fire that has been lit
+            level.setBlock(worldPosition, st.setValue(CampfireBlock.LEVEL, fire.level()).setValue(CampfireBlock.BURNED, true), 3);
         }
         setChanged();
     }

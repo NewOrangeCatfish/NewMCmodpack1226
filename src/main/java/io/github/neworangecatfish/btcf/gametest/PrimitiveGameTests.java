@@ -3,6 +3,7 @@ package io.github.neworangecatfish.btcf.gametest;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.heat.HeatRegistry;
 import io.github.neworangecatfish.btcf.heat.block.CampfireBlock;
+import io.github.neworangecatfish.btcf.heat.entity.CampfireBlockEntity;
 import io.github.neworangecatfish.btcf.heat.entity.OvenBlockEntity;
 import io.github.neworangecatfish.btcf.item.ClubItem;
 import io.github.neworangecatfish.btcf.item.FireStarterItem;
@@ -123,5 +124,48 @@ public class PrimitiveGameTests {
         use(h, p, drill, oven);
         h.assertTrue(((OvenBlockEntity) h.getBlockEntity(oven)).lit(), "oven with fuel is lit by the drill");
         h.succeed();
+    }
+
+    /** A real right click runs the block first, then the item. The block must not eat or swallow the fire starter. */
+    @GameTest(template = "arena", batch = "btcf_firestarter_click")
+    public static void rightClickWithAFireStarterLightsInsteadOfFeeding(GameTestHelper h) {
+        Player p = h.makeMockPlayer();
+        BlockPos camp = new BlockPos(3, 1, 3);
+        h.setBlock(camp, HeatRegistry.CAMPFIRE.get());
+        CampfireBlockEntity fire = (CampfireBlockEntity) h.getBlockEntity(camp);
+        ItemStack sticks = new ItemStack(net.minecraft.world.item.Items.STICK, 2);
+        click(h, p, sticks, camp);
+        h.assertTrue(sticks.getCount() == 2 && fire.fire().burn() == 0, "a cold fire takes no fuel");
+        ItemStack drill = new ItemStack(BtcfItems.get("bow_drill"));
+        click(h, p, drill, camp);
+        h.assertTrue(drill.getCount() == 1 && drill.getDamageValue() == 1, "the drill is used, not burned: " + drill);
+        h.assertBlockState(camp, s -> !s.getValue(CampfireBlock.BURNED), () -> "a fresh campfire is not ash");
+        ItemStack plough = sure("fire_plough");
+        click(h, p, plough, camp);
+        h.assertBlockState(camp, s -> s.getValue(CampfireBlock.BURNED), () -> "a lit one is, for good");
+        h.assertTrue(plough.getCount() == 1 && fire.fire().lit(), "the plough lights the fire");
+        int burn = fire.fire().burn();
+        click(h, p, sticks, camp);
+        h.assertTrue(sticks.getCount() == 1 && fire.fire().burn() > burn, "a burning fire takes fuel");
+
+        BlockPos oven = new BlockPos(1, 1, 1);
+        h.setBlock(oven, HeatRegistry.OVEN.get());
+        OvenBlockEntity be = (OvenBlockEntity) h.getBlockEntity(oven);
+        h.assertTrue(click(h, p, sure("fire_plough"), oven).consumesAction() && !be.lit(), "an empty oven only opens");
+        be.setFuel(1000);
+        click(h, p, sure("fire_plough"), oven);
+        h.assertTrue(be.lit(), "a loaded oven is lit by the plough");
+        h.succeed();
+    }
+
+    /** Vanilla order of a right click that is not a sneak: the block, and the item only if the block passes. */
+    private static InteractionResult click(GameTestHelper h, Player p, ItemStack stack, BlockPos rel) {
+        BlockPos abs = h.absolutePos(rel);
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(abs),
+                net.minecraft.core.Direction.UP, abs, false);
+        InteractionResult r = h.getLevel().getBlockState(abs).use(h.getLevel(), p, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+        if (r.consumesAction()) return r;
+        return stack.useOn(new net.minecraft.world.item.context.UseOnContext(p, net.minecraft.world.InteractionHand.MAIN_HAND, hit));
     }
 }
