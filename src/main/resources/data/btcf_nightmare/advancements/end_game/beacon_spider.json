@@ -2,7 +2,7 @@
   "parent": "btcf:automation/crafted_beacon",
   "display": {
     "icon": {
-      "item": "minecraft:ender_eye"
+      "item": "btcf:spider_eye_block"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.end_game.beacon_spider.title"
@@ -19,7 +19,13 @@
     "unlock": {
       "trigger": "btcf:event",
       "conditions": {
-        "event": "nm_beacon_spider",
+        "event": "beacon",
+        "facts": {
+          "effect": "btcf:jungle_repel",
+          "level": {
+            "min": 4
+          }
+        },
         "requires": [
           "btcf:automation/crafted_beacon"
         ]

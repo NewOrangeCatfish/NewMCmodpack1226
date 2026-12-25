@@ -2,7 +2,7 @@
   "parent": "btcf:automation/root",
   "display": {
     "icon": {
-      "item": "minecraft:redstone"
+      "item": "minecraft:iron_sword"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.automation.wrath.title"

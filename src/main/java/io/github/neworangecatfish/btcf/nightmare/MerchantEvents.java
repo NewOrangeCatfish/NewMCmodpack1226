@@ -59,6 +59,10 @@ public final class MerchantEvents {
         v.setHealth((float) MERCHANT_HEALTH);
         v.setPersistenceRequired();
         v.resetTrades();
+        if (v.level() instanceof net.minecraft.server.level.ServerLevel level) {
+            io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.fireNear(level, v.blockPosition(), 16.0, "nm_nightmare_merchant",
+                    io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.facts());
+        }
     }
 
     @SubscribeEvent

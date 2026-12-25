@@ -2,7 +2,7 @@
   "parent": "btcf_nightmare:end_game/eclipse_squid",
   "display": {
     "icon": {
-      "item": "minecraft:ender_eye"
+      "item": "btcf:nm_void_membrane"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.end_game.eclipse_witch.title"
@@ -17,9 +17,11 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "btcf:event",
+      "trigger": "btcf:item_obtained",
       "conditions": {
-        "event": "nm_eclipse_witch",
+        "items": [
+          "btcf:nm_void_membrane"
+        ],
         "requires": [
           "btcf_nightmare:end_game/eclipse_squid",
           "btcf_nightmare:end_game/eclipse_shadow_zombie",
