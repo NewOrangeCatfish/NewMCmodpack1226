@@ -15,13 +15,13 @@ Current state only. Last updated 2026-12-25 (final docs pass of the finish-every
 
 ## Where the code stands (ran unless noted)
 
-- Tests on `dev`: `./gradlew build` @JUNIT@ JUnit, `tools/run_gametests.sh` @GAMETESTS@ GameTests, four `--check` tools, all green.
+- Tests on `dev`: `./gradlew build` 608 JUnit, `tools/run_gametests.sh` 1177 GameTests, four `--check` tools, all green.
 - CI (`.github/workflows/build.yml`) runs on `dev`, `main`, `claude/**` and pull requests: `--check` tools, build, GameTests, then starts a real client with the built jar up to the title screen.
 - Real mods: `REAL_MODS=all` (or `create`, `tinkers`, `mekanism`, `iaf`) loads Create 6.0.8, Mekanism, Tinkers' Construct and Ice and Fire CE 1.2.7 next to our mod in the headless server (`docs/threads/real-mods.md`). CI runs our mod alone.
 - A production-style client (built jar, Forge 47.4.29, Linux virtual screen) reached a new world alone and with all four mods plus JEI (`docs/threads/client-look.md`, at dev `63f7c782`).
 - Obtainability: `tools/check_obtainable.py` walks from an empty inventory and fails a full test run when a stage or an item loses its source (`docs/threads/obtainable.md`).
-- Feature audit (`python3 -I tools/audit_features.py --check`): 2447 rows: 1930 done, 47 needs-playtest (looks and screens, listed in `docs/PLAYTEST_CHECKS.md`), 408 ported-differently, 62 skip, 0 wip, 0 missing. See `docs/GAPS.md`.
-- Nightmare and M.E.A. (`docs/features/nightmare.tsv`, 130 rows): @NM@.
+- Feature audit (`python3 -I tools/audit_features.py --check`): 2447 rows: 1930 done, 47 needs-playtest (looks and screens; `docs/PLAYTEST_CHECKS.md` also lists the Nightmare ones), 408 ported-differently, 62 skip, 0 wip, 0 missing. See `docs/GAPS.md`.
+- Nightmare and M.E.A. (`docs/features/nightmare.tsv`, 130 rows): 113 done, 13 needs-playtest, 3 wip (nm013, nm084, nm116), 1 skip, 0 missing.
 - Advancements: 150 BTW achievements in 5 tabs, 109 Nightmare advancements (`btcf_nightmare`), tech tree tab entries.
 - Not played by a person since the owner's test of 2026-12-20. Feel, sounds, multiplayer, Windows installer and most looks are unchecked (unknown).
 
