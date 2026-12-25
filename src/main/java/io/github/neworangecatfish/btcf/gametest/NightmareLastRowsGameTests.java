@@ -87,7 +87,9 @@ public class NightmareLastRowsGameTests {
         for (int x = 1; x <= 8; x++) {
             for (int z = 1; z <= 8; z++) {
                 for (int y = 2; y <= 4; y++) {
-                    if (h.getBlockState(new BlockPos(x, y, z)).is(Blocks.LAVA)) {
+                    // in a loaded world the new lava turns to obsidian at once, where it touches water
+                    var now = h.getBlockState(new BlockPos(x, y, z));
+                    if (now.is(Blocks.LAVA) || now.is(Blocks.OBSIDIAN)) {
                         lava++;
                     }
                 }
