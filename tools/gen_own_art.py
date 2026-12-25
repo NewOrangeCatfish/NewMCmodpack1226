@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Our own drawings that replace BTW CE textures which were close edits of Mojang art (see tools/vanilla_refs.json and CREDITS.md).
+"""Our own drawings that replace BTW CE and Nightmare Mode textures which were close edits of Mojang art (see tools/vanilla_refs.json and CREDITS.md).
 Everything is drawn from numbers here, no Mojang or BTW pixels are read. Run: python3 -I tools/gen_own_art.py   (needs Pillow)
    python3 -I tools/gen_own_art.py --check   compares the committed files with a fresh drawing (skipped when Pillow is missing)
 tools/vanilla_refs.py apply calls this after the generators, so a rerun of tools/gen_registry.py cannot bring the BTW edits back.
@@ -202,6 +202,59 @@ def stump(bark, dark, seed):
     return im
 
 
+def powered_rail(plate, plate_dark):
+    """Detector rail while a cart is on it: four ties, two iron rails and a red-rimmed plate."""
+    from PIL import Image
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+
+    def box(x0, y0, x1, y1, c):
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                im.putpixel((x, y), c + (255,))
+    for y in (1, 5, 9, 13):  # ties
+        box(1, y, 15, y + 1, (128, 94, 56))
+        box(1, y + 1, 15, y + 2, (92, 66, 38))
+    for x in (2, 12):  # rails over the ties
+        box(x, 0, x + 1, 16, (178, 180, 186))
+        box(x + 1, 0, x + 2, 16, (108, 110, 118))
+        for y in (3, 11):
+            box(x, y, x + 1, y + 1, (150, 152, 158))
+    box(5, 5, 11, 11, (214, 40, 30))  # lit rim: the rail is powered
+    box(5, 10, 11, 11, (150, 22, 18))
+    box(6, 6, 10, 10, plate)
+    box(6, 9, 10, 10, plate_dark)
+    box(9, 6, 10, 10, plate_dark)
+    return im
+
+
+def blood_bucket():
+    pal = {"o": (92, 92, 98), "O": (188, 188, 194), "c": (178, 18, 22), "C": (140, 8, 14)}
+    rows = ["................", "....o......o....", ".....o....o.....", "....oooooooo....", "...oOccccccOo...",
+            "...oOCccccCOo...", "...oOOOOOOOOo...", "...oooooooooo...", "....oOOOOOOOo...", "....oOOOOOOOo...",
+            "....oOOOOOOOo...", "....oOOOOOOOo...", ".....oOOOOOo....", ".....oooooooo...", "................", "................"]
+    return sprite(rows, pal)
+
+
+def deep_steel_ore():
+    from PIL import Image
+    rnd = random.Random(4711)
+    im = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        band = rnd.choice((-10, -4, 0, 5, 9))  # flat layers, like slate
+        x = 0
+        while x < 16:
+            run, d = rnd.randint(2, 6), rnd.randint(-5, 5)
+            for i in range(x, min(16, x + run)):
+                v = band + d
+                im.putpixel((i, y), (74 + v, 74 + v, 80 + v, 255))
+            x += run
+    for cx, cy in ((3, 3), (11, 2), (7, 8), (2, 12), (12, 11)):
+        for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (1, 1), (0, -1)):
+            im.putpixel((cx + dx, cy + dy), (16, 17, 22, 255))
+        im.putpixel((cx, cy), (96, 108, 130, 255))
+    return im
+
+
 def own_files():
     out = {}
     for name in SCREENS:
@@ -217,6 +270,10 @@ def own_files():
     out["block/companion_cube_front.png"] = lambda: noise_block((225, 225, 225), 6, 11, companion_front)
     out["block/infernal_enchanter_top.png"] = lambda: noise_block((45, 25, 55), 8, 12, enchanter_top)
     out["block/hand_crank_bottom.png"] = lambda: noise_block((125, 125, 125), 14, 13)
+    out["block/wooden_detector_rail_powered.png"] = lambda: powered_rail((166, 122, 72), (112, 80, 44))
+    out["block/steel_detector_rail_powered.png"] = lambda: powered_rail((72, 62, 70), (30, 24, 30))
+    out["item/nm_blood_milk.png"] = blood_bucket
+    out["block/nm_deepslate_steel_ore.png"] = deep_steel_ore
     return out
 
 
