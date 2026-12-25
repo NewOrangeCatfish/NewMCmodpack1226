@@ -49,6 +49,7 @@
     "AnvilMenuMixin",
     "EndDragonFightMixin",
     "ServerAdvancementManagerMixin",
+    "RecipeManagerNightmareMixin",
     "AdvancementVisibilityMixin",
     "MinecraftServerPaceMixin",
     "MinecraftServerAccessor",
