@@ -11,12 +11,12 @@ Everything else that was `needs-playtest` in docs/features/*.tsv now has a headl
 - btw.client.fx.particles.WhiteSmokeFX: Run a mill stone: puffs rise from its top, white for some inputs.
 - btw.client.gui.BlockDispenserGui: Open a block dispenser: 16 slots line up with the picture, the next slot is marked.
 - btw.client.gui.CookingVesselGui: Open a cauldron over a fire: 3x3 slots line up and the progress bar moves.
-- btw.client.gui.CraftingGuiAnvil: Right click a placed anvil: a 4x4 free crafting grid with its own picture, no repair screen.
+- btw.client.gui.CraftingGuiAnvil: Right click a placed anvil: a 3x3 crafting grid opens, not the repair screen.
 - btw.client.gui.CraftingGuiSoulforge: Open a soulforge: the 4x4 grid lines up with the picture.
 - btw.client.gui.CraftingGuiWorkbench: Put a bow in a crafting table: a green + shows beside the result.
 - btw.client.gui.HamperGui: Open a hamper: 9 slots line up with the picture.
 - btw.client.gui.HopperGui: Open a hopper: the slots line up and the filter slot is where the picture shows it.
-- btw.client.gui.InfernalEnchanterGui: Open an infernal enchanter with a scroll in: the three cost buttons read well and light up.
+- btw.client.gui.InfernalEnchanterGui: Open an infernal enchanter with a scroll in: the five level buttons read well and light up when you can pay.
 - btw.client.gui.LockButton: Options, Difficulty: the lock button is there.
 - btw.client.gui.LockGui: Press the lock button: BTW's warning text, Yes locks, No goes back.
 - btw.client.gui.PulleyGui: Open a pulley: 4 rope slots line up with the picture.
@@ -27,10 +27,10 @@ Everything else that was `needs-playtest` in docs/features/*.tsv now has a headl
 - btw.client.render.entity.MiningChargeRenderer: Light a mining charge: it flashes before it blows.
 - btw.client.render.entity.MovingAnchorRenderer: Run a pulley: the anchor moves smoothly with its rope.
 - btw.client.render.entity.MovingPlatformRenderer: Ride a platform down: it moves smoothly and you do not fall through.
-- btw.client.render.entity.SpiderRenderer: A spider at night: eyes glow or not as in BTW.
+- btw.client.render.entity.SpiderRenderer: At night a spider has glowing eyes and a jungle spider has none.
 - btw.client.render.entity.SpiderWebRenderer: Let a spider spit at you: the web ball is visible in flight.
 - btw.client.render.entity.SquidRenderer: Watch a squid attack at night: the long tentacle reaches out and pulls back.
-- btw.client.render.entity.VerticalWindMillRenderer: Place a vertical windmill: four sails turn around the column.
+- btw.client.render.entity.VerticalWindMillRenderer: Place a vertical windmill: eight sails turn around the column.
 - btw.client.render.entity.WaterWheelRenderer: Place a water wheel with water on one side: it turns the right way.
 - btw.client.render.entity.WindmillRenderer: Place a windmill, dye a blade: the sails turn and show the colour.
 - btw.client.render.entity.WolfRenderer: Look at a wolf, hungry and fed: skin looks right.

@@ -166,12 +166,12 @@ classes	btw.client.fx.particles.WhiteCloudFX	needs-playtest		Pour water out in t
 classes	btw.client.fx.particles.WhiteSmokeFX	needs-playtest		Run a mill stone: puffs rise from its top, white for some inputs.
 classes	btw.client.gui.BlockDispenserGui	needs-playtest		Open a block dispenser: 16 slots line up with the picture, the next slot is marked.
 classes	btw.client.gui.CookingVesselGui	needs-playtest		Open a cauldron over a fire: 3x3 slots line up and the progress bar moves.
-classes	btw.client.gui.CraftingGuiAnvil	needs-playtest		Right click a placed anvil: a 4x4 free crafting grid with its own picture, no repair screen.
+classes	btw.client.gui.CraftingGuiAnvil	needs-playtest		Right click a placed anvil: a 3x3 crafting grid opens, not the repair screen.
 classes	btw.client.gui.CraftingGuiSoulforge	needs-playtest		Open a soulforge: the 4x4 grid lines up with the picture.
 classes	btw.client.gui.CraftingGuiWorkbench	needs-playtest		Put a bow in a crafting table: a green + shows beside the result.
 classes	btw.client.gui.HamperGui	needs-playtest		Open a hamper: 9 slots line up with the picture.
 classes	btw.client.gui.HopperGui	needs-playtest		Open a hopper: the slots line up and the filter slot is where the picture shows it.
-classes	btw.client.gui.InfernalEnchanterGui	needs-playtest		Open an infernal enchanter with a scroll in: the three cost buttons read well and light up.
+classes	btw.client.gui.InfernalEnchanterGui	needs-playtest		Open an infernal enchanter with a scroll in: the five level buttons read well and light up when you can pay.
 classes	btw.client.gui.LockButton	needs-playtest		Options, Difficulty: the lock button is there.
 classes	btw.client.gui.LockGui	needs-playtest		Press the lock button: BTW's warning text, Yes locks, No goes back.
 classes	btw.client.gui.PulleyGui	needs-playtest		Open a pulley: 4 rope slots line up with the picture.
@@ -182,10 +182,10 @@ classes	btw.client.render.entity.DireWolfRenderer	needs-playtest		Summon a dire 
 classes	btw.client.render.entity.MiningChargeRenderer	needs-playtest		Light a mining charge: it flashes before it blows.
 classes	btw.client.render.entity.MovingAnchorRenderer	needs-playtest		Run a pulley: the anchor moves smoothly with its rope.
 classes	btw.client.render.entity.MovingPlatformRenderer	needs-playtest		Ride a platform down: it moves smoothly and you do not fall through.
-classes	btw.client.render.entity.SpiderRenderer	needs-playtest		A spider at night: eyes glow or not as in BTW.
+classes	btw.client.render.entity.SpiderRenderer	needs-playtest		At night a spider has glowing eyes and a jungle spider has none.
 classes	btw.client.render.entity.SpiderWebRenderer	needs-playtest		Let a spider spit at you: the web ball is visible in flight.
 classes	btw.client.render.entity.SquidRenderer	needs-playtest		Watch a squid attack at night: the long tentacle reaches out and pulls back.
-classes	btw.client.render.entity.VerticalWindMillRenderer	needs-playtest		Place a vertical windmill: four sails turn around the column.
+classes	btw.client.render.entity.VerticalWindMillRenderer	needs-playtest		Place a vertical windmill: eight sails turn around the column.
 classes	btw.client.render.entity.WaterWheelRenderer	needs-playtest		Place a water wheel with water on one side: it turns the right way.
 classes	btw.client.render.entity.WindmillRenderer	needs-playtest		Place a windmill, dye a blade: the sails turn and show the colour.
 classes	btw.client.render.entity.WolfRenderer	needs-playtest		Look at a wolf, hungry and fed: skin looks right.

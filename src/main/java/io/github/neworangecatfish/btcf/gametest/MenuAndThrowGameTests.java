@@ -203,4 +203,21 @@ public class MenuAndThrowGameTests {
             PathPlayers.leave(p);
         });
     }
+    @GameTest(template = "arena", batch = "menu_dispenser")
+    public static void theDispenserScreenIsToldWhichSlotGoesOutNext(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 1, 3);
+        h.setBlock(pos, io.github.neworangecatfish.btcf.machine.MachineRegistry.BLOCK_DISPENSER.get().defaultBlockState());
+        var dispenser = (io.github.neworangecatfish.btcf.machine.entity.BlockDispenserBlockEntity) h.getBlockEntity(pos);
+        ServerPlayer p = PathPlayers.join(h, new BlockPos(3, 1, 1));
+        var menu = (io.github.neworangecatfish.btcf.machine.menu.MachineMenu) dispenser.createMenu(1, p.getInventory(), p);
+        h.assertTrue(menu.nextSlot() == 0, "empty: the first slot, got " + menu.nextSlot());
+        dispenser.setItem(2, new ItemStack(Items.COBBLESTONE));
+        dispenser.setItem(5, new ItemStack(Items.DIRT));
+        h.assertTrue(menu.nextSlot() == 2, "the first full slot, got " + menu.nextSlot());
+        dispenser.setItem(2, ItemStack.EMPTY);
+        dispenser.advancePast(2);
+        h.assertTrue(menu.nextSlot() == 5, "the next full slot after one went out, got " + menu.nextSlot());
+        PathPlayers.succeed(h, p);
+    }
+
 }
