@@ -127,10 +127,13 @@ public class EndgameFollowupGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "arena", batch = B)
+    // Its own batch: the soul goes to any possessable creature within 16 blocks, so a neighbour test's animal could take it.
+    @GameTest(template = "arena", batch = "endgameSoulChicken")
     public static void fullyPossessedChickenBurstsIntoFeathersAndPassesTheSoul(GameTestHelper h) {
         Chicken chicken = add(h, EntityType.CHICKEN, new BlockPos(3, 1, 3));
         Cow cow = add(h, EntityType.COW, new BlockPos(5, 1, 3));
+        h.getLevel().getEntitiesOfClass(Mob.class, chicken.getBoundingBox().inflate(Possession.SOUL_RANGE),
+                m -> m != chicken && m != cow).forEach(Mob::discard);
         Possession.initiate(chicken, Possession.SRC_URN);
         chicken.getPersistentData().putInt(Possession.TIMER_TAG, 1);
         tick(chicken);

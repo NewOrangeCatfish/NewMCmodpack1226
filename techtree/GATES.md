@@ -228,6 +228,7 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T3 | Tinkers' Construct | `tconstruct:tools/modifiers/upgrade/diamond` | replace | Diamond upgrade: 3 diamonds, 3 iron ingots and 3 creeper oysters. |
 | T3 | Tinkers' Construct | `tconstruct:tools/modifiers/upgrade/emerald` | replace | Emerald upgrade: 3 emeralds. |
 | T4 | Create | `create:crafting/logistics/stock_ticker` | replace | Package logistics is the End Age: the ticker needs an eye of ender. |
+| T4 | Mekanism | `mekanism:fuelwood_heater` | replace | BTW has no craftable vanilla furnace, so the loose brick oven also counts. |
 | T4 | Mekanism | `mekanism:teleportation_core` | replace | Teleportation needs an eye of ender, so it is End Age. |
 | T4 | Mekanism | `mekanism:tier_installer/elite` | replace | Elite tier needs an eye of ender in the middle. |
 | T5 | Create | `create:crafting/kinetics/mechanical_arm` | replace | Robotic arms need soulforged steel, so full factory automation is Dragon Age. |

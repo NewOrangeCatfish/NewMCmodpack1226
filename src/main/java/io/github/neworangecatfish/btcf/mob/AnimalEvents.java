@@ -1,5 +1,9 @@
 package io.github.neworangecatfish.btcf.mob;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.core.BlockPos;
+import io.github.neworangecatfish.btcf.registry.BtcfItems;
+import io.github.neworangecatfish.btcf.endgame.soul.Possession;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -145,9 +149,36 @@ public final class AnimalEvents {
         if ((animal.tickCount + animal.getId()) % 15 == 0) {
             eatLooseFood(animal, c, species);
         }
+        if (animal instanceof Wolf wolf && h.isFullyFed()) {
+            dungRoll(wolf);
+        }
         if (animal instanceof Wolf wolf && c.infection >= 0 && --c.infection < 0) {
             transformToDire(wolf);
         }
+    }
+
+    /** BTW WolfEntity updateShitState: one roll in this many, each tick, for a fully fed wolf. */
+    public static final int DUNG_CHANCE = 24000;
+
+    private static void dungRoll(Wolf wolf) {
+        int chance = wolf.level().getMaxLocalRawBrightness(wolf.blockPosition()) <= 5 ? 2 : 1;
+        if (wolf.getRandom().nextInt(DUNG_CHANCE) < chance && !Possession.isPossessed(wolf)) {
+            dropDung(wolf);
+        }
+    }
+
+    /** Leaves one dung behind the wolf, unless a block is in the way. BTW's only renewable source of dung. */
+    public static boolean dropDung(Wolf wolf) {
+        Vec3 behind = wolf.position().subtract(Vec3.directionFromRotation(0.0F, wolf.yBodyRot)).add(0.0D, 0.25D, 0.0D);
+        BlockPos at = BlockPos.containing(behind);
+        if (!wolf.level().getBlockState(at).getCollisionShape(wolf.level(), at).isEmpty()) {
+            return false;
+        }
+        ItemEntity dung = new ItemEntity(wolf.level(), behind.x, behind.y, behind.z, new ItemStack(BtcfItems.get("dung")));
+        dung.setDefaultPickUpDelay();
+        wolf.level().addFreshEntity(dung);
+        wolf.playSound(SoundEvents.WOLF_GROWL, 0.4F, 1.0F);
+        return true;
     }
 
     /** BTW WolfRenderer: a wild wolf that is starving or has a target wears the starving wild skin. */

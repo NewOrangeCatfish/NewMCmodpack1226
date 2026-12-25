@@ -48,4 +48,13 @@ if [ -n "${REAL_MODS:-}" ]; then
   done
   echo "GameTest: real mods verified in the log: $(echo $WANT | tr '\n' ' ')"
 fi
+# Obtainability (docs/threads/obtainable.md), on a full run: a second server of its own dumps what it can give (the dump moves
+# the world on, so no other test may share it), then the check fails on an item or stage that lost its source. Only for the
+# mod alone or with all four mods, the two cases the lists of known gaps cover.
+if [ -z "${BTCF_GAMETEST_FILTER:-}" ] && { [ -z "${REAL_MODS:-}" ] || [ "${REAL_MODS}" = all ]; }; then
+  rm -rf run/world build/obtainable/dump.json
+  BTCF_OBTAIN_DUMP=1 BTCF_GAMETEST_FILTER=obtainDump ./gradlew runGameTestServer --no-daemon ${GRADLE_EXTRA:-} > build/obtain-dump.log 2>&1
+  if [ $? -ne 0 ] || [ ! -f build/obtainable/dump.json ]; then tail -60 build/obtain-dump.log; echo "GameTest: FAILED (obtainability dump)"; exit 1; fi
+  if ! python3 -I tools/check_obtainable.py; then echo "GameTest: FAILED (obtainability check, see above)"; exit 1; fi
+fi
 echo "GameTest: $N tests passed"

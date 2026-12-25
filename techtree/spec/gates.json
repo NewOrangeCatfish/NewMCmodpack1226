@@ -268,9 +268,14 @@
           "INI"
         ],
         "key": {
-          "#": {
-            "item": "minecraft:furnace"
-          },
+          "#": [
+            {
+              "item": "minecraft:furnace"
+            },
+            {
+              "item": "btcf:loose_oven"
+            }
+          ],
           "I": {
             "tag": "forge:ingots/iron"
           },
@@ -286,6 +291,44 @@
         },
         "result": {
           "item": "mekanism:metallurgic_infuser"
+        }
+      }
+    },
+    {
+      "id": "mekanism:fuelwood_heater",
+      "mod": "mekanism",
+      "era": "T4",
+      "action": "replace",
+      "why": "BTW has no craftable vanilla furnace, so the loose brick oven also counts.",
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "SCS",
+          "#X#",
+          "SSS"
+        ],
+        "key": {
+          "#": [
+            {
+              "item": "minecraft:furnace"
+            },
+            {
+              "item": "btcf:loose_oven"
+            }
+          ],
+          "C": {
+            "tag": "forge:circuits/basic"
+          },
+          "S": {
+            "tag": "forge:ingots/steel"
+          },
+          "X": {
+            "item": "mekanism:steel_casing"
+          }
+        },
+        "result": {
+          "item": "mekanism:fuelwood_heater"
         }
       }
     },
