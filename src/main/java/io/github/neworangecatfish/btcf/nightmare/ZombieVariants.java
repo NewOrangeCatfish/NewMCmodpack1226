@@ -80,7 +80,7 @@ public final class ZombieVariants {
         boolean evolved = NightmareState.evolvedMobs();
         double nite = NiteMode.mobMultiplier(zombie);
         Special special = ZombieVariantRules.special(p, bm, eclipse, evolved, nite, r);
-        if (special == Special.SHADOW) {
+        if (special == Special.SHADOW && !io.github.neworangecatfish.btcf.underworld.PortalCoreBlockEntity.isWaveMob(zombie)) {
             var shadow = BtcfMobs.SHADOW_ZOMBIE.get().create(level);
             if (shadow != null) {
                 shadow.moveTo(zombie.getX(), zombie.getY(), zombie.getZ(), zombie.getYRot(), zombie.getXRot());

@@ -11,6 +11,32 @@
   },
   "spawners": {},
   "spawn_costs": {},
-  "carvers": {},
-  "features": []
+  "carvers": {
+    "air": [
+      "btcf:underworld_cave",
+      "btcf:underworld_canyon"
+    ]
+  },
+  "features": [
+    [],
+    [
+      "btcf:uw_water_lake",
+      "btcf:uw_lava_lake"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "btcf:uw_blight_fruit",
+      "btcf:uw_void_shrub",
+      "btcf:uw_brown_mushroom",
+      "btcf:uw_red_mushroom",
+      "btcf:uw_deep_mushroom"
+    ],
+    []
+  ]
 }

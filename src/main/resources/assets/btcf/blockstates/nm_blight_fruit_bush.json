@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "btcf:block/nm_blight_fruit_bush"
+    },
+    "age=1": {
+      "model": "btcf:block/nm_blight_fruit_bush"
+    },
+    "age=2": {
+      "model": "btcf:block/nm_blight_fruit_bush"
+    },
+    "age=3": {
+      "model": "btcf:block/nm_blight_fruit_bush_ripe"
+    }
+  }
+}

@@ -46,13 +46,16 @@ nightmare btcf:metal_fragment
 nightmare btcf:mycelium_slab
 nightmare btcf:nether_groth
 nightmare btcf:netherrack_with_growth
+nightmare btcf:nm_blight_fruit_bush
 nightmare btcf:nm_deep_strata_steel_ore
 nightmare btcf:nm_deepslate_steel_ore
+nightmare btcf:nm_hellstone
 nightmare btcf:nm_honey_ball
 nightmare btcf:nm_steel_ore
 nightmare btcf:nm_under_grass
 nightmare btcf:nm_underrock
 nightmare btcf:nm_understone
+nightmare btcf:nm_void_stone
 nightmare btcf:planter_soil
 nightmare btcf:planter_soil_fertilized
 nightmare btcf:red_mushroom_cap
