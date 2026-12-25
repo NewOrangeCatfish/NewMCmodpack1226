@@ -36,10 +36,10 @@ public final class CreateRegistry {
 
     public static final RegistryObject<BtcfCrankBlock> STONE_HAND_CRANK = block("stone_hand_crank", () -> new BtcfCrankBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.0F).sound(SoundType.STONE).noOcclusion(),
-            CreateNumbers.STONE_CRANK_RPM, CreateNumbers.STONE_CRANK_EXHAUSTION, () -> CreateRegistry.CRANK_BE.get()));
+            CreateNumbers.STONE_CRANK_RPM, true, () -> CreateRegistry.CRANK_BE.get()));
     public static final RegistryObject<BtcfCrankBlock> ANDESITE_HAND_CRANK = block("andesite_hand_crank", () -> new BtcfCrankBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.0F).sound(SoundType.STONE).noOcclusion(),
-            CreateNumbers.ANDESITE_CRANK_RPM, -1.0F, () -> CreateRegistry.CRANK_BE.get()));
+            CreateNumbers.ANDESITE_CRANK_RPM, false, () -> CreateRegistry.CRANK_BE.get()));
     public static final RegistryObject<KineticDynamoBlock> KINETIC_DYNAMO = block("kinetic_dynamo", () -> new KineticDynamoBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
 

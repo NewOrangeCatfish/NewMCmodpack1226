@@ -100,12 +100,18 @@ No balance or tech tree gate was changed.
 | Fall / generic / fire damage | 0 | 0.1 / 0.2 / 0.02 | |
 | Squid on the head | 0 | 0.1 | |
 
-Jumps and the crank are still multiplied by the difficulty's intensive-action number. The squid's head bite now ignores armour, as in BTW (damage type `btcf:head_crab`). Not changed: the Create stone crank costs 0.5 (the wiki number, a tech tree item).
+Jumps and the crank are still multiplied by the difficulty's intensive-action number. The squid's head bite now ignores armour, as in BTW (damage type `btcf:head_crab`). Later the owner said yes to matching it: see "Follow-up" below.
 
 **Natural stone (8b).** `automation/NaturalStone`, from BTW CE's patched StoneBlock. New blocks `mid_strata_rough_stone` (deepslate's) and `upper_strata_cracked_stone`. A pickaxe (stone, iron, diamond for the three layers) leaves rough stone; chisels and iron picks then chip it step by step. Silk touch and weaker tools break it as before (the weaker-tool case is inferred). Checked: full run alone and with `REAL_MODS=all`, obtainability check finds no new unreachable item, no tech tree recipe needs a change.
 
 **Golden apple (11b).** No longer cures zombie villagers; only the soul urn.
 
-**Anvil (16b).** All three anvil states drop 7 metal fragments; silk touch keeps the anvil. Not ported: BTW's anvil cannot stand without a block under it (ours still falls).
+**Anvil (16b).** All three anvil states drop 7 metal fragments; silk touch keeps the anvil. Owner: anvils keep falling as in vanilla (BTW's cannot stand without a block under it); see "Follow-up".
+
+## Follow-up (owner, 2026-12-25 09:27Z)
+
+**Create stone crank (5a).** Now costs what the BTW crank costs: 1.0 times the mode's intensive-action number, tripled with Nightmare. Charged once per 48 tick turn, not on every repeat of the held button (`CreateCrankGameTests`, run with real Create). The andesite crank keeps Create's own cost.
+
+**Falling anvils.** A landing anvil loses one stage with a 25 % chance per block fallen (1 block 25 %, 2 blocks 50 %, 4 or more certain). Vanilla: nothing for 1 block, then 5 % per block (2 blocks 10 %, 4 blocks 20 %). The number is our pick (`core/AnvilFall`). A fall that breaks an anvil now drops its 7 metal fragments; before this it dropped nothing, a gap in 16b. This also wears the anvils the Bloodwither drops. Modded anvils keep vanilla's roll. Not seen in a game.
 
 Do not run `tools/gen_registry.py` to look at its options: it has no `--help` and rewrites assets that have drifted from it.

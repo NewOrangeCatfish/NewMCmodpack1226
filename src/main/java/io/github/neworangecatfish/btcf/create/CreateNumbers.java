@@ -16,9 +16,6 @@ public final class CreateNumbers {
     /** Capacity at 1 RPM: stone gives 4 x 16 = 64 SU, andesite 8 x 32 = 256 SU (a Create water wheel is about 256). */
     public static final double STONE_CRANK_CAPACITY = 4.0;
     public static final double ANDESITE_CRANK_CAPACITY = 8.0;
-    /** BTW food exhaustion of one hand crank use (BTW wiki: hand crank 0.5). The andesite crank keeps Create's own value. */
-    public static final float STONE_CRANK_EXHAUSTION = 0.5F;
-
     /** Impact at 1 RPM of the BTW machines that run on Create power. */
     public static final double TURNTABLE_IMPACT = 1.0;
     public static final double HOPPER_IMPACT = 2.0;
