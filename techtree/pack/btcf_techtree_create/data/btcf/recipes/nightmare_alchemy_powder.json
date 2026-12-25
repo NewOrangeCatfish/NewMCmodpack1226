@@ -1,0 +1,21 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:milling",
+ "ingredients": [
+  {
+   "item": "btcf:witch_wart"
+  }
+ ],
+ "processingTime": 100,
+ "results": [
+  {
+   "item": "btcf:nm_alchemy_powder",
+   "count": 4
+  }
+ ]
+}

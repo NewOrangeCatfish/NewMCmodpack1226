@@ -91,10 +91,9 @@ MILL_TIME = 100
 CREATE_MILLING_SAME_INPUT = {"minecraft:wheat": "wheat", "minecraft:poppy": "poppy", "minecraft:dandelion": "dandelion",
                              "minecraft:sugar_cane": "sugar_cane", "minecraft:bone": "bone"}
 mill_dir = os.path.join(SRC, "data", "btcf", "recipes", "mill_stone")
-n_mill = 0
-for fn in sorted(os.listdir(mill_dir)):
-    with open(os.path.join(mill_dir, fn), encoding="utf-8") as f:
-        r = json.load(f)
+
+
+def milling(r, fn):
     assert len(r["inputs"]) == 1, fn
     ing = r["inputs"][0]
     merged = {}
@@ -107,12 +106,25 @@ for fn in sorted(os.listdir(mill_dir)):
         if count > 1:
             e["count"] = count
         results.append(e)
-    put(f"data/btcf_techtree/recipes/create/millstone/{fn}", {"conditions": CREATE, "type": "create:milling",
-        "ingredients": [ing], "processingTime": MILL_TIME, "results": results})
+    return {"conditions": CREATE, "type": "create:milling", "ingredients": [ing], "processingTime": MILL_TIME, "results": results}
+
+
+n_mill = 0
+for fn in sorted(os.listdir(mill_dir)):
+    r = load_src(f"data/btcf/recipes/mill_stone/{fn}")
+    put(f"data/btcf_techtree/recipes/create/millstone/{fn}", milling(r, fn))
     n_mill += 1
+    ing = r["inputs"][0]
     if ing.get("item") in CREATE_MILLING_SAME_INPUT:
         put(f"data/create/recipes/milling/{CREATE_MILLING_SAME_INPUT[ing['item']]}.json", {"conditions": FALSE})
 assert n_mill == 19, n_mill
+# Mill stone recipes written by hand sit outside mill_stone/ (the Nightmare ones). They are replaced under their own id, so the
+# "nightmare_" prefix still hides them while Nightmare Mode is off.
+for fn in sorted(os.listdir(os.path.join(SRC, "data", "btcf", "recipes"))):
+    if fn.endswith(".json"):
+        r = load_src(f"data/btcf/recipes/{fn}")
+        if r.get("type") == "btcf:mill_stone":
+            put(f"data/btcf/recipes/{fn}", milling(r, fn))
 # BTW coal dust grinds the whole minecraft:coals tag; Create's own coal and charcoal milling recipes take the same input, so they are
 # switched off too (a second recipe for one input makes the result depend on load order).
 for name in ("coal", "charcoal"):

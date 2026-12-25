@@ -291,6 +291,11 @@ class Gen:
     # bulk
     def sys_bulk(self, system, rows):
         for n, row in enumerate(rows):
+            # BTW has two lightning rods; only the real one (fcBlockLightningRod) exists here. The old decorative one
+            # melts into 12 steel nuggets, which must not pass to the rod anyone can craft from gold.
+            if any(i.get("block") == "btw:aestheticNonOpaque" and i.get("meta") == 12 for i in row["inputs"]):
+                self.skip(system, "melts BTW's old decorative lightning rod, which has no equivalent (the craftable rod gives gold)")
+                continue
             body = OrderedDict(type=TYPE[system], order=n)
             body["inputs"] = [self.custom_ing(i) for i in row["inputs"]]
             body["outputs"] = [self.custom_stack(o) for o in row["outputs"]]
