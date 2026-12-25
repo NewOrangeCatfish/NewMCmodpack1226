@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "btcf:white_wool_slab",
+    "btcf:orange_wool_slab",
+    "btcf:magenta_wool_slab",
+    "btcf:light_blue_wool_slab",
+    "btcf:yellow_wool_slab",
+    "btcf:lime_wool_slab",
+    "btcf:pink_wool_slab",
+    "btcf:gray_wool_slab",
+    "btcf:light_gray_wool_slab",
+    "btcf:cyan_wool_slab",
+    "btcf:purple_wool_slab",
+    "btcf:blue_wool_slab",
+    "btcf:brown_wool_slab",
+    "btcf:green_wool_slab",
+    "btcf:red_wool_slab",
+    "btcf:black_wool_slab"
+  ]
+}

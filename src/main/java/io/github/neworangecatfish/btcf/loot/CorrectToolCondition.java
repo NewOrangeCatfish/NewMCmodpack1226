@@ -45,6 +45,9 @@ public final class CorrectToolCondition implements LootItemCondition {
 
     @Override
     public boolean test(LootContext ctx) {
+        if (StoneShovelRule.blocksDrops(ctx)) {
+            return false;
+        }
         BlockState state = ctx.getParamOrNull(LootContextParams.BLOCK_STATE);
         ItemStack tool = ctx.getParamOrNull(LootContextParams.TOOL);
         if (state == null || tool == null) return false;

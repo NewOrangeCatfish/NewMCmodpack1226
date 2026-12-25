@@ -3,6 +3,7 @@ package io.github.neworangecatfish.btcf.endgame;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
+import io.github.neworangecatfish.btcf.item.ToolKinds;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -74,9 +75,14 @@ public final class NetherMisc {
      */
     public static final int NETHERRACK_PICK_LEVEL = 2;
 
+    /** A pickaxe below iron digs netherrack like a bare hand. */
+    public static boolean tooSoftForNetherrack(ItemStack tool, BlockState state) {
+        return (state.is(Blocks.NETHERRACK) || state.is(BtcfBlocks.get("falling_netherrack")))
+                && ToolKinds.isPickaxe(tool) && ToolKinds.level(tool) < NETHERRACK_PICK_LEVEL;
+    }
+
     public static float netherrackSpeed(float speed, ItemStack tool, BlockState state) {
-        if (!state.is(Blocks.NETHERRACK) && !state.is(BtcfBlocks.get("falling_netherrack"))) return speed;
-        if (!io.github.neworangecatfish.btcf.item.ToolKinds.isPickaxe(tool) || io.github.neworangecatfish.btcf.item.ToolKinds.level(tool) >= NETHERRACK_PICK_LEVEL) return speed;
+        if (!tooSoftForNetherrack(tool, state)) return speed;
         float toolSpeed = tool.getDestroySpeed(state);
         return toolSpeed > 1.0F ? speed / toolSpeed : speed;
     }
