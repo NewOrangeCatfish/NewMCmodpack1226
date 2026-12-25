@@ -139,6 +139,7 @@ public class MenuAndThrowGameTests {
     @GameTest(template = "arena", batch = "wheat_seeds")
     public static void wheatSeedsPlantTheBtwCropOnFarmland(GameTestHelper h) {
         BlockPos soil = new BlockPos(3, 1, 3);
+        h.setBlock(soil.below(), Blocks.STONE); // BTW farmland with nothing under it falls back to dirt
         h.setBlock(soil, BtcfBlocks.get("farmland"));
         ServerPlayer p = join(h, new BlockPos(3, 2, 1));
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BtcfItems.get("wheat_seeds"), 2));

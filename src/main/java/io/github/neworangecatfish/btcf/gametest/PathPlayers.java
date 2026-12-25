@@ -42,6 +42,7 @@ final class PathPlayers {
         p.setGameMode(GameType.SURVIVAL);
         Vec3 at = h.absoluteVec(Vec3.atBottomCenterOf(rel));
         p.teleportTo(h.getLevel(), at.x, at.y, at.z, 0f, 0f);
+        p.setOnGround(true); // a standing player; BTW forbids building from mid-air and no client is here to report it
         return p;
     }
 
