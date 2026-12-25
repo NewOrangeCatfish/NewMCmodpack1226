@@ -123,7 +123,72 @@ def mushrooms():
     save(top, "nm_mush_bookshelf_top")
 
 
+# A small drawing for an item: each letter is one of the colours, a dot is empty
+POLLEN = ["................", "................", "......a.........", "....a...c.......", "........b.......", "......bbab..a...",
+          "...c.bbaabb.....", "....bbacaabb....", "...bbaaaacabb...", "..bbacaaaaaabb..", "..baaaacaacaab..", ".bbcaaaaaaaaabb.",
+          ".dbbaacaaacabbd.", "..ddbbbbbbbbdd..", "....dddddddd....", "................"]
+MEAT = ["................", "................", "................", ".........ddd....", ".......ddaaad...", "......daabaad...",
+        ".....daaaaacd...", "....daabaaacd...", "...daaaaabacd...", "..daacaaaaacd...", "..daaaaaaaccd...", "..daabaaaccd....",
+        "..dcaaacccd.....", "...ddccddd......", ".....dd.........", "................"]
+
+
+def icon(rows, colours, name):
+    image = Image.new("RGBA", (16, 16))
+    for y, row in enumerate(rows):
+        for x, letter in enumerate(row):
+            if letter != ".":
+                image.putpixel((x, y), rgb(colours[letter]))
+    image.save(os.path.join(OUT, "..", "item", name + ".png"))
+
+
+def items():
+    icon(POLLEN, {"a": "e9d93b", "b": "c7ab1f", "c": "fff59a", "d": "8c7410"}, "nm_bloom_pollen")
+    icon(MEAT, {"a": "d9bfa6", "b": "f0dccb", "c": "b5937a", "d": "6e5446"}, "nm_raw_grub_meat")
+    icon(MEAT, {"a": "a8672f", "b": "cf9150", "c": "7e4a1f", "d": "43260f"}, "nm_cooked_grub_meat")
+
+
+def faces(u, v, w, h, d):
+    """The rectangles of a texture that one box of a model reads."""
+    return [(u + d, v, w, d), (u + d + w, v, w, d), (u, v + d, d, h), (u + d, v + d, w, h), (u + d + w, v + d, d, h),
+            (u + d + w + d, v + d, w, h)]
+
+
+def blooms(seed, size, boxes, vines, flowers):
+    """A see-through layer of vines and blossoms, drawn only where the model has faces."""
+    pick = random.Random(seed)
+    image = Image.new("RGBA", size)
+    for box in boxes:
+        for x0, y0, w, h in faces(*box):
+            area = w * h
+            for _ in range(area * vines // 100):
+                x, y = x0 + pick.randrange(w), y0 + pick.randrange(h)
+                for _ in range(pick.randrange(2, 6)):
+                    image.putpixel((x, y), rgb(pick.choice(["3f7a2a", "58993a", "2e5c1f"])))
+                    x = min(x0 + w - 1, max(x0, x + pick.choice([-1, 0, 1])))
+                    y = min(y0 + h - 1, y + 1)
+            for _ in range(area * flowers // 100):
+                x, y = x0 + pick.randrange(w), y0 + pick.randrange(h)
+                petal = rgb(pick.choice(["f4dc12", "fbe838", "e8a9e0", "f2f2f2"]))
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    if x0 <= x + dx < x0 + w and y0 <= y + dy < y0 + h:
+                        image.putpixel((x + dx, y + dy), petal)
+                image.putpixel((x, y), rgb("d98a0b"))
+    return image
+
+
+def mob_layers():
+    entity = os.path.join(OUT, "..", "entity")
+    zombie = [(0, 0, 8, 8, 8), (16, 16, 8, 12, 4), (40, 16, 4, 12, 4), (32, 48, 4, 12, 4), (0, 16, 4, 12, 4), (16, 48, 4, 12, 4)]
+    blooms("flower zombie", (64, 64), zombie, 6, 2).save(os.path.join(entity, "nm_flower_zombie_blooms.png"))
+    skeleton = [(0, 0, 8, 8, 8), (16, 16, 8, 12, 4), (40, 16, 2, 12, 2), (0, 16, 2, 12, 2)]
+    blooms("flower skeleton", (64, 32), skeleton, 7, 3).save(os.path.join(entity, "nm_flower_skeleton_blooms.png"))
+    creeper = [(0, 0, 8, 8, 8), (16, 16, 8, 12, 4), (0, 16, 4, 6, 4)]
+    blooms("flower creeper", (64, 32), creeper, 6, 3).save(os.path.join(entity, "nm_flower_creeper_blooms.png"))
+
+
 def main():
+    items()
+    mob_layers()
     dirt = speckle("flower dirt", *DIRT)
     save(dirt, "nm_flower_dirt")
 

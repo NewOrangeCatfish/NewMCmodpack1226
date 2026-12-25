@@ -47,3 +47,12 @@ Source: `uw-dev` commit 16ca62ff of elmi2305's Nightmare Mode (MIT). On the rele
 - The honey slime will have no spawn, as in the source, so there is no honey ball.
 
 No Tinkers, Create, Mekanism or Ice and Fire gate changes.
+
+## Slice 3a: flower mobs, blight grub, spawning
+- New: Flower Zombie (burrows, calls up baby zombies, weakens), Flower Skeleton (spore arrows), Flower Creeper (slow fuse, small blast, pollen cloud), Blight Grub, Pollen Cloud, grub meat (raw and cooked), bloom pollen, four spawn eggs. Mush Worm now leaves a cloud and spawns in the flower fields.
+- Every biome has the source's spawn list, except Void Squid (slice 3b). Void Slime and Honey Slime are never spawned in the source either.
+- Half of a flower mob's hit on a player goes past armour.
+- Choices (inferred): under grass lets animals spawn (the source lists them but its own animal rule needs grass); a burrower stays put when the ground beside the player is more than 5 blocks above or below; the grub's three back plates are hidden (the source skin has nothing see-through, so they drew as slabs).
+- Art: the flower mobs wear vanilla skins with our own vines and blossoms; the three item pictures are ours; the grub skin is the source's (MIT).
+- Not done yet: lucid fruit drop from the Mush Worm (slice 4).
+- Checked: 617 JUnit, 1234 GameTests, obtainability, the five --check tools, looks in a real client. Not played by hand, not tried with the big mods.

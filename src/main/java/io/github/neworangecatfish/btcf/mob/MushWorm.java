@@ -18,8 +18,8 @@ import net.minecraftforge.fml.common.Mod;
 
 /**
  * Nightmare Mode Mush Worm (idea and numbers from Nightmare Mode 1.1.6 by elmi2305, MIT; new code): a silverfish that comes out of a
- * red mushroom cap block 1 time in 8 when a player breaks it. 12 health, speed 0.4, damage 2, no experience, drops red mushrooms.
- * The pollen cloud it leaves in the add-on is not ported (its Flower Fields biome is not in this mod). Does not spawn on its own.
+ * red mushroom cap block 1 time in 8 when a player breaks it. 12 health, speed 0.4, damage 2, no experience, drops red mushrooms,
+ * and leaves a small pollen cloud where it dies. On its own it only spawns in the Underworld's flower fields.
  */
 @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID)
 public class MushWorm extends Silverfish {
@@ -34,6 +34,15 @@ public class MushWorm extends Silverfish {
                 // Nightmare Mode sets 0.4 on a 1.6.4 silverfish, whose own speed is 0.6; scaled to today's 0.25
                 .add(Attributes.MOVEMENT_SPEED, 0.25 * 0.4 / 0.6)
                 .add(Attributes.ATTACK_DAMAGE, 2.0);
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        if (!level().isClientSide && !dead) {
+            level().addFreshEntity(io.github.neworangecatfish.btcf.underworld.mob.PollenCloud.at(level(), getX(), getY() + 0.6, getZ(),
+                    2.0F + random.nextFloat()));
+        }
+        super.die(source);
     }
 
     @Override

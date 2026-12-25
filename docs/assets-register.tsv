@@ -559,3 +559,10 @@ src/main/resources/assets/btcf/textures/block/nm_mush_innards.png	MIT (own art, 
 src/main/resources/assets/btcf/textures/block/nm_mush_purple.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; colours after Nightmare Mode's
 src/main/resources/assets/btcf/textures/block/nm_mush_stem.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; colours after Nightmare Mode's
 src/main/resources/assets/btcf/textures/block/nm_mush_wall_yellow.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing; colours after Nightmare Mode's
+src/main/resources/assets/btcf/textures/entity/nm_blight_grub.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/entity/nmBlightGrub.png (Nightmare Mode, branch uw-dev)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/entity/nm_flower_zombie_blooms.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing
+src/main/resources/assets/btcf/textures/entity/nm_flower_skeleton_blooms.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing
+src/main/resources/assets/btcf/textures/entity/nm_flower_creeper_blooms.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing
+src/main/resources/assets/btcf/textures/item/nm_bloom_pollen.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing
+src/main/resources/assets/btcf/textures/item/nm_raw_grub_meat.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing
+src/main/resources/assets/btcf/textures/item/nm_cooked_grub_meat.png	MIT (own art, tools/gen_underworld_art.py)	none (drawn here)	our drawing
