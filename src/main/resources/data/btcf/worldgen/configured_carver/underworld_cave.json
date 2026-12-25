@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:cave",
+  "config": {
+    "probability": 0.0667,
+    "y": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "absolute": 12
+      },
+      "max_inclusive": {
+        "absolute": 100
+      }
+    },
+    "yScale": 0.72,
+    "lava_level": {
+      "above_bottom": 0
+    },
+    "replaceable": "#btcf:underworld_carver_replaceables",
+    "horizontal_radius_multiplier": 1.0,
+    "vertical_radius_multiplier": 1.0,
+    "floor_level": -0.7
+  }
+}

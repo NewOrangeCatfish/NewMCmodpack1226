@@ -74,6 +74,7 @@ public class BtcfMod {
         io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWitherMobs.register(bus); // Bloodwither boss, Wither Minion, Falling Chicken, Blood Bones
         io.github.neworangecatfish.btcf.nightmare.NightmareItems.register(bus); // Nightmare Mode material items
         io.github.neworangecatfish.btcf.nightmare.NightmareBlocks.register(bus); // Nightmare Mode road, asphalt, blood and refined diamond blocks
+        io.github.neworangecatfish.btcf.underworld.UnderworldFeatures.register(bus); // the Underworld: trees
         io.github.neworangecatfish.btcf.underworld.UnderworldBlocks.register(bus); // the Underworld: ground, Portal Core, rift
         io.github.neworangecatfish.btcf.fx.BtcfParticles.register(bus);
         BtcfVillagers.register(bus);
