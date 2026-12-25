@@ -12,7 +12,7 @@ class FoodTableTest {
 
     @Test
     void tableHasAllBtwAndVanillaFoods() {
-        long btcf = t.all().keySet().stream().filter(k -> k.startsWith("btcf:")).count();
+        long btcf = t.all().keySet().stream().filter(k -> k.startsWith("btcf:") && !k.startsWith("btcf:nm_")).count(); // nm_: Nightmare Mode's own
         long vanilla = t.all().keySet().stream().filter(k -> k.startsWith("minecraft:")).count();
         assertEquals(43, btcf, "43 BTW food items");
         assertEquals(25, vanilla, "25 vanilla foods BTW redefines (24 rows plus fish split into cod and salmon)");

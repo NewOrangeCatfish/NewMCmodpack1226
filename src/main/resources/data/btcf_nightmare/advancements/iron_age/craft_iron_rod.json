@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/iron_age",
   "display": {
     "icon": {
-      "item": "minecraft:fishing_rod"
+      "item": "btcf:nm_iron_fishing_rod"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.iron_age.craft_iron_rod.title"
@@ -17,9 +17,11 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "btcf:event",
+      "trigger": "btcf:item_obtained",
       "conditions": {
-        "event": "nm_craft_iron_rod",
+        "items": [
+          "btcf:nm_iron_fishing_rod"
+        ],
         "requires": [
           "btcf:iron_age/iron_age"
         ]

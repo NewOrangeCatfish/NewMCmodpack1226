@@ -2,7 +2,7 @@
   "parent": "btcf:iron_age/craft_crucible",
   "display": {
     "icon": {
-      "item": "minecraft:sand"
+      "item": "btcf:nm_ancient_sand"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.iron_age.ancient_sand.title"

@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "btcf:nm_stone_ladder",
+    "btcf:nm_iron_ladder",
     "btcf:aesthetic_non_opaque",
     "btcf:black_candle",
     "btcf:block_dispenser",
@@ -271,6 +273,7 @@
     "btcf:nm_steel_ore",
     "btcf:nm_deepslate_steel_ore",
     "btcf:nm_deep_strata_steel_ore",
-    "#btcf:mineable_extra/pickaxe"
+    "#btcf:mineable_extra/pickaxe",
+    "btcf:nm_hellforge"
   ]
 }

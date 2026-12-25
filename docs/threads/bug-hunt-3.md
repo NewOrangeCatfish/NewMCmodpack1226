@@ -27,3 +27,11 @@ Fixed, each with a test in `BugHunt3GameTests`:
 - A player killed by a blast set off inside the hit died twice: two death messages, deaths counted twice (ran: the stat read 2). `death/OneDeathPerLife` cancels the second death in the same tick.
 
 Noted: a listener that throws inside a Forge event shows up in the dev GameTest server only as a log4j `LinkageError`; the real exception is lost.
+
+## Check of PR 295 and 296
+Fixed, with a test in `BugHunt3GameTests`:
+- Sleeping in the Nether (PR 295) never worked for a player: `bed/BedRules` still cancelled the click there (ran: the test failed before the fix). It now lets the click through in the Nether while Nightmare is on.
+
+Read with no fault found: Blood Chest and Steel Locker (contents empty out on break, no copy path; the screen uses only the game's own container packets), Hellforge, the BTW hopper into the Hellforge, rifle, rocket launcher, locators, iron rod, ladders, skybase score. PR 296 is client drawing only; not checked in a client.
+
+Small, not changed: with Infinity the Eclipse Bow shoots Magic Arrows for free (the game keeps special arrows; what the Nightmare source does is unchecked). Rifle and rocket launcher have no cooldown.

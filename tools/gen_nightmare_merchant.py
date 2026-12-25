@@ -36,6 +36,7 @@ TRADES = [
     buy("blood_milk", 1, NM("blood_milk"), 1, 1, 0.2),
     buy("decayed_flesh", 2, NM("decayed_flesh"), 4, 6),
     buy("silver_lump", 2, NM("silver_lump"), 2, 3),
+    sell("dung_apple", 2, NM("dung_apple"), 1, 1, 0.3),
     buy("creeper_tear", 2, NM("creeper_tear"), 1, 1),
     buy("shadow_rod", 2, NM("shadow_rod"), 1, 2),
     sell("blaze_rod", 3, "minecraft:blaze_rod", 2, 4),

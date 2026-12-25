@@ -114,7 +114,7 @@ public class FoodDeathGameTests {
             Item it = item(id);
             h.assertTrue(it != null && it != Items.AIR, id + " is registered");
             h.assertTrue(it.isEdible(), id + " is edible");
-            if (id.startsWith("btcf:")) {
+            if (id.startsWith("btcf:") && !id.startsWith("btcf:nm_")) { // nm_: Nightmare Mode's own
                 btcf++;
             }
         }
