@@ -132,7 +132,7 @@ public class GloomLampGameTests {
         h.runAfterDelay(4, () -> {
             BlockPos abs = h.absolutePos(LAMP);
             h.assertTrue(GloomLampWards.covers(h.getLevel(), abs.getX() + 40.5, abs.getY(), abs.getZ() + 0.5), "40 blocks is inside the 48 ward");
-            h.assertTrue(check(h, EntityType.ZOMBIE, new BlockPos(30, 1, 2), MobSpawnType.NATURAL) != Event.Result.DENY, "upgrades do not widen the spawn block");
+            h.assertTrue(check(h, EntityType.ZOMBIE, new BlockPos(30, 1, 2), MobSpawnType.NATURAL) != Event.Result.DENY, "upgrades do not widen the spawn block: nightmare " + io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() + ", magic " + io.github.neworangecatfish.btcf.nightmare.NightmareToggles.magicMonsters() + ", lamps " + GloomLampWards.count(h.getLevel()) + ", blocked by lamp " + GloomLampWards.blocksSpawns(h.getLevel(), h.absolutePos(new BlockPos(30, 1, 2)).getX() + 0.5, h.absolutePos(LAMP).getY(), h.absolutePos(LAMP).getZ() + 0.5) + ", below " + h.getLevel().getBlockState(h.absolutePos(new BlockPos(30, 0, 2))));
             be.dropUpgrades();
             h.assertTrue(be.speedUpgrades() == 0 && be.energyUpgrades() == 0, "upgrades handed back");
             h.setBlock(LAMP, net.minecraft.world.level.block.Blocks.AIR);
