@@ -3,6 +3,7 @@ package io.github.neworangecatfish.btcf.gametest;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.endgame.soul.UrnEntity;
 import io.github.neworangecatfish.btcf.villager.BtcfVillager;
+import io.github.neworangecatfish.btcf.villager.BtcfVillagers;
 import io.github.neworangecatfish.btcf.villager.VillageZombies;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -120,6 +121,16 @@ public class VillageZombieGameTests {
     @GameTest(batch = "villagezombies_vanilla", template = "power_arena", timeoutTicks = 200)
     public static void aCuredVanillaProfessionBecomesABtwOne(GameTestHelper h) {
         ServerLevel level = h.getLevel();
+        // the job is mapped as the villager loads, before vanilla's brain can wipe a job with no job site
+        CompoundTag job = new CompoundTag();
+        job.putString("profession", "minecraft:armorer");
+        job.putString("type", "minecraft:plains");
+        job.putInt("level", 1);
+        CompoundTag data = new CompoundTag();
+        data.put("VillagerData", job);
+        BtcfVillager loaded = BtcfVillagers.VILLAGER.get().create(level);
+        loaded.readAdditionalSaveData(data);
+        h.assertTrue("blacksmith".equals(loaded.btcfProfessionName()), "an armorer loads as a blacksmith: " + loaded.btcfProfessionName());
         ZombieVillager zombie = villageZombie(h, new BlockPos(3, 1, 3), "minecraft:cartographer");
         AABB area = new AABB(h.absolutePos(new BlockPos(3, 1, 3))).inflate(24);
         new UrnEntity(level, zombie.getX(), zombie.getY() + 1, zombie.getZ()).onHit(new EntityHitResult(zombie));

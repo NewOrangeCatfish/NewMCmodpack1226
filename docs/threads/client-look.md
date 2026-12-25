@@ -79,4 +79,5 @@ Tests added: `ModelTextureTest` (every model picture exists, no face cut from em
 - Also by hand: a thrown soul urn cured a zombie villager, the librarian traded and reached level 2, and a top-level librarian sold an Eye of Ender. (ran)
 - Storm Capacitor and Spark Dragon Blade crafted in the grid, two lightning strikes on the rod gave two charges, and the Ember Charge recipe shows in JEI. (ran)
 - Flint and steel lit a portal (1 try in 4 works, as BTW), the countdown message showed, and the player arrived in the Nether. (ran)
+- With the saw's log-to-stripped-log recipes gone, stripped logs and stems come from an axe (Tinkers hatchet or an axe). The obtainability rules now say that for crimson, warped and bamboo too. (ran)
 - Not tried: bellows pumped by its own drive (the motor was switched by command), the Reaction Chamber actually running, sound. (unknown)

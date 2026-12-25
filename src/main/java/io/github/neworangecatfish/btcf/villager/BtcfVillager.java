@@ -377,6 +377,11 @@ public class BtcfVillager extends Villager {
         }
         restockDay = tag.contains(TAG_RESTOCK_DAY) ? tag.getLong(TAG_RESTOCK_DAY) : -1;
         inLove = tag.getInt("BtcfInLove");
+        // a vanilla job (cured natural zombie, another mod's villager) becomes BTW's at once: vanilla's brain would wipe it
+        // on the first tick and leave a random one
+        if (BtcfVillagers.counterpart(getVillagerData().getProfession()) != null) {
+            assignProfession();
+        }
     }
 
     /** For tests: the leaf trade id of each offer. */
