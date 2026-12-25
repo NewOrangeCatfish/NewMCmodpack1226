@@ -4,6 +4,9 @@ import com.mojang.authlib.GameProfile;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.difficulty.WorldRules;
 import io.github.neworangecatfish.btcf.endgame.NetherMisc;
+import io.github.neworangecatfish.btcf.nightmare.EclipseBeasts;
+import io.github.neworangecatfish.btcf.nightmare.NightmareMobs;
+import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.UUID;
@@ -15,11 +18,16 @@ import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.horse.Llama;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
@@ -93,6 +101,88 @@ public class BugHunt3GameTests {
         h.assertBlockPresent(BtcfBlocks.get("loose_dirt"), at);
         h.getLevel().getServer().getPlayerList().remove(p);
         h.succeed();
+    }
+
+    /**
+     * An eclipsed enderman holding TNT blows it up on the player it hits. The blast counts as the enderman's own hit, so the
+     * TNT has to be gone before it goes off, or it goes off again from inside itself until the server dies.
+     */
+    @GameTest(template = "arena", batch = "bugHunt3Enderman", timeoutTicks = 200)
+    public static void anEndermansTntGoesOffOnce(GameTestHelper h) {
+        ServerPlayer p = player(h);
+        // a fresh player cannot be hurt for 60 ticks
+        h.runAfterDelay(65, () -> {
+            EnderMan enderman = null;
+            try {
+                NightmareState.forceEnabled(true);
+                // no damage gets through, so the player stays alive whatever goes off
+                p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200, 4));
+                enderman = h.spawnWithNoFreeWill(EntityType.ENDERMAN, 4, 2, 4);
+                enderman.getPersistentData().putBoolean(NightmareMobs.ECLIPSED, true);
+                enderman.setCarriedBlock(Blocks.TNT.defaultBlockState());
+                p.hurt(h.getLevel().damageSources().mobAttack(enderman), 7.0F);
+                h.assertTrue(enderman.getCarriedBlock() == null, "the TNT went off when the enderman struck");
+            } finally {
+                NightmareState.forceEnabled(null);
+                if (enderman != null) {
+                    enderman.discard();
+                }
+                h.getLevel().getServer().getPlayerList().remove(p);
+            }
+            h.succeed();
+        });
+    }
+
+    /** A piglin that takes the held item has to stay, or the item despawns with it. */
+    @GameTest(template = "empty", batch = "bugHunt3Thief")
+    public static void aPiglinThatStealsStaysPut(GameTestHelper h) {
+        ServerPlayer p = player(h);
+        // made, not spawned through the helper, which would make it persistent itself
+        var piglin = EntityType.ZOMBIFIED_PIGLIN.create(h.getLevel());
+        piglin.moveTo(p.getX(), p.getY(), p.getZ());
+        h.getLevel().addFreshEntity(piglin);
+        try {
+            piglin.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND));
+            h.assertTrue(!piglin.isPersistenceRequired(), "an empty-handed piglin may despawn");
+            EclipseBeasts.piglinTricks(piglin, p, 1, 0);
+            h.assertTrue(piglin.getMainHandItem().is(Items.DIAMOND), "it took the diamond");
+            h.assertTrue(piglin.isPersistenceRequired(), "and now stays with it");
+        } finally {
+            piglin.discard();
+            h.getLevel().getServer().getPlayerList().remove(p);
+        }
+        h.succeed();
+    }
+
+    /** A blast set off by the hit that carries it can kill inside that hit, which then killed the player a second time. */
+    @GameTest(template = "arena", batch = "bugHunt3OneDeath", timeoutTicks = 200)
+    public static void aDeathByAnEndermansTntCountsOnce(GameTestHelper h) {
+        ServerPlayer p = player(h);
+        h.runAfterDelay(65, () -> {
+            EnderMan enderman = null;
+            try {
+                NightmareState.forceEnabled(true);
+                // 7 from the hit alone would leave 3
+                p.setHealth(10.0F);
+                enderman = h.spawnWithNoFreeWill(EntityType.ENDERMAN, 4, 2, 4);
+                enderman.getPersistentData().putBoolean(NightmareMobs.ECLIPSED, true);
+                enderman.setCarriedBlock(Blocks.TNT.defaultBlockState());
+                p.hurt(h.getLevel().damageSources().mobAttack(enderman), 7.0F);
+                h.assertTrue(p.isDeadOrDying(), "the blast killed the player");
+                int deaths = p.getStats().getValue(Stats.CUSTOM.get(Stats.DEATHS));
+                h.assertTrue(deaths == 1, "one death, not " + deaths);
+            } finally {
+                NightmareState.forceEnabled(null);
+                if (enderman != null) {
+                    enderman.discard();
+                }
+                h.getLevel().getServer().getPlayerList().remove(p);
+                h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, p.getBoundingBox().inflate(8.0))
+                        .forEach(net.minecraft.world.entity.Entity::discard);
+            }
+            h.succeed();
+        });
     }
 
     /**
