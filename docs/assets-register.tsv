@@ -526,6 +526,7 @@ src/main/resources/assets/btcf/textures/block/nm_hellforge_front.png	MIT (this m
 src/main/resources/assets/btcf/textures/block/nm_hellforge_front_lit.png	MIT (this mod)	none (own art, tools/gen_nightmare_gear_art.py)	drawn by us
 src/main/resources/assets/btcf/textures/item/nm_time_bottle.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmTimeBottle.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/item/nm_creeper_oyster_stew.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/items/nmOysterSoup.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
+src/main/resources/assets/btcf/textures/environment/nm_slime_rain.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/effects/nmSlimeRain.png (Nightmare Mode 1.1.6)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/block/nm_underrock.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/nmUnderworldRock.png (Nightmare Mode, branch uw-dev)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/block/nm_underrock_strata_1.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/nmUnderworldRock_strata_1.png (Nightmare Mode, branch uw-dev)	none (file copied, renamed)
 src/main/resources/assets/btcf/textures/block/nm_underrock_strata_2.png	MIT (Nightmare Mode by elmi2305)	assets/nightmare/textures/blocks/nmUnderworldRock_strata_2.png (Nightmare Mode, branch uw-dev)	none (file copied, renamed)

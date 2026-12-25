@@ -24,10 +24,12 @@ public final class ModeFlags {
     public static final int HORDE_MODE = 1 << 13;
     /** Not a letter on the HUD: M.E.A. is on (the client needs it for the cobweb camera lock). */
     public static final int MEA = 1 << 14;
+    /** Not a letter either: the Slime Rain event is on (the client paints the rain green). The last bit of the packet's short. */
+    public static final int SLIME_RAIN = 1 << 15;
 
-    /** The challenge modes of the mask, without the M.E.A. bit. */
+    /** The challenge modes of the mask, without the M.E.A. and Slime Rain bits. */
     public static int challengeBits(int mask) {
-        return mask & ~MEA;
+        return mask & ~(MEA | SLIME_RAIN);
     }
 
     private static final int[] BITS = {BLOODMARE, TOTAL_ECLIPSE, EVOLVED_MOBS, BUFFED_SQUIDS, MAGIC_MONSTERS, NITE, NO_SKYBASES,

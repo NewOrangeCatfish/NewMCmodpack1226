@@ -34,5 +34,8 @@ class ModeFlagsTest {
         assertEquals("", ModeFlags.text(ModeFlags.MEA));
         assertEquals(0, ModeFlags.challengeBits(ModeFlags.MEA));
         assertEquals(ModeFlags.NITE, ModeFlags.challengeBits(ModeFlags.MEA | ModeFlags.NITE));
+        assertEquals(ModeFlags.NITE, ModeFlags.challengeBits(ModeFlags.SLIME_RAIN | ModeFlags.NITE));
+        // the packet carries the mask as a short, read back unsigned
+        assertEquals(0xFFFF, ModeFlags.SLIME_RAIN | (ModeFlags.SLIME_RAIN - 1));
     }
 }

@@ -81,6 +81,7 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_CANCER_MODE;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_HORDE_MODE;
     private static final ForgeConfigSpec.BooleanValue CANCER_WARPED_RENDERING;
+    private static final ForgeConfigSpec.BooleanValue CANCER_MENU;
     private static final ForgeConfigSpec.DoubleValue MOT_UP_SPEED;
     private static final ForgeConfigSpec.DoubleValue MOT_DOWN_SPEED;
     private static final ForgeConfigSpec.BooleanValue MOT_PLAYER_AFFECTED;
@@ -135,6 +136,8 @@ public final class BtcfConfig {
                 .define("master-of-time-player-affected", true);
         FULL_BRIGHT = cl.comment("Nightmare Mode quality of life Full Bright: the light map always uses full gamma. It does not bypass gloom, which is a gameplay effect and not a light level.")
                 .define("full-bright", false);
+        CANCER_MENU = cl.comment("Nightmare Mode Cancer Mode look for the title screen, and its two buttons on the world list. The game sets this itself to match the last world you were in; a server's own setting cannot be read before joining.")
+                .define("cancer-menu", false);
         CLASSIC_TITLE_SCREEN = cl.comment("Old Minecraft / Better Than Wolves look for the title screen: tiled dirt background instead of the rotating panorama, and Ice and Fire's custom main menu (the book) is switched off.")
                 .define("classic-title-screen", true);
         ADVANCEMENTS_BTW_TABS_ONLY = cl.comment("The advancement screen shows only this mod's tabs (Getting Started, The Iron Age, Automation, End Game, Extras), in that order, like BTW's achievement screen. Turn off to also list vanilla and other mods' tabs (Ice and Fire, Create, ...).")
@@ -305,6 +308,14 @@ public final class BtcfConfig {
     public static boolean nightmareCancerMode() { return read(NIGHTMARE_CANCER_MODE, () -> false); }
     public static boolean nightmareHordeMode() { return read(NIGHTMARE_HORDE_MODE, () -> false); }
     public static boolean cancerWarpedRendering() { return read(CANCER_WARPED_RENDERING, () -> true); }
+    public static boolean cancerMenu() { return read(CANCER_MENU, () -> false); }
+    /** Client only: keeps the title screen's look in step with the world last joined. Writes the file only on a change. */
+    public static void rememberCancerMenu(boolean on) {
+        if (cancerMenu() != on) {
+            CANCER_MENU.set(on);
+            CANCER_MENU.save();
+        }
+    }
     public static boolean nightmareRealTime() { return read(NIGHTMARE_REAL_TIME, () -> false); }
     public static boolean nightmareNoHit() { return read(NIGHTMARE_NO_HIT, () -> false); }
     public static boolean nightmareFishingAlerts() { return read(NIGHTMARE_FISHING_ALERTS, () -> true); }

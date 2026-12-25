@@ -43,7 +43,7 @@ import net.minecraftforge.fml.common.Mod;
  * folder to the source set. It reads one command per line from the file in the BTCF_SHOTS environment variable (appended
  * while the game runs), runs them in order and prints "SHOTS done <line>" to the log.
  * Commands: title | world <name> <flat|normal> <seed> | cmd <command without slash> | wait <ticks> | shot <name> |
- * inventory | advancements | pause | close | hud <on|off> | look <yaw> <pitch> | slot <0-8> | use | openat <x> <y> <z> [face] | useitem | camera <CameraType> | key <mapping> | quit
+ * inventory | advancements | pause | close | hud <on|off> | look <yaw> <pitch> | slot <0-8> | use | openat <x> <y> <z> [face] | useitem | camera <CameraType> | key <mapping> | netherreached | leave | worlds | open <world> | quit
  */
 @Mod.EventBusSubscriber(modid = "btcf", bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class ClientShots {
@@ -194,6 +194,21 @@ public final class ClientShots {
                 mc.player.getAbilities().flying = true;
                 mc.player.onUpdateAbilities();
             }
+            case "netherreached" -> { // the world as if a Nether portal had been lit (hardmode)
+                var server = mc.getSingleplayerServer();
+                server.execute(() -> {
+                    var progress = io.github.neworangecatfish.btcf.spawn.WorldProgressData.get(server);
+                    progress.netherReached = true;
+                    progress.setDirty();
+                });
+            }
+            case "leave" -> { // save and quit to the title screen
+                mc.level.disconnect();
+                mc.clearLevel();
+                mc.setScreen(new TitleScreen());
+            }
+            case "worlds" -> mc.setScreen(new net.minecraft.client.gui.screens.worldselection.SelectWorldScreen(new TitleScreen()));
+            case "open" -> mc.createWorldOpenFlows().loadLevel(new TitleScreen(), arg);
             case "quit" -> mc.stop();
             default -> System.out.println("SHOTS unknown command " + line);
         }
