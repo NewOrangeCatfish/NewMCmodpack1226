@@ -420,6 +420,12 @@ public class MeaProofGameTests {
     @GameTest(template = "arena", batch = "meapTorch", timeoutTicks = 1200)
     public static void skeletonsBreakTorches(GameTestHelper h) {
         floor(h, new BlockPos(0, 0, 0), new BlockPos(8, 0, 8));
+        // walls two high: an idle skeleton strolls, and once off the floor the torch is out of its search range
+        for (BlockPos at : BlockPos.betweenClosed(new BlockPos(0, 1, 0), new BlockPos(8, 2, 8))) {
+            if (at.getX() == 0 || at.getX() == 8 || at.getZ() == 0 || at.getZ() == 8) {
+                h.setBlock(at, Blocks.STONE);
+            }
+        }
         mea(0);
         BlockPos torch = new BlockPos(5, 1, 5);
         h.setBlock(torch, Blocks.TORCH);
