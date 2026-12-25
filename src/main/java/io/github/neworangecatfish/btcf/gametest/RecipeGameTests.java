@@ -78,7 +78,7 @@ public class RecipeGameTests {
             helper.assertTrue(loaded == expected, type + ": loaded " + loaded + " of " + expected + " recipes");
             total += expected;
         }
-        helper.assertTrue(total == 565, "expected 565 custom recipes, got " + total);
+        helper.assertTrue(total == 564, "expected 564 custom recipes, got " + total);
         helper.succeed();
     }
 
@@ -171,7 +171,7 @@ public class RecipeGameTests {
                 n++;
             }
         }
-        helper.assertTrue(n == 565, "round-tripped " + n);
+        helper.assertTrue(n == 564, "round-tripped " + n);
         helper.succeed();
     }
 

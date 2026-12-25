@@ -2,6 +2,8 @@ package io.github.neworangecatfish.btcf.gametest;
 
 import com.google.gson.JsonElement;
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.core.nightmare.NightmareRecipeRules;
+import io.github.neworangecatfish.btcf.nightmare.NightmareRecipeSwap;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -83,7 +85,11 @@ public class RealModsGameTests {
         int checked = 0;
         for (var e : RealModTestSupport.packRecipes(server).entrySet()) {
             ResourceLocation id = e.getKey();
-            var recipe = server.getRecipeManager().byKey(id);
+            java.util.Optional<? extends Recipe<?>> recipe = server.getRecipeManager().byKey(id);
+            if (NightmareRecipeRules.nightmareOnly(id.getNamespace(), id.getPath())) {
+                // hidden while Nightmare Mode is off, as it is here: look in everything the datapacks loaded
+                recipe = NightmareRecipeSwap.fullRecipes().stream().filter(r -> r.getId().equals(id)).findFirst();
+            }
             if (off.contains(id)) {
                 if (recipe.isPresent()) {
                     problems.add(id + " is switched off but still loaded");

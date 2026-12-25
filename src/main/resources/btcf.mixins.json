@@ -33,6 +33,8 @@
     "FireBlockMixin",
     "LavaFluidMixin",
     "FishingHookMixin",
+    "FortressSoulforgeMixin",
+    "ThrownEggMixin",
     "ItemEntityMixin",
     "EntityFallMixin",
     "EyeOfEnderAccessor",

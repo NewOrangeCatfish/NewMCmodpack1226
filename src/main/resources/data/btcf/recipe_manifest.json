@@ -190,8 +190,10 @@
   "stoked-crucible": {
    "type": "btcf:stoked_crucible",
    "source_rows": 116,
-   "generated": 116,
-   "skipped": {},
+   "generated": 115,
+   "skipped": {
+    "melts BTW's old decorative lightning rod, which has no equivalent (the craftable rod gives gold)": 1
+   },
    "ids": [
     "btcf:stoked_crucible/0000_gold_ingot",
     "btcf:stoked_crucible/0001_gold_nugget",
@@ -299,7 +301,6 @@
     "btcf:stoked_crucible/0103_soulforged_steel_ingot",
     "btcf:stoked_crucible/0104_soulforged_steel_ingot",
     "btcf:stoked_crucible/0105_soulforged_steel_ingot",
-    "btcf:stoked_crucible/0106_steel_nugget",
     "btcf:stoked_crucible/0107_gold_ingot",
     "btcf:stoked_crucible/0108_iron_ingot",
     "btcf:stoked_crucible/0109_soulforged_steel_ingot",
@@ -8577,7 +8578,7 @@
   "btcf:light_gray_vase": 3,
   "btcf:light_gray_wool_piece": 7,
   "btcf:light_gray_wool_slab": 8,
-  "btcf:lightning_rod": 4,
+  "btcf:lightning_rod": 3,
   "btcf:lime_candle": 3,
   "btcf:lime_knit_wool": 8,
   "btcf:lime_vase": 3,
@@ -8785,7 +8786,7 @@
   "btcf:steel_block": 1,
   "btcf:steel_detector_rail": 4,
   "btcf:steel_hoe": 4,
-  "btcf:steel_nugget": 10,
+  "btcf:steel_nugget": 9,
   "btcf:steel_pickaxe": 4,
   "btcf:steel_pressure_plate": 3,
   "btcf:steel_shovel": 4,
@@ -8979,10 +8980,10 @@
   "btcf:wools/colored": 1
  },
  "totals": {
-  "recipe_files": 1421,
+  "recipe_files": 1420,
   "tag_files": 276,
   "vanilla_overrides": 202,
   "source_rows": 1631,
-  "skipped_rows": 36
+  "skipped_rows": 37
  }
 }

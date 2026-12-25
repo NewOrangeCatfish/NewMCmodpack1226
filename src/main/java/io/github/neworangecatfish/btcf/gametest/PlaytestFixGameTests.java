@@ -145,13 +145,17 @@ public class PlaytestFixGameTests {
     @GameTest(template = "empty", batch = "playtestFixNightmare", timeoutTicks = 300)
     public static void realZombieLungesWithItsGoal(GameTestHelper h) {
         NightmareState.forceEnabled(true);
+        // an own floor: blasts from earlier tests can leave holes in the world's ground, and after a step down no hop could be seen
+        for (int x = 0; x <= 7; x++) {
+            for (int z2 = 0; z2 <= 2; z2++) {
+                h.setBlock(new BlockPos(x, 0, z2), net.minecraft.world.level.block.Blocks.STONE);
+            }
+        }
         var p = realPlayer(h, 6); // 5 blocks away, inside the lunge range but far enough that the zombie walks for a while with a path
         Zombie z = h.spawn(EntityType.ZOMBIE, POS);
         z.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
         z.setTarget(p);
-        // POS is one block above the ground, so the zombie first falls: the hop is measured from where it lands, not from
-        // where it spawned. Measured from the spawn point the lunge (0.6 blocks high at most) could never be seen, and the
-        // test only passed when some other jump happened to be high enough.
+        // the hop is measured from where the zombie stands, not from where it spawned: the lunge is only 0.6 blocks high
         double[] groundY = {Double.NaN};
         h.startSequence()
                 .thenWaitUntil(() -> {
