@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "btcf:block/nm_soul_wall_torch"
+    },
+    "facing=south": {
+      "model": "btcf:block/nm_soul_wall_torch",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "btcf:block/nm_soul_wall_torch",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "btcf:block/nm_soul_wall_torch",
+      "y": 270
+    }
+  }
+}

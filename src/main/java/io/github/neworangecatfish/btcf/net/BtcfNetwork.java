@@ -20,7 +20,7 @@ public final class BtcfNetwork {
      * came late: the status HUD packet grew two fields and the Master of Time packets were added while it was still "1").
      * {@code NetworkWireFormatTest} pins the byte size of every packet and this value together.
      */
-    static final String PROTOCOL = "3";
+    static final String PROTOCOL = "4";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(BtcfInfo.MOD_ID, "main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -122,6 +122,24 @@ public final class BtcfNetwork {
         }
     }
 
+    /** How much of the mind is left, 0 to 1, for the bar in the Underworld. */
+    public record SanitySync(float share) {
+        void encode(FriendlyByteBuf buf) {
+            buf.writeFloat(share);
+        }
+
+        static SanitySync decode(FriendlyByteBuf buf) {
+            return new SanitySync(buf.readFloat());
+        }
+    }
+
+    public static void sendSanity(ServerPlayer player, float share) {
+        if (player.connection == null) {
+            return;
+        }
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new SanitySync(share));
+    }
+
     public static synchronized void register() {
         if (registered) {
             return;
@@ -181,6 +199,14 @@ public final class BtcfNetwork {
                 .consumerMainThread((msg, ctx) -> {
                     io.github.neworangecatfish.btcf.core.difficulty.ModeSnapshot.setClient(
                             new io.github.neworangecatfish.btcf.core.difficulty.ModeSnapshot(msg.noToolHardness(), msg.stoneToolSpeed(), msg.placeInAir()));
+                    ctx.get().setPacketHandled(true);
+                })
+                .add();
+        CHANNEL.messageBuilder(SanitySync.class, 8, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(SanitySync::encode)
+                .decoder(SanitySync::decode)
+                .consumerMainThread((msg, ctx) -> {
+                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.neworangecatfish.btcf.underworld.client.SanityHud.apply(msg.share()));
                     ctx.get().setPacketHandled(true);
                 })
                 .add();

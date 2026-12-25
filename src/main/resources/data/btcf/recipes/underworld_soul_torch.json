@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "B",
+  "W"
+ ],
+ "key": {
+  "B": {
+   "item": "btcf:nm_bloom_resin"
+  },
+  "W": {
+   "item": "btcf:nm_underweb_thread"
+  }
+ },
+ "result": {
+  "item": "btcf:nm_soul_torch",
+  "count": 4
+ }
+}

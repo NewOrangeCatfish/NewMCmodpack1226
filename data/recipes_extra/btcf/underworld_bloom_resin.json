@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "btcf:nm_bloom_pollen"
+    },
+    {
+      "item": "btcf:nm_bloom_pollen"
+    },
+    {
+      "item": "btcf:nm_underweb_thread"
+    }
+  ],
+  "result": {
+    "item": "btcf:nm_bloom_resin"
+  }
+}
