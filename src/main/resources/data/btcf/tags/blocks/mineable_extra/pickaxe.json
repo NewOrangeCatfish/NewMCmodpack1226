@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "btcf:anchor",
+    "btcf:white_stone_brick_stairs",
+    "btcf:infernal_enchanter",
+    "btcf:soulforged_steel_block",
+    "btcf:steel_pressure_plate",
+    "btcf:steel_detector_rail",
+    "btcf:dormand_soulforge",
+    "btcf:charcoal_block",
+    "btcf:nethercoal_block",
+    "btcf:mechanical_indicator",
+    {
+      "id": "btcf:stone_hand_crank",
+      "required": false
+    },
+    "btcf:hand_crank",
+    "btcf:gloom_lamp",
+    {
+      "id": "btcf:kinetic_dynamo",
+      "required": false
+    }
+  ]
+}

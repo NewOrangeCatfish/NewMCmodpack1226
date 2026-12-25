@@ -20,7 +20,7 @@ public final class BtcfNetwork {
      * came late: the status HUD packet grew two fields and the Master of Time packets were added while it was still "1").
      * {@code NetworkWireFormatTest} pins the byte size of every packet and this value together.
      */
-    static final String PROTOCOL = "2";
+    static final String PROTOCOL = "3";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(BtcfInfo.MOD_ID, "main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -111,6 +111,17 @@ public final class BtcfNetwork {
         }
     }
 
+    /** The difficulty parameters the client predicts with (see {@code ModeSnapshot}). */
+    public record ModeSync(float noToolHardness, float stoneToolSpeed, boolean placeInAir) {
+        void encode(FriendlyByteBuf buf) {
+            buf.writeFloat(noToolHardness).writeFloat(stoneToolSpeed).writeBoolean(placeInAir);
+        }
+
+        static ModeSync decode(FriendlyByteBuf buf) {
+            return new ModeSync(buf.readFloat(), buf.readFloat(), buf.readBoolean());
+        }
+    }
+
     public static synchronized void register() {
         if (registered) {
             return;
@@ -164,6 +175,15 @@ public final class BtcfNetwork {
                     ctx.get().setPacketHandled(true);
                 })
                 .add();
+        CHANNEL.messageBuilder(ModeSync.class, 7, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(ModeSync::encode)
+                .decoder(ModeSync::decode)
+                .consumerMainThread((msg, ctx) -> {
+                    io.github.neworangecatfish.btcf.core.difficulty.ModeSnapshot.setClient(
+                            new io.github.neworangecatfish.btcf.core.difficulty.ModeSnapshot(msg.noToolHardness(), msg.stoneToolSpeed(), msg.placeInAir()));
+                    ctx.get().setPacketHandled(true);
+                })
+                .add();
         CHANNEL.messageBuilder(TimeKey.class, 6, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(TimeKey::encode)
                 .decoder(TimeKey::decode)
@@ -175,6 +195,14 @@ public final class BtcfNetwork {
                     ctx.get().setPacketHandled(true);
                 })
                 .add();
+    }
+
+    public static void sendMode(ServerPlayer player, io.github.neworangecatfish.btcf.core.difficulty.ModeSnapshot mode) {
+        if (player.connection == null) {
+            return;
+        }
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
+                new ModeSync(mode.noToolHardness(), mode.stoneToolSpeed(), mode.placeInAir()));
     }
 
     public static void sendFat(ServerPlayer player, int level) {

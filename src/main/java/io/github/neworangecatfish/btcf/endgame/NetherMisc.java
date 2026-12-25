@@ -75,9 +75,14 @@ public final class NetherMisc {
      */
     public static final int NETHERRACK_PICK_LEVEL = 2;
 
+    /** A pickaxe below iron digs netherrack like a bare hand. */
+    public static boolean tooSoftForNetherrack(ItemStack tool, BlockState state) {
+        return (state.is(Blocks.NETHERRACK) || state.is(BtcfBlocks.get("falling_netherrack")))
+                && tool.getItem() instanceof PickaxeItem pick && pick.getTier().getLevel() < NETHERRACK_PICK_LEVEL;
+    }
+
     public static float netherrackSpeed(float speed, ItemStack tool, BlockState state) {
-        if (!state.is(Blocks.NETHERRACK) && !state.is(BtcfBlocks.get("falling_netherrack"))) return speed;
-        if (!(tool.getItem() instanceof PickaxeItem pick) || pick.getTier().getLevel() >= NETHERRACK_PICK_LEVEL) return speed;
+        if (!tooSoftForNetherrack(tool, state)) return speed;
         float toolSpeed = tool.getDestroySpeed(state);
         return toolSpeed > 1.0F ? speed / toolSpeed : speed;
     }

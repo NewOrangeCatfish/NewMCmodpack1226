@@ -269,6 +269,7 @@ public final class PlayerRules {
             BtcfNetwork.sendStatus(sp, now);
         }
         if (p.tickCount % 100 == 1) {
+            BtcfNetwork.sendMode(sp, io.github.neworangecatfish.btcf.core.difficulty.ModeSnapshot.of(mode));
             BtcfNetwork.sendHud(sp, io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled(),
                     io.github.neworangecatfish.btcf.nightmare.NightmareState.stage().progress(),
                     io.github.neworangecatfish.btcf.nightmare.NightmareState.bloodMoon(),

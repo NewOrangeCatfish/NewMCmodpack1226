@@ -96,6 +96,7 @@
     "btcf:acacia_stump",
     "btcf:dark_oak_stump",
     "btcf:mangrove_stump",
-    "btcf:cherry_stump"
+    "btcf:cherry_stump",
+    "#btcf:mineable_extra/axe"
   ]
 }

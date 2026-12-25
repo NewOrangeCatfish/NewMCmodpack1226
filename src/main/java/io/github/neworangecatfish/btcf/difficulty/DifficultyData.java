@@ -56,5 +56,6 @@ public class DifficultyData extends SavedData {
     public void set(DifficultyMode mode) {
         this.modeId = mode.id();
         setDirty();
+        io.github.neworangecatfish.btcf.mob.MobRules.apply(mode);
     }
 }

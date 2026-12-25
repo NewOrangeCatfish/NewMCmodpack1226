@@ -262,6 +262,7 @@
     "btcf:white_stone_wall",
     "btcf:yellow_candle",
     "btcf:mossy_white_cobble_wall",
-    "btcf:urn_block"
+    "btcf:urn_block",
+    "#btcf:mineable_extra/pickaxe"
   ]
 }

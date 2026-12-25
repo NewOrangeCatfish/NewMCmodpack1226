@@ -718,10 +718,10 @@ public class EndgameFollowupGameTests {
         h.assertTrue(io.github.neworangecatfish.btcf.endgame.NetherMisc.netherrackSpeed(base, new ItemStack(Items.WOODEN_PICKAXE), Blocks.STONE.defaultBlockState()) == base, "other blocks are unchanged");
         ServerPlayer p = EndgameGameTests.newPlayer(h);
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-        float hand = net.minecraftforge.event.ForgeEventFactory.getBreakSpeed(p, state, p.getDestroySpeed(state), h.absolutePos(new BlockPos(3, 1, 3)));
+        float hand = state.getDestroyProgress(p, h.getLevel(), h.absolutePos(new BlockPos(3, 1, 3)));
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.WOODEN_PICKAXE));
-        float withWood = net.minecraftforge.event.ForgeEventFactory.getBreakSpeed(p, state, p.getDestroySpeed(state), h.absolutePos(new BlockPos(3, 1, 3)));
-        h.assertTrue(Math.abs(withWood - hand) < 0.02F * hand, "through the event a wood pickaxe digs at hand speed: " + withWood + " vs " + hand);
+        float withWood = state.getDestroyProgress(p, h.getLevel(), h.absolutePos(new BlockPos(3, 1, 3)));
+        h.assertTrue(Math.abs(withWood - hand) < 0.02F * hand, "a wood pickaxe digs netherrack at hand speed: " + withWood + " vs " + hand);
         h.succeed();
     }
 
