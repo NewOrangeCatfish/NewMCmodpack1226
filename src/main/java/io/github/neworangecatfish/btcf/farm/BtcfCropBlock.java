@@ -108,6 +108,10 @@ public class BtcfCropBlock extends BushBlock {
             return;
         }
         BlockState soil = level.getBlockState(soilPos(pos));
+        if (io.github.neworangecatfish.btcf.nightmare.RandomEvents.is(
+                io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.Event.GREAT_HARVEST) && greatHarvest(state, level, pos, random, soil)) {
+            return;
+        }
         if (BtcfFarmlandBlock.weedLevel(soil) > 0) return; // weeds stop the growth of crops
         boolean fertilized = CropSoil.isFertilized(soil);
         if (kind == Kind.HEMP_ROOTS && isFullyGrown(state)) {
@@ -122,6 +126,25 @@ public class BtcfCropBlock extends BushBlock {
         if (state.getValue(GROWN_TODAY)) return;
         if (level.getRawBrightness(pos, 0) < CropRules.LIGHT_FOR_GROWTH || !CropSoil.isHydrated(soil)) return;
         if (random.nextFloat() <= CropRules.growthChance(fertilized)) grow(state, level, pos, soil, fertilized, random);
+    }
+
+    /**
+     * Nightmare Mode's Great Harvest: the weeds go, and a watered crop grows on every random tick whether or not it already grew
+     * today, one time in two by a second stage. Returns false for a crop the normal rules should still handle.
+     */
+    public boolean greatHarvest(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, BlockState soil) {
+        if (BtcfFarmlandBlock.weedLevel(soil) > 0) {
+            BtcfFarmlandBlock.setWeeds(level, soilPos(pos), 0);
+            return true;
+        }
+        if (isFullyGrown(state) || !CropSoil.isHydrated(soil)) return false;
+        boolean fertilized = CropSoil.isFertilized(soil);
+        grow(state, level, pos, soil, fertilized, random);
+        BlockState next = level.getBlockState(pos);
+        if (random.nextBoolean() && next.is(this) && !isFullyGrown(next)) {
+            grow(next, level, pos, soil, fertilized, random);
+        }
+        return true;
     }
 
     private void grow(BlockState state, ServerLevel level, BlockPos pos, BlockState soil, boolean fertilized, RandomSource random) {
