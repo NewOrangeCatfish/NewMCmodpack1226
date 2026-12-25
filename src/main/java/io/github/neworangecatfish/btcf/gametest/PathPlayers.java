@@ -96,6 +96,29 @@ final class PathPlayers {
         h.assertTrue(!done(p, id), id + " is not done before the action");
     }
 
+    /**
+     * Going to the Nether or End, building a wither or killing a dragon marks world progress for the whole test server, which
+     * other tests read. Run what this returns afterwards to put it back.
+     */
+    static Runnable keepWorldProgress(GameTestHelper h) {
+        MinecraftServer server = h.getLevel().getServer();
+        var w = io.github.neworangecatfish.btcf.spawn.WorldProgressData.get(server);
+        boolean nether = w.netherReached, wither = w.witherSummoned, end = w.endReached, dragon = w.dragonDefeated;
+        long hardmodeAt = w.hardmodeAt;
+        int warned = w.hardmodeWarned;
+        return () -> {
+            w.netherReached = nether;
+            w.witherSummoned = wither;
+            w.endReached = end;
+            w.dragonDefeated = dragon;
+            w.hardmodeAt = hardmodeAt;
+            w.hardmodeWarned = warned;
+            w.setDirty();
+            io.github.neworangecatfish.btcf.worldgen_gate.DragonGate.refresh(server);
+            io.github.neworangecatfish.btcf.nightmare.NightmareState.refresh(server);
+        };
+    }
+
     static void expect(GameTestHelper h, ServerPlayer p, String id) {
         h.assertTrue(done(p, id), id + " was awarded");
     }

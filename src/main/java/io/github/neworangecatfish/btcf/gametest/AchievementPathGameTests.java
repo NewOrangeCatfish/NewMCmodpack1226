@@ -141,14 +141,19 @@ public class AchievementPathGameTests {
     }
 
     private static void travel(GameTestHelper h, net.minecraft.resources.ResourceKey<Level> to, String... ids) {
-        ServerPlayer p = join(h, STAND);
-        for (String id : ids) unlock(h, p, id);
-        ServerLevel target = p.server.getLevel(to);
-        h.assertTrue(target != null, "the server has " + to.location());
-        changeDimension(p, target);
-        h.assertTrue(p.level().dimension() == to, "the player is in " + to.location());
-        for (String id : ids) expect(h, p, id);
-        succeed(h, p);
+        Runnable restore = PathPlayers.keepWorldProgress(h);
+        try {
+            ServerPlayer p = join(h, STAND);
+            for (String id : ids) unlock(h, p, id);
+            ServerLevel target = p.server.getLevel(to);
+            h.assertTrue(target != null, "the server has " + to.location());
+            changeDimension(p, target);
+            h.assertTrue(p.level().dimension() == to, "the player is in " + to.location());
+            for (String id : ids) expect(h, p, id);
+            succeed(h, p);
+        } finally {
+            restore.run();
+        }
     }
 
     @GameTest(template = "empty", batch = "ach_nether", timeoutTicks = 200)
@@ -163,15 +168,20 @@ public class AchievementPathGameTests {
 
     @GameTest(template = "empty", batch = "ach_dragon")
     public static void achievementKillingTheDragon(GameTestHelper h) {
-        String id = "btcf:end_game/killed_dragon";
-        ServerPlayer p = join(h, STAND);
-        unlock(h, p, id);
-        EnderDragon dragon = h.spawnWithNoFreeWill(EntityType.ENDER_DRAGON, new BlockPos(3, 4, 3));
-        dragon.hurt(dragon.head, h.getLevel().damageSources().playerAttack(p), 100000.0F);
-        boolean got = PathPlayers.done(p, id);
-        dragon.discard();
-        h.assertTrue(got, id + " was awarded by the killing blow");
-        succeed(h, p);
+        Runnable restore = PathPlayers.keepWorldProgress(h);
+        try {
+            String id = "btcf:end_game/killed_dragon";
+            ServerPlayer p = join(h, STAND);
+            unlock(h, p, id);
+            EnderDragon dragon = h.spawnWithNoFreeWill(EntityType.ENDER_DRAGON, new BlockPos(3, 4, 3));
+            dragon.hurt(dragon.head, h.getLevel().damageSources().playerAttack(p), 100000.0F);
+            boolean got = PathPlayers.done(p, id);
+            dragon.discard();
+            h.assertTrue(got, id + " was awarded by the killing blow");
+            succeed(h, p);
+        } finally {
+            restore.run();
+        }
     }
 
     @GameTest(template = "empty", batch = "ach_trades")
@@ -251,26 +261,31 @@ public class AchievementPathGameTests {
     /** Three infused skulls on bone blocks, hit with a soul urn. */
     @GameTest(template = "arena", batch = "ach_wither")
     public static void achievementBuildingTheWither(GameTestHelper h) {
-        String id = "btcf:automation/summon_wither";
-        ServerPlayer p = join(h, new BlockPos(1, 2, 1));
-        unlock(h, p, id);
-        BlockPos mid = new BlockPos(3, 3, 3);
-        for (int dx = -1; dx <= 1; dx++) {
-            h.setBlock(mid.offset(dx, 0, 0), Blocks.BONE_BLOCK);
-            h.setBlock(mid.offset(dx, 1, 0), EndgameRegistry.INFUSED_SKULL.get());
+        Runnable restore = PathPlayers.keepWorldProgress(h);
+        try {
+            String id = "btcf:automation/summon_wither";
+            ServerPlayer p = join(h, new BlockPos(1, 2, 1));
+            unlock(h, p, id);
+            BlockPos mid = new BlockPos(3, 3, 3);
+            for (int dx = -1; dx <= 1; dx++) {
+                h.setBlock(mid.offset(dx, 0, 0), Blocks.BONE_BLOCK);
+                h.setBlock(mid.offset(dx, 1, 0), EndgameRegistry.INFUSED_SKULL.get());
+            }
+            h.setBlock(mid.below(), Blocks.BONE_BLOCK);
+            var urn = new io.github.neworangecatfish.btcf.endgame.soul.UrnEntity(h.getLevel(), p);
+            BlockPos hit = h.absolutePos(mid.below());
+            urn.onHit(new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(hit), net.minecraft.core.Direction.NORTH, hit, false));
+            var withers = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.boss.wither.WitherBoss.class,
+                    new net.minecraft.world.phys.AABB(hit).inflate(4));
+            boolean got = PathPlayers.done(p, id);
+            int count = withers.size();
+            withers.forEach(net.minecraft.world.entity.Entity::discard);
+            h.assertTrue(count == 1, "one wither was built, got " + count);
+            h.assertTrue(got, id + " was awarded");
+            succeed(h, p);
+        } finally {
+            restore.run();
         }
-        h.setBlock(mid.below(), Blocks.BONE_BLOCK);
-        var urn = new io.github.neworangecatfish.btcf.endgame.soul.UrnEntity(h.getLevel(), p);
-        BlockPos hit = h.absolutePos(mid.below());
-        urn.onHit(new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(hit), net.minecraft.core.Direction.NORTH, hit, false));
-        var withers = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.boss.wither.WitherBoss.class,
-                new net.minecraft.world.phys.AABB(hit).inflate(4));
-        boolean got = PathPlayers.done(p, id);
-        int count = withers.size();
-        withers.forEach(net.minecraft.world.entity.Entity::discard);
-        h.assertTrue(count == 1, "one wither was built, got " + count);
-        h.assertTrue(got, id + " was awarded");
-        succeed(h, p);
     }
 
     private static void bookshelves(GameTestHelper h, BlockPos centre, int count) {
@@ -338,33 +353,38 @@ public class AchievementPathGameTests {
     /** The full steel beacon, then dying in the Nether and coming back beside it. */
     @GameTest(template = "endgame_arena", batch = "ach_beacon", timeoutTicks = 400)
     public static void achievementSteelBeaconAndRespawnAcrossDimensions(GameTestHelper h) {
-        String built = "btcf:end_game/max_steel_beacon";
-        String across = "btcf:end_game/steel_beacon_respawn_across_dimensions";
-        BtcfBeaconBlockEntity be = steelBeacon(h, 4);
-        ServerPlayer p = join(h, new BlockPos(6, 6, 8));
-        unlock(h, p, built);
-        be.updatePowerState(h.getLevel());
-        h.assertTrue(be.getKind() == BeaconKind.SPAWN_ANCHOR && be.getLevels() == 4, "a level 4 spawn anchor");
-        expect(h, p, built);
-        BlockPos beacon = h.absolutePos(BEACON);
-        h.assertTrue(RespawnBeacons.tryBind(p, h.getLevel(), beacon, be, ItemStack.EMPTY), "right click binds");
-        changeDimension(p, p.server.getLevel(Level.NETHER));
-        p.hasChangedDimension(); // the client's acknowledgement: until then the player cannot be hurt
-        PathPlayers.endSpawnProtection(p);
-        h.assertTrue(!PathPlayers.done(p, across), "not done before dying");
-        p.kill();
-        h.assertTrue(p.isDeadOrDying(), "the player died in the Nether");
-        // press "Respawn" the way the client does, then acknowledge the teleports it was sent
-        var connection = p.connection;
-        connection.handleClientCommand(new net.minecraft.network.protocol.game.ServerboundClientCommandPacket(
-                net.minecraft.network.protocol.game.ServerboundClientCommandPacket.Action.PERFORM_RESPAWN));
-        ServerPlayer back = connection.player;
-        h.assertTrue(back != p, "a new body");
-        for (int i = 0; i < 64; i++) connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(i));
-        h.assertTrue(back.level() == h.getLevel(), "respawned in the beacon's dimension, got " + back.level().dimension().location());
-        h.assertTrue(back.blockPosition().closerThan(beacon, 14.0), "beside the beacon, " + back.blockPosition() + " vs " + beacon);
-        expect(h, back, across);
-        BtcfBeaconBlockEntity.forceSky(h.getLevel(), beacon, null);
-        succeed(h, back);
+        Runnable restore = PathPlayers.keepWorldProgress(h);
+        try {
+            String built = "btcf:end_game/max_steel_beacon";
+            String across = "btcf:end_game/steel_beacon_respawn_across_dimensions";
+            BtcfBeaconBlockEntity be = steelBeacon(h, 4);
+            ServerPlayer p = join(h, new BlockPos(6, 6, 8));
+            unlock(h, p, built);
+            be.updatePowerState(h.getLevel());
+            h.assertTrue(be.getKind() == BeaconKind.SPAWN_ANCHOR && be.getLevels() == 4, "a level 4 spawn anchor");
+            expect(h, p, built);
+            BlockPos beacon = h.absolutePos(BEACON);
+            h.assertTrue(RespawnBeacons.tryBind(p, h.getLevel(), beacon, be, ItemStack.EMPTY), "right click binds");
+            changeDimension(p, p.server.getLevel(Level.NETHER));
+            p.hasChangedDimension(); // the client's acknowledgement: until then the player cannot be hurt
+            PathPlayers.endSpawnProtection(p);
+            h.assertTrue(!PathPlayers.done(p, across), "not done before dying");
+            p.kill();
+            h.assertTrue(p.isDeadOrDying(), "the player died in the Nether");
+            // press "Respawn" the way the client does, then acknowledge the teleports it was sent
+            var connection = p.connection;
+            connection.handleClientCommand(new net.minecraft.network.protocol.game.ServerboundClientCommandPacket(
+                    net.minecraft.network.protocol.game.ServerboundClientCommandPacket.Action.PERFORM_RESPAWN));
+            ServerPlayer back = connection.player;
+            h.assertTrue(back != p, "a new body");
+            for (int i = 0; i < 64; i++) connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(i));
+            h.assertTrue(back.level() == h.getLevel(), "respawned in the beacon's dimension, got " + back.level().dimension().location());
+            h.assertTrue(back.blockPosition().closerThan(beacon, 14.0), "beside the beacon, " + back.blockPosition() + " vs " + beacon);
+            expect(h, back, across);
+            BtcfBeaconBlockEntity.forceSky(h.getLevel(), beacon, null);
+            succeed(h, back);
+        } finally {
+            restore.run();
+        }
     }
 }

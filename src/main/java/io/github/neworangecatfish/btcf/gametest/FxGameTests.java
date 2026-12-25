@@ -181,18 +181,23 @@ public class FxGameTests {
 
     @GameTest(template = "arena", batch = "fx_boil", timeoutTicks = 100)
     public static void waterPouredInTheNetherGoesUpInWhiteClouds(GameTestHelper h) {
-        ServerPlayer p = listener(h, new BlockPos(1, 1, 1));
-        ServerLevel nether = p.server.getLevel(Level.NETHER);
-        BlockPos target = new BlockPos(8, 100, 8);
-        nether.getChunk(target);
-        nether.setBlockAndUpdate(target, Blocks.AIR.defaultBlockState());
-        p.teleportTo(nether, target.getX() + 2.5, target.getY(), target.getZ() + 0.5, 0f, 0f);
-        sent(p);
-        PlacedBucketBlock bucket = (PlacedBucketBlock) BtcfBlocks.get("placed_water_bucket");
-        h.assertTrue(bucket.spillInto(nether, target), "the bucket spills");
-        expect(h, p, BtcfFx.WATER_EVAPORATION, "water boiling away");
-        h.assertTrue(nether.getBlockState(target).isAir(), "no water stays in the Nether");
-        succeed(h, p);
+        Runnable restore = PathPlayers.keepWorldProgress(h);
+        try {
+            ServerPlayer p = listener(h, new BlockPos(1, 1, 1));
+            ServerLevel nether = p.server.getLevel(Level.NETHER);
+            BlockPos target = new BlockPos(8, 100, 8);
+            nether.getChunk(target);
+            nether.setBlockAndUpdate(target, Blocks.AIR.defaultBlockState());
+            p.teleportTo(nether, target.getX() + 2.5, target.getY(), target.getZ() + 0.5, 0f, 0f);
+            sent(p);
+            PlacedBucketBlock bucket = (PlacedBucketBlock) BtcfBlocks.get("placed_water_bucket");
+            h.assertTrue(bucket.spillInto(nether, target), "the bucket spills");
+            expect(h, p, BtcfFx.WATER_EVAPORATION, "water boiling away");
+            h.assertTrue(nether.getBlockState(target).isAir(), "no water stays in the Nether");
+            succeed(h, p);
+        } finally {
+            restore.run();
+        }
     }
 
     @GameTest(template = "arena", batch = "fx_infusion")
