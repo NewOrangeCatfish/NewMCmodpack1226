@@ -1,0 +1,9 @@
+// Added with `-I` by run.sh: compiles the screenshot driver into the dev client. The normal build never sees it.
+allprojects {
+    afterEvaluate { p ->
+        if (p.hasProperty('sourceSets')) p.sourceSets.main.java.srcDir(p.file('tools/client_shots/java'))
+        if (p.extensions.findByName('minecraft') != null) {
+            p.minecraft.runs.named('client').configure { it.workingDir.set(p.layout.projectDirectory.dir('run/client-shots')) }
+        }
+    }
+}
