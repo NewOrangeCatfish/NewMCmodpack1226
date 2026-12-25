@@ -133,4 +133,33 @@ public class NightmareStorageGameTests {
         level.getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(at)).inflate(3)).forEach(ItemEntity::discard);
         helper.succeed();
     }
+
+    @GameTest(template = "empty", batch = "nmEclipseBow")
+    public static void eclipseBowShootsThreeMagicArrows(GameTestHelper helper) {
+        var level = helper.getLevel();
+        Player p = helper.makeMockPlayer();
+        p.moveTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1))));
+        ItemStack bow = new ItemStack(NightmareItems.ECLIPSE_BOW.get());
+        ItemStack magic = new ItemStack(NightmareItems.MAGIC_ARROW.get(), 5);
+        p.setItemInHand(InteractionHand.MAIN_HAND, bow);
+        p.getInventory().setItem(1, magic);
+        helper.assertTrue(p.getProjectile(bow).getItem() == magic.getItem(), "the eclipse bow takes magic arrows");
+        helper.assertTrue(p.getProjectile(new ItemStack(Items.BOW)).getItem() != magic.getItem(), "a plain bow does not");
+
+        AABB around = p.getBoundingBox().inflate(8);
+        // half a second is a full draw with this bow
+        bow.getItem().releaseUsing(bow, level, p, bow.getUseDuration() - 10);
+        var shot = level.getEntitiesOfClass(net.minecraft.world.entity.projectile.AbstractArrow.class, around);
+        helper.assertTrue(shot.size() == 3, "three arrows, got " + shot.size());
+        double speed = shot.get(0).getDeltaMovement().length();
+        helper.assertTrue(speed > 3.8 && speed < 4.2, "full draw speed " + speed);
+        helper.assertTrue(magic.getCount() == 2 && bow.getDamageValue() == 1, "three arrows used, one wear: " + magic.getCount());
+        shot.forEach(net.minecraft.world.entity.Entity::discard);
+
+        bow.getItem().releaseUsing(bow, level, p, bow.getUseDuration() - 10);
+        var last = level.getEntitiesOfClass(net.minecraft.world.entity.projectile.AbstractArrow.class, around);
+        helper.assertTrue(last.size() == 2 && p.getInventory().getItem(1).isEmpty(), "two left give two arrows, got " + last.size());
+        last.forEach(net.minecraft.world.entity.Entity::discard);
+        helper.succeed();
+    }
 }

@@ -72,7 +72,7 @@ public class BloodWither extends WitherBoss {
     /** Entities the Wither made for the fight; the dragon among them is never counted as the real Ender Dragon. */
     public static final String SUMMON_TAG = "btcf_bw_summon";
 
-    private static final Set<UUID> ACTIVE = ConcurrentHashMap.newKeySet();
+    private static final Set<BloodWither> ACTIVE = ConcurrentHashMap.newKeySet();
 
     private int baseAttackInterval = BloodWitherRules.BASE_ATTACK_INTERVAL;
     private int attackCycle;
@@ -138,6 +138,32 @@ public class BloodWither extends WitherBoss {
     /** True while a Bloodwither fight is on (a Wither with a living target): anvils drop nothing and dropped items burn. */
     public static boolean isBossActive() {
         return !ACTIVE.isEmpty();
+    }
+
+    /** True when a fight is on in this level. */
+    public static boolean isBossActive(net.minecraft.world.level.Level level) {
+        return ACTIVE.stream().anyMatch(w -> w.level() == level);
+    }
+
+    /** True when a fight is on within {@code range} blocks of a spot of this level. */
+    public static boolean isBossNear(net.minecraft.world.level.Level level, net.minecraft.world.phys.Vec3 at, double range) {
+        return ACTIVE.stream().anyMatch(w -> w.level() == level && w.position().distanceToSqr(at) <= range * range);
+    }
+
+    public static void markActive(BloodWither wither) {
+        ACTIVE.add(wither);
+    }
+
+    /** A server that stops takes its fights with it. */
+    public static void clearActive() {
+        ACTIVE.clear();
+    }
+
+    /** Chunk unload does not call {@link #remove}, so the fight has to end here as well. */
+    @Override
+    public void onRemovedFromWorld() {
+        ACTIVE.remove(this);
+        super.onRemovedFromWorld();
     }
 
     public static boolean isBlood(Entity e) {
@@ -409,10 +435,10 @@ public class BloodWither extends WitherBoss {
             this.playerTarget = level.getNearestPlayer(this.getX(), this.getY(), this.getZ(), 40.0, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
         }
         if (this.playerTarget == null) {
-            ACTIVE.remove(this.getUUID());
+            ACTIVE.remove(this);
             return;
         }
-        ACTIVE.add(this.getUUID());
+        markActive(this);
         boolean intro = this.getInvulnerableTicks() > 0;
 
         if (this.reviveTimer == 0 && this.passivityDuration == -1 && this.tracked.isEmpty()
@@ -1102,7 +1128,7 @@ public class BloodWither extends WitherBoss {
     }
 
     private void cleanUp() {
-        ACTIVE.remove(this.getUUID());
+        ACTIVE.remove(this);
         if (this.playerTarget != null && !this.lastMayBuild) {
             this.lastMayBuild = true;
             this.playerTarget.getAbilities().mayBuild = true;

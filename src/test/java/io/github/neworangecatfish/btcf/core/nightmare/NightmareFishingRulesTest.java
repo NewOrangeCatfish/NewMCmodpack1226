@@ -21,7 +21,7 @@ class NightmareFishingRulesTest {
     void catchesAreFoundByTheirSlot() {
         assertEquals("minecraft:sugar_cane", NightmareFishingRules.catchAt(0, 0));
         assertEquals("minecraft:bone", NightmareFishingRules.catchAt(0, 16));
-        assertNull(NightmareFishingRules.catchAt(0, 26), "calamari is not ported: a fish");
+        assertEquals("btcf:nm_calamari", NightmareFishingRules.catchAt(0, 26));
         assertEquals("btcf:mysterious_gland", NightmareFishingRules.catchAt(0, 63));
         assertNull(NightmareFishingRules.catchAt(0, 64), "past the table: a fish");
         assertEquals("btcf:nm_elemental_rod", NightmareFishingRules.catchAt(3, 74));

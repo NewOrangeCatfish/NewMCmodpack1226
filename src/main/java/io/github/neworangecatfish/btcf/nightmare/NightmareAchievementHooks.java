@@ -1,5 +1,7 @@
 package io.github.neworangecatfish.btcf.nightmare;
 
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.nbt.CompoundTag;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi;
 import io.github.neworangecatfish.btcf.core.nightmare.SinRules;
@@ -298,5 +300,32 @@ public final class NightmareAchievementHooks {
             }
         }
         return true;
+    }
+
+    private static final String PIERCED = "btcf_pierced";
+    private static final String DEALT = "btcf_dealt";
+
+    /** One magic arrow that hits more than 5 mobs, or deals more than 50 damage in all. */
+    @SubscribeEvent
+    public static void onArrowHurt(LivingHurtEvent e) {
+        if (e.getSource().getDirectEntity() instanceof AbstractArrow arrow && arrow.getTags().contains(MagicArrowItem.TAG)
+                && arrow.getOwner() instanceof ServerPlayer player) {
+            magicHit(player, arrow, e.getAmount());
+        }
+    }
+
+    /** Public for the GameTests. */
+    public static void magicHit(ServerPlayer player, AbstractArrow arrow, float damage) {
+        CompoundTag data = arrow.getPersistentData();
+        int pierced = data.getInt(PIERCED) + 1;
+        float dealt = data.getFloat(DEALT) + damage;
+        data.putInt(PIERCED, pierced);
+        data.putFloat(DEALT, dealt);
+        if (pierced > 5) {
+            BtcfAdvancementApi.fire(player, "nm_high_pierce_arrow");
+        }
+        if (dealt > 50.0F) {
+            BtcfAdvancementApi.fire(player, "nm_high_damage_arrow");
+        }
     }
 }

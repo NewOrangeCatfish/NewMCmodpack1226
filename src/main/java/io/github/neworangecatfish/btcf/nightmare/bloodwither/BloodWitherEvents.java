@@ -51,7 +51,8 @@ public final class BloodWitherEvents {
     /** What a player drops during the fight burns: items that are not fire resistant are destroyed. */
     @SubscribeEvent
     public static void onToss(ItemTossEvent e) {
-        if (BloodWither.isBossActive() && !e.getPlayer().level().isClientSide) {
+        // the same reach as the explosion rule below: the arena, not the whole server
+        if (!e.getPlayer().level().isClientSide && BloodWither.isBossNear(e.getPlayer().level(), e.getPlayer().position(), 80.0)) {
             var item = e.getEntity();
             item.setSecondsOnFire(5);
             item.hurt(item.level().damageSources().inFire(), 3.0F);
@@ -81,5 +82,10 @@ public final class BloodWitherEvents {
             }
             return false;
         });
+    }
+
+    @SubscribeEvent
+    public static void serverStopped(net.minecraftforge.event.server.ServerStoppedEvent e) {
+        BloodWither.clearActive();
     }
 }

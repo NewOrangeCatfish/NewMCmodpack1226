@@ -3,7 +3,7 @@
 
 Rules (read from Nightmare Mode 1.1.6, MIT, util/NMInitializer.addNightmareVillagerTrades): villager level 1 to 4 trade
 tables with "buy" (the villager buys from the player for emeralds) and "sell" rows; level-up trades hand over a rare item.
-Items our port does not have yet (blood milk, dung apple, ...) are left out. Run: python3 -I tools/gen_nightmare_merchant.py [--check]
+Items our port does not have yet (dung apple, ...) are left out. Run: python3 -I tools/gen_nightmare_merchant.py [--check]
 """
 import json, os, sys
 
@@ -33,6 +33,7 @@ TRADES = [
     buy("magic_feather", 1, NM("magic_feather"), 1, 2, 0.3),
     buy("ender_pearl", 1, "minecraft:ender_pearl", 1, 1),
     buy("fire_rod", 1, NM("hell_fire_rod"), 1, 3, 0.5),
+    buy("blood_milk", 1, NM("blood_milk"), 1, 1, 0.2),
     buy("decayed_flesh", 2, NM("decayed_flesh"), 4, 6),
     buy("silver_lump", 2, NM("silver_lump"), 2, 3),
     sell("dung_apple", 2, NM("dung_apple"), 1, 1, 0.3),
@@ -52,6 +53,7 @@ TRADES = [
     buy("void_sack", 4, NM("void_sack"), 1, 3),
     buy("elemental_rod", 4, NM("elemental_rod"), 1, 1, 0.6),
     buy("void_membrane", 4, NM("void_membrane"), 1, 1),
+    buy("creeper_chop", 4, NM("creeper_chop"), 1, 1),
     buy("darksun_fragment", 4, NM("darksun_fragment"), 1, 1),
     buy("eye_of_ender", 4, "minecraft:ender_eye", 1, 1),
     # level-up trades: the villager asks for one rare item before it learns more

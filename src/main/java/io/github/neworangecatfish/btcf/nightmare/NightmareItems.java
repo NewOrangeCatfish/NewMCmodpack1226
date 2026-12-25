@@ -59,6 +59,28 @@ public final class NightmareItems {
     public static final RegistryObject<Item> CHARRED_FLESH = ITEMS.register("nm_charred_flesh", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> DECAYED_FLESH = ITEMS.register("nm_decayed_flesh", () -> new Item(new Item.Properties()));
 
+    /** Nightmare Mode foods (hunger in half shanks, as BTW counts them; the food rules triple it like any other food). */
+    public static final RegistryObject<Item> CALAMARI = ITEMS.register("nm_calamari", () -> new Item(new Item.Properties().food(
+            new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationMod(0.0F).meat()
+                    .effect(() -> new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.HUNGER, 1200, 0), 0.5F).build())));
+    public static final RegistryObject<Item> CALAMARI_ROAST = ITEMS.register("nm_calamari_roast", () -> food(5, 0.25F, true));
+    public static final RegistryObject<Item> FRIED_CALAMARI = ITEMS.register("nm_fried_calamari", () -> food(9, 0.5F, true));
+    public static final RegistryObject<Item> CREEPER_CHOP = ITEMS.register("nm_creeper_chop", () -> food(6, 0.25F, false));
+    public static final RegistryObject<Item> BLOOD_MILK = ITEMS.register("nm_blood_milk",
+            () -> new net.minecraft.world.item.MilkBucketItem(new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
+    public static final RegistryObject<Item> ECLIPSE_BOW = ITEMS.register("nm_eclipse_bow",
+            () -> new EclipseBowItem(new Item.Properties().durability(EclipseBowItem.ECLIPSE_DURABILITY)));
+    public static final RegistryObject<Item> MAGIC_ARROW = ITEMS.register("nm_magic_arrow", () -> new MagicArrowItem(new Item.Properties()));
+
+    private static Item food(int nutrition, float saturation, boolean meat) {
+        net.minecraft.world.food.FoodProperties.Builder b = new net.minecraft.world.food.FoodProperties.Builder()
+                .nutrition(nutrition).saturationMod(saturation);
+        if (meat) {
+            b.meat();
+        }
+        return new Item(new Item.Properties().food(b.build()));
+    }
+
     public static final RegistryObject<Item> BANDAGE = ITEMS.register("nm_bandage", () -> new BandageItem(new Item.Properties()));
     public static final RegistryObject<Item> CRIMSON_BOTTLE = ITEMS.register("nm_crimson_bottle", () -> new CrimsonBottleItem(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
     public static final RegistryObject<Item> KNITTING_NEEDLES = ITEMS.register("nm_knitting_needles", () -> new KnittingNeedlesItem(new Item.Properties()));
@@ -127,6 +149,8 @@ public final class NightmareItems {
             event.accept(BANDAGE);
             event.accept(RIFLE);
             event.accept(ROCKET_LAUNCHER);
+            event.accept(MAGIC_ARROW);
+            event.accept(ECLIPSE_BOW);
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(KNITTING_NEEDLES);
@@ -137,6 +161,11 @@ public final class NightmareItems {
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(CRIMSON_BOTTLE);
             event.accept(DUNG_APPLE);
+            event.accept(CALAMARI);
+            event.accept(CALAMARI_ROAST);
+            event.accept(FRIED_CALAMARI);
+            event.accept(CREEPER_CHOP);
+            event.accept(BLOOD_MILK);
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(BLOOD_PICKAXE);

@@ -29,6 +29,13 @@ public final class NightmareGearClient {
                     boolean off = p.getOffhandItem() == stack && !(p.getMainHandItem().getItem() instanceof FishingRodItem);
                     return main || off ? 1.0F : 0.0F;
                 }));
+        event.enqueueWork(() -> {
+            ItemProperties.register(NightmareItems.ECLIPSE_BOW.get(), new ResourceLocation("pulling"),
+                    (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
+            ItemProperties.register(NightmareItems.ECLIPSE_BOW.get(), new ResourceLocation("pull"),
+                    (stack, level, entity, seed) -> entity == null || entity.getUseItem() != stack ? 0.0F
+                            : (stack.getUseDuration() - entity.getUseItemRemainingTicks()) / 20.0F);
+        });
         event.enqueueWork(() -> MenuScreens.register(NightmareBlocks.STEEL_LOCKER_MENU.get(), SteelLockerScreen::new));
     }
 }

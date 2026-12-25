@@ -57,6 +57,10 @@ public final class MoonSpawns {
         }
         Player near = mob.level().getNearestPlayer(mob.getX(), mob.getY(), mob.getZ(), MoonSpawnRules.DESPAWN_PLAYER_RANGE, true);
         boolean onWood = mob.level().getBlockState(mob.blockPosition().below()).is(BlockTags.MINEABLE_WITH_AXE);
+        // shulkers, wardens and the like never despawn on their own, and this must not be the thing that removes them
+        if (!mob.removeWhenFarAway(near == null ? Double.MAX_VALUE : near.distanceToSqr(mob))) {
+            return false;
+        }
         if (!MoonSpawnRules.despawns(near != null, near == null ? 0 : Math.abs(near.getY() - mob.getY()), onWood, roll3)) {
             return false;
         }

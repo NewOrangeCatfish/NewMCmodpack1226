@@ -2,7 +2,7 @@
   "parent": "btcf:getting_started/craft_oven",
   "display": {
     "icon": {
-      "item": "minecraft:cooked_cod"
+      "item": "btcf:nm_calamari_roast"
     },
     "title": {
       "translate": "advancements.btcf_nightmare.getting_started.cook_squid.title"
@@ -17,9 +17,11 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "btcf:event",
+      "trigger": "btcf:item_obtained",
       "conditions": {
-        "event": "nm_cook_squid",
+        "items": [
+          "btcf:nm_calamari_roast"
+        ],
         "requires": [
           "btcf:getting_started/craft_oven",
           "btcf_nightmare:getting_started/kill_squid"
