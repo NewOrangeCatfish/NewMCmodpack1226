@@ -6,6 +6,8 @@ import io.github.neworangecatfish.btcf.core.difficulty.ModeSnapshot;
 import io.github.neworangecatfish.btcf.core.mining.MiningSpeed;
 import io.github.neworangecatfish.btcf.difficulty.Modes;
 import io.github.neworangecatfish.btcf.endgame.NetherMisc;
+import io.github.neworangecatfish.btcf.item.ToolKinds;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -38,7 +40,9 @@ public final class BtwMining {
         ItemStack held = player.getMainHandItem();
         // a tool "made for the block" digs it faster than the hand (or slower, as BTW's chisels do) or may harvest it
         boolean rightTool = !held.isEmpty()
-                && (held.getDestroySpeed(state) != 1f || held.isCorrectToolForDrops(state))
+                && (held.getDestroySpeed(state) != 1f || held.isCorrectToolForDrops(state)
+                        // a Tinkers pickaxe below the block's tier reports hand speed; BTW still counts it as a pickaxe
+                        || ToolKinds.isPickaxe(held) && state.is(BlockTags.MINEABLE_WITH_PICKAXE))
                 && !NetherMisc.tooSoftForNetherrack(held, state);
         float factor = MiningSpeed.factor(rightTool, ForgeHooks.isCorrectToolForDrops(state, player), mode.noToolHardness());
         if (rightTool && held.getItem() instanceof TieredItem tiered && tiered.getTier() == Tiers.STONE) {

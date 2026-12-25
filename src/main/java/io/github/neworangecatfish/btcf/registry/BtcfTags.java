@@ -14,6 +14,8 @@ public final class BtcfTags {
     public static final TagKey<Block> NEEDS_TOOL_LEVEL_1000 = tag("needs_tool_level_1000");
     /** Blocks a chisel is effective on (BTW tool class "chisel"). */
     public static final TagKey<Block> MINEABLE_WITH_CHISEL = tag("mineable/chisel");
+    /** Vanilla blocks BTW makes its chisels efficient on (logs, stone, cobweb): dig speed only. */
+    public static final TagKey<Block> CHISEL_SPEEDS_UP = tag("mineable_extra/chisel");
 
     private BtcfTags() {}
 

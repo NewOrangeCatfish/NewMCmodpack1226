@@ -54,7 +54,8 @@ public class ChiselItem extends Item {
 
     @Override
     public float getDestroySpeed(ItemStack stack, BlockState state) {
-        return state.is(BtcfTags.MINEABLE_WITH_CHISEL) ? speed : 1.0F;
+        // the extra tag only speeds digging up: it never lets a chisel harvest a block's drops
+        return state.is(BtcfTags.MINEABLE_WITH_CHISEL) || state.is(BtcfTags.CHISEL_SPEEDS_UP) ? speed : 1.0F;
     }
 
     @Override

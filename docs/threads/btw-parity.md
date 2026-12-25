@@ -1,6 +1,6 @@
 # btw-parity: done rows checked against BTW CE 3.1.1 again
 
-Branch `claude/project-thread-j1tqvc`. Not merged into dev yet (held until dev has gone to main).
+Branch `claude/project-thread-j1tqvc`, merged into dev (hemp fix first, on its own).
 
 ## Fixed
 
@@ -13,12 +13,17 @@ Branch `claude/project-thread-j1tqvc`. Not merged into dev yet (held until dev h
 | Sugar cane | Roots block did nothing | Cane needs roots, natural only in swamps and jungles; pumpkins only in plains (ran) |
 | Farmland | Missed snow, sky light and nothing-below rules | BTW rules (ran, except snow) |
 | Mob drops | Sheep wool blocks, skeleton arrows, witch, spider, pigman, zombie iron odds | BTW drops (ran) |
+| Chisels | Sharp stone dug a log in 20 s and stone like a hand (chisel tag had no vanilla blocks) | Fast on logs, stone, deepslate, cobweb; still no drops it should not give (ran) |
+| Tinkers pickaxe | Below the block's tier it was treated as a bare hand | Counts as a pickaxe; flint kama tills (ran with Tinkers) |
 | Hand crank | Hunger cost ignored the mode multiplier | Applied (compiled only) |
 
 Tall grass no longer gives wheat seeds (BTW).
 
 ## Checked and matching (read)
 Recipe re-extraction is identical to `data/recipes`. Sampled numbers match: mill stone, turntable, saw, gear box, hopper, dynamite, beacon base and effects.
+
+## Hunger against the owner's wiki table (read)
+Walk, sprint, jump, block break, hit, hurt, fire plough, bow drill and flint and steel match. Two differ, and the BTW CE 3.1.1 source is kept: the hand crank costs 1.0 (table 0.5), and only the upward swim push is scaled by the mode, not distance swum.
 
 ## Open
 1. Natural stone to BTW rough stone is only done for ores. Big yield change, owner decides.
@@ -28,7 +33,7 @@ Recipe re-extraction is identical to `data/recipes`. Sampled numbers match: mill
 5. `logs/*.gz` are tracked in git and every GameTest run rewrites them.
 
 ## Untested
-Nothing was seen in a real client. No test for farmland snow reversion or the hand crank multiplier.
+Nothing was seen in a real client. Speed-ups of 2026-12-20 are untouched (read). No test for farmland snow reversion or the hand crank multiplier.
 
 ## Test results
-1000/1000 GameTests, build and the four `--check` tools pass (ran). Two tests were fixed at the cause: great harvest put farmland over air; bedroll sleep could see a monster from a neighbouring test.
+1003/1003 GameTests, also with `REAL_MODS=all`, build and the four `--check` tools pass (ran). Two tests were fixed at the cause: great harvest put farmland over air; bedroll sleep could see a monster from a neighbouring test.
