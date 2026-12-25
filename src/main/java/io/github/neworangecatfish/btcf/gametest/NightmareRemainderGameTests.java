@@ -48,11 +48,13 @@ public class NightmareRemainderGameTests {
     private static void on(boolean bloodMoon, boolean eclipse) {
         NightmareState.forceEnabled(true);
         NightmareState.witherSwapEnabled = false;
+        NightmareState.zombieVariantsEnabled = false; // or a zombie under test is at random swapped for a Shadow Zombie
         NightmareState.force(NightmareStage.POST_WITHER, bloodMoon, eclipse);
     }
 
     private static void off() {
         NightmareState.witherSwapEnabled = true;
+        NightmareState.zombieVariantsEnabled = true;
         NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
         NightmareState.forceEnabled(null);
     }
