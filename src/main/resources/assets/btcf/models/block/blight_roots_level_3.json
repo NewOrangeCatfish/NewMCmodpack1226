@@ -3,6 +3,6 @@
  "textures": {
   "side": "btcf:block/blight_level_4_side",
   "top": "btcf:block/blight_level_4_roots",
-  "bottom": "btcf:block/blight_level_3_bottom"
+  "bottom": "minecraft:block/dirt"
  }
 }

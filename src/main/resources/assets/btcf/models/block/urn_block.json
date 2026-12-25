@@ -1,9 +1,9 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "all": "btcf:block/urn",
-  "top": "btcf:block/urn",
-  "particle": "btcf:block/urn"
+  "all": "minecraft:block/terracotta",
+  "top": "minecraft:block/terracotta",
+  "particle": "minecraft:block/terracotta"
  },
  "elements": [
   {

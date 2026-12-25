@@ -870,7 +870,7 @@
      "count": 6
     }
    ],
-   "texture_resolved": "btcf:block/farmland_fertilized_dry"
+   "texture_resolved": "minecraft:block/farmland"
   },
   {
    "name": "dirt_slab",
@@ -982,7 +982,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
-   "texture_resolved": "btcf:block/soulforged_steel_block"
+   "texture_resolved": "minecraft:block/netherite_block"
   },
   {
    "name": "blood_wood_leaves",
@@ -1204,7 +1204,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
-   "texture_resolved": "btcf:block/wooden_detector_rail"
+   "texture_resolved": "minecraft:block/detector_rail_on"
   },
   {
    "name": "steel_detector_rail",
@@ -1229,7 +1229,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
-   "texture_resolved": "btcf:block/steel_detector_rail"
+   "texture_resolved": "minecraft:block/detector_rail"
   },
   {
    "name": "companion_cube",
@@ -1259,7 +1259,7 @@
     "cube",
     "slab"
    ],
-   "texture_resolved": "btcf:block/companion_cube"
+   "texture_resolved": "minecraft:block/white_wool"
   },
   {
    "name": "hemp_crop",
@@ -1466,7 +1466,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
-   "texture_resolved": "btcf:block/dormant_soulforge"
+   "texture_resolved": "minecraft:block/gold_block"
   },
   {
    "name": "stone_stairs",
@@ -1799,7 +1799,7 @@
    "base": {
     "btcf": "loose_brick"
    },
-   "texture_resolved": "btcf:block/loose_brick"
+   "texture_resolved": "minecraft:block/bricks"
   },
   {
    "name": "loose_cobblestone",
@@ -1883,7 +1883,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
-   "texture_resolved": "btcf:block/finite_torch"
+   "texture_resolved": "minecraft:block/redstone_torch_off"
   },
   {
    "name": "finite_burning_torch",
@@ -1908,7 +1908,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/finite_torch_lit"
+   "texture_resolved": "minecraft:block/torch"
   },
   {
    "name": "upper_strata_rough_stone",
@@ -1939,7 +1939,7 @@
      "count": 8
     }
    ],
-   "texture_resolved": "btcf:block/rough_stone"
+   "texture_resolved": "minecraft:block/cobblestone"
   },
   {
    "name": "deep_strata_rough_stone",
@@ -1970,7 +1970,7 @@
      "count": 8
     }
    ],
-   "texture_resolved": "btcf:block/rough_stone"
+   "texture_resolved": "minecraft:block/cobblestone"
   },
   {
    "name": "upper_strata_placed_stone",
@@ -2020,7 +2020,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/stone_strata_2"
+   "texture_resolved": "minecraft:block/deepslate"
   },
   {
    "name": "deep_strata_placed_stone",
@@ -2267,7 +2267,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
-   "texture_resolved": "btcf:block/nether_torch"
+   "texture_resolved": "minecraft:block/redstone_torch_off"
   },
   {
    "name": "unfired_clay",
@@ -2406,7 +2406,7 @@
    "base": {
     "btcf": "loose_brick"
    },
-   "texture_resolved": "btcf:block/loose_brick"
+   "texture_resolved": "minecraft:block/bricks"
   },
   {
    "name": "loose_cobblestone_stairs",
@@ -2553,7 +2553,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
-   "texture_resolved": "btcf:block/loose_snow"
+   "texture_resolved": "minecraft:block/powder_snow"
   },
   {
    "name": "loose_snow_slab",
@@ -2579,7 +2579,7 @@
    "base": {
     "btcf": "loose_snow"
    },
-   "texture_resolved": "btcf:block/loose_snow"
+   "texture_resolved": "minecraft:block/powder_snow"
   },
   {
    "name": "solid_snow",
@@ -2602,7 +2602,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
-   "texture_resolved": "btcf:block/snow"
+   "texture_resolved": "minecraft:block/snow"
   },
   {
    "name": "solid_snow_slab",
@@ -2628,7 +2628,7 @@
    "base": {
     "btcf": "solid_snow"
    },
-   "texture_resolved": "btcf:block/snow"
+   "texture_resolved": "minecraft:block/snow"
   },
   {
    "name": "ladder",
@@ -2861,7 +2861,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/nether_torch_lit"
+   "texture_resolved": "minecraft:block/torch"
   },
   {
    "name": "placed_bucket",
@@ -3077,7 +3077,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
-   "texture_resolved": "btcf:block/iron_spike"
+   "texture_resolved": "minecraft:block/netherite_block"
   },
   {
    "name": "lightning_rod",
@@ -3100,7 +3100,7 @@
    "hidden": false,
    "flammable": null,
    "drops_todo": false,
-   "texture_resolved": "btcf:block/lightning_rod"
+   "texture_resolved": "minecraft:block/gold_block"
   },
   {
    "name": "loose_stone_brick",
@@ -3130,7 +3130,7 @@
     "deepslate",
     "stone"
    ],
-   "texture_resolved": "btcf:block/loose_stone_brick"
+   "texture_resolved": "minecraft:block/stone_bricks"
   },
   {
    "name": "loose_stone_brick_slab",
@@ -3163,7 +3163,7 @@
     "deepslate",
     "stone"
    ],
-   "texture_resolved": "btcf:block/loose_stone_brick"
+   "texture_resolved": "minecraft:block/stone_bricks"
   },
   {
    "name": "loose_stone_brick_stairs",
@@ -3191,7 +3191,7 @@
    "base": {
     "btcf": "loose_stone_brick"
    },
-   "texture_resolved": "btcf:block/loose_stone_brick"
+   "texture_resolved": "minecraft:block/stone_bricks"
   },
   {
    "name": "loose_nether_brick",
@@ -3297,7 +3297,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": false,
-   "texture_resolved": "btcf:block/netherrack"
+   "texture_resolved": "minecraft:block/netherrack"
   },
   {
    "name": "lava_pillow",
@@ -3403,7 +3403,7 @@
      "count": 9
     }
    ],
-   "texture_resolved": "btcf:block/iron_ore_block"
+   "texture_resolved": "minecraft:block/raw_iron_block"
   },
   {
    "name": "gold_ore_chunk_storage",
@@ -3434,7 +3434,7 @@
      "count": 9
     }
    ],
-   "texture_resolved": "btcf:block/gold_ore_block"
+   "texture_resolved": "minecraft:block/raw_gold_block"
   },
   {
    "name": "wicker_block",
@@ -3677,7 +3677,7 @@
      "count": 6
     }
    ],
-   "texture_resolved": "btcf:block/farmland_fertilized_dry"
+   "texture_resolved": "minecraft:block/farmland"
   },
   {
    "name": "wheat_crop",
@@ -3862,7 +3862,7 @@
     60
    ],
    "drops_todo": true,
-   "texture_resolved": "btcf:block/carrots_3",
+   "texture_resolved": "minecraft:block/carrots_stage3",
    "crop": {
     "full": 7
    }
@@ -3919,7 +3919,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/candle"
+   "texture_resolved": "minecraft:block/candle"
   },
   {
    "name": "infested_stone",
@@ -4412,7 +4412,7 @@
    "base": {
     "minecraft": "deepslate_bricks"
    },
-   "texture_resolved": "btcf:block/stonebrick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "loose_deepslate_brick_stairs",
@@ -4440,7 +4440,7 @@
    "base": {
     "minecraft": "deepslate_bricks"
    },
-   "texture_resolved": "btcf:block/loose_stone_brick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "loose_blackstone_brick_stairs",
@@ -4468,7 +4468,7 @@
    "base": {
     "minecraft": "blackstone"
    },
-   "texture_resolved": "btcf:block/loose_stone_brick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "deep_strata_stone_stairs",
@@ -4544,7 +4544,7 @@
    "flammable": null,
    "drops_todo": true,
    "no_drops": true,
-   "texture_resolved": "btcf:block/stonebrick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "infested_deep_strata_mossy_stone_brick",
@@ -4570,7 +4570,7 @@
    "flammable": null,
    "drops_todo": true,
    "no_drops": true,
-   "texture_resolved": "btcf:block/stonebrick_mossy_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "infested_deep_strata_cracked_stone_brick",
@@ -4596,7 +4596,7 @@
    "flammable": null,
    "drops_todo": true,
    "no_drops": true,
-   "texture_resolved": "btcf:block/stonebrick_cracked_strata_3"
+   "texture_resolved": "minecraft:block/cracked_polished_blackstone_bricks"
   },
   {
    "name": "infested_deep_strata_chiseled_stone_brick",
@@ -4622,7 +4622,7 @@
    "flammable": null,
    "drops_todo": true,
    "no_drops": true,
-   "texture_resolved": "btcf:block/stonebrick_carved_strata_3"
+   "texture_resolved": "minecraft:block/chiseled_polished_blackstone"
   },
   {
    "name": "spider_eye_block",
@@ -4702,7 +4702,7 @@
    "variants_todo": [
     "mature"
    ],
-   "texture_resolved": "btcf:block/oak_sapling_3",
+   "texture_resolved": "minecraft:block/oak_sapling",
    "crop": {
     "full": 7
    }
@@ -4734,7 +4734,7 @@
    "variants_todo": [
     "mature"
    ],
-   "texture_resolved": "btcf:block/spruce_sapling_3",
+   "texture_resolved": "minecraft:block/spruce_sapling",
    "crop": {
     "full": 7
    }
@@ -4766,7 +4766,7 @@
    "variants_todo": [
     "mature"
    ],
-   "texture_resolved": "btcf:block/birch_sapling_3",
+   "texture_resolved": "minecraft:block/birch_sapling",
    "crop": {
     "full": 7
    }
@@ -4798,7 +4798,7 @@
    "variants_todo": [
     "mature"
    ],
-   "texture_resolved": "btcf:block/jungle_sapling_3",
+   "texture_resolved": "minecraft:block/jungle_sapling",
    "crop": {
     "full": 7
    }
@@ -4837,7 +4837,7 @@
      "count": 1
     }
    ],
-   "texture_resolved": "btcf:block/loom"
+   "texture_resolved": "minecraft:block/loom_side"
   },
   {
    "name": "loose_sparse_grass",
@@ -4977,7 +4977,7 @@
     20
    ],
    "drops_todo": false,
-   "texture_resolved": "btcf:block/thatch_side"
+   "texture_resolved": "minecraft:block/hay_block_side"
   },
   {
    "name": "diamond_ingot_block",
@@ -5230,7 +5230,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/black_candle"
+   "texture_resolved": "minecraft:block/black_candle"
   },
   {
    "name": "red_candle",
@@ -5255,7 +5255,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/red_candle"
+   "texture_resolved": "minecraft:block/red_candle"
   },
   {
    "name": "green_candle",
@@ -5280,7 +5280,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/green_candle"
+   "texture_resolved": "minecraft:block/green_candle"
   },
   {
    "name": "brown_candle",
@@ -5305,7 +5305,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/brown_candle"
+   "texture_resolved": "minecraft:block/brown_candle"
   },
   {
    "name": "blue_candle",
@@ -5330,7 +5330,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/blue_candle"
+   "texture_resolved": "minecraft:block/blue_candle"
   },
   {
    "name": "purple_candle",
@@ -5355,7 +5355,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/purple_candle"
+   "texture_resolved": "minecraft:block/purple_candle"
   },
   {
    "name": "cyan_candle",
@@ -5380,7 +5380,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/cyan_candle"
+   "texture_resolved": "minecraft:block/cyan_candle"
   },
   {
    "name": "light_gray_candle",
@@ -5405,7 +5405,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/light_gray_candle"
+   "texture_resolved": "minecraft:block/light_gray_candle"
   },
   {
    "name": "gray_candle",
@@ -5430,7 +5430,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/gray_candle"
+   "texture_resolved": "minecraft:block/gray_candle"
   },
   {
    "name": "pink_candle",
@@ -5455,7 +5455,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/pink_candle"
+   "texture_resolved": "minecraft:block/pink_candle"
   },
   {
    "name": "lime_candle",
@@ -5480,7 +5480,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/lime_candle"
+   "texture_resolved": "minecraft:block/lime_candle"
   },
   {
    "name": "yellow_candle",
@@ -5505,7 +5505,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/yellow_candle"
+   "texture_resolved": "minecraft:block/yellow_candle"
   },
   {
    "name": "light_blue_candle",
@@ -5530,7 +5530,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/light_blue_candle"
+   "texture_resolved": "minecraft:block/light_blue_candle"
   },
   {
    "name": "magenta_candle",
@@ -5555,7 +5555,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/magenta_candle"
+   "texture_resolved": "minecraft:block/magenta_candle"
   },
   {
    "name": "orange_candle",
@@ -5580,7 +5580,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/orange_candle"
+   "texture_resolved": "minecraft:block/orange_candle"
   },
   {
    "name": "white_candle",
@@ -5605,7 +5605,7 @@
    "hidden": true,
    "flammable": null,
    "drops_todo": true,
-   "texture_resolved": "btcf:block/white_candle"
+   "texture_resolved": "minecraft:block/white_candle"
   },
   {
    "name": "dung_block",
@@ -5653,7 +5653,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/soulforged_steel_block"
+   "texture_resolved": "minecraft:block/netherite_block"
   },
   {
    "name": "hellfire_block",
@@ -5893,7 +5893,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/ender_block"
+   "texture_resolved": "minecraft:block/sculk_catalyst_top"
   },
   {
    "name": "bone_block",
@@ -5943,7 +5943,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/blight_level_1_side"
+   "texture_resolved": "minecraft:block/grass_block_side"
   },
   {
    "name": "blight_level_1",
@@ -6099,7 +6099,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/packed_earth"
+   "texture_resolved": "minecraft:block/packed_mud"
   },
   {
    "name": "dung_earth",
@@ -6613,7 +6613,7 @@
      "count": 1
     }
    ],
-   "texture_resolved": "btcf:block/urn"
+   "texture_resolved": "minecraft:block/terracotta"
   },
   {
    "name": "sparse_mycelium",
@@ -6664,7 +6664,7 @@
    ],
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/potatoes_0",
+   "texture_resolved": "minecraft:block/potatoes_stage0",
    "crop": {
     "full": 7
    }
@@ -6792,7 +6792,7 @@
    "drops_todo": true,
    "extra": true,
    "no_drops": true,
-   "texture_resolved": "btcf:block/stonebrick_mossy_strata_2"
+   "texture_resolved": "minecraft:block/deepslate_bricks"
   },
   {
    "name": "companion_slab",
@@ -6844,7 +6844,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/packed_earth"
+   "texture_resolved": "minecraft:block/packed_mud"
   },
   {
    "name": "sand_slab",
@@ -7168,7 +7168,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_mossy_strata_2"
+   "texture_resolved": "minecraft:block/deepslate_bricks"
   },
   {
    "name": "mossy_cobbled_deepslate_wall",
@@ -7216,7 +7216,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/loose_cobblestone_strata_2"
+   "texture_resolved": "minecraft:block/cobbled_deepslate"
   },
   {
    "name": "loose_cobbled_deepslate_slab",
@@ -7240,7 +7240,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/loose_cobblestone_strata_2"
+   "texture_resolved": "minecraft:block/cobbled_deepslate"
   },
   {
    "name": "loose_deepslate_brick",
@@ -7266,7 +7266,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/loose_stone_brick_strata_2"
+   "texture_resolved": "minecraft:block/deepslate_bricks"
   },
   {
    "name": "loose_deepslate_brick_slab",
@@ -7292,7 +7292,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/loose_stone_brick_strata_2"
+   "texture_resolved": "minecraft:block/deepslate_bricks"
   },
   {
    "name": "deep_strata_cobblestone",
@@ -7376,7 +7376,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "deep_strata_cracked_stone_bricks",
@@ -7402,7 +7402,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_cracked_strata_3"
+   "texture_resolved": "minecraft:block/cracked_polished_blackstone_bricks"
   },
   {
    "name": "deep_strata_mossy_stone_bricks",
@@ -7428,7 +7428,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_mossy_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "deep_strata_chiseled_stone_bricks",
@@ -7454,7 +7454,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_carved_strata_3"
+   "texture_resolved": "minecraft:block/chiseled_polished_blackstone"
   },
   {
    "name": "deep_strata_stone_slab",
@@ -7532,7 +7532,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/stonebrick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "deep_strata_cobblestone_wall",
@@ -7654,7 +7654,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/loose_stone_brick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "loose_deep_strata_stone_brick_slab",
@@ -7680,7 +7680,7 @@
    "flammable": null,
    "drops_todo": true,
    "extra": true,
-   "texture_resolved": "btcf:block/loose_stone_brick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "white_wool_slab",
@@ -13592,7 +13592,7 @@
    ],
    "extra": true,
    "style": "stone",
-   "texture_resolved": "btcf:block/stonebrick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "deep_strata_stone_brick_corner",
@@ -13629,7 +13629,7 @@
    ],
    "extra": true,
    "style": "stone",
-   "texture_resolved": "btcf:block/stonebrick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "deep_strata_stone_brick_bench",
@@ -13674,7 +13674,7 @@
    ],
    "extra": true,
    "style": "stone",
-   "texture_resolved": "btcf:block/stonebrick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "deep_strata_stone_brick_wall",
@@ -13721,7 +13721,7 @@
      4
     ]
    ],
-   "texture_resolved": "btcf:block/stonebrick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "deep_strata_stone_brick_moulding",
@@ -13758,7 +13758,7 @@
    ],
    "extra": true,
    "style": "stone",
-   "texture_resolved": "btcf:block/stonebrick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "deep_strata_stone_brick_column",
@@ -13795,7 +13795,7 @@
    ],
    "extra": true,
    "style": "stone",
-   "texture_resolved": "btcf:block/stonebrick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "deep_strata_stone_brick_pedestal",
@@ -13848,7 +13848,7 @@
    ],
    "extra": true,
    "style": "stone",
-   "texture_resolved": "btcf:block/stonebrick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "deep_strata_stone_brick_table",
@@ -13893,7 +13893,7 @@
    ],
    "extra": true,
    "style": "stone",
-   "texture_resolved": "btcf:block/stonebrick_strata_3"
+   "texture_resolved": "minecraft:block/polished_blackstone_bricks"
   },
   {
    "name": "deepslate_siding",

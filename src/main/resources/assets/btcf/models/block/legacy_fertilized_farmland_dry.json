@@ -1,7 +1,7 @@
 {
  "parent": "minecraft:block/cube_bottom_top",
  "textures": {
-  "top": "btcf:block/farmland_fertilized_dry",
+  "top": "minecraft:block/farmland",
   "side": "minecraft:block/dirt",
   "bottom": "minecraft:block/dirt"
  }

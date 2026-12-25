@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:block/cross",
  "textures": {
-  "cross": "btcf:block/oak_sapling_3"
+  "cross": "minecraft:block/oak_sapling"
  }
 }

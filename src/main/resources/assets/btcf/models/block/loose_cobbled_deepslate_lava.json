@@ -1,8 +1,8 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "particle": "btcf:block/loose_cobblestone_strata_2",
-  "all": "btcf:block/loose_cobblestone_strata_2",
+  "particle": "minecraft:block/cobbled_deepslate",
+  "all": "minecraft:block/cobbled_deepslate",
   "overlay": "btcf:block/loose_cobblestone_lava_overlay_strata_2"
  },
  "elements": [

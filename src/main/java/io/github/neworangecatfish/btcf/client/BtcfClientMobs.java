@@ -59,7 +59,7 @@ public final class BtcfClientMobs {
     static final ResourceLocation DROWNED_SKELETON_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/skeleton_variant/drowned.png");
     static final ResourceLocation FIRE_CREEPER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/fire_creeper/fire_creeper.png");
     static final ResourceLocation ZOMBIE_IMPOSTER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/zombie_imposter/zombie_imposter.png");
-    static final ResourceLocation FAUX_VILLAGER_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/faux_villager/faux_villager.png");
+    static final ResourceLocation FAUX_VILLAGER_TEXTURE = new ResourceLocation("minecraft", "textures/entity/wandering_trader.png");
     static final ResourceLocation SHADOW_ZOMBIE_TEXTURE = new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/shadow_zombie/shadow_zombie.png");
     public static final ModelLayerLocation DIRE_WOLF_LAYER = new ModelLayerLocation(new ResourceLocation(BtcfInfo.MOD_ID, "dire_wolf"), "main");
 
@@ -271,6 +271,10 @@ public final class BtcfClientMobs {
     static final class BtcfVillagerRenderer extends MobRenderer<BtcfVillager, VillagerModel<BtcfVillager>> {
         private static final ResourceLocation BASE = new ResourceLocation("minecraft", "textures/entity/villager/villager.png");
         private static final ResourceLocation ARMORER = new ResourceLocation("minecraft", "textures/entity/villager/profession/armorer.png");
+        private static final ResourceLocation CLOTHES_FARMER = new ResourceLocation("minecraft", "textures/entity/villager/profession/farmer.png");
+        private static final ResourceLocation CLOTHES_LIBRARIAN = new ResourceLocation("minecraft", "textures/entity/villager/profession/librarian.png");
+        private static final ResourceLocation CLOTHES_CLERIC = new ResourceLocation("minecraft", "textures/entity/villager/profession/cleric.png");
+        private static final ResourceLocation CLOTHES_BUTCHER = new ResourceLocation("minecraft", "textures/entity/villager/profession/butcher.png");
 
         BtcfVillagerRenderer(EntityRendererProvider.Context ctx) {
             super(ctx, new VillagerModel<>(ctx.bakeLayer(ModelLayers.VILLAGER)), 0.5F);
@@ -283,16 +287,15 @@ public final class BtcfClientMobs {
             return new ResourceLocation(BtcfInfo.MOD_ID, "textures/entity/villager/" + name + ".png");
         }
 
-        /** Skin by profession. BTW's "leveled" skins are used for priest and butcher, and for a librarian above level 1 (mapping inferred from the file names). */
+        /**
+         * Skin by profession. BTW CE's farmer, librarian, priest and butcher skins are edits of Mojang skins, so none is stored: those
+         * villagers use the vanilla villager skin and {@link OverlayLayer} draws the vanilla profession clothes over it.
+         */
         static ResourceLocation skin(String profession, int level) {
             if (profession == null) {
                 return BASE;
             }
             return switch (profession) {
-                case "farmer" -> btcf("peasant_dirty");
-                case "librarian" -> btcf(level > 1 ? "librarian_leveled" : "librarian_");
-                case "priest" -> btcf("priest_leveled");
-                case "butcher" -> btcf("butcher_leveled");
                 case "merchant" -> btcf("merchant");
                 default -> BASE;
             };
@@ -330,9 +333,18 @@ public final class BtcfClientMobs {
                     return;
                 }
                 String p = v.btcfProfessionName();
-                if ("blacksmith".equals(p)) {
-                    renderColoredCutoutModel(getParentModel(), ARMORER, stack, buffer, light, v, 1.0F, 1.0F, 1.0F);
-                } else if ("priest".equals(p)) {
+                ResourceLocation clothes = p == null ? null : switch (p) {
+                    case "blacksmith" -> ARMORER;
+                    case "farmer" -> CLOTHES_FARMER;
+                    case "librarian" -> CLOTHES_LIBRARIAN;
+                    case "priest" -> CLOTHES_CLERIC;
+                    case "butcher" -> CLOTHES_BUTCHER;
+                    default -> null;
+                };
+                if (clothes != null) {
+                    renderColoredCutoutModel(getParentModel(), clothes, stack, buffer, light, v, 1.0F, 1.0F, 1.0F);
+                }
+                if ("priest".equals(p)) {
                     getParentModel().renderToBuffer(stack, buffer.getBuffer(RenderType.eyes(eyes)), 15728640,
                             net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
                 }

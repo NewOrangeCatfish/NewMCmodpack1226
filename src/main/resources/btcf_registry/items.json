@@ -278,7 +278,7 @@
    "tab": "materials",
    "kind": "item",
    "todo": [],
-   "texture": "soulforged_steel_ingot"
+   "texture": "minecraft:item/netherite_ingot"
   },
   {
    "name": "steel_pickaxe",
@@ -296,7 +296,7 @@
    },
    "kind": "tool",
    "todo": [],
-   "texture": "refined_pickaxe"
+   "texture": "minecraft:item/netherite_pickaxe"
   },
   {
    "name": "steel_shovel",
@@ -314,7 +314,7 @@
    },
    "kind": "tool",
    "todo": [],
-   "texture": "refined_shovel"
+   "texture": "minecraft:item/netherite_shovel"
   },
   {
    "name": "steel_hoe",
@@ -332,7 +332,7 @@
    },
    "kind": "tool",
    "todo": [],
-   "texture": "refined_hoe"
+   "texture": "minecraft:item/netherite_hoe"
   },
   {
    "name": "battleaxe",
@@ -367,7 +367,7 @@
    },
    "kind": "tool",
    "todo": [],
-   "texture": "refined_sword"
+   "texture": "minecraft:item/netherite_sword"
   },
   {
    "name": "ground_netherrack",
@@ -428,7 +428,7 @@
    },
    "kind": "armor",
    "todo": [],
-   "texture": "plate_helmet"
+   "texture": "minecraft:item/netherite_helmet"
   },
   {
    "name": "plate_breastplate",
@@ -449,7 +449,7 @@
    },
    "kind": "armor",
    "todo": [],
-   "texture": "plate_chestplate"
+   "texture": "minecraft:item/netherite_chestplate"
   },
   {
    "name": "plate_leggings",
@@ -470,7 +470,7 @@
    },
    "kind": "armor",
    "todo": [],
-   "texture": "plate_leggings"
+   "texture": "minecraft:item/netherite_leggings"
   },
   {
    "name": "plate_boots",
@@ -491,7 +491,7 @@
    },
    "kind": "armor",
    "todo": [],
-   "texture": "plate_boots"
+   "texture": "minecraft:item/netherite_boots"
   },
   {
    "name": "composite_bow",
@@ -772,7 +772,7 @@
    },
    "kind": "tool",
    "todo": [],
-   "texture": "refined_axe"
+   "texture": "minecraft:item/netherite_axe"
   },
   {
    "name": "nether_sludge",
@@ -792,7 +792,7 @@
    "tab": "materials",
    "kind": "item",
    "todo": [],
-   "texture": "nether_brick"
+   "texture": "minecraft:item/nether_brick"
   },
   {
    "name": "tuning_fork",
@@ -1074,7 +1074,7 @@
    },
    "kind": "food",
    "todo": [],
-   "texture": "raw_mutton"
+   "texture": "minecraft:item/mutton"
   },
   {
    "name": "cooked_mutton",
@@ -1091,7 +1091,7 @@
    },
    "kind": "food",
    "todo": [],
-   "texture": "cooked_mutton"
+   "texture": "minecraft:item/cooked_mutton"
   },
   {
    "name": "witch_wart",
@@ -1340,7 +1340,7 @@
    },
    "kind": "food",
    "todo": [],
-   "texture": "red_mushroom"
+   "texture": "minecraft:block/red_mushroom"
   },
   {
    "name": "brown_mushroom",
@@ -1357,7 +1357,7 @@
    },
    "kind": "food",
    "todo": [],
-   "texture": "brown_mushroom"
+   "texture": "minecraft:block/brown_mushroom"
   },
   {
    "name": "iron_nugget",
@@ -1875,7 +1875,7 @@
    "tab": null,
    "kind": "fishing_rod",
    "todo": [],
-   "texture": "baited_fishing_rod_uncast"
+   "texture": "minecraft:item/fishing_rod"
   },
   {
    "name": "dirt_pile",
@@ -2257,7 +2257,7 @@
    "tab": "materials",
    "kind": "item",
    "todo": [],
-   "texture": "iron_ore_chunk"
+   "texture": "minecraft:item/raw_iron"
   },
   {
    "name": "iron_ore_pile",
@@ -2313,7 +2313,7 @@
    "tab": "materials",
    "kind": "item",
    "todo": [],
-   "texture": "gold_ore_chunk"
+   "texture": "minecraft:item/raw_gold"
   },
   {
    "name": "gold_ore_pile",
@@ -2398,7 +2398,7 @@
    "tab": "misc",
    "kind": "item",
    "todo": [],
-   "texture": "metal_fragment"
+   "texture": "minecraft:item/netherite_scrap"
   },
   {
    "name": "clay_pile",
@@ -2425,7 +2425,7 @@
    },
    "kind": "food",
    "todo": [],
-   "texture": "burned_meat"
+   "texture": "minecraft:item/dried_kelp"
   },
   {
    "name": "chicken_feed",
@@ -2490,7 +2490,7 @@
    "tab": "materials",
    "kind": "item",
    "todo": [],
-   "texture": "wheat"
+   "texture": "minecraft:item/wheat"
   },
   {
    "name": "wheat_seeds",
@@ -2575,7 +2575,7 @@
    "block": "sugar_cane_roots_block",
    "kind": "block_item",
    "todo": [],
-   "texture": "sugar_cane_roots"
+   "texture": "minecraft:item/sugar_cane"
   },
   {
    "name": "carrot",
@@ -2650,7 +2650,7 @@
    "tab": "decoration",
    "kind": "item",
    "todo": [],
-   "texture": "candle"
+   "texture": "minecraft:item/candle"
   },
   {
    "name": "corpse_eye",

@@ -147,7 +147,8 @@ class RegistrySpecTest {
         for (var e : s.entrySet()) {
             for (JsonElement el : e.getValue().getAsJsonObject().getAsJsonArray("sounds")) {
                 String n = el.getAsJsonObject().get("name").getAsString();
-                assertTrue(Files.exists(ASSETS.resolve("sounds/" + n.substring(5) + ".ogg")), n);
+                // minecraft: names point at the vanilla sound, which is not stored here (tools/vanilla_refs.py)
+                assertTrue(n.startsWith("minecraft:") || Files.exists(ASSETS.resolve("sounds/" + n.substring(5) + ".ogg")), n);
             }
         }
     }

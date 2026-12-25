@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "btcf:block/potatoes_3"
+  "layer0": "minecraft:block/potatoes_stage3"
  }
 }

@@ -6,7 +6,7 @@
   "side": "btcf:block/campfire_side",
   "support": "btcf:block/campfire_support",
   "spit": "btcf:block/campfire_spit",
-  "flame": "btcf:block/campfire_flame",
+  "flame": "minecraft:block/campfire_fire",
   "particle": "btcf:block/campfire_side"
  },
  "elements": [
