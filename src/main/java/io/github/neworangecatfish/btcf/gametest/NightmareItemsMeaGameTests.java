@@ -359,4 +359,27 @@ public class NightmareItemsMeaGameTests {
         }
         h.succeed();
     }
+
+    @GameTest(template = "empty", batch = "nmHopperXp")
+    public static void nightmareHoppersHoldAndPassMoreExperience(GameTestHelper h) {
+        NightmareState.forceEnabled(true);
+        try {
+            h.assertTrue(io.github.neworangecatfish.btcf.machine.entity.MechanicalHopperBlockEntity.xpCapacity() == 1000, "Nightmare hopper holds 1000");
+            h.assertTrue(io.github.neworangecatfish.btcf.machine.entity.MechanicalHopperBlockEntity.xpDropDelay() == 2, "and passes it every 2 ticks");
+            NightmareState.forceEnabled(false);
+            h.assertTrue(io.github.neworangecatfish.btcf.machine.entity.MechanicalHopperBlockEntity.xpCapacity() == 100, "BTW hopper holds 100");
+            h.assertTrue(io.github.neworangecatfish.btcf.machine.entity.MechanicalHopperBlockEntity.xpDropDelay() == 10, "every 10 ticks");
+        } finally {
+            NightmareState.forceEnabled(null);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmDiamondLure")
+    public static void villagersHaveTheDiamondLure(GameTestHelper h) {
+        var villager = io.github.neworangecatfish.btcf.villager.BtcfVillagers.VILLAGER.get().create(h.getLevel());
+        h.assertTrue(villager != null && villager.goalSelector.getAvailableGoals().stream()
+                .anyMatch(g -> g.getGoal() instanceof io.github.neworangecatfish.btcf.villager.BtcfVillager.DiamondLure), "the lure goal is there");
+        h.succeed();
+    }
 }

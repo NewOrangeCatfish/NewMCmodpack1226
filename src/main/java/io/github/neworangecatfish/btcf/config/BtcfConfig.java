@@ -34,6 +34,8 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.IntValue NAUSEA_STRENGTH;
     private static final ForgeConfigSpec.BooleanValue SHOW_STATUS_WORDS;
     private static final ForgeConfigSpec.BooleanValue SHOW_DATE_TIMER;
+    private static final ForgeConfigSpec.BooleanValue BLOODMOON_COLORS;
+    private static final ForgeConfigSpec.BooleanValue BLOOD_MOON_HELPER;
     private static final ForgeConfigSpec.BooleanValue SHOW_REAL_TIMER;
     private static final ForgeConfigSpec.BooleanValue SHOW_CONFIG_ON_HUD;
     private static final ForgeConfigSpec.BooleanValue POTION_PARTICLES;
@@ -114,6 +116,10 @@ public final class BtcfConfig {
                 .define("show-real-timer", false);
         SHOW_CONFIG_ON_HUD = cl.comment("Nightmare Mode quality of life Config on HUD: a line of short letters above the hotbar for the challenge modes the server runs (BM Bloodmare, TE Total Eclipse, EM Evolved Mobs, BS Buffed Squids, MM Magic Monsters, NITE, NS No Skybases, UM Unkillable Mobs, MV More Variants, CM Cancer Mode, DSN Dark Stormy Night, RT Real Time, HM Horde Mode, NoHit).")
                 .define("show-config-on-hud", true);
+        BLOODMOON_COLORS = cl.comment("Nightmare Mode Bloodmoon Colors: tint the screen red during a Blood Moon.")
+                .define("bloodmoon-colors", true);
+        BLOOD_MOON_HELPER = cl.comment("Nightmare Mode Blood Moon Helper: show when the next Blood Moon is, with the date.")
+                .define("blood-moon-helper", true);
         POTION_PARTICLES = cl.comment("Nightmare Mode quality of life Potion Particles: false hides the swirling particles that potion effects put around living things (yours and others').")
                 .define("potion-particles", true);
         CANCER_WARPED_RENDERING = cl.comment("Nightmare Mode Cancer Mode: mobs and players are drawn bent, flipped and wobbling for a few seconds at a time (the add-on's AprilFoolsWarpedRendering). Only does something while the server runs Cancer Mode.")
@@ -244,6 +250,10 @@ public final class BtcfConfig {
     public static boolean useHardcoreHeartsInSurvival() { return read(USE_HARDCORE_HEARTS_IN_SURVIVAL, () -> true); }
     public static int nauseaStrength() { return read(NAUSEA_STRENGTH, () -> 3); }
     public static boolean showStatusWords() { return read(SHOW_STATUS_WORDS, () -> true); }
+    public static boolean bloodmoonColors() { return read(BLOODMOON_COLORS, () -> true); }
+
+    public static boolean bloodMoonHelper() { return read(BLOOD_MOON_HELPER, () -> true); }
+
     public static boolean showDateTimer() { return read(SHOW_DATE_TIMER, () -> true); }
     public static float motUpSpeed() { return read(MOT_UP_SPEED, () -> 10.0).floatValue(); }
     public static float motDownSpeed() { return read(MOT_DOWN_SPEED, () -> 0.25).floatValue(); }

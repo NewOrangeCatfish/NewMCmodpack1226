@@ -104,7 +104,7 @@ public final class StatusHud {
         }
         if (BtcfConfig.showDateTimer() && mc.level != null) {
             long t = mc.level.getDayTime();
-            boolean showBlood = HudText.showBloodMoon(nightmare, stage);
+            boolean showBlood = HudText.showBloodMoon(nightmare, stage) && BtcfConfig.bloodMoonHelper();
             List<String> date = HudText.dateLines(t, showBlood, bloodMoon && showBlood, BtcfConfig.showRealTimer(),
                     mc.player.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)));
             if (showBlood && date.size() > 0 && date.get(0).startsWith("Blood Moon")) {
