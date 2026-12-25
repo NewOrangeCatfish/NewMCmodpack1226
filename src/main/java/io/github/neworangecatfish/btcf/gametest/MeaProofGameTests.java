@@ -280,30 +280,35 @@ public class MeaProofGameTests {
         var field = BtcfConfig.class.getDeclaredField("NIGHTMARE_FAST_VILLAGERS");
         field.setAccessible(true);
         var fast = (ForgeConfigSpec.BooleanValue) field.get(null);
-        boolean was = fast.get();
-        long day = h.getLevel().getDayTime();
         h.setBlock(POS.below(), Blocks.STONE);
         var villager = h.spawn(io.github.neworangecatfish.btcf.villager.BtcfVillagers.VILLAGER.get(), POS);
-        fast.set(true);
-        h.getLevel().setDayTime(1000L);
         h.startSequence().thenIdle(3).thenExecute(() -> {
+            var saved = new net.minecraft.nbt.CompoundTag();
+            villager.addAdditionalSaveData(saved);
+            h.assertTrue(saved.getLong("BtcfRestockDay") >= 0, "the villager watches the clock by itself");
             h.assertTrue(!villager.getOffers().isEmpty(), "the villager has a trade");
-            villager.getOffers().get(0).increaseUses();
-            h.getLevel().setDayTime(7000L);
-        }).thenIdle(3).thenExecute(() -> {
-            int fastUses = villager.getOffers().get(0).getUses();
-            h.assertTrue(fastUses == 0, "Fast Villagers restock within the same day, uses " + fastUses);
-            fast.set(false);
-            h.getLevel().setDayTime(7100L);
-        }).thenIdle(3).thenExecute(() -> {
-            villager.getOffers().get(0).increaseUses();
-            h.getLevel().setDayTime(13000L);
-        }).thenIdle(3).thenExecute(() -> {
-            int slowUses = villager.getOffers().get(0).getUses();
-            fast.set(was);
-            h.getLevel().setDayTime(day);
-            villager.discard();
-            h.assertTrue(slowUses == 1, "without Fast Villagers the trade stays used the same day, uses " + slowUses);
+            // The times are handed over in one go: the world clock belongs to the whole run, and a test that moved it and
+            // then waited failed once on CI.
+            boolean was = fast.get();
+            try {
+                fast.set(true);
+                villager.restockAt(1000L);
+                villager.getOffers().get(0).increaseUses();
+                villager.restockAt(7000L);
+                int fastUses = villager.getOffers().get(0).getUses();
+                h.assertTrue(fastUses == 0, "Fast Villagers restock within the same day, uses " + fastUses);
+                fast.set(false);
+                villager.restockAt(7100L);
+                villager.getOffers().get(0).increaseUses();
+                villager.restockAt(13000L);
+                int slowUses = villager.getOffers().get(0).getUses();
+                h.assertTrue(slowUses == 1, "without Fast Villagers the trade stays used the same day, uses " + slowUses);
+                villager.restockAt(24000L);
+                h.assertTrue(villager.getOffers().get(0).getUses() == 0, "the next day restocks");
+            } finally {
+                fast.set(was);
+                villager.discard();
+            }
         }).thenSucceed();
     }
 

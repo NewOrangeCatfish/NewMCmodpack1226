@@ -297,8 +297,15 @@ public class BtcfVillager extends Villager {
         if (levelUpTimer >= 0 && !isTrading() && --levelUpTimer < 0) {
             levelUp();
         }
-        // BTW villagers have no job site to restock at: restock once a day at dawn (inferred rule); Nightmare Fast Villagers shortens the period to 6000 ticks.
-        long day = level().getDayTime() / io.github.neworangecatfish.btcf.core.nightmare.ToggleRules.restockPeriod(
+        restockAt(level().getDayTime());
+    }
+
+    /**
+     * BTW villagers have no job site to restock at: they restock once a day at dawn (inferred rule), four times a day with
+     * Nightmare's Fast Villagers. Offers come back when {@code dayTime} is in another period than at the last call.
+     */
+    public void restockAt(long dayTime) {
+        long day = dayTime / io.github.neworangecatfish.btcf.core.nightmare.ToggleRules.restockPeriod(
                 io.github.neworangecatfish.btcf.nightmare.NightmareToggles.fastVillagers());
         if (restockDay != day) {
             if (restockDay >= 0) {

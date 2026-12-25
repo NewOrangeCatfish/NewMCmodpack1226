@@ -38,15 +38,24 @@ public final class UnderworldTravel {
         return !state.blocksMotion() && state.getFluidState().isEmpty();
     }
 
-    /** A 5x5 floor with five free blocks above it, as the source builds for a new landing. */
+    /**
+     * A 5x5 floor with five free blocks above it, as the source builds for a new landing. Unlike the source it leaves
+     * blocks that hold something (chests, shulker boxes, furnaces): a second rift from the same altar lands on the same spot.
+     */
     public static void buildLanding(ServerLevel level, BlockPos at) {
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
-                level.setBlock(at.offset(dx, -1, dz), UnderworldBlocks.UNDERCOBBLE.get().defaultBlockState(), 2);
+                lay(level, at.offset(dx, -1, dz), UnderworldBlocks.UNDERCOBBLE.get().defaultBlockState());
                 for (int dy = 0; dy < 5; dy++) {
-                    level.setBlock(at.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), 2);
+                    lay(level, at.offset(dx, dy, dz), Blocks.AIR.defaultBlockState());
                 }
             }
+        }
+    }
+
+    private static void lay(ServerLevel level, BlockPos pos, BlockState state) {
+        if (level.getBlockEntity(pos) == null) {
+            level.setBlock(pos, state, 2);
         }
     }
 
