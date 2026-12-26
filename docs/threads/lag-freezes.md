@@ -14,21 +14,20 @@ Follow-up on the open points of `docs/threads/soak.md`.
    death and their chunks made in the background (`HardcoreSpawn.planAhead`). On normal terrain: 0.5 to 5 s freeze before;
    0 to 2 ms after, once the chunks were ready (1.7 to 4.6 s after death). A player who clicks Respawn sooner waits for the
    rest. Same random places as before. Test: `deathMakesTheNextSpawnChunksAhead`.
-4. **Diamond pile freeze** (ran). A throw searched for temples on the server thread, far past what was meant (128
-   structure regions, not 128 chunks). The owner picked 128 chunks (about 2,000 blocks). Cutting the range alone still
-   froze up to 1.6 s, because the game's search works out the ground height of every possible place before it looks at the
-   biome. `PileTargets` now looks at the biome first and tries the places nearest first. It finds the same temples, or a
-   nearer one (3 of 24 spots). Temples farther than 128 chunks are no longer found. 24 spots 9,000 blocks apart, normal
-   terrain, seed 1218, measured with a temporary test that is not kept:
+4. **Diamond and emerald pile freezes** (ran). A throw searched on the server thread. The diamond pile also searched far
+   past what was meant (128 structure regions, not 128 chunks); the owner picked 128 chunks (about 2,000 blocks), so
+   temples farther than that are no longer found. It finds the same temples, or a nearer one (3 of 24 spots). The emerald
+   pile keeps its range and found the same village as the game's own search at 200 of 200 places. Two causes, both fixed in
+   `PileTargets`: the game works out ground heights before it looks at the biome, and to confirm a find it builds the whole
+   structure, which for a village took about half a second. Now the biome is looked at first and a find is not built until
+   a player gets there. 24 spots 9,000 blocks apart, normal terrain, seed 1218, temporary test not kept:
 
-   | One throw | Median ms | Longest ms |
+   | One throw | Before, median / longest ms | After, median / longest ms |
    |---|---|---|
-   | Diamond pile before | 1,543 | 7,258 |
-   | Diamond pile after | 36 | 82 |
-   | Emerald pile (villages, unchanged) | 597 | 914 |
-   | Soul sand pile (fortress, unchanged) | 2 | 60 |
-3. **Unexplained freezes leave a trace** (ran). `diag/StallLogger`: a tick over 5 s writes where the server thread is to
-   the log. It caught the 5.5 s world setup tick of the stress test.
+   | Diamond pile (temples) | 1,543 / 7,258 | 26 / 48 |
+   | Emerald pile (villages) | 597 / 914 | 7 / 13 |
+
+   The soul sand pile (fortress) is unchanged: 2 ms median, 60 ms longest.
 
 ## Slowdown after the dragon fight: gone in this run (ran)
 
@@ -53,8 +52,6 @@ the health from before the hit, rounded up.
 
 - The 25 s tick of the first run is still unexplained. The silverfish runaway could cause such a tick (inferred); nothing
   shows that it did. The stall log will name the place if it happens again.
-- A thrown emerald pile freezes too, up to 0.9 s (table above). The same biome-first search should fix it without
-  shortening its range (inferred). Not changed. The soul sand pile does not freeze noticeably.
 - The mod's two costliest checks on the server thread are the brick aging check (about 8 % of samples) and the leaves
   collision check (about 4 %). Both sit on a game memory read, so the real cost is likely lower (inferred). Unchanged.
 - Not covered: a real client, a real player's fight.
