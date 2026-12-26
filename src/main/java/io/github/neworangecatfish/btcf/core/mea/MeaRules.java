@@ -131,9 +131,12 @@ public final class MeaRules {
         return roll4 == 0;
     }
 
-    /** A hit silverfish splits when it survives the hit; each half gets half the health rounded up. */
+    /**
+     * A hit silverfish splits when it survives the hit; each half gets half the health rounded up. Only when the halves
+     * come out weaker than the whole, or a hit that does no damage would double a one health silverfish for ever.
+     */
     public static boolean silverfishSplits(float amount, float health) {
-        return amount < health;
+        return amount < health && silverfishHalfHealth(health) < health;
     }
 
     public static float silverfishHalfHealth(float health) {

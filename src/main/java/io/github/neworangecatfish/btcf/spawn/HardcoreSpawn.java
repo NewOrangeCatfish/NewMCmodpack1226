@@ -8,9 +8,16 @@ import io.github.neworangecatfish.btcf.core.spawn.RespawnKind;
 import io.github.neworangecatfish.btcf.core.spawn.SpawnPick;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
 import io.github.neworangecatfish.btcf.player.BtcfPlayerData;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Deque;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
+import java.util.UUID;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
@@ -18,9 +25,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
@@ -159,19 +168,12 @@ public final class HardcoreSpawn {
             }
         }
 
-        // 3. a new random place in the ring around the world spawn
+        // 3. a new random place in the ring around the world spawn, the columns drawn ahead at death first
         BlockPos center = level.getSharedSpawnPos();
-        double progress = HardcoreSpawnMath.progressMultiplier(prog.netherReached, prog.witherSummoned, prog.endReached,
-                mode.getBool(DifficultyMode.SHOULD_HC_RADIUS_INCREASE));
-        boolean large = isLargeBiomes(level);
-        boolean largeCfg = BtcfConfig.increaseLargeBiomeHcs();
-        double rMin = HardcoreSpawnMath.innerRadius(progress, large, largeCfg);
-        double rMax = HardcoreSpawnMath.outerRadius(progress, large, largeCfg);
+        Deque<BlockPos> planned = level.dimension() == Level.OVERWORLD ? PLANNED.remove(p.getUUID()) : null;
+        Supplier<BlockPos> ring = ringColumns(level, prog, mode, rng);
         BlockPos found = SpawnPick.pick(HardcoreSpawnMath.ATTEMPTS,
-                () -> {
-                    double[] o = HardcoreSpawnMath.pointInRing(rMin, rMax, rng.nextDouble(), rng.nextDouble());
-                    return new BlockPos(center.getX() + (int) o[0], level.getSeaLevel(), center.getZ() + (int) o[1]);
-                },
+                () -> planned == null || planned.isEmpty() ? ring.get() : planned.poll(),
                 column -> isBlacklisted(roughBiome(level, column)),
                 column -> !roughBiome(level, column).is(BiomeTags.IS_OCEAN),
                 column -> {
@@ -196,6 +198,72 @@ public final class HardcoreSpawn {
         d.hasSpawn = false;
         p.sendSystemMessage(Component.translatable("message.death.newSpawn"));
         return Outcome.FALLBACK;
+    }
+
+    /** Random columns in the ring around the world spawn where a hardcore spawn may land. */
+    private static Supplier<BlockPos> ringColumns(ServerLevel level, WorldProgressData prog, DifficultyMode mode, Random rng) {
+        BlockPos center = level.getSharedSpawnPos();
+        double progress = HardcoreSpawnMath.progressMultiplier(prog.netherReached, prog.witherSummoned, prog.endReached,
+                mode.getBool(DifficultyMode.SHOULD_HC_RADIUS_INCREASE));
+        boolean large = isLargeBiomes(level);
+        boolean largeCfg = BtcfConfig.increaseLargeBiomeHcs();
+        double rMin = HardcoreSpawnMath.innerRadius(progress, large, largeCfg);
+        double rMax = HardcoreSpawnMath.outerRadius(progress, large, largeCfg);
+        return () -> {
+            double[] o = HardcoreSpawnMath.pointInRing(rMin, rMax, rng.nextDouble(), rng.nextDouble());
+            return new BlockPos(center.getX() + (int) o[0], level.getSeaLevel(), center.getZ() + (int) o[1]);
+        };
+    }
+
+    /** How many likely columns have their chunks made while the death screen is up. */
+    private static final int PREFETCH_COLUMNS = 3;
+    /** Keeps the prepared chunks for a minute. After that they are unloaded, but made and saved, so loading them is quick. */
+    private static final TicketType<ChunkPos> NEXT_SPAWN =
+            TicketType.create("btcf_next_spawn", Comparator.comparingLong(ChunkPos::toLong), 20 * 60);
+    /** Columns drawn at death, by player, waiting for the respawn. */
+    private static final Map<UUID, Deque<BlockPos>> PLANNED = new HashMap<>();
+
+    /**
+     * Draws the columns of the coming hardcore spawn now and has their chunks made in the background. Making chunks far
+     * away takes up to a few seconds, which froze the server when it was only done at the respawn.
+     */
+    private static void planAhead(ServerPlayer p, Random rng) {
+        MinecraftServer server = p.getServer();
+        BtcfPlayerData d = BtcfPlayerData.get(p);
+        PLANNED.remove(p.getUUID());
+        if (server == null || d == null || p.getRespawnPosition() != null) {
+            return;
+        }
+        DifficultyMode mode = DifficultyData.current(server);
+        if (!mode.getBool(DifficultyMode.SHOULD_PLAYERS_HARDCORE_SPAWN)
+                || softRespawnEnabled && HardcoreSpawnMath.isSoftRespawn(server.overworld().getGameTime(), d.lastAssignTime)
+                || io.github.neworangecatfish.btcf.endgame.beacon.BeaconEvents.hasWorkingBeacon(p)) {
+            return;
+        }
+        ServerLevel level = server.overworld();
+        Supplier<BlockPos> ring = ringColumns(level, WorldProgressData.get(server), mode, rng);
+        Deque<BlockPos> columns = new ArrayDeque<>();
+        for (int i = 0; i < HardcoreSpawnMath.ATTEMPTS && columns.size() < PREFETCH_COLUMNS; i++) {
+            BlockPos column = ring.get();
+            if (!isBlacklisted(roughBiome(level, column)) && !tooCloseToPrevious(d, level, column)) {
+                columns.add(column);
+                ChunkPos chunk = new ChunkPos(column);
+                // radius 1: the chunk and its neighbours, which the player touches right away
+                level.getChunkSource().addRegionTicket(NEXT_SPAWN, chunk, 1, chunk);
+            }
+        }
+        PLANNED.put(p.getUUID(), columns);
+    }
+
+    /** The columns drawn at this player's death that no respawn has used yet. */
+    public static List<BlockPos> plannedColumns(UUID player) {
+        Deque<BlockPos> columns = PLANNED.get(player);
+        return columns == null ? List.of() : List.copyOf(columns);
+    }
+
+    /** Forgets the columns drawn ahead (the server stopped). */
+    public static void clearPlanned() {
+        PLANNED.clear();
     }
 
     /** True when the player has an earlier spawn in this dimension and {@code pos} is within {@link #MIN_DISTANCE_FROM_PREVIOUS} of it. */
@@ -251,6 +319,7 @@ public final class HardcoreSpawn {
     public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent e) {
         if (e.getEntity() instanceof ServerPlayer p) {
             io.github.neworangecatfish.btcf.net.BtcfNetwork.sendRespawnKind(p, respawnKind(p));
+            planAhead(p, new Random());
         }
     }
 
