@@ -185,6 +185,15 @@ public final class PlayerRules {
         return light == 0;
     }
 
+    /** A portal gives the client a new player that knows no statuses, so they have to be sent again. */
+    @SubscribeEvent
+    public static void changedDimension(PlayerEvent.PlayerChangedDimensionEvent e) {
+        BtcfPlayerData d = BtcfPlayerData.get(e.getEntity());
+        if (d != null) {
+            d.sentFatSteps = -1;
+        }
+    }
+
     @SubscribeEvent
     public static void tick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END) {
