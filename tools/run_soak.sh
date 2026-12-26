@@ -3,6 +3,8 @@
 #   REAL_MODS=all tools/run_soak.sh <in-game days> [fresh]
 # "fresh" starts a new world: normal terrain, Nightmare Mode, M.E.A. and the elemental trial on. Without it the run goes on
 # with the world of the run before, which also tests saving and loading. The log is build/soak/segment-<n>.log.
+# BTCF_SOAK_DAYTIME=<ticks> continues at that day time (2387000 is just before the first Hell night).
+# A tick over 4 seconds prints where the server thread is ("stall:").
 set -uo pipefail
 DAYS=${1:?usage: tools/run_soak.sh <days> [fresh]}
 if [ "${2:-}" = fresh ]; then

@@ -1,4 +1,9 @@
 {
+ "entity.player.limp": {
+  "sounds": [
+   "minecraft:random/classic_hurt"
+  ]
+ },
  "misc.gloom.bite": {
   "sounds": [
    "minecraft:mob/phantom/bite1",

@@ -27,6 +27,10 @@ public class BtcfPlayerData implements INBTSerializable<CompoundTag> {
     public boolean hungerInitialized;
     /** Levels in {@link io.github.neworangecatfish.btcf.core.status.StatusCategory} order: gloom, hunger, health, fat. */
     public final int[] levels = new int[4];
+    /** Server side, not saved: the fat steps last sent for the hunger bar; -1 so a new or cloned player is always told. */
+    public int sentFatSteps = -1;
+    /** The same for the food points on that bar. */
+    public int sentBarFood = -1;
 
     // hardcore spawn bookkeeping
     public long lastAssignTime;

@@ -4,7 +4,7 @@ Branch `claude/project-thread-i8toym`, base `dev`. Sources: BTW CE 3.1.1 (CC BY 
 
 ## Result
 
-Beacons, the respawn beacon, the arcane vessel (Vessel of the Dragon), the infernal enchanter, arcane scrolls and the soul urn builds run on Forge 1.20.1 and are tested headless. (ran, after merging `dev` at `e665e40`) `./gradlew test`: 193 JUnit tests passed (9 new, `EndgameRulesTest`). `tools/run_gametests.sh`: all End Game GameTests pass (28 new, batch `endgame`, `EndgameGameTests`); the only failure was `skeletonwalkstoaspiderandmountsit` (mobs thread), which also fails on clean `dev` at `f7c7526` (ran: 1 required test failed there too, 4 of 4 runs here). Nothing here was run in a client: beam, screen, models and sounds need a playtest.
+Beacons, the respawn beacon, the arcane vessel (Vessel of the Dragon), the infernal enchanter, arcane scrolls and the soul urn builds run on Forge 1.20.1 and are tested headless. (ran, after merging `dev` at `b214f44`) `./gradlew test`: 193 JUnit tests passed (9 new, `EndgameRulesTest`). `tools/run_gametests.sh`: all End Game GameTests pass (28 new, batch `endgame`, `EndgameGameTests`); the only failure was `skeletonwalkstoaspiderandmountsit` (mobs thread), which also fails on clean `dev` at `ab0c3ff` (ran: 1 required test failed there too, 4 of 4 runs here). Nothing here was run in a client: beam, screen, models and sounds need a playtest.
 
 ## What was built
 

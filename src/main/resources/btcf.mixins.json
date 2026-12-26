@@ -89,6 +89,8 @@
     "EndCrystalMixin",
     "EnderDragonCrystalMixin",
     "LadderClimbMixin",
+    "StatusClimbMixin",
+    "PlayerStatusMixin",
     "NetherBedMixin",
     "NetherSleepMixin",
     "BlendedNoiseCancerMixin"
@@ -106,6 +108,7 @@
     "HumanoidModelFatMixin",
     "HumanoidArmorLayerFatMixin",
     "GuiHeartsMixin",
+    "ForgeGuiFoodMixin",
     "LightTextureMixin",
     "TitleScreenMixin",
     "AdvancementsScreenMixin",

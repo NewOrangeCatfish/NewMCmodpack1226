@@ -1,4 +1,4 @@
-# CLAUDE.md: NewMCmodpack1218
+# CLAUDE.md: NewMCmodpack1226
 
 Goal: re-make Better Than Wolves (BTW) natively for Minecraft 1.20.1 Forge as new code, so ordinary 1.20.1 mods run next to it. No compatibility bridge or shim. Fabric comes later (not now). Mod name Better Than Catfish, id `btcf`.
 
@@ -7,6 +7,7 @@ Goal: re-make Better Than Wolves (BTW) natively for Minecraft 1.20.1 Forge as ne
 2. Up to 8 threads run at once. Each writes its report to `docs/threads/<id>.md`. Only the docs thread edits `docs/STATE.md`, `README.md` and this file.
 
 ## Rules (owner's, not negotiable)
+- This repo is `NewOrangeCatfish/NewMCmodpack1226`. The older `NewMCmodpack1218-old` is a private backup: never push to it, and never push anything from a clone of it (that would bring removed files back).
 - Work only in this repo. Never read or touch any other repo or any folder outside it. Reading the BTW CE, Nightmare Mode and M.E.A. sources is fine (Ice and Fire CE too); writing to them is not.
 - The repo is public and stays public. Secrets, tokens, private notes, private chat, names, email addresses and personal details (location, user folder paths, device or player names) never go in it. The public GitHub name and the credits stay.
 - Git identity: never commit with a personal email address, and never write one into a file. The owner has GitHub's email privacy on and blocks pushes that expose it. Check `git config user.email` before the first commit; if it is a personal address, set it for this repo only: `git config user.email 294080427+NewOrangeCatfish@users.noreply.github.com` (a tool's own noreply address, such as `noreply@anthropic.com`, is fine).

@@ -7,6 +7,11 @@
 - Credit line to show in the mod's metadata, README and in-game credits: "Based on Better Than Wolves by FlowerChild and the BTW Community Edition team (CC BY 4.0)."
 - If any BTW code or asset is ever copied or translated closely, add the file path and a CC BY 4.0 notice to this file in the same pull request.
 
+## Mobs Enhancement Addon (M.E.A.)
+- By Pot_Tx, https://github.com/BTW-Community/Mobs-Enhancement-Addon. MIT as declared in its `fabric.mod.json`; no LICENSE file yet. (read)
+- Pot_Tx agreed on 2026-12-25 ([issue 17](https://github.com/BTW-Community/Mobs-Enhancement-Addon/issues/17)) to public sharing with credit and a link to [M.E.A.](https://github.com/BTW-Community/Mobs-Enhancement-Addon), and said a LICENSE file (MIT) is coming. A release still needs the owner to ask.
+- Our M.E.A. rules are new code. The MIT text is in `CREDITS.md`.
+
 ## Minecraft
 - Minecraft code, jars, textures and sounds belong to Mojang/Microsoft. None of it is stored in this repo (`work/` and all jars are gitignored). The Minecraft EULA is never accepted by automation.
 

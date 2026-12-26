@@ -41,6 +41,6 @@ JEI is compile-only: it is not on the dev runtime classpath because JEI 15.75 ne
 
 ## Licences you must check before you publish a pack
 
-- **M.E.A. permission is pending.** Its `fabric.mod.json` declares MIT, but there is no LICENSE file. The owner asked Pot_Tx (author) for permission (GitHub issue, 2026-12-25). No public release of the pack until they answer. (read: `CREDITS.md`)
+- **M.E.A. credit is required.** Its `fabric.mod.json` declares MIT, there is no LICENSE file yet. Pot_Tx agreed on 2026-12-25 ([issue 17](https://github.com/BTW-Community/Mobs-Enhancement-Addon/issues/17)) to public sharing with credit and a link to [M.E.A.](https://github.com/BTW-Community/Mobs-Enhancement-Addon), and said a LICENSE file (MIT) is coming. A release still needs the owner to ask. (read: `CREDITS.md`)
 - Our MIT choice for our own code was picked by the coordinator after the owner said "every permission"; the owner reviews. Forge's licence has not been checked for a release. (read: REVIEW decision list)
 - 129 reused texture files carry MIT notices from other mods; the full list is `docs/assets-register.tsv`. Some BTW CE textures may be edits of Mojang textures; not checked. (read: CREDITS.md)

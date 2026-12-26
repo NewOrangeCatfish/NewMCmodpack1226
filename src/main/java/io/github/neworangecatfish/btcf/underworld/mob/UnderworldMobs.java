@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.underworld.mob;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.item.BossTrophyItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -47,7 +48,7 @@ public final class UnderworldMobs {
             () -> EntityType.Builder.<AwakenedWither>of(AwakenedWither::new, MobCategory.MONSTER).sized(0.9F, 3.5F).fireImmune()
                     .clientTrackingRange(10).build("btcf:nm_awakened_wither"));
     public static final RegistryObject<Item> AWAKENED_STAR = ITEMS.register("nm_awakened_star",
-            () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON).fireResistant()) {
+            () -> new BossTrophyItem(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON).fireResistant()) {
                 @Override
                 public boolean isFoil(net.minecraft.world.item.ItemStack stack) {
                     return true;
