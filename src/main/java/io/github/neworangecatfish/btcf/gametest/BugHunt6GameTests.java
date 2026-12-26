@@ -8,16 +8,21 @@ import io.github.neworangecatfish.btcf.machine.MachineRegistry;
 import io.github.neworangecatfish.btcf.machine.block.PoweredEntityBlock;
 import io.github.neworangecatfish.btcf.machine.entity.MillstoneBlockEntity;
 import io.github.neworangecatfish.btcf.nightmare.NightmareItems;
+import io.github.neworangecatfish.btcf.player.BtcfPlayerData;
+import io.github.neworangecatfish.btcf.player.PlayerRules;
 import io.github.neworangecatfish.btcf.underworld.mob.UnderworldMobs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -73,6 +78,18 @@ public class BugHunt6GameTests {
         be.tickOnce(h.getLevel(), h.absolutePos(pos));
         h.assertTrue(be.progress() == 1 && be.fuel() == 999, "one tick of cooking, progress " + be.progress() + " fuel " + be.fuel());
         h.assertTrue(chunk.isUnsaved(), "cooking marks the chunk");
+        h.succeed();
+    }
+
+    /** Seen after a portal: no status words and no penalties on the client for up to ten seconds. */
+    @GameTest(template = "empty", batch = "bugHunt6Portal")
+    public static void statusesAreSentAgainAfterAPortal(GameTestHelper h) {
+        Player player = h.makeMockPlayer();
+        BtcfPlayerData data = BtcfPlayerData.get(player);
+        data.sentFatSteps = 7;
+        // called directly: other mods on the event bus expect a server player, which a mock is not
+        PlayerRules.changedDimension(new PlayerEvent.PlayerChangedDimensionEvent(player, Level.NETHER, Level.OVERWORLD));
+        h.assertTrue(data.sentFatSteps == -1, "the next tick sends them again");
         h.succeed();
     }
 }
