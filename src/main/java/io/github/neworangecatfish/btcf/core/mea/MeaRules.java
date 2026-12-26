@@ -132,11 +132,13 @@ public final class MeaRules {
     }
 
     /**
-     * A hit silverfish splits when it survives the hit; each half gets half the health rounded up. Only when the halves
-     * come out weaker than the whole, or a hit that does no damage would double a one health silverfish for ever.
+     * A hit silverfish splits when the hit is smaller than the health it has left afterwards (M.E.A. checks after the
+     * damage is taken); each half gets half of what is left, rounded up. Only when the halves come out weaker than the
+     * whole, or a hit that does no damage would double a one health silverfish for ever.
      */
     public static boolean silverfishSplits(float amount, float health) {
-        return amount < health && silverfishHalfHealth(health) < health;
+        float left = health - amount;
+        return amount < left && silverfishHalfHealth(left) < health;
     }
 
     public static float silverfishHalfHealth(float health) {

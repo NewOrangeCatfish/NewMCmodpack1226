@@ -208,10 +208,10 @@ public final class MeaEvents {
             return;
         }
         LivingEntity victim = e.getEntity();
-        if (victim instanceof Silverfish fish && e.getSource().getEntity() != null
+        if (victim instanceof Silverfish fish && e.getSource().getEntity() != null && !fish.isInvulnerableTo(e.getSource())
                 && MeaRules.silverfishSplits(e.getAmount(), fish.getHealth())) {
             e.setCanceled(true);
-            split(fish);
+            split(fish, fish.getHealth() - e.getAmount());
         } else if (victim instanceof Creeper creeper && e.getSource().is(DamageTypeTags.IS_EXPLOSION)) {
             e.setCanceled(true);
             creeper.ignite();
@@ -222,11 +222,11 @@ public final class MeaEvents {
         }
     }
 
-    static void split(Silverfish fish) {
+    static void split(Silverfish fish, float healthLeft) {
         if (fish.isRemoved()) {
             return; // already split by another hit of the same sweep or blast
         }
-        float hp = MeaRules.silverfishHalfHealth(fish.getHealth());
+        float hp = MeaRules.silverfishHalfHealth(healthLeft);
         double vx = fish.getDeltaMovement().z * (0.25 + fish.getRandom().nextDouble() * 0.5);
         double vz = -fish.getDeltaMovement().x * (0.25 + fish.getRandom().nextDouble() * 0.5);
         for (int i = 0; i < 2; i++) {

@@ -102,6 +102,12 @@ public class MeaGameTests {
                 helper.assertTrue(fish.size() <= 16, "at most 16 from one silverfish, found " + fish.size());
             }
             helper.assertTrue(fish.isEmpty(), "all dead in the end, " + fish.size() + " left");
+            // a hit bigger than what it leaves only hurts: 7 damage on 12 health
+            Silverfish hard = helper.spawnWithNoFreeWill(EntityType.SILVERFISH, POS.east());
+            hard.hurt(helper.getLevel().damageSources().mobAttack(attacker), 7.0F);
+            helper.assertTrue(!hard.isRemoved(), "a hard hit does not split it");
+            near(helper, 5.0, hard.getHealth(), "it takes the damage instead");
+            hard.discard();
             attacker.discard();
         } finally {
             MeaState.forceEnabled(null);
