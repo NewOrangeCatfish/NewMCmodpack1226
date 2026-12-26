@@ -86,7 +86,8 @@ public class MeaGameTests {
             Zombie attacker = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
             Silverfish first = helper.spawnWithNoFreeWill(EntityType.SILVERFISH, POS.east());
             net.minecraft.world.phys.AABB around = new net.minecraft.world.phys.AABB(helper.absolutePos(POS)).inflate(8);
-            first.hurt(helper.getLevel().damageSources().mobAttack(attacker), 1.0F);
+            // a hard hit splits it too, and takes nothing: the halves come from the 12 it had
+            first.hurt(helper.getLevel().damageSources().mobAttack(attacker), 7.0F);
             List<Silverfish> fish = helper.getLevel().getEntitiesOfClass(Silverfish.class, around);
             helper.assertTrue(fish.size() == 2, "two halves, found " + fish.size());
             for (Silverfish half : fish) {
@@ -102,12 +103,6 @@ public class MeaGameTests {
                 helper.assertTrue(fish.size() <= 16, "at most 16 from one silverfish, found " + fish.size());
             }
             helper.assertTrue(fish.isEmpty(), "all dead in the end, " + fish.size() + " left");
-            // a hit bigger than what it leaves only hurts: 7 damage on 12 health
-            Silverfish hard = helper.spawnWithNoFreeWill(EntityType.SILVERFISH, POS.east());
-            hard.hurt(helper.getLevel().damageSources().mobAttack(attacker), 7.0F);
-            helper.assertTrue(!hard.isRemoved(), "a hard hit does not split it");
-            near(helper, 5.0, hard.getHealth(), "it takes the damage instead");
-            hard.discard();
             attacker.discard();
         } finally {
             MeaState.forceEnabled(null);
