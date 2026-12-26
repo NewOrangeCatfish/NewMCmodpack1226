@@ -8,7 +8,9 @@ Follow-up on the open points of `docs/threads/soak.md`.
    their health before joining the world, and the join handler then set it back to full. So every hit that did less than
    12 damage doubled them for ever. In the stress test the Bloodwither's summoned Ender Dragon brushed one: freezes of up
    to 8 s, then `OutOfMemoryError`. Health is now set after the halves join, a silverfish with 1 health no longer splits,
-   and one already split is not split again by a second hit of the same sweep. One silverfish can now make 16 at most.
+   and one already split is not split again by a second hit of the same sweep. The split rule now matches M.E.A. 0.3.1
+   too (pick 2a, 2026-12-26): only a hit smaller than the health left after it splits, and the halves get half of what is
+   left, so silverfish are easier to kill than before. One silverfish can now make 8 at most.
    Test: `splitSilverfishDoNotMultiplyForEver`.
 2. **Respawn freeze** (ran). Choosing a random spawn made far chunks on the server thread. The columns are now drawn at
    death and their chunks made in the background (`HardcoreSpawn.planAhead`). On normal terrain: 0.5 to 5 s freeze before;
@@ -36,9 +38,7 @@ zombies fixed there.
   shows that it did. The stall log will name the place if it happens again.
 - A thrown diamond pile searches for temples on the server thread: 0.3 to 3.1 s (ran). Its search range is 128 structure
   regions, not the 128 chunks the code comment says. Making it 128 chunks would be quick but stop finding temples farther
-  than about 2000 blocks. Owner's call; unchanged.
-- M.E.A. 0.3.1 splits a silverfish only when the hit is smaller than the health left after it, and halves what is left. We
-  split on any survived hit and halve the health from before it, so ours is tougher. Owner's call; unchanged.
+  than about 2000 blocks. Left as it is (pick 1a, 2026-12-26).
 - The mod's two costliest checks on the server thread are the brick aging check (about 8 % of samples) and the leaves
   collision check (about 4 %). Both sit on a game memory read, so the real cost is likely lower (inferred). Unchanged.
 - Not covered: a real client, a real player's fight.
