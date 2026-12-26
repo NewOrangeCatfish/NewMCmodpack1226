@@ -2,8 +2,12 @@ package io.github.neworangecatfish.btcf.locator;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -16,6 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -45,7 +50,7 @@ public class PileTargets {
     /** Nearest village (the emerald pile). One entry, empty when nothing within range. */
     public List<BlockPos> villages(ServerLevel level, BlockPos origin) {
         Registry<Structure> reg = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        return nearest(level, origin, reg.getOrCreateTag(StructureTags.VILLAGE));
+        return firstInRings(level, origin, reg.getOrCreateTag(StructureTags.VILLAGE), RADIUS_CHUNKS).map(List::of).orElse(List.of());
     }
 
     /** Nearest desert temple, jungle temple and witch hut, each on its own (the diamond pile). */
@@ -84,7 +89,7 @@ public class PileTargets {
      * at first, and the places are tried nearest first.
      */
     private static Optional<BlockPos> nearestWithin(ServerLevel level, BlockPos origin, Holder<Structure> structure, int chunks) {
-        record Place(ChunkPos chunk, BlockPos at, double distanceSqr) {}
+        record Place(RandomSpreadStructurePlacement spread, ChunkPos chunk, BlockPos at, double distanceSqr) {}
         double reachSqr = chunks * 16.0 * (chunks * 16.0);
         List<Place> places = new ArrayList<>();
         for (var placement : level.getChunkSource().getGeneratorState().getPlacementsForStructure(structure)) {
@@ -100,16 +105,74 @@ public class PileTargets {
                     double dz = at.getZ() - origin.getZ();
                     double distanceSqr = dx * dx + dz * dz;
                     if (distanceSqr <= reachSqr && biomeFits(level, structure.value(), chunk)) {
-                        places.add(new Place(chunk, at, distanceSqr));
+                        places.add(new Place(spread, chunk, at, distanceSqr));
                     }
                 }
             }
         }
         places.sort(Comparator.comparingDouble(Place::distanceSqr));
         for (Place place : places) {
-            if (standsIn(level, structure.value(), place.chunk())) return Optional.of(place.at());
+            if (standsIn(level, structure.value(), place.spread(), place.chunk())) return Optional.of(place.at());
         }
         return Optional.empty();
+    }
+
+    /**
+     * The village the game's own search gives, found without freezing: ring by ring outwards, the first one met in a ring.
+     * The game is only asked about a place when the biomes around it fit. A village starts a few blocks off the chunk's
+     * corner, so the look covers a wider patch than for a temple.
+     */
+    private static Optional<BlockPos> firstInRings(ServerLevel level, BlockPos origin, HolderSet<Structure> set, int rings) {
+        Map<RandomSpreadStructurePlacement, List<Structure>> placements = new LinkedHashMap<>();
+        for (Holder<Structure> holder : set) {
+            for (var placement : level.getChunkSource().getGeneratorState().getPlacementsForStructure(holder)) {
+                if (placement instanceof RandomSpreadStructurePlacement spread) {
+                    placements.computeIfAbsent(spread, k -> new ArrayList<>()).add(holder.value());
+                }
+            }
+        }
+        if (placements.isEmpty()) return Optional.empty();
+        for (int ring = 0; ring <= rings; ring++) {
+            BlockPos best = null;
+            for (var entry : placements.entrySet()) {
+                BlockPos at = firstInRing(level, origin, entry.getKey(), entry.getValue(), ring);
+                if (at != null && (best == null || origin.distSqr(at) < origin.distSqr(best))) best = at;
+            }
+            if (best != null) return Optional.of(best);
+        }
+        return Optional.empty();
+    }
+
+    /** The first place on the edge of one ring of regions that has one of the structures, in the game's order. */
+    private static BlockPos firstInRing(ServerLevel level, BlockPos origin, RandomSpreadStructurePlacement spread,
+            List<Structure> structures, int ring) {
+        int spacing = spread.spacing();
+        for (int i = -ring; i <= ring; i++) {
+            for (int j = -ring; j <= ring; j += Math.abs(i) == ring ? 1 : 2 * ring) {
+                ChunkPos chunk = spread.getPotentialStructureChunk(level.getSeed(),
+                        (origin.getX() >> 4) + spacing * i, (origin.getZ() >> 4) + spacing * j);
+                Set<Holder<Biome>> near = biomesAround(level, chunk);
+                for (Structure structure : structures) {
+                    if (near.stream().anyMatch(structure.biomes()::contains) && standsIn(level, structure, spread, chunk)) {
+                        return spread.getLocatePos(chunk);
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    private static Set<Holder<Biome>> biomesAround(ServerLevel level, ChunkPos chunk) {
+        Set<Holder<Biome>> biomes = new HashSet<>();
+        for (int dx = -16; dx <= 16; dx += 8) {
+            for (int dz = -16; dz <= 16; dz += 8) {
+                for (int y : new int[] {64, 96, 128}) {
+                    biomes.add(level.getUncachedNoiseBiome(QuartPos.fromBlock(chunk.getMinBlockX() + dx),
+                            QuartPos.fromBlock(y), QuartPos.fromBlock(chunk.getMinBlockZ() + dz)));
+                }
+            }
+        }
+        return biomes;
     }
 
     /** A cheap first look: is one of the structure's biomes up this column? The game's own check still decides. */
@@ -123,13 +186,14 @@ public class PileTargets {
         return false;
     }
 
-    /** The game's own answer for one chunk, as its structure search gets it. */
-    private static boolean standsIn(ServerLevel level, Structure structure, ChunkPos chunk) {
-        StructureCheckResult check = level.structureManager().checkStructurePresence(chunk, structure, false);
-        if (check != StructureCheckResult.CHUNK_LOAD_NEEDED) return check == StructureCheckResult.START_PRESENT;
-        ChunkAccess access = level.getChunk(chunk.x, chunk.z, ChunkStatus.STRUCTURE_STARTS);
-        StructureStart start = level.structureManager().getStartForStructure(SectionPos.bottomOf(access), structure, access);
-        return start != null && start.isValid();
+    /**
+     * The game's own answer for one chunk, without making the chunk. "Load needed" means the placement, ground and biome
+     * are right; the game's search then builds the whole structure, which for a village froze the server for half a
+     * second, and a pile only needs the place.
+     */
+    private static boolean standsIn(ServerLevel level, Structure structure, RandomSpreadStructurePlacement spread, ChunkPos chunk) {
+        return spread.isStructureChunk(level.getChunkSource().getGeneratorState(), chunk.x, chunk.z)
+                && level.structureManager().checkStructurePresence(chunk, structure, false) != StructureCheckResult.START_NOT_PRESENT;
     }
 
     private static List<BlockPos> nearest(ServerLevel level, BlockPos origin, HolderSet<Structure> set) {
