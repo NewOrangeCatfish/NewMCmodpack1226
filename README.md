@@ -2,17 +2,18 @@
 
 Better Than Wolves, re-made natively for **Minecraft 1.20.1 Forge** as new code, so ordinary 1.20.1 mods run next to it. No compatibility bridge or shim. Fabric comes later.
 
-Status: M1 to M7 are ported, with Nightmare Mode and M.E.A. rules. On `dev` (2026-12-25): 628 JUnit tests and 1272 headless GameTests pass, and a real client starts with the built jar. The owner played two early test builds; most of what came after has not been played by a person. See `docs/STATE.md` for the current state and `docs/FEATURES.md` for the plan.
+Status: M1 to M7 are ported, with Nightmare Mode and M.E.A. rules. On `dev` (2026-12-27): 634 JUnit tests and 1292 headless GameTests pass, and a real client starts with the built jar. The owner played two early test builds; most of what came after has not been played by a person. See `docs/STATE.md` for the current state and `docs/FEATURES.md` for the plan.
 
 ## What works now
 
 | Area | State |
 | --- | --- |
-| Skeleton, build, CI | Forge 1.20.1-47.4.29. GitHub Actions runs the checks, the build, the GameTests and a client start on `dev` |
+| Skeleton, build, CI | Forge 1.20.1-47.4.29. GitHub Actions runs the checks, both mods' builds and tests, and a client start on `dev` |
 | BTW systems (M1 to M7) | Player rules, blocks and items, recipes, power, machines, cooking, mobs and villagers, worldgen, End game, extras and client polish. Feature audit: 1930 done, 47 need eyes on a screen, 408 ported differently, 62 skipped (`docs/GAPS.md`) |
-| Nightmare Mode and M.E.A. | 113 rules done, 15 waiting for a playtest, 1 partial, 1 skipped (`docs/features/nightmare.tsv`), plus Nightmare's unreleased Underworld. Switches under `nightmare.*` and `mea.*` |
+| Nightmare Mode and M.E.A. | 113 rules done, 15 waiting for a playtest, 1 partial, 1 skipped (`docs/features/nightmare.tsv`), plus Nightmare's unreleased Underworld. Switches under `nightmare.*` and `mea.*`. Up to 100 hostile mobs, 130 on a Blood Moon or solar eclipse |
 | Mod pack parts | Optional Tinkers' Construct, Create, Mekanism (with Generators) and Ice and Fire CE integration, loaded together in headless tests (`docs/MODPACK_TECH_TREE.md`); never bundled |
 | Achievements | 150 BTW achievements in 5 tabs as 1.20.1 advancements, 109 Nightmare advancements |
+| Optimization mod | OAT (`oat/`, [README](oat/README.md)): a separate mod with a switch per fix for server tick, memory, start time and drawing. Frame rate is not measured yet (numbers in `docs/STATE.md`) |
 | Config | The 14 BTW options (general, client, server) as Forge config files, plus our own switches |
 | Server pack | `tools/build_server_pack.sh` builds a zip with install and start scripts (not tested on a running server, which needs the EULA) |
 
@@ -28,9 +29,11 @@ Needs JDK 17 plus a JDK 8 (ForgeGradle) and, for ForgeGradle 7, a JDK 25; `tools
 JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 PATH=/usr/lib/jvm/java-17-openjdk-amd64/bin:$PATH ./gradlew build --no-daemon
 tools/run_gametests.sh        # headless GameTests, fails if 0 tests ran, needs no EULA
 tools/build_server_pack.sh    # server pack in build/server-pack/
+./gradlew -p oat build        # the optimization mod, oat/build/libs/oat-<version>.jar
+oat/tools/test.sh             # its JUnit and GameTests
 ```
 
-The built jar is `build/libs/btcf-<version>.jar`. Jars are never committed.
+The built jar is `build/libs/btcf-<version>.jar`. OAT does not need btcf, and the playtest zip script does not include it yet. Jars are never committed.
 
 ## Config files
 
@@ -38,6 +41,7 @@ The built jar is `build/libs/btcf-<version>.jar`. Jars are never committed.
 | --- | --- |
 | `config/btcf-common.toml` | `general.*`: hardcore buoy, End text, gear box drain, ghast spawns, large-biome hardcore spawn, snow rework |
 | `config/btcf-client.toml` | `client.*`: hardcore hearts in survival, nausea strength |
+| `config/oat.properties`, `config/oat-drawing.toml` | OAT's switches (see `oat/README.md`) |
 | `<world>/serverconfig/btcf-server.toml` | `server.*`: hardcore names, initial spawn, spawn together, players per spawn location, local chat and range; `nightmare.*`: Nightmare Mode switch (`enabled`, `bloodmare`), see `docs/guide/04-nightmare-mode.md`; `mea.*`: Mobs Enhancement Addon; `endfight.*`: the Ice and Fire trial before the Ender Dragon; `btw-mining`: slow hand digging |
 
 ## Generated and extracted data

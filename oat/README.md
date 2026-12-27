@@ -1,7 +1,8 @@
 # OAT: Optimizing All Things
 
-A second mod in this repository, for Minecraft 1.20.1 Forge. It makes the game run lighter and changes nothing about how it
-plays. It has its own build and does not need btcf. New code written from ideas; no code copied from other mods.
+A second mod in this repository, for Minecraft 1.20.1 Forge. It makes the game run lighter and, with one exception, changes
+nothing about how it plays. The exception is `world.spawnrange`: mobs spawn within 6 chunks of a player instead of 8, so a mob
+farm watched from more than 96 blocks away stops working. It has its own build and does not need btcf. New code written from ideas; no code copied from other mods.
 
 ## For players
 
