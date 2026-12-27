@@ -104,7 +104,7 @@ Not tested: a real PC, frame rate, a dedicated server (needs the EULA), several 
 - "Fix respawning at world spawn": the two respawn points of `docs/threads/soak.md` (respawns landing at world spawn in the test world, and the respawn freeze).
 
 **Before the next playtest zip**
-- `tools/modpack/build_modpack_zip.sh` does not put OAT in the pack (read). Add it if OAT is to be tested.
+- `tools/modpack/build_modpack_zip.sh` now puts OAT in the pack next to btcf, and the installer replaces both on an update. (ran) The script, the installer under PowerShell 7 on Linux (Forge's own install step skipped) and a client start to the title screen with the installed mods; no zip was handed out. Not run on Windows.
 - The real-PC checks in `docs/PLAYTEST_CHECKS.md`, including the F3 screenshot, wait until the owner is at the PC.
 
 **Waiting on the owner (default in brackets)**
