@@ -81,7 +81,7 @@ Everything else that was `needs-playtest` in docs/features/*.tsv now has a headl
 - nm125 Hell event: the night of every 100th day from hardmode on clears rain, announces itself, and lets zombified piglins spawn in the overworld at speed 0.22 to 0.32: On the night of day 100 the sky and messages announce Hell.
 - nm126 Faux Villager: Meet a Faux Villager: it should pass for a villager until it gets angry.
 
-## Only a real PC can tell (OAT and speed)
+## Only a real PC can tell (OAT, speed and respawning)
 
 The cloud machine has no graphics card, so none of this is measured. The playtest pack installs OAT next to btcf. Switches
 are lines in `config/oat.properties`; restart the game after a change.
@@ -100,3 +100,6 @@ are lines in `config/oat.properties`; restart the game after a change.
 6. **Mobs.** A normal night feels full (up to 100 around you) and a Blood Moon fuller (up to 130). Does it lag? Mobs far
    away behave normally.
 7. **Start time and memory.** Compare the time to the title screen and the memory on F3 with and without OAT's jar.
+8. **Respawn wait.** Die and click Respawn at once. You may stay on the death screen for a few seconds; the game must not
+   freeze, and you then appear in a new random place. Die a few times: the places differ. If you can, also try it with a
+   second player.

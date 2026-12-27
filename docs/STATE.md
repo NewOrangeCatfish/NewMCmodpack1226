@@ -1,6 +1,6 @@
 # STATE
 
-Current state only. Last updated 2026-12-27 (after PR 30 of this repo). History lives in `docs/STATE_LOG.md`. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
+Current state only. Last updated 2026-12-27 (after PR 34 of this repo). History lives in `docs/STATE_LOG.md`. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
 
 ## What this is
 
@@ -36,14 +36,16 @@ The repository also holds **OAT** (Optimizing All Things, `oat/`), a separate op
 - Advancements: 150 BTW achievements in 5 tabs, 109 Nightmare advancements (`btcf_nightmare`), tech tree tab entries.
 - Not played by a person since the owner's test of 2026-12-20. Feel, sounds, multiplayer, Windows installer, frame rate and most looks are unchecked (unknown).
 
-## New since 2026-12-25 (PRs 1 to 30, all on `dev`, in no playtest zip)
+## New since 2026-12-25 (PRs 1 to 34, all on `dev`, in no playtest zip)
 
 - **Mob limit (PR 26).** Nightmare: 100 hostile mobs, 130 while a Blood Moon or a solar eclipse is on. It no longer rises by world stage. Without Nightmare: 90. Monsters now really can stand on glass, leaves and slabs and in bright places during those two events.
 - **Freezes and crashes** (`docs/threads/lag-freezes.md`): the silverfish split no longer multiplies without end (it crashed the server); diamond and emerald piles no longer freeze the game (temples are searched to about 2,000 blocks); random respawn chunks are made in the background.
 - **Play fixes** (`docs/threads/bug-hunt-4.md`, `fat-hunger-bar.md`): boss drops survive blasts, mill stone and brick oven keep their progress, statuses stay after a portal, the hunger bar shows body fat in BTW's finer steps, and the fat levels limit swimming and climbing.
 - **btcf's own slow spots** made cheaper with the same behaviour (`docs/threads/slow-spots.md`).
+- **Respawns** (PR 34, `docs/threads/respawn.md`): a click on Respawn before the new place is ready now waits on the death screen (20 seconds at most) instead of freezing the game; superflat worlds no longer always respawn at the world spawn. The world spawn respawns of the long stress test were the test's own stand-in players.
 - **Guide book:** a "Mobs and farms" tab.
 - **Mekanism multiblocks** are all tested in GameTests (`docs/threads/bug-hunt-5.md`).
+- **Playtest pack:** it now holds OAT next to btcf (PR 32).
 - **OAT**, below.
 
 ## OAT: our optimization mod
@@ -64,8 +66,11 @@ Measured on a 4-core cloud machine with no graphics card, full pack, Nightmare o
 | Drawing | `drawing.textures`, `rebuild`, `frames`, `options`, `itemquads`, `itemsort` | frame rate **not measured**. In a Create test base, 29 to 44% fewer samples writing items and 55 to 75% fewer sorting them |
 | Hiding | `hiding.entities`, `blockentities`, `machines`, `dragons`, `watch` | software graphics only: a frame with 300 things behind a wall 45 → 30 ms; pictures on and off are identical |
 | Create items | `create.vaultsearch` | only filtered funnels and chutes searching big storage: their tick time about a third less; the whole tick unchanged |
+| Create machines | `create.behaviours` | in a factory test base, machine (block entity) ticking about 10% shorter (0.80 of 8.29 ms); the whole tick not clearly different |
 | Mekanism | `mekanism.sleepwalls` | tick in a Mekanism test base 23 to 24% shorter |
 | Tinkers | none | nothing built: 16 working smelteries cost about 0.7 ms a tick |
+
+The same work also made btcf's own machines cheaper, with no switch: the sorted recipe list is kept and an empty machine does not search (about 8% less new memory per tick in that scene; `docs/threads/oat-create-machines.md`).
 
 **Spawn circle.** `world.spawnrange` spawns non-persistent mobs within 6 chunks of a player, not 8; they vanish at 96 blocks, not 128. The owner keeps the full mob limit (100, or 130) in the smaller circle, so about twice as many monsters are near the player. **That used up most of the speed gain:**
 
@@ -99,10 +104,6 @@ Not tested: a real PC, frame rate, a dedicated server (needs the EULA), several 
 
 ## Open
 
-**Being worked on when this was written**
-- "Speed up Create's machines": its OAT fix for Create's machine tick is not on `dev` yet.
-- "Fix respawning at world spawn": the two respawn points of `docs/threads/soak.md` (respawns landing at world spawn in the test world, and the respawn freeze).
-
 **Before the next playtest zip**
 - `tools/modpack/build_modpack_zip.sh` now puts OAT in the pack next to btcf, and the installer replaces both on an update. (ran) The script, the installer under PowerShell 7 on Linux (Forge's own install step skipped) and a client start to the title screen with the installed mods; no zip was handed out. Not run on Windows.
 - The real-PC checks in `docs/PLAYTEST_CHECKS.md`, including the F3 screenshot, wait until the owner is at the PC.
@@ -115,6 +116,7 @@ Not tested: a real PC, frame rate, a dedicated server (needs the EULA), several 
 - nm116: only the squid head-crab view lock is missing.
 - Underworld titanium and tungsten gear (the source cannot make it either), its advancements and fear meter; the honey ball; the gaps in `docs/threads/obtainable.md`; BTW's hunger bar twitch after effort.
 - Optimization ideas looked at and not built: a path-finding cache (not worth it in an open scene; walled bases and farms unmeasured) and saving chunks off the server thread (21% of server samples while flying, risky for saves). The rest showed too little (`docs/threads/oat-combined.md`).
+- The respawn wait is not checked with several players or on a player's own machine. A player who spawns next to other players (before the Nether) is not held.
 - One 25 s tick in the first long test is unexplained (`docs/threads/soak.md`). The End slowdown after the dragons did not come back in a shorter 3.5 day run (32 to 34 ms a tick).
 
 ## Toolchain (verified in the cloud workspace)
