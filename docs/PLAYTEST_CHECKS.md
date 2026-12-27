@@ -36,13 +36,13 @@ are lines in `config/oat.properties`; restart the game after a change.
    night, one flying, one in your base.
 3. **Items on belts and depots.** Stand still in front of full belts and compare frame rate with
    `drawing.itemquads=false` and `drawing.itemsort=false`, then both `true`.
-4. **Drawing.** Water, lava, fire and portals still move, also after flying far and back. Nothing pops in late. The mouse
-   feels the same with `drawing.frames` on and off.
-5. **Hiding.** Walk around walls: no mob, chest or machine appears late or stays missing (`/oathiding` shows how many are
-   skipped). A Create base, a Tinkers smeltery and a Mekanism multiblock look complete.
-6. **Mobs.** A normal night feels full (up to 100 around you) and a Blood Moon fuller (up to 130). Does it lag? Mobs far
+4. **Drawing and hiding.** Run and fly through your base: nothing pops in late. The mouse feels the same with
+   `drawing.frames` on and off. (The cloud client already checked that water, lava, fire and portals keep moving after
+   flying far away and back, and that hiding changes no picture behind walls or around Create, Tinkers and Mekanism
+   machines.)
+5. **Mobs.** A normal night feels full (up to 100 around you) and a Blood Moon fuller (up to 130). Does it lag? Mobs far
    away behave normally.
-7. **Start time and memory.** Compare the time to the title screen and the memory on F3 with and without OAT's jar.
-8. **Respawn wait.** Die and click Respawn at once. You may stay on the death screen for a few seconds; the game must not
+6. **Start time and memory.** Compare the time to the title screen and the memory on F3 with and without OAT's jar.
+7. **Respawn wait.** Die and click Respawn at once. You may stay on the death screen for a few seconds; the game must not
    freeze, and you then appear in a new random place. Die a few times: the places differ. If you can, also try it with a
    second player.
