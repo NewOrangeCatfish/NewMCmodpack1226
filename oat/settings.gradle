@@ -1,0 +1,2 @@
+// OAT (Optimizing All Things) is a mod of its own: its own build, started with `./gradlew -p oat build` from the repository root.
+rootProject.name = 'oat'

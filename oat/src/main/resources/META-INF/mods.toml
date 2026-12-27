@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="oat"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="OrangeCatfish"
+displayTest="IGNORE_ALL_VERSION"
+description='''Makes modded Minecraft 1.20.1 run lighter. Every part and fix has its own switch in config/oat.properties, and a fix turns itself off when another mod already does that job. F8 shows a performance meter.'''
+
+[[dependencies.oat]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.oat]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"

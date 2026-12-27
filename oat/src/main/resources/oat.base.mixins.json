@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.neworangecatfish.oat.mixin",
+  "plugin": "io.github.neworangecatfish.oat.base.OatMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "oat.refmap.json",
+  "mixins": [],
+  "client": [
+    "base.meter.LevelRendererMeterMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
