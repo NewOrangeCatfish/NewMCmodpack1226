@@ -137,7 +137,7 @@
    "level_up": false,
    "mode": "villager_buys",
    "input": {
-    "item": "minecraft:ink_sac",
+    "item": "minecraft:bone_meal",
     "min": 16,
     "max": 24
    },
@@ -857,5 +857,317 @@
     "enchantment": "minecraft:looting"
    }
   }
- ]
+ ],
+ "nightmare_trades": [
+  {
+   "id": "nm_sell_grass",
+   "level": 1,
+   "weight": 0.3,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_sells",
+   "input": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "minecraft:grass_block",
+    "min": 2,
+    "max": 4
+   }
+  },
+  {
+   "id": "nm_convert_grass_seeds",
+   "level": 1,
+   "weight": 0.3,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "minecraft:grass",
+    "min": 1,
+    "max": 2
+   },
+   "input2": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "btcf:hemp_seeds",
+    "min": 2,
+    "max": 6
+   }
+  },
+  {
+   "id": "nm_buy_millstone",
+   "level": 2,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": true,
+   "mode": "villager_buys",
+   "input": {
+    "item": "btcf:millstone",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 2,
+    "max": 2
+   }
+  },
+  {
+   "id": "nm_buy_shears",
+   "level": 2,
+   "weight": 0.4,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "minecraft:shears",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_buy_red_mushrooms",
+   "level": 3,
+   "weight": 1.2,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "minecraft:red_mushroom",
+    "min": 1,
+    "max": 3
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_buy_water_bucket",
+   "level": 3,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "minecraft:water_bucket",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_buy_chowder",
+   "level": 4,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "btcf:chowder",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_scroll_efficiency",
+   "level": 5,
+   "weight": 1.0,
+   "mandatory": true,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "minecraft:paper",
+    "min": 1,
+    "max": 1
+   },
+   "input2": {
+    "item": "btcf:nm_blood_orb",
+    "min": 4,
+    "max": 8
+   },
+   "output": {
+    "item": "btcf:arcane_scroll",
+    "min": 1,
+    "max": 1,
+    "enchantment": "minecraft:efficiency"
+   }
+  }
+ ],
+ "nightmare_removed": [
+  "buy_millstone",
+  "sell_looting_scroll",
+  "buy_brown_mushrooms"
+ ],
+ "nightmare_counts": {
+  "buy_loose_dirt": {
+   "input": [
+    6,
+    12
+   ]
+  },
+  "buy_logs_variant_oak": {
+   "input": [
+    6,
+    8
+   ]
+  },
+  "buy_logs_variant_spruce": {
+   "input": [
+    4,
+    8
+   ]
+  },
+  "buy_logs_variant_birch": {
+   "input": [
+    6,
+    8
+   ]
+  },
+  "buy_logs_variant_jungle": {
+   "input": [
+    2,
+    4
+   ]
+  },
+  "buy_brown_wool": {
+   "input": [
+    1,
+    2
+   ],
+   "output": [
+    2,
+    3
+   ]
+  },
+  "buy_bone_meal": {
+   "input": [
+    3,
+    6
+   ]
+  },
+  "buy_iron_hoe": {
+   "output": [
+    1,
+    2
+   ]
+  },
+  "buy_sugar": {
+   "input": [
+    3,
+    6
+   ]
+  },
+  "buy_cocoa_beans": {
+   "input": [
+    2,
+    4
+   ]
+  },
+  "buy_hemp_seeds": {
+   "input": [
+    2,
+    4
+   ]
+  },
+  "buy_eggs": {
+   "input": [
+    1,
+    3
+   ]
+  },
+  "buy_glass_panes": {
+   "input": [
+    8,
+    8
+   ]
+  },
+  "buy_milk_bucket": {
+   "input": [
+    1,
+    1
+   ]
+  },
+  "sell_wheat": {
+   "output": [
+    4,
+    8
+   ]
+  },
+  "sell_sugar_cane_roots": {
+   "input": [
+    1,
+    1
+   ],
+   "output": [
+    2,
+    3
+   ]
+  },
+  "buy_melons": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_pumpkins": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_shears": {
+   "output": [
+    2,
+    3
+   ]
+  },
+  "buy_flint_and_steel": {
+   "output": [
+    1,
+    2
+   ]
+  },
+  "buy_light_block": {
+   "input": [
+    1,
+    1
+   ]
+  },
+  "buy_stump_remover": {
+   "input": [
+    1,
+    1
+   ]
+  }
+ }
 }

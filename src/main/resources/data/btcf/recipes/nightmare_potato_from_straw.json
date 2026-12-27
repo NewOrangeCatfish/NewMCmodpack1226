@@ -1,0 +1,15 @@
+{
+ "type": "btcf:cauldron",
+ "order": 200,
+ "inputs": [
+  {
+   "item": "btcf:straw",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:potato"
+  }
+ ]
+}

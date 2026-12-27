@@ -1,0 +1,29 @@
+{
+ "type": "btcf:cauldron",
+ "order": 95,
+ "inputs": [
+  {
+   "item": "minecraft:mycelium"
+  },
+  {
+   "item": "btcf:brown_mushroom"
+  },
+  {
+   "item": "btcf:red_mushroom"
+  },
+  {
+   "item": "btcf:soul_urn"
+  },
+  {
+   "item": "btcf:dung"
+  },
+  {
+   "item": "minecraft:nether_wart"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:nether_groth_spores"
+  }
+ ]
+}

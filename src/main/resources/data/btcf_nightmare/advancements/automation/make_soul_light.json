@@ -1,0 +1,36 @@
+{
+  "parent": "btcf_nightmare:automation/enter_underworld",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_soul_torch"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.automation.make_soul_light.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.automation.make_soul_light.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_soul_torch"
+        ],
+        "requires": [
+          "btcf_nightmare:automation/enter_underworld"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

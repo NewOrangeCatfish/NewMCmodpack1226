@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "###",
+  "#P#",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:wicker_pane"
+  },
+  "P": {
+   "tag": "minecraft:planks"
+  }
+ },
+ "result": {
+  "item": "btcf:hamper"
+ }
+}

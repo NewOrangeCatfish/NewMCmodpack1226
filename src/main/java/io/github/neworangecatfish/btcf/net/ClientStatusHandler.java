@@ -30,6 +30,17 @@ final class ClientStatusHandler {
         io.github.neworangecatfish.btcf.nightmare.client.HellClient.setOn(msg.nightmare() && msg.hell());
     }
 
+    static void applyCue(BtcfNetwork.ClientCue msg) {
+        switch (msg.kind()) {
+            case BtcfNetwork.ClientCue.FEAR_FLOOR -> io.github.neworangecatfish.btcf.client.ClientFear.floor(msg.a());
+            case BtcfNetwork.ClientCue.FEAR_ADD -> io.github.neworangecatfish.btcf.client.ClientFear.add(msg.a(), msg.b());
+            case BtcfNetwork.ClientCue.BLINK -> io.github.neworangecatfish.btcf.client.ClientFear.blink();
+            case BtcfNetwork.ClientCue.EFFORT -> io.github.neworangecatfish.btcf.client.HungerBarHud.effort();
+            default -> {
+            }
+        }
+    }
+
     static void applyTime(BtcfNetwork.TimeSync msg) {
         io.github.neworangecatfish.btcf.time.client.MasterOfTimeClient.apply(msg.rate(), msg.frozen());
     }

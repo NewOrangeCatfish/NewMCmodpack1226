@@ -1,0 +1,14 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 16,
+ "inputs": [
+  {
+   "item": "btcf:redstone_clutch"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:gold_nugget"
+  }
+ ]
+}

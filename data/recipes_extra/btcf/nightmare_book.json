@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "###",
+  "XXX"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:nightmare_book_leather"
+  },
+  "X": {
+   "item": "minecraft:paper"
+  }
+ },
+ "result": {
+  "item": "minecraft:book"
+ }
+}

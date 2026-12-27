@@ -1,0 +1,36 @@
+{
+  "parent": "btcf:automation/killed_wither",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_portal_core"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.automation.build_portal_core.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.automation.build_portal_core.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_portal_core"
+        ],
+        "requires": [
+          "btcf:automation/killed_wither"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

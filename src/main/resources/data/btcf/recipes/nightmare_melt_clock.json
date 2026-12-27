@@ -1,0 +1,15 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 9,
+ "inputs": [
+  {
+   "item": "minecraft:clock"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:gold_nugget",
+   "count": 2
+  }
+ ]
+}

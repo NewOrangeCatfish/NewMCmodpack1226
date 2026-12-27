@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.underworld;
 
+import io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -83,6 +84,9 @@ public final class SanityItems {
                 }
                 UnderworldSanity.setLevel(player, level + 1);
                 UnderworldSanity.restore(player, UnderworldSanity.PER_LEVEL);
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+                    BtcfAdvancementApi.fire(sp, level == 0 ? "nm_verdant_heart" : "nm_mycelial_heart");
+                }
                 world.playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8F, 0.8F + level * 0.2F);
             }
             return super.finishUsingItem(stack, world, eater);

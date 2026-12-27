@@ -11,6 +11,7 @@ nightmare btcf:blight_roots_level_2
 nightmare btcf:blight_roots_level_3
 nightmare btcf:brown_mushroom_cap
 nightmare btcf:chopping_block_dirty
+nightmare btcf:diamond_pile
 nightmare btcf:falling_netherrack
 nightmare btcf:farmland
 nightmare btcf:fertilized_farmland
@@ -39,6 +40,7 @@ nightmare btcf:infested_stone_brick
 nightmare btcf:infested_white_cobble
 nightmare btcf:infested_white_stone
 nightmare btcf:infested_white_stone_brick
+nightmare btcf:loom
 nightmare btcf:loose_sparse_grass
 nightmare btcf:loose_sparse_grass_slab
 nightmare btcf:millstone
@@ -86,6 +88,9 @@ nightmare btcf:water_wheel
 nightmare btcf:weeds
 nightmare btcf:windmill
 nightmare btcf:wood_cinders
+nightmare btcf:wool_chest
+nightmare btcf:wool_helmet
+nightmare btcf:wool_leggings
 nightmare create:andesite_encased_cogwheel
 nightmare create:andesite_encased_large_cogwheel
 nightmare create:andesite_encased_shaft

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "###",
+  "#X#",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:nm_blood_orb"
+  },
+  "X": {
+   "item": "btcf:raw_cheval"
+  }
+ },
+ "result": {
+  "item": "btcf:raw_mystery_meat"
+ }
+}

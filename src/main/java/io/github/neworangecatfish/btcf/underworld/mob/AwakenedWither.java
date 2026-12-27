@@ -1,5 +1,7 @@
 package io.github.neworangecatfish.btcf.underworld.mob;
 
+import io.github.neworangecatfish.btcf.core.nightmare.FearRules;
+import io.github.neworangecatfish.btcf.net.BtcfNetwork;
 import io.github.neworangecatfish.btcf.mixin.WitherBossAccessor;
 import io.github.neworangecatfish.btcf.mob.BtcfMobs;
 import io.github.neworangecatfish.btcf.underworld.UnderworldBlocks;
@@ -33,6 +35,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.WitherSkull;
 import net.minecraft.world.level.Level;
@@ -366,6 +369,9 @@ public class AwakenedWither extends WitherBoss {
                     p.sendSystemMessage(Component.translatable("bosses.btcf.awakened_wither.drain").withStyle(ChatFormatting.DARK_RED));
                 }
             }
+        }
+        if (tickCount % 6 == 0 && prey instanceof ServerPlayer hunted) {
+            BtcfNetwork.sendCue(hunted, BtcfNetwork.ClientCue.FEAR_FLOOR, FearRules.AWAKENED_WITHER, 0);
         }
         float aimed = getYRot();
         sees = hasLineOfSight(prey);
