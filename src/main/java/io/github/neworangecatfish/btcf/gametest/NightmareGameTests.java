@@ -107,15 +107,24 @@ public class NightmareGameTests {
     }
 
     @GameTest(template = "empty", batch = "nightmareMain")
-    public static void monsterCapFollowsTheStage(GameTestHelper helper) {
+    public static void monsterCapFollowsTheEvents(GameTestHelper helper) {
         int before = MobCategory.MONSTER.getMaxInstancesPerChunk();
         try {
-            helper.assertTrue(NightmareEvents.applyCap(NightmareStage.POST_WITHER), "cap field found");
-            helper.assertTrue(MobCategory.MONSTER.getMaxInstancesPerChunk() == 120, "post-wither cap 120, was " + MobCategory.MONSTER.getMaxInstancesPerChunk());
-            NightmareEvents.applyCap(NightmareStage.HARDMODE);
-            helper.assertTrue(MobCategory.MONSTER.getMaxInstancesPerChunk() == 110, "hardmode cap 110");
+            NightmareState.force(NightmareStage.POST_DRAGON, false, false);
+            helper.assertTrue(NightmareEvents.applyCap(), "cap field found");
+            helper.assertTrue(MobCategory.MONSTER.getMaxInstancesPerChunk() == 100, "no event: cap 100, was " + MobCategory.MONSTER.getMaxInstancesPerChunk());
+            NightmareState.force(NightmareStage.HARDMODE, true, false);
+            NightmareEvents.applyCap();
+            helper.assertTrue(MobCategory.MONSTER.getMaxInstancesPerChunk() == 130, "Blood Moon: cap 130");
+            NightmareState.force(NightmareStage.POST_DRAGON, false, true);
+            NightmareEvents.applyCap();
+            helper.assertTrue(MobCategory.MONSTER.getMaxInstancesPerChunk() == 130, "eclipse: cap 130");
+            NightmareState.force(NightmareStage.POST_DRAGON, false, false);
+            NightmareEvents.applyCap();
+            helper.assertTrue(MobCategory.MONSTER.getMaxInstancesPerChunk() == 100, "after the event: cap 100 again");
             helper.succeed();
         } finally {
+            NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
             io.github.neworangecatfish.btcf.worldgen.SpawnCaps.setMax(MobCategory.MONSTER, MobCategory.MONSTER.getMaxInstancesPerChunk(), before);
         }
     }

@@ -15,11 +15,11 @@ class NightmareCoreTest {
     }
 
     @Test
-    void mobCapPerStage() {
-        assertEquals(100, NightmareRules.mobCap(NightmareStage.PRE_HARDMODE));
-        assertEquals(110, NightmareRules.mobCap(NightmareStage.HARDMODE));
-        assertEquals(120, NightmareRules.mobCap(NightmareStage.POST_WITHER));
-        assertEquals(130, NightmareRules.mobCap(NightmareStage.POST_DRAGON));
+    void mobCapRisesOnlyInTheEvents() {
+        assertEquals(100, NightmareRules.mobCap(false, false));
+        assertEquals(130, NightmareRules.mobCap(true, false));
+        assertEquals(130, NightmareRules.mobCap(false, true));
+        assertEquals(130, NightmareRules.mobCap(true, true));
     }
 
     @Test

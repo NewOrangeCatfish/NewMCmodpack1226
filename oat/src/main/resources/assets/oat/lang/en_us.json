@@ -1,6 +1,4 @@
 {
   "key.categories.oat": "OAT",
-  "gamerule.oatAgonyMode": "Agony Mode",
-  "gamerule.oatAgonyMode.description": "OAT: keep the full mob limit in the smaller spawn circle. Far more mobs near you.",
   "key.oat.meter": "Performance meter (Shift: record one minute)"
 }

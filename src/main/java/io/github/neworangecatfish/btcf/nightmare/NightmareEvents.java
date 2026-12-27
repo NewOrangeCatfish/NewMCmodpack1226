@@ -39,7 +39,7 @@ import net.minecraftforge.fml.common.Mod;
 
 /**
  * Nightmare Mode wiring (config {@code nightmare.enabled}, default off): night start, stage and Blood Moon refresh,
- * mob cap by stage, stage-scaled stats for new mobs, dragon kill as a world milestone.
+ * mob cap, stage-scaled stats for new mobs, dragon kill as a world milestone.
  * Ideas and numbers from Nightmare Mode by elmi2305 (MIT), written new for 1.20.1.
  */
 @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID)
@@ -65,7 +65,7 @@ public final class NightmareEvents {
             graceActive = true;
         }
         NightmareState.refresh(server);
-        applyCap(NightmareState.stage());
+        applyCap();
         setGoldenAppleStack(MobScaling.GOLDEN_APPLE_STACK);
         applyStackSizes(NightmareState.stage() == NightmareStage.POST_DRAGON);
     }
@@ -397,8 +397,8 @@ public final class NightmareEvents {
     }
 
     /**
-     * The mob cap and the stack sizes follow the Nightmare switch and the stage, also when the switch is turned while the
-     * server runs. Public for the GameTests.
+     * The mob cap (Nightmare switch and events) and the stack sizes (switch and stage) are kept up to date, also when the
+     * switch is turned while the server runs. Public for the GameTests.
      */
     public static void keepWorldRules(MinecraftServer server) {
         if (!NightmareState.enabled()) {
@@ -412,8 +412,9 @@ public final class NightmareEvents {
             return;
         }
         // No remembered stacks means Nightmare has only just been switched on: apply even without a new stage.
-        if (NightmareState.refresh(server) || ORIGINAL_STACKS.isEmpty()) {
-            applyCap(NightmareState.stage());
+        boolean newStage = NightmareState.refresh(server);
+        applyCap(); // a Blood Moon or an eclipse starts and ends without a new stage
+        if (newStage || ORIGINAL_STACKS.isEmpty()) {
             setGoldenAppleStack(MobScaling.GOLDEN_APPLE_STACK);
             applyStackSizes(NightmareState.stage() == NightmareStage.POST_DRAGON);
         }
@@ -525,8 +526,8 @@ public final class NightmareEvents {
         io.github.neworangecatfish.btcf.worldgen_gate.DragonGate.markDefeated();
     }
 
-    public static boolean applyCap(NightmareStage stage) {
-        return applyCapValue(NightmareRules.mobCap(stage));
+    public static boolean applyCap() {
+        return applyCapValue(NightmareRules.mobCap(NightmareState.bloodMoon(), NightmareState.eclipse()));
     }
 
     private static boolean applyCapValue(int wanted) {
