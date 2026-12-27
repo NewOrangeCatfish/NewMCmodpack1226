@@ -19,7 +19,10 @@
     "drawing.rebuild.LevelRendererRebuildMixin",
     "drawing.rebuild.ChunkRenderDispatcherMixin",
     "drawing.options.LevelRendererOptionsMixin",
-    "drawing.options.ParticleEngineMixin"
+    "drawing.options.ParticleEngineMixin",
+    "drawing.itemquads.BufferBuilderMixin",
+    "drawing.itemquads.ItemRendererMixin",
+    "drawing.itemsort.BufferBuilderSortMixin"
   ],
   "injectors": {
     "defaultRequire": 1
