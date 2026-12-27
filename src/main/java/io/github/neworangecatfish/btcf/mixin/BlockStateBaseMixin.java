@@ -71,12 +71,7 @@ public abstract class BlockStateBaseMixin {
         }
     }
 
-    /** BTW: stone bricks age under water and lava (see {@link BrickAging}), so they need random ticks. */
-    @Inject(method = "isRandomlyTicking", at = @At("HEAD"), cancellable = true)
-    private void btcf$bricksTick(CallbackInfoReturnable<Boolean> cir) {
-        if (BrickAging.ages(((BlockBehaviour.BlockStateBase) (Object) this).getBlock())) cir.setReturnValue(true);
-    }
-
+    /** BTW: stone bricks age under water and lava (see {@link BrickAging}, which also makes them take random ticks). */
     @Inject(method = "randomTick", at = @At("HEAD"))
     private void btcf$brickAging(ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
         // This hook runs on every random tick of every block, so ask this state first and read the world only for a brick.

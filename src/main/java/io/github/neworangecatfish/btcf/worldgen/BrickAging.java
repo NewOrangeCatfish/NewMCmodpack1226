@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.worldgen;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.mixin.RandomTickingAccessor;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -12,13 +13,17 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * BTW: a stone brick with nothing solid under it ages under a liquid, on a random tick with 1 chance in 15: mossy under
  * water, cracked under lava (CE 3.1.1, the stone brick and white stone brick blocks' random tick). It is the only source
- * of the mossy and cracked strata and white stone bricks. See BlockStateBaseMixin, which makes these blocks tick.
+ * of the mossy and cracked strata and white stone bricks. BlockStateBaseMixin runs the ageing on their random ticks.
  */
+@Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class BrickAging {
     private BrickAging() {}
 
@@ -55,20 +60,22 @@ public final class BrickAging {
         return m;
     }
 
-    /** The bricks of {@link #map}, for the check that runs on every random tick pick. */
-    private static volatile Block[] bricks;
-
     public static boolean ages(Block block) {
-        Block[] known = bricks;
-        if (known == null) {
-            Map<Block, Block[]> m = map();
-            if (map == null) return m.containsKey(block); // not every block is registered yet
-            bricks = known = m.keySet().toArray(new Block[0]);
-        }
-        for (Block brick : known) {
-            if (brick == block) return true;
-        }
-        return false;
+        return map().containsKey(block);
+    }
+
+    /**
+     * Makes the bricks take random ticks by setting the block's own flag, once, after registration. Vanilla asks "does this
+     * block tick?" for every random pick in every chunk, so nothing of ours is patched into that question.
+     */
+    @SubscribeEvent
+    public static void onCommonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            for (Block brick : map().keySet()) {
+                ((RandomTickingAccessor) brick).btcf$setRandomlyTicking(true);
+                brick.getStateDefinition().getPossibleStates().forEach(BlockState::initCache);
+            }
+        });
     }
 
     /** What the brick at {@code pos} turns into now, or null if nothing above or below calls for it. */
