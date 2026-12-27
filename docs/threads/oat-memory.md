@@ -50,8 +50,25 @@ memory part off, 526 MB with it on, and the block variant comparison below still
   property changes, collision and side shapes, solid sides, model faces and particle texture are identical. 38 variants
   whose model cannot be asked without extra data failed the same way in both. The check is
   `-Doat.memory.dump=<file>` (`memory/BlockDump.java`).
-- Not tested: a real PC, frame rate, a dedicated server (needs the EULA), a resource reload (F3+T), joining a server,
+- Not tested: a real PC, frame rate, a dedicated server (needs the EULA), joining a server,
   and the mods that switch a fix off (FerriteCore, Canary, Radium, Hydrogen).
+
+## Reloading resources (F3+T)
+
+(ran) Production client, full pack, three reloads in a row, started by `-Doat.memory.reload=3` (`memory/ReloadCheck.java`,
+which calls what F3+T calls). Memory after a full clean-up, before the first reload and after the third:
+
+| | memory part off | memory part on |
+|---|---|---|
+| Title screen | 891 MB, 891 MB | 549 MB, 550 MB |
+| In a world | 1349 MB, 1351 MB | 1000 MB, 1003 MB |
+
+- Nothing grows from reload to reload.
+- After each reload, all 121,513 block variants are identical with the part on and off. (72 Create table cloth lines differ
+  between the first load and a reload, the same way with the part off.)
+- In a world with a row of walls, panes, bars, fences and cables in front of the player, the screenshots after each reload
+  are pixel for pixel the same as before it (below the sky), and on and off match apart from moving clouds.
+- Not tried: a real key press (the check calls the same method), a resource pack change, joining a server.
 
 ## Risks (inferred)
 
