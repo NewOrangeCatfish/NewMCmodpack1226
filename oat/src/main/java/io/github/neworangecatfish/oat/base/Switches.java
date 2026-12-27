@@ -2,6 +2,10 @@ package io.github.neworangecatfish.oat.base;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -61,6 +65,20 @@ public final class Switches {
             all.put(part, fixes);
         }
         return all;
+    }
+
+    /**
+     * Adds lines at the end of the user's config file, on a line of their own. A file edited by hand may not end with a line
+     * break; without one the added text would become part of the last value, and a "false" there would no longer read as off.
+     */
+    public static void append(Path file, String text) throws IOException {
+        boolean open = false;
+        if (Files.exists(file)) {
+            byte[] now = Files.readAllBytes(file);
+            open = now.length > 0 && now[now.length - 1] != '\n';
+        }
+        Files.createDirectories(file.getParent());
+        Files.writeString(file, open ? "\n" + text : text, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
     }
 
     public boolean declared(String key) {

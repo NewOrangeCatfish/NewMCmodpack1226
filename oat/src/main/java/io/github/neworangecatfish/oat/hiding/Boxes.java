@@ -38,6 +38,7 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.EnderChestBlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
+import net.minecraft.world.level.block.piston.PistonMovingBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.extensions.IForgeBlockEntity;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -213,6 +214,10 @@ public final class Boxes {
         if (be instanceof SkullBlockEntity) {
             // a dragon head sticks far out of its block
             return cube.inflate(0.85);
+        }
+        if (be instanceof PistonMovingBlockEntity) {
+            // the block being pushed is drawn up to a whole block away from here
+            return cube.inflate(1.25);
         }
         if (be instanceof BannerBlockEntity) {
             return cube.inflate(0.5).expandTowards(0, 1, 0).expandTowards(0, -1, 0);

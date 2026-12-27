@@ -1,15 +1,17 @@
 package io.github.neworangecatfish.oat.world;
 
 import io.github.neworangecatfish.oat.base.OatSwitches;
+import io.github.neworangecatfish.oat.base.Switches;
+import io.github.neworangecatfish.oat.mixin.world.spawnrange.MobCategoryAccessor;
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
 import java.util.Properties;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraftforge.fml.loading.FMLPaths;
 import org.apache.logging.log4j.LogManager;
@@ -51,13 +53,18 @@ public final class SpawnRange {
             if (p.containsKey(key)) {
                 return SpawnCircle.parse(p.getProperty(key));
             }
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, "# Chunks around a player in which mobs appear: 4 to 8. Minecraft uses 8.\n" + key + "=" + SpawnCircle.DEFAULT + "\n",
-                    StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+            Switches.append(file, "# Chunks around a player in which mobs appear: 4 to 8. Minecraft uses 8.\n" + key + "=" + SpawnCircle.DEFAULT + "\n");
         } catch (IOException | IllegalArgumentException e) {
             LogManager.getLogger("oat").warn("Could not read {} from {}: {}", key, file, e.toString());
         }
         return SpawnCircle.DEFAULT;
+    }
+
+    /** The limit in force for this category, scaled to the circle. Animals that stay for good keep theirs. */
+    public static int cap(MobCategory category) {
+        int limit = category.getMaxInstancesPerChunk();
+        return category.isPersistent() ? limit
+                : SpawnCircle.cap(limit, chunks(), ((MobCategoryAccessor) (Object) category).oat$vanillaDespawnDistance());
     }
 
     /** Whether any player who counts for spawning is within the circle around this chunk. */

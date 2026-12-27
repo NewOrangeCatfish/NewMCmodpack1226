@@ -226,21 +226,54 @@ public class OatMobsGameTests {
         }
     }
 
+    /** The same counting, as a search for someone. */
+    private static final class CountingSearch extends NearestAttackableTargetGoal<Pig> {
+        int asked;
+        int ran;
+        boolean wants;
+
+        CountingSearch(Mob mob) {
+            super(mob, Pig.class, false);
+        }
+
+        @Override
+        public boolean canUse() {
+            asked++;
+            return wants;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            ran++;
+        }
+    }
+
     @GameTest(template = "empty", batch = "oat_mobs_c")
-    public static void aPausedSelectorStartsNothingButKeepsRunning(GameTestHelper h) {
+    public static void aPausedSelectorStartsNoSearchButAsksEverythingElse(GameTestHelper h) {
         GoalSelector selector = new GoalSelector(h.getLevel().getProfilerSupplier());
-        Counting goal = new Counting();
-        selector.addGoal(1, goal);
-        ((SearchPause) selector).oat$pause(SearchPause.ALL);
+        Mob zombie = still(h, EntityType.ZOMBIE, 0.5, UP, 1.5);
+        CountingSearch search = new CountingSearch(zombie);
+        // a goal that times itself by being asked, as a phantom's look for players does
+        Counting other = new Counting();
+        selector.addGoal(1, search);
+        selector.addGoal(2, other);
+        ((SearchPause) selector).oat$pause(true);
         selector.tick();
-        h.assertTrue(goal.asked.get() == 0, "a paused selector asked its goal");
-        ((SearchPause) selector).oat$pause(SearchPause.AVOID);
-        goal.wants = true;
+        h.assertTrue(search.asked == 0, "a paused selector asked its search");
+        h.assertTrue(other.asked.get() == 1, "a goal that is not a search was not asked");
+        ((SearchPause) selector).oat$pause(false);
+        search.wants = true;
         selector.tick();
-        h.assertTrue(goal.asked.get() == 1 && goal.ran.get() == 1, "only running away waits, asked " + goal.asked + " ran " + goal.ran);
-        ((SearchPause) selector).oat$pause(SearchPause.ALL);
+        h.assertTrue(search.asked == 1 && search.ran == 1, "the search did not start, asked " + search.asked + " ran " + search.ran);
+        ((SearchPause) selector).oat$pause(true);
         selector.tick();
-        h.assertTrue(goal.ran.get() == 2, "a running goal stopped running");
+        h.assertTrue(search.ran == 2, "a running search stopped running");
+        zombie.discard();
         h.succeed();
     }
 
@@ -253,7 +286,7 @@ public class OatMobsGameTests {
         AtomicInteger open = new AtomicInteger();
         for (int tick = 50; tick < 90; tick++) {
             h.runAfterDelay(tick, () -> {
-                if (((SearchPause) pig.targetSelector).oat$paused() == SearchPause.ALL) {
+                if (((SearchPause) pig.targetSelector).oat$paused()) {
                     paused.incrementAndGet();
                 } else {
                     open.incrementAndGet();
