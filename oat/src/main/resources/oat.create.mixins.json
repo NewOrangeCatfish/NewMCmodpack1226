@@ -5,7 +5,10 @@
   "plugin": "io.github.neworangecatfish.oat.base.OatMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "oat.refmap.json",
-  "mixins": ["create.vaultsearch.ItemHelperMixin"],
+  "mixins": [
+    "create.behaviours.SmartBlockEntityMixin",
+    "create.vaultsearch.ItemHelperMixin"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1

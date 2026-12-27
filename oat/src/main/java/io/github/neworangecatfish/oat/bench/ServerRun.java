@@ -10,6 +10,7 @@ import java.util.Locale;
 
 import io.github.neworangecatfish.oat.base.OatSwitches;
 import io.github.neworangecatfish.oat.base.Samples;
+import io.github.neworangecatfish.oat.meter.BlockEntityTime;
 import io.github.neworangecatfish.oat.meter.ServerMeter;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,6 +39,7 @@ final class ServerRun {
     private long start;
     private long startBytes;
     private long bytes;
+    private long blockEntityNanos;
     private long measureStartMs;
     private long[] garbage;
 
@@ -80,11 +82,13 @@ final class ServerRun {
                 if (tick == warmup) {
                     System.gc();
                     garbage = ServerMeter.garbage();
+                    BlockEntityTime.take();
                     measureStartMs = System.currentTimeMillis();
                     LOG.info("bench: measuring {} ticks", measure);
                 } else if (tick > warmup) {
                     ticks.add(took);
                     bytes += made;
+                    blockEntityNanos += BlockEntityTime.take();
                     if (tick == warmup + measure) {
                         report(server);
                         done = true;
@@ -113,6 +117,7 @@ final class ServerRun {
         out.add(number("mspt_p95", s.p95() / 1e6));
         out.add(number("mspt_p99", s.p99() / 1e6));
         out.add(number("mspt_max", s.max() / 1e6));
+        out.add(number("block_entity_ms", blockEntityNanos / 1e6 / Math.max(1, s.count())));
         out.add(number("alloc_kb_per_tick", bytes / 1024.0 / Math.max(1, s.count())));
         out.add("gc_count=" + (now[0] - garbage[0]));
         out.add("gc_ms=" + (now[1] - garbage[1]));

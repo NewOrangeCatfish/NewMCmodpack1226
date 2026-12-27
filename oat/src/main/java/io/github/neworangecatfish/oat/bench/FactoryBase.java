@@ -235,15 +235,15 @@ final class FactoryBase extends Scenario {
         }
     }
 
-    /** Four millstones in a row of cogwheels, emptied by hoppers. */
+    /** Four millstones in a row of cogwheels, emptied by chutes. */
     private void millstones(Module m, BlockPos o) {
         set(o.offset(0, 3, 0), "create:creative_motor[facing=down]");
         speed(o.offset(0, 3, 0), 64);
         set(o.offset(0, 2, 0), "create:cogwheel[axis=y]");
         for (int i = 0; i < 4; i++) {
             BlockPos mill = o.offset(1 + i * 2, 2, 0);
-            set(mill.below(), "minecraft:hopper[facing=south]");
-            sink(mill.below().south());
+            sink(mill.below(2));
+            set(mill.below(), "create:chute");
             set(mill, "create:millstone");
             set(mill.east(), "create:cogwheel[axis=y]");
             if (i < 3) {
@@ -257,7 +257,7 @@ final class FactoryBase extends Scenario {
         }
     }
 
-    /** Two crushing wheels turning against each other over a hopper. */
+    /** Two crushing wheels turning against each other over a chute. */
     private void crushing(Module m, BlockPos o) {
         set(o.offset(0, 3, -1), "create:creative_motor[facing=south]");
         set(o.offset(0, 3, 0), "create:crushing_wheel[axis=z]");
@@ -265,14 +265,14 @@ final class FactoryBase extends Scenario {
         set(o.offset(2, 3, 1), "create:creative_motor[facing=north]");
         set(o.offset(2, 3, 0), "create:crushing_wheel[axis=z]");
         speed(o.offset(2, 3, 1), -64);
-        set(o.offset(1, 1, 0), "minecraft:hopper[facing=south]");
-        sink(o.offset(1, 1, 1));
+        sink(o.offset(1, 0, 0));
+        set(o.offset(1, 1, 0), "create:chute");
         m.upkeep.add(tick -> {
             if (tick % 100 == 1) {
                 drop(o.offset(1, 4, 0), "minecraft:cobblestone", 8);
             }
         });
-        watch("crushing hopper", o.offset(1, 1, 0));
+        watch("crushing wheels", o.offset(1, 3, 0));
     }
 
     /** Two mechanical crafters, one above the other, making sticks. */
@@ -389,23 +389,15 @@ final class FactoryBase extends Scenario {
         }
     }
 
-    /** Vaults, chutes, funnels and hoppers moving items: the load that belongs to the thread about moving items. */
+    /** Chutes, funnels and a long belt moving items: the load that belongs to the thread about moving items. */
     private void itemLine(BlockPos o) {
         for (int i = 0; i < 3; i++) {
             BlockPos at = o.offset(i * 2, 0, 0);
             source(at.offset(0, 4, 0), "minecraft:cobblestone");
             set(at.offset(0, 3, 0), "create:chute");
             set(at.offset(0, 2, 0), "create:chute");
-            set(at.offset(0, 1, 0), "minecraft:hopper[facing=south]");
-            set(at.offset(0, 1, 1), "minecraft:hopper[facing=south]");
-            sink(at.offset(0, 1, 2));
-        }
-        // Six pairs of hoppers facing each other, each passing one item to and fro.
-        for (int i = 0; i < 6; i++) {
-            BlockPos a = o.offset(i, 1, 4);
-            set(a, "minecraft:hopper[facing=south]");
-            set(a.south(), "minecraft:hopper[facing=north]");
-            insert(a, "minecraft:dirt", 1);
+            set(at.offset(0, 1, 0), "create:chute");
+            sink(at);
         }
         // A long belt with a brass funnel pulling a stack out of a crate, ending at another crate.
         line(o.offset(0, 0, 7), 9, "minecraft:gravel");
@@ -467,7 +459,7 @@ final class FactoryBase extends Scenario {
         }
     }
 
-    /** Drills that mine cobblestone which the scene puts back, over hoppers. */
+    /** Drills that mine cobblestone which the scene puts back, over chutes. */
     private void drills(Module m, BlockPos o) {
         for (int i = 0; i < 6; i++) {
             BlockPos drill = o.offset(i, 2, 0);
@@ -475,8 +467,8 @@ final class FactoryBase extends Scenario {
             speed(drill.north(), 64);
             set(drill, "create:mechanical_drill[facing=south]");
             BlockPos ore = drill.south();
-            set(ore.below(), "minecraft:hopper[facing=south]");
-            sink(ore.below().south());
+            sink(ore.below(2));
+            set(ore.below(), "create:chute");
             set(ore, "minecraft:cobblestone");
             m.upkeep.add(tick -> {
                 if (tick % 60 == 1 && level.getBlockState(ore).isAir()) {

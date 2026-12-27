@@ -40,6 +40,7 @@ day in every run. The world is not drawn, so frame rate is not measured here: on
 | Number | Meaning |
 |---|---|
 | `mspt_avg`, `p95`, `p99` | milliseconds per server tick: average, and the slowest 5% and 1%. 50 is the limit |
+| `block_entity_ms` | of that, the time spent ticking block entities (machines, hoppers, furnaces) |
 | `alloc_kb_per_tick` | new memory the server thread uses per tick. Steadier than time on a busy machine |
 | `gc_count`, `gc_ms` | memory clean-ups during the measured ticks |
 | `heap_mb` | memory in use after a full clean-up, at the end (server and client together) |
@@ -83,7 +84,7 @@ Rules for every fix:
 | drawing | animate only visible textures, chunk rebuild time limit, frame limit ahead, weather and sky switches, faster item writing and sorting | texture animation, chunk rebuild timing, particles, options, item quad writing, see-through quad order |
 | hiding | skip mobs, chests and machines behind walls (also Create, Mekanism, Tinkers) | where entities and block entities are drawn |
 | startup | faster resource lookup and loading | resource pack loading |
-| create | Create's machines and moving items | Create's block entities and behaviours, block entity ticking |
+| create | machines tick only the behaviours that do something, cheaper item search in vaults | Create's block entities and behaviours |
 | mekanism | wall, glass and filler blocks of formed multiblocks sleep until something changes | Mekanism's multiblock and machine block entities, the chunk's ticker list |
 
 The meter (`base.meter`) already times `LevelRenderer.setupRender`, `compileChunks`, `renderChunkLayer` and `renderEntity` at
