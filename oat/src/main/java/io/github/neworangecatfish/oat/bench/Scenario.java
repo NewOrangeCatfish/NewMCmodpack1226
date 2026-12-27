@@ -42,6 +42,8 @@ abstract class Scenario {
         GameRules rules = level.getGameRules();
         rules.getRule(GameRules.RULE_DAYLIGHT).set(false, server);
         rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, server);
+        // No explosion or hungry mob may change the scene: it would no longer be the same load from run to run.
+        rules.getRule(GameRules.RULE_MOBGRIEFING).set(false, server);
         rules.getRule(GameRules.RULE_KEEPINVENTORY).set(true, server);
         rules.getRule(GameRules.RULE_DO_IMMEDIATE_RESPAWN).set(true, server);
         level.setDayTime(NIGHT);
@@ -134,7 +136,6 @@ abstract class Scenario {
             super.setUp(server, player);
             ServerLevel level = server.overworld();
             level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
-            level.getGameRules().getRule(GameRules.RULE_MOBGRIEFING).set(false, server);
             int y = surface(level, 0, 0);
             for (int i = -24; i <= 24; i++) {
                 for (int up = 0; up < 3; up++) {

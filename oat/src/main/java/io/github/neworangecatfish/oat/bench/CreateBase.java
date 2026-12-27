@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.apache.logging.log4j.LogManager;
 
 /**
  * A machine heavy base: 36 copies of one block of Create machines (belt, fan, presses, mixer, turning platform) plus
@@ -30,6 +31,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 final class CreateBase extends Scenario {
     private static final int SIDE = 6;
     private static final int SPACING = 14;
+    private final List<BlockPos> modules = new ArrayList<>();
+    private final java.util.Map<BlockPos, String> built = new java.util.LinkedHashMap<>();
     private int y;
 
     @Override
@@ -53,7 +56,9 @@ final class CreateBase extends Scenario {
         y = surface(level, 0, 0);
         for (int i = 0; i < SIDE; i++) {
             for (int j = 0; j < SIDE; j++) {
-                module(server, player, new BlockPos((i - SIDE / 2) * SPACING + 2, y, (j - SIDE / 2) * SPACING + 2));
+                BlockPos origin = new BlockPos((i - SIDE / 2) * SPACING + 2, y, (j - SIDE / 2) * SPACING + 2);
+                modules.add(origin);
+                module(server, player, origin);
             }
         }
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -139,6 +144,34 @@ final class CreateBase extends Scenario {
                 + " {Item:{id:\"" + item + "\",Count:16b},Age:-32768}");
     }
 
+    /** Logs every block of the base that disappears, so that a broken machine can be traced. */
+    @Override
+    void tick(MinecraftServer server, ServerPlayer player, int tick) {
+        super.tick(server, player, tick);
+        ServerLevel level = server.overworld();
+        if (tick == 100) {
+            for (BlockPos o : modules) {
+                BlockPos.betweenClosed(o.offset(-1, 0, -1), o.offset(11, 4, 11)).forEach(p -> {
+                    if (!level.getBlockState(p).isAir()) {
+                        built.put(p.immutable(), String.valueOf(ForgeRegistries.BLOCKS.getKey(level.getBlockState(p).getBlock())));
+                    }
+                });
+            }
+        } else if (tick % 20 == 0 && !built.isEmpty()) {
+            built.entrySet().removeIf(e -> {
+                String now = String.valueOf(ForgeRegistries.BLOCKS.getKey(level.getBlockState(e.getKey()).getBlock()));
+                if (now.equals(e.getValue())) {
+                    return false;
+                }
+                BlockPos at = e.getKey();
+                LogManager.getLogger("oat").warn("bench: tick {}: {} at {} is now {}, below {}, entities near {}", tick, e.getValue(),
+                        at.toShortString(), now, level.getBlockState(at.below()), level.getEntities((Entity) null,
+                                new net.minecraft.world.phys.AABB(at).inflate(3)).stream().map(Entity::toString).limit(6).toList());
+                return true;
+            });
+        }
+    }
+
     @Override
     List<String> check(MinecraftServer server) {
         ServerLevel level = server.overworld();
@@ -180,8 +213,17 @@ final class CreateBase extends Scenario {
         }
         // A scene that only half works would give numbers that look good: fail instead.
         if (belts != SIDE * SIDE * 9 || contraptions != SIDE * SIDE) {
+            StringBuilder what = new StringBuilder();
+            for (BlockPos o : modules) {
+                if (!level.getBlockState(o.offset(4, 1, 0)).toString().contains("create:belt")) {
+                    what.append("; no belt at ").append(o.toShortString()).append(':');
+                    for (int x = -1; x <= 9; x++) {
+                        what.append(' ').append(ForgeRegistries.BLOCKS.getKey(level.getBlockState(o.offset(x, 1, 0)).getBlock()));
+                    }
+                }
+            }
             throw new IllegalStateException("the Create base did not come out right: " + belts + " belt parts, " + contraptions
-                    + " turning platforms");
+                    + " turning platforms" + what);
         }
         List<String> out = new ArrayList<>();
         out.add("create_belts=" + belts);
