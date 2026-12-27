@@ -35,7 +35,7 @@ Notes:
 | Rule | Value | Source |
 |---|---|---|
 | World stage | 0 pre-hardmode, 1 hardmode (Nether reached), 2 post-wither (Wither summoned or End reached), 3 post-dragon (dragon killed) | NM source (read) |
-| Hostile mob cap | 100, 110, 120, 130 by stage (BTW's normal cap is 90). The Nightmare guide says 105/115/130/140; the source says 100/110/120/130 and we followed the source | read |
+| Hostile mob cap | 100, and 130 while a Blood Moon or a solar eclipse is on (owner's choice; 90 without Nightmare). Nightmare Mode's own source raises it 100/110/120/130 with the world stage instead | owner decision 2026-12-27 |
 | Start time | tick 18000 on a new world | read |
 | Night window | ticks 12541 to 23459 | read |
 | Blood Moon | stage 1 or higher, in the overworld, at night, on a full moon, when the day count mod 16 is 9. With `bloodmare = true`, every night | read, ran for the clock |

@@ -21,6 +21,7 @@ import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -29,7 +30,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * Our own guide book screen: the vanilla book picture, a contents page and the pages of one {@link GuideBook}. Needs no other
  * mod (Tinkers' Mantle books are separate). Text is wrapped and cut into pages here, because the font width is only known on
- * the client; the cutting rules are in {@link GuidePaginator}. Not seen in a real client yet (needs a playtest).
+ * the client; the cutting rules are in {@link GuidePaginator}.
  */
 public final class GuideScreen extends Screen {
     private static final ResourceLocation BOOK = new ResourceLocation("textures/gui/book.png");
@@ -39,7 +40,9 @@ public final class GuideScreen extends Screen {
     private static final int TEXT_Y = 32;
     private static final int LINE_H = 9;
     private static final int LINES = 14;
-    private static final int ENTRY_H = 16;
+    /** Contents rows: a title on one line, or on two. Rows of one height for all would run off the page at nine chapters. */
+    private static final int ENTRY_H = 12;
+    private static final int ENTRY_TALL_H = 17;
 
     private final String bookId;
     private GuideBook book;
@@ -154,23 +157,39 @@ public final class GuideScreen extends Screen {
         return false;
     }
 
+    private List<FormattedCharSequence> entryTitle(int i) {
+        return font.split(Component.literal(book.chapters().get(i).title()), TEXT_W - 16);
+    }
+
+    private int entryHeight(int i) {
+        return entryTitle(i).size() > 1 ? ENTRY_TALL_H : ENTRY_H;
+    }
+
     private int entryTop(int i) {
-        return TEXT_Y + 14 + i * ENTRY_H;
+        int top = TEXT_Y + 14;
+        for (int before = 0; before < i; before++) {
+            top += entryHeight(before);
+        }
+        return top;
     }
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        // the buttons first: the page arrow sits on top of the lowest contents rows
+        if (super.mouseClicked(mx, my, button)) {
+            return true;
+        }
         if (page == 0 && button == 0) {
             int left = (width - PAGE_W) / 2;
             for (int i = 0; i < book.chapters().size(); i++) {
                 int top = entryTop(i);
-                if (mx >= left + TEXT_X && mx < left + TEXT_X + TEXT_W && my >= top && my < top + ENTRY_H - 1) {
+                if (mx >= left + TEXT_X && mx < left + TEXT_X + TEXT_W && my >= top && my < top + entryHeight(i)) {
                     goTo(chapterFirstPage.get(i));
                     return true;
                 }
             }
         }
-        return super.mouseClicked(mx, my, button);
+        return false;
     }
 
     @Override
@@ -184,22 +203,23 @@ public final class GuideScreen extends Screen {
             for (int i = 0; i < book.chapters().size(); i++) {
                 GuideBook.Chapter ch = book.chapters().get(i);
                 int top = entryTop(i);
-                boolean hover = mx >= x && mx < x + TEXT_W && my >= top && my < top + ENTRY_H - 1;
+                int height = entryHeight(i);
+                boolean hover = mx >= x && mx < x + TEXT_W && my >= top && my < top + height;
                 if (hover) {
-                    g.fill(x - 1, top - 1, x + TEXT_W, top + ENTRY_H - 2, 0x33000000);
+                    g.fill(x - 1, top - 1, x + TEXT_W, top + height - 1, 0x33000000);
                 }
                 Item item = ch.icon().isEmpty() ? Items.AIR : ForgeRegistries.ITEMS.getValue(new ResourceLocation(ch.icon()));
                 if (item != null && item != Items.AIR) {
                     g.pose().pushPose();
-                    g.pose().translate(x, top, 0);
-                    g.pose().scale(0.8F, 0.8F, 1F);
+                    g.pose().translate(x, top + (height - ENTRY_H) / 2, 0);
+                    g.pose().scale(0.7F, 0.7F, 1F);
                     g.renderItem(new ItemStack(item), 0, 0);
                     g.pose().popPose();
                 }
-                var lines = font.split(Component.literal(ch.title()), TEXT_W - 18);
-                int ty = top + (lines.size() > 1 ? 0 : 3);
+                var lines = entryTitle(i);
+                int ty = top + (lines.size() > 1 ? 0 : 2);
                 for (int l = 0; l < Math.min(2, lines.size()); l++) {
-                    g.drawString(font, lines.get(l), x + 16, ty + l * 8, hover ? 0x7A1F1F : 0x000000, false);
+                    g.drawString(font, lines.get(l), x + 14, ty + l * 8, hover ? 0x7A1F1F : 0x000000, false);
                 }
             }
         } else {
