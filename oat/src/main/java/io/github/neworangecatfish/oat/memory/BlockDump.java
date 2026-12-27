@@ -36,6 +36,9 @@ import net.minecraftforge.registries.ForgeRegistries;
  */
 @Mod.EventBusSubscriber(modid = "oat", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class BlockDump {
+    /** A reload builds the models again: the first file is as named, the later ones get .1, .2 and so on. */
+    private static int builds;
+
     private BlockDump() {}
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -44,7 +47,9 @@ public final class BlockDump {
         if (file == null) {
             return;
         }
-        try (PrintWriter out = new PrintWriter(Files.newBufferedWriter(Path.of(file), StandardCharsets.UTF_8))) {
+        Path to = Path.of(builds == 0 ? file : file + "." + builds);
+        builds++;
+        try (PrintWriter out = new PrintWriter(Files.newBufferedWriter(to, StandardCharsets.UTF_8))) {
             for (Block block : ForgeRegistries.BLOCKS) {
                 for (BlockState state : block.getStateDefinition().getPossibleStates()) {
                     out.println(state + " | changes " + attempt(() -> changes(state)) + " | shapes " + attempt(() -> shapes(state))
