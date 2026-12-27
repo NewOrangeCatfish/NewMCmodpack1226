@@ -569,4 +569,5 @@ Details in `docs/threads/playtest-fixes.md`. Fixed from the owner's first playte
 - PR 1 to 9: move follow-up; hunger bar with body fat and BTW's finer steps; boss drops and saved progress; silverfish crash and split; respawn, diamond and emerald pile freezes; statuses after a portal. Reports: `docs/threads/lag-freezes.md`, `bug-hunt-4.md`, `fat-hunger-bar.md`.
 - PR 10 to 22: OAT, the optimization mod in `oat/`, parts 0 to 7, the btcf slow spots (PR 11), a bug hunt and the combined runs. Reports: `docs/threads/oat-*.md`, `slow-spots.md`.
 - PR 23 to 30: Create factory measuring scene; guide book "Mobs and farms" tab; faster item drawing; full mob limit in the 6 chunk circle (100, 130 on a Blood Moon or eclipse) and a Blood Moon report; Create vault search; Mekanism multiblock walls sleep; bug hunt 5.
-
+- PR 31 to 34: status docs; OAT in the playtest pack and installer; Create machines tick only the behaviours that do something (`oat-create-machines.md`); random respawn waits on the death screen, superflat respawns fixed (`respawn.md`).
+- PR 35: bug hunt 6 over PR 33 and 34; respawn after a server restart fixed (`bug-hunt-6.md`).
