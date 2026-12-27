@@ -25,13 +25,22 @@ public final class SnowEvents {
     public void onTick(LivingEvent.LivingTickEvent event) {
         var e = event.getEntity();
         if (!e.onGround() || e.isSpectator()) return;
-        BlockState s = e.level().getBlockState(e.blockPosition());
+        BlockState s = blockAtFeet(e.level(), e.blockPosition());
         if (!s.is(Blocks.SNOW)) return;
         double f = SnowRules.slowdown(s.getValue(SnowLayerBlock.LAYERS));
         if (f < 1.0) {
             var v = e.getDeltaMovement();
             e.setDeltaMovement(v.x * f, v.y, v.z * f);
         }
+    }
+
+    /**
+     * The same block as {@code level.getBlockState}. That one adds a chunk ticket whenever the chunk is not one of the last
+     * four used, which a crowd of mobs misses nearly every time; {@code getChunkNow} finds a loaded chunk without it.
+     */
+    private static BlockState blockAtFeet(Level level, BlockPos pos) {
+        var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+        return chunk != null ? chunk.getBlockState(pos) : level.getBlockState(pos);
     }
 
     /** A shovel on snow removes one layer and throws a snowball (BTW convertBlock). */
