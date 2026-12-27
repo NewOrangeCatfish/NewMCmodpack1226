@@ -27,7 +27,7 @@ API = 'https://api.modrinth.com/v2'
 # the metrics shown in the summary, in this order
 SHOWN = ['mspt_avg', 'mspt_p95', 'mspt_p99', 'alloc_kb_per_tick', 'gc_count', 'gc_ms', 'heap_mb', 'chunks', 'entities',
          'block_entities', 'mobs', 'create_turning', 'create_contraptions',
-         'mekanism_block_entities', 'mekanism_ingots', 'mekanism_tank_mb', 'tinkers_block_entities', 'tinkers_cast_blocks', 'title_seconds', 'title_heap_mb', 'mods']
+         'mekanism_block_entities', 'mekanism_asleep', 'mekanism_ingots', 'mekanism_tank_mb', 'tinkers_block_entities', 'tinkers_cast_blocks', 'title_seconds', 'title_heap_mb', 'mods']
 
 
 def one(pattern):

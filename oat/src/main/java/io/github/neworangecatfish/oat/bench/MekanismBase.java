@@ -125,7 +125,8 @@ final class MekanismBase extends MachineScene {
             throw new IllegalStateException("the Mekanism base did not come out right: ingots " + ingots + ", tank water " + water
                     + ", gas tanks with gas " + tanks + ", charged matrices " + matrix);
         }
-        return List.of("mekanism_block_entities=" + blockEntities(level, "mekanism"), "mekanism_ingots=" + ingots,
+        return List.of("mekanism_block_entities=" + blockEntities(level, "mekanism"), "mekanism_asleep="
+                + io.github.neworangecatfish.oat.mekanism.WallSleep.asleep(), "mekanism_ingots=" + ingots,
                 "mekanism_tank_mb=" + water, "mekanism_gas_tanks=" + tanks);
     }
 }
