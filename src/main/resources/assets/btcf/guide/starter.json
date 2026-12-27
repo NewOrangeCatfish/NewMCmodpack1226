@@ -137,7 +137,7 @@
     "Where hostile mobs appear, and how to build a farm for it. Bats and squid follow the same distances. Farm animals are not changed.",
     "# The 6 chunk circle",
     "Our speed mod, OAT, shrinks the circle mobs live in from 8 chunks (128 blocks) to 6 chunks (96 blocks).",
-    "- Mobs appear 24 to 96 blocks from you. It is a straight line, so height counts too.",
+    "- Mobs appear 24 to 96 blocks from you. It is a straight line, so height counts too. On a Nightmare Blood Moon the 24 drops to 5.",
     "- Past 96 blocks a mob vanishes at once.",
     "- Past 32 blocks a mob you leave alone can vanish after half a minute.",
     "Without OAT, or with it set to 8 chunks, read 128 wherever this chapter says 96. The number is in config/oat.properties, on the line ending in spawnrange.chunks. Times 16 gives the blocks.",
