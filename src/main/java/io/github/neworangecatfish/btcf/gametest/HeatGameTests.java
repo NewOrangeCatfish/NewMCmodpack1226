@@ -395,6 +395,23 @@ public class HeatGameTests {
         h.succeed();
     }
 
+    /** Seen with two real clients: food taken off the campfire stayed drawn, because the empty update packet was dropped. */
+    @GameTest(template = "arena", batch = "campfireSync")
+    public static void campfireTellsClientsThatTheFoodIsGone(GameTestHelper h) {
+        BlockPos pos = new BlockPos(3, 1, 3);
+        h.setBlock(pos, HeatRegistry.CAMPFIRE.get());
+        CampfireBlockEntity server = (CampfireBlockEntity) h.getBlockEntity(pos);
+        // the client's copy of the block entity, fed only by the update packets
+        CampfireBlockEntity client = new CampfireBlockEntity(h.absolutePos(pos), h.getBlockState(pos));
+        server.setHeld(new ItemStack(Items.BEEF));
+        client.onDataPacket(null, (net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket) server.getUpdatePacket());
+        h.assertTrue(client.held().is(Items.BEEF), "the client draws the beef");
+        server.setHeld(ItemStack.EMPTY);
+        client.onDataPacket(null, (net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket) server.getUpdatePacket());
+        h.assertTrue(client.held().isEmpty(), "the client still draws " + client.held());
+        h.succeed();
+    }
+
     @GameTest(template = "arena")
     public static void campfireSmallFireDoesNotCook(GameTestHelper h) {
         BlockPos pos = new BlockPos(3, 1, 3);
