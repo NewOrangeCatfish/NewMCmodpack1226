@@ -1,6 +1,6 @@
 ## Only a real PC can tell (OAT and speed)
 
-The cloud machine has no graphics card, so none of this is measured. OAT's jar must be in `mods` next to btcf's. Switches
+The cloud machine has no graphics card, so none of this is measured. The playtest pack installs OAT next to btcf. Switches
 are lines in `config/oat.properties`; restart the game after a change.
 
 1. **F3 screenshot.** Stand in a normal world for a minute, press F3 and send a screenshot (it shows frame rate, graphics

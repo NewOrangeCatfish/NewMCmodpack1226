@@ -33,7 +33,7 @@ tools/build_server_pack.sh    # server pack in build/server-pack/
 oat/tools/test.sh             # its JUnit and GameTests
 ```
 
-The built jar is `build/libs/btcf-<version>.jar`. OAT does not need btcf, and the playtest zip script does not include it yet. Jars are never committed.
+The built jar is `build/libs/btcf-<version>.jar`. OAT does not need btcf; the playtest zip script puts both in the pack. Jars are never committed.
 
 ## Config files
 
