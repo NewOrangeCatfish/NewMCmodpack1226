@@ -6,6 +6,7 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "oat.refmap.json",
   "mixins": [
+    "world.spawnrange.MobCategoryAccessor",
     "world.spawnrange.MobCategoryMixin",
     "world.spawnrange.MobCountsMixin",
     "world.spawnrange.NaturalSpawnerMixin",

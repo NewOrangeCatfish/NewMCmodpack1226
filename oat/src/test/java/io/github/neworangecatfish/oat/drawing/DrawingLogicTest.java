@@ -39,6 +39,26 @@ class DrawingLogicTest {
     }
 
     @Test
+    void oatsOwnLookAtAModelIsNoUse() {
+        SpriteUse magma = new SpriteUse();
+        assertEquals("seen", SpriteUse.quietly(() -> {
+            magma.touch();
+            return "seen";
+        }));
+        assertFalse(magma.animates(100));
+        // also while a section is being built: what the section itself read is still noted
+        SpriteUse lava = new SpriteUse();
+        SpriteUse.beginSection();
+        lava.touch();
+        SpriteUse.quietly(() -> {
+            magma.touch();
+            return null;
+        });
+        assertEquals(1, SpriteUse.endSection().length);
+        assertFalse(magma.animates(100));
+    }
+
+    @Test
     void sectionIsBuiltPerThread() throws InterruptedException {
         SpriteUse fire = new SpriteUse();
         SpriteUse.beginSection();
