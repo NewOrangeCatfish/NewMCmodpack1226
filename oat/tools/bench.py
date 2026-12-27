@@ -25,7 +25,7 @@ SHOWN = ['mspt_avg', 'mspt_p95', 'mspt_p99', 'alloc_kb_per_tick', 'gc_count', 'g
 
 
 def one(pattern):
-    found = [p for p in ROOT.glob(pattern) if not p.name.endswith('-unobfuscated.jar')]
+    found = [p for p in ROOT.glob(pattern) if not p.name.endswith(('-unobfuscated.jar', '-renamed.jar'))]
     if len(found) != 1:
         raise SystemExit(f'need exactly one jar matching {pattern} (build first): {found}')
     return found[0]

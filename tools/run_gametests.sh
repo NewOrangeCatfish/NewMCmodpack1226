@@ -22,7 +22,12 @@ if [ -n "${REAL_MODS:-}${WITH_OAT:-}" ]; then
   [ -n "$SRG" ] || { echo "GameTest: FAILED (REAL_MODS needs srg-mcp.srg, not found)"; exit 1; }
   GRADLE_EXTRA="${GRADLE_EXTRA:-} -PsrgMcp=${SRG}"
   [ -z "${REAL_MODS:-}" ] || GRADLE_EXTRA="$GRADLE_EXTRA -PrealMods=${REAL_MODS}"
-  [ -z "${WITH_OAT:-}" ] || GRADLE_EXTRA="$GRADLE_EXTRA -PwithOat"
+  if [ -n "${WITH_OAT:-}" ]; then
+    rm -rf build/oatdev && mkdir -p build/oatdev
+    cp oat/build/libs/oat-"$(grep '^mod_version=' oat/gradle.properties | cut -d= -f2)".jar build/oatdev/ \
+      || { echo "GameTest: FAILED (WITH_OAT: build OAT first, ./gradlew -p oat build)"; exit 1; }
+    GRADLE_EXTRA="$GRADLE_EXTRA -PwithOat"
+  fi
 fi
 # A world left over from an earlier run changes weather, time and loaded entities and made 3 power tests fail (ran). Start clean.
 rm -rf run/world
