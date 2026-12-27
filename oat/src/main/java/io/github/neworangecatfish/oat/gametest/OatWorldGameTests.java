@@ -2,6 +2,7 @@ package io.github.neworangecatfish.oat.gametest;
 
 import com.mojang.authlib.GameProfile;
 import io.github.neworangecatfish.oat.Oat;
+import io.github.neworangecatfish.oat.world.AgonyMode;
 import io.github.neworangecatfish.oat.world.SaveScan;
 import io.github.neworangecatfish.oat.world.SpawnCircle;
 import io.github.neworangecatfish.oat.world.SpawnRange;
@@ -39,6 +40,28 @@ public class OatWorldGameTests {
         h.assertTrue(SpawnRange.cap(MobCategory.WATER_AMBIENT) == MobCategory.WATER_AMBIENT.getMaxInstancesPerChunk(),
                 "fewer fish: " + SpawnRange.cap(MobCategory.WATER_AMBIENT));
         h.assertTrue(SpawnRange.cap(MobCategory.WATER_CREATURE) < MobCategory.WATER_CREATURE.getMaxInstancesPerChunk(), "squid limit not scaled");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "oat_world_agony")
+    public static void agonyModeKeepsTheWholeLimit(GameTestHelper h) {
+        var server = h.getLevel().getServer();
+        var rule = server.getGameRules().getRule(AgonyMode.rule());
+        int full = MobCategory.MONSTER.getMaxInstancesPerChunk();
+        h.assertTrue(!rule.get(), "Agony Mode must be off in a new world");
+        AgonyMode.read(server);
+        int normal = SpawnRange.cap(MobCategory.MONSTER);
+        h.assertTrue(normal == Math.round(full * SpawnCircle.SHARE_AT_SIX / 100.0F) && normal < full, "limit " + normal + " of " + full);
+        try {
+            h.assertTrue(server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "gamerule oatAgonyMode true") >= 0,
+                    "the command failed");
+            h.assertTrue(rule.get(), "the command did not set the rule");
+            AgonyMode.read(server);
+            h.assertTrue(SpawnRange.cap(MobCategory.MONSTER) == full, "Agony Mode: " + SpawnRange.cap(MobCategory.MONSTER) + " of " + full);
+        } finally {
+            rule.set(false, server);
+            AgonyMode.read(server);
+        }
         h.succeed();
     }
 

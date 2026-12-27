@@ -23,6 +23,10 @@ import org.apache.logging.log4j.LogManager;
 public final class SpawnRange {
     public static final String KEY = "world.spawnrange";
     private static int chunks = -1;
+    /** For measuring runs: {@code -Doat.spawnShare=N} sets the percent of the mob limit used at 6 chunks. */
+    private static final int SHARE = Integer.getInteger("oat.spawnShare", SpawnCircle.SHARE_AT_SIX);
+    /** The game rule of Agony Mode, kept here every tick: the limit is asked for where no world is at hand. */
+    static volatile boolean agony;
     /** Spawn attempts skipped because no player was near enough; the GameTests read it. */
     public static long skipped;
 
@@ -64,7 +68,7 @@ public final class SpawnRange {
     public static int cap(MobCategory category) {
         int limit = category.getMaxInstancesPerChunk();
         return category.isPersistent() ? limit
-                : SpawnCircle.cap(limit, chunks(), ((MobCategoryAccessor) (Object) category).oat$vanillaDespawnDistance());
+                : SpawnCircle.cap(limit, chunks(), ((MobCategoryAccessor) (Object) category).oat$vanillaDespawnDistance(), agony, SHARE);
     }
 
     /** Whether any player who counts for spawning is within the circle around this chunk. */
