@@ -12,29 +12,15 @@ class SpawnCircleTest {
     void circleIsVanillasAtEight() {
         assertTrue(SpawnCircle.covers(8, 127.9, 0, 0, 0));
         assertFalse(SpawnCircle.covers(8, 128, 0, 0, 0));
-        assertEquals(70, SpawnCircle.cap(70, 8, 128));
         assertEquals(128, SpawnCircle.despawnDistance(128, 8));
     }
 
     @Test
-    void sixChunksKeepTheCrowding() {
+    void sixChunksAreASmallerCircle() {
         assertTrue(SpawnCircle.covers(6, 67, 67, 0, 0));
         assertFalse(SpawnCircle.covers(6, 68, 68, 0, 0));
-        assertEquals(30, SpawnCircle.cap(70, 6, 128));
-        assertEquals(38, SpawnCircle.cap(90, 6, 128));
-        assertEquals(42, SpawnCircle.cap(100, 6, 128));
-        assertEquals(55, SpawnCircle.cap(130, 6, 128));
-        assertEquals(67, SpawnCircle.cap(100, 7, 128));
-        assertEquals(1, SpawnCircle.cap(1, 6, 128));
         assertEquals(96, SpawnCircle.despawnDistance(128, 6));
         assertEquals(64, SpawnCircle.despawnDistance(64, 6));
-    }
-
-    @Test
-    void mobsThatVanishAtSixtyFourKeepTheirLimit() {
-        assertEquals(20, SpawnCircle.cap(20, 6, 64));
-        assertEquals(20, SpawnCircle.cap(20, 4, 64));
-        assertEquals(1, SpawnCircle.cap(5, 4, 128));
     }
 
     @Test
