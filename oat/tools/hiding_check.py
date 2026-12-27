@@ -33,7 +33,7 @@ def run(a, java, installed, mods, scene, out):
         (game / 'config' / 'flywheel-client.toml').write_text('backend = "flywheel:off"\n')
     (game / 'options.txt').write_text('onboardAccessibility:false\nskipMultiplayerWarning:true\ntutorialStep:none\n'
                                       'pauseOnLostFocus:false\nsoundCategory_master:0.0\n'
-                                      f'maxFps:{260 if scene == "speed" else 30}\nenableVsync:false\n'
+                                      f'maxFps:{260 if scene in ("speed", "items") else 30}\nenableVsync:false\n'
                                       'renderDistance:10\nsimulationDistance:10\n')
     report = out / f'{scene}.txt'
     jvm = [f'-Doat.hiding.check={scene}', f'-Doat.hiding.check.out={report}', f'-Doat.hiding.check.only={a.only}']
