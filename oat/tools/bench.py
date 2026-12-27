@@ -6,6 +6,9 @@ Usage (from the repository root, after `./gradlew build` and `./gradlew -p oat b
     python3 -I oat/tools/bench.py --scenario mobs --runs 1
     python3 -I oat/tools/bench.py --off all --label without
     python3 -I oat/tools/bench.py --off mobs --label mobs-off   # one part off, to see what it gains
+    # on against off, taking turns, three rounds: the way to tell a gain from noise
+    python3 -I oat/tools/bench.py --variant on --variant off=all --runs 3 --label paired
+    python3 -I oat/tools/bench.py --variant new --variant old=all --btcf old=other/btcf.jar --runs 3
 
 Needs what tools/client_shots/boot_check.py needs (Java 17, xvfb-run, libgl1-mesa-dri). No account, no EULA. Other mods are
 downloaded into the work folder and never committed. The world is not drawn during a run (no graphics card here), so these
@@ -21,7 +24,7 @@ SCENARIOS = ['normal', 'travel', 'mobs', 'create']
 API = 'https://api.modrinth.com/v2'
 # the metrics shown in the summary, in this order
 SHOWN = ['mspt_avg', 'mspt_p95', 'mspt_p99', 'alloc_kb_per_tick', 'gc_count', 'gc_ms', 'heap_mb', 'chunks', 'entities',
-         'block_entities', 'create_turning', 'create_contraptions', 'title_seconds', 'title_heap_mb', 'mods']
+         'block_entities', 'mobs', 'create_turning', 'create_contraptions', 'title_seconds', 'title_heap_mb', 'mods']
 
 
 def one(pattern):
@@ -65,7 +68,7 @@ def pack_mods(folder):
     return folder
 
 
-def run(a, java, installed, mods, scenario, out):
+def run(a, java, installed, mods, scenario, out, off):
     mc, van, forge, classpath = installed
     game = out / 'game'
     shutil.rmtree(game, ignore_errors=True)
@@ -82,9 +85,11 @@ def run(a, java, installed, mods, scenario, out):
                                       'pauseOnLostFocus:false\nsoundCategory_master:0.0\nmaxFps:20\n'
                                       f'renderDistance:{a.view}\nsimulationDistance:{a.view}\n')
     report = out / f'{scenario}.txt'
+    if a.resume and report.exists():
+        return read(report)
     report.unlink(missing_ok=True)
     jvm = ['-Xms4G', '-Xmx4G', f'-Doat.bench={scenario}', f'-Doat.bench.out={report}', f'-Doat.bench.warmup={a.warmup}',
-           f'-Doat.bench.ticks={a.ticks}', f'-Doat.off={a.off}']
+           f'-Doat.bench.ticks={a.ticks}', f'-Doat.off={off}']
     if a.look:
         jvm.append('-Doat.bench.look=true')
     if a.jfr:
@@ -114,11 +119,54 @@ def run(a, java, installed, mods, scenario, out):
             proc.wait()
     if not report.exists():
         print('\n'.join(log.read_text(errors='replace').splitlines()[-60:]))
-        raise SystemExit(f'bench: {scenario} FAILED, no report. Log: {log}')
-    values = dict(line.split('=', 1) for line in report.read_text().splitlines())
+        print(f'bench: {scenario} FAILED, no report. Log: {log}', flush=True)
+        return None
+    values = read(report)
     print(f'bench: {scenario} done after {int(time.time() - start)} s: ' + ', '.join(f'{k} {values[k]}' for k in SHOWN if k in values),
           flush=True)
     return values
+
+
+def read(report):
+    return dict(line.split('=', 1) for line in report.read_text().splitlines())
+
+
+def numbers(runs, key):
+    out = []
+    for r in runs:
+        try:
+            out.append(float(r[key]))
+        except (KeyError, ValueError):
+            pass
+    return out
+
+
+def table(results, names):
+    """One variant: every run side by side. Several: the mean of each, and how far each is from the first one."""
+    lines = []
+    for scenario, by_name in results.items():
+        lines.append(f'\n[{scenario}]')
+        if len(names) == 1:
+            runs = by_name[names[0]]
+            for key in SHOWN:
+                if any(key in r for r in runs):
+                    lines.append(f'{key:22}' + ''.join(f'{r.get(key, "-"):>12}' for r in runs))
+            continue
+        lines.append(f'{"":22}' + ''.join(f'{n + " (" + str(len(by_name[n])) + ")":>16}' for n in names)
+                     + ''.join(f'{n + " vs " + names[0]:>22}' for n in names[1:]))
+        for key in SHOWN:
+            values = [numbers(by_name[n], key) for n in names]
+            if not all(values):
+                continue
+            means = [sum(v) / len(v) for v in values]
+            line = f'{key:22}' + ''.join(f'{m:16.2f}' for m in means)
+            for v, m in zip(values[1:], means[1:]):
+                change = f'{(m - means[0]) / means[0] * 100:+.1f}%' if means[0] else '-'
+                # "apart": every run of one is above every run of the other; with two runs or fewer that says little
+                apart = min(len(v), len(values[0])) >= 3 and (min(v) > max(values[0]) or max(v) < min(values[0]))
+                line += f'{change + (" apart" if apart else ""):>22}'
+            lines.append(line)
+    return '\n'.join(lines) + '\n'
 
 
 def main():
@@ -128,6 +176,10 @@ def main():
     ap.add_argument('--pack', choices=['full', 'btcf'], default='full', help='all the pack\'s mods, or only btcf')
     ap.add_argument('--off', default='', help='switches to turn off: all, a part, or part.fix, comma separated')
     ap.add_argument('--label', default='run', help='name of the result folder')
+    ap.add_argument('--variant', action='append', metavar='NAME[=SWITCHES]',
+                    help='a setup to compare: a name and the switches it turns off; give two or more, the first is the reference')
+    ap.add_argument('--btcf', action='append', default=[], metavar='NAME=JAR', help='another btcf jar for one variant')
+    ap.add_argument('--resume', action='store_true', help='keep the runs of this label that already have a report')
     ap.add_argument('--view', type=int, default=12, help='view and simulation distance')
     ap.add_argument('--warmup', type=int, default=3600, help='ticks before measuring (20 a second)')
     ap.add_argument('--ticks', type=int, default=2400, help='ticks measured')
@@ -148,22 +200,35 @@ def main():
     if a.pack == 'full':
         mods += sorted(pack_mods(work / 'pack-mods').glob('*.jar'))
     commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    results = {}
+    variants = dict((v.split('=', 1) + [''])[:2] for v in a.variant) if a.variant else {'run': a.off}
+    other = dict(v.split('=', 1) for v in a.btcf)
+    if set(other) - set(variants):
+        raise SystemExit(f'--btcf names a variant that does not exist: {sorted(set(other) - set(variants))}')
+    names = list(variants)
+    head = (f'commit {commit}, pack {a.pack}, view distance {a.view}, warm-up {a.warmup} and {a.ticks} measured ticks, '
+            f'{os.cpu_count()} processors, switched off: '
+            + ', '.join(f'{n}="{variants[n]}"' + (f' with {other[n]}' if n in other else '') for n in names))
+    results, failed = {}, []
     for n in range(1, a.runs + 1):
-        out = work / a.label / f'{n}'
-        out.mkdir(parents=True, exist_ok=True)
         for scenario in scenarios:
-            results.setdefault(scenario, []).append(run(a, java, installed, mods, scenario, out))
-    lines = [f'commit {commit}, pack {a.pack}, view distance {a.view}, off "{a.off}", warm-up {a.warmup} and {a.ticks} measured ticks, '
-             f'{os.cpu_count()} processors']
-    for scenario, runs in results.items():
-        lines.append(f'\n[{scenario}]')
-        for key in SHOWN:
-            if any(key in r for r in runs):
-                lines.append(f'{key:22}' + ''.join(f'{r.get(key, "-"):>12}' for r in runs))
-    text = '\n'.join(lines) + '\n'
-    (work / a.label / 'results.txt').write_text(text)
+            # turn about, so that a machine that slowly gets faster or slower does not favour one side
+            for name in names if n % 2 else names[::-1]:
+                out = work / a.label / f'{n}' / name
+                out.mkdir(parents=True, exist_ok=True)
+                jars = [pathlib.Path(other[name]).resolve()] + mods[1:] if name in other else mods
+                values = run(a, java, installed, jars, scenario, out, variants[name])
+                runs = results.setdefault(scenario, {}).setdefault(name, [])
+                if values is None:
+                    failed.append(f'{scenario}, {name}, round {n}')
+                else:
+                    runs.append(values)
+                text = head + '\n' + table({s: {m: r.get(m, []) for m in names} for s, r in results.items()}, names)
+                if failed:
+                    text += '\nFAILED runs: ' + '; '.join(failed) + '\n'
+                (work / a.label / 'results.txt').write_text(text)
     print('\n' + text)
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == '__main__':

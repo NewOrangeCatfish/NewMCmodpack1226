@@ -25,14 +25,15 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.apache.logging.log4j.LogManager;
 
 /**
- * A machine heavy base: 36 copies of one block of Create machines (belt, fan, presses, mixer, turning platform) plus
+ * A machine heavy base: 100 copies of one block of Create machines (belt, fan, presses, mixer, turning platform) plus
  * vanilla hoppers that pass an item back and forth, and furnaces. Needs Create.
  */
 final class CreateBase extends Scenario {
-    private static final int SIDE = 6;
+    private static final int SIDE = 10;
     private static final int SPACING = 14;
     private final List<BlockPos> modules = new ArrayList<>();
     private final java.util.Map<BlockPos, String> built = new java.util.LinkedHashMap<>();
+    private int lost;
     private int y;
 
     @Override
@@ -46,13 +47,17 @@ final class CreateBase extends Scenario {
     }
 
     @Override
+    boolean spawning() {
+        return false;
+    }
+
+    @Override
     void setUp(MinecraftServer server, ServerPlayer player) {
         if (ForgeRegistries.ITEMS.getValue(new ResourceLocation("create", "belt_connector")) == net.minecraft.world.item.Items.AIR) {
             throw new IllegalStateException("the create scenario needs Create");
         }
         super.setUp(server, player);
         ServerLevel level = server.overworld();
-        level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
         y = surface(level, 0, 0);
         for (int i = 0; i < SIDE; i++) {
             for (int j = 0; j < SIDE; j++) {
@@ -167,6 +172,7 @@ final class CreateBase extends Scenario {
                 LogManager.getLogger("oat").warn("bench: tick {}: {} at {} is now {}, below {}, entities near {}", tick, e.getValue(),
                         at.toShortString(), now, level.getBlockState(at.below()), level.getEntities((Entity) null,
                                 new net.minecraft.world.phys.AABB(at).inflate(3)).stream().map(Entity::toString).limit(6).toList());
+                lost++;
                 return true;
             });
         }
@@ -212,7 +218,7 @@ final class CreateBase extends Scenario {
             }
         }
         // A scene that only half works would give numbers that look good: fail instead.
-        if (belts != SIDE * SIDE * 9 || contraptions != SIDE * SIDE) {
+        if (lost > 0 || belts != SIDE * SIDE * 9 || contraptions != SIDE * SIDE) {
             StringBuilder what = new StringBuilder();
             for (BlockPos o : modules) {
                 if (!level.getBlockState(o.offset(4, 1, 0)).toString().contains("create:belt")) {
@@ -222,7 +228,7 @@ final class CreateBase extends Scenario {
                     }
                 }
             }
-            throw new IllegalStateException("the Create base did not come out right: " + belts + " belt parts, " + contraptions
+            throw new IllegalStateException("the Create base did not come out right: " + lost + " blocks lost, " + belts + " belt parts, " + contraptions
                     + " turning platforms" + what);
         }
         List<String> out = new ArrayList<>();
