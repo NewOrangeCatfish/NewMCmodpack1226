@@ -244,16 +244,16 @@ public class OatMobsGameTests {
         h.succeed();
     }
 
-    /** The GameTest world has no players, so a calm mob in it is far from everyone. */
+    /** The GameTest world has no players, so a calm mob in it is far from everyone. A pig: a zombie burns by day, and a burning mob is not calm. */
     @GameTest(template = "empty", batch = "oat_mobs_d", timeoutTicks = 100)
     public static void aFarMobSearchesInTurns(GameTestHelper h) {
-        Mob zombie = h.spawn(EntityType.ZOMBIE, new Vec3(1.5, UP, 1.5));
-        zombie.setNoGravity(true);
+        Mob pig = h.spawn(EntityType.PIG, new Vec3(1.5, UP, 1.5));
+        pig.setNoGravity(true);
         AtomicInteger paused = new AtomicInteger();
         AtomicInteger open = new AtomicInteger();
         for (int tick = 50; tick < 90; tick++) {
             h.runAfterDelay(tick, () -> {
-                if (((SearchPause) zombie.targetSelector).oat$paused() == SearchPause.ALL) {
+                if (((SearchPause) pig.targetSelector).oat$paused() == SearchPause.ALL) {
                     paused.incrementAndGet();
                 } else {
                     open.incrementAndGet();
@@ -262,7 +262,7 @@ public class OatMobsGameTests {
         }
         h.runAfterDelay(92, () -> {
             h.assertTrue(paused.get() >= 25 && open.get() >= 5, "paused " + paused + " ticks, open " + open);
-            zombie.discard();
+            pig.discard();
             h.succeed();
         });
     }
