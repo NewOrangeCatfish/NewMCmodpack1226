@@ -60,7 +60,8 @@ public class SoulSandPileItem extends Item {
         }
         PileTracers.add(sl, PileFlight.soulSand(px, py, pz, tx, tz), 0, true, bounds);
         level.playSound(null, player.blockPosition(), found ? SoundEvents.SOUL_ESCAPE : SoundEvents.SAND_BREAK, SoundSource.PLAYERS, 1.0F, 1.0F);
-        player.getCooldowns().addCooldown(this, COOLDOWN);
+        // Nightmare Mode cuts these waits to a sixth (NMInitializer.miscInit)
+        player.getCooldowns().addCooldown(this, io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() ? COOLDOWN / 6 : COOLDOWN);
         if (!player.getAbilities().instabuild) stack.shrink(1);
         return InteractionResultHolder.consume(stack);
     }

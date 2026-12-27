@@ -20,7 +20,7 @@ public final class BtcfNetwork {
      * came late: the status HUD packet grew two fields and the Master of Time packets were added while it was still "1").
      * {@code NetworkWireFormatTest} pins the byte size of every packet and this value together.
      */
-    static final String PROTOCOL = "7";
+    static final String PROTOCOL = "8";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(BtcfInfo.MOD_ID, "main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -137,6 +137,33 @@ public final class BtcfNetwork {
         }
     }
 
+    /** A one-off push for the client's own screen: fear, the ritual's blink, or the hunger bar's twitch after effort. */
+    public record ClientCue(int kind, float a, float b) {
+        /** Raise fear to at least {@code a}. */
+        public static final int FEAR_FLOOR = 0;
+        /** Add {@code a} to fear, not past {@code b}. */
+        public static final int FEAR_ADD = 1;
+        /** Close the eyes, hold, open them. */
+        public static final int BLINK = 2;
+        /** The hunger bar twitches: the player just exerted themself. */
+        public static final int EFFORT = 3;
+
+        void encode(FriendlyByteBuf buf) {
+            buf.writeByte(kind).writeFloat(a).writeFloat(b);
+        }
+
+        static ClientCue decode(FriendlyByteBuf buf) {
+            return new ClientCue(buf.readByte(), buf.readFloat(), buf.readFloat());
+        }
+    }
+
+    public static void sendCue(ServerPlayer player, int kind, float a, float b) {
+        if (player.connection == null) {
+            return;
+        }
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new ClientCue(kind, a, b));
+    }
+
     public static void sendSanity(ServerPlayer player, float share) {
         if (player.connection == null) {
             return;
@@ -211,6 +238,14 @@ public final class BtcfNetwork {
                 .decoder(SanitySync::decode)
                 .consumerMainThread((msg, ctx) -> {
                     DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> io.github.neworangecatfish.btcf.underworld.client.SanityHud.apply(msg.share()));
+                    ctx.get().setPacketHandled(true);
+                })
+                .add();
+        CHANNEL.messageBuilder(ClientCue.class, 9, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(ClientCue::encode)
+                .decoder(ClientCue::decode)
+                .consumerMainThread((msg, ctx) -> {
+                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientStatusHandler.applyCue(msg));
                     ctx.get().setPacketHandled(true);
                 })
                 .add();

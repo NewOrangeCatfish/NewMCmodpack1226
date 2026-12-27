@@ -860,13 +860,13 @@ public class NightmareProofGameTests {
         return alight;
     }
 
-    /** nm076: the 109 achievements in their five tabs all load, and each item one of them asks for exists. */
+    /** nm076: the 116 achievements in their five tabs all load, and each item one of them asks for exists. */
     @GameTest(template = "empty", batch = "nmpAchievements")
     public static void allNightmareAchievementsLoadWithRealTriggers(GameTestHelper h) throws Exception {
         var server = h.getLevel().getServer();
         var mine = server.getAdvancements().getAllAdvancements().stream()
                 .filter(a -> a.getId().getNamespace().equals("btcf_nightmare")).toList();
-        h.assertTrue(mine.size() == 109, "109 achievements, " + mine.size());
+        h.assertTrue(mine.size() == 116, "116 achievements, " + mine.size());
         java.util.Set<String> tabs = new java.util.TreeSet<>();
         for (var a : mine) {
             tabs.add(a.getId().getPath().substring(0, a.getId().getPath().indexOf('/')));

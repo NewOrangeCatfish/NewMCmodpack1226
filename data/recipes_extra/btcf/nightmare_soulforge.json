@@ -1,0 +1,22 @@
+{
+ "type": "btcf:soulforge",
+ "order": 100,
+ "shaped": true,
+ "pattern": [
+  "#BB#",
+  " #  ",
+  " #  ",
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:soulforged_steel_ingot"
+  },
+  "B": {
+   "item": "btcf:soulforged_steel_block"
+  }
+ },
+ "result": {
+  "item": "btcf:soulforge"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "type": "btcf:soulforge",
+ "order": 100,
+ "shaped": true,
+ "pattern": [
+  "####",
+  "#XX#",
+  "#XX#",
+  "####"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:vine"
+  },
+  "X": {
+   "item": "btcf:loose_cobblestone"
+  }
+ },
+ "result": {
+  "item": "minecraft:mossy_cobblestone",
+  "count": 4
+ }
+}

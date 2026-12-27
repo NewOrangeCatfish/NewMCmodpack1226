@@ -31,7 +31,7 @@
    "level_up": false,
    "mode": "villager_buys",
    "input": {
-    "item": "minecraft:bone_meal",
+    "item": "minecraft:ink_sac",
     "min": 12,
     "max": 16
    },
@@ -723,6 +723,347 @@
     "min": 2,
     "max": 3
    }
+  },
+  {
+   "id": "nm_buy_bookshelf",
+   "level": 2,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "minecraft:bookshelf",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_buy_book",
+   "level": 2,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "minecraft:book",
+    "min": 2,
+    "max": 3
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_buy_repeater",
+   "level": 2,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "minecraft:repeater",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_buy_hellfire_dust",
+   "level": 3,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "btcf:hellfire_dust",
+    "min": 8,
+    "max": 12
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_convert_bandage",
+   "level": 3,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "btcf:white_wool_piece",
+    "min": 1,
+    "max": 2
+   },
+   "input2": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "btcf:nm_bandage",
+    "min": 1,
+    "max": 2
+   }
+  },
+  {
+   "id": "nm_buy_block_dispenser",
+   "level": 4,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "btcf:block_dispenser",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_buy_buddy_block",
+   "level": 4,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "btcf:buddy_block",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_buy_detector_block",
+   "level": 4,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "btcf:detector_block",
+    "min": 1,
+    "max": 2
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_scroll_blast",
+   "level": 4,
+   "weight": 1.2,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "minecraft:paper",
+    "min": 1,
+    "max": 1
+   },
+   "input2": {
+    "item": "btcf:nm_blood_orb",
+    "min": 6,
+    "max": 12
+   },
+   "output": {
+    "item": "btcf:arcane_scroll",
+    "min": 1,
+    "max": 1,
+    "enchantment": "minecraft:blast_protection"
+   }
+  },
+  {
+   "id": "nm_sell_soul_flux",
+   "level": 4,
+   "weight": 1.2,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_sells",
+   "input": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "btcf:soul_flux",
+    "min": 2,
+    "max": 4
+   }
+  },
+  {
+   "id": "nm_scroll_power",
+   "level": 5,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "minecraft:paper",
+    "min": 1,
+    "max": 1
+   },
+   "input2": {
+    "item": "btcf:nm_blood_orb",
+    "min": 12,
+    "max": 16
+   },
+   "output": {
+    "item": "btcf:arcane_scroll",
+    "min": 1,
+    "max": 1,
+    "enchantment": "minecraft:power"
+   }
   }
- ]
+ ],
+ "nightmare_removed": [
+  "sell_advanced_redstone",
+  "sell_power_scroll",
+  "buy_bat_wings"
+ ],
+ "nightmare_counts": {
+  "buy_paper": {
+   "input": [
+    2,
+    4
+   ]
+  },
+  "buy_ink": {
+   "input": [
+    2,
+    3
+   ]
+  },
+  "buy_feathers": {
+   "input": [
+    2,
+    3
+   ]
+  },
+  "buy_redstone_latch": {
+   "input": [
+    1,
+    1
+   ]
+  },
+  "buy_brewing_stand": {
+   "output": [
+    4,
+    4
+   ]
+  },
+  "buy_nether_wart": {
+   "input": [
+    2,
+    4
+   ]
+  },
+  "buy_glowstone": {
+   "input": [
+    4,
+    8
+   ]
+  },
+  "buy_nitre": {
+   "input": [
+    8,
+    12
+   ]
+  },
+  "buy_spider_eyes": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_witch_warts": {
+   "input": [
+    1,
+    1
+   ]
+  },
+  "buy_mysterious_glands": {
+   "input": [
+    2,
+    3
+   ]
+  },
+  "buy_fermented_spider_eyes": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_ghast_tears": {
+   "input": [
+    1,
+    1
+   ]
+  },
+  "buy_magma_cream": {
+   "input": [
+    1,
+    1
+   ]
+  },
+  "buy_blaze_powder": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_brimstone": {
+   "input": [
+    2,
+    4
+   ]
+  },
+  "buy_blood_wood_saplings": {
+   "input": [
+    1,
+    1
+   ]
+  },
+  "buy_nether_groth_spores": {
+   "input": [
+    1,
+    1
+   ]
+  }
+ }
 }

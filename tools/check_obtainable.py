@@ -547,7 +547,11 @@ class Book:
                     walk(v, src)
 
         for name, table in self.dump["trades"].items():
-            walk(table, name)
+            # Nightmare adds trades of its own and takes some BTW ones away, only while it is on
+            removed = set(table.get("nightmare_removed", [])) if self.nightmare else set()
+            walk([t for t in table["trades"] if t["id"] not in removed], name)
+            if self.nightmare:
+                walk(table.get("nightmare_trades", []), name)
             # a level without a level-up trade is passed by trading alone
             for level in range(1, 5):
                 if level not in level_ups[name]:

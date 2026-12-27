@@ -42,7 +42,7 @@ public class AdvancementLayoutGameTests {
             helper.assertTrue(old == null, key + " holds both " + old + " and " + a.getId());
         }
         long own = cells.values().stream().filter(v -> !v.startsWith("btcf_techtree:")).count();
-        helper.assertTrue(own == 259, "259 nodes (150 BTW + 109 Nightmare), got " + own);
+        helper.assertTrue(own == 266, "266 nodes (150 BTW + 116 Nightmare), got " + own);
         helper.succeed();
     }
 
@@ -76,7 +76,7 @@ public class AdvancementLayoutGameTests {
         }
         helper.assertTrue(plainHidden == 0, plainHidden + " ordinary nodes were hidden at the start");
         helper.assertTrue(hiddenShown == 0, hiddenShown + " secret nodes were shown before they were earned");
-        helper.assertTrue(visible > 200, "most of the 259 nodes show at the start, got " + visible);
+        helper.assertTrue(visible > 200, "most of the 266 nodes show at the start, got " + visible);
         helper.succeed();
     }
 }

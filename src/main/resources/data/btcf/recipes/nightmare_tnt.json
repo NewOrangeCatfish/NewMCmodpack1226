@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GFG",
+  "GBG",
+  "NGN"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:gunpowder"
+  },
+  "F": {
+   "item": "btcf:fuse"
+  },
+  "B": {
+   "item": "btcf:barrel"
+  },
+  "N": {
+   "item": "btcf:nitre"
+  }
+ },
+ "result": {
+  "item": "minecraft:tnt"
+ }
+}

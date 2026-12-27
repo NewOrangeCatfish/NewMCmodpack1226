@@ -12,6 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
@@ -131,6 +132,11 @@ public final class WitherEvents {
         int timer = WitherRules.tick(data.getInt(TIMER), w.getRandom().nextInt(5) + 1, revived);
         data.putInt(TIMER, timer);
         LivingEntity target = w.getTarget();
+        if (w.tickCount % 10 == 0 && target instanceof ServerPlayer hunted) {
+            io.github.neworangecatfish.btcf.net.BtcfNetwork.sendCue(hunted, io.github.neworangecatfish.btcf.net.BtcfNetwork.ClientCue.FEAR_FLOOR,
+                    revived ? io.github.neworangecatfish.btcf.core.nightmare.FearRules.WITHER
+                            : io.github.neworangecatfish.btcf.core.nightmare.FearRules.WITHER_PLAIN, 0);
+        }
         if (target instanceof Player player && revived) {
             if (WitherRules.teleportsPlayer(timer) && timer < WitherRules.MINION_INTERVAL) {
                 int x = w.getBlockX() + w.getRandom().nextInt(-5, 5);

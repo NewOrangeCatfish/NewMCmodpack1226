@@ -924,5 +924,360 @@
     "enchantment": "minecraft:fortune"
    }
   }
- ]
+ ],
+ "nightmare_trades": [
+  {
+   "id": "nm_buy_ocular",
+   "level": 2,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": true,
+   "mode": "villager_buys",
+   "input": {
+    "item": "btcf:ocular_of_ender",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 2,
+    "max": 2
+   }
+  },
+  {
+   "id": "nm_buy_nether_wart",
+   "level": 2,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "minecraft:nether_wart",
+    "min": 2,
+    "max": 4
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_buy_nitre",
+   "level": 3,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "btcf:nitre",
+    "min": 4,
+    "max": 8
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_sell_enchanting_table",
+   "level": 3,
+   "weight": 0.35,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_sells",
+   "input": {
+    "item": "minecraft:emerald",
+    "min": 5,
+    "max": 5
+   },
+   "output": {
+    "item": "minecraft:enchanting_table",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_scroll_punch",
+   "level": 3,
+   "weight": 0.1,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "minecraft:paper",
+    "min": 1,
+    "max": 1
+   },
+   "input2": {
+    "item": "btcf:nm_blood_orb",
+    "min": 4,
+    "max": 6
+   },
+   "output": {
+    "item": "btcf:arcane_scroll",
+    "min": 1,
+    "max": 1,
+    "enchantment": "minecraft:punch"
+   }
+  },
+  {
+   "id": "nm_scroll_fortune",
+   "level": 3,
+   "weight": 0.1,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "minecraft:paper",
+    "min": 1,
+    "max": 1
+   },
+   "input2": {
+    "item": "btcf:nm_blood_orb",
+    "min": 16,
+    "max": 32
+   },
+   "output": {
+    "item": "btcf:arcane_scroll",
+    "min": 1,
+    "max": 1,
+    "enchantment": "minecraft:fortune"
+   }
+  },
+  {
+   "id": "nm_convert_healing",
+   "level": 3,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "minecraft:potion",
+    "min": 1,
+    "max": 1,
+    "potion": "minecraft:water"
+   },
+   "input2": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 2
+   },
+   "output": {
+    "item": "minecraft:splash_potion",
+    "min": 1,
+    "max": 1,
+    "potion": "minecraft:healing"
+   }
+  },
+  {
+   "id": "nm_convert_golden_apple",
+   "level": 4,
+   "weight": 1.0,
+   "mandatory": true,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "minecraft:golden_apple",
+    "min": 1,
+    "max": 1
+   },
+   "input2": {
+    "item": "btcf:nm_blood_orb",
+    "min": 5,
+    "max": 9
+   },
+   "output": {
+    "item": "minecraft:enchanted_golden_apple",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_level_up_saplings",
+   "level": 4,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": true,
+   "mode": "convert",
+   "input": {
+    "item": "btcf:blood_wood_sapling",
+    "min": 2,
+    "max": 2
+   },
+   "output": {
+    "item": "minecraft:enchanting_table",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_scroll_protection",
+   "level": 5,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "minecraft:paper",
+    "min": 1,
+    "max": 1
+   },
+   "input2": {
+    "item": "btcf:nm_blood_orb",
+    "min": 8,
+    "max": 12
+   },
+   "output": {
+    "item": "btcf:arcane_scroll",
+    "min": 1,
+    "max": 1,
+    "enchantment": "minecraft:protection"
+   }
+  },
+  {
+   "id": "nm_convert_dragon_egg",
+   "level": 5,
+   "weight": 1.0,
+   "mandatory": true,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "btcf:nm_rifle",
+    "min": 1,
+    "max": 1
+   },
+   "input2": {
+    "item": "btcf:nm_rpg",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "minecraft:dragon_egg",
+    "min": 1,
+    "max": 1
+   }
+  }
+ ],
+ "nightmare_removed": [
+  "sell_fortune_scroll",
+  "buy_vessel_of_the_dragon",
+  "buy_infernal_enchanter"
+ ],
+ "nightmare_counts": {
+  "buy_hemp": {
+   "input": [
+    2,
+    3
+   ]
+  },
+  "buy_red_mushrooms": {
+   "input": [
+    2,
+    3
+   ]
+  },
+  "buy_cactus": {
+   "input": [
+    2,
+    3
+   ]
+  },
+  "buy_enchanting_table": {
+   "output": [
+    3,
+    3
+   ]
+  },
+  "buy_mob_heads_variant_skeleton": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_mob_heads_variant_zombie": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_mob_heads_variant_creeper": {
+   "input": [
+    1,
+    1
+   ]
+  },
+  "buy_bone_block": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_rotten_flesh_block": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_candles_variant_black": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_candles_variant_white": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_candles_variant_red": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_candles_variant_yellow": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_candles_variant_blue": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_candles_variant_green": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_soul_urn": {
+   "input": [
+    1,
+    1
+   ]
+  },
+  "buy_canvas": {
+   "input": [
+    1,
+    1
+   ]
+  }
+ }
 }

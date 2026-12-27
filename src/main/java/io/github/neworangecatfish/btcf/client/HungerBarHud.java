@@ -15,7 +15,7 @@ import net.minecraftforge.client.gui.overlay.ForgeGui;
 /**
  * BTW's hunger bar, drawn in place of the vanilla one (see {@code ForgeGuiFoodMixin}): food in 60 steps and body fat as a white outline
  * (see {@link HungerBar}). All pictures are the game's own, from the player's icon sheet, the white outline being the spare sprite BTW
- * uses, so none is shipped. As in BTW the bar jitters while there is a hunger status.
+ * uses, so none is shipped. As in BTW the bar jitters while there is a hunger status, and twitches just after effort.
  */
 public final class HungerBarHud {
     private HungerBarHud() {}
@@ -32,6 +32,16 @@ public final class HungerBarHud {
 
     private static final RandomSource RANDOM = RandomSource.create();
 
+    /** How many client ticks the bar twitches after effort (BTW counts 20 frames). */
+    private static final int SHAKE_TICKS = 7;
+    private static boolean effort;
+    private static int shakeUntil;
+
+    /** The player just exerted themself (BTW InGameHud.drawFoodOverlay): the bar twitches by a pixel for a moment. */
+    public static void effort() {
+        effort = true;
+    }
+
     public static void render(ForgeGui gui, int width, int height, GuiGraphics g) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {
@@ -46,11 +56,16 @@ public final class HungerBarHud {
         int fat = poisoned ? 0 : ClientFat.ownSteps();
         BtcfPlayerData data = BtcfPlayerData.get(player);
         boolean jitter = data != null && data.levels[StatusCategory.HUNGER.ordinal()] > 0 && gui.getGuiTicks() % (points * 5 + 1) == 0;
+        if (effort) {
+            effort = false;
+            shakeUntil = gui.getGuiTicks() + SHAKE_TICKS;
+        }
+        boolean shake = shakeUntil - gui.getGuiTicks() > 0 && shakeUntil - gui.getGuiTicks() <= SHAKE_TICKS;
         RANDOM.setSeed(gui.getGuiTicks() * 312871L);
         RenderSystem.enableBlend();
         for (int i = 0; i < HungerBar.DRUMSTICKS; i++) {
             int x = right - i * 8 - HungerBar.ICON_SIZE;
-            int y = jitter ? top + RANDOM.nextInt(3) - 1 : top;
+            int y = jitter ? top + RANDOM.nextInt(3) - 1 : shake ? top + (RANDOM.nextInt(2) == 0 ? -1 : 1) : top;
             fromRight(g, x, y, poisoned ? POISONED_EMPTY_U : EMPTY_U, HungerBar.ICON_SIZE);
             fromRight(g, x, y, FAT_U, HungerBar.fatColumns(fat, i));
             fromRight(g, x, y, poisoned ? POISONED_FULL_U : FULL_U, HungerBar.foodColumns(points, i));

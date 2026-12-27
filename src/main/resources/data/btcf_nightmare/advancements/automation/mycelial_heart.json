@@ -1,0 +1,35 @@
+{
+  "parent": "btcf_nightmare:automation/verdant_heart",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_mycelial_heart"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.automation.mycelial_heart.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.automation.mycelial_heart.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:event",
+      "conditions": {
+        "event": "nm_mycelial_heart",
+        "requires": [
+          "btcf_nightmare:automation/verdant_heart",
+          "btcf_nightmare:automation/find_mycelial_core"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}

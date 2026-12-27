@@ -1,0 +1,19 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 200,
+ "inputs": [
+  {
+   "item": "btcf:nm_blood_axe"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:nm_refined_diamond_ingot",
+   "count": 2
+  },
+  {
+   "item": "minecraft:blaze_rod",
+   "count": 2
+  }
+ ]
+}

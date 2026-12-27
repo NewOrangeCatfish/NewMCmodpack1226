@@ -363,7 +363,11 @@ public final class ClientShots {
                         mc.player);
             }
             case "quit" -> mc.stop();
-            default -> System.out.println("SHOTS unknown command " + line);
+            default -> {
+                if (!MultiplayerShots.run(mc, p[0], arg)) {
+                    System.out.println("SHOTS unknown command " + line);
+                }
+            }
         }
         return true;
     }

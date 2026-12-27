@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "  #",
+  " S#",
+  "S Y"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:string"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "Y": {
+   "tag": "forge:nuggets/iron"
+  }
+ },
+ "result": {
+  "item": "minecraft:fishing_rod"
+ }
+}

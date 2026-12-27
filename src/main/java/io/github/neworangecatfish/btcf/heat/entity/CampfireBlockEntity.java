@@ -75,8 +75,9 @@ public class CampfireBlockEntity extends BlockEntity {
 
     @Override
     public net.minecraft.nbt.CompoundTag getUpdateTag() {
+        // never an empty tag: the game drops an empty one, and a client would keep drawing food that has been taken off
         CompoundTag tag = new CompoundTag();
-        if (!held.isEmpty()) tag.put("Held", held.save(new CompoundTag()));
+        tag.put("Held", held.save(new CompoundTag()));
         return tag;
     }
 

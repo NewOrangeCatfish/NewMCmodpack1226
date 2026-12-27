@@ -82,6 +82,7 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_HORDE_MODE;
     private static final ForgeConfigSpec.BooleanValue CANCER_WARPED_RENDERING;
     private static final ForgeConfigSpec.BooleanValue CANCER_MENU;
+    private static final ForgeConfigSpec.BooleanValue FEAR_VIGNETTE;
     private static final ForgeConfigSpec.DoubleValue MOT_UP_SPEED;
     private static final ForgeConfigSpec.DoubleValue MOT_DOWN_SPEED;
     private static final ForgeConfigSpec.BooleanValue MOT_PLAYER_AFFECTED;
@@ -142,6 +143,8 @@ public final class BtcfConfig {
                 .define("classic-title-screen", true);
         ADVANCEMENTS_BTW_TABS_ONLY = cl.comment("The advancement screen shows only this mod's tabs (Getting Started, The Iron Age, Automation, End Game, Extras), in that order, like BTW's achievement screen. Turn off to also list vanilla and other mods' tabs (Ice and Fire, Create, ...).")
                 .define("advancements-btw-tabs-only", true);
+        FEAR_VIGNETTE = cl.comment("Nightmare Mode: fear darkens the edges of the screen, pulsing when it is high (the add-on's RenderVignette). Off: the vanilla edge shading.")
+                .define("fear-vignette", true);
         cl.pop();
         CLIENT_SPEC = cl.build();
 
@@ -298,6 +301,7 @@ public final class BtcfConfig {
     public static boolean nightmareTotalEclipse() { return read(NIGHTMARE_TOTAL_ECLIPSE, () -> false); }
     public static boolean nightmarePerfectStart() { return read(NIGHTMARE_PERFECT_START, () -> false); }
     public static boolean nightmareDarkStormyNight() { return read(NIGHTMARE_DARK_STORMY_NIGHT, () -> false); }
+    public static boolean fearVignette() { return read(FEAR_VIGNETTE, () -> true); }
     public static boolean meaEnabled() { return read(MEA_ENABLED, () -> false); }
     public static boolean meaDriedCrystals() { return read(MEA_DRIED_CRYSTALS, () -> true); }
     public static boolean nightmareFastVillagers() { return read(NIGHTMARE_FAST_VILLAGERS, () -> true); }
