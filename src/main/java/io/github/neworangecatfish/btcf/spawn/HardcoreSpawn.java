@@ -83,6 +83,9 @@ public final class HardcoreSpawn {
             return;
         }
         BtcfPlayerData d = BtcfPlayerData.get(p);
+        if (p.isDeadOrDying()) {
+            resumeDeathScreen(p);   // left on the death screen and came back
+        }
         if (d == null || d.spawnInitDone) {
             return;
         }
@@ -262,6 +265,17 @@ public final class HardcoreSpawn {
             }
         }
         PLANNED.put(p.getUUID(), columns);
+    }
+
+    /**
+     * For a player who joins already dead: the button label is sent again, and the columns are drawn if the server was
+     * restarted since the death (quitting to the title in singleplayer does that), so the click does not freeze the game.
+     */
+    private static void resumeDeathScreen(ServerPlayer p) {
+        io.github.neworangecatfish.btcf.net.BtcfNetwork.sendRespawnKind(p, respawnKind(p));
+        if (!PLANNED.containsKey(p.getUUID())) {
+            planAhead(p, new Random());
+        }
     }
 
     private static void prepare(ServerLevel level, BlockPos column) {
