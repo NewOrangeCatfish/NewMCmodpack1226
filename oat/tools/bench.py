@@ -2,7 +2,7 @@
 """Measuring runs: the real client with the built jars, a new world per run, the same scene every time.
 
 Usage (from the repository root, after `./gradlew build` and `./gradlew -p oat build`):
-    python3 -I oat/tools/bench.py                          # all four scenes, full pack, twice each
+    python3 -I oat/tools/bench.py                          # all five scenes, full pack, twice each
     python3 -I oat/tools/bench.py --scenario mobs --runs 1
     python3 -I oat/tools/bench.py --off all --label without
     python3 -I oat/tools/bench.py --off mobs --label mobs-off   # one part off, to see what it gains
@@ -20,7 +20,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools' / 'client_shots'))
 import boot_check  # noqa: E402
 
-SCENARIOS = ['normal', 'travel', 'mobs', 'create']
+SCENARIOS = ['normal', 'travel', 'mobs', 'create', 'farmobs']
 API = 'https://api.modrinth.com/v2'
 # the metrics shown in the summary, in this order
 SHOWN = ['mspt_avg', 'mspt_p95', 'mspt_p99', 'alloc_kb_per_tick', 'gc_count', 'gc_ms', 'heap_mb', 'chunks', 'entities',

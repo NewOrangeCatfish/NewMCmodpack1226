@@ -3,6 +3,7 @@ package io.github.neworangecatfish.oat.bench;
 import java.util.List;
 import java.util.Locale;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -27,6 +28,7 @@ abstract class Scenario {
             case "travel" -> new Travel();
             case "mobs" -> new Mobs();
             case "create" -> new CreateBase();
+            case "farmobs" -> new FarMobs();
             default -> throw new IllegalArgumentException("unknown oat.bench scenario: " + name);
         };
     }
@@ -48,6 +50,11 @@ abstract class Scenario {
     }
 
     void setUp(MinecraftServer server, ServerPlayer player) {
+        plain(server, player);
+    }
+
+    /** The set-up every scene shares. */
+    final void plain(MinecraftServer server, ServerPlayer player) {
         ServerLevel level = server.overworld();
         GameRules rules = level.getGameRules();
         rules.getRule(GameRules.RULE_DAYLIGHT).set(false, server);
@@ -133,9 +140,9 @@ abstract class Scenario {
     }
 
     /** A walled field of 240 mobs around the player, on flat ground, nothing new spawning. */
-    static final class Mobs extends Scenario {
+    static class Mobs extends Scenario {
         private static final String[] KINDS = {"zombie", "zombie", "skeleton", "spider", "cow", "pig", "sheep", "zombie"};
-        private static final int COUNT = 240;
+        static final int COUNT = 240;
 
         @Override
         String name() {
@@ -161,27 +168,57 @@ abstract class Scenario {
         void setUp(MinecraftServer server, ServerPlayer player) {
             super.setUp(server, player);
             ServerLevel level = server.overworld();
-            int y = surface(level, 0, 0);
-            for (int i = -24; i <= 24; i++) {
+            walls(level, 0, 0, 24);
+            // A ring of rows around the player, two blocks apart, the same places every run.
+            fill(server, level, 0, 0, 20, 6, COUNT, 0);
+        }
+
+        static void walls(ServerLevel level, int cx, int cz, int r) {
+            level.getChunk(cx >> 4, cz >> 4);
+            int y = surface(level, cx, cz);
+            for (int i = -r; i <= r; i++) {
                 for (int up = 0; up < 3; up++) {
-                    for (var at : new net.minecraft.core.BlockPos[] {new net.minecraft.core.BlockPos(i, y + up, -24),
-                            new net.minecraft.core.BlockPos(i, y + up, 24), new net.minecraft.core.BlockPos(-24, y + up, i),
-                            new net.minecraft.core.BlockPos(24, y + up, i)}) {
+                    for (var at : new BlockPos[] {new BlockPos(cx + i, y + up, cz - r), new BlockPos(cx + i, y + up, cz + r),
+                            new BlockPos(cx - r, y + up, cz + i), new BlockPos(cx + r, y + up, cz + i)}) {
                         level.setBlock(at, Blocks.STONE_BRICKS.defaultBlockState(), 3);
                     }
                 }
             }
-            // A ring of rows around the player, two blocks apart, the same places every run.
+        }
+
+        /** Summons up to {@code count} mobs in rows two blocks apart, leaving the middle {@code hole} blocks free. */
+        static void fill(MinecraftServer server, ServerLevel level, int cx, int cz, int r, int hole, int count, int first) {
+            int y = surface(level, cx, cz);
             int placed = 0;
-            for (int x = -20; x <= 20 && placed < COUNT; x += 2) {
-                for (int z = -20; z <= 20 && placed < COUNT; z += 2) {
-                    if (Math.abs(x) < 6 && Math.abs(z) < 6) {
+            for (int x = -r; x <= r && placed < count; x += 2) {
+                for (int z = -r; z <= r && placed < count; z += 2) {
+                    if (Math.abs(x) < hole && Math.abs(z) < hole) {
                         continue;
                     }
-                    command(server, "summon minecraft:" + KINDS[placed % KINDS.length] + " " + x + " " + y + " " + z
-                            + " {PersistenceRequired:1b,Invulnerable:1b}");
+                    command(server, "summon minecraft:" + KINDS[(first + placed) % KINDS.length] + " " + (cx + x) + " " + y + " "
+                            + (cz + z) + " {PersistenceRequired:1b,Invulnerable:1b}");
                     placed++;
                 }
+            }
+        }
+    }
+
+    /** The same 240 mobs in four pens 72 blocks from the player: the ones the far-mob slower thinking is about. */
+    static final class FarMobs extends Mobs {
+        private static final int[][] PENS = {{72, 0}, {-72, 0}, {0, 72}, {0, -72}};
+
+        @Override
+        String name() {
+            return "farmobs";
+        }
+
+        @Override
+        void setUp(MinecraftServer server, ServerPlayer player) {
+            plain(server, player);
+            ServerLevel level = server.overworld();
+            for (int i = 0; i < PENS.length; i++) {
+                walls(level, PENS[i][0], PENS[i][1], 10);
+                fill(server, level, PENS[i][0], PENS[i][1], 7, 0, COUNT / PENS.length, i * COUNT / PENS.length);
             }
         }
     }

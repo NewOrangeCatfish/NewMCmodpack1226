@@ -22,13 +22,13 @@ WITH_OAT=1 REAL_MODS=all tools/run_gametests.sh   # btcf's whole suite with OAT 
 
 ```
 ./gradlew build && ./gradlew -p oat build
-python3 -I oat/tools/bench.py                          # four scenes, full pack, two runs each (about 45 minutes)
+python3 -I oat/tools/bench.py                          # five scenes, full pack, two runs each (about an hour)
 python3 -I oat/tools/bench.py --scenario mobs --runs 3 --variant on --variant off=mobs --label mobs   # on against off, taking turns
 python3 -I oat/tools/bench.py --scenario mobs --runs 1 --jfr && java oat/tools/Hotspots.java build/oat-bench/run/1/mobs.jfr
 ```
 
 Scenes: `normal` (one player at night in a normal world), `travel` (flying east, new chunks all the time), `mobs` (240 mobs
-in a walled field), `create` (100 copies of a block of Create machines, hoppers and furnaces). Same seed, place and time of
+in a walled field), `farmobs` (the same mobs in four pens 72 blocks away), `create` (100 copies of a block of Create machines, hoppers and furnaces). Same seed, place and time of
 day in every run. The world is not drawn, so frame rate is not measured here: only the meter on a real PC can do that.
 
 | Number | Meaning |
