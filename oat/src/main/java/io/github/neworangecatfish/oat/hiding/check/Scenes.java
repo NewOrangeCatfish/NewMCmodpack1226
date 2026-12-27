@@ -23,6 +23,7 @@ final class Scenes {
             case "machines" -> new Machines(script).build();
             case "zoo" -> new Zoo(script).build();
             case "speed" -> new Speed(script).build();
+            case "items" -> new ItemsCheck(script).build();
             default -> throw new IllegalArgumentException("unknown oat.hiding.check scene: " + script.scene);
         }
     }

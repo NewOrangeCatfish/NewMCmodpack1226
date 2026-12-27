@@ -74,7 +74,7 @@ Rules for every fix:
 | mobs | collision, nearby entity search, mob thinking, path finding | entity movement, entity lists, goals and brains, path finding |
 | world | spawning, random ticks, chunk unloading, sending entity changes, single-player load smoothing | spawner, chunk ticking, chunk manager |
 | memory | block state tables, shared shapes, model trims | state storage, shape cache, model building |
-| drawing | animate only visible textures, chunk rebuild time limit, frame limit ahead, weather and sky switches | texture animation, chunk rebuild timing, particles, options |
+| drawing | animate only visible textures, chunk rebuild time limit, frame limit ahead, weather and sky switches, faster item writing and sorting | texture animation, chunk rebuild timing, particles, options, item quad writing, see-through quad order |
 | hiding | skip mobs, chests and machines behind walls (also Create, Mekanism, Tinkers) | where entities and block entities are drawn |
 | startup | faster resource lookup and loading | resource pack loading |
 
