@@ -432,7 +432,19 @@ public final class FxClient {
         });
         def(BtcfFx.BLOCK_BREAK, (l, r, x, y, z, d) -> blockSound(l, x, y, z, d, 0, 1.0F, 0.8F));
         def(BtcfFx.MILLSTONE_GRIND, (l, r, x, y, z, d) -> {
-            sound(l, x, y, z, SoundEvents.MINECART_RIDING, 1.5F + r.nextFloat() * 0.1F, 0.5F + r.nextFloat() * 0.1F);
+            // d is BTW's grinding type: 0 empty, 1 grinding, 2 netherrack, 3 companion cube, 4 jammed
+            if (d == 4) {
+                sound(l, x, y, z, SoundEvents.MINECART_RIDING, 1.0F + r.nextFloat() * 0.1F, 1.25F + r.nextFloat() * 0.1F);
+            } else if (d != 0) {
+                sound(l, x, y, z, SoundEvents.MINECART_RIDING, 1.0F + r.nextFloat() * 0.1F, 0.75F + r.nextFloat() * 0.1F);
+            } else if (r.nextInt(2) == 0) {
+                sound(l, x, y, z, SoundEvents.MINECART_RIDING, 1.5F + r.nextFloat() * 0.1F, 0.5F + r.nextFloat() * 0.1F);
+            }
+            if (d == 2 && r.nextInt(3) <= 1) {
+                sound(l, x, y, z, SoundEvents.GHAST_SCREAM, 0.75F, r.nextFloat() * 0.4F + 0.8F);
+            } else if (d == 3 && r.nextInt(3) <= 1) {
+                sound(l, x, y, z, SoundEvents.WOLF_HURT, 2.0F, spread(r) * 0.2F + 1.0F);
+            }
             ParticleOptions p = d == 0 ? ParticleTypes.SMOKE : d == 4 ? ParticleTypes.LARGE_SMOKE
                     : io.github.neworangecatfish.btcf.fx.BtcfParticles.WHITE_SMOKE.get();
             for (int i = 0; i < 5; i++) {

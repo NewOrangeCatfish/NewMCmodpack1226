@@ -1,0 +1,29 @@
+# OAT drawing.textures: water, lava, fire and portals keep moving, also after flying far away and back.
+# Start the client with OAT: copy its jar to build/oatdev/, then run.sh -PwithOat -PsrgMcp=<srg-mcp.srg>.
+cmd gamerule doFireTick false
+cmd gamemode creative @s
+hud off
+cmd tp @s 2002.5 -55 2004.5 180 38
+fly
+wait 100
+cmd fill 1990 -63 1990 2016 -62 2006 minecraft:stone
+cmd fill 1997 -61 1996 1998 -61 1999 minecraft:water
+cmd fill 2000 -61 1996 2001 -61 1999 minecraft:lava
+cmd fill 2003 -61 1996 2004 -61 1999 minecraft:netherrack
+cmd fill 2003 -60 1997 2004 -60 1998 minecraft:fire
+cmd fill 2006 -61 1997 2009 -57 1997 minecraft:obsidian
+cmd fill 2007 -60 1997 2008 -58 1997 minecraft:nether_portal[axis=x]
+wait 60
+shot oat_anim_a1
+wait 7
+shot oat_anim_a2
+cmd tp @s 6000.5 -50 6000.5 0 30
+fly
+wait 300
+shot oat_anim_far
+cmd tp @s 2002.5 -55 2004.5 180 38
+fly
+wait 160
+shot oat_anim_b1
+wait 7
+shot oat_anim_b2

@@ -24,10 +24,12 @@ final class ClientStatusHandler {
     static void applyHud(BtcfNetwork.HudSync msg) {
         io.github.neworangecatfish.btcf.client.StatusHud.setNightmare(msg.nightmare(), msg.stage(), msg.bloodMoon());
         io.github.neworangecatfish.btcf.client.StatusHud.setHardmodeDays(msg.hardmodeDays());
+        io.github.neworangecatfish.btcf.client.StatusHud.setPlayTicks(msg.playTicks());
         io.github.neworangecatfish.btcf.client.StatusHud.setModes(msg.modes());
         io.github.neworangecatfish.btcf.config.BtcfConfig.rememberCancerMenu(
                 (msg.modes() & io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.CANCER_MODE) != 0);
         io.github.neworangecatfish.btcf.nightmare.client.HellClient.setOn(msg.nightmare() && msg.hell());
+        io.github.neworangecatfish.btcf.nightmare.client.NightmareSky.setEclipse(msg.nightmare() && msg.eclipse());
     }
 
     static void applyCue(BtcfNetwork.ClientCue msg) {

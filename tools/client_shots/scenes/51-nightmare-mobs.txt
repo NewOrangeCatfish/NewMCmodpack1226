@@ -1,0 +1,34 @@
+# Nightmare rows: merchant and its trades, translucent M.E.A. ghast, faux villager, road and asphalt. Flat world from 00-world.txt.
+cmd gamemode creative
+stage 1
+cmd time set 6000
+cmd kill @e[type=!minecraft:player]
+cmd fill -4 -61 -30 8 -61 -22 minecraft:stone_bricks
+cmd fill -4 -60 -30 8 -55 -22 minecraft:air
+cmd fill -4 -61 -26 -1 -61 -22 btcf:nm_road
+cmd fill 0 -61 -26 3 -61 -22 btcf:nm_asphalt
+cmd setblock 4 -60 -24 btcf:nm_asphalt_layer
+cmd summon btcf:villager 1.5 -60 -27.5 {NoAI:1b,Rotation:[0f,0f],VillagerData:{profession:"btcf:merchant",level:5,type:"minecraft:plains"},Xp:250}
+cmd summon btcf:faux_villager 4.5 -60 -27.5 {NoAI:1b,Rotation:[0f,0f]}
+cmd summon btcf:villager 6.5 -60 -27.5 {NoAI:1b,Rotation:[0f,0f],VillagerData:{profession:"btcf:librarian",level:1,type:"minecraft:plains"}}
+cmd tp @s 2.5 -58 -20.5 180 20
+fly
+wait 60
+ents
+shot nmset_merchant_faux_road
+cmd tp @s 1.5 -60 -25.5 180 0
+wait 10
+lookent villager
+wait 2
+useent villager
+wait 30
+screen
+shot nmset_merchant_trades
+close
+wait 10
+cmd summon minecraft:ghast 2.5 -55 -34 {NoAI:1b}
+cmd tp @s 2.5 -56 -22.5 180 0
+fly
+wait 40
+shot nmset_ghast_seethrough
+cmd kill @e[type=!minecraft:player]

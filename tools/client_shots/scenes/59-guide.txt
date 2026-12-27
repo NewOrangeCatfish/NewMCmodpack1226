@@ -1,0 +1,25 @@
+# The starter guide: contents, the Mobs and farms chapter to its last line, and the campfire spit lines of The first night.
+# GUI 427x240. Run with a book that has no page open yet.
+cmd gamemode creative
+cmd time set 6000
+wait 20
+key key.btcf.open_guide
+wait 20
+shot guide_contents
+click 195 155
+wait 10
+shot guide_mobs_1
+click 245 165
+wait 5
+shot guide_mobs_2
+click 160 208
+wait 5
+click 195 63
+wait 5
+shot guide_night_1
+click 245 165
+wait 3
+click 245 165
+wait 3
+shot guide_night_3
+close

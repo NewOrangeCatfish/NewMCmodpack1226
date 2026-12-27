@@ -1,0 +1,77 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "rope": "btcf:block/rope",
+  "particle": "btcf:block/rope"
+ },
+ "elements": [
+  {
+   "from": [
+    7,
+    6,
+    7
+   ],
+   "to": [
+    9,
+    16,
+    9
+   ],
+   "faces": {
+    "down": {
+     "texture": "#rope",
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ]
+    },
+    "up": {
+     "texture": "#rope",
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ]
+    },
+    "north": {
+     "texture": "#rope",
+     "uv": [
+      7,
+      0,
+      9,
+      10
+     ]
+    },
+    "south": {
+     "texture": "#rope",
+     "uv": [
+      7,
+      0,
+      9,
+      10
+     ]
+    },
+    "west": {
+     "texture": "#rope",
+     "uv": [
+      7,
+      0,
+      9,
+      10
+     ]
+    },
+    "east": {
+     "texture": "#rope",
+     "uv": [
+      7,
+      0,
+      9,
+      10
+     ]
+    }
+   }
+  }
+ ]
+}

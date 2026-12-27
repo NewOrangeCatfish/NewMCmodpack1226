@@ -16,6 +16,8 @@ fi
 : > "$G/shots.cmds"
 export BTCF_SHOTS="$PWD/$G/shots.cmds"
 export LIBGL_ALWAYS_SOFTWARE=1
+# a silent OpenAL device: the sound engine then loads, so the driver can log which sounds are played (`sounds on`)
+export ALSOFT_DRIVERS=null
 export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}"
 export PATH="$JAVA_HOME/bin:$PATH"
 exec xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew -I tools/client_shots/shots.gradle runClient --no-daemon --no-configuration-cache "$@"

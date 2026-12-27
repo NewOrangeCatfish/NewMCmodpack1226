@@ -1,0 +1,105 @@
+# A squid held in a trench reaches for a cow with its long tentacle, seen from the side.
+cmd gamemode creative
+fly
+hud off
+cmd time set noon
+cmd tp @s 440 -55 12
+fly
+wait 60
+cmd fill 436 -61 -2 452 -61 10 minecraft:stone_bricks
+cmd fill 440 -62 3 443 -61 3 minecraft:water
+cmd kill @e[type=!minecraft:player]
+cmd summon minecraft:squid 441.5 -61 3.5 {NoAI:1b,NoGravity:1b}
+cmd summon minecraft:cow 445.5 -60 3.5 {NoAI:1b,Rotation:[90f,0f]}
+cmd time set midnight
+cmd gamemode spectator
+cmd effect give @s minecraft:night_vision 600 0 true
+cmd tp @s 443.0 -59.4 8.2 180 14
+sounds on
+wait 4
+shot sqt_01
+wait 4
+shot sqt_02
+wait 4
+shot sqt_03
+wait 4
+shot sqt_04
+wait 4
+shot sqt_05
+wait 4
+shot sqt_06
+wait 4
+shot sqt_07
+wait 4
+shot sqt_08
+wait 4
+shot sqt_09
+wait 4
+shot sqt_10
+wait 4
+shot sqt_11
+wait 4
+shot sqt_12
+wait 4
+shot sqt_13
+wait 4
+shot sqt_14
+wait 4
+shot sqt_15
+wait 4
+shot sqt_16
+wait 4
+shot sqt_17
+wait 4
+shot sqt_18
+wait 4
+shot sqt_19
+wait 4
+shot sqt_20
+wait 4
+shot sqt_21
+wait 4
+shot sqt_22
+wait 4
+shot sqt_23
+wait 4
+shot sqt_24
+wait 4
+shot sqt_25
+wait 4
+shot sqt_26
+wait 4
+shot sqt_27
+wait 4
+shot sqt_28
+wait 4
+shot sqt_29
+wait 4
+shot sqt_30
+wait 4
+shot sqt_31
+wait 4
+shot sqt_32
+wait 4
+shot sqt_33
+wait 4
+shot sqt_34
+wait 4
+shot sqt_35
+wait 4
+shot sqt_36
+wait 4
+shot sqt_37
+wait 4
+shot sqt_38
+wait 4
+shot sqt_39
+wait 4
+shot sqt_40
+sounds off
+ents squid
+ents cow
+cmd data get entity @e[type=minecraft:cow,limit=1] Health
+cmd gamemode creative
+cmd effect clear @s
+cmd time set noon

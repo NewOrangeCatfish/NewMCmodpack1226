@@ -1,0 +1,9 @@
+# Full Bright (btcf-client.toml full-bright) compared at night; potion particles. Flat world from 00-world.txt.
+# The second picture needs full-bright = true in run/client-shots/config/btcf-client.toml before the client starts.
+cmd gamemode creative
+cmd kill @e[type=!minecraft:player]
+stage 1
+cmd time set 18000
+cmd tp @s 2.5 -59 -20.5 180 10
+wait 60
+shot nmset_night_normal

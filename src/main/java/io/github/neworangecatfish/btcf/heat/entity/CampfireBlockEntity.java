@@ -1,5 +1,7 @@
 package io.github.neworangecatfish.btcf.heat.entity;
 
+import io.github.neworangecatfish.btcf.registry.BtcfItems;
+import net.minecraft.world.Containers;
 import io.github.neworangecatfish.btcf.heat.HeatRegistry;
 import io.github.neworangecatfish.btcf.heat.block.CampfireBlock;
 import io.github.neworangecatfish.btcf.heat.logic.CampfireState;
@@ -36,6 +38,7 @@ public class CampfireBlockEntity extends BlockEntity {
 
     private final CampfireState fire = new CampfireState();
     private ItemStack held = ItemStack.EMPTY;
+    private ItemStack spit = ItemStack.EMPTY;
     private int cookTicks;
     private int burnTicks;
 
@@ -46,6 +49,18 @@ public class CampfireBlockEntity extends BlockEntity {
     public CampfireState fire() { return fire; }
     public ItemStack held() { return held; }
     public int cookTicks() { return cookTicks; }
+    public ItemStack spit() { return spit; }
+
+    /** Puts a spit on the fire or takes it off; the block state shows it. */
+    public void setSpit(ItemStack s) {
+        spit = s;
+        setChanged();
+        if (level == null) return;
+        BlockState st = getBlockState();
+        if (st.getBlock() instanceof CampfireBlock && st.getValue(CampfireBlock.SPIT) == s.isEmpty()) {
+            level.setBlock(worldPosition, st.setValue(CampfireBlock.SPIT, !s.isEmpty()), 3);
+        }
+    }
 
     public void setHeld(ItemStack s) { held = s; cookTicks = 0; burnTicks = 0; setChanged(); syncHeld(); }
 
@@ -95,6 +110,26 @@ public class CampfireBlockEntity extends BlockEntity {
             if (in.is(Items.FLINT_AND_STEEL)) in.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand)); else in.shrink(1);
             return true;
         }
+        // BTW CampfireBlock.onActivated (CC BY 4.0, rules only): first the spit, then the food on it, then fuel.
+        if (spit.isEmpty()) {
+            if (isSpitStick(in)) {
+                setSpit(in.split(1));
+                return true;
+            }
+        } else if (held.isEmpty()) {
+            if (isCookable(in)) {
+                if (spit.getDamageValue() == 0) {
+                    setHeld(in.split(1));
+                } else {
+                    breakSpit(in);
+                }
+                return true;
+            }
+        } else if (ItemStack.isSameItemSameTags(held, in) && in.getCount() < in.getMaxStackSize()) {
+            in.grow(1);
+            setHeld(ItemStack.EMPTY);
+            return true;
+        }
         // BTW: fuel goes in only while the fire burns or smoulders. On a fresh or dead fire the click must fall
         // through to the item, or a fire starter (which has a burn time) is eaten instead of lighting it. (read)
         boolean takesFuel = (fire.lit() || fire.smoulder() > 0) && canBeFedDirectly(in);
@@ -104,17 +139,37 @@ public class CampfireBlockEntity extends BlockEntity {
             in.shrink(1);
             return true;
         }
-        if (held.isEmpty() && !in.isEmpty() && level != null
-                && (HeatRecipes.findCampfire(level, in).isPresent() || in.getItem().isEdible())) {
-            setHeld(in.split(1));
-            return true;
-        }
-        if (!held.isEmpty() && in.isEmpty()) {
-            player.setItemInHand(hand, held);
-            setHeld(ItemStack.EMPTY);
-            return true;
+        if (in.isEmpty()) {
+            if (!held.isEmpty()) {
+                player.setItemInHand(hand, held);
+                setHeld(ItemStack.EMPTY);
+                return true;
+            }
+            if (!spit.isEmpty()) {
+                player.setItemInHand(hand, spit);
+                setSpit(ItemStack.EMPTY);
+                return true;
+            }
         }
         return false;
+    }
+
+    private static boolean isSpitStick(ItemStack stack) {
+        return !stack.isEmpty() && stack.is(BtcfItems.get("pointy_stick"));
+    }
+
+    private boolean isCookable(ItemStack stack) {
+        return !stack.isEmpty() && level != null && (HeatRecipes.findCampfire(level, stack).isPresent() || stack.getItem().isEdible());
+    }
+
+    /** A worn stick snaps under the food: the stick is gone and the food falls off with a puff of saw dust. */
+    private void breakSpit(ItemStack food) {
+        setSpit(ItemStack.EMPTY);
+        if (level == null) return;
+        double x = worldPosition.getX() + 0.5, y = worldPosition.getY() + 0.75, z = worldPosition.getZ() + 0.5;
+        Containers.dropItemStack(level, x, y, z, food.split(1));
+        Containers.dropItemStack(level, x, y, z, new ItemStack(io.github.neworangecatfish.btcf.power.PowerRegistry.SAW_DUST.get()));
+        level.playSound(null, worldPosition, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.8F, 1.0F);
     }
 
     public void ignite() {
@@ -148,6 +203,7 @@ public class CampfireBlockEntity extends BlockEntity {
         tag.putInt("CookTicks", cookTicks);
         tag.putInt("BurnTicks", burnTicks);
         if (!held.isEmpty()) tag.put("Held", held.save(new CompoundTag()));
+        if (!spit.isEmpty()) tag.put("Spit", spit.save(new CompoundTag()));
     }
 
     @Override
@@ -157,6 +213,7 @@ public class CampfireBlockEntity extends BlockEntity {
         cookTicks = tag.getInt("CookTicks");
         burnTicks = tag.getInt("BurnTicks");
         held = tag.contains("Held") ? ItemStack.of(tag.getCompound("Held")) : ItemStack.EMPTY;
+        spit = tag.contains("Spit") ? ItemStack.of(tag.getCompound("Spit")) : ItemStack.EMPTY;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, CampfireBlockEntity be) {

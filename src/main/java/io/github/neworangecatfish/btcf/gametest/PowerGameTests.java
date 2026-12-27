@@ -317,6 +317,8 @@ public class PowerGameTests {
         h.assertTrue(m.isGivingPower(), "water on one side turns the wheel");
         h.assertTrue(Math.abs(Math.abs(m.getSpeed()) - 0.25f) < 0.001f, "water wheel speed is 0.25, was " + m.getSpeed());
         h.assertTrue(h.getBlockState(c).is(PowerRegistry.POWERED_AXLE.get()), "centre axle is a source axle");
+        // on a west-east axle, water on the north side pushes that side down: a negative turn about +X, as in BTW
+        h.assertTrue(m.getSpeed() < 0f, "water on the north side turns a west-east wheel backwards, speed " + m.getSpeed());
         h.setBlock(c.north(2), Blocks.AIR);
         m.fullUpdate();
         h.assertTrue(!m.isGivingPower(), "wheel stops without water");
@@ -387,6 +389,31 @@ public class PowerGameTests {
             h.assertBlockPresent(PowerRegistry.ROPE.get(), new BlockPos(3, 3, 3));
             var be = io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost.unwrap(h.getBlockEntity(pulley), io.github.neworangecatfish.btcf.power.PulleyBlockEntity.class);
             h.assertTrue(be.getRope() == 4, "one rope was used, the pulley holds " + be.getRope());
+        });
+    }
+
+    /** A thing lying on a platform beside the anchor rides down with it instead of falling through. */
+    @GameTest(template = ARENA, timeoutTicks = 300, batch = "pulley_rider")
+    public static void whatLiesOnALoweringPlatformStaysOnIt(GameTestHelper h) {
+        BlockPos pulley = new BlockPos(3, 8, 3);
+        for (int x = 2; x <= 4; x++) h.setBlock(new BlockPos(x, 0, 3), Blocks.STONE);
+        buildHangingPlatform(h, pulley, 0, 7);
+        var item = h.spawnItem(net.minecraft.world.item.Items.BRICK, 2.5F, 7.0F, 3.5F);
+        item.setDeltaMovement(0, 0, 0);
+        io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost.unwrap(h.getBlockEntity(pulley), io.github.neworangecatfish.btcf.power.PulleyBlockEntity.class).addRope(16);
+        // while it moves the item is never under the platform top
+        h.onEachTick(() -> {
+            var moving = h.getLevel().getEntitiesOfClass(io.github.neworangecatfish.btcf.power.MovingPlatformEntity.class,
+                    new net.minecraft.world.phys.AABB(h.absolutePos(pulley)).inflate(12));
+            if (!moving.isEmpty() && moving.get(0).tickCount > 5) {
+                double top = moving.get(0).getY();
+                h.assertTrue(item.getY() > top - 0.6, "the item fell through: it is at " + item.getY() + ", the platform top at " + top);
+            }
+        });
+        h.succeedWhen(() -> {
+            h.assertBlockPresent(PowerRegistry.PLATFORM.get(), new BlockPos(2, 1, 3));
+            double top = h.absolutePos(new BlockPos(2, 2, 3)).getY();
+            h.assertTrue(Math.abs(item.getY() - top) < 0.2, "the item lies on the landed platform, at " + (item.getY() - top));
         });
     }
 

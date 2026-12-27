@@ -69,21 +69,33 @@ public class MillRenderer extends EntityRenderer<MillEntity> {
                 // BTW CE geometry (pixels, 16 per block, 16 x 16 textures): 8 shafts at radius 70.4, spokes and rim
                 // segments at the top and bottom (y +-52.9), 8 sails 100 x 20 x 1 at radius 70.4.
                 ps.mulPose(Axis.YP.rotationDegrees(angle));
-                var wood = buf.getBuffer(RenderType.entityCutout(WOOD));
+                // one pass per texture: asking the buffer source for another render type ends the one before it, so a
+                // consumer kept from an earlier getBuffer call would draw with the last texture asked for
                 var woodV = buf.getBuffer(RenderType.entityCutout(WOOD_V));
-                var cloth = buf.getBuffer(RenderType.entityCutout(CLOTH));
-                for (int i = 0; i < 8; i++) {
+                for (int i = 0; i < 8; i++) { // columns
                     ps.pushPose();
                     ps.mulPose(Axis.YP.rotationDegrees(45f * i));
                     cuboid(ps, woodV, 68.4f, -54f, -2f, 4, 108, 4, 16, 16, light, 1f, 1f, 1f);
+                    ps.popPose();
+                }
+                var wood = buf.getBuffer(RenderType.entityCutout(WOOD));
+                for (int i = 0; i < 8; i++) { // spokes and rims
+                    ps.pushPose();
+                    ps.mulPose(Axis.YP.rotationDegrees(45f * i));
                     cuboid(ps, wood, 2f, -52.9f, -1f, 67, 2, 2, 16, 16, light, 1f, 1f, 1f);
                     cuboid(ps, wood, 2f, 50.9f, -1f, 67, 2, 2, 16, 16, light, 1f, 1f, 1f);
-                    cuboid(ps, cloth, 70.4f, -50f, -20f, 1, 100, 20, 16, 16, light, 1f, 1f, 1f);
                     ps.popPose();
                     ps.pushPose();
                     ps.mulPose(Axis.YP.rotationDegrees(45f * i + 22.5f));
                     cuboid(ps, wood, 64.9f, -52.9f, -26f, 2, 2, 52, 16, 16, light, 1f, 1f, 1f);
                     cuboid(ps, wood, 64.9f, 50.9f, -26f, 2, 2, 52, 16, 16, light, 1f, 1f, 1f);
+                    ps.popPose();
+                }
+                var cloth = buf.getBuffer(RenderType.entityCutout(CLOTH));
+                for (int i = 0; i < 8; i++) { // sails
+                    ps.pushPose();
+                    ps.mulPose(Axis.YP.rotationDegrees(45f * i));
+                    cuboid(ps, cloth, 70.4f, -50f, -20f, 1, 100, 20, 16, 16, light, 1f, 1f, 1f);
                     ps.popPose();
                 }
             }

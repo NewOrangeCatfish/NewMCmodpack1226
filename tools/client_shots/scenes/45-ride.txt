@@ -1,0 +1,78 @@
+# Ride a platform down, watching the player's height every 5 ticks. Resistance, so a fall would not end the run.
+cmd gamemode creative
+fly
+hud off
+cmd time set noon
+cmd tp @s 412 -45 -2 150 20
+fly
+wait 60
+cmd fill 404 -61 -12 416 -61 -4 minecraft:stone
+cmd setblock 409 -48 -8 btcf:platform
+cmd setblock 410 -48 -8 btcf:platform
+cmd setblock 411 -48 -8 btcf:platform
+cmd setblock 410 -47 -8 btcf:anchor
+cmd setblock 410 -46 -8 btcf:pulley
+cmd setblock 411 -47 -8 minecraft:rail
+cmd setblock 409 -47 -8 minecraft:redstone_wire
+wait 40
+cmd tp @s 410.5 -46.4 -5.0 160 30
+fly
+wait 30
+shot anchor_block
+cmd gamemode survival
+cmd effect give @s minecraft:resistance 600 4 true
+cmd tp @s 409.5 -46.9 -7.5 290 35
+wait 30
+pos
+cmd data merge block 410 -46 -8 {Items:{Size:4,Items:[{Slot:0,id:"btcf:rope",Count:32b}]}}
+openat 410 -46 -8 up
+screen
+close
+wait 5
+pos
+wait 5
+pos
+wait 5
+pos
+wait 5
+pos
+wait 5
+pos
+wait 5
+pos
+wait 5
+pos
+wait 5
+pos
+wait 5
+pos
+wait 5
+pos
+wait 5
+pos
+wait 5
+pos
+shot ride3_mid
+ents moving_platform
+wait 30
+pos
+wait 30
+pos
+wait 30
+pos
+wait 30
+pos
+wait 30
+pos
+wait 30
+pos
+wait 30
+pos
+shot ride3_end
+cmd effect clear @s
+cmd gamemode creative
+fly
+cmd tp @s 412.5 -59 -2 145 20
+fly
+wait 30
+shot ride3_landed

@@ -1,0 +1,89 @@
+# Cow udder, dire wolf close up, mill stone puffs, spider web in flight, squid tentacle, mining charge, cinders.
+cmd gamemode creative
+fly
+hud off
+cmd time set noon
+cmd kill @e[type=!minecraft:player]
+cmd setblock 232 -58 0 minecraft:glass
+cmd summon minecraft:cow 232.5 -57 0.5 {NoAI:1b,Rotation:[90f,0f]}
+cmd tp @s 232.9 -58.0 3.4 180 4
+fly
+wait 40
+shot fx3_cow_udder
+cmd item replace entity @s hotbar.0 with minecraft:bucket
+slot 0
+useent cow
+wait 30
+shot fx3_cow_milked
+cmd item replace entity @s hotbar.0 with minecraft:air
+cmd summon btcf:dire_wolf 254.0 -60 0.5 {NoAI:1b,Rotation:[0f,0f]}
+cmd tp @s 256.2 -59.9 2.8 135 15
+fly
+wait 40
+shot mob_direwolf_close
+cmd tp @s 225.5 -59.5 2.6 180 25
+fly
+wait 40
+shot fx3_millstone_a
+wait 7
+shot fx3_millstone_b
+wait 7
+shot fx3_millstone_c
+cmd fill 276 -61 -4 284 -61 4 minecraft:stone_bricks
+cmd tp @s 280.5 -59.5 3.0 180 -5
+fly
+wait 20
+cmd summon btcf:spider_web 280.5 -58.2 0.5 {Motion:[0.0,0.15,0.0]}
+cmd tick freeze
+wait 10
+shot mob_spider_web
+cmd tick unfreeze
+cmd fill 286 -61 -3 292 -61 3 minecraft:stone
+cmd setblock 289 -60 0 btcf:mining_charge
+cmd tp @s 289.5 -59.2 3.2 180 20
+fly
+cmd item replace entity @s hotbar.0 with minecraft:flint_and_steel
+wait 20
+openat 289 -60 0 south
+cmd item replace entity @s hotbar.0 with minecraft:air
+wait 6
+shot fx3_charge_a
+wait 4
+shot fx3_charge_b
+wait 4
+shot fx3_charge_c
+wait 100
+cmd tp @s 298.5 -58.0 5.0 180 15
+fly
+wait 40
+cmd summon minecraft:falling_block 298.5 -48 0.5 {BlockState:{Name:"btcf:smoldering_log",Properties:{burn:"1"}},Time:1}
+wait 28
+shot fx3_cinders_a
+wait 3
+shot fx3_cinders_b
+wait 3
+shot fx3_cinders_c
+cmd time set midnight
+cmd fill 302 -63 -6 314 -61 6 minecraft:water
+cmd fill 302 -61 7 314 -61 9 minecraft:stone_bricks
+cmd summon minecraft:squid 308.5 -62 3.5
+cmd effect give @s minecraft:night_vision 600 0 true
+cmd gamemode survival
+cmd tp @s 308.5 -60 7.2 180 30
+sounds on
+wait 30
+shot mob_squid_a
+wait 8
+shot mob_squid_b
+wait 8
+shot mob_squid_c
+wait 8
+shot mob_squid_d
+wait 8
+shot mob_squid_e
+wait 8
+shot mob_squid_f
+sounds off
+cmd gamemode creative
+cmd effect clear @s
+cmd time set noon

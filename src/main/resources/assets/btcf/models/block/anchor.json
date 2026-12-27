@@ -1,8 +1,83 @@
 {
- "parent": "minecraft:block/cube_bottom_top",
+ "parent": "minecraft:block/block",
  "textures": {
   "side": "btcf:block/anchor",
-  "top": "btcf:block/anchor_top",
-  "bottom": "btcf:block/anchor_end"
- }
+  "end": "btcf:block/anchor_top",
+  "particle": "btcf:block/anchor"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    6,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#end",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#end",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "north": {
+     "texture": "#side",
+     "uv": [
+      0,
+      10,
+      16,
+      16
+     ],
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#side",
+     "uv": [
+      0,
+      10,
+      16,
+      16
+     ],
+     "cullface": "south"
+    },
+    "west": {
+     "texture": "#side",
+     "uv": [
+      0,
+      10,
+      16,
+      16
+     ],
+     "cullface": "west"
+    },
+    "east": {
+     "texture": "#side",
+     "uv": [
+      0,
+      10,
+      16,
+      16
+     ],
+     "cullface": "east"
+    }
+   }
+  }
+ ]
 }

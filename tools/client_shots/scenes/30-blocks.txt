@@ -1,0 +1,64 @@
+# btw.client.render.tileentity.*: bark box, wicker basket, campfire spit, brick oven, tool stuck in a wall, vessel XP.
+cmd gamemode creative
+cmd tp @s 200.5 -60 4.5 180 40
+fly
+cmd setblock 200 -60 0 btcf:oak_bark_box[facing=south,open=true]
+cmd item replace block 200 -60 0 container.0 with minecraft:apple 5
+cmd setblock 202 -60 0 btcf:wicker_basket[facing=south,open=true]
+cmd item replace block 202 -60 0 container.0 with minecraft:apple 3
+cmd item replace block 202 -60 0 container.1 with minecraft:iron_ingot 3
+cmd item replace block 202 -60 0 container.2 with minecraft:bread 3
+cmd item replace block 202 -60 0 container.3 with minecraft:redstone 3
+hud off
+cmd tp @s 201.5 -59.3 1.6 180 55
+wait 30
+shot be_barkbox_basket
+cmd setblock 205 -61 0 minecraft:netherrack
+cmd setblock 205 -60 0 btcf:campfire
+cmd tp @s 205.5 -60 2.5 180 40
+cmd item replace entity @s hotbar.0 with minecraft:flint_and_steel
+slot 0
+wait 10
+openat 205 -60 0 south
+wait 10
+cmd item replace entity @s hotbar.0 with minecraft:oak_planks 4
+wait 10
+openat 205 -60 0 south
+openat 205 -60 0 south
+wait 10
+cmd item replace entity @s hotbar.0 with minecraft:porkchop
+wait 10
+openat 205 -60 0 south
+wait 10
+cmd item replace entity @s hotbar.0 with minecraft:air
+cmd tp @s 205.5 -60.2 2.0 180 35
+wait 40
+shot be_campfire
+cmd setblock 208 -60 0 btcf:oven[facing=south]
+cmd item replace block 208 -60 0 container.0 with minecraft:porkchop
+cmd tp @s 208.5 -60.6 2.0 180 25
+wait 30
+shot be_oven
+cmd fill 211 -60 -1 213 -58 -1 minecraft:oak_planks
+cmd tp @s 212.5 -60 1.7 180 15
+cmd item replace entity @s hotbar.0 with minecraft:iron_pickaxe
+wait 10
+hold key.sneak on
+wait 10
+openat 212 -59 -1 south
+wait 10
+hold key.sneak off
+cmd item replace entity @s hotbar.0 with minecraft:air
+cmd tp @s 213.6 -60 1.4 145 15
+wait 30
+shot be_placedtool
+cmd setblock 216 -60 0 btcf:dragon_vessel
+cmd tp @s 216.5 -59 1.7 180 55
+wait 10
+shot be_vessel_empty
+cmd summon minecraft:experience_orb 216.5 -58.8 0.5 {Value:500}
+wait 40
+shot be_vessel_xp
+wait 17
+shot be_vessel_xp2
+hud on
