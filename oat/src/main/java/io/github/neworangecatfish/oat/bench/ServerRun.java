@@ -38,6 +38,7 @@ final class ServerRun {
     private long start;
     private long startBytes;
     private long bytes;
+    private long measureStartMs;
     private long[] garbage;
 
     ServerRun(Scenario scenario) {
@@ -79,6 +80,7 @@ final class ServerRun {
                 if (tick == warmup) {
                     System.gc();
                     garbage = ServerMeter.garbage();
+                    measureStartMs = System.currentTimeMillis();
                     LOG.info("bench: measuring {} ticks", measure);
                 } else if (tick > warmup) {
                     ticks.add(took);
@@ -103,6 +105,9 @@ final class ServerRun {
         List<String> out = new ArrayList<>();
         out.add("scenario=" + scenario.name());
         out.add("ticks=" + s.count());
+        // When the measured ticks ran, so that Hotspots can leave the set-up and warm-up samples out.
+        out.add("measure_start_ms=" + measureStartMs);
+        out.add("measure_end_ms=" + System.currentTimeMillis());
         out.add(number("mspt_avg", s.avg() / 1e6));
         out.add(number("mspt_p50", s.p50() / 1e6));
         out.add(number("mspt_p95", s.p95() / 1e6));

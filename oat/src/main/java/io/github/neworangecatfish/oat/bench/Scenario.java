@@ -28,6 +28,7 @@ abstract class Scenario {
             case "travel" -> new Travel();
             case "mobs" -> new Mobs();
             case "create" -> new CreateBase();
+            case "factory" -> new FactoryBase();
             case "farmobs" -> new FarMobs();
             default -> throw new IllegalArgumentException("unknown oat.bench scenario: " + name);
         };
