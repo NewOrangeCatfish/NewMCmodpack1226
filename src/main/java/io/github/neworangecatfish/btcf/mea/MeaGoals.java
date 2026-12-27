@@ -10,6 +10,8 @@ import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -18,6 +20,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /** Mobs Enhancement Addon goals (M.E.A. 0.3.1 by Pot_Tx, MIT; new code): flee from blasts, flee from an enemy when weak, break torches. */
 public final class MeaGoals {
@@ -285,9 +289,16 @@ public final class MeaGoals {
         }
     }
 
+    /** Which blocks have "torch" in their name, asked once per block: the torch search looks at thousands of positions. */
+    private static final Map<Block, Boolean> TORCH_BY_NAME = new ConcurrentHashMap<>();
+
     public static boolean isTorch(BlockState state) {
-        var key = ForgeRegistries.BLOCKS.getKey(state.getBlock());
-        return key != null && key.getPath().contains("torch");
+        // most of a search is plain air, which needs no look up at all
+        if (state.is(Blocks.AIR) || state.is(Blocks.CAVE_AIR)) return false;
+        return TORCH_BY_NAME.computeIfAbsent(state.getBlock(), block -> {
+            var key = ForgeRegistries.BLOCKS.getKey(block);
+            return key != null && key.getPath().contains("torch");
+        });
     }
 
     /** With no target and mob griefing on, walks to the nearest torch and breaks it. */
