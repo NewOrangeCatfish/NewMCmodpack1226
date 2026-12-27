@@ -5,7 +5,11 @@
   "plugin": "io.github.neworangecatfish.oat.base.OatMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "oat.refmap.json",
-  "mixins": [],
+  "mixins": [
+    "create.behaviours.SmartBlockEntityMixin",
+    "create.tickrange.LevelMixin",
+    "create.tickrange.TickingTrackerMixin"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1

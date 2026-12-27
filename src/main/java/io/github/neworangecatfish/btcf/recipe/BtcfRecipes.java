@@ -2,7 +2,9 @@ package io.github.neworangecatfish.btcf.recipe;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
@@ -30,14 +32,49 @@ public final class BtcfRecipes {
     private BtcfRecipes() {
     }
 
+    /** A sorted list, with the recipes it was sorted from. */
+    private record Sorted(List<?> from, List<?> sorted) {
+    }
+
+    /**
+     * Sorting builds two id strings per comparison, and machines look recipes up every tick, so the sorted list is kept. It is
+     * used again only while the recipe manager still holds the very same recipe objects in the same order, so a data pack
+     * reload or a runtime recipe swap is picked up at once.
+     */
+    private static final Map<RecipeType<?>, Sorted> SORTED = new ConcurrentHashMap<>();
+
     /** All recipes of a type in BTW order (lowest "order" first, then by id). */
+    @SuppressWarnings("unchecked")
     public static <T extends BtcfRecipe> List<T> ordered(Level level, RecipeType<T> type) {
-        return level.getRecipeManager().getAllRecipesFor(type).stream()
+        List<T> now = level.getRecipeManager().getAllRecipesFor(type);
+        Sorted kept = SORTED.get(type);
+        if (kept != null && sameObjects(kept.from(), now)) {
+            return (List<T>) kept.sorted();
+        }
+        List<T> sorted = now.stream()
                 .sorted(Comparator.comparingInt((T r) -> r.order()).thenComparing(r -> r.getId().toString()))
                 .toList();
+        SORTED.put(type, new Sorted(now, sorted));
+        return sorted;
+    }
+
+    private static boolean sameObjects(List<?> a, List<?> b) {
+        if (a.size() != b.size()) {
+            return false;
+        }
+        for (int i = 0; i < a.size(); i++) {
+            if (a.get(i) != b.get(i)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public static Optional<BulkRecipe> findBulk(Level level, BulkSystem system, List<ItemStack> contents) {
+        // Every bulk recipe needs at least one item, so an empty machine has no recipe: idle machines ask every tick.
+        if (contents.stream().allMatch(ItemStack::isEmpty)) {
+            return Optional.empty();
+        }
         return ordered(level, BtcfRecipeTypes.BULK.get(system)).stream().filter(r -> r.matches(contents)).findFirst();
     }
 
