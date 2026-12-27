@@ -36,7 +36,12 @@ NIGHTMARE MODE and M.E.A. (smarter, tougher mobs): both ON for every NEW world (
   (bloodmare, more-variants, evolved-mobs, unkillable-mobs) are in the same section and default off.
 The separate "Nightmare recorder" jar (nm-recorder) is NOT part of this pack: it is only for your old Better Than Wolves install.
 
-UPDATING: download the new zip, extract it, run the .bat again. It replaces the btcf jar.
+OAT: the pack also installs OAT, our optimization mod. F8 shows its meter, Shift+F8 records one minute into
+  %APPDATA%\btcf-playtest\oat-reports. Switches: %APPDATA%\btcf-playtest\config\oat.properties (restart after a change).
+  With OAT, monsters spawn within 6 chunks of you instead of 8, so a mob farm watched from more than 96 blocks away stops.
+  To play without it: delete oat-*.jar from %APPDATA%\btcf-playtest\mods (running the .bat again puts it back).
+
+UPDATING: download the new zip, extract it, run the .bat again. It replaces the btcf and OAT jars.
 NO JEI: delete jei-*.jar and mezz_config-*.jar from %APPDATA%\btcf-playtest\mods (JEI is optional).
 UNINSTALL: delete the folder %APPDATA%\btcf-playtest and remove the profile in the launcher.
 WINDOW SIZE: the profile opens the game at 1600x900. Change it in the launcher: Installations > the profile > More options > Resolution.
@@ -49,4 +54,5 @@ Difficulty button. G opens the guide book; B, V, H, N and R speed up, slow, free
 If the game crashes, send %APPDATA%\btcf-playtest\logs\latest.log and the newest file in crash-reports.
 
 Mod jar: mods/btcf-@VER@.jar  sha256 @SHA@
+Mod jar: mods/oat-@OATVER@.jar  sha256 @OATSHA@
 Licence: mod code MIT. BTW CE art, sounds and ideas are CC BY 4.0 (CREDITS.md in the project).

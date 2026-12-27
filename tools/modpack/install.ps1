@@ -1,5 +1,5 @@
 # Better Than Catfish playtest installer (Windows PowerShell 5.1 or PowerShell 7).
-# Does: finds Java, installs Forge 1.20.1 into the official launcher folder, copies the btcf mod jar
+# Does: finds Java, installs Forge 1.20.1 into the official launcher folder, copies the btcf and OAT mod jars
 # (and optionally JEI) into its OWN game folder, and adds a launcher profile "Better Than Catfish (playtest)".
 # Never touches your other profiles, worlds or mods. Never accepts the Minecraft EULA: the launcher does that
 # when you log in. Written for the btcf project; MIT.
@@ -172,7 +172,8 @@ try {
     # 4. Mods folder (own game folder, so your normal Minecraft is untouched)
     $mods = Join-Path $GameDir 'mods'
     New-Item -ItemType Directory -Force -Path $mods | Out-Null
-    Get-ChildItem -Path $mods -Filter 'btcf-*.jar' -ErrorAction SilentlyContinue | Remove-Item -Force
+    # Old copies of our own two mods go first, so two versions never sit side by side.
+    foreach ($old in 'btcf-*.jar', 'oat-*.jar') { Get-ChildItem -Path $mods -Filter $old -ErrorAction SilentlyContinue | Remove-Item -Force }
     $jars = @(Get-ChildItem -Path (Join-Path $here 'mods') -Filter '*.jar' -ErrorAction SilentlyContinue)
     if ($jars.Count -eq 0) { throw "No mod jar found in $(Join-Path $here 'mods'). Was the zip extracted completely?" }
     foreach ($j in $jars) { Copy-Item -Force $j.FullName $mods; Say "Mod installed: $($j.Name)" }
