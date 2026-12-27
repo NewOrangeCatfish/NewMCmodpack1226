@@ -1,11 +1,11 @@
 package io.github.neworangecatfish.btcf.mixin;
 
 import io.github.neworangecatfish.btcf.core.nightmare.NightmareRules;
+import io.github.neworangecatfish.btcf.nightmare.MoonSpawns;
 import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import net.minecraft.world.level.NaturalSpawner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,8 +30,7 @@ public abstract class NaturalSpawnerMixin {
     @Redirect(method = "canSpawnAtBody", remap = false, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/minecraft/world/level/block/state/BlockState;isValidSpawn(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/SpawnPlacements$Type;Lnet/minecraft/world/entity/EntityType;)Z"))
     private static boolean btcf$anyBlock(BlockState state, LevelReader level, BlockPos pos, SpawnPlacements.Type type, EntityType<?> entity) {
-        if (entity.getCategory() == MobCategory.MONSTER && NightmareState.enabled() && (NightmareState.bloodMoon() || NightmareState.eclipse())
-                && !state.isAir() && state.getFluidState().isEmpty()) {
+        if (MoonSpawns.anySurface(state, entity)) {
             return true;
         }
         return state.isValidSpawn(level, pos, type, entity);
