@@ -17,7 +17,7 @@ Switch: server config `nightmare.enabled` (default **false**, so a normal BTW wo
 
 Done and tested (ran: `./gradlew build` green, 8 new JUnit tests, `tools/run_gametests.sh` "All 655 required tests passed", 7 of them new in `NightmareGameTests`):
 - World stage (pre-hardmode, hardmode, post-wither, post-dragon) from the world milestones; the dragon kill is a new flag in `WorldProgressData`.
-- Hostile mob cap by stage: 100, 110, 120, 130.
+- Hostile mob cap: 100, and 130 while a Blood Moon or a solar eclipse is on (owner, 2026-12-27). The add-on raises it by stage instead: 100, 110, 120, 130.
 - New world starts at tick 18000 (night).
 - Blood Moon schedule (Nether reached, overworld, night, full moon, day count 9 mod 16) and eclipse schedule (post-dragon, even days). The clock refresh is tested; the effects of an eclipse are not ported.
 - Stage-scaled base stats for new zombies, zombified piglins, skeletons, wither skeletons, creepers, spiders, jungle spiders, endermen; Blood Moon multipliers.

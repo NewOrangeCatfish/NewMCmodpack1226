@@ -5,13 +5,17 @@ import io.github.neworangecatfish.btcf.core.nightmare.MoonSpawnRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -24,6 +28,24 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID)
 public final class MoonSpawns {
     private MoonSpawns() {}
+
+    /**
+     * On a Blood Moon or in an eclipse a monster may also appear on glass, leaves and other blocks that usually refuse it.
+     * The game asks about the block twice (the position, then the monster's own rules), and both ask here.
+     */
+    public static boolean anySurface(BlockState state, EntityType<?> type) {
+        return type.getCategory() == MobCategory.MONSTER && NightmareState.enabled()
+                && (NightmareState.bloodMoon() || NightmareState.eclipse()) && !state.isAir() && state.getFluidState().isEmpty();
+    }
+
+    /**
+     * The game's last check refuses a monster where the light is above 12, after the darkness rule already allowed it. On a
+     * Blood Moon, in Hell and, under an open sky, in an eclipse, {@link #darkEnough} is the only light rule.
+     */
+    public static boolean lastLightCheckOff(LevelAccessor level) {
+        return NightmareState.enabled() && (NightmareState.bloodMoon() || NightmareState.hell()
+                || NightmareState.eclipse() && level.dimensionType().hasSkyLight());
+    }
 
     /** True or false where Nightmare Mode decides whether it is dark enough for a monster, null to leave it to the game. */
     public static Boolean darkEnough(ServerLevelAccessor level, BlockPos pos, RandomSource random) {

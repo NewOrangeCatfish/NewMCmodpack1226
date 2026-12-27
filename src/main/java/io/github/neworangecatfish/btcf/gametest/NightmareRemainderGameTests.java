@@ -27,6 +27,8 @@ import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -69,22 +71,40 @@ public class NightmareRemainderGameTests {
 
     @GameTest(template = "empty", batch = "nmMoonLight")
     public static void bloodMoonSpawnsInTorchlightAndOnGlass(GameTestHelper helper) {
-        try {
-            helper.setBlock(new BlockPos(1, 0, 1), Blocks.GLASS);
+        helper.setBlock(new BlockPos(1, 0, 1), Blocks.GLASS);
+        helper.setBlock(new BlockPos(2, 1, 1), Blocks.GLOWSTONE); // light 14 where the monster would stand
+        // the light needs a moment; the state is forced inside, or the server would have put the real time's back
+        helper.runAfterDelay(10, () -> {
+            var level = helper.getLevel();
             BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
-            on(true, false);
-            helper.assertTrue(Boolean.TRUE.equals(MoonSpawns.darkEnough(helper.getLevel(), at, helper.getLevel().random)), "any light");
-            helper.assertTrue(Monster.isDarkEnoughToSpawn(helper.getLevel(), at, helper.getLevel().random), "the game asks us");
-            helper.assertTrue(NaturalSpawner.isSpawnPositionOk(SpawnPlacements.Type.ON_GROUND, helper.getLevel(), at, EntityType.ZOMBIE),
-                    "glass will do on a Blood Moon");
-            on(false, false);
-            helper.assertTrue(MoonSpawns.darkEnough(helper.getLevel(), at, helper.getLevel().random) == null, "an ordinary night is left alone");
-            helper.assertTrue(!NaturalSpawner.isSpawnPositionOk(SpawnPlacements.Type.ON_GROUND, helper.getLevel(), at, EntityType.ZOMBIE),
-                    "glass will not do otherwise");
-        } finally {
-            off();
-        }
-        helper.succeed();
+            var zombie = EntityType.ZOMBIE.create(level);
+            zombie.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+            try {
+                helper.assertTrue(level.getMaxLocalRawBrightness(at) >= 13, "not lit: " + level.getMaxLocalRawBrightness(at));
+                for (boolean bloodMoon : new boolean[] {true, false}) { // a Blood Moon, then an eclipse
+                    on(bloodMoon, !bloodMoon);
+                    String when = bloodMoon ? " on a Blood Moon" : " in an eclipse";
+                    helper.assertTrue(NaturalSpawner.isSpawnPositionOk(SpawnPlacements.Type.ON_GROUND, level, at, EntityType.ZOMBIE),
+                            "glass position" + when);
+                    helper.assertTrue(Mob.checkMobSpawnRules(EntityType.ZOMBIE, level, MobSpawnType.NATURAL, at, level.random),
+                            "the monster's own rules refuse glass" + when);
+                    helper.assertTrue(zombie.checkSpawnRules(level, MobSpawnType.NATURAL), "the last check refuses the light" + when);
+                }
+                on(true, false);
+                helper.assertTrue(Boolean.TRUE.equals(MoonSpawns.darkEnough(level, at, level.random)), "any light");
+                helper.assertTrue(Monster.isDarkEnoughToSpawn(level, at, level.random), "the game asks us");
+                on(false, false);
+                helper.assertTrue(MoonSpawns.darkEnough(level, at, level.random) == null, "an ordinary night is left alone");
+                helper.assertTrue(!NaturalSpawner.isSpawnPositionOk(SpawnPlacements.Type.ON_GROUND, level, at, EntityType.ZOMBIE),
+                        "glass will not do otherwise");
+                helper.assertTrue(!Mob.checkMobSpawnRules(EntityType.ZOMBIE, level, MobSpawnType.NATURAL, at, level.random),
+                        "the monster's own rules take glass on an ordinary night");
+                helper.assertTrue(!zombie.checkSpawnRules(level, MobSpawnType.NATURAL), "bright light will not do otherwise");
+            } finally {
+                off();
+            }
+            helper.succeed();
+        });
     }
 
     @GameTest(template = "empty", batch = "nmMoonDespawn")
