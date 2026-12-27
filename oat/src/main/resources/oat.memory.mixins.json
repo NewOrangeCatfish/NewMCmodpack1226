@@ -5,8 +5,24 @@
   "plugin": "io.github.neworangecatfish.oat.base.OatMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "oat.refmap.json",
-  "mixins": [],
-  "client": [],
+  "mixins": [
+    "memory.state_tables.StateHolderTableMixin",
+    "memory.property_maps.StateHolderValuesMixin",
+    "memory.shared_shapes.BlockStateCacheMixin",
+    "memory.shared_shapes.VoxelShapeAccessor",
+    "memory.shared_shapes.VoxelShapeFaceMixin"
+  ],
+  "client": [
+    "memory.multipart_models.ModelBakeryMixin",
+    "memory.multipart_models.MultiPartMixin",
+    "memory.multipart_models.MultiPartBakedModelMixin",
+    "memory.model_names.ModelResourceLocationMixin",
+    "memory.shared_quads.BakedQuadAccessor",
+    "memory.shared_quads.SimpleBakedModelAccessor",
+    "memory.shared_quads.MultiPartBakedModelAccessor",
+    "memory.shared_quads.WeightedBakedModelAccessor",
+    "memory.shared_quads.BakedModelWrapperAccessor"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
