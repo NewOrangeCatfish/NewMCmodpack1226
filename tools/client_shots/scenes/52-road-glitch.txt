@@ -1,0 +1,43 @@
+cmd gamemode creative
+cmd kill @e[type=!minecraft:player]
+hud off
+cmd tp @s 2.5 -56 -20.5 180 40
+fly
+wait 30
+shot nmset_road
+hud on
+cmd tp @s 2.5 -60 -20.5 180 0
+fly
+cmd summon btcf:glitch_creeper 2.5 -60 -24.5 {NoAI:1b,ignited:1b}
+wait 10
+shot nmset_glitch_01
+wait 10
+shot nmset_glitch_02
+wait 10
+shot nmset_glitch_03
+wait 10
+shot nmset_glitch_04
+wait 10
+shot nmset_glitch_05
+wait 10
+shot nmset_glitch_06
+wait 10
+shot nmset_glitch_07
+wait 10
+shot nmset_glitch_08
+wait 10
+shot nmset_glitch_09
+wait 10
+shot nmset_glitch_10
+wait 10
+shot nmset_glitch_11
+wait 10
+shot nmset_glitch_12
+wait 10
+shot nmset_glitch_13
+wait 10
+shot nmset_glitch_14
+wait 10
+shot nmset_glitch_15
+wait 10
+shot nmset_glitch_16

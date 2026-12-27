@@ -35,16 +35,18 @@ public class CampfireBlock extends BaseEntityBlock {
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 3);
     /** Set once the fire has been lit: BTW draws a fresh campfire as wood and a used one as ash. */
     public static final BooleanProperty BURNED = BooleanProperty.create("burned");
+    /** BTW: food cooks on a spit, a pointy stick put across the fire on two forked supports. */
+    public static final BooleanProperty SPIT = BooleanProperty.create("spit");
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 7, 16);
 
     public CampfireBlock(Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(LEVEL, 0).setValue(BURNED, false));
+        registerDefaultState(stateDefinition.any().setValue(LEVEL, 0).setValue(BURNED, false).setValue(SPIT, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(LEVEL, BURNED);
+        b.add(LEVEL, BURNED, SPIT);
     }
 
     @Override
@@ -85,8 +87,9 @@ public class CampfireBlock extends BaseEntityBlock {
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof CampfireBlockEntity be) {
-            ItemStack held = be.held();
-            if (!held.isEmpty()) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, held.copy());
+            for (ItemStack stack : new ItemStack[] {be.spit(), be.held()}) {
+                if (!stack.isEmpty()) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack.copy());
+            }
         }
         super.onRemove(state, level, pos, newState, moving);
     }

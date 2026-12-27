@@ -13,7 +13,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.stats.Stats;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
@@ -35,6 +34,21 @@ public final class StatusHud {
     private static volatile boolean bloodMoon;
     private static volatile int hardmodeDays;
     private static volatile int modes;
+
+    private static volatile int playTicks;
+    private static volatile long playTicksAt;
+
+    /** The ticks this player has played, as the HUD packet last said (every 5 seconds). */
+    public static void setPlayTicks(int ticks) {
+        playTicks = ticks;
+        var level = net.minecraft.client.Minecraft.getInstance().level;
+        playTicksAt = level == null ? 0L : level.getGameTime();
+    }
+
+    /** Ticks played by now: the last count plus the game ticks since, at most 6 seconds' worth. */
+    private static int playTicksNow(long gameTime) {
+        return playTicks + (int) Math.max(0L, Math.min(120L, gameTime - playTicksAt));
+    }
 
     /** Whether the server this client is on runs Nightmare Mode (synced by the HUD packet, so it works on remote servers). */
     public static boolean nightmareOn() {
@@ -117,7 +131,7 @@ public final class StatusHud {
             long t = mc.level.getDayTime();
             boolean showBlood = HudText.showBloodMoon(nightmare, stage) && BtcfConfig.bloodMoonHelper();
             List<String> date = HudText.dateLines(t, showBlood, bloodMoon && showBlood, BtcfConfig.showRealTimer(),
-                    mc.player.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)));
+                    playTicksNow(mc.level.getGameTime()));
             if (showBlood && date.size() > 0 && date.get(0).startsWith("Blood Moon")) {
                 redLines++;
             }

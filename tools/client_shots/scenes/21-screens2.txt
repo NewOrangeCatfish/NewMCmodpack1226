@@ -1,0 +1,54 @@
+# Infernal enchanter (candles light on approach, five level buttons), rename box, difficulty lock.
+cmd gamemode survival
+cmd effect give @s minecraft:saturation 100000 4 true
+cmd tp @s 130.5 -60 10.5 180 20
+cmd setblock 130 -60 0 btcf:infernal_enchanter
+cmd fill 128 -60 -2 132 -59 -2 minecraft:bookshelf
+cmd fill 128 -60 -1 128 -59 2 minecraft:bookshelf
+cmd fill 132 -60 -1 132 -59 2 minecraft:bookshelf
+wait 40
+shot ench_far
+sounds on
+cmd tp @s 130.5 -60 1.8 180 45
+wait 30
+shot ench_near_1
+wait 4
+shot ench_near_2
+sounds off
+cmd clear @s
+cmd give @s btcf:arcane_scroll{BtcfEnchantment:"minecraft:sharpness"}
+cmd give @s btcf:steel_sword
+openat 130 -60 0 south
+wait 20
+clickslot 29 0 quick_move
+clickslot 30 0 quick_move
+wait 20
+shot gui_enchanter_nolevels
+cmd experience set @s 25 levels
+wait 20
+shot gui_enchanter_levels
+screen
+close
+cmd clear @s
+cmd setblock 130 -60 0 minecraft:air
+cmd tp @s 134.5 -60 4.5 180 -20
+cmd item replace entity @s hotbar.0 with minecraft:name_tag
+slot 0
+wait 20
+useitem
+wait 20
+shot gui_rename
+screen
+close
+cmd clear @s
+options
+wait 10
+shot gui_options
+press LockIconButton
+wait 10
+shot gui_lock
+screen
+press Cancel
+press No
+wait 10
+close

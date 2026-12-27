@@ -1,3 +1,13 @@
+## Sound and movement (the cloud machine has neither ears nor hands)
+
+The game was told to play these sounds in the cloud; how they sound is unchecked.
+
+1. **Machines and animals.** Milk a cow, run a saw and a mill stone (also jammed), light a mining charge, walk up to an
+   infernal enchanter.
+2. **Scares and weather.** A Glitch Creeper's buzz. In Dark Stormy Night, thunder is only heard from a strike within about
+   80 blocks.
+3. **Movement.** Ride a platform down and up: no rubber-banding or kick on a server with lag.
+
 ## Only a real PC can tell (OAT, speed and respawning)
 
 The cloud machine has no graphics card, so none of this is measured. The playtest pack installs OAT next to btcf. Switches

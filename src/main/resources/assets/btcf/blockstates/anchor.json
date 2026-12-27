@@ -1,7 +1,83 @@
 {
- "variants": {
-  "": {
-   "model": "btcf:block/anchor"
+ "multipart": [
+  {
+   "when": {
+    "facing": "up"
+   },
+   "apply": {
+    "model": "btcf:block/anchor"
+   }
+  },
+  {
+   "when": {
+    "facing": "down"
+   },
+   "apply": {
+    "model": "btcf:block/anchor",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "btcf:block/anchor",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "btcf:block/anchor",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "btcf:block/anchor",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "btcf:block/anchor",
+    "x": 90,
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "btcf:block/anchor_knob"
+   }
+  },
+  {
+   "when": {
+    "rope": "true",
+    "facing": "up"
+   },
+   "apply": {
+    "model": "btcf:block/anchor_rope_up"
+   }
+  },
+  {
+   "when": {
+    "rope": "true",
+    "facing": "down|north|south|east|west"
+   },
+   "apply": {
+    "model": "btcf:block/anchor_rope_down"
+   }
   }
- }
+ ]
 }

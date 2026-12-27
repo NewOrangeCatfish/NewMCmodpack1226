@@ -1,0 +1,81 @@
+# btw.client.gui.*: every BTW screen over its picture, the green +, the rename box, the difficulty lock.
+cmd gamemode survival
+cmd effect give @s minecraft:resistance 100000 4 true
+cmd effect give @s minecraft:saturation 100000 4 true
+cmd fill 100 -60 0 140 -60 0 minecraft:air
+cmd tp @s 100.5 -60 2.5 180 30
+cmd setblock 100 -60 0 btcf:block_dispenser
+cmd item replace block 100 -60 0 container.0 with minecraft:stone 5
+cmd item replace block 100 -60 0 container.5 with minecraft:dirt 5
+cmd item replace block 100 -60 0 container.15 with minecraft:sand 5
+wait 10
+openat 100 -60 0 south
+wait 20
+shot gui_dispenser
+screen
+close
+cmd tp @s 103.5 -60 2.5 180 30
+cmd setblock 103 -61 0 minecraft:netherrack
+cmd setblock 103 -60 0 minecraft:fire
+cmd setblock 103 -59 0 btcf:cauldron
+cmd item replace block 103 -59 0 container.0 with minecraft:beef 8
+cmd item replace block 103 -59 0 container.4 with minecraft:porkchop 8
+cmd item replace block 103 -59 0 container.8 with minecraft:chicken 8
+wait 60
+openat 103 -59 0 south
+wait 40
+shot gui_cauldron
+screen
+close
+cmd tp @s 106.5 -60 2.5 180 30
+cmd setblock 106 -60 0 minecraft:anvil
+openat 106 -60 0 south
+wait 20
+shot gui_anvil
+screen
+close
+cmd tp @s 109.5 -60 2.5 180 30
+cmd setblock 109 -60 0 btcf:soulforge
+openat 109 -60 0 south
+wait 20
+shot gui_soulforge
+screen
+close
+cmd tp @s 112.5 -60 2.5 180 30
+cmd setblock 112 -60 0 minecraft:crafting_table
+cmd item replace entity @s hotbar.1 with minecraft:bow
+openat 112 -60 0 south
+wait 20
+clickslot 38
+wait 5
+clickslot 5
+wait 30
+shot gui_workbench_plus
+screen
+close
+cmd clear @s
+cmd tp @s 115.5 -60 2.5 180 30
+cmd setblock 115 -60 0 btcf:hamper
+cmd item replace block 115 -60 0 container.0 with minecraft:apple 3
+cmd item replace block 115 -60 0 container.8 with minecraft:bread 3
+openat 115 -60 0 south
+wait 20
+shot gui_hamper
+screen
+close
+cmd tp @s 118.5 -60 2.5 180 30
+cmd setblock 118 -60 0 btcf:hopper
+cmd item replace block 118 -60 0 container.0 with minecraft:apple 3
+cmd item replace block 118 -60 0 container.18 with btcf:wicker_pane_block
+openat 118 -60 0 south
+wait 20
+shot gui_hopper
+screen
+close
+cmd tp @s 121.5 -60 2.5 180 30
+cmd setblock 121 -60 0 btcf:pulley
+openat 121 -60 0 south
+wait 20
+shot gui_pulley
+screen
+close

@@ -143,7 +143,7 @@ classes	btw.block.tileentity.CookingVesselTileEntity	done	vesselNoFireNoProgress
 classes	btw.block.tileentity.CrucibleTileEntity	done	stokedCrucibleRecipeAndIncineration,cauldronAndCrucibleScreensMoveStacksBothWays,everyContainerBlockKeepsItsItemsThroughSaveAndLoad	
 classes	btw.block.tileentity.HamperTileEntity	done	hamperHasNineSlotsAndKeepsThemInNbt,hamperComparatorAndOpening,hamperEjectsContentsAndBreaksWithoutFloor,everyContainerBlockKeepsItsItemsThroughSaveAndLoad	
 classes	btw.block.tileentity.HopperTileEntity	done	hopperEjectsIntoChestWithPower,hopperKeepsItemsWithoutPower,hopperEjectsEightItemsPerStep,hopperCollectsLooseItemsFromTop,hopperFilterProcessesRecipeItems,hopperBreaksAtEightSouls,hopperKeepsStateInNbt,machineScreensMoveStacksBothWays,everyContainerBlockKeepsItsItemsThroughSaveAndLoad	
-classes	btw.block.tileentity.InfernalEnchanterTileEntity	needs-playtest		Walk up to an infernal enchanter: four candles light with a whoosh and flicker.
+classes	btw.block.tileentity.InfernalEnchanterTileEntity	done	scene:20-screens	
 classes	btw.block.tileentity.LoomTileEntity	done	loomRowWeavesAfter200Ticks,loomRowNeedsEveryLoomPowered,loomRightClickStoresOneAndEjects,everyContainerBlockKeepsItsItemsThroughSaveAndLoad	
 classes	btw.block.tileentity.MillstoneTileEntity	done	millstoneGrindsWithPower,millstoneJamsOnItemWithoutRecipe,millstoneTakesOneItemOnly,machineScreensMoveStacksBothWays,everyContainerBlockKeepsItsItemsThroughSaveAndLoad	
 classes	btw.block.tileentity.OvenTileEntity	done	ovenCooksAtQuadrupleTime,ovenFuelReserveDoesNotBurnUntilLit,ovenFuelSlotRefusesWickerPieces,ovenScreenMovesFoodBothWaysAndKeepsTheResultSlot,everyContainerBlockKeepsItsItemsThroughSaveAndLoad	BTW's brick oven is filled by hand with no screen; ours has a screen (told to the BTW comparison thread)
@@ -159,42 +159,42 @@ classes	btw.block.tileentity.dispenser.DynamiteDispenserBehavior	done	aVanillaDi
 classes	btw.block.tileentity.dispenser.MortarApplicationDispenserBehavior	done	clayAndSlimeMortarLooseBrickByHandAndByDispenser	
 classes	btw.block.tileentity.dispenser.RottedArrowDispenserBehavior	done	dispenserShootsARottenArrow	
 classes	btw.block.tileentity.dispenser.SoulUrnDispenserBehavior	done	aVanillaDispenserThrowsSoulUrnsAndUnlitDynamite	
-classes	btw.client.fx.BTWEffectManager	needs-playtest		Hit a cow with milk, saw a log, run a mill stone: the BTW sounds and particles play.
-classes	btw.client.fx.particles.CindersFX	needs-playtest		Let a smouldering log blow up (drop it from high): orange cinders fly off.
-classes	btw.client.fx.particles.SmallFlameFX	needs-playtest		Light a candle: a small flame sits on the wick, not a full torch flame.
-classes	btw.client.fx.particles.WhiteCloudFX	needs-playtest		Pour water out in the Nether: white clouds puff up.
-classes	btw.client.fx.particles.WhiteSmokeFX	needs-playtest		Run a mill stone: puffs rise from its top, white for some inputs.
-classes	btw.client.gui.BlockDispenserGui	needs-playtest		Open a block dispenser: 16 slots line up with the picture, the next slot is marked.
-classes	btw.client.gui.CookingVesselGui	needs-playtest		Open a cauldron over a fire: 3x3 slots line up and the progress bar moves.
-classes	btw.client.gui.CraftingGuiAnvil	needs-playtest		Right click a placed anvil: a 3x3 crafting grid opens, not the repair screen.
-classes	btw.client.gui.CraftingGuiSoulforge	needs-playtest		Open a soulforge: the 4x4 grid lines up with the picture.
-classes	btw.client.gui.CraftingGuiWorkbench	needs-playtest		Put a bow in a crafting table: a green + shows beside the result.
-classes	btw.client.gui.HamperGui	needs-playtest		Open a hamper: 9 slots line up with the picture.
-classes	btw.client.gui.HopperGui	needs-playtest		Open a hopper: the slots line up and the filter slot is where the picture shows it.
-classes	btw.client.gui.InfernalEnchanterGui	needs-playtest		Open an infernal enchanter with a scroll in: the five level buttons read well and light up when you can pay.
-classes	btw.client.gui.LockButton	needs-playtest		Options, Difficulty: the lock button is there.
-classes	btw.client.gui.LockGui	needs-playtest		Press the lock button: BTW's warning text, Yes locks, No goes back.
-classes	btw.client.gui.PulleyGui	needs-playtest		Open a pulley: 4 rope slots line up with the picture.
-classes	btw.client.gui.RenameItemGui	needs-playtest		Use a name tag on the air: the rename box opens and the name sticks.
-classes	btw.client.render.entity.BlockLiftedByPlatformRenderer	needs-playtest		Raise a platform carrying a rail or redstone wire: it moves with the planks, no flicker.
-classes	btw.client.render.entity.CaveSpiderRenderer	needs-playtest		Look at a jungle spider: its own skin, smaller than a spider.
-classes	btw.client.render.entity.DireWolfRenderer	needs-playtest		Summon a dire wolf: bigger, dire skin, no missing parts.
-classes	btw.client.render.entity.MiningChargeRenderer	needs-playtest		Light a mining charge: it flashes before it blows.
-classes	btw.client.render.entity.MovingAnchorRenderer	needs-playtest		Run a pulley: the anchor moves smoothly with its rope.
-classes	btw.client.render.entity.MovingPlatformRenderer	needs-playtest		Ride a platform down: it moves smoothly and you do not fall through.
-classes	btw.client.render.entity.SpiderRenderer	needs-playtest		At night a spider has glowing eyes and a jungle spider has none.
-classes	btw.client.render.entity.SpiderWebRenderer	needs-playtest		Let a spider spit at you: the web ball is visible in flight.
-classes	btw.client.render.entity.SquidRenderer	needs-playtest		Watch a squid attack at night: the long tentacle reaches out and pulls back.
-classes	btw.client.render.entity.VerticalWindMillRenderer	needs-playtest		Place a vertical windmill: eight sails turn around the column.
-classes	btw.client.render.entity.WaterWheelRenderer	needs-playtest		Place a water wheel with water on one side: it turns the right way.
-classes	btw.client.render.entity.WindmillRenderer	needs-playtest		Place a windmill, dye a blade: the sails turn and show the colour.
-classes	btw.client.render.entity.WolfRenderer	needs-playtest		Look at a wolf, hungry and fed: skin looks right.
-classes	btw.client.render.tileentity.BarkBoxRenderer	needs-playtest		Put an item in an open bark box: it shows inside.
-classes	btw.client.render.tileentity.CampfireRenderer	needs-playtest		Put meat on a campfire spit: the meat is drawn on the spit.
-classes	btw.client.render.tileentity.OvenRenderer	needs-playtest		Put food in a brick oven: it shows in the opening.
-classes	btw.client.render.tileentity.PlacedToolRenderer	needs-playtest		Stick a pickaxe into a wall: it sits in the face, not floating.
-classes	btw.client.render.tileentity.WickerBasketRenderer	needs-playtest		Fill and open a wicker basket: the four stacks show.
-classes	btw.client.texture.ArcaneVesselXPTexture	needs-playtest		Fill a dragon vessel with XP: the green-red level rises and pulses.
+classes	btw.client.fx.BTWEffectManager	done	scene:40-mobs,scene:32-effects	
+classes	btw.client.fx.particles.CindersFX	done	scene:41-mobs-more	
+classes	btw.client.fx.particles.SmallFlameFX	done	scene:40-mobs	
+classes	btw.client.fx.particles.WhiteCloudFX	done	scene:42-moving	
+classes	btw.client.fx.particles.WhiteSmokeFX	done	scene:40-mobs,scene:41-mobs-more	
+classes	btw.client.gui.BlockDispenserGui	done	scene:20-screens	
+classes	btw.client.gui.CookingVesselGui	done	scene:20-screens,scene:60-recheck	
+classes	btw.client.gui.CraftingGuiAnvil	done	scene:20-screens	
+classes	btw.client.gui.CraftingGuiSoulforge	done	scene:20-screens	
+classes	btw.client.gui.CraftingGuiWorkbench	done	scene:21-screens2	
+classes	btw.client.gui.HamperGui	done	scene:20-screens	
+classes	btw.client.gui.HopperGui	done	scene:20-screens	
+classes	btw.client.gui.InfernalEnchanterGui	done	scene:21-screens2	
+classes	btw.client.gui.LockButton	done	scene:21-screens2	
+classes	btw.client.gui.LockGui	done	scene:21-screens2	
+classes	btw.client.gui.PulleyGui	done	scene:20-screens	
+classes	btw.client.gui.RenameItemGui	done	scene:21-screens2	
+classes	btw.client.render.entity.BlockLiftedByPlatformRenderer	done	scene:42-moving	
+classes	btw.client.render.entity.CaveSpiderRenderer	done	scene:40-mobs	
+classes	btw.client.render.entity.DireWolfRenderer	done	scene:40-mobs,scene:41-mobs-more	
+classes	btw.client.render.entity.MiningChargeRenderer	done	scene:41-mobs-more,scene:42-moving	
+classes	btw.client.render.entity.MovingAnchorRenderer	done	scene:42-moving,scene:45-ride	
+classes	btw.client.render.entity.MovingPlatformRenderer	done	scene:45-ride,scene:46-ride-up	
+classes	btw.client.render.entity.SpiderRenderer	done	scene:40-mobs	
+classes	btw.client.render.entity.SpiderWebRenderer	done	scene:41-mobs-more	
+classes	btw.client.render.entity.SquidRenderer	done	scene:47-squid	
+classes	btw.client.render.entity.VerticalWindMillRenderer	done	scene:60-recheck,scene:10-mills	
+classes	btw.client.render.entity.WaterWheelRenderer	done	scene:60-recheck,scene:11-mills-close	
+classes	btw.client.render.entity.WindmillRenderer	done	scene:10-mills	
+classes	btw.client.render.entity.WolfRenderer	done	scene:40-mobs	
+classes	btw.client.render.tileentity.BarkBoxRenderer	done	scene:30-blocks	
+classes	btw.client.render.tileentity.CampfireRenderer	done	scene:30-blocks	
+classes	btw.client.render.tileentity.OvenRenderer	done	scene:30-blocks	
+classes	btw.client.render.tileentity.PlacedToolRenderer	done	scene:30-blocks	
+classes	btw.client.render.tileentity.WickerBasketRenderer	done	scene:30-blocks	
+classes	btw.client.texture.ArcaneVesselXPTexture	done	scene:42-moving	
 classes	btw.command.GlobalChatCommand	done	locCommandWorksAndGlobalIsGatedByConfig,localChatReachesOnlyNearbyPlayers	
 classes	btw.command.PanoramaCommand	skip		BTW's developer tool for making title screen pictures; our title screen is the classic dirt one
 classes	btw.command.ServerLocCommand	done	locCommandWorksAndGlobalIsGatedByConfig,localChatReachesOnlyNearbyPlayers	
@@ -228,16 +228,16 @@ classes	btw.entity.mob.behavior.WolfHowlBehavior	done	wolfHowlGoalsAreAdded,howl
 classes	btw.entity.mob.behavior.ZombieBreakBarricadeBehavior	done	zombieBreaksABarricadeInFrontOfTheTarget,zombieIgnoresStoneInFrontOfTheTarget	
 classes	btw.entity.mob.behavior.ZombieBreakBarricadeBehaviorHostile	done	zombieBreaksABarricadeInFrontOfTheTarget,zombieIgnoresStoneInFrontOfTheTarget	
 classes	btw.entity.mob.behavior.ZombieSecondaryAttackBehavior	done	zombieHuntsACow,zombieSecondaryRuleForSquids	
-classes	btw.entity.model.CowUdderModel	needs-playtest		Look at a full cow: the udder is visible.
-classes	btw.entity.model.DireWolfModel	needs-playtest		Dire wolf from the side and front: head, legs and tail join up.
+classes	btw.entity.model.CowUdderModel	done	scene:41-mobs-more,scene:42-moving	
+classes	btw.entity.model.DireWolfModel	done	scene:40-mobs,scene:41-mobs-more	
 classes	btw.entity.model.PlayerArmorModel	needs-playtest		Get fat and wear armor, third person (F5): the armor covers the wider body.
 classes	btw.entity.model.PlayerModel	needs-playtest		Get fat, third person (F5): the torso is wider; a second player sees it too.
-classes	btw.entity.model.SquidTentacleModel	needs-playtest		A squid's tentacle looks joined to the squid.
-classes	btw.entity.model.WaterWheelModel	needs-playtest		Water wheel up close: paddles and spokes are complete.
-classes	btw.entity.model.WindMillModel	needs-playtest		Windmill up close: blades and arms are complete.
-classes	btw.entity.model.WindMillVerticalFrameModel	needs-playtest		Vertical windmill: the frame is complete.
-classes	btw.entity.model.WindMillVerticalSailsModel	needs-playtest		Vertical windmill: the sails are complete.
-classes	btw.entity.model.WindMillVerticalShaftsModel	needs-playtest		Vertical windmill: the shafts line up with the axle column.
+classes	btw.entity.model.SquidTentacleModel	done	scene:47-squid	
+classes	btw.entity.model.WaterWheelModel	done	scene:11-mills-close	
+classes	btw.entity.model.WindMillModel	done	scene:11-mills-close	
+classes	btw.entity.model.WindMillVerticalFrameModel	done	scene:60-recheck	
+classes	btw.entity.model.WindMillVerticalSailsModel	done	scene:60-recheck,scene:11-mills-close	
+classes	btw.entity.model.WindMillVerticalShaftsModel	done	scene:60-recheck	
 classes	btw.entity.util.CanvasArt	done	theCanvasHasBtwsTenPicturesAtTheirSizes	
 classes	btw.entity.util.ZombieSecondaryTargetFilter	done	zombieHuntsACow,zombieSecondaryRuleForSquids	
 classes	btw.inventory.container.BlockDispenserContainer	done	machineMenusHaveTheRightSlots,machineScreensMoveStacksBothWays	
@@ -356,19 +356,19 @@ nightmare	nm009	done	zombieAndSkeletonScaleWithTheStage,creeperSpiderPigmanScale
 nightmare	nm010	done	aMobWithAToolReachesFurther,swordsReachFurther	
 nightmare	nm011	done	experienceGrowsAndEnchantingGetsCheaper,monstersGiveMoreXpWithTheStage	
 nightmare	nm012	done	damageSourcesDrainTheHungerBarAsInTheSource,sawIgnoresArmourOnlyWhileNightmareIsOn	
-nightmare	nm013	needs-playtest		Slime Rain, Jelly Slimes, Great Harvest and Spider Rain are tested; Tree Harvest has nothing to port; the green rain was seen in a real client
+nightmare	nm013	done	scene:51-nightmare-mobs	
 nightmare	nm014	done	theCrimsonBottleWaitsForEveryOnlinePlayer	
 nightmare	nm015	done	bloodMoonMobsGiveMoreExperience,bloodMoonSpawnsInTorchlightAndOnGlass,bloodMoonClearsMonstersNobodyIsNear,bloodMoonBringsRain,bloodMoonZombieBreaksStoneFast	
-nightmare	nm016	needs-playtest		After the Nether, drink a Crimson Bottle: the screen tints red on the Blood Moon and the next-moon helper shows.
+nightmare	nm016	done	scene:50-blood-moon	
 nightmare	nm017	done	gloomNightCountsOnlyBlockLight,steelOreNeedsSteelBeforeTheWitherAndDiamondAfter	
-nightmare	nm018	done	eclipseMobsGetBonusesAndMobsRegenerate,eclipseDoublesAnimalHealthAndItEndsWithTheEclipse,eclipsedMobsDropTheirMaterial,bricksDryUnderAStormAndDuringAnEclipse	During a solar eclipse the sky goes dark and looks like an eclipse.
+nightmare	nm018	done	eclipseMobsGetBonusesAndMobsRegenerate,eclipseDoublesAnimalHealthAndItEndsWithTheEclipse,eclipsedMobsDropTheirMaterial,bricksDryUnderAStormAndDuringAnEclipse,scene:50-blood-moon	
 nightmare	nm019	done	hellTurnsMostHostileSpawnsIntoPiglins,hellCanSwapInEachKindOfMob,hellSkeletonsAreSometimesWitherSkeletons	
 nightmare	nm020	done	hellTurnsMostHostileSpawnsIntoPiglins,hellCanSwapInEachKindOfMob,hellPiglinHuntsAPlayerFarAway	
 nightmare	nm021	done	fireCreeperIsFastAndFireImmune,fireCreeperFollowRangeGrowsAfterTheNether,fireCreeperBlastSetsFire	
 nightmare	nm022	done	shadowZombieStatsAndImmunities,shadowZombieTeleportsNextToItsTarget	
 nightmare	nm023	done	bloodZombieStatsAndNoSunBurn,bloodZombieStaysOutsideTheCapAndWormsLeavePollen	
-nightmare	nm024	needs-playtest	eclipseTurnsALibrarianIntoAMerchantThatHitsBack,merchantHasTheLevelFiveTrades	find a Merchant in an eclipse, trade with it and hit it
-nightmare	nm025	done	bloodWitherHasTheBossNumbers,hitsAreCappedAndTwoRevivalsHappen,aSummonedBloodWitherRunsItsIntroAndWakesUp,bloodBonesBuildCallsTheBloodWitherOnlyInNightmareMode	Build the Bloodwither and watch the fight: intro, arena, attacks and textures.
+nightmare	nm024	done	eclipseTurnsALibrarianIntoAMerchantThatHitsBack,merchantHasTheLevelFiveTrades,scene:51-nightmare-mobs	
+nightmare	nm025	done	bloodWitherHasTheBossNumbers,hitsAreCappedAndTwoRevivalsHappen,aSummonedBloodWitherRunsItsIntroAndWakesUp,bloodBonesBuildCallsTheBloodWitherOnlyInNightmareMode,scene:56-advancements	Fight the Bloodwither: the arena and the boss were seen; are its attacks readable and fair?
 nightmare	nm026	done	fallingChickenIsInvisibleSilentAndDropsNothing,crystalStormDropsCrystalsOnChickensAndClearsAtTheEnd	
 nightmare	nm027	done	golemAttackCallsWitherMinionsThatDropNothing	
 nightmare	nm028	done	fireSpidersAndEclipsedSpidersThrowFireballs,spiderAndEndermanVariantsApplyTheirBites	
@@ -386,7 +386,7 @@ nightmare	nm039	done	aZombieDyingInLavaBecomesARealInfernoThatSnowballsHurt
 nightmare	nm040	done	obsidianFishOnlyHurtByPickaxes,obsidianFishHatchesFromBrokenObsidian	
 nightmare	nm041	done	creeperGhastSpawnsOnlyDuringAnEclipse	
 nightmare	nm043	done	mushWormHasItsStatsAndHatches	
-nightmare	nm044	needs-playtest	glitchBlastScaresButNeverHurtsOrKicksTheTarget	With More Variants on, find a Glitch Creeper and let it go off: a scare on screen, no damage, no kick.
+nightmare	nm044	done	glitchBlastScaresButNeverHurtsOrKicksTheTarget,scene:52-road-glitch	
 nightmare	nm045	done	hittingAStickyCreeperKnocksTheItemOutOfYourHand	
 nightmare	nm046	done	voidCreeperLeavesABlackHoleThatPullsAndBlasts	
 nightmare	nm047	done	lightningSkeletonsComeWithRainAndTheirArrowsCallLightning,enderAndLightningSkeletonStats	
@@ -396,7 +396,7 @@ nightmare	nm050	done	creeperHopsOnlyRightBeforeTheBlast,laterCreepersStartFromFa
 nightmare	nm051	done	zombieLungesAndWitchScales,swordsReachFurther,zombiesStrikeAgainSooner,bloodMoonZombieBreaksStoneFast	Watch a zombie with a sword lunge and reach you: does the reach look fair?
 nightmare	nm052	done	skeletonSpeedGrowsWithTheStage,skeletonsShootFasterAndFartherByStage,skeletonsJumpToShootOverCover,skeletonsShootMoreArrowsOnABloodMoon	
 nightmare	nm053	done	aBiteWakesNearbySpidersAndTheySeeFurther,spiderBiteVenomByStage	
-nightmare	nm054	done	squidTentaclePullsPreyToItself,squidsGoForZombiesAndZombiesLeaveSquidsAlone	Swim near a squid after the Nether: the tentacle should pull you to it and be visible.
+nightmare	nm054	done	squidTentaclePullsPreyToItself,squidsGoForZombiesAndZombiesLeaveSquidsAlone,scene:47-squid	
 nightmare	nm055	done	witchThrowsAPearlAtFarPlayers,zombieLungesAndWitchScales	
 nightmare	nm056	done	endermenBringGloomWhenCloseOrStaredAt,calmEndermanWearsPlayersDown,endermenPullUnreachableTargets	
 nightmare	nm057	done	ghastScalesAndRages	
@@ -408,7 +408,7 @@ nightmare	nm062	done	aNetherSpawnerSurvivesAnExplosion
 nightmare	nm063	done	villagersFollowARefinedDiamondAndTakeItAsAGift	
 nightmare	nm064	done	bandageHealsAndCrimsonBottleMovesTheClock	
 nightmare	nm065	done	needlesLoseOneUseAndBreakOnTheLast,needlesKnitWoolAndWeaveWicker,needlesMeltAndTheLibrarianBuysThem	
-nightmare	nm066	done	roadAsphaltAndLayerRecipesWork,roadFallsLikeGravelAndWalksFaster,asphaltLayerBreaksWithoutSupport	Lay Road and Asphalt and look at both, then walk on them.
+nightmare	nm066	done	roadAsphaltAndLayerRecipesWork,roadFallsLikeGravelAndWalksFaster,asphaltLayerBreaksWithoutSupport	Walk on Road and Asphalt: does the speed feel right?
 nightmare	nm067	done	bloodToolsAndArmourWork,bloodOrbCountsFollowTheSource,witherSkeletonsAndGhastsGiveBloodOrbs	
 nightmare	nm068	done	bloodAndDiamondBlocksAreBeaconBases	
 nightmare	nm069	done	theBloodwitherDropsItsStar	
@@ -418,15 +418,15 @@ nightmare	nm072	done	anvilRepairsCostLessInNightmare,cementTicksTwiceAsFastInNig
 nightmare	nm073	done	nightmareVesselHolds100000AndEjectsBigOrbs,nightmareHoppersHoldAndPassMoreExperience	
 nightmare	nm074	done	nightmareAddsPlanterBottleVineTrapAndCarpetRecipes	
 nightmare	nm075	done	arrowsCannotBeCopiedWithInfinityOrMelting	
-nightmare	nm076	done	allNightmareAchievementsLoadWithRealTriggers,everyNightmareAchievementEventIsSentByTheCode,hookedAchievementsExistAndUnlock,skeletonArrowsSometimesBurn,nightmareAdvancementsLoadWithRealParentsAndItems	Open the advancements screen and page through the Nightmare achievements in all five tabs.
-nightmare	nm077	needs-playtest	eclipseTurnsALibrarianIntoAMerchantThatHitsBack,fastVillagersRestockFourTimesADay,merchantHasTheLevelFiveTrades	trade with a level 5 Merchant; ender pearls come 16 at a time and the blocks with no 1.20 item are left out
+nightmare	nm076	done	allNightmareAchievementsLoadWithRealTriggers,everyNightmareAchievementEventIsSentByTheCode,hookedAchievementsExistAndUnlock,skeletonArrowsSometimesBurn,nightmareAdvancementsLoadWithRealParentsAndItems,scene:56-advancements	
+nightmare	nm077	done	eclipseTurnsALibrarianIntoAMerchantThatHitsBack,fastVillagersRestockFourTimesADay,merchantHasTheLevelFiveTrades,scene:51-nightmare-mobs	
 nightmare	nm078	done	moreVariantsGatesNitroAndGelSpawns	
 nightmare	nm079	done	evolvedMobsAllowVariantsAtStageZero	
 nightmare	nm080	done	buffedSquidsAlwaysSwim,squidHealthFollowsTheStage	
-nightmare	nm081	done	niteSizesFoodAndHealthFromTheLevel,niteExhaustionIsPaidInProportionToThePool,niteMakesRawFoodSafe,niteMobsGrowWithWorldTime	With NITE on, look at the hunger and health bars.
-nightmare	nm082	done	darkStormyNightKeepsAThunderstormUp,theSkyStaysDryEarlyInANightmareWorldWithoutCheats,bricksDryUnderAStormAndDuringAnEclipse,cropsGrowInTheDarkUnderAStormAndInRealTime,aNewNightmareWorldStartsAtNightWhenTheServerStarts	With Dark Stormy Night on: it pours, and you hear no thunder.
+nightmare	nm081	done	niteSizesFoodAndHealthFromTheLevel,niteExhaustionIsPaidInProportionToThePool,niteMakesRawFoodSafe,niteMobsGrowWithWorldTime,scene:53-night	
+nightmare	nm082	done	darkStormyNightKeepsAThunderstormUp,theSkyStaysDryEarlyInANightmareWorldWithoutCheats,bricksDryUnderAStormAndDuringAnEclipse,cropsGrowInTheDarkUnderAStormAndInRealTime,aNewNightmareWorldStartsAtNightWhenTheServerStarts,scene:54-end-hell-misc	
 nightmare	nm083	done	noSkybasesLetsHangingWoodFall	
-nightmare	nm084	needs-playtest	cancerCraftsDamagedToolsAndAllowsMoreVariants,cancerShufflesTheHotbarWithoutLosingItems,cancerCreeperJumpsOntoAPlayerWhoLooksAway,cancerWitherLeavesWhenItHasNoTarget,cancerBreakExplosionDestroysBlocks,cancerWitherThinksOnlyWithAPlayerClose,cancerOceansHoldSomeLava,bottleOfTimeAndStew,cancerModeCorruptsTheTerrainNoise,buffSquidsButtonCountsInCancerModeOnly	the rules are tested; terrain, title words and world list buttons were seen in a real client; needs a playtest
+nightmare	nm084	done	cancerCraftsDamagedToolsAndAllowsMoreVariants,cancerShufflesTheHotbarWithoutLosingItems,cancerCreeperJumpsOntoAPlayerWhoLooksAway,cancerWitherLeavesWhenItHasNoTarget,cancerBreakExplosionDestroysBlocks,cancerWitherThinksOnlyWithAPlayerClose,cancerOceansHoldSomeLava,bottleOfTimeAndStew,cancerModeCorruptsTheTerrainNoise,buffSquidsButtonCountsInCancerModeOnly,scene:58-cancer	
 nightmare	nm085	done	realTimeShortensTheCountdownAndStartsTheStages,realTimeSlowsTheClock,cropsGrowInTheDarkUnderAStormAndInRealTime	
 nightmare	nm086	done	totalEclipseCoversEveryDay	
 nightmare	nm087	done	bloodmareMakesAnOrdinaryNightABloodMoon	
@@ -436,39 +436,39 @@ nightmare	nm090	done	noHitPlayerHasHalfAHeart
 nightmare	nm091	done	hordeMobsTakeThePlayerAndSeeFar	
 nightmare	nm092	done	perfectStartBeginsWithSixShanks,startKitsGraceAndTotalEclipse	
 nightmare	nm093	done	startKitsGraceAndTotalEclipse	
-nightmare	nm094	needs-playtest		With full-bright on in the config, caves look lit, but standing in real darkness still gives Gloom.
+nightmare	nm094	done	scene:53-night	
 nightmare	nm095	done	fastVillagersRestockFourTimesADay	
-nightmare	nm096	needs-playtest		Turn the date timer on in the config and read the date on screen.
-nightmare	nm097	needs-playtest		Turn the real timer on in the config and check that it counts real time.
-nightmare	nm098	needs-playtest	theHudModeMaskFollowsTheConfig	Turn Config on HUD on: letters for the active modes show on screen.
-nightmare	nm099	needs-playtest		Turn Potion Particles off in the config and drink a potion: no swirls.
+nightmare	nm096	done	scene:50-blood-moon,scene:54-end-hell-misc	
+nightmare	nm097	done	scene:54-end-hell-misc	
+nightmare	nm098	done	theHudModeMaskFollowsTheConfig,scene:58-cancer	
+nightmare	nm099	done	scene:53-night	
 nightmare	nm100	done	aSpecialCatchIsAnnounced,aSpecialCatchComesUpInsteadOfTheFish	
 nightmare	nm101	done	meaMobStatsFollowTheLevel,meaBurnedZombieGetsUpAsASkeleton,zombiesAndPiglinsDigThroughToTheirTarget,mobsSeeFurtherAndSomeSeeThroughWalls	
 nightmare	nm102	done	skeletonsLeadTheirTargetAndWearTheirBows,meaSkeletonsCarryClubsOrWornBows,skeletonsBreakTorches,hurtSkeletonsRunAway,skeletonsAndWitchesKeepTheirDistance,meaSkeletonsAndWitchesWalkFasterAndHuntVillagers,meaSkeletonsDropFewerBones,deepSkeletonsAreSometimesWitherSkeletonsAfterTheNether,skeletonsDoNotBurnInDaylight	Fight M.E.A. skeletons: is their leading aim fair, and is backing away not annoying?
 nightmare	nm103	done	meaCreepersFuseFasterAndThroughWalls,meaCreepersBlastFromTheMiddleAndShearsSetThemOff,meaEventRulesWork	
 nightmare	nm104	done	witchesLeadTheirPotions,skeletonsAndWitchesKeepTheirDistance,meaSkeletonsAndWitchesWalkFasterAndHuntVillagers,meaGoalsAreAddedAndTntIsFeared	
-nightmare	nm105	needs-playtest	meaMobStatsFollowTheLevel	Stand in a cobweb and try to turn: the view should be hard to turn.
+nightmare	nm105	done	meaMobStatsFollowTheLevel,scene:55-web-bloodwither-end	
 nightmare	nm106	done	coreSlimeMergesTwoNeighboursIntoOneLarger	
 nightmare	nm107	done	everyOverworldBiomeGetsInfestedStone,silverfishVeinsReplaceTheirHostRockAndFollowTheSwitch,meaEventRulesWork	
 nightmare	nm108	done	zombiesAndPiglinsDigThroughToTheirTarget,meaEventRulesWork	
 nightmare	nm109	done	meaEventRulesWork,magmaCubesRegenerateInLava,meaMobStatsFollowTheLevel	
 nightmare	nm110	done	blazeFireballsExplodeAfterTheWither	
-nightmare	nm111	needs-playtest	ghastsIgnoreArrowsAndSwords	Look at a ghast with M.E.A. on: it should be see-through.
+nightmare	nm111	done	ghastsIgnoreArrowsAndSwords,scene:51-nightmare-mobs	
 nightmare	nm112	done	meaWithersDashSummonAndHitHard,meaWithersFollowFromFarther,woundedWitherDashesThroughBlocks,witherSummonsSkeletonsOnGround	
 nightmare	nm113	done	endermenPullUnreachableTargets,endermenBringGloomWhenCloseOrStaredAt	
-nightmare	nm114	done	hitCrystalDriesAndAHealthyOneChargesItBack,standingByTheDragonIsGloom	With M.E.A. on (mea.dried-crystals is on by default): a hit End crystal smokes and later gets a beam back.
+nightmare	nm114	done	hitCrystalDriesAndAHealthyOneChargesItBack,standingByTheDragonIsGloom,scene:57-crystal	
 nightmare	nm115	done	spawnerCurseHitsClosePlayersOnly	
 nightmare	nm117	done	aBeatenVillagerRefusesToTrade,pigsHitBackAndVillagersRememberHits	
 nightmare	nm118	done	meaMobStatsFollowTheLevel	
 nightmare	nm119	done	endCreepersAreChargedAndDoNotFall	
 nightmare	nm120	done	endermenHuntOnlyPlayersWithoutSpectacles	
 nightmare	nm121	done	dragonDeathTurnsEndermenIntoShadowZombies	
-nightmare	nm122	needs-playtest	endGloomWorksForSurvivalPlayersAndNotForCreativeOrSpectacles	Go to the End without night vision: it should be black.
+nightmare	nm122	done	endGloomWorksForSurvivalPlayersAndNotForCreativeOrSpectacles,scene:55-web-bloodwither-end	
 nightmare	nm123	done	nightmareChangesThreeCrucibleRecipes	
 nightmare	nm124	done	eclipsedShadowZombiesDropTheirSpoils,eclipseDropCountsStayInRange	
-nightmare	nm125	done	hellTurnsMostHostileSpawnsIntoPiglins,hellCanSwapInEachKindOfMob,hellPiglinHuntsAPlayerFarAway,hellPiglinDropsNothingUnlessAPlayerKilledIt	On the night of day 100 the sky and messages announce Hell.
-nightmare	nm126	done	fauxVillagersTurnIntoImpostersTogether	Meet a Faux Villager: it should pass for a villager until it gets angry.
+nightmare	nm125	done	hellTurnsMostHostileSpawnsIntoPiglins,hellCanSwapInEachKindOfMob,hellPiglinHuntsAPlayerFarAway,hellPiglinDropsNothingUnlessAPlayerKilledIt,scene:54-end-hell-misc	
+nightmare	nm126	done	fauxVillagersTurnIntoImpostersTogether,scene:51-nightmare-mobs	
 nightmare	nm127	done	fauxVillagersTurnIntoImpostersTogether	
 nightmare	nm128	done	everyOverworldBiomeGetsInfestedStone	
 nightmare	nm129	done	nightmareGivesMooshroomsThirtyHealth,aNightmareMooshroomCannotBeMilked	
-nightmare	nm130	needs-playtest	everyMasterOfTimeCommandRuns,tickCommandSetsRateFreezesAndResets,frozenWorldSkipsEntitiesButNotPlayers	Try the Master of Time keys R, G, V, H and N.
+nightmare	nm130	done	everyMasterOfTimeCommandRuns,tickCommandSetsRateFreezesAndResets,frozenWorldSkipsEntitiesButNotPlayers,scene:54-end-hell-misc	

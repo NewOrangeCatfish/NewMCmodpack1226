@@ -67,7 +67,7 @@ public final class BtcfFx {
     public static final int GLOOM_BITES = 2292;
     public static final int IRON_DOOR = 2293;
     public static final int WOOD_DOOR = 2295;
-    /** Ours, past BTW's range: the millstone starts a grind (BTW emitMillingParticles on power-on); data 0 jammed, 1 grinding, 4 netherrack. */
+    /** Ours, past BTW's range: a turning millstone's puffs and rumble; data is BTW's grinding type (0 empty ... 4 jammed). */
     public static final int MILLSTONE_GRIND = 2296;
 
     public static final int NETHER_GROTH_SPORES = 2224;

@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-/** The green rain of Nightmare Mode's Slime Rain: the rain picture is swapped, snow is left alone. */
+/** Nightmare Mode's green Slime Rain and red Blood Moon rain: the rain picture is swapped, snow is left alone. */
 @Mixin(LevelRenderer.class)
 public abstract class LevelRendererSlimeRainMixin {
     @ModifyArg(method = "renderSnowAndRain", index = 1, at = @At(value = "INVOKE",

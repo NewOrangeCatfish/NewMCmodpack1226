@@ -1,0 +1,60 @@
+# Nightmare rows: real timer and thunder, cobweb turn lock (M.E.A.), Master of Time keys, Hell night, Bloodwither,
+# End darkness. Flat world from 00-world.txt.
+cmd gamemode creative
+cmd kill @e[type=!minecraft:player]
+stage 1
+cmd time set 6000
+cmd tp @s 2.5 -60 -20.5 180 0
+wait 130
+sounds on
+cmd summon minecraft:lightning_bolt 2.5 -60 -60.5
+wait 20
+sounds off
+shot nmset_realtimer
+cmd weather clear
+# cobweb: a mouse turn moves the view less while stuck
+turn 200 0
+cmd setblock 2 -60 -21 minecraft:cobweb
+wait 20
+turn 200 0
+cmd setblock 2 -60 -21 minecraft:air
+wait 10
+# Master of Time keys R B V H N
+key key.btcf.master_of_time.up
+wait 10
+shot nmset_mot_up
+cmd tick query
+key key.btcf.master_of_time.down
+wait 10
+cmd tick query
+key key.btcf.master_of_time.reset
+wait 10
+cmd tick query
+key key.btcf.master_of_time.freeze
+wait 10
+cmd tick query
+key key.btcf.master_of_time.step
+wait 10
+key key.btcf.master_of_time.freeze
+wait 10
+cmd tick query
+# Hell: the night of day 100
+cmd time set 2394000
+wait 140
+cmd tp @s 2.5 -60 -20.5 -90 -10
+wait 20
+shot nmset_hell
+cmd time set 6000
+wait 40
+# Bloodwither
+cmd time set 18000
+cmd tp @s 60.5 -60 60.5 0 -20
+wait 20
+cmd bloodwither summon
+wait 60
+cmd tp @s 60.5 -52 40.5 0 10
+fly
+wait 60
+shot nmset_bloodwither
+cmd bloodwither clear
+cmd time set 6000

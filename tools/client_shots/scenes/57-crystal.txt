@@ -1,0 +1,24 @@
+# M.E.A. dried End crystal: hit one and watch it smoke, then get a beam back from a second crystal.
+cmd gamemode creative
+cmd execute in minecraft:the_end run tp @s 100.5 62 0.5 90 0
+fly
+wait 100
+cmd fill 90 58 -6 104 58 6 minecraft:obsidian
+cmd fill 90 59 -6 104 70 6 minecraft:air
+cmd summon minecraft:end_crystal 93.5 59 0.5
+cmd tp @s 96.5 59.2 0.5 90 0
+cmd effect give @s minecraft:night_vision 1000 0 true
+wait 40
+shot nmset_crystal_before
+hitent end_crystal
+wait 40
+shot nmset_crystal_dried
+cmd summon minecraft:end_crystal 93.5 59 4.5
+cmd tp @s 101.5 62 2.5 90 15
+fly
+wait 60
+shot nmset_crystal_charging
+cmd kill @e[type=minecraft:end_crystal]
+cmd effect clear @s
+cmd execute in minecraft:overworld run tp @s 2.5 -60 -20.5 180 0
+stage 1

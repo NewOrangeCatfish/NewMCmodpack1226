@@ -38,9 +38,13 @@ public class WaterWheelEntity extends MillEntity {
         return canStandAt(level, c, getMillAxis());
     }
 
-    /** Direction along the disk on the horizontal: +Z for a west-east axle, +X for a north-south axle. */
+    /**
+     * The horizontal direction the bottom of the disk moves in at a positive speed: the drawn wheel turns right-handed about +X or
+     * +Z, so that is -Z for a west-east axle and +X for a north-south axle. Water pushes the bottom along its flow and pushes a side
+     * down, which gives BTW's signs (WaterWheelEntity.computeRotation).
+     */
     private Direction positiveAlongDisk() {
-        return getMillAxis() == Direction.Axis.X ? Direction.SOUTH : Direction.EAST;
+        return getMillAxis() == Direction.Axis.X ? Direction.NORTH : Direction.EAST;
     }
 
     @Override

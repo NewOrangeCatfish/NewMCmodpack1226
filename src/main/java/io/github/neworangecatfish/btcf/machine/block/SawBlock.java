@@ -9,6 +9,7 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -129,7 +130,27 @@ public class SawBlock extends MechanicalConsumerBlock {
 
     @Override
     protected void onPoweredChanged(ServerLevel level, BlockPos pos, BlockState state, boolean powered) {
+        // BTW: the blade smokes and the gears rattle when the power comes or goes (higher when it starts).
+        level.playSound(null, pos, SoundEvents.MINECART_RIDING, SoundSource.BLOCKS, 1.0F + level.random.nextFloat() * 0.1F,
+                (powered ? 1.5F : 0.75F) + level.random.nextFloat() * 0.1F);
         scheduleIfNeeded(level, pos, state);
+    }
+
+    /** BTW spawnParticles: a running blade gives off smoke along its edge. */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (!state.getValue(POWERED)) {
+            return;
+        }
+        Direction facing = state.getValue(FACING);
+        double x = pos.getX() + 0.5 + facing.getStepX() * 0.5;
+        double y = pos.getY() + 0.5 + facing.getStepY() * 0.5;
+        double z = pos.getZ() + 0.5 + facing.getStepZ() * 0.5;
+        boolean alongZ = facing.getAxis() == Direction.Axis.X;
+        for (int i = 0; i < 5; i++) {
+            double along = random.nextFloat() - 0.5F;
+            level.addParticle(ParticleTypes.SMOKE, alongZ ? x : x + along, y + random.nextFloat() * 0.1F, alongZ ? z + along : z, 0, 0, 0);
+        }
     }
 
     private void scheduleIfNeeded(Level level, BlockPos pos, BlockState state) {

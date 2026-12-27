@@ -128,7 +128,7 @@ public final class BtcfConfig {
                 .define("potion-particles", true);
         CANCER_WARPED_RENDERING = cl.comment("Nightmare Mode Cancer Mode: mobs and players are drawn bent, flipped and wobbling for a few seconds at a time (the add-on's AprilFoolsWarpedRendering). Only does something while the server runs Cancer Mode.")
                 .define("cancer-warped-rendering", true);
-        MOT_UP_SPEED = cl.comment("Master of Time: the world speed the speed up key sets (default key G), as a multiplier of normal (1.01 to 250). Also set with /tickkeys up <value>.")
+        MOT_UP_SPEED = cl.comment("Master of Time: the world speed the speed up key sets (default key B), as a multiplier of normal (1.01 to 250). Also set with /tickkeys up <value>.")
                 .defineInRange("master-of-time-up-speed", 10.0, 1.01, 250.0);
         MOT_DOWN_SPEED = cl.comment("Master of Time: the world speed the slow down key sets (default key V), as a multiplier of normal (0.01 to 0.99). Also set with /tickkeys down <value>.")
                 .defineInRange("master-of-time-down-speed", 0.25, 0.01, 0.99);
