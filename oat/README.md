@@ -31,7 +31,9 @@ java oat/tools/Hotspots.java build/oat-bench/run/1/run/mobs.jfr build/oat-bench/
 Scenes: `normal` (one player at night in a normal world), `travel` (flying east, new chunks all the time), `mobs` (240 mobs
 in a walled field), `farmobs` (the same mobs in four pens 72 blocks away), `create` (100 copies of a block of Create machines, hoppers and furnaces), `factory` (25 copies of a 30 by 30 floor
 of Create machines at work and idle, with harvesters, drills, pipes, arms and btcf's machines on Create shafts; every working
-station is watched and the run fails if one never moves). Same seed, place and time of
+station is watched and the run fails if one never moves). Only when asked for: `mekanism` and `tinkers`
+(16 copies of a base of that mod at work), `mekanismidle` and `tinkersidle` (the same standing still), `flat` (the empty
+world, to compare them with). Same seed, place and time of
 day in every run. The world is not drawn, so frame rate is not measured here: only the meter on a real PC can do that.
 
 | Number | Meaning |
@@ -54,7 +56,7 @@ fails instead of giving numbers.
 ## Adding a fix (part threads read this)
 
 Each part owns its own files, so that threads do not collide. Your part's name is one of `mobs`, `world`, `memory`,
-`drawing`, `hiding`, `startup`, `create`.
+`drawing`, `hiding`, `startup`, `create`, `mekanism`.
 
 1. Declare the switch in `src/main/resources/oat/switches/<part>.properties`: `name=ids,of,mods,that,already,do,this`.
 2. Mixins go in package `oat.mixin.<part>.<name>` and are listed in `src/main/resources/oat.<part>.mixins.json`
@@ -81,7 +83,8 @@ Rules for every fix:
 | drawing | animate only visible textures, chunk rebuild time limit, frame limit ahead, weather and sky switches, faster item writing and sorting | texture animation, chunk rebuild timing, particles, options, item quad writing, see-through quad order |
 | hiding | skip mobs, chests and machines behind walls (also Create, Mekanism, Tinkers) | where entities and block entities are drawn |
 | startup | faster resource lookup and loading | resource pack loading |
-| create | Create's machines and moving items | Create's block entities and behaviours, block entity ticking |
+| create | machines tick only the behaviours that do something, cheaper item search in vaults | Create's block entities and behaviours |
+| mekanism | wall, glass and filler blocks of formed multiblocks sleep until something changes | Mekanism's multiblock and machine block entities, the chunk's ticker list |
 
 The meter (`base.meter`) already times `LevelRenderer.setupRender`, `compileChunks`, `renderChunkLayer` and `renderEntity` at
 head and return. Other parts may inject into those too, but must not overwrite them.

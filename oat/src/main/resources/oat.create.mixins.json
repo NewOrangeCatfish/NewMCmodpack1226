@@ -7,8 +7,6 @@
   "refmap": "oat.refmap.json",
   "mixins": [
     "create.behaviours.SmartBlockEntityMixin",
-    "create.tickrange.LevelMixin",
-    "create.tickrange.TickingTrackerMixin",
     "create.vaultsearch.ItemHelperMixin"
   ],
   "client": [],

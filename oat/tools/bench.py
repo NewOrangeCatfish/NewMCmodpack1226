@@ -21,10 +21,13 @@ sys.path.insert(0, str(ROOT / 'tools' / 'client_shots'))
 import boot_check  # noqa: E402
 
 SCENARIOS = ['normal', 'travel', 'mobs', 'create', 'farmobs', 'factory']
+# only when asked for with --scenario: other mods' machines, and the bare flat world to compare them with
+EXTRA_SCENARIOS = ['flat', 'mekanism', 'mekanismidle', 'tinkers', 'tinkersidle']
 API = 'https://api.modrinth.com/v2'
 # the metrics shown in the summary, in this order
 SHOWN = ['mspt_avg', 'mspt_p95', 'mspt_p99', 'block_entity_ms', 'alloc_kb_per_tick', 'gc_count', 'gc_ms', 'heap_mb', 'chunks', 'entities',
-         'block_entities', 'mobs', 'create_turning', 'create_contraptions', 'title_seconds', 'title_heap_mb', 'mods']
+         'block_entities', 'mobs', 'create_turning', 'create_contraptions',
+         'mekanism_block_entities', 'mekanism_asleep', 'mekanism_ingots', 'mekanism_tank_mb', 'tinkers_block_entities', 'tinkers_cast_blocks', 'title_seconds', 'title_heap_mb', 'mods']
 
 
 def one(pattern):
@@ -183,7 +186,7 @@ def table(results, names):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--scenario', action='append', choices=SCENARIOS, help='may be given more than once; default all')
+    ap.add_argument('--scenario', action='append', choices=SCENARIOS + EXTRA_SCENARIOS, help='may be given more than once; default all but the extra ones')
     ap.add_argument('--runs', type=int, default=2)
     ap.add_argument('--pack', choices=['full', 'btcf'], default='full', help='all the pack\'s mods, or only btcf')
     ap.add_argument('--off', default='', help='switches to turn off: all, a part, or part.fix, comma separated')
