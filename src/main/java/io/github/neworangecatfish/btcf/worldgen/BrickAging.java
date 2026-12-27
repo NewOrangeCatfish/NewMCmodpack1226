@@ -55,16 +55,29 @@ public final class BrickAging {
         return m;
     }
 
+    /** The bricks of {@link #map}, for the check that runs on every random tick pick. */
+    private static volatile Block[] bricks;
+
     public static boolean ages(Block block) {
-        return map().containsKey(block);
+        Block[] known = bricks;
+        if (known == null) {
+            Map<Block, Block[]> m = map();
+            if (map == null) return m.containsKey(block); // not every block is registered yet
+            bricks = known = m.keySet().toArray(new Block[0]);
+        }
+        for (Block brick : known) {
+            if (brick == block) return true;
+        }
+        return false;
     }
 
     /** What the brick at {@code pos} turns into now, or null if nothing above or below calls for it. */
     public static BlockState aged(ServerLevel level, BlockPos pos, BlockState state) {
         Block[] to = map().get(state.getBlock());
-        if (to == null || level.getBlockState(pos.below()).isSolid()) return null;
+        if (to == null) return null;
+        // the liquid above is the rare condition, so it is asked first
         BlockState above = level.getBlockState(pos.above());
-        if (!(above.getBlock() instanceof LiquidBlock)) return null;
+        if (!(above.getBlock() instanceof LiquidBlock) || level.getBlockState(pos.below()).isSolid()) return null;
         if (above.getFluidState().is(FluidTags.WATER)) return to[0].defaultBlockState();
         if (above.getFluidState().is(FluidTags.LAVA)) return to[1].defaultBlockState();
         return null;
