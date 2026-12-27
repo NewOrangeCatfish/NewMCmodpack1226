@@ -29,7 +29,7 @@ public abstract class MobAiStepMixin {
             return;
         }
         boolean slow = !FarThink.turn(tick, mob.getId()) && FarThink.far(mob, level.players());
-        ((SearchPause) targetSelector).oat$pause(slow ? SearchPause.ALL : SearchPause.NONE);
-        ((SearchPause) goalSelector).oat$pause(slow ? SearchPause.AVOID : SearchPause.NONE);
+        ((SearchPause) targetSelector).oat$pause(slow);
+        ((SearchPause) goalSelector).oat$pause(slow);
     }
 }

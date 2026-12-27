@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.oat.hiding;
 
+import io.github.neworangecatfish.oat.drawing.SpriteUse;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
@@ -38,7 +39,8 @@ final class SolidBlocks {
         }
         Boolean b = known.get(state);
         if (b == null) {
-            b = look(state);
+            // reading a face's texture here must not set it moving for good (drawing.textures)
+            b = SpriteUse.quietly(() -> look(state));
             known.put(state, b);
         }
         return b;

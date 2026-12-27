@@ -35,6 +35,10 @@ public class OatWorldGameTests {
         h.assertTrue(MobCategory.MONSTER.getDespawnDistance() == 96, "monster " + MobCategory.MONSTER.getDespawnDistance());
         h.assertTrue(MobCategory.CREATURE.getDespawnDistance() == 128, "animals changed");
         h.assertTrue(MobCategory.WATER_AMBIENT.getDespawnDistance() == 64, "fish changed");
+        // fish vanish at 64 blocks with or without the circle, so their limit must not shrink
+        h.assertTrue(SpawnRange.cap(MobCategory.WATER_AMBIENT) == MobCategory.WATER_AMBIENT.getMaxInstancesPerChunk(),
+                "fewer fish: " + SpawnRange.cap(MobCategory.WATER_AMBIENT));
+        h.assertTrue(SpawnRange.cap(MobCategory.WATER_CREATURE) < MobCategory.WATER_CREATURE.getMaxInstancesPerChunk(), "squid limit not scaled");
         h.succeed();
     }
 
@@ -74,7 +78,7 @@ public class OatWorldGameTests {
             h.assertTrue(SpawnRange.skipped == before + 1, "animals or a near chunk were skipped");
 
             // the limit per player: scaled from whatever limit is in force now
-            int cap = SpawnCircle.cap(MobCategory.MONSTER.getMaxInstancesPerChunk(), SpawnRange.chunks());
+            int cap = SpawnRange.cap(MobCategory.MONSTER);
             h.assertTrue(cap < MobCategory.MONSTER.getMaxInstancesPerChunk(), "limit not smaller: " + cap);
             LocalMobCapCalculator caps = new LocalMobCapCalculator(level.getChunkSource().chunkMap);
             for (int i = 0; i < cap - 1; i++) {

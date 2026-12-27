@@ -1,6 +1,5 @@
 package io.github.neworangecatfish.oat.mixin.world.spawnrange;
 
-import io.github.neworangecatfish.oat.world.SpawnCircle;
 import io.github.neworangecatfish.oat.world.SpawnRange;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.NaturalSpawner;
@@ -16,6 +15,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public abstract class SpawnStateMixin {
     @Redirect(method = "canSpawnForCategory", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/MobCategory;getMaxInstancesPerChunk()I"))
     private int oat$scaleWorldCap(MobCategory category) {
-        return category.isPersistent() ? category.getMaxInstancesPerChunk() : SpawnCircle.cap(category.getMaxInstancesPerChunk(), SpawnRange.chunks());
+        return SpawnRange.cap(category);
     }
 }

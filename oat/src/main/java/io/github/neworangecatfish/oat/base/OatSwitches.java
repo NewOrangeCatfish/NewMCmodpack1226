@@ -5,7 +5,6 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Properties;
@@ -71,8 +70,7 @@ public final class OatSwitches {
                         .append("# A fix also turns itself off when another mod already does its job. Restart the game after a change.\n");
             }
             missing.forEach(l -> text.append(l).append('\n'));
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, text, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+            Switches.append(file, text.toString());
         } catch (IOException e) {
             LOG.warn("Could not write {}: {}", file, e.toString());
         }

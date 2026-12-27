@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.oat.drawing;
 
 import io.github.neworangecatfish.oat.base.OatSwitches;
+import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
 import net.minecraftforge.event.TickEvent;
@@ -43,6 +44,10 @@ public final class DrawingEvents {
 
     @SubscribeEvent
     public static void onDebugText(CustomizeGuiOverlayEvent.DebugText event) {
+        // Forge asks for these lines in every picture, also with F3 closed: without this they sit on the screen all the time.
+        if (!Minecraft.getInstance().options.renderDebug) {
+            return;
+        }
         if (OatSwitches.on("drawing.textures")) {
             event.getRight().add("OAT textures: " + TextureAnimations.lastMoving() + " moving, " + TextureAnimations.lastStill() + " resting");
         }

@@ -2,6 +2,7 @@ package io.github.neworangecatfish.oat.drawing;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.function.Supplier;
 
 /**
  * Who uses one animated block texture. No Minecraft classes.
@@ -32,6 +33,23 @@ public final class SpriteUse {
         Set<SpriteUse> used = BUILDING.get();
         BUILDING.remove();
         return used == null || used.isEmpty() ? NONE : used.toArray(NONE);
+    }
+
+    /**
+     * For OAT's own looking at models: what is read while this runs is nobody showing it, so it does not count as a use.
+     */
+    public static <T> T quietly(Supplier<T> look) {
+        Set<SpriteUse> before = BUILDING.get();
+        BUILDING.set(new HashSet<>(4));
+        try {
+            return look.get();
+        } finally {
+            if (before == null) {
+                BUILDING.remove();
+            } else {
+                BUILDING.set(before);
+            }
+        }
     }
 
     /** The texture's place or picture was just read. */
