@@ -137,6 +137,8 @@ public final class RespawnBeacons {
             player.teleportTo(target, spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, player.getYRot(), player.getXRot());
         } else {
             player.teleportTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
+            // during a respawn the line above moves the old body only, see HardcoreSpawn.move
+            player.moveTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
         }
         if (target.getBlockEntity(b.pos()) instanceof BtcfBeaconBlockEntity be) be.playerRespawned = true;
         BtcfAdvancementApi.fire(player, "steel_beacon_respawn", BtcfAdvancementApi.facts("cross_dimension", Boolean.toString(cross)));
