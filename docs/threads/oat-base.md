@@ -38,10 +38,25 @@ Title screen: 32 to 35 s, about 848 MB heap. `mspt` is milliseconds per server t
 (ran) The two runs differ by 1 to 7% in average tick time and under 4% in new memory per tick. A gain smaller than that
 cannot be told from noise with two runs.
 
+## The broken Create scene: found and fixed (2026-12-27)
+
+(ran) `mobs` and `create` had natural mob spawning on. A new Nightmare world has a spawn-free grace period; the scenes set
+the time past it, so btcf switched spawning back on within 32 ticks. A short `create` run held 130 mobs. (inferred) The
+missing machines were blown up by creepers among them.
+
+The scenes now switch spawning off again in the same tick, and a run fails if spawning is on or strangers are present.
+`create` also grew from 36 to 100 blocks of machines (4200 block entities). **The `mobs` and `create` rows above include
+random natural mobs; use these instead** (three runs each, commit `06963f44`, which already has parts 1, 5 and 6 merged,
+1200 ticks warm-up):
+
+| Scene | mspt avg | p95 | New KB per tick | Entities | Block entities |
+|---|---|---|---|---|---|
+| mobs | 14.9 / 13.9 / 13.9 | 19.5 / 16.3 / 16.4 | 2080 / 2089 / 2084 | 241 / 241 / 241 | 0 |
+| create | 9.2 / 8.9 / 8.9 | 12.3 / 12.1 / 12.0 | 3070 / 2983 / 3011 | 901 / 901 / 901 | 4200 |
+
+`bench.py --variant on --variant off=all --runs 3` runs two setups in turns and marks a difference only when every run of
+one side is above every run of the other.
+
 ## Open
 
-- **The Create scene broke in 2 of 7 early runs.** Once one belt, once a motor, bearing, furnaces and hoppers next to the
-  player were gone and the floor blocks had dropped as items. Zombies stood there although mob spawning was off.
-  (inferred) an explosion. Which mob or event did it is (unknown). The scenes now set `mobGriefing` to false; the two runs
-  since then were whole. A broken scene fails the run instead of giving numbers, and every lost block is logged.
 - Frame rate is not measured anywhere: it needs a PC with a graphics card (F8, or Shift+F8 for a report).

@@ -23,13 +23,12 @@ WITH_OAT=1 REAL_MODS=all tools/run_gametests.sh   # btcf's whole suite with OAT 
 ```
 ./gradlew build && ./gradlew -p oat build
 python3 -I oat/tools/bench.py                          # four scenes, full pack, two runs each (about 45 minutes)
-python3 -I oat/tools/bench.py --scenario mobs --runs 3 --label with
-python3 -I oat/tools/bench.py --scenario mobs --runs 3 --label without --off mobs
+python3 -I oat/tools/bench.py --scenario mobs --runs 3 --variant on --variant off=mobs --label mobs   # on against off, taking turns
 python3 -I oat/tools/bench.py --scenario mobs --runs 1 --jfr && java oat/tools/Hotspots.java build/oat-bench/run/1/mobs.jfr
 ```
 
 Scenes: `normal` (one player at night in a normal world), `travel` (flying east, new chunks all the time), `mobs` (240 mobs
-in a walled field), `create` (36 copies of a block of Create machines, hoppers and furnaces). Same seed, place and time of
+in a walled field), `create` (100 copies of a block of Create machines, hoppers and furnaces). Same seed, place and time of
 day in every run. The world is not drawn, so frame rate is not measured here: only the meter on a real PC can do that.
 
 | Number | Meaning |
@@ -41,8 +40,12 @@ day in every run. The world is not drawn, so frame rate is not measured here: on
 | `entities`, `block_entities`, `chunks` | how much was loaded. If these differ between two runs, so will the rest |
 | `title_seconds`, `title_heap_mb` | start time and memory at the title screen |
 
-Cloud machines vary. Compare runs made on the same machine in one sitting, run nothing else meanwhile, and count a change as
-a gain only when it is larger than the difference between two runs of the same setup.
+Cloud machines vary. To compare two setups use `--variant` twice with at least `--runs 3`: the script takes turns between
+them and prints the difference of the means, marked `apart` when every run of one lies above every run of the other. Run
+nothing else meanwhile, and do not count a change as a gain unless it is marked so. `--resume` carries on after a stop.
+
+`mobs` and `create` bring their own load: mob spawning is held off in them, and a run with strangers or a broken machine
+fails instead of giving numbers.
 
 ## Adding a fix (part threads read this)
 
