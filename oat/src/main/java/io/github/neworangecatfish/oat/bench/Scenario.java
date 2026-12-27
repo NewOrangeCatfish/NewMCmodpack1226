@@ -30,6 +30,11 @@ abstract class Scenario {
             case "create" -> new CreateBase();
             case "factory" -> new FactoryBase();
             case "farmobs" -> new FarMobs();
+            case "mekanism" -> new MekanismBase(false);
+            case "mekanismidle" -> new MekanismBase(true);
+            case "tinkers" -> new TinkersBase(false);
+            case "tinkersidle" -> new TinkersBase(true);
+            case "flat" -> new Flat();
             default -> throw new IllegalArgumentException("unknown oat.bench scenario: " + name);
         };
     }
@@ -105,6 +110,24 @@ abstract class Scenario {
 
     static void command(MinecraftServer server, String command) {
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
+    }
+
+    /** The bare flat world: what the machine scenes cost without their machines. */
+    static final class Flat extends Scenario {
+        @Override
+        String name() {
+            return "flat";
+        }
+
+        @Override
+        boolean flat() {
+            return true;
+        }
+
+        @Override
+        boolean spawning() {
+            return false;
+        }
     }
 
     /** One player standing in a normal world at night, mobs spawning as usual. */
