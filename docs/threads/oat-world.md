@@ -37,6 +37,18 @@ Normal night (limit 100), four runs each, one sitting, mean and range:
 The owner chose the full limit: about twice as many monsters near the player, for 2.4 ms a tick more than the cut limit.
 Against 8 chunks the gain is about 1 ms and the two ranges overlap. The earlier "26 % faster" was mostly fewer mobs.
 
+Blood Moon night (limit 130), three runs each, one sitting, after PR 26. `worst` is the slowest single tick seen.
+
+| Setup | mspt avg | p95 | p99 | worst | Monsters loaded | Within 64 blocks |
+|---|---|---|---|---|---|---|
+| off (8 chunks, limit 130) | 12.0 (10.9 to 13.7) | 15.1 | 20.2 | 56 | 131 | 30 (23 to 35) |
+| 6 chunks, limit cut to 55 (not used) | 9.5 (8.5 to 11.0) | 12.0 | 14.0 | 30 | 56 | 29 (27 to 31) |
+| 6 chunks, full limit (in use) | 13.0 (10.7 to 15.1) | 16.3 | 19.3 | 45 | 131 | 67 (64 to 70) |
+
+A tick has 50 ms, so the Blood Moon stays far under it. One extra run with a profiler (16 ms avg): path finding is 1.2 %
+of server samples, mob AI in all 13 %, movement and collision 15 %. So a path cache is not worth building for an open
+scene; walled bases and mob farms, where mobs cannot reach the player, were not measured and could differ.
+
 - "Within 64 blocks" swings a lot from run to run (old 8 chunks: 9 to 24).
 - Scene `travel` (flying, new chunks all the time): no difference shown for any setup (22 to 27 ms, two runs of one
   setup differ by up to 5 ms). The 16th run of round one was stopped by a container restart.
