@@ -5,7 +5,17 @@
   "plugin": "io.github.neworangecatfish.oat.base.OatMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "oat.refmap.json",
-  "mixins": [],
+  "mixins": [
+    "mobs.search.AvoidEntityGoalMixin",
+    "mobs.search.NearestAttackableTargetGoalMixin",
+    "mobs.search.TargetingConditionsAccessor",
+    "mobs.collide.EntityCollideMixin",
+    "mobs.collide.EntitySectionMixin",
+    "mobs.collide.PersistentEntitySectionManagerAccessor",
+    "mobs.collide.ServerLevelEntitiesAccessor",
+    "mobs.farthink.GoalSelectorMixin",
+    "mobs.farthink.MobAiStepMixin"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1
