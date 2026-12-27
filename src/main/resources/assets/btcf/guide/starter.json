@@ -168,6 +168,7 @@
     "- A zombie that dies in lava or drowns gets up as a skeleton.",
     "- Mobs have more health. A drop that nearly kills a vanilla mob may not be enough.",
     "- On a Blood Moon light stops nothing, mobs appear as close as 5 blocks, and zombies break blocks.",
+    "- On a Blood Moon or in an eclipse, mobs also appear on glass, leaves and slabs.",
     "- On a Blood Moon, mobs more than 20 blocks above or below you vanish now and then, unless they stand on wood.",
     "- During an eclipse mobs can appear in daylight, and in lit places too."
    ]
