@@ -1,6 +1,6 @@
 # STATE
 
-Current state only. Last updated 2026-12-27 (after PR 34 of this repo). History lives in `docs/STATE_LOG.md`. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
+Current state only. Last updated 2026-12-27 (after PR 35 of this repo). History lives in `docs/STATE_LOG.md`. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
 
 ## What this is
 
@@ -25,7 +25,7 @@ The repository also holds **OAT** (Optimizing All Things, `oat/`), a separate op
 
 ## Where the code stands (ran unless noted)
 
-- Tests on `dev`: `./gradlew build` 634 JUnit, `tools/run_gametests.sh` 1292 GameTests, the `--check` tools, all green. OAT has its own: `oat/tools/test.sh` (35 JUnit, 19 GameTests).
+- Tests on `dev`: `./gradlew build` 634 JUnit, `tools/run_gametests.sh` 1296 GameTests, the `--check` tools, all green. OAT has its own: `oat/tools/test.sh` (37 JUnit, 19 GameTests).
 - CI (`.github/workflows/build.yml`) runs on `dev`, `main`, `claude/**` and pull requests: `--check` tools, btcf build and GameTests, OAT build and tests, then starts a real client with both built jars up to the title screen.
 - Real mods: `REAL_MODS=all` (or `create`, `tinkers`, `mekanism`, `iaf`) loads Create 6.0.8, Mekanism (with Generators), Tinkers' Construct and Ice and Fire CE 1.2.7 next to our mod in the headless server (`docs/threads/real-mods.md`). `WITH_OAT=1` adds OAT. CI runs without the other mods.
 - A production-style client (built jar, Forge 47.4.29, Linux virtual screen) reached a new world alone and with all four mods plus JEI (`docs/threads/client-look.md`, at dev `d02b52fe`).
@@ -36,13 +36,13 @@ The repository also holds **OAT** (Optimizing All Things, `oat/`), a separate op
 - Advancements: 150 BTW achievements in 5 tabs, 109 Nightmare advancements (`btcf_nightmare`), tech tree tab entries.
 - Not played by a person since the owner's test of 2026-12-20. Feel, sounds, multiplayer, Windows installer, frame rate and most looks are unchecked (unknown).
 
-## New since 2026-12-25 (PRs 1 to 34, all on `dev`, in no playtest zip)
+## New since 2026-12-25 (PRs 1 to 35, all on `dev`, in no playtest zip)
 
 - **Mob limit (PR 26).** Nightmare: 100 hostile mobs, 130 while a Blood Moon or a solar eclipse is on. It no longer rises by world stage. Without Nightmare: 90. Monsters now really can stand on glass, leaves and slabs and in bright places during those two events.
 - **Freezes and crashes** (`docs/threads/lag-freezes.md`): the silverfish split no longer multiplies without end (it crashed the server); diamond and emerald piles no longer freeze the game (temples are searched to about 2,000 blocks); random respawn chunks are made in the background.
 - **Play fixes** (`docs/threads/bug-hunt-4.md`, `fat-hunger-bar.md`): boss drops survive blasts, mill stone and brick oven keep their progress, statuses stay after a portal, the hunger bar shows body fat in BTW's finer steps, and the fat levels limit swimming and climbing.
 - **btcf's own slow spots** made cheaper with the same behaviour (`docs/threads/slow-spots.md`).
-- **Respawns** (PR 34, `docs/threads/respawn.md`): a click on Respawn before the new place is ready now waits on the death screen (20 seconds at most) instead of freezing the game; superflat worlds no longer always respawn at the world spawn. The world spawn respawns of the long stress test were the test's own stand-in players.
+- **Respawns** (PR 34, `docs/threads/respawn.md`): a click on Respawn before the new place is ready now waits on the death screen (20 seconds at most) instead of freezing the game; superflat worlds no longer always respawn at the world spawn. The world spawn respawns of the long stress test were the test's own stand-in players. A bug hunt over PR 33 and 34 (PR 35, `docs/threads/bug-hunt-6.md`) found nothing in the Create part and fixed one gap: after a server restart, a player still on the death screen could freeze the game on the click.
 - **Guide book:** a "Mobs and farms" tab.
 - **Mekanism multiblocks** are all tested in GameTests (`docs/threads/bug-hunt-5.md`).
 - **Playtest pack:** it now holds OAT next to btcf (PR 32).
@@ -116,7 +116,7 @@ Not tested: a real PC, frame rate, a dedicated server (needs the EULA), several 
 - nm116: only the squid head-crab view lock is missing.
 - Underworld titanium and tungsten gear (the source cannot make it either), its advancements and fear meter; the honey ball; the gaps in `docs/threads/obtainable.md`; BTW's hunger bar twitch after effort.
 - Optimization ideas looked at and not built: a path-finding cache (not worth it in an open scene; walled bases and farms unmeasured) and saving chunks off the server thread (21% of server samples while flying, risky for saves). The rest showed too little (`docs/threads/oat-combined.md`).
-- The respawn wait is not checked with several players or on a player's own machine. A player who spawns next to other players (before the Nether) is not held.
+- The respawn wait is tested with stand-in players only (two at once included), not with real clients, a real server restart or on a player's own machine. A player who spawns next to other players (before the Nether) is not held, and a player whose bed was broken before the death is not waited for either, so that respawn can still stall.
 - One 25 s tick in the first long test is unexplained (`docs/threads/soak.md`). The End slowdown after the dragons did not come back in a shorter 3.5 day run (32 to 34 ms a tick).
 
 ## Toolchain (verified in the cloud workspace)
