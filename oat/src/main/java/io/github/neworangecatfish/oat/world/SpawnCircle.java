@@ -24,12 +24,18 @@ public final class SpawnCircle {
         return dx * dx + dz * dz < radius * radius;
     }
 
-    /** A mob limit scaled with the area, so that the mobs near a player stay as crowded as before. */
+    /**
+     * A mob limit for a smaller circle that keeps the mobs near a player as crowded as before. Scaling with the area alone
+     * (the radius squared) does not: mobs vanish by their straight-line distance, so a small circle also loses the deep and
+     * high ones and packs the rest around the player. Mobs live in a ball more than in a disc, so the limit follows the
+     * radius cubed (measured: docs/threads/oat-world.md).
+     */
     public static int cap(int vanillaCap, int chunks) {
         if (chunks >= VANILLA || vanillaCap <= 0) {
             return vanillaCap;
         }
-        return Math.max(1, Math.round(vanillaCap * (float) (chunks * chunks) / (VANILLA * VANILLA)));
+        float part = (float) chunks / VANILLA;
+        return Math.max(1, Math.round(vanillaCap * part * part * part));
     }
 
     public static int despawnDistance(int vanillaDistance, int chunks) {

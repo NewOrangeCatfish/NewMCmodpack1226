@@ -20,10 +20,11 @@ class SpawnCircleTest {
     void sixChunksKeepTheCrowding() {
         assertTrue(SpawnCircle.covers(6, 67, 67, 0, 0));
         assertFalse(SpawnCircle.covers(6, 68, 68, 0, 0));
-        assertEquals(39, SpawnCircle.cap(70, 6));
-        assertEquals(51, SpawnCircle.cap(90, 6));
-        assertEquals(56, SpawnCircle.cap(100, 6));
-        assertEquals(73, SpawnCircle.cap(130, 6));
+        assertEquals(30, SpawnCircle.cap(70, 6));
+        assertEquals(38, SpawnCircle.cap(90, 6));
+        assertEquals(42, SpawnCircle.cap(100, 6));
+        assertEquals(55, SpawnCircle.cap(130, 6));
+        assertEquals(67, SpawnCircle.cap(100, 7));
         assertEquals(1, SpawnCircle.cap(1, 6));
         assertEquals(96, SpawnCircle.despawnDistance(128, 6));
         assertEquals(64, SpawnCircle.despawnDistance(64, 6));
