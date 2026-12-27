@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.core.nightmare;
 
+import java.util.HashSet;
 import java.util.Set;
 
 /**
@@ -15,12 +16,47 @@ public final class NightmareRecipeRules {
     /** Path prefix of a Nightmare-only recipe, e.g. {@code btcf:nightmare_blood_ingot}. */
     public static final String ONLY_PREFIX = "nightmare_";
 
-    /** BTW recipes that Nightmare Mode replaces with a Nightmare-only recipe of its own. */
-    public static final Set<String> HIDDEN_IN_NIGHTMARE = Set.of(
-            // BTW: one iron nugget and one flint. Nightmare: nightmare_flint_and_steel (2 flint, 3 nuggets).
-            "btcf:crafting/shapeless/0282_flint_and_steel",
-            // Nightmare: nightmare_ender_chest (needs a Blood Chest).
-            "minecraft:ender_chest");
+    /**
+     * BTW recipes that Nightmare Mode takes away or replaces with a Nightmare-only one (NMInitializer of Nightmare Mode CE 1.1.6, MIT).
+     * One string per recipe folder; the names are those under {@code data/btcf/recipes/}.
+     */
+    public static final Set<String> HIDDEN_IN_NIGHTMARE = hidden(
+            "stoked_crucible",
+            "0000_gold_ingot 0001_gold_nugget 0002_gold_nugget 0003_gold_nugget 0004_gold_nugget " +
+            "0005_gold_nugget 0006_gold_nugget 0007_gold_nugget 0008_gold_nugget 0009_gold_nugget " +
+            "0014_gold_nugget 0015_gold_nugget 0016_gold_nugget 0017_gold_nugget 0018_gold_nugget " +
+            "0019_gold_nugget 0020_gold_ingot 0024_iron_nugget 0039_iron_nugget 0040_iron_nugget " +
+            "0041_iron_nugget 0042_iron_nugget 0073_iron_nugget 0111_emerald_pile 0112_diamond_pile " +
+            "0113_glass",
+            "cauldron",
+            "0094_blood_wood_sapling 0095_loose_dirt 0111_hearty_stew",
+            "soulforge",
+            "0059_canvas 0061_mail 0062_mail",
+            "piston_packing",
+            "0038_creeper_oyster_block 0039_spider_eye_block",
+            "crafting/shaped",
+            "0090_hamper 0109_wool_helmet 0110_wool_chest 0111_wool_leggings 0112_wool_leggings 0185_barrel " +
+            "0193_loom 0198_sail 0211_dynamite 0253_bookshelf 0254_chest 0260_tnt 0297_map 0302_golden_carrot",
+            "crafting/shapeless",
+            "0007_creeper_oysters 0008_creeper_oysters 0010_spider_eye 0011_spider_eye 0017_bow_drill " +
+            "0123_fishing_rod 0189_tasty_sandwich 0190_tasty_sandwich 0191_tasty_sandwich 0281_gunpowder " +
+            "0288_sinew_extracting_beef 0289_sinew_extracting_wolf 0290_book");
+
+    /** Pairs of a folder and its space-separated recipe names. Three single recipes are added as well. */
+    private static Set<String> hidden(String... folders) {
+        Set<String> out = new HashSet<>();
+        // BTW: one iron nugget and one flint. Nightmare: nightmare_flint_and_steel (2 flint, 3 nuggets).
+        out.add("btcf:crafting/shapeless/0282_flint_and_steel");
+        // Nightmare: nightmare_ender_chest (needs a Blood Chest), nightmare_golden_apple (8 nuggets; vanilla's 8 ingots make the enchanted one).
+        out.add("minecraft:ender_chest");
+        out.add("minecraft:golden_apple");
+        for (int i = 0; i < folders.length; i += 2) {
+            for (String name : folders[i + 1].split(" ")) {
+                out.add("btcf:" + folders[i] + "/" + name);
+            }
+        }
+        return Set.copyOf(out);
+    }
 
     private NightmareRecipeRules() {}
 

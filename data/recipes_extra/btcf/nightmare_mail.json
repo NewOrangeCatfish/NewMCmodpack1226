@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SNS",
+  "NIN",
+  "SNS"
+ ],
+ "key": {
+  "S": {
+   "tag": "btcf:strings"
+  },
+  "N": {
+   "tag": "forge:nuggets/iron"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "btcf:mail",
+  "count": 6
+ }
+}

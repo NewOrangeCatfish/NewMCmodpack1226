@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "btcf:creeper_oyster_block"
+  }
+ ],
+ "result": {
+  "item": "btcf:creeper_oysters",
+  "count": 9
+ }
+}

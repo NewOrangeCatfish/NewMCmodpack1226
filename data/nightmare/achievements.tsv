@@ -122,3 +122,11 @@ BEACON_ALL	beaconAll	Full Spectrum	Construct a tier 4 Beacon of every type	MiscP
 RIFLE_RPG	rifleRpg	Absolute Cinema	Solve your problems the right way	ItemEvent	TAB_END_GAME	KILL_BLOODWITHER,NIGHTMARE_MERCHANT_LEVEL_5	
 SINNER	sinner	Highway To Hell	Commit all 7 Deadly Sins	MiscPlayerEvent	TAB_END_GAME		secret special
 SURVIVE_HELL	surviveHell	Day of Reckoning	Survive Hell and earn a Hell Gem	TimeItemEvent	TAB_EXTRAS		
+# The Underworld's (uw-dev of Nightmare Mode, MIT). Its Underforge, titanium and tungsten ones are left out: nothing can make those. Verdant Heart and Mycelial Core hang under entering instead.
+BUILD_PORTAL_CORE	buildPortalCore	Break the Veil	Build a Portal Core after defeating the Wither	ItemEvent	TAB_AUTOMATION	KILLED_WITHER	
+ENTER_UNDERWORLD	enterUnderworld	Into the Underworld	Cross a persistent rift into the Underworld	MiscPlayerEvent	TAB_AUTOMATION	BUILD_PORTAL_CORE	
+MAKE_SOUL_LIGHT	makeSoulLight	A Light With Memory	Create a Soul Torch or Soul Lantern	ItemEvent	TAB_AUTOMATION	ENTER_UNDERWORLD	
+VERDANT_HEART	verdantHeart	Rooted Mind	Consume a Verdant Heart cultivated from Lucid Blooms	EatenEvent	TAB_AUTOMATION	ENTER_UNDERWORLD	
+BOTTOM_OUT_SANITY	bottomOutSanity	Nothing Left to Lose	Reach zero sanity in the Underworld and survive the moment	MiscPlayerEvent	TAB_AUTOMATION	ENTER_UNDERWORLD	secret
+FIND_MYCELIAL_CORE	findMycelialCore	Heart of the Colony	Claim a Mycelial Core from a Big Mushroom dungeon	ItemEvent	TAB_AUTOMATION	ENTER_UNDERWORLD	special
+MYCELIAL_HEART	mycelialHeart	Second Nature	Consume a Mycelial Heart	EatenEvent	TAB_AUTOMATION	VERDANT_HEART, FIND_MYCELIAL_CORE	

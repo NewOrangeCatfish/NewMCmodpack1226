@@ -47,6 +47,20 @@ public final class HardmodeCountdown {
         w.hardmodeWarned = graceDays;
         w.setDirty();
         announce(server, HardmodeRules.warning(graceDays));
+        frighten(server);
+    }
+
+    /** Nightmare Mode: the first lit portal fills everyone above ground with fear (BlockPortalMixin, MIT). */
+    private static void frighten(MinecraftServer server) {
+        if (!io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()) {
+            return;
+        }
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (p.level().dimension() != net.minecraft.world.level.Level.NETHER) {
+                io.github.neworangecatfish.btcf.net.BtcfNetwork.sendCue(p, io.github.neworangecatfish.btcf.net.BtcfNetwork.ClientCue.FEAR_FLOOR,
+                        io.github.neworangecatfish.btcf.core.nightmare.FearRules.PORTAL, 0);
+            }
+        }
     }
 
     /** Days left for the HUD (0 when the hardmode is on or no portal was lit). */

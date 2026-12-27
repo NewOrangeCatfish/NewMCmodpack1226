@@ -620,69 +620,97 @@
    14,
    -3
   ],
+  "btcf_nightmare:automation/bottom_out_sanity": [
+   14,
+   0
+  ],
+  "btcf_nightmare:automation/build_portal_core": [
+   11,
+   -1
+  ],
   "btcf_nightmare:automation/craft_asphalt": [
    1,
    0
   ],
   "btcf_nightmare:automation/craft_corpse_eye": [
+   13,
+   -1
+  ],
+  "btcf_nightmare:automation/craft_steel_ingot": [
    11,
    -2
   ],
-  "btcf_nightmare:automation/craft_steel_ingot": [
-   12,
-   -1
-  ],
   "btcf_nightmare:automation/craft_steel_locker": [
-   13,
-   -1
+   12,
+   -2
   ],
   "btcf_nightmare:automation/dung_apple": [
    6,
    5
   ],
+  "btcf_nightmare:automation/enter_underworld": [
+   12,
+   0
+  ],
+  "btcf_nightmare:automation/find_mycelial_core": [
+   13,
+   1
+  ],
   "btcf_nightmare:automation/lust": [
    -3,
    -4
   ],
+  "btcf_nightmare:automation/make_soul_light": [
+   15,
+   0
+  ],
   "btcf_nightmare:automation/mine_steel": [
-   11,
-   -1
+   10,
+   -2
+  ],
+  "btcf_nightmare:automation/mycelial_heart": [
+   15,
+   1
   ],
   "btcf_nightmare:automation/steel_axe": [
-   15,
-   -1
+   14,
+   -2
   ],
   "btcf_nightmare:automation/steel_battleaxe": [
    16,
-   -1
+   -2
   ],
   "btcf_nightmare:automation/steel_hoe": [
-   14,
-   0
+   13,
+   -3
   ],
   "btcf_nightmare:automation/steel_mattock": [
-   15,
+   17,
    -2
   ],
   "btcf_nightmare:automation/steel_pickaxe": [
-   13,
-   1
+   12,
+   -4
   ],
   "btcf_nightmare:automation/steel_shovel": [
-   14,
+   15,
    -2
   ],
   "btcf_nightmare:automation/steel_sword": [
-   13,
+   14,
    -3
+  ],
+  "btcf_nightmare:automation/verdant_heart": [
+   14,
+   1
   ],
   "btcf_nightmare:automation/villager_vessel": [
    7,
    2
   ],
   "btcf_nightmare:automation/wither_bloodmoon": [
-   10,
-   -2
+   12,
+   -1
   ],
   "btcf_nightmare:automation/wrath": [
    -3,
@@ -693,48 +721,48 @@
    0
   ],
   "btcf_nightmare:end_game/beacon_diamond": [
-   12,
-   0
+   11,
+   1
   ],
   "btcf_nightmare:end_game/beacon_dung": [
    11,
-   1
-  ],
-  "btcf_nightmare:end_game/beacon_emerald": [
-   12,
-   -2
-  ],
-  "btcf_nightmare:end_game/beacon_ender_block": [
-   11,
    -3
   ],
-  "btcf_nightmare:end_game/beacon_glass": [
+  "btcf_nightmare:end_game/beacon_emerald": [
    14,
    -1
   ],
-  "btcf_nightmare:end_game/beacon_glowstone": [
+  "btcf_nightmare:end_game/beacon_ender_block": [
    13,
    0
   ],
-  "btcf_nightmare:end_game/beacon_gold": [
+  "btcf_nightmare:end_game/beacon_glass": [
    9,
    0
   ],
-  "btcf_nightmare:end_game/beacon_hellfire": [
+  "btcf_nightmare:end_game/beacon_glowstone": [
    12,
    1
   ],
-  "btcf_nightmare:end_game/beacon_iron": [
+  "btcf_nightmare:end_game/beacon_gold": [
    10,
    1
   ],
-  "btcf_nightmare:end_game/beacon_lapis": [
+  "btcf_nightmare:end_game/beacon_hellfire": [
    11,
    2
   ],
-  "btcf_nightmare:end_game/beacon_spider": [
+  "btcf_nightmare:end_game/beacon_iron": [
    13,
    -2
+  ],
+  "btcf_nightmare:end_game/beacon_lapis": [
+   9,
+   -2
+  ],
+  "btcf_nightmare:end_game/beacon_spider": [
+   12,
+   -3
   ],
   "btcf_nightmare:end_game/eclipse_bow": [
    5,
@@ -1181,88 +1209,88 @@
    1
   ],
   "btcf_techtree:mekanism/alloy_infused": [
-   9,
-   -3
+   13,
+   -4
   ],
   "btcf_techtree:mekanism/atomic_disassembler": [
-   13,
-   -5
-  ],
-  "btcf_techtree:mekanism/basic_energy_cube": [
-   10,
-   -4
-  ],
-  "btcf_techtree:mekanism/condensed_dragon_bone": [
-   7,
-   -2
-  ],
-  "btcf_techtree:mekanism/crusher": [
-   11,
-   -4
-  ],
-  "btcf_techtree:mekanism/digital_miner": [
-   15,
-   -5
-  ],
-  "btcf_techtree:mekanism/element_blade": [
-   6,
-   -2
-  ],
-  "btcf_techtree:mekanism/elite_tier_installer": [
-   12,
-   -5
-  ],
-  "btcf_techtree:mekanism/energy_core_blueprint": [
-   9,
-   -2
-  ],
-  "btcf_techtree:mekanism/enrichment_chamber": [
-   10,
-   -5
-  ],
-  "btcf_techtree:mekanism/jetpack": [
-   12,
-   -4
-  ],
-  "btcf_techtree:mekanism/mekasuit_helmet": [
-   15,
-   -4
-  ],
-  "btcf_techtree:mekanism/metallurgic_infuser": [
-   8,
-   -2
-  ],
-  "btcf_techtree:mekanism/osmium_ingot": [
-   10,
+   19,
    -3
   ],
-  "btcf_techtree:mekanism/purification_chamber": [
-   11,
-   -5
-  ],
-  "btcf_techtree:mekanism/qio_dashboard": [
+  "btcf_techtree:mekanism/basic_energy_cube": [
    16,
    -4
   ],
+  "btcf_techtree:mekanism/condensed_dragon_bone": [
+   12,
+   -5
+  ],
+  "btcf_techtree:mekanism/crusher": [
+   17,
+   -4
+  ],
+  "btcf_techtree:mekanism/digital_miner": [
+   21,
+   -3
+  ],
+  "btcf_techtree:mekanism/element_blade": [
+   13,
+   -5
+  ],
+  "btcf_techtree:mekanism/elite_tier_installer": [
+   18,
+   -3
+  ],
+  "btcf_techtree:mekanism/energy_core_blueprint": [
+   10,
+   -3
+  ],
+  "btcf_techtree:mekanism/enrichment_chamber": [
+   16,
+   -3
+  ],
+  "btcf_techtree:mekanism/jetpack": [
+   16,
+   -5
+  ],
+  "btcf_techtree:mekanism/mekasuit_helmet": [
+   21,
+   -2
+  ],
+  "btcf_techtree:mekanism/metallurgic_infuser": [
+   11,
+   -4
+  ],
+  "btcf_techtree:mekanism/osmium_ingot": [
+   8,
+   0
+  ],
+  "btcf_techtree:mekanism/purification_chamber": [
+   17,
+   -3
+  ],
+  "btcf_techtree:mekanism/qio_dashboard": [
+   22,
+   -2
+  ],
   "btcf_techtree:mekanism/steel_casing": [
-   9,
+   15,
    -4
   ],
   "btcf_techtree:mekanism/steel_ingot": [
-   8,
-   -3
+   14,
+   -4
   ],
   "btcf_techtree:mekanism/storm_capacitor": [
-   8,
+   18,
    -4
   ],
   "btcf_techtree:mekanism/teleporter": [
-   14,
-   -5
+   20,
+   -3
   ],
   "btcf_techtree:mekanism/ultimate_control_circuit": [
-   14,
-   -4
+   20,
+   -2
   ],
   "btcf_techtree:tconstruct/cobalt_ingot": [
    13,

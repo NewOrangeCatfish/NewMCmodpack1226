@@ -6,8 +6,10 @@ import io.github.neworangecatfish.btcf.core.hunger.HungerModel;
 import io.github.neworangecatfish.btcf.core.nightmare.NightmareFoodRules;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
 import io.github.neworangecatfish.btcf.food.FoodRules;
+import io.github.neworangecatfish.btcf.net.BtcfNetwork;
 import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -24,6 +26,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 public class BtcfFoodData extends FoodData {
     private final BtcfPlayerData data;
     private int lastFoodLevel = 20;
+    /** Effort since the last cue to the client, whose hunger bar twitches for it. */
+    private boolean effort;
+    private int cueWait;
 
     public BtcfFoodData(BtcfPlayerData data) {
         this.data = data;
@@ -59,6 +64,13 @@ public class BtcfFoodData extends FoodData {
         lastFoodLevel = data.hunger.vanillaFoodLevel();
         if (player.level().isClientSide) {
             return;
+        }
+        if (cueWait > 0) {
+            cueWait--;
+        } else if (effort && player instanceof ServerPlayer sp) {
+            effort = false;
+            cueWait = 4;
+            BtcfNetwork.sendCue(sp, BtcfNetwork.ClientCue.EFFORT, 0, 0);
         }
         DifficultyMode mode = DifficultyData.current(player.level().getServer());
         boolean peaceful = player.level().getDifficulty() == Difficulty.PEACEFUL;
@@ -111,6 +123,7 @@ public class BtcfFoodData extends FoodData {
 
     @Override
     public void addExhaustion(float amount) {
+        effort = true;
         data.hunger.addExhaustion(amount);
     }
 

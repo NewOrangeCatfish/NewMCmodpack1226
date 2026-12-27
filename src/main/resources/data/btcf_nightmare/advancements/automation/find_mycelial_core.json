@@ -1,0 +1,36 @@
+{
+  "parent": "btcf_nightmare:automation/enter_underworld",
+  "display": {
+    "icon": {
+      "item": "btcf:nm_mycelial_core"
+    },
+    "title": {
+      "translate": "advancements.btcf_nightmare.automation.find_mycelial_core.title"
+    },
+    "description": {
+      "translate": "advancements.btcf_nightmare.automation.find_mycelial_core.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "btcf:item_obtained",
+      "conditions": {
+        "items": [
+          "btcf:nm_mycelial_core"
+        ],
+        "requires": [
+          "btcf_nightmare:automation/enter_underworld"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ]
+}
