@@ -28,6 +28,9 @@ println "Java: ${providers.systemProperty('java.version').get()}, " +
 def realMods = ((project.findProperty('realMods') ?: '') as String).split(',').collect { it.trim().toLowerCase() }.findAll { it }.toSet()
 if (project.hasProperty('withIaf')) realMods.add('iaf')
 if (realMods.contains('all')) realMods.addAll(['tinkers', 'create', 'mekanism', 'iaf'])
+// `-PwithOat` adds our optimization mod (oat/, built first with `./gradlew -p oat build`) to the dev runs, so that every btcf
+// GameTest also shows that OAT changes no behaviour. See oat/README.md.
+def withOat = project.hasProperty('withOat')
 
 minecraft {
     // Declare which mappings to use
@@ -49,7 +52,7 @@ minecraft {
             args "-mixin.config=${mod_id}.mixins.json", "-mixin.config=${mod_id}.create.mixins.json"
 
             // With a real mod on the runtime classpath (-PrealMods, see below): their mixin refmaps name SRG methods; tell Mixin to remap them to the dev names.
-            if (realMods.size() > 0 && project.hasProperty('srgMcp')) {
+            if ((realMods.size() > 0 || withOat) && project.hasProperty('srgMcp')) {
                 systemProperty 'mixin.env.remapRefMap', 'true'
                 systemProperty 'mixin.env.refMapRemappingFile', project.property('srgMcp')
             }
@@ -101,6 +104,7 @@ repositories {
 // in build/createlibs (extractCreateLibs) and are fed to the renamer through this flat directory.
 repositories {
     flatDir { name = 'createLibsFlat'; dirs layout.buildDirectory.dir('createlibs') }
+    flatDir { name = 'oatFlat'; dirs layout.buildDirectory.dir('oatdev') }
 }
 
 configurations {
@@ -193,6 +197,13 @@ dependencies {
             runtimeOnly renamer.dependency(it)
         }
         tasks.matching { it.name.startsWith('_rename_dep_') }.configureEach { dependsOn tasks.named('extractCreateLibs') }
+    }
+    // OAT's built jar uses SRG names like any mod's, so it goes through the renamer too. tools/run_gametests.sh copies it to
+    // build/oatdev first: the renamer needs the file when Gradle configures, and it writes next to its input.
+    if (withOat) {
+        def oatProperties = new Properties()
+        file('oat/gradle.properties').withInputStream { oatProperties.load(it) }
+        runtimeOnly renamer.dependency("oatlocal:oat:${oatProperties.mod_version}")
     }
     // Mixin annotation processor: writes btcf.refmap.json (Mojang names to SRG names) so method-target mixins work in the built jar
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
