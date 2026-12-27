@@ -96,7 +96,8 @@
     "PlayerStatusMixin",
     "NetherBedMixin",
     "NetherSleepMixin",
-    "BlendedNoiseCancerMixin"
+    "BlendedNoiseCancerMixin",
+    "RespawnWaitMixin"
   ],
   "client": [
     "VillagerProfessionLayerMixin",

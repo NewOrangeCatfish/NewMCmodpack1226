@@ -22,10 +22,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
@@ -38,6 +40,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -63,7 +66,15 @@ public final class HardcoreSpawn {
         if (io.github.neworangecatfish.btcf.endgame.beacon.BeaconEvents.hasWorkingBeacon(p)) {
             return;   // a bound spawn anchor decides (its own handler moves the player)
         }
-        assign(p, p.serverLevel().getSeaLevel(), new Random());
+        assign(p, lowestSpawn(p.serverLevel()), new Random());
+    }
+
+    /**
+     * A hardcore spawn lands at sea level or higher: the sea level of this world's generator. {@code Level.getSeaLevel()}
+     * says 63 in every world, and no ground in a superflat world is that high, so every respawn there went to the world spawn.
+     */
+    private static int lowestSpawn(ServerLevel level) {
+        return level.getChunkSource().getGenerator().getSeaLevel();
     }
 
     @SubscribeEvent
@@ -80,7 +91,7 @@ public final class HardcoreSpawn {
             return;
         }
         if (BtcfConfig.initialSpawnIsHardcore()) {
-            assign(p, p.serverLevel().getSeaLevel(), new Random());
+            assign(p, lowestSpawn(p.serverLevel()), new Random());
         }
         BlockPos dry = outOfPowderSnow(p.serverLevel(), p.blockPosition());
         if (dry != null) {
@@ -247,12 +258,89 @@ public final class HardcoreSpawn {
             BlockPos column = ring.get();
             if (!isBlacklisted(roughBiome(level, column)) && !tooCloseToPrevious(d, level, column)) {
                 columns.add(column);
-                ChunkPos chunk = new ChunkPos(column);
-                // radius 1: the chunk and its neighbours, which the player touches right away
-                level.getChunkSource().addRegionTicket(NEXT_SPAWN, chunk, 1, chunk);
+                prepare(level, column);
             }
         }
         PLANNED.put(p.getUUID(), columns);
+    }
+
+    private static void prepare(ServerLevel level, BlockPos column) {
+        ChunkPos chunk = new ChunkPos(column);
+        // radius 1: the chunk and its neighbours, which the player touches right away
+        level.getChunkSource().addRegionTicket(NEXT_SPAWN, chunk, 1, chunk);
+    }
+
+    /** How long a respawn waits for the chunks of its new place before it goes ahead anyway: 20 seconds. */
+    public static final int MAX_RESPAWN_WAIT_TICKS = 20 * 20;
+    /** Players who pressed Respawn while the chunks were still being made, and the tick they pressed it. */
+    private static final Map<UUID, Waiting> WAITING = new HashMap<>();
+
+    private record Waiting(ServerGamePacketListenerImpl connection, int since) {}
+
+    /**
+     * Called when a dead player asks to respawn (RespawnWaitMixin). True holds the respawn back: the player stays on the
+     * death screen and the server keeps ticking until one of the drawn places is made, and {@link #onServerTick} respawns
+     * them then. Without this a quick click froze the game while the chunks were made.
+     */
+    public static boolean holdRespawn(ServerGamePacketListenerImpl connection) {
+        ServerPlayer p = connection.player;
+        MinecraftServer server = p.getServer();
+        if (server == null) {
+            return false;
+        }
+        Waiting w = WAITING.get(p.getUUID());
+        if (w != null && server.getTickCount() - w.since() >= MAX_RESPAWN_WAIT_TICKS || nextPlaceReady(server, p)) {
+            WAITING.remove(p.getUUID());
+            return false;
+        }
+        WAITING.putIfAbsent(p.getUUID(), new Waiting(connection, server.getTickCount()));
+        return true;
+    }
+
+    @SubscribeEvent
+    public static void onServerTick(TickEvent.ServerTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || WAITING.isEmpty()) {
+            return;
+        }
+        for (Waiting w : List.copyOf(WAITING.values())) {
+            ServerPlayer p = w.connection().player;
+            if (e.getServer().getPlayerList().getPlayer(p.getUUID()) != p || p.getHealth() > 0) {
+                WAITING.remove(p.getUUID());   // left the game, or is alive again by other means
+            } else {
+                // the same request again; holdRespawn lets it through once a place is ready or the wait is over
+                w.connection().handleClientCommand(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.PERFORM_RESPAWN));
+            }
+        }
+    }
+
+    /**
+     * True when the respawn can choose its place without making a chunk: one of the columns drawn at death is made and
+     * fit to stand on (it is moved to the front, so the respawn takes it), or nothing is left to wait for.
+     */
+    private static boolean nextPlaceReady(MinecraftServer server, ServerPlayer p) {
+        Deque<BlockPos> columns = PLANNED.get(p.getUUID());
+        BtcfPlayerData d = BtcfPlayerData.get(p);
+        ServerLevel level = server.overworld();
+        if (columns == null || columns.isEmpty() || d == null || p.getRespawnPosition() != null
+                || togetherAnchor(server, p, level, server.overworld().getGameTime(), WorldProgressData.get(server),
+                        DifficultyData.current(server)) != null) {
+            return true;
+        }
+        boolean stillMaking = false;
+        for (BlockPos column : columns) {
+            if (level.getChunkSource().getChunkNow(column.getX() >> 4, column.getZ() >> 4) == null) {
+                prepare(level, column);   // the ticket lasts a minute; a player who sat longer needs it again
+                stillMaking = true;
+                continue;
+            }
+            BlockPos pos = surface(level, column.getX(), column.getZ(), lowestSpawn(level));
+            if (pos != null && !isBlacklisted(level, pos)) {
+                columns.remove(column);
+                columns.addFirst(column);
+                return true;
+            }
+        }
+        return !stillMaking;
     }
 
     /** The columns drawn at this player's death that no respawn has used yet. */
@@ -264,6 +352,7 @@ public final class HardcoreSpawn {
     /** Forgets the columns drawn ahead (the server stopped). */
     public static void clearPlanned() {
         PLANNED.clear();
+        WAITING.clear();
     }
 
     /** True when the player has an earlier spawn in this dimension and {@code pos} is within {@link #MIN_DISTANCE_FROM_PREVIOUS} of it. */
@@ -344,6 +433,9 @@ public final class HardcoreSpawn {
 
     private static void move(ServerPlayer p, ServerLevel level, double x, double y, double z) {
         p.teleportTo(level, x, y, z, p.getYRot(), p.getXRot());
+        // during a respawn the connection still holds the old body, and a teleport in the same world moves only that one:
+        // the new one would stand at the world spawn until the client confirms
+        p.moveTo(x, y, z, p.getYRot(), p.getXRot());
     }
 
     /** First free block above a non-fluid surface at x, z (loads the chunk), or null if unusable. */
