@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.underworld;
 
+import io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.net.BtcfNetwork;
 import net.minecraft.core.BlockPos;
@@ -177,6 +178,12 @@ public final class UnderworldSanity {
             }
             set(player, get(player) - rate[0]);
             double share = share(player);
+            if (player.tickCount % 10 == 0) {
+                BtcfAdvancementApi.fire(player, "nm_enter_underworld");
+                if (share <= 0.0) {
+                    BtcfAdvancementApi.fire(player, "nm_bottom_out_sanity");
+                }
+            }
             if (share <= 0.0 && player.tickCount % 20 == 0 || share < DANGER && player.tickCount % 40 == 0) {
                 player.hurt(new DamageSource(player.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
                         .getHolderOrThrow(INSANITY)), 1.0F);
