@@ -1,11 +1,13 @@
-package io.github.neworangecatfish.btcf.gametest;
+package io.github.neworangecatfish.btcf.create;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 import java.util.function.Predicate;
 
-import com.simibubi.create.foundation.item.ItemHelper;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,16 +38,15 @@ import net.minecraftforge.registries.ForgeRegistries;
  */
 @GameTestHolder(BtcfInfo.MOD_ID)
 @PrefixGameTestTemplate(false)
-public class RealVaultSearchGameTests {
+public class VaultSearchGameTests {
     private static final String ROOM = "machine_room";
 
     @GameTest(template = ROOM, timeoutTicks = 100, batch = "vaultsearch")
     public static void createStorageSearchTakesTheSameItems(GameTestHelper h) {
-        if (!RealModTestSupport.create()) {
+        if (!ModList.get().isLoaded("create")) {
             h.succeed();
             return;
         }
-        MachineTestSupport.floor(h);
         // Three vault blocks in a row join into one; a barrel; and two chest halves that make a double chest.
         BlockState vault = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("create", "item_vault")).defaultBlockState()
                 .setValue(BlockStateProperties.HORIZONTAL_AXIS, Direction.Axis.X);
@@ -57,23 +58,58 @@ public class RealVaultSearchGameTests {
         h.setBlock(new BlockPos(4, 2, 5), chest.setValue(ChestBlock.TYPE, ChestType.LEFT));
         h.setBlock(new BlockPos(5, 2, 5), chest.setValue(ChestBlock.TYPE, ChestType.RIGHT));
         h.startSequence().thenIdle(10).thenExecute(() -> {
+            Method search = createSearch();
             if (ModList.get().isLoaded("oat")) {
-                boolean patched = java.util.Arrays.stream(ItemHelper.class.getDeclaredMethods())
-                        .anyMatch(m -> m.getName().endsWith("oat$lookBeforeCopying"));
-                h.assertTrue(patched, "OAT is loaded but its create.vaultsearch shortcut is not in Create's search");
+                h.assertTrue(Arrays.stream(search.getDeclaringClass().getDeclaredMethods())
+                        .anyMatch(m -> m.getName().endsWith("oat$lookBeforeCopying")),
+                        "OAT is loaded but its create.vaultsearch shortcut is not in Create's search");
+                // and it must apply to all three kinds of storage below, or the comparison shows nothing about it
+                for (BlockPos at : List.of(new BlockPos(2, 2, 2), new BlockPos(2, 2, 4), new BlockPos(4, 2, 5))) {
+                    h.assertTrue(shortcutApplies(handler(h, at)), "the shortcut does not apply to the storage at " + at);
+                }
             }
-            compare(h, "vault", handler(h, new BlockPos(2, 2, 2)), 60, 1);
-            compare(h, "barrel", handler(h, new BlockPos(2, 2, 4)), 27, 2);
-            compare(h, "double chest", handler(h, new BlockPos(4, 2, 5)), 54, 3);
+            compare(h, search, "vault", handler(h, new BlockPos(2, 2, 2)), 60, 1);
+            compare(h, search, "barrel", handler(h, new BlockPos(2, 2, 4)), 27, 2);
+            compare(h, search, "double chest", handler(h, new BlockPos(4, 2, 5)), 54, 3);
         }).thenSucceed();
+    }
+
+    private static boolean shortcutApplies(IItemHandler storage) {
+        try {
+            return (boolean) Class.forName("io.github.neworangecatfish.oat.create.PeekableStorage")
+                    .getMethod("is", IItemHandler.class).invoke(null, storage);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     private static IItemHandler handler(GameTestHelper h, BlockPos at) {
         return h.getBlockEntity(at).getCapability(ForgeCapabilities.ITEM_HANDLER).orElseThrow(IllegalStateException::new);
     }
 
+    /** Create's {@code ItemHelper.extract(storage, filter, mode, amount, simulate)}, by name so that this class loads without Create. */
+    private static Method createSearch() {
+        try {
+            Class<?> helper = Class.forName("com.simibubi.create.foundation.item.ItemHelper");
+            return Arrays.stream(helper.getMethods())
+                    .filter(m -> m.getName().equals("extract") && m.getParameterCount() == 5 && m.getParameterTypes()[2].isEnum())
+                    .findFirst().orElseThrow(() -> new IllegalStateException("Create has no such search"));
+        } catch (ClassNotFoundException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    private static ItemStack search(Method search, IItemHandler storage, Predicate<ItemStack> filter, Object mode, int amount,
+            boolean simulate) {
+        try {
+            return (ItemStack) search.invoke(null, storage, filter, mode, amount, simulate);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     /** Random contents, filters, amounts and modes: the same answer and the same contents afterwards, every time. */
-    private static void compare(GameTestHelper h, String what, IItemHandler real, int slots, long seed) {
+    private static void compare(GameTestHelper h, Method search, String what, IItemHandler real, int slots, long seed) {
         h.assertTrue(real.getSlots() == slots, what + " has " + real.getSlots() + " slots, not " + slots);
         Random random = new Random(seed);
         ItemStackHandler mirror = new ItemStackHandler(slots);
@@ -90,12 +126,12 @@ public class RealVaultSearchGameTests {
                 }
             }
             Predicate<ItemStack> filter = filters.get(random.nextInt(filters.size()));
-            ItemHelper.ExtractionCountMode mode = random.nextBoolean() ? ItemHelper.ExtractionCountMode.UPTO
-                    : ItemHelper.ExtractionCountMode.EXACTLY;
+            Object[] modes = search.getParameterTypes()[2].getEnumConstants(); // exactly this many, or up to this many
+            Object mode = modes[random.nextInt(modes.length)];
             int amount = 1 + random.nextInt(130);
             boolean simulate = random.nextInt(4) == 0;
-            ItemStack got = ItemHelper.extract(real, filter, mode, amount, simulate);
-            ItemStack expected = ItemHelper.extract(mirror, filter, mode, amount, simulate);
+            ItemStack got = search(search, real, filter, mode, amount, simulate);
+            ItemStack expected = search(search, mirror, filter, mode, amount, simulate);
             h.assertTrue(ItemStack.matches(got, expected), what + ", round " + round + ": took " + got + " " + got.getTag()
                     + ", expected " + expected + " " + expected.getTag());
             List<String> different = new ArrayList<>();
