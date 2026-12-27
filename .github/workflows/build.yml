@@ -63,16 +63,25 @@ jobs:
       - name: Run GameTests headless (fails on 0 tests)
         run: tools/run_gametests.sh
 
+      - name: Build and test OAT, the optimization mod in oat/ (fails on 0 tests)
+        id: oat
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: oat/tools/test.sh
+
       # GameTests only start a server, so client-only code (mixins, screens) can crash at startup and still pass.
       # This puts the built jar in a production Forge client on a virtual display and waits for the title screen.
       # No account and no EULA. It runs even when the GameTests failed, so one run reports both.
-      - name: Start the game client with the built jar, up to the title screen
+      - name: Start the game client with the built jars, up to the title screen
         id: boot
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         timeout-minutes: 10
         run: |
           sudo apt-get install -y xvfb libgl1-mesa-dri
-          python3 -I tools/client_shots/boot_check.py
+          mkdir -p build/boot-extra
+          if ls oat/build/libs/oat-*.jar >/dev/null 2>&1; then
+            find oat/build/libs -name 'oat-*.jar' ! -name '*-unobfuscated.jar' -exec cp {} build/boot-extra/ \;
+          fi
+          python3 -I tools/client_shots/boot_check.py --extra-mods build/boot-extra
 
       - name: Upload the client log
         if: ${{ !cancelled() && steps.boot.outcome == 'failure' }}
@@ -92,6 +101,16 @@ jobs:
             build/test-results
             build/gametest.log
           if-no-files-found: warn
+
+      - name: Upload the OAT jar
+        if: ${{ !cancelled() && steps.oat.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: oat-jar
+          path: |
+            oat/build/libs/*.jar
+            !oat/build/libs/*-unobfuscated.jar
+          if-no-files-found: error
 
       - name: Upload jar
         uses: actions/upload-artifact@v4

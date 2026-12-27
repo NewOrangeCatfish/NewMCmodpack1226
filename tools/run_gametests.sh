@@ -11,7 +11,8 @@
 # A run with REAL_MODS also fails unless the log proves each requested mod was loaded and its GameTests ran with it.
 set -uo pipefail
 mkdir -p build
-if [ -n "${REAL_MODS:-}" ]; then
+# WITH_OAT=1 also loads our optimization mod (build it first: ./gradlew -p oat build), to show that it changes no behaviour.
+if [ -n "${REAL_MODS:-}${WITH_OAT:-}" ]; then
   SRG=$(find "${GRADLE_USER_HOME:-$HOME/.gradle}/caches/minecraftforge" -name srg-mcp.srg 2>/dev/null | head -1)
   if [ -z "$SRG" ]; then
     echo "REAL_MODS: srg-mcp.srg not found yet; running the plain GameTests once first to make ForgeGradle write it"
@@ -19,7 +20,9 @@ if [ -n "${REAL_MODS:-}" ]; then
     SRG=$(find "${GRADLE_USER_HOME:-$HOME/.gradle}/caches/minecraftforge" -name srg-mcp.srg 2>/dev/null | head -1)
   fi
   [ -n "$SRG" ] || { echo "GameTest: FAILED (REAL_MODS needs srg-mcp.srg, not found)"; exit 1; }
-  GRADLE_EXTRA="${GRADLE_EXTRA:-} -PrealMods=${REAL_MODS} -PsrgMcp=${SRG}"
+  GRADLE_EXTRA="${GRADLE_EXTRA:-} -PsrgMcp=${SRG}"
+  [ -z "${REAL_MODS:-}" ] || GRADLE_EXTRA="$GRADLE_EXTRA -PrealMods=${REAL_MODS}"
+  [ -z "${WITH_OAT:-}" ] || GRADLE_EXTRA="$GRADLE_EXTRA -PwithOat"
 fi
 # A world left over from an earlier run changes weather, time and loaded entities and made 3 power tests fail (ran). Start clean.
 rm -rf run/world
@@ -39,6 +42,7 @@ if [ "$N" -lt 1 ]; then echo "GameTest: FAILED (0 tests ran)"; exit 1; fi
 if grep -nE "Parsing error loading (recipe|custom advancement)|Couldn't (parse|load) (data file|loot table|tag|advancement)|Couldn't parse element|Failed to parse recipe" "$LOG" | grep -vE "Parsing error loading recipe iceandfire:delight/"; then
   echo "GameTest: FAILED (data failed to load, see the lines above)"; exit 1
 fi
+if [ -n "${WITH_OAT:-}" ] && ! grep -q "OAT loaded" "$LOG"; then echo "GameTest: FAILED (WITH_OAT was set but OAT did not load)"; exit 1; fi
 # Real-mod runs: the log must say each requested mod really loaded (RealModsGameTests logs "REALMODS RAN WITH <modid>").
 if [ -n "${REAL_MODS:-}" ]; then
   WANT=$(echo "${REAL_MODS}" | tr ',' '\n' | sed 's/^all$/tinkers\ncreate\nmekanism\niaf/')
