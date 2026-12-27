@@ -13,6 +13,9 @@ import io.github.neworangecatfish.oat.base.Samples;
 import io.github.neworangecatfish.oat.meter.ServerMeter;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.GameRules;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -110,6 +113,19 @@ final class ServerRun {
         out.add("gc_ms=" + (now[1] - garbage[1]));
         out.add("heap_mb=" + ServerMeter.heapUsedMb());
         out.add("chunks=" + n.chunks());
+        int mobs = 0;
+        for (Entity e : server.overworld().getAllEntities()) {
+            if (e instanceof Mob) {
+                mobs++;
+            }
+        }
+        out.add("mobs=" + mobs);
+        boolean spawning = server.overworld().getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING);
+        out.add("mob_spawning=" + spawning);
+        // Strangers in a scene that brings its own load would make the numbers about something else.
+        if (!scenario.spawning() && (spawning || mobs > scenario.ownMobs())) {
+            throw new IllegalStateException("mobs spawned into the " + scenario.name() + " scene: " + mobs + " mobs, spawning " + spawning);
+        }
         out.add("entities=" + n.entities());
         out.add("block_entities=" + n.blockEntities());
         out.add(number("title_seconds", titleSeconds));
