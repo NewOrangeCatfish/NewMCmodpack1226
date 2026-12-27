@@ -22,13 +22,16 @@ WITH_OAT=1 REAL_MODS=all tools/run_gametests.sh   # btcf's whole suite with OAT 
 
 ```
 ./gradlew build && ./gradlew -p oat build
-python3 -I oat/tools/bench.py                          # five scenes, full pack, two runs each (about an hour)
+python3 -I oat/tools/bench.py                          # six scenes, full pack, two runs each (over an hour)
 python3 -I oat/tools/bench.py --scenario mobs --runs 3 --variant on --variant off=mobs --label mobs   # on against off, taking turns
-python3 -I oat/tools/bench.py --scenario mobs --runs 1 --jfr && java oat/tools/Hotspots.java build/oat-bench/run/1/mobs.jfr
+python3 -I oat/tools/bench.py --scenario mobs --runs 1 --jfr
+java oat/tools/Hotspots.java build/oat-bench/run/1/run/mobs.jfr build/oat-bench/run/1/run/mobs.txt [names.txt]
 ```
 
 Scenes: `normal` (one player at night in a normal world), `travel` (flying east, new chunks all the time), `mobs` (240 mobs
-in a walled field), `farmobs` (the same mobs in four pens 72 blocks away), `create` (100 copies of a block of Create machines, hoppers and furnaces). Same seed, place and time of
+in a walled field), `farmobs` (the same mobs in four pens 72 blocks away), `create` (100 copies of a block of Create machines, hoppers and furnaces), `factory` (25 copies of a 30 by 30 floor
+of Create machines at work and idle, with harvesters, drills, pipes, arms and btcf's machines on Create shafts; every working
+station is watched and the run fails if one never moves). Same seed, place and time of
 day in every run. The world is not drawn, so frame rate is not measured here: only the meter on a real PC can do that.
 
 | Number | Meaning |
@@ -44,13 +47,13 @@ Cloud machines vary. To compare two setups use `--variant` twice with at least `
 them and prints the difference of the means, marked `apart` when every run of one lies above every run of the other. Run
 nothing else meanwhile, and do not count a change as a gain unless it is marked so. `--resume` carries on after a stop.
 
-`mobs` and `create` bring their own load: mob spawning is held off in them, and a run with strangers or a broken machine
+`mobs`, `create` and `factory` bring their own load: mob spawning is held off in them, and a run with strangers or a broken machine
 fails instead of giving numbers.
 
 ## Adding a fix (part threads read this)
 
 Each part owns its own files, so that threads do not collide. Your part's name is one of `mobs`, `world`, `memory`,
-`drawing`, `hiding`, `startup`.
+`drawing`, `hiding`, `startup`, `create`.
 
 1. Declare the switch in `src/main/resources/oat/switches/<part>.properties`: `name=ids,of,mods,that,already,do,this`.
 2. Mixins go in package `oat.mixin.<part>.<name>` and are listed in `src/main/resources/oat.<part>.mixins.json`
@@ -77,6 +80,7 @@ Rules for every fix:
 | drawing | animate only visible textures, chunk rebuild time limit, frame limit ahead, weather and sky switches, faster item writing and sorting | texture animation, chunk rebuild timing, particles, options, item quad writing, see-through quad order |
 | hiding | skip mobs, chests and machines behind walls (also Create, Mekanism, Tinkers) | where entities and block entities are drawn |
 | startup | faster resource lookup and loading | resource pack loading |
+| create | Create's machines and moving items | Create's block entities and behaviours, block entity ticking |
 
 The meter (`base.meter`) already times `LevelRenderer.setupRender`, `compileChunks`, `renderChunkLayer` and `renderEntity` at
 head and return. Other parts may inject into those too, but must not overwrite them.
