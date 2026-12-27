@@ -42,7 +42,6 @@ public class MekanismMultiblockGameTests {
             h.succeed();
             return;
         }
-        int before = asleep();
         // 5x5x5, a window of structural glass in the front, a valve in the side.
         List<BlockPos> walls = new ArrayList<>();
         List<BlockPos> glass = new ArrayList<>();
@@ -67,20 +66,19 @@ public class MekanismMultiblockGameTests {
                 .thenIdle(100).thenExecute(() -> {
                     expectFormed(h, walls, true, "built");
                     h.assertTrue(fill(h, valve, 8000) == 8000, "the valve did not take the water");
-                    expectAsleep(h, before, walls.size() + glass.size() - 1, "a formed tank");
+                    expectAsleep(h, walls.size() + glass.size() - 1, "a formed tank");
                     h.setBlock(wall, Blocks.AIR);
                 })
                 .thenIdle(20).thenExecute(() -> {
                     expectFormed(h, without(walls, wall), false, "a wall block gone");
                     trace("tank broken", water(h, valve));
-                    expectAsleep(h, before, 0, "a broken tank");
-                    h.assertTrue(asleep() - before <= 0, "blocks of a broken tank are still asleep: " + (asleep() - before));
+                    h.assertTrue(asleep(h) == 0, "blocks of a broken tank are still asleep: " + asleep(h));
                     h.setBlock(wall, block("dynamic_tank"));
                 })
                 .thenIdle(100).thenExecute(() -> {
                     expectFormed(h, walls, true, "repaired");
                     trace("tank repaired", water(h, valve));
-                    expectAsleep(h, before, walls.size() + glass.size() - 1, "a repaired tank");
+                    expectAsleep(h, walls.size() + glass.size() - 1, "a repaired tank");
                     h.setBlock(pane, Blocks.AIR);
                 })
                 .thenIdle(20).thenExecute(() -> {
@@ -90,7 +88,7 @@ public class MekanismMultiblockGameTests {
                 .thenIdle(100).thenExecute(() -> {
                     expectFormed(h, walls, true, "glass put back");
                     trace("glass put back", water(h, valve));
-                    expectAsleep(h, before, walls.size() + glass.size() - 1, "with the glass back");
+                    expectAsleep(h, walls.size() + glass.size() - 1, "with the glass back");
                     // Something inside also breaks the shape, and only the wall beside it is told.
                     h.setBlock(new BlockPos(2, 2, 2), Blocks.STONE);
                 })
@@ -110,7 +108,6 @@ public class MekanismMultiblockGameTests {
             h.succeed();
             return;
         }
-        int before = asleep();
         // 4x4x4 with two cells and two providers inside, a port in the front.
         List<BlockPos> walls = new ArrayList<>();
         BlockPos port = new BlockPos(2, 2, 1);
@@ -149,7 +146,7 @@ public class MekanismMultiblockGameTests {
                     trace("comparator off a wall, charged", signal(h, offWall));
                     trace("comparator off the port, charged", signal(h, offPort));
                     h.assertTrue(charged[0] > 0, "the matrix took no power");
-                    expectAsleep(h, before, walls.size() + 4 - 1, "a formed matrix");
+                    expectAsleep(h, walls.size() + 4 - 1, "a formed matrix");
                     h.setBlock(cell, Blocks.AIR);
                 })
                 .thenIdle(40).thenExecute(() -> {
@@ -159,7 +156,7 @@ public class MekanismMultiblockGameTests {
                 })
                 .thenIdle(100).thenExecute(() -> {
                     expectFormed(h, walls, true, "the cell put back");
-                    expectAsleep(h, before, walls.size() + 4 - 1, "with the cell back");
+                    expectAsleep(h, walls.size() + 4 - 1, "with the cell back");
                     h.setBlock(new BlockPos(1, 4, 4), Blocks.AIR);
                 })
                 .thenIdle(20).thenExecute(() -> {
@@ -230,22 +227,32 @@ public class MekanismMultiblockGameTests {
                 .orElseThrow(() -> new IllegalStateException("the port offers no energy"));
     }
 
-    /** OAT's count of sleeping blocks, or 0 without OAT. */
-    private static int asleep() {
+    /**
+     * How many of the blocks in this test's room OAT has asleep, 0 without OAT. Counted block by block: OAT's own total
+     * also moves when an earlier test's chunks unload, which happens between two looks.
+     */
+    static int asleep(GameTestHelper h) {
         if (!ModList.get().isLoaded("oat")) {
             return 0;
         }
-        try {
-            return (Integer) Class.forName("io.github.neworangecatfish.oat.mekanism.WallSleep").getMethod("asleep").invoke(null);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException("cannot ask OAT how many blocks sleep", e);
+        int count = 0;
+        for (BlockPos at : BlockPos.betweenClosed(0, 0, 0, 8, 8, 8)) {
+            BlockEntity be = h.getBlockEntity(at);
+            if (be != null && be.getClass().getName().startsWith("mekanism.")) {
+                try {
+                    count += be.getClass().getMethod("oat$bed").invoke(be) == null ? 0 : 1;
+                } catch (ReflectiveOperationException e) {
+                    throw new IllegalStateException("cannot ask OAT whether a block sleeps", e);
+                }
+            }
         }
+        return count;
     }
 
-    /** At least this many more blocks asleep than before the test built anything; nothing to check without OAT. */
-    private static void expectAsleep(GameTestHelper h, int before, int atLeast, String what) {
+    /** At least this many blocks of the test asleep; nothing to check without OAT. */
+    private static void expectAsleep(GameTestHelper h, int atLeast, String what) {
         if (ModList.get().isLoaded("oat")) {
-            h.assertTrue(asleep() - before >= atLeast, what + ": only " + (asleep() - before) + " blocks asleep, expected " + atLeast);
+            h.assertTrue(asleep(h) >= atLeast, what + ": only " + asleep(h) + " blocks asleep, expected " + atLeast);
         }
     }
 }

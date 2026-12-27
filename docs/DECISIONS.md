@@ -106,7 +106,7 @@ These replace the day 1 rules in `docs/CODE_PROJECT_SETUP.md` ("never merge", "d
 7. **Hand-dug clay** = 1 clay + 4 dirt piles. **Twins** boss dropped. **Glitch Creeper** never kicks. Speed-ups over BTW listed in `docs/STATE_LOG.md` ("Grind cut and Create balance") are on purpose.
 8. **Not now**: Fabric and server hosting.
 9. **Minecraft EULA** (owner, 2026-12-25): never accepted. A test that needs it is skipped and reported.
-10. **Threads** (owner, 2026-12-25): up to 8 at once. Each writes `docs/threads/<id>.md`; only the docs thread edits `docs/STATE.md`.
+10. **Threads** (owner, 2026-12-25): up to 8 at once. Each writes `docs/threads/<id>.md`; only the docs thread edits `docs/STATE.md`. The number was lowered on 2026-12-27 (Decision 8, item 9).
 11. **Flaky tests** (owner, 2026-12-25) are fixed at the cause, not with reruns.
 12. **Upstream sources** (owner, 2026-12-25): reading the BTW CE, Nightmare Mode and M.E.A. sources is fine.
 13. **Privacy** (owner, 2026-12-25): private notes, names, email addresses and personal details never go in the public repo. The public GitHub name and the credits stay.
@@ -143,3 +143,22 @@ The owner answered the question lists in chat. Where an answer changed later the
 19. Old Mojang files in the git history: the owner chose a cleaned copy in a new public repository, with this one made private before the pack is shown to others. Done 2026-12-25: this repository (`NewMCmodpack1226`) holds `main` and `dev` with the Mojang files left out of the history; the old one is `NewMCmodpack1218-old`, private, kept as a backup and never pushed to.
 
 Open: Create's saw also cuts stone, which BTW's cannot (kept until the owner says otherwise). The XP amount and the blade and stress numbers are first picks. The older defaults not named above (fat indicator, Horde and NITE modes) stay.
+
+## Decision 8: owner answers of 2026-12-26 and 2026-12-27 (speed work, mobs, threads)
+
+Recorded from the owner's chat answers. (read)
+
+**OAT, our own optimization mod**
+1. Make our own optimization mod. Study the others, copy no code, do not test them on the pack. It is a mod of its own, named OAT (Optimizing All Things), with a switch per part.
+2. Picks: no Sodium (risk for Create); only the safe parts of Embeddium (Minecraft's block renderer stays); the ideas of OptiFine, ModernFix, FerriteCore, Lithium and Entity Culling, the last one also for Create and Tinkers blocks.
+3. Mobs far from every player (beyond about 48 blocks) may think more slowly; bosses and hunting mobs always think at full speed.
+4. No catching up on burning time for unloaded chunks: speed over realism.
+5. Spawning happens in a circle of 6 chunks, not 8.
+6. **Mob limit in that circle: the full 100, and 130 during a Blood Moon or a solar eclipse.** A better experience a few percent slower beats a worse one a few percent faster. This replaces the limit that rose with the world stage (100, 110, 120, 130) and the idea of an optional harder mode.
+7. Machines must not work faster; they should only cost less server time.
+
+**Other**
+8. Silverfish split (M.E.A.): our harder rule stays. Any hit a silverfish survives splits it. The diamond pile searches 128 chunks for temples.
+9. **At most 4 threads at once** (2 to 4) for now, and keep working.
+10. Playtest zips: do not ask about one. The owner asks when at the PC, together with the list of things to check. An F3 screenshot belongs on that list.
+
