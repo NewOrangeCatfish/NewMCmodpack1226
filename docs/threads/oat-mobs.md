@@ -48,15 +48,54 @@ Picks made while the owner was asleep:
 - A faster way to find entity sections: its own time was under 1% in this scene.
 - The lock on entity data: removing it trades safety for speed and is not in this part's list.
 
-## Measured
+## Measured (ran)
 
-Numbers to come.
+`mobs` scene (240 penned mobs around the player), full pack, on against off taking turns, 4-core cloud machine, commit
+`a4a6540d`. `off` means `--off mobs`.
 
-## Tested
+| Number (mean of 6 runs each) | On | Off |
+|---|---|---|
+| Tick, average ms | 12.69 | 13.70 |
+| Tick, slowest 5% ms | 16.24 | 17.96 |
+| Tick, slowest 1% ms | 19.25 | 21.32 |
+| New KB per tick | 2050 | 2085 |
 
-To come.
+- About 7% faster on average. The runs overlap, so bench.py does not mark it `apart`. Pairs (on / off): 12.82/12.57,
+  11.54/12.68, 10.87/12.66, 13.54/15.04, 12.39/14.40, 15.00/14.83.
+- The plan's target was 10% on a crowded farm. It was not reached.
+- Profile, one run each: looking for nearby entities 23.5% to 11.3%, "who do I run from" 13.7% to 9.2%, movement and
+  collision 21.7% to 18.5% (shares of each run's own samples).
+
+Far mobs (240 mobs in four pens 72 blocks out), 3 runs each, `mobs.farthink` on against off, the other fixes on:
+
+| Number | On | Off |
+|---|---|---|
+| Tick, average ms | 7.34 | 7.21 |
+| New KB per tick | 1588 | 1672 |
+
+No clear change in time (the runs differ by more than that). About 5% less new memory. So `mobs.farthink` is worth little
+once `mobs.search` is on. It stays on because the owner asked for it.
+
+The far scene is a local change to `bench/Scenario.java` that was not committed: the bench has no far-away scene.
+
+## Tested (ran)
+
+On `dev` at `96215e07` (with the world, memory and hiding parts in) plus this work:
+
+- `./gradlew build`: passed.
+- `oat/tools/test.sh`: JUnit and 19 OAT GameTests passed.
+- `WITH_OAT=1 REAL_MODS=all tools/run_gametests.sh`: all 1282 passed, Tinkers, Create, Mekanism and Ice and Fire verified.
+- The four `--check` tools: passed.
+
+The numbers above are from before the world part was merged. They were not taken again.
 
 ## Not tested
 
 - A real PC, a dedicated server, Canary and Radium.
 - Far mobs in an actual game by a person.
+- Each fix's own share in repeat runs: only the three together, and `mobs.farthink` in the far scene.
+
+## Seen on the way, not changed
+
+- btcf's `EclipseEvents.onTick` took 1.2% of server samples in the first profile, mostly asking each mob for its maximum health.
+- Animals still spend time on Ice and Fire's "something scary?" goal: the search itself and Ice and Fire's own filter.
