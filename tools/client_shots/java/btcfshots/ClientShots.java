@@ -242,7 +242,11 @@ public final class ClientShots {
             case "worlds" -> mc.setScreen(new net.minecraft.client.gui.screens.worldselection.SelectWorldScreen(new TitleScreen()));
             case "open" -> mc.createWorldOpenFlows().loadLevel(new TitleScreen(), arg);
             case "quit" -> mc.stop();
-            default -> System.out.println("SHOTS unknown command " + line);
+            default -> {
+                if (!MultiplayerShots.run(mc, p[0], arg)) {
+                    System.out.println("SHOTS unknown command " + line);
+                }
+            }
         }
         return true;
     }
