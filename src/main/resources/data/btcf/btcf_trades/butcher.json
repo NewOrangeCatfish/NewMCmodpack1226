@@ -1015,5 +1015,195 @@
     "enchantment": "minecraft:sharpness"
    }
   }
- ]
+ ],
+ "nightmare_trades": [
+  {
+   "id": "nm_buy_leash",
+   "level": 1,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "minecraft:lead",
+    "min": 1,
+    "max": 3
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_buy_iron_sword",
+   "level": 2,
+   "weight": 0.3,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "villager_buys",
+   "input": {
+    "item": "minecraft:iron_sword",
+    "min": 1,
+    "max": 1
+   },
+   "output": {
+    "item": "minecraft:emerald",
+    "min": 1,
+    "max": 1
+   }
+  },
+  {
+   "id": "nm_scroll_thorns",
+   "level": 3,
+   "weight": 1.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "minecraft:paper",
+    "min": 1,
+    "max": 1
+   },
+   "input2": {
+    "item": "btcf:nm_blood_orb",
+    "min": 3,
+    "max": 6
+   },
+   "output": {
+    "item": "btcf:arcane_scroll",
+    "min": 1,
+    "max": 1,
+    "enchantment": "minecraft:thorns"
+   }
+  },
+  {
+   "id": "nm_scroll_feather_falling",
+   "level": 4,
+   "weight": 2.0,
+   "mandatory": false,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "minecraft:paper",
+    "min": 1,
+    "max": 1
+   },
+   "input2": {
+    "item": "btcf:nm_blood_orb",
+    "min": 12,
+    "max": 16
+   },
+   "output": {
+    "item": "btcf:arcane_scroll",
+    "min": 1,
+    "max": 1,
+    "enchantment": "minecraft:feather_falling"
+   }
+  }
+ ],
+ "nightmare_removed": [
+  "sell_sharpness_scroll",
+  "buy_leash"
+ ],
+ "nightmare_counts": {
+  "buy_arrows": {
+   "input": [
+    2,
+    3
+   ]
+  },
+  "buy_shears_butcher": {
+   "output": [
+    2,
+    2
+   ]
+  },
+  "buy_bow": {
+   "output": [
+    1,
+    2
+   ]
+  },
+  "buy_cauldron": {
+   "output": [
+    3,
+    4
+   ]
+  },
+  "buy_flour": {
+   "input": [
+    2,
+    3
+   ]
+  },
+  "buy_dung": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_spruce_bark": {
+   "input": [
+    8,
+    12
+   ]
+  },
+  "buy_leather": {
+   "input": [
+    1,
+    2
+   ]
+  },
+  "buy_saw": {
+   "output": [
+    4,
+    6
+   ]
+  },
+  "buy_potatoes": {
+   "input": [
+    2,
+    3
+   ]
+  },
+  "buy_carrots": {
+   "input": [
+    2,
+    2
+   ]
+  },
+  "buy_wolf_chops": {
+   "input": [
+    1,
+    1
+   ]
+  },
+  "buy_mystery_meat": {
+   "input": [
+    1,
+    1
+   ]
+  },
+  "buy_screw": {
+   "input": [
+    1,
+    1
+   ],
+   "output": [
+    3,
+    4
+   ]
+  },
+  "buy_broadhead_arrows": {
+   "input": [
+    1,
+    2
+   ]
+  }
+ }
 }

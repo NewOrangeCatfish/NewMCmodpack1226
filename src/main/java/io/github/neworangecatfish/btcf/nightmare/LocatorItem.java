@@ -73,7 +73,8 @@ public class LocatorItem extends Item {
             level.sendParticles(ParticleTypes.POOF, player.getX(), player.getEyeY(), player.getZ(), 12, 0.2, 0.2, 0.2, 0.02);
         }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDER_EYE_LAUNCH, SoundSource.NEUTRAL, 0.5F, 1.0F);
-        player.getCooldowns().addCooldown(this, COOLDOWN);
+        // Nightmare Mode cuts these waits to a sixth (NMInitializer.miscInit)
+        player.getCooldowns().addCooldown(this, io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() ? COOLDOWN / 6 : COOLDOWN);
         if (player instanceof ServerPlayer sp) {
             BtcfAdvancementApi.fire(sp, event);
         }

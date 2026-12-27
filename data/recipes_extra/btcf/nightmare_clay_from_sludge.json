@@ -1,0 +1,16 @@
+{
+ "type": "btcf:cauldron",
+ "order": 200,
+ "inputs": [
+  {
+   "item": "btcf:nether_sludge",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:clay_ball",
+   "count": 8
+  }
+ ]
+}

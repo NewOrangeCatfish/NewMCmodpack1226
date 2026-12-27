@@ -1,0 +1,16 @@
+{
+ "type": "btcf:stoked_cauldron",
+ "order": 200,
+ "inputs": [
+  {
+   "item": "btcf:nether_brick",
+   "count": 8
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:nether_sludge",
+   "count": 4
+  }
+ ]
+}

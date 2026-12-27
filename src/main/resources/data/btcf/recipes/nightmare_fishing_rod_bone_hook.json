@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "  #",
+  " S#",
+  "S Y"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:string"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "Y": {
+   "item": "btcf:bone_fish_hook"
+  }
+ },
+ "result": {
+  "item": "minecraft:fishing_rod"
+ }
+}

@@ -185,7 +185,7 @@ def swap_mill(o):
         for v in o:
             swap_mill(v)
 swap_mill(farmer)
-assert n_mill_trade == 1, n_mill_trade
+assert n_mill_trade == 2, n_mill_trade  # BTW's trade and Nightmare's
 put("data/btcf/btcf_trades/farmer.json", farmer)
 
 # the butcher buys a saw for 2 emeralds: with Create he buys the Create saw instead (the BTW saw can no longer be crafted)

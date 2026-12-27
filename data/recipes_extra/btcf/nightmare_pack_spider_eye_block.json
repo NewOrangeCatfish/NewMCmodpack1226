@@ -1,0 +1,12 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 100,
+ "inputs": [
+  {
+   "item": "minecraft:spider_eye",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:spider_eye_block",
+ "secondary_outputs": []
+}
