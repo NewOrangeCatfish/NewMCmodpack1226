@@ -8,6 +8,9 @@
 - Bug fixed: players were never told their own passengers (vanilla), so a squid on the head was not drawn for its carrier.
 - Bug fixed: the farmer bought ink sacs and the librarian bone meal. BTW has it the other way round.
 
+## Gone in Nightmare, as in the source
+The diamond pile, the loom and the wool helmet, chestplate and leggings can no longer be crafted. The BTW achievements for using a diamond pile and wearing wool armour still show and cannot be earned (the source removes them; no other achievement depends on them).
+
 ## Already done or impossible
 - Vessel XP texture, fat player model and armour, modern bat model: done before (`port-last-five.md`).
 - Honey ball, Underworld titanium and tungsten gear: the source cannot make them either.
