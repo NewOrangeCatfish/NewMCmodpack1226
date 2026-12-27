@@ -37,6 +37,7 @@ day in every run. The world is not drawn, so frame rate is not measured here: on
 | Number | Meaning |
 |---|---|
 | `mspt_avg`, `p95`, `p99` | milliseconds per server tick: average, and the slowest 5% and 1%. 50 is the limit |
+| `block_entity_ms` | of that, the time spent ticking block entities (machines, hoppers, furnaces) |
 | `alloc_kb_per_tick` | new memory the server thread uses per tick. Steadier than time on a busy machine |
 | `gc_count`, `gc_ms` | memory clean-ups during the measured ticks |
 | `heap_mb` | memory in use after a full clean-up, at the end (server and client together) |

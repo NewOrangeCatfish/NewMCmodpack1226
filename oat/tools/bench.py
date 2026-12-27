@@ -23,7 +23,7 @@ import boot_check  # noqa: E402
 SCENARIOS = ['normal', 'travel', 'mobs', 'create', 'farmobs', 'factory']
 API = 'https://api.modrinth.com/v2'
 # the metrics shown in the summary, in this order
-SHOWN = ['mspt_avg', 'mspt_p95', 'mspt_p99', 'alloc_kb_per_tick', 'gc_count', 'gc_ms', 'heap_mb', 'chunks', 'entities',
+SHOWN = ['mspt_avg', 'mspt_p95', 'mspt_p99', 'block_entity_ms', 'alloc_kb_per_tick', 'gc_count', 'gc_ms', 'heap_mb', 'chunks', 'entities',
          'block_entities', 'mobs', 'create_turning', 'create_contraptions', 'title_seconds', 'title_heap_mb', 'mods']
 
 
