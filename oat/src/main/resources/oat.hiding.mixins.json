@@ -6,7 +6,12 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "oat.refmap.json",
   "mixins": [],
-  "client": [],
+  "client": [
+    "hiding.blockentities.BlockEntityRenderDispatcherMixin",
+    "hiding.entities.EntityRenderDispatcherMixin",
+    "hiding.entities.EntityRendererAccessor",
+    "hiding.watch.LevelRendererWatchMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
