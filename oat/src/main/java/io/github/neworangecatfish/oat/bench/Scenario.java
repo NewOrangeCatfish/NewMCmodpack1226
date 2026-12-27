@@ -37,6 +37,16 @@ abstract class Scenario {
         return false;
     }
 
+    /** False for the scenes that bring their own load: nothing may spawn into them. */
+    boolean spawning() {
+        return true;
+    }
+
+    /** Most mobs a scene without spawning may hold at the end. */
+    int ownMobs() {
+        return 0;
+    }
+
     void setUp(MinecraftServer server, ServerPlayer player) {
         ServerLevel level = server.overworld();
         GameRules rules = level.getGameRules();
@@ -59,6 +69,12 @@ abstract class Scenario {
 
     /** Called every tick after {@link #setUp}. Puts the player back when knocked or washed away. */
     void tick(MinecraftServer server, ServerPlayer player, int tick) {
+        // Every tick, not once: a new Nightmare world has a spawn-free grace period, and when the night above ends it, btcf
+        // switches mob spawning back on. This runs after that, in the same tick, so nothing gets to spawn.
+        GameRules.BooleanValue spawn = server.overworld().getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING);
+        if (!spawning() && spawn.get()) {
+            spawn.set(false, server);
+        }
         if (tick % 40 == 0 && player.position().distanceToSqr(anchor) > 4) {
             move(server, player, anchor);
         }
@@ -132,10 +148,19 @@ abstract class Scenario {
         }
 
         @Override
+        boolean spawning() {
+            return false;
+        }
+
+        @Override
+        int ownMobs() {
+            return COUNT;
+        }
+
+        @Override
         void setUp(MinecraftServer server, ServerPlayer player) {
             super.setUp(server, player);
             ServerLevel level = server.overworld();
-            level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, server);
             int y = surface(level, 0, 0);
             for (int i = -24; i <= 24; i++) {
                 for (int up = 0; up < 3; up++) {

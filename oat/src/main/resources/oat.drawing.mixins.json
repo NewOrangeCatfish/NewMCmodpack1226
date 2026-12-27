@@ -6,7 +6,21 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "oat.refmap.json",
   "mixins": [],
-  "client": [],
+  "client": [
+    "drawing.textures.TextureAtlasMixin",
+    "drawing.textures.LevelRendererAccessor",
+    "drawing.textures.RenderChunkInfoAccessor",
+    "drawing.textures.CompiledChunkAccessor",
+    "drawing.textures.VisibilitySetMixin",
+    "drawing.textures.CompileResultsAccessor",
+    "drawing.textures.RebuildTaskMixin",
+    "drawing.textures.TextureAtlasSpriteMixin",
+    "drawing.textures.BakedQuadMixin",
+    "drawing.rebuild.LevelRendererRebuildMixin",
+    "drawing.rebuild.ChunkRenderDispatcherMixin",
+    "drawing.options.LevelRendererOptionsMixin",
+    "drawing.options.ParticleEngineMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

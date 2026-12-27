@@ -6,7 +6,11 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "oat.refmap.json",
   "mixins": [],
-  "client": [],
+  "client": [
+    "startup.models.ModelBakeryMixin",
+    "startup.stitcher.StitcherHolderAccessor",
+    "startup.stitcher.StitcherRegionMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
