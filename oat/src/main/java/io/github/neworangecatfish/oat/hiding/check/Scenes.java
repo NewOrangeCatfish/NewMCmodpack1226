@@ -83,9 +83,7 @@ final class Scenes {
                 script.stand(p[0], p[1], p[2], (float) p[3], (float) p[4]);
                 script.pause(1);
             }
-            script.stand(path.get(0)[0], path.get(0)[1], path.get(0)[2], (float) path.get(0)[3], (float) path.get(0)[4]);
-            script.settle();
-            script.pause(12);
+            backToStart(path);
             List<Integer> hidden = new ArrayList<>();
             for (double[] p : path) {
                 script.stand(p[0], p[1], p[2], (float) p[3], (float) p[4]);
@@ -97,6 +95,7 @@ final class Scenes {
             script.then(() -> Hiding.pause(true));
             // Twice with everything drawn: a pixel that differs between those two is the game's own flicker, not ours.
             List<NativeImage> first = new ArrayList<>();
+            backToStart(path);
             for (double[] p : path) {
                 script.stand(p[0], p[1], p[2], (float) p[3], (float) p[4]);
                 script.shoot(first::add);
@@ -104,6 +103,7 @@ final class Scenes {
             int[] i = {0};
             int[] bad = {0};
             int[] flicker = {0};
+            backToStart(path);
             for (double[] p : path) {
                 script.stand(p[0], p[1], p[2], (float) p[3], (float) p[4]);
                 script.shoot(second -> {
@@ -130,6 +130,18 @@ final class Scenes {
                         + hidden.stream().mapToInt(Integer::intValue).min().orElse(0) + " to "
                         + hidden.stream().mapToInt(Integer::intValue).max().orElse(0) + ", flickering pixels " + flicker[0]);
             });
+        }
+
+        /**
+         * Each pass along a path starts the same way. Right after a long path the server has not sent the far chunks again,
+         * so a pass that started at once would see another horizon than one that waited.
+         */
+        private void backToStart(List<double[]> path) {
+            double[] p = path.get(0);
+            script.stand(p[0], p[1], p[2], (float) p[3], (float) p[4]);
+            script.pause(60);
+            script.settle();
+            script.pause(12);
         }
 
         /**

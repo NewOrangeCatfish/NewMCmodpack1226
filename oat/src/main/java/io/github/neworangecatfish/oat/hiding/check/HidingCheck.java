@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.oat.hiding.check;
 
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -8,6 +9,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
+import java.util.Set;
 import java.util.function.BooleanSupplier;
 
 import com.mojang.blaze3d.platform.NativeImage;
@@ -18,6 +20,7 @@ import net.minecraft.client.ParticleStatus;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -141,6 +144,9 @@ public final class HidingCheck {
                     mc.options.bobView().set(false);
                     // messages fading away would count as differences
                     mc.options.chatVisibility().set(ChatVisiblity.HIDDEN);
+                    if (!scene.equals("speed")) {
+                        stopTextureAnimations(mc);
+                    }
                     Scenes.build(this);
                 }
                 BooleanSupplier step = steps.peek();
@@ -153,6 +159,25 @@ public final class HidingCheck {
                 LogManager.getLogger("oat").error("hiding check: FAILED", e);
                 report.add("FAILED " + e);
                 finish();
+            }
+        }
+
+        /**
+         * Water, fire and fluids go on moving in a paused game, which would count as differences between two pictures. The
+         * texture manager's only set is the textures it moves; emptying it holds them all still until the game closes.
+         */
+        private void stopTextureAnimations(Minecraft mc) {
+            try {
+                for (Field field : TextureManager.class.getDeclaredFields()) {
+                    if (field.getType() == Set.class) {
+                        field.setAccessible(true);
+                        ((Set<?>) field.get(mc.getTextureManager())).clear();
+                        return;
+                    }
+                }
+                note("FAILED: the moving textures were not found, so pictures may differ for no reason");
+            } catch (ReflectiveOperationException e) {
+                note("FAILED: could not stop the moving textures: " + e);
             }
         }
 
