@@ -37,11 +37,15 @@ Server side: the first three of `state_tables`, `property_maps` and `shared_shap
 change takes 14 to 28 ns with `state_tables` on and 23 ns with it off (ran, GameTest timing, two runs each, noisy), so it is
 about the same speed or a little faster.
 
+After merging with the startup, drawing and btcf slow-spot work (ran, one run each, every other part on): 868 MB with the
+memory part off, 526 MB with it on, and the block variant comparison below still came out identical.
+
 ## Tested
 
-- (ran) OAT: 9 JUnit and 6 GameTests. They change every property of every vanilla block and fluid variant and compare
+- (ran) OAT: 16 JUnit and 6 GameTests (all parts merged so far). They change every property of every vanilla block and fluid variant and compare
   with the expected variant, and compare kept shapes and solid sides with what each block says.
-- (ran) btcf suite with OAT loaded: 1279 passed, alone and with `REAL_MODS=all`; the obtainability check passed.
+- (ran) btcf suite with OAT loaded: 1279 passed, alone and with `REAL_MODS=all`; 1282 with `REAL_MODS=all` after the merge. The
+  obtainability check and the four `--check` tools passed.
 - (ran) Production client with the full pack, memory part on and off: for all 121,513 block variants of all mods, the
   property changes, collision and side shapes, solid sides, model faces and particle texture are identical. 38 variants
   whose model cannot be asked without extra data failed the same way in both. The check is
