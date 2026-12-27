@@ -48,6 +48,7 @@
     "EntityFallMixin",
     "EyeOfEnderAccessor",
     "ItemAccessor",
+    "RandomTickingAccessor",
     "MushroomBlockMixin",
     "ArrowPickupMixin",
     "CreeperAccessor",
