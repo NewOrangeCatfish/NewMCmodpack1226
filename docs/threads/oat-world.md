@@ -6,32 +6,38 @@
 
 | Switch | What | Changes how the game plays |
 |---|---|---|
-| `world.spawnrange` | Mobs that are not "persistent" (monsters, bats, water mobs, not farm animals) spawn in a circle of 6 chunks around a player, not 8. They vanish at 96 blocks, not 128. Their limit is scaled by (radius/8) cubed: 100 becomes 42, 90 becomes 38. | Yes (owner asked to try it) |
+| `world.spawnrange` | Mobs that are not "persistent" (monsters, bats, water mobs, not farm animals) spawn in a circle of 6 chunks around a player, not 8. They vanish at 96 blocks, not 128. The mob limit stays whole, so the circle is more crowded than the game without OAT. | Yes (owner asked to try it) |
 | `world.unload` | A tick that is already late unloads 20 chunks, not at least 200. Above 2000 waiting chunks vanilla still unloads without limit. | No |
 | `world.savescan` | The walk that looks for chunks to save skips unchanged chunks before the cooldown table lookup. | No |
 
 Radius: line `world.spawnrange.chunks` (4 to 8) in `config/oat.properties`, or `-Doat.spawnChunks=N` for one start.
-The limit is scaled where vanilla reads it, so btcf's 90 and the Nightmare stage limits (100 to 130) stay in charge.
+OAT does not touch the mob limit. btcf sets it: 90, and in Nightmare Mode 100, or 130 while a Blood Moon or a solar
+eclipse is on (owner, 2026-12-27). Before this, Nightmare raised it by world stage: 100, 110, 120, 130.
+
+## Events (btcf, fixed with this change)
+
+On a Blood Moon or in an eclipse monsters may stand on glass, leaves and slabs and appear in bright places. Neither
+worked on dev: the game asks about the block twice (`canSpawnAtBody` and `Mob.checkMobSpawnRules`) and only the first
+was answered, and its last check (`PathfinderMob.checkSpawnRules`) refuses light above 12, which is every open spot in
+an eclipse's daytime (read in the game code). The test `bloodMoonSpawnsInTorchlightAndOnGlass` now covers all of them.
 
 ## Measured (ran)
 
 4-core cloud machine, full pack, Nightmare on, view distance 12, 2400 ticks after 2400 of warm-up. `mspt` is
 milliseconds per server tick. "off" is the whole world part switched off.
 
-Scene `normal` (one player, night), final limit, two runs each, one sitting:
+Normal night (limit 100), four runs each, one sitting, mean and range:
 
-| Setup | mspt avg | p95 | p99 | Monsters loaded | Within 64 blocks |
-|---|---|---|---|---|---|
-| off (8 chunks) | 14.8 / 15.9 | 18.3 / 19.9 | 21.6 / 22.6 | 100 | 20 / 25 |
-| 7 chunks | 12.9 / 13.3 | 16.3 / 16.3 | 18.6 / 18.5 | 67 | 14 / 16 |
-| 6 chunks | 12.0 / 10.8 | 14.6 / 13.9 | 16.6 / 17.8 | 43 | 14 / 18 |
+| Setup | mspt avg | p95 | Monsters loaded | Within 64 blocks |
+|---|---|---|---|---|
+| off (8 chunks, limit 100) | 11.4 (9.9 to 13.2) | 14.2 | 101 | 17 (9 to 24) |
+| 6 chunks, limit cut to 42 (no longer used) | 8.0 (7.6 to 8.4) | 9.8 | 43 | 17 (15 to 20) |
+| 6 chunks, full limit (in use) | 10.4 (9.6 to 11.4) | 12.9 | 101 | 39 (33 to 45) |
 
-6 chunks: about 26 % less tick time than off. 7 chunks: about 15 %. 6 is the default.
+The owner chose the full limit: about twice as many monsters near the player, for 2.4 ms a tick more than the cut limit.
+Against 8 chunks the gain is about 1 ms and the two ranges overlap. The earlier "26 % faster" was mostly fewer mobs.
 
-- Limit scaled by area instead (first round, 100 becomes 56 at 6 chunks): more monsters near the player than today,
-  about 23 against 15 (19 at 7 chunks). Reason (inferred): mobs vanish by straight-line distance, so a small circle
-  also loses the deep ones and packs the rest around the player. Hence the cube.
-- "Within 64 blocks" swings by about 30 % from run to run. In the first round "off" read 15, in this one 22.
+- "Within 64 blocks" swings a lot from run to run (old 8 chunks: 9 to 24).
 - Scene `travel` (flying, new chunks all the time): no difference shown for any setup (22 to 27 ms, two runs of one
   setup differ by up to 5 ms). The 16th run of round one was stopped by a container restart.
 - `world.unload` and `world.savescan` alone (8 chunks against off, first round): no difference shown. `savescan` rests
@@ -47,7 +53,7 @@ Scene `normal` (one player, night), final limit, two runs each, one sitting:
 
 ## Owner should know
 
-- Far fewer monsters are loaded in total (43, not 100). Near the player it is about the same.
+- The same number of monsters shares a smaller circle: about twice as many within 64 blocks as before OAT.
 - A mob farm whose waiting spot is more than 96 blocks from the kill area stops working.
 - `oat/README.md` says OAT changes nothing about play; `world.spawnrange` is the exception.
 - `Mob.checkDespawn` is affected through `MobCategory.getDespawnDistance`, for every mob of those categories.
@@ -59,5 +65,5 @@ one spot.
 
 ## Checks before merging (ran)
 
-`./gradlew build`, the four `--check` tools, OAT's JUnit (31) and GameTests (10), and btcf's suite with OAT and all real
-mods loaded: 1282 passed.
+`./gradlew build` (634 JUnit), the four `--check` tools, OAT's JUnit (33) and GameTests (19), btcf's suite with OAT and
+all real mods (1282 passed), and the client boot check with the built jar.
