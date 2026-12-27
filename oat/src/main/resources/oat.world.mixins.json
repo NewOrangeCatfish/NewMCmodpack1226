@@ -5,7 +5,14 @@
   "plugin": "io.github.neworangecatfish.oat.base.OatMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "oat.refmap.json",
-  "mixins": [],
+  "mixins": [
+    "world.spawnrange.MobCategoryMixin",
+    "world.spawnrange.MobCountsMixin",
+    "world.spawnrange.NaturalSpawnerMixin",
+    "world.spawnrange.SpawnStateMixin",
+    "world.savescan.ChunkMapMixin",
+    "world.unload.ChunkMapMixin"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1
