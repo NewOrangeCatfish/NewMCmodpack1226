@@ -1,8 +1,12 @@
 import java.util.*; import java.nio.file.*; import jdk.jfr.consumer.*;
 
-/** Where the server thread spends its time, from a recording made by bench.py --jfr. Usage: java oat/tools/Hotspots.java x.jfr */
+/** Where the server thread spends its time, from a recording made by bench.py --jfr. Usage: java oat/tools/Hotspots.java x.jfr [x.txt]
+ *  With the run's report as a second argument, only samples taken during the measured ticks count.
+ *  A third argument, a file of "m_1234_ name" lines, turns the built game's SRG method names into readable ones. */
 public class Hotspots {
-  static String n(RecordedFrame f){ return f.getMethod().getType().getName()+"."+f.getMethod().getName(); }
+  static final Map<String,String> NAMES=new HashMap<>();
+  static String m(RecordedFrame f){ String s=f.getMethod().getName(); return NAMES.getOrDefault(s,s); }
+  static String n(RecordedFrame f){ return f.getMethod().getType().getName()+"."+m(f); }
   static void add(Map<String,Long> m,String k,long v){m.merge(k,v,Long::sum);}
   static void top(String title,Map<String,Long> m,long total,int k){ System.out.println("== "+title); m.entrySet().stream().sorted((a,b)->Long.compare(b.getValue(),a.getValue())).limit(k).forEach(e->System.out.printf("%5.1f%%  %s%n",100.0*e.getValue()/total,e.getKey())); }
   public static void main(String[] a) throws Exception {
@@ -32,9 +36,17 @@ public class Hotspots {
     for(int i=0;i<groups.length;i++){ String g=groups[i][1].replace("(","\\("); if(groups[i][1].contains("(?!")) g=groups[i][1]; pats[i]=java.util.regex.Pattern.compile(g);} 
     Map<String,Long> inc=new HashMap<>(), self=new HashMap<>(), threads=new HashMap<>(), lvl=new HashMap<>(), btcf=new HashMap<>(), alloc=new HashMap<>(), allocCls=new HashMap<>();
     long server=0, all=0, allocTotal=0; long gcN=0; double gcSum=0, gcMax=0; long start=-1;
+    // The built game runs under Forge's SRG names (m_1234_). An optional third argument, lines of "m_1234_ name", makes them readable.
+    if(a.length>2) for(String l:Files.readAllLines(Path.of(a[2]))){ String[] p=l.split(" "); NAMES.put(p[0],p[1]); }
+    long from=Long.MIN_VALUE, to=Long.MAX_VALUE;
+    if(a.length>1) for(String l:Files.readAllLines(Path.of(a[1]))){
+      if(l.startsWith("measure_start_ms=")) from=Long.parseLong(l.substring(l.indexOf('=')+1));
+      if(l.startsWith("measure_end_ms=")) to=Long.parseLong(l.substring(l.indexOf('=')+1));
+    }
     try(RecordingFile rf=new RecordingFile(Path.of(a[0]))){
       while(rf.hasMoreEvents()){
         RecordedEvent e=rf.readEvent(); String t=e.getEventType().getName();
+        long at=e.getStartTime().toEpochMilli(); if(at<from||at>to) continue;
         if(t.equals("jdk.GarbageCollection")){ double ms=e.getDuration().toNanos()/1e6; gcN++; gcSum+=e.getDuration("sumOfPauses").toNanos()/1e6; gcMax=Math.max(gcMax,e.getDuration("longestPause").toNanos()/1e6); continue; }
         boolean isS=t.equals("jdk.ExecutionSample"), isA=t.equals("jdk.ObjectAllocationSample");
         if(!isS&&!isA) continue;
@@ -45,7 +57,7 @@ public class Hotspots {
         all++; add(threads,tn.replaceAll("-?\\d+$",""),1);
         if(!tn.equals("Server thread")) continue;
         server++; add(self,n(fr.get(0)),1);
-        StringBuilder sb=new StringBuilder("\n"); for(RecordedFrame f:fr) sb.append(f.getMethod().getType().getName()).append('.').append(f.getMethod().getName()).append("(\n"); String s=sb.toString();
+        StringBuilder sb=new StringBuilder("\n"); for(RecordedFrame f:fr) sb.append(n(f)).append("(\n"); String s=sb.toString();
         for(int i=0;i<groups.length;i++) if(pats[i].matcher(s).find()) add(inc,groups[i][0],1);
         for(RecordedFrame f:fr){ String x=n(f); if(x.contains("neworangecatfish.btcf")&&!x.contains("gametest")){ add(btcf,x.substring(x.indexOf("btcf.")),1); break; } }
       }

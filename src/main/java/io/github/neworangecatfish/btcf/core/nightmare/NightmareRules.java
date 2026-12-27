@@ -9,13 +9,15 @@ public final class NightmareRules {
     public static final long START_TIME = 18000L;
     public static final int NIGHT_START = 12541;
     public static final int NIGHT_END = 23459;
-    /** Hostile mob cap per stage (vanilla BTW: 90). */
-    private static final int[] MOB_CAP = {100, 110, 120, 130};
+    /** Hostile mob cap (vanilla BTW: 90), and the one while a Blood Moon or a solar eclipse is on. */
+    public static final int MOB_CAP = 100;
+    public static final int EVENT_MOB_CAP = 130;
 
     private NightmareRules() {}
 
-    public static int mobCap(NightmareStage stage) {
-        return MOB_CAP[stage.progress()];
+    /** The owner's rule: the world stage does not raise the cap, only the two events do. */
+    public static int mobCap(boolean bloodMoon, boolean eclipse) {
+        return bloodMoon || eclipse ? EVENT_MOB_CAP : MOB_CAP;
     }
 
     public static boolean isNight(long dayTime) {

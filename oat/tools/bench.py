@@ -2,7 +2,7 @@
 """Measuring runs: the real client with the built jars, a new world per run, the same scene every time.
 
 Usage (from the repository root, after `./gradlew build` and `./gradlew -p oat build`):
-    python3 -I oat/tools/bench.py                          # all five scenes, full pack, twice each
+    python3 -I oat/tools/bench.py                          # all six scenes, full pack, twice each
     python3 -I oat/tools/bench.py --scenario mobs --runs 1
     python3 -I oat/tools/bench.py --off all --label without
     python3 -I oat/tools/bench.py --off mobs --label mobs-off   # one part off, to see what it gains
@@ -20,7 +20,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools' / 'client_shots'))
 import boot_check  # noqa: E402
 
-SCENARIOS = ['normal', 'travel', 'mobs', 'create', 'farmobs']
+SCENARIOS = ['normal', 'travel', 'mobs', 'create', 'farmobs', 'factory']
 # only when asked for with --scenario: other mods' machines, and the bare flat world to compare them with
 EXTRA_SCENARIOS = ['flat', 'mekanism', 'mekanismidle', 'tinkers', 'tinkersidle']
 API = 'https://api.modrinth.com/v2'
@@ -71,6 +71,18 @@ def pack_mods(folder):
     return folder
 
 
+def jfr_settings(java, out):
+    """Java's "profile" settings, but sampling the stacks ten times as often: the server thread is mostly asleep."""
+    home = pathlib.Path(shutil.which(java)).resolve().parent.parent
+    text = (home / 'lib' / 'jfr' / 'profile.jfc').read_text()
+    text, found = re.subn(r'(<event name="jdk.ExecutionSample">.*?<setting name="period"[^>]*>)[^<]*', r'\g<1>2 ms', text, flags=re.S)
+    if found != 1:
+        raise SystemExit('cannot set the sampling period in profile.jfc')
+    file = (out / 'sample.jfc').resolve()
+    file.write_text(text)
+    return file
+
+
 def run(a, java, installed, mods, scenario, out, off):
     mc, van, forge, classpath = installed
     game = out / 'game'
@@ -96,7 +108,7 @@ def run(a, java, installed, mods, scenario, out, off):
     if a.look:
         jvm.append('-Doat.bench.look=true')
     if a.jfr:
-        jvm.append(f'-XX:StartFlightRecording=settings=profile,filename={out / (scenario + ".jfr")},dumponexit=true')
+        jvm.append(f'-XX:StartFlightRecording=settings={jfr_settings(java, out)},filename={out / (scenario + ".jfr")},dumponexit=true')
     cmd = boot_check.command(java, mc, game, van, forge, classpath)
     cmd = [cmd[0]] + jvm + [c for c in cmd[1:] if not c.startswith('-Xmx')]
     env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE='1')
@@ -192,9 +204,10 @@ def main():
     ap.add_argument('--timeout', type=int, default=1500)
     a = ap.parse_args()
     scenarios = a.scenario or SCENARIOS
-    if a.pack == 'btcf' and 'create' in scenarios:
-        scenarios = [s for s in scenarios if s != 'create']
-        print('bench: the create scene needs the full pack, left out')
+    needs_pack = [s for s in scenarios if s in ('create', 'factory')]
+    if a.pack == 'btcf' and needs_pack:
+        scenarios = [s for s in scenarios if s not in needs_pack]
+        print(f'bench: the {" and ".join(needs_pack)} scene needs the full pack, left out')
     work = pathlib.Path(a.work).resolve()
     work.mkdir(parents=True, exist_ok=True)
     java = os.path.join(os.environ['JAVA_HOME'], 'bin', 'java') if os.environ.get('JAVA_HOME') else 'java'

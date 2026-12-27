@@ -23,7 +23,7 @@ import java.util.function.Predicate;
  */
 public final class Switches {
     /** Fixed, so that each part has its own files and no two part threads edit the same one. */
-    public static final List<String> PARTS = List.of("base", "mobs", "world", "memory", "drawing", "hiding", "startup");
+    public static final List<String> PARTS = List.of("base", "mobs", "world", "memory", "drawing", "hiding", "startup", "create");
 
     /** part.fix to the ids of mods that already do that job. */
     private final Map<String, List<String>> fixes = new LinkedHashMap<>();

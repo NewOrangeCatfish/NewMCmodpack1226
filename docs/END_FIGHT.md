@@ -10,7 +10,7 @@ Doable. Recommended shape: **an End fight phase machine in new code, not a new `
 
 ## 2. What exists on dev (read)
 
-- `core/nightmare/NightmareStage` has four values (`PRE_HARDMODE` 0, `HARDMODE` 1, `POST_WITHER` 2, `POST_DRAGON` 3). `progress()` indexes arrays: `NightmareRules.MOB_CAP` has 4 entries and the `MobScaling` formulas take 0..3 (Nightmare Mode's own numbers). Inserting a fifth value would shift every number or need a new row in each table.
+- `core/nightmare/NightmareStage` has four values (`PRE_HARDMODE` 0, `HARDMODE` 1, `POST_WITHER` 2, `POST_DRAGON` 3). `progress()` is used as a number: the `MobScaling` formulas take 0..3 (Nightmare Mode's own numbers). Inserting a fifth value would shift every number or need a new row in each table.
 - `NightmareStage.of(netherReached, witherSummonedOrEndReached, dragonKilled)` and `NightmareState.stageOf` read `WorldProgressData` (`netherReached`, `witherSummoned`, `endReached`, `dragonDefeated`). `HardcoreSpawn` sets `endReached` on the first End arrival.
 - `NightmareEvents.onDeath` sets `dragonDefeated` when a vanilla `EnderDragon` dies. Ice and Fire dragons are not `EnderDragon` (they extend `TamableAnimal`, see section 4), so this keeps meaning "final dragon dead" with no change.
 - `VanillaEventHooks.onDragonDeath` fires the BTW event `ender_dragon_killed` (achievement "Free the End"). `DragonXp` marks orbs from a dying `EnderDragon` as dragon orbs for the Vessel.
