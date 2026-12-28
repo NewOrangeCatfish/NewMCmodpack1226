@@ -62,13 +62,21 @@ public class CampfireBlockEntity extends BlockEntity {
         }
     }
 
-    public void setHeld(ItemStack s) { held = s; cookTicks = 0; burnTicks = 0; setChanged(); syncHeld(); }
+    public void setHeld(ItemStack s) { held = s; cookTicks = 0; burnTicks = 0; setChanged(); sendHeld(); }
 
     /** The stack last sent to clients (the renderer draws it on the spit). */
     private ItemStack sentHeld = ItemStack.EMPTY;
 
     private void syncHeld() {
-        if (level == null || level.isClientSide || ItemStack.matches(held, sentHeld)) return;
+        if (!ItemStack.matches(held, sentHeld)) sendHeld();
+    }
+
+    /**
+     * Sent on every change by hand, even if it matches the last broadcast: a client may have the food from the chunk itself (a world
+     * loaded while time is frozen, before the first tick), and would keep drawing it.
+     */
+    private void sendHeld() {
+        if (level == null || level.isClientSide) return;
         sentHeld = held.copy();
         level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }

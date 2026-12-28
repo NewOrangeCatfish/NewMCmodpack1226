@@ -133,6 +133,9 @@ public final class MultiplayerShots {
                         + " ownFood=" + io.github.neworangecatfish.btcf.client.ClientFat.ownFood()
                         + " food=" + mc.player.getFoodData().getFoodLevel() + " health=" + mc.player.getHealth()
                         + " mode=" + mode);
+                out("state fear=" + io.github.neworangecatfish.btcf.client.ClientFear.fear() + " camera=" + mc.options.getCameraType()
+                        + " riders=" + mc.player.getPassengers().stream().map(e -> e.getType().toShortString()).toList()
+                        + " eclipse=" + io.github.neworangecatfish.btcf.nightmare.client.NightmareSky.eclipseSaid());
             }
             case "sounds" -> sounds = arg.equals("on");
             case "attack", "interact" -> {
