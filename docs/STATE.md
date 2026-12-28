@@ -1,6 +1,6 @@
 # STATE
 
-Current state only. Last updated 2026-12-27 (after PR 35 of this repo). History lives in `docs/STATE_LOG.md`. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
+Current state only. Last updated 2026-12-28 (after PR 42 of this repo). History lives in `docs/STATE_LOG.md`. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
 
 ## What this is
 
@@ -25,18 +25,19 @@ The repository also holds **OAT** (Optimizing All Things, `oat/`), a separate op
 
 ## Where the code stands (ran unless noted)
 
-- Tests on `dev`: `./gradlew build` 634 JUnit, `tools/run_gametests.sh` 1296 GameTests, the `--check` tools, all green. OAT has its own: `oat/tools/test.sh` (37 JUnit, 19 GameTests).
+- Tests on `dev`: `./gradlew build` 645 JUnit, `tools/run_gametests.sh` 1306 GameTests, the `--check` tools, all green. OAT has its own: `oat/tools/test.sh` (37 JUnit, 19 GameTests).
 - CI (`.github/workflows/build.yml`) runs on `dev`, `main`, `claude/**` and pull requests: `--check` tools, btcf build and GameTests, OAT build and tests, then starts a real client with both built jars up to the title screen.
 - Real mods: `REAL_MODS=all` (or `create`, `tinkers`, `mekanism`, `iaf`) loads Create 6.0.8, Mekanism (with Generators), Tinkers' Construct and Ice and Fire CE 1.2.7 next to our mod in the headless server (`docs/threads/real-mods.md`). `WITH_OAT=1` adds OAT. CI runs without the other mods.
 - A production-style client (built jar, Forge 47.4.29, Linux virtual screen) reached a new world alone and with all four mods plus JEI (`docs/threads/client-look.md`, at dev `d02b52fe`).
+- Two real clients in one world (one opens to LAN, one joins) work, alone and with OAT and the four mods (`docs/threads/multiplayer.md`, `bug-hunt-7.md`; `tools/client_shots/multiplayer.sh`). A dedicated server, real network lag and three or more players are untested.
 - Obtainability: `tools/check_obtainable.py` walks from an empty inventory and fails a full test run when a stage or an item loses its source (`docs/threads/obtainable.md`).
-- Feature audit (`python3 -I tools/audit_features.py --check`): 2447 rows: 1930 done, 47 needs-playtest (looks and screens; `docs/PLAYTEST_CHECKS.md` also lists the Nightmare ones and the checks for a real PC), 408 ported-differently, 62 skip, 0 wip, 0 missing. See `docs/GAPS.md`. With Nightmare's table: 2577 rows, 2043 done, 62 needs-playtest, 408 ported-differently, 63 skip, 1 wip, 0 missing.
-- Nightmare and M.E.A. (`docs/features/nightmare.tsv`, 130 rows): 113 done, 15 needs-playtest, 1 wip (nm116), 1 skip, 0 missing.
-- Beyond the tables: Nightmare's unreleased Underworld (dimension, biomes, structures, mobs, Void Squid, Awakened Wither, ores, sanity; `docs/threads/underworld.md`; only with Nightmare on, not played), BTW's abandoned structures and village fields, zombie villages, dragon bone blades, Create stress on BTW machines, Mekanism Generators, seared bricks in the brick oven.
-- Advancements: 150 BTW achievements in 5 tabs, 109 Nightmare advancements (`btcf_nightmare`), tech tree tab entries.
-- Not played by a person since the owner's test of 2026-12-20. Feel, sounds, multiplayer, Windows installer, frame rate and most looks are unchecked (unknown).
+- Feature audit (`python3 -I tools/audit_features.py --check`): 2447 rows: 1977 done, 0 needs-playtest, 408 ported-differently, 62 skip, 0 wip, 0 missing. See `docs/GAPS.md`. With Nightmare's table: 2577 rows, 2105 done, 1 needs-playtest, 408 ported-differently, 63 skip, 0 wip, 0 missing. A `done` row for a look can rest on a screenshot from the cloud client, which says nothing about sound, feel or frame rate. `docs/PLAYTEST_CHECKS.md` lists what a person still has to check: nm116, four feel checks on `done` rows, sound and movement, and the real-PC list.
+- Nightmare and M.E.A. (`docs/features/nightmare.tsv`, 130 rows): 128 done, 1 needs-playtest (nm116), 1 skip (nm042, the Twins), 0 wip, 0 missing.
+- Beyond the tables: Nightmare's unreleased Underworld (dimension, biomes, structures, mobs, Void Squid, Awakened Wither, ores, sanity, fear meter, 7 advancements; `docs/threads/underworld.md`, `port-last-features.md`; only with Nightmare on, not played), BTW's abandoned structures and village fields, zombie villages, dragon bone blades, Create stress on BTW machines, Mekanism Generators, seared bricks in the brick oven.
+- Advancements: 150 BTW achievements in 5 tabs, 116 Nightmare advancements (`btcf_nightmare`, 7 of them the Underworld's), tech tree tab entries.
+- Not played by a person since the owner's test of 2026-12-20. Feel, sounds, the Windows installer and frame rate are unchecked (unknown). Looks and two-player play were checked only on the cloud machine.
 
-## New since 2026-12-25 (PRs 1 to 35, all on `dev`, in no playtest zip)
+## New since 2026-12-25 (PRs 1 to 42, all on `dev`, in no playtest zip)
 
 - **Mob limit (PR 26).** Nightmare: 100 hostile mobs, 130 while a Blood Moon or a solar eclipse is on. It no longer rises by world stage. Without Nightmare: 90. Monsters now really can stand on glass, leaves and slabs and in bright places during those two events.
 - **Freezes and crashes** (`docs/threads/lag-freezes.md`): the silverfish split no longer multiplies without end (it crashed the server); diamond and emerald piles no longer freeze the game (temples are searched to about 2,000 blocks); random respawn chunks are made in the background.
@@ -46,6 +47,12 @@ The repository also holds **OAT** (Optimizing All Things, `oat/`), a separate op
 - **Guide book:** a "Mobs and farms" tab.
 - **Mekanism multiblocks** are all tested in GameTests (`docs/threads/bug-hunt-5.md`).
 - **Playtest pack:** it now holds OAT next to btcf (PR 32).
+- **Last missing Nightmare features** (PR 37, `docs/threads/port-last-features.md`; all only with Nightmare on unless said): the remaining recipe and villager trade changes, fear meter, hunger bar twitch, the Underworld advancements, the squid-on-head view lock, plate armour durability, locator waits. As in the source, the diamond pile, loom and wool helmet, chestplate and leggings can no longer be crafted. In every world, a player is now told their own passengers (so a squid on the head is drawn), and the farmer and librarian no longer buy each other's goods. Five changes that move mod gates were left out (see Open).
+- **Multiplayer** (PR 38): food taken off a campfire no longer stays drawn.
+- **Looks checked in the real client** (PR 39, `docs/threads/looks-check.md`): 60 rows are now `done`. Fixed what differed from BTW: platforms dropping riders, a water wheel turning backwards on one axle, the windmill frame, the campfire spit (food now needs a pointed stick as a spit first), placed tools and basket contents, the anchor, missing candle, mill stone, saw and mining charge effects, the eclipse and Blood Moon sky, thunder in Dark Stormy Night, and the real time clock. Packet protocol is now 8.
+- **Eclipse mob skins** (PR 40): made at run time by recolouring the game's own textures, so no Mojang art is stored. Zombie villagers keep their normal skin. The fat player model was seen in the client.
+- **Bug hunt 7** (PR 41, `docs/threads/bug-hunt-7.md`): a squid or view lock left over after a respawn, the eclipse sky carried into the next world, the squid tentacle's skin, the campfire again.
+- **Second long stress test** (PR 42, `docs/threads/soak-2.md`): 15 in-game days with all mods and OAT, no crash, leak or fault of ours. One player: 10 to 14 ms a tick on the surface, 21 to 22 in the dragon fight and in the Nether. Five or six stand-ins spread out: up to 51 ms on average (a tick has 50). No game code changed.
 - **OAT**, below.
 
 ## OAT: our optimization mod
@@ -82,14 +89,14 @@ The same work also made btcf's own machines cheaper, with no switch: the sorted 
 
 The first combined run (`docs/threads/oat-combined.md`: tick 28% shorter in normal play, 21% flying) was taken while the mob limit was still cut down to fit the circle. **Do not quote those two gains**; all parts together were not re-measured after PR 26 (unknown). A mob farm whose waiting spot is more than 96 blocks from the kill area stops working.
 
-Not tested: a real PC, frame rate, a dedicated server (needs the EULA), several players, the Nether and End in a measuring scene, Embeddium, shaders, and the mods that switch a fix off.
+Not tested: a real PC, frame rate, a dedicated server (needs the EULA), more than two players, the Nether and End in a measuring scene, Embeddium, shaders, and the mods that switch a fix off.
 
 ## Map of the code
 
 - Mod code `src/main/java/io/github/neworangecatfish/btcf/`; pure rules in `core/` with JUnit tests; GameTests in `gametest/`; data in `src/main/resources/data/btcf/`; extracted BTW facts in `data/*.json` (names, numbers, rules, no code).
 - OAT: `oat/` (own Gradle build, `./gradlew -p oat build`; tools in `oat/tools/`).
 - Generators (never edit their output by hand; each has `--check`): `tools/generate_recipes.py`, `tools/gen_registry.py`, `tools/gen_advancements.py`, `tools/gen_nightmare_advancements.py`, `tools/audit_features.py`. Hand-written recipes go in `data/recipes_extra/btcf/`. Hand-written real-PC checks go in `docs/playtest-real-pc.md`.
-- Client checks: `tools/client_shots/boot_check.py` (start check), `tools/client_shots/run.sh` (screenshots), `oat/tools/bench.py --look`, `hiding_check.py`, `items_check.py`.
+- Client checks: `tools/client_shots/boot_check.py` (start check), `tools/client_shots/run.sh` (screenshots), `tools/client_shots/multiplayer.sh` (two clients), `oat/tools/bench.py --look`, `hiding_check.py`, `items_check.py`.
 - Systems by doc: power `docs/power-rules.md`; recipes `docs/recipes.md`; mixins `docs/MIXINS.md`; End fight `docs/END_FIGHT.md`; Nightmare `docs/NIGHTMARE.md`, `docs/NIGHTMARE_DATA.md`, `docs/nightmare-advancements.md`; tech tree `docs/MODPACK_TECH_TREE.md`, `docs/TINKERS_JAVA.md`; wood and 1.20 block rules `docs/POST_1_6_AUDIT.md`; advancement events `docs/advancement-events.md`; player guide `docs/guide/`; credits `CREDITS.md`, `docs/LICENSES.md`, `docs/assets-register.tsv`.
 - Per-thread reports: `docs/threads/<id>.md`. Full history: `docs/STATE_LOG.md`.
 
@@ -109,15 +116,22 @@ Not tested: a real PC, frame rate, a dedicated server (needs the EULA), several 
 - The real-PC checks in `docs/PLAYTEST_CHECKS.md`, including the F3 screenshot, wait until the owner is at the PC.
 
 **Waiting on the owner (default in brackets)**
+- **Five Nightmare recipe changes that move mod gates** (asked 2026-12-27, no answer yet; the pick is to build none until the pack has been played):
+  1. Diamond armour and tools need refined diamonds (netherite and MekaSuit get harder).
+  2. A two-gear recipe made from planks (moves Create).
+  3. Obsidian breaks into shards, and can be made again after the Wither (moves Nether portals and tech mods).
+  4. New netherrack and ground netherrack recipes (hellfire dust is used in the pack).
+  5. The librarian asks a corpse eye and Blood Orbs, not an ender pearl, for an Eye of Ender (changes what Mekanism parts cost).
 - Create's saw also cutting stone (keep).
 
 **Not done**
 - First picks nobody has played: stress impacts, dragon blade stats, trial dragon XP, and when a mob counts as far in `mobs.farthink` (`docs/threads/oat-mobs.md`).
-- nm116: only the squid head-crab view lock is missing.
-- Underworld titanium and tungsten gear (the source cannot make it either), its advancements and fear meter; the honey ball; the gaps in `docs/threads/obtainable.md`; BTW's hunger bar twitch after effort.
+- Underworld titanium and tungsten gear and the honey ball (the source cannot make them either); the gaps in `docs/threads/obtainable.md`.
+- Not ported because the mod has no such block: custom wicker basket (so BTW's basket and bark box recipes stay), blood saw, crude obsidian, the server-only sign recipe.
+- Nobody has looked at the hunger bar twitch or the changed trade screens in a client.
 - Optimization ideas looked at and not built: a path-finding cache (not worth it in an open scene; walled bases and farms unmeasured) and saving chunks off the server thread (21% of server samples while flying, risky for saves). The rest showed too little (`docs/threads/oat-combined.md`).
-- The respawn wait is tested with stand-in players only (two at once included), not with real clients, a real server restart or on a player's own machine. A player who spawns next to other players (before the Nether) is not held, and a player whose bed was broken before the death is not waited for either, so that respawn can still stall.
-- One 25 s tick in the first long test is unexplained (`docs/threads/soak.md`). The End slowdown after the dragons did not come back in a shorter 3.5 day run (32 to 34 ms a tick).
+- Two real clients that die together both respawn, at different places, but nobody has timed the respawn wait in a real client (a separate check was running when this was written; its result goes in its own `docs/threads` file). Not tried on a real server restart or on a player's own machine. A player who spawns next to other players (before the Nether) is not held, and a player whose bed was broken before the death is not waited for either, so that respawn can still stall.
+- Long test stalls: the first run's 25 s tick (`docs/threads/soak.md`) did not come back; the second saw one 5 s gap after a reload and one 1.7 s tick, both unexplained. A click within a second of dying still left a 1 to 2 s gap on the test server, with and without OAT (`soak-2.md`).
 
 ## Toolchain (verified in the cloud workspace)
 

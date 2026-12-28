@@ -571,3 +571,6 @@ Details in `docs/threads/playtest-fixes.md`. Fixed from the owner's first playte
 - PR 23 to 30: Create factory measuring scene; guide book "Mobs and farms" tab; faster item drawing; full mob limit in the 6 chunk circle (100, 130 on a Blood Moon or eclipse) and a Blood Moon report; Create vault search; Mekanism multiblock walls sleep; bug hunt 5.
 - PR 31 to 34: status docs; OAT in the playtest pack and installer; Create machines tick only the behaviours that do something (`oat-create-machines.md`); random respawn waits on the death screen, superflat respawns fixed (`respawn.md`).
 - PR 35: bug hunt 6 over PR 33 and 34; respawn after a server restart fixed (`bug-hunt-6.md`).
+- PR 36: status docs.
+- PR 37 to 41: last missing Nightmare features (`port-last-features.md`); two real clients (`multiplayer.md`); looks checked in the client (`looks-check.md`); eclipse mob skins; bug hunt 7 (`bug-hunt-7.md`).
+- PR 42: second long stress test (`soak-2.md`).
