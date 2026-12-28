@@ -184,7 +184,8 @@ public final class HardcoreSpawn {
 
         // 3. a new random place in the ring around the world spawn, the columns drawn ahead at death first
         BlockPos center = level.getSharedSpawnPos();
-        Deque<BlockPos> planned = level.dimension() == Level.OVERWORLD ? PLANNED.remove(p.getUUID()) : null;
+        Plan plan = level.dimension() == Level.OVERWORLD ? PLANNED.remove(p.getUUID()) : null;
+        Deque<BlockPos> planned = plan == null ? null : plan.columns();
         Supplier<BlockPos> ring = ringColumns(level, prog, mode, rng);
         BlockPos found = SpawnPick.pick(HardcoreSpawnMath.ATTEMPTS,
                 () -> planned == null || planned.isEmpty() ? ring.get() : planned.poll(),
@@ -231,11 +232,19 @@ public final class HardcoreSpawn {
 
     /** How many likely columns have their chunks made while the death screen is up. */
     private static final int PREFETCH_COLUMNS = 3;
+    /** How many columns are drawn at most for one death, when the ones before turn out unfit to stand on. */
+    private static final int MAX_DRAWN_COLUMNS = 4 * PREFETCH_COLUMNS;
     /** Keeps the prepared chunks for a minute. After that they are unloaded, but made and saved, so loading them is quick. */
     private static final TicketType<ChunkPos> NEXT_SPAWN =
             TicketType.create("btcf_next_spawn", Comparator.comparingLong(ChunkPos::toLong), 20 * 60);
     /** Columns drawn at death, by player, waiting for the respawn. */
-    private static final Map<UUID, Deque<BlockPos>> PLANNED = new HashMap<>();
+    private static final Map<UUID, Plan> PLANNED = new HashMap<>();
+
+    /**
+     * {@code data} is the dead player's, kept here because it cannot be asked for later: a second after the death the game
+     * removes the body and its capabilities with it.
+     */
+    private record Plan(Deque<BlockPos> columns, BtcfPlayerData data) {}
 
     /**
      * Draws the columns of the coming hardcore spawn now and has their chunks made in the background. Making chunks far
@@ -254,17 +263,22 @@ public final class HardcoreSpawn {
                 || io.github.neworangecatfish.btcf.endgame.beacon.BeaconEvents.hasWorkingBeacon(p)) {
             return;
         }
-        ServerLevel level = server.overworld();
-        Supplier<BlockPos> ring = ringColumns(level, WorldProgressData.get(server), mode, rng);
         Deque<BlockPos> columns = new ArrayDeque<>();
-        for (int i = 0; i < HardcoreSpawnMath.ATTEMPTS && columns.size() < PREFETCH_COLUMNS; i++) {
+        draw(server.overworld(), mode, d, columns, rng);
+        PLANNED.put(p.getUUID(), new Plan(columns, d));
+    }
+
+    /** Draws up to {@link #PREFETCH_COLUMNS} more columns in a good biome and has their chunks made. */
+    private static void draw(ServerLevel level, DifficultyMode mode, BtcfPlayerData d, Deque<BlockPos> columns, Random rng) {
+        Supplier<BlockPos> ring = ringColumns(level, WorldProgressData.get(level.getServer()), mode, rng);
+        for (int i = 0, drawn = 0; i < HardcoreSpawnMath.ATTEMPTS && drawn < PREFETCH_COLUMNS; i++) {
             BlockPos column = ring.get();
             if (!isBlacklisted(roughBiome(level, column)) && !tooCloseToPrevious(d, level, column)) {
                 columns.add(column);
                 prepare(level, column);
+                drawn++;
             }
         }
-        PLANNED.put(p.getUUID(), columns);
     }
 
     /**
@@ -330,19 +344,22 @@ public final class HardcoreSpawn {
     /**
      * True when the respawn can choose its place without making a chunk: one of the columns drawn at death is made and
      * fit to stand on (it is moved to the front, so the respawn takes it), or nothing is left to wait for.
+     * <p>
+     * {@code p} is the dead body, without its player data from a second after the death on (see {@link Plan}). The wait
+     * used to ask for it, so every click after that first second froze the game while the chunks were made.
      */
     private static boolean nextPlaceReady(MinecraftServer server, ServerPlayer p) {
-        Deque<BlockPos> columns = PLANNED.get(p.getUUID());
-        BtcfPlayerData d = BtcfPlayerData.get(p);
+        Plan plan = PLANNED.get(p.getUUID());
+        Deque<BlockPos> columns = plan == null ? null : plan.columns();
         ServerLevel level = server.overworld();
-        if (columns == null || columns.isEmpty() || d == null || p.getRespawnPosition() != null
-                || togetherAnchor(server, p, level, server.overworld().getGameTime(), WorldProgressData.get(server),
-                        DifficultyData.current(server)) != null) {
+        DifficultyMode mode = DifficultyData.current(server);
+        if (columns == null || columns.isEmpty() || p.getRespawnPosition() != null
+                || togetherAnchor(server, p, level, server.overworld().getGameTime(), WorldProgressData.get(server), mode) != null) {
             return true;
         }
         boolean stillMaking = false;
         for (BlockPos column : columns) {
-            if (level.getChunkSource().getChunkNow(column.getX() >> 4, column.getZ() >> 4) == null) {
+            if (!made(level, column)) {
                 prepare(level, column);   // the ticket lasts a minute; a player who sat longer needs it again
                 stillMaking = true;
                 continue;
@@ -354,13 +371,36 @@ public final class HardcoreSpawn {
                 return true;
             }
         }
-        return !stillMaking;
+        if (stillMaking) {
+            return false;
+        }
+        // none of them is fit to stand on: the respawn would have to make chunks to find one, so draw more and go on waiting
+        if (columns.size() < MAX_DRAWN_COLUMNS) {
+            int before = columns.size();
+            draw(level, mode, plan.data(), columns, new Random());
+            return columns.size() == before;
+        }
+        return true;
+    }
+
+    /**
+     * True when the column's chunk and the eight around it are made: what the player's first ticks at the new place look at.
+     */
+    private static boolean made(ServerLevel level, BlockPos column) {
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                if (level.getChunkSource().getChunkNow((column.getX() >> 4) + x, (column.getZ() >> 4) + z) == null) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     /** The columns drawn at this player's death that no respawn has used yet. */
     public static List<BlockPos> plannedColumns(UUID player) {
-        Deque<BlockPos> columns = PLANNED.get(player);
-        return columns == null ? List.of() : List.copyOf(columns);
+        Plan plan = PLANNED.get(player);
+        return plan == null ? List.of() : List.copyOf(plan.columns());
     }
 
     /** Forgets the columns drawn ahead (the server stopped). */
