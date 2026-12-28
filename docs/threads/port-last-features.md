@@ -22,6 +22,8 @@ The diamond pile, the loom and the wool helmet, chestplate and leggings can no l
 4. The mill stone (with Create, the millstone) grinds netherrack into 8 ground netherrack (was 1), and 8 ground netherrack craft back into netherrack.
 5. The librarian sells the Eye of Ender for a corpse eye and Blood Orbs, not for an ender pearl and emeralds.
 
+(ran) 645 JUnit, the --check tools, 1310 GameTests with and without the big mods, and 1312 after merging the latest dev (without the big mods). Not played by hand.
+
 ## Not ported: the mod has no such block
 Custom wicker basket (so BTW's basket and bark box recipes stay), blood saw, crude obsidian, the server-only sign recipe.
 
