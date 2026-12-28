@@ -189,7 +189,7 @@ public final class EmperorEvents {
 
     @SubscribeEvent
     public static void handBreak(AttackEntityEvent e) {
-        if (e.getTarget() instanceof EndCrystal c && on(c) && !DriedCrystal.is(c)) {
+        if (e.getTarget() instanceof EndCrystal c && on(c) && !DriedCrystal.isDried(c)) {
             crystalLightning(e.getEntity());
         }
     }
@@ -197,7 +197,7 @@ public final class EmperorEvents {
     @SubscribeEvent
     public static void arrowBreak(ProjectileImpactEvent e) {
         Projectile p = e.getProjectile();
-        if (e.getRayTraceResult() instanceof EntityHitResult hit && hit.getEntity() instanceof EndCrystal c && on(c) && !DriedCrystal.is(c)
+        if (e.getRayTraceResult() instanceof EntityHitResult hit && hit.getEntity() instanceof EndCrystal c && on(c) && !DriedCrystal.isDried(c)
                 && p.getOwner() instanceof Player player) {
             crystalLightning(player);
         }

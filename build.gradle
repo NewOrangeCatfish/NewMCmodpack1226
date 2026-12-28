@@ -372,6 +372,21 @@ tasks.register('verifyMixinJar') {
 }
 tasks.named('check') { dependsOn tasks.named('verifyMixinJar') }
 
+// The renamer can leave a call to one of our own methods pointing at a name it has just changed: NoSuchMethodError in
+// the real game only. This reads the renamed jar against the unrenamed one.
+tasks.register('verifyJarLinks', Exec) {
+    group = 'verification'
+    description = 'Checks that the production jar still finds every method and field of ours that it calls'
+    def renamed = tasks.named('renameJar', net.minecraftforge.renamer.gradle.RenameJar).flatMap { it.output }
+    def plain = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    def script = file('tools/check_jar_links.py')
+    inputs.files(renamed, plain, script)
+    doFirst {
+        commandLine 'python3', '-I', script, renamed.get().asFile, plain.get().asFile
+    }
+}
+tasks.named('check') { dependsOn tasks.named('verifyJarLinks') }
+
 // Example configuration to allow publishing using the maven-publish plugin
 // We recommend publishing all of your artifacts to publicly accessible maven so that others can easily consume them as dependencies
 publishing {

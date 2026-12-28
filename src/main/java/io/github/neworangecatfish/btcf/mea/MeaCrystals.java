@@ -85,7 +85,7 @@ public final class MeaCrystals {
             level.removeBlock(at, false);
         }
         EndCrystal charger = dried.btcf$charger();
-        if (charger != null && (charger.isRemoved() || DriedCrystal.is(charger))) {
+        if (charger != null && (charger.isRemoved() || DriedCrystal.isDried(charger))) {
             charger = null;
         }
         if (crystal.time % 10 == 0) {
@@ -115,7 +115,7 @@ public final class MeaCrystals {
         EndCrystal best = null;
         double bestDistance = Double.MAX_VALUE;
         for (EndCrystal c : level.getEntitiesOfClass(EndCrystal.class, dried.getBoundingBox().inflate(RANGE))) {
-            if (c == dried || !c.isAlive() || c.isPassenger() || DriedCrystal.is(c) || healsADragon(level, c)
+            if (c == dried || !c.isAlive() || c.isPassenger() || DriedCrystal.isDried(c) || healsADragon(level, c)
                     || (c != current && charges(level, c))) {
                 continue;
             }
@@ -140,6 +140,6 @@ public final class MeaCrystals {
     /** Whether this healthy crystal is already busy charging a dried one. */
     private static boolean charges(ServerLevel level, EndCrystal crystal) {
         return !level.getEntitiesOfClass(EndCrystal.class, crystal.getBoundingBox().inflate(RANGE + 1),
-                o -> DriedCrystal.is(o) && ((DriedCrystal) o).btcf$charger() == crystal).isEmpty();
+                o -> DriedCrystal.isDried(o) && ((DriedCrystal) o).btcf$charger() == crystal).isEmpty();
     }
 }

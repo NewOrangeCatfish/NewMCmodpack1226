@@ -36,6 +36,30 @@ Tags: (ran) measured, (read) read in code, (inferred), (unknown).
 ## Not done, not tested
 
 - (unknown) On a joined server JEI assumes the default difficulty for fix 3; the server does not send its own.
-- (unknown) The donkey egg with Ice and Fire's End trial switched on.
+- (unknown) In the trial run two elemental dragons were at height 9, well under the island's surface, about 30 s in. Not
+  looked into: whether a player can reach them there.
 - "Uses" of spruce, birch or jungle planks no longer lists the oak gate, trapdoor and boat. Mixed woods still make them.
 - Looked at means screenshots from a software-drawn client.
+
+## Follow-up: the donkey egg with the End trial on (2026-12-28)
+
+Production client, JEI and the four big mods, Nightmare world, `elemental-trial` and `emperor-rules` on
+(`prod.py --trial`).
+
+**Release blocker found and fixed: the game crashed as soon as the trial began.** `NoSuchMethodError:
+DriedCrystal.is`. Making the release jar renamed that static helper to the SRG name of `Entity.is` (a mixin puts its
+interface on an Entity) but left two callers on the old name: the trial's crystal healing, and the emperor rules'
+"you broke a crystal" punishment. In every build since 2026-12-25 (b2901d09). Development runs do not rename, so no
+GameTest could see it. The helper is now `isDried`.
+
+- (ran) `tools/check_jar_links.py` (new, part of `./gradlew build` as `verifyJarLinks`) reads the renamed jar against
+  the unrenamed one. It named the three broken callers before the fix (the third was a GameTest) and none after.
+- (ran) One-off scan of the fixed jar against the game, Forge and mod jars: no other call to something missing (46,670
+  uses, 489 could not be proven either way). OAT's jar: same result.
+- (ran) After the fix: trial begins, the three elemental dragons die (`/kill`), 200 tick gap, the Ender Dragon
+  arrives, dies (`/damage` as the player). No dragon egg before its death; after it exactly 2, stacked at y 64 and 65.
+- (ran) Hitting an End crystal by hand under emperor rules now gives the lightning debuffs instead of a crash.
+- (ran) `./gradlew build`, the four `--check` tools, GameTests 1319 passed alone and with the real mods, client start
+  check.
+- (unknown) Dragons killed in a real fight rather than by command; a second world; multiplayer.
+
