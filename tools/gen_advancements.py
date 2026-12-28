@@ -133,7 +133,9 @@ TAB_BLURB = {"getting_started": "Survive the first days.", "iron_age": "From sto
              "extras": "Souls, possession and oddities."}
 
 # ---- the 38 achievements whose unlock is a Java expression, translated by hand (inferred from the expression text).
-# Each value: ("item", {items, tags}) -> btcf:item_obtained   or   (event, facts, item-spec-or-None) -> btcf:event.
+# Each value: ("item", {items, tags}) -> btcf:item_obtained   or   (event, facts, item-spec-or-None) -> btcf:event.# BTW wording that is no longer true here: with Nightmare on the librarian does not take ender pearls.
+DESCRIPTIONS = {"convert_eyes_of_ender": "Get Eyes of Ender from a Librarian"}
+
 def ev(event, facts=None, item=None):
     return {"event": event, "facts": facts or {}, "item": item}
 EXPR = {
@@ -330,7 +332,7 @@ def build():
             "criteria": {"unlock": {"trigger": trig, "conditions": cond}},
             "requirements": [["unlock"]]}
         lang[key + ".title"] = a["name"]
-        lang[key + ".description"] = a["description"]
+        lang[key + ".description"] = DESCRIPTIONS.get(a["id"], a["description"])
         if trig == "btcf:event":
             e = events.setdefault(cond["event"], {"facts": set(), "item": False, "used_by": []})
             e["facts"].update(cond.get("facts", {}).keys())

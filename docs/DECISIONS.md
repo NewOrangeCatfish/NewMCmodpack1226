@@ -162,3 +162,20 @@ Recorded from the owner's chat answers. (read)
 9. **At most 4 threads at once** (2 to 4) for now, and keep working.
 10. Playtest zips: do not ask about one. The owner asks when at the PC, together with the list of things to check. An F3 screenshot belongs on that list.
 
+
+## Decision 9: owner answers of 2026-12-28 (Nightmare gate changes, donkey egg)
+
+Recorded from the owner's chat answers. (read)
+
+**The five Nightmare recipe changes that move mod gates** (all only in Nightmare worlds; PR 46, details in `docs/threads/port-last-features.md`)
+1. Diamond gear from refined diamonds: **yes**.
+2. Two gears from planks: **yes**, and fix anything that is a problem.
+3. Obsidian: **breaks into blocks, with a crafting recipe that breaks a block into shards**. The count of 4 shards is our pick (inferred); Nightmare's source drops 3 to 6 shards from the mined block instead.
+4. New netherrack and ground netherrack recipes: **yes**.
+5. The librarian's Eye of Ender trade for a corpse eye and Blood Orbs: **yes**.
+
+**Donkey egg** (PR 45, `docs/threads/donkey-egg.md`)
+6. If a donkey enters the End, there are 2 eggs.
+7. Eggs appear only after the dragon fight.
+
+Our picks on top of 6 and 7 (not the owner's words): "eggs" means dragon eggs, once per world, mules do not count, the donkey does not have to live until the kill, and a donkey that arrives after the first kill pays out on the next respawned dragon.

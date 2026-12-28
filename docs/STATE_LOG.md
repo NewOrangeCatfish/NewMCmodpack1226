@@ -574,3 +574,6 @@ Details in `docs/threads/playtest-fixes.md`. Fixed from the owner's first playte
 - PR 36: status docs.
 - PR 37 to 41: last missing Nightmare features (`port-last-features.md`); two real clients (`multiplayer.md`); looks checked in the client (`looks-check.md`); eclipse mob skins; bug hunt 7 (`bug-hunt-7.md`).
 - PR 42: second long stress test (`soak-2.md`).
+- PR 43: status docs.
+- PR 44: the respawn wait now works in a real game (`respawn-client.md`). PR 45: donkey egg (`donkey-egg.md`). PR 46: the five Nightmare gate changes (`port-last-features.md`). PR 47: respawn beside another player waits too (`untested-checks.md`). PR 48: only one respawn place is made at death; bug hunt 8 (`bug-hunt-8.md`). PR 49: one result per crafting grid (`recipe-clashes.md`).
+- Docs pass over PR 44 to 49, with two wording fixes for Nightmare worlds: the guide book's librarian line and the "Eyes of Ender" achievement text.
