@@ -51,9 +51,10 @@ A made-up stop of 0.7 s before each run showed up as 0.70 to 0.73 s, so the timi
 - The sky base look gives up when a chunk it needs is not there.
 - Tests that fail without the fix: `aClickAfterTheBodyIsGoneStillWaits`, `unfitPlacesAreDrawnAgain`,
   `theSkyBaseLookNeverWaitsForAChunk`.
-- The other three respawn tests now clear every online player's last spawn time first. A player left online by another
-  test could be "just cast out", so the click was rightly not held and `leavingWhileWaitingThenRejoining` failed in CI
-  now and then (inferred; that CI failure was not reproduced).
+- `leavingWhileWaitingThenRejoining` failed in CI on a docs-only pull request and once here in the full run ("respawned
+  before the chunks were made"). The drawn places are random; where one is already loaded, the click is rightly not held
+  (inferred: chunks or players other tests left behind). The respawn tests now put their places far outside the ring,
+  where nothing is loaded, and clear every online player's last spawn time so that none counts as "just cast out".
 
 The 1 to 2 s gaps of the stress test's stand-ins were most likely this same fault, not the test server (inferred: the soak
 run was not repeated).

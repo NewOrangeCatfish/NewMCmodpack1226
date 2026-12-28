@@ -4,6 +4,7 @@ import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.player.BtcfPlayerData;
 import io.github.neworangecatfish.btcf.spawn.HardcoreSpawn;
 import io.netty.channel.embedded.EmbeddedChannel;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
@@ -39,6 +40,7 @@ public class RespawnGameTests {
         nobodyElseWasJustCastOut(h);
         var respawn = new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.PERFORM_RESPAWN);
         p.kill();
+        placeFarAway(h, p, 0);
         network.handleClientCommand(respawn);   // the same tick as the death: nothing is made yet
         h.assertTrue(network.player == p, "respawned before the chunks were made");
         network.handleClientCommand(respawn);   // a second click changes nothing
@@ -70,6 +72,8 @@ public class RespawnGameTests {
         nobodyElseWasJustCastOut(h);
         a.kill();
         b.kill();
+        placeFarAway(h, a, 1);
+        placeFarAway(h, b, 2);
         click(na);
         click(nb);
         h.assertTrue(na.player == a && nb.player == b, "respawned before the chunks were made");
@@ -96,6 +100,7 @@ public class RespawnGameTests {
         var old = first.connection;
         nobodyElseWasJustCastOut(h);
         first.kill();
+        placeFarAway(h, first, 3);
         click(old);
         h.assertTrue(old.player == first, "respawned before the chunks were made");
         old.onDisconnect(net.minecraft.network.chat.Component.literal("left the death screen"));
@@ -141,6 +146,7 @@ public class RespawnGameTests {
             p.doTick();   // what the connection does each tick; all in one tick, so no chunk gets made in between
         }
         h.assertTrue(p.isRemoved() && BtcfPlayerData.get(p) == null, "the body and its data are gone, as in a real game");
+        placeFarAway(h, p, 4);
         click(network);
         h.assertTrue(network.player == p, "respawned before the chunks were made");
         h.succeedWhen(() -> {
@@ -160,6 +166,7 @@ public class RespawnGameTests {
         var network = p.connection;
         nobodyElseWasJustCastOut(h);
         p.kill();
+        placeFarAway(h, p, 5);
         var first = HardcoreSpawn.plannedColumns(p.getUUID());
         h.assertTrue(!first.isEmpty(), "no column was drawn");
         for (var column : first) {
@@ -204,6 +211,22 @@ public class RespawnGameTests {
         source.removeRegionTicket(TicketType.FORCED, far, 2, far);
         h.assertTrue(!made, "the look made the game wait for the chunk");
         h.succeed();
+    }
+
+    /**
+     * The drawn places are random, and other tests' players keep chunks loaded all over the ring, so a drawn place can be
+     * ready at once and the click is then rightly not held. These tests use places far outside the ring instead, a
+     * different one for each.
+     */
+    private static void placeFarAway(GameTestHelper h, ServerPlayer p, int which) {
+        int x = 100_000 + which * 4_000;
+        var columns = java.util.List.of(new BlockPos(x, 0, 100_000), new BlockPos(x, 0, 101_000), new BlockPos(x, 0, 102_000));
+        h.assertTrue(!HardcoreSpawn.plannedColumns(p.getUUID()).isEmpty(), "no column was drawn");
+        for (var column : columns) {
+            h.assertTrue(h.getLevel().getChunkSource().getChunkNow(column.getX() >> 4, column.getZ() >> 4) == null,
+                    "a far test place is already loaded: " + column);
+        }
+        HardcoreSpawn.replacePlannedColumns(p.getUUID(), columns);
     }
 
     /**

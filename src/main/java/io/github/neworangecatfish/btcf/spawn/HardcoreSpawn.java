@@ -403,6 +403,14 @@ public final class HardcoreSpawn {
         return plan == null ? List.of() : List.copyOf(plan.columns());
     }
 
+    /**
+     * For tests: puts these in the place of the columns drawn at this player's death, so that a test knows their chunks
+     * are not there yet. A drawn column can be anywhere in the ring, also where another test's player keeps chunks loaded.
+     */
+    public static void replacePlannedColumns(UUID player, List<BlockPos> columns) {
+        PLANNED.computeIfPresent(player, (id, plan) -> new Plan(new ArrayDeque<>(columns), plan.data()));
+    }
+
     /** Forgets the columns drawn ahead (the server stopped). */
     public static void clearPlanned() {
         PLANNED.clear();
