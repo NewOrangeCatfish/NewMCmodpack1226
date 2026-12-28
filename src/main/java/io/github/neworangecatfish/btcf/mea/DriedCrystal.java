@@ -19,7 +19,8 @@ public interface DriedCrystal {
 
     void btcf$setCharger(EndCrystal crystal);
 
-    static boolean is(Entity e) {
+    /** Not named {@code is}: the renamer takes that for {@code Entity.is} and leaves callers behind (check_jar_links). */
+    static boolean isDried(Entity e) {
         return e instanceof DriedCrystal d && d.btcf$isDried();
     }
 }

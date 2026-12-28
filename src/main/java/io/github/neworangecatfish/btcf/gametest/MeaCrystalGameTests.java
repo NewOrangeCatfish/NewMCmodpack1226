@@ -45,7 +45,7 @@ public class MeaCrystalGameTests {
         level.addFreshEntity(attacker);
 
         helper.assertTrue(first.hurt(level.damageSources().mobAttack(attacker), 1), "the hit lands");
-        helper.assertTrue(!first.isRemoved() && DriedCrystal.is(first), "the crystal stays, dried");
+        helper.assertTrue(!first.isRemoved() && DriedCrystal.isDried(first), "the crystal stays, dried");
         var bolts = level.getEntitiesOfClass(LightningBolt.class, new AABB(pigAt, pigAt).inflate(2));
         helper.assertTrue(!bolts.isEmpty(), "lightning strikes the attacker");
         // A bolt flashes again for a random time and would hit the crystal once it works again, drying it a second time.
@@ -55,7 +55,7 @@ public class MeaCrystalGameTests {
         CompoundTag saved = first.saveWithoutId(new CompoundTag());
         EndCrystal loaded = EntityType.END_CRYSTAL.create(level);
         loaded.load(saved);
-        helper.assertTrue(DriedCrystal.is(loaded), "dried is saved");
+        helper.assertTrue(DriedCrystal.isDried(loaded), "dried is saved");
 
         EndCrystal second = crystal(helper, new BlockPos(7, 40, 1));
         EnderDragon dragon = EntityType.ENDER_DRAGON.create(level);
@@ -72,7 +72,7 @@ public class MeaCrystalGameTests {
             dried.btcf$setCharge(MeaCrystals.CHARGE_TICKS - 5);
         });
         helper.runAfterDelay(30, () -> {
-            helper.assertTrue(!DriedCrystal.is(first), "after 640 ticks of charge it works again");
+            helper.assertTrue(!DriedCrystal.isDried(first), "after 640 ticks of charge it works again");
             helper.assertTrue(first.getBeamTarget() == null, "and the beam is gone");
             MeaCrystals.force(false);
             second.hurt(level.damageSources().explosion(null, null), 1);

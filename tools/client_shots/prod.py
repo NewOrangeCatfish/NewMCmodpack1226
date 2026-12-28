@@ -20,6 +20,7 @@ def main():
     ap.add_argument('--extra-mods', help='folder of other mod jars to load too')
     ap.add_argument('--work', default='build/client-prod')
     ap.add_argument('--fresh', action='store_true')
+    ap.add_argument('--trial', action='store_true', help="the End fight trial on for new worlds, as the installer's Ice and Fire choice does")
     a = ap.parse_args()
     jars = [j for j in glob.glob('build/libs/btcf-*.jar') if not j.endswith('-unobfuscated.jar')]
     if len(jars) != 1:
@@ -37,6 +38,9 @@ def main():
     for jar in jars + (glob.glob(os.path.join(a.extra_mods, '*.jar')) if a.extra_mods else []):
         shutil.copy(jar, game / 'mods')
     shutil.copy('tools/modpack/btcf-server.toml', game / 'defaultconfigs')
+    if a.trial:
+        with (game / 'defaultconfigs' / 'btcf-server.toml').open('a') as f:
+            f.write('[endfight]\n\telemental-trial = true\n\temperor-rules = true\n')
     if not (game / 'options.txt').exists():
         (game / 'options.txt').write_text('onboardAccessibility:false\nskipMultiplayerWarning:true\ntutorialStep:none\n'
                                           'pauseOnLostFocus:false\nsoundCategory_master:0.0\njoinedFirstServer:true\n'

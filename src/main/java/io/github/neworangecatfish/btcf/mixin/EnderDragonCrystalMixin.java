@@ -20,7 +20,7 @@ public abstract class EnderDragonCrystalMixin {
 
     @Inject(method = "checkCrystals", at = @At("HEAD"))
     private void btcf$dropDried(CallbackInfo ci) {
-        if (DriedCrystal.is(nearestCrystal)) {
+        if (DriedCrystal.isDried(nearestCrystal)) {
             nearestCrystal = null;
         }
     }
@@ -28,7 +28,7 @@ public abstract class EnderDragonCrystalMixin {
     @ModifyVariable(method = "checkCrystals", at = @At("STORE"), ordinal = 0)
     private List<EndCrystal> btcf$healthyOnly(List<EndCrystal> crystals) {
         List<EndCrystal> healthy = new ArrayList<>(crystals);
-        healthy.removeIf(DriedCrystal::is);
+        healthy.removeIf(DriedCrystal::isDried);
         return healthy;
     }
 }
