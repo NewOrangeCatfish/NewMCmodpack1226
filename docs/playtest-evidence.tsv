@@ -472,3 +472,4 @@ nightmare	nm127	done	fauxVillagersTurnIntoImpostersTogether
 nightmare	nm128	done	everyOverworldBiomeGetsInfestedStone	
 nightmare	nm129	done	nightmareGivesMooshroomsThirtyHealth,aNightmareMooshroomCannotBeMilked	
 nightmare	nm130	done	everyMasterOfTimeCommandRuns,tickCommandSetsRateFreezesAndResets,frozenWorldSkipsEntitiesButNotPlayers,scene:54-end-hell-misc	
+nightmare	nm116	needs-playtest		In survival, stand against a cow or a pig for about a second: does it turn on you, and is that fair? No test covers this push rule.
