@@ -1,7 +1,9 @@
 package io.github.neworangecatfish.btcf.client;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.recipe.logic.WoolColors;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
+import io.github.neworangecatfish.btcf.registry.BtcfItems;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.world.level.GrassColor;
 import net.minecraft.world.level.block.Block;
@@ -10,7 +12,10 @@ import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** Biome colour for the grass faces (tintindex 0) of the mod's grass blocks, in the world and on their items. */
+/**
+ * Colours for greyscale pictures: biome grass on the faces (tintindex 0) of the mod's grass blocks, in the world and on their
+ * items, and the wool colour on wool pieces, knitted wool and wool clothes (BTW tints the same pictures).
+ */
 @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class BlockTints {
     private BlockTints() {}
@@ -28,5 +33,14 @@ public final class BlockTints {
     @SubscribeEvent
     public static void onItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tint) -> GrassColor.getDefaultColor(), grassBlocks());
+        for (int i = 0; i < WoolColors.NAMES.length; i++) {
+            int colour = WoolColors.RGB[i];
+            event.register((stack, tint) -> colour, BtcfItems.get(WoolColors.NAMES[i] + "_wool_piece"),
+                    BtcfItems.get(WoolColors.NAMES[i] + "_knit_wool"));
+        }
+        event.register((stack, tint) -> {
+            var display = stack.getTagElement("display");
+            return display != null && display.contains("color") ? display.getInt("color") : -1;
+        }, BtcfItems.get("wool_helmet"), BtcfItems.get("wool_chest"), BtcfItems.get("wool_leggings"), BtcfItems.get("wool_boots"));
     }
 }

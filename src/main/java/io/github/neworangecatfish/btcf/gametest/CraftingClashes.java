@@ -215,7 +215,7 @@ final class CraftingClashes {
                             continue;
                         }
                         ItemStack theirs = other.recipe.assemble(grid, access);
-                        if (ItemStack.isSameItemSameTags(mine, theirs) || VANILLAS_OWN.equals(Set.of(e.id(), other.id()))) {
+                        if (ItemStack.matches(mine, theirs) || VANILLAS_OWN.equals(Set.of(e.id(), other.id()))) {
                             continue;
                         }
                         clean = false;
@@ -342,7 +342,7 @@ final class CraftingClashes {
                         continue;
                     }
                     ItemStack theirs = other.outputs().isEmpty() ? ItemStack.EMPTY : other.outputs().get(0);
-                    if (ItemStack.isSameItemSameTags(mine, theirs)) {
+                    if (ItemStack.matches(mine, theirs)) {
                         continue;
                     }
                     alone = false;

@@ -1,6 +1,10 @@
 package io.github.neworangecatfish.btcf.jei;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode;
+import io.github.neworangecatfish.btcf.core.difficulty.DifficultyModes;
+import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
+import io.github.neworangecatfish.btcf.recipe.logic.WoolColors;
 import io.github.neworangecatfish.btcf.recipe.BtcfRecipe;
 import io.github.neworangecatfish.btcf.recipe.BtcfRecipeTypes;
 import io.github.neworangecatfish.btcf.recipe.BtcfRecipes;
@@ -23,6 +27,9 @@ import java.util.List;
 import java.util.function.Function;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.runtime.IJeiRuntime;
+import mezz.jei.api.gui.builder.IIngredientAcceptor;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.ICraftingGridHelper;
@@ -146,15 +153,61 @@ public class BtcfJeiPlugin implements IModPlugin {
     public void registerVanillaCategoryExtensions(IVanillaCategoryExtensionRegistration reg) {
         var crafting = reg.getCraftingCategory();
         crafting.addCategoryExtension(KnittingRecipe.class, r -> new GridView(r.getId(),
-                List.of(alt(r.needles()), alt(r.wool()), alt(r.wool())), 0, 0, r.getResultItem(net.minecraft.core.RegistryAccess.EMPTY)));
+                List.of(alt(r.needles()), alt(r.wool()), alt(r.wool())), 0, 0, List.of(r.getResultItem(net.minecraft.core.RegistryAccess.EMPTY))));
         crafting.addCategoryExtension(FishingRodBaitingRecipe.class, r -> new GridView(r.getId(),
-                List.of(alt(r.rod()), alt(r.bait())), 0, 0, r.getResultItem(net.minecraft.core.RegistryAccess.EMPTY)));
-        crafting.addCategoryExtension(WoolShapedRecipe.class, r -> GridView.of(r.getId(), r.inner()));
-        crafting.addCategoryExtension(ConditionalRecipe.class, r -> GridView.of(r.getId(), r.inner()));
+                List.of(alt(r.rod()), alt(r.bait())), 0, 0, List.of(r.getResultItem(net.minecraft.core.RegistryAccess.EMPTY))));
+        crafting.addCategoryExtension(WoolShapedRecipe.class, BtcfJeiPlugin::woolView);
+        crafting.addCategoryExtension(ConditionalRecipe.class, BtcfJeiPlugin::conditionalView);
+    }
+
+    /** JEI turns every slot with several items in step, so the result turns with the wool colours. */
+    private static GridView woolView(WoolShapedRecipe r) {
+        GridView plain = GridView.of(r.getId(), r.inner());
+        int steps = plain.inputs().stream().mapToInt(List::size).max().orElse(1);
+        List<ItemStack> outputs = new ArrayList<>();
+        for (int k = 0; k < steps; k++) {
+            int step = k;
+            int[] wool = plain.inputs().stream().filter(slot -> !slot.isEmpty())
+                    .mapToInt(slot -> WoolColors.indexOfWoolItemPath(
+                            ForgeRegistries.ITEMS.getKey(slot.get(step % slot.size()).getItem()).getPath()))
+                    .filter(colour -> colour >= 0).toArray();
+            outputs.add(r.coloured(plain.outputs().get(0).copy(), wool));
+        }
+        return new GridView(plain.id(), plain.inputs(), plain.width(), plain.height(), outputs);
+    }
+
+    /** A wood that keeps its own vanilla recipe is left out, or the picture would promise the wrong result. */
+    private static GridView conditionalView(ConditionalRecipe r) {
+        GridView plain = GridView.of(r.getId(), r.inner());
+        if (r.unlessOnly().isEmpty()) {
+            return plain;
+        }
+        List<List<ItemStack>> inputs = plain.inputs().stream().map(slot -> {
+            List<ItemStack> kept = slot.stream().filter(s -> !r.unlessOnly().contains(ForgeRegistries.ITEMS.getKey(s.getItem()))).toList();
+            return kept.isEmpty() ? slot : kept;
+        }).toList();
+        return new GridView(plain.id(), inputs, plain.width(), plain.height(), plain.outputs());
+    }
+
+    /** Recipes the world's difficulty switches off are taken out of the list. */
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime runtime) {
+        var server = Minecraft.getInstance().getSingleplayerServer();
+        // a joined server's difficulty is not sent to the client, so there the default mode answers
+        DifficultyMode mode = server == null ? DifficultyModes.get().defaultMode()
+                : server.submit(() -> DifficultyData.current(server)).join();
+        var recipes = runtime.getRecipeManager();
+        List<CraftingRecipe> off = recipes.createRecipeLookup(RecipeTypes.CRAFTING).get()
+                .filter(r -> r instanceof ConditionalRecipe c && c.parameter() != null
+                        && (mode.booleanParamNames().contains(c.parameter()) && mode.getBool(c.parameter())) != c.mustBe())
+                .toList();
+        if (!off.isEmpty()) {
+            recipes.hideRecipes(RecipeTypes.CRAFTING, off);
+        }
     }
 
     /** A crafting grid for JEI: width and height 0 means shapeless. */
-    private record GridView(ResourceLocation id, List<List<ItemStack>> inputs, int width, int height, ItemStack output)
+    private record GridView(ResourceLocation id, List<List<ItemStack>> inputs, int width, int height, List<ItemStack> outputs)
             implements ICraftingCategoryExtension {
         static GridView of(ResourceLocation id, CraftingRecipe r) {
             List<List<ItemStack>> in = new ArrayList<>();
@@ -163,13 +216,23 @@ public class BtcfJeiPlugin implements IModPlugin {
             }
             boolean shaped = r instanceof ShapedRecipe;
             return new GridView(id, in, shaped ? ((ShapedRecipe) r).getWidth() : 0, shaped ? ((ShapedRecipe) r).getHeight() : 0,
-                    r.getResultItem(net.minecraft.core.RegistryAccess.EMPTY));
+                    List.of(r.getResultItem(net.minecraft.core.RegistryAccess.EMPTY)));
         }
 
         @Override
         public void setRecipe(IRecipeLayoutBuilder builder, ICraftingGridHelper helper, IFocusGroup focuses) {
-            helper.createAndSetInputs(builder, inputs, width, height);
-            helper.createAndSetOutputs(builder, List.of(output));
+            var in = helper.createAndSetInputs(builder, inputs, width, height);
+            var out = helper.createAndSetOutputs(builder, outputs);
+            // wool: looking up one colour then shows that colour's wool, not all of them. The 9 slots are in grid order.
+            if (outputs.size() > 1 && width == 3) {
+                List<IIngredientAcceptor<?>> linked = new ArrayList<>(List.of(out));
+                for (int i = 0; i < inputs.size(); i++) {
+                    if (inputs.get(i).size() == outputs.size()) {
+                        linked.add(in.get(i));
+                    }
+                }
+                builder.createFocusLink(linked.toArray(new IIngredientAcceptor<?>[0]));
+            }
         }
 
         @Override
