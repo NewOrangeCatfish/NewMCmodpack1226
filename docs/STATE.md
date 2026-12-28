@@ -1,6 +1,6 @@
 # STATE
 
-Current state only. Last updated 2026-12-28 (after PR 42 of this repo). History lives in `docs/STATE_LOG.md`. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
+Current state only. Last updated 2026-12-28 (after PR 49 of this repo). History lives in `docs/STATE_LOG.md`. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
 
 ## What this is
 
@@ -25,7 +25,7 @@ The repository also holds **OAT** (Optimizing All Things, `oat/`), a separate op
 
 ## Where the code stands (ran unless noted)
 
-- Tests on `dev`: `./gradlew build` 645 JUnit, `tools/run_gametests.sh` 1306 GameTests, the `--check` tools, all green. OAT has its own: `oat/tools/test.sh` (37 JUnit, 19 GameTests).
+- Tests on `dev`: `./gradlew build` 645 JUnit, `tools/run_gametests.sh` 1319 GameTests, the `--check` tools, all green. OAT has its own: `oat/tools/test.sh` (37 JUnit, 19 GameTests).
 - CI (`.github/workflows/build.yml`) runs on `dev`, `main`, `claude/**` and pull requests: `--check` tools, btcf build and GameTests, OAT build and tests, then starts a real client with both built jars up to the title screen.
 - Real mods: `REAL_MODS=all` (or `create`, `tinkers`, `mekanism`, `iaf`) loads Create 6.0.8, Mekanism (with Generators), Tinkers' Construct and Ice and Fire CE 1.2.7 next to our mod in the headless server (`docs/threads/real-mods.md`). `WITH_OAT=1` adds OAT. CI runs without the other mods.
 - A production-style client (built jar, Forge 47.4.29, Linux virtual screen) reached a new world alone and with all four mods plus JEI (`docs/threads/client-look.md`, at dev `d02b52fe`).
@@ -37,17 +37,20 @@ The repository also holds **OAT** (Optimizing All Things, `oat/`), a separate op
 - Advancements: 150 BTW achievements in 5 tabs, 116 Nightmare advancements (`btcf_nightmare`, 7 of them the Underworld's), tech tree tab entries.
 - Not played by a person since the owner's test of 2026-12-20. Feel, sounds, the Windows installer and frame rate are unchecked (unknown). Looks and two-player play were checked only on the cloud machine.
 
-## New since 2026-12-25 (PRs 1 to 42, all on `dev`, in no playtest zip)
+## New since 2026-12-25 (PRs 1 to 49, all on `dev`, in no playtest zip)
 
 - **Mob limit (PR 26).** Nightmare: 100 hostile mobs, 130 while a Blood Moon or a solar eclipse is on. It no longer rises by world stage. Without Nightmare: 90. Monsters now really can stand on glass, leaves and slabs and in bright places during those two events.
 - **Freezes and crashes** (`docs/threads/lag-freezes.md`): the silverfish split no longer multiplies without end (it crashed the server); diamond and emerald piles no longer freeze the game (temples are searched to about 2,000 blocks); random respawn chunks are made in the background.
 - **Play fixes** (`docs/threads/bug-hunt-4.md`, `fat-hunger-bar.md`): boss drops survive blasts, mill stone and brick oven keep their progress, statuses stay after a portal, the hunger bar shows body fat in BTW's finer steps, and the fat levels limit swimming and climbing.
 - **btcf's own slow spots** made cheaper with the same behaviour (`docs/threads/slow-spots.md`).
-- **Respawns** (PR 34, `docs/threads/respawn.md`): a click on Respawn before the new place is ready now waits on the death screen (20 seconds at most) instead of freezing the game; superflat worlds no longer always respawn at the world spawn. The world spawn respawns of the long stress test were the test's own stand-in players. A bug hunt over PR 33 and 34 (PR 35, `docs/threads/bug-hunt-6.md`) found nothing in the Create part and fixed one gap: after a server restart, a player still on the death screen could freeze the game on the click.
+- **Respawns** (PRs 34, 35, 44, 47, 48): a click on Respawn before the new place is ready waits on the death screen (20 seconds at most) instead of freezing the game, and superflat worlds no longer always respawn at the world spawn. PR 34's wait never worked in a real game: the dead body, and our data with it, is removed just as the button unlocks, so nearly every quick click froze the world for 1 to 5 s. Fixed in PR 44 (`docs/threads/respawn-client.md`). PR 47 gave the same wait to a player who respawns beside one who was just cast out (that froze both for 2 to 7 s; `untested-checks.md`). PR 48 makes only one place at death (`bug-hunt-8.md`). On the cloud machine now, one player is in the world 0.6 s after the click (median, 2.2 worst), and two who die at once are on the death screen about 5 s (6 rounds). The longest stops measured are 0.1 to 0.2 s. A real PC is untested. The world spawn respawns of the long stress test were the test's own stand-in players.
 - **Guide book:** a "Mobs and farms" tab.
 - **Mekanism multiblocks** are all tested in GameTests (`docs/threads/bug-hunt-5.md`).
 - **Playtest pack:** it now holds OAT next to btcf (PR 32).
-- **Last missing Nightmare features** (PR 37, `docs/threads/port-last-features.md`; all only with Nightmare on unless said): the remaining recipe and villager trade changes, fear meter, hunger bar twitch, the Underworld advancements, the squid-on-head view lock, plate armour durability, locator waits. As in the source, the diamond pile, loom and wool helmet, chestplate and leggings can no longer be crafted. In every world, a player is now told their own passengers (so a squid on the head is drawn), and the farmer and librarian no longer buy each other's goods. Five changes that move mod gates were left out (see Open).
+- **Last missing Nightmare features** (PR 37, `docs/threads/port-last-features.md`; all only with Nightmare on unless said): the remaining recipe and villager trade changes, fear meter, hunger bar twitch, the Underworld advancements, the squid-on-head view lock, plate armour durability, locator waits. As in the source, the diamond pile, loom and wool helmet, chestplate and leggings can no longer be crafted. In every world, a player is now told their own passengers (so a squid on the head is drawn), and the farmer and librarian no longer buy each other's goods.
+- **Five Nightmare gate changes** (PR 46, the owner's yes, Decision 9; only with Nightmare on): diamond armour is made only from refined diamonds (tools also get that recipe and keep the plain one); four sticks around any planks give 2 gears; a mined obsidian block can be crafted into 4 shards; the mill stone or Create's millstone turns netherrack into 8 ground netherrack, and 8 craft back; the librarian sells the Eye of Ender for a corpse eye and Blood Orbs. `check_obtainable` still reaches every milestone with and without the other mods.
+- **Donkey egg** (PR 45, `docs/threads/donkey-egg.md`): once a donkey has been in the End, the next Ender Dragon kill lays one extra dragon egg (2 on a first kill). Once per world.
+- **One answer per crafting grid** (PR 49, `docs/threads/recipe-clashes.md`): no two crafting or Soulforge recipes share a grid with different results, with or without the other mods; a GameTest fails on a new clash. BTW's pattern stays and the other recipe moves (spruce, birch and jungle trapdoors and buttons, some vanilla stairs, walls and chiseled blocks, a few mod nuggets and casts; the table is in the report). Also removed: a recipe that turned 1 rope into 9. "Bring Home the Beacon" now asks for BTW's beacon.
 - **Multiplayer** (PR 38): food taken off a campfire no longer stays drawn.
 - **Looks checked in the real client** (PR 39, `docs/threads/looks-check.md`): 60 rows are now `done`. Fixed what differed from BTW: platforms dropping riders, a water wheel turning backwards on one axle, the windmill frame, the campfire spit (food now needs a pointed stick as a spit first), placed tools and basket contents, the anchor, missing candle, mill stone, saw and mining charge effects, the eclipse and Blood Moon sky, thunder in Dark Stormy Night, and the real time clock. Packet protocol is now 8.
 - **Eclipse mob skins** (PR 40): made at run time by recolouring the game's own textures, so no Mojang art is stored. Zombie villagers keep their normal skin. The fat player model was seen in the client.
@@ -106,6 +109,7 @@ Not tested: a real PC, frame rate, a dedicated server (needs the EULA), more tha
 - Strata: stone, vanilla deepslate, custom third block. Hand-dug clay = 1 clay + 4 dirt piles. Speed-ups over BTW are on purpose (growth, furnace, trades, brick).
 - Tech tree: Tinkers start to finish, no vanilla tools; with Create the BTW saw and mill stone recipes are off, and Create shafts drive BTW machines, which use Create's stress; Mekanism after the Wither, with Generators and the easy generators off; Ice and Fire dragons only after the Ender Dragon dies; an iron pickaxe before the Nether through the Tinkers melter. Changes to tech tree balance or gates need the owner's OK; fixing something broken does not.
 - Nightmare Mode and M.E.A. are both in scope and ship on in the pack (mod defaults stay off). Twins boss dropped. Glitch Creeper never kicks. M.E.A.: MIT per its `fabric.mod.json`, no LICENSE file, source read after the owner's OK, new code. Pot_Tx agreed on 2026-12-25 ([issue 17](https://github.com/BTW-Community/Mobs-Enhancement-Addon/issues/17)) to public sharing with credit and a link to [M.E.A.](https://github.com/BTW-Community/Mobs-Enhancement-Addon), and said a LICENSE file (MIT) is coming. A release still needs the owner to ask.
+- Nightmare gates (2026-12-28): all five recipe changes that move mod gates are in (Decision 9).
 - Speed work (2026-12-27): a better experience beats a few percent of speed, so 100 mobs and 130 in a Blood Moon or eclipse in the 6 chunk circle. Machines must not work faster, only cost less server time.
 - Playtest zips are built only when the owner asks. The owner cannot download `.jar` from chat; zips only.
 
@@ -116,22 +120,17 @@ Not tested: a real PC, frame rate, a dedicated server (needs the EULA), more tha
 - The real-PC checks in `docs/PLAYTEST_CHECKS.md`, including the F3 screenshot, wait until the owner is at the PC.
 
 **Waiting on the owner (default in brackets)**
-- **Five Nightmare recipe changes that move mod gates** (asked 2026-12-27, no answer yet; the pick is to build none until the pack has been played):
-  1. Diamond armour and tools need refined diamonds (netherite and MekaSuit get harder).
-  2. A two-gear recipe made from planks (moves Create).
-  3. Obsidian breaks into shards, and can be made again after the Wither (moves Nether portals and tech mods).
-  4. New netherrack and ground netherrack recipes (hellfire dust is used in the pack).
-  5. The librarian asks a corpse eye and Blood Orbs, not an ender pearl, for an Eye of Ender (changes what Mekanism parts cost).
 - Create's saw also cutting stone (keep).
 
 **Not done**
 - First picks nobody has played: stress impacts, dragon blade stats, trial dragon XP, and when a mob counts as far in `mobs.farthink` (`docs/threads/oat-mobs.md`).
 - Underworld titanium and tungsten gear and the honey ball (the source cannot make them either); the gaps in `docs/threads/obtainable.md`.
 - Not ported because the mod has no such block: custom wicker basket (so BTW's basket and bark box recipes stay), blood saw, crude obsidian, the server-only sign recipe.
-- Nobody has looked at the hunger bar twitch or the changed trade screens in a client.
+- Nobody has looked at the hunger bar twitch or the changed trade screens in a client, and the new recipes have not been made by hand or seen in JEI or the recipe book (a separate check was running when this was written; its result goes in its own `docs/threads` file). The donkey egg has not been done in a client.
+- BTW's rope coil block is not in the mod. With Tinkers, its own vanilla daylight detector recipe is a second way to get one (no grid is shared).
 - Optimization ideas looked at and not built: a path-finding cache (not worth it in an open scene; walled bases and farms unmeasured) and saving chunks off the server thread (21% of server samples while flying, risky for saves). The rest showed too little (`docs/threads/oat-combined.md`).
-- Two real clients that die together both respawn, at different places, but nobody has timed the respawn wait in a real client (a separate check was running when this was written; its result goes in its own `docs/threads` file). Not tried on a real server restart or on a player's own machine. A player who spawns next to other players (before the Nether) is not held, and a player whose bed was broken before the death is not waited for either, so that respawn can still stall.
-- Long test stalls: the first run's 25 s tick (`docs/threads/soak.md`) did not come back; the second saw one 5 s gap after a reload and one 1.7 s tick, both unexplained. A click within a second of dying still left a 1 to 2 s gap on the test server, with and without OAT (`soak-2.md`).
+- Respawn waits not covered: a bed or anchor respawn is not held, and a second player who joins beside the first with `initialSpawnIsHardcore` on (off by default) is not waited for. Untested: a slower or real PC, a dedicated server, three or more players.
+- Long test stalls: the first run's 25 s tick (`docs/threads/soak.md`) did not come back; the second saw one 5 s gap after a reload and one 1.7 s tick, both unexplained. The 1 to 2 s gap after a quick click (`soak-2.md`) was most likely the respawn fault fixed in PR 44 (inferred: the stress test was not run again).
 
 ## Toolchain (verified in the cloud workspace)
 
