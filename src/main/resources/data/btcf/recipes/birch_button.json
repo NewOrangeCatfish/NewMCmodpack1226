@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "#",
+  "r"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:birch_corner"
+  },
+  "r": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "minecraft:birch_button"
+ }
+}

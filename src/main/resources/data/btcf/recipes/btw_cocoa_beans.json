@@ -4,9 +4,13 @@
  "ingredients": [
   {
    "item": "minecraft:cocoa_beans"
+  },
+  {
+   "item": "minecraft:cocoa_beans"
   }
  ],
  "result": {
-  "item": "btcf:cocoa_beans"
+  "item": "btcf:cocoa_beans",
+  "count": 2
  }
 }

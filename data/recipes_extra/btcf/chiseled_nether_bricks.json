@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SS",
+  "SS"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:nether_brick_slab"
+  }
+ },
+ "result": {
+  "item": "minecraft:chiseled_nether_bricks",
+  "count": 2
+ }
+}

@@ -1,20 +1,28 @@
 {
- "type": "minecraft:crafting_shaped",
- "category": "redstone",
- "pattern": [
-  "#W#",
-  "#W#"
+ "type": "btcf:conditional",
+ "unless_only": [
+  "minecraft:spruce_planks",
+  "minecraft:birch_planks",
+  "minecraft:jungle_planks"
  ],
- "key": {
-  "#": {
-   "item": "minecraft:stick"
+ "recipe": {
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+   "#W#",
+   "#W#"
+  ],
+  "key": {
+   "#": {
+    "item": "minecraft:stick"
+   },
+   "W": {
+    "tag": "btcf:planks"
+   }
   },
-  "W": {
-   "tag": "btcf:planks"
+  "result": {
+   "item": "minecraft:oak_fence_gate"
   }
- },
- "result": {
-  "item": "minecraft:oak_fence_gate"
  },
  "btcf": {
   "source": "CraftingRecipeList.addAlternateVanillaRecipes"

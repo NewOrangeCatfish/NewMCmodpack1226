@@ -1,0 +1,25 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "forge:sand/colorless"
+  },
+  {
+   "tag": "forge:sand/colorless"
+  },
+  {
+   "tag": "forge:sand/colorless"
+  }
+ ],
+ "result": {
+  "item": "tconstruct:blank_sand_cast",
+  "count": 12
+ }
+}

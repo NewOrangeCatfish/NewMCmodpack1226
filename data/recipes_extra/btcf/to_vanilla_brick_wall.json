@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "btcf:brick_wall"
+  }
+ ],
+ "result": {
+  "item": "minecraft:brick_wall"
+ }
+}

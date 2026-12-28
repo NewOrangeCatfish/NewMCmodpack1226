@@ -140,7 +140,7 @@ UNLOCK = {
     "GREED": ("minecraft:gold_nugget", E("nm_greed")),
     "GLUTTONY": ("minecraft:cooked_beef", E("nm_gluttony")),
     "SINNER": ("minecraft:skeleton_skull", E("nm_sinner")),
-    "BEACON_ALL": ("minecraft:beacon", E("nm_beacon_all")),
+    "BEACON_ALL": ("btcf:beacon", E("nm_beacon_all")),
     "BUILD_PORTAL_CORE": ("btcf:nm_portal_core", I("nm_portal_core")),
     "ENTER_UNDERWORLD": ("btcf:nm_undercobble", E("nm_enter_underworld")),
     "MAKE_SOUL_LIGHT": ("btcf:nm_soul_torch", I("nm_soul_torch")),

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "WW#",
+  "WW#"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:stick"
+  },
+  "W": {
+   "item": "minecraft:spruce_planks"
+  }
+ },
+ "result": {
+  "item": "minecraft:spruce_trapdoor"
+ }
+}

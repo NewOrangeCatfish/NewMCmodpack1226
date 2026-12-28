@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "#",
+  "r"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:jungle_corner"
+  },
+  "r": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "minecraft:jungle_button"
+ }
+}

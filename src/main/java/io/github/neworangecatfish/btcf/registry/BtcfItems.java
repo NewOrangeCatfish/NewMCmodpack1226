@@ -175,6 +175,8 @@ public final class BtcfItems {
         var t = i.tool;
         Tier tier = tier(t.material);
         Item.Properties p = props(i, tier.getUses());
+        // Two pointed sticks make knitting needles (BTW). The grid's own repair recipe claims any two of a tool, so no repair.
+        if (i.name.equals("pointy_stick")) p.setNoRepair();
         // BTW damage_vs_entity counts the 4 (sword) or tool base; 1.20 adds 1 (hand) + tier bonus + modifier.
         float mod = t.damage - 1.0F - tier.getAttackDamageBonus();
         return switch (t.toolClass) {

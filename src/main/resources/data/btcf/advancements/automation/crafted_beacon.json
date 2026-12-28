@@ -2,7 +2,7 @@
   "parent": "btcf:automation/killed_wither",
   "display": {
     "icon": {
-      "item": "minecraft:beacon"
+      "item": "btcf:beacon"
     },
     "title": {
       "translate": "advancements.btcf.automation.crafted_beacon.title"
@@ -20,7 +20,7 @@
       "trigger": "btcf:item_obtained",
       "conditions": {
         "items": [
-          "minecraft:beacon"
+          "btcf:beacon"
         ],
         "requires": [
           "btcf:automation/killed_wither"

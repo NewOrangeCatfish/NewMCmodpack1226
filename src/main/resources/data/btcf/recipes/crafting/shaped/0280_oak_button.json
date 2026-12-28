@@ -6,9 +6,14 @@
   "r"
  ],
  "key": {
-  "#": {
-   "tag": "btcf:wooden_corners"
-  },
+  "#": [
+   {
+    "item": "btcf:oak_corner"
+   },
+   {
+    "item": "btcf:blood_wood_corner"
+   }
+  ],
   "r": {
    "item": "minecraft:redstone"
   }
@@ -21,11 +26,12 @@
  },
  "conditions": [
   {
-   "type": "forge:not",
-   "value": {
-    "type": "forge:tag_empty",
-    "tag": "btcf:wooden_corners"
-   }
+   "type": "forge:item_exists",
+   "item": "btcf:blood_wood_corner"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:oak_corner"
   }
  ]
 }

@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "btcf:iron_nugget"
+  }
+ ],
+ "result": {
+  "item": "minecraft:iron_nugget"
+ }
+}

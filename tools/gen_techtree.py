@@ -211,6 +211,8 @@ def build():
         files[f'data/{NS}/tags/items/keys/{e["id"].lower()}.json'] = dump(
             {"replace": False, "values": [{"id": v, "required": False} for v in e["keys"]]})
 
+    files.update(shared_grids())
+
     # v2 rules (tools/techtree_v2.py): need the unpacked mod jars, otherwise the committed files are kept and only listed
     v2rows, v2main, v2tink = [], {}, {}
     if any(scan.values()):
@@ -234,6 +236,46 @@ def build():
     if checked_originals:
         print(f"originals compared: {checked_originals} (type and result match the mod recipes)")
     return files, problems
+
+
+def shared_grids():
+    """One grid, one result (GameTest CraftingClashGameTests). Where two mods, or a mod and BTW, ask for the same grid only
+    one of the two items can be made, so the mod's recipe moves. BTW's recipe keeps the plain grid. Same ratios as before."""
+    def any_of(*mods):
+        return [{"type": "forge:or", "values": [cond(m)[0] for m in mods]}] if len(mods) > 1 else cond(mods[0])
+
+    def shapeless(ingredient, count, item, n):
+        return {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [ingredient] * n,
+                "result": {"item": item, "count": count * n} if count * n > 1 else {"item": item}}
+
+    def moved_if(others, ingredient, count, item, n, own):
+        """The mod's own recipe, asking for n of the ingredient while one of {others} is installed."""
+        return {"conditions": cond(own), "type": "forge:conditional", "recipes": [
+            {"conditions": cond(own) + any_of(*others), "recipe": shapeless(ingredient, count, item, n)},
+            {"conditions": cond(own), "recipe": shapeless(ingredient, count, item, 1)}]}
+
+    def plain(mod, recipe):
+        return dict({"conditions": cond(mod)}, **recipe)
+
+    copper = {"item": "minecraft:copper_ingot"}
+    out = {
+        # BTW: one sand gives eight sand piles, two give a gravel slab
+        "data/tconstruct/recipes/smeltery/sand_cast.json":
+            plain("tconstruct", shapeless({"tag": "forge:sand/colorless"}, 4, "tconstruct:blank_sand_cast", 3)),
+        # the mod takes the vanilla beacon away (BTW's beacon has this grid); Tinkers' copy brought it back
+        "data/tconstruct/recipes/common/glass/vanilla/beacon.json": {"conditions": [{"type": "forge:false"}]},
+        # the steel tags hold Tinkers' and soulforged steel as well: each steel now gives its own mod's nuggets and ingots
+        "data/mekanism/recipes/nuggets/steel.json":
+            plain("mekanism", shapeless({"item": "mekanism:ingot_steel"}, 9, "mekanism:nugget_steel", 1)),
+        "data/mekanism/recipes/processing/steel/ingot/from_block.json":
+            plain("mekanism", shapeless({"item": "mekanism:block_steel"}, 9, "mekanism:ingot_steel", 1)),
+        # three mods make their own nugget from one copper ingot: Create keeps 1, Tinkers takes 2, Ice and Fire 6
+        "data/tconstruct/recipes/common/materials/copper_nugget_from_ingot.json":
+            moved_if(("create",), copper, 9, "tconstruct:copper_nugget", 2, "tconstruct"),
+        "data/iceandfire/recipes/copper_ingot_to_nuggets.json":
+            moved_if(("create", "tconstruct"), copper, 9, "iceandfire:copper_nugget", 6, "iceandfire"),
+    }
+    return {path: dump(obj) for path, obj in out.items()}
 
 
 def gates_md(eras, gates, advs):
