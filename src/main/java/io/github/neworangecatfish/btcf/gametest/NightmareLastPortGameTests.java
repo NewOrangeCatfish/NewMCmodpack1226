@@ -138,4 +138,24 @@ public class NightmareLastPortGameTests {
         }
         h.succeed();
     }
+
+    /** A respawned player has the old body's entity id; what was told to the old body must not count for the new one. */
+    @GameTest(template = "empty", batch = "lastPortPassengersRespawn")
+    public static void aRespawnedPlayerStartsWithNoPassengersToForget(GameTestHelper h) {
+        ServerPlayer p = PathPlayers.join(h, new BlockPos(1, 1, 1));
+        try {
+            Pig pig = EntityType.PIG.create(h.getLevel());
+            pig.moveTo(p.getX(), p.getY(), p.getZ());
+            h.getLevel().addFreshEntity(pig);
+            h.assertTrue(pig.startRiding(p, true), "the pig gets on");
+            h.assertTrue(PassengerSync.changed(p), "the old body is told");
+            ServerPlayer again = p.server.getPlayerList().respawn(p, false);
+            h.assertTrue(again.getId() == p.getId(), "vanilla keeps the id over a respawn");
+            h.assertTrue(!PassengerSync.changed(again), "the new body has nothing to hear about");
+            pig.discard();
+        } finally {
+            PathPlayers.leave(p);
+        }
+        h.succeed();
+    }
 }

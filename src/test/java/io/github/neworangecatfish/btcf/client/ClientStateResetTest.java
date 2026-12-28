@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import io.github.neworangecatfish.btcf.nightmare.client.HellClient;
+import io.github.neworangecatfish.btcf.nightmare.client.NightmareSky;
 import org.junit.jupiter.api.Test;
 
 class ClientStateResetTest {
@@ -13,6 +14,7 @@ class ClientStateResetTest {
         StatusHud.setHardmodeDays(2);
         HellClient.setOn(true);
         StatusHud.setModes(io.github.neworangecatfish.btcf.core.nightmare.ModeFlags.DARK_STORMY_NIGHT);
+        NightmareSky.setEclipse(true);
 
         ClientStateReset.resetHud();
 
@@ -21,5 +23,6 @@ class ClientStateResetTest {
         assertEquals(0, StatusHud.stage(), "stage");
         assertFalse(HellClient.on(), "Hell sky");
         assertFalse(StatusHud.darkStormy(), "Dark Stormy Night");
+        assertFalse(NightmareSky.eclipseSaid(), "eclipse sky and mobs");
     }
 }

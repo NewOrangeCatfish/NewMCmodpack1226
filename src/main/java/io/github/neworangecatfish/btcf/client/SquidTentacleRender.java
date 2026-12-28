@@ -97,8 +97,9 @@ public final class SquidTentacleRender {
             stack.mulPose(new Quaternionf().rotationTo(new Vector3f(0, 1, 0), new Vector3f((float) d.x, (float) d.y, (float) d.z).normalize()));
             float w = widthScale(tick);
             stack.scale(w, (float) length, w);
-            VertexConsumer vc = event.getMultiBufferSource().getBuffer(RenderType.entityCutoutNoCull(
-                    squid instanceof io.github.neworangecatfish.btcf.underworld.mob.VoidSquid ? VOID_SQUID_TEXTURE : SQUID_TEXTURE));
+            ResourceLocation skin = squid instanceof io.github.neworangecatfish.btcf.underworld.mob.VoidSquid ? VOID_SQUID_TEXTURE : SQUID_TEXTURE;
+            // the arm wears the body's skin, also in an eclipse
+            VertexConsumer vc = event.getMultiBufferSource().getBuffer(RenderType.entityCutoutNoCull(EclipseSkins.swap(skin, squid)));
             arm().render(stack, vc, event.getPackedLight(), OverlayTexture.NO_OVERLAY);
             stack.popPose();
         }

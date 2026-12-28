@@ -2,12 +2,14 @@ package io.github.neworangecatfish.btcf.player;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.Map;
-import java.util.WeakHashMap;
+import java.util.UUID;
 import net.minecraft.network.protocol.game.ClientboundSetPassengersPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -19,7 +21,11 @@ import net.minecraftforge.fml.common.Mod;
 public final class PassengerSync {
     private PassengerSync() {}
 
-    private static final Map<ServerPlayer, int[]> SENT = new WeakHashMap<>();
+    /**
+     * What each player was last told. Keyed by account, not by the player object: a respawned body takes over the old one's entity id,
+     * and entities with the same id are equal, so an object key mixed the two bodies up and could later forget the new one.
+     */
+    private static final Map<UUID, int[]> SENT = new HashMap<>();
     private static final int[] NONE = new int[0];
 
     @SubscribeEvent
@@ -29,14 +35,25 @@ public final class PassengerSync {
         }
     }
 
+    /** A new body (respawn, or back from the End) starts with no riders, on the server and on the client. */
+    @SubscribeEvent
+    public static void newBody(PlayerEvent.Clone e) {
+        SENT.remove(e.getEntity().getUUID());
+    }
+
+    @SubscribeEvent
+    public static void left(PlayerEvent.PlayerLoggedOutEvent e) {
+        SENT.remove(e.getEntity().getUUID());
+    }
+
     /** True once after the player's passengers changed (test seam). */
     public static boolean changed(ServerPlayer player) {
         int[] now = player.getPassengers().isEmpty() ? NONE : player.getPassengers().stream().mapToInt(Entity::getId).toArray();
-        int[] before = SENT.getOrDefault(player, NONE);
+        int[] before = SENT.getOrDefault(player.getUUID(), NONE);
         if (Arrays.equals(now, before)) {
             return false;
         }
-        SENT.put(player, now);
+        SENT.put(player.getUUID(), now);
         return true;
     }
 }

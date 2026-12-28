@@ -45,6 +45,11 @@ public final class NightmareSky {
         eclipse = on;
     }
 
+    /** What the server last said, whatever the dimension. */
+    public static boolean eclipseSaid() {
+        return eclipse;
+    }
+
     public static boolean eclipse(ClientLevel level) {
         return eclipse && level.dimension() == Level.OVERWORLD;
     }
