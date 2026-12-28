@@ -30,5 +30,13 @@ Custom wicker basket (so BTW's basket and bark box recipes stay), blood saw, cru
 - The fear meter's gloom and night steps only raise fear; in the source they can also lower it.
 - Locator wait: a sixth for every locator item (the source divides the diamond pile twice).
 
+## Eclipse mob skins (second pass)
+During a solar eclipse, mobs outside the End change skin: zombie, zombified piglin, skeleton and its fire, ice and ender variants, wither skeleton, creeper, fire creeper, shadow zombie, spider, enderman, squid, cow, pig, sheep, chicken (changes colour), ghast, witch, blaze, slime (colour by size), horse, donkey and mule. The source's pictures are edits of Mojang art, so the game recolours its own textures instead (`core/nightmare/EclipseRecolor`, `client/EclipseSkins`); resource packs are recoloured too. (ran) `EclipseRecolorTest`, scene `62-eclipse-mobs-fat-player` looked at.
+
+Not covered: zombie villagers keep their normal skin (the 1.20.1 model has another layout).
+
+## Fat player model
+Was already in dev (`HumanoidModelFatMixin`, `HumanoidArmorLayerFatMixin`). (ran) now seen in the real client, with and without armor, and from a second player (`multiplayer.sh`). Both rows are `done`.
+
 ## Untested
 Nothing here was played by hand. Screen effects, the view lock and the trade screens need a look in a client.

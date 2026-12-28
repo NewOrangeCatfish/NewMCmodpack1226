@@ -491,8 +491,8 @@ ported-differently	btw.entity.mob.villager	TradeList	other
 done	btw.entity.model	CowUdderModel	mobs-world
 done	btw.entity.model	DireWolfModel	mobs-world
 ported-differently	btw.entity.model	ModernBatModel	mobs-world
-needs-playtest	btw.entity.model	PlayerArmorModel	tools-weapons-armor
-needs-playtest	btw.entity.model	PlayerModel	other
+done	btw.entity.model	PlayerArmorModel	tools-weapons-armor
+done	btw.entity.model	PlayerModel	other
 done	btw.entity.model	SquidTentacleModel	mobs-world
 done	btw.entity.model	WaterWheelModel	mechanical-power
 done	btw.entity.model	WindMillModel	mechanical-power
