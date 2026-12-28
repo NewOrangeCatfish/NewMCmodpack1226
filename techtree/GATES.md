@@ -27,6 +27,10 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T0 | BTW / btcf | `btcf:crafting/shapeless/0029_stone_shovel` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
 | T0 | BTW / btcf | `btcf:crafting/shapeless/0030_stone_axe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
 | T0 | BTW / btcf | `btcf:crafting/shapeless/0031_stone_shovel` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:nightmare_diamond_axe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:nightmare_diamond_pickaxe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:nightmare_diamond_shovel` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
+| T0 | BTW / btcf | `btcf:nightmare_diamond_sword` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
 | T0 | BTW / btcf | `btcf_techtree:gravel_to_flint` | add | Three gravel make one flint, so a flint-and-stick start works without finding flint by luck. |
 | T0 | Vanilla | `minecraft:diamond_axe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |
 | T0 | Vanilla | `minecraft:diamond_hoe` | disable | Tools come from Tinkers' Construct only. Found tools still work and can be melted. |

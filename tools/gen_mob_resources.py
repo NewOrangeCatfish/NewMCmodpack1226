@@ -241,6 +241,8 @@ def nightmare_trades():
             _scroll("nm_scroll_blast", 4, "blast_protection", (12, 24), w=1.2),
             _sell("nm_sell_soul_flux", 4, ("btcf:soul_flux", 2, 4), w=1.2),
             _scroll("nm_scroll_power", 5, "power", (24, 32)),
+            _nm("nm_convert_eye_of_ender", 5, "convert", "btcf:corpse_eye", "minecraft:ender_eye",
+                inp2=("btcf:nm_blood_orb", 4, 10), mandatory=True),
         ],
         "priest": [
             _buy("nm_buy_ocular", 2, "btcf:ocular_of_ender", emeralds=2, level_up=True),
@@ -283,12 +285,11 @@ def nightmare_trades():
     }
 
 
-# BTW trades Nightmare takes away. Kept on purpose: the librarian's ender pearl to eye of ender (its swap changes
-# what Mekanism recipes cost, so it is the owner's call) and buy_paper (the source both removes it and changes its
-# count; the change is what takes effect there).
+# BTW trades Nightmare takes away. Kept on purpose: buy_paper (the source both removes it and changes its count; the
+# change is what takes effect there). The ender pearl to eye of ender trade is replaced by nm_convert_eye_of_ender.
 NIGHTMARE_REMOVED = {
     "farmer": ["buy_millstone", "sell_looting_scroll", "buy_brown_mushrooms"],
-    "librarian": ["sell_advanced_redstone", "sell_power_scroll", "buy_bat_wings"],
+    "librarian": ["sell_advanced_redstone", "sell_power_scroll", "buy_bat_wings", "convert_eyes_of_ender"],
     "priest": ["sell_fortune_scroll", "buy_vessel_of_the_dragon", "buy_infernal_enchanter"],
     "blacksmith": ["sell_unbreaking_scroll"],
     "butcher": ["sell_sharpness_scroll", "buy_leash"],

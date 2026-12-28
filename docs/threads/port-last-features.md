@@ -15,12 +15,12 @@ The diamond pile, the loom and the wool helmet, chestplate and leggings can no l
 - Vessel XP texture, fat player model and armour, modern bat model: done before (`port-last-five.md`).
 - Honey ball, Underworld titanium and tungsten gear: the source cannot make them either.
 
-## Left out on purpose (owner's call, they move tech mod gates)
-- Diamond armour and tools from refined diamonds (moves netherite and MekaSuit).
-- Gear recipe from planks, two gears (moves Create).
-- Obsidian breaking into shards, and obsidian made again after the Wither (moves Nether portals and tech mods).
-- Netherrack and ground netherrack recipes (hellfire dust is used in the pack).
-- Librarian: corpse eye and Blood Orbs instead of ender pearl for an eye of ender (changes what Mekanism parts cost).
+## The five gate changes (owner's yes, 2026-12-28; Nightmare worlds only)
+1. Diamond armour is crafted only from refined diamonds (5, 8, 7, 4; no armour plate) and melts back into them. The diamond tools, chisel and shears get a second recipe with refined diamonds; as in the source, the plain diamond ingot one stays. With Tinkers the vanilla tool recipes stay off.
+2. Gears: four sticks around any planks make 2 gears (was around a log, 4 gears).
+3. Obsidian still drops as a block when mined. A shapeless recipe breaks one block into 4 obsidian shards. The 4 is our pick (inferred): the source drops 3 to 6 shards from the mined block instead.
+4. The mill stone (with Create, the millstone) grinds netherrack into 8 ground netherrack (was 1), and 8 ground netherrack craft back into netherrack.
+5. The librarian sells the Eye of Ender for a corpse eye and Blood Orbs, not for an ender pearl and emeralds.
 
 ## Not ported: the mod has no such block
 Custom wicker basket (so BTW's basket and bark box recipes stay), blood saw, crude obsidian, the server-only sign recipe.
