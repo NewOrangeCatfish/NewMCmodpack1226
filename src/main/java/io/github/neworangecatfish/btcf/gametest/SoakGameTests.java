@@ -2,6 +2,8 @@ package io.github.neworangecatfish.btcf.gametest;
 
 import com.mojang.authlib.GameProfile;
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.player.BtcfPlayerData;
+import io.github.neworangecatfish.btcf.spawn.WorldProgressData;
 import io.github.neworangecatfish.btcf.endfight.EndFightData;
 import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither;
@@ -27,6 +29,12 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket;
+import net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket;
+import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -56,6 +64,11 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Long lag and crash run, {@code tools/run_soak.sh}. Without the environment variable {@code BTCF_SOAK} (a number of
  * in-game days) the one test here passes at once and nothing else happens.
  *
+ * <p>The stand-ins answer the server as a client does (they confirm teleports and press Respawn), and monsters see and
+ * attack them while the damage is thrown away. With {@code BTCF_SOAK_SOLO} set there is one stand-in only, the server is
+ * paced to 20 ticks a second, and it goes through fixed phases (day, night, Blood Moon, dragon fight, eclipse, Nether,
+ * many respawns) to measure what one player costs.
+ *
  * <p>Stand-in players keep the three dimensions loaded and ticking: one stays at a base built from every btcf block, one
  * walks outwards, one lives in the Nether, one dies now and then and respawns, one goes to the End. They hit monsters in
  * reach. A script keyed on days played starts the hardmode, enters the Nether, summons the Bloodwither, runs the End
@@ -82,6 +95,15 @@ public class SoakGameTests {
         ServerPlayer player;
         final boolean mortal;
         int deadTicks;
+        /** Ticks after death at which the Respawn button is pressed, the tick it was pressed, and what followed. */
+        int clickAfter;
+        long clickedAt = -1;
+        long clickNanos;
+        long worstSinceClick;
+        /** The same split in two: the tick itself, and the work the server does between two ticks. */
+        long worstTickSinceClick;
+        long worstBetweenSinceClick;
+        BlockPos diedAt;
         /** Where this stand-in stays: no client moves it, so anything that does (falling, knockback, water) is undone. */
         Vec3 anchor;
 
@@ -114,6 +136,33 @@ public class SoakGameTests {
         private final java.util.function.Consumer<TickEvent.ServerTickEvent> startListener = this::tickStart;
         private final java.util.function.Consumer<TickEvent.ServerTickEvent> endListener = this::tickEnd;
         private boolean failed;
+        private static final boolean SOLO = System.getenv("BTCF_SOAK_SOLO") != null;
+        /** Ticks the Respawn button waits after a death, taken in turn: at once, after 1 s, 5 s and 10 s. */
+        private static final int[] CLICK_AFTER = {1, 20, 100, 200};
+        /** Tick times by what was going on (day, night, Blood Moon, ...), for the table at the end. */
+        private final Map<String, Times> buckets = new LinkedHashMap<>();
+        private long nextPace;
+        private long slept;
+        private final java.util.function.Consumer<LivingAttackEvent> shieldListener = this::shield;
+        /** Solo run: the phase, the tick it began and its settling time. */
+        private int phase = -1;
+        private long phaseStart;
+        private int soloDeaths;
+
+        /** A growing list of tick times. */
+        private static final class Times {
+            long[] v = new long[1024];
+            int n;
+            long worstWall;
+
+            void add(long nanos, long wall) {
+                if (n == v.length) {
+                    v = Arrays.copyOf(v, n * 2);
+                }
+                v[n++] = nanos;
+                worstWall = Math.max(worstWall, wall);
+            }
+        }
 
         Soak(GameTestHelper h, double days) {
             this.h = h;
@@ -152,9 +201,13 @@ public class SoakGameTests {
             } else {
                 buildBase(overworld);
             }
+            // cancelled attacks do no harm; abilities.invulnerable would also have hidden the stand-ins from monsters
+            MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, LivingAttackEvent.class, shieldListener);
             join("soak-base", false, overworld, 0.5, surface(overworld, 0, 0) + 1, 0.5);
-            join("soak-walker", false, overworld, 200.5, surface(overworld, 200, 0) + 1, 0.5);
-            join("soak-mortal", true, overworld, -120.5, surface(overworld, -120, 0) + 1, 0.5);
+            if (!SOLO) {
+                join("soak-walker", false, overworld, 200.5, surface(overworld, 200, 0) + 1, 0.5);
+                join("soak-mortal", true, overworld, -120.5, surface(overworld, -120, 0) + 1, 0.5);
+            }
             MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, TickEvent.ServerTickEvent.class, startListener);
             MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, TickEvent.ServerTickEvent.class, endListener);
             say("players joined, running " + segmentTicks + " ticks");
@@ -220,9 +273,27 @@ public class SoakGameTests {
         /** A respawned player is a new one with its own flags, so they are set again. */
         private static void guard(Stand s) {
             s.player.setNoGravity(true);
-            if (!s.mortal && !s.player.getAbilities().invulnerable) {
-                s.player.getAbilities().invulnerable = true;
-                s.player.onUpdateAbilities();
+        }
+
+        private void shield(LivingAttackEvent e) {
+            if (e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+                return;
+            }
+            for (Stand s : players) {
+                if (s.player == e.getEntity() && !s.mortal) {
+                    e.setCanceled(true);
+                }
+            }
+        }
+
+        /** What a client does with what the server sends it: confirms every teleport. */
+        private static void answer(Stand s) {
+            Object message;
+            while ((message = s.channel.readOutbound()) != null) {
+                if (message instanceof ClientboundPlayerPositionPacket position && s.player.connection != null) {
+                    s.player.connection.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(position.getId()));
+                }
+                io.netty.util.ReferenceCountUtil.release(message);
             }
         }
 
@@ -252,11 +323,28 @@ public class SoakGameTests {
 
         private void tickStart(TickEvent.ServerTickEvent e) {
             if (e.phase == TickEvent.Phase.START) {
+                if (SOLO) {
+                    pace();
+                }
                 tickStart = System.nanoTime();
                 if (watchdog == null) {
                     watch(Thread.currentThread());
                 }
             }
+        }
+
+        /** Waits until 50 ms have passed since the last tick began, doing the chunk work a waiting server does. */
+        private void pace() {
+            long from = System.nanoTime();
+            long deadline = nextPace;
+            server.managedBlock(() -> {
+                for (ServerLevel level : server.getAllLevels()) {
+                    level.getChunkSource().pollTask();
+                }
+                return System.nanoTime() >= deadline;
+            });
+            slept = System.nanoTime() - from;
+            nextPace = Math.max(deadline, from) + 50_000_000L;
         }
 
         private Thread watchdog;
@@ -267,7 +355,8 @@ public class SoakGameTests {
                 while (serverThread.isAlive()) {
                     long began = tickStart;
                     long ms = (System.nanoTime() - began) / 1_000_000;
-                    if (began != 0 && ms > 4000 && lastEnd < began) {
+                    boolean close = SOLO && phase == 9;
+                    if (began != 0 && ms > (close ? 300 : 4000) && lastEnd < began) {
                         StringBuilder stack = new StringBuilder("stall: " + ms + " ms in one tick, " + serverThread.getState());
                         StackTraceElement[] frames = serverThread.getStackTrace();
                         for (int i = 0; i < Math.min(frames.length, 45); i++) {
@@ -276,7 +365,7 @@ public class SoakGameTests {
                         say(stack.toString());
                     }
                     try {
-                        Thread.sleep(3000);
+                        Thread.sleep(close ? 100 : 3000);
                     } catch (InterruptedException e) {
                         return;
                     }
@@ -293,7 +382,16 @@ public class SoakGameTests {
             try {
                 long now = System.nanoTime();
                 sample[sampled] = now - tickStart;
-                wallSample[sampled] = lastEnd == 0 ? sample[sampled] : now - lastEnd;
+                wallSample[sampled] = lastEnd == 0 ? sample[sampled] : Math.max(sample[sampled], now - lastEnd - slept);
+                String what = activity();
+                buckets.computeIfAbsent(what, k -> new Times()).add(sample[sampled], wallSample[sampled]);
+                for (Stand s : players) {
+                    if (s.clickedAt >= 0) {
+                        s.worstSinceClick = Math.max(s.worstSinceClick, wallSample[sampled]);
+                        s.worstTickSinceClick = Math.max(s.worstTickSinceClick, sample[sampled]);
+                        s.worstBetweenSinceClick = Math.max(s.worstBetweenSinceClick, wallSample[sampled] - sample[sampled]);
+                    }
+                }
                 if (now - tickStart > 250_000_000L) {
                     say("slow tick " + (now - tickStart) / 1_000_000 + " ms at day " + days(total));
                 }
@@ -302,13 +400,16 @@ public class SoakGameTests {
                 ran++;
                 total++;
                 drive();
+                if (done) {
+                    return;
+                }
                 if (sampled == sample.length) {
                     report();
                 }
                 if (total % 24000 == 0) {
                     memory();
                 }
-                if (ran >= segmentTicks) {
+                if (!SOLO && ran >= segmentTicks) {
                     finish();
                 }
             } catch (Throwable t) {
@@ -322,7 +423,7 @@ public class SoakGameTests {
 
         private void drive() {
             for (Stand s : players) {
-                s.channel.releaseOutbound();
+                answer(s);
                 ServerPlayer now = server.getPlayerList().getPlayer(s.player.getUUID());
                 if (now != null) {
                     s.player = now;
@@ -331,23 +432,32 @@ public class SoakGameTests {
                 if (p.isDeadOrDying()) {
                     if (s.deadTicks++ == 0) {
                         deaths++;
+                        s.clickAfter = CLICK_AFTER[deaths % CLICK_AFTER.length];
+                        s.diedAt = p.blockPosition();
                     }
-                    if (s.deadTicks > 40) {
+                    if (s.deadTicks == s.clickAfter) {
+                        s.clickedAt = total;
+                        s.worstSinceClick = 0;
+                        s.worstTickSinceClick = 0;
+                        s.worstBetweenSinceClick = 0;
                         long t = System.nanoTime();
-                        s.player = server.getPlayerList().respawn(p, false);
-                        s.player.connection.player = s.player;
-                        // The position logged below is still the world spawn: the hardcore spawn's teleport waits for a
-                        // client to confirm it, and a stand-in has none. The time includes choosing and loading it.
-                        say("respawn took " + (System.nanoTime() - t) / 1_000_000 + " ms at " + s.player.blockPosition().toShortString());
-                        // Stand-ins do not swim, and a world can have its spawn under the sea: back to a spot above water.
-                        move(s, server.overworld(), -119.5, surface(server.overworld(), -120, 0) + 1, 0.5);
-                        s.deadTicks = 0;
-                        respawns++;
+                        p.connection.handleClientCommand(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.PERFORM_RESPAWN));
+                        s.clickNanos = System.nanoTime() - t;
+                    } else if (s.deadTicks > s.clickAfter + 600) {
+                        throw new IllegalStateException(s.name + " is still dead 600 ticks after pressing Respawn");
                     }
                     continue;
                 }
+                if (s.deadTicks > 0) {
+                    respawned(s);
+                }
                 guard(s);
                 p.doTick();
+                if (s.clickedAt >= 0 && total - s.clickedAt >= 100) {
+                    say("  longest tick in the 100 after that respawn " + s.worstSinceClick / 1_000_000 + " ms (in the tick "
+                            + s.worstTickSinceClick / 1_000_000 + ", between ticks " + s.worstBetweenSinceClick / 1_000_000 + ")");
+                    s.clickedAt = -1;
+                }
                 if (s.anchor != null && total % 20 == 10 && p.position().distanceToSqr(s.anchor) > 4.0) {
                     move(s, p.serverLevel(), s.anchor.x, s.anchor.y, s.anchor.z);
                 }
@@ -356,13 +466,130 @@ public class SoakGameTests {
                 }
             }
             walk();
-            if (total % 36000 == 30000) {
+            if (!SOLO && total % 8000 == 6000) {
                 Stand m = stand("soak-mortal");
                 if (m != null && !m.player.isDeadOrDying()) {
                     m.player.kill();
                 }
             }
-            script();
+            if (SOLO) {
+                soloScript();
+            } else {
+                script();
+            }
+        }
+
+        /** The stand-in is alive again: says how it went and stays at the new place, as a player would. */
+        private void respawned(Stand s) {
+            ServerPlayer p = s.player;
+            BtcfPlayerData d = BtcfPlayerData.get(p);
+            BlockPos at = p.blockPosition();
+            boolean there = d != null && d.hasSpawn && Math.abs(p.getX() - d.spawnX) < 1.5 && Math.abs(p.getZ() - d.spawnZ) < 1.5;
+            say("respawn " + (respawns + 1) + ": pressed after " + s.clickAfter + " ticks, held " + (total - s.clickedAt) + " ticks, click took "
+                    + s.clickNanos / 1_000_000 + " ms, now at " + at.toShortString() + " in " + p.level().dimension().location().getPath()
+                    + ", " + Math.round(Math.sqrt(at.distSqr(s.diedAt))) + " blocks from the death, " + (there ? "at its random spawn" : "NOT at a random spawn"));
+            s.deadTicks = 0;
+            respawns++;
+            s.anchor = p.position();
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.NETHERITE_SWORD));
+        }
+
+        /** What is going on this tick, for the table of tick times. */
+        private String activity() {
+            if (SOLO) {
+                return phase < 0 || total - phaseStart < SETTLE ? "settling" : SOLO_PHASES[phase];
+            }
+            boolean after = WorldProgressData.get(server).dragonDefeated;
+            boolean fighting = !after && step >= 6;
+            String event = NightmareState.hell() ? "Hell" : NightmareState.bloodMoon() ? "Blood Moon" : NightmareState.eclipse() ? "eclipse"
+                    : io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.isNight(server.overworld().getDayTime()) ? "night" : "day";
+            if (WorldProgressData.get(server).netherReached) {
+                return (after ? "after dragon, " : fighting ? "dragon fight, " : "hardmode, ") + event;
+            }
+            return "before hardmode, " + event;
+        }
+
+        private static final int SETTLE = 600;
+        /** {@code BTCF_SOAK_SOLO_FROM}: the phase to start with (0 is the first). */
+        private static final int SOLO_FROM = Integer.parseInt(System.getenv().getOrDefault("BTCF_SOAK_SOLO_FROM", "0"));
+        private static final String[] SOLO_PHASES = {"day", "night", "Blood Moon", "dragon fight", "End after the fight",
+            "night after dragon", "Blood Moon after dragon", "eclipse", "Nether", "respawns"};
+        /** Ticks measured in each phase, after the settling ticks. The fight ends when the Ender Dragon is dead. */
+        private static final int[] SOLO_TICKS = {4800, 4800, 4800, 30000, 4800, 4800, 4800, 4800, 4800,
+            400 * Integer.parseInt(System.getenv().getOrDefault("BTCF_SOAK_SOLO_DEATHS", "40"))};
+
+        private void soloScript() {
+            ServerLevel overworld = server.overworld();
+            Stand me = players.get(0);
+            boolean fightOver = phase == 3 && WorldProgressData.get(server).dragonDefeated;
+            if (phase < 0 || fightOver || total - phaseStart >= SETTLE + SOLO_TICKS[phase]) {
+                if (phase >= 0) {
+                    say("phase '" + SOLO_PHASES[phase] + "' done after " + (total - phaseStart) + " ticks");
+                    report();
+                }
+                if (phase == 3 && !WorldProgressData.get(server).dragonDefeated) {
+                    throw new IllegalStateException("the dragons are still alive at the end of the dragon fight phase");
+                }
+                phase++;
+                if (phase == 0 && SOLO_FROM > 0) {
+                    enterPhase(me, overworld);
+                    phase = SOLO_FROM;
+                }
+                phaseStart = total;
+                if (phase == SOLO_PHASES.length) {
+                    finish();
+                    return;
+                }
+                say("phase '" + SOLO_PHASES[phase] + "' begins");
+                enterPhase(me, overworld);
+            }
+            if (phase == 3 && total - phaseStart >= 2400 && total % 40 == 0) {
+                hurtDragons(server.getLevel(Level.END), me);
+            }
+            if (phase == 9 && (total - phaseStart) % 400 == 200 && !me.player.isDeadOrDying()) {
+                me.player.kill();
+            }
+        }
+
+        private void enterPhase(Stand me, ServerLevel overworld) {
+            double homeY = surface(overworld, 0, 0) + 1;
+            switch (phase) {
+                case 0 -> {
+                    HardmodeCountdown.start(server);
+                    WorldProgressData.get(server).netherReached = true;
+                    WorldProgressData.get(server).setDirty();
+                    // no quiet start: the GameTest server has mob spawning off, and only the end of the grace turns it on
+                    server.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(true, server);
+                    io.github.neworangecatfish.btcf.nightmare.NightmareEvents.graceActive = false;
+                    overworld.setDayTime(1000);
+                }
+                case 1 -> overworld.setDayTime(24000 + 14000);
+                case 2 -> overworld.setDayTime(8 * 24000 + 13500);
+                case 3 -> {
+                    ServerLevel end = server.getLevel(Level.END);
+                    overworld.setDayTime(9 * 24000 + 1000);
+                    platform(end, 40, 79, 0);
+                    move(me, end, 40.5, 80, 0.5);
+                }
+                case 4 -> say("endfight phase " + EndFightData.get(server).machine().phase() + " stage " + NightmareState.stageOf(server));
+                case 5 -> {
+                    move(me, overworld, 0.5, homeY, 0.5);
+                    overworld.setDayTime(10 * 24000 + 14000);
+                }
+                case 6 -> overworld.setDayTime(24 * 24000 + 13500);
+                case 7 -> overworld.setDayTime(25 * 24000 + 1000);
+                case 8 -> {
+                    ServerLevel nether = server.getLevel(Level.NETHER);
+                    platform(nether, 0, 69, 0);
+                    move(me, nether, 0.5, 70, 0.5);
+                }
+                case 9 -> {
+                    move(me, overworld, 0.5, homeY, 0.5);
+                    overworld.setDayTime(26 * 24000 + 1000);
+                }
+                default -> {
+                }
+            }
         }
 
         private void fight(Stand s) {
@@ -439,35 +666,39 @@ public class SoakGameTests {
             if (step >= 2 && stand("soak-nether") == null) {
                 join("soak-nether", false, nether, 0.5, 70, 0.5);
             }
-            if (at(5.0, 2)) {
+            // A Blood Moon before the dragon: day 9, the first full moon night that can be one.
+            if (at(3.0, 2)) {
+                overworld.setDayTime(8 * 24000 + 13500);
+            }
+            if (at(5.0, 3)) {
                 Stand base = stand("soak-base");
                 command(overworld, base.player.getX(), base.player.getY(), base.player.getZ(), "bloodwither summon 140");
             }
             // The Bloodwither is left to itself for a day and a half, then the base player hurts it until it dies.
-            if (step == 3 && total >= (long) (6.5 * SCRIPT_DAY) && total % 40 == 0) {
+            if (step == 4 && total >= (long) (6.5 * SCRIPT_DAY) && total % 40 == 0) {
                 ServerPlayer p = stand("soak-base").player;
                 for (BloodWither w : overworld.getEntities(io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWitherMobs.BLOOD_WITHER.get(), x -> true)) {
                     w.invulnerableTime = 0;
                     w.hurt(overworld.damageSources().playerAttack(p), 100f);
                 }
             }
-            if (at(7.0, 3)) {
+            if (at(7.0, 4)) {
                 say("bloodwithers left: " + overworld.getEntities(io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWitherMobs.BLOOD_WITHER.get(), x -> true).size());
             }
-            if (at(8.0, 4)) {
+            if (at(8.0, 5)) {
                 end.getChunk(6, 0);
                 platform(end, 40, 79, 0);
                 join("soak-end", false, end, 40.5, 80, 0.5);
             }
-            if (step >= 5 && step < 8 && stand("soak-end") == null) {
+            if (step >= 6 && step < 9 && stand("soak-end") == null) {
                 platform(end, 40, 79, 0);
                 join("soak-end", false, end, 40.5, 80, 0.5);
             }
             // After a day in the End the dragons are hurt until dead, first the trial dragons, then the Ender Dragon.
-            if (step == 5 && total >= (long) (9.0 * SCRIPT_DAY) && total % 40 == 0) {
-                hurtDragons(end);
+            if (step == 6 && total >= (long) (9.0 * SCRIPT_DAY) && total % 40 == 0) {
+                hurtDragons(end, stand("soak-end"));
             }
-            if (at(11.0, 5)) {
+            if (at(11.0, 6)) {
                 command(end, 0, 80, 0, "endfight status");
                 say("endfight phase " + EndFightData.get(server).machine().phase() + " stage " + NightmareState.stageOf(server));
                 // A Bloodwither that outlived the hits above is removed by death, so its death path runs too.
@@ -476,20 +707,23 @@ public class SoakGameTests {
                     w.kill();
                 }
             }
-            if (step >= 6 && stand("soak-under") == null) {
+            if (step >= 7 && stand("soak-under") == null) {
                 ServerLevel under = server.getLevel(io.github.neworangecatfish.btcf.underworld.UnderworldTravel.UNDERWORLD);
                 platform(under, 0, 99, 0);
                 join("soak-under", false, under, 0.5, 100, 0.5);
             }
-            if (at(14.0, 6)) {
+            // A Blood Moon after the dragon, the worst case; the day that follows it is an eclipse day.
+            if (at(11.5, 7)) {
+                overworld.setDayTime(24 * 24000 + 13500);
+            }
+            if (at(14.0, 8)) {
                 long d = overworld.getDayTime() / 24000;
                 overworld.setDayTime((d < 99 ? 99 : d / 100 * 100 + 99) * 24000 + 6000);
                 say("calendar jumped to dayTime " + overworld.getDayTime());
             }
         }
 
-        private void hurtDragons(ServerLevel end) {
-            Stand s = stand("soak-end");
+        private void hurtDragons(ServerLevel end, Stand s) {
             if (s == null || s.player.isDeadOrDying()) {
                 return;
             }
@@ -520,6 +754,9 @@ public class SoakGameTests {
         }
 
         private void report() {
+            if (sampled == 0) {
+                return;
+            }
             say("day " + days(total) + " mspt " + stats(sample, sampled) + " | with chunk work " + stats(wallSample, sampled));
             sampled = 0;
             StringBuilder who = new StringBuilder();
@@ -551,6 +788,12 @@ public class SoakGameTests {
                         .map(x -> x.getKey() + "=" + x.getValue()).reduce((a, b) -> a + " " + b).orElse("");
                 suspects(level);
                 long[] own = server.getTickTime(level.dimension());
+                int near = 0;
+                for (ServerPlayer p : level.players()) {
+                    near += level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(64.0),
+                            e -> e.getType().getCategory() == MobCategory.MONSTER).size();
+                }
+                say("  " + level.dimension().location() + " monsters within 64 blocks of its players " + near);
                 say("  " + level.dimension().location() + " ms " + (own == null ? "?" : String.format("%.1f", Arrays.stream(own).average().orElse(0) / 1e6))
                         + " chunks " + level.getChunkSource().getLoadedChunksCount() + " players "
                         + level.players().size() + " entities " + entities + " " + byCategory + " top: " + top);
@@ -580,18 +823,50 @@ public class SoakGameTests {
             var heap = ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();
             say("day " + days(total) + " heap after gc " + heap.getUsed() / 1048576 + " MB of max " + heap.getMax() / 1048576
                     + " MB, threads " + ManagementFactory.getThreadMXBean().getThreadCount());
+            liveObjects();
+        }
+
+        /**
+         * How many objects of the kinds that should not pile up are alive: worlds, player bodies (one for each player
+         * online), chunks and our own classes. The whole table is written to run/soak to compare days.
+         */
+        private void liveObjects() {
+            String table = histogram("histogram-tick" + total + ".txt");
+            if (table == null) {
+                return;
+            }
+            var wanted = java.util.Set.of("net.minecraft.server.level.ServerPlayer", "net.minecraft.server.level.ServerLevel",
+                    "net.minecraft.world.level.chunk.LevelChunk", "net.minecraft.world.level.chunk.ProtoChunk",
+                    "net.minecraft.server.level.ChunkHolder", "net.minecraft.world.entity.item.ItemEntity");
+            StringBuilder line = new StringBuilder("  live:");
+            List<String> ours = new ArrayList<>();
+            for (String row : table.split("\n")) {
+                String[] c = row.trim().split("\\s+");
+                if (c.length < 4) {
+                    continue;
+                }
+                if (wanted.contains(c[3])) {
+                    line.append(' ').append(c[3].substring(c[3].lastIndexOf('.') + 1)).append('=').append(c[1]);
+                } else if (c[3].startsWith("io.github.neworangecatfish.") && ours.size() < 8) {
+                    ours.add(c[3].substring(c[3].lastIndexOf('.') + 1) + "=" + c[1]);
+                }
+            }
+            say(line + " players online " + server.getPlayerList().getPlayerCount());
+            say("  live, our largest: " + String.join(" ", ours));
         }
 
         /** Live objects by class, to compare between the start and the end of a run. */
-        private void histogram(String file) {
+        private String histogram(String file) {
             try {
                 Object out = ManagementFactory.getPlatformMBeanServer().invoke(new ObjectName("com.sun.management:type=DiagnosticCommand"),
                         "gcClassHistogram", new Object[] {new String[0]}, new String[] {String[].class.getName()});
                 Path dir = Path.of("soak");
                 Files.createDirectories(dir);
                 Files.writeString(dir.resolve(file), String.valueOf(out));
+                return String.valueOf(out);
             } catch (Exception e) {
                 say("no class histogram: " + e);
+                return null;
             }
         }
 
@@ -609,17 +884,26 @@ public class SoakGameTests {
         }
 
         private void stopListening() {
+            MinecraftForge.EVENT_BUS.unregister(shieldListener);
             MinecraftForge.EVENT_BUS.unregister(startListener);
             MinecraftForge.EVENT_BUS.unregister(endListener);
         }
 
+        private boolean done;
+
         private void finish() {
+            done = true;
             stopListening();
             if (sampled > 0) {
                 report();
             }
             memory();
-            histogram("histogram-day" + (total / 24000) + ".txt");
+            say("tick times by what was going on (ms; 50 is the limit; 'with chunk work' is the worst gap the players would feel)");
+            buckets.forEach((what, t) -> {
+                if (t.n > 0) {
+                    say("  " + what + ": " + t.n + " ticks, " + stats(t.v, t.n) + ", worst with chunk work " + t.worstWall / 1_000_000);
+                }
+            });
             Properties p = new Properties();
             p.setProperty("total", Long.toString(total));
             p.setProperty("step", Integer.toString(step));
@@ -636,7 +920,7 @@ public class SoakGameTests {
                     server.getPlayerList().remove(now);
                 }
             }
-            say("segment done at day " + days(total));
+            say("segment done at day " + days(total) + " deaths " + deaths + " respawns " + respawns + " kills " + kills);
             h.succeed();
         }
     }
