@@ -72,6 +72,7 @@
     "WitherKeepDistanceMixin",
     "SquidWaterMixin",
     "SensingAccessor",
+    "GamePacketListenerAccessor",
     "SensingMixin",
     "TargetingConditionsMixin",
     "MeleeAttackGoalMixin",
@@ -120,8 +121,13 @@
     "AdvancementWidgetMixin",
     "TimerMixin",
     "ClientLevelSkyMixin",
+    "LevelRendererSkyMixin",
     "LevelRendererSlimeRainMixin",
-    "WaterDropParticleSlimeMixin"
+    "WaterDropParticleSlimeMixin",
+    "LivingEntityRendererEclipseMixin",
+    "EyesLayerEclipseMixin",
+    "HorseMarkingEclipseMixin",
+    "SlimeOuterLayerEclipseMixin"
   ],
   "injectors": {
     "defaultRequire": 1

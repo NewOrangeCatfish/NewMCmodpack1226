@@ -36,8 +36,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * BTW CandleBlock + ClusterBlock (read from the decompiled BTW CE source): one to four candles of the same colour in a cell
  * (state {@code count}), lit or not. Placing another candle of the same kind on it adds one (up to 4), an empty hand takes one
- * out, breaking it drops all of them. A lit candle gives light 15 * count / 4 (rounded down: 3, 7, 11, 15) and three small
- * flames per tick. Lit by a fire starter or flint and steel (BTW setOnFireDirectly); a candle has no collision.
+ * out, breaking it drops all of them. A lit candle gives light 15 * count / 4 (rounded down: 3, 7, 11, 15); each candle has
+ * its own small flame. Lit by a fire starter or flint and steel (BTW setOnFireDirectly); a candle has no collision.
  * Not ported: the soulforge variant (bounds and wire models of a candle on a soulforge), lighting from burning neighbours.
  */
 public class CandleBlock extends Block {
@@ -151,18 +151,23 @@ public class CandleBlock extends Block {
         return List.of(new ItemStack(candleItem(), state.getValue(COUNT)));
     }
 
+    /** BTW candle cluster: centre x, z and top of each candle's wax, in sixteenths, for one to four candles (the block models' candles). */
+    private static final int[][][] FLAMES = {
+            {{8, 8, 6}},
+            {{10, 8, 6}, {6, 7, 5}},
+            {{10, 8, 6}, {7, 7, 5}, {8, 10, 3}},
+            {{10, 6, 6}, {7, 6, 5}, {9, 9, 3}, {6, 9, 4}}};
+
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource rand) {
         if (!state.getValue(LIT)) return;
-        double top = state.getShape(level, pos).isEmpty() ? 0.5 : state.getShape(level, pos).max(Direction.Axis.Y);
-        if (top >= 1.0) {
-            top = 0.5;
-        }
-        double x = pos.getX() + 0.5;
-        double y = pos.getY() + top + 0.125;
-        double z = pos.getZ() + 0.5;
-        for (int i = 0; i < 3; i++) {
-            level.addParticle(BtcfParticles.SMALL_FLAME.get(), x, y, z, 0, 0, 0);
+        for (int[] candle : FLAMES[state.getValue(COUNT) - 1]) {
+            double x = pos.getX() + candle[0] / 16.0;
+            double y = pos.getY() + candle[2] / 16.0 + 0.125;
+            double z = pos.getZ() + candle[1] / 16.0;
+            for (int i = 0; i < 3; i++) {
+                level.addParticle(BtcfParticles.SMALL_FLAME.get(), x, y, z, 0, 0, 0);
+            }
         }
     }
 }

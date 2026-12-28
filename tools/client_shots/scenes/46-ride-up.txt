@@ -1,0 +1,46 @@
+# Ride the landed platform back up with power: the player stays on it, also when it stops under the pulley.
+cmd gamemode creative
+fly
+cmd tp @s 412 -55 -2 150 20
+fly
+wait 60
+cmd setblock 409 -46 -8 minecraft:air
+cmd gamemode survival
+cmd effect give @s minecraft:resistance 600 4 true
+cmd tp @s 409.5 -46.9 -7.5 290 35
+wait 60
+pos
+wait 200
+pos
+cmd setblock 409 -46 -8 btcf:powered_axle[axis=x]
+wait 30
+pos
+wait 30
+pos
+wait 30
+pos
+wait 30
+pos
+wait 30
+pos
+wait 30
+pos
+wait 30
+pos
+wait 30
+pos
+wait 30
+pos
+wait 30
+pos
+wait 30
+pos
+wait 30
+pos
+wait 100
+pos
+shot ride4_up
+cmd setblock 409 -46 -8 minecraft:air
+cmd effect clear @s
+cmd gamemode creative
+fly

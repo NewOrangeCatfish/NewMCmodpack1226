@@ -1,7 +1,12 @@
 package io.github.neworangecatfish.btcf.underworld.mob;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.core.nightmare.FearRules;
+import io.github.neworangecatfish.btcf.net.BtcfNetwork;
 import io.github.neworangecatfish.btcf.nightmare.NightmareState;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,6 +38,10 @@ public final class AwakenedEvents {
         }
         if (hit instanceof Player p && skull.getPersistentData().getBoolean(AwakenedWither.DRAIN_TAG)) {
             AwakenedWither.drain(p);
+            if (p instanceof ServerPlayer sp && !sp.hasEffect(MobEffects.DAMAGE_RESISTANCE)) {
+                BtcfNetwork.sendCue(sp, BtcfNetwork.ClientCue.FEAR_ADD, FearRules.SKULL, FearRules.SKULL_CAP);
+                sp.playNotifySound(SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 1.0F, 0.7F + (sp.getRandom().nextFloat() - 0.5F) * 0.1F);
+            }
             p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 10, 0));
         }
     }

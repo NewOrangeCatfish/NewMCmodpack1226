@@ -149,29 +149,37 @@ w("models/block/soulforge.json", {
 w("blockstates/soulforge.json", {"variants": {f"facing={f}": {"model": "btcf:block/soulforge", "y": y} for f, y in DIRS}})
 w("models/item/soulforge.json", {"parent": "btcf:block/soulforge"})
 
-# ---- campfire: low log base, a spit on two supports, flames by level (1 small, 2 medium, 3 large)
+# ---- campfire: low log base, flames by level (1 small, 2 medium, 3 large); the spit on two supports only with a spit
+def campfire_model(textures, elements):
+    return {"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": textures, "elements": elements}
+
+
 def campfire(flame_h, burned):
     top = "burned_campfire" if burned else "campfire"
-    els = [
-        box([0, 0, 0], [16, 4, 16], {"up": face("#top"), "down": face("#side"), "north": face("#side"),
-                                      "south": face("#side"), "east": face("#side"), "west": face("#side")}),
-        box([1, 4, 7], [2, 12, 9], cube_faces("#support", "#support", "#support", cull=False)),
-        box([14, 4, 7], [15, 12, 9], cube_faces("#support", "#support", "#support", cull=False)),
-        box([1, 11, 7.5], [15, 12.5, 8.5], cube_faces("#spit", "#spit", "#spit", cull=False)),
-    ]
+    els = [box([0, 0, 0], [16, 4, 16], {"up": face("#top"), "down": face("#side"), "north": face("#side"),
+                                         "south": face("#side"), "east": face("#side"), "west": face("#side")})]
     if flame_h:
         els.append(box([0, 4, 8], [16, 4 + flame_h, 8], {"north": face("#flame"), "south": face("#flame")}, shade=False))
         els.append(box([8, 4, 0], [8, 4 + flame_h, 16], {"east": face("#flame"), "west": face("#flame")}, shade=False))
-    return {"render_type": "minecraft:cutout",
-            "textures": {"top": tex(top), "side": tex("campfire_side"), "support": tex("campfire_support"),
-                         "spit": tex("campfire_spit"), "flame": tex("campfire_flame"), "particle": tex("campfire_side")},
-            "elements": els}
+    return campfire_model({"top": tex(top), "side": tex("campfire_side"), "flame": "minecraft:block/campfire_fire",
+                           "particle": tex("campfire_side")}, els)
 
+
+w("models/block/campfire_unlit.json", campfire(0, False))
 w("models/block/campfire_0.json", campfire(0, True))
 w("models/block/campfire_1.json", campfire(4, False))
 w("models/block/campfire_2.json", campfire(8, False))
 w("models/block/campfire_3.json", campfire(12, False))
-w("blockstates/campfire.json", {"variants": {f"level={i}": {"model": f"btcf:block/campfire_{i}"} for i in range(4)}})
+w("models/block/campfire_spit.json", campfire_model(
+    {"support": tex("campfire_support"), "spit": tex("campfire_spit"), "particle": tex("campfire_side")},
+    [box([1, 4, 7], [2, 12, 9], cube_faces("#support", "#support", "#support", cull=False)),
+     box([14, 4, 7], [15, 12, 9], cube_faces("#support", "#support", "#support", cull=False)),
+     box([1, 11, 7.5], [15, 12.5, 8.5], cube_faces("#spit", "#spit", "#spit", cull=False))]))
+w("blockstates/campfire.json", {"multipart": [
+    {"when": {"level": "0", "burned": "false"}, "apply": {"model": "btcf:block/campfire_unlit"}},
+    {"when": {"level": "0", "burned": "true"}, "apply": {"model": "btcf:block/campfire_0"}}]
+    + [{"when": {"level": str(i)}, "apply": {"model": f"btcf:block/campfire_{i}"}} for i in (1, 2, 3)]
+    + [{"when": {"spit": "true"}, "apply": {"model": "btcf:block/campfire_spit"}}]})
 w("models/item/campfire.json", {"parent": "btcf:block/campfire_2"})
 
 # ---- stoked fire (animated BTW fire textures; the vanilla floor-fire template draws them)

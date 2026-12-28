@@ -1,0 +1,44 @@
+# M.E.A. cobweb turn lock, the Bloodwither up close, the End without and with night vision, advancement tabs.
+cmd gamemode creative
+cmd kill @e[type=!minecraft:player]
+stage 1
+cmd time set 6000
+cmd weather clear
+cmd tp @s 2.5 -60 -20.5 180 0
+wait 130
+# cobweb: the same mouse movement turns a quarter as far while stuck
+mouse 100 0
+cmd setblock 2 -60 -21 minecraft:cobweb
+wait 20
+mouse 100 0
+cmd setblock 2 -60 -21 minecraft:air
+# Bloodwither
+cmd tp @s 60.5 -60 60.5 0 -20
+wait 20
+cmd bloodwither summon
+cmd effect give @s minecraft:night_vision 1000 0 true
+wait 60
+cmd tp @s 60.5 196 40.5 0 5
+fly
+wait 80
+shot nmset_bloodwither_close
+wait 60
+shot nmset_bloodwither_close2
+cmd bloodwither clear
+cmd effect clear @s
+# the End is black without night vision
+cmd execute in minecraft:the_end run tp @s 100.5 62 0.5 90 5
+fly
+wait 200
+shot nmset_end_dark
+cmd effect give @s minecraft:night_vision 1000 0 true
+wait 40
+shot nmset_end_nightvision
+cmd effect clear @s
+cmd execute in minecraft:overworld run tp @s 2.5 -60 -20.5 180 0
+stage 1
+wait 100
+advancements
+wait 20
+shot nmset_advancements
+close

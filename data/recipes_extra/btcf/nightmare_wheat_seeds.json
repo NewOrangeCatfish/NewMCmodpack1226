@@ -1,0 +1,14 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 100,
+ "inputs": [
+  {
+   "item": "btcf:carrot_seeds"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:wheat_seeds"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 0,
+ "inputs": [
+  {
+   "item": "minecraft:golden_pickaxe"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:gold_ingot"
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "support": "btcf:block/campfire_support",
+  "spit": "btcf:block/campfire_spit",
+  "particle": "btcf:block/campfire_side"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    4,
+    7
+   ],
+   "to": [
+    2,
+    12,
+    9
+   ],
+   "faces": {
+    "up": {
+     "texture": "#support"
+    },
+    "down": {
+     "texture": "#support"
+    },
+    "north": {
+     "texture": "#support"
+    },
+    "south": {
+     "texture": "#support"
+    },
+    "east": {
+     "texture": "#support"
+    },
+    "west": {
+     "texture": "#support"
+    }
+   }
+  },
+  {
+   "from": [
+    14,
+    4,
+    7
+   ],
+   "to": [
+    15,
+    12,
+    9
+   ],
+   "faces": {
+    "up": {
+     "texture": "#support"
+    },
+    "down": {
+     "texture": "#support"
+    },
+    "north": {
+     "texture": "#support"
+    },
+    "south": {
+     "texture": "#support"
+    },
+    "east": {
+     "texture": "#support"
+    },
+    "west": {
+     "texture": "#support"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    11,
+    7.5
+   ],
+   "to": [
+    15,
+    12.5,
+    8.5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#spit"
+    },
+    "down": {
+     "texture": "#spit"
+    },
+    "north": {
+     "texture": "#spit"
+    },
+    "south": {
+     "texture": "#spit"
+    },
+    "east": {
+     "texture": "#spit"
+    },
+    "west": {
+     "texture": "#spit"
+    }
+   }
+  }
+ ]
+}

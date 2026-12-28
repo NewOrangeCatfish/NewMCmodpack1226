@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "btcf:hamper"
+  }
+ ],
+ "result": {
+  "item": "btcf:wicker_pane",
+  "count": 8
+ }
+}

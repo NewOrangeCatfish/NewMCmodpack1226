@@ -73,7 +73,7 @@ public final class HungerSkins {
                 float r = level >= 2 ? 0.58F : 0.80F;
                 float g = level >= 2 ? 0.54F : 0.76F;
                 float b = level >= 2 ? 0.50F : 0.72F;
-                renderColoredCutoutModel(getParentModel(), getTextureLocation(e), stack, buffer, light, e, r, g, b);
+                renderColoredCutoutModel(getParentModel(), EclipseSkins.swap(getTextureLocation(e), e), stack, buffer, light, e, r, g, b);
             }
         }
     }

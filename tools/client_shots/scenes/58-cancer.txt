@@ -1,0 +1,21 @@
+# Challenge Cancer Mode (nightmare.cancer-mode in the server config): rainbow fog and mobs drawn bent.
+# Needs nightmare.cancer-mode = true in the world's serverconfig before it is opened.
+open shots
+ingame
+wait 130
+cmd gamemode creative
+cmd kill @e[type=!minecraft:player]
+cmd time set 6000
+cmd summon minecraft:cow 0.5 -60 -24.5 {NoAI:1b}
+cmd summon minecraft:pig 3.5 -60 -24.5 {NoAI:1b}
+cmd summon minecraft:sheep 6.5 -60 -24.5 {NoAI:1b}
+cmd tp @s 3.5 -59 -19.5 180 10
+wait 60
+shot nmset_cancer_1
+wait 320
+shot nmset_cancer_2
+wait 320
+shot nmset_cancer_3
+cmd kill @e[type=!minecraft:player]
+leave
+wait 60

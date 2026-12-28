@@ -1791,5 +1791,19 @@
   "advancements.btcf_nightmare.end_game.sinner.title": "Highway To Hell",
   "advancements.btcf_nightmare.end_game.sinner.description": "Commit all 7 Deadly Sins",
   "advancements.btcf_nightmare.extras.survive_hell.title": "Day of Reckoning",
-  "advancements.btcf_nightmare.extras.survive_hell.description": "Survive Hell and earn a Hell Gem"
+  "advancements.btcf_nightmare.extras.survive_hell.description": "Survive Hell and earn a Hell Gem",
+  "advancements.btcf_nightmare.automation.build_portal_core.title": "Break the Veil",
+  "advancements.btcf_nightmare.automation.build_portal_core.description": "Build a Portal Core after defeating the Wither",
+  "advancements.btcf_nightmare.automation.enter_underworld.title": "Into the Underworld",
+  "advancements.btcf_nightmare.automation.enter_underworld.description": "Cross a persistent rift into the Underworld",
+  "advancements.btcf_nightmare.automation.make_soul_light.title": "A Light With Memory",
+  "advancements.btcf_nightmare.automation.make_soul_light.description": "Create a Soul Torch or Soul Lantern",
+  "advancements.btcf_nightmare.automation.verdant_heart.title": "Rooted Mind",
+  "advancements.btcf_nightmare.automation.verdant_heart.description": "Consume a Verdant Heart cultivated from Lucid Blooms",
+  "advancements.btcf_nightmare.automation.bottom_out_sanity.title": "Nothing Left to Lose",
+  "advancements.btcf_nightmare.automation.bottom_out_sanity.description": "Reach zero sanity in the Underworld and survive the moment",
+  "advancements.btcf_nightmare.automation.find_mycelial_core.title": "Heart of the Colony",
+  "advancements.btcf_nightmare.automation.find_mycelial_core.description": "Claim a Mycelial Core from a Big Mushroom dungeon",
+  "advancements.btcf_nightmare.automation.mycelial_heart.title": "Second Nature",
+  "advancements.btcf_nightmare.automation.mycelial_heart.description": "Consume a Mycelial Heart"
 }

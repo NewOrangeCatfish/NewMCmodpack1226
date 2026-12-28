@@ -1242,7 +1242,7 @@ public class NightmareGameTests {
         server.getResourceManager().listResources("advancements", rl -> rl.getNamespace().equals("btcf_nightmare") && rl.getPath().endsWith(".json"))
                 .keySet().forEach(rl -> ids.add(new net.minecraft.resources.ResourceLocation(rl.getNamespace(),
                         rl.getPath().substring("advancements/".length(), rl.getPath().length() - ".json".length()))));
-        helper.assertTrue(ids.size() == 109, "109 Nightmare advancement files, found " + ids.size());
+        helper.assertTrue(ids.size() == 116, "116 Nightmare advancement files, found " + ids.size());
         for (var id : ids) {
             var adv = server.getAdvancements().getAdvancement(id);
             helper.assertTrue(adv != null, "loaded: " + id);

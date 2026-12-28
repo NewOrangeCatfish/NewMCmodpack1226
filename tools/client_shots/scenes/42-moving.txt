@@ -1,0 +1,194 @@
+# Mining charge flashing, a cow's udder, a squid's long tentacle, the platform on a pulley, water boiling in the Nether
+# and the vessel's XP.
+cmd gamemode creative
+fly
+hud off
+cmd time set noon
+cmd kill @e[type=!minecraft:player]
+cmd fill 320 -61 -4 326 -61 4 minecraft:stone
+cmd setblock 323 -60 0 btcf:mining_charge
+cmd tp @s 323.5 -59.4 3.0 180 25
+fly
+cmd item replace entity @s hotbar.0 with minecraft:flint_and_steel
+slot 0
+wait 20
+openat 323 -60 0 up
+cmd item replace entity @s hotbar.0 with minecraft:air
+ents mining_charge
+wait 2
+shot fx4_charge_a
+wait 5
+shot fx4_charge_b
+wait 5
+shot fx4_charge_c
+wait 56
+shot fx4_charge_d
+cmd kill @e[type=minecraft:item]
+cmd setblock 232 -58 0 minecraft:glass
+cmd summon minecraft:cow 232.5 -57 0.5 {NoAI:1b,Rotation:[90f,0f]}
+cmd data merge entity @e[type=minecraft:cow,limit=1] {ForgeData:{btcf_got_milk:1b}}
+cmd tp @s 600 -55 0
+fly
+wait 40
+cmd tp @s 232.9 -58.0 3.4 180 4
+fly
+wait 60
+shot fx4_cow_udder
+cmd tp @s 230.5 -58.4 2.6 215 0
+fly
+wait 20
+shot fx4_cow_udder_rear
+cmd item replace entity @s hotbar.0 with minecraft:bucket
+sounds on
+useent cow
+wait 30
+sounds off
+shot fx4_cow_after_milking
+cmd item replace entity @s hotbar.0 with minecraft:air
+cmd fill 326 -61 -12 338 -61 -4 minecraft:stone
+cmd fill 328 -48 -8 332 -48 -8 minecraft:air
+cmd setblock 329 -48 -8 btcf:platform
+cmd setblock 330 -48 -8 btcf:platform
+cmd setblock 331 -48 -8 btcf:platform
+cmd setblock 330 -47 -8 btcf:anchor
+cmd setblock 330 -46 -8 btcf:pulley
+cmd setblock 331 -47 -8 minecraft:rail
+cmd setblock 329 -47 -8 minecraft:redstone_wire
+cmd tp @s 330.5 -52.0 0.5 180 -8
+fly
+wait 40
+shot plat_before
+cmd data merge block 330 -46 -8 {Items:{Size:4,Items:[{Slot:0,id:"btcf:rope",Count:32b}]}}
+wait 30
+shot plat_moving_a
+wait 30
+shot plat_moving_b
+ents moving_platform
+wait 60
+shot plat_moving_c
+wait 200
+shot plat_landed
+cmd fill 340 -61 -12 350 -61 -4 minecraft:stone
+cmd setblock 343 -48 -8 btcf:platform
+cmd setblock 344 -48 -8 btcf:platform
+cmd setblock 345 -48 -8 btcf:platform
+cmd setblock 344 -47 -8 btcf:anchor
+cmd setblock 344 -46 -8 btcf:pulley
+cmd setblock 345 -47 -8 minecraft:rail
+cmd gamemode survival
+cmd tp @s 343.5 -46.9 -7.5 270 40
+wait 40
+cmd data merge block 344 -46 -8 {Items:{Size:4,Items:[{Slot:0,id:"btcf:rope",Count:32b}]}}
+pos
+wait 30
+shot ride_a
+pos
+wait 40
+shot ride_b
+pos
+wait 220
+shot ride_end
+pos
+cmd gamemode creative
+fly
+cmd execute in minecraft:the_nether run tp @s 0.5 100 0.5 180 60
+wait 100
+cmd fill -2 98 -4 2 98 2 minecraft:netherrack
+cmd fill -2 99 -4 2 103 2 minecraft:air
+cmd tp @s 0.5 100 0.5 180 60
+fly
+cmd item replace entity @s hotbar.0 with minecraft:water_bucket
+wait 40
+sounds on
+useitem
+wait 3
+shot fx4_nether_water_a
+wait 6
+shot fx4_nether_water_b
+sounds off
+cmd item replace entity @s hotbar.0 with minecraft:air
+cmd execute in minecraft:overworld run tp @s 216.5 -59 1.7 180 55
+wait 100
+fly
+cmd kill @e[type=minecraft:experience_orb]
+cmd setblock 216 -60 0 btcf:dragon_vessel
+cmd data merge block 216 -60 0 {regXP:300}
+wait 30
+shot be_vessel_300
+cmd data merge block 216 -60 0 {regXP:900}
+wait 30
+shot be_vessel_900
+cmd fill 350 -63 -6 362 -61 6 minecraft:water
+cmd fill 350 -61 7 362 -61 9 minecraft:stone_bricks
+cmd time set midnight
+cmd gamemode spectator
+cmd effect give @s minecraft:night_vision 600 0 true
+cmd summon minecraft:squid 353.5 -62 3.5
+cmd summon minecraft:cow 358.5 -60 7.5 {NoAI:1b,Rotation:[90f,0f]}
+cmd tp @s 356.0 -58.6 12.6 180 22
+wait 20
+sounds on
+wait 6
+shot sq_01
+wait 6
+shot sq_02
+wait 6
+shot sq_03
+wait 6
+shot sq_04
+wait 6
+shot sq_05
+wait 6
+shot sq_06
+wait 6
+shot sq_07
+wait 6
+shot sq_08
+wait 6
+shot sq_09
+wait 6
+shot sq_10
+wait 6
+shot sq_11
+wait 6
+shot sq_12
+wait 6
+shot sq_13
+wait 6
+shot sq_14
+wait 6
+shot sq_15
+wait 6
+shot sq_16
+wait 6
+shot sq_17
+wait 6
+shot sq_18
+wait 6
+shot sq_19
+wait 6
+shot sq_20
+wait 6
+shot sq_21
+wait 6
+shot sq_22
+wait 6
+shot sq_23
+wait 6
+shot sq_24
+wait 6
+shot sq_25
+wait 6
+shot sq_26
+wait 6
+shot sq_27
+wait 6
+shot sq_28
+wait 6
+shot sq_29
+wait 6
+shot sq_30
+sounds off
+cmd gamemode creative
+cmd effect clear @s
+cmd time set noon

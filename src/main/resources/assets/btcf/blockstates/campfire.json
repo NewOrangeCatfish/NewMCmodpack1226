@@ -1,19 +1,54 @@
 {
- "variants": {
-  "burned=false,level=0": {
-   "model": "btcf:block/campfire_unlit"
+ "multipart": [
+  {
+   "when": {
+    "level": "0",
+    "burned": "false"
+   },
+   "apply": {
+    "model": "btcf:block/campfire_unlit"
+   }
   },
-  "burned=true,level=0": {
-   "model": "btcf:block/campfire_0"
+  {
+   "when": {
+    "level": "0",
+    "burned": "true"
+   },
+   "apply": {
+    "model": "btcf:block/campfire_0"
+   }
   },
-  "level=1": {
-   "model": "btcf:block/campfire_1"
+  {
+   "when": {
+    "level": "1"
+   },
+   "apply": {
+    "model": "btcf:block/campfire_1"
+   }
   },
-  "level=2": {
-   "model": "btcf:block/campfire_2"
+  {
+   "when": {
+    "level": "2"
+   },
+   "apply": {
+    "model": "btcf:block/campfire_2"
+   }
   },
-  "level=3": {
-   "model": "btcf:block/campfire_3"
+  {
+   "when": {
+    "level": "3"
+   },
+   "apply": {
+    "model": "btcf:block/campfire_3"
+   }
+  },
+  {
+   "when": {
+    "spit": "true"
+   },
+   "apply": {
+    "model": "btcf:block/campfire_spit"
+   }
   }
- }
+ ]
 }

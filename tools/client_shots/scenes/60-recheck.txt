@@ -1,0 +1,56 @@
+# Vertical windmill frame, the water wheel's turn (water on the north side of a west-east axle goes down there) and the
+# cauldron's cooking flame moving. Uses the mills of 10-mills.txt; builds its own cauldron.
+cmd gamemode creative
+cmd kill @e[type=minecraft:item]
+hud off
+cmd tp @s 60.5 -58 2.5 180 30
+fly
+wait 60
+cmd fill 60 -60 0 60 -53 0 btcf:axle[axis=y]
+cmd item replace entity @s hotbar.0 with btcf:vertical_windmill
+slot 0
+wait 20
+look 180 -5
+openat 60 -60 0 south
+wait 10
+cmd item replace entity @s hotbar.0 with minecraft:air
+cmd tp @s 60.5 -56 10.5 180 8
+fly
+wait 80
+shot mill_vertical_close
+cmd tp @s 303.5 -58 0.5 90 0
+fly
+wait 60
+cmd setblock 300 -57 0 btcf:axle[axis=x]
+cmd item replace entity @s hotbar.0 with btcf:water_wheel
+wait 20
+openat 300 -57 0 east
+wait 10
+cmd item replace entity @s hotbar.0 with minecraft:air
+cmd fill 300 -54 -3 300 -54 -2 minecraft:stone
+cmd setblock 300 -55 -2 minecraft:water
+cmd tp @s 307.5 -58 0.5 90 0
+fly
+wait 100
+ents water_wheel
+shot mill_wheel_x_a
+wait 30
+shot mill_wheel_x_b
+# the cauldron's cooking icon moves while it cooks
+cmd tp @s 303.5 -59 10.5 180 40
+fly
+hud on
+cmd fill 302 -61 7 304 -61 9 minecraft:stone_bricks
+cmd setblock 303 -60 8 minecraft:fire
+cmd setblock 303 -59 8 btcf:cauldron
+cmd item replace block 303 -59 8 container.0 with minecraft:beef 8
+cmd item replace block 303 -59 8 container.4 with minecraft:porkchop 8
+wait 30
+openat 303 -59 8 south
+wait 10
+shot gui_cauldron_a
+wait 25
+shot gui_cauldron_b
+wait 25
+shot gui_cauldron_c
+close

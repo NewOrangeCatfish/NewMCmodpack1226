@@ -1,0 +1,15 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 3,
+ "inputs": [
+  {
+   "item": "minecraft:golden_hoe"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:gold_nugget",
+   "count": 3
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+# Candle flames, mill stone and saw smoke, the cow udder, then the mob renderers: spiders, wolves, dire wolf.
+cmd gamemode creative
+fly
+hud off
+cmd time set noon
+cmd kill @e[type=!minecraft:player]
+cmd setblock 220 -60 0 btcf:plain_candle[count=1,lit=true]
+cmd setblock 221 -60 0 btcf:red_candle[count=4,lit=true]
+cmd tp @s 221.0 -60.6 1.7 180 30
+wait 40
+shot fx2_candles
+cmd setblock 224 -61 0 btcf:powered_axle[axis=y]
+cmd setblock 224 -60 0 btcf:millstone
+cmd setblock 226 -61 0 btcf:powered_axle[axis=y]
+cmd setblock 226 -60 0 btcf:millstone
+cmd item replace block 226 -60 0 container.0 with minecraft:dirt
+cmd tp @s 225.5 -59.5 2.6 180 25
+sounds on
+wait 100
+shot fx2_millstones_empty_jammed
+cmd setblock 228 -60 0 btcf:saw[facing=up]
+cmd setblock 228 -61 0 btcf:powered_axle[axis=y]
+cmd tp @s 228.5 -59.6 1.8 180 30
+wait 60
+shot fx2_saw
+sounds off
+cmd setblock 232 -58 0 minecraft:glass
+cmd summon minecraft:cow 232.5 -57 0.5 {NoAI:1b,Rotation:[90f,0f]}
+cmd tp @s 232.9 -58.2 3.2 180 2
+wait 40
+shot fx2_cow_udder
+cmd item replace entity @s hotbar.0 with minecraft:bucket
+slot 0
+useent cow
+wait 30
+shot fx2_cow_milked
+cmd item replace entity @s hotbar.0 with minecraft:air
+cmd fill 238 -61 -4 262 -61 4 minecraft:stone_bricks
+cmd summon minecraft:spider 241.5 -60 0.5 {NoAI:1b,Rotation:[0f,0f]}
+cmd summon btcf:jungle_spider 244.0 -60 0.5 {NoAI:1b,Rotation:[0f,0f]}
+cmd tp @s 242.6 -59.2 3.8 180 22
+wait 40
+shot mob_spiders_day
+cmd time set midnight
+wait 40
+shot mob_spiders_night
+cmd time set noon
+cmd summon minecraft:wolf 249.0 -60 0.5 {NoAI:1b,Rotation:[0f,0f]}
+cmd summon minecraft:wolf 251.0 -60 0.5 {NoAI:1b,Rotation:[0f,0f],ForgeCaps:{"btcf:animal_state":{Level:2,Init:1b}}}
+cmd summon btcf:dire_wolf 254.0 -60 0.5 {NoAI:1b,Rotation:[0f,0f]}
+cmd tp @s 251.5 -59.3 4.6 180 18
+wait 60
+shot mob_wolves_front
+cmd tp @s 257.5 -59.0 1.0 90 15
+wait 30
+shot mob_wolves_side
+ents wolf

@@ -1,0 +1,18 @@
+{
+ "type": "btcf:cauldron",
+ "order": 200,
+ "inputs": [
+  {
+   "item": "minecraft:blaze_powder",
+   "count": 2
+  },
+  {
+   "item": "minecraft:stick"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:blaze_rod"
+  }
+ ]
+}

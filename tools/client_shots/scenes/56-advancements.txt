@@ -1,0 +1,38 @@
+# Every advancement granted, then each of the five tabs (GUI 427x240), and the Bloodwither looked at straight.
+cmd gamemode creative
+cmd advancement grant @s everything
+wait 40
+advancements
+wait 20
+shot nmset_adv_tab1
+click 180 40
+wait 10
+shot nmset_adv_tab2
+click 212 40
+wait 10
+shot nmset_adv_tab3
+click 244 40
+wait 10
+shot nmset_adv_tab4
+click 276 40
+wait 10
+shot nmset_adv_tab5
+close
+cmd tp @s 60.5 -60 60.5 0 -20
+wait 40
+cmd bloodwither summon
+cmd effect give @s minecraft:night_vision 1000 0 true
+cmd tp @s 60.5 200 48.5 0 0
+fly
+wait 100
+ents
+lookent nm_bloodwither
+wait 20
+shot nmset_bloodwither_look
+wait 100
+lookent nm_bloodwither
+wait 5
+shot nmset_bloodwither_look2
+cmd bloodwither clear
+cmd effect clear @s
+cmd tp @s 2.5 -60 -20.5 180 0

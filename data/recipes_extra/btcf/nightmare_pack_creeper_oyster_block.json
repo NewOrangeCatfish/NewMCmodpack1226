@@ -1,0 +1,12 @@
+{
+ "type": "btcf:piston_packing",
+ "order": 100,
+ "inputs": [
+  {
+   "item": "btcf:creeper_oysters",
+   "count": 9
+  }
+ ],
+ "output_block": "btcf:creeper_oyster_block",
+ "secondary_outputs": []
+}

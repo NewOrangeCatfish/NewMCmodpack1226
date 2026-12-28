@@ -63,6 +63,16 @@ public class MillstoneBlockEntity extends MachineBlockEntity {
         }
     }
 
+    /** BTW getCurrentGrindingType: 0 empty, 1 grinding, 2 netherrack, 3 a whole companion cube, 4 jammed. */
+    public int grindType() {
+        return switch (contents) {
+            case EMPTY -> 0;
+            case JAMMED -> 4;
+            case NETHERRACK -> 2;
+            case GRINDING -> containsWholeCompanionCube() ? 3 : 1;
+        };
+    }
+
     /** True when slot 0 holds a companion cube item (the slab is a different item). */
     public boolean containsWholeCompanionCube() {
         ItemStack stack = getItem(0);
@@ -112,17 +122,19 @@ public class MillstoneBlockEntity extends MachineBlockEntity {
         if (be.dirty) {
             be.validate(level);
         }
-        if (be.recipe == null || !PoweredEntityBlock.isOn(state)) {
+        if (!PoweredEntityBlock.isOn(state)) {
+            return;
+        }
+        // BTW emits the puffs and the rumble from the block's random display tick for as long as it turns, loaded or not
+        if (level.getGameTime() % PUFF_INTERVAL == 0) {
+            io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.MILLSTONE_GRIND, pos, be.grindType());
+        }
+        if (be.recipe == null) {
             return;
         }
         be.progress++;
         // saved with the chunk only if the chunk is marked; not setChanged(), which would look the recipe up again
         level.blockEntityChanged(pos);
-        // BTW emits the puffs and the rumble from the block's random display tick for as long as it turns
-        if (be.progress % PUFF_INTERVAL == 1) {
-            io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.MILLSTONE_GRIND, pos,
-                    be.contents == Contents.NETHERRACK ? 4 : 1);
-        }
         if (be.contents == Contents.NETHERRACK && level.getGameTime() % NAUSEA_INTERVAL == 0) {
             be.nauseate(level, pos);
         }

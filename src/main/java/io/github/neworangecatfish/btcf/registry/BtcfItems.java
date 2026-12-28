@@ -23,6 +23,7 @@ import java.util.Map;
  * is not already the item of an item record (for example the stake item is the block item of the stake block).
  */
 public final class BtcfItems {
+    public static final int NIGHTMARE_PLATE_DURABILITY = 729;
     private static final Map<String, RegistryObject<Item>> ITEMS = new LinkedHashMap<>();
     private static final Map<String, Integer> BURN_TIMES = new HashMap<>();
     private static final Map<String, java.util.function.Function<Item.Properties, Item>> OVERRIDES = new LinkedHashMap<>();
@@ -104,6 +105,12 @@ public final class BtcfItems {
                 var material = BtcfArmorMaterials.family(a.family);
                 if (a.family.equals("plate")) {
                     yield new ArmorItem(material, type, new Item.Properties()) {
+                        /** Nightmare Mode (NMInitializer.miscInit) gives each plate piece 729 uses. */
+                        @Override
+                        public int getMaxDamage(net.minecraft.world.item.ItemStack stack) {
+                            return io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() ? NIGHTMARE_PLATE_DURABILITY : super.getMaxDamage(stack);
+                        }
+
                         /** BTW CE's plate art is a copy of Mojang's netherite layers; the vanilla files are used by name instead. */
                         @Override
                         public String getArmorTexture(net.minecraft.world.item.ItemStack stack, net.minecraft.world.entity.Entity entity,

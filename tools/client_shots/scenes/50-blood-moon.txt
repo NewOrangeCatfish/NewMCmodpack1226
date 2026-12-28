@@ -1,0 +1,35 @@
+# Nightmare Mode sky: Blood Moon (red moon, red fog and rain, HUD lines) and solar eclipse (black sky, eclipse sun).
+# Flat world from 00-world.txt.
+cmd gamemode creative
+cmd tp @s 0.5 -59 0.5 0 -5
+stage 1
+cmd weather clear
+cmd time set 6000
+wait 110
+shot nmset_bloodmoon_next
+# day 9, early night, full moon rising in the east
+cmd time set 206000
+wait 140
+cmd tp @s 0.5 -59 0.5 -90 -30
+wait 60
+shot nmset_bloodmoon_on
+cmd tp @s 0.5 -59 0.5 -90 0
+wait 20
+shot nmset_bloodmoon_ground
+cmd time set 6000
+cmd weather clear
+wait 40
+# solar eclipse: after the dragon, every even day, in daylight
+stage 3
+cmd time set 26000
+wait 120
+cmd tp @s 0.5 -59 0.5 -90 -30
+wait 20
+shot nmset_eclipse_sky
+cmd tp @s 0.5 -59 0.5 -90 5
+wait 20
+shot nmset_eclipse_ground
+stage 1
+cmd time set 6000
+wait 110
+shot nmset_after_eclipse

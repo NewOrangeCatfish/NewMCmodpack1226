@@ -44,6 +44,7 @@ import net.minecraftforge.fml.common.Mod;
  * while the game runs), runs them in order and prints "SHOTS done <line>" to the log.
  * Commands: title | world <name> <flat|normal> <seed> | cmd <command without slash> | wait <ticks> | shot <name> |
  * inventory | advancements | pause | close | hud <on|off> | food <points> <saturation> | hold <mapping> <on|off> | pos <label> | bodyturn <degrees>|off | fov <30-110> | look <yaw> <pitch> | slot <0-8> | use | openat <x> <y> <z> [face] | useitem | camera <CameraType> | key <mapping> | netherreached | leave | worlds | open <world> | quit
+ * sounds <on|off> (logs every sound the client is told to play) | lookent <type> | useent <type> | hitent <type> | turn <dx> <dy> (turns the player and logs it) | mouse <dx> <dy> (the same through the mouse handler, so mouse mixins act) | track <type> <ticks> (logs the drawn position each tick) | ents <type> (logs position and size) | screen (logs the open screen and its container slots) | clickslot <slot> [button] [pickup|quick_move] (clicks a slot of the open container)
  */
 @Mod.EventBusSubscriber(modid = "btcf", bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class ClientShots {
@@ -53,6 +54,30 @@ public final class ClientShots {
     private static int next;
     private static int wait;
     private static Float turn;
+    private static boolean sounds;
+    private static String track;
+    private static int trackTicks;
+
+    @SubscribeEvent
+    public static void sound(net.minecraftforge.client.event.sound.PlaySoundEvent e) {
+        if (sounds && e.getSound() != null) {
+            var at = e.getSound();
+            System.out.println("SHOTS sound " + e.getName() + String.format(java.util.Locale.ROOT, " %.1f %.1f %.1f", at.getX(), at.getY(), at.getZ()));
+        }
+    }
+
+    private static net.minecraft.world.entity.Entity nearest(Minecraft mc, String type) {
+        net.minecraft.world.entity.Entity best = null;
+        for (var e : mc.level.entitiesForRendering()) {
+            if (e != mc.player && e.getType().toShortString().equals(type) && (best == null || e.distanceToSqr(mc.player) < best.distanceToSqr(mc.player))) {
+                best = e;
+            }
+        }
+        if (best == null) {
+            System.out.println("SHOTS no entity " + type);
+        }
+        return best;
+    }
 
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent e) {
@@ -60,6 +85,13 @@ public final class ClientShots {
             return;
         }
         var self = Minecraft.getInstance().player;
+        if (trackTicks > 0 && self != null) {
+            trackTicks--;
+            var t = nearest(Minecraft.getInstance(), track);
+            if (t != null) {
+                System.out.println("SHOTS track " + track + String.format(java.util.Locale.ROOT, " %.3f %.3f %.3f player %.3f ground=%b", t.getX(), t.getY(), t.getZ(), self.getY(), self.onGround()));
+            }
+        }
         if (turn != null && self != null) {
             float yaw = self.getYRot() + turn;
             self.yBodyRot = yaw;
@@ -120,6 +152,19 @@ public final class ClientShots {
                 wait = 20;
             }
             case "ingame" -> {
+                // a reopened flat world first warns about experimental settings: press Proceed
+                if (mc.screen != null && mc.player == null) {
+                    for (net.minecraft.client.gui.components.events.GuiEventListener child : mc.screen.children()) {
+                        if (child instanceof net.minecraft.client.gui.components.Button b && b.getMessage().getString().equals("Proceed")) {
+                            b.onPress();
+                            break;
+                        }
+                    }
+                }
+                // a world saved with a dead player opens on the death screen: respawn once, then wait for the screen to go
+                if (mc.screen instanceof net.minecraft.client.gui.screens.DeathScreen && mc.player != null && mc.player.tickCount % 40 == 20) {
+                    mc.player.respawn();
+                }
                 return mc.player != null && mc.screen == null;
             }
             case "cmd" -> mc.player.connection.sendCommand(arg);
@@ -234,6 +279,18 @@ public final class ClientShots {
                     progress.setDirty();
                 });
             }
+            case "stage" -> { // stage <0-3>: the world's Nightmare progress (0 nothing, 1 Nether, 2 Wither, 3 dragon)
+                int n = Integer.parseInt(arg);
+                var server = mc.getSingleplayerServer();
+                server.execute(() -> {
+                    var progress = io.github.neworangecatfish.btcf.spawn.WorldProgressData.get(server);
+                    progress.netherReached = n >= 1;
+                    progress.witherSummoned = n >= 2;
+                    progress.endReached = false;
+                    progress.dragonDefeated = n >= 3;
+                    progress.setDirty();
+                });
+            }
             case "leave" -> { // save and quit to the title screen
                 mc.level.disconnect();
                 mc.clearLevel();
@@ -241,8 +298,76 @@ public final class ClientShots {
             }
             case "worlds" -> mc.setScreen(new net.minecraft.client.gui.screens.worldselection.SelectWorldScreen(new TitleScreen()));
             case "open" -> mc.createWorldOpenFlows().loadLevel(new TitleScreen(), arg);
+            case "sounds" -> sounds = arg.equals("on");
+            case "lookent" -> {
+                var e = nearest(mc, arg);
+                if (e != null) {
+                    mc.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, e.getBoundingBox().getCenter());
+                }
+            }
+            case "useent" -> {
+                var e = nearest(mc, arg);
+                if (e != null) {
+                    System.out.println("SHOTS useent " + mc.gameMode.interact(mc.player, e, InteractionHand.MAIN_HAND));
+                }
+            }
+            case "hitent" -> {
+                var e = nearest(mc, arg);
+                if (e != null) {
+                    mc.gameMode.attack(mc.player, e);
+                }
+            }
+            case "turn" -> {
+                String[] a = arg.split(" ");
+                float yaw = mc.player.getYRot();
+                float pitch = mc.player.getXRot();
+                mc.player.turn(Double.parseDouble(a[0]), Double.parseDouble(a[1]));
+                System.out.println("SHOTS turn " + arg + " yaw " + (mc.player.getYRot() - yaw) + " pitch " + (mc.player.getXRot() - pitch));
+            }
+            case "mouse" -> { // mouse <dx> <dy>: a mouse movement through the game's own mouse handling; logs the turn
+                String[] a = arg.split(" ");
+                float yaw = mc.player.getYRot();
+                float pitch = mc.player.getXRot();
+                try {
+                    set(mc.mouseHandler, "mouseGrabbed", true);
+                    set(mc.mouseHandler, "accumulatedDX", Double.parseDouble(a[0]));
+                    set(mc.mouseHandler, "accumulatedDY", Double.parseDouble(a[1]));
+                    mc.mouseHandler.turnPlayer();
+                } catch (ReflectiveOperationException e) {
+                    System.out.println("SHOTS mouse failed " + e);
+                }
+                System.out.println("SHOTS mouse " + arg + " yaw " + (mc.player.getYRot() - yaw) + " pitch " + (mc.player.getXRot() - pitch));
+            }
+            case "track" -> {
+                String[] a = arg.split(" ");
+                track = a[0];
+                trackTicks = Integer.parseInt(a[1]);
+                wait = trackTicks;
+            }
+            case "ents" -> {
+                for (var e : mc.level.entitiesForRendering()) {
+                    if (e != mc.player && (arg.isEmpty() || e.getType().toShortString().equals(arg))) {
+                        System.out.println("SHOTS ent " + e.getType().toShortString() + String.format(java.util.Locale.ROOT, " %.2f %.2f %.2f %.2fx%.2f", e.getX(), e.getY(), e.getZ(), e.getBbWidth(), e.getBbHeight()));
+                    }
+                }
+            }
+            case "screen" -> {
+                var sc = mc.screen;
+                System.out.println("SHOTS screen " + (sc == null ? "none" : sc.getClass().getName() + " '" + sc.getTitle().getString() + "'") + " slots=" + mc.player.containerMenu.slots.size());
+            }
+            case "clickslot" -> {
+                String[] a = arg.split(" ");
+                mc.gameMode.handleInventoryMouseClick(mc.player.containerMenu.containerId, Integer.parseInt(a[0]),
+                        a.length > 1 ? Integer.parseInt(a[1]) : 0,
+                        a.length > 2 ? net.minecraft.world.inventory.ClickType.valueOf(a[2].toUpperCase(java.util.Locale.ROOT)) : net.minecraft.world.inventory.ClickType.PICKUP,
+                        mc.player);
+            }
             case "quit" -> mc.stop();
-            default -> System.out.println("SHOTS unknown command " + line);
+            default -> {
+                if (!MultiplayerShots.run(mc, p[0], arg)) {
+                    System.out.println("SHOTS unknown command " + line);
+                }
+            }
         }
         return true;
     }
@@ -294,5 +419,10 @@ public final class ClientShots {
                         + " model=" + java.util.Arrays.toString(box) + " " + state.getRenderShape());
             }
         }
+    }
+    private static void set(Object target, String field, Object value) throws ReflectiveOperationException {
+        var f = target.getClass().getDeclaredField(field);
+        f.setAccessible(true);
+        f.set(target, value);
     }
 }

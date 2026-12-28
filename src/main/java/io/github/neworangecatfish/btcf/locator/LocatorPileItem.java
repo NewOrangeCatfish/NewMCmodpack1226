@@ -49,7 +49,8 @@ public class LocatorPileItem extends Item {
         }
         if (!found) PileTracers.add(sl, PileFlight.locator(px, py, pz, px, pz), NOTHING_FOUND_COLOR, false, null);
         level.playSound(null, player.blockPosition(), found ? SoundEvents.AMETHYST_BLOCK_CHIME : SoundEvents.SAND_BREAK, SoundSource.PLAYERS, 1.0F, 1.0F);
-        player.getCooldowns().addCooldown(this, COOLDOWN);
+        // Nightmare Mode cuts these waits to a sixth (NMInitializer.miscInit)
+        player.getCooldowns().addCooldown(this, io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() ? COOLDOWN / 6 : COOLDOWN);
         if (!player.getAbilities().instabuild) stack.shrink(1);
         return InteractionResultHolder.consume(stack);
     }

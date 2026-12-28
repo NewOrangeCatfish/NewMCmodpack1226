@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "###",
+  "XXX"
+ ],
+ "key": {
+  "#": {
+   "item": "btcf:fabric"
+  },
+  "X": {
+   "tag": "btcf:high_efficiency_wood_mouldings"
+  }
+ },
+ "result": {
+  "item": "btcf:sail"
+ }
+}

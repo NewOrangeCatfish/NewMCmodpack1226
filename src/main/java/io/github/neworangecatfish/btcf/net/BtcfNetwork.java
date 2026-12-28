@@ -20,7 +20,7 @@ public final class BtcfNetwork {
      * came late: the status HUD packet grew two fields and the Master of Time packets were added while it was still "1").
      * {@code NetworkWireFormatTest} pins the byte size of every packet and this value together.
      */
-    static final String PROTOCOL = "6";
+    static final String PROTOCOL = "8";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(BtcfInfo.MOD_ID, "main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -61,15 +61,18 @@ public final class BtcfNetwork {
 
     /**
      * What the date block and the sky need to know: Nightmare Mode switched on, the world stage (0 to 3), whether a Blood Moon is on, the
-     * days left before the hardmode (0 when none), whether the Hell event is on and the challenge modes that are on (bits of ModeFlags).
+     * days left before the hardmode (0 when none), whether the Hell event is on, the challenge modes that are on (bits of ModeFlags),
+     * whether a solar eclipse is on and the ticks this player has played (for the real timer; the client gets no statistics on its own).
      */
-    public record HudSync(boolean nightmare, int stage, boolean bloodMoon, int hardmodeDays, boolean hell, int modes) {
+    public record HudSync(boolean nightmare, int stage, boolean bloodMoon, int hardmodeDays, boolean hell, int modes, boolean eclipse, int playTicks) {
         void encode(FriendlyByteBuf buf) {
-            buf.writeBoolean(nightmare).writeByte(stage).writeBoolean(bloodMoon).writeByte(hardmodeDays).writeBoolean(hell).writeShort(modes);
+            buf.writeBoolean(nightmare).writeByte(stage).writeBoolean(bloodMoon).writeByte(hardmodeDays).writeBoolean(hell).writeShort(modes).writeBoolean(eclipse);
+            buf.writeInt(playTicks);
         }
 
         static HudSync decode(FriendlyByteBuf buf) {
-            return new HudSync(buf.readBoolean(), buf.readByte(), buf.readBoolean(), buf.readByte(), buf.readBoolean(), buf.readUnsignedShort());
+            return new HudSync(buf.readBoolean(), buf.readByte(), buf.readBoolean(), buf.readByte(), buf.readBoolean(), buf.readUnsignedShort(),
+                    buf.readBoolean(), buf.readInt());
         }
     }
 
@@ -132,6 +135,33 @@ public final class BtcfNetwork {
         static SanitySync decode(FriendlyByteBuf buf) {
             return new SanitySync(buf.readFloat());
         }
+    }
+
+    /** A one-off push for the client's own screen: fear, the ritual's blink, or the hunger bar's twitch after effort. */
+    public record ClientCue(int kind, float a, float b) {
+        /** Raise fear to at least {@code a}. */
+        public static final int FEAR_FLOOR = 0;
+        /** Add {@code a} to fear, not past {@code b}. */
+        public static final int FEAR_ADD = 1;
+        /** Close the eyes, hold, open them. */
+        public static final int BLINK = 2;
+        /** The hunger bar twitches: the player just exerted themself. */
+        public static final int EFFORT = 3;
+
+        void encode(FriendlyByteBuf buf) {
+            buf.writeByte(kind).writeFloat(a).writeFloat(b);
+        }
+
+        static ClientCue decode(FriendlyByteBuf buf) {
+            return new ClientCue(buf.readByte(), buf.readFloat(), buf.readFloat());
+        }
+    }
+
+    public static void sendCue(ServerPlayer player, int kind, float a, float b) {
+        if (player.connection == null) {
+            return;
+        }
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new ClientCue(kind, a, b));
     }
 
     public static void sendSanity(ServerPlayer player, float share) {
@@ -211,6 +241,14 @@ public final class BtcfNetwork {
                     ctx.get().setPacketHandled(true);
                 })
                 .add();
+        CHANNEL.messageBuilder(ClientCue.class, 9, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(ClientCue::encode)
+                .decoder(ClientCue::decode)
+                .consumerMainThread((msg, ctx) -> {
+                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientStatusHandler.applyCue(msg));
+                    ctx.get().setPacketHandled(true);
+                })
+                .add();
         CHANNEL.messageBuilder(TimeKey.class, 6, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(TimeKey::encode)
                 .decoder(TimeKey::decode)
@@ -251,11 +289,12 @@ public final class BtcfNetwork {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new RespawnSync(kind.ordinal()));
     }
 
-    public static void sendHud(ServerPlayer player, boolean nightmare, int stage, boolean bloodMoon, int hardmodeDays, boolean hell, int modes) {
+    public static void sendHud(ServerPlayer player, boolean nightmare, int stage, boolean bloodMoon, int hardmodeDays, boolean hell, int modes,
+            boolean eclipse, int playTicks) {
         if (player.connection == null) {
             return;
         }
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new HudSync(nightmare, stage, bloodMoon, hardmodeDays, hell, modes));
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new HudSync(nightmare, stage, bloodMoon, hardmodeDays, hell, modes, eclipse, playTicks));
     }
 
     public static void sendTime(ServerPlayer player, float rate, boolean frozen) {

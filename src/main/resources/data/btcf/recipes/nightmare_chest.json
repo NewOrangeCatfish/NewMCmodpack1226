@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "###",
+  "#I#",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "tag": "btcf:wooden_sidings"
+  },
+  "I": {
+   "tag": "forge:nuggets/iron"
+  }
+ },
+ "result": {
+  "item": "minecraft:chest"
+ }
+}

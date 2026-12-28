@@ -1,0 +1,15 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 39,
+ "inputs": [
+  {
+   "item": "minecraft:chainmail_helmet"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:iron_nugget",
+   "count": 4
+  }
+ ]
+}

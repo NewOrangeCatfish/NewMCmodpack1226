@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.underworld;
 
+import io.github.neworangecatfish.btcf.net.BtcfNetwork;
 import io.github.neworangecatfish.btcf.core.underworld.RitualRules;
 import io.github.neworangecatfish.btcf.nightmare.NightmareItems;
 import io.github.neworangecatfish.btcf.nightmare.NightmareState;
@@ -11,6 +12,7 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -175,6 +177,14 @@ public class PortalCoreBlockEntity extends BlockEntity {
         return true;
     }
 
+    /** A second before the rift opens, everyone near closes their eyes. */
+    private void blink(ServerLevel level) {
+        for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, new net.minecraft.world.phys.AABB(worldPosition).inflate(32.0))) {
+            BtcfNetwork.sendCue(p, BtcfNetwork.ClientCue.BLINK, 0, 0);
+            p.playNotifySound(SoundEvents.WITHER_DEATH, SoundSource.BLOCKS, 0.5F, 0.405F);
+        }
+    }
+
     private void ritual(ServerLevel level, boolean check) {
         if (check && !altarStands(level, worldPosition)) {
             fail(level);
@@ -187,6 +197,9 @@ public class PortalCoreBlockEntity extends BlockEntity {
             lightning(level);
         }
         ritualTicks++;
+        if (ritualTicks + 20 == RitualRules.DURATION) {
+            blink(level);
+        }
         if (RitualRules.waveDue(waves, ritualTicks)) {
             spawnWave(level);
         }

@@ -1,0 +1,12 @@
+# A flat Nightmare world for the scenes below (tools/client_shots/run.sh, then append the scene files in order).
+title
+world shots flat 1
+ingame
+wait 100
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule sendCommandFeedback false
+cmd time set 6000
+cmd weather clear
+wait 40

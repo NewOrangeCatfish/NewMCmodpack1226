@@ -1,0 +1,58 @@
+# Windmill (with a dyed blade), water wheel, vertical windmill. btw.client.render.entity.*Mill*, btw.entity.model.*
+cmd tp @s 0.5 -52 3.5 180 20
+fly
+cmd setblock 0 -51 0 btcf:axle[axis=z]
+cmd item replace entity @s hotbar.0 with btcf:windmill
+slot 0
+wait 20
+openat 0 -51 0 south
+wait 20
+cmd item replace entity @s hotbar.0 with minecraft:red_dye 4
+wait 10
+useent windmill
+wait 10
+cmd item replace entity @s hotbar.0 with minecraft:air
+cmd tp @s 0.5 -52 14.5 180 0
+wait 60
+shot mill_windmill_1
+wait 7
+shot mill_windmill_2
+cmd tp @s 6.5 -49 6.5 135 10
+wait 30
+shot mill_windmill_side
+cmd setblock 30 -57 0 btcf:axle[axis=z]
+cmd tp @s 30.5 -58 3.5 180 0
+cmd item replace entity @s hotbar.0 with btcf:water_wheel
+wait 20
+openat 30 -57 0 south
+wait 10
+cmd item replace entity @s hotbar.0 with minecraft:air
+cmd setblock 27 -55 0 minecraft:water
+cmd fill 26 -56 0 26 -54 0 minecraft:stone
+cmd tp @s 30.5 -57 7.5 180 0
+wait 100
+shot mill_wheel_1
+wait 7
+shot mill_wheel_2
+cmd tp @s 34.5 -55 4.5 135 20
+wait 30
+shot mill_wheel_side
+cmd fill 60 -60 0 60 -53 0 btcf:axle[axis=y]
+cmd tp @s 60.5 -58 2.5 180 30
+cmd item replace entity @s hotbar.0 with btcf:vertical_windmill
+wait 20
+look 180 -5
+openat 60 -60 0 south
+wait 10
+cmd item replace entity @s hotbar.0 with minecraft:air
+cmd tp @s 60.5 -55 16.5 180 5
+wait 60
+shot mill_vertical_1
+wait 7
+shot mill_vertical_2
+cmd tp @s 60.5 -46 8.5 180 50
+wait 30
+shot mill_vertical_top
+ents windmill
+ents water_wheel
+ents vertical_windmill

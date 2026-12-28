@@ -173,12 +173,54 @@ public class MovingPlatformEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
-        if (!(level() instanceof ServerLevel sl)) return;
+        if (!(level() instanceof ServerLevel sl)) {
+            carryRiders();
+            return;
+        }
         if (step == 0 && !beginStep(sl)) return;
         step++;
         setPos(origin.getX() + 0.5, origin.getY() + dir * (step / (double) STEP_TICKS), origin.getZ() + 0.5);
         pushAndCrush(sl);
+        carryRiders();
         if (step >= STEP_TICKS) completeStep(sl);
+    }
+
+    /**
+     * BTW pushEntity and clientPushPlayer: whatever stands on a carried platform is kept on top of it. The collision box of this one
+     * entity spans every carried platform, and vanilla does not stop something that is already inside a box, so without this a rider
+     * next to the anchor or between walls of platforms fell through. The player moves on their own client, everything else on the
+     * server.
+     */
+    private void carryRiders() {
+        for (Entity e : level().getEntities(this, carriedBox().inflate(0.0, 1.0, 0.0), x -> !(x instanceof MovingPlatformEntity)
+                && !(x instanceof MillEntity) && !x.isSpectator() && !x.isPassenger())) {
+            double top = platformTopUnder(e);
+            if (Double.isNaN(top) || e.getDeltaMovement().y > 0.1) continue;
+            boolean player = e instanceof net.minecraft.world.entity.player.Player;
+            if (level().isClientSide ? !(player && ((net.minecraft.world.entity.player.Player) e).isLocalPlayer()) : player) {
+                if (!level().isClientSide && e instanceof net.minecraft.server.level.ServerPlayer sp) {
+                    ((io.github.neworangecatfish.btcf.mixin.GamePacketListenerAccessor) sp.connection).btcf$setAboveGroundTickCount(0);
+                }
+                continue;
+            }
+            e.setPos(e.getX(), top, e.getZ());
+            if (e.getDeltaMovement().y < 0) e.setDeltaMovement(e.getDeltaMovement().multiply(1.0, 0.0, 1.0));
+            e.setOnGround(true);
+            e.fallDistance = 0.0F;
+        }
+    }
+
+    /** The top of the carried platform this entity stands on (its feet within half a block below or just above it), or NaN. */
+    private double platformTopUnder(Entity e) {
+        AABB box = e.getBoundingBox();
+        double best = Double.NaN;
+        for (Member m : members) {
+            if (!(m.state.getBlock() instanceof PlatformBlock)) continue;
+            double x = getX() - 0.5 + m.rel.getX(), top = getY() + m.rel.getY() + 1, z = getZ() - 0.5 + m.rel.getZ();
+            if (box.maxX <= x || box.minX >= x + 1 || box.maxZ <= z || box.minZ >= z + 1) continue;
+            if (e.getY() > top - 0.5 && e.getY() <= top + 0.1 && (Double.isNaN(best) || top > best)) best = top;
+        }
+        return best;
     }
 
     private boolean beginStep(ServerLevel sl) {
@@ -231,7 +273,7 @@ public class MovingPlatformEntity extends Entity {
     }
 
     private void pushAndCrush(ServerLevel sl) {
-        AABB bb = getBoundingBox();
+        AABB bb = carriedBox();
         for (MillEntity mill : sl.getEntitiesOfClass(MillEntity.class, bb)) mill.breakMill(true);
         if (dir > 0) {
             for (Entity e : sl.getEntities(this, bb.inflate(0.0, 0.05, 0.0), x -> !(x instanceof MovingPlatformEntity) && !(x instanceof MillEntity))) {
@@ -266,6 +308,11 @@ public class MovingPlatformEntity extends Entity {
         if (hosted != null) hosted.setMovingEntityId(-1);
         BlockState ps = sl.getBlockState(pulley);
         if (ps.getBlock() instanceof PulleyBlock) sl.scheduleTick(pulley, ps.getBlock(), 2);
+        // BTW puts players on top of the new blocks: a rider a hair inside one would be pushed out sideways and off the edge
+        for (Entity e : sl.getEntities(this, carriedBox().inflate(0.0, 1.0, 0.0), x -> !x.isSpectator() && !x.isPassenger())) {
+            double top = platformTopUnder(e);
+            if (!Double.isNaN(top) && e.getY() < top) e.teleportTo(e.getX(), top, e.getZ());
+        }
         members = new ArrayList<>();
         discard();
     }
@@ -309,11 +356,29 @@ public class MovingPlatformEntity extends Entity {
         if (MEMBERS.equals(key) && level().isClientSide) readMembers(entityData.get(MEMBERS));
     }
 
+    /** What collides: the carried platforms (the anchor plate and a rail on top are not solid while they move). */
     @Override
     protected AABB makeBoundingBox() {
         if (members == null || members.isEmpty()) return super.makeBoundingBox();
-        int minX = 0, minY = 0, minZ = 0, maxX = 0, maxY = 0, maxZ = 0;
+        boolean platforms = members.stream().anyMatch(m -> m.state.getBlock() instanceof PlatformBlock);
+        return boxOf(platforms);
+    }
+
+    /** Every carried block: for what the platform runs into, and for drawing. */
+    private AABB carriedBox() {
+        return members.isEmpty() ? getBoundingBox() : boxOf(false);
+    }
+
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        return carriedBox();
+    }
+
+    private AABB boxOf(boolean platformsOnly) {
+        int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE;
+        int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
         for (Member m : members) {
+            if (platformsOnly && !(m.state.getBlock() instanceof PlatformBlock)) continue;
             minX = Math.min(minX, m.rel.getX());
             maxX = Math.max(maxX, m.rel.getX());
             minY = Math.min(minY, m.rel.getY());

@@ -1,0 +1,14 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 17,
+ "inputs": [
+  {
+   "item": "minecraft:note_block"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "minecraft:gold_nugget"
+  }
+ ]
+}

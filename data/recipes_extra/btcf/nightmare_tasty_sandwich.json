@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "minecraft:bread"
+  },
+  {
+   "tag": "btcf:nightmare_sandwich_meats"
+  }
+ ],
+ "result": {
+  "item": "btcf:tasty_sandwich",
+  "count": 2
+ }
+}
