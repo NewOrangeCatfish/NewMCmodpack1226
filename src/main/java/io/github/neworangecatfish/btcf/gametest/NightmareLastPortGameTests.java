@@ -72,6 +72,16 @@ public class NightmareLastPortGameTests {
         h.assertTrue(farmer.playablePool(true).stream().noneMatch(e -> e.id().equals("sell_looting_scroll")), "looting scroll gone");
         h.assertTrue(farmer.playablePool(false).stream().anyMatch(e -> e.id().equals("sell_looting_scroll")), "still there without");
 
+        TradeData.Profession librarian = TradeManager.INSTANCE.profession("librarian");
+        var nightmare = librarian.playablePool(true);
+        h.assertTrue(nightmare.stream().anyMatch(e -> e.id().equals("nm_convert_eye_of_ender") && e.level() == 5 && e.mandatory())
+                && nightmare.stream().noneMatch(e -> e.id().equals("convert_eyes_of_ender")), "Eye of Ender now costs a corpse eye");
+        h.assertTrue(librarian.playablePool(false).stream().anyMatch(e -> e.id().equals("convert_eyes_of_ender"))
+                && librarian.playablePool(false).stream().noneMatch(e -> e.id().equals("nm_convert_eye_of_ender")), "ender pearl without Nightmare");
+        TradeData.Trade eye = librarian.nightmareTrades.stream().filter(t -> t.id().equals("nm_convert_eye_of_ender")).findFirst().orElseThrow();
+        h.assertTrue(eye.input().item().equals("btcf:corpse_eye") && eye.input2().item().equals("btcf:nm_blood_orb")
+                && eye.output().item().equals("minecraft:ender_eye"), "corpse eye and Blood Orbs for an eye, got " + eye);
+
         TradeData.Trade wool = farmer.leaf("buy_brown_wool");
         TradeData.Trade changed = farmer.offered(wool, true);
         h.assertTrue(changed.input().min() == 1 && changed.input().max() == 2 && changed.output().min() == 2

@@ -29,6 +29,10 @@
 ../btcf_techtree_tinkers/data/btcf/recipes/crafting/shapeless/0029_stone_shovel.json
 ../btcf_techtree_tinkers/data/btcf/recipes/crafting/shapeless/0030_stone_axe.json
 ../btcf_techtree_tinkers/data/btcf/recipes/crafting/shapeless/0031_stone_shovel.json
+../btcf_techtree_tinkers/data/btcf/recipes/nightmare_diamond_axe.json
+../btcf_techtree_tinkers/data/btcf/recipes/nightmare_diamond_pickaxe.json
+../btcf_techtree_tinkers/data/btcf/recipes/nightmare_diamond_shovel.json
+../btcf_techtree_tinkers/data/btcf/recipes/nightmare_diamond_sword.json
 ../btcf_techtree_tinkers/data/btcf_nightmare/advancements/iron_age/get_iron_sword.json
 ../btcf_techtree_tinkers/data/btcf_techtree/recipes/gravel_to_flint.json
 ../btcf_techtree_tinkers/data/minecraft/recipes/diamond_axe.json

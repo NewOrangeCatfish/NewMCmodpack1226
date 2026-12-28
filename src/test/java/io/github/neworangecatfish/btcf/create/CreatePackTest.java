@@ -66,7 +66,7 @@ class CreatePackTest {
         }
         // 15 own recipes (the last is the saw from ingots) + 1 mill stone recipe off + 19 create:milling + 7 Create milling recipes off (same input as ours, incl. coal and charcoal)
         // + 4 Nightmare mill stone recipes replaced under their own id
-        assertEquals(46, recipes);
+        assertEquals(47, recipes);
         assertTrue(Files.exists(PACK.resolve("data/btcf/loot_tables/blocks/kinetic_dynamo.json")));
     }
 
@@ -123,7 +123,7 @@ class CreatePackTest {
                 loose++;
             }
         }
-        assertEquals(4, loose);
+        assertEquals(5, loose);
         // Create's own recipe for wheat is off, so wheat gives BTW flour
         assertEquals("forge:false", json(PACK.resolve("data/create/recipes/milling/wheat.json")).getAsJsonArray("conditions").get(0).getAsJsonObject().get("type").getAsString());
         JsonArray items = json(PACK.resolve("data/btcf/advancements/getting_started/craft_millstone.json"))

@@ -1,0 +1,15 @@
+{
+ "type": "btcf:stoked_crucible",
+ "order": 200,
+ "inputs": [
+  {
+   "item": "minecraft:diamond_chestplate"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:nm_refined_diamond_ingot",
+   "count": 8
+  }
+ ]
+}

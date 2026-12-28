@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "btcf:ground_netherrack"
+  },
+  {
+   "item": "btcf:ground_netherrack"
+  },
+  {
+   "item": "btcf:ground_netherrack"
+  },
+  {
+   "item": "btcf:ground_netherrack"
+  },
+  {
+   "item": "btcf:ground_netherrack"
+  },
+  {
+   "item": "btcf:ground_netherrack"
+  },
+  {
+   "item": "btcf:ground_netherrack"
+  },
+  {
+   "item": "btcf:ground_netherrack"
+  }
+ ],
+ "result": {
+  "item": "minecraft:netherrack"
+ }
+}

@@ -949,12 +949,37 @@
     "max": 1,
     "enchantment": "minecraft:power"
    }
+  },
+  {
+   "id": "nm_convert_eye_of_ender",
+   "level": 5,
+   "weight": 1.0,
+   "mandatory": true,
+   "default": false,
+   "level_up": false,
+   "mode": "convert",
+   "input": {
+    "item": "btcf:corpse_eye",
+    "min": 1,
+    "max": 1
+   },
+   "input2": {
+    "item": "btcf:nm_blood_orb",
+    "min": 2,
+    "max": 5
+   },
+   "output": {
+    "item": "minecraft:ender_eye",
+    "min": 1,
+    "max": 1
+   }
   }
  ],
  "nightmare_removed": [
   "sell_advanced_redstone",
   "sell_power_scroll",
-  "buy_bat_wings"
+  "buy_bat_wings",
+  "convert_eyes_of_ender"
  ],
  "nightmare_counts": {
   "buy_paper": {

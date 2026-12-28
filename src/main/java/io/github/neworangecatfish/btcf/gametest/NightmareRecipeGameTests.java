@@ -173,8 +173,12 @@ public class NightmareRecipeGameTests {
             int off2 = server(h).getRecipeManager().getRecipes().size();
             h.assertTrue(off == off2, "same recipe count after on and off again: " + off + " vs " + off2);
             h.assertTrue(on > off - 5 && on != off, "Nightmare adds more recipes than it hides: off " + off + ", on " + on);
+            long replaced = NightmareRecipeSwap.fullRecipes().stream().map(Recipe::getId)
+                    .filter(id -> !id.getPath().startsWith("nightmare_")
+                            && !io.github.neworangecatfish.btcf.core.nightmare.NightmareRecipeRules.visible(id.getNamespace(), id.getPath(), true))
+                    .count();
             h.assertTrue(off + NightmareRecipeSwap.fullRecipes().stream().filter(r -> r.getId().getPath().startsWith("nightmare_")).count()
-                    - io.github.neworangecatfish.btcf.core.nightmare.NightmareRecipeRules.HIDDEN_IN_NIGHTMARE.size() == on,
+                    - replaced == on,
                     "on = off + Nightmare-only recipes - the replaced recipes (off " + off + ", on " + on + ")");
         } finally {
             restore(h);
@@ -287,6 +291,77 @@ public class NightmareRecipeGameTests {
             }
         } finally {
             NightmareState.forceEnabled(null);
+        }
+        h.succeed();
+    }
+
+    /** A grid from item ids, row by row; an empty string is an empty slot. */
+    private static ItemStack craft(GameTestHelper h, String... slots) {
+        ItemStack[] in = new ItemStack[9];
+        for (int i = 0; i < 9; i++) {
+            in[i] = i < slots.length && !slots[i].isEmpty() ? stack(slots[i]) : ItemStack.EMPTY;
+        }
+        var g = grid(in);
+        return h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, g, h.getLevel())
+                .map(r -> r.assemble(g, h.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+    }
+
+    private static void gives(GameTestHelper h, ItemStack got, String id, int count, String what) {
+        if (id == null) {
+            h.assertTrue(got.isEmpty(), what + ": expected nothing, got " + got);
+        } else {
+            h.assertTrue(got.is(stack(id).getItem()) && got.getCount() == count, what + ": expected " + count + " " + id + ", got " + got);
+        }
+    }
+
+    private static ItemStack melted(GameTestHelper h, String id) {
+        return io.github.neworangecatfish.btcf.recipe.BtcfRecipes.findBulk(h.getLevel(), io.github.neworangecatfish.btcf.recipe.BulkSystem.STOKED_CRUCIBLE,
+                List.of(stack(id))).map(r -> r.outputs().get(0)).orElse(ItemStack.EMPTY);
+    }
+
+    /** The five changes that move tech mod gates (owner's yes, 2026-12-28). */
+    @GameTest(template = "empty", batch = BATCH)
+    public static void nightmareMovesTheGearObsidianAndNetherrackGates(GameTestHelper h) {
+        String fine = "btcf:nm_refined_diamond_ingot";
+        String plain = "btcf:diamond_ingot";
+        String plate = "btcf:diamond_armor_plate";
+        boolean tinkers = net.minecraftforge.fml.ModList.get().isLoaded("tconstruct");
+        try {
+            for (boolean on : new boolean[] {false, true}) {
+                mode(h, on);
+                String mode = " with Nightmare " + on;
+                gives(h, craft(h, fine, fine, fine, fine, "", fine), on ? "minecraft:diamond_helmet" : null, 1, "helmet from refined diamonds" + mode);
+                gives(h, craft(h, plain, plain, plain, plain, plate, plain), on ? null : "minecraft:diamond_helmet", 1, "BTW helmet" + mode);
+                gives(h, craft(h, fine, "", fine, fine, "", fine), on ? "minecraft:diamond_boots" : null, 1, "boots from refined diamonds" + mode);
+                gives(h, craft(h, fine, "", "", fine, "", "", "minecraft:stick"), on && !tinkers ? "minecraft:diamond_sword" : null, 1,
+                        "sword from refined diamonds" + mode);
+                ItemStack helmet = melted(h, "minecraft:diamond_helmet");
+                gives(h, helmet, on ? fine : plain, on ? 5 : 6, "melted helmet" + mode);
+
+                String stick = "minecraft:stick";
+                String planks = "minecraft:oak_planks";
+                gives(h, craft(h, "", stick, "", stick, planks, stick, "", stick), on ? "btcf:gear" : null, 2, "gears from planks" + mode);
+                gives(h, craft(h, "", stick, "", stick, "minecraft:oak_log", stick, "", stick), on ? null : "btcf:gear", 4, "gears from a log" + mode);
+
+                gives(h, craft(h, "minecraft:obsidian"), on ? "btcf:nm_obsidian_shard" : null, 4, "obsidian broken up" + mode);
+
+                String dust = "btcf:ground_netherrack";
+                gives(h, craft(h, dust, dust, dust, dust, dust, dust, dust), null, 1, "seven dust are not enough" + mode);
+                gives(h, craft(h, dust, dust, dust, dust, dust, dust, dust, dust), on ? "minecraft:netherrack" : null, 1, "netherrack from dust" + mode);
+                RecipeManager m = h.getLevel().getRecipeManager();
+                var nm = m.byKey(new ResourceLocation(BtcfInfo.MOD_ID, "nightmare_ground_netherrack"));
+                h.assertTrue(nm.isPresent() == on, "eight-for-one grinding" + mode);
+                if (on) {
+                    ItemStack out = nm.get() instanceof io.github.neworangecatfish.btcf.recipe.BulkRecipe bulk ? bulk.outputs().get(0)
+                            : nm.get().getResultItem(h.getLevel().registryAccess());
+                    gives(h, out, dust, 8, "netherrack ground" + mode);
+                }
+                h.assertTrue(m.byKey(new ResourceLocation(BtcfInfo.MOD_ID, "mill_stone/0017_ground_netherrack")).isPresent() != on, "one-for-one grinding" + mode);
+                h.assertTrue(!on || m.byKey(new ResourceLocation("btcf_techtree", "create/millstone/0017_ground_netherrack")).isEmpty(),
+                        "the Create one-for-one grinding is gone too");
+            }
+        } finally {
+            restore(h);
         }
         h.succeed();
     }
