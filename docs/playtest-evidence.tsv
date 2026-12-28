@@ -230,8 +230,8 @@ classes	btw.entity.mob.behavior.ZombieBreakBarricadeBehaviorHostile	done	zombieB
 classes	btw.entity.mob.behavior.ZombieSecondaryAttackBehavior	done	zombieHuntsACow,zombieSecondaryRuleForSquids	
 classes	btw.entity.model.CowUdderModel	done	scene:41-mobs-more,scene:42-moving	
 classes	btw.entity.model.DireWolfModel	done	scene:40-mobs,scene:41-mobs-more	
-classes	btw.entity.model.PlayerArmorModel	needs-playtest		Get fat and wear armor, third person (F5): the armor covers the wider body.
-classes	btw.entity.model.PlayerModel	needs-playtest		Get fat, third person (F5): the torso is wider; a second player sees it too.
+classes	btw.entity.model.PlayerArmorModel	done	scene:62-eclipse-mobs-fat-player,armorFactorsMatchTheBtwTable	
+classes	btw.entity.model.PlayerModel	done	scene:62-eclipse-mobs-fat-player,bodyFactorsMatchTheBtwTable	
 classes	btw.entity.model.SquidTentacleModel	done	scene:47-squid	
 classes	btw.entity.model.WaterWheelModel	done	scene:11-mills-close	
 classes	btw.entity.model.WindMillModel	done	scene:11-mills-close	
@@ -361,7 +361,7 @@ nightmare	nm014	done	theCrimsonBottleWaitsForEveryOnlinePlayer
 nightmare	nm015	done	bloodMoonMobsGiveMoreExperience,bloodMoonSpawnsInTorchlightAndOnGlass,bloodMoonClearsMonstersNobodyIsNear,bloodMoonBringsRain,bloodMoonZombieBreaksStoneFast	
 nightmare	nm016	done	scene:50-blood-moon	
 nightmare	nm017	done	gloomNightCountsOnlyBlockLight,steelOreNeedsSteelBeforeTheWitherAndDiamondAfter	
-nightmare	nm018	done	eclipseMobsGetBonusesAndMobsRegenerate,eclipseDoublesAnimalHealthAndItEndsWithTheEclipse,eclipsedMobsDropTheirMaterial,bricksDryUnderAStormAndDuringAnEclipse,scene:50-blood-moon	
+nightmare	nm018	done	eclipseMobsGetBonusesAndMobsRegenerate,eclipseDoublesAnimalHealthAndItEndsWithTheEclipse,eclipsedMobsDropTheirMaterial,bricksDryUnderAStormAndDuringAnEclipse,scene:50-blood-moon,scene:62-eclipse-mobs-fat-player	
 nightmare	nm019	done	hellTurnsMostHostileSpawnsIntoPiglins,hellCanSwapInEachKindOfMob,hellSkeletonsAreSometimesWitherSkeletons	
 nightmare	nm020	done	hellTurnsMostHostileSpawnsIntoPiglins,hellCanSwapInEachKindOfMob,hellPiglinHuntsAPlayerFarAway	
 nightmare	nm021	done	fireCreeperIsFastAndFireImmune,fireCreeperFollowRangeGrowsAfterTheNether,fireCreeperBlastSetsFire	

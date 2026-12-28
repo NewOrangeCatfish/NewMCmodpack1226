@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.mixin;
 
+import io.github.neworangecatfish.btcf.client.EclipseSkins;
 import io.github.neworangecatfish.btcf.client.StatusHud;
 import io.github.neworangecatfish.btcf.core.mea.MeaRules;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -40,7 +41,8 @@ public abstract class GhastTranslucentMixin<T extends LivingEntity> {
     @Inject(method = "getRenderType", at = @At("HEAD"), cancellable = true)
     private void btcf$translucentGhast(T entity, boolean visible, boolean translucent, boolean glowing, CallbackInfoReturnable<RenderType> cir) {
         if (visible && entity.getType() == EntityType.GHAST && StatusHud.meaOn()) {
-            cir.setReturnValue(RenderType.entityTranslucent(((LivingEntityRenderer<T, ?>) (Object) this).getTextureLocation(entity)));
+            cir.setReturnValue(RenderType.entityTranslucent(
+                    EclipseSkins.swap(((LivingEntityRenderer<T, ?>) (Object) this).getTextureLocation(entity), entity)));
         }
     }
 }

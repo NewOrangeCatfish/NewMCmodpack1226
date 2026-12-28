@@ -49,6 +49,11 @@ public final class NightmareSky {
         return eclipse && level.dimension() == Level.OVERWORLD;
     }
 
+    /** Mobs look eclipsed everywhere but in the End, as in the source. */
+    public static boolean mobsEclipsed(Level level) {
+        return eclipse && level.dimension() != Level.END;
+    }
+
     private static boolean bloodMoon(ClientLevel level) {
         return StatusHud.bloodMoonOn() && level.dimension() == Level.OVERWORLD;
     }

@@ -71,7 +71,7 @@ public final class SkeletonSkins {
             }
             ResourceLocation tex = texture(variant(e.getId()));
             if (tex != null) {
-                renderColoredCutoutModel(getParentModel(), tex, stack, buffer, light, e, 1.0F, 1.0F, 1.0F);
+                renderColoredCutoutModel(getParentModel(), EclipseSkins.swap(tex, e), stack, buffer, light, e, 1.0F, 1.0F, 1.0F);
             }
         }
     }
