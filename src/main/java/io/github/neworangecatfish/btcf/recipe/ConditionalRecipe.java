@@ -80,6 +80,11 @@ public final class ConditionalRecipe implements CraftingRecipe {
         return mustBe;
     }
 
+    /** The woods that keep their own vanilla recipe (see the class comment), for recipe viewers. */
+    public Set<ResourceLocation> unlessOnly() {
+        return unlessOnly;
+    }
+
     /** True unless a difficulty condition is set and not met in this world. */
     public boolean active(Level level) {
         return parameter == null || RecipeConditions.test(parameter, mustBe, level);

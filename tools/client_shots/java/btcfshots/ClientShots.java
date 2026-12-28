@@ -377,6 +377,9 @@ public final class ClientShots {
                 }
             }
             case "quit" -> mc.stop();
+            case "jeiwait", "jei", "jeione", "craftcheck", "craftsweep", "grid", "offers" -> { // needs JEI installed, see JeiShots
+                return JeiShots.run(mc, p[0], arg);
+            }
             default -> {
                 if (!MultiplayerShots.run(mc, p[0], arg)) {
                     System.out.println("SHOTS unknown command " + line);

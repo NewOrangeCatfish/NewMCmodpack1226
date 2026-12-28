@@ -84,8 +84,12 @@ public final class WoolShapedRecipe implements CraftingRecipe, JsonGridSerialize
 
     @Override
     public ItemStack assemble(CraftingContainer c, RegistryAccess access) {
-        ItemStack result = inner.assemble(c, access);
-        int average = WoolColors.average(woolIndices(c));
+        return coloured(inner.assemble(c, access), woolIndices(c));
+    }
+
+    /** The plain result dyed by the wool in the grid (colour indices in dye order). */
+    public ItemStack coloured(ItemStack result, int[] woolIndices) {
+        int average = WoolColors.average(woolIndices);
         if (mode == Mode.ARMOR) {
             result.getOrCreateTagElement("display").putInt("color", average);
             return result;
