@@ -192,3 +192,7 @@ Root cause of three of the five reports (ran for the mechanism in the code and t
 - **Crystal-head zombies**: one in six Shadow Zombies that appear in the End carries an End crystal on its head (rides it). The crystal heals dragons like any crystal, explodes when a player comes within 1 block (emperor rules), and dies with the zombie. The 1 in 6 is inferred: the add-on's numbers for the "crystalhead" zombie are unknown (nm049).
 - **Gloom in the End**: works for survival players while Nightmare Mode is on and no Ender Spectacles are worn (GameTest `endGloomWorksForSurvivalPlayersAndNotForCreativeOrSpectacles`). Creative players are exempt by design (BTW rule); all End screenshots of the playtest have no hearts, so the owner was in creative.
 Tests: JUnit `EndermenGoneTest`; GameTests `extraCrystalTowersStandWithACrystalOnTop`, `dragonsThatLostTheirTrackingAreFoundAgainAndGetBars`, `releaseCreatesTheEnderDragonEvenIfVanillaThinksItIsKilled`, `elementalDeathTurnsEndermenIntoEnderZombies`, `endGloomWorksForSurvivalPlayersAndNotForCreativeOrSpectacles`, `crystalHeadZombieCarriesACrystalThatDiesWithIt`, and the main trial test now also expects a real Ender Dragon after the release.
+
+## 15. Dragons stay where a player can reach them (ran 2026-12-28)
+Ice and Fire dropped dragons under the End island and left them there. `endfight/DragonReturn` sends a falling dragon
+flying again and brings back one that nobody can see under the island. Report: `docs/threads/end-dragons.md`.
