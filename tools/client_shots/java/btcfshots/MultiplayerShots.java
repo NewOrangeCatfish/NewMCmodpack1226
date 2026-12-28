@@ -27,7 +27,7 @@ import net.minecraftforge.fml.common.Mod;
 
 /**
  * Two-client commands for {@link ClientShots} (tools/client_shots/multiplayer.sh). NOT part of the mod.
- * Host: lan <port> | srv <command> | server
+ * Host: lan <port> | srv <command> | server | gaps (longest server tick, and longest time between two tick starts, since the last call)
  * Guest: join <port>
  * Both: see | ents <radius> | block <x> <y> <z> | screen | state | sounds <on|off> | attack <entity type> | interact <entity type> | slotclick <index> [button] [type]
  */
@@ -36,6 +36,84 @@ public final class MultiplayerShots {
     private MultiplayerShots() {}
 
     private static boolean sounds;
+    private static volatile long lastStart;
+    private static volatile long worstBetween;
+    private static volatile long worstTick;
+
+    @SubscribeEvent
+    public static void serverTick(net.minecraftforge.event.TickEvent.ServerTickEvent e) {
+        long now = System.nanoTime();
+        watch(Thread.currentThread());
+        if (e.phase == net.minecraftforge.event.TickEvent.Phase.START) {
+            if (lastStart != 0) {
+                worstBetween = Math.max(worstBetween, now - lastStart);
+            }
+            lastStart = now;
+        } else {
+            worstTick = Math.max(worstTick, now - lastStart);
+        }
+    }
+
+    private static long deathScreenSince;
+    private static volatile Thread watched;
+
+    /** Prints where the server thread is, once, each time it has not started a tick for a second. */
+    private static void watch(Thread server) {
+        if (watched == server) {
+            return;
+        }
+        watched = server;
+        Thread dog = new Thread(() -> {
+            long told = 0;
+            while (server.isAlive()) {
+                long last = lastStart;
+                if (last != 0 && told != last && System.nanoTime() - last > 1_000_000_000L) {
+                    told = last;
+                    StringBuilder b = new StringBuilder("stall");
+                    int n = 0;
+                    for (StackTraceElement at : server.getStackTrace()) {
+                        String line = at.getClassName().replaceAll("^.*\\.", "") + "." + at.getMethodName() + ":" + at.getLineNumber();
+                        if (n++ < 6 || at.getClassName().contains("btcf") || at.getMethodName().contains("respawn")
+                                || at.getMethodName().contains("teleport")) {
+                            b.append(" < ").append(line);
+                        }
+                    }
+                    out(b.toString());
+                }
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException ex) {
+                    return;
+                }
+            }
+        }, "shots-watchdog");
+        dog.setDaemon(true);
+        dog.start();
+    }
+
+    /** Says how long each stay on the death screen lasted. */
+    @SubscribeEvent
+    public static void clientTick(net.minecraftforge.event.TickEvent.ClientTickEvent e) {
+        Minecraft mc = Minecraft.getInstance();
+        if (e.phase != net.minecraftforge.event.TickEvent.Phase.END) {
+            return;
+        }
+        if (mc.screen instanceof net.minecraft.client.gui.screens.DeathScreen) {
+            if (deathScreenSince == 0) {
+                deathScreenSince = System.nanoTime();
+            }
+        } else if (deathScreenSince != 0 && mc.player != null && !mc.player.isDeadOrDying()) {
+            out("death screen lasted " + (System.nanoTime() - deathScreenSince) / 100_000_000 / 10.0 + "s");
+            deathScreenSince = 0;
+        }
+    }
+
+    @SubscribeEvent
+    public static void respawned(net.minecraftforge.event.entity.player.PlayerEvent.PlayerRespawnEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p) {
+            out("respawned " + p.getScoreboardName() + " at " + p.blockPosition().toShortString() + " tick=" + p.getServer().getTickCount());
+        }
+    }
 
     static boolean run(Minecraft mc, String command, String arg) {
         String[] a = arg.split(" ");
@@ -77,6 +155,11 @@ public final class MultiplayerShots {
                         }
                     }
                 });
+            }
+            case "gaps" -> {
+                out("gaps between=" + worstBetween / 1_000_000 + "ms tick=" + worstTick / 1_000_000 + "ms");
+                worstBetween = 0;
+                worstTick = 0;
             }
             case "see" -> {
                 for (AbstractClientPlayer p : mc.level.players()) {

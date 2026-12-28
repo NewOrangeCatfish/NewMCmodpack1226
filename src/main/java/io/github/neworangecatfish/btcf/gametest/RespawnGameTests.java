@@ -191,6 +191,79 @@ public class RespawnGameTests {
     }
 
     /**
+     * A player who dies while another was just cast out is put beside them. Their new place can have next to nothing made
+     * around it, so the click has to wait for those chunks too: it used to go straight through, and the second of two
+     * players to respawn froze the game while the chunks were made.
+     */
+    @GameTest(template = "empty", batch = "btcf_respawn_beside", timeoutTicks = 1200)
+    public static void aClickBesideAnotherPlayerWaits(GameTestHelper h) {
+        var pair = twoPlayersOneJustCastOut(h, "wait", 200_008.5, -199_992.5);
+        var p = pair.dying();
+        var network = p.connection;
+        p.kill();
+        click(network);
+        h.assertTrue(network.player == p, "respawned beside the other player before the chunks there were made");
+        h.succeedWhen(() -> {
+            h.assertTrue(network.player != p, "still waiting");
+            pair.expectBeside(h, network.player);
+        });
+    }
+
+    /**
+     * Where the ground beside the other player is already made, there is nothing to wait for: any made place near them is
+     * taken at once, not only the few drawn at death.
+     */
+    @GameTest(template = "empty", batch = "btcf_respawn_beside_made", timeoutTicks = 1200)
+    public static void aClickBesideMadeGroundDoesNotWait(GameTestHelper h) {
+        var level = h.getLevel();
+        var pair = twoPlayersOneJustCastOut(h, "made", 210_008.5, -209_992.5);
+        ChunkPos there = new ChunkPos(BlockPos.containing(210_008.5, 0, -209_992.5));
+        for (int x = -7; x <= 7; x++) {
+            for (int z = -7; z <= 7; z++) {
+                level.getChunk(there.x + x, there.z + z);   // every place within 100 blocks, and the chunks around it
+            }
+        }
+        var p = pair.dying();
+        var network = p.connection;
+        p.kill();
+        click(network);
+        h.assertTrue(network.player != p, "waited although the ground beside the other player is made");
+        pair.expectBeside(h, network.player);
+        h.succeed();
+    }
+
+    /** A player cast out to (x, z) this moment and one who is about to die, before the Nether. */
+    private record Pair(ServerPlayer other, ServerPlayer dying, double x, double z, boolean netherBefore) {
+        void expectBeside(GameTestHelper h, ServerPlayer now) {
+            var server = h.getLevel().getServer();
+            boolean ok = atOwnSpawn(now);
+            double far = Math.hypot(now.getX() - x, now.getZ() - z);
+            io.github.neworangecatfish.btcf.spawn.WorldProgressData.get(server).netherReached = netherBefore;
+            BtcfPlayerData.get(other).lastAssignTime = 0;
+            server.getPlayerList().remove(now);
+            server.getPlayerList().remove(other);
+            h.assertTrue(ok && far <= 102, "stands beside the other player, got " + now.blockPosition());
+        }
+    }
+
+    private static Pair twoPlayersOneJustCastOut(GameTestHelper h, String name, double x, double z) {
+        var level = h.getLevel();
+        var progress = io.github.neworangecatfish.btcf.spawn.WorldProgressData.get(level.getServer());
+        boolean nether = progress.netherReached;
+        var other = join(h, new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "btcf-" + name + "-o"));
+        var dying = join(h, new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "btcf-" + name + "-d"));
+        nobodyElseWasJustCastOut(h);
+        progress.netherReached = false;   // players are only put together before the Nether
+        BtcfPlayerData theirs = BtcfPlayerData.get(other);
+        theirs.hasSpawn = true;
+        theirs.spawnDimension = level.dimension().location().toString();
+        theirs.spawnX = x;
+        theirs.spawnZ = z;
+        theirs.lastAssignTime = level.getGameTime();
+        return new Pair(other, dying, x, z, nether);
+    }
+
+    /**
      * The sky base look reads four places about 5 blocks away, and its first one comes on a new player's first tick, when
      * the chunks around a respawn are still being made. Asking for one of them made the game wait for it.
      */
