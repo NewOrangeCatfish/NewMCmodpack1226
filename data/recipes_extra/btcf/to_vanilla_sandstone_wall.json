@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "btcf:sandstone_wall"
+  }
+ ],
+ "result": {
+  "item": "minecraft:sandstone_wall"
+ }
+}

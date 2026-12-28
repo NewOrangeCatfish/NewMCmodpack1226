@@ -26,7 +26,7 @@ JAVA_SRC = ROOT / "src/main/java"
 
 # ---- vanilla 1.6.4 names -> 1.20.1 ids. ("item", id) or ("tag", id). Hand written. -------------------------------
 VANILLA = {
-    "Block.BEACON": ("item", "minecraft:beacon"), "Block.DRAGON_EGG": ("item", "minecraft:dragon_egg"),
+    "Block.BEACON": ("item", "btcf:beacon"), "Block.DRAGON_EGG": ("item", "minecraft:dragon_egg"),
     "Block.ENCHANTING_TABLE": ("item", "minecraft:enchanting_table"), "Block.END_STONE": ("item", "minecraft:end_stone"),
     "Block.FIRE": ("item", "minecraft:flint_and_steel"), "Block.JUKEBOX": ("item", "minecraft:jukebox"),
     "Block.LOG": ("tag", "minecraft:logs"), "Block.NETHERRACK": ("item", "minecraft:netherrack"),

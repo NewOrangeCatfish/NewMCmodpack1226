@@ -2,6 +2,7 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "pattern": [
+  "###",
   "###"
  ],
  "key": {
@@ -11,7 +12,7 @@
  },
  "result": {
   "item": "minecraft:nether_brick_fence",
-  "count": 2
+  "count": 4
  },
  "btcf": {
   "source": "CraftingRecipeList.addSubBlockRecipes"

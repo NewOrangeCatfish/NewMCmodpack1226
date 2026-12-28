@@ -490,6 +490,7 @@ nightmare mekanism:superheated_sodium_bucket
 nightmare minecraft:axolotl_bucket
 nightmare minecraft:azalea
 nightmare minecraft:azalea_leaves
+nightmare minecraft:beacon
 nightmare minecraft:big_dripleaf
 nightmare minecraft:black_shulker_box
 nightmare minecraft:blue_shulker_box
@@ -1139,6 +1140,7 @@ plain mekanism:superheated_sodium_bucket
 plain minecraft:axolotl_bucket
 plain minecraft:azalea
 plain minecraft:azalea_leaves
+plain minecraft:beacon
 plain minecraft:big_dripleaf
 plain minecraft:black_shulker_box
 plain minecraft:blue_shulker_box

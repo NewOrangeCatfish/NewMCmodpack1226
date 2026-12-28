@@ -76,7 +76,7 @@ class FeatureAuditTest {
         for (JsonElement e : items.getAsJsonArray("items")) have.add(e.getAsJsonObject().get("name").getAsString());
         for (String k : List.of("blocks", "items"))
             for (JsonElement e : ext.getAsJsonArray(k)) have.add(e.getAsJsonObject().get("id").getAsString());
-        Set<String> pending = Set.of("infused_skull"); // BTW skull metadata 5, no 1.20.1 item yet
+        Set<String> pending = Set.of("infused_skull", "beacon"); // registered in code (EndgameRegistry), not in the spec files
         Pattern id = Pattern.compile("\"btcf:([a-z0-9_]+)\"");
         int checked = 0;
         try (Stream<Path> files = Files.walk(RES.resolve("data/btcf/advancements"))) {

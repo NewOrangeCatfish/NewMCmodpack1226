@@ -1,0 +1,19 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "mekanism:block_steel"
+  }
+ ],
+ "result": {
+  "item": "mekanism:ingot_steel",
+  "count": 9
+ }
+}

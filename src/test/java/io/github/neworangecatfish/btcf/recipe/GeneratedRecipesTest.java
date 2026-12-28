@@ -99,7 +99,7 @@ class GeneratedRecipesTest {
                     assertTrue(orders.add(r.get("order").getAsInt()), id + ": duplicate order");
                     checkCustom(type, id, r);
                 } else if (wrapped) {
-                    assertTrue(r.has("condition") && r.has("must_be") && r.has("recipe"), id);
+                    assertTrue((r.has("condition") && r.has("must_be") || r.has("unless_only")) && r.has("recipe"), id);
                     checkVanillaGrid(id, r.getAsJsonObject("recipe"));
                 } else if (type.equals("minecraft:crafting_shaped") || type.equals("minecraft:crafting_shapeless")) {
                     checkVanillaGrid(id, r);

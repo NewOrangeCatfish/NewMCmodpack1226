@@ -268,6 +268,9 @@ class CreatePackTest {
         try (Stream<Path> s = Files.walk(root)) {
             for (Path p : s.filter(f -> f.toString().endsWith(".json")).collect(Collectors.toList())) {
                 JsonObject o = json(p);
+                if (o.has("type") && o.get("type").getAsString().equals("minecraft:crafting_shapeless")) {
+                    continue; // the steel unpacking recipe: a plain grid, not an ore chain (tools/gen_techtree.py shared_grids)
+                }
                 JsonObject in = o.getAsJsonObject("itemInput");
                 String tag = in.getAsJsonObject("ingredient").get("tag").getAsString();
                 int units = (in.has("amount") ? in.get("amount").getAsInt() : 1) * (tag.startsWith("forge:storage_blocks/raw_") ? 9 : 1);

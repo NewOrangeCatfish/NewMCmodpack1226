@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 
 /** Serializers for the btcf recipe types. Same names as the types. Registered by {@link BtcfRecipeRegistration}. */
 public final class BtcfRecipeSerializers {
@@ -27,6 +28,7 @@ public final class BtcfRecipeSerializers {
     public static final RecipeSerializer<FishingRodBaitingRecipe> FISHING_ROD_BAITING =
             add("fishing_rod_baiting", new JsonGridSerializer<>(FishingRodBaitingRecipe::new));
     public static final RecipeSerializer<ConditionalRecipe> CONDITIONAL = add("conditional", new ConditionalRecipe.Serializer());
+    public static final RecipeSerializer<SherdPotRecipe> SHERD_POT = add("sherd_pot", new SimpleCraftingRecipeSerializer<>(SherdPotRecipe::new));
 
     static {
         for (BulkSystem s : BulkSystem.values()) {

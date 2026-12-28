@@ -1,17 +1,25 @@
 {
- "type": "minecraft:crafting_shaped",
- "category": "misc",
- "pattern": [
-  "# #",
-  "###"
+ "type": "btcf:conditional",
+ "unless_only": [
+  "minecraft:spruce_planks",
+  "minecraft:birch_planks",
+  "minecraft:jungle_planks"
  ],
- "key": {
-  "#": {
-   "tag": "btcf:high_efficiency_wood_sidings"
+ "recipe": {
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+   "# #",
+   "###"
+  ],
+  "key": {
+   "#": {
+    "tag": "btcf:high_efficiency_wood_sidings"
+   }
+  },
+  "result": {
+   "item": "minecraft:oak_boat"
   }
- },
- "result": {
-  "item": "minecraft:oak_boat"
  },
  "btcf": {
   "source": "CraftingRecipeList.addAlternateVanillaRecipes"

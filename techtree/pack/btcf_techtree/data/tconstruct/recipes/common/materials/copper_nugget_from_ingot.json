@@ -1,0 +1,60 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "type": "forge:conditional",
+ "recipes": [
+  {
+   "conditions": [
+    {
+     "type": "forge:mod_loaded",
+     "modid": "tconstruct"
+    },
+    {
+     "type": "forge:mod_loaded",
+     "modid": "create"
+    }
+   ],
+   "recipe": {
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+     {
+      "item": "minecraft:copper_ingot"
+     },
+     {
+      "item": "minecraft:copper_ingot"
+     }
+    ],
+    "result": {
+     "item": "tconstruct:copper_nugget",
+     "count": 18
+    }
+   }
+  },
+  {
+   "conditions": [
+    {
+     "type": "forge:mod_loaded",
+     "modid": "tconstruct"
+    }
+   ],
+   "recipe": {
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+     {
+      "item": "minecraft:copper_ingot"
+     }
+    ],
+    "result": {
+     "item": "tconstruct:copper_nugget",
+     "count": 9
+    }
+   }
+  }
+ ]
+}

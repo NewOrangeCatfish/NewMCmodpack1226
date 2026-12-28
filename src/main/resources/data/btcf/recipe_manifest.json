@@ -503,8 +503,10 @@
   "piston-packing": {
    "type": "btcf:piston_packing",
    "source_rows": 56,
-   "generated": 56,
-   "skipped": {},
+   "generated": 55,
+   "skipped": {
+    "BTW's rope coil block is not in the mod; with rope in its place nine rope packed into one": 1
+   },
    "ids": [
     "btcf:piston_packing/0000_packed_earth",
     "btcf:piston_packing/0001_packed_earth",
@@ -551,7 +553,6 @@
     "btcf:piston_packing/0042_ender_block",
     "btcf:piston_packing/0043_hellfire_block",
     "btcf:piston_packing/0044_padding_block",
-    "btcf:piston_packing/0045_rope",
     "btcf:piston_packing/0046_dung_earth",
     "btcf:piston_packing/0047_soap_block",
     "btcf:piston_packing/0048_hay_block",
@@ -673,8 +674,10 @@
   "shaped-crafting": {
    "type": "minecraft:crafting_shaped",
    "source_rows": 457,
-   "generated": 457,
-   "skipped": {},
+   "generated": 456,
+   "skipped": {
+    "legacy white cobble stairs: the same grid as btcf:white_cobble_stairs": 1
+   },
    "ids": [
     "btcf:crafting/shaped/0000_rotten_flesh_slab",
     "btcf:crafting/shaped/0001_bone_slab",
@@ -863,7 +866,6 @@
     "btcf:crafting/shaped/0184_lens",
     "btcf:crafting/shaped/0185_barrel",
     "btcf:crafting/shaped/0186_white_stone_stairs",
-    "btcf:crafting/shaped/0187_white_stone_stairs",
     "btcf:crafting/shaped/0188_white_cobblestone_slab",
     "btcf:crafting/shaped/0189_white_cobblestone",
     "btcf:crafting/shaped/0190_piston_shovel",
@@ -2496,13 +2498,6 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shaped/0187_white_stone_stairs": {
-     "items": [
-      "btcf:white_cobblestone",
-      "btcf:white_stone_stairs"
-     ],
-     "tags": []
-    },
     "btcf:crafting/shaped/0188_white_cobblestone_slab": {
      "items": [
       "btcf:white_cobblestone",
@@ -3155,10 +3150,11 @@
      ]
     },
     "btcf:crafting/shaped/0280_oak_button": {
-     "items": [],
-     "tags": [
-      "btcf:wooden_corners"
-     ]
+     "items": [
+      "btcf:blood_wood_corner",
+      "btcf:oak_corner"
+     ],
+     "tags": []
     },
     "btcf:crafting/shaped/0281_stone_pressure_plate": {
      "items": [
@@ -4360,13 +4356,16 @@
      "tags": []
     }
    },
-   "wrapped": 6
+   "wrapped": 9
   },
   "shapeless-crafting": {
    "type": "minecraft:crafting_shapeless",
    "source_rows": 420,
-   "generated": 384,
+   "generated": 380,
    "skipped": {
+    "legacy block turned into the block that replaced it: the two are one block here": 2,
+    "BTW's Infused Skull (skull 5), hand-written in data/recipes_extra/btcf/infused_skull.json": 1,
+    "BTW's rope coil block is not in the mod; with rope in its place the recipe multiplied rope": 1,
     "carving a pumpkin by hand (owner rule: shears only)": 2,
     "legacy world-format conversion, hidden in recipe viewers, meaningless in a new world format": 34
    },
@@ -4459,8 +4458,6 @@
     "btcf:crafting/shapeless/0085_wicker_pane_block",
     "btcf:crafting/shapeless/0086_wicker_pane_block",
     "btcf:crafting/shapeless/0087_wicker_block",
-    "btcf:crafting/shapeless/0088_wicker_block",
-    "btcf:crafting/shapeless/0089_wicker_slab",
     "btcf:crafting/shapeless/0090_wicker_pane_block",
     "btcf:crafting/shapeless/0091_knitting_needles",
     "btcf:crafting/shapeless/0092_white_wool",
@@ -4547,7 +4544,6 @@
     "btcf:crafting/shapeless/0173_planter_with_soil",
     "btcf:crafting/shapeless/0174_planter_with_soil",
     "btcf:crafting/shapeless/0175_planter_soul_sand",
-    "btcf:crafting/shapeless/0176_dragon_head",
     "btcf:crafting/shapeless/0177_diamond_ingot",
     "btcf:crafting/shapeless/0178_sail",
     "btcf:crafting/shapeless/0179_sail",
@@ -4555,7 +4551,6 @@
     "btcf:crafting/shapeless/0181_concentrated_hellfire",
     "btcf:crafting/shapeless/0182_padding",
     "btcf:crafting/shapeless/0183_soap",
-    "btcf:crafting/shapeless/0184_rope",
     "btcf:crafting/shapeless/0185_flint",
     "btcf:crafting/shapeless/0186_ender_pearl",
     "btcf:crafting/shapeless/0187_broadhead_arrow",
@@ -5372,18 +5367,6 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shapeless/0088_wicker_block": {
-     "items": [
-      "btcf:wicker_block"
-     ],
-     "tags": []
-    },
-    "btcf:crafting/shapeless/0089_wicker_slab": {
-     "items": [
-      "btcf:wicker_slab"
-     ],
-     "tags": []
-    },
     "btcf:crafting/shapeless/0090_wicker_pane_block": {
      "items": [
       "btcf:legacy_wicker_pane",
@@ -5965,13 +5948,6 @@
      ],
      "tags": []
     },
-    "btcf:crafting/shapeless/0176_dragon_head": {
-     "items": [
-      "btcf:soul_flux",
-      "btcf:soul_urn"
-     ],
-     "tags": []
-    },
     "btcf:crafting/shapeless/0177_diamond_ingot": {
      "items": [
       "btcf:diamond_ingot",
@@ -6018,12 +5994,6 @@
      "items": [
       "btcf:soap",
       "btcf:soap_block"
-     ],
-     "tags": []
-    },
-    "btcf:crafting/shapeless/0184_rope": {
-     "items": [
-      "btcf:rope"
      ],
      "tags": []
     },
@@ -8975,10 +8945,10 @@
   "btcf:wools/colored": 1
  },
  "totals": {
-  "recipe_files": 1420,
+  "recipe_files": 1414,
   "tag_files": 276,
   "vanilla_overrides": 202,
   "source_rows": 1631,
-  "skipped_rows": 37
+  "skipped_rows": 43
  }
 }

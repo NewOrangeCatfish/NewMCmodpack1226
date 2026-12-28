@@ -49,6 +49,33 @@ KILN_GRIND_DIVISOR = 2       # kiln recipes with multiplier 8 (ore, ore chunks, 
 CAMPFIRE_COOK = 4800         # BTW campfire cook_ticks (read, data/machines.json campfire)
 # Owner playtest 2 (2026-12-20): a carved pumpkin is made only with shears (seeds drop), never by hand in the grid.
 NO_HAND_CARVING = {"btw:carvedPumpkin"}
+# BTW had one fence gate, trapdoor, boat and button, made from any wood. 1.20 has one per wood, so a BTW recipe that takes any
+# planks must leave a grid of one of these woods to that wood's own item (GameTest CraftingClashGameTests).
+OWN_WOOD_PLANKS = ["minecraft:spruce_planks", "minecraft:birch_planks", "minecraft:jungle_planks"]
+OAK_ITEMS_OF_ANY_PLANKS = {"minecraft:oak_fence_gate", "minecraft:oak_trapdoor", "minecraft:oak_boat"}
+# Likewise the button, made from one corner: the other woods' corners give their own button (data/recipes_extra).
+OAK_BUTTON_CORNERS = ["btcf:oak_corner", "btcf:blood_wood_corner"]
+
+
+def port_skip(system, body):
+    """Why a BTW row is left out: in this port two BTW blocks of the row are one block, or a hand-written recipe covers it."""
+    result = body.get("result", body.get("output_block"))
+    result = result if isinstance(result, dict) else {"item": result}
+    out = result.get("item")
+    ing = body.get("ingredients", body.get("inputs"))
+    if system == "shapeless-crafting" and isinstance(ing, list):
+        if len(ing) == 1 and ing[0] == {"item": out} and result.get("count", 1) == 1 and "nbt" not in result:
+            return "legacy block turned into the block that replaced it: the two are one block here"
+        if out == "btcf:rope" and ing == [{"item": "btcf:rope"}]:
+            return "BTW's rope coil block is not in the mod; with rope in its place the recipe multiplied rope"
+        if out == "minecraft:dragon_head":
+            return "BTW's Infused Skull (skull 5), hand-written in data/recipes_extra/btcf/infused_skull.json"
+    if system == "piston-packing" and out == "btcf:rope":
+        return "BTW's rope coil block is not in the mod; with rope in its place nine rope packed into one"
+    if system == "shaped-crafting" and out == "btcf:white_stone_stairs" \
+            and list(body["key"].values()) == [{"item": "btcf:white_cobblestone"}]:
+        return "legacy white cobble stairs: the same grid as btcf:white_cobble_stairs"
+    return None
 SKIP_SOURCES = {"addLegacyConversionRecipes": "legacy world-format conversion, hidden in recipe viewers, meaningless in a new world format"}
 
 
@@ -242,6 +269,10 @@ class Gen:
         return False
 
     def emit(self, system, order, row, body, needs_from=None):
+        why = port_skip(system, body)
+        if why:
+            self.skip(system, why)
+            return
         if self.dropped(system, body):
             return
         hint = ""
@@ -434,6 +465,13 @@ class Gen:
                     ing += [self.key_ingredient(v, notes)] * 1
                 body["ingredients"] = ing
             body["result"] = self.stack_json(row["output"])
+            out = body["result"].get("item")
+            if out == "minecraft:nether_brick_fence" and body.get("pattern") == ["###"]:
+                # BTW itself gives this grid to its own nether brick fence too (btcf:nether_brick_wall); two rows of it here.
+                body["pattern"] = ["###", "###"]
+                body["result"]["count"] *= 2
+            if out == "minecraft:oak_button" and body.get("key", {}).get("#") == {"tag": "btcf:wooden_corners"}:
+                body["key"]["#"] = [OrderedDict(item=i) for i in OAK_BUTTON_CORNERS]
             m = self.meta(row)
             if notes:
                 m["notes"] = notes
@@ -444,6 +482,14 @@ class Gen:
                 inner.pop("btcf")
                 wrapped = OrderedDict(type="btcf:conditional", condition=row["condition"]["difficulty_parameter"],
                                       must_be=row["condition"]["must_be"], recipe=inner, btcf=m)
+                self.manifest_systems[system]["wrapped"] = self.manifest_systems[system].get("wrapped", 0) + 1
+                self.emit_conditional(system, n, row, wrapped)
+                continue
+            if out in OAK_ITEMS_OF_ANY_PLANKS and any(k.get("tag") in ("btcf:planks", "btcf:high_efficiency_wood_sidings")
+                                                     for k in body.get("key", {}).values() if isinstance(k, dict)):
+                inner = OrderedDict(body)
+                inner.pop("btcf")
+                wrapped = OrderedDict(type="btcf:conditional", unless_only=OWN_WOOD_PLANKS, recipe=inner, btcf=m)
                 self.manifest_systems[system]["wrapped"] = self.manifest_systems[system].get("wrapped", 0) + 1
                 self.emit_conditional(system, n, row, wrapped)
                 continue
