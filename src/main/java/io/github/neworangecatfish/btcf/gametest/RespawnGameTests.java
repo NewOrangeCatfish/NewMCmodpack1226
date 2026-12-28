@@ -4,10 +4,14 @@ import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.player.BtcfPlayerData;
 import io.github.neworangecatfish.btcf.spawn.HardcoreSpawn;
 import io.netty.channel.embedded.EmbeddedChannel;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -33,8 +37,10 @@ public class RespawnGameTests {
         server.getPlayerList().placeNewPlayer(conn, p);
         p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         var network = p.connection;
+        nobodyElseWasJustCastOut(h);
         var respawn = new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.PERFORM_RESPAWN);
         p.kill();
+        placeFarAway(h, p, 0);
         network.handleClientCommand(respawn);   // the same tick as the death: nothing is made yet
         h.assertTrue(network.player == p, "respawned before the chunks were made");
         network.handleClientCommand(respawn);   // a second click changes nothing
@@ -63,10 +69,11 @@ public class RespawnGameTests {
         var na = a.connection;
         var nb = b.connection;
         // as if both had spawned long ago: otherwise each is "next to a player who was just cast out" and need not wait
-        BtcfPlayerData.get(a).lastAssignTime = 0;
-        BtcfPlayerData.get(b).lastAssignTime = 0;
+        nobodyElseWasJustCastOut(h);
         a.kill();
         b.kill();
+        placeFarAway(h, a, 1);
+        placeFarAway(h, b, 2);
         click(na);
         click(nb);
         h.assertTrue(na.player == a && nb.player == b, "respawned before the chunks were made");
@@ -91,8 +98,9 @@ public class RespawnGameTests {
         var server = h.getLevel().getServer();
         var first = join(h, profile);
         var old = first.connection;
-        BtcfPlayerData.get(first).lastAssignTime = 0;
+        nobodyElseWasJustCastOut(h);
         first.kill();
+        placeFarAway(h, first, 3);
         click(old);
         h.assertTrue(old.player == first, "respawned before the chunks were made");
         old.onDisconnect(net.minecraft.network.chat.Component.literal("left the death screen"));
@@ -122,6 +130,116 @@ public class RespawnGameTests {
                     h.assertTrue(ok, "alive at the new place, got " + now.blockPosition());
                 })
                 .thenSucceed();
+    }
+
+    /**
+     * A second after the death the game removes the body, and its player data with it. The wait used to ask for that data,
+     * so a click any later than this first second went straight through and froze the game while the chunks were made.
+     */
+    @GameTest(template = "empty", batch = "btcf_respawn_body_gone", timeoutTicks = 1200)
+    public static void aClickAfterTheBodyIsGoneStillWaits(GameTestHelper h) {
+        var p = join(h, new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "btcf-wait-gone"));
+        var network = p.connection;
+        nobodyElseWasJustCastOut(h);
+        p.kill();
+        for (int i = 0; i < 20; i++) {
+            p.doTick();   // what the connection does each tick; all in one tick, so no chunk gets made in between
+        }
+        h.assertTrue(p.isRemoved() && BtcfPlayerData.get(p) == null, "the body and its data are gone, as in a real game");
+        placeFarAway(h, p, 4);
+        click(network);
+        h.assertTrue(network.player == p, "respawned before the chunks were made");
+        h.succeedWhen(() -> {
+            ServerPlayer now = network.player;
+            h.assertTrue(now != p, "still waiting");
+            boolean ok = atOwnSpawn(now);
+            h.getLevel().getServer().getPlayerList().remove(now);
+            h.assertTrue(ok, "stands at the new place, got " + now.blockPosition());
+        });
+    }
+
+    /** When none of the drawn places is fit to stand on, more are drawn and the player goes on waiting. */
+    @GameTest(template = "empty", batch = "btcf_respawn_unfit", timeoutTicks = 1200)
+    public static void unfitPlacesAreDrawnAgain(GameTestHelper h) {
+        var level = h.getLevel();
+        var p = join(h, new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "btcf-wait-unfit"));
+        var network = p.connection;
+        nobodyElseWasJustCastOut(h);
+        p.kill();
+        placeFarAway(h, p, 5);
+        var first = HardcoreSpawn.plannedColumns(p.getUUID());
+        h.assertTrue(!first.isEmpty(), "no column was drawn");
+        for (var column : first) {
+            var top = HardcoreSpawn.surface(level, column.getX(), column.getZ(), Integer.MIN_VALUE);
+            level.setBlockAndUpdate(top.below(), net.minecraft.world.level.block.Blocks.WATER.defaultBlockState());
+            for (int x = -1; x <= 1; x++) {
+                for (int z = -1; z <= 1; z++) {
+                    level.getChunk((column.getX() >> 4) + x, (column.getZ() >> 4) + z);
+                }
+            }
+        }
+        click(network);
+        h.assertTrue(network.player == p, "respawned although no drawn place was fit and new ones were not made");
+        h.assertTrue(HardcoreSpawn.plannedColumns(p.getUUID()).size() > first.size(), "no new places were drawn");
+        h.succeedWhen(() -> {
+            ServerPlayer now = network.player;
+            h.assertTrue(now != p, "still waiting");
+            boolean ok = atOwnSpawn(now) && level.getFluidState(now.blockPosition().below()).isEmpty();
+            h.getLevel().getServer().getPlayerList().remove(now);
+            h.assertTrue(ok, "stands at a dry new place, got " + now.blockPosition());
+        });
+    }
+
+    /**
+     * The sky base look reads four places about 5 blocks away, and its first one comes on a new player's first tick, when
+     * the chunks around a respawn are still being made. Asking for one of them made the game wait for it.
+     */
+    @GameTest(template = "empty", batch = "btcf_respawn_skybase")
+    public static void theSkyBaseLookNeverWaitsForAChunk(GameTestHelper h) {
+        var level = h.getLevel();
+        var source = level.getChunkSource();
+        // not joined: moving a joined player makes the chunk by itself
+        var p = new ServerPlayer(level.getServer(), level, new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "btcf-skybase"));
+        var far = new ChunkPos(1500, -1500);
+        // asked for but not made yet, like the chunks around a player who has just arrived
+        source.addRegionTicket(TicketType.FORCED, far, 2, far);
+        source.getChunk(far.x, far.z, ChunkStatus.EMPTY, true);
+        h.assertTrue(level.hasChunk(far.x, far.z) && source.getChunkNow(far.x, far.z) == null, "the chunk is not in the state needed");
+        p.setPos(far.getMiddleBlockX(), 100, far.getMiddleBlockZ());
+        io.github.neworangecatfish.btcf.nightmare.NightmareAchievementHooks.onSkybase(p);
+        boolean made = source.getChunkNow(far.x, far.z) != null;
+        source.removeRegionTicket(TicketType.FORCED, far, 2, far);
+        h.assertTrue(!made, "the look made the game wait for the chunk");
+        h.succeed();
+    }
+
+    /**
+     * The drawn places are random, and other tests' players keep chunks loaded all over the ring, so a drawn place can be
+     * ready at once and the click is then rightly not held. These tests use places far outside the ring instead, a
+     * different one for each.
+     */
+    private static void placeFarAway(GameTestHelper h, ServerPlayer p, int which) {
+        int x = 100_000 + which * 4_000;
+        var columns = java.util.List.of(new BlockPos(x, 0, 100_000), new BlockPos(x, 0, 101_000), new BlockPos(x, 0, 102_000));
+        h.assertTrue(!HardcoreSpawn.plannedColumns(p.getUUID()).isEmpty(), "no column was drawn");
+        for (var column : columns) {
+            h.assertTrue(h.getLevel().getChunkSource().getChunkNow(column.getX() >> 4, column.getZ() >> 4) == null,
+                    "a far test place is already loaded: " + column);
+        }
+        HardcoreSpawn.replacePlannedColumns(p.getUUID(), columns);
+    }
+
+    /**
+     * A player who dies next to someone who was just cast out is put beside them and does not wait. Players other tests
+     * left online count as that someone, which made these tests fail now and then.
+     */
+    private static void nobodyElseWasJustCastOut(GameTestHelper h) {
+        for (ServerPlayer other : h.getLevel().getServer().getPlayerList().getPlayers()) {
+            BtcfPlayerData d = BtcfPlayerData.get(other);
+            if (d != null) {
+                d.lastAssignTime = 0;   // 0: never
+            }
+        }
     }
 
     /** A survival player joined through the server's own join code, with a connection that goes nowhere. */

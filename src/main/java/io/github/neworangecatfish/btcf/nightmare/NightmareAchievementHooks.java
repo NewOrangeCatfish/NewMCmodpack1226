@@ -226,6 +226,10 @@ public final class NightmareAchievementHooks {
         for (int[] o : offsets) {
             int x = p.getBlockX() + o[0] + p.getRandom().nextInt(3) - 1;
             int z = p.getBlockZ() + o[1] + p.getRandom().nextInt(3) - 1;
+            // never make the game wait for a chunk: just after a respawn the ones around the player are still being made
+            if (p.serverLevel().getChunkSource().getChunkNow(x >> 4, z >> 4) == null) {
+                return false;
+            }
             total += Math.max(p.level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z), 63);
         }
         return p.getBlockY() >= total / 4 + 8;
