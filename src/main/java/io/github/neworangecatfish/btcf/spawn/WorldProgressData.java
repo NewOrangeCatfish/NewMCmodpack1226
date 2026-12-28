@@ -12,6 +12,10 @@ public class WorldProgressData extends SavedData {
     public boolean endReached;
     /** The Ender Dragon has been killed (Nightmare Mode post-dragon stage). */
     public boolean dragonDefeated;
+    /** A donkey has been in the End (see {@code endfight.DonkeyEgg}). */
+    public boolean donkeyReachedEnd;
+    /** The one extra dragon egg that the donkey earns has been laid. */
+    public boolean donkeyEggLaid;
     /** Overworld day time at which the hardmode begins, set when the first Nether portal is lit; -1 while no portal was lit. */
     public long hardmodeAt = -1L;
     /** Days left that were last announced in chat (so a reload does not repeat a warning); 0 none yet. */
@@ -23,6 +27,8 @@ public class WorldProgressData extends SavedData {
         d.witherSummoned = t.getBoolean("Wither");
         d.endReached = t.getBoolean("End");
         d.dragonDefeated = t.getBoolean("DragonDefeated");
+        d.donkeyReachedEnd = t.getBoolean("DonkeyInEnd");
+        d.donkeyEggLaid = t.getBoolean("DonkeyEggLaid");
         d.hardmodeAt = t.contains("HardmodeAt") ? t.getLong("HardmodeAt") : -1L;
         d.hardmodeWarned = t.getInt("HardmodeWarned");
         return d;
@@ -34,6 +40,8 @@ public class WorldProgressData extends SavedData {
         t.putBoolean("Wither", witherSummoned);
         t.putBoolean("End", endReached);
         t.putBoolean("DragonDefeated", dragonDefeated);
+        t.putBoolean("DonkeyInEnd", donkeyReachedEnd);
+        t.putBoolean("DonkeyEggLaid", donkeyEggLaid);
         t.putLong("HardmodeAt", hardmodeAt);
         t.putInt("HardmodeWarned", hardmodeWarned);
         return t;
