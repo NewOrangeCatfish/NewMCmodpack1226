@@ -42,7 +42,7 @@ import net.minecraftforge.fml.common.Mod;
  * Screenshot driver for the dev client. NOT part of the mod: it is compiled only when tools/client_shots/run.sh adds this
  * folder to the source set. It reads one command per line from the file in the BTCF_SHOTS environment variable (appended
  * while the game runs), runs them in order and prints "SHOTS done <line>" to the log.
- * Commands: title | world <name> <flat|normal> <seed> | cmd <command without slash> | wait <ticks> | shot <name> |
+ * Commands: title | world <name> <flat|normal> <seed> | cmd <command without slash> | wait <ticks> | shot <name> | tentacle <tick> |
  * inventory | advancements | pause | close | hud <on|off> | food <points> <saturation> | hold <mapping> <on|off> | pos <label> | bodyturn <degrees>|off | fov <30-110> | look <yaw> <pitch> | slot <0-8> | use | openat <x> <y> <z> [face] | useitem | camera <CameraType> | key <mapping> | netherreached | leave | worlds | open <world> | quit
  * sounds <on|off> (logs every sound the client is told to play) | lookent <type> | useent <type> | hitent <type> | turn <dx> <dy> (turns the player and logs it) | mouse <dx> <dy> (the same through the mouse handler, so mouse mixins act) | track <type> <ticks> (logs the drawn position each tick) | ents <type> (logs position and size) | screen (logs the open screen and its container slots) | clickslot <slot> [button] [pickup|quick_move] (clicks a slot of the open container)
  */
@@ -52,6 +52,7 @@ public final class ClientShots {
 
     private static final String FILE = System.getenv("BTCF_SHOTS");
     private static int next;
+    private static int deadTicks;
     private static int wait;
     private static Float turn;
     private static boolean sounds;
@@ -161,8 +162,9 @@ public final class ClientShots {
                         }
                     }
                 }
-                // a world saved with a dead player opens on the death screen: respawn once, then wait for the screen to go
-                if (mc.screen instanceof net.minecraft.client.gui.screens.DeathScreen && mc.player != null && mc.player.tickCount % 40 == 20) {
+                // a world saved with a dead player opens on the death screen: respawn, then wait for the screen to go. Counted here:
+                // a dead player who has just joined may never be ticked, so their own tick count can stand still for good
+                if (mc.screen instanceof net.minecraft.client.gui.screens.DeathScreen && mc.player != null && ++deadTicks % 40 == 20) {
                     mc.player.respawn();
                 }
                 return mc.player != null && mc.screen == null;
@@ -361,6 +363,18 @@ public final class ClientShots {
                         a.length > 1 ? Integer.parseInt(a[1]) : 0,
                         a.length > 2 ? net.minecraft.world.inventory.ClickType.valueOf(a[2].toUpperCase(java.util.Locale.ROOT)) : net.minecraft.world.inventory.ClickType.PICKUP,
                         mc.player);
+            }
+            case "tentacle" -> { // tentacle <tick 0-19>: the nearest squid's arm reaches for the player, drawn from that tick on
+                int tick = Integer.parseInt(arg);
+                var e = nearest(mc, "squid");
+                var server = mc.getSingleplayerServer();
+                if (e != null) {
+                    server.execute(() -> {
+                        var squid = server.overworld().getEntity(e.getId());
+                        var me = server.getPlayerList().getPlayers().get(0);
+                        io.github.neworangecatfish.btcf.mob.MobNetwork.sendTentacle(squid, tick, me.position().add(0, 0.4, -2.0));
+                    });
+                }
             }
             case "quit" -> mc.stop();
             default -> {

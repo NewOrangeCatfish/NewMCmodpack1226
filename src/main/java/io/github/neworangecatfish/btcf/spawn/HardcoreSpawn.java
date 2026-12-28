@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -168,12 +169,22 @@ public final class HardcoreSpawn {
         }
 
         // 2. near other players who were cast out recently
+        Plan plan = level.dimension() == Level.OVERWORLD ? PLANNED.get(p.getUUID()) : null;
         BtcfPlayerData anchor = togetherAnchor(server, p, level, now, prog, mode);
         if (anchor != null) {
+            // the places made while the death screen was up first; after a death, only made chunks are looked at
+            Deque<BlockPos> ahead = new ArrayDeque<>();
+            if (plan != null) {
+                plan.near().stream().filter(column -> isNear(anchor, column)).forEach(ahead::add);
+            }
             for (int i = 0; i < HardcoreSpawnMath.ATTEMPTS; i++) {
-                double[] o = HardcoreSpawnMath.pointInRing(0, HardcoreSpawnMath.RAPID_RESPAWN_RADIUS, rng.nextDouble(), rng.nextDouble());
-                BlockPos pos = surface(level, (int) Math.floor(anchor.spawnX + o[0]), (int) Math.floor(anchor.spawnZ + o[1]), minSurfaceY);
+                BlockPos column = ahead.isEmpty() ? nearColumn(level, anchor, rng) : ahead.poll();
+                if (plan != null && !made(level, column)) {
+                    continue;
+                }
+                BlockPos pos = surface(level, column.getX(), column.getZ(), minSurfaceY);
                 if (pos != null) {
+                    PLANNED.remove(p.getUUID());
                     record(d, level, now, pos);
                     move(p, level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
                     p.sendSystemMessage(Component.translatable("message.death.newSpawnNearPlayers"));
@@ -184,7 +195,9 @@ public final class HardcoreSpawn {
 
         // 3. a new random place in the ring around the world spawn, the columns drawn ahead at death first
         BlockPos center = level.getSharedSpawnPos();
-        Plan plan = level.dimension() == Level.OVERWORLD ? PLANNED.remove(p.getUUID()) : null;
+        if (plan != null) {
+            PLANNED.remove(p.getUUID());
+        }
         Deque<BlockPos> planned = plan == null ? null : plan.columns();
         Supplier<BlockPos> ring = ringColumns(level, prog, mode, rng);
         BlockPos found = SpawnPick.pick(HardcoreSpawnMath.ATTEMPTS,
@@ -241,10 +254,11 @@ public final class HardcoreSpawn {
     private static final Map<UUID, Plan> PLANNED = new HashMap<>();
 
     /**
-     * {@code data} is the dead player's, kept here because it cannot be asked for later: a second after the death the game
-     * removes the body and its capabilities with it.
+     * {@code columns} are in the ring around the world spawn. {@code near} are next to a player who was just cast out, when
+     * there is one to be put beside. {@code data} is the dead player's, kept here because it cannot be asked for later: a
+     * second after the death the game removes the body and its capabilities with it.
      */
-    private record Plan(Deque<BlockPos> columns, BtcfPlayerData data) {}
+    private record Plan(Deque<BlockPos> columns, Deque<BlockPos> near, BtcfPlayerData data) {}
 
     /**
      * Draws the columns of the coming hardcore spawn now and has their chunks made in the background. Making chunks far
@@ -263,9 +277,34 @@ public final class HardcoreSpawn {
                 || io.github.neworangecatfish.btcf.endgame.beacon.BeaconEvents.hasWorkingBeacon(p)) {
             return;
         }
-        Deque<BlockPos> columns = new ArrayDeque<>();
-        draw(server.overworld(), mode, d, columns, rng);
-        PLANNED.put(p.getUUID(), new Plan(columns, d));
+        ServerLevel level = server.overworld();
+        Plan plan = new Plan(new ArrayDeque<>(), new ArrayDeque<>(), d);
+        draw(level, mode, d, plan.columns(), rng);
+        BtcfPlayerData anchor = togetherAnchor(server, p, level, level.getGameTime(), WorldProgressData.get(server), mode);
+        if (anchor != null) {
+            drawNear(level, anchor, plan.near(), rng);
+        }
+        PLANNED.put(p.getUUID(), plan);
+    }
+
+    /** A random column next to a player who was just cast out. */
+    private static BlockPos nearColumn(ServerLevel level, BtcfPlayerData anchor, Random rng) {
+        double[] o = HardcoreSpawnMath.pointInRing(0, HardcoreSpawnMath.RAPID_RESPAWN_RADIUS, rng.nextDouble(), rng.nextDouble());
+        return new BlockPos((int) Math.floor(anchor.spawnX + o[0]), level.getSeaLevel(), (int) Math.floor(anchor.spawnZ + o[1]));
+    }
+
+    private static boolean isNear(BtcfPlayerData anchor, BlockPos column) {
+        // one block of slack for rounding the column down to whole numbers
+        return Math.hypot(column.getX() - anchor.spawnX, column.getZ() - anchor.spawnZ) <= HardcoreSpawnMath.RAPID_RESPAWN_RADIUS + 1.5;
+    }
+
+    /** Draws {@link #PREFETCH_COLUMNS} more columns next to the player to be put beside and has their chunks made. */
+    private static void drawNear(ServerLevel level, BtcfPlayerData anchor, Deque<BlockPos> near, Random rng) {
+        for (int i = 0; i < PREFETCH_COLUMNS; i++) {
+            BlockPos column = nearColumn(level, anchor, rng);
+            near.add(column);
+            prepare(level, column);
+        }
     }
 
     /** Draws up to {@link #PREFETCH_COLUMNS} more columns in a good biome and has their chunks made. */
@@ -350,29 +389,25 @@ public final class HardcoreSpawn {
      */
     private static boolean nextPlaceReady(MinecraftServer server, ServerPlayer p) {
         Plan plan = PLANNED.get(p.getUUID());
-        Deque<BlockPos> columns = plan == null ? null : plan.columns();
         ServerLevel level = server.overworld();
         DifficultyMode mode = DifficultyData.current(server);
-        if (columns == null || columns.isEmpty() || p.getRespawnPosition() != null
-                || togetherAnchor(server, p, level, server.overworld().getGameTime(), WorldProgressData.get(server), mode) != null) {
+        if (plan == null || p.getRespawnPosition() != null) {
             return true;
         }
-        boolean stillMaking = false;
-        for (BlockPos column : columns) {
-            if (!made(level, column)) {
-                prepare(level, column);   // the ticket lasts a minute; a player who sat longer needs it again
-                stillMaking = true;
-                continue;
-            }
-            BlockPos pos = surface(level, column.getX(), column.getZ(), lowestSpawn(level));
-            if (pos != null && !isBlacklisted(level, pos)) {
-                columns.remove(column);
-                columns.addFirst(column);
-                return true;
+        BtcfPlayerData anchor = togetherAnchor(server, p, level, level.getGameTime(), WorldProgressData.get(server), mode);
+        if (anchor != null) {
+            Boolean ready = nearPlaceReady(level, anchor, plan.near());
+            if (ready != null) {
+                return ready;
             }
         }
-        if (stillMaking) {
-            return false;
+        Deque<BlockPos> columns = plan.columns();
+        if (columns.isEmpty()) {
+            return true;
+        }
+        Boolean ready = madeColumnToFront(level, columns, pos -> !isBlacklisted(level, pos));
+        if (ready != null) {
+            return ready;
         }
         // none of them is fit to stand on: the respawn would have to make chunks to find one, so draw more and go on waiting
         if (columns.size() < MAX_DRAWN_COLUMNS) {
@@ -381,6 +416,65 @@ public final class HardcoreSpawn {
             return columns.size() == before;
         }
         return true;
+    }
+
+    /**
+     * The same for the places next to the player this one is to be put beside, who may have arrived moments ago with almost
+     * nothing made around them. Without this wait the second of two players to respawn froze the game for seconds.
+     * <p>
+     * Any made place near that player will do, so more are looked at every tick: the ground under that player is made, and
+     * the rest follows within seconds. Waiting for a few chosen places instead held the second of two players, who died
+     * together, on the death screen for the full 20 seconds (measured with two real clients).
+     *
+     * @return null when nothing near that player is fit to stand on
+     */
+    private static Boolean nearPlaceReady(ServerLevel level, BtcfPlayerData anchor, Deque<BlockPos> near) {
+        near.removeIf(column -> !isNear(anchor, column));   // drawn next to another player, or before this one moved on
+        Random rng = new Random();
+        if (near.isEmpty()) {
+            drawNear(level, anchor, near, rng);
+        }
+        Boolean ready = madeColumnToFront(level, near, pos -> true);
+        if (Boolean.TRUE.equals(ready)) {
+            return true;
+        }
+        for (int i = 0; i < HardcoreSpawnMath.ATTEMPTS; i++) {
+            BlockPos column = nearColumn(level, anchor, rng);
+            if (made(level, column) && surface(level, column.getX(), column.getZ(), lowestSpawn(level)) != null) {
+                near.addFirst(column);
+                return true;
+            }
+        }
+        if (ready != null) {
+            return false;
+        }
+        if (near.size() < MAX_DRAWN_COLUMNS) {
+            drawNear(level, anchor, near, rng);
+            return false;
+        }
+        return null;
+    }
+
+    /**
+     * True when one of these columns is made and fit to stand on (it is moved to the front, so the respawn takes it), false
+     * while chunks are still being made, null when all are made and none is fit.
+     */
+    private static Boolean madeColumnToFront(ServerLevel level, Deque<BlockPos> columns, Predicate<BlockPos> allowed) {
+        boolean stillMaking = false;
+        for (BlockPos column : columns) {
+            if (!made(level, column)) {
+                prepare(level, column);   // the ticket lasts a minute; a player who sat longer needs it again
+                stillMaking = true;
+                continue;
+            }
+            BlockPos pos = surface(level, column.getX(), column.getZ(), lowestSpawn(level));
+            if (pos != null && allowed.test(pos)) {
+                columns.remove(column);
+                columns.addFirst(column);
+                return true;
+            }
+        }
+        return stillMaking ? Boolean.FALSE : null;
     }
 
     /**
@@ -408,7 +502,7 @@ public final class HardcoreSpawn {
      * are not there yet. A drawn column can be anywhere in the ring, also where another test's player keeps chunks loaded.
      */
     public static void replacePlannedColumns(UUID player, List<BlockPos> columns) {
-        PLANNED.computeIfPresent(player, (id, plan) -> new Plan(new ArrayDeque<>(columns), plan.data()));
+        PLANNED.computeIfPresent(player, (id, plan) -> new Plan(new ArrayDeque<>(columns), plan.near(), plan.data()));
     }
 
     /** Forgets the columns drawn ahead (the server stopped). */

@@ -9,6 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ComparatorBlock;
@@ -232,12 +233,17 @@ public class MekanismMultiblockGameTests {
      * also moves when an earlier test's chunks unload, which happens between two looks.
      */
     static int asleep(GameTestHelper h) {
+        return asleep(h.getLevel(), h.absolutePos(new BlockPos(0, 0, 0)), h.absolutePos(new BlockPos(8, 8, 8)));
+    }
+
+    /** The same for any box of the world, corners included. */
+    static int asleep(Level level, BlockPos from, BlockPos to) {
         if (!ModList.get().isLoaded("oat")) {
             return 0;
         }
         int count = 0;
-        for (BlockPos at : BlockPos.betweenClosed(0, 0, 0, 8, 8, 8)) {
-            BlockEntity be = h.getBlockEntity(at);
+        for (BlockPos at : BlockPos.betweenClosed(from, to)) {
+            BlockEntity be = level.getBlockEntity(at);
             if (be != null && be.getClass().getName().startsWith("mekanism.")) {
                 try {
                     count += be.getClass().getMethod("oat$bed").invoke(be) == null ? 0 : 1;

@@ -2,7 +2,9 @@ package io.github.neworangecatfish.btcf.gametest;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
@@ -13,9 +15,11 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
@@ -129,24 +133,10 @@ public class MekanismBigMultiblockGameTests {
         if (skip(h)) {
             return;
         }
-        // 5x5x5 with the corners and the edges beside them left out, a controller on top.
         BlockPos controller = new BlockPos(3, 5, 3);
         BlockPos port = new BlockPos(1, 3, 3);
         BlockPos wall = new BlockPos(3, 1, 2);
-        Shape shape = new Shape();
-        for (BlockPos at : BlockPos.betweenClosed(1, 1, 1, 5, 5, 5)) {
-            int need = fusionNeeds(at.getX() - 1, at.getY() - 1, at.getZ() - 1);
-            if (need == 0) {
-                continue;
-            }
-            BlockPos p = at.immutable();
-            String name = p.equals(controller) ? "fusion_reactor_controller" : p.equals(port) ? "fusion_reactor_port"
-                    : need == 2 ? "reactor_glass" : "fusion_reactor_frame";
-            h.setBlock(p, block(name));
-            if (name.equals("fusion_reactor_frame") || name.equals("reactor_glass")) {
-                shape.shell.add(p);
-            }
-        }
+        Shape shape = fusionShape(h, controller, port);
         cycle(h, "fusion", shape, port, wall, data -> {
             fillFluid(data, "waterTank", 50_000);
             call(data, "setPlasmaTemp", 5.0e8);
@@ -277,6 +267,148 @@ public class MekanismBigMultiblockGameTests {
                 .thenSucceed();
     }
 
+    /**
+     * A burning fusion reactor: lit by a filled hohlraum, fed deuterium and tritium, then opened while it burns and built
+     * again. Its frame and glass may sleep with OAT all the while.
+     */
+    @GameTest(template = ROOM, timeoutTicks = 1200, batch = "mekanism_fusion_burn")
+    public static void fusionReactorBurns(GameTestHelper h) {
+        if (skip(h)) {
+            return;
+        }
+        BlockPos controller = new BlockPos(3, 5, 3);
+        BlockPos port = new BlockPos(1, 3, 3);
+        BlockPos wall = new BlockPos(3, 1, 2);
+        Shape shape = fusionShape(h, controller, port);
+        Block broken = h.getBlockState(wall).getBlock();
+        GameTestSequence steps = h.startSequence()
+                .thenIdle(100).thenExecute(() -> {
+                    expectFormed(h, shape.shell, true, "burning fusion built");
+                    LOG.info("MEKASLEEP burning fusion formed: {} of {} shell blocks", MekanismMultiblockGameTests.asleep(h),
+                            shape.shell.size());
+                    Object data = data(entity(h, port));
+                    fillFluid(data, "waterTank", 1_000_000);
+                    fillGas(data, "deuteriumTank", "DEUTERIUM", 1000);
+                    fillGas(data, "tritiumTank", "TRITIUM", 1000);
+                    call(data, "setInjectionRate", 10);
+                    ItemStack hohlraum = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("mekanismgenerators", "hohlraum")));
+                    fillItem(hohlraum, "FUSION_FUEL", 10);
+                    call(declared(data, "reactorSlot"), "setStack", hohlraum);
+                    call(data, "setPlasmaTemp", 5.0e8);
+                });
+        for (int i = 0; i < 200; i++) {
+            int tick = i;
+            steps = steps.thenIdle(1).thenExecute(() -> {
+                if (tick % 20 == 19) {
+                    Object data = data(entity(h, port));
+                    h.assertTrue((Boolean) call(data, "isBurning"), "the reactor went out after " + (tick + 1) + " ticks");
+                    fusionTrace("tick " + (tick + 1), data);
+                }
+            });
+        }
+        steps = steps.thenExecute(() -> {
+                    if (ModList.get().isLoaded("oat")) {
+                        h.assertTrue(MekanismMultiblockGameTests.asleep(h) > 0, "burning fusion: nothing sleeps");
+                    }
+                    h.setBlock(wall, Blocks.AIR);
+                })
+                .thenIdle(20).thenExecute(() -> {
+                    List<BlockPos> rest = new ArrayList<>(shape.shell);
+                    rest.remove(wall);
+                    expectFormed(h, rest, false, "burning fusion opened");
+                    h.setBlock(wall, broken);
+                })
+                .thenIdle(100).thenExecute(() -> {
+                    expectFormed(h, shape.shell, true, "burning fusion built again");
+                    fusionTrace("built again", data(entity(h, port)));
+                });
+        steps.thenSucceed();
+    }
+
+    /**
+     * A fission reactor melts down, with its casings and glass asleep under OAT: the explosions break it open, and once
+     * rebuilt it forms again, so no block was left out of the ticking list. Far from every other test.
+     */
+    @GameTest(template = ROOM, timeoutTicks = 3000, batch = "mekanism_meltdown")
+    public static void fissionReactorMeltsDown(GameTestHelper h) {
+        if (skip(h)) {
+            return;
+        }
+        ServerLevel level = h.getLevel();
+        BlockPos base = new BlockPos(700 * 16 + 5, 100, 700 * 16 + 5);
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                level.setChunkForced(700 + x, 700 + z, true);
+            }
+        }
+        Map<BlockPos, BlockState> built = new LinkedHashMap<>();
+        List<BlockPos> shell = new ArrayList<>();
+        BlockPos port = base.offset(0, 1, 2);
+        BlockPos top = base.offset(4, 4, 4);
+        for (BlockPos at : BlockPos.betweenClosed(base, top)) {
+            BlockPos p = at.immutable();
+            BlockPos r = p.subtract(base);
+            int faces = (r.getX() == 0 || r.getX() == 4 ? 1 : 0) + (r.getY() == 0 || r.getY() == 4 ? 1 : 0)
+                    + (r.getZ() == 0 || r.getZ() == 4 ? 1 : 0);
+            String name;
+            if (faces == 0) {
+                name = r.getX() == 2 && r.getZ() == 2 ? r.getY() == 3 ? "control_rod_assembly" : "fission_fuel_assembly" : null;
+            } else {
+                name = p.equals(port) ? "fission_reactor_port" : faces == 1 && r.getZ() == 0 ? "reactor_glass" : "fission_reactor_casing";
+            }
+            if (name == null) {
+                built.put(p, Blocks.AIR.defaultBlockState());
+            } else {
+                built.put(p, block(name).defaultBlockState());
+                if (name.endsWith("casing")) {
+                    shell.add(p);
+                }
+            }
+        }
+        Runnable build = () -> built.forEach((p, state) -> {
+            if (level.getBlockState(p) != state) {
+                level.setBlockAndUpdate(p, state);
+            }
+        });
+        h.startSequence()
+                .thenIdle(20).thenExecute(build)
+                .thenIdle(100).thenExecute(() -> {
+                    expectFormed(h, level, shell, true, "meltdown reactor built");
+                    int asleep = MekanismMultiblockGameTests.asleep(level, base, top);
+                    LOG.info("MEKASLEEP meltdown formed: {} asleep, {} shell blocks", asleep, shell.size());
+                    h.assertTrue(asleep > 0 || !ModList.get().isLoaded("oat"), "meltdown: nothing sleeps");
+                    Object data = data(level.getBlockEntity(port));
+                    fillGas(data, "fuelTank", "FISSILE_FUEL", 1000);
+                    heat(data, 1.0e11);
+                    set(data, "reactorDamage", 1_000_000.0);
+                })
+                .thenWaitUntil(() -> h.assertTrue(built.entrySet().stream().anyMatch(e -> !e.getValue().isAir()
+                        && level.getBlockState(e.getKey()).isAir()), "nothing has blown up yet"))
+                .thenIdle(200).thenExecute(() -> {
+                    long gone = built.entrySet().stream().filter(e -> !e.getValue().isAir() && level.getBlockState(e.getKey()).isAir())
+                            .count();
+                    h.assertTrue(gone > 0, "the meltdown broke nothing");
+                    List<BlockPos> left = shell.stream().filter(p -> !level.getBlockState(p).isAir()).toList();
+                    expectFormed(h, level, left, false, "after the meltdown");
+                    int asleep = MekanismMultiblockGameTests.asleep(level, base, top);
+                    LOG.info("MEKASLEEP meltdown over: {} of {} blocks gone, {} asleep", gone, built.size(), asleep);
+                    h.assertTrue(asleep == 0, "after the meltdown " + asleep + " blocks of the broken reactor still sleep");
+                    build.run();
+                })
+                .thenIdle(100).thenExecute(() -> {
+                    expectFormed(h, level, shell, true, "built again after the meltdown");
+                    h.assertTrue(MekanismMultiblockGameTests.asleep(level, base, top) > 0 || !ModList.get().isLoaded("oat"),
+                            "meltdown rebuilt: nothing sleeps");
+                    trace("meltdown rebuilt, damage percent", (Long) call(data(level.getBlockEntity(port)), "getDamagePercent") > 0 ? 1 : 0);
+                    for (int x = -1; x <= 1; x++) {
+                        for (int z = -1; z <= 1; z++) {
+                            level.setChunkForced(700 + x, 700 + z, false);
+                        }
+                    }
+                })
+                .thenSucceed();
+    }
+
     /** Forms, gets fed, works, breaks, is repaired and works on; {@code report} writes the numbers to compare. */
     private static void cycle(GameTestHelper h, String name, Shape shape, BlockPos dataAt, BlockPos wall, Consumer<Object> feed,
             Consumer<Object> report, Runnable... everyTick) {
@@ -337,6 +469,34 @@ public class MekanismBigMultiblockGameTests {
             }
         }
         return shape;
+    }
+
+    /** 5x5x5 with the corners and the edges beside them left out, a controller on top. */
+    private static Shape fusionShape(GameTestHelper h, BlockPos controller, BlockPos port) {
+        Shape shape = new Shape();
+        for (BlockPos at : BlockPos.betweenClosed(1, 1, 1, 5, 5, 5)) {
+            int need = fusionNeeds(at.getX() - 1, at.getY() - 1, at.getZ() - 1);
+            if (need == 0) {
+                continue;
+            }
+            BlockPos p = at.immutable();
+            String name = p.equals(controller) ? "fusion_reactor_controller" : p.equals(port) ? "fusion_reactor_port"
+                    : need == 2 ? "reactor_glass" : "fusion_reactor_frame";
+            h.setBlock(p, block(name));
+            if (name.equals("fusion_reactor_frame") || name.equals("reactor_glass")) {
+                shape.shell.add(p);
+            }
+        }
+        return shape;
+    }
+
+    private static void fusionTrace(String when, Object data) {
+        trace("burning fusion " + when + " plasma", Math.round((Double) call(data, "getPlasmaTemp")));
+        trace("burning fusion " + when + " casing", temperature(data));
+        trace("burning fusion " + when + " fuel", amount(data, "fuelTank"));
+        trace("burning fusion " + when + " deuterium", amount(data, "deuteriumTank"));
+        trace("burning fusion " + when + " water", amount(data, "waterTank"));
+        trace("burning fusion " + when + " steam", amount(data, "steamTank"));
     }
 
     private static int fusionNeeds(int x, int y, int z) {
@@ -436,7 +596,7 @@ public class MekanismBigMultiblockGameTests {
     private static boolean fits(Class<?>[] types, Object[] args) {
         for (int i = 0; i < types.length; i++) {
             Class<?> t = types[i] == double.class ? Double.class : types[i] == boolean.class ? Boolean.class
-                    : types[i] == long.class ? Long.class : types[i];
+                    : types[i] == long.class ? Long.class : types[i] == int.class ? Integer.class : types[i];
             if (!t.isInstance(args[i])) {
                 return false;
             }
@@ -452,17 +612,60 @@ public class MekanismBigMultiblockGameTests {
         }
     }
 
+    private static Object declared(Object on, String name) {
+        try {
+            java.lang.reflect.Field f = on.getClass().getDeclaredField(name);
+            f.setAccessible(true);
+            return f.get(on);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("no field " + name + " on " + on.getClass(), e);
+        }
+    }
+
+    private static void set(Object on, String name, Object value) {
+        try {
+            on.getClass().getField(name).set(on, value);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("cannot set " + name + " on " + on.getClass(), e);
+        }
+    }
+
+    /** Fills the gas tank inside an item. */
+    private static void fillItem(ItemStack stack, String gas, long amount) {
+        try {
+            Object capability = Class.forName("mekanism.common.capabilities.Capabilities").getField("GAS_HANDLER").get(null);
+            Object handler = stack.getCapability((net.minecraftforge.common.capabilities.Capability<?>) capability)
+                    .orElseThrow(() -> new IllegalStateException("no gas tank in " + stack));
+            Object filled = call(gas(gas), "getStack", amount);
+            for (Method m : handler.getClass().getMethods()) {
+                if (m.getName().equals("setChemicalInTank") && m.getParameterCount() == 2) {
+                    m.invoke(handler, 0, filled);
+                    return;
+                }
+            }
+            throw new IllegalStateException("cannot fill " + handler.getClass());
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("cannot fill " + stack, e);
+        }
+    }
+
     private static void fillFluid(Object data, String tank, int amount) {
         call(field(data, tank), "setStack", new FluidStack(Fluids.WATER, amount));
     }
 
     private static void fillGas(Object data, String tank, String gas, long amount) {
         try {
-            Object chemical = Class.forName("mekanism.common.registries.MekanismGases").getField(gas).get(null);
-            call(field(data, tank), "setStack", call(chemical, "getStack", amount));
+            call(field(data, tank), "setStack", call(gas(gas), "getStack", amount));
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException("no gas " + gas, e);
         }
+    }
+
+    /** A Mekanism gas by its registry object's name; the reactor fuels are in the Generators mod's list. */
+    private static Object gas(String name) throws ReflectiveOperationException {
+        boolean fusion = name.equals("DEUTERIUM") || name.equals("TRITIUM") || name.equals("FUSION_FUEL");
+        return Class.forName(fusion ? "mekanism.generators.common.registries.GeneratorsGases" : "mekanism.common.registries.MekanismGases")
+                .getField(name).get(null);
     }
 
     private static void heat(Object data, double joules) {
