@@ -27,7 +27,7 @@ public final class NightmareRecipeRules {
             "0014_gold_nugget 0015_gold_nugget 0016_gold_nugget 0017_gold_nugget 0018_gold_nugget " +
             "0019_gold_nugget 0020_gold_ingot 0024_iron_nugget 0039_iron_nugget 0040_iron_nugget " +
             "0041_iron_nugget 0042_iron_nugget 0073_iron_nugget 0111_emerald_pile 0112_diamond_pile " +
-            "0113_glass",
+            "0113_glass 0082_diamond_ingot 0083_diamond_ingot 0084_diamond_ingot 0085_diamond_ingot",
             "cauldron",
             "0094_blood_wood_sapling 0095_loose_dirt 0111_hearty_stew",
             "soulforge",
@@ -36,11 +36,19 @@ public final class NightmareRecipeRules {
             "0038_creeper_oyster_block 0039_spider_eye_block",
             "crafting/shaped",
             "0090_hamper 0109_wool_helmet 0110_wool_chest 0111_wool_leggings 0112_wool_leggings 0185_barrel " +
-            "0193_loom 0198_sail 0211_dynamite 0253_bookshelf 0254_chest 0260_tnt 0297_map 0302_golden_carrot",
+            "0193_loom 0194_gear 0271_diamond_helmet 0272_diamond_chestplate 0273_diamond_leggings 0274_diamond_boots 0198_sail 0211_dynamite 0253_bookshelf 0254_chest 0260_tnt 0297_map 0302_golden_carrot",
             "crafting/shapeless",
             "0007_creeper_oysters 0008_creeper_oysters 0010_spider_eye 0011_spider_eye 0017_bow_drill " +
             "0123_fishing_rod 0189_tasty_sandwich 0190_tasty_sandwich 0191_tasty_sandwich 0281_gunpowder " +
-            "0288_sinew_extracting_beef 0289_sinew_extracting_wolf 0290_book");
+            "0288_sinew_extracting_beef 0289_sinew_extracting_wolf 0290_book",
+            "mill_stone",
+            "0017_ground_netherrack");
+
+    /**
+     * Recipes that exist only when a tech tree pack is loaded and are hidden like the ones above: the Create twin of the BTW
+     * netherrack grinding (nightmare_ground_netherrack is turned into its own Create recipe).
+     */
+    public static final Set<String> HIDDEN_PACK_TWINS = Set.of("btcf_techtree:create/millstone/0017_ground_netherrack");
 
     /** Pairs of a folder and its space-separated recipe names. Three single recipes are added as well. */
     private static Set<String> hidden(String... folders) {
@@ -69,7 +77,7 @@ public final class NightmareRecipeRules {
         if (nightmareOnly(namespace, path)) {
             return nightmare;
         }
-        if (HIDDEN_IN_NIGHTMARE.contains(namespace + ":" + path)) {
+        if (HIDDEN_IN_NIGHTMARE.contains(namespace + ":" + path) || HIDDEN_PACK_TWINS.contains(namespace + ":" + path)) {
             return !nightmare;
         }
         return true;

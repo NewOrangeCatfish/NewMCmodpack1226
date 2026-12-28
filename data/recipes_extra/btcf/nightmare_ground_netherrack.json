@@ -1,0 +1,15 @@
+{
+ "type": "btcf:mill_stone",
+ "order": 200,
+ "inputs": [
+  {
+   "item": "minecraft:netherrack"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "btcf:ground_netherrack",
+   "count": 8
+  }
+ ]
+}
