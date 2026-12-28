@@ -454,14 +454,13 @@ public class M1GameTests {
         java.util.List<BlockPos> columns = HardcoreSpawn.plannedColumns(p.getUUID());
         h.assertTrue(!columns.isEmpty(), "death draws the columns of the next spawn");
         h.succeedWhen(() -> {
-            for (BlockPos c : columns) {
-                h.assertTrue(h.getLevel().getChunkSource().getChunkNow(c.getX() >> 4, c.getZ() >> 4) != null, "chunk made at " + c);
-            }
+            BlockPos first = columns.get(0);   // the others are spares, see theSparePlacesAreNotMadeAlongside
+            h.assertTrue(h.getLevel().getChunkSource().getChunkNow(first.getX() >> 4, first.getZ() >> 4) != null, "chunk made at " + first);
             // any surface will do: the test world is flat and lies far under the sea level a real world is held to
             HardcoreSpawn.Outcome o = HardcoreSpawn.assign(p, Integer.MIN_VALUE, new Random(8));
             h.assertTrue(o == HardcoreSpawn.Outcome.NEW, "a new place, got " + o);
-            h.assertTrue(columns.stream().anyMatch(c -> c.getX() == p.getBlockX() && c.getZ() == p.getBlockZ()),
-                    "spawned on a prepared column, got " + p.blockPosition() + " of " + columns);
+            h.assertTrue(first.getX() == p.getBlockX() && first.getZ() == p.getBlockZ(),
+                    "spawned on the prepared column, got " + p.blockPosition() + " of " + columns);
             h.assertTrue(HardcoreSpawn.plannedColumns(p.getUUID()).isEmpty(), "the columns are used up");
             h.getLevel().getServer().getPlayerList().remove(p);
         });

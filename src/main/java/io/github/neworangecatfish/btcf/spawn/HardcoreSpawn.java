@@ -307,14 +307,20 @@ public final class HardcoreSpawn {
         }
     }
 
-    /** Draws up to {@link #PREFETCH_COLUMNS} more columns in a good biome and has their chunks made. */
+    /**
+     * Draws up to {@link #PREFETCH_COLUMNS} more columns in a good biome. Only the first column of an empty list has its
+     * chunks made right away; the others are spares, made one after another if the ones before are unfit to stand on
+     * ({@link #madeColumnToFront}). Made all at once they shared the processor, and the wait for the first was longer.
+     */
     private static void draw(ServerLevel level, DifficultyMode mode, BtcfPlayerData d, Deque<BlockPos> columns, Random rng) {
         Supplier<BlockPos> ring = ringColumns(level, WorldProgressData.get(level.getServer()), mode, rng);
         for (int i = 0, drawn = 0; i < HardcoreSpawnMath.ATTEMPTS && drawn < PREFETCH_COLUMNS; i++) {
             BlockPos column = ring.get();
             if (!isBlacklisted(roughBiome(level, column)) && !tooCloseToPrevious(d, level, column)) {
+                if (columns.isEmpty()) {
+                    prepare(level, column);
+                }
                 columns.add(column);
-                prepare(level, column);
                 drawn++;
             }
         }
@@ -405,7 +411,7 @@ public final class HardcoreSpawn {
         if (columns.isEmpty()) {
             return true;
         }
-        Boolean ready = madeColumnToFront(level, columns, pos -> !isBlacklisted(level, pos));
+        Boolean ready = madeColumnToFront(level, columns, pos -> !isBlacklisted(level, pos), 1);
         if (ready != null) {
             return ready;
         }
@@ -434,7 +440,7 @@ public final class HardcoreSpawn {
         if (near.isEmpty()) {
             drawNear(level, anchor, near, rng);
         }
-        Boolean ready = madeColumnToFront(level, near, pos -> true);
+        Boolean ready = madeColumnToFront(level, near, pos -> true, PREFETCH_COLUMNS);
         if (Boolean.TRUE.equals(ready)) {
             return true;
         }
@@ -458,13 +464,17 @@ public final class HardcoreSpawn {
     /**
      * True when one of these columns is made and fit to stand on (it is moved to the front, so the respawn takes it), false
      * while chunks are still being made, null when all are made and none is fit.
+     *
+     * @param atOnce how many of the columns still to be made get their chunks made at the same time
      */
-    private static Boolean madeColumnToFront(ServerLevel level, Deque<BlockPos> columns, Predicate<BlockPos> allowed) {
-        boolean stillMaking = false;
+    private static Boolean madeColumnToFront(ServerLevel level, Deque<BlockPos> columns, Predicate<BlockPos> allowed,
+            int atOnce) {
+        int making = 0;
         for (BlockPos column : columns) {
             if (!made(level, column)) {
-                prepare(level, column);   // the ticket lasts a minute; a player who sat longer needs it again
-                stillMaking = true;
+                if (making++ < atOnce) {
+                    prepare(level, column);   // the ticket lasts a minute; a player who sat longer needs it again
+                }
                 continue;
             }
             BlockPos pos = surface(level, column.getX(), column.getZ(), lowestSpawn(level));
@@ -474,7 +484,7 @@ public final class HardcoreSpawn {
                 return true;
             }
         }
-        return stillMaking ? Boolean.FALSE : null;
+        return making > 0 ? Boolean.FALSE : null;
     }
 
     /**

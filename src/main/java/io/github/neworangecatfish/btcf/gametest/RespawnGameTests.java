@@ -158,6 +158,28 @@ public class RespawnGameTests {
         });
     }
 
+    /**
+     * The other drawn places are spares: their chunks are made only if the first is unfit to stand on. Made all at once
+     * they shared the processor, and the wait on the death screen was longer (1.6 s instead of 0.6 s in a real client).
+     */
+    @GameTest(template = "empty", batch = "btcf_respawn_spares", timeoutTicks = 1200)
+    public static void theSparePlacesAreNotMadeAlongside(GameTestHelper h) {
+        var source = h.getLevel().getChunkSource();
+        var p = join(h, new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "btcf-wait-spares"));
+        var network = p.connection;
+        nobodyElseWasJustCastOut(h);
+        p.kill();
+        placeFarAway(h, p, 6);
+        var drawn = HardcoreSpawn.plannedColumns(p.getUUID());
+        click(network);
+        // idle long enough for a spare that was asked for together with the first one to be made too
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(network.player != p, "still waiting")).thenIdle(100).thenExecute(() -> {
+            boolean spareMade = drawn.stream().skip(1).anyMatch(c -> source.getChunkNow(c.getX() >> 4, c.getZ() >> 4) != null);
+            h.getLevel().getServer().getPlayerList().remove(network.player);
+            h.assertTrue(!spareMade, "a spare place was made although the first one was fit");
+        }).thenSucceed();
+    }
+
     /** When none of the drawn places is fit to stand on, more are drawn and the player goes on waiting. */
     @GameTest(template = "empty", batch = "btcf_respawn_unfit", timeoutTicks = 1200)
     public static void unfitPlacesAreDrawnAgain(GameTestHelper h) {
