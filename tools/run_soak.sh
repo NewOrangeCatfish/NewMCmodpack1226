@@ -5,6 +5,9 @@
 # with the world of the run before, which also tests saving and loading. The log is build/soak/segment-<n>.log.
 # BTCF_SOAK_DAYTIME=<ticks> continues at that day time (2387000 is just before the first Hell night).
 # A tick over 4 seconds prints where the server thread is ("stall:").
+# BTCF_SOAK_SOLO=1 runs one stand-in through fixed phases at 20 ticks a second instead (<days> is then ignored, about an hour).
+# BTCF_SOAK_SOLO_FROM=3 starts that run at its fourth phase, the dragon fight (9: only the respawns, BTCF_SOAK_SOLO_DEATHS of them).
+# WITH_OAT=1 also loads OAT (build it first: ./gradlew -p oat build).
 set -uo pipefail
 DAYS=${1:?usage: tools/run_soak.sh <days> [fresh]}
 if [ "${2:-}" = fresh ]; then
@@ -28,14 +31,22 @@ mkdir -p build/soak
 N=$(( $(ls build/soak/segment-*.log 2>/dev/null | wc -l) + 1 ))
 LOG=build/soak/segment-$N.log
 EXTRA=""
-if [ -n "${REAL_MODS:-}" ]; then
+if [ -n "${REAL_MODS:-}${WITH_OAT:-}" ]; then
   SRG=$(find "${GRADLE_USER_HOME:-$HOME/.gradle}/caches/minecraftforge" -name srg-mcp.srg 2>/dev/null | head -1)
   [ -n "$SRG" ] || { echo "soak: FAILED (run tools/run_gametests.sh once first)"; exit 1; }
-  EXTRA="-PrealMods=${REAL_MODS} -PsrgMcp=${SRG}"
+  EXTRA="-PsrgMcp=${SRG}"
+  [ -z "${REAL_MODS:-}" ] || EXTRA="$EXTRA -PrealMods=${REAL_MODS}"
+  if [ -n "${WITH_OAT:-}" ]; then
+    rm -rf build/oatdev && mkdir -p build/oatdev
+    cp oat/build/libs/oat-"$(grep '^mod_version=' oat/gradle.properties | cut -d= -f2)".jar build/oatdev/ \
+      || { echo "soak: FAILED (WITH_OAT: build OAT first, ./gradlew -p oat build)"; exit 1; }
+    EXTRA="$EXTRA -PwithOat"
+  fi
 fi
 JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} ${SOAK_JVM:--Xmx4G}" BTCF_SOAK="$DAYS" BTCF_GAMETEST_FILTER=soakRun \
   ./gradlew runGameTestServer --no-daemon $EXTRA > "$LOG" 2>&1
 STATUS=$?
 grep -E "\[soak\]" "$LOG" | tail -40
+if [ -n "${WITH_OAT:-}" ] && ! grep -q "OAT loaded" "$LOG"; then echo "soak: FAILED (OAT did not load)"; exit 1; fi
 if [ $STATUS -ne 0 ] || ! grep -q "\[soak\] segment done" "$LOG"; then echo "soak: FAILED (exit $STATUS), see $LOG"; exit 1; fi
 echo "soak: segment $N done, $LOG"
