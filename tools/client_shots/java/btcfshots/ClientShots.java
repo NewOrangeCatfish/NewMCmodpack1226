@@ -44,7 +44,7 @@ import net.minecraftforge.fml.common.Mod;
  * while the game runs), runs them in order and prints "SHOTS done <line>" to the log.
  * Commands: title | world <name> <flat|normal> <seed> | cmd <command without slash> | wait <ticks> | shot <name> | tentacle <tick> |
  * inventory | advancements | pause | close | hud <on|off> | food <points> <saturation> | hold <mapping> <on|off> | pos <label> | bodyturn <degrees>|off | fov <30-110> | look <yaw> <pitch> | slot <0-8> | use | openat <x> <y> <z> [face] | useitem | camera <CameraType> | key <mapping> | netherreached | leave | worlds | open <world> | quit
- * sounds <on|off> (logs every sound the client is told to play) | lookent <type> | useent <type> | hitent <type> | turn <dx> <dy> (turns the player and logs it) | mouse <dx> <dy> (the same through the mouse handler, so mouse mixins act) | track <type> <ticks> (logs the drawn position each tick) | ents <type> (logs position and size) | screen (logs the open screen and its container slots) | clickslot <slot> [button] [pickup|quick_move] (clicks a slot of the open container)
+ * sounds <on|off> (logs every sound the client is told to play) | lookent <type> | useent <type> | hitent <type> | turn <dx> <dy> (turns the player and logs it) | mouse <dx> <dy> (the same through the mouse handler, so mouse mixins act) | track <type> <ticks> (logs the drawn position each tick) | ents <type> (logs position and size) | screen (logs the open screen and its container slots) | clickslot <slot> [button] [pickup|quick_move] (clicks a slot of the open container) | trial <log|bot|surface> ... (the End fight, see TrialShots)
  */
 @Mod.EventBusSubscriber(modid = "btcf", bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class ClientShots {
@@ -377,6 +377,9 @@ public final class ClientShots {
                 }
             }
             case "quit" -> mc.stop();
+            case "trial" -> {
+                return TrialShots.run(mc, arg);
+            }
             case "jeiwait", "jei", "jeione", "craftcheck", "craftsweep", "grid", "offers" -> { // needs JEI installed, see JeiShots
                 return JeiShots.run(mc, p[0], arg);
             }

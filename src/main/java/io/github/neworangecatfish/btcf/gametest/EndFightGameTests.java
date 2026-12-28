@@ -5,6 +5,7 @@ import io.github.neworangecatfish.btcf.core.endfight.Element;
 import io.github.neworangecatfish.btcf.core.endfight.EndFightMachine;
 import io.github.neworangecatfish.btcf.core.endfight.EndFightPhase;
 import io.github.neworangecatfish.btcf.core.endfight.TrialRewards;
+import io.github.neworangecatfish.btcf.endfight.DragonReturn;
 import io.github.neworangecatfish.btcf.endfight.EndFightController;
 import io.github.neworangecatfish.btcf.endfight.EndFightData;
 import io.github.neworangecatfish.btcf.endfight.EndFightGate;
@@ -12,6 +13,7 @@ import io.github.neworangecatfish.btcf.spawn.WorldProgressData;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.advancements.Advancement;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -28,6 +30,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.fml.ModList;
@@ -187,6 +190,82 @@ public class EndFightGameTests {
             helper.assertTrue(!end.getDragons().isEmpty(), "the release creates the Ender Dragon itself, it does not wait for vanilla");
             helper.getLevel().players().remove(player);
         } finally {
+            leave(end, before);
+        }
+        }).thenSucceed();
+    }
+
+    private static Entity trialDragon(ServerLevel end, Element el) {
+        return trialEntities(end).stream().filter(e -> EndFightController.elementOf(e) == el).findFirst().orElse(null);
+    }
+
+    /** A dragon under the island that no player can see comes back; one the player can see down there stays. */
+    @GameTest(template = "empty", batch = "endfight_return")
+    public static void dragonOutOfReachUnderTheIslandComesBack(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        EndFightMachine before = enter(end);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(arenaReady(end), "arena chunks tick")).thenExecute(() -> {
+        try {
+            Player player = helper.makeMockPlayer();
+            player.moveTo(0.5, 70, 0.5);
+            List<Player> players = List.of(player);
+            EndFightController.step(end, players);
+            trialEntities(end).forEach(e -> ((Mob) e).setNoAi(true));
+            LivingEntity fire = (LivingEntity) trialDragon(end, Element.FIRE);
+            helper.assertTrue(end.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 0, 0) > 30,
+                    "the island is over the spot the test uses");
+            fire.setHealth(10);
+            fire.teleportTo(0.5, 5, 0.5);
+            for (int i = 1; i < DragonReturn.LOST_STEPS; i++) {
+                EndFightController.step(end, players);
+            }
+            helper.assertTrue(fire.getY() < 10, "not moved before " + DragonReturn.LOST_STEPS + " steps, y=" + fire.getY());
+            EndFightController.step(end, players);
+            helper.assertTrue(fire.getY() >= 70, "brought back over the island, y=" + fire.getY());
+            helper.assertTrue(fire.getHealth() <= 12, "coming back does not heal it, hp=" + fire.getHealth());
+
+            // the player went down there too and can see it: it stays
+            fire.teleportTo(0.5, 5, 0.5);
+            player.moveTo(0.5, 5, 6.5);
+            for (int i = 0; i < DragonReturn.LOST_STEPS * 2; i++) {
+                EndFightController.step(end, players);
+            }
+            helper.assertTrue(fire.getY() < 10, "a dragon in sight is left alone, y=" + fire.getY());
+
+            // far down it is brought back at once, before Ice and Fire's take-off can sink it into void damage
+            player.moveTo(0.5, 70, 0.5);
+            fire.teleportTo(0.5, -20, 0.5);
+            EndFightController.step(end, players);
+            helper.assertTrue(fire.getY() >= 70, "brought back at once from under the floor, y=" + fire.getY());
+        } finally {
+            leave(end, before);
+        }
+        }).thenSucceed();
+    }
+
+    /** A dragon falling with nothing under it is stopped before it is under the island; over ground it may fall. */
+    @GameTest(template = "empty", batch = "endfight_catch")
+    public static void dragonFallingIntoTheVoidIsCaught(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        EndFightMachine before = enter(end);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(arenaReady(end), "arena chunks tick")).thenExecute(() -> {
+        BlockPos floor = new BlockPos(0, 2, 0); // under the island, where the column below is void
+        try {
+            Player player = helper.makeMockPlayer();
+            player.moveTo(0.5, 70, 0.5);
+            EndFightController.step(end, List.of(player));
+            Mob fire = (Mob) trialDragon(end, Element.FIRE);
+            fire.setNoAi(true);
+            fire.teleportTo(0.5, 8, 0.5);
+            end.setBlockAndUpdate(floor, Blocks.END_STONE.defaultBlockState());
+            fire.setDeltaMovement(0, -1, 0);
+            EndFightController.catchFalling(end);
+            helper.assertTrue(fire.getDeltaMovement().y == -1, "ground below: it may fall");
+            end.setBlockAndUpdate(floor, Blocks.AIR.defaultBlockState());
+            EndFightController.catchFalling(end);
+            helper.assertTrue(fire.getDeltaMovement().y == 0, "nothing below: the fall is stopped, v=" + fire.getDeltaMovement().y);
+        } finally {
+            end.setBlockAndUpdate(floor, Blocks.AIR.defaultBlockState());
             leave(end, before);
         }
         }).thenSucceed();

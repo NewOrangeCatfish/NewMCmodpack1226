@@ -263,6 +263,126 @@ public class IceAndFireSpikeGameTests {
         }).thenSucceed();
     }
 
+    /**
+     * A real dragon that fell off the sky ends up under the island, where Ice and Fire leaves it for good (ran in the real
+     * client). It must come back to the players by itself.
+     */
+    @GameTest(template = "empty", batch = "iafTrial3", timeoutTicks = 900)
+    public static void iafDragonUnderTheIslandComesBack(GameTestHelper helper) {
+        if (!iafLoaded()) {
+            helper.succeed();
+            return;
+        }
+        ServerLevel end = helper.getLevel().getServer().getLevel(Level.END);
+        for (int x = -5; x <= 5; x++) {
+            for (int z = -5; z <= 5; z++) {
+                end.setChunkForced(x, z, true);
+                end.getChunk(x, z);
+            }
+        }
+        io.github.neworangecatfish.btcf.endfight.EndFightData data = io.github.neworangecatfish.btcf.endfight.EndFightData.get(end.getServer());
+        io.github.neworangecatfish.btcf.core.endfight.EndFightMachine before = data.machine();
+        data.setMachine(new io.github.neworangecatfish.btcf.core.endfight.EndFightMachine());
+        data.setCheckedLegacy(true);
+        data.dragons().clear();
+        io.github.neworangecatfish.btcf.endfight.EndFightController.forceEnabled(true);
+        net.minecraft.world.entity.player.Player player = helper.makeMockPlayer();
+        player.moveTo(0.5, 70, 0.5);
+        List<net.minecraft.world.entity.player.Player> players = List.of(player);
+        Entity[] fire = new Entity[1];
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(end.isPositionEntityTicking(new BlockPos(8, 90, 8)) && end.isPositionEntityTicking(new BlockPos(-40, 90, 8)), "arena chunks tick")).thenExecute(() -> {
+            io.github.neworangecatfish.btcf.endfight.EndFightController.step(end, players);
+            fire[0] = end.getEntity(data.dragons().get(io.github.neworangecatfish.btcf.core.endfight.Element.FIRE));
+            helper.assertTrue(fire[0] != null, "fire dragon is in the world");
+            fire[0].teleportTo(0.5, 5, 0.5);
+            fire[0].setDeltaMovement(0, -1, 0);
+            for (int t = 20; t <= 600; t += 20) {
+                helper.runAfterDelay(t, () -> io.github.neworangecatfish.btcf.endfight.EndFightController.step(end, players));
+            }
+        }).thenIdle(620).thenExecute(() -> {
+            double y = fire[0].getY();
+            LOG.info("IAFSPIKE return: fire dragon at {}", fire[0].position());
+            for (Entity e : new ArrayList<>(data.dragons().values().stream().map(end::getEntity).filter(java.util.Objects::nonNull).toList())) {
+                e.discard();
+            }
+            data.dragons().clear();
+            data.setMachine(before);
+            io.github.neworangecatfish.btcf.endfight.EndFightController.forceEnabled(null);
+            helper.getLevel().players().remove(player);
+            helper.assertTrue(y > 40, "the dragon is back over the island, y=" + y);
+        }).thenSucceed();
+    }
+
+    /**
+     * A real dragon that stopped flying over the void "wants to land" and pushes itself down for ever; the catch must
+     * send it flying again above the floor of the world.
+     */
+    @GameTest(template = "empty", batch = "iafTrial4", timeoutTicks = 900)
+    public static void iafDragonThatWantsToLandOverTheVoidFliesOn(GameTestHelper helper) {
+        if (!iafLoaded()) {
+            helper.succeed();
+            return;
+        }
+        ServerLevel end = helper.getLevel().getServer().getLevel(Level.END);
+        for (int x = -5; x <= 9; x++) {
+            for (int z = -5; z <= 5; z++) {
+                end.setChunkForced(x, z, true);
+                end.getChunk(x, z);
+            }
+        }
+        io.github.neworangecatfish.btcf.endfight.EndFightData data = io.github.neworangecatfish.btcf.endfight.EndFightData.get(end.getServer());
+        io.github.neworangecatfish.btcf.core.endfight.EndFightMachine before = data.machine();
+        data.setMachine(new io.github.neworangecatfish.btcf.core.endfight.EndFightMachine());
+        data.setCheckedLegacy(true);
+        data.dragons().clear();
+        io.github.neworangecatfish.btcf.endfight.EndFightController.forceEnabled(true);
+        net.minecraft.world.entity.player.Player player = helper.makeMockPlayer();
+        player.moveTo(100.5, 49, 0.5); // the End's arrival platform, over the void
+        List<net.minecraft.world.entity.player.Player> players = List.of(player);
+        Entity[] fire = new Entity[1];
+        double[] lowest = {1000};
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(end.isPositionEntityTicking(new BlockPos(8, 90, 8)) && end.isPositionEntityTicking(new BlockPos(120, 90, 8)), "arena chunks tick")).thenExecute(() -> {
+            io.github.neworangecatfish.btcf.endfight.EndFightController.step(end, players);
+            fire[0] = end.getEntity(data.dragons().get(io.github.neworangecatfish.btcf.core.endfight.Element.FIRE));
+            helper.assertTrue(fire[0] != null, "fire dragon is in the world");
+            // the state the real client got stuck in: flight time counted, hovering, nothing below
+            fire[0].teleportTo(130.5, 60, 0.5);
+            try {
+                fire[0].getClass().getField("flyTicks").setInt(fire[0], 100);
+                fire[0].getClass().getMethod("setFlying", boolean.class).invoke(fire[0], false);
+                fire[0].getClass().getMethod("setHovering", boolean.class).invoke(fire[0], true);
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException(e);
+            }
+            for (int t = 1; t <= 600; t++) {
+                final int tick = t;
+                helper.runAfterDelay(t, () -> {
+                    lowest[0] = Math.min(lowest[0], fire[0].getY());
+                    if (tick % 20 == 0) {
+                        io.github.neworangecatfish.btcf.endfight.EndFightController.step(end, players);
+                    }
+                });
+            }
+        }).thenIdle(620).thenExecute(() -> {
+            double y = fire[0].getY();
+            LOG.info("IAFSPIKE land: fire dragon at {} lowest {}", fire[0].position(), lowest[0]);
+            for (Entity e : new ArrayList<>(data.dragons().values().stream().map(end::getEntity).filter(java.util.Objects::nonNull).toList())) {
+                e.discard();
+            }
+            data.dragons().clear();
+            data.setMachine(before);
+            io.github.neworangecatfish.btcf.endfight.EndFightController.forceEnabled(null);
+            helper.getLevel().players().remove(player);
+            for (int x = -5; x <= 9; x++) {
+                for (int z = -5; z <= 5; z++) {
+                    end.setChunkForced(x, z, false);
+                }
+            }
+            helper.assertTrue(lowest[0] > 0, "the dragon never fell out of the world, lowest y=" + lowest[0]);
+            helper.assertTrue(y > 30, "the dragon is up with the players, y=" + y);
+        }).thenSucceed();
+    }
+
     /** What the owner did in the playtest: /kill the three real dragons, then wait for the Ender Dragon (ran: see docs/END_FIGHT.md). */
     @GameTest(template = "empty", batch = "iafTrial2", timeoutTicks = 600)
     public static void iafTrialEndsAfterTheRealDragonsAreKilled(GameTestHelper helper) {

@@ -75,6 +75,10 @@ public final class EndFightController {
     /** Steps in a row for which an element had no tracked dragon (a spawn that did not take is retried). */
     private static final Map<Element, Integer> MISSING = new EnumMap<>(Element.class);
     private static int emperorMissing;
+    /** Steps in a row for which an element's dragon was out of the players' reach. */
+    private static final Map<Element, Integer> LOST = new EnumMap<>(Element.class);
+    /** Ticks between two looks for a falling dragon: one falls up to 2 blocks a tick. */
+    private static final int CATCH_EVERY = 5;
     /** Tests switch the extra crystal towers off so that they do not build pillars in the shared End. */
     private static volatile boolean towersEnabled = true;
     /** Who is paid for a kill: the players in the End. Tests put their own player here. */
@@ -124,6 +128,7 @@ public final class EndFightController {
         BARS.values().forEach(ServerBossEvent::removeAllPlayers);
         BARS.clear();
         MISSING.clear();
+        LOST.clear();
         emperorMissing = 0;
     }
 
@@ -140,12 +145,33 @@ public final class EndFightController {
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || e.getServer() == null || e.getServer().getTickCount() % EndFightMachine.STEP != 0) {
+        if (e.phase != TickEvent.Phase.END || e.getServer() == null) {
             return;
         }
+        int tick = e.getServer().getTickCount();
         ServerLevel end = e.getServer().getLevel(Level.END);
-        if (end != null) {
+        if (end == null) {
+            return;
+        }
+        if (tick % CATCH_EVERY == 0) {
+            catchFalling(end);
+        }
+        if (tick % EndFightMachine.STEP == 0) {
             step(end, end.players());
+        }
+    }
+
+    /** Stops trial dragons falling into the void ({@link DragonReturn}). Public for the GameTests. */
+    public static void catchFalling(ServerLevel end) {
+        EndFightData data = EndFightData.get(end.getServer());
+        if (!available() || data.machine().phase() != EndFightPhase.ELEMENTAL) {
+            return;
+        }
+        for (Element el : Element.values()) {
+            Entity living = livingTrialDragon(end, data, el);
+            if (living != null) {
+                DragonReturn.catchFall(end, living);
+            }
         }
     }
 
@@ -423,10 +449,10 @@ public final class EndFightController {
                     mob.setTarget(nearest);
                 }
                 if (mob.position().horizontalDistanceSqr() > LEASH_RADIUS * LEASH_RADIUS) {
-                    Vec3 p = freePoint(end, el, centerOf(players));
-                    mob.teleportTo(p.x, p.y, p.z);
+                    bringBack(end, el, mob, players);
                 }
             }
+            keepReachable(end, el, living, players);
             if (living instanceof LivingEntity l) {
                 healFromCrystals(end, l);
                 ServerBossEvent bar = BARS.computeIfAbsent(el, EndFightController::newBar);
@@ -443,6 +469,28 @@ public final class EndFightController {
                 }
             }
         }
+    }
+
+    /** A dragon under the island that nobody can see comes back to the players. */
+    private static void keepReachable(ServerLevel end, Element el, Entity dragon, List<? extends Player> players) {
+        if (players.isEmpty()) {
+            return;
+        }
+        if (!DragonReturn.outOfReach(end, dragon, players)) {
+            LOST.remove(el);
+            return;
+        }
+        if (LOST.merge(el, 1, Integer::sum) >= DragonReturn.LOST_STEPS || dragon.getY() < DragonReturn.VOID_Y) {
+            bringBack(end, el, dragon, players);
+        }
+    }
+
+    private static void bringBack(ServerLevel end, Element el, Entity dragon, List<? extends Player> players) {
+        LOST.remove(el);
+        Vec3 p = freePoint(end, el, centerOf(players));
+        dragon.teleportTo(p.x, p.y, p.z);
+        dragon.setDeltaMovement(Vec3.ZERO);
+        DragonReturn.takeWing(dragon);
     }
 
     /** Starts new attacks from the scheduler and runs the pending ones. Called once per step while the trial is on. */
@@ -672,6 +720,7 @@ public final class EndFightController {
     public static void resetAttacks() {
         scheduler = new io.github.neworangecatfish.btcf.core.endfight.AttackScheduler(b -> java.util.concurrent.ThreadLocalRandom.current().nextInt(b));
         ElementalAttacks.clear();
+        LOST.clear();
     }
 
     /** Boss bars currently shown (tests). */
@@ -757,6 +806,9 @@ public final class EndFightController {
         Vec3 p = freePoint(end, el, center);
         dragon.moveTo(p.x, p.y, p.z, (float) (el.ordinal() * 120.0), 0);
         dragon.getPersistentData().putString(TAG, el.name());
+        if (!DragonReturn.groundBelow(end, dragon)) {
+            DragonReturn.takeWing(dragon); // over the void it would fall under the island before it could take off
+        }
         if (dragon instanceof Mob mob) {
             mob.setPersistenceRequired();
         }
