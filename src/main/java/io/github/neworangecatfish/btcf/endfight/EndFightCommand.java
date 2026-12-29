@@ -29,8 +29,10 @@ public final class EndFightCommand {
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("endfight").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("status").executes(ctx -> {
-                    EndFightMachine m = EndFightData.get(ctx.getSource().getServer()).machine();
+                    EndFightData data = EndFightData.get(ctx.getSource().getServer());
+                    EndFightMachine m = data.machine();
                     String s = "End fight: phase " + m.phase() + ", kills " + Element.count(m.killedMask()) + "/3"
+                            + ", players " + data.fighterCount() + " (dragons " + EndFightController.toughness(data.fighterCount()) + "x)"
                             + ", trial " + (EndFightController.available() ? "on" : "off (config endfight.elemental-trial, or Ice and Fire missing)");
                     ctx.getSource().sendSuccess(() -> Component.literal(s), false);
                     return 1;

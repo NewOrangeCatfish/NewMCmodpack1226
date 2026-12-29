@@ -448,11 +448,68 @@ public class EndFightGameTests {
         }).thenSucceed();
     }
 
+    /** The owner's rule: double for each player after the first, a late joiner the same as one there from the start. */
     @GameTest(template = "empty", batch = "endfight6")
-    public static void healthGrowsWithPlayersInTheEnd(GameTestHelper helper) {
-        helper.assertTrue(Math.abs(EndFightController.healthFactor(1) - 1.0) < 1e-9, "one player: base health");
-        helper.assertTrue(Math.abs(EndFightController.healthFactor(3) - 2.0) < 1e-9, "three players: +50 percent each extra");
-        helper.succeed();
+    public static void toughnessDoublesWithEachPlayerWhoJoins(GameTestHelper helper) {
+        ServerLevel end = end(helper);
+        EndFightMachine before = enter(end);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(arenaReady(end), "arena chunks tick")).thenExecute(() -> {
+        try {
+            helper.assertTrue(EndFightController.toughness(1) == 1 && EndFightController.toughness(2) == 2
+                    && EndFightController.toughness(3) == 4 && EndFightController.toughness(4) == 8, "1x, 2x, 4x, 8x");
+            EndFightData data = EndFightData.get(end.getServer());
+            Player first = helper.makeMockPlayer();
+            Player second = helper.makeMockPlayer();
+            Player third = helper.makeMockPlayer();
+            for (Player p : List.of(first, second, third)) {
+                p.moveTo(0.5, 70, 0.5);
+            }
+            EndFightController.step(end, List.of(first));
+            LivingEntity dragon = (LivingEntity) trialEntities(end).get(0);
+            dragon.teleportTo(0.5, 175, 0.5); // out of reach of the 10 real pillar crystals
+            float max = dragon.getMaxHealth();
+            helper.assertTrue(lost(end, dragon, 8) == 8, "one player: the whole hit");
+            EndFightController.step(end, List.of(first, second));
+            helper.assertTrue(lost(end, dragon, 8) == 4, "a second player joins: half");
+            helper.assertTrue(dragon.getMaxHealth() == max, "toughness is not in the maximum health, which the game caps");
+            EndFightController.step(end, List.of(first, second));
+            helper.assertTrue(data.fighterCount() == 2, "nobody is counted twice");
+            dragon.setHealth(max);
+            dragon.invulnerableTime = 0;
+            dragon.hurt(end.damageSources().playerAttack(third), 8);
+            helper.assertTrue(dragon.getHealth() == max - 2, "a third counts from their first hit: a quarter, got " + (max - dragon.getHealth()));
+            EndFightController.step(end, List.of(first));
+            helper.assertTrue(lost(end, dragon, 8) == 2, "leaving does not make the dragons weaker");
+            dragon.setHealth(max / 2);
+            net.minecraft.world.entity.boss.enderdragon.EndCrystal crystal = net.minecraft.world.entity.EntityType.END_CRYSTAL.create(end);
+            crystal.moveTo(dragon.getX() + 10, dragon.getY(), dragon.getZ(), 0, 0);
+            end.addFreshEntity(crystal);
+            EndFightController.step(end, List.of(first));
+            crystal.discard();
+            helper.assertTrue(dragon.getHealth() == max / 2 + 0.5f, "crystals heal a quarter as fast, got " + (dragon.getHealth() - max / 2));
+            EndFightData saved = EndFightData.load(data.save(new net.minecraft.nbt.CompoundTag()));
+            helper.assertTrue(saved.fighterCount() == 3, "the count is saved with the world, got " + saved.fighterCount());
+            dragon.setHealth(max);
+            dragon.invulnerableTime = 0;
+            dragon.hurt(end.damageSources().genericKill(), 8);
+            helper.assertTrue(dragon.getHealth() == max - 8, "/kill is not made weaker");
+            for (int i = 0; i <= EndFightMachine.EMPTY_RESET_TICKS / EndFightMachine.STEP; i++) {
+                EndFightController.step(end, List.of());
+            }
+            helper.assertTrue(data.machine().phase() == EndFightPhase.NOT_STARTED && data.fighterCount() == 0,
+                    "a reset trial counts afresh, got " + data.fighterCount());
+        } finally {
+            leave(end, before);
+        }
+        }).thenSucceed();
+    }
+
+    /** What a hit of this size takes off a dragon at full health. */
+    private static float lost(ServerLevel end, LivingEntity dragon, float hit) {
+        dragon.setHealth(dragon.getMaxHealth());
+        dragon.invulnerableTime = 0;
+        dragon.hurt(end.damageSources().generic(), hit);
+        return dragon.getMaxHealth() - dragon.getHealth();
     }
 
     @GameTest(template = "empty", batch = "endfight7")

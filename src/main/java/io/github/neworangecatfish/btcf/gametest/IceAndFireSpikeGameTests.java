@@ -428,4 +428,60 @@ public class IceAndFireSpikeGameTests {
             helper.getLevel().players().remove(player);
         }).thenSucceed();
     }
+
+    /** The real dragons take each player's share of a hit too: with three in the fight, a quarter. */
+    @GameTest(template = "empty", batch = "iafTrial5", timeoutTicks = 600)
+    public static void iafDragonsAreTougherWithMorePlayers(GameTestHelper helper) {
+        if (!iafLoaded()) {
+            helper.succeed();
+            return;
+        }
+        ServerLevel end = helper.getLevel().getServer().getLevel(Level.END);
+        for (int x = -5; x <= 5; x++) {
+            for (int z = -5; z <= 5; z++) {
+                end.setChunkForced(x, z, true);
+                end.getChunk(x, z);
+            }
+        }
+        io.github.neworangecatfish.btcf.endfight.EndFightData data = io.github.neworangecatfish.btcf.endfight.EndFightData.get(end.getServer());
+        io.github.neworangecatfish.btcf.core.endfight.EndFightMachine before = data.machine();
+        data.setMachine(new io.github.neworangecatfish.btcf.core.endfight.EndFightMachine());
+        data.setCheckedLegacy(true);
+        io.github.neworangecatfish.btcf.endfight.EndFightController.forceEnabled(true);
+        net.minecraft.world.entity.player.Player player = helper.makeMockPlayer();
+        player.moveTo(0.5, 70, 0.5);
+        List<net.minecraft.world.entity.player.Player> players = List.of(player);
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(end.isPositionEntityTicking(new BlockPos(8, 90, 8)) && end.isPositionEntityTicking(new BlockPos(-40, 90, 8)), "arena chunks tick")).thenExecute(() -> {
+            io.github.neworangecatfish.btcf.endfight.EndFightController.step(end, players);
+            helper.assertTrue(data.dragons().size() == 3, "three dragons tracked: " + data.dragons());
+        }).thenIdle(40).thenExecute(() -> {
+            for (var id : new ArrayList<>(data.dragons().values())) {
+                LivingEntity d = (LivingEntity) end.getEntity(id);
+                helper.assertTrue(d != null, "dragon is in the world");
+                data.clearFighters();
+                data.join(UUID.randomUUID());
+                float alone = hit(end, d);
+                data.join(UUID.randomUUID());
+                data.join(UUID.randomUUID());
+                float three = hit(end, d);
+                LOG.info("IAFSPIKE toughness {}: max {} a hit of 40 takes {} alone, {} with three", d.getType(), d.getMaxHealth(), alone, three);
+                helper.assertTrue(alone > 0 && Math.abs(three * 4 - alone) < 0.01f, d.getType() + ": alone " + alone + ", three " + three);
+            }
+        }).thenExecute(() -> {
+            for (Entity e : new ArrayList<>(data.dragons().values().stream().map(end::getEntity).filter(java.util.Objects::nonNull).toList())) {
+                e.discard();
+            }
+            data.dragons().clear();
+            data.setMachine(before);
+            io.github.neworangecatfish.btcf.endfight.EndFightController.forceEnabled(null);
+            helper.getLevel().players().remove(player);
+        }).thenSucceed();
+    }
+
+    private static float hit(ServerLevel end, LivingEntity dragon) {
+        dragon.setHealth(dragon.getMaxHealth());
+        dragon.invulnerableTime = 0;
+        dragon.hurt(end.damageSources().generic(), 40);
+        return dragon.getMaxHealth() - dragon.getHealth();
+    }
 }

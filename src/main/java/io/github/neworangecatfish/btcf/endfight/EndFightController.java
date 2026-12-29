@@ -24,6 +24,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -38,6 +39,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingExperienceDropEvent;
@@ -378,6 +380,11 @@ public final class EndFightController {
             ensureTowers(end, data);
         }
         if (available && data.machine().phase() == EndFightPhase.ELEMENTAL) {
+            for (Player p : players) {
+                if (fights(p)) {
+                    data.join(p.getUUID());
+                }
+            }
             adoptOrRespawn(end, data, players);
             reapDead(end, data);
             drive(end, data, players);
@@ -395,7 +402,7 @@ public final class EndFightController {
                 resetAttacks();
                 for (Element el : Element.values()) {
                     if (!data.machine().isDead(el) && livingTrialDragon(end, data, el) == null) {
-                        Entity spawned = spawn(end, el, players.size(), centerOf(players));
+                        Entity spawned = spawn(end, el, centerOf(players));
                         if (spawned != null) {
                             data.dragons().put(el, spawned.getUUID());
                         }
@@ -423,6 +430,7 @@ public final class EndFightController {
                     removeBar(el);
                 }
                 data.dragons().clear();
+                data.clearFighters();
                 clearBeams(end);
                 resetAttacks();
             }
@@ -454,7 +462,7 @@ public final class EndFightController {
             }
             keepReachable(end, el, living, players);
             if (living instanceof LivingEntity l) {
-                healFromCrystals(end, l);
+                healFromCrystals(end, l, data.fighterCount());
                 ServerBossEvent bar = BARS.computeIfAbsent(el, EndFightController::newBar);
                 bar.setProgress(Math.max(0f, Math.min(1f, l.getHealth() / l.getMaxHealth())));
                 for (Player p : players) {
@@ -593,7 +601,7 @@ public final class EndFightController {
     }
 
     /** End crystals heal a dragon like they heal the vanilla one: 1 HP per 10 ticks while one is within 32 blocks. */
-    private static void healFromCrystals(ServerLevel end, LivingEntity dragon) {
+    private static void healFromCrystals(ServerLevel end, LivingEntity dragon, int players) {
         net.minecraft.world.entity.boss.enderdragon.EndCrystal best = null;
         double bestD = Double.MAX_VALUE;
         for (var c : end.getEntitiesOfClass(net.minecraft.world.entity.boss.enderdragon.EndCrystal.class,
@@ -609,7 +617,7 @@ public final class EndFightController {
         }
         best.setBeamTarget(dragon.blockPosition());
         if (dragon.getHealth() < dragon.getMaxHealth()) {
-            dragon.heal(CRYSTAL_HEAL_PER_STEP);
+            dragon.heal((float) (CRYSTAL_HEAL_PER_STEP / toughness(players)));
         }
     }
 
@@ -684,7 +692,7 @@ public final class EndFightController {
             int n = MISSING.merge(el, 1, Integer::sum);
             if (n >= 3) {
                 MISSING.remove(el);
-                Entity spawned = spawn(end, el, players.size(), centerOf(players));
+                Entity spawned = spawn(end, el, centerOf(players));
                 if (spawned != null) {
                     data.dragons().put(el, spawned.getUUID());
                     data.setDirty();
@@ -786,8 +794,11 @@ public final class EndFightController {
         return new Vec3(x / players.size(), y / players.size(), z / players.size());
     }
 
-    /** Creates one trial dragon: stage 5, persistent, health scaled by config and player count. Returns null if the type is missing. */
-    public static Entity spawn(ServerLevel end, Element el, int playersInEnd, Vec3 center) {
+    /**
+     * Creates one trial dragon: stage 5, persistent, health scaled by config. Returns null if the type is missing. The number
+     * of players is not in its health: see {@link #toughness}.
+     */
+    public static Entity spawn(ServerLevel end, Element el, Vec3 center) {
         ResourceLocation id = roster.apply(el);
         if (!ForgeRegistries.ENTITY_TYPES.containsKey(id)) {
             return null;
@@ -813,7 +824,7 @@ public final class EndFightController {
             mob.setPersistenceRequired();
         }
         if (dragon instanceof LivingEntity living) {
-            double factor = healthFactor(playersInEnd);
+            double factor = BtcfConfig.endfightHealthMultiplier();
             AttributeInstance hp = living.getAttribute(Attributes.MAX_HEALTH);
             if (hp != null && factor != 1.0) {
                 hp.removeModifier(HEALTH_MODIFIER);
@@ -831,9 +842,31 @@ public final class EndFightController {
         return dragon;
     }
 
-    /** Config multiplier times a bonus for each player beyond the first. */
-    public static double healthFactor(int playersInEnd) {
-        int extra = Math.max(0, playersInEnd - 1);
-        return BtcfConfig.endfightHealthMultiplier() * (1.0 + BtcfConfig.endfightPerPlayerScale() * extra);
+    /**
+     * How many times tougher the dragons are with this many players in the fight: doubled for each one after the first.
+     * It is applied to the damage they take, not to their maximum health, which the game caps at 1024 (a third player's
+     * 2000 would not fit), and so that someone joining late counts at once.
+     */
+    public static double toughness(int players) {
+        return Math.pow(BtcfConfig.endfightToughnessPerPlayer(), Math.max(0, players - 1));
+    }
+
+    /** Spectators and creative players watch; everyone else in the End fights. */
+    private static boolean fights(Player p) {
+        return !p.isSpectator() && !(p instanceof ServerPlayer sp && sp.isCreative());
+    }
+
+    /** A trial dragon's share of a hit. {@code /kill} and the void are not made weaker. */
+    @SubscribeEvent
+    public static void toughen(LivingDamageEvent e) {
+        if (elementOf(e.getEntity()) == null || !(e.getEntity().level() instanceof ServerLevel level) || level.getServer() == null
+                || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            return;
+        }
+        EndFightData data = EndFightData.get(level.getServer());
+        if (e.getSource().getEntity() instanceof Player p && fights(p)) {
+            data.join(p.getUUID()); // the first hit of someone who has only just arrived counts them too
+        }
+        e.setAmount((float) (e.getAmount() / toughness(data.fighterCount())));
     }
 }

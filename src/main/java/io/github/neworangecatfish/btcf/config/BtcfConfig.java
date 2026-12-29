@@ -58,7 +58,7 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_UNKILLABLE_MOBS;
     private static final ForgeConfigSpec.BooleanValue ENDFIGHT_ELEMENTAL_ENABLED;
     private static final ForgeConfigSpec.DoubleValue ENDFIGHT_HEALTH_MULTIPLIER;
-    private static final ForgeConfigSpec.DoubleValue ENDFIGHT_PER_PLAYER_SCALE;
+    private static final ForgeConfigSpec.DoubleValue ENDFIGHT_TOUGHNESS_PER_PLAYER;
     private static final ForgeConfigSpec.BooleanValue ENDFIGHT_KEEP_LOOT;
     private static final ForgeConfigSpec.IntValue ENDFIGHT_EXTRA_CRYSTALS;
     private static final ForgeConfigSpec.BooleanValue ENDFIGHT_EMPEROR_RULES;
@@ -227,8 +227,8 @@ public final class BtcfConfig {
                 .define("elemental-trial", false);
         ENDFIGHT_HEALTH_MULTIPLIER = s.comment("Elemental Trial: health multiplier of each elemental dragon (Ice and Fire stage 5 has 500).")
                 .defineInRange("health-multiplier", 1.0, 0.1, 20.0);
-        ENDFIGHT_PER_PLAYER_SCALE = s.comment("Elemental Trial: extra health per additional player in the End, as a fraction of the base (0.5 = +50 percent each).")
-                .defineInRange("per-player-scale", 0.5, 0.0, 5.0);
+        ENDFIGHT_TOUGHNESS_PER_PLAYER = s.comment("Elemental Trial: how many times tougher the three dragons get for each player after the first who joins the fight (2 = double each: 2 players 2x, 3 players 4x). It counts as health: the dragons take that many times less damage and crystals heal them that much slower. 1 = no change.")
+                .defineInRange("toughness-per-player", 2.0, 1.0, 10.0);
         ENDFIGHT_KEEP_LOOT = s.comment("Elemental Trial: elemental dragons keep Ice and Fire's own loot (scales, blood, heart, skull). Off: they drop nothing but experience.")
                 .define("keep-dragon-loot", false);
         ENDFIGHT_EXTRA_CRYSTALS = s.comment("End crystal towers added at random places (24 to 96 blocks from the centre, height 70 to 100, each an obsidian tower with a crystal on top) on top of the 10 vanilla pillars, once, when a player first reaches the End with the Elemental Trial or Nightmare rules on (Nightmare Mode has about 20 crystals in total). 0 = none.")
@@ -327,7 +327,7 @@ public final class BtcfConfig {
     public static boolean nightmareBloodmare() { return read(NIGHTMARE_BLOODMARE, () -> false); }
     public static boolean endfightElementalTrial() { return read(ENDFIGHT_ELEMENTAL_ENABLED, () -> false); }
     public static double endfightHealthMultiplier() { return read(ENDFIGHT_HEALTH_MULTIPLIER, () -> 1.0); }
-    public static double endfightPerPlayerScale() { return read(ENDFIGHT_PER_PLAYER_SCALE, () -> 0.5); }
+    public static double endfightToughnessPerPlayer() { return read(ENDFIGHT_TOUGHNESS_PER_PLAYER, () -> 2.0); }
     public static boolean endfightKeepDragonLoot() { return read(ENDFIGHT_KEEP_LOOT, () -> false); }
     public static boolean endfightEmperorRules() { return read(ENDFIGHT_EMPEROR_RULES, () -> false); }
     public static int endfightExtraCrystals() { return read(ENDFIGHT_EXTRA_CRYSTALS, () -> 10); }

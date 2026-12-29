@@ -137,8 +137,8 @@ Not done and still (unknown): a dragon actually flying at and hurting a player i
 What is in the code now (`endfight/`, `core/endfight/`, `mixin/EndDragonFightMixin`):
 - Phase machine `EndFightMachine` (NOT_STARTED, ELEMENTAL, INTERLUDE, EMPEROR, DONE), saved data `btcf_endfight`, 8 JUnit tests.
 - Gate: mixin cancels `EndDragonFight.findOrCreateDragon` and hides the vanilla boss bar while the machine holds the vanilla dragon (Mojang names checked with javap). The trial only runs when `endfight.elemental-trial` is true AND all three Ice and Fire types are registered. Otherwise nothing changes (vanilla dragon spawns as today).
-- Controller `EndFightController`: spawns the 3 dragons by registry id on a ring of radius 40 around the players in the End, sets `AgeTicks` (stage 5) and `AgingDisabled`, applies a health modifier (config `health-multiplier` times `1 + per-player-scale * (players - 1)`), re-targets the nearest survival player every 20 ticks, leashes strays beyond 160 blocks, three coloured boss bars. Kills persist; with no player in the End for 3000 ticks the living dragons are removed and respawned next time. Dragon drops are cancelled unless `endfight.keep-dragon-loot` (default false, owner dislikes Ice and Fire loot).
-- Config (server): `endfight.elemental-trial` false, `health-multiplier` 1.0, `per-player-scale` 0.5, `keep-dragon-loot` false.
+- Controller `EndFightController`: spawns the 3 dragons by registry id on a ring of radius 40 around the players in the End, sets `AgeTicks` (stage 5) and `AgingDisabled`, applies a health modifier (config `health-multiplier`), makes the dragons tougher per player (section 16), re-targets the nearest survival player every 20 ticks, leashes strays beyond 160 blocks, three coloured boss bars. Kills persist; with no player in the End for 3000 ticks the living dragons are removed and respawned next time. Dragon drops are cancelled unless `endfight.keep-dragon-loot` (default false, owner dislikes Ice and Fire loot).
+- Config (server): `endfight.elemental-trial` false, `health-multiplier` 1.0, `toughness-per-player` 2.0, `keep-dragon-loot` false.
 - A world that already killed the dragon (`WorldProgressData.dragonDefeated` or vanilla "previously killed") is marked DONE, so the trial never runs there.
 
 Findings (ran):
@@ -196,3 +196,10 @@ Tests: JUnit `EndermenGoneTest`; GameTests `extraCrystalTowersStandWithACrystalO
 ## 15. Dragons stay where a player can reach them (ran 2026-12-28)
 Ice and Fire dropped dragons under the End island and left them there. `endfight/DragonReturn` sends a falling dragon
 flying again and brings back one that nobody can see under the island. Report: `docs/threads/end-dragons.md`.
+
+## 16. Tougher with more players (owner, 2026-12-29)
+The three elemental dragons are twice as tough for each player after the first: 2 players 2x, 3 players 4x. A player who
+joins late counts from then on, as if there from the start. Each person counts once per attempt; dying or leaving does
+not lower it; a reset trial counts afresh. Spectators and creative players do not count. It is done on the damage the
+dragons take (and on crystal healing), not their maximum health, which the game caps at 1024. The Ender Dragon does not
+scale. Config: `endfight.toughness-per-player` (2.0; 1.0 = off). It replaces `per-player-scale`.
