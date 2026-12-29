@@ -128,8 +128,8 @@ public final class EndFightController {
         BARS.values().forEach(ServerBossEvent::removeAllPlayers);
         BARS.clear();
         MISSING.clear();
-        LOST.clear();
         emperorMissing = 0;
+        resetAttacks(); // an attack still in its telegraph holds the closed world, and would go off in the next one
     }
 
     /** Tests replace the dragons by cheap stand-in entities. */

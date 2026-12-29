@@ -2,7 +2,9 @@ package io.github.neworangecatfish.btcf.nightmare.client;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
@@ -38,7 +40,7 @@ public final class EndDarknessClient {
         e.registerAbove(VanillaGuiOverlay.VIGNETTE.id(), "nightmare_blood_moon_tint", (gui, g, partial, w, h) -> {
             LocalPlayer p = Minecraft.getInstance().player;
             if (p != null && io.github.neworangecatfish.btcf.config.BtcfConfig.bloodmoonColors() && tint(io.github.neworangecatfish.btcf.client.StatusHud.bloodMoonOn(), p.level().dimension() == Level.OVERWORLD)) {
-                g.fill(0, 0, w, h, BLOOD_TINT);
+                cover(g, w, h, BLOOD_TINT);
             }
         });
         e.registerAbove(VanillaGuiOverlay.VIGNETTE.id(), "nightmare_end_dark", (gui, g, partial, w, h) -> {
@@ -47,8 +49,16 @@ public final class EndDarknessClient {
                 return;
             }
             if (dark(io.github.neworangecatfish.btcf.client.StatusHud.nightmareOn(), p.level().dimension() == Level.END, p.hasEffect(MobEffects.NIGHT_VISION))) {
-                g.fill(0, 0, w, h, COVER);
+                cover(g, w, h, COVER);
             }
         });
+    }
+
+    /**
+     * A tint over the world, under the rest of the HUD. It must not write depth: a plain fill did, and then every boss bar
+     * name and every bar after the first was drawn behind it and lost (seen in the End with the trial's three bars).
+     */
+    private static void cover(GuiGraphics g, int w, int h, int color) {
+        g.fill(RenderType.guiOverlay(), 0, 0, w, h, color);
     }
 }

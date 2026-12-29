@@ -97,10 +97,10 @@ def install(work, java):
     return mc, van, forge, classpath
 
 
-def command(java, mc, game, van, forge, classpath):
+def command(java, mc, game, van, forge, classpath, name='Dev'):
     values = {'natives_directory': str(game / 'natives'), 'launcher_name': 'boot-check', 'launcher_version': '1',
               'classpath': os.pathsep.join(classpath), 'library_directory': str(mc / 'libraries'),
-              'classpath_separator': os.pathsep, 'version_name': FORGE_ID, 'auth_player_name': 'Dev',
+              'classpath_separator': os.pathsep, 'version_name': FORGE_ID, 'auth_player_name': name,
               'game_directory': str(game), 'assets_root': str(mc / 'assets'), 'assets_index_name': van['assetIndex']['id'],
               'auth_uuid': '380df991f603344ca090369bad2a924a', 'auth_access_token': '0', 'clientid': '0',
               'auth_xuid': '0', 'user_type': 'legacy', 'version_type': 'release'}

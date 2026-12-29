@@ -33,12 +33,16 @@ import net.minecraftforge.fml.common.Mod;
  * {@code trial bot <on|off>}: once a second the player shoots a real arrow at every boss they have a clear line to, so a
  * boss hidden behind the island is not hit. {@code trial surface <x> <z>}: stands the player on the ground there. While
  * either is on, a player falling into the void is put back on the island.
+ * With more than one player (two clients): {@code bot} and {@code surface} take a player name as an optional last word
+ * (without it the bot shoots for every player in the End, and surface moves the host). {@code trial state} prints the
+ * trial's data, every boss (corpses too), the eggs on the exit portal and each player's health and experience.
  */
 @Mod.EventBusSubscriber(modid = "btcf", bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class TrialShots {
     private static final double BOW_RANGE = 96;
     private static volatile int logEvery;
     private static volatile boolean bot;
+    private static volatile String shooter;
     private static int ticks;
 
     private TrialShots() {}
@@ -48,9 +52,14 @@ public final class TrialShots {
         MinecraftServer server = mc.getSingleplayerServer();
         switch (a[0]) {
             case "log" -> logEvery = (int) (Double.parseDouble(a[1]) * 20);
-            case "bot" -> bot = a[1].equals("on");
+            case "bot" -> {
+                bot = a[1].equals("on");
+                shooter = a.length > 2 ? a[2] : null;
+            }
+            case "state" -> server.execute(() -> state(server));
             case "surface" -> server.execute(() -> {
-                ServerPlayer p = server.getPlayerList().getPlayers().get(0);
+                ServerPlayer p = a.length > 3 ? server.getPlayerList().getPlayerByName(a[3])
+                        : server.getPlayerList().getPlayers().get(0);
                 ServerLevel level = p.serverLevel();
                 int x = Integer.parseInt(a[1]);
                 int z = Integer.parseInt(a[2]);
@@ -75,25 +84,68 @@ public final class TrialShots {
         if (end == null || server.getPlayerList().getPlayers().isEmpty()) {
             return;
         }
-        ServerPlayer player = server.getPlayerList().getPlayers().get(0);
-        if (player.level() != end || !player.isAlive()) {
-            return;
-        }
-        // Resistance does not stop the void: a player knocked off is put back on the island before it kills.
-        if (player.getY() < 20) {
-            int y = end.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, 0, 6);
-            player.teleportTo(end, 0.5, y, 6.5, player.getYRot(), player.getXRot());
-            player.fallDistance = 0;
-            System.out.println("TRIAL player fell, back to the island");
-        }
         List<Entity> bosses = bosses(end);
-        if (bot && ticks % 20 == 0) {
-            for (Entity boss : bosses) {
-                shoot(end, player, boss);
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            if (player.level() != end || !player.isAlive()) {
+                continue;
+            }
+            // Resistance does not stop the void: a player knocked off is put back on the island before it kills.
+            if (player.getY() < 20) {
+                int y = end.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, 0, 6);
+                player.teleportTo(end, 0.5, y, 6.5, player.getYRot(), player.getXRot());
+                player.fallDistance = 0;
+                System.out.println("TRIAL player fell, back to the island " + player.getScoreboardName());
+            }
+            if (bot && ticks % 20 == 0 && (shooter == null || shooter.equals(player.getScoreboardName()))) {
+                for (Entity boss : bosses) {
+                    shoot(end, player, boss);
+                }
+            }
+            if (logEvery > 0 && ticks % logEvery == 0) {
+                log(end, player, bosses);
             }
         }
-        if (logEvery > 0 && ticks % logEvery == 0) {
-            log(end, player, bosses);
+    }
+
+    private static void state(MinecraftServer server) {
+        ServerLevel end = server.getLevel(Level.END);
+        EndFightData data = EndFightData.get(server);
+        var machine = data.machine();
+        System.out.println("TRIAL state phase=" + machine.phase() + " killed=" + machine.killedMask() + " empty=" + machine.emptyTicks()
+                + " tracked=" + data.dragons() + " pending=" + io.github.neworangecatfish.btcf.endfight.ElementalAttacks.pendingCount()
+                + " bars=" + EndFightController.barCount() + " defeated=" + io.github.neworangecatfish.btcf.spawn.WorldProgressData.get(server).dragonDefeated);
+        for (Entity e : end.getAllEntities()) {
+            var element = EndFightController.elementOf(e);
+            if (element != null || e instanceof EnderDragon) {
+                System.out.println(String.format(Locale.ROOT, "TRIAL state boss %s %.0f %.0f %.0f hp=%.0f alive=%b uuid=%s",
+                        element == null ? "ENDER" : element.name(), e.getX(), e.getY(), e.getZ(),
+                        e instanceof LivingEntity l ? l.getHealth() : 0, e.isAlive(), e.getUUID()));
+            }
+        }
+        StringBuilder eggs = new StringBuilder();
+        for (int y = 40; y < 100; y++) {
+            for (int x = -3; x <= 3; x++) {
+                for (int z = -3; z <= 3; z++) {
+                    BlockPos q = new BlockPos(x, y, z);
+                    if (end.hasChunkAt(q) && end.getBlockState(q).is(net.minecraft.world.level.block.Blocks.DRAGON_EGG)) {
+                        eggs.append(' ').append(q.toShortString());
+                    }
+                }
+            }
+        }
+        System.out.println("TRIAL state eggs:" + eggs);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            StringBuilder won = new StringBuilder();
+            for (var adv : server.getAdvancements().getAllAdvancements()) {
+                String id = adv.getId().toString();
+                if (id.startsWith("btcf") && adv.getDisplay() != null && p.getAdvancements().getOrStartProgress(adv).isDone()
+                        && (id.contains("end") || id.contains("dragon"))) {
+                    won.append(' ').append(id);
+                }
+            }
+            System.out.println("TRIAL state player " + p.getScoreboardName() + " " + p.level().dimension().location() + " "
+                    + p.blockPosition().toShortString() + " hp=" + p.getHealth() + " xp=" + p.totalExperience + " lvl=" + p.experienceLevel
+                    + " alive=" + p.isAlive() + " won:" + won);
         }
     }
 
@@ -142,9 +194,9 @@ public final class TrialShots {
 
     private static void log(ServerLevel end, ServerPlayer player, List<Entity> bosses) {
         var machine = EndFightData.get(end.getServer()).machine();
-        System.out.println(String.format(Locale.ROOT, "TRIAL t=%d phase=%s killed=%d tracked=%d player %.0f %.0f %.0f hp=%.0f bosses=%d",
+        System.out.println(String.format(Locale.ROOT, "TRIAL t=%d phase=%s killed=%d tracked=%d player %s %.0f %.0f %.0f hp=%.0f bosses=%d",
                 end.getGameTime(), machine.phase(), machine.killedMask(), EndFightData.get(end.getServer()).dragons().size(),
-                player.getX(), player.getY(), player.getZ(), player.getHealth(), bosses.size()));
+                player.getScoreboardName(), player.getX(), player.getY(), player.getZ(), player.getHealth(), bosses.size()));
         for (Entity boss : bosses) {
             var element = EndFightController.elementOf(boss);
             CompoundTag tag = boss.saveWithoutId(new CompoundTag());
