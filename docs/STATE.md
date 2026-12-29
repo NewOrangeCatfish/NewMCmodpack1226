@@ -1,6 +1,6 @@
 # STATE
 
-Current state only. Last updated 2026-12-28 (after PR 49 of this repo). History lives in `docs/STATE_LOG.md`. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
+Current state only. Last updated 2026-12-29 (after PR 53 of this repo). History lives in `docs/STATE_LOG.md`. Tags: (ran) tested, (read) read from a file, (inferred) reasoning, (unknown) not checked.
 
 ## What this is
 
@@ -25,10 +25,11 @@ The repository also holds **OAT** (Optimizing All Things, `oat/`), a separate op
 
 ## Where the code stands (ran unless noted)
 
-- Tests on `dev`: `./gradlew build` 645 JUnit, `tools/run_gametests.sh` 1319 GameTests, the `--check` tools, all green. OAT has its own: `oat/tools/test.sh` (37 JUnit, 19 GameTests).
+- Tests on `dev`: `./gradlew build` 645 JUnit, `tools/run_gametests.sh` 1323 GameTests, the `--check` tools, all green (CI on `441582c9`, the merge of PR 53). OAT has its own: `oat/tools/test.sh` (37 JUnit, 19 GameTests).
+- `./gradlew build` also checks the release jar (`verifyJarLinks`, `tools/check_jar_links.py`): the jar renamer can rename one of our own methods and leave a caller behind, which only the real jar shows.
 - CI (`.github/workflows/build.yml`) runs on `dev`, `main`, `claude/**` and pull requests: `--check` tools, btcf build and GameTests, OAT build and tests, then starts a real client with both built jars up to the title screen.
 - Real mods: `REAL_MODS=all` (or `create`, `tinkers`, `mekanism`, `iaf`) loads Create 6.0.8, Mekanism (with Generators), Tinkers' Construct and Ice and Fire CE 1.2.7 next to our mod in the headless server (`docs/threads/real-mods.md`). `WITH_OAT=1` adds OAT. CI runs without the other mods.
-- A production-style client (built jar, Forge 47.4.29, Linux virtual screen) reached a new world alone and with all four mods plus JEI (`docs/threads/client-look.md`, at dev `d02b52fe`).
+- A production-style client (built jar, Forge 47.4.29, Linux virtual screen) reached a new world alone and with all four mods plus JEI (`docs/threads/client-look.md`, at dev `d02b52fe`; again with the recipes and the End trial on 2026-12-28, `jei-check.md`, `end-dragons.md`; `tools/client_shots/prod.py`).
 - Two real clients in one world (one opens to LAN, one joins) work, alone and with OAT and the four mods (`docs/threads/multiplayer.md`, `bug-hunt-7.md`; `tools/client_shots/multiplayer.sh`). A dedicated server, real network lag and three or more players are untested.
 - Obtainability: `tools/check_obtainable.py` walks from an empty inventory and fails a full test run when a stage or an item loses its source (`docs/threads/obtainable.md`).
 - Feature audit (`python3 -I tools/audit_features.py --check`): 2447 rows: 1977 done, 0 needs-playtest, 408 ported-differently, 62 skip, 0 wip, 0 missing. See `docs/GAPS.md`. With Nightmare's table: 2577 rows, 2105 done, 1 needs-playtest, 408 ported-differently, 63 skip, 0 wip, 0 missing. A `done` row for a look can rest on a screenshot from the cloud client, which says nothing about sound, feel or frame rate. `docs/PLAYTEST_CHECKS.md` lists what a person still has to check: nm116, four feel checks on `done` rows, sound and movement, and the real-PC list.
@@ -37,7 +38,7 @@ The repository also holds **OAT** (Optimizing All Things, `oat/`), a separate op
 - Advancements: 150 BTW achievements in 5 tabs, 116 Nightmare advancements (`btcf_nightmare`, 7 of them the Underworld's), tech tree tab entries.
 - Not played by a person since the owner's test of 2026-12-20. Feel, sounds, the Windows installer and frame rate are unchecked (unknown). Looks and two-player play were checked only on the cloud machine.
 
-## New since 2026-12-25 (PRs 1 to 49, all on `dev`, in no playtest zip)
+## New since 2026-12-25 (PRs 1 to 53, all on `dev`, in no playtest zip)
 
 - **Mob limit (PR 26).** Nightmare: 100 hostile mobs, 130 while a Blood Moon or a solar eclipse is on. It no longer rises by world stage. Without Nightmare: 90. Monsters now really can stand on glass, leaves and slabs and in bright places during those two events.
 - **Freezes and crashes** (`docs/threads/lag-freezes.md`): the silverfish split no longer multiplies without end (it crashed the server); diamond and emerald piles no longer freeze the game (temples are searched to about 2,000 blocks); random respawn chunks are made in the background.
@@ -56,6 +57,9 @@ The repository also holds **OAT** (Optimizing All Things, `oat/`), a separate op
 - **Eclipse mob skins** (PR 40): made at run time by recolouring the game's own textures, so no Mojang art is stored. Zombie villagers keep their normal skin. The fat player model was seen in the client.
 - **Bug hunt 7** (PR 41, `docs/threads/bug-hunt-7.md`): a squid or view lock left over after a respawn, the eclipse sky carried into the next world, the squid tentacle's skin, the campfire again.
 - **Second long stress test** (PR 42, `docs/threads/soak-2.md`): 15 in-game days with all mods and OAT, no crash, leak or fault of ours. One player: 10 to 14 ms a tick on the surface, 21 to 22 in the dragon fight and in the Nether. Five or six stand-ins spread out: up to 51 ms on average (a tick has 50). No game code changed.
+- **Recipes in JEI and the crafting table** (PR 51, `docs/threads/jei-check.md`): in the real client with all four mods, every crafting recipe JEI lists was laid out as drawn; only 11 of Tinkers' display-only entries differ. The new Nightmare recipes show, and the librarian's Eye of Ender trade screen was looked at. Fixed: oak gate, trapdoor and boat pictures that cycled through other woods; BTW's and vanilla's deepslate stairs on one grid (vanilla's two are off, and the clash test compares counts now); wool blocks all shown white; wool pieces and clothes drawn grey; switched-off difficulty recipes shown.
+- **End trial start crash** (PR 52): every release jar built since 2026-12-25 crashes (`NoSuchMethodError: DriedCrystal.is`) when the End trial begins, and when an End crystal is hit under emperor rules. That includes playtest zip `9adc1278` and `main` (checked: the zip's jar has the broken call). Fixed on `dev`; `verifyJarLinks` now fails the build on this kind of break.
+- **End trial dragons** (PR 53, `docs/threads/end-dragons.md`): Ice and Fire dropped them over the void under the island, where they stayed and the fight could not be finished. A falling dragon now flies again, and one nobody can see under the island is brought back (heights and the 6 s wait are our own, inferred). The real client has played the trial through to the Ender Dragon's death with a script and protective effects; no person has.
 - **OAT**, below.
 
 ## OAT: our optimization mod
@@ -116,6 +120,7 @@ Not tested: a real PC, frame rate, a dedicated server (needs the EULA), more tha
 ## Open
 
 **Before the next playtest zip**
+- Zip `9adc1278`, the newest one built, crashes when the End trial begins (PR 52). Do not use it for the dragon fight.
 - `tools/modpack/build_modpack_zip.sh` now puts OAT in the pack next to btcf, and the installer replaces both on an update. (ran) The script, the installer under PowerShell 7 on Linux (Forge's own install step skipped) and a client start to the title screen with the installed mods; no zip was handed out. Not run on Windows.
 - The real-PC checks in `docs/PLAYTEST_CHECKS.md`, including the F3 screenshot, wait until the owner is at the PC.
 
@@ -126,7 +131,8 @@ Not tested: a real PC, frame rate, a dedicated server (needs the EULA), more tha
 - First picks nobody has played: stress impacts, dragon blade stats, trial dragon XP, and when a mob counts as far in `mobs.farthink` (`docs/threads/oat-mobs.md`).
 - Underworld titanium and tungsten gear and the honey ball (the source cannot make them either); the gaps in `docs/threads/obtainable.md`.
 - Not ported because the mod has no such block: custom wicker basket (so BTW's basket and bark box recipes stay), blood saw, crude obsidian, the server-only sign recipe.
-- Nobody has looked at the hunger bar twitch or the changed trade screens in a client, and the new recipes have not been made by hand or seen in JEI or the recipe book (a separate check was running when this was written; its result goes in its own `docs/threads` file). The donkey egg has not been done in a client.
+- Nobody has looked at the hunger bar twitch or, apart from the Eye of Ender one, the changed trade screens in a client. The vanilla recipe book was not looked at. On a joined server JEI assumes the default difficulty (the server does not send its own).
+- The End trial is unplayed by a person and untested in multiplayer, so how hard it is is unknown.
 - BTW's rope coil block is not in the mod. With Tinkers, its own vanilla daylight detector recipe is a second way to get one (no grid is shared).
 - Optimization ideas looked at and not built: a path-finding cache (not worth it in an open scene; walled bases and farms unmeasured) and saving chunks off the server thread (21% of server samples while flying, risky for saves). The rest showed too little (`docs/threads/oat-combined.md`).
 - Respawn waits not covered: a bed or anchor respawn is not held, and a second player who joins beside the first with `initialSpawnIsHardcore` on (off by default) is not waited for. Untested: a slower or real PC, a dedicated server, three or more players.
