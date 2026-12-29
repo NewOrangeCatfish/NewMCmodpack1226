@@ -1,11 +1,13 @@
 package io.github.neworangecatfish.btcf.gametest;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.core.endfight.Attack;
 import io.github.neworangecatfish.btcf.core.endfight.Element;
 import io.github.neworangecatfish.btcf.core.endfight.EndFightMachine;
 import io.github.neworangecatfish.btcf.core.endfight.EndFightPhase;
 import io.github.neworangecatfish.btcf.core.endfight.TrialRewards;
 import io.github.neworangecatfish.btcf.endfight.DragonReturn;
+import io.github.neworangecatfish.btcf.endfight.ElementalAttacks;
 import io.github.neworangecatfish.btcf.endfight.EndFightController;
 import io.github.neworangecatfish.btcf.endfight.EndFightData;
 import io.github.neworangecatfish.btcf.endfight.EndFightGate;
@@ -333,6 +335,19 @@ public class EndFightGameTests {
             leave(end, before);
         }
         }).thenSucceed();
+    }
+
+    /** An attack announced just before the world is closed must not go off in the world opened next. */
+    @GameTest(template = "empty", batch = "endfight20")
+    public static void closingTheWorldDropsAttacksStillBeingAnnounced(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        LivingEntity mark = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.PIG, new BlockPos(1, 2, 1));
+        ElementalAttacks.clear();
+        ElementalAttacks.begin(level, Attack.SCORCHED_RING, List.of(mark), mark, List.of(mark));
+        helper.assertTrue(ElementalAttacks.pendingCount() == 1, "the attack is announced");
+        EndFightController.onServerStopped(new net.minecraftforge.event.server.ServerStoppedEvent(level.getServer()));
+        helper.assertTrue(ElementalAttacks.pendingCount() == 0, "the closed world's attack is dropped");
+        helper.succeed();
     }
 
     @GameTest(template = "empty", batch = "endfight2")

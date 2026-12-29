@@ -43,7 +43,7 @@ import net.minecraftforge.fml.common.Mod;
  * folder to the source set. It reads one command per line from the file in the BTCF_SHOTS environment variable (appended
  * while the game runs), runs them in order and prints "SHOTS done <line>" to the log.
  * Commands: title | world <name> <flat|normal> <seed> | cmd <command without slash> | wait <ticks> | shot <name> | tentacle <tick> |
- * inventory | advancements | pause | close | hud <on|off> | food <points> <saturation> | hold <mapping> <on|off> | pos <label> | bodyturn <degrees>|off | fov <30-110> | look <yaw> <pitch> | slot <0-8> | use | openat <x> <y> <z> [face] | useitem | camera <CameraType> | key <mapping> | netherreached | leave | worlds | open <world> | quit
+ * bars (the boss bars this client holds) | inventory | advancements | pause | close | hud <on|off> | food <points> <saturation> | hold <mapping> <on|off> | pos <label> | bodyturn <degrees>|off | fov <30-110> | look <yaw> <pitch> | slot <0-8> | use | openat <x> <y> <z> [face] | useitem | camera <CameraType> | key <mapping> | netherreached | leave | worlds | open <world> | quit
  * sounds <on|off> (logs every sound the client is told to play) | lookent <type> | useent <type> | hitent <type> | turn <dx> <dy> (turns the player and logs it) | mouse <dx> <dy> (the same through the mouse handler, so mouse mixins act) | track <type> <ticks> (logs the drawn position each tick) | ents <type> (logs position and size) | screen (logs the open screen and its container slots) | clickslot <slot> [button] [pickup|quick_move] (clicks a slot of the open container) | trial <log|bot|surface> ... (the End fight, see TrialShots)
  */
 @Mod.EventBusSubscriber(modid = "btcf", bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
@@ -171,6 +171,24 @@ public final class ClientShots {
             }
             case "cmd" -> mc.player.connection.sendCommand(arg);
             case "wait" -> wait = Integer.parseInt(arg);
+            case "bars" -> {
+                try {
+                    var overlay = mc.gui.getBossOverlay();
+                    StringBuilder b = new StringBuilder();
+                    for (var f : net.minecraft.client.gui.components.BossHealthOverlay.class.getDeclaredFields()) {
+                        if (java.util.Map.class.isAssignableFrom(f.getType())) {
+                            f.setAccessible(true);
+                            for (Object v : ((java.util.Map<?, ?>) f.get(overlay)).values()) {
+                                var ev = (net.minecraft.client.gui.components.LerpingBossEvent) v;
+                                b.append(" [").append(ev.getName().getString()).append(' ').append(ev.getColor()).append(' ').append(ev.getProgress()).append(']');
+                            }
+                        }
+                    }
+                    System.out.println("SHOTS bars:" + b);
+                } catch (ReflectiveOperationException ex) {
+                    System.out.println("SHOTS bars " + ex);
+                }
+            }
             case "shot" -> Screenshot.grab(mc.gameDirectory, arg + ".png", mc.getMainRenderTarget(), c -> {});
             case "inventory" -> mc.setScreen(new InventoryScreen(mc.player));
             case "advancements" -> mc.setScreen(new AdvancementsScreen(mc.player.connection.getAdvancements()));

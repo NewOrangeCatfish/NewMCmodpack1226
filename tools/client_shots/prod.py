@@ -5,7 +5,8 @@ The dev client (run.sh) cannot load JEI, and the other mods only renamed. This o
 Build a jar that holds the driver first; NEVER ship that jar:
     ./gradlew -I tools/client_shots/shots.gradle assemble
     python3 -I tools/client_shots/prod.py --extra-mods DIR        (runs until a "quit" command)
-Then append commands to WORK/shots.cmds (see ClientShots.java and JeiShots.java). The log is WORK/game.log, pictures are
+Then append commands to WORK/shots.cmds (see ClientShots.java and JeiShots.java).
+Two players: start a second one with --work OTHER --name Guest, `lan 25599` on the first and `join 25599` on the second. The log is WORK/game.log, pictures are
 in WORK/game/screenshots/. The game folder is kept between runs; --fresh empties it. Nightmare Mode is on for new worlds.
 No Minecraft account, no EULA.
 """
@@ -20,6 +21,7 @@ def main():
     ap.add_argument('--extra-mods', help='folder of other mod jars to load too')
     ap.add_argument('--work', default='build/client-prod')
     ap.add_argument('--fresh', action='store_true')
+    ap.add_argument('--name', default='Dev', help='the offline player name; a second client (its own --work) joins a `lan` host')
     ap.add_argument('--trial', action='store_true', help="the End fight trial on for new worlds, as the installer's Ice and Fire choice does")
     a = ap.parse_args()
     jars = [j for j in glob.glob('build/libs/btcf-*.jar') if not j.endswith('-unobfuscated.jar')]
@@ -48,7 +50,7 @@ def main():
     cmds = work / 'shots.cmds'
     cmds.write_text('')
     env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE='1', BTCF_SHOTS=str(cmds))
-    cmd = boot_check.command(java, mc, game, van, forge, classpath)
+    cmd = boot_check.command(java, mc, game, van, forge, classpath, a.name)
     cmd[1] = '-Xmx5G'
     if not env.get('DISPLAY'):
         cmd = ['xvfb-run', '-a', '-s', '-screen 0 854x480x24'] + cmd
