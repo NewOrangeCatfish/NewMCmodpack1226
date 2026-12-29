@@ -578,4 +578,6 @@ Details in `docs/threads/playtest-fixes.md`. Fixed from the owner's first playte
 - PR 44: the respawn wait now works in a real game (`respawn-client.md`). PR 45: donkey egg (`donkey-egg.md`). PR 46: the five Nightmare gate changes (`port-last-features.md`). PR 47: respawn beside another player waits too (`untested-checks.md`). PR 48: only one respawn place is made at death; bug hunt 8 (`bug-hunt-8.md`). PR 49: one result per crafting grid (`recipe-clashes.md`).
 - Docs pass over PR 44 to 49, with two wording fixes for Nightmare worlds: the guide book's librarian line and the "Eyes of Ender" achievement text (PR 50).
 - PR 51: JEI now agrees with the crafting table; deepslate stairs clash and grey wool fixed. PR 52: the release jar crashed when the End trial began; `tools/check_jar_links.py` added to the build. Both: `jei-check.md`. PR 53: End trial dragons no longer get stuck under the island (`end-dragons.md`).
-- Docs pass over PR 50 to 53.
+- Docs pass over PR 50 to 53 (PR 54).
+- PR 55: the End trial played with two real clients; all boss bars show in the dark End; queued dragon attacks end with the world (`bug-hunt-9.md`).
+- Docs pass over PR 55.
