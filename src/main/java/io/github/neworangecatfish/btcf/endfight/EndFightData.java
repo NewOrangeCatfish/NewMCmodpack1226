@@ -4,9 +4,14 @@ import io.github.neworangecatfish.btcf.core.endfight.Element;
 import io.github.neworangecatfish.btcf.core.endfight.EndFightMachine;
 import io.github.neworangecatfish.btcf.core.endfight.EndFightPhase;
 import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
 
@@ -22,13 +27,33 @@ public class EndFightData extends SavedData {
     private int towersPlaced;
     /** Element bits whose XP was paid. A reset of the trial does not clear it, so no dragon pays twice. */
     private int xpPaid;
+    /** Everyone who has joined this attempt at the trial: the dragons' toughness goes by how many. */
+    private final Set<UUID> fighters = new HashSet<>();
 
     public EndFightMachine machine() {
         return machine;
     }
 
+    /** A new machine is a new attempt: nobody has joined it yet. */
     public void setMachine(EndFightMachine m) {
         machine = m;
+        fighters.clear();
+        setDirty();
+    }
+
+    public int fighterCount() {
+        return fighters.size();
+    }
+
+    /** Counts a player in, once however often they die and come back. */
+    public void join(UUID player) {
+        if (fighters.add(player)) {
+            setDirty();
+        }
+    }
+
+    public void clearFighters() {
+        fighters.clear();
         setDirty();
     }
 
@@ -81,6 +106,9 @@ public class EndFightData extends SavedData {
         d.checkedLegacy = t.getBoolean("CheckedLegacy");
         d.towersPlaced = t.getInt("TowersPlaced");
         d.xpPaid = t.getInt("XpPaid");
+        for (Tag id : t.getList("Fighters", Tag.TAG_INT_ARRAY)) {
+            d.fighters.add(NbtUtils.loadUUID(id));
+        }
         CompoundTag ids = t.getCompound("Dragons");
         for (Element e : Element.values()) {
             if (ids.hasUUID(e.name())) {
@@ -99,6 +127,9 @@ public class EndFightData extends SavedData {
         t.putBoolean("CheckedLegacy", checkedLegacy);
         t.putInt("TowersPlaced", towersPlaced);
         t.putInt("XpPaid", xpPaid);
+        ListTag joined = new ListTag();
+        fighters.forEach(id -> joined.add(NbtUtils.createUUID(id)));
+        t.put("Fighters", joined);
         CompoundTag ids = new CompoundTag();
         dragons.forEach((e, id) -> ids.putUUID(e.name(), id));
         t.put("Dragons", ids);
