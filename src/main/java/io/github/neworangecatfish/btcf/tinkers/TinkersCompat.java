@@ -24,4 +24,12 @@ public final class TinkersCompat {
             TinkersRegistry.register(bus);
         }
     }
+
+    /** TEST BRANCH ONLY: btcf cancelled the break and did its own thing; still give the tool its after-break traits. */
+    public static void afterCancelledBreak(net.minecraft.server.level.ServerLevel level, net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.item.ItemStack stack, net.minecraft.world.level.block.state.BlockState state, net.minecraft.core.BlockPos pos) {
+        if (loaded() && player instanceof net.minecraft.server.level.ServerPlayer sp && stack.getTag() != null && stack.getTag().contains("tic_stats")) {
+            TinkersAfterBreak.run(level, sp, stack, state, pos);
+        }
+    }
 }

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "btcf:ladder_tin_ingot",
+    "btcf:ladder_bronze_ingot",
+    "btcf:ladder_deep_iron_ingot",
+    "btcf:ladder_manganese_ingot",
+    "btcf:ladder_mithril_ingot",
+    "btcf:ladder_adamantium_ingot"
+  ]
+}

@@ -55,6 +55,7 @@ public final class BtcfRegistries {
         LOOT_CONDITIONS.register(bus);
         io.github.neworangecatfish.btcf.worldgen_gate.Registration.register(bus);
         bus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
+            io.github.neworangecatfish.btcf.laddertest.LadderTest.registerSorting(); // TEST BRANCH ONLY
             BtcfTiers.registerSorting();
             LOGGER.info("{} blocks got BTW fire chances", BtcfFlammability.apply());
         }));

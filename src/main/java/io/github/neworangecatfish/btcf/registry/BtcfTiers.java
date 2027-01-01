@@ -23,7 +23,7 @@ public final class BtcfTiers {
     public static void registerSorting() {
         if (!TierSortingRegistry.isTierSorted(SOULFORGED_STEEL)) {
             TierSortingRegistry.registerTier(SOULFORGED_STEEL, new ResourceLocation(BtcfInfo.MOD_ID, "soulforged_steel"),
-                    List.of(Tiers.DIAMOND), List.of());
+                    List.of(new ResourceLocation(BtcfInfo.MOD_ID, "ladder_adamantium")), List.of()); // TEST BRANCH ONLY: top of the ladder
         }
     }
 }

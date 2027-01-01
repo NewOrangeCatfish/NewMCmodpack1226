@@ -75,6 +75,8 @@ public final class OreConversion {
         ItemStack tool = player.getMainHandItem();
         int lvl = toolLevel(tool);
         if (lvl < requiredLevel(ore) || EnchantmentHelper.getTagEnchantmentLevel(Enchantments.SILK_TOUCH, tool) > 0) return;
+        // TEST BRANCH ONLY: the ladder gates by mining tier tags, not by the 0 to 3 number
+        if (!(tool.getItem() instanceof ChiselItem) && !e.getState().canHarvestBlock(level, e.getPos(), player)) return;
         e.setCanceled(true);
         BlockPos pos = e.getPos();
         List<ItemStack> drops = tool.getItem() instanceof ChiselItem && dropsPiles(level)
@@ -84,6 +86,7 @@ public final class OreConversion {
         eject(level, pos, player, drops);
         level.playSound(null, pos, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.4F, 1.6F + level.random.nextFloat() * 0.3F);
         tool.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(net.minecraft.world.InteractionHand.MAIN_HAND));
+        io.github.neworangecatfish.btcf.tinkers.TinkersCompat.afterCancelledBreak(level, player, tool, e.getState(), pos);
     }
 
     private static boolean dropsPiles(ServerLevel level) {

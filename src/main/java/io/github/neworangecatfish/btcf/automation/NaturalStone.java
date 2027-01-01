@@ -90,7 +90,7 @@ public final class NaturalStone {
         BlockPos pos = e.getPos();
         Direction side = facing(pos, player);
         if (state.getBlock() instanceof RoughStoneBlock rough) {
-            if (toolLevel < efficientLevel(rough.strata()) || rough.strata() == 0 && !chisel && toolLevel < 2) return;
+            if (!reaches(tool, toolLevel, rough.strata()) || rough.strata() == 0 && !chisel && toolLevel < 2) return;
             if (state.getValue(RoughStoneBlock.DAMAGE) >= 15) {
                 eject(level, pos, side, new ItemStack(BtcfItems.get("gravel_pile")));
                 return; // the block is used up: the break goes on and gives its own last pile
@@ -98,10 +98,11 @@ public final class NaturalStone {
             e.setCanceled(true);
             rough.chip(level, pos, state, side, toolLevel);
             worked(level, pos, player, tool);
+            io.github.neworangecatfish.btcf.tinkers.TinkersCompat.afterCancelledBreak(level, player, tool, state, pos);
             return;
         }
         int strata = strataOf(state);
-        if (strata < 0 || toolLevel < efficientLevel(strata)) return;
+        if (strata < 0 || !reaches(tool, toolLevel, strata)) return;
         e.setCanceled(true);
         WorldRules.startle(player, pos);
         ItemStack gravel = new ItemStack(BtcfItems.get("gravel_pile"));
@@ -127,6 +128,15 @@ public final class NaturalStone {
             eject(level, pos, side, gravel);
         }
         worked(level, pos, player, tool);
+        io.github.neworangecatfish.btcf.tinkers.TinkersCompat.afterCancelledBreak(level, player, tool, state, pos);
+    }
+
+    /** TEST BRANCH ONLY: a pickaxe reaches a layer by its mining tier (deepslate = bronze, deep strata = deep iron). */
+    static boolean reaches(ItemStack tool, int toolLevel, int strata) {
+        if (tool.getItem() instanceof ChiselItem) return toolLevel >= efficientLevel(strata);
+        if (strata == 0) return true;
+        Block layer = strata == 1 ? Blocks.DEEPSLATE : ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "deep_strata_stone"));
+        return tool.isCorrectToolForDrops(layer.defaultBlockState());
     }
 
     private static void worked(ServerLevel level, BlockPos pos, Player player, ItemStack tool) {
