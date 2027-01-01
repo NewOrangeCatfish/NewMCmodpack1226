@@ -1,0 +1,24 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "tconstruct:alloy",
+  "inputs": [
+    {
+      "amount": 10,
+      "tag": "forge:molten_cobalt"
+    },
+    {
+      "amount": 10,
+      "tag": "forge:molten_platinum"
+    }
+  ],
+  "result": {
+    "amount": 20,
+    "tag": "forge:molten_manyullyn"
+  },
+  "temperature": 1000
+}

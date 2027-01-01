@@ -1,0 +1,24 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "tconstruct:alloy",
+  "inputs": [
+    {
+      "amount": 10,
+      "tag": "forge:molten_tungsten"
+    },
+    {
+      "amount": 10,
+      "tag": "forge:molten_chromium"
+    }
+  ],
+  "result": {
+    "amount": 20,
+    "tag": "forge:molten_steel"
+  },
+  "temperature": 800
+}

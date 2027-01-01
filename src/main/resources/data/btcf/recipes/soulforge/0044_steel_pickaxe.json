@@ -1,25 +1,29 @@
 {
- "type": "btcf:soulforge",
- "order": 44,
- "shaped": true,
- "pattern": [
-  "###",
-  " X ",
-  " X ",
-  " X "
- ],
- "key": {
-  "#": {
-   "item": "btcf:soulforged_steel_ingot"
+  "type": "btcf:soulforge",
+  "order": 44,
+  "shaped": true,
+  "pattern": [
+    "###",
+    " XA",
+    " X ",
+    " X "
+  ],
+  "key": {
+    "#": {
+      "item": "btcf:soulforged_steel_ingot"
+    },
+    "X": {
+      "tag": "btcf:tool_handles/high_quality"
+    },
+    "A": {
+      "item": "tconstruct:pick_head",
+      "nbt": "{Material:\"btcf:adamantium\"}"
+    }
   },
-  "X": {
-   "tag": "btcf:tool_handles/high_quality"
+  "result": {
+    "item": "btcf:steel_pickaxe"
+  },
+  "btcf": {
+    "source": "SoulforgeRecipeList.addRecipes"
   }
- },
- "result": {
-  "item": "btcf:steel_pickaxe"
- },
- "btcf": {
-  "source": "SoulforgeRecipeList.addRecipes"
- }
 }

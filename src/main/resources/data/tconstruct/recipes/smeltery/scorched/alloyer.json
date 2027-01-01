@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "tconstruct:seared_brick"
+    },
+    "G": {
+      "item": "tconstruct:seared_bricks"
+    }
+  },
+  "pattern": [
+    "B B",
+    "BGB",
+    "BBB"
+  ],
+  "result": {
+    "item": "tconstruct:scorched_alloyer"
+  }
+}

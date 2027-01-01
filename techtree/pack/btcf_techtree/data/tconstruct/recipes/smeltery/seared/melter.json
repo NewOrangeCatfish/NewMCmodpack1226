@@ -1,29 +1,25 @@
 {
- "conditions": [
-  {
-   "type": "forge:mod_loaded",
-   "modid": "tconstruct"
-  }
- ],
- "type": "minecraft:crafting_shaped",
- "category": "misc",
- "key": {
-  "B": {
-   "item": "tconstruct:seared_brick"
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "tconstruct:seared_brick"
+    },
+    "G": {
+      "item": "tconstruct:seared_bricks"
+    }
   },
-  "G": {
-   "item": "tconstruct:seared_bricks"
-  },
-  "I": {
-   "tag": "forge:ingots/iron"
+  "pattern": [
+    "BGB",
+    "BBB"
+  ],
+  "result": {
+    "item": "tconstruct:seared_melter"
   }
- },
- "pattern": [
-  "BGB",
-  "BIB"
- ],
- "result": {
-  "item": "tconstruct:seared_melter"
- },
- "show_notification": true
 }

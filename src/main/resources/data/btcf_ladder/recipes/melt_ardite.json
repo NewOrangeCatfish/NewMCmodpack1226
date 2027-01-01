@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "forge:raw_materials/ardite"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "forge:molten_platinum"
+  },
+  "temperature": 1000,
+  "time": 90
+}

@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "tconstruct:ore_melting",
+  "ingredient": {
+    "tag": "forge:ores/netherite_scrap"
+  },
+  "result": {
+    "amount": 90,
+    "fluid": "tconstruct:molten_debris"
+  },
+  "temperature": 1000,
+  "time": 143,
+  "rate": "metal"
+}
