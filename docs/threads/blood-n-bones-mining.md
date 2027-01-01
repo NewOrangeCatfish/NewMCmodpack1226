@@ -1,0 +1,107 @@
+# Blood N Bones pickaxe levels, and how to bring them into BTCF
+
+Research and plan only. Nothing in the game changed. The plan changes tech tree gates, so it waits for the owner's OK.
+
+Tags: (ran) measured, (read) read from a file, (inferred) reasoning, (unknown) not checked.
+
+## What was read
+
+- The pack: CurseForge "Blood N Bones" (now titled "Blood N Bones Classic"), version 1.1.5, Minecraft 1.6.4, file `BloodNBones-1.1.5-1.6.4.zip`, file id 2235105. (read)
+- The mining rules come from the mod `tictweaks-1.6.4-1.0.3` inside the pack (a fork of Iguana Tweaks for Tinkers' Construct) and its configs in `config/TiC Tweaks/`. (read)
+- `config/IguanaTweaksTConstruct.cfg` is also in the zip, but no mod in the 1.1.5 file list reads it. It is a leftover. (inferred)
+- Nothing from the pack is committed here. Only names and numbers.
+
+## How Blood N Bones does it
+
+1. **A new pickaxe starts one rung low.** A head from copper or better mines only what the rung below mines. Flint and stone are not affected. (read: code shifts every block level above 1 up by one)
+2. **You earn the rung with a boost. One boost per pickaxe.** Either way works:
+   - Use the pickaxe enough (`levelingPickaxeBoost`, 50 percent setting). By the mod's formula a copper pickaxe needs about 200 points and an iron one about 365. One block being one point is (inferred).
+   - Put a mob head on it. Each head only works up to a certain rung.
+3. **Heads are rare.** 1 percent base drop chance, plus 3 percent per Beheading level. (read: config)
+4. **Diamonds do not raise the rung** (`diamondPickaxeBoost=false`). (read)
+5. **No vanilla pickaxes** (`allowAllTools=false`). (read)
+
+### The ladder
+
+| Pickaxe head | New, it mines | Boosted, it mines |
+| --- | --- | --- |
+| Flint | coal, copper, aluminium | no boost |
+| Copper | coal, copper, aluminium | iron |
+| Iron or bronze | iron | gold, tin |
+| Steel and the other rung 4 metals | gold, tin | diamond, redstone, lapis, emerald, obsidian, netherrack, quartz |
+| Rung 5 to 11 metals (Metallurgy) | one rung at a time | up to End stone and Ender metals |
+
+### Heads (which rung each can boost you to)
+
+| Head | Boosts up to |
+| --- | --- |
+| Skeleton, zombie | iron ore |
+| Creeper, or an emerald | gold and tin |
+| Blaze, zombie pigman | diamond |
+| Wither skeleton | rung 5 (ardite) |
+| Enderman | rung 6 (cobalt) |
+| Nether star | rung 7 |
+
+## BTCF today
+
+- Four Tinkers rungs: stone, iron, diamond, netherite, plus BTW's soulforged steel. (read)
+- Gold, redstone, diamond and emerald ore all need only an iron pickaxe. Iron ore needs stone. (read: `tools/gen_strata_data.py`)
+- Ways to skip rungs today:
+  - A **seared stone** head is iron rung, and it comes from seared bricks before the Nether. (read: Tinkers head stats; the pre-Nether part is from `docs/MODPACK_TECH_TREE.md`)
+  - A **copper** head is iron rung (cast only). (read)
+  - An **amethyst bronze** head is diamond rung, made from copper and amethyst with no iron and no diamond. (read: alloy recipe) Whether it can be alloyed and cast before the Nether is (unknown).
+  - The **diamond** and **emerald** upgrades raise the rung. (read)
+
+## Plan: "climb and boost" (recommended)
+
+### Rules
+
+1. Add one rung, copper, between stone and iron (a Forge tier, like soulforged steel is now).
+2. Every pickaxe and hammer with a copper or better head mines one rung lower until boosted.
+3. One boost per tool: use it enough, or add a mob head.
+4. Nothing else changes: axes, shovels, swords, ore drop amounts, soulforged steel.
+
+One side effect to know about: other blocks that need an iron pickaxe today, such as the deepest stone layer (`deep_strata_stone`), would also stop a new iron pickaxe until it is boosted. Sandstone, which needs a diamond pickaxe today, would stop a new diamond one the same way. (read: `needs_iron_tool.json`, `needs_diamond_tool.json`)
+
+### The BTCF ladder
+
+| Pickaxe head | New, it mines | Boosted, it mines | Head that boosts |
+| --- | --- | --- | --- |
+| Flint, stone | stone, coal, copper, lapis | no boost | |
+| Copper | same as stone | iron | skeleton or zombie |
+| Iron | iron | gold, redstone | creeper |
+| Diamond rung (amethyst bronze, cobalt, steel, and so on) | gold, redstone | diamond, emerald, obsidian | blaze or zombified piglin |
+| Netherite rung (manyullyn, hepatizon, and so on) | diamond, emerald, obsidian | ancient debris | wither skeleton |
+| Soulforged steel | everything, as today | no boost | |
+
+The starting numbers for boost by use are Blood N Bones' (about 200 blocks for copper, 365 for iron). Numbers for diamond and netherite rungs are to be set from the same formula and tuned in a playtest. (inferred)
+
+### Things that break if they are not changed at the same time
+
+1. **Deadlock.** Iron ore would need a copper pickaxe. A copper head must be cast, casting needs the melter, and the melter needs an iron ingot. Fix: the melter takes a copper ingot instead. (read: `docs/MODPACK_TECH_TREE.md`)
+2. **Seared stone head** would mine iron ore without boosting anything. Fix: make it copper rung.
+3. **Amethyst bronze** would skip the iron pickaxe. Fix: amethyst drops shards only to an iron rung pickaxe.
+4. **Diamond and emerald upgrades** would skip the boost. Fix: they stop raising the rung and keep their other bonuses.
+5. **Skeleton and zombie heads** almost never drop in plain 1.20. Fix: give them Blood N Bones' drop chance (1 percent, plus 3 per Beheading level). Tinkers' Severing already gives the other heads. (read: Tinkers severing recipes)
+6. Found vanilla pickaxes keep their vanilla rung. They are rare loot. Default: leave them.
+
+### Work
+
+- Java: one new tier, one Tinkers modifier (lower until boosted, count blocks), head boost recipes, head drops, tooltip line "needs a boost".
+- Data: block tags, head material tiers, melter recipe, amethyst loot.
+- Tests: GameTests with real Tinkers for each rung, and `tools/check_obtainable.py` rules for the new gates so a deadlock fails the run.
+- Without Tinkers installed, BTCF's own tools stay as they are today. (inferred)
+
+## Other options
+
+| Option | What it is | Why not first choice |
+| --- | --- | --- |
+| Copper rung only | Iron ore needs a copper pickaxe, no boosting | Small change, but loses most of the feel |
+| Heads only | As the plan, but use never boosts | A 1 percent drop can stall a run for hours |
+| Leave it | Four rungs as today | No climb |
+
+## Not checked
+
+- Nothing was run. No game was started with the pack or with these changes. (unknown)
+- Rungs 5 and up of Blood N Bones need Metallurgy, which BTCF does not have, so they are not carried over.
+- Whether Create or Mekanism can mine past these gates (Create drills, Mekanism's disassembler and Meka-Tool). (unknown)
