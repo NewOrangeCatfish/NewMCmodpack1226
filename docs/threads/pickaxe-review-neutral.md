@@ -17,8 +17,9 @@ Keep the ladder and keep deep iron + manganese. Fix the points below first.
    early game. (inferred)
 3. Say which pick mines diamond, redstone, lapis and emerald. Suggestion: the iron pick. (inferred)
 4. Soulforged steel "needs an adamantium head": a head alone would do, so the adamantium pick is never required. Make the
-   recipe consume the finished pick. Also say that soulforged steel needs End stone first (read: the stoked crucible
-   recipe takes ender slag in Nightmare and soul flux; `kiln/0021_ender_slag` takes end stone). (inferred)
+   recipe consume the finished pick. Also say that soulforged steel needs End stone first (read:
+   the kiln turns end stone into ender slag, the stoked cauldron turns that into soul flux, and Nightmare mode takes the
+   slag directly). (inferred)
 5. Deep iron must not look like vanilla's deepslate iron ore. (inferred)
 
 ## Step by step (inferred)
