@@ -1,0 +1,41 @@
+{
+ "parent": "btcf:end_game/craft_steel",
+ "display": {
+  "icon": {
+   "item": "btcf:steel_pickaxe"
+  },
+  "title": {
+   "translate": "advancements.btcf_ladder.soulforged_pickaxe.title"
+  },
+  "description": {
+   "translate": "advancements.btcf_ladder.soulforged_pickaxe.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "btcf:steel_pickaxe",
+     "tconstruct:pickaxe",
+     "tconstruct:pickadze",
+     "tconstruct:sledge_hammer",
+     "tconstruct:vein_hammer"
+    ],
+    "requires": [
+     "btcf_ladder:iron_age/adamantium_pickaxe"
+    ],
+    "min_tier": "btcf:soulforged_steel"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}
