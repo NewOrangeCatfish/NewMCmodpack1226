@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.mob.ai;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.difficulty.ModeRules;
 import io.github.neworangecatfish.btcf.core.nightmare.MoonSpawnRules;
 import io.github.neworangecatfish.btcf.mob.BloodZombie;
 import io.github.neworangecatfish.btcf.nightmare.HeldWeapons;
@@ -12,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
@@ -71,6 +73,12 @@ public class BreakBarricadeGoal extends Goal {
                 && (NightmareState.bloodMoon() || mob.getMainHandItem().getItem() instanceof PickaxeItem);
     }
 
+    /** BTW: zombies dig on Hostile; zombie villagers do in Standard too. */
+    private boolean digs() {
+        return MobRules.zombiesBreakBlocks()
+                || mob.getType() == EntityType.ZOMBIE_VILLAGER && ModeRules.zombieVillagersBreakBlocks;
+    }
+
     /** Whether this mob may break {@code state} at {@code at}. */
     public boolean canBreak(BlockState state, BlockPos at) {
         if (isBarricade(state)) {
@@ -91,7 +99,7 @@ public class BreakBarricadeGoal extends Goal {
         if (mob instanceof BloodZombie blood && !blood.mayBreakNow()) {
             return false;
         }
-        if (!mob.horizontalCollision && !((MobRules.zombiesBreakBlocks() || breaksWalls()) && mob.getTarget() != null && mob.getNavigation().isDone())) {
+        if (!mob.horizontalCollision && !((digs() || breaksWalls()) && mob.getTarget() != null && mob.getNavigation().isDone())) {
             return false;
         }
         pos = findBarricade();
@@ -113,7 +121,7 @@ public class BreakBarricadeGoal extends Goal {
                 }
             }
         }
-        if ((MobRules.zombiesBreakBlocks() || breaksWalls()) && mob.getTarget() != null && (path == null || path.isDone())) {
+        if ((digs() || breaksWalls()) && mob.getTarget() != null && (path == null || path.isDone())) {
             Vec3 from = mob.getEyePosition();
             Vec3 to = mob.getTarget().getEyePosition();
             BlockHitResult hit = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mob));

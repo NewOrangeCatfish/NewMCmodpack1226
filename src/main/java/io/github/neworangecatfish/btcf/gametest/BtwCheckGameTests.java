@@ -118,7 +118,8 @@ public class BtwCheckGameTests {
         // gourds fall when nothing holds them up
         h.setBlock(floor.below(), Blocks.STONE);
         for (Block b : new Block[] {Blocks.PUMPKIN, Blocks.MELON, Blocks.HAY_BLOCK, Blocks.MYCELIUM, BtcfBlocks.get("thatch"),
-                BtcfBlocks.get("fresh_pumpkin")}) {
+                BtcfBlocks.get("fresh_pumpkin"), Blocks.OAK_PLANKS, Blocks.OAK_LOG, Blocks.CRAFTING_TABLE, Blocks.BOOKSHELF,
+                Blocks.WHITE_WOOL, BtcfBlocks.get("wicker_block"), BtcfBlocks.get("hamper")}) {
             h.setBlock(floor, b);
             var monster = new MobSpawnEvent.PositionCheck(zombie, h.getLevel(), MobSpawnType.NATURAL, null);
             new BedrockSpawnEvents().onCheck(monster);

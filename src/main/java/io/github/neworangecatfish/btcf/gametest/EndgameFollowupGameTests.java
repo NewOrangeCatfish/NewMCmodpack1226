@@ -204,6 +204,9 @@ public class EndgameFollowupGameTests {
         Wolf wolf = add(h, EntityType.WOLF, new BlockPos(3, 1, 3));
         Cow cow = add(h, EntityType.COW, new BlockPos(6, 1, 3));
         fully(wolf);
+        // the soul takes the first animal it can reach, so any mob an earlier test left nearby has to go
+        h.getLevel().getEntitiesOfClass(Mob.class, wolf.getBoundingBox().inflate(Possession.SOUL_RANGE + 1),
+                other -> other != wolf && other != cow).forEach(Mob::discard);
         wolf.getPersistentData().putInt(PossessionBehaviours.ATTEMPT_TAG, PossessionBehaviours.ATTEMPT_TICKS);
         h.assertTrue(PossessionBehaviours.isEngagedInAttempt(wolf), "engaged");
         tick(wolf);
