@@ -1100,6 +1100,7 @@ public class NightmareGameTests {
             z.hurt(p.damageSources().playerAttack(p), 5.0F);
             helper.assertTrue(z.getHealth() == before, "melee does nothing, health " + z.getHealth() + " of " + before);
             NightmareState.forceChallenges(null, false);
+            z.invulnerableTime = 0;
             z.hurt(p.damageSources().playerAttack(p), 5.0F);
             helper.assertTrue(z.getHealth() < before, "melee works with the challenge off");
         } finally {

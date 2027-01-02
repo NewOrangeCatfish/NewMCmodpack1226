@@ -100,7 +100,11 @@ public enum SkeletonVariant {
 
     /** Ender skeleton health: 24 plus 6 per stage. */
     public static double enderHealth(int p) {
-        return 24 + p * 6;
+        return enderHealth(p, false);
+    }
+
+    public static double enderHealth(int p, boolean eclipsed) {
+        return 24 + p * (eclipsed ? 8 : 6);
     }
 
     public static final double LIGHTNING_HEALTH = 6.0;

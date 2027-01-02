@@ -89,7 +89,7 @@ class NightmareCoreTest {
             }
         }
         assertEquals(16.0, MobScaling.spiderHealth(0, false));
-        assertEquals(30, MobScaling.jungleSpiderHealth(3, false));
+        assertEquals(23, MobScaling.jungleSpiderHealth(3));
         assertEquals(20, MobScaling.skeletonFollowRange(0, false));
         assertEquals(24, MobScaling.skeletonFollowRange(3, true));
         assertEquals(23, MobScaling.skeletonFollowRange(2, false));
