@@ -1,0 +1,74 @@
+# The MITE mobs, each group on a smooth stone floor under a roof at night. Flat world from 00-world.txt.
+# Summoned without NBT first so they get their own equipment, then frozen.
+cmd gamemode creative
+cmd difficulty normal
+cmd gamerule doMobSpawning false
+cmd time set 18000
+cmd weather clear
+cmd kill @e[type=!minecraft:player]
+cmd fill -8 -61 -14 10 -61 -4 minecraft:smooth_stone
+cmd fill -8 -55 -14 10 -55 -5 minecraft:smooth_stone
+cmd effect give @s minecraft:night_vision infinite 0 true
+# zombie kinds beside an ordinary zombie
+cmd summon minecraft:zombie -4.5 -60 -9.5
+cmd summon btcf:ghoul -3.0 -60 -9.5
+cmd summon btcf:wight -1.5 -60 -9.5
+cmd summon btcf:revenant 0.0 -60 -9.5
+cmd summon btcf:shadow 1.5 -60 -9.5
+cmd summon btcf:invisible_stalker 3.0 -60 -9.5
+cmd summon btcf:bone_lord 4.8 -60 -9.5
+cmd execute as @e[type=!minecraft:player] run data merge entity @s {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
+cmd tp @s 0.2 -60 -5.0 180 8
+wait 120
+shot mite_zombies
+cmd kill @e[type=!minecraft:player]
+wait 30
+# beasts
+cmd summon minecraft:wolf -5.0 -60 -9.5
+cmd summon btcf:hellhound -3.0 -60 -9.5
+cmd summon minecraft:spider -0.8 -60 -9.5
+cmd summon btcf:wood_spider 1.0 -60 -9.5
+cmd summon btcf:phase_spider 3.0 -60 -9.5
+cmd execute as @e[type=!minecraft:player] run data merge entity @s {NoAI:1b,Silent:1b,Rotation:[25f,0f]}
+cmd tp @s -1.0 -60 -5.5 180 20
+wait 40
+shot mite_beasts
+cmd kill @e[type=!minecraft:player]
+wait 30
+# bats
+cmd summon minecraft:bat -2.5 -59 -8.0
+cmd summon btcf:vampire_bat -1.0 -59 -8.0
+cmd summon btcf:giant_vampire_bat 0.5 -59 -8.0
+cmd summon btcf:nightwing 2.0 -59 -8.0
+cmd execute as @e[type=!minecraft:player] run data merge entity @s {NoAI:1b,Silent:1b,NoGravity:1b,Rotation:[0f,0f]}
+cmd tp @s -0.2 -60 -5.5 180 0
+wait 40
+shot mite_bats
+cmd kill @e[type=!minecraft:player]
+wait 30
+# elementals
+cmd summon btcf:fire_elemental -4.0 -60 -9.5
+cmd summon btcf:earth_elemental -2.0 -60 -9.5 {Kind:"stone"}
+cmd summon btcf:earth_elemental -0.5 -60 -9.5 {Kind:"deepslate"}
+cmd summon btcf:earth_elemental 1.0 -60 -9.5 {Kind:"netherrack"}
+cmd summon btcf:earth_elemental 2.5 -60 -9.5 {Kind:"clay"}
+cmd summon btcf:earth_elemental 4.0 -60 -9.5 {Kind:"obsidian"}
+cmd execute as @e[type=!minecraft:player] run data merge entity @s {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
+cmd tp @s 0.0 -60 -5.0 180 8
+wait 60
+shot mite_elementals
+cmd kill @e[type=!minecraft:player]
+wait 30
+# acid cubes beside a slime
+cmd summon minecraft:slime -4.5 -60 -9.5 {Size:1}
+cmd summon btcf:jelly -2.5 -60 -9.5 {Size:1}
+cmd summon btcf:blob -0.5 -60 -9.5 {Size:1}
+cmd summon btcf:ooze 1.5 -60 -9.5 {Size:1}
+cmd summon btcf:pudding 3.5 -60 -9.5 {Size:1}
+cmd execute as @e[type=!minecraft:player] run data merge entity @s {NoAI:1b,Silent:1b,Rotation:[0f,0f]}
+cmd tp @s -0.5 -60 -5.0 180 15
+wait 40
+shot mite_cubes
+cmd kill @e[type=!minecraft:player]
+cmd fill -8 -55 -14 10 -55 -5 minecraft:air
+cmd effect clear @s
