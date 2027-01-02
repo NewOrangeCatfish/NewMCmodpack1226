@@ -239,7 +239,7 @@ public class PlaytestTwoGameTests {
         var cow = h.spawnWithNoFreeWill(EntityType.COW, POS);
         float before = p.getHealth();
         h.assertTrue(KickBack.kick(cow, p), "the cow kicks");
-        h.assertTrue(Math.abs(before - p.getHealth() - 7.0F) < 0.01F, "7 damage (3.5 hearts), health went " + before + " to " + p.getHealth());
+        h.assertTrue(Math.abs(before - p.getHealth() - GameTestSupport.mobDamageOnPlayer(h, 7.0F)) < 0.01F, "7 damage (3.5 hearts on Normal), health went " + before + " to " + p.getHealth());
         h.succeed();
     }
 

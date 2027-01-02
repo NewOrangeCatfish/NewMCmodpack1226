@@ -207,7 +207,8 @@ public final class HardcoreSpawn {
                 BlockPos pos = surface(level, column.getX(), column.getZ(), minSurfaceY);
                 if (pos != null) {
                     PLANNED.remove(p.getUUID());
-                    record(d, level, now, pos);
+                    // BTW keeps the first player's cast time, so the window for joining a place does not slide along
+                    record(d, level, anchor.lastAssignTime, pos);
                     move(p, level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
                     p.sendSystemMessage(Component.translatable("message.death.newSpawnNearPlayers"));
                     return Outcome.TOGETHER;

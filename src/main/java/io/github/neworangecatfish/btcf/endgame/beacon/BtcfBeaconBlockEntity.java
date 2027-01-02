@@ -49,6 +49,12 @@ public class BtcfBeaconBlockEntity extends BlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState state, BtcfBeaconBlockEntity be) {
         if (!(level instanceof ServerLevel sl)) return;
         if ((sl.getGameTime() + be.updateOffset) % BeaconRules.UPDATE_INTERVAL == 0) be.updatePowerState(sl);
+        // BTW SpawnAnchorBeaconEffect: a working soulforged steel beacon moans now and then from its pyramid
+        if (be.kind == BeaconKind.SPAWN_ANCHOR && be.levels > 0 && sl.random.nextInt(60) <= be.levels) {
+            int x = sl.random.nextInt(be.levels * 2 + 1) - be.levels;
+            int z = sl.random.nextInt(be.levels * 2 + 1) - be.levels;
+            sl.playSound(null, pos.offset(x, -be.levels, z), SoundEvents.GHAST_AMBIENT, SoundSource.BLOCKS, 0.5F, sl.random.nextFloat() * 0.4F + 0.25F);
+        }
         if (be.playerRespawned && be.kind == BeaconKind.SPAWN_ANCHOR) {
             be.playerRespawned = false;
             sl.levelEvent(2225, pos, 1);

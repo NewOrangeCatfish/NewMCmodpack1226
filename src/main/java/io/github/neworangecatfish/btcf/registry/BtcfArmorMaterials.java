@@ -30,7 +30,8 @@ public final class BtcfArmorMaterials {
                 ArmorItem.Type type = typeOf(it.armor.slot);
                 m.defense.put(type, it.armor.points);
                 m.durability.put(type, it.armor.durability);
-                m.enchantability = Math.max(m.enchantability, it.armor.enchantability);
+                // BTW ArmorItemSteel takes no enchantment at an enchanting table, whatever its material says
+                m.enchantability = "plate".equals(it.armor.family) ? 0 : Math.max(m.enchantability, it.armor.enchantability);
                 m.knockbackResistance = Math.max(m.knockbackResistance, it.armor.knockbackResistance);
             }
         }
