@@ -84,30 +84,25 @@ public class RealLadderHintGameTests {
         h.succeed();
     }
 
-    /** The look-at box names the ladder's pickaxe and marks the held one as good enough or not. */
+    /** The look-at box draws the needed head and names the ladder's level; every head it draws is a real Tinkers part. */
     @GameTest(template = "empty", batch = BATCH)
-    public static void lookAtBoxMarksTheHeldPickaxe(GameTestHelper h) {
+    public static void lookAtBoxShowsTheLevel(GameTestHelper h) {
         if (skip(h)) {
             return;
         }
-        Object[][] rows = {{"minecraft:stone", 1, 1}, {"minecraft:iron_ore", 3, 3}, {"minecraft:deepslate", 3, 3},
-                {"btcf:deep_strata_stone", 5, 5}, {"btcf:adamantium_ore", 10, 10}};
-        ServerPlayer p = EndgameGameTests.newPlayer(h);
+        Object[][] rows = {{"minecraft:stone", "PICKAXE", 1}, {"minecraft:iron_ore", "PICKAXE", 3},
+                {"minecraft:deepslate", "PICKAXE", 3}, {"btcf:deep_strata_stone", "PICKAXE", 5},
+                {"btcf:adamantium_ore", "PICKAXE", 10}, {"btcf:nm_undercobble", "PICKAXE", 12},
+                {"minecraft:grass_block", "SHOVEL", 0}, {"minecraft:oak_log", "AXE", 0}, {"minecraft:glass", "NONE", 0}};
         List<String> bad = new ArrayList<>();
         for (Object[] row : rows) {
             BlockState state = ForgeRegistries.BLOCKS.getValue(new ResourceLocation((String) row[0])).defaultBlockState();
-            int want = (Integer) row[1];
-            p.setItemInHand(InteractionHand.MAIN_HAND, pickaxe((Integer) row[2]));
-            LadderLook good = LadderLook.of(p, state, true);
-            if (good == null || good.rung() != want || !good.canTake()) {
-                bad.add(row[0] + " with rung " + row[2] + ": " + good);
-            }
-            if (want > 1) {
-                p.setItemInHand(InteractionHand.MAIN_HAND, pickaxe(want - 1));
-                LadderLook weak = LadderLook.of(p, state, true);
-                if (weak == null || weak.canTake()) {
-                    bad.add(row[0] + " with rung " + (want - 1) + ": " + weak);
-                }
+            LadderLook look = LadderLook.of(state, true);
+            if (look == null || !look.tool().name().equals(row[1]) || look.rung() != (Integer) row[2]) {
+                bad.add(row[0] + ": " + look);
+            } else if (look.tool() == LadderLook.Tool.PICKAXE && (!ForgeRegistries.ITEMS.containsKey(new ResourceLocation(look.icon()))
+                    || !look.material().isEmpty() && TinkersChecks.tool("tconstruct:pickaxe", look.material()).isEmpty())) {
+                bad.add(row[0] + ": no " + look.icon() + " of " + look.material());
             }
         }
         h.assertTrue(bad.isEmpty(), String.join("; ", bad));
