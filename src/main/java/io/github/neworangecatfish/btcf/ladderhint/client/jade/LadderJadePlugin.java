@@ -88,14 +88,12 @@ public final class LadderJadePlugin implements IWailaPlugin {
                 icon.size(new Vec2(18, 11)).align(IElement.Align.RIGHT).message(null);
                 tooltip.append(0, icon);
             }
-            if (look.rung() > 0) {
-                tooltip.add(Component.translatable("btcf.jade.harvest_level",
-                        Component.translatable("btcf.jade.level." + look.rung())));
-            }
+            tooltip.add(Component.translatable("btcf.jade.harvest_level",
+                    Component.translatable("btcf.jade.level." + look.rung())));
         }
 
-        /** Tint of the shovel and axe head: plain stone for a block without a level, then rung 1 to 12. */
-        private static final int[] COLOURS = {0xB4B4B4, 0x8C8C8C, 0xE0805A, 0xD8A460, 0xE8E8E8, 0x9098C8, 0x8A929C, 0x4878E8,
+        /** Tint of the shovel and axe head, by rung; there is no rung 0. */
+        private static final int[] COLOURS = {0, 0x8C8C8C, 0xE0805A, 0xD8A460, 0xE8E8E8, 0x9098C8, 0x8A929C, 0x4878E8,
                 0x70D0C8, 0xA868E0, 0x6C5F66, 0xB060C0, 0xD06070};
 
         private static ItemStack head(LadderLook look) {

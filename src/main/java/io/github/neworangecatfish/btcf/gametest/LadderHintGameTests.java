@@ -51,7 +51,8 @@ public class LadderHintGameTests {
         h.assertTrue(new LadderLook(LadderLook.Tool.NONE, 0).equals(stone), "no ladder: stone shows no tool, got " + stone);
         h.assertTrue(LadderLook.of(Blocks.COPPER_ORE.defaultBlockState(), false) == null, "no ladder: ores are left to the box");
         expect(h, Blocks.COPPER_ORE, LadderLook.Tool.PICKAXE, 1);
-        expect(h, Blocks.GRASS_BLOCK, LadderLook.Tool.SHOVEL, 0);
+        expect(h, Blocks.GRASS_BLOCK, LadderLook.Tool.NONE, 0);
+        expect(h, Blocks.OAK_LOG, LadderLook.Tool.NONE, 0);
         expect(h, Blocks.GLASS, LadderLook.Tool.NONE, 0);
         for (LadderLook.Tool tool : new LadderLook.Tool[] {LadderLook.Tool.SHOVEL, LadderLook.Tool.AXE}) {
             String picture = "/assets/" + new LadderLook(tool, 0).icon().replace(':', '/');

@@ -22,8 +22,8 @@ Owner approved the ladder on 2027-01-02. This part shows which pickaxe an ore ne
 - `ladderhint/client/jade/LadderJadePlugin` replaces Jade's harvest tool icons (owner's ask 2027-01-02): top right the head of
   the tool that digs the block, in the needed material (the Tinkers pick head; our own shovel and axe head pictures,
   because Tinkers has none that reads at that size), and one line "Harvest Level: Bronze". No tick or cross, nothing
-  about the held item. Blocks without a level (dirt, grass, logs) show a plain grey head and no line; blocks no
-  pickaxe, shovel or axe digs (glass, wool) show neither. Without Tinkers, Jade's own icons stay (except on stone).
+  about the held item. Blocks without a level (dirt, grass, most logs, glass, wool) show
+  neither head nor line (owner's ask 2027-01-02). A shovel or axe head shows only with a level (snow, some Tinkers woods and grass). Without Tinkers, Jade's own icons stay (except on stone).
 
 ## Looked at in the real client (2027-01-02, Tinkers and Jade installed)
 - Jade box, ore tooltip, weak-hit message, ladder advancements, guide chapter, ores, ingots and pick heads: all render.
