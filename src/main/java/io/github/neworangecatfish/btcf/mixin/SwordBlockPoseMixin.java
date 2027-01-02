@@ -19,7 +19,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * First person: a blocking sword or tool is held across the view, as before 1.9. The game itself only moves shields (through
  * their model), so without this a block would show nothing. Third person already raises the arm. Tinkers swaps in its own
  * blocking model for its swords, so those are not turned (that puts them off the screen). The Sword is only lifted: at
- * Tinkers' height all but its tip hides behind the hotbar.
+ * Tinkers' height all but its tip hides behind the hotbar. The Cleaver is drawn smaller: at full size its tip leaves the
+ * screen and it covers half the view.
  */
 @Mixin(ItemInHandRenderer.class)
 public abstract class SwordBlockPoseMixin {
@@ -29,7 +30,9 @@ public abstract class SwordBlockPoseMixin {
             ItemStack stack, float equip, PoseStack pose, MultiBufferSource buffers, int light, CallbackInfo ci) {
         if (player.getUsedItemHand() != hand || !ToolBlocking.isBlocking(player)) return;
         if (ToolBlocking.isTinkersSword(stack)) {
-            if (BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().equals("sword")) pose.translate(0F, 0.18F, 0F);
+            String tool = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+            if (tool.equals("sword")) pose.translate(0F, 0.18F, 0F);
+            if (tool.equals("cleaver")) pose.scale(0.7F, 0.7F, 0.7F);
             return;
         }
         HumanoidArm arm = hand == InteractionHand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
