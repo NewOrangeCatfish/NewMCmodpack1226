@@ -31,6 +31,7 @@
     "PlayerEdgeMixin",
     "BowItemMixin",
     "SwordBlockMixin",
+    "TinkersSwordBlockMixin",
     "TreeFeatureMixin",
     "SpreadingSnowyDirtBlockMixin",
     "SnowLayerBlockMixin",
@@ -135,7 +136,8 @@
     "LivingEntityRendererEclipseMixin",
     "EyesLayerEclipseMixin",
     "HorseMarkingEclipseMixin",
-    "SlimeOuterLayerEclipseMixin"
+    "SlimeOuterLayerEclipseMixin",
+    "SwordBlockPoseMixin"
   ],
   "injectors": {
     "defaultRequire": 1
