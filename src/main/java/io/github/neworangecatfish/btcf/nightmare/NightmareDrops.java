@@ -41,6 +41,9 @@ public final class NightmareDrops {
     /** Blood orbs one kill gives on a Blood Moon (0 for mobs that give none). Looting adds 0 to looting more. */
     public static int bloodOrbCount(Entity mob, RandomSource random, int looting) {
         int n;
+        if (mob instanceof io.github.neworangecatfish.btcf.mite.MiteMob) {
+            return 0; // the mobs after MITE drop experience only
+        }
         if (mob instanceof BloodZombie) {
             n = random.nextInt(3) + 2;
         } else if (mob instanceof ZombifiedPiglin) {

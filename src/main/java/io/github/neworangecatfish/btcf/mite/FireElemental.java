@@ -1,6 +1,8 @@
 package io.github.neworangecatfish.btcf.mite;
 
 import io.github.neworangecatfish.btcf.core.mite.MiteRules;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -74,6 +76,15 @@ public class FireElemental extends MiteMonster {
     @Override
     public boolean checkSpawnObstruction(LevelReader level) {
         return level.isUnobstructed(this);
+    }
+
+    /**
+     * Lava first. A monster's own rule is "the darker the better" and a natural spawn needs a value of 0 or more, so by that
+     * rule no elemental could ever rise out of lava, which is as light as it gets.
+     */
+    @Override
+    public float getWalkTargetValue(BlockPos pos, LevelReader level) {
+        return level.getFluidState(pos).is(FluidTags.LAVA) ? 10.0F : 0.0F;
     }
 
     @Override
