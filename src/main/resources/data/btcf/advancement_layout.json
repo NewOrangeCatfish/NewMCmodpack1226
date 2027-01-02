@@ -620,6 +620,42 @@
    14,
    -3
   ],
+  "btcf_ladder:end_game/soulforged_pickaxe": [
+   2,
+   1
+  ],
+  "btcf_ladder:getting_started/bronze_pickaxe": [
+   17,
+   4
+  ],
+  "btcf_ladder:getting_started/copper_pickaxe": [
+   16,
+   4
+  ],
+  "btcf_ladder:iron_age/adamantium_pickaxe": [
+   10,
+   7
+  ],
+  "btcf_ladder:iron_age/cobalt_pickaxe": [
+   6,
+   5
+  ],
+  "btcf_ladder:iron_age/deep_iron_pickaxe": [
+   2,
+   -2
+  ],
+  "btcf_ladder:iron_age/manyullyn_pickaxe": [
+   8,
+   6
+  ],
+  "btcf_ladder:iron_age/mithril_pickaxe": [
+   7,
+   6
+  ],
+  "btcf_ladder:iron_age/netherite_pickaxe": [
+   9,
+   7
+  ],
   "btcf_nightmare:automation/bottom_out_sanity": [
    14,
    0

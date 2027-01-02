@@ -1,0 +1,37 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "#btcf:needs_ladder_deep_iron",
+   "required": false
+  },
+  {
+   "id": "#minecraft:needs_diamond_tool",
+   "required": false
+  },
+  {
+   "id": "#btcf:needs_ladder_cobalt",
+   "required": false
+  },
+  {
+   "id": "#btcf:needs_ladder_mithril",
+   "required": false
+  },
+  {
+   "id": "#btcf:needs_ladder_manyullyn",
+   "required": false
+  },
+  {
+   "id": "#forge:needs_netherite_tool",
+   "required": false
+  },
+  {
+   "id": "#btcf:needs_ladder_adamantium",
+   "required": false
+  },
+  {
+   "id": "#btcf:needs_soulforged_steel_tool",
+   "required": false
+  }
+ ]
+}

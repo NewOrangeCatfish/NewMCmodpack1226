@@ -53,6 +53,7 @@ public final class BtcfRegistries {
         SOUND_EVENTS.register(bus);
         CREATIVE_TABS.register(bus);
         LOOT_CONDITIONS.register(bus);
+        io.github.neworangecatfish.btcf.loot.RemoveTaggedModifier.SERIALIZERS.register(bus);
         io.github.neworangecatfish.btcf.worldgen_gate.Registration.register(bus);
         bus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
             BtcfTiers.registerSorting();

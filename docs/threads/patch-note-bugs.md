@@ -33,7 +33,7 @@ Also tested and fine: the block dispenser places beds (BTW 3.1.1 fix).
 
 ## Test runs (ran)
 - Build with 649 unit tests, the four `--check` tools, and 1357 GameTests with the obtainability check: all passed.
-- `REAL_MODS=all` GameTests: the first run had one failure, `iafDragonThatWantsToLandOverTheVoidFliesOn` (dragon at y=19 outside the island). Cause (ran): the test read the height at one instant while the dragon flies to random targets; a traced run alone also failed (y=28.8) with the dragon flying normally. Fixed in the test: it takes the highest height from tick 400 on. With the catch code switched off it still fails. After the fix: 1357 passed and the obtainability check with all four mods passed (ran).
+- `REAL_MODS=all` GameTests: the first run had one failure, `iafDragonThatWantsToLandOverTheVoidFliesOn` (dragon at y=19 outside the island). Cause (ran): the test read the height at one instant while the dragon flies to random targets; a traced run alone also failed (y=28.8) with the dragon flying normally. The ladder shortcuts work fixed it the same way in dev at the same time (highest height after tick 300, above 30); that version is kept here. My version of the fix still failed with the catch code switched off, and with it 1357 tests and the obtainability check with all four mods passed (ran).
 
 ## Not tested
 - Nobody has played with any of these changes. The torch changes are the ones a player will notice.
