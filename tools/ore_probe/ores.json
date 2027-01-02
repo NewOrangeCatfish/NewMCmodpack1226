@@ -1,0 +1,8 @@
+{
+  "manganese": {"dim": "overworld", "marker": "minecraft:orange_glazed_terracotta", "size": 8, "count": 3, "min": -58, "max": -40},
+  "deep_iron": {"dim": "overworld", "marker": "minecraft:magenta_glazed_terracotta", "size": 7, "count": 4, "min": -40, "max": -16},
+  "mithril": {"dim": "overworld", "marker": "minecraft:light_blue_glazed_terracotta", "size": 8, "count": 2, "min": -58, "max": -40},
+  "ardite": {"dim": "nether", "marker": "minecraft:yellow_glazed_terracotta", "size": 7, "count": 7, "min": 10, "max": 58},
+  "adamantium": {"dim": "nether", "marker": "minecraft:lime_glazed_terracotta", "size": 6, "count": 3, "min": 8, "max": 24},
+  "debris_extra": {"dim": "nether", "marker": "minecraft:red_glazed_terracotta", "size": 4, "count": 1, "min": 8, "max": 24, "as": "ancient_debris"}
+}

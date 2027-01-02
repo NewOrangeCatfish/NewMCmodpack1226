@@ -31,6 +31,13 @@ if (realMods.contains('all')) realMods.addAll(['tinkers', 'create', 'mekanism', 
 // `-PwithOat` adds our optimization mod (oat/, built first with `./gradlew -p oat build`) to the dev runs, so that every btcf
 // GameTest also shows that OAT changes no behaviour. See oat/README.md.
 def withOat = project.hasProperty('withOat')
+// `-PoreProbe=base|ladder` (tools/ore_probe/run.sh): test-only data for counting ores in real terrain. `base` adds a dimension with
+// the normal overworld generator, `ladder` also adds placeholder features for the proposed ladder ores. Never in a normal build.
+def oreProbe = project.findProperty('oreProbe') as String
+if (oreProbe) {
+    sourceSets.main.resources.srcDir 'tools/ore_probe/dim'
+    if (oreProbe == 'ladder') sourceSets.main.resources.srcDir 'tools/ore_probe/ladder'
+}
 
 minecraft {
     // Declare which mappings to use
