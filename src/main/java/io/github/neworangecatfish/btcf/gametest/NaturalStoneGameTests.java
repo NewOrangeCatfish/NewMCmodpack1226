@@ -146,7 +146,8 @@ public class NaturalStoneGameTests {
             Block deep = BtcfBlocks.get("deep_strata_rough_stone");
             h.setBlock(P, Blocks.DEEPSLATE);
             mine(h, p, new ItemStack(Items.STONE_PICKAXE));
-            h.assertBlockPresent(Blocks.AIR, P);
+            // a too-weak pickaxe breaks the rock for nothing; with the pickaxe ladder on it leaves the rock standing
+            h.assertBlockPresent(LadderRules.active() ? Blocks.DEEPSLATE : Blocks.AIR, P);
 
             sweep(h);
             h.setBlock(P, Blocks.DEEPSLATE);
@@ -163,7 +164,7 @@ public class NaturalStoneGameTests {
             sweep(h);
             h.setBlock(P, BtcfBlocks.get("deep_strata_stone"));
             mine(h, p, new ItemStack(Items.IRON_PICKAXE));
-            h.assertBlockPresent(Blocks.AIR, P);
+            h.assertBlockPresent(LadderRules.active() ? BtcfBlocks.get("deep_strata_stone") : Blocks.AIR, P);
 
             sweep(h);
             h.setBlock(P, BtcfBlocks.get("deep_strata_stone"));
