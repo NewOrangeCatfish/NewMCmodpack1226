@@ -43,7 +43,8 @@ public final class SpiderRules {
     @SubscribeEvent
     public static void onHurt(LivingHurtEvent e) {
         if (e.getEntity().level().isClientSide || !NightmareState.enabled() || !(e.getSource().getDirectEntity() instanceof Spider spider)
-                || e.getSource().getDirectEntity() != e.getSource().getEntity()) {
+                || e.getSource().getDirectEntity() != e.getSource().getEntity()
+                || spider instanceof io.github.neworangecatfish.btcf.mob.FireSpider) { // a fire spider's bite has no venom
             return;
         }
         int p = NightmareState.stage().progress();

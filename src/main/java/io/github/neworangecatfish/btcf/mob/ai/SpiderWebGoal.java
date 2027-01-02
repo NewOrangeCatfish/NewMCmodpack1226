@@ -89,7 +89,12 @@ public class SpiderWebGoal extends Goal {
         public static void join(EntityJoinLevelEvent event) {
             if (!event.getLevel().isClientSide() && event.getEntity() instanceof Spider s) {
                 if (!s.getPersistentData().contains(TAG)) {
-                    s.getPersistentData().putInt(TAG, s instanceof net.minecraft.world.entity.monster.CaveSpider ? 0 : delayAfterSpit(s));
+                    // Nightmare Mode: a black widow has its first web after 50 to 150 seconds
+                    int first = s instanceof net.minecraft.world.entity.monster.CaveSpider ? 0
+                            : s instanceof io.github.neworangecatfish.btcf.mob.BlackWidow
+                                    && io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()
+                                    ? 1000 + s.getRandom().nextInt(2000) : delayAfterSpit(s);
+                    s.getPersistentData().putInt(TAG, first);
                 }
                 s.goalSelector.addGoal(3, new SpiderWebGoal(s));
             }

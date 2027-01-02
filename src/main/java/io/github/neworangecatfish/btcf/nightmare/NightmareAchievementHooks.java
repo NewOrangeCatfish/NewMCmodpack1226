@@ -16,13 +16,11 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.EnderMan;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.WitherSkeleton;
 import net.minecraft.world.entity.projectile.Snowball;
 import net.minecraft.world.item.ItemStack;
@@ -33,6 +31,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.ProjectileImpactEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -53,7 +52,7 @@ public final class NightmareAchievementHooks {
     private NightmareAchievementHooks() {}
 
     private static final String SNOWBALLED_BY = "btcf_nm_snowballer", SNOWBALLED_AT = "btcf_nm_snowballed";
-    private static final String SLEPT = "btcf_nm_slept", UNARMOURED = "btcf_nm_unarmoured";
+    private static final String SLEPT = "btcf_nm_slept", UNARMOURED = "btcf_nm_unarmoured", RAW_HIT = "btcf_nm_raw_hit";
 
     private static final List<String> SINS = List.of("greed", "pride", "lust", "sloth", "gluttony", "wrath", "envy");
     private static final List<String> BEACONS = List.of("beacon_gold", "beacon_hellfire", "beacon_diamond", "beacon_dung", "beacon_emerald",
@@ -105,15 +104,15 @@ public final class NightmareAchievementHooks {
     }
 
     private static boolean isIronGear(ItemStack s) {
-        return s.is(Items.IRON_SWORD) || s.is(Items.IRON_SHOVEL) || s.is(Items.IRON_PICKAXE) || s.is(Items.IRON_AXE) || s.is(Items.IRON_HOE)
-                || s.is(Items.IRON_HELMET) || s.is(Items.IRON_CHESTPLATE) || s.is(Items.IRON_LEGGINGS) || s.is(Items.IRON_BOOTS);
+        // the source's list: no iron pickaxe, axe or hoe
+        return s.is(Items.IRON_SWORD) || s.is(Items.IRON_SHOVEL) || s.is(Items.IRON_HELMET) || s.is(Items.IRON_CHESTPLATE) || s.is(Items.IRON_LEGGINGS) || s.is(Items.IRON_BOOTS);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onHurt(LivingHurtEvent event) {
         LivingEntity hurt = event.getEntity();
-        if (event.getSource().getEntity() instanceof ServerPlayer p && hurt != p && SinRules.wrath(event.getAmount(), hurt.getHealth())) {
-            fire(p, "wrath");
+        if (event.getSource().getDirectEntity() instanceof ServerPlayer p && hurt != p) {
+            hurt.getPersistentData().putFloat(RAW_HIT, event.getAmount());
         }
         if (!(hurt instanceof ServerPlayer p)) {
             return;
@@ -133,11 +132,21 @@ public final class NightmareAchievementHooks {
         }
     }
 
+    /** Wrath: a melee hit of 40 or more (before armour) that leaves the target under 30 health, as in the source. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onDamaged(LivingDamageEvent event) {
+        LivingEntity hurt = event.getEntity();
+        if (event.getSource().getDirectEntity() instanceof ServerPlayer p && hurt != p
+                && SinRules.wrath(hurt.getPersistentData().getFloat(RAW_HIT), hurt.getHealth() - event.getAmount())) {
+            fire(p, "wrath");
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onSnowball(ProjectileImpactEvent event) {
         if (event.getProjectile() instanceof Snowball ball && ball.getOwner() instanceof ServerPlayer p
-                && event.getRayTraceResult() instanceof EntityHitResult hit && hit.getEntity() instanceof Mob mob
-                && (mob instanceof Animal || mob instanceof Enemy)) {
+                && event.getRayTraceResult() instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity mob
+                && mob != p) {
             mob.getPersistentData().putUUID(SNOWBALLED_BY, p.getUUID());
             mob.getPersistentData().putLong(SNOWBALLED_AT, mob.level().getGameTime());
             fire(p, "snowball_mob");
@@ -182,12 +191,13 @@ public final class NightmareAchievementHooks {
         if ("btcf:lava_pillow".equals(String.valueOf(net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(event.getState().getBlock())))) {
             fire(p, "mine_lava_pillow");
         }
-        boolean lustOre = event.getState().is(BlockTags.DIAMOND_ORES)
-                || event.getState().getBlock() instanceof NightmareBlocks.SteelOreBlock && NightmareState.stage().progress() < 2;
+        boolean steel = event.getState().getBlock() instanceof NightmareBlocks.SteelOreBlock;
         ItemStack held = p.getMainHandItem();
         boolean chisel = held.getDescriptionId().contains("chisel");
         float speed = held.getItem() instanceof PickaxeItem pick ? pick.getTier().getSpeed() : 0.0F;
-        if (lustOre && SinRules.lust(chisel, held.getItem() instanceof PickaxeItem, speed)) {
+        // steel ore before the Wither counts whatever the tool; otherwise diamond or steel ore with a poor one
+        if (steel && NightmareState.stage().progress() < 2 || (steel || event.getState().is(BlockTags.DIAMOND_ORES))
+                && SinRules.lust(chisel, held.getItem() instanceof PickaxeItem, speed)) {
             fire(p, "lust");
         }
     }
