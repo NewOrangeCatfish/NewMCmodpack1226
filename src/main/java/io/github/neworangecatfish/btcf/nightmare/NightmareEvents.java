@@ -344,11 +344,6 @@ public final class NightmareEvents {
     /** Creepers cannot drown on a Blood Moon; fire primes a creeper outside the Nether (not on a Blood Moon, not fire resistant). */
     @SubscribeEvent
     public static void onAttack(LivingAttackEvent e) {
-        if (NightmareState.enabled() && NightmareState.unkillableMobs() && e.getEntity() instanceof net.minecraft.world.entity.monster.Enemy
-                && e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.player.Player && !e.getEntity().level().isClientSide) {
-            e.setCanceled(true);
-            return;
-        }
         if (!NightmareState.enabled() || !(e.getEntity() instanceof Creeper creeper) || creeper.level().isClientSide) {
             return;
         }
@@ -466,14 +461,31 @@ public final class NightmareEvents {
             return;
         }
         if (swaps && mob.getType() == EntityType.SPIDER && e.getLevel() instanceof ServerLevel sl
-                && SpiderRules.shouldBeJungleSpider(mob.getRandom(), NightmareState.stage().progress())) {
+                && SpiderRules.shouldBeJungleSpider(mob.getRandom(), NightmareState.stage().progress())
+                // a repellent beacon also stops a spider from turning into one
+                && !io.github.neworangecatfish.btcf.endgame.beacon.BeaconEffects.jungleSpiderRepelled(sl, mob.blockPosition())) {
             e.setCanceled(true);
             SpiderRules.replaceWithJungleSpider((net.minecraft.world.entity.monster.Spider) mob, sl);
             return;
         }
-        SkeletonVariant variant = mob.getType() == EntityType.SKELETON && NightmareState.skeletonVariantsEnabled
-                ? SkeletonVariants.assign((net.minecraft.world.entity.monster.Skeleton) mob, NightmareState.stage().progress(), NightmareState.bloodMoon())
-                : SkeletonVariant.NONE;
+        SkeletonVariant variant = SkeletonVariant.NONE;
+        if (mob.getType() == EntityType.SKELETON && NightmareState.skeletonVariantsEnabled) {
+            net.minecraft.world.entity.monster.Skeleton skeleton = (net.minecraft.world.entity.monster.Skeleton) mob;
+            if (NightmareState.eclipse() && e.getLevel() instanceof ServerLevel day
+                    && day.dimension() == net.minecraft.world.level.Level.OVERWORLD) {
+                // in an eclipse each of six kinds is equally likely, whatever the stage
+                int roll = mob.getRandom().nextInt(6);
+                if (roll == 1 && swaps) {
+                    e.setCanceled(true);
+                    NightmareMobs.replaceWithWitherSkeleton(skeleton, day);
+                    return;
+                }
+                variant = SkeletonVariants.eclipseVariant(roll);
+                SkeletonVariants.set(mob, variant);
+            } else {
+                variant = SkeletonVariants.assign(skeleton, NightmareState.stage().progress(), NightmareState.bloodMoon());
+            }
+        }
         if (fireSkeleton) {
             variant = SkeletonVariant.FIRE;
             SkeletonVariants.set(mob, variant);
@@ -503,7 +515,8 @@ public final class NightmareEvents {
             return;
         }
         boolean bm = NightmareState.bloodMoon();
-        net.minecraft.world.entity.player.Player nearest = piglin.level().getNearestPlayer(piglin, bm ? 30.0 : 11.0);
+        net.minecraft.world.entity.player.Player nearest = piglin.level().getNearestPlayer(piglin,
+                NightmareState.hell() ? 50.0 : bm ? 30.0 : 11.0);
         if (nearest != null) {
             NightmareMobs.pigmanConsider(piglin, nearest, bm);
         }

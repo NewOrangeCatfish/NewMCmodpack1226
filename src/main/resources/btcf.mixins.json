@@ -35,6 +35,7 @@
     "PlayerEdgeMixin",
     "BowItemMixin",
     "SwordBlockMixin",
+    "TinkersSwordBlockMixin",
     "TreeFeatureMixin",
     "SpreadingSnowyDirtBlockMixin",
     "SnowLayerBlockMixin",
@@ -46,9 +47,17 @@
     "JunglePyramidVesselMixin",
     "SwampHutBrewingStandMixin",
     "BaseSpawnerDecayMixin",
+    "EnderManGrabMixin",
+    "EnderManTeleportInvoker",
+    "LightningFireMixin",
+    "NearestTargetHeightMixin",
     "SpawnerMossMixin",
     "FortressSoulforgeMixin",
     "ThrownEggMixin",
+    "ChickenEggMixin",
+    "NightmareSightHeightMixin",
+    "NightmarePortalWaitMixin",
+    "NightmareSlowJumpMixin",
     "ItemEntityMixin",
     "EntityFallMixin",
     "EyeOfEnderAccessor",
@@ -139,7 +148,8 @@
     "LivingEntityRendererEclipseMixin",
     "EyesLayerEclipseMixin",
     "HorseMarkingEclipseMixin",
-    "SlimeOuterLayerEclipseMixin"
+    "SlimeOuterLayerEclipseMixin",
+    "SwordBlockPoseMixin"
   ],
   "injectors": {
     "defaultRequire": 1

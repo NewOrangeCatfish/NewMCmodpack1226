@@ -82,7 +82,10 @@ public final class MiteSkins {
         });
     }
 
-    /** A 64 by 64 body skin tiled from a block's texture. */
+    /**
+     * A 64 by 64 body skin tiled from a block's texture. The hat's part of the sheet stays clear: a filled hat is a second
+     * head around the first and hides the glowing eyes.
+     */
     public static ResourceLocation tiled(String key, String block) {
         ResourceLocation from = vanilla("block/" + block);
         return cached(key, from, () -> {
@@ -91,7 +94,8 @@ public final class MiteSkins {
                 NativeImage out = new NativeImage(64, 64, true);
                 for (int y = 0; y < 64; y++) {
                     for (int x = 0; x < 64; x++) {
-                        out.setPixelRGBA(x, y, image.getPixelRGBA(x * side / 16 % side, y * side / 16 % side));
+                        boolean hat = x >= 32 && y < 16;
+                        out.setPixelRGBA(x, y, hat ? 0 : image.getPixelRGBA(x * side / 16 % side, y * side / 16 % side));
                     }
                 }
                 return register(key, out);

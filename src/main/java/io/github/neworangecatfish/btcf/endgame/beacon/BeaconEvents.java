@@ -151,9 +151,18 @@ public final class BeaconEvents {
     public static void respawn(PlayerEvent.PlayerRespawnEvent e) {
         if (e.isEndConquered() || !(e.getEntity() instanceof ServerPlayer p)) return;
         RespawnResult r = RespawnBeacons.respawnAtBeacon(p);
-        if (r != RespawnResult.VALID && RespawnBeacons.binding(p) != null) {
-            p.sendSystemMessage(Component.translatable("block.btcf.beacon.respawn." + r.name().toLowerCase()), true);
+        if (r == RespawnResult.VALID || RespawnBeacons.binding(p) == null) return;
+        p.sendSystemMessage(Component.translatable("block.btcf.beacon.respawn." + r.name().toLowerCase()));
+        // BTW: only an obstructed beacon keeps the binding
+        if (r != RespawnResult.OBSTRUCTED) {
+            RespawnBeacons.clear(p);
+            p.sendSystemMessage(Component.translatable("block.btcf.beacon.playerUnbound"));
         }
+    }
+
+    /** BTW dropMysteryMeat: a player counts as bound while the beacon stands, even out of its range (the drops are rotten flesh). */
+    public static boolean boundToBeacon(ServerPlayer p) {
+        return RespawnBeacons.validate(p, null) != BeaconRules.RespawnResult.MISSING;
     }
 
     public static int rangeOf(int level) {

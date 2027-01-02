@@ -36,3 +36,31 @@ Stage stats, Blood Moon and eclipse schedule and spawning, eclipse mobs and anim
 ## Not checked line by line
 
 Challenge configs, achievements, Bloodwither fight, Underworld, new-mob AI (skeleton, spider, zombie, creeper files), M.E.A. beyond numbers. They have earlier GameTests; no fight was played in a client.
+
+## Second round (2027-01-02): the rest of the mob files, challenge modes, advancements
+
+Source read: Nightmare Mode 1.1.6 mixins and achievements. 1,440 GameTests, unit tests, the four `--check` tools and one client start to the title screen passed (ran). Nothing was played by hand.
+
+### Fixed
+- Animals: Nightmare health, eclipse changes (sheep regrow and heal, no hunger, harder kick), horse kicks monsters, snowball pull, extra eggs and milk timing, drop changes (no enchanted scrolls from zombies, creepers, bats).
+- Spiders and small mobs: jungle spider health and bite, slime web slowness, black widow first web delay, fire spider venom, spider drops, silverfish and creeper variant XP.
+- Skeletons, zombies, pigmen: eclipsed skeleton types and health, eclipsed zombies rise from sun conversion, jump attacks, retargeting, pigman sword drop, fireball rules, rotten arrows break on monsters, items that no longer burn.
+- Player: golden apple rules, water bottle clears effects, no sleep with a block over the bed, portal wait, slowed players cannot jump, Bloodmare water damage, blood gear life steal on all animals.
+- Challenges: Magic Monsters replaced blazes and other Nether and End mobs (now only overworld land); a NoHit player was stuck "Dying"; NoHit ender pearls; Unkillable Mobs covered only some hits; No Skybases missed fences and wooden shapes.
+- Advancements: Wrath checks health after the hit; Iron Zombie no longer counts iron pickaxe, axe or hoe; Lust counts steel ore before the Wither with any tool; Snowball counts any living thing; the Merchant one goes to every player in that world.
+- Mobs look for players 6 blocks up or down under Nightmare (skeletons 12, shadow zombies 10), replacing BTW's 4, as Nightmare's own code does.
+
+### Left out, with reasons
+- Hemp growing twice as fast: the port is already faster (owner's grind cut).
+- Dark storm nights letting mobs spawn at light 4: the base rule could not be read.
+- Sleeping by day or in the Nether: sleeping does not pass time in BTW.
+- End crystal lightning and dragon rules: the owner redesigned the End fight.
+- Fireworks on finishing a challenge, Christmas content, Cancer Mode's creeper ball start item: extras with no feature row.
+- Red water for Bloodmare and its jungle spawn exclusion: looks and spawn detail.
+- Squid skipping charged creepers and animals as targets, zombies eating dropped meat (the BTW base behaviour is missing), the barricade breaking stop detail.
+- Horse speed fixed at 0.225: would remove 1.20 horse variety. Mooshroom health left as it was.
+- Random leather armour on mobs, despawn tuning, blight power-ups, the Wither's bigger hitbox and scroll drop.
+
+### Not checked
+- Anything a person has to see or feel. The Bloodwither, Underworld, villager trades and M.E.A. belong to the other check thread.
+

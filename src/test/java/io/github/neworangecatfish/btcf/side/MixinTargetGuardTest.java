@@ -34,6 +34,7 @@ class MixinTargetGuardTest {
     private static final String INJECT = ANNOTATIONS + "injection/Inject;";
     private static final String REDIRECT = ANNOTATIONS + "injection/Redirect;";
     private static final String SHADOW = ANNOTATIONS + "Shadow;";
+    private static final String PSEUDO = ANNOTATIONS + "Pseudo;";
     private static final String MODIFY_ARGS = ANNOTATIONS + "injection/ModifyArgs;";
     private static final String CI = "org/spongepowered/asm/mixin/injection/callback/CallbackInfo";
     private static final Map<Integer, String> BOXED = Map.of(Type.BOOLEAN, "java/lang/Boolean", Type.BYTE, "java/lang/Byte",
@@ -55,6 +56,9 @@ class MixinTargetGuardTest {
         for (String name : names) {
             ClassNode mixin = parse(Files.readAllBytes(classes.resolve(name + ".class")));
             for (String target : targets(mixin)) {
+                // Another mod's class (a @Pseudo mixin) is not on the test classpath; the run with that mod installed
+                // checks it (SwordBlockGameTests.tinkersSwordsBlock with REAL_MODS=tinkers).
+                if (annotation(mixin.invisibleAnnotations, PSEUDO) != null && target.startsWith("slimeknights/")) continue;
                 check(name, mixin, load(target));
             }
         }

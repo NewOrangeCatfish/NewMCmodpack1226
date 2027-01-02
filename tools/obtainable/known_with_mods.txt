@@ -588,7 +588,6 @@ nightmare minecraft:wooden_sword
 nightmare minecraft:written_book
 nightmare minecraft:yellow_shulker_box
 nightmare tconstruct:bacon
-nightmare tconstruct:battlesign
 nightmare tconstruct:blood_earth_slime_grass
 nightmare tconstruct:blood_ender_slime_grass
 nightmare tconstruct:blood_sky_slime_grass
@@ -1241,7 +1240,6 @@ plain minecraft:wooden_sword
 plain minecraft:written_book
 plain minecraft:yellow_shulker_box
 plain tconstruct:bacon
-plain tconstruct:battlesign
 plain tconstruct:blood_earth_slime_grass
 plain tconstruct:blood_ender_slime_grass
 plain tconstruct:blood_sky_slime_grass

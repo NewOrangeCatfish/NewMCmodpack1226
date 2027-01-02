@@ -85,6 +85,7 @@ public class BtcfMod {
         io.github.neworangecatfish.btcf.lamp.GloomLampRegistry.register(bus); // Gloom Lamp: powered light, gloom and spawn ward (recipe needs Mekanism)
         io.github.neworangecatfish.btcf.dragonblade.DragonBladeRegistry.register(bus); // element dragon bone blades and Storm Capacitor
         io.github.neworangecatfish.btcf.guide.GuideItems.register(bus); // starter guide book, guide slot, network
+        io.github.neworangecatfish.btcf.item.NoShields.register(bus); // no shields: swords block instead
         io.github.neworangecatfish.btcf.ladder.Ladder.register(bus); // pickaxe ladder: ores, metals, and its data pack with Tinkers
         io.github.neworangecatfish.btcf.tinkers.TinkersCompat.register(bus); // shovel head, shovel, casts (only when Tinkers' Construct is loaded)
         bus.addListener(io.github.neworangecatfish.btcf.techtree.TechTreePack::addPack); // modpack tech tree data pack (needs Create, Tinkers, Mekanism or Ice and Fire to do anything)

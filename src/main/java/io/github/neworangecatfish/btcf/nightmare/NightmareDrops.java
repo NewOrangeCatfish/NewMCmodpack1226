@@ -41,6 +41,9 @@ public final class NightmareDrops {
     /** Blood orbs one kill gives on a Blood Moon (0 for mobs that give none). Looting adds 0 to looting more. */
     public static int bloodOrbCount(Entity mob, RandomSource random, int looting) {
         int n;
+        if (mob instanceof io.github.neworangecatfish.btcf.mite.MiteMob) {
+            return 0; // the mobs after MITE drop experience only
+        }
         if (mob instanceof BloodZombie) {
             n = random.nextInt(3) + 2;
         } else if (mob instanceof ZombifiedPiglin) {
@@ -295,7 +298,7 @@ public final class NightmareDrops {
             add(out, NightmareItems.MAGIC_FEATHER.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
         } else if (mob instanceof AbstractHorse) {
             add(out, NightmareItems.SPEED_COIL.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
-        } else if (mob instanceof EnderMan) {
+        } else if (mob instanceof EnderMan && NightmareState.stage().progress() >= 3) { // eyes only after the dragon
             add(out, net.minecraft.world.item.Items.ENDER_EYE, EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
         }
         return out;

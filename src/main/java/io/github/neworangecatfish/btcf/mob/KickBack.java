@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.mob;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.difficulty.ModeRules;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Cow;
@@ -41,7 +42,7 @@ public final class KickBack {
     /** Kicks the player if this animal kicks and is ready; returns true when it did. */
     public static boolean kick(Animal animal, Player player) {
         float damage = damageOf(animal);
-        if (damage <= 0 || player.getAbilities().invulnerable || animal.distanceToSqr(player) > RANGE_SQ || !animal.isAlive()) {
+        if (!ModeRules.largeAnimalsKick || damage <= 0 || player.getAbilities().invulnerable || animal.distanceToSqr(player) > RANGE_SQ || !animal.isAlive()) {
             return false;
         }
         if (animal.isVehicle() && animal.getPassengers().contains(player)) {
@@ -54,10 +55,13 @@ public final class KickBack {
         }
         animal.getPersistentData().putLong(LAST_KICK, now);
         DamageSource source = animal.damageSources().mobAttack(animal);
-        player.hurt(source, damage);
+        // BTW AnimalKickStrengthMultiplier: a kick on a player is weaker on Relaxed, in whole damage points
+        player.hurt(source, (int) (damage * ModeRules.animalKickStrength));
         double dx = player.getX() - animal.getX();
         double dz = player.getZ() - animal.getZ();
-        player.knockback(0.6, -dx, -dz);
+        // Nightmare Mode: an eclipsed animal's kick throws three times as far
+        player.knockback((io.github.neworangecatfish.btcf.nightmare.EclipseBeasts.eclipsed(animal) ? 1.8 : 0.6)
+                * ModeRules.animalKickStrength, -dx, -dz);
         MobNetwork.sendKick(animal);
         return true;
     }

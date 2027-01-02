@@ -123,6 +123,13 @@ def item(name, count=1):
     return e
 
 
+SILK = {"condition": "minecraft:match_tool", "predicate": {"enchantments": [
+    {"enchantment": "minecraft:silk_touch", "levels": {"min": 1}}]}}
+# Vanilla blocks whose own table keeps the block under silk touch. Our drop rule replaces that table, so it keeps the branch.
+SILK_KEEPS = {mc(n) for n in ("stone", "cobblestone", "cobbled_deepslate", "bricks", "nether_bricks", "grass_block", "mycelium",
+                              "podzol", "bookshelf", "gravel")}
+
+
 def loot(bid, r):
     d = r["drop"]
     surv = {"condition": "minecraft:survives_explosion"}
@@ -143,6 +150,8 @@ def loot(bid, r):
         right = item(n, int(c))
     else:
         right = item(d)
+    if bid in SILK_KEEPS:  # vanilla silk touch (BTW canSilkHarvest): the right tool with silk touch gives the block itself
+        right = {"type": "minecraft:alternatives", "children": [{**item(bid), "conditions": [SILK]}, right]}
     pools = [{"rolls": 1, "bonus_rolls": 0, "entries": [right], "conditions": [cond_correct(), surv]}]
     for n, c in (r["bad"] or []):  # one pool per part: a pool picks only one of its entries
         pools.append({"rolls": 1, "bonus_rolls": 0, "entries": [item(n, c)],

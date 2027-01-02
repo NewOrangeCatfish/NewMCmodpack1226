@@ -118,7 +118,8 @@ public class BtwCheckGameTests {
         // gourds fall when nothing holds them up
         h.setBlock(floor.below(), Blocks.STONE);
         for (Block b : new Block[] {Blocks.PUMPKIN, Blocks.MELON, Blocks.HAY_BLOCK, Blocks.MYCELIUM, BtcfBlocks.get("thatch"),
-                BtcfBlocks.get("fresh_pumpkin")}) {
+                BtcfBlocks.get("fresh_pumpkin"), Blocks.OAK_PLANKS, Blocks.OAK_LOG, Blocks.CRAFTING_TABLE, Blocks.BOOKSHELF,
+                Blocks.WHITE_WOOL, BtcfBlocks.get("wicker_block"), BtcfBlocks.get("hamper")}) {
             h.setBlock(floor, b);
             var monster = new MobSpawnEvent.PositionCheck(zombie, h.getLevel(), MobSpawnType.NATURAL, null);
             new BedrockSpawnEvents().onCheck(monster);
@@ -221,6 +222,33 @@ public class BtwCheckGameTests {
             level.getServer().getPlayerList().remove(p);
         }
         h.succeed();
+    }
+
+    /** BTW: bone meal tossed onto the soil (by hand or a dispenser) fertilizes it, one from the stack. */
+    @GameTest(template = "empty", batch = "btwcheck_tossed_bonemeal")
+    public static void tossedBoneMealFertilizesFarmlandAndPlanters(GameTestHelper h) {
+        BlockPos farmland = new BlockPos(1, 2, 1);
+        BlockPos planter = new BlockPos(1, 2, 3);
+        BlockPos[] soil = {farmland, planter};
+        String[] plain = {"farmland", "planter_soil"};
+        net.minecraft.world.entity.item.ItemEntity[] meal = new net.minecraft.world.entity.item.ItemEntity[2];
+        for (int i = 0; i < 2; i++) {
+            h.setBlock(soil[i].below(), Blocks.STONE);
+            h.setBlock(soil[i], BtcfBlocks.get(plain[i]));
+            meal[i] = new net.minecraft.world.entity.item.ItemEntity(h.getLevel(),
+                    h.absolutePos(soil[i]).getX() + 0.5, h.absolutePos(soil[i]).getY() + 1.1,
+                    h.absolutePos(soil[i]).getZ() + 0.5, new ItemStack(net.minecraft.world.item.Items.BONE_MEAL, 3), 0, 0, 0);
+            h.getLevel().addFreshEntity(meal[i]);
+        }
+        h.runAfterDelay(30, () -> {
+            h.assertBlockPresent(BtcfBlocks.get("fertilized_farmland"), farmland);
+            h.assertBlockPresent(BtcfBlocks.get("planter_soil_fertilized"), planter);
+            for (net.minecraft.world.entity.item.ItemEntity item : meal) {
+                h.assertTrue(item.getItem().getCount() == 2, "one bone meal is used, left " + item.getItem().getCount());
+                item.discard();
+            }
+            h.succeed();
+        });
     }
 }
 

@@ -3,6 +3,7 @@ package io.github.neworangecatfish.btcf.heat.block;
 import io.github.neworangecatfish.btcf.heat.HeatRegistry;
 import io.github.neworangecatfish.btcf.heat.entity.CampfireBlockEntity;
 import javax.annotation.Nullable;
+import io.github.neworangecatfish.btcf.difficulty.ModeRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
@@ -78,6 +79,14 @@ public class CampfireBlock extends BaseEntityBlock {
     @Override
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         int lvl = state.getValue(LEVEL);
+        // BTW ShouldCampfiresBeTrampled (Hostile): walking into a fire sets you alight and stamps it out
+        if (ModeRules.campfiresTrampled && lvl > 0 && !level.isClientSide && entity instanceof LivingEntity living && living.isAlive()
+                && !(entity instanceof Player p && p.getAbilities().instabuild)
+                && level.getBlockEntity(pos) instanceof CampfireBlockEntity be) {
+            entity.setSecondsOnFire((lvl + 1) * 2);
+            be.stampOut();
+            return;
+        }
         if (lvl >= 2 && entity instanceof LivingEntity && !entity.fireImmune()) {
             entity.setSecondsOnFire(4);
             entity.hurt(level.damageSources().inFire(), lvl == 3 ? 2.0F : 1.0F);

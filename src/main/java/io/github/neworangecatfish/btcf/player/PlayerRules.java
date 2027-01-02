@@ -265,8 +265,9 @@ public final class PlayerRules {
         now[StatusCategory.HUNGER.ordinal()] = StatusLadders.hungerLevel(d.hunger.food(), offset, gap, creative);
         now[StatusCategory.HEALTH.ordinal()] = StatusLadders.healthLevel(p.getHealth(), offset, gap, creative);
         now[StatusCategory.FAT.ordinal()] = StatusLadders.fatLevel(d.hunger.saturation(), offset, gap, creative);
-        if (io.github.neworangecatfish.btcf.nightmare.NightmareToggles.nite()) {
-            // NITE: no hunger or health penalties (Peckish to Starving, Hurt to Dying), the pools are small by design
+        if (io.github.neworangecatfish.btcf.nightmare.NightmareToggles.nite()
+                || io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() && io.github.neworangecatfish.btcf.nightmare.NightmareState.noHit()) {
+            // NITE and NoHit: no hunger or health penalties (Peckish to Starving, Hurt to Dying), the pools are small by design
             now[StatusCategory.HUNGER.ordinal()] = 0;
             now[StatusCategory.HEALTH.ordinal()] = 0;
         }

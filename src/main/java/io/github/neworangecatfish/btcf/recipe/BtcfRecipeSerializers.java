@@ -30,6 +30,8 @@ public final class BtcfRecipeSerializers {
     public static final RecipeSerializer<ConditionalRecipe> CONDITIONAL = add("conditional", new ConditionalRecipe.Serializer());
     public static final RecipeSerializer<SherdPotRecipe> SHERD_POT = add("sherd_pot", new SimpleCraftingRecipeSerializer<>(SherdPotRecipe::new));
 
+    public static final RecipeSerializer<BottleReturnRecipe> BOTTLE_RETURN = add("bottle_return", new BottleReturnRecipe.Serializer());
+
     static {
         for (BulkSystem s : BulkSystem.values()) {
             BtcfSerializer<BulkRecipe> ser = new BtcfSerializer<>((id, json) -> new BulkRecipe(s, id, json));

@@ -93,10 +93,12 @@ public final class NightmareMobs {
         } else if (mob instanceof Spider spider) {
             boolean jungle = spider instanceof io.github.neworangecatfish.btcf.mob.JungleSpider;
             set(mob, Attributes.FOLLOW_RANGE, MobScaling.spiderFollowRange(p));
-            set(mob, Attributes.MAX_HEALTH, jungle ? MobScaling.jungleSpiderHealth(p, bm) : MobScaling.spiderHealth(p, bm));
+            set(mob, Attributes.MAX_HEALTH, jungle ? MobScaling.jungleSpiderHealth(p) : MobScaling.spiderHealth(p, bm));
             if (p > 0 && !(spider instanceof CaveSpider) && !jungle) {
                 set(mob, Attributes.ATTACK_DAMAGE, MobScaling.spiderDamage(p, bm));
                 scale(mob, Attributes.MOVEMENT_SPEED, MobScaling.SPIDER_SPEED_FACTOR);
+            } else if (!jungle && !(spider instanceof CaveSpider)) {
+                scale(mob, Attributes.MOVEMENT_SPEED, MobScaling.SPIDER_EARLY_SPEED_FACTOR);
             }
             if (RandomEvents.is(io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.Event.SPIDER_RAIN)) {
                 addBase(mob, Attributes.MAX_HEALTH, io.github.neworangecatfish.btcf.core.nightmare.RandomEventRules.SPIDER_RAIN_HEALTH);
@@ -127,6 +129,10 @@ public final class NightmareMobs {
         }
         if (NightmareState.eclipse() && mob.level().dimension() != Level.END) {
             applyEclipse(mob);
+        }
+        if (mob instanceof io.github.neworangecatfish.btcf.mob.JungleSpider) {
+            // a jungle spider's health only follows the stage: no Blood Moon or eclipse bonus
+            set(mob, Attributes.MAX_HEALTH, MobScaling.jungleSpiderHealth(p));
         }
         double nite = NiteMode.mobMultiplier(mob);
         if (nite != 1.0) {
@@ -276,6 +282,12 @@ public final class NightmareMobs {
             int base = NightmareToggles.nite() ? io.github.neworangecatfish.btcf.core.nightmare.NiteRules.MOB_XP : acc.btcf$getXpReward();
             acc.btcf$setXpReward(MobScaling.stagedXp(base, p));
         }
+        if (mob instanceof net.minecraft.world.entity.monster.Silverfish) {
+            ((MobXpAccessor) mob).btcf$setXpReward(1);
+        } else if (NightmareMonsterTricks.creeperVariant(mob)) {
+            MobXpAccessor acc = (MobXpAccessor) mob;
+            acc.btcf$setXpReward(acc.btcf$getXpReward() + 5);
+        }
     }
 
     public static void setBase(LivingEntity mob, Attribute attribute, double value) {
@@ -317,6 +329,9 @@ public final class NightmareMobs {
             return false;
         }
         double range = io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.pigmanAggroRange(goldArmorPieces(player), bm, isEclipsed(piglin));
+        if (NightmareState.hell()) {
+            range = Math.max(range, 50.0);
+        }
         if (player.distanceToSqr(piglin) > range * range) {
             return false;
         }
@@ -345,8 +360,11 @@ public final class NightmareMobs {
      * a one in ten zombie head. Returns the new skeleton.
      */
     public static net.minecraft.world.entity.monster.AbstractSkeleton sunConvert(Zombie zombie, ServerLevel level, int p) {
+        boolean eclipsed = isEclipsed(zombie);
+        int roll = eclipsed ? zombie.getRandom().nextInt(5) : -1;
+        // an eclipsed zombie gets up as any of five kinds: plain, wither, ice, fire or ender
         EntityType<? extends net.minecraft.world.entity.monster.AbstractSkeleton> type =
-                p >= 1 ? EntityType.WITHER_SKELETON : EntityType.SKELETON;
+                (eclipsed ? roll == 1 : p >= 1) ? EntityType.WITHER_SKELETON : EntityType.SKELETON;
         net.minecraft.world.entity.monster.AbstractSkeleton skeleton = type.create(level);
         skeleton.moveTo(zombie.getX(), zombie.getY(), zombie.getZ(), zombie.getYRot(), zombie.getXRot());
         for (net.minecraft.world.entity.EquipmentSlot slot : net.minecraft.world.entity.EquipmentSlot.values()) {
@@ -359,8 +377,16 @@ public final class NightmareMobs {
         if (zombie.getTarget() != null) {
             skeleton.setTarget(zombie.getTarget());
         }
+        // one in 25 empty-handed ones gets up holding a bone club
+        if (skeleton.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND).isEmpty() && zombie.getRandom().nextInt(25) == 0) {
+            skeleton.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+                    new net.minecraft.world.item.ItemStack(io.github.neworangecatfish.btcf.registry.BtcfItems.get("bone_club")));
+        }
         level.addFreshEntity(skeleton);
         set(skeleton, Attributes.FOLLOW_RANGE, 30.0);
+        if (eclipsed && roll > 1 && skeleton instanceof net.minecraft.world.entity.monster.Skeleton plain) {
+            SkeletonVariants.force(plain, SkeletonVariants.eclipseVariant(roll + 1), p);
+        }
         skeleton.setHealth((float) MobScaling.sunSkeletonHealth(skeleton.getMaxHealth(), p, zombie.getRandom().nextInt(7)));
         zombie.discard();
         return skeleton;

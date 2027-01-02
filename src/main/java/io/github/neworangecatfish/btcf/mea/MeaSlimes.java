@@ -26,6 +26,9 @@ public final class MeaSlimes {
 
     /** A freshly spawned slime smaller than size 4 is a core 1 time in 4. */
     public static void join(Slime s) {
+        if (s instanceof MiteMob) {
+            return;
+        }
         boolean core;
         if (splitting) {
             core = splitOwesCore;
@@ -75,9 +78,10 @@ public final class MeaSlimes {
         }
     }
 
-    private static List<Slime> callable(Slime core) {
+    public static List<Slime> callable(Slime core) {
         var box = core.getBoundingBox().inflate(MeaRules.SLIME_CALL_RANGE, MeaRules.SLIME_CALL_HEIGHT, MeaRules.SLIME_CALL_RANGE);
         return core.level().getEntitiesOfClass(Slime.class, box, o -> o != core && !(o instanceof MagmaCube) && o.isAlive()
+                && !(o instanceof io.github.neworangecatfish.btcf.mite.MiteMob)
                 && !isCore(o) && o.getSize() == core.getSize());
     }
 

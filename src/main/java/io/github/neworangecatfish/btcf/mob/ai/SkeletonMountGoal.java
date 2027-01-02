@@ -41,7 +41,8 @@ public class SkeletonMountGoal extends Goal {
         }
         cooldown = reducedTickDelay(20);
         AABB box = skeleton.getBoundingBox().inflate(RANGE, 4.0D, RANGE);
-        List<Spider> spiders = skeleton.level().getEntitiesOfClass(Spider.class, box, s -> s.isAlive() && s.getPassengers().isEmpty());
+        List<Spider> spiders = skeleton.level().getEntitiesOfClass(Spider.class, box, s -> s.isAlive() && s.getPassengers().isEmpty()
+                && !(s instanceof io.github.neworangecatfish.btcf.mite.MiteMob));
         spider = spiders.stream().min(Comparator.comparingDouble(skeleton::distanceToSqr)).orElse(null);
         return spider != null;
     }
