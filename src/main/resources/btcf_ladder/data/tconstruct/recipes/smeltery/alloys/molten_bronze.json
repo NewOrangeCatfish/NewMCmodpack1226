@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:alloy",
+  "inputs": [
+    {
+      "amount": 30,
+      "tag": "forge:molten_copper"
+    },
+    {
+      "amount": 10,
+      "tag": "forge:molten_tin"
+    }
+  ],
+  "result": {
+    "amount": 40,
+    "tag": "forge:molten_bronze"
+  },
+  "temperature": 700
+}

@@ -1,0 +1,42 @@
+{
+  "replace": false,
+  "values": [
+    "btcf:tin_ore",
+    "btcf:deepslate_tin_ore",
+    "btcf:deep_iron_ore",
+    "btcf:manganese_ore",
+    "btcf:mithril_ore",
+    "btcf:ardite_ore",
+    "btcf:adamantium_ore",
+    "minecraft:iron_ore",
+    "minecraft:deepslate_iron_ore",
+    "btcf:deep_strata_iron_ore",
+    "minecraft:deepslate",
+    "minecraft:gold_ore",
+    "minecraft:deepslate_gold_ore",
+    "minecraft:diamond_ore",
+    "minecraft:deepslate_diamond_ore",
+    "minecraft:redstone_ore",
+    "minecraft:deepslate_redstone_ore",
+    "minecraft:lapis_ore",
+    "minecraft:deepslate_lapis_ore",
+    "minecraft:emerald_ore",
+    "minecraft:deepslate_emerald_ore",
+    "minecraft:obsidian",
+    "minecraft:ancient_debris",
+    "btcf:deep_strata_stone",
+    "btcf:deep_strata_gold_ore",
+    "btcf:deep_strata_diamond_ore",
+    "btcf:deep_strata_redstone_ore",
+    "btcf:deep_strata_lapis_ore",
+    "btcf:deep_strata_emerald_ore",
+    "btcf:nm_undercobble",
+    "btcf:nm_steel_ore",
+    "btcf:nm_deepslate_steel_ore",
+    "btcf:nm_deep_strata_steel_ore",
+    {
+      "id": "tconstruct:cobalt_ore",
+      "required": false
+    }
+  ]
+}

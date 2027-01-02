@@ -31,8 +31,11 @@ public final class BtcfCreativeTabs {
                     "kiln", "loose_brick", "oven", "loose_oven", "grout_block", "cauldron", "crucible", "soulforge"),
             "transport", List.of("sail"),
             "building", List.of("deep_strata_coal_ore", "deep_strata_copper_ore", "deep_strata_diamond_ore", "deep_strata_emerald_ore",
-                    "deep_strata_gold_ore", "deep_strata_iron_ore", "deep_strata_lapis_ore", "deep_strata_redstone_ore"),
-            "materials", List.of("hemp_fibers", "saw_dust"),
+                    "deep_strata_gold_ore", "deep_strata_iron_ore", "deep_strata_lapis_ore", "deep_strata_redstone_ore",
+                    "tin_ore", "deepslate_tin_ore", "deep_iron_ore", "manganese_ore", "mithril_ore", "ardite_ore", "adamantium_ore"),
+            "materials", List.of("hemp_fibers", "saw_dust", "raw_tin", "raw_deep_iron", "raw_manganese", "raw_mithril", "raw_ardite",
+                    "raw_adamantium", "tin_ingot", "bronze_ingot", "deep_iron_ingot", "manganese_ingot", "mithril_ingot", "ardite_ingot",
+                    "adamantium_ingot"),
             "misc", List.of("beacon", "infused_skull"));
 
     private static void acceptExternal(String tab, net.minecraft.world.item.CreativeModeTab.Output output) {

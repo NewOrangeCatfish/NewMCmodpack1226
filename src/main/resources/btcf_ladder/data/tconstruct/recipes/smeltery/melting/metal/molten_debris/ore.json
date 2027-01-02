@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "forge:ores/netherite_scrap"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "tconstruct:molten_debris"
+  },
+  "temperature": 1000,
+  "time": 143
+}

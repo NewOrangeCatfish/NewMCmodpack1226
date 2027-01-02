@@ -48,6 +48,7 @@ final class TinkersRegistry {
 
     static void register(IEventBus bus) {
         ITEMS.register(bus);
+        LadderFluids.register(bus);
         bus.addListener(TinkersRegistry::creativeTabs);
     }
 

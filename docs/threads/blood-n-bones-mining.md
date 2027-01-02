@@ -105,3 +105,18 @@ The starting numbers for boost by use are Blood N Bones' (about 200 blocks for c
 - Nothing was run. No game was started with the pack or with these changes. (unknown)
 - Rungs 5 and up of Blood N Bones need Metallurgy, which BTCF does not have, so they are not carried over.
 - Whether Create or Mekanism can mine past these gates (Create drills, Mekanism's disassembler and Meka-Tool). (unknown)
+
+## Built (2027-01-02, owner approved)
+
+Owner's answers: stone in 3 hits; copper heads cast only; bucket, saw, cauldron, iron chisel and hemp take bronze; hammers dig 3x3 on BTW stone and iron ore; blood pickaxe unchanged; soulforged steel pickaxe takes an adamantium head; more ancient debris.
+
+The 12 rungs: flint or stone, copper, bronze, iron, deep iron, steel, cobalt, mithril, manyullyn, netherite, adamantium, soulforged steel. The ladder is on only with Tinkers' Construct installed.
+
+- Tiers: `ladder/LadderTiers`. Locked ores: block tags in the data pack `src/main/resources/btcf_ladder` (`btcf:ladder_gated` lists every block a weak hit leaves standing).
+- New ores: tin, deep iron, manganese, mithril, ardite, adamantium, plus extra ancient debris. Mekanism's tin generation is switched off.
+- Tinkers data is written by `tools/gen_ladder_tinkers.py <tconstruct jar>`, the rest by `tools/gen_ladder.py`.
+- Hammers and after-break traits now work on the stone and ore BTCF breaks itself (`tinkers/TinkersAfterBreak`).
+
+Tests (ran): 1330 GameTests pass alone, with Tinkers, and with all four mods; JUnit passes; the four `--check` tools pass; a real client with Tinkers reaches the title screen. Nothing was played by hand.
+
+Not in this change (own threads): closing the shortcuts (loot picks, Create drill, geodes, bastion loot and others) and showing players which pickaxe a block needs. Until the shortcut fixes are in, steps can be skipped.

@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "forge:ingots/manganese"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "forge:molten_manganese"
+  },
+  "temperature": 800,
+  "time": 60
+}

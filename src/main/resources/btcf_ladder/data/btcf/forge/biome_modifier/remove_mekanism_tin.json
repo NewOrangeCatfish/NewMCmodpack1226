@@ -1,0 +1,15 @@
+{
+  "forge:conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "forge:remove_features",
+  "biomes": "#mekanism:spawn_ores",
+  "features": [
+    "mekanism:ore_tin_small",
+    "mekanism:ore_tin_large"
+  ],
+  "steps": "underground_ores"
+}
