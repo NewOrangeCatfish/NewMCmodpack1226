@@ -12,5 +12,14 @@ Owner approved the ladder on 2027-01-02. This part shows which pickaxe an ore ne
 - Guide book chapter "The pickaxe ladder"; three old guide lines corrected (bronze nuggets for the chisel, melter without iron ingot).
 - Fixed: the inventory scan looked at one stack per item, so an old flint pickaxe could hide a better one from the advancements.
 
+## With the ladder merged
+- `btcf:ladder_gated` also holds deepslate and the deep strata stone, so a too-weak pickaxe leaves those standing too.
+  Two older stone and ore tests now expect that while the ladder is on. To let weak picks break rock again, take the two
+  blocks out of the tag.
+
+## Tests (ran)
+1350 GameTests pass with real Tinkers and 1350 without; 649 JUnit tests pass; the generator `--check` tools pass; the
+game client with the built jar reaches the title screen (GitHub check).
+
 ## Not seen on screen
 Tooltip colour, action bar message, advancement icons and positions, guide pages.
