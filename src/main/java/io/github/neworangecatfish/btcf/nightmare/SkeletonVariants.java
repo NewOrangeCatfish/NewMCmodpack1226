@@ -47,6 +47,26 @@ public final class SkeletonVariants {
         skeleton.getPersistentData().putInt(TAG, v.ordinal());
     }
 
+    /**
+     * The variant of a skeleton born in an eclipse, from a roll of 0 to 5: plain, wither (the caller swaps the mob), ice,
+     * fire, ender, jungle, each one time in six.
+     */
+    public static SkeletonVariant eclipseVariant(int roll) {
+        return switch (roll) {
+            case 2 -> SkeletonVariant.ICE;
+            case 3 -> SkeletonVariant.FIRE;
+            case 4 -> SkeletonVariant.ENDER;
+            case 5 -> SkeletonVariant.JUNGLE;
+            default -> SkeletonVariant.NONE;
+        };
+    }
+
+    /** Puts a variant on a skeleton that did not spawn the normal way. */
+    public static void force(Skeleton skeleton, SkeletonVariant v, int p) {
+        set(skeleton, v);
+        applyStats(skeleton, v, p);
+    }
+
     /** Rolls the variant of a new plain skeleton, stores it and returns it (call before {@code NightmareMobs.apply}). */
     public static SkeletonVariant assign(Skeleton skeleton, int p, boolean bm) {
         SkeletonVariant existing = of(skeleton);
@@ -75,7 +95,8 @@ public final class SkeletonVariants {
     public static void applyStats(Skeleton skeleton, SkeletonVariant v, int p) {
         switch (v) {
             case ENDER -> {
-                NightmareMobs.setBase(skeleton, Attributes.MAX_HEALTH, SkeletonVariant.enderHealth(p));
+                NightmareMobs.setBase(skeleton, Attributes.MAX_HEALTH,
+                        SkeletonVariant.enderHealth(p, NightmareMobs.isEclipsed(skeleton)));
                 NightmareMobs.setBase(skeleton, Attributes.ARMOR, SkeletonVariant.ENDER_ARMOR);
             }
             case FIRE -> {

@@ -60,8 +60,8 @@ public final class MerchantEvents {
         v.setPersistenceRequired();
         v.resetTrades();
         if (v.level() instanceof net.minecraft.server.level.ServerLevel level) {
-            io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.fireNear(level, v.blockPosition(), 16.0, "nm_nightmare_merchant",
-                    io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.facts());
+            // every player in that world, as in the source
+            level.players().forEach(p -> io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi.fire(p, "nm_nightmare_merchant"));
         }
     }
 

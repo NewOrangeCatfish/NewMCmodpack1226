@@ -64,8 +64,8 @@ public final class BloodGear {
         if (!NightmareState.enabled()) {
             return false;
         }
-        int n = worn(wearer);
-        return n > 0 && random.nextInt(10 - n * 2) == 0;
+        // every creature's effects run out a tenth faster; blood armour raises that up to every second tick
+        return random.nextInt(10 - worn(wearer) * 2) == 0;
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)

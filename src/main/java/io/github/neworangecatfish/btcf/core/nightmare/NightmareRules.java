@@ -144,6 +144,14 @@ public final class NightmareRules {
     public static final double BLOOD_MOON_SPAWN_EXCLUSION_SQ = 25.0;
 
     /** Zombified piglin notice range: 8 blocks (11 eclipsed), halved for each gold armour piece the player wears; 30 on a Blood Moon. */
+    /**
+     * A blood zombie does not spawn more than 20 blocks above or below the nearest player, except high up (the player over
+     * y 70 and the spot over y 60).
+     */
+    public static boolean bloodZombieHeightAllowed(double y, double playerY) {
+        return Math.abs(y - playerY) <= 20 || playerY > 70 && y > 60;
+    }
+
     public static double pigmanAggroRange(int goldPieces, boolean bloodMoon) {
         return pigmanAggroRange(goldPieces, bloodMoon, false);
     }
