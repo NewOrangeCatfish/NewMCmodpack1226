@@ -41,7 +41,7 @@ public class AdvancementLayoutGameTests {
             String old = cells.put(key, a.getId().toString());
             helper.assertTrue(old == null, key + " holds both " + old + " and " + a.getId());
         }
-        long own = cells.values().stream().filter(v -> !v.startsWith("btcf_techtree:")).count();
+        long own = cells.values().stream().filter(v -> !v.startsWith("btcf_techtree:") && !v.startsWith("btcf_ladder:")).count();
         helper.assertTrue(own == 266, "266 nodes (150 BTW + 116 Nightmare), got " + own);
         helper.succeed();
     }

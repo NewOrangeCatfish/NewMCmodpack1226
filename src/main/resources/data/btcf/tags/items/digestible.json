@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:leather_helmet",
+    "minecraft:leather_chestplate",
+    "minecraft:leather_leggings",
+    "minecraft:leather_boots",
+    "btcf:tanned_leather_helmet",
+    "btcf:tanned_leather_chest",
+    "btcf:tanned_leather_leggings",
+    "btcf:tanned_leather_boots",
+    "btcf:wool_helmet",
+    "btcf:wool_chest",
+    "btcf:wool_leggings",
+    "btcf:wool_boots"
+  ]
+}

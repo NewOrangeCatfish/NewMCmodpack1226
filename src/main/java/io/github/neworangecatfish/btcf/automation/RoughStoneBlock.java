@@ -92,8 +92,26 @@ public class RoughStoneBlock extends Block {
 
     /** One chipping step for a tool of BTW level {@code toolLevel}; only for a block below step 15. */
     void chip(ServerLevel level, BlockPos pos, BlockState state, Direction side, int toolLevel) {
-        int d = state.getValue(DAMAGE) + 1;
         List<ItemStack> out = new ArrayList<>();
+        int d = step(state.getValue(DAMAGE), toolLevel, out);
+        level.setBlock(pos, state.setValue(DAMAGE, d), 3);
+        eject(level, pos, side, out);
+    }
+
+    /**
+     * All the chipping steps left, in one hit, with the pieces an iron pickaxe would get on the way. The next hit breaks
+     * the block. Used by pickaxes while the pickaxe ladder is on, so a block of stone takes 3 hits.
+     */
+    void finish(ServerLevel level, BlockPos pos, BlockState state, Direction side) {
+        List<ItemStack> out = new ArrayList<>();
+        for (int d = state.getValue(DAMAGE); d < 15;) d = step(d, 2, out);
+        level.setBlock(pos, state.setValue(DAMAGE, 15), 3);
+        eject(level, pos, side, out);
+    }
+
+    /** The damage after one step from {@code damage}; adds what that step throws to {@code out}. */
+    private int step(int damage, int toolLevel, List<ItemStack> out) {
+        int d = damage + 1;
         if (d <= 8) {
             if ((d & 1) == 0) out.add(piece(false, 1));
             else if (d <= 5 && toolLevel >= 2) {
@@ -101,8 +119,7 @@ public class RoughStoneBlock extends Block {
                 out.add(piece(true, 1));
             }
         } else if (d == 12) out.add(gravel(1));
-        level.setBlock(pos, state.setValue(DAMAGE, d), 3);
-        eject(level, pos, side, out);
+        return d;
     }
 
     static void eject(ServerLevel level, BlockPos pos, Direction side, List<ItemStack> drops) {

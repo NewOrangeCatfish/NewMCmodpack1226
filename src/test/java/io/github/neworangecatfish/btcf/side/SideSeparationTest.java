@@ -31,7 +31,8 @@ class SideSeparationTest {
             "mixin/HumanoidModelFatMixin", "mixin/HumanoidArmorLayerFatMixin", "mixin/GuiHeartsMixin", "mixin/LightTextureMixin", "mixin/PotionParticlesMixin", "mixin/MouseHandlerMixin", "mixin/GhastTranslucentMixin", "mixin/TitleScreenMixin", "mixin/TimerMixin", "mixin/ClientLevelSkyMixin", "mixin/LevelRendererSlimeRainMixin", "mixin/LevelRendererSkyMixin", "mixin/WaterDropParticleSlimeMixin", "mixin/InventoryScreenGuideMixin", "mixin/RecipeBookComponentAccessor",
             "mixin/AdvancementsScreenMixin", "mixin/AdvancementTabMixin", "mixin/AdvancementWidgetMixin", "mixin/ForgeGuiFoodMixin",
             "mixin/LivingEntityRendererEclipseMixin", "mixin/EyesLayerEclipseMixin", "mixin/HorseMarkingEclipseMixin", "mixin/SlimeOuterLayerEclipseMixin", "mixin/SwordBlockPoseMixin",
-            "create/kinetic/CreateBootstrap" /* names create/client only behind FMLEnvironment.dist == CLIENT */);
+            "create/kinetic/CreateBootstrap" /* names create/client only behind FMLEnvironment.dist == CLIENT */,
+            "tinkers/LadderFluids" /* FluidType.initializeClient: Forge calls it only on a client */);
 
     private static final String ROOT = "io/github/neworangecatfish/btcf/";
 

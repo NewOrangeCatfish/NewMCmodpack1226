@@ -22,5 +22,5 @@ A blocked hit of d becomes (1 + d) / 2 before armor, and the held item loses 1 d
 - Not played by a human: how blocking feels (unknown).
 
 ## Left for others
-- `techtree/pack` loot injectors that hand out the Battlesign (bastion, piglin bartering) are the shortcuts thread's files; it drops them in its branch. Until then the loot modifier removes the item.
+- The `techtree/pack` side (bastion and barter loot that handed out the Battlesign) was done by the shortcuts thread and is merged.
 - Tinkers' guide books and station screens may still mention shields (unknown).

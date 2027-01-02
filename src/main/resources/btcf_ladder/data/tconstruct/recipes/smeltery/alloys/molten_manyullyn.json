@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:alloy",
+  "inputs": [
+    {
+      "amount": 10,
+      "tag": "forge:molten_cobalt"
+    },
+    {
+      "amount": 10,
+      "tag": "forge:molten_ardite"
+    }
+  ],
+  "result": {
+    "amount": 20,
+    "tag": "forge:molten_manyullyn"
+  },
+  "temperature": 1000
+}

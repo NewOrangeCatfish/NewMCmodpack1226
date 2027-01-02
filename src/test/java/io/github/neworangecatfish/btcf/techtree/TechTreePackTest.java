@@ -132,41 +132,53 @@ class TechTreePackTest {
     }
 
     @Test
-    void steelIsOneTagAcrossMods() throws IOException {
-        JsonObject tag = json(PACK.resolve("data/forge/tags/items/ingots/steel.json"));
-        assertFalse(tag.get("replace").getAsBoolean());
-        assertEquals("btcf:soulforged_steel_ingot", tag.getAsJsonArray("values").get(0).getAsJsonObject().get("id").getAsString());
+    void soulforgedSteelIsNotOrdinarySteel() {
+        // one shared tag let soulforged steel and other mods' steel stand in for each other (pickaxe ladder, 2027-01-02)
+        for (String tag : new String[] {"ingots", "nuggets", "storage_blocks"}) {
+            assertFalse(Files.exists(PACK.resolve("data/forge/tags/items/" + tag + "/steel.json")), tag);
+        }
     }
 
     private static final Path TINKERS = ROOT.resolve("techtree/pack/btcf_techtree_tinkers");
 
     @Test
-    void tinkersOnlyPackRemovesOtherToolsAndNothingElse() throws IOException {
+    void tinkersOnlyPackRemovesOtherTools() throws IOException {
         assertEquals(15, json(TINKERS.resolve("pack.mcmeta")).getAsJsonObject("pack").get("pack_format").getAsInt());
         int disabled = 0;
         try (Stream<Path> s = Files.walk(TINKERS.resolve("data"))) {
             for (Path p : s.filter(f -> f.toString().endsWith(".json")).collect(Collectors.toList())) {
                 JsonObject j = json(p);
-                String name = p.getFileName().toString();
-                if (name.equals("gravel_to_flint.json")) {
-                    assertFalse(j.has("conditions"), "the gravel recipe is plain");
-                    continue;
-                }
-                if (p.toString().replace('\\', '/').contains("/advancements/")) {
+                String path = p.toString().replace('\\', '/');
+                if (path.contains("/advancements/")) {
                     // tool achievements also take the Tinkers tool; a vanilla tool stays listed so found tools count
                     String conditions = j.getAsJsonObject("criteria").getAsJsonObject("unlock").getAsJsonObject("conditions").toString();
                     assertTrue(conditions.contains("tconstruct:") && conditions.contains("minecraft:"), p + " " + conditions);
                     continue;
                 }
-                assertEquals("forge:false", j.getAsJsonArray("conditions").get(0).getAsJsonObject().get("type").getAsString(), p.toString());
-                assertTrue(name.matches(".*(pickaxe|axe|shovel|hoe|sword).*"), "only tool recipes are removed here: " + p);
-                disabled++;
+                boolean toolRecipe = path.contains("/recipes/") && !path.contains("/soulforge/") && !path.contains("/smeltery/")
+                        && p.getFileName().toString().matches(".*(pickaxe|axe|shovel|hoe|sword).*");
+                if (toolRecipe) {
+                    assertEquals("forge:false", j.getAsJsonArray("conditions").get(0).getAsJsonObject().get("type").getAsString(), path);
+                    disabled++;
+                }
             }
         }
         assertTrue(disabled >= 30, "vanilla tools and BTW copies removed: " + disabled);
         assertTrue(Files.exists(TINKERS.resolve("data/minecraft/recipes/iron_pickaxe.json")));
-        // steel tools are soulforge recipes of btcf and stay
-        assertFalse(Files.exists(TINKERS.resolve("data/btcf/recipes/soulforge")));
+    }
+
+    /** The only Soulforge recipes the pack touches are the soulforged pickaxe and mattock, which take an adamantium head. */
+    @Test
+    void soulforgedPicksTakeAnAdamantiumHead() throws IOException {
+        Path dir = TINKERS.resolve("data/btcf/recipes/soulforge");
+        Set<String> names = new HashSet<>();
+        try (Stream<Path> s = Files.walk(dir)) {
+            for (Path p : s.filter(f -> f.toString().endsWith(".json")).collect(Collectors.toList())) {
+                names.add(p.getFileName().toString());
+                assertTrue(json(p).toString().contains("btcf:adamantium"), p.toString());
+            }
+        }
+        assertEquals(Set.of("0044_steel_pickaxe.json", "0045_mattock.json"), names);
     }
 
     @Test

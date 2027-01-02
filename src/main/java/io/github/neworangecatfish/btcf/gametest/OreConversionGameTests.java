@@ -2,6 +2,7 @@ package io.github.neworangecatfish.btcf.gametest;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
+import io.github.neworangecatfish.btcf.ladder.LadderRules;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import io.github.neworangecatfish.btcf.registry.BtcfItems;
 import net.minecraft.core.BlockPos;
@@ -52,7 +53,8 @@ public class OreConversionGameTests {
 
     @GameTest(template = "arena", timeoutTicks = 40)
     public static void aStonePickTurnsIronOreIntoRoughStoneAndThrowsAChunk(GameTestHelper h) {
-        ItemStack pick = new ItemStack(Items.STONE_PICKAXE);
+        // with the pickaxe ladder on, iron ore asks for a bronze pick or better (LadderGameTests covers who gets what)
+        ItemStack pick = new ItemStack(LadderRules.active() ? Items.IRON_PICKAXE : Items.STONE_PICKAXE);
         h.assertTrue(mine(h, Blocks.IRON_ORE.defaultBlockState(), pick), "break cancelled");
         h.assertBlockPresent(BtcfBlocks.get("upper_strata_rough_stone"), P);
         h.assertTrue(items(h, BtcfItems.get("iron_ore_chunk")) >= 1, "an iron ore chunk was thrown out");
@@ -62,7 +64,9 @@ public class OreConversionGameTests {
 
     @GameTest(template = "arena", timeoutTicks = 40)
     public static void aPickThatCannotHarvestTheOreLeavesItAlone(GameTestHelper h) {
-        h.assertTrue(!mine(h, Blocks.GOLD_ORE.defaultBlockState(), new ItemStack(Items.STONE_PICKAXE)), "stone pick, gold ore: nothing special");
+        // with the pickaxe ladder on, the hint rules also cancel the break, so the ore stays; without it nothing happens here
+        h.assertTrue(mine(h, Blocks.GOLD_ORE.defaultBlockState(), new ItemStack(Items.STONE_PICKAXE)) == LadderRules.active(),
+                "stone pick, gold ore: kept by the ladder, else nothing special");
         h.assertBlockPresent(Blocks.GOLD_ORE, P);
         h.succeed();
     }

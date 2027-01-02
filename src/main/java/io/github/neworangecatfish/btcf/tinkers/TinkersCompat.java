@@ -1,5 +1,11 @@
 package io.github.neworangecatfish.btcf.tinkers;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
 
@@ -22,6 +28,18 @@ public final class TinkersCompat {
     public static void register(IEventBus bus) {
         if (loaded()) {
             TinkersRegistry.register(bus);
+            TinkersAfterBreak.register();
+        }
+    }
+
+    /**
+     * For a break btcf cancelled to do its own thing (BTW stone and ores): the tool still gets what its traits do after
+     * breaking a block (bonus XP, magnet, momentum) and a hammer still digs its area, which Tinkers would otherwise only
+     * do on a finished break.
+     */
+    public static void afterCancelledBreak(ServerLevel level, Player player, ItemStack stack, BlockState state, BlockPos pos) {
+        if (loaded() && player instanceof ServerPlayer sp && stack.getTag() != null && stack.getTag().contains("tic_stats")) {
+            TinkersAfterBreak.run(level, sp, stack, state, pos);
         }
     }
 }

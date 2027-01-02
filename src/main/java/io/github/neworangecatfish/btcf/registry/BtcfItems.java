@@ -72,6 +72,9 @@ public final class BtcfItems {
     private static Item blockItem(String blockName, Item.Properties props) {
         Block block = BtcfBlocks.get(blockName);
         RegistryObject<Block> wall = BtcfBlocks.wallTorches().get(blockName);
+        if (blockName.equals("finite_burning_torch") || blockName.equals("infinite_burning_torch")) {
+            return new io.github.neworangecatfish.btcf.torch.BurningTorchItem(block, wall.get(), props, blockName.startsWith("finite"));
+        }
         if (wall != null) return new StandingAndWallBlockItem(block, wall.get(), props, Direction.DOWN);
         return new BlockItem(block, props);
     }

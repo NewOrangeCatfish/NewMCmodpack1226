@@ -29,6 +29,36 @@ public final class PowerWalk {
     }
 
     /**
+     * Follows a gear box's input back, axle line by axle line and gear box by gear box, until it reaches a source axle (a
+     * mill). False when the chain comes round to a box it already passed: a ring of gear boxes that only feeds itself. BTW
+     * 3.1.0 fixed that "looping mechanical power" by forcing one box off when a mill stops, but here the off and on pulses
+     * can then travel round the ring for ever (ran), so the chain is followed instead. An unloaded part counts as fed.
+     */
+    public static boolean fedByAMill(Level level, BlockPos gearBox, Direction input) {
+        java.util.Set<BlockPos> passed = new java.util.HashSet<>();
+        BlockPos box = gearBox;
+        Direction towardInput = input;
+        while (passed.add(box)) {
+            BlockPos p = box.relative(towardInput);
+            for (int n = 0; ; n++) {
+                if (n > MAX_WALK || !level.isLoaded(p)) return true;
+                BlockState s = level.getBlockState(p);
+                if (!(s.getBlock() instanceof AxleBlock a) || s.getValue(AxleBlock.AXIS) != towardInput.getAxis()) break;
+                if (a.isSource()) return true;
+                p = p.relative(towardInput);
+            }
+            BlockState end = level.getBlockState(p);
+            if (!(end.getBlock() instanceof GearBoxBlock) || !end.getValue(GearBoxBlock.ON)
+                    || end.getValue(GearBoxBlock.FACING) == towardInput.getOpposite()) {
+                return false;
+            }
+            box = p;
+            towardInput = end.getValue(GearBoxBlock.FACING);
+        }
+        return false;
+    }
+
+    /**
      * Overpower: from the centre axle, walks both ways along its axis over axles and calls
      * {@link MechanicalConsumer#onOverpower} on the first non-axle block at each end if it takes axle power from that side.
      */

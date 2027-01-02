@@ -102,4 +102,18 @@ public class PulleyBlock extends MechanicalConsumerBlock implements EntityBlock 
     public List<ItemStack> getDrops(BlockState state, net.minecraft.world.level.storage.loot.LootParams.Builder b) {
         return List.of(new ItemStack(PowerRegistry.PULLEY_ITEM.get()));
     }
+
+    // BTW: a comparator reads the rope inside
+    @SuppressWarnings("deprecation")
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        PulleyBlockEntity be = BlockEntityHost.unwrap(level.getBlockEntity(pos), PulleyBlockEntity.class);
+        return be == null ? 0 : net.minecraftforge.items.ItemHandlerHelper.calcRedstoneFromInventory(be.getItems());
+    }
 }

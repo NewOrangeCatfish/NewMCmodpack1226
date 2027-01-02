@@ -70,6 +70,7 @@ public class BtcfMod {
         PowerRegistry.register(bus);
         HeatRegistry.register(bus);
         BtcfMobs.register(bus);
+        io.github.neworangecatfish.btcf.mite.MiteMobs.register(bus); // mobs after MITE (kept out of the shared mob registry)
         io.github.neworangecatfish.btcf.nightmare.glitch.GlitchMobs.register(bus); // Glitch Creeper (safe: no kick)
         io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWitherMobs.register(bus); // Bloodwither boss, Wither Minion, Falling Chicken, Blood Bones
         io.github.neworangecatfish.btcf.nightmare.NightmareItems.register(bus); // Nightmare Mode material items
@@ -85,6 +86,7 @@ public class BtcfMod {
         io.github.neworangecatfish.btcf.dragonblade.DragonBladeRegistry.register(bus); // element dragon bone blades and Storm Capacitor
         io.github.neworangecatfish.btcf.guide.GuideItems.register(bus); // starter guide book, guide slot, network
         io.github.neworangecatfish.btcf.item.NoShields.register(bus); // no shields: swords block instead
+        io.github.neworangecatfish.btcf.ladder.Ladder.register(bus); // pickaxe ladder: ores, metals, and its data pack with Tinkers
         io.github.neworangecatfish.btcf.tinkers.TinkersCompat.register(bus); // shovel head, shovel, casts (only when Tinkers' Construct is loaded)
         bus.addListener(io.github.neworangecatfish.btcf.techtree.TechTreePack::addPack); // modpack tech tree data pack (needs Create, Tinkers, Mekanism or Ice and Fire to do anything)
         if (io.github.neworangecatfish.btcf.create.CreateCompat.loaded()) {
