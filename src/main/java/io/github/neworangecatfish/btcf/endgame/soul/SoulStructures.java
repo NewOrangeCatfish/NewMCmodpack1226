@@ -65,6 +65,20 @@ public final class SoulStructures {
         for (BlockPos p : ps) level.blockUpdated(p, Blocks.AIR);
     }
 
+    /** Nightmare Mode: no Wither of either kind is called below sea level or high in the sky of the overworld. */
+    private static boolean wrongHeight(ServerLevel level, BlockPos head) {
+        if (!io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() || level.dimension() != Level.OVERWORLD) return false;
+        String key;
+        if (head.getY() < io.github.neworangecatfish.btcf.core.nightmare.WitherRules.SUMMON_MIN_Y) key = "bosses.btcf.wither_summon_sealevel";
+        else if (head.getY() > io.github.neworangecatfish.btcf.core.nightmare.WitherRules.SUMMON_MAX_Y) key = "bosses.btcf.wither_summon_too_high";
+        else return false;
+        var player = level.getNearestPlayer(head.getX(), head.getY(), head.getZ(), -1.0, false);
+        if (player != null) {
+            player.sendSystemMessage(net.minecraft.network.chat.Component.translatable(key).withStyle(net.minecraft.ChatFormatting.YELLOW));
+        }
+        return true;
+    }
+
     static boolean golem(ServerLevel level, BlockPos head) {
         BlockPos b1 = head.below(), b2 = head.below(2);
         if (is(level, b1, SNOW_BODY) && is(level, b2, SNOW_BODY)) {
@@ -91,6 +105,7 @@ public final class SoulStructures {
     }
 
     static boolean wither(ServerLevel level, BlockPos head) {
+        if (wrongHeight(level, head)) return false;
         if (io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodRitual.attempt(level, head)) return true; // Nightmare Mode: Blood Bones build calls the Bloodwither
         if (io.github.neworangecatfish.btcf.underworld.AwakenedRitual.attempt(level, head)) return true; // the Underworld's Awakened Wither
         if (head.getY() < level.getMinBuildHeight() + 2 || level.dimension() != Level.OVERWORLD) return false;

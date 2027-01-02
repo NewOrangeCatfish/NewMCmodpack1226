@@ -245,6 +245,14 @@ public final class ClientShots {
                 mc.screen.mouseClicked(x, y, button);
                 mc.screen.mouseReleased(x, y, button);
             }
+            case "drag" -> { // drag <dx> <dy>: drags the open screen's view with the left button, in GUI-scaled pixels
+                String[] a = arg.split(" ");
+                double x = mc.getWindow().getGuiScaledWidth() / 2.0;
+                double y = mc.getWindow().getGuiScaledHeight() / 2.0;
+                mc.screen.mouseDragged(x, y, 0, 0, 0); // the advancements screen starts scrolling on the first drag
+                mc.screen.mouseDragged(x, y, 0, Double.parseDouble(a[0]), Double.parseDouble(a[1]));
+                mc.screen.mouseReleased(x, y, 0);
+            }
             case "press" -> { // presses the first button of the open screen whose class or text contains the argument
                 for (net.minecraft.client.gui.components.events.GuiEventListener child : mc.screen.children()) {
                     if (child instanceof net.minecraft.client.gui.components.Button b

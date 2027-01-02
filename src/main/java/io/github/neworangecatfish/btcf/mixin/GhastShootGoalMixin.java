@@ -23,6 +23,16 @@ public abstract class GhastShootGoalMixin {
         return GhastRules.fireThreshold(ghast, vanilla);
     }
 
+    @ModifyConstant(method = "tick", constant = @Constant(intValue = -40))
+    private int btcf$cooldown(int vanilla) {
+        return GhastRules.cooldown(ghast, vanilla);
+    }
+
+    @ModifyConstant(method = "tick", constant = @Constant(intValue = 10))
+    private int btcf$warning(int vanilla) {
+        return GhastRules.warnThreshold(ghast, vanilla);
+    }
+
     /** On a Blood Moon in the Nether, and at a player wearing a carved pumpkin, a ghast fires from twice as far. */
     @ModifyConstant(method = "tick", constant = @Constant(doubleValue = 4096.0D))
     private double btcf$range(double vanilla) {

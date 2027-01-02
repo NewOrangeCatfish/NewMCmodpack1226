@@ -144,6 +144,15 @@ public final class PlayerRules {
 
     // ---- per-tick rules ----
 
+    /** One tick of gloom. Nightmare Mode adds 5 to the counter first, so it builds six times as fast. */
+    public static GloomModel.Result gloomTick(GloomModel gloom, boolean inGloom, double biteRoll) {
+        GloomModel.Result result = gloom.tick(inGloom, biteRoll);
+        if (inGloom && io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()) {
+            gloom.addCounter(io.github.neworangecatfish.btcf.core.nightmare.NightmareRules.GLOOM_EXTRA_COUNTER);
+        }
+        return result;
+    }
+
     public static DamageSource gloomSource(Level level) {
         return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(GLOOM_DAMAGE));
     }
@@ -183,7 +192,9 @@ public final class PlayerRules {
         }
         // BTW counts the moon: a clear new moon night takes all of the sky light away
         int darken = GloomModel.skyDarkening(p.level().getTimeOfDay(1.0F), p.level().getDayTime(),
-                p.level().getRainLevel(1.0F), p.level().getThunderLevel(1.0F));
+                p.level().getRainLevel(1.0F), p.level().getThunderLevel(1.0F),
+                p.level().dimension() == Level.OVERWORLD && io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()
+                        && io.github.neworangecatfish.btcf.nightmare.NightmareState.eclipse());
         int light = Math.max(p.level().getMaxLocalRawBrightness(feet, darken), p.level().getMaxLocalRawBrightness(feet.above(), darken));
         return light == 0;
     }
@@ -234,7 +245,7 @@ public final class PlayerRules {
 
         // gloom
         boolean inGloom = isInGloom(p, mode);
-        GloomModel.Result g = d.gloom.tick(inGloom, p.getRandom().nextDouble());
+        GloomModel.Result g = gloomTick(d.gloom, inGloom, p.getRandom().nextDouble());
         if (inGloom && io.github.neworangecatfish.btcf.mea.MeaState.enabled() && io.github.neworangecatfish.btcf.mea.MeaSenses.nearEnd(p)) {
             d.gloom.addCounter(io.github.neworangecatfish.btcf.core.mea.MeaRules.GLOOM_EXTRA_COUNTER);
         }

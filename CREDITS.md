@@ -49,6 +49,7 @@ The mod pack can run these next to Better Than Catfish. They are their authors' 
 - [Create](https://github.com/Creators-of-Create/Create) by **simibubi** and the Creators of Create.
 - [Mekanism](https://github.com/mekanism/Mekanism) by **aidancbrady** and the Mekanism team.
 - [Ice and Fire](https://github.com/AlexModGuy/Ice_and_Fire) by **Alexthe666** and **Raptorfarian**, and [Ice and Fire Community Edition](https://github.com/IAFEnvoy/IceAndFire-CE) by **IAFEnvoy**.
+- [Jade](https://modrinth.com/mod/jade) by **Snownee** (CC BY-NC-SA 4.0): shows what you are looking at, such as the pickaxe a block needs.
 - The libraries they need: Mantle by SlimeKnights, Citadel by Alexthe666, Uranus and Jupiter by IAFEnvoy, Cloth Config by shedaniel and Architectury by the Architectury team.
 
 # Also thanks
