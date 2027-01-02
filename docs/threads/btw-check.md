@@ -18,7 +18,8 @@ Scope: everything in `docs/FEATURES.md` that comes from BTW CE 3.1.1. Not here: 
 ## What players will notice, in Standard mode too
 
 - Early new moon nights are now black (torches matter from the first week).
-- Zombies notice you from 16 blocks instead of 35, and mobs ignore players more than 4 blocks above or below them. BTW's values; this makes Standard easier.
+- Zombies notice you from 16 blocks instead of 35 (BTW's value). This makes Standard easier.
+- Without Nightmare Mode, mobs also ignore players more than 4 blocks above or below them. With it, Nightmare's own sight height applies.
 - Dying alone skips to the next morning.
 
 ## Passed
