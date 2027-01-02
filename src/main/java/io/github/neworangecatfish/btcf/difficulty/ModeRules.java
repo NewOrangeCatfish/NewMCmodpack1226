@@ -1,5 +1,10 @@
 package io.github.neworangecatfish.btcf.difficulty;
 
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.AbstractSkeleton;
+import io.github.neworangecatfish.btcf.nightmare.NightmareState;
+import io.github.neworangecatfish.btcf.mob.ShadowZombie;
+import io.github.neworangecatfish.btcf.core.nightmare.MonsterTrickRules;
 import io.github.neworangecatfish.btcf.core.difficulty.DifficultyMode;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -47,6 +52,14 @@ public final class ModeRules {
         netherTorchesStartFires = mode.getBool("ShouldNetherCoalTorchesStartFires");
         witherSkeletonsUnderground = mode.getBool("ShouldWitherSkeletonsSpawnUnderground");
         tallGrassDropsSeeds = mode.getBool("ShouldTallGrassDropWheatSeeds");
+    }
+
+    /** How far up or down this mob notices a player. Nightmare Mode replaces BTW's value with its own. */
+    public static double verticalTargetDistance(Mob mob) {
+        if (NightmareState.enabled() && mob instanceof Monster) {
+            return MonsterTrickRules.sightHeight(mob instanceof AbstractSkeleton, mob instanceof ShadowZombie);
+        }
+        return verticalTargetDistance;
     }
 
     /** The mobs that had BTW's target goal with its height limit. */

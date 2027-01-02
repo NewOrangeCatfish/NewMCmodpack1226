@@ -57,6 +57,9 @@ public class SpiderWebProjectile extends ThrowableItemProjectile {
         Entity e = hit.getEntity();
         e.hurt(damageSources().thrown(this, getOwner()), 0.0F);
         if (!level().isClientSide()) {
+            if (nightmareWebHit(e)) {
+                return;
+            }
             BlockPos feet = e.blockPosition();
             if (!tryWeb(feet.below()) && !tryWeb(feet)) {
                 dropTangledWeb(feet);
@@ -64,9 +67,31 @@ public class SpiderWebProjectile extends ThrowableItemProjectile {
         }
     }
 
+    /**
+     * Nightmare Mode (1.1.6 by elmi2305, MIT; new code): web slows a player it hits. A slime's web slows more and leaves no
+     * web behind; returns true in that case.
+     */
+    public boolean nightmareWebHit(Entity target) {
+        if (!io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()) {
+            return false;
+        }
+        boolean slime = getOwner() instanceof net.minecraft.world.entity.monster.Slime;
+        if (target instanceof net.minecraft.world.entity.player.Player player) {
+            int amplifier = slime ? 1 : 0;
+            int progress = io.github.neworangecatfish.btcf.nightmare.NightmareState.stage().progress();
+            player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                    net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, (amplifier + 1) * (20 + progress * 20), amplifier));
+        }
+        return slime;
+    }
+
     @Override
     protected void onHitBlock(BlockHitResult hit) {
         if (!level().isClientSide()) {
+            if (io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()
+                    && getOwner() instanceof net.minecraft.world.entity.monster.Slime) {
+                return;
+            }
             BlockPos pos = hit.getBlockPos().relative(hit.getDirection());
             if (!tryWeb(pos)) {
                 dropTangledWeb(pos);

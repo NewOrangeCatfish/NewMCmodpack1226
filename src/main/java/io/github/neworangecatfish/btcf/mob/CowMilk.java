@@ -24,7 +24,8 @@ import java.util.function.IntUnaryOperator;
  * BTW cow milk (CowEntity patch, read): a fully fed adult cow collects milk for 24000 ticks (and gets hungrier a tick faster while it
  * does), then holds it. Only a cow holding milk gives it to a bucket, and a bucket on a cow without milk does nothing (vanilla would
  * give milk every time). A hurt cow squirts its milk away (not mooshrooms). Turning famished empties the udder. A new adult cow starts
- * with a random count, holding milk at once when that reaches 24000. State is in the entity's persistent data.
+ * with a random count, holding milk at once when that reaches 24000. Nightmare Mode: 4000 to 6000 ticks instead of 24000.
+ * State is in the entity's persistent data.
  */
 @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class CowMilk {
@@ -76,7 +77,10 @@ public final class CowMilk {
             return false;
         }
         int n = count(cow) + 1;
-        if (n >= MILK_PERIOD) {
+        int period = io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()
+                ? io.github.neworangecatfish.btcf.core.nightmare.AnimalNightmareRules.milkPeriod(cow.getRandom().nextInt(2000))
+                : MILK_PERIOD;
+        if (n >= period) {
             setGotMilk(cow, true);
             setCount(cow, 0);
             io.github.neworangecatfish.btcf.fx.BtcfFx.play(cow.level(), io.github.neworangecatfish.btcf.fx.BtcfFx.COW_REGEN_MILK, cow.blockPosition().above(), 0);

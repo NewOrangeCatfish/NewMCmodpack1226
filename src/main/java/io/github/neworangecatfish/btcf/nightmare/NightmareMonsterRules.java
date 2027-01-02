@@ -91,6 +91,14 @@ public final class NightmareMonsterRules {
             e.setCanceled(true);
             return;
         }
+        // a rotten arrow breaks on a monster without hurting it
+        if (e.getEntity() instanceof Monster && e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.Arrow rotten
+                && rotten.getTags().contains(io.github.neworangecatfish.btcf.item.ArrowItems.ROTTEN_TAG)) {
+            rotten.playSound(net.minecraft.sounds.SoundEvents.ITEM_BREAK, 1.0F, 1.2F);
+            rotten.discard();
+            e.setCanceled(true);
+            return;
+        }
         if (e.getEntity() instanceof Monster monster && e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.Arrow arrow
                 && tryDeflect(monster, arrow, monster.getRandom().nextInt(deflectBound(NightmareState.stage().progress())))) {
             e.setCanceled(true);

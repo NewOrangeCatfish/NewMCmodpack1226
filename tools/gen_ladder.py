@@ -201,6 +201,7 @@ def blocks_and_items():
         dump(assets / f"models/item/{metal}_ingot.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:item/{metal}_ingot"}})
     for metal in ("deep_iron", "manganese", "mithril", "ardite", "adamantium"):
         lang[f"fluid_type.{MOD}.molten_{metal}"] = f"Molten {METALS[metal][0]}"
+    lang[f"tooltip.{MOD}.miner_ladder_ores"] = "Leaves pickaxe-locked ores in the ground. Mine those with a pickaxe."
     old = json.loads(lang_path.read_text())
     insert(lang_path, "}", [f"  {json.dumps(k)}: {json.dumps(v)}" for k, v in lang.items() if k not in old])
 
@@ -256,6 +257,13 @@ def pack_tags():
         + b("deep_strata_stone", "deep_strata_gold_ore", "deep_strata_diamond_ore", "deep_strata_redstone_ore",
             "deep_strata_lapis_ore", "deep_strata_emerald_ore", "nm_undercobble")
         + steel_ore + [optional("tconstruct:cobalt_ore")])
+
+    # the ores among them (no rock, no obsidian): Mekanism's Digital Miner leaves these in the ground, since it would take
+    # every one with only an iron pickaxe's worth of progress behind it (owner, 2027-01-02). It still digs around them.
+    gated = json.loads((PACK_DATA / f"{MOD}/tags/blocks/ladder_gated.json").read_text())["values"]
+    rock = set(vanilla("deepslate", "obsidian") + b("deep_strata_stone", "nm_undercobble"))
+    tag(MOD, "ladder_ores", [v for v in gated if not (isinstance(v, str) and v in rock)])
+    tag("mekanism", "miner_blacklist", [f"#{MOD}:ladder_ores"])
 
 
 def pack_loot():

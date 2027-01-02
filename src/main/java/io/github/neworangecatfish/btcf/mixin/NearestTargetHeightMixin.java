@@ -28,7 +28,8 @@ public abstract class NearestTargetHeightMixin extends TargetGoal {
 
     @Inject(method = "findTarget", at = @At("TAIL"))
     private void btcf$heightLimit(CallbackInfo ci) {
-        if (target instanceof Player && ModeRules.limitsHeight(mob) && Math.abs(target.getY() - mob.getY()) > ModeRules.verticalTargetDistance) {
+        if (target instanceof Player && ModeRules.limitsHeight(mob)
+                && Math.abs(target.getY() - mob.getY()) > ModeRules.verticalTargetDistance(mob)) {
             target = null;
         }
     }
