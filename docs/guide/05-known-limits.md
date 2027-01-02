@@ -31,7 +31,7 @@ JEI is compile-only: it is not on the dev runtime classpath because JEI 15.75 ne
 
 ## Flaky tests (they pass on a rerun)
 
-`skeletonWalksToASpiderAndMountsIt`, `blockDispenserCollectsItemsAndBlocksWhenPowerDrops`, `lensBeamLightsDetectorAtADistance`, `puddleDriesUpInTwoSteps`, `bricksBreakWithoutFloorAndDrop`, and three power timing tests named in `docs/threads/port-cooking.md`. (read: `docs/REVIEW.md` section 6) A GameTest run deletes `run/world` first.
+`skeletonWalksToASpiderAndMountsIt`, `blockDispenserTakesBackBlocksButLeavesLooseItemsWhenPowerDrops`, `lensBeamLightsDetectorAtADistance`, `puddleDriesUpInTwoSteps`, `bricksBreakWithoutFloorAndDrop`, and three power timing tests named in `docs/threads/port-cooking.md`. (read: `docs/REVIEW.md` section 6) A GameTest run deletes `run/world` first.
 
 ## Build and CI
 

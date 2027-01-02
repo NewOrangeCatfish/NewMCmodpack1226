@@ -171,13 +171,29 @@ public class MillstoneBlockEntity extends MachineBlockEntity {
             sl.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 7, 0.4, 0.3, 0.4, 0.02);
             io.github.neworangecatfish.btcf.automation.CompanionCubeBlock.whine(level, pos);
         }
-        setItem(0, ItemStack.EMPTY);
+        ItemStack left = getItem(0).copy(); // only one goes in by hand; anything above that is kept
+        left.shrink(1);
+        setItem(0, left);
         if (r != null) {
             for (ItemStack out : r.outputs()) {
                 eject(level, pos, out.copy());
             }
         }
         dirty = true;
+    }
+
+    /** A click on a loaded stone gets the item back, out of the side clicked. */
+    public void ejectContents(Level level, BlockPos pos, Direction face) {
+        ItemStack stack = removeItemNoUpdate(0);
+        progress = 0;
+        setChanged();
+        if (!stack.isEmpty()) {
+            ItemEntity entity = new ItemEntity(level, pos.getX() + 0.5 + face.getStepX() * 0.65, pos.getY() + 0.45,
+                    pos.getZ() + 0.5 + face.getStepZ() * 0.65, stack);
+            entity.setDeltaMovement(face.getStepX() * 0.06, 0.1, face.getStepZ() * 0.06);
+            entity.setPickUpDelay(10);
+            level.addFreshEntity(entity);
+        }
     }
 
     /** Throws a stack out of a random horizontal side with a small random speed and a 10 tick pickup delay. */

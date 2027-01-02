@@ -4,7 +4,7 @@ import io.github.neworangecatfish.btcf.heat.HeatRegistry;
 import io.github.neworangecatfish.btcf.heat.HeatTags;
 import io.github.neworangecatfish.btcf.heat.block.OvenBlock;
 import io.github.neworangecatfish.btcf.heat.logic.HeatMath;
-import io.github.neworangecatfish.btcf.heat.menu.OvenMenu;
+import io.github.neworangecatfish.btcf.storage.BasketBlock;
 import io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.ForgeHooks;
 
 /**
- * Brick oven: a furnace that keeps a fuel reserve (up to 7100 ticks, BTW 14200: halved) that does not burn until the oven is lit by
+ * Brick oven: no screen and no hopper input (BTW CE OvenTileEntity). It is a furnace that keeps a fuel reserve (up to 7100 ticks, BTW 14200: halved) that does not burn until the oven is lit by
  * hand, burns fuel at 4 times the vanilla value (BTW 2 x 4, halved) and cooks at 200 << shift times 4 (BTW 400) ticks per item.
  * Slots: 0 input, 1 fuel, 2 output. (data/machines.json "brick_oven")
  */
@@ -61,6 +61,45 @@ public class OvenBlockEntity extends BaseContainerBlockEntity {
 
     public int fuel() { return fuel; }
     public boolean lit() { return lit; }
+
+    /** BTW updateCookStack: what shows in the oven and what a click takes: the food, else the result, else waiting fuel. */
+    public ItemStack cookStack() {
+        if (!items.get(INPUT).isEmpty()) return items.get(INPUT);
+        return !items.get(OUTPUT).isEmpty() ? items.get(OUTPUT) : items.get(FUEL);
+    }
+
+    /**
+     * BTW givePlayerCookStack: everything comes out. The shown stack goes to the player; anything else (only an oven from an
+     * older version, or one with a hopper's leftovers, holds more) is thrown out of the front.
+     */
+    public void giveContents(net.minecraft.world.entity.player.Player player, Direction front) {
+        if (level == null) return;
+        ItemStack shown = cookStack();
+        for (int i = 0; i < items.size(); i++) {
+            ItemStack s = items.get(i);
+            if (s.isEmpty()) continue;
+            items.set(i, ItemStack.EMPTY);
+            if (s == shown) {
+                BasketBlock.giveOrEject(level, worldPosition, front, player, s);
+            } else {
+                BlockPos out = worldPosition.relative(front);
+                net.minecraft.world.Containers.dropItemStack(level, out.getX() + 0.5, out.getY() + 0.25, out.getZ() + 0.5, s);
+            }
+        }
+        progress = 0;
+        setChanged();
+    }
+
+    /** BTW attemptToAddFuel: as many as fit; one even without room while the fuel shows low. Returns how many were taken. */
+    public int addFuelFromHand(ItemStack stack) {
+        int per = HeatMath.ovenBurnTime(ForgeHooks.getBurnTime(stack, null));
+        int take = HeatMath.ovenFuelItemsToTake(fuel, per, stack.getCount());
+        if (take > 0) {
+            fuel += per * take;
+            setChanged();
+        }
+        return take;
+    }
     public int progress() { return progress; }
     public int total() { return total; }
     public void setFuel(int f) { fuel = f; }
@@ -88,8 +127,8 @@ public class OvenBlockEntity extends BaseContainerBlockEntity {
     @Override public ItemStack removeItemNoUpdate(int i) { return ContainerHelper.takeItem(items, i); }
     @Override public void setItem(int i, ItemStack s) { items.set(i, s); if (s.getCount() > getMaxStackSize()) s.setCount(getMaxStackSize()); setChanged(); }
     @Override public void clearContent() { items.clear(); }
-    /** Hoppers (vanilla and the BTW one) may only fill the input and fuel slots, and only take the output. */
-    @Override public boolean canPlaceItem(int slot, ItemStack s) { return slot == INPUT || (slot == FUEL && acceptsAsFuel(s)); }
+    /** BTW doesBlockHopperInsert: nothing is fed in from outside. Taking the result from below still works. */
+    @Override public boolean canPlaceItem(int slot, ItemStack s) { return false; }
     @Override public boolean canTakeItem(net.minecraft.world.Container target, int slot, ItemStack s) { return slot == OUTPUT; }
     @Override public boolean stillValid(net.minecraft.world.entity.player.Player p) { return Container_stillValid(p); }
     private boolean Container_stillValid(net.minecraft.world.entity.player.Player p) {
@@ -97,7 +136,8 @@ public class OvenBlockEntity extends BaseContainerBlockEntity {
                 && p.distanceToSqr(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5) <= 64.0;
     }
     @Override protected Component getDefaultName() { return Component.translatable("container.btcf.oven"); }
-    @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return new OvenMenu(id, inv, this, data); }
+    /** BTW has no oven screen. */
+    @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return null; }
 
     @Override
     protected void saveAdditional(CompoundTag tag) {
@@ -120,12 +160,12 @@ public class OvenBlockEntity extends BaseContainerBlockEntity {
         total = tag.getInt("Total");
     }
 
-    /** The input stack last sent to clients (the renderer draws the item being cooked). */
-    private ItemStack sentInput = ItemStack.EMPTY;
+    /** The stack last sent to clients (the renderer draws what is in the oven). */
+    private ItemStack sentShown = ItemStack.EMPTY;
 
-    private void syncInput() {
-        if (level == null || level.isClientSide || ItemStack.matches(items.get(INPUT), sentInput)) return;
-        sentInput = items.get(INPUT).copy();
+    private void syncShown() {
+        if (level == null || level.isClientSide || ItemStack.matches(cookStack(), sentShown)) return;
+        sentShown = cookStack().copy();
         level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
@@ -144,7 +184,7 @@ public class OvenBlockEntity extends BaseContainerBlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState state, OvenBlockEntity be) {
         if (level instanceof ServerLevel sl) {
             be.tickOnce(sl, pos);
-            be.syncInput();
+            be.syncShown();
         }
     }
 

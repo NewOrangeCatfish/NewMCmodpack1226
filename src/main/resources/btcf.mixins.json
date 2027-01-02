@@ -9,6 +9,8 @@
     "SquidHeadMixin",
     "SquidSunMixin",
     "StructureStartAbandonmentMixin",
+    "AbstractArrowAccessor",
+    "FurnaceFuelMixin",
     "SinglePoolElementTemplateAccess",
     "SinglePoolElementAbandonmentMixin",
     "PumpkinPatchMixin",

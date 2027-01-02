@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import io.github.neworangecatfish.btcf.power.WindMillEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.resources.ResourceLocation;
@@ -58,7 +57,7 @@ public class MillRenderer extends EntityRenderer<MillEntity> {
                     box(ps, buf.getBuffer(RenderType.entityCutout(WOOD)), -0.125f, 0.156f, -0.125f, 0.125f, 6.22f, 0.125f, light, 1f, 1f, 1f);
                     ps.pushPose();
                     ps.mulPose(Axis.YP.rotationDegrees(-15f));
-                    float[] c = e instanceof WindMillEntity w ? DyeColor.byId(w.getBladeColor(i)).getTextureDiffuseColors() : new float[] {1f, 1f, 1f};
+                    float[] c = DyeColor.byId(e.getBladeColor(i)).getTextureDiffuseColors();
                     // blade: 16 px wide, 84 px long, 1 px thick, starts 15 px out, tilted 15 degrees
                     box(ps, buf.getBuffer(RenderType.entityCutout(CLOTH)), 0.11f, 0.94f, -0.03f, 1.11f, 6.19f, 0.03f, light, c[0], c[1], c[2]);
                     ps.popPose();
@@ -95,7 +94,8 @@ public class MillRenderer extends EntityRenderer<MillEntity> {
                 for (int i = 0; i < 8; i++) { // sails
                     ps.pushPose();
                     ps.mulPose(Axis.YP.rotationDegrees(45f * i));
-                    cuboid(ps, cloth, 70.4f, -50f, -20f, 1, 100, 20, 16, 16, light, 1f, 1f, 1f);
+                    float[] c = DyeColor.byId(e.getBladeColor(i)).getTextureDiffuseColors();
+                    cuboid(ps, cloth, 70.4f, -50f, -20f, 1, 100, 20, 16, 16, light, c[0], c[1], c[2]);
                     ps.popPose();
                 }
             }

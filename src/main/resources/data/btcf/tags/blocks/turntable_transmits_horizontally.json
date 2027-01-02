@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "btcf:light_block",
+    "btcf:companion_cube",
+    {
+      "id": "btcf:platform",
+      "required": false
+    },
+    {
+      "id": "btcf:piston_shovel",
+      "required": false
+    },
+    {
+      "id": "btcf:infernal_enchanter",
+      "required": false
+    }
+  ]
+}

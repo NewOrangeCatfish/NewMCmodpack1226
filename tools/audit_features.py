@@ -135,7 +135,7 @@ GENERIC_ITEM_CLASSES = {"StoneBrickItem", "WhiteStoneBrickItem", "class_1069", "
                         "BarkItem", "NetherBrickItem", "NetherSludgeItem",
                         # plain food classes: hunger, saturation, poisoning and wolf and zombie flags come from the food table (data/food.json);
                         # the cured meat fizz is CraftedSounds; the wicker piece campfire and oven rules are CampfireBlockEntity.canBeFedDirectly
-                        # and OvenBlockEntity.acceptsAsFuel (GameTests campfireRefusesLogsAndHalfMadeWickerAsFuel, ovenFuelSlotRefusesWickerPieces)
+                        # and OvenBlockEntity.acceptsAsFuel (GameTests campfireRefusesLogsAndHalfMadeWickerAsFuel, ovenRefusesWickerPiecesAsFuel)
                         "HardBoiledEggItem", "RawMysteryMeatItem", "CookedMysteryMeatItem", "HighResolutionFoodItem", "CuredFoodItem",
                         "WickerPieceItem",
                         # the baited rod is a flagged vanilla rod: BaitedHooks, FishingRodBaitingRecipe, BaitedFishingGameTests

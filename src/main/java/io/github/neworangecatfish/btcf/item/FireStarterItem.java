@@ -80,7 +80,7 @@ public class FireStarterItem extends Item {
     /** Light the block. Returns whether something was lit (a campfire that burns, or an oven with no fuel, is not). */
     public static boolean light(Level level, BlockPos pos, BlockState state) {
         if (state.getBlock() instanceof CampfireBlock && level.getBlockEntity(pos) instanceof CampfireBlockEntity be) {
-            if (state.getValue(CampfireBlock.LEVEL) > 0) return false;
+            if (state.getValue(CampfireBlock.LEVEL) > 0 || be.rainedOn()) return false;
             be.ignite();
             return true;
         }

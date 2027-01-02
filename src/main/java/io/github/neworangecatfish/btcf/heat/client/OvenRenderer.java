@@ -13,11 +13,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-/** BTW OvenRenderer.renderCookStack: the item being cooked shows in the oven opening, 0.40625 above the floor. Never seen in a client. */
+/** BTW OvenRenderer.renderCookStack: the food, or what it became, shows in the oven opening, 0.40625 above the floor. Never seen in a client. */
 public class OvenRenderer implements BlockEntityRenderer<OvenBlockEntity> {
     @Override
     public void render(OvenBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        ItemStack stack = be.getItem(OvenBlockEntity.INPUT);
+        ItemStack stack = be.cookStack();
         if (stack.isEmpty() || be.getLevel() == null || !be.getBlockState().hasProperty(OvenBlock.FACING)) return;
         Direction facing = be.getBlockState().getValue(OvenBlock.FACING);
         int lit = LevelRenderer.getLightColor(be.getLevel(), be.getBlockPos().relative(facing));

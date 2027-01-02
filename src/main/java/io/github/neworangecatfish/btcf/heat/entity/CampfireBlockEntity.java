@@ -19,6 +19,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -113,7 +115,7 @@ public class CampfireBlockEntity extends BlockEntity {
 
     public boolean interact(Player player, InteractionHand hand) {
         ItemStack in = player.getItemInHand(hand);
-        if ((in.is(Items.FLINT_AND_STEEL) || in.is(Items.FIRE_CHARGE)) && !fire.lit()) {
+        if ((in.is(Items.FLINT_AND_STEEL) || in.is(Items.FIRE_CHARGE)) && !fire.lit() && !rainedOn()) {
             ignite();
             if (in.is(Items.FLINT_AND_STEEL)) in.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand)); else in.shrink(1);
             return true;
@@ -167,7 +169,7 @@ public class CampfireBlockEntity extends BlockEntity {
     }
 
     private boolean isCookable(ItemStack stack) {
-        return !stack.isEmpty() && level != null && (HeatRecipes.findCampfire(level, stack).isPresent() || stack.getItem().isEdible());
+        return !stack.isEmpty() && level != null && HeatRecipes.findCampfire(level, stack).isPresent();
     }
 
     /** A worn stick snaps under the food: the stick is gone and the food falls off with a puff of saw dust. */
@@ -178,6 +180,11 @@ public class CampfireBlockEntity extends BlockEntity {
         Containers.dropItemStack(level, x, y, z, food.split(1));
         Containers.dropItemStack(level, x, y, z, new ItemStack(io.github.neworangecatfish.btcf.power.PowerRegistry.SAW_DUST.get()));
         level.playSound(null, worldPosition, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.8F, 1.0F);
+    }
+
+    /** BTW: a campfire cannot be lit while rain falls on it. */
+    public boolean rainedOn() {
+        return level != null && level.isRainingAt(worldPosition.above());
     }
 
     public void ignite() {
@@ -243,18 +250,31 @@ public class CampfireBlockEntity extends BlockEntity {
     /** One tick of the whole campfire. Public so GameTests can run it. */
     public void tickOnce(ServerLevel sl, BlockPos pos) {
         int before = fire.level();
-        if (fire.lit() && sl.isRainingAt(pos.above()) && sl.random.nextDouble() < RAIN_CHANCE) {
-            fire.extinguish(false); // rain: no smouldering (BTW extinguishFire(false))
+        if ((fire.lit() || fire.smoulder() > 0) && sl.isRainingAt(pos.above()) && sl.random.nextDouble() < RAIN_CHANCE) {
+            fire.douse(); // rain puts out the flames and the embers (BTW extinguishFire(false))
             cookTicks = 0;
             burnTicks = 0;
             sl.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 1.0F);
         }
+        burnItemsLyingInIt(sl, pos);
         fire.tick();
         if (fire.level() >= 2 && sl.random.nextDouble() < SPREAD_CHANCE) trySpread(sl, pos);
         tickCooking(sl);
         syncHeld();
         if (fire.level() != before) refreshState();
         if (sl.getGameTime() % 40 == 0) setChanged();
+    }
+
+    /** BTW: anything the campfire takes as fuel that falls into a burning or smouldering one is burned, the whole stack. */
+    private void burnItemsLyingInIt(ServerLevel sl, BlockPos pos) {
+        if (!fire.lit() && fire.smoulder() <= 0) return;
+        for (ItemEntity entity : sl.getEntitiesOfClass(ItemEntity.class, new AABB(pos), ItemEntity::isAlive)) {
+            ItemStack stack = entity.getItem();
+            int burn = canBeFedDirectly(stack) ? ForgeHooks.getBurnTime(stack, null) : 0;
+            if (burn <= 0) continue;
+            addFuel(burn * stack.getCount());
+            entity.discard();
+        }
     }
 
     /** Cooking and burning run side by side (BTW): cook at medium+, burn any non-burned item at large. */

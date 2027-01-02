@@ -20,22 +20,26 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Invisible helper block. A detector block puts one in the air in front of it to feel entities ({@link #ENTITY}); a lens
- * puts a line of them (the beam, {@link #BEAM}) and lights them ({@link #LIT}) while the lens is lit.
+ * puts a line of them (the beam, {@link #BEAM}) and lights them ({@link #LIT}) while the lens is lit. A lit cell gives off
+ * light ({@link #GLOW}) only where something is in it or the beam runs into a block (BTW CE glowing detector logic,
+ * CC BY 4.0, rules only).
  */
 public class DetectorLogicBlock extends Block {
     public static final BooleanProperty ENTITY = BooleanProperty.create("entity");
     public static final BooleanProperty LIT = BooleanProperty.create("lit");
     public static final BooleanProperty BEAM = BooleanProperty.create("beam");
+    public static final BooleanProperty GLOW = BooleanProperty.create("glow");
     private static final int TICK_RATE = 4;
 
     public DetectorLogicBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(ENTITY, false).setValue(LIT, false).setValue(BEAM, false));
+        registerDefaultState(stateDefinition.any().setValue(ENTITY, false).setValue(LIT, false).setValue(BEAM, false)
+                .setValue(GLOW, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(ENTITY, LIT, BEAM);
+        builder.add(ENTITY, LIT, BEAM, GLOW);
     }
 
     @Override
@@ -92,6 +96,20 @@ public class DetectorLogicBlock extends Block {
         if (inside || !state.getValue(BEAM)) {
             level.scheduleTick(pos, this, TICK_RATE);
         }
+    }
+
+    /** A block put into a beam cuts it: the cells behind it go, unless another lens also reaches them. */
+    @SuppressWarnings("deprecation")
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (!level.isClientSide && !newState.isAir() && !newState.is(this)) {
+            for (Direction toLens : Direction.values()) {
+                if (LensBlock.lensAlong(level, pos, toLens) != null) {
+                    LensBlock.clearBeyond(level, pos, toLens.getOpposite());
+                }
+            }
+        }
+        super.onRemove(state, level, pos, newState, moved);
     }
 
     /** True if a detector block next to this one faces it. */

@@ -101,7 +101,7 @@ public abstract class VesselBlock extends BaseEntityBlock implements MechanicalC
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         BlockEntity be = level.getBlockEntity(pos);
-        if (be instanceof VesselBlockEntity vessel && player instanceof ServerPlayer sp) {
+        if (be instanceof VesselBlockEntity vessel && player instanceof ServerPlayer sp && !vessel.openSideBlocked()) {
             NetworkHooks.openScreen(sp, vessel, buf -> { buf.writeBlockPos(pos); buf.writeBoolean(vessel.isCrucible()); });
         }
         return InteractionResult.CONSUME;

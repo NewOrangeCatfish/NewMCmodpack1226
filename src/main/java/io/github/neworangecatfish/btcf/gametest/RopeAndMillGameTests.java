@@ -51,7 +51,7 @@ public class RopeAndMillGameTests {
     @GameTest(template = ARENA, batch = "rope_ladder", timeoutTicks = 100)
     public static void ropeOnAnAnchorLetsDownARopeLadder(GameTestHelper h) {
         BlockPos anchor = new BlockPos(3, 9, 3);
-        h.setBlock(anchor, PowerRegistry.ANCHOR.get());
+        h.setBlock(anchor, PowerRegistry.ANCHOR.get().defaultBlockState().setValue(io.github.neworangecatfish.btcf.power.AnchorBlock.FACING, Direction.DOWN));
         h.setBlock(new BlockPos(3, 5, 3), Blocks.STONE);
         ServerPlayer p = join(h, new BlockPos(3, 9, 1));
         ItemStack stack = new ItemStack(PowerRegistry.ROPE_ITEM.get(), 10);
@@ -105,20 +105,14 @@ public class RopeAndMillGameTests {
     }
 
     @GameTest(template = ARENA, batch = "rope_raise", timeoutTicks = 200)
-    public static void raisingTheAnchorBreaksALadderHungFromIt(GameTestHelper h) {
-        BlockPos pulley = new BlockPos(3, 9, 3);
-        BlockPos anchor = pulley.below(3);
-        h.setBlock(pulley, PowerRegistry.PULLEY.get());
-        h.setBlock(pulley.below(), PowerRegistry.ROPE.get());
-        h.setBlock(pulley.below(2), PowerRegistry.ROPE.get());
+    public static void anUprightAnchorHoldsNoRopeUnderIt(GameTestHelper h) {
+        BlockPos anchor = new BlockPos(3, 9, 3);
         h.setBlock(anchor, PowerRegistry.ANCHOR.get());
-        h.setBlock(anchor.below(), PowerRegistry.ROPE.get());
-        h.setBlock(anchor.below(2), PowerRegistry.ROPE.get());
-        RealModTestSupport.powerPulleyFromWest(h, pulley, PowerRegistry.POWERED_AXLE.get().defaultBlockState().setValue(AxleBlock.AXIS, Direction.Axis.X));
-        h.succeedWhen(() -> {
-            h.assertBlockPresent(PowerRegistry.ANCHOR.get(), pulley.below());
-            h.assertTrue(!rope(h, anchor) && !rope(h, anchor.below()) && !rope(h, anchor.below(2)), "no rope is left floating");
-        });
+        ServerPlayer p = join(h, new BlockPos(3, 9, 1));
+        ItemStack stack = new ItemStack(PowerRegistry.ROPE_ITEM.get(), 2);
+        useOn(h, p, stack, anchor);
+        h.assertTrue(!rope(h, anchor.below()) && stack.getCount() == 2, "BTW: an anchor with its loop on top takes its rope from above");
+        succeed(h, p);
     }
 
     private static BlockState axle(Direction.Axis axis) {

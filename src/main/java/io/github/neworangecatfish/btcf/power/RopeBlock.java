@@ -31,7 +31,9 @@ public class RopeBlock extends Block {
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockState above = level.getBlockState(pos.above());
-        return above.getBlock() instanceof RopeBlock || above.getBlock() instanceof PulleyBlock || above.getBlock() instanceof AnchorBlock;
+        // BTW: a rope does not hang from under an upright anchor, that one hangs from its own rope
+        return above.getBlock() instanceof RopeBlock || above.getBlock() instanceof PulleyBlock
+                || above.getBlock() instanceof AnchorBlock && above.getValue(AnchorBlock.FACING) != Direction.UP;
     }
 
     @Override

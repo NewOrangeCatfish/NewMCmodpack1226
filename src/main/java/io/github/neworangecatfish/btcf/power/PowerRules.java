@@ -6,7 +6,7 @@ package io.github.neworangecatfish.btcf.power;
  * <p>Numbers come from {@code data/power.json} (BTW CE 3.1.1 reading, see {@code docs/power-rules.md}).
  * The model: a network is a straight line of axles. A source (source axle, or a gear box that is on) offers 4 to
  * the axle next to it. Every axle passes on one level less. An axle that would end up at level 0 next to a live
- * neighbour breaks. Two flows that meet head on in the same cell break that cell.
+ * neighbour breaks. A line that two sources feed from both sides breaks where the flows meet.
  */
 public final class PowerRules {
     /** Highest level a plain axle holds. */
@@ -90,7 +90,33 @@ public final class PowerRules {
             else if (m > SOURCE_OFFER) out[i] = 0; // cut off behind a breaking cell
             else out[i] = SOURCE_OFFER - m;
         }
+        breakWhereFlowsCross(dl, dr, out);
         return out;
+    }
+
+    /**
+     * BTW (AxleBlock.validatePowerLevel, CC BY 4.0): an axle whose two neighbours both offer more than it holds breaks. A
+     * second source on a line that already carries power always finds such an axle, also when the flows meet between two
+     * cells and not in the middle of one. One cell breaks per crossing, the rest is worked out again once it is gone.
+     */
+    private static void breakWhereFlowsCross(int[] dl, int[] dr, int[] out) {
+        int n = out.length;
+        for (int from = 0; from < n; from++) {
+            if (!fedBothWays(dl, dr, from)) continue;
+            int best = from;
+            boolean breaks = false;
+            int to = from;
+            for (; to < n && fedBothWays(dl, dr, to); to++) {
+                breaks |= out[to] == BREAK;
+                if (Math.abs(dl[to] - dr[to]) < Math.abs(dl[best] - dr[best])) best = to;
+            }
+            if (!breaks) out[best] = BREAK;
+            from = to;
+        }
+    }
+
+    private static boolean fedBothWays(int[] dl, int[] dr, int i) {
+        return dl[i] > 0 && dr[i] > 0 && dl[i] < SOURCE_OFFER && dr[i] < SOURCE_OFFER;
     }
 
     /** Level used for "is powered" checks. Source axle is 4, plain axle is its level. */

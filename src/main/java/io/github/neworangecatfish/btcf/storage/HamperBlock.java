@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.storage;
 
+import io.github.neworangecatfish.btcf.power.PowerBreaks;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -20,6 +21,13 @@ import net.minecraft.world.phys.BlockHitResult;
 public class HamperBlock extends BasketBlock {
     public HamperBlock(Properties props) {
         super(props.noOcclusion());
+    }
+
+    @Override
+    protected void dropParts(Level level, BlockPos pos) {
+        PowerBreaks.drop(level, pos, PowerBreaks.modItem("hemp_fibers"), 2);
+        PowerBreaks.drop(level, pos, PowerBreaks.modItem("wicker_pane"), 4);
+        PowerBreaks.drop(level, pos, PowerBreaks.modItem("saw_dust"), 2);
     }
 
     @Nullable

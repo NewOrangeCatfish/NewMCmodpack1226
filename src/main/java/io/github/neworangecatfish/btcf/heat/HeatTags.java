@@ -17,8 +17,10 @@ public final class HeatTags {
 
     /** Items a tipped vessel keeps inside (fired bricks). */
     public static final TagKey<Item> VESSEL_KEEPS = item("vessel_keeps");
-    /** Items a stoked crucible destroys, one per cook. */
+    /** Items a stoked crucible destroys, one per cook, on top of food and burnable blocks (see CrucibleBlockEntity). */
     public static final TagKey<Item> INCINERATED_IN_CRUCIBLE = item("incinerated_in_crucible");
+    /** Never destroyed, although it is food or burns: BTW's golden apple and wooden devices, and the golden carrot (inferred). */
+    public static final TagKey<Item> NOT_INCINERATED_IN_CRUCIBLE = item("not_incinerated_in_crucible");
     /** Dung: a cauldron holding dung turns food foul. */
     public static final TagKey<Item> DUNG = item("dung");
     /** Foods that never turn foul (mushrooms). */

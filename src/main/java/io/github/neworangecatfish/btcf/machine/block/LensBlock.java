@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.machine.block;
 
+import io.github.neworangecatfish.btcf.power.BtwPlacement;
 import io.github.neworangecatfish.btcf.machine.MachineRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,7 +27,7 @@ public class LensBlock extends Block {
     public static final int MAX_RANGE = 128;
     public static final int MIN_LIGHT_EMISSION = 12; // source must be brighter than this
     public static final int SENSOR_LIGHT = 8;
-    private static final int BEAM_REFRESH = 20;
+    private static final int BEAM_REFRESH = 2; // BTW ticks a lens every tick
 
     public LensBlock(Properties properties) {
         super(properties);
@@ -47,7 +48,7 @@ public class LensBlock extends Block {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getNearestLookingDirection().getOpposite());
+        return defaultBlockState().setValue(FACING, BtwPlacement.towardPlayer(context));
     }
 
     @SuppressWarnings("deprecation")
@@ -112,7 +113,8 @@ public class LensBlock extends Block {
         BlockPos behind = pos.relative(facing.getOpposite());
         BlockState bs = level.getBlockState(behind);
         if (bs.getBlock() instanceof DetectorLogicBlock) {
-            return false;
+            // another lens's beam running into the back of this one lights it
+            return !bs.getValue(DetectorLogicBlock.ENTITY) && litLensAlong(level, behind, facing.getOpposite());
         }
         if (bs.getLightEmission(level, behind) > MIN_LIGHT_EMISSION) {
             return true;
@@ -120,43 +122,117 @@ public class LensBlock extends Block {
         return bs.getBlock() instanceof LensBlock && bs.getValue(LIT) && bs.getValue(FACING) == facing;
     }
 
-    /** Lays the beam of logic blocks in the air in front and sets their lit flag. Public for tests. */
+    /**
+     * Lays the beam of logic blocks in the air in front and sets their flags. Something standing in the beam is lit itself
+     * and shades everything behind it. Public for tests.
+     */
     public static void buildBeam(Level level, BlockPos pos, BlockState state, boolean lit) {
         Direction facing = state.getValue(FACING);
-        BlockState logic = MachineRegistry.DETECTOR_LOGIC.get().defaultBlockState().setValue(DetectorLogicBlock.BEAM, true)
-                .setValue(DetectorLogicBlock.LIT, lit);
+        BlockState logic = MachineRegistry.DETECTOR_LOGIC.get().defaultBlockState().setValue(DetectorLogicBlock.BEAM, true);
+        boolean reaching = lit;
         for (int i = 1; i <= MAX_RANGE; i++) {
             BlockPos p = pos.relative(facing, i);
             BlockState s = level.getBlockState(p);
-            if (s.isAir()) {
-                level.setBlock(p, logic, 3);
-            } else if (s.getBlock() instanceof DetectorLogicBlock) {
-                if (s.getValue(DetectorLogicBlock.LIT) != lit) {
-                    level.setBlock(p, s.setValue(DetectorLogicBlock.LIT, lit), 3);
-                    level.updateNeighborsAt(p, s.getBlock());
-                }
-            } else {
+            boolean placing = s.isAir();
+            if (placing) {
+                s = logic;
+            } else if (!(s.getBlock() instanceof DetectorLogicBlock)) {
                 break;
+            }
+            boolean cellLit = reaching || (s.getValue(DetectorLogicBlock.LIT) && litByAnyLens(level, p));
+            boolean glow = cellLit && (s.getValue(DetectorLogicBlock.ENTITY) || beamRunsIntoABlock(level, p, facing, reaching));
+            boolean changed = cellLit != s.getValue(DetectorLogicBlock.LIT);
+            BlockState next = s.setValue(DetectorLogicBlock.LIT, cellLit).setValue(DetectorLogicBlock.GLOW, glow);
+            if (placing || next != s) {
+                level.setBlock(p, next, 3);
+                if (changed) {
+                    level.updateNeighborsAt(p, next.getBlock());
+                }
+            }
+            if (s.getValue(DetectorLogicBlock.ENTITY)) {
+                reaching = false;
             }
         }
     }
 
-    /** Removes the beam blocks of this lens and unlights logic blocks that belong to detectors. */
-    public static void clearBeam(Level level, BlockPos pos, BlockState state) {
-        Direction facing = state.getValue(FACING);
-        for (int i = 1; i <= MAX_RANGE; i++) {
-            BlockPos p = pos.relative(facing, i);
-            BlockState s = level.getBlockState(p);
-            if (s.getBlock() instanceof DetectorLogicBlock) {
-                if (s.getValue(DetectorLogicBlock.BEAM)) {
-                    level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
-                } else if (s.getValue(DetectorLogicBlock.LIT)) {
-                    level.setBlock(p, s.setValue(DetectorLogicBlock.LIT, false), 3);
-                    level.updateNeighborsAt(p, s.getBlock());
-                }
-            } else if (!s.isAir()) {
-                break;
+    private static boolean beamRunsIntoABlock(Level level, BlockPos cell, Direction own, boolean ownReaches) {
+        for (Direction d : Direction.values()) {
+            BlockState next = level.getBlockState(cell.relative(d));
+            if (next.isAir() || next.getBlock() instanceof DetectorLogicBlock) {
+                continue;
+            }
+            if ((d == own && ownReaches) || litLensAlong(level, cell, d.getOpposite())) {
+                return true;
             }
         }
+        return false;
+    }
+
+    /**
+     * The lens that sends its beam to this cell from the side {@code toLens}, or null. Only logic blocks may lie between,
+     * and with {@code unshaded} none of them may have something standing in it.
+     */
+    private static BlockPos lensAlong(Level level, BlockPos cell, Direction toLens, boolean unshaded) {
+        BlockPos.MutableBlockPos p = cell.mutable();
+        for (int i = 1; i <= MAX_RANGE; i++) {
+            BlockState s = level.getBlockState(p.move(toLens));
+            if (s.getBlock() instanceof LensBlock) {
+                return s.getValue(FACING) == toLens.getOpposite() ? p.immutable() : null;
+            }
+            if (!(s.getBlock() instanceof DetectorLogicBlock) || (unshaded && s.getValue(DetectorLogicBlock.ENTITY))) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    static BlockPos lensAlong(Level level, BlockPos cell, Direction toLens) {
+        return lensAlong(level, cell, toLens, false);
+    }
+
+    private static boolean litLensAlong(Level level, BlockPos cell, Direction toLens) {
+        BlockPos lens = lensAlong(level, cell, toLens, true);
+        return lens != null && level.getBlockState(lens).getValue(LIT);
+    }
+
+    private static boolean litByAnyLens(Level level, BlockPos cell) {
+        for (Direction d : Direction.values()) {
+            if (litLensAlong(level, cell, d)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Removes the beam cells past {@code from} and unlights logic blocks that belong to detectors. */
+    static void clearBeyond(Level level, BlockPos from, Direction direction) {
+        for (int i = 1; i <= MAX_RANGE; i++) {
+            BlockPos p = from.relative(direction, i);
+            BlockState s = level.getBlockState(p);
+            if (!(s.getBlock() instanceof DetectorLogicBlock)) {
+                if (s.isAir()) {
+                    continue;
+                }
+                break;
+            }
+            boolean held = false;
+            for (Direction d : Direction.values()) {
+                held |= lensAlong(level, p, d) != null;
+            }
+            if (held) {
+                continue;
+            }
+            if (s.getValue(DetectorLogicBlock.BEAM)) {
+                level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
+            } else if (s.getValue(DetectorLogicBlock.LIT)) {
+                level.setBlock(p, s.setValue(DetectorLogicBlock.LIT, false).setValue(DetectorLogicBlock.GLOW, false), 3);
+                level.updateNeighborsAt(p, s.getBlock());
+            }
+        }
+    }
+
+    /** Removes the beam of this lens. */
+    public static void clearBeam(Level level, BlockPos pos, BlockState state) {
+        clearBeyond(level, pos, state.getValue(FACING));
     }
 }
