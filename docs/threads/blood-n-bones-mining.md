@@ -135,13 +135,13 @@ Broken and fixed:
 - (ran) Nether ichor geodes grew cobalt crystals, minable with any pick.
 - (ran) A farmland test failed by chance when weeds sprouted at night (test fault, not a game fault).
 
-Left for the owner:
-- (read) Mekanism's Metallurgic Infuser steel melts into Tinkers steel, so after the Wither a steel head needs no deep iron or manganese.
-- (read) The Digital Miner needs only an iron pick (diamonds, gold, lapis, redstone) and a Wither kill, and mines with a Disassembler, so it takes every ladder ore. Not locked.
+Owner's answers (2027-01-02), after the check:
+- Mekanism's steel keeps counting as Tinkers steel. The bronze bucket stays.
+- (ran) The Digital Miner leaves ladder ores: block tag `btcf:ladder_ores` is in `mekanism:miner_blacklist` (ladder pack). It still digs rock and the other ores around them. `LadderMinerGameTests` runs a real miner: it takes none of the 30 ladder ores, and took all of them with the tag emptied. A tooltip on the miner and a one-time chat line on first opening it say why (neither seen on screen).
 
 Notes:
 - (ran) An iron chisel made from bronze nuggets also takes iron ore. It needs bronze, so no step is skipped.
 - (inferred) Iron gear that cannot be melted back strands nobody: ore does not run out and picks can be repaired.
 - (read) `check_obtainable.py` counts Foundry by-products although the Foundry is off. Counting them correctly lists cinderslime, ichor and molten nickel items as unobtainable; not changed here.
 
-Not tested: nothing was played by hand; the Digital Miner was not run; how the climb feels (time per step) needs a playtest.
+Not tested: nothing was played by hand; how the climb feels (time per step) needs a playtest.

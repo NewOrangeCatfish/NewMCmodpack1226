@@ -466,7 +466,9 @@ public final class NightmareEvents {
             return;
         }
         if (swaps && mob.getType() == EntityType.SPIDER && e.getLevel() instanceof ServerLevel sl
-                && SpiderRules.shouldBeJungleSpider(mob.getRandom(), NightmareState.stage().progress())) {
+                && SpiderRules.shouldBeJungleSpider(mob.getRandom(), NightmareState.stage().progress())
+                // a repellent beacon also stops a spider from turning into one
+                && !io.github.neworangecatfish.btcf.endgame.beacon.BeaconEffects.jungleSpiderRepelled(sl, mob.blockPosition())) {
             e.setCanceled(true);
             SpiderRules.replaceWithJungleSpider((net.minecraft.world.entity.monster.Spider) mob, sl);
             return;
