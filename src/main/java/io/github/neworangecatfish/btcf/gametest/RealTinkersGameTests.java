@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.automation.OreConversion;
 import io.github.neworangecatfish.btcf.item.ToolKinds;
+import io.github.neworangecatfish.btcf.mite.Unliving;
 import io.github.neworangecatfish.btcf.tinkers.TinkersChecks;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.critereon.SerializationContext;
@@ -84,6 +85,61 @@ public class RealTinkersGameTests {
                 h.assertTrue(e[0].contains("stone"), e[0] + " has no tier floor");
             }
         }
+        h.succeed();
+    }
+
+    /**
+     * The mobs after MITE and Tinkers tools: Smite is the special weapon, acid wears a tool without ever breaking it, and an
+     * earth elemental takes a pickaxe that mines its rock.
+     */
+    @GameTest(template = "empty", batch = "realtinkers_mite")
+    public static void miteMobsAndTinkersTools(GameTestHelper h) {
+        if (skip(h)) {
+            return;
+        }
+        net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos(2, 2, 2);
+        var wight = h.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mite.MiteMobs.WIGHT.get(), at);
+        ItemStack sword = TinkersChecks.tool("tconstruct:sword", "tconstruct:iron");
+        ItemStack smite = TinkersChecks.withModifier(sword, "tconstruct:smite");
+        h.assertTrue(!Unliving.isBane(sword), "a plain Tinkers sword: " + sword.getTag());
+        h.assertTrue(Unliving.isBane(smite), "a Smite sword: " + smite.getTag());
+        var player = h.makeMockPlayer();
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, sword);
+        h.assertTrue(!wight.hurt(h.getLevel().damageSources().playerAttack(player), 4.0F), "passes through");
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, smite);
+        h.assertTrue(wight.hurt(h.getLevel().damageSources().playerAttack(player), 4.0F), "bites");
+
+        var ooze = h.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mite.MiteMobs.OOZE.get(), at.east(2));
+        ooze.setSize(4, true);
+        player.getAbilities().instabuild = false;
+        ItemStack worn = TinkersChecks.tool("tconstruct:sword", "tconstruct:flint");
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, worn);
+        h.assertTrue(ooze.eats(worn), "ooze eats a flint sword");
+        for (int i = 0; i < worn.getMaxDamage(); i++) {
+            ooze.invulnerableTime = 20;
+            ooze.hurt(h.getLevel().damageSources().playerAttack(player), 1.0F);
+        }
+        ItemStack after = player.getMainHandItem();
+        h.assertTrue(!after.isEmpty() && !TinkersChecks.broken(after) && after.getDamageValue() == after.getMaxDamage() - 1,
+                "worn to its last point, not broken: " + after.getDamageValue() + "/" + after.getMaxDamage());
+
+        var rock = h.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mite.MiteMobs.EARTH_ELEMENTAL.get(), at.south(2));
+        for (var kind : io.github.neworangecatfish.btcf.core.mite.EarthKind.values()) {
+            rock.setKind(kind);
+            StringBuilder hurts = new StringBuilder();
+            for (String head : new String[] {"tconstruct:flint", "tconstruct:copper", "tconstruct:bronze", "tconstruct:iron",
+                    "btcf:deep_iron", "tconstruct:cobalt"}) {
+                if (rock.minedBy(TinkersChecks.tool("tconstruct:pickaxe", head))) {
+                    hurts.append(head).append(' ');
+                }
+            }
+            com.mojang.logging.LogUtils.getLogger().info("MITE elemental of {} is hurt by pickaxes: {}", kind.block(), hurts);
+        }
+        rock.setKind(io.github.neworangecatfish.btcf.core.mite.EarthKind.STONE);
+        h.assertTrue(rock.minedBy(TinkersChecks.tool("tconstruct:pickaxe", "tconstruct:iron")), "iron mines a stone one");
+        wight.discard();
+        ooze.discard();
+        rock.discard();
         h.succeed();
     }
 }

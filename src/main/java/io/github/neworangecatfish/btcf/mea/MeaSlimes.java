@@ -20,15 +20,16 @@ public final class MeaSlimes {
 
     /** A freshly spawned slime smaller than size 4 is a core 1 time in 4. */
     public static void join(Slime s) {
-        if (MeaRules.slimeMayBeCore(s.getSize()) && s.getRandom().nextInt(MeaRules.SLIME_CORE_ODDS) == 0) {
+        if (!(s instanceof io.github.neworangecatfish.btcf.mite.MiteMob) && MeaRules.slimeMayBeCore(s.getSize()) && s.getRandom().nextInt(MeaRules.SLIME_CORE_ODDS) == 0) {
             s.getPersistentData().putBoolean(CORE, true);
             s.getPersistentData().putInt(COOLDOWN, MeaRules.SLIME_MERGE_COOLDOWN);
         }
     }
 
-    private static List<Slime> callable(Slime core) {
+    public static List<Slime> callable(Slime core) {
         var box = core.getBoundingBox().inflate(MeaRules.SLIME_CALL_RANGE, MeaRules.SLIME_CALL_HEIGHT, MeaRules.SLIME_CALL_RANGE);
         return core.level().getEntitiesOfClass(Slime.class, box, o -> o != core && !(o instanceof MagmaCube) && o.isAlive()
+                && !(o instanceof io.github.neworangecatfish.btcf.mite.MiteMob)
                 && !isCore(o) && o.getSize() == core.getSize());
     }
 

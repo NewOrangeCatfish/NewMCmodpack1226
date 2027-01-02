@@ -14,6 +14,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.DifficultyInstance;
@@ -34,6 +35,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -156,7 +158,10 @@ public class EarthElemental extends MiteMonster {
         return SoundEvents.IRON_GOLEM_DEATH;
     }
 
-    /** Breaks the two blocks between it and its target when they are rock or a wooden door. Nothing drops from stone it mines. */
+    /**
+     * Breaks the two blocks between it and its target when they are rock or a wooden door. Nothing drops from rock, so it is
+     * no free quarry; a door drops as itself. Obsidian stands, whatever the elemental is made of.
+     */
     public boolean digToward(Entity target) {
         double dx = target.getX() - getX();
         double dz = target.getZ() - getZ();
@@ -164,8 +169,9 @@ public class EarthElemental extends MiteMonster {
         BlockPos feet = blockPosition().relative(way);
         boolean dug = false;
         for (BlockPos pos : new BlockPos[] {feet.above(), feet}) {
-            if (level().getBlockState(pos).is(DIGS)) {
-                dug |= level().destroyBlock(pos, true, this);
+            BlockState state = level().getBlockState(pos);
+            if (state.is(DIGS) && !state.is(Blocks.OBSIDIAN)) {
+                dug |= level().destroyBlock(pos, state.is(BlockTags.DOORS), this);
             }
         }
         return dug;

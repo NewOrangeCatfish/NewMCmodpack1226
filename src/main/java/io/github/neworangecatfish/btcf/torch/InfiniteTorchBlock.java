@@ -1,7 +1,12 @@
 package io.github.neworangecatfish.btcf.torch;
 
+import io.github.neworangecatfish.btcf.difficulty.FireContact;
+import io.github.neworangecatfish.btcf.difficulty.ModeRules;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.TorchBlock;
 import net.minecraft.world.level.block.WallTorchBlock;
@@ -28,9 +33,19 @@ public final class InfiniteTorchBlock {
         return normal.get();
     }
 
+    /** BTW ShouldNetherCoalTorchesStartFires (not on Relaxed or Classic): the torch can set what is above it alight. */
+    public static void flare(ServerLevel level, BlockPos pos) {
+        if (ModeRules.netherTorchesStartFires) FireContact.tryLight(level, pos.above(), 25);
+    }
+
     public static final class Standing extends TorchBlock {
         public Standing(Properties p) {
-            super(p, ParticleTypes.FLAME);
+            super(p.randomTicks(), ParticleTypes.FLAME);
+        }
+
+        @Override
+        public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+            flare(level, pos);
         }
 
         @Override
@@ -41,7 +56,12 @@ public final class InfiniteTorchBlock {
 
     public static final class Wall extends WallTorchBlock {
         public Wall(Properties p) {
-            super(p, ParticleTypes.FLAME);
+            super(p.randomTicks(), ParticleTypes.FLAME);
+        }
+
+        @Override
+        public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+            flare(level, pos);
         }
 
         @Override

@@ -224,6 +224,17 @@ public class CampfireBlockEntity extends BlockEntity {
         spit = tag.contains("Spit") ? ItemStack.of(tag.getCompound("Spit")) : ItemStack.EMPTY;
     }
 
+    /** Trodden on: the flames go out at once, without smouldering. */
+    public void stampOut() {
+        if (level == null || fire.level() == 0) return;
+        fire.extinguish(false);
+        cookTicks = 0;
+        burnTicks = 0;
+        level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 1.0F);
+        refreshState();
+        setChanged();
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, CampfireBlockEntity be) {
         if (!(level instanceof ServerLevel sl)) return;
         be.tickOnce(sl, pos);

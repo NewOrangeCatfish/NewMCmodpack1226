@@ -1,5 +1,7 @@
 package io.github.neworangecatfish.btcf.farm;
 
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -47,5 +49,12 @@ public class SoilPlanterBlock extends Block {
             if (level.getFluidState(pos.relative(d)).is(FluidTags.WATER)) return true;
         }
         return false;
+    }
+
+    // an item at rest moves every few ticks, which is when this is called for it
+    @Override
+    public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
+        Fertilizer.tossed(level, pos, entity);
+        super.stepOn(level, pos, state, entity);
     }
 }

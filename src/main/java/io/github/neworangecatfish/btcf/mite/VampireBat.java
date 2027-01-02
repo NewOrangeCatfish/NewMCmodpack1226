@@ -35,6 +35,11 @@ import net.minecraft.core.BlockPos;
  * darkness. A bite heals the bat by what it took. From livestock it takes one bite and leaves off.
  */
 public class VampireBat extends Monster implements MiteMob {
+    /** How long a bat that has fed leaves livestock alone: 5 minutes (inferred). Not saved. */
+    public static final int FED_TICKS = 6000;
+
+    private int fed;
+
     public VampireBat(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         moveControl = new FlyingMoveControl(this, 20, true);
@@ -53,7 +58,25 @@ public class VampireBat extends Monster implements MiteMob {
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
         targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Animal.class, 200, true, false,
-                a -> a instanceof Cow || a instanceof Pig || a instanceof Sheep || a instanceof Chicken));
+                a -> a instanceof Cow || a instanceof Pig || a instanceof Sheep || a instanceof Chicken) {
+            @Override
+            public boolean canUse() {
+                return fed == 0 && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return fed == 0 && super.canContinueToUse();
+            }
+        });
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (fed > 0) {
+            fed--;
+        }
     }
 
     @Override
@@ -78,6 +101,7 @@ public class VampireBat extends Monster implements MiteMob {
                 living.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0), this);
             }
             if (living instanceof Animal) {
+                fed = FED_TICKS;
                 setTarget(null);
             }
         }

@@ -15,6 +15,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 
 /** A small brown spider of the woods: weak, quick and venomous, and about by day in the shade of the trees. */
@@ -43,6 +44,15 @@ public class WoodSpider extends Spider implements MiteMob {
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason,
                                         SpawnGroupData data, CompoundTag tag) {
         return data;
+    }
+
+    /**
+     * The placement rule has already checked shade and torchlight. The monster's own light test would turn it away again
+     * from every spot in the shade of a single layer of leaves.
+     */
+    @Override
+    public boolean checkSpawnRules(LevelAccessor level, MobSpawnType reason) {
+        return true;
     }
 
     @Override

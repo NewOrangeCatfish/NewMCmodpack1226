@@ -11,7 +11,7 @@ A blocked hit of d becomes (1 + d) / 2 before armor, and the held item loses 1 d
 ## Changes
 - Tinkers Sword and Cleaver (tag `tconstruct:modifiable/melee/sword`) block. Not the Dagger. A broken one does not.
 - The off hand goes first when it has a job (block to place, food, drink, bow, Tinkers dagger). BTW has no off hand, so this is our own rule (inferred).
-- A blocking sword or tool is now drawn raised in first person. Tinkers draws its own block for its swords; the Sword is lifted a little so it does not hide behind the hotbar.
+- A blocking sword or tool is now drawn raised in first person. Tinkers draws its own block for its swords; the Sword is lifted a little so it does not hide behind the hotbar, and the Cleaver is drawn smaller so its tip stays on screen.
 - No shields: recipes off (vanilla shield and its banner recipe, Traveler's and Plate Shield, shield core, Tinkers' Blocking upgrade); a loot modifier takes shields out of every loot table; piglins and the wandering trader get no Battlesign; shields are not in the creative tabs; the two advancements that asked for one are adjusted. Shields given by command still work.
 - The Dagger's Parrying upgrade stays: it is a short parry, not a shield (our pick).
 - Fixed: vanilla's `Player.isBlocking` is true only for shields, so a raised sword never parried a Nightmare squid tentacle and a squid never knocked a raised sword out of a hand (BTW does).
