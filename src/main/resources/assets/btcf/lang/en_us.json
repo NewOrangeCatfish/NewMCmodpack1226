@@ -1646,7 +1646,7 @@
   "item.btcf.ooze_spawn_egg": "Ooze Spawn Egg",
   "entity.btcf.pudding": "Pudding",
   "item.btcf.pudding_spawn_egg": "Pudding Spawn Egg",
-  "message.btcf.mite_immune": "Your weapon passes through the %s. It needs an enchanted or soulforged one.",
+  "message.btcf.mite_immune": "The %s needs an enchanted or soulforged weapon.",
   "message.btcf.mite_rock": "Only a tool that can mine it hurts the %s.",
   "block.btcf.tin_ore": "Tin Ore",
   "block.btcf.deepslate_tin_ore": "Deepslate Tin Ore",
