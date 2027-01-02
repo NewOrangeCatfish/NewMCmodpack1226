@@ -21,6 +21,7 @@ Each of the first nine has a test in `MiteHuntGameTests` that failed without the
 ## Passed
 
 - All walking and flying mobs pass every natural spawn check in a dark room; all 18 keep their health, kind, size and summons through save and load; none drops an item on a player kill. (ran)
+- The big mods: all GameTests passed with Tinkers, Create, Mekanism and Ice and Fire installed, before the last merges of dev. None of them tests these mobs next to Create, Mekanism or Ice and Fire. (ran)
 - Real Tinkers: a plain Tinkers sword passes through a Wight, a Smite sword bites; ooze wears a Tinkers weapon to its last point and no further. With Tinkers and the ladder pack, an Earth Elemental of stone needs an iron pickaxe, of deepslate a bronze one, of obsidian a cobalt one. (ran)
 - Server cost: 90 mite mobs cost about what 90 vanilla monsters cost (mean server tick 2.4 to 3.5 ms against 3.0 to 3.8 ms, one machine, no players fighting). (ran)
 - Mob limit: all are ordinary monsters, so they share the monster limit and cannot pass it. About 1 overworld monster pick in 10 is a mite weight, before the depth and roof rules. (read, inferred)
@@ -28,7 +29,7 @@ Each of the first nine has a test in `MiteHuntGameTests` that failed without the
 
 ## Left as it is
 
-- What a player can use against the Wight, Shadow, Fire Elemental and Ooze early on is the surroundings: fire (a campfire), falls, cactus, suffocation. No early weapon hurts them; soulforged and Smite are mid to late game. (read)
+- Without an enchantment, soulforged steel or Smite, only the surroundings hurt these: Wight and Shadow take fire, falls, cactus and suffocation; the Fire Elemental takes water (bucket, rain) and magic; the Pudding takes fire or lava; the Ooze takes lava only. No early weapon works on any of them. (read)
 - The message on a blow that passes through names enchanted and soulforged weapons, not fire.
 - Nightmare's experience scaling applies to these mobs, as to any monster.
 
