@@ -269,9 +269,12 @@ public final class MobScaling {
     public static final int VENOM_LATE_TICKS = 40;
     public static final int VENOM_HUNGER_TICKS = 80;
 
-    public static double jungleSpiderHealth(int p, boolean bloodMoon) {
-        return (12.0 + p * 6) * (bloodMoon ? 1.25 : 1.0);
+    public static double jungleSpiderHealth(int p) {
+        return 11.0 + p * 4;
     }
+
+    /** Before hardmode a spider is a little faster than vanilla (0.825 for 0.8). */
+    public static final double SPIDER_EARLY_SPEED_FACTOR = 0.825 / 0.8;
 
     public static double endermanDamage(int p, boolean bloodMoon) {
         return 6.0 + p * 2 + (bloodMoon ? 1.5 : 1.0);

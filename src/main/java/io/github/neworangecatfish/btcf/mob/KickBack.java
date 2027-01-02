@@ -57,7 +57,8 @@ public final class KickBack {
         player.hurt(source, damage);
         double dx = player.getX() - animal.getX();
         double dz = player.getZ() - animal.getZ();
-        player.knockback(0.6, -dx, -dz);
+        // Nightmare Mode: an eclipsed animal's kick throws three times as far
+        player.knockback(io.github.neworangecatfish.btcf.nightmare.EclipseBeasts.eclipsed(animal) ? 1.8 : 0.6, -dx, -dz);
         MobNetwork.sendKick(animal);
         return true;
     }

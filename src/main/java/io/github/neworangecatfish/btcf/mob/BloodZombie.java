@@ -95,7 +95,9 @@ public class BloodZombie extends Zombie {
             return false;
         }
         if (reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION) {
-            if (!NightmareRules.isNight(level.dayTime()) || level.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(), 70.0D, true) == null) {
+            net.minecraft.world.entity.player.Player near = level.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(), 70.0D, true);
+            if (!NightmareRules.isNight(level.dayTime()) || near == null
+                    || !NightmareRules.bloodZombieHeightAllowed(pos.getY(), near.getY())) {
                 return false;
             }
             double chance = NightmareRules.bloodZombieSpawnChance(NightmareState.stage().progress(), NightmareState.bloodMoon(),
