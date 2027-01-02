@@ -1662,6 +1662,8 @@
   "entity.btcf.pudding": "Pudding",
   "item.btcf.pudding_spawn_egg": "Pudding Spawn Egg",
   "message.btcf.mite_immune": "The %s needs an enchanted or soulforged weapon.",
+  "message.btcf.mite_immune_silver": "The %s needs silver, enchantment or soulforged steel.",
+  "btcf.silver.hint": "Silver hurts Wights, Shadows, Fire Elementals, Oozes and Puddings",
   "message.btcf.mite_rock": "Only a tool that can mine it hurts the %s.",
   "block.btcf.tin_ore": "Tin Ore",
   "block.btcf.deepslate_tin_ore": "Deepslate Tin Ore",

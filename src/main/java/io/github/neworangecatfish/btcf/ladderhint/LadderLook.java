@@ -6,11 +6,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * What a look-at overlay (Jade, see {@code ladderhint.client.jade}) shows about the block the player is looking at: the head of the
- * tool that digs it, in the material needed, and one "Harvest Level" line. It says nothing about the held item. Kept free of
- * the overlay's classes so the rules are tested without it.
+ * tool that digs it, in the material needed, and one "Harvest Level" line. A block without a level shows neither. It says
+ * nothing about the held item. Kept free of the overlay's classes so the rules are tested without it.
  *
  * @param tool the tool to draw, or {@link Tool#NONE} to draw none
- * @param rung the ladder rung to name, 1 to 12, or 0 for a block without a level
+ * @param rung the ladder rung to name, 1 to 12, or 0 with no tool: a block without a level
  */
 public record LadderLook(Tool tool, int rung) {
     /**
@@ -39,7 +39,7 @@ public record LadderLook(Tool tool, int rung) {
         };
     }
 
-    /** The head material to draw: the named rung's, flint for a block without a level, empty for rung 12. */
+    /** The head material to draw: the named rung's, empty for rung 12. */
     public String material() {
         int i = Math.max(1, rung) - 1;
         return i < MATERIALS.length ? MATERIALS[i] : "";
@@ -66,6 +66,6 @@ public record LadderLook(Tool tool, int rung) {
         int rung = strata == 0 ? 1
                 : gated || state.requiresCorrectToolForDrops() ? LadderHints.lowestRung(state)
                 : 0;
-        return new LadderLook(tool, rung);
+        return new LadderLook(rung == 0 ? Tool.NONE : tool, rung);
     }
 }
