@@ -6,6 +6,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -36,6 +38,8 @@ public class StoneZombie extends Zombie {
 
     private static final Set<String> TOOLS = Set.of("minecraft:stone_pickaxe", "minecraft:iron_pickaxe", "minecraft:diamond_pickaxe",
             "minecraft:netherite_pickaxe", "btcf:steel_pickaxe", "btcf:mattock", "btcf:nm_blood_pickaxe");
+
+    private static final TagKey<Item> NO_LOOT = ItemTags.create(new ResourceLocation(BtcfInfo.MOD_ID, "ladder_no_loot"));
 
     public StoneZombie(EntityType<? extends Zombie> type, Level level) {
         super(type, level);
@@ -121,7 +125,8 @@ public class StoneZombie extends Zombie {
                 case 2 -> Items.REDSTONE;
                 default -> Items.DIAMOND;
             };
-            if (item != null) {
+            // the pickaxe ladder takes iron out of mob drops (tag empty without Tinkers, see btcf.loot.RemoveTaggedModifier)
+            if (item != null && !new ItemStack(item).is(NO_LOOT)) {
                 spawnAtLocation(new ItemStack(item, row[1]));
             }
         }

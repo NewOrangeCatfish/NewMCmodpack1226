@@ -90,7 +90,8 @@ public class PlaytestFixGameTests {
                 .thenSucceed();
     }
 
-    @GameTest(template = "empty", batch = "playtestFixDay", timeoutTicks = 300)
+    // its own batch: the spider test above puts the old time of day back when it ends, which could stop the zombie burning
+    @GameTest(template = "empty", batch = "playtestFixSun", timeoutTicks = 300)
     public static void skeletonsDoNotBurnInDaylight(GameTestHelper h) {
         long oldTime = h.getLevel().getDayTime();
         h.getLevel().setDayTime(6000);

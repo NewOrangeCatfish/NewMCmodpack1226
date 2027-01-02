@@ -1,0 +1,38 @@
+{
+ "parent": "btcf:getting_started/craft_stone_pickaxe",
+ "display": {
+  "icon": {
+   "item": "tconstruct:pickaxe",
+   "nbt": "{tic_materials:[\"tconstruct:copper\",\"tconstruct:wood\",\"tconstruct:wood\"]}"
+  },
+  "title": {
+   "translate": "advancements.btcf_ladder.copper_pickaxe.title"
+  },
+  "description": {
+   "translate": "advancements.btcf_ladder.copper_pickaxe.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "tconstruct:pickaxe",
+     "tconstruct:pickadze",
+     "tconstruct:sledge_hammer",
+     "tconstruct:vein_hammer"
+    ],
+    "min_tier": "btcf:ladder_copper"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

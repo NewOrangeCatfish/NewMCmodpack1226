@@ -438,10 +438,15 @@ public final class EclipseBeasts {
             return;
         }
         target.invulnerableTime = 0;
-        if (arrow.getOwner() instanceof Player player && !player.getAbilities().instabuild && player.getRandom().nextBoolean()
+        // An arrow comes back once at most, and then it is no longer in the world to pick up: a piercing arrow used to pay out
+        // on every mob it crossed and could still be collected. A shot Infinity made free (CREATIVE_ONLY) never pays out, even
+        // if the archer has put the bow away before it lands.
+        if (arrow.getOwner() instanceof Player player && arrow.pickup == AbstractArrow.Pickup.ALLOWED
+                && !player.getAbilities().instabuild && player.getRandom().nextBoolean()
                 && EnchantmentHelper.getItemEnchantmentLevel(Enchantments.INFINITY_ARROWS, player.getMainHandItem()) == 0
-                && !player.getMainHandItem().isEmpty()) {
-            player.getInventory().add(new ItemStack(NightmareItems.MAGIC_ARROW.get()));
+                && !player.getMainHandItem().isEmpty()
+                && player.getInventory().add(new ItemStack(NightmareItems.MAGIC_ARROW.get()))) {
+            arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
         }
     }
 }
