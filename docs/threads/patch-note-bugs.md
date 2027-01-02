@@ -10,7 +10,7 @@ Idea: read what Better Than Wolves, Nightmare Mode, M.E.A. and MITE fixed, and c
 
 Only the entries that looked like they could apply were checked. This was not a line by line audit of every entry.
 
-## Fixed (ran: each test in `PatchNoteGameTests` failed before its fix, except the bed test)
+## Fixed (ran: each test in `PatchNoteGameTests` failed before its fix, except the bed test and the "ring runs while the mill runs" control)
 1. BTW 3.1.0/3.1.1: a ring of gear boxes kept itself powered after the mill stopped. A gear box now follows its input back and runs only if it reaches a source axle.
    BTW's own way (force one box off when a mill stops) was tried first: in this port the off and on pulses then circled the ring for ever (ran).
 2. Block dispenser taking blocks back:
@@ -30,6 +30,10 @@ Also tested and fine: the block dispenser places beds (BTW 3.1.1 fix).
 - Nightmare Mode 1.1.7 gives the water bottle back when making bread dough. BTW and this mod use up the bottle.
 - Nightmare Mode 1.1.7 "cauldron has only 9 slots": BTW 3.1.1 also uses 9 for pickup and output (read), so this mod matches BTW.
 - Eclipse drops and the eclipse zombie burst already need a player kill (read).
+
+## Test runs (ran)
+- Build with 649 unit tests, the four `--check` tools, and 1357 GameTests with the obtainability check: all passed.
+- `REAL_MODS=all` GameTests: one failed, `iafDragonThatWantsToLandOverTheVoidFliesOn` (dragon at y=19 outside the island at the moment it is checked). It passed 3 of 3 alone. It touches nothing changed here. Not fixed: it is an End fight test that reads the height at one instant, while the dragon flies on random targets (inferred). Because of the failure that run's own obtainability step did not run.
 
 ## Not tested
 - Nobody has played with any of these changes. The torch changes are the ones a player will notice.
