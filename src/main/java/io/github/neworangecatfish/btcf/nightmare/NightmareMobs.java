@@ -36,6 +36,9 @@ public final class NightmareMobs {
 
     /** Returns true if the mob was one of the scaled kinds. */
     public static boolean apply(LivingEntity mob, int p, boolean bm) {
+        if (mob instanceof io.github.neworangecatfish.btcf.mite.MiteMob) {
+            return false; // the mobs after MITE keep their own health and damage
+        }
         if (mob instanceof ZombifiedPiglin) {
             set(mob, Attributes.MAX_HEALTH, MobScaling.pigmanHealth(p));
             set(mob, Attributes.ATTACK_DAMAGE, MobScaling.pigmanDamage(p));
@@ -148,6 +151,9 @@ public final class NightmareMobs {
 
     /** Eclipse bonuses (numbers in {@link EclipseRules}); the mob keeps them after the eclipse. */
     public static void applyEclipse(LivingEntity mob) {
+        if (mob instanceof io.github.neworangecatfish.btcf.mite.MiteMob) {
+            return; // the mobs after MITE keep their own health and damage
+        }
         boolean done = true;
         if (mob instanceof ZombifiedPiglin) {
             addBase(mob, Attributes.MAX_HEALTH, EclipseRules.PIGMAN_HEALTH);

@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#minecraft:is_overworld",
+  "spawners": {
+    "type": "btcf:vampire_bat",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}
