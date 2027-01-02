@@ -28,6 +28,8 @@
     "PlayerMovementMixin",
     "SheepShearMixin",
     "SlimeMeaMixin",
+    "BloodWitherHurtMixin",
+    "BloodSkullBlastMixin",
     "RangedAttackGoalAccessor",
     "DetectorRailMixin",
     "PlayerEdgeMixin",

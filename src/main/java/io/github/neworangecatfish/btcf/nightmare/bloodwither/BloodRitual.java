@@ -43,7 +43,7 @@ public final class BloodRitual {
                     for (BlockPos p : new BlockPos[] {h0, h1, h2, h0.below(), h1.below(), h2.below(), h1.below(2)}) {
                         level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
                     }
-                    BloodWither.summon(level, h1.getX(), HEIGHT, h1.getZ(), true);
+                    BloodWither.summonFrom(level, h1.getX(), HEIGHT, h1.getZ(), h1);
                     return true;
                 }
             }
