@@ -43,7 +43,8 @@ public class NightmareSteelFishingGameTests {
                 "a diamond pickaxe mines it only after the Wither");
 
         helper.getLevel().setBlock(at, ore, 3);
-        List<ItemStack> drops = Block.getDrops(ore, helper.getLevel(), at, null, p, new ItemStack(Items.DIAMOND_PICKAXE));
+        // the soulforged pickaxe: with the pickaxe ladder on, a diamond one is too low for this ore and drops nothing
+        List<ItemStack> drops = Block.getDrops(ore, helper.getLevel(), at, null, p, new ItemStack(BtcfItems.get("steel_pickaxe")));
         int nuggets = drops.stream().filter(s -> s.getItem() == BtcfItems.get("steel_nugget")).mapToInt(ItemStack::getCount).sum();
         helper.assertTrue(nuggets >= 5 && nuggets <= 9, "5 to 9 steel nuggets, got " + nuggets);
         helper.succeed();
