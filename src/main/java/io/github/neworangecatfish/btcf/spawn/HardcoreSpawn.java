@@ -34,6 +34,7 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ServerLevelData;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
@@ -67,7 +68,28 @@ public final class HardcoreSpawn {
         if (io.github.neworangecatfish.btcf.endgame.beacon.BeaconEvents.hasWorkingBeacon(p)) {
             return;   // a bound spawn anchor decides (its own handler moves the player)
         }
-        assign(p, lowestSpawn(p.serverLevel()), new Random());
+        BtcfPlayerData d = BtcfPlayerData.get(p);
+        long lastCast = d == null ? 0 : d.lastAssignTime;
+        if (assign(p, lowestSpawn(p.serverLevel()), new Random()) == Outcome.NEW) {
+            skipToMorning(p, lastCast);
+        }
+    }
+
+    /**
+     * BTW: someone playing alone who is cast somewhere new wakes there on the next morning, and any thunder is over. Not when
+     * the last cast was only a moment ago, so dying again and again does not run through the days.
+     */
+    private static void skipToMorning(ServerPlayer p, long lastCast) {
+        MinecraftServer server = p.getServer();
+        if (server == null || server.getPlayerList().getPlayers().stream().anyMatch(other -> other != p)
+                || HardcoreSpawnMath.isSoftRespawn(server.overworld().getGameTime(), lastCast)) {
+            return;
+        }
+        ServerLevel overworld = server.overworld();
+        overworld.setDayTime((overworld.getDayTime() / Level.TICKS_PER_DAY + 1) * Level.TICKS_PER_DAY);
+        if (overworld.getLevelData() instanceof ServerLevelData data) {
+            data.setThundering(false);
+        }
     }
 
     /**
@@ -235,7 +257,7 @@ public final class HardcoreSpawn {
                 mode.getBool(DifficultyMode.SHOULD_HC_RADIUS_INCREASE));
         boolean large = isLargeBiomes(level);
         boolean largeCfg = BtcfConfig.increaseLargeBiomeHcs();
-        double rMin = HardcoreSpawnMath.innerRadius(progress, large, largeCfg);
+        double rMin = HardcoreSpawnMath.innerRadius(large, largeCfg);
         double rMax = HardcoreSpawnMath.outerRadius(progress, large, largeCfg);
         return () -> {
             double[] o = HardcoreSpawnMath.pointInRing(rMin, rMax, rng.nextDouble(), rng.nextDouble());

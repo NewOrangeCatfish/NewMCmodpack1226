@@ -20,7 +20,8 @@ class HardcoreSpawnMathTest {
     @Test
     void radii() {
         assertEquals(2000.0, HardcoreSpawnMath.outerRadius(1.0, false, true));
-        assertEquals(1000.0, HardcoreSpawnMath.innerRadius(1.0, false, true));
+        assertEquals(1000.0, HardcoreSpawnMath.innerRadius(false, true));
+        assertEquals(4000.0, HardcoreSpawnMath.innerRadius(true, true));
         assertEquals(8000.0, HardcoreSpawnMath.outerRadius(1.0, true, true));
         assertEquals(2000.0, HardcoreSpawnMath.outerRadius(1.0, true, false));
         assertEquals(5000.0, HardcoreSpawnMath.outerRadius(2.5, false, true));

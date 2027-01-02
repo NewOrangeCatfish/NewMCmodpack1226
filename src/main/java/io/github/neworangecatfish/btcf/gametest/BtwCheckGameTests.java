@@ -8,6 +8,8 @@ import io.github.neworangecatfish.btcf.endgame.AirRules;
 import io.github.neworangecatfish.btcf.misc.BedrockSpawnEvents;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import io.github.neworangecatfish.btcf.worldgen.SpawnerDecay;
+import io.github.neworangecatfish.btcf.player.BtcfPlayerData;
+import io.github.neworangecatfish.btcf.spawn.HardcoreSpawn;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -37,6 +39,7 @@ import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -249,6 +252,33 @@ public class BtwCheckGameTests {
             }
             h.succeed();
         });
+    }
+
+    /** BTW: alone, being cast somewhere new after a death skips to the next morning; dying again at once does not. */
+    @GameTest(template = "empty", batch = "btwcheck_morning", timeoutTicks = 400)
+    public static void aLonePlayerWakesOnTheNextMorning(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        MinecraftServer server = level.getServer();
+        long time = level.getDayTime();
+        // players earlier tests left online would count as company
+        java.util.List.copyOf(server.getPlayerList().getPlayers()).forEach(server.getPlayerList()::remove);
+        ServerPlayer p = new ServerPlayer(server, level, new GameProfile(UUID.randomUUID(), "btcf-morning"));
+        Connection c = new Connection(PacketFlow.SERVERBOUND);
+        new EmbeddedChannel(c);
+        server.getPlayerList().placeNewPlayer(c, p);
+        try {
+            BtcfPlayerData.get(p).lastAssignTime = 0;
+            level.setDayTime(24000L * 5 + 13000L);
+            HardcoreSpawn.onRespawn(new PlayerEvent.PlayerRespawnEvent(p, false));
+            h.assertTrue(level.getDayTime() == 24000L * 6, "the next morning, day time " + level.getDayTime());
+            level.setDayTime(24000L * 6 + 13000L);
+            HardcoreSpawn.onRespawn(new PlayerEvent.PlayerRespawnEvent(p, false));
+            h.assertTrue(level.getDayTime() == 24000L * 6 + 13000L, "a second death at once keeps the time " + level.getDayTime());
+        } finally {
+            level.setDayTime(time);
+            server.getPlayerList().remove(p);
+        }
+        h.succeed();
     }
 }
 
