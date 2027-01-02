@@ -38,13 +38,19 @@ class PowerRulesTest {
     }
 
     @Test
-    void unequalFlowsDoNotBreak() {
-        int[] r = PowerRules.resolveLine(plain(4), true, true);
-        // 4 cells: distances 1,2 from left and 2,1 from right: cells 1 and 2 are equal distance? left=[1,2,3,4], right=[4,3,2,1]
+    void flowsThatCrossBetweenTwoCellsBreakOneOfThem() {
+        // BTW: a second source on a powered line finds an axle both neighbours out-power, whatever the length
+        assertArrayEquals(new int[] {PowerRules.BREAK, 3}, PowerRules.resolveLine(plain(2), true, true));
+        assertArrayEquals(new int[] {3, PowerRules.BREAK, 2, 3}, PowerRules.resolveLine(plain(4), true, true));
+    }
+
+    @Test
+    void linesTooLongForTheFlowsToMeetKeepBothEnds() {
+        int[] r = PowerRules.resolveLine(plain(8), true, true);
+        assertEquals(PowerRules.BREAK, r[3]);
+        assertEquals(PowerRules.BREAK, r[4]);
         assertEquals(3, r[0]);
-        assertEquals(2, r[1]); // dl=2 dr=3
-        assertEquals(2, r[2]); // dl=3 dr=2
-        assertEquals(3, r[3]);
+        assertEquals(3, r[7]);
     }
 
     @Test

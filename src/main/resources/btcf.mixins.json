@@ -6,6 +6,8 @@
   "refmap": "btcf.refmap.json",
   "mixins": [
     "StructureStartAbandonmentMixin",
+    "AbstractArrowAccessor",
+    "FurnaceFuelMixin",
     "SinglePoolElementTemplateAccess",
     "SinglePoolElementAbandonmentMixin",
     "PumpkinPatchMixin",

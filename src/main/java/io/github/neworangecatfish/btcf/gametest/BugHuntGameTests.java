@@ -168,13 +168,13 @@ public class BugHuntGameTests {
     }
 
     @GameTest(template = "arena", batch = BATCH)
-    public static void hoppersCanOnlyFillInputAndFuelAndTakeOutputOfAnOven(GameTestHelper h) {
+    public static void hoppersCanOnlyTakeTheResultOfAnOven(GameTestHelper h) {
         BlockPos pos = new BlockPos(3, 1, 3);
         h.setBlock(pos, HeatRegistry.OVEN.get());
         OvenBlockEntity be = (OvenBlockEntity) h.getBlockEntity(pos);
-        h.assertTrue(be.canPlaceItem(OvenBlockEntity.INPUT, new ItemStack(Items.BEEF)), "input takes food");
+        h.assertFalse(be.canPlaceItem(OvenBlockEntity.INPUT, new ItemStack(Items.BEEF)), "BTW: a hopper feeds the oven nothing");
         h.assertFalse(be.canPlaceItem(OvenBlockEntity.OUTPUT, new ItemStack(Items.BEEF)), "output takes nothing from a hopper");
-        h.assertFalse(be.canPlaceItem(OvenBlockEntity.FUEL, new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(BtcfInfo.MOD_ID, "wicker_pane")))), "fuel slot refuses the half made wicker piece");
+        h.assertFalse(be.canPlaceItem(OvenBlockEntity.FUEL, new ItemStack(Items.COAL)), "nor any fuel");
         h.assertTrue(be.canTakeItem(be, OvenBlockEntity.OUTPUT, new ItemStack(Items.BEEF)), "output can be taken");
         h.assertFalse(be.canTakeItem(be, OvenBlockEntity.INPUT, new ItemStack(Items.BEEF)), "input cannot be taken");
         h.succeed();

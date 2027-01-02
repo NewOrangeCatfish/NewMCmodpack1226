@@ -87,7 +87,7 @@ public final class MachineRegistry {
     public static final RegistryObject<DetectorLogicBlock> DETECTOR_LOGIC = BLOCKS.register("detector_logic",
             () -> new DetectorLogicBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).noCollission().noOcclusion()
                     .strength(0.0F).replaceable().noLootTable().pushReaction(PushReaction.DESTROY)
-                    .lightLevel(s -> s.getValue(DetectorLogicBlock.LIT) ? 15 : 0)));
+                    .lightLevel(s -> s.getValue(DetectorLogicBlock.GLOW) ? 15 : 0)));
 
     public static final RegistryObject<BlockEntityType<MillstoneBlockEntity>> MILLSTONE_BE = BLOCK_ENTITIES.register("millstone",
             () -> BlockEntityType.Builder.of(MillstoneBlockEntity::new, MILLSTONE.get()).build(null));

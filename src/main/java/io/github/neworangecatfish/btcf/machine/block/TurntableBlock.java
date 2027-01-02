@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.machine.block;
 
+import io.github.neworangecatfish.btcf.power.PowerBreaks;
 import io.github.neworangecatfish.btcf.machine.MachineRegistry;
 import io.github.neworangecatfish.btcf.machine.entity.TurntableBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -69,5 +70,13 @@ public class TurntableBlock extends PoweredEntityBlock {
             player.displayClientMessage(Component.translatable("message.btcf.turntable_setting", TurntableBlockEntity.TICKS_BY_SETTING[next]), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    public void onOverpower(Level level, BlockPos pos, BlockState state) {
+        PowerBreaks.explodeDevice(level, pos);
+        PowerBreaks.drop(level, pos, net.minecraft.world.item.Items.REDSTONE, 1);
+        PowerBreaks.stonePieces(level, pos, 16);
+        PowerBreaks.drop(level, pos, PowerBreaks.modItem("oak_siding"), 2);
     }
 }

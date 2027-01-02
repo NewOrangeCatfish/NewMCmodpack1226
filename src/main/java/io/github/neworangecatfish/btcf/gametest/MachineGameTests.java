@@ -606,6 +606,7 @@ public class MachineGameTests {
     public static void hopperOverloadCallsThePossessionRule(GameTestHelper helper) {
         BlockPos pos = new BlockPos(4, 2, 4);
         MechanicalHopperBlockEntity be = hopperAt(helper, pos);
+        be.setItem(18, new ItemStack(Items.SOUL_SAND)); // souls only count behind a soul sand filter
         BlockPos abs = helper.absolutePos(pos);
         var original = io.github.neworangecatfish.btcf.machine.HopperSouls.current();
         java.util.List<String> calls = new java.util.concurrent.CopyOnWriteArrayList<>();
@@ -628,6 +629,7 @@ public class MachineGameTests {
     public static void hopperBreaksAtEightSouls(GameTestHelper helper) {
         BlockPos pos = new BlockPos(4, 2, 4);
         MechanicalHopperBlockEntity be = hopperAt(helper, pos);
+        be.setItem(18, new ItemStack(Items.SOUL_SAND)); // souls only count behind a soul sand filter
         be.addSouls(helper.getLevel(), helper.absolutePos(pos), 7);
         helper.assertBlockPresent(MachineRegistry.HOPPER.get(), pos);
         be.addSouls(helper.getLevel(), helper.absolutePos(pos), 1);
@@ -769,7 +771,7 @@ public class MachineGameTests {
 
     /** Each step waits for the dispenser's own state (TRIGGERED) instead of a fixed delay, so slow ticks cannot skip a pulse edge. */
     @GameTest(template = ROOM, timeoutTicks = 300)
-    public static void blockDispenserCollectsItemsAndBlocksWhenPowerDrops(GameTestHelper helper) {
+    public static void blockDispenserTakesBackBlocksButLeavesLooseItemsWhenPowerDrops(GameTestHelper helper) {
         BlockPos pos = new BlockPos(2, 1, 4);
         BlockPos front = new BlockPos(3, 1, 4);
         BlockPos redstone = new BlockPos(2, 1, 3);
@@ -783,9 +785,10 @@ public class MachineGameTests {
                     spawnStack(helper, new ItemStack(Items.APPLE, 2), 3.5, 1.2, 4.5);
                     helper.setBlock(redstone, Blocks.AIR);
                 })
-                .thenWaitUntil(() -> helper.assertTrue(be.getItem(0).is(Items.APPLE) && be.getItem(0).getCount() == 2, "item entities are taken in"))
                 .thenWaitUntil(() -> helper.assertBlockProperty(pos, BlockDispenserBlock.TRIGGERED, false))
                 .thenExecute(() -> {
+                    helper.assertTrue(be.isEmpty(), "BTW's dispenser does not pick up loose items");
+                    helper.assertItemEntityPresent(Items.APPLE, front, 1.5);
                     helper.setBlock(front, Blocks.DIRT);
                     helper.setBlock(redstone, Blocks.REDSTONE_BLOCK);
                 })

@@ -118,24 +118,6 @@ public class MenuAndThrowGameTests {
         succeed(h, p);
     }
 
-    @GameTest(template = "arena", batch = "menu_oven")
-    public static void ovenScreenMovesFoodBothWaysAndKeepsTheResultSlot(GameTestHelper h) {
-        BlockPos at = new BlockPos(3, 2, 3);
-        h.setBlock(at.below(), Blocks.STONE);
-        h.setBlock(at, HeatRegistry.OVEN.get());
-        ServerPlayer p = join(h, new BlockPos(3, 1, 1));
-        p.getInventory().setItem(9, new ItemStack(Items.BEEF, 3));
-        use(h, p, at);
-        AbstractContainerMenu menu = p.containerMenu;
-        h.assertTrue(menu instanceof io.github.neworangecatfish.btcf.heat.menu.OvenMenu, "right click opens the oven: " + menu);
-        inAndOut(h, p, menu, Items.BEEF, 3);
-        h.assertTrue(!menu.slots.get(2).mayPlace(new ItemStack(Items.BEEF)), "nothing goes into the result slot by hand");
-        h.assertTrue(menu.slots.get(1).mayPlace(new ItemStack(Items.OAK_PLANKS)), "planks go into the fuel slot");
-        h.assertTrue(!menu.slots.get(1).mayPlace(new ItemStack(BtcfItems.get("wicker_pane"))), "half made wicker does not");
-        p.closeContainer();
-        succeed(h, p);
-    }
-
     @GameTest(template = "arena", batch = "wheat_seeds")
     public static void wheatSeedsPlantTheBtwCropOnFarmland(GameTestHelper h) {
         BlockPos soil = new BlockPos(3, 1, 3);

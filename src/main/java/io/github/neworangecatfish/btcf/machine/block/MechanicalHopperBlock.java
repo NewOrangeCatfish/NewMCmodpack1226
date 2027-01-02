@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.machine.block;
 
+import io.github.neworangecatfish.btcf.power.PowerBreaks;
 import io.github.neworangecatfish.btcf.machine.MachineRegistry;
 import io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost;
 import io.github.neworangecatfish.btcf.machine.entity.MechanicalHopperBlockEntity;
@@ -119,4 +120,12 @@ public class MechanicalHopperBlock extends PoweredEntityBlock {
         }
     }
 
+
+    @Override
+    public void onOverpower(Level level, BlockPos pos, BlockState state) {
+        PowerBreaks.explodeDevice(level, pos);
+        PowerBreaks.drop(level, pos, net.minecraft.world.item.Items.STICK, 2);
+        PowerBreaks.drop(level, pos, PowerBreaks.modItem("saw_dust"), 2);
+        PowerBreaks.drop(level, pos, PowerBreaks.modItem("gear"), 1);
+    }
 }

@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.machine.block;
 
+import io.github.neworangecatfish.btcf.power.BtwPlacement;
 import io.github.neworangecatfish.btcf.machine.MachineTags;
 import io.github.neworangecatfish.btcf.heat.MechPower;
 import io.github.neworangecatfish.btcf.power.MechanicalConsumerBlock;
@@ -57,7 +58,7 @@ public class SawBlock extends MechanicalConsumerBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getNearestLookingDirection().getOpposite());
+        return defaultBlockState().setValue(FACING, BtwPlacement.towardPlayer(context));
     }
 
     /** Turntables turn this block around the vertical axis (up and down facings stay). */

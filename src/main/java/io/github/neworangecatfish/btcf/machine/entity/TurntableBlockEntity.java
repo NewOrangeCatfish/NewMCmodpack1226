@@ -1,5 +1,12 @@
 package io.github.neworangecatfish.btcf.machine.entity;
 
+import io.github.neworangecatfish.btcf.power.MechPower;
+import io.github.neworangecatfish.btcf.power.GearBoxBlock;
+import io.github.neworangecatfish.btcf.power.AnchorBlock;
+import io.github.neworangecatfish.btcf.machine.block.SawBlock;
+import io.github.neworangecatfish.btcf.machine.block.LensBlock;
+import io.github.neworangecatfish.btcf.heat.block.BellowsBlock;
+import io.github.neworangecatfish.btcf.automation.CompanionSlabBlock;
 import io.github.neworangecatfish.btcf.machine.MachineRegistry;
 import io.github.neworangecatfish.btcf.machine.MachineTags;
 import io.github.neworangecatfish.btcf.machine.block.PoweredEntityBlock;
@@ -82,13 +89,14 @@ public class TurntableBlockEntity extends BlockEntity {
     }
 
     /**
-     * One turn. Public for tests. Like BTW: the block above turns if it can (its state changes under a quarter turn),
-     * the blocks hung on its sides swing round it, and only a block that transmits the turn upwards (stairs, platforms,
-     * saws, lenses, companion cubes...) passes it on to the second block.
+     * One turn. Public for tests. BTW (TurntableTileEntity.rotateTurntable, CC BY 4.0, rules only): the block above turns if
+     * it can, a solid block swings what hangs on its sides and passes the turn on to the second block, and a block with a
+     * turntable recipe counts the turn.
      */
     public void turn(Level level, BlockPos pos) {
         boolean reverse = level.hasNeighborSignal(pos);
         Rotation rotation = reverse ? Rotation.COUNTERCLOCKWISE_90 : Rotation.CLOCKWISE_90;
+        boolean crafting = false;
         for (int i = 1; i <= ROTATE_HEIGHT; i++) {
             BlockPos p = pos.above(i);
             BlockState s = level.getBlockState(p);
@@ -96,18 +104,62 @@ public class TurntableBlockEntity extends BlockEntity {
                 break;
             }
             BlockState rotated = s.rotate(level, p, rotation);
-            if (rotated == s) {
+            Optional<TurntableRecipe> recipe = BtcfRecipes.findTurntable(level, s);
+            boolean sideways = transmitsSideways(level, p, s);
+            boolean up = transmitsUp(level, p, s);
+            if (!canRotate(s) || rotated == s && recipe.isEmpty() && !sideways && !up) {
                 break; // cannot turn: it stays, and so does everything above it
             }
-            level.setBlock(p, rotated, 3);
-            swingAttachedBlocks(level, p, rotation);
-            if (!s.is(MachineTags.TURNTABLE_TRANSMITS_UP)) {
+            if (rotated != s) {
+                level.setBlock(p, rotated, 3);
+                cutAxles(level, p);
+            }
+            if (sideways) {
+                swingAttachedBlocks(level, p, rotation);
+            }
+            if (recipe.isPresent() && !crafting) {
+                crafting = true;
+                advanceRecipe(level, p, recipe.get());
+            }
+            if (!up) {
                 break;
             }
         }
+        if (!crafting) {
+            craftTurns = 0;
+        }
         level.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.2F, 0.6F);
-        advanceRecipe(level, pos);
         setChanged();
+    }
+
+    /** BTW: a few blocks never turn. */
+    private static boolean canRotate(BlockState s) {
+        Block b = s.getBlock();
+        if (b instanceof LensBlock || b instanceof TurntableBlock || b instanceof CompanionSlabBlock) return false;
+        if (b instanceof SawBlock && s.getValue(SawBlock.FACING) == Direction.DOWN) return false;
+        return !(b instanceof AnchorBlock && s.getValue(AnchorBlock.FACING) == Direction.DOWN);
+    }
+
+    private static boolean transmitsSideways(Level level, BlockPos pos, BlockState s) {
+        return s.isRedstoneConductor(level, pos) || s.is(MachineTags.TURNTABLE_TRANSMITS_SIDEWAYS);
+    }
+
+    private static boolean transmitsUp(Level level, BlockPos pos, BlockState s) {
+        if (s.getBlock() instanceof SawBlock) return s.getValue(SawBlock.FACING).getAxis().isHorizontal();
+        if (s.is(MachineTags.TURNTABLE_STOPS_HERE)) return false;
+        return s.isRedstoneConductor(level, pos) || s.is(MachineTags.TURNTABLE_TRANSMITS_UP);
+    }
+
+    /** BTW: turning a saw, gear box or bellows wrenches the powered axles off its sides. */
+    private static void cutAxles(Level level, BlockPos pos) {
+        BlockState s = level.getBlockState(pos);
+        Block b = s.getBlock();
+        if (!(b instanceof SawBlock || b instanceof GearBoxBlock || b instanceof BellowsBlock)) return;
+        MechPower.destroyHorizontallyAttachedAxles(level, pos);
+        BlockState now = level.getBlockState(pos);
+        if (now.getBlock() instanceof GearBoxBlock && now.getValue(GearBoxBlock.ON)) {
+            level.setBlock(pos, now.setValue(GearBoxBlock.ON, false), 3);
+        }
     }
 
     /** True for a block hung on the side of another one (wall torch, ladder, wall sign, wall button or lever). */
@@ -156,29 +208,22 @@ public class TurntableBlockEntity extends BlockEntity {
         }
     }
 
-    private void advanceRecipe(Level level, BlockPos pos) {
-        BlockPos above = pos.above();
-        BlockState s = level.getBlockState(above);
-        Optional<TurntableRecipe> recipe = BtcfRecipes.findTurntable(level, s);
-        if (recipe.isEmpty()) {
-            craftTurns = 0;
-            return;
-        }
+    private void advanceRecipe(Level level, BlockPos above, TurntableRecipe recipe) {
         craftTurns++;
-        if (craftTurns < recipe.get().rotations()) {
+        if (craftTurns < recipe.rotations()) {
             return;
         }
         craftTurns = 0;
-        Optional<Block> out = recipe.get().outputBlock();
+        Optional<Block> out = recipe.outputBlock();
         if (out.isPresent()) {
             level.setBlock(above, out.get().defaultBlockState(), 3);
-        } else if (recipe.get().removesBlock()) {
+        } else if (recipe.removesBlock()) {
             level.removeBlock(above, false);
         } else {
             return; // result block is not registered
         }
         Vec3 c = Vec3.atCenterOf(above);
-        for (ItemStack extra : recipe.get().ejectedItems()) {
+        for (ItemStack extra : recipe.ejectedItems()) {
             ItemEntity e = new ItemEntity(level, c.x, c.y + 0.6, c.z, extra.copy());
             e.setPickUpDelay(10);
             level.addFreshEntity(e);

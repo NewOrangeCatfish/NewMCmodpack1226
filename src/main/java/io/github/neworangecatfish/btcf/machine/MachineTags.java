@@ -31,6 +31,10 @@ public final class MachineTags {
     public static final TagKey<Block> TURNTABLE_IGNORES = block("turntable_ignores");
     /** Blocks that pass a turn on to the block above them (BTW canTransmitRotationVerticallyOnTurntable). */
     public static final TagKey<Block> TURNTABLE_TRANSMITS_UP = block("turntable_transmits_vertically");
+    /** Blocks that are not solid cubes but still swing what hangs on their sides. Solid cubes always do. */
+    public static final TagKey<Block> TURNTABLE_TRANSMITS_SIDEWAYS = block("turntable_transmits_horizontally");
+    /** Solid blocks that do not pass a turn on upwards. */
+    public static final TagKey<Block> TURNTABLE_STOPS_HERE = block("turntable_stops_here");
     /** Extra blocks that swing around a turned block like a wall torch does (BTW canRotateAroundBlockOnTurntableToFacing). */
     public static final TagKey<Block> TURNTABLE_SWINGS = block("turntable_swings_around");
 

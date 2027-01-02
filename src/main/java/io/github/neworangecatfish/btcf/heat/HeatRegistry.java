@@ -14,7 +14,6 @@ import io.github.neworangecatfish.btcf.heat.entity.CampfireBlockEntity;
 import io.github.neworangecatfish.btcf.heat.entity.CauldronBlockEntity;
 import io.github.neworangecatfish.btcf.heat.entity.CrucibleBlockEntity;
 import io.github.neworangecatfish.btcf.heat.entity.OvenBlockEntity;
-import io.github.neworangecatfish.btcf.heat.menu.OvenMenu;
 import io.github.neworangecatfish.btcf.heat.menu.SoulforgeMenu;
 import io.github.neworangecatfish.btcf.heat.menu.VesselMenu;
 import java.util.function.Supplier;
@@ -101,8 +100,6 @@ public final class HeatRegistry {
                 buf.readBlockPos();
                 return new VesselMenu(id, inv, buf.readBoolean());
             }));
-    public static final RegistryObject<MenuType<OvenMenu>> OVEN_MENU = MENUS.register("oven",
-            () -> IForgeMenuType.create((id, inv, buf) -> new OvenMenu(id, inv)));
     public static final RegistryObject<MenuType<SoulforgeMenu>> SOULFORGE_MENU = MENUS.register("soulforge",
             () -> new MenuType<>(SoulforgeMenu::new, FeatureFlags.VANILLA_SET));
 

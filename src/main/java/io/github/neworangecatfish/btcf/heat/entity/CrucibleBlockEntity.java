@@ -7,13 +7,15 @@ import io.github.neworangecatfish.btcf.heat.recipe.VesselMatch;
 import io.github.neworangecatfish.btcf.recipe.BulkSystem;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Crucible. Normal fire: crucible recipes only (BTW defines none). Stoked fire: stoked crucible recipes, or destroys
- * ONE item of the first stack flagged "incinerated in crucible", or explodes when it holds an explosive.
+ * Crucible. Normal fire: crucible recipes only (BTW defines none). Stoked fire: explodes when it holds an explosive, else
+ * destroys ONE item of the first stack BTW marks "incinerated in crucible", else runs the stoked crucible recipes.
  * (data/machines.json "crucible")
  */
 public class CrucibleBlockEntity extends VesselBlockEntity {
@@ -26,9 +28,17 @@ public class CrucibleBlockEntity extends VesselBlockEntity {
     private int incinerableSlot() {
         for (int i = 0; i < SLOTS; i++) {
             ItemStack s = items.get(i);
-            if (!s.isEmpty() && s.is(HeatTags.INCINERATED_IN_CRUCIBLE)) return i;
+            if (!s.isEmpty() && destroys(s)) return i;
         }
         return -1;
+    }
+
+    /** BTW isIncineratedInCrucible: every food, every block fire can burn, and the flagged items. */
+    public boolean destroys(ItemStack s) {
+        if (s.is(HeatTags.NOT_INCINERATED_IN_CRUCIBLE)) return false;
+        if (s.is(HeatTags.INCINERATED_IN_CRUCIBLE) || s.getItem().isEdible()) return true;
+        return level != null && s.getItem() instanceof BlockItem block
+                && block.getBlock().defaultBlockState().getFlammability(level, worldPosition, Direction.UP) > 0;
     }
 
     @Override
@@ -37,9 +47,7 @@ public class CrucibleBlockEntity extends VesselBlockEntity {
             Optional<VesselMatch> r = findRecipe(BulkSystem.CRUCIBLE);
             return r.isPresent();
         }
-        Optional<VesselMatch> r = findRecipe(BulkSystem.STOKED_CRUCIBLE);
-        if (r.isPresent()) return true;
-        return hasExplosives() || incinerableSlot() >= 0;
+        return hasExplosives() || incinerableSlot() >= 0 || findRecipe(BulkSystem.STOKED_CRUCIBLE).isPresent();
     }
 
     @Override
@@ -51,16 +59,15 @@ public class CrucibleBlockEntity extends VesselBlockEntity {
             setChanged();
             return;
         }
-        Optional<VesselMatch> r = findRecipe(BulkSystem.STOKED_CRUCIBLE);
-        if (r.isPresent()) {
-            if (r.get().consume(items)) insertOutputs(r.get().outputs());
-        } else if (hasExplosives()) {
+        if (hasExplosives()) {
             explode(level, pos);
             return;
-        } else {
-            int slot = incinerableSlot();
-            if (slot >= 0) items.get(slot).shrink(1);
         }
+        int slot = incinerableSlot(); // BTW: what stoked fire destroys goes first, one at a time
+        if (slot >= 0) items.get(slot).shrink(1);
+        else findRecipe(BulkSystem.STOKED_CRUCIBLE).ifPresent(r -> {
+            if (r.consume(items)) insertOutputs(r.outputs());
+        });
         setChanged();
     }
 }

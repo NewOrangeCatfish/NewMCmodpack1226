@@ -63,6 +63,12 @@ public final class CampfireState {
 
     public void extinguish() { extinguish(true); }
 
+    /** Rain: neither flames nor embers are left. */
+    public void douse() {
+        extinguish(false);
+        smoulder = 0;
+    }
+
     private int computeLevel() {
         if (!lit || burn <= 0) return 0;
         if (sinceLit < WARMUP_TICKS) return 1; // warming up (inferred: warm-up wins over blaze)

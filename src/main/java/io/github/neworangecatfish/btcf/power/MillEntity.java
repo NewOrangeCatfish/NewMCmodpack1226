@@ -1,5 +1,16 @@
 package io.github.neworangecatfish.btcf.power;
 
+import io.github.neworangecatfish.btcf.BtcfInfo;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.DyeItem;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.resources.ResourceLocation;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -27,6 +38,8 @@ import net.minecraftforge.network.NetworkHooks;
 public abstract class MillEntity extends Entity {
     private static final EntityDataAccessor<Float> SPEED = SynchedEntityData.defineId(MillEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> AXIS = SynchedEntityData.defineId(MillEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> BLADES = SynchedEntityData.defineId(MillEntity.class, EntityDataSerializers.INT);
+    private int nextBlade;
 
     /** Hit points used: 160 is the end. */
     protected float damage;
@@ -45,12 +58,67 @@ public abstract class MillEntity extends Entity {
     protected MillEntity(EntityType<?> type, Level level) {
         super(type, level);
         this.noPhysics = true;
+        this.blocksBuilding = true; // BTW: nothing can be built inside a mill
     }
 
     @Override
     protected void defineSynchedData() {
         entityData.define(SPEED, 0f);
         entityData.define(AXIS, Direction.Axis.Y.ordinal());
+        entityData.define(BLADES, 0);
+    }
+
+    /** Sails that take dye, 0 for a mill without cloth. */
+    public int bladeCount() {
+        return 0;
+    }
+
+    /** Wool colour id 0 to 15 (0 = white, undyed) of one blade. */
+    public int getBladeColor(int blade) {
+        return (entityData.get(BLADES) >> (4 * blade)) & 15;
+    }
+
+    public void setBladeColor(int blade, int color) {
+        int v = entityData.get(BLADES);
+        v = (v & ~(15 << (4 * blade))) | ((color & 15) << (4 * blade));
+        entityData.set(BLADES, v);
+    }
+
+    /** Dye or dung (brown) colours the blades one per right click, in turn (BTW rule). */
+    @Override
+    public InteractionResult interact(Player player, InteractionHand hand) {
+        if (bladeCount() == 0) return InteractionResult.PASS;
+        ItemStack held = player.getItemInHand(hand);
+        int color = -1;
+        if (held.getItem() instanceof DyeItem dye) color = dye.getDyeColor().getId();
+        else if (!held.isEmpty() && ForgeRegistries.ITEMS.getKey(held.getItem()).equals(new ResourceLocation(BtcfInfo.MOD_ID, "dung"))) color = DyeColor.BROWN.getId();
+        if (color < 0) return InteractionResult.PASS;
+        if (!level().isClientSide) {
+            setBladeColor(nextBlade, color);
+            nextBlade = (nextBlade + 1) % bladeCount();
+            if (!player.getAbilities().instabuild) held.shrink(1);
+        }
+        return InteractionResult.sidedSuccess(level().isClientSide);
+    }
+
+    /** The axle cells this mill turns into source axles. */
+    protected List<BlockPos> axleCells(BlockPos c) {
+        return List.of(c);
+    }
+
+    /** BTW: a mill that is not turning its axle, but finds it powered from elsewhere, comes off. */
+    private boolean axlePoweredByOthers(ServerLevel level, BlockPos c) {
+        if (givingPower) return false;
+        for (BlockPos p : axleCells(c)) {
+            if (MechPower.axleLevel(level.getBlockState(p)) > 0) return true;
+        }
+        return false;
+    }
+
+    /** BTW: a mill that anything moves (a piston) comes off. */
+    @Override
+    public void move(MoverType type, Vec3 delta) {
+        if (type == MoverType.PISTON || type == MoverType.SHULKER || type == MoverType.SHULKER_BOX) breakMill(true);
     }
 
     public float getSpeed() {
@@ -143,7 +211,7 @@ public abstract class MillEntity extends Entity {
     public void fullUpdate() {
         if (!(level() instanceof ServerLevel sl) || isRemoved()) return;
         BlockPos c = centre();
-        if (!structureValid(sl, c)) {
+        if (!structureValid(sl, c) || axlePoweredByOthers(sl, c)) {
             breakMill(true);
             return;
         }
@@ -240,6 +308,8 @@ public abstract class MillEntity extends Entity {
     protected void readAdditionalSaveData(CompoundTag tag) {
         damage = tag.getFloat("Damage");
         stormTicks = tag.getInt("StormTicks");
+        entityData.set(BLADES, tag.getInt("Blades"));
+        nextBlade = tag.getInt("NextBlade");
         givingPower = tag.getBoolean("Giving");
         setSpeed(tag.getFloat("Speed"));
         int a = tag.getInt("Axis");
@@ -251,6 +321,8 @@ public abstract class MillEntity extends Entity {
     protected void addAdditionalSaveData(CompoundTag tag) {
         tag.putFloat("Damage", damage);
         tag.putInt("StormTicks", stormTicks);
+        tag.putInt("Blades", entityData.get(BLADES));
+        tag.putInt("NextBlade", nextBlade);
         tag.putBoolean("Giving", givingPower);
         tag.putFloat("Speed", getSpeed());
         tag.putInt("Axis", entityData.get(AXIS));
@@ -269,7 +341,8 @@ public abstract class MillEntity extends Entity {
                 BlockPos p = axis == Direction.Axis.X ? c.offset(0, v, u) : c.offset(u, v, 0);
                 BlockState s = level.getBlockState(p);
                 if (s.isAir()) continue;
-                if (allowWater && s.getFluidState().is(net.minecraft.tags.FluidTags.WATER) && !s.getFluidState().isEmpty()) continue;
+                // BTW: real water only, not a water plant or a waterlogged block
+                if (allowWater && s.is(net.minecraft.world.level.block.Blocks.WATER)) continue;
                 return false;
             }
         }

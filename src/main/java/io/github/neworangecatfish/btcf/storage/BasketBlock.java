@@ -74,7 +74,16 @@ public abstract class BasketBlock extends BaseEntityBlock {
 
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moving) {
-        if (!level.isClientSide && !canSurvive(state, level, pos)) level.destroyBlock(pos, true);
+        if (!level.isClientSide && !canSurvive(state, level, pos)) breakToParts(level, pos);
+    }
+
+    /** What BTW gives back when the container is broken by anything but a proper dig (rules only, CC BY 4.0). */
+    protected abstract void dropParts(Level level, BlockPos pos);
+
+    /** Breaks the container into its parts; what is inside falls out with it. */
+    protected void breakToParts(Level level, BlockPos pos) {
+        level.destroyBlock(pos, false);
+        dropParts(level, pos);
     }
 
     /** Contents fall out when the block goes (also when a piston or fluid replaces it). */

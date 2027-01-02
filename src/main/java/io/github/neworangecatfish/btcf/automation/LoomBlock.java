@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.automation;
 
+import io.github.neworangecatfish.btcf.power.PowerBreaks;
 import io.github.neworangecatfish.btcf.power.MechanicalConsumer;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -157,5 +158,12 @@ public class LoomBlock extends BaseEntityBlock implements MechanicalConsumer {
     @Override
     public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof LoomBlockEntity be ? AbstractContainerMenu.getRedstoneSignalFromContainer(be) : 0;
+    }
+
+    @Override
+    public void onOverpower(Level level, BlockPos pos, BlockState state) {
+        PowerBreaks.explodeDevice(level, pos);
+        PowerBreaks.drop(level, pos, PowerBreaks.modItem("saw_dust"), 2);
+        PowerBreaks.drop(level, pos, PowerBreaks.modItem("gear"), 1);
     }
 }

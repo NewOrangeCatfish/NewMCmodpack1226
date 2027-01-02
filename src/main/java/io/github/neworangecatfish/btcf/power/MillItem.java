@@ -59,6 +59,12 @@ public class MillItem extends Item {
         }
         mill.setPos(centre.getX() + 0.5, centre.getY() + 0.5, centre.getZ() + 0.5);
         mill.setMillAxis(axis);
+        // BTW: nothing solid may be in the space the mill takes. The player who places it is let off, or a vertical mill on
+        // the ground could not be reached to be placed (it is wider than a player's reach).
+        MillEntity placed = mill;
+        if (!level.getEntities(mill, mill.getBoundingBox(), e -> e.blocksBuilding && e != player && !e.isRemoved() && e != placed).isEmpty()) {
+            return fail(player, "already_there");
+        }
         level.addFreshEntity(mill);
         mill.fullUpdate();
         if (player == null || !player.getAbilities().instabuild) ctx.getItemInHand().shrink(1);

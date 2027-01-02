@@ -1,11 +1,15 @@
 package io.github.neworangecatfish.btcf.heat.block;
 
+import net.minecraftforge.common.ForgeHooks;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvents;
+import io.github.neworangecatfish.btcf.storage.BasketBlock;
+import io.github.neworangecatfish.btcf.heat.recipe.HeatRecipes;
 import io.github.neworangecatfish.btcf.heat.HeatRegistry;
 import io.github.neworangecatfish.btcf.heat.entity.OvenBlockEntity;
 import io.github.neworangecatfish.btcf.item.FireStarterItem;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -27,12 +31,17 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.network.NetworkHooks;
 
-/** Brick oven block. Flint and steel or a fire charge lights it when the fuel reserve is not empty. */
+/**
+ * Brick oven block. It has no screen (BTW CE OvenBlock, CC BY 4.0, rules only): on its front face, a click on the upper part
+ * puts one thing to cook in or takes out what is there, and a click on the lower part adds fuel from the hand. Flint and
+ * steel, a fire charge or a fire starter lights it when there is fuel.
+ */
 public class OvenBlock extends BaseEntityBlock {
     public static final net.minecraft.world.level.block.state.properties.DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
+    /** BTW clickYTopPortion: a click on the front above this height is for the food, below it for the fuel. */
+    public static final double DOOR_HEIGHT = 0.375;
 
     /** BTW has a loose oven (from loose brick slabs, needs a solid floor) and the mortared brick oven it becomes. */
     private final boolean mortared;
@@ -80,10 +89,37 @@ public class OvenBlock extends BaseEntityBlock {
                 return InteractionResult.CONSUME;
             }
         }
-        // A fire starter on a loaded, cold oven is used (BTW lights it), not swallowed by the screen
-        if (in.getItem() instanceof FireStarterItem && !be.lit() && be.fuel() > 0) return InteractionResult.PASS;
-        if (player instanceof ServerPlayer sp) NetworkHooks.openScreen(sp, be, pos);
-        return InteractionResult.CONSUME;
+        // a fire starter is a tool here, never food or fuel for the oven
+        if (in.getItem() instanceof FireStarterItem) return InteractionResult.PASS;
+        Direction front = state.getValue(FACING);
+        if (hit.getDirection() != front) return InteractionResult.PASS;
+        if (hit.getLocation().y - pos.getY() > DOOR_HEIGHT) {
+            if (!be.cookStack().isEmpty()) {
+                be.giveContents(player, front);
+                return InteractionResult.CONSUME;
+            }
+            if (!in.isEmpty() && HeatRecipes.findSmeltingRecipe(level, in).isPresent()) {
+                be.setItem(OvenBlockEntity.INPUT, in.copyWithCount(1));
+                if (!player.getAbilities().instabuild) in.shrink(1);
+                return InteractionResult.CONSUME;
+            }
+        } else if (!in.isEmpty() && OvenBlockEntity.acceptsAsFuel(in) && ForgeHooks.getBurnTime(in, null) > 0) {
+            int taken = be.addFuelFromHand(in);
+            if (taken > 0) {
+                boolean burning = be.lit();
+                level.playSound(null, pos, burning ? SoundEvents.GHAST_SHOOT : SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS,
+                        burning ? 0.2F + level.random.nextFloat() * 0.1F : 0.25F,
+                        burning ? level.random.nextFloat() * 0.25F + 1.25F
+                                : ((level.random.nextFloat() - level.random.nextFloat()) * 0.7F + 1.0F) * 2.0F);
+                ItemStack left = in.getCraftingRemainingItem(); // the bucket of a lava bucket
+                if (!player.getAbilities().instabuild) {
+                    in.shrink(taken);
+                    if (!left.isEmpty()) BasketBlock.giveOrEject(level, pos, front, player, left);
+                }
+            }
+            return InteractionResult.CONSUME;
+        }
+        return InteractionResult.PASS;
     }
 
     @Override
@@ -128,7 +164,7 @@ public class OvenBlock extends BaseEntityBlock {
         return state.getValue(LIT) ? 13 : 0;
     }
 
-    // BTW: a comparator reads what is inside
+    // BTW calcRedstoneFromOven: 15 while something is in the oven
     @SuppressWarnings("deprecation")
     @Override
     public boolean hasAnalogOutputSignal(BlockState state) {
@@ -138,6 +174,6 @@ public class OvenBlock extends BaseEntityBlock {
     @SuppressWarnings("deprecation")
     @Override
     public int getAnalogOutputSignal(BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos) {
-        return net.minecraft.world.inventory.AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
+        return level.getBlockEntity(pos) instanceof OvenBlockEntity be && !be.cookStack().isEmpty() ? 15 : 0;
     }
 }
