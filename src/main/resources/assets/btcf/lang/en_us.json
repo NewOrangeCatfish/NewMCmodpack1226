@@ -1678,6 +1678,7 @@
   "fluid_type.btcf.molten_mithril": "Molten Mithril",
   "fluid_type.btcf.molten_ardite": "Molten Ardite",
   "fluid_type.btcf.molten_adamantium": "Molten Adamantium",
+  "tooltip.btcf.miner_ladder_ores": "Leaves pickaxe-locked ores in the ground. Mine those with a pickaxe.",
   "advancements.btcf_nightmare.getting_started.morning_second_day.title": "And So It Begins...",
   "advancements.btcf_nightmare.getting_started.morning_second_day.description": "Survive Your First Night",
   "advancements.btcf_nightmare.getting_started.craft_oven_fast.title": "Sludge!",
@@ -1909,6 +1910,5 @@
   "advancements.btcf_nightmare.automation.find_mycelial_core.title": "Heart of the Colony",
   "advancements.btcf_nightmare.automation.find_mycelial_core.description": "Claim a Mycelial Core from a Big Mushroom dungeon",
   "advancements.btcf_nightmare.automation.mycelial_heart.title": "Second Nature",
-  "advancements.btcf_nightmare.automation.mycelial_heart.description": "Consume a Mycelial Heart",
-  "tooltip.btcf.miner_ladder_ores": "Leaves pickaxe-locked ores in the ground. Mine those with a pickaxe."
+  "advancements.btcf_nightmare.automation.mycelial_heart.description": "Consume a Mycelial Heart"
 }
