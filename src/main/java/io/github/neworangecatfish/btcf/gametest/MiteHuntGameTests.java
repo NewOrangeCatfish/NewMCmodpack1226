@@ -148,9 +148,13 @@ public class MiteHuntGameTests {
             }
         }
         BlockPos abs = h.absolutePos(new BlockPos(3, 2, 3));
+        // a clear noon: rain left over from an earlier test darkens the grove below the 13 where a monster refuses
         h.getLevel().setDayTime(6000L);
-        h.startSequence().thenIdle(40).thenExecute(() -> {
-            h.assertTrue(h.getLevel().getMaxLocalRawBrightness(abs) > 12, "a light shade: " + h.getLevel().getMaxLocalRawBrightness(abs));
+        h.getLevel().setWeatherParameters(6000, 0, false, false);
+        h.getLevel().setRainLevel(0.0F);
+        h.getLevel().setThunderLevel(0.0F);
+        h.startSequence().thenIdle(40).thenWaitUntil(() -> h.assertTrue(h.getLevel().getMaxLocalRawBrightness(abs) > 12,
+                "a light shade: " + h.getLevel().getMaxLocalRawBrightness(abs))).thenExecute(() -> {
             String why = naturalRefusal(h, MiteMobs.WOOD_SPIDER.get(), abs);
             h.assertTrue(why == null, "refused by " + why);
         }).thenSucceed();
