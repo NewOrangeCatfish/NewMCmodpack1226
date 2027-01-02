@@ -5,7 +5,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * What a look-at overlay (Jade, see {@code ladderhint.jade}) shows about the block the player is looking at: the head of the
+ * What a look-at overlay (Jade, see {@code ladderhint.client.jade}) shows about the block the player is looking at: the head of the
  * tool that digs it, in the material needed, and one "Harvest Level" line. It says nothing about the held item. Kept free of
  * the overlay's classes so the rules are tested without it.
  *

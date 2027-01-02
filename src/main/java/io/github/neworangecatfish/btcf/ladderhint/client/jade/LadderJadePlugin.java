@@ -1,4 +1,4 @@
-package io.github.neworangecatfish.btcf.ladderhint.jade;
+package io.github.neworangecatfish.btcf.ladderhint.client.jade;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.ladder.LadderRules;
