@@ -6,6 +6,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.core.nightmare.ClientStage;
 import io.github.neworangecatfish.btcf.core.nightmare.NightmareStage;
+import io.github.neworangecatfish.btcf.ladder.LadderRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.BlockItem;
@@ -164,6 +165,8 @@ public final class NightmareBlocks {
             if (!super.canHarvestBlock(state, level, pos, player)) {
                 return false;
             }
+            // with the pickaxe ladder on, the block's own tag already asks for an adamantium pick (and Tinkers picks are not TieredItems)
+            if (LadderRules.active()) return true;
             boolean client = level instanceof Level l && l.isClientSide;
             int stage = client ? ClientStage.stage : NightmareState.stage().progress();
             return stage >= NightmareStage.POST_WITHER.progress()

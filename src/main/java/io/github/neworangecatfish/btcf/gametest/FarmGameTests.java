@@ -144,7 +144,12 @@ public class FarmGameTests {
         h.setBlock(SOIL.east(2), Blocks.AIR);
         tick(h, SOIL, 1);
         h.assertTrue(!h.getBlockState(SOIL).getValue(BtcfFarmlandBlock.HYDRATED), "without water it dries");
-        tick(h, SOIL, 300);
+        // At night a random tick can sprout weeds, and weeds hold the soil as a crop does. Pull them, so this only checks the
+        // bare soil. Stop at the revert: a random tick given to what it turned into is not part of the check either.
+        for (int i = 0; i < 300 && h.getBlockState(SOIL).is(BtcfBlocks.get("farmland")); i++) {
+            h.setBlock(CROP, Blocks.AIR);
+            tick(h, SOIL, 1);
+        }
         h.assertTrue(h.getBlockState(SOIL).is(BtcfBlocks.get("loose_dirt")), "dry farmland with no crop reverts to loose dirt");
         h.succeed();
     }
