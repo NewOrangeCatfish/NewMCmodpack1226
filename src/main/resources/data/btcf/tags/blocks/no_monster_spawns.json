@@ -1,0 +1,20 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:melon",
+  "minecraft:pumpkin",
+  "minecraft:carved_pumpkin",
+  "minecraft:jack_o_lantern",
+  "minecraft:hay_block",
+  "minecraft:mycelium",
+  "minecraft:red_mushroom_block",
+  "minecraft:brown_mushroom_block",
+  "btcf:thatch",
+  "btcf:fresh_pumpkin",
+  "btcf:carved_pumpkin",
+  "btcf:brown_mushroom_cap",
+  "btcf:red_mushroom_cap",
+  "btcf:mycelium_slab",
+  "btcf:sparse_mycelium"
+ ]
+}
