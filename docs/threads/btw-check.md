@@ -26,7 +26,8 @@ Scope: everything in `docs/FEATURES.md` that comes from BTW CE 3.1.1. Not here: 
 - Clay drying (read against BTW, and ran in real sunlight): 5950 ticks of sun, rain sets it back. That is half of BTW's 11900, an earlier owner speed-up.
 - Gloom levels, Gloom Lamp, post-Wither gloom nights (ran: existing tests).
 - Carried blasting oil explodes; bookshelf enchanting rule; animal hunger; squid drops; villager breeding with diamonds and the baby's job (read against BTW).
-- Whole suite, 1434 GameTests, on dev before the last three fixes; the four `--check` tools; client start check.
+- Whole suite, 1451 GameTests, with every fix above and dev as of the Nightmare round 2 merge; the four `--check` tools; client start check.
+- Two MITE hunt tests failed once in a full run (not BTW features); their owner thread has fixed them (PR 81).
 
 ## Checked less deeply
 
