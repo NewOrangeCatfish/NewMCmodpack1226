@@ -74,6 +74,7 @@ class V2:
         self.mekanism()
         self.mekanism_ore_cap()
         self.create_machines()
+        self.ladder_shortcuts()
 
     def tinkers_tools_only(self):
         """No vanilla, BTW or Ice and Fire tools from the crafting grid. Found tools keep working and melt as before."""
@@ -172,18 +173,22 @@ class V2:
             r["duration"] = 50   # was 100 ticks per 50 mB: 3.3x the lava per ingot in total
             self.recipe(self.main, "tconstruct:smeltery/melting/fuel/lava", r, mod, "T1", "replace",
                         "Smeltery lava fuel: melting rate 6 (was 10) and 50 ticks per 50 mB (was 100). About 1.7x slower and 3.3x the lava per ingot. Solid fuel in the melter is unchanged.", True)
-        # --- melter: needs the iron ingot, so it opens with the iron pickaxe
+        # --- melter: no iron ingot. Copper, tin and bronze come before iron on the pickaxe ladder (owner, 2027-01-02)
         o = self.original(T, "recipes/smeltery/seared/melter.json")
         if o is not None:
             r = dict(o)
-            r["pattern"] = ["BGB", "BIB"]
-            r["key"] = dict(o["key"])
-            r["key"]["I"] = {"tag": "forge:ingots/iron"}
+            r["pattern"] = ["BGB", "BBB"]
             # a gauge needs glass, and BTW glass comes from the stoked crucible: a block of seared bricks stands in for it
-            # (owner asked for an iron pickaxe before the Nether, 2026-12-25; to undo, drop this line)
-            r["key"]["G"] = {"item": "tconstruct:seared_bricks"}
+            # (owner, 2026-12-25; to undo, drop this line)
+            r["key"] = {"B": o["key"]["B"], "G": {"item": "tconstruct:seared_bricks"}}
             self.recipe(self.main, "tconstruct:smeltery/seared/melter", r, mod, "T1", "replace",
-                        "The melter needs one iron ingot, and a block of seared bricks instead of a gauge (no glass before the Nether): iron parts can be cast before the Nether.", True)
+                        "The melter takes seared bricks only (no iron, no glass), so copper, tin and bronze can be cast first.", True)
+        # --- the alloyer from seared bricks: its own recipe needs scorched bricks from the Nether, and bronze comes before iron
+        self.recipe(self.main, "tconstruct:smeltery/scorched/alloyer",
+                    {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["B B", "BGB", "BBB"],
+                     "key": {"B": {"item": "tconstruct:seared_brick"}, "G": {"item": "tconstruct:seared_bricks"}},
+                     "result": {"item": "tconstruct:scorched_alloyer"}},
+                    mod, "T1", "replace", "The alloyer is made from seared bricks, before the Nether: it mixes bronze.")
         # --- patterns from flint and sticks, no planks in the Stone Age
         o = self.original(T, "recipes/tables/pattern.json")
         if o is not None:
@@ -373,10 +378,10 @@ class V2:
         """The energy core blueprint (our item) is the key of Mekanism: one goes into the metallurgic infuser."""
         self.recipe(self.main, "btcf_techtree:mekanism/energy_core_blueprint",
                     {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SRS", "SNE", "SRS"],
-                     "key": {"S": {"tag": "forge:ingots/steel"}, "R": {"item": "minecraft:redstone_block"},
+                     "key": {"S": [{"tag": "forge:ingots/steel"}, {"item": "btcf:soulforged_steel_ingot"}], "R": {"item": "minecraft:redstone_block"},
                              "N": {"item": "minecraft:nether_star"}, "E": {"item": "minecraft:ender_eye"}},
                      "result": {"item": "btcf:energy_core_blueprint"}},
-                    "mekanism", "T3", "add", "Blueprint: nether star, four BTW steel ingots, two redstone blocks and an eye of ender. Needs the Wither.")
+                    "mekanism", "T3", "add", "Blueprint: nether star, four steel ingots (soulforged steel works too), two redstone blocks and an eye of ender. Needs the Wither.")
         # Mekanism Generators is in the pack for its fission chain (MekaSuit, Meka-Tool, QIO, antimatter); its cheap power is not.
         # The two armour modules are built around one of these generators, so they go with them.
         why = "Power comes from Create until late in the game (owner, 2026-12-25): no cheap Mekanism generator. Fission, turbine and fusion stay."
@@ -455,3 +460,212 @@ class V2:
         # the mill stone recipes live in tools/gen_create_pack.py (merged to 4 result lines, processing time 100); mirroring them here
         # as well gave every input two create:milling recipes, so the result depended on load order
         self.row("T1", "create", "btcf_techtree:create/cutting", "summary", f"{cut} saw recipes mirrored, {skipped} skipped (several inputs). Mill stone recipes: see gen_create_pack.py.")
+
+    # ---- pickaxe ladder: the shortcuts (owner, 2027-01-02) ------------------------------------------------------------
+    # Everything here goes into the Tinkers pack: without Tinkers there are no ladder pickaxes, and btcf alone keeps BTW.
+
+    # False puts the soulforged mattock (a full soulforged pickaxe) back to BTW's recipe without an adamantium head
+    MATTOCK_TAKES_HEAD = True
+
+    # items no chest, mob or barter hands out any more (loot modifier btcf:remove_tagged; block drops are not touched)
+    LADDER_NO_LOOT = (
+        ["#forge:ingots/iron", "#forge:nuggets/iron", "#forge:raw_materials/iron", "#forge:storage_blocks/iron",
+         "#forge:storage_blocks/raw_iron", "#forge:ores/iron", "btcf:iron_nugget", "btcf:iron_ore_chunk", "btcf:iron_ore_chunk_storage"]
+        + [f"minecraft:{m}_pickaxe" for m in ("iron", "diamond", "netherite")]
+        + [f"iceandfire:{m}_pickaxe" for m in ("copper", "silver", "dragonbone", "dragonsteel_fire", "dragonsteel_ice", "dragonsteel_lightning")]
+        + [f"minecraft:netherite_{k}" for k in ("ingot", "scrap", "block", "sword", "axe", "shovel", "hoe", "helmet", "chestplate", "leggings", "boots")]
+        + ["minecraft:ancient_debris", "minecraft:lodestone"])
+
+    # Tinkers melting of iron things that stand around in the world or come as loot (Tinkers' own recipe ids, then btcf's)
+    FOUND_IRON_MELTING = (
+        [f"metal/iron/{n}" for n in (
+            "anvil", "axes", "boots", "bucket", "cauldron", "chain", "chain_boots", "chain_chestplate", "chain_helmet",
+            "chain_leggings", "chestplate", "crossbow", "helmet", "horse_armor", "ingot_1", "ingot_2", "ingot_4", "ingot_5",
+            "lantern", "leggings", "nugget_3", "shovel", "sword", "tools_complement_hammer", "tools_costing_11", "tripwire")]
+        + [f"btcf/{n}" for n in ("compass", "detector_rail", "flint_and_steel", "rail")])
+
+    # blocks no pickaxe-less digger may take: everything that needs more than an iron pickaxe
+    ABOVE_IRON = ["btcf:needs_ladder_deep_iron", "minecraft:needs_diamond_tool", "btcf:needs_ladder_cobalt", "btcf:needs_ladder_mithril",
+                  "btcf:needs_ladder_manyullyn", "forge:needs_netherite_tool", "btcf:needs_ladder_adamantium", "btcf:needs_soulforged_steel_tool"]
+
+    # ores the BTW Block Dispenser leaves in the world instead of picking them up whole
+    LADDER_ORES = ["#forge:ores/iron", "#forge:ores/cobalt", "#forge:ores/netherite_scrap", "minecraft:ancient_debris", "tconstruct:cobalt_ore"] + [
+        f"btcf:{n}_ore" for n in ("tin", "deepslate_tin", "deep_iron", "manganese", "mithril", "ardite", "adamantium")]
+
+    STEEL_ORES = ("nm_steel_ore", "nm_deepslate_steel_ore", "nm_deep_strata_steel_ore")
+
+    @staticmethod
+    def _optional(values):
+        return [{"id": v, "required": False} for v in values]
+
+    def ladder_shortcuts(self):
+        self.ladder_loot()
+        self.ladder_melting()
+        self.ladder_mining()
+        self.ladder_recipes()
+        self.ladder_trades()
+
+    def ladder_data(self, path, obj, mod, rid, why, transformed=False, action="data"):
+        self.put(self.tinkers, path, obj, transformed)
+        self.row("T1", mod, rid, action, why)
+
+    def ladder_loot(self):
+        """No pickaxe, iron or netherite from loot; no Tinkers pickaxe, metal armour or metal parts either."""
+        T, mod = "tconstruct", "tconstruct"
+        # chests, mobs and barter of every mod
+        self.ladder_data("data/btcf/tags/items/ladder_no_loot.json", {"replace": False, "values": self._optional(self.LADDER_NO_LOOT)},
+                         "btcf", "btcf:tags/ladder_no_loot", "No iron, netherite or iron-and-better pickaxes from chests, mobs or barter.")
+        self.put(self.tinkers, "data/forge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": ["btcf:ladder_no_loot"]})
+        self.put(self.tinkers, "data/btcf/loot_modifiers/ladder_no_loot.json",
+                 {"type": "btcf:remove_tagged", "conditions": [], "tag": "btcf:ladder_no_loot"})
+        # Tinkers' own loot: the war pick (a pickaxe), random tier 3 and 4 plate armour and barter tool parts (both melt into metal)
+        # the Battlesign is a shield, and the owner wants no shields (2027-01-02)
+        gone = lambda table, e: (e.get("name") in ("tconstruct:war_pick", "tconstruct:battlesign") or e.get("type") == "tconstruct:tool_part"
+                                 or (table == "bastion_treasure" and str(e.get("name", "")).startswith("tconstruct:plate_")))
+        seen = set()
+        for base in self.scan.get(T, []):
+            for f in sorted(glob.glob(os.path.join(base, "data", T, "mantle", "loot_injectors", "*.json"))):
+                table = os.path.basename(f)[:-5]
+                with open(f, encoding="utf-8") as fh:
+                    j = json.load(fh)
+                pools, cut = [], False
+                for pool in j["pools"]:
+                    keep = [e for e in pool["entries"] if not gone(table, e)]
+                    cut |= len(keep) != len(pool["entries"])
+                    if keep:
+                        pools.append(dict(pool, entries=keep))
+                if not cut:
+                    continue
+                seen.add(table)
+                out = dict(j, pools=pools) if pools else {"conditions": FALSE, "name": j["name"], "pools": j["pools"]}
+                self.ladder_data(f"data/{T}/mantle/loot_injectors/{table}.json", out, mod, f"tconstruct:mantle/loot_injectors/{table}",
+                                 "No Tinkers pickaxe, metal armour, metal tool part or shield from this loot table.", True)
+        if self.have_scan(T):
+            for table in ("abandoned_mineshaft", "bastion_treasure", "hero_of_the_weaponsmith", "piglin_bartering", "pillager_outpost", "woodland_mansion"):
+                if table not in seen:
+                    self.problems.append(f"tconstruct:mantle/loot_injectors/{table}: expected something to remove")
+        if self.original(T, "tinkering/mob_equipment/war_pick.json") is not None:
+            self.ladder_data(f"data/{T}/tinkering/mob_equipment/war_pick.json", {"conditions": FALSE}, mod,
+                             "tconstruct:tinkering/mob_equipment/war_pick", "Zombie villagers and vindicators no longer hold a war pick.", True, "disable")
+        # steel crystals: out of the two geodes, out of the metal sky slime, and the ones already in old chunks drop nothing
+        for name in ("earth_geode", "sky_geode"):
+            rel = f"worldgen/configured_feature/{name}.json"
+            o = self.original(T, rel)
+            if o is None:
+                continue
+            o = json.loads(json.dumps(o))
+            inner = o["config"]["blocks"]["inner_placements"]
+            keep = [s for s in inner if s["Name"] != "tconstruct:steel_cluster"]
+            if len(keep) == len(inner):
+                self.problems.append(f"tconstruct:{rel}: no steel cluster to remove")
+            o["config"]["blocks"]["inner_placements"] = keep
+            self.ladder_data(f"data/{T}/{rel}", o, mod, f"tconstruct:{rel[:-5]}", "No steel crystals in this geode: steel comes from deep iron.", True)
+        o = self.original(T, "loot_tables/entities/sky_slime.json")
+        if o is not None:
+            o = json.loads(json.dumps(o))
+            cut = 0
+            for pool in o["pools"]:
+                keep = [e for e in pool["entries"] if e.get("name") != "tconstruct:steel_shard"]
+                cut += len(pool["entries"]) - len(keep)
+                pool["entries"] = keep
+            o["pools"] = [pool for pool in o["pools"] if pool["entries"]]
+            if not cut:
+                self.problems.append("tconstruct:loot_tables/entities/sky_slime: no steel shard to remove")
+            self.ladder_data(f"data/{T}/loot_tables/entities/sky_slime.json", o, mod, "tconstruct:loot_tables/entities/sky_slime",
+                             "Metal sky slimes drop no steel shards.", True)
+        if self.original(T, "loot_tables/blocks/steel_cluster.json") is not None:
+            self.ladder_data(f"data/{T}/loot_tables/blocks/steel_cluster.json", {"type": "minecraft:block", "pools": []}, mod,
+                             "tconstruct:loot_tables/blocks/steel_cluster", "A steel crystal left in an old chunk drops nothing.", True)
+
+    def ladder_melting(self):
+        """Found iron blocks and gear do not melt or smelt back into iron."""
+        T = "tconstruct"
+        why = "Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder)."
+        res = os.path.join(self.root, "src/main/resources/data")
+        for n in self.FOUND_IRON_MELTING:
+            rel = f"recipes/smeltery/melting/{n}.json"
+            if self.have_scan(T) and self.original(T, rel) is None and not os.path.exists(os.path.join(res, T, rel)):
+                self.problems.append(f"tconstruct:{rel}: no such melting recipe")
+            self.disable(self.tinkers, f"tconstruct:smeltery/melting/{n}", T, "T1", why)
+        # btcf's own copy of the powered rail recipe gives iron as a byproduct
+        with open(os.path.join(res, T, "recipes/smeltery/melting/metal/gold/powered_rail.json"), encoding="utf-8") as fh:
+            r = json.load(fh)
+        r.pop("byproducts")
+        r.pop("conditions")
+        self.recipe(self.tinkers, "tconstruct:smeltery/melting/metal/gold/powered_rail", r, T, "T1", "replace", why)
+        # vanilla's furnace recipes that turn iron gear into a nugget (the BTW brick oven runs them)
+        for n in ("iron_nugget_from_smelting", "iron_nugget_from_blasting"):
+            self.disable(self.tinkers, f"minecraft:{n}", "minecraft", "T1", why)
+
+    def ladder_mining(self):
+        """Machines that dig without a pickaxe leave the higher steps alone."""
+        self.ladder_data("data/create/tags/blocks/non_breakable.json",
+                         {"replace": False, "values": self._optional("#" + t for t in self.ABOVE_IRON)},
+                         "create", "create:tags/blocks/non_breakable", "Create drills and saws break only what an iron pickaxe can mine.")
+        self.ladder_data("data/btcf/tags/blocks/ladder_ores.json", {"replace": False, "values": self._optional(self.LADDER_ORES)},
+                         "btcf", "btcf:tags/blocks/ladder_ores", "The BTW Block Dispenser does not pick ladder ores up whole.")
+        self.put(self.tinkers, "data/btcf/tags/blocks/block_dispenser_keeps.json", {"replace": False, "values": ["#btcf:ladder_ores"]})
+        # Nightmare Mode's steel ore: its nuggets need a pickaxe that can harvest the ore, so TNT and creepers give nothing
+        for n in self.STEEL_ORES:
+            with open(os.path.join(self.root, "src/main/resources/data/btcf/loot_tables/blocks", n + ".json"), encoding="utf-8") as fh:
+                j = json.load(fh)
+            for pool in j["pools"]:
+                pool["conditions"] = pool.get("conditions", []) + [{"condition": "btcf:tool_can_harvest", "block": f"btcf:{n}"}]
+            self.ladder_data(f"data/btcf/loot_tables/blocks/{n}.json", j, "btcf", f"btcf:loot_tables/blocks/{n}",
+                             "Steel ore drops only to a pickaxe that can harvest it (adamantium), not to explosions.")
+
+    def _btcf_recipe(self, rel):
+        with open(os.path.join(self.root, "src/main/resources/data/btcf/recipes", rel + ".json"), encoding="utf-8") as fh:
+            return json.load(fh)
+
+    def ladder_recipes(self):
+        # the iron bucket, saw, cauldron and chisel also take bronze, so they do not wait for the iron pickaxe. The same
+        # amounts as BTW (the bucket and chisel take nuggets; bronze nuggets come from Mekanism)
+        bronze = [("crafting/shaped/0265_bucket", "#", {"tag": "forge:nuggets/bronze"}),
+                  ("crafting/shaped/0011_iron_chisel", "X", {"tag": "forge:nuggets/bronze"}),
+                  ("crafting/shaped/0173_saw", "Y", {"tag": "forge:ingots/bronze"}),
+                  ("crafting/shaped/0176_cauldron", "#", {"tag": "forge:ingots/bronze"})]
+        for rel, key, alt in bronze:
+            r = self._btcf_recipe(rel)
+            r["key"][key] = [r["key"][key], alt]
+            if rel.endswith("0173_saw"):  # the Create pack switches the BTW saw off, and this copy must not bring it back
+                r["conditions"] = r["conditions"] + [{"type": "forge:not", "value": mod_loaded("create")[0]}]
+            self.recipe(self.tinkers, f"btcf:{rel}", r, None, "T1", "replace", "Bronze works in place of iron (owner, 2027-01-02).")
+        # the soulforged pickaxe (and the mattock, which is one too) takes an adamantium pick head: rung 11 cannot be skipped
+        head = {"item": "tconstruct:pick_head", "nbt": '{Material:"btcf:adamantium"}'}
+        tools = [("soulforge/0044_steel_pickaxe", 1)] + ([("soulforge/0045_mattock", 1)] if self.MATTOCK_TAKES_HEAD else [])
+        for rel, row in tools:
+            r = self._btcf_recipe(rel)
+            line = r["pattern"][row]
+            i = line.index("X") + 1
+            r["pattern"][row] = line[:i] + "A" + line[i + 1:]
+            r["key"]["A"] = head
+            self.recipe(self.tinkers, f"btcf:{rel}", r, None, "T5", "replace", "Takes an adamantium pick head (owner, 2027-01-02).")
+        # Mekanism's Atomic Disassembler mines everything: it waits for adamantium
+        o = self.original("mekanism", "recipes/atomic_disassembler.json")
+        if o is not None:
+            r = json.loads(json.dumps(o))
+            if r["pattern"] != ["AEA", "A#A", " I "]:
+                self.problems.append("mekanism:atomic_disassembler: pattern changed")
+            r["pattern"] = ["AEA", "A#A", "MIM"]
+            r["key"]["M"] = {"tag": "forge:ingots/adamantium"}
+            self.recipe(self.tinkers, "mekanism:atomic_disassembler", r, "mekanism", "T3", "replace",
+                        "The Atomic Disassembler takes two adamantium ingots.", True)
+
+    def ladder_trades(self):
+        """The BTW blacksmith sells no pickaxe that is iron or better."""
+        with open(os.path.join(self.root, "src/main/resources/data/btcf/btcf_trades/blacksmith.json"), encoding="utf-8") as fh:
+            j = json.load(fh)
+        picks = {"minecraft:iron_pickaxe", "minecraft:diamond_pickaxe", "btcf:steel_pickaxe"}
+        cut = set()
+        for trade in j["trades"]:
+            if "variants" in trade:
+                keep = [v for v in trade["variants"] if v.get("output", {}).get("item") not in picks]
+                cut |= {v["output"]["item"] for v in trade["variants"] if v not in keep}
+                if not keep:
+                    self.problems.append("blacksmith: a trade lost all its variants")
+                trade["variants"] = keep
+        if cut != picks or any(t.get("output", {}).get("item") in picks for t in j["trades"]):
+            self.problems.append(f"blacksmith: pickaxe trades changed, removed {sorted(cut)}")
+        self.ladder_data("data/btcf/btcf_trades/blacksmith.json", j, "btcf", "btcf:btcf_trades/blacksmith",
+                         "The blacksmith sells no iron, diamond or soulforged pickaxe.")

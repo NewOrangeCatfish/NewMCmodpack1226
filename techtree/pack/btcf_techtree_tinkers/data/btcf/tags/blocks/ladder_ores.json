@@ -1,0 +1,53 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "#forge:ores/iron",
+   "required": false
+  },
+  {
+   "id": "#forge:ores/cobalt",
+   "required": false
+  },
+  {
+   "id": "#forge:ores/netherite_scrap",
+   "required": false
+  },
+  {
+   "id": "minecraft:ancient_debris",
+   "required": false
+  },
+  {
+   "id": "tconstruct:cobalt_ore",
+   "required": false
+  },
+  {
+   "id": "btcf:tin_ore",
+   "required": false
+  },
+  {
+   "id": "btcf:deepslate_tin_ore",
+   "required": false
+  },
+  {
+   "id": "btcf:deep_iron_ore",
+   "required": false
+  },
+  {
+   "id": "btcf:manganese_ore",
+   "required": false
+  },
+  {
+   "id": "btcf:mithril_ore",
+   "required": false
+  },
+  {
+   "id": "btcf:ardite_ore",
+   "required": false
+  },
+  {
+   "id": "btcf:adamantium_ore",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "#Y#",
+  "#X#",
+  "###"
+ ],
+ "key": {
+  "#": [
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "tag": "forge:ingots/bronze"
+   }
+  ],
+  "X": {
+   "item": "minecraft:water_bucket"
+  },
+  "Y": {
+   "item": "minecraft:bone"
+  }
+ },
+ "result": {
+  "item": "btcf:cauldron"
+ },
+ "btcf": {
+  "source": "CraftingRecipeList.addBlockRecipes"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:cauldron"
+  }
+ ]
+}

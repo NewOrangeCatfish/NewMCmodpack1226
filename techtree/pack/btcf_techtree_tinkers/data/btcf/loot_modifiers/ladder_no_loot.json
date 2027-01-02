@@ -1,0 +1,5 @@
+{
+ "type": "btcf:remove_tagged",
+ "conditions": [],
+ "tag": "btcf:ladder_no_loot"
+}
