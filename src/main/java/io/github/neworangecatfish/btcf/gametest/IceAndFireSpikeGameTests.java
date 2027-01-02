@@ -382,7 +382,9 @@ public class IceAndFireSpikeGameTests {
                     end.setChunkForced(x, z, false);
                 }
             }
-            helper.assertTrue(lowest[0] > 0, "the dragon never fell out of the world, lowest y=" + lowest[0]);
+            // Lost means down where the void hurts. Its own flight AI sometimes sinks a flying dragon to around y=0 over the
+            // void (ran: -7), which the rescue allows (DragonReturn.VOID_Y). With the rescue off it falls past -1000 (ran).
+            helper.assertTrue(lowest[0] > end.getMinBuildHeight() - 64, "the dragon never fell out of the world, lowest y=" + lowest[0]);
             helper.assertTrue(highestLate[0] > 30, "the dragon is up with the players, highest y=" + highestLate[0]);
         }).thenSucceed();
     }

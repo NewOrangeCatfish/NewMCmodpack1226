@@ -21,6 +21,9 @@ A blocked hit of d becomes (1 + d) / 2 before armor, and the held item loses 1 d
 - Built jar starts to the title screen; built jar with Tinkers and Mantle: a Tinkers Sword and a vanilla iron sword are drawn raised, in first and third person (ran).
 - Not played by a human: how blocking feels (unknown).
 
+## A test fixed on the way
+`iafDragonThatWantsToLandOverTheVoidFliesOn` failed once (lowest y=-7, it wanted above 0). Cause: after the rescue, Ice and Fire's flight AI can steer the flying dragon slowly down over the void (traced: 0.15 to 0.29 blocks per tick, ending at y=-4). The test now fails only below -64, where the void hurts. With the rescue switched off it still fails: lowest -1403 to -5458 (ran, 3 of 3).
+
 ## Left for others
 - The `techtree/pack` side (bastion and barter loot that handed out the Battlesign) was done by the shortcuts thread and is merged.
 - Tinkers' guide books and station screens may still mention shields (unknown).
