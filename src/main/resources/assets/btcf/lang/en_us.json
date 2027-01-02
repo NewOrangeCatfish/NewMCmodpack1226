@@ -1574,6 +1574,7 @@
   "item.btcf.nm_awakened_star": "Awakened Star",
   "entity.btcf.nm_void_squid": "Void Squid",
   "item.btcf.nm_void_squid_spawn_egg": "Void Squid Spawn Egg",
+  "config.jade.plugin_btcf.ladder_pickaxe": "Pickaxe needed",
   "tooltip.btcf.ladder.1": "Needs a flint or stone pickaxe",
   "advancements.btcf_ladder.craft_stone_pickaxe.description": "Obtain a flint or stone pickaxe. Next: copper ore.",
   "tooltip.btcf.ladder.2": "Needs a copper pickaxe",
