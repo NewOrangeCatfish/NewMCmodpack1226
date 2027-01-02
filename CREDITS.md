@@ -59,6 +59,9 @@ Minecraft code, jars, textures and sounds belong to Mojang/Microsoft and are nev
 - Textures that BTW CE had edited from a Mojang texture are drawn again by us (`tools/gen_own_art.py`, MIT: the four BTW screens, mattock, battleaxe, cement and chocolate milk buckets, companion cube face, infernal enchanter top, hand crank bottom; the pulley screen is our own drawing of BTW CE's layout), replaced by the nearest vanilla texture (stumps, bricks, torches, rails, crop stages, loom front, thatch, sapling and cook overlays, which use the vanilla destroy stages), or drawn from the animal's own skin (famished and starving animals are the vanilla skin darkened, villagers are the vanilla villager with the vanilla profession clothes). They look a little different from BTW.
 - A check by comparing pixels only finds exact copies and close edits of 1.20.1 files. Textures that BTW CE derived from older Mojang art that was redrawn since are not found by it. (unknown)
 
+## Minecraft Is Too Easy (MITE)
+- The mobs in `mite/*` and `core/mite/*` (Ghoul, Wight, Revenant and others, see `docs/MITE.md`) follow ideas from **MITE** by Avernite (https://avernite.ca/MITE/). MITE states no licence, so nothing of it is copied: the code is new, every number is our own, and the looks are made at run time from the textures in the player's Minecraft.
+
 ## Other
 - JEI (Just Enough Items) is an optional dependency, not bundled.
 - Code and data written for this repo are MIT licensed, see `LICENSE`.

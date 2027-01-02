@@ -71,6 +71,8 @@ public final class BtcfConfig {
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_NO_HIT;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_FISHING_ALERTS;
     private static final ForgeConfigSpec.BooleanValue MEA_ENABLED;
+    private static final ForgeConfigSpec.BooleanValue MITE_ENABLED;
+    private static final ForgeConfigSpec.BooleanValue MITE_WIGHT_DRAINS_LEVELS;
     private static final ForgeConfigSpec.BooleanValue MEA_DRIED_CRYSTALS;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_BUFFED_SQUIDS;
     private static final ForgeConfigSpec.BooleanValue NIGHTMARE_FAST_VILLAGERS;
@@ -222,6 +224,12 @@ public final class BtcfConfig {
         MEA_DRIED_CRYSTALS = s.comment("M.E.A.'s End crystals (needs mea.enabled): a hit crystal explodes but stays, dried, and the attacker is struck by lightning. A dried crystal heals no dragon until a healthy one within 32 blocks has charged it for 32 seconds. Changes the dragon fight. On by default.")
                 .define("dried-crystals", true);
         s.pop();
+        s.push("mite");
+        MITE_ENABLED = s.comment("The mobs after MITE (Avernite): Ghoul, Wight, Revenant, Shadow, Invisible Stalker, Hellhound, Wood and Phase Spider, vampire bats, Fire and Earth Elemental, Bone Lord and the four acid cubes. On by default, with or without Nightmare Mode. Off: none of them spawns naturally.")
+                .define("enabled", true);
+        MITE_WIGHT_DRAINS_LEVELS = s.comment("A Wight's touch takes one experience level, as in MITE, instead of weakening.")
+                .define("wight-drains-levels", false);
+        s.pop();
         s.push("endfight");
         ENDFIGHT_ELEMENTAL_ENABLED = s.comment("Elemental Trial (docs/END_FIGHT.md): before the Ender Dragon, the fire, ice and lightning dragons of Ice and Fire must be killed. Needs Ice and Fire; without it the vanilla dragon spawns as usual. Off by default.")
                 .define("elemental-trial", false);
@@ -303,6 +311,8 @@ public final class BtcfConfig {
     public static boolean nightmareDarkStormyNight() { return read(NIGHTMARE_DARK_STORMY_NIGHT, () -> false); }
     public static boolean fearVignette() { return read(FEAR_VIGNETTE, () -> true); }
     public static boolean meaEnabled() { return read(MEA_ENABLED, () -> false); }
+    public static boolean miteEnabled() { return read(MITE_ENABLED, () -> true); }
+    public static boolean miteWightDrainsLevels() { return read(MITE_WIGHT_DRAINS_LEVELS, () -> false); }
     public static boolean meaDriedCrystals() { return read(MEA_DRIED_CRYSTALS, () -> true); }
     public static boolean nightmareFastVillagers() { return read(NIGHTMARE_FAST_VILLAGERS, () -> true); }
     public static boolean nightmareBuffedSquids() { return read(NIGHTMARE_BUFFED_SQUIDS, () -> false); }
