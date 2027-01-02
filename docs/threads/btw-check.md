@@ -36,7 +36,7 @@ Beacons, infernal enchanter, dragon vessel, soul urn and possession, soulforged 
 
 | Area | Was wrong | Now |
 |---|---|---|
-| Iron and other beacons | Compasses ignored beacons | A compass points to the beacon with the strongest pull; the world spawn still wins when close (needs-playtest for the needle itself) |
+| Iron and other beacons | Compasses ignored beacons | A compass points to the beacon with the strongest pull; the world spawn still wins when close ((ran) needle seen in the real client) |
 | Looting and fortune beacons | Added on top of the enchantment | The higher of the two counts |
 | Nausea beacon | Never poisoned some players | Poisons every 20 seconds, as BTW |
 | Beacon respawn | Could put you anywhere near, on any height | On a step of the pyramid; a built over pyramid is obstructed |
@@ -53,14 +53,26 @@ Beacons, infernal enchanter, dragon vessel, soul urn and possession, soulforged 
 
 Zombie sight under Nightmare Mode: its source keeps ordinary zombies at BTW's 16 blocks (times the mode's multiplier), so 16 stays. Its special zombies have their own ranges, which already apply.
 
-Found and not built: in BTW (and Nightmare Mode) squids also jump onto players' heads. Here they only take wolves and zombies (feature row nm116 already says so). It needs its own piece of work, with client side handling.
+## Squids on heads (third pass)
+
+In BTW (and Nightmare Mode) a squid also jumps onto players, animals and villagers. Ours only took wolves and zombies. Now:
+
+- It takes a player who can be hurt, any farm or wild animal (babies too) and villagers; not cats, parrots or ocelots. Wolves and zombies as before.
+- On a player it sits at eye level, as in BTW, so the wearer can barely see. Look up and hit it to get it off.
+- It bites through armour, sword up or not. A soulforged steel helm stops the bite. A raised sword can still be knocked away by another squid's tentacle.
+- The wearer cannot swim. A crabbed animal or villager sinks, gives no meat, and stays crabbed under water. A crabbed zombie does not burn in the sun.
+- Nightmare Mode's poison, blindness and screams now reach players, because the squid can now get there.
+
+What players will notice: squids near water farms and villages now kill animals and villagers.
+
+(ran) GameTests `SquidHeadGameTests`; real client: squids on a cow, pig, zombie, villager and the player, first person, the view lock, killing it with attack clicks.
 
 Mechanical power, machines, kilns and storage have their own check thread.
 
 ## Not tested, and why
 
 - Playing by hand: feel of the new mode rules (creeper patience, enderman drag, pyromaniac skeletons) is only tested headless.
-- The client was looked at for Gloom and respawn only. The compass needle, the dragon orbs and the beacon sounds were not seen or heard in a real client.
+- In the real client: Gloom, respawn, the compass needle (toward a beacon, and back to spawn once the beacon is gone) and dragon XP orbs (a normal orb is picked up, a dragon orb stays). The beacon sounds were not heard.
 - Windows and multiplayer: not in this check.
 - Decorative "worn out" spawner texture: not added, the particles just stop.
 - Classic mode's village second crop chance is not read (village generation).

@@ -359,7 +359,13 @@ public final class AnimalEvents {
         }
         event.getDrops().removeIf(ie -> rule.removeVanilla().contains(ForgeRegistries.ITEMS.getKey(ie.getItem().getItem())));
         int hunger = cap(e).map(c -> c.hunger.level()).orElse(0);
-        for (ItemStack s : roll(rule, e.getRandom()::nextInt, event.getLootingLevel(), hunger, e.isOnFire(),
+        MobDropManager.Rule drops = rule;
+        if (io.github.neworangecatfish.btcf.mob.squid.SquidEvents.carriesSquid(e)
+                && (e instanceof net.minecraft.world.entity.animal.Animal && !(e instanceof net.minecraft.world.entity.animal.Wolf)
+                        || e instanceof net.minecraft.world.entity.npc.Villager)) {
+            drops = withoutMeat(rule);
+        }
+        for (ItemStack s : roll(drops, e.getRandom()::nextInt, event.getLootingLevel(), hunger, e.isOnFire(),
                 event.getSource().getEntity() instanceof Player,
                 e.level().dimension() == net.minecraft.world.level.Level.NETHER)) {
             // Nightmare Mode takes the scroll drop away from bats and creepers
@@ -371,6 +377,12 @@ public final class AnimalEvents {
             ie.setDefaultPickUpDelay();
             event.getDrops().add(ie);
         }
+    }
+
+    /** BTW: a squid on the head spoils the meat. Only the meat entries of a rule have a cooked form. */
+    private static MobDropManager.Rule withoutMeat(MobDropManager.Rule r) {
+        return new MobDropManager.Rule(r.entity(), r.removeVanilla(),
+                r.drops().stream().filter(d -> d.cooked() == null).toList(), r.scrollOneIn(), r.scrollEnchantment());
     }
 
     /** True for the {@code btcf:chopping_block} damage type, the source BTW uses when a saw cuts a mob on a chopping block. */
