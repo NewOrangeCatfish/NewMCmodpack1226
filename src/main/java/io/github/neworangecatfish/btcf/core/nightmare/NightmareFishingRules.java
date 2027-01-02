@@ -48,10 +48,15 @@ public final class NightmareFishingRules {
         return moonPhase == 0 ? 2 : 1;
     }
 
-    /** The range the roll is made in, for the plain baited rod (the source's iron fishing pole is not ported). */
+    /** The range the roll is made in, for the plain baited rod. */
     public static int range(int progress, int moonPhase) {
+        return range(progress, moonPhase, false);
+    }
+
+    /** The iron rod rolls in a range as small as the last stage of the world, so its special catches are far more common. */
+    public static int range(int progress, int moonPhase, boolean ironRod) {
         int p = stage(progress);
-        return (int) (CAPS.get(p) * ((double) (5 - p) / phaseMultiplier(moonPhase)));
+        return (int) (CAPS.get(p) * ((double) (ironRod ? 1 : 5 - p) / phaseMultiplier(moonPhase)));
     }
 
     /** The special catch for a roll in {@code [0, range)}, or null for a fish. */

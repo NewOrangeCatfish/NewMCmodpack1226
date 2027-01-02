@@ -2,6 +2,7 @@ package io.github.neworangecatfish.btcf.gametest;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.ladderhint.LadderHints;
+import io.github.neworangecatfish.btcf.ladderhint.LadderLook;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.tags.BlockTags;
@@ -39,6 +40,19 @@ public class LadderHintGameTests {
         h.assertTrue(diamond == 4, "diamond ore: rung " + diamond);
         h.assertTrue(obsidian == 6, "obsidian: rung " + obsidian);
         h.assertTrue(LadderHints.rungFor(Blocks.DIRT.defaultBlockState(), BlockTags.NEEDS_IRON_TOOL) == 0, "not gated, no hint");
+        h.succeed();
+    }
+
+    /** The look-at box: stone never shows the iron pickaxe its tag would suggest, and ores get the ladder's names. */
+    @GameTest(template = "empty", batch = BATCH)
+    public static void lookAtBoxNamesThePickaxe(GameTestHelper h) {
+        Player p = holding(h, new ItemStack(Items.STONE_PICKAXE));
+        BlockState copper = Blocks.COPPER_ORE.defaultBlockState();
+        LadderLook stone = LadderLook.of(p, Blocks.STONE.defaultBlockState(), false);
+        h.assertTrue(stone != null && stone.rung() == 0, "no ladder: stone shows no tool, got " + stone);
+        h.assertTrue(LadderLook.of(p, copper, false) == null, "no ladder: ores are left to the box");
+        h.assertTrue(new LadderLook(1, true, true).equals(LadderLook.of(p, copper, true)), "copper ore: " + LadderLook.of(p, copper, true));
+        h.assertTrue(LadderLook.of(p, Blocks.DIRT.defaultBlockState(), true) == null, "dirt is left to the box");
         h.succeed();
     }
 

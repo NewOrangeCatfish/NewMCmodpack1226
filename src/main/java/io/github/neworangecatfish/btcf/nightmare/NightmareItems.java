@@ -118,11 +118,15 @@ public final class NightmareItems {
         @Override public TagKey<Block> getTag() { return BlockTags.NEEDS_DIAMOND_TOOL; }
     };
 
-    /** Blood armour: 1200 durability a piece, defence 2/4/3/1, knockback resistance 0.05, enchantability 28. */
+    /**
+     * Blood armour: 1200 durability a piece, enchantability 28. It protects like an iron helmet, a diamond chestplate and iron
+     * leggings and boots (2, 8, 5, 2), weighs 2, 4, 3, 1 ({@code core.hunger.ArmorWeight}), and all but the boots resist 0.05
+     * of knockback.
+     */
     public static final ArmorMaterial BLOOD_ARMOR = new ArmorMaterial() {
         @Override public int getDurabilityForType(ArmorItem.Type type) { return 1200; }
         @Override public int getDefenseForType(ArmorItem.Type type) {
-            return switch (type) { case HELMET -> 2; case CHESTPLATE -> 4; case LEGGINGS -> 3; case BOOTS -> 1; };
+            return switch (type) { case HELMET -> 2; case CHESTPLATE -> 8; case LEGGINGS -> 5; case BOOTS -> 2; };
         }
         @Override public int getEnchantmentValue() { return 28; }
         @Override public SoundEvent getEquipSound() { return SoundEvents.ARMOR_EQUIP_IRON; }
@@ -140,7 +144,16 @@ public final class NightmareItems {
     public static final RegistryObject<Item> BLOOD_HELMET = ITEMS.register("nm_blood_helmet", () -> new ArmorItem(BLOOD_ARMOR, ArmorItem.Type.HELMET, new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> BLOOD_CHESTPLATE = ITEMS.register("nm_blood_chestplate", () -> new ArmorItem(BLOOD_ARMOR, ArmorItem.Type.CHESTPLATE, new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> BLOOD_LEGGINGS = ITEMS.register("nm_blood_leggings", () -> new ArmorItem(BLOOD_ARMOR, ArmorItem.Type.LEGGINGS, new Item.Properties().fireResistant()));
-    public static final RegistryObject<Item> BLOOD_BOOTS = ITEMS.register("nm_blood_boots", () -> new ArmorItem(BLOOD_ARMOR, ArmorItem.Type.BOOTS, new Item.Properties().fireResistant()));
+    public static final RegistryObject<Item> BLOOD_BOOTS = ITEMS.register("nm_blood_boots", () -> new ArmorItem(BLOOD_ARMOR, ArmorItem.Type.BOOTS, new Item.Properties().fireResistant()) {
+        /** The boots give no knockback resistance. */
+        @Override
+        public com.google.common.collect.Multimap<net.minecraft.world.entity.ai.attributes.Attribute, net.minecraft.world.entity.ai.attributes.AttributeModifier>
+                getDefaultAttributeModifiers(net.minecraft.world.entity.EquipmentSlot slot) {
+            var modifiers = com.google.common.collect.LinkedHashMultimap.create(super.getDefaultAttributeModifiers(slot));
+            modifiers.removeAll(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
+            return modifiers;
+        }
+    });
 
     public static void register(IEventBus bus) {
         ITEMS.register(bus);

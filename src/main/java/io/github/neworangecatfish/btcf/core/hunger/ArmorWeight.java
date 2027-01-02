@@ -16,7 +16,11 @@ public final class ArmorWeight {
             "plate_helmet", 10,
             "plate_breastplate", 14,
             "plate_leggings", 12,
-            "plate_boots", 8);
+            "plate_boots", 8,
+            "nm_blood_helmet", 2,
+            "nm_blood_chestplate", 4,
+            "nm_blood_leggings", 3,
+            "nm_blood_boots", 1);
 
     /** Vanilla armor item (path of the minecraft id) to weight, read from the patched Item static initializer: helmet, chest, legs, boots. */
     public static final Map<String, Integer> VANILLA_WEIGHTS = Map.ofEntries(

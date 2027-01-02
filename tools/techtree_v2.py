@@ -547,19 +547,20 @@ class V2:
         if self.original(T, "tinkering/mob_equipment/war_pick.json") is not None:
             self.ladder_data(f"data/{T}/tinkering/mob_equipment/war_pick.json", {"conditions": FALSE}, mod,
                              "tconstruct:tinkering/mob_equipment/war_pick", "Zombie villagers and vindicators no longer hold a war pick.", True, "disable")
-        # steel crystals: out of the two geodes, out of the metal sky slime, and the ones already in old chunks drop nothing
-        for name in ("earth_geode", "sky_geode"):
+        # steel and cobalt crystals: out of the geodes, out of the metal sky slime, and the ones already in old chunks drop nothing
+        for name, metal, why in (("earth_geode", "steel", "steel comes from deep iron"), ("sky_geode", "steel", "steel comes from deep iron"),
+                                 ("ichor_geode", "cobalt", "cobalt comes from its ore, mined with a steel pickaxe")):
             rel = f"worldgen/configured_feature/{name}.json"
             o = self.original(T, rel)
             if o is None:
                 continue
             o = json.loads(json.dumps(o))
             inner = o["config"]["blocks"]["inner_placements"]
-            keep = [s for s in inner if s["Name"] != "tconstruct:steel_cluster"]
+            keep = [s for s in inner if s["Name"] != f"tconstruct:{metal}_cluster"]
             if len(keep) == len(inner):
-                self.problems.append(f"tconstruct:{rel}: no steel cluster to remove")
+                self.problems.append(f"tconstruct:{rel}: no {metal} cluster to remove")
             o["config"]["blocks"]["inner_placements"] = keep
-            self.ladder_data(f"data/{T}/{rel}", o, mod, f"tconstruct:{rel[:-5]}", "No steel crystals in this geode: steel comes from deep iron.", True)
+            self.ladder_data(f"data/{T}/{rel}", o, mod, f"tconstruct:{rel[:-5]}", f"No {metal} crystals in this geode: {why}.", True)
         o = self.original(T, "loot_tables/entities/sky_slime.json")
         if o is not None:
             o = json.loads(json.dumps(o))
@@ -573,9 +574,10 @@ class V2:
                 self.problems.append("tconstruct:loot_tables/entities/sky_slime: no steel shard to remove")
             self.ladder_data(f"data/{T}/loot_tables/entities/sky_slime.json", o, mod, "tconstruct:loot_tables/entities/sky_slime",
                              "Metal sky slimes drop no steel shards.", True)
-        if self.original(T, "loot_tables/blocks/steel_cluster.json") is not None:
-            self.ladder_data(f"data/{T}/loot_tables/blocks/steel_cluster.json", {"type": "minecraft:block", "pools": []}, mod,
-                             "tconstruct:loot_tables/blocks/steel_cluster", "A steel crystal left in an old chunk drops nothing.", True)
+        for metal in ("steel", "cobalt"):
+            if self.original(T, f"loot_tables/blocks/{metal}_cluster.json") is not None:
+                self.ladder_data(f"data/{T}/loot_tables/blocks/{metal}_cluster.json", {"type": "minecraft:block", "pools": []}, mod,
+                                 f"tconstruct:loot_tables/blocks/{metal}_cluster", f"A {metal} crystal left in an old chunk drops nothing.", True)
 
     def ladder_melting(self):
         """Found iron blocks and gear do not melt or smelt back into iron."""
@@ -587,6 +589,13 @@ class V2:
             if self.have_scan(T) and self.original(T, rel) is None and not os.path.exists(os.path.join(res, T, rel)):
                 self.problems.append(f"tconstruct:{rel}: no such melting recipe")
             self.disable(self.tinkers, f"tconstruct:smeltery/melting/{n}", T, "T1", why)
+        # a live zombie or iron golem in a smeltery, and a melted zombie head, would give iron before the bronze pickaxe
+        for n in ("zombie", "iron_golem", "heads/zombie"):
+            rel = f"recipes/smeltery/entity_melting/{n}.json"
+            if self.have_scan(T) and self.original(T, rel) is None:
+                self.problems.append(f"tconstruct:{rel}: no such melting recipe")
+            self.disable(self.tinkers, f"tconstruct:smeltery/entity_melting/{n}", T, "T1",
+                         "Zombies, iron golems and zombie heads do not melt into iron: iron comes from ore (pickaxe ladder).")
         # btcf's own copy of the powered rail recipe gives iron as a byproduct
         with open(os.path.join(res, T, "recipes/smeltery/melting/metal/gold/powered_rail.json"), encoding="utf-8") as fh:
             r = json.load(fh)

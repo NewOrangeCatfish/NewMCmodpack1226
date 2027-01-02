@@ -73,6 +73,34 @@ public final class GhastRules {
                 NightmareMobs.isEclipsed(ghast), NightmareState.stage().progress(), ghast.getHealth() <= ghast.getMaxHealth() * 0.5F);
     }
 
+    /**
+     * The charge time a ghast is set to after firing (vanilla -40): -10 to -30, and in the Nether times 0.7 after the Wither,
+     * else 0.8 below half health, else 1.2. Nightmare ghasts so fire again sooner than vanilla ones.
+     */
+    public static int cooldown(Ghast ghast, int vanilla) {
+        if (!NightmareState.enabled()) {
+            return vanilla;
+        }
+        int base = -10 - ghast.getRandom().nextInt(21);
+        if (ghast.level().dimension() != Level.NETHER) {
+            return base;
+        }
+        float factor = NightmareState.stage().progress() >= 2 ? 0.7F : ghast.getHealth() <= ghast.getMaxHealth() * 0.5F ? 0.8F : 1.2F;
+        return (int) (base * factor);
+    }
+
+    /** The charge time at which the warning cry sounds (vanilla 10). */
+    public static int warnThreshold(Ghast ghast, int vanilla) {
+        if (!NightmareState.enabled()) {
+            return vanilla;
+        }
+        if (ghast.level().dimension() == Level.OVERWORLD && !NightmareMobs.isEclipsed(ghast)) {
+            return vanilla * 2;
+        }
+        int p = NightmareState.stage().progress();
+        return p > 0 ? vanilla - p * 2 - 1 : vanilla;
+    }
+
     /** A Blood Moon in the Nether, or a target wearing a carved pumpkin: long sight, through walls. */
     public static boolean longSight(Ghast ghast, net.minecraft.world.entity.LivingEntity target) {
         if (!NightmareState.enabled() || ghast instanceof CreeperGhast) {

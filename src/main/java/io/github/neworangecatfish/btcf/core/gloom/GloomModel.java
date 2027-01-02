@@ -72,6 +72,13 @@ public final class GloomModel {
         return skyDarkening(sunBrightness(celestialAngle, dayTime, rain, thunder));
     }
 
+    /** Nightmare Mode lets 0.4 of the sun through in a solar eclipse, before the dark test. */
+    public static final double ECLIPSE_SUN = 0.4;
+
+    public static int skyDarkening(double celestialAngle, long dayTime, double rain, double thunder, boolean eclipse) {
+        return skyDarkening(sunBrightness(celestialAngle, dayTime, rain, thunder) * (eclipse ? ECLIPSE_SUN : 1.0));
+    }
+
     public static double biteChance(int counter) {
         return BITE_MIN + BITE_SCALE * Math.min(counter / (double) TICKS_PER_LEVEL, 1.0);
     }

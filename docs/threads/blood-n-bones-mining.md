@@ -120,3 +120,28 @@ The 12 rungs: flint or stone, copper, bronze, iron, deep iron, steel, cobalt, mi
 Tests (ran): 1330 GameTests pass alone, with Tinkers, and with all four mods; JUnit passes; the four `--check` tools pass; a real client with Tinkers reaches the title screen. Nothing was played by hand.
 
 Not in this change (own threads): closing the shortcuts (loot picks, Create drill, geodes, bastion loot and others) and showing players which pickaxe a block needs. Until the shortcut fixes are in, steps can be skipped.
+
+## Full climb check (2027-01-02)
+
+(ran) All GameTests pass, 1388 with Create, Mekanism, Tinkers and Ice and Fire, 1388 without; JUnit and the generator checks pass; obtainability shows no new gap.
+
+Passed:
+- (ran) `LadderClimbGameTests`: each pick head from copper to the soulforged ingredient is made from ore mined with the pick before it, in a real melter, alloyer and casting table.
+- (ran) Each of the Tinkers picks takes its own rung's ores and not the next one's.
+
+Broken and fixed:
+- (ran) The Tinkers adamantium pick could not mine Nightmare steel ore before the Wither (`SteelOreBlock` asked for a vanilla-style tier).
+- (ran) Zombies and iron golems in a smeltery, and melted zombie heads, gave iron before the bronze pickaxe.
+- (ran) Nether ichor geodes grew cobalt crystals, minable with any pick.
+- (ran) A farmland test failed by chance when weeds sprouted at night (test fault, not a game fault).
+
+Left for the owner:
+- (read) Mekanism's Metallurgic Infuser steel melts into Tinkers steel, so after the Wither a steel head needs no deep iron or manganese.
+- (read) The Digital Miner needs only an iron pick (diamonds, gold, lapis, redstone) and a Wither kill, and mines with a Disassembler, so it takes every ladder ore. Not locked.
+
+Notes:
+- (ran) An iron chisel made from bronze nuggets also takes iron ore. It needs bronze, so no step is skipped.
+- (inferred) Iron gear that cannot be melted back strands nobody: ore does not run out and picks can be repaired.
+- (read) `check_obtainable.py` counts Foundry by-products although the Foundry is off. Counting them correctly lists cinderslime, ichor and molten nickel items as unobtainable; not changed here.
+
+Not tested: nothing was played by hand; the Digital Miner was not run; how the climb feels (time per step) needs a playtest.

@@ -183,6 +183,7 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/seared_brick_oven` | add | Seared bricks come before the Nether: the brick oven cooks grout (owner, 2026-12-25). The stoked crucible still does too. |
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/seared_bricks_crucible` | add | Seared bricks come before the Nether: the brick oven cooks grout (owner, 2026-12-25). The stoked crucible still does too. |
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/seared_bricks_oven` | add | Seared bricks come before the Nether: the brick oven cooks grout (owner, 2026-12-25). The stoked crucible still does too. |
+| T1 | Tinkers' Construct | `tconstruct:loot_tables/blocks/cobalt_cluster` | data | A cobalt crystal left in an old chunk drops nothing. |
 | T1 | Tinkers' Construct | `tconstruct:loot_tables/blocks/steel_cluster` | data | A steel crystal left in an old chunk drops nothing. |
 | T1 | Tinkers' Construct | `tconstruct:loot_tables/entities/sky_slime` | data | Metal sky slimes drop no steel shards. |
 | T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/abandoned_mineshaft` | data | No Tinkers pickaxe, metal armour, metal tool part or shield from this loot table. |
@@ -193,6 +194,9 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/pillager_outpost` | data | No Tinkers pickaxe, metal armour, metal tool part or shield from this loot table. |
 | T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/woodland_mansion` | data | No Tinkers pickaxe, metal armour, metal tool part or shield from this loot table. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/casting/scorched/foundry_controller` | disable | The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/entity_melting/heads/zombie` | disable | Zombies, iron golems and zombie heads do not melt into iron: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/entity_melting/iron_golem` | disable | Zombies, iron golems and zombie heads do not melt into iron: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/entity_melting/zombie` | disable | Zombies, iron golems and zombie heads do not melt into iron: iron comes from ore (pickaxe ladder). |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/btcf/compass` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/btcf/detector_rail` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/btcf/flint_and_steel` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
@@ -242,6 +246,7 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T1 | Tinkers' Construct | `tconstruct:smeltery/seared/seared_brick` | disable | The furnace route is off. Seared bricks are made in the BTW stoked crucible (see the added recipe). |
 | T1 | Tinkers' Construct | `tconstruct:tinkering/mob_equipment/war_pick` | disable | Zombie villagers and vindicators no longer hold a war pick. |
 | T1 | Tinkers' Construct | `tconstruct:worldgen/configured_feature/earth_geode` | data | No steel crystals in this geode: steel comes from deep iron. |
+| T1 | Tinkers' Construct | `tconstruct:worldgen/configured_feature/ichor_geode` | data | No cobalt crystals in this geode: cobalt comes from its ore, mined with a steel pickaxe. |
 | T1 | Tinkers' Construct | `tconstruct:worldgen/configured_feature/sky_geode` | data | No steel crystals in this geode: steel comes from deep iron. |
 | T2 | Create | `create:crafting/kinetics/steam_engine` | replace | Steam engine sits on a BTW hibachi: heat comes from the Nether tier. |
 | T2 | Create | `create:crafting/materials/electron_tube` | replace | Electron tubes need hellfire dust, so the electronics line starts after the Nether. |

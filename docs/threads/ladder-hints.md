@@ -17,9 +17,15 @@ Owner approved the ladder on 2027-01-02. This part shows which pickaxe an ore ne
   pickaxe too but still break (and drop nothing), so nobody is shut in a hole they cannot dig out of.
 - The older gold ore test expects the ore to be kept while the ladder is on.
 
-## Tests (ran)
-1350 GameTests pass with real Tinkers and 1350 without; 649 JUnit tests pass; the generator `--check` tools pass; the
-game client with the built jar reaches the title screen (GitHub check).
+## Look-at box (Jade, owner's ask 2027-01-02)
+- Optional mod, Jade 11.13.4 by Snownee (CC BY-NC-SA 4.0), downloaded by the installer (`-NoJade` skips it). Never in the repo.
+- `ladderhint/jade/LadderJadePlugin` replaces Jade's harvest tool icons on pickaxe blocks with "Needs a ... pickaxe" and
+  a tick or cross for the held item (rules in `ladderhint/LadderLook`).
 
-## Not seen on screen
-Tooltip colour, action bar message, advancement icons and positions, guide pages.
+## Looked at in the real client (2027-01-02, Tinkers and Jade installed)
+- Jade box, ore tooltip, weak-hit message, ladder advancements, guide chapter, ores, ingots and pick heads: all render.
+- Fixed: the guide's tenth chapter fell off the contents page, so the contents now run onto a second page.
+
+## Tests (ran)
+1367 GameTests pass with real Tinkers and without; the generator `--check` tools pass; the built jar reaches the title
+screen alone and with Tinkers and Jade.
