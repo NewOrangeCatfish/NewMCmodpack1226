@@ -207,6 +207,9 @@ public class EndgameFollowupGameTests {
         h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, wolf.getBoundingBox().inflate(20.0),
                 m -> m != wolf && m != cow).forEach(net.minecraft.world.entity.Entity::discard);
         fully(wolf);
+        // the soul takes the first animal it can reach, so any mob an earlier test left nearby has to go
+        h.getLevel().getEntitiesOfClass(Mob.class, wolf.getBoundingBox().inflate(Possession.SOUL_RANGE + 1),
+                other -> other != wolf && other != cow).forEach(Mob::discard);
         wolf.getPersistentData().putInt(PossessionBehaviours.ATTEMPT_TAG, PossessionBehaviours.ATTEMPT_TICKS);
         h.assertTrue(PossessionBehaviours.isEngagedInAttempt(wolf), "engaged");
         tick(wolf);

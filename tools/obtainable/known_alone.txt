@@ -206,7 +206,6 @@ nightmare minecraft:pink_concrete
 nightmare minecraft:pink_shulker_box
 nightmare minecraft:pitcher_plant
 nightmare minecraft:pitcher_pod
-nightmare minecraft:podzol
 nightmare minecraft:powder_snow_bucket
 nightmare minecraft:pufferfish_bucket
 nightmare minecraft:purple_concrete
@@ -387,7 +386,6 @@ plain minecraft:flowering_azalea_leaves
 plain minecraft:frogspawn
 plain minecraft:globe_banner_pattern
 plain minecraft:glow_lichen
-plain minecraft:grass_block
 plain minecraft:gray_concrete
 plain minecraft:gray_shulker_box
 plain minecraft:green_concrete
@@ -436,7 +434,6 @@ plain minecraft:pink_concrete
 plain minecraft:pink_shulker_box
 plain minecraft:pitcher_plant
 plain minecraft:pitcher_pod
-plain minecraft:podzol
 plain minecraft:powder_snow_bucket
 plain minecraft:pufferfish_bucket
 plain minecraft:purple_concrete

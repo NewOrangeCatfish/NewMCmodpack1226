@@ -3,6 +3,10 @@ package io.github.neworangecatfish.btcf.farm;
 import io.github.neworangecatfish.btcf.misc.BuildPermission;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -14,7 +18,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 /**
  * BTW fertilizer (bone meal): applied to farmland or soil planters it makes them fertilized, which doubles the growth
  * chance of the plants on it until one reaches its last stage. Vanilla bone meal growth does not exist for btcf plants.
- * BTW does it by tossing the item onto the block; here a right click with bone meal does it (inferred).
+ * BTW does it by tossing the item onto the block ({@link #tossed}, so a dispenser can fertilize a farm); a right
+ * click with bone meal does it here as well (inferred).
  * (read) FarmlandBlockBase.onEntityCollidedWithBlock, PlanterBlock.attemptToApplyFertilizerTo.
  */
 public final class Fertilizer {
@@ -58,6 +63,16 @@ public final class Fertilizer {
             if (!creative) stack.shrink(1);
         }
         return true;
+    }
+
+    /** BTW FarmlandBlockBase and PlanterBlockBase: bone meal lying on the soil fertilizes it, one from the stack. */
+    static void tossed(Level level, BlockPos pos, Entity entity) {
+        if (level.isClientSide || !(entity instanceof ItemEntity item) || !item.isAlive()) return;
+        ItemStack stack = item.getItem().copy();
+        if (!apply(level, pos, stack, false)) return;
+        if (stack.isEmpty()) item.discard(); else item.setItem(stack);
+        level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.25F,
+                ((level.random.nextFloat() - level.random.nextFloat()) * 0.7F + 1.0F) * 2.0F);
     }
 
     @SubscribeEvent
