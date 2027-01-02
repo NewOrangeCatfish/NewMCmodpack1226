@@ -27,6 +27,8 @@
     "PlayerAttackMixin",
     "PlayerMovementMixin",
     "SheepShearMixin",
+    "SlimeMeaMixin",
+    "RangedAttackGoalAccessor",
     "DetectorRailMixin",
     "PlayerEdgeMixin",
     "BowItemMixin",

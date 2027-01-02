@@ -216,6 +216,55 @@ public final class MeaRules {
 
     /** Primed TNT is feared from 1.5 times as far. */
     public static final double TNT_FEAR_FACTOR = 1.5;
+
+    /** Skeletons (6) and witches (9) below this health hold their fire at a player, or at whatever hunts them. */
+    public static final int WITCH_HOLD_FIRE_BELOW = 9;
+    public static final int SKELETON_HOLD_FIRE_BELOW = 6;
+    public static boolean holdsFire(float health, int minHealth, boolean threat) {
+        return threat && health < minHealth;
+    }
+
+    /** Skeleton: a shot every 60 ticks from 20 blocks. Witch: 15 blocks. Wither: 30 blocks. */
+    public static final int SKELETON_SHOT_CYCLE = 60;
+    public static final float SKELETON_SHOT_RANGE = 20.0F;
+    public static final float WITCH_SHOT_RANGE = 15.0F;
+    public static final float WITHER_SHOT_RANGE = 30.0F;
+    public static final float WITCH_POTION_SPEED = 1.2F;
+    public static final float WITCH_POTION_LIFT = 0.1F;
+    public static final float WITCH_POTION_SPREAD = 8.0F;
+
+    /** Path speeds, as factors of the mob's own speed (the add-on gives blocks per tick). */
+    public static final double FLEE_SPEED_ARMED = 1.0;
+    public static final double FLEE_SPEED_VILLAGER = 0.7;
+    public static final double FLEE_SPEED_PIG = 1.5;
+    public static final double VILLAGER_AVOID_RANGE = 20.0;
+    public static final double VILLAGER_AVOID_SPEED_FAR = 0.6;
+    public static final double VILLAGER_AVOID_SPEED_NEAR = 0.7;
+
+    /** An enderman drops its target a little toward itself. */
+    public static final double ENDERMAN_PULL = 0.8;
+
+    /** The Wither shows smoke at the spots for 2 seconds before its skeletons step out. */
+    public static final int WITHER_SUMMON_WINDUP = 40;
+
+    /** A zombie breaks only a block this close (squared, from the block's middle) and this near its line of sight. */
+    public static final double BREAK_RANGE_SQ = 2.25;
+    public static final double BREAK_HALF_ANGLE = 45.0;
+
+    public static double slimeHealth(int size, int level) {
+        int s = size + (level > 0 ? 1 : 0);
+        return s * s;
+    }
+
+    /** Only the smallest slimes are worth experience. */
+    public static int slimeXp(int size) {
+        return size == 1 ? 2 : 0;
+    }
+
+    /** One child of a big slime (size 4) or of a core slime is a core. */
+    public static boolean splitMakesCore(int parentSize, boolean parentCore) {
+        return parentSize == 4 || parentCore;
+    }
     /** A torch-breaking skeleton looks for torches within about 12 blocks every 40 ticks and acts on 1 in 4 of those checks. */
     public static final int TORCH_SCAN_RADIUS = 12;
     public static final int TORCH_SCAN_INTERVAL = 40;

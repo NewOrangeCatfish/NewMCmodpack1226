@@ -76,13 +76,36 @@ public final class MeaEvents {
             return;
         }
         if (e.getEntity() instanceof AbstractArrow arrow && arrow.getOwner() instanceof Skeleton sk && !e.loadedFromDisk()) {
-            wearBow(sk);
-            aimAhead(arrow, sk, 1.6, MeaRules.arrowSpread(MeaState.level()), true);
+            if (MeaRules.holdsFire(sk.getHealth(), MeaRules.SKELETON_HOLD_FIRE_BELOW, threatens(sk, sk.getTarget()))) {
+                e.setCanceled(true);
+                return;
+            }
+            if (!io.github.neworangecatfish.btcf.nightmare.SkeletonTactics.shootingExtra()) {
+                wearBow(sk); // one use for one attack, not one for every Blood Moon arrow
+            }
+            float spread = NightmareState.enabled()
+                    ? io.github.neworangecatfish.btcf.core.nightmare.MobScaling.arrowSpread(NightmareState.stage().progress())
+                    : MeaRules.arrowSpread(MeaState.level());
+            if (sk.getTarget() != null) {
+                aimAhead(arrow, sk.getTarget(), sk.getTarget().getY(0.3333333333333333), 1.6, spread, 0.2);
+            }
             return;
         }
         if (e.getEntity() instanceof net.minecraft.world.entity.projectile.ThrownPotion potion
                 && potion.getOwner() instanceof net.minecraft.world.entity.monster.Witch witch && !e.loadedFromDisk()) {
-            aimAhead(potion, witch, 0.75, 8.0F, false);
+            LivingEntity target = witch.getTarget();
+            if (MeaRules.holdsFire(witch.getHealth(), MeaRules.WITCH_HOLD_FIRE_BELOW, threatens(witch, target))) {
+                e.setCanceled(true);
+                return;
+            }
+            if (target != null) {
+                // with Nightmare on, its throwing speed (by distance), its spread of 16 and the game's own arc stay
+                boolean nm = NightmareState.enabled();
+                aimAhead(potion, target, target.getEyeY() - 1.1,
+                        nm ? io.github.neworangecatfish.btcf.core.nightmare.MoonSpawnRules.witchPotionSpeed(witch.distanceToSqr(target))
+                                : MeaRules.WITCH_POTION_SPEED,
+                        nm ? 16.0F : MeaRules.WITCH_POTION_SPREAD, nm ? 0.2 : MeaRules.WITCH_POTION_LIFT);
+            }
             return;
         }
         if (!e.loadedFromDisk() && io.github.neworangecatfish.btcf.nightmare.NightmareState.undergroundWitherEnabled
@@ -155,31 +178,28 @@ public final class MeaEvents {
     }
 
     /** Points a freshly shot projectile at where the target will be when it arrives. */
-    static void aimAhead(net.minecraft.world.entity.projectile.Projectile shot, net.minecraft.world.entity.Mob shooter, double speed, float spread, boolean arc) {
-        LivingEntity target = shooter.getTarget();
-        if (target == null) {
-            return;
-        }
-        double mx = target.getX() - target.xo;
-        double my = target.getY() - target.yo;
-        double mz = target.getZ() - target.zo;
+    private static boolean threatens(net.minecraft.world.entity.Mob shooter, LivingEntity target) {
+        return target instanceof Player || (target instanceof net.minecraft.world.entity.Mob m && m.getTarget() == shooter);
+    }
+
+    static void aimAhead(net.minecraft.world.entity.projectile.Projectile shot, LivingEntity target, double ty, double speed, float spread,
+            double lift) {
+        net.minecraft.world.phys.Vec3 m = PlayerMotion.of(target);
         double tx = target.getX();
-        double ty = target.getY(0.3333333333333333);
         double tz = target.getZ();
-        double t = MeaRules.interceptTime(tx - shot.getX(), ty - shot.getY(), tz - shot.getZ(), mx, my, mz, speed);
+        double t = MeaRules.interceptTime(tx - shot.getX(), ty - shot.getY(), tz - shot.getZ(), m.x, m.y, m.z, speed);
         if (t > 0) {
-            tx += mx * t;
-            ty += my * t;
-            tz += mz * t;
+            tx += m.x * t;
+            ty += m.y * t;
+            tz += m.z * t;
         }
         double dx = tx - shot.getX();
         double dy = ty - shot.getY();
         double dz = tz - shot.getZ();
         double horizontal = Math.sqrt(dx * dx + dz * dz);
-        shot.shoot(dx, dy + horizontal * 0.2, dz, (float) speed, spread);
+        shot.shoot(dx, dy + horizontal * lift, dz, (float) speed, spread);
     }
 
-    /** Each shot costs the skeleton's bow one use. The worn out bow is thrown away by {@link #dropWornBow}, never here. */
     static void wearBow(Skeleton sk) {
         ItemStack bow = sk.getItemBySlot(EquipmentSlot.MAINHAND);
         if (bow.is(Items.BOW)) {
@@ -326,10 +346,12 @@ public final class MeaEvents {
             data.putInt(TP_COUNT, 0);
         } else if (state == 2) {
             boolean moved = false;
+            net.minecraft.world.phys.Vec3 pull = new net.minecraft.world.phys.Vec3(em.getX() - target.getX(),
+                    em.getY() + em.getBbHeight() / 2.0F - target.getEyeY(), em.getZ() - target.getZ()).normalize().scale(MeaRules.ENDERMAN_PULL);
             for (int i = 0; i < 16 && !moved; i++) {
-                double x = target.getX() + (em.getRandom().nextDouble() - 0.5) * 8.0;
-                double y = target.getY() + em.getRandom().nextInt(16) - 8;
-                double z = target.getZ() + (em.getRandom().nextDouble() - 0.5) * 8.0;
+                double x = target.getX() + (em.getRandom().nextDouble() - 0.5) * 8.0 + pull.x;
+                double y = target.getY() + em.getRandom().nextInt(16) - 8 + pull.y;
+                double z = target.getZ() + (em.getRandom().nextDouble() - 0.5) * 8.0 + pull.z;
                 moved = target.randomTeleport(x, y, z, true);
             }
             data.putInt(TP_COUNT, 0);
@@ -339,49 +361,103 @@ public final class MeaEvents {
     }
 
     /** Above half health a Wither with a target calls up to 3 wither skeletons around it every 160 to 239 ticks. Called every 10 ticks. */
+    static final String SUMMON_SPOTS = "btcf_mea_summon_spots";
+    static final String SUMMON_WINDUP = "btcf_mea_summon_windup";
+
+    /** Every 10 ticks: counts down, picks three spots, smokes over them for 2 seconds, then the skeletons step out. */
     static void witherSummon(net.minecraft.world.entity.boss.wither.WitherBoss wither) {
+        var data = wither.getPersistentData();
+        if (data.contains(SUMMON_SPOTS)) {
+            long[] spots = data.getLongArray(SUMMON_SPOTS);
+            int windup = data.getInt(SUMMON_WINDUP) - 10;
+            if (windup > 0) {
+                data.putInt(SUMMON_WINDUP, windup);
+                smoke(wither, spots);
+                return;
+            }
+            data.remove(SUMMON_SPOTS);
+            data.remove(SUMMON_WINDUP);
+            for (long spot : spots) {
+                summonAt(wither, BlockPos.of(spot));
+            }
+            return;
+        }
         if (!MeaRules.witherMaySummon(wither.getHealth(), wither.getMaxHealth(), wither.getTarget() != null, wither.getInvulnerableTicks())) {
             return;
         }
-        var data = wither.getPersistentData();
         int left = (data.contains(SUMMON_COUNT) ? data.getInt(SUMMON_COUNT) : MeaRules.witherSummonDelay(wither.getRandom().nextInt(80))) - 10;
         if (left > 0) {
             data.putInt(SUMMON_COUNT, left);
             return;
         }
         data.putInt(SUMMON_COUNT, MeaRules.witherSummonDelay(wither.getRandom().nextInt(80)));
+        java.util.List<Long> spots = new java.util.ArrayList<>();
         for (int i = 0; i < MeaRules.WITHER_SUMMON_COUNT; i++) {
-            summonSkeletonNear(wither);
+            BlockPos spot = summonSpot(wither);
+            if (spot != null) {
+                spots.add(spot.asLong());
+            }
+        }
+        if (!spots.isEmpty()) {
+            wither.level().playSound(null, wither.blockPosition(), net.minecraft.sounds.SoundEvents.WITHER_AMBIENT,
+                    net.minecraft.sounds.SoundSource.HOSTILE, 2.0F, 0.25F);
+            data.putLongArray(SUMMON_SPOTS, spots);
+            data.putInt(SUMMON_WINDUP, MeaRules.WITHER_SUMMON_WINDUP);
+            smoke(wither, data.getLongArray(SUMMON_SPOTS));
         }
     }
 
-    static boolean summonSkeletonNear(net.minecraft.world.entity.Mob wither) {
+    private static void smoke(net.minecraft.world.entity.Mob wither, long[] spots) {
+        if (wither.level() instanceof net.minecraft.server.level.ServerLevel level) {
+            for (long spot : spots) {
+                BlockPos p = BlockPos.of(spot);
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5,
+                        12, 0.3, 0.5, 0.3, 0.01);
+            }
+        }
+    }
+
+    /** A free spot with ground under it, within 4 blocks of the Wither and at most 32 below it. */
+    static BlockPos summonSpot(net.minecraft.world.entity.Mob wither) {
         var level = wither.level();
+        var probe = EntityType.WITHER_SKELETON.create(level);
+        if (probe == null) {
+            return null;
+        }
         for (int tries = 0; tries < 8; tries++) {
             double x = Math.floor(wither.getX()) + wither.getRandom().nextInt(9) - 4 + 0.5;
             double z = Math.floor(wither.getZ()) + wither.getRandom().nextInt(9) - 4 + 0.5;
             for (int dy = 0; dy < 32; dy++) {
                 double y = Math.floor(wither.getY()) - dy;
-                var skeleton = EntityType.WITHER_SKELETON.create(level);
-                if (skeleton == null) {
-                    return false;
-                }
-                skeleton.moveTo(x, y, z, wither.getRandom().nextFloat() * 360.0F, 0.0F);
-                if (level.noCollision(skeleton) && !level.isEmptyBlock(BlockPos.containing(x, y - 1, z))) {
-                    skeleton.setTarget(wither.getTarget());
-                    arm(skeleton);
-                    level.addFreshEntity(skeleton);
-                    return true;
+                probe.moveTo(x, y, z, 0.0F, 0.0F);
+                if (level.noCollision(probe) && !level.isEmptyBlock(BlockPos.containing(x, y - 1, z))) {
+                    return BlockPos.containing(x, y, z);
                 }
             }
         }
-        return false;
+        return null;
     }
 
-    /**
-     * A summoned wither skeleton comes armed: a stone sword, or one time in three a soulforged steel sword
-     * (WitherSummonMinionBehavior, MIT). The steel one is never dropped, so the fight is not a new source of steel.
-     */
+    static void summonAt(net.minecraft.world.entity.Mob wither, BlockPos spot) {
+        var skeleton = EntityType.WITHER_SKELETON.create(wither.level());
+        if (skeleton == null) {
+            return;
+        }
+        skeleton.moveTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, wither.getRandom().nextFloat() * 360.0F, 0.0F);
+        skeleton.setTarget(wither.getTarget());
+        arm(skeleton);
+        wither.level().addFreshEntity(skeleton);
+    }
+
+    static boolean summonSkeletonNear(net.minecraft.world.entity.Mob wither) {
+        BlockPos spot = summonSpot(wither);
+        if (spot == null) {
+            return false;
+        }
+        summonAt(wither, spot);
+        return true;
+    }
+
     private static void arm(net.minecraft.world.entity.monster.WitherSkeleton skeleton) {
         boolean steel = skeleton.getRandom().nextInt(MeaRules.WITHER_SUMMON_STEEL_ODDS) == 0;
         var sword = steel ? ForgeRegistries.ITEMS.getValue(new ResourceLocation(BtcfInfo.MOD_ID, "steel_sword")) : Items.STONE_SWORD;
