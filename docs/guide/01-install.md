@@ -16,7 +16,7 @@ The mod declares only Forge and Minecraft as dependencies (read: `mods.toml`). I
 
 ## Option 1: the Windows playtest zip (easiest)
 
-The owner has a one-click zip, `btcf-playtest-0.0.1.zip` (8.9 MB, in the project files, not a public release). It installs Forge, JEI and the mod into its own game folder and adds a launcher profile "Better Than Catfish (playtest)". Steps, from the zip's own README (`tools/modpack/README.txt.in`):
+The one-click zip (built with `tools/modpack/build_modpack_zip.sh` when the owner asks for one; not a public release) installs Forge, the mod, OAT, JEI, Jade, Tinkers' Construct, Create, Mekanism and Ice and Fire CE (with their libraries) into its own game folder (the other mods are downloaded from Modrinth) and adds a launcher profile "Better Than Catfish (playtest)". Steps, from the zip's own README (`tools/modpack/README.txt.in`):
 
 1. Install the official Minecraft Launcher and own Minecraft Java Edition. Close the launcher.
 2. Extract the zip to a normal folder, run `Install-BetterThanCatfish.bat`.
