@@ -1125,7 +1125,7 @@ public class NightmareGameTests {
         helper.assertTrue(pick.isCorrectToolForDrops(net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultBlockState()), "blood pickaxe mines obsidian");
         ItemStack chest = new ItemStack(io.github.neworangecatfish.btcf.nightmare.NightmareItems.BLOOD_CHESTPLATE.get());
         helper.assertTrue(chest.getMaxDamage() == 1200, "blood chestplate has 1200 durability, was " + chest.getMaxDamage());
-        helper.assertTrue(((net.minecraft.world.item.ArmorItem) chest.getItem()).getDefense() == 4, "blood chestplate gives 4 defence");
+        helper.assertTrue(((net.minecraft.world.item.ArmorItem) chest.getItem()).getDefense() == 8, "blood chestplate gives 8 defence, as a diamond one");
         helper.assertTrue(helper.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_sword")).isEmpty(), "blood tools have no vanilla-style recipe (owner: they join the Tinkers chain)");
         helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.NightmareRecipeSwap.visibleRecipes(true).stream().anyMatch(r -> r.getId().equals(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_chestplate"))), "blood chestplate recipe loaded (Nightmare-only, hidden while Nightmare is off)");
         helper.assertTrue(io.github.neworangecatfish.btcf.nightmare.NightmareRecipeSwap.visibleRecipes(true).stream().anyMatch(r -> r.getId().equals(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "nightmare_blood_ingot"))), "blood ingot recipe loaded (Nightmare-only, hidden while Nightmare is off)");

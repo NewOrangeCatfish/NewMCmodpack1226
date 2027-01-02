@@ -32,6 +32,7 @@ public final class BaitedHooks {
     private BaitedHooks() {}
 
     public static final String TAG = "btcf_baited";
+    public static final String IRON = "btcf_baited_iron";
 
     /** Test seams: GameTest arenas have a roof and a fixed clock. {@code null} / {@code -1} = use the real world. */
     public static Boolean skyOverride = null;
@@ -47,6 +48,10 @@ public final class BaitedHooks {
         return s.getItem() instanceof io.github.neworangecatfish.btcf.nightmare.IronFishingRodItem;
     }
 
+    public static boolean isIron(FishingHook hook) {
+        return hook.getPersistentData().getBoolean(IRON);
+    }
+
     public static boolean isBaited(FishingHook hook) {
         return hook.getPersistentData().getBoolean(TAG);
     }
@@ -57,29 +62,45 @@ public final class BaitedHooks {
         Player p = hook.getPlayerOwner();
         if (p == null) return;
         if (isBaitedRod(p.getMainHandItem()) || (!(p.getMainHandItem().getItem() instanceof net.minecraft.world.item.FishingRodItem)
-                && isBaitedRod(p.getOffhandItem()))) hook.getPersistentData().putBoolean(TAG, true);
+                && isBaitedRod(p.getOffhandItem()))) {
+            hook.getPersistentData().putBoolean(TAG, true);
+            var rod = p.getMainHandItem().getItem() instanceof net.minecraft.world.item.FishingRodItem ? p.getMainHandItem() : p.getOffhandItem();
+            if (isAlwaysBaited(rod)) hook.getPersistentData().putBoolean(IRON, true);
+        }
     }
 
     /** Called from the hook mixin in place of vanilla's lure logic. */
     public static boolean mayBite(FishingHook hook, BlockPos pos) {
         if (!isBaited(hook) || !(hook.level() instanceof ServerLevel level)) return false;
-        if (level.getRandom().nextInt(denominator(level, pos)) != 0) return false;
+        if (level.getRandom().nextInt(denominator(level, pos, isIron(hook))) != 0) return false;
         boolean sky = skyOverride != null ? skyOverride : level.canSeeSky(pos.above());
-        boolean bite = sky && pond(level, pos);
+        boolean bite = sky && pond(level, pos, isIron(hook) ? 1 : 2);
         if (bite) NightmareFishing.onBite(hook, level);
         return bite;
     }
 
     public static int denominator(Level level, BlockPos pos) {
+        return denominator(level, pos, false);
+    }
+
+    public static int denominator(Level level, BlockPos pos, boolean ironRod) {
         if (denominatorOverride > 0) return denominatorOverride;
+        if (io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()) {
+            return BaitedFishing.nightmareDenominator(level.getDayTime(), level.getMoonPhase(), level.isRainingAt(pos.above()),
+                    io.github.neworangecatfish.btcf.nightmare.NightmareState.bloodMoon(), ironRod);
+        }
         return BaitedFishing.biteDenominator(level.getDayTime(), level.getMoonPhase(), level.isRainingAt(pos.above()));
     }
 
     public static boolean pond(Level level, BlockPos pos) {
+        return pond(level, pos, 2);
+    }
+
+    public static boolean pond(Level level, BlockPos pos, int reach) {
         return BaitedFishing.pondLargeEnough((dx, dy, dz) -> {
             FluidState f = level.getFluidState(pos.offset(dx, dy, dz));
             return f.isSource() && f.is(FluidTags.WATER);
-        });
+        }, reach);
     }
 
     @SubscribeEvent

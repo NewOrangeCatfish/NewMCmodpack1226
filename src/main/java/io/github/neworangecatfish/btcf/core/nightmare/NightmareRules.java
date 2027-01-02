@@ -39,11 +39,14 @@ public final class NightmareRules {
      * Vanilla moon phase 0 is the full moon. Bloodmare config makes every night one.
      */
     public static boolean isBloodMoon(NightmareStage stage, boolean overworld, long dayTime, int moonPhase, boolean bloodmare) {
-        if (stage == NightmareStage.PRE_HARDMODE || !overworld) {
+        if (!overworld) {
             return false;
         }
         if (bloodmare) {
-            return isNight(dayTime);
+            return isNight(dayTime); // every night, from the first one
+        }
+        if (stage == NightmareStage.PRE_HARDMODE) {
+            return false;
         }
         return isNight(dayTime) && moonPhase == 0 && dayCount(dayTime) % 16 == 9;
     }
