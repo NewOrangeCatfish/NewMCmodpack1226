@@ -203,6 +203,9 @@ public class EndgameFollowupGameTests {
     public static void fullyPossessedWolfTriesToPossessAfter200Ticks(GameTestHelper h) {
         Wolf wolf = add(h, EntityType.WOLF, new BlockPos(3, 1, 3));
         Cow cow = add(h, EntityType.COW, new BlockPos(6, 1, 3));
+        // animals another batch left within the soul's reach would take it instead of the cow
+        h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, wolf.getBoundingBox().inflate(20.0),
+                m -> m != wolf && m != cow).forEach(net.minecraft.world.entity.Entity::discard);
         fully(wolf);
         // the soul takes the first animal it can reach, so any mob an earlier test left nearby has to go
         h.getLevel().getEntitiesOfClass(Mob.class, wolf.getBoundingBox().inflate(Possession.SOUL_RANGE + 1),

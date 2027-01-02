@@ -15,7 +15,7 @@ import argparse, glob, hashlib, json, os, pathlib, shutil, signal, subprocess, s
 MC = '1.20.1'
 FORGE = '47.4.29'
 FORGE_ID = f'{MC}-forge-{FORGE}'
-FORGE_MAVEN = f'https://maven.minecraftforge.net/net/minecraftforge/forge/{MC}-{FORGE}/forge-{MC}-{FORGE}-installer.jar'
+FORGE_MAVEN = f'https://maven.minecraftforge.net/releases/net/minecraftforge/forge/{MC}-{FORGE}/forge-{MC}-{FORGE}-installer.jar'
 MANIFEST = 'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'
 MARKER = 'btcf: title screen reached'  # logged by client/ClassicTitle
 

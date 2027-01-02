@@ -51,8 +51,14 @@ public final class LadderChecks {
     static {
         String[] t = {"minecraft:copper_ore=1", "btcf:tin_ore=2", "btcf:deepslate_tin_ore=2", "minecraft:iron_ore=3",
                 "minecraft:deepslate_iron_ore=3", "btcf:deep_strata_iron_ore=3", "minecraft:deepslate=3",
-                "btcf:deep_iron_ore=4", "minecraft:gold_ore=4", "btcf:deep_strata_gold_ore=4", "minecraft:diamond_ore=4",
-                "minecraft:lapis_ore=4", "btcf:manganese_ore=5", "btcf:deep_strata_stone=5", "minecraft:obsidian=6",
+                "minecraft:deepslate_copper_ore=1",
+                "btcf:deep_iron_ore=4", "minecraft:gold_ore=4", "minecraft:deepslate_gold_ore=4", "btcf:deep_strata_gold_ore=4",
+                "minecraft:diamond_ore=4", "minecraft:deepslate_diamond_ore=4", "btcf:deep_strata_diamond_ore=4",
+                "minecraft:redstone_ore=4", "minecraft:deepslate_redstone_ore=4", "btcf:deep_strata_redstone_ore=4",
+                "minecraft:lapis_ore=4", "minecraft:deepslate_lapis_ore=4", "btcf:deep_strata_lapis_ore=4",
+                "minecraft:emerald_ore=4", "minecraft:deepslate_emerald_ore=4", "btcf:deep_strata_emerald_ore=4",
+                "btcf:nm_steel_ore=11", "btcf:nm_deepslate_steel_ore=11", "btcf:nm_deep_strata_steel_ore=11",
+                "btcf:manganese_ore=5", "btcf:deep_strata_stone=5", "minecraft:obsidian=6",
                 "tconstruct:cobalt_ore=6", "btcf:mithril_ore=7", "btcf:ardite_ore=8", "minecraft:ancient_debris=9",
                 "btcf:adamantium_ore=10", "btcf:nm_undercobble=12"};
         for (String s : t) NEEDS.put(s.split("=")[0], Integer.parseInt(s.split("=")[1]));
@@ -104,6 +110,21 @@ public final class LadderChecks {
             got.merge(ForgeRegistries.ITEMS.getKey(e.getItem().getItem()).getPath(), e.getItem().getCount(), Integer::sum);
             e.discard();
         }
+        return got;
+    }
+
+    /** What a player with the pickaxe of {@code rung} gets from one hit on {@code id}; the block is cleared after. */
+    public static List<ItemStack> mine(GameTestHelper h, int rung, String id, BlockPos rel) {
+        h.getLevel().setBlock(h.absolutePos(rel), block(id).defaultBlockState(), 2);
+        ServerPlayer p = player(h);
+        p.setItemInHand(InteractionHand.MAIN_HAND, pick(rung));
+        swing(h, p, rel);
+        List<ItemStack> got = new ArrayList<>();
+        for (ItemEntity e : h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(rel)).inflate(4))) {
+            got.add(e.getItem().copy());
+            e.discard();
+        }
+        h.getLevel().setBlock(h.absolutePos(rel), Blocks.AIR.defaultBlockState(), 2);
         return got;
     }
 

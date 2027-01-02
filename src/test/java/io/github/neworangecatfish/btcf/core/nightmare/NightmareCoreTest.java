@@ -51,7 +51,7 @@ class NightmareCoreTest {
         assertFalse(NightmareRules.isBloodMoon(NightmareStage.HARDMODE, true, day9Night - 24000L, 0, false));
         assertTrue(NightmareRules.isBloodMoon(NightmareStage.HARDMODE, true, day9Night + 16 * 24000L, 0, false));
         assertTrue(NightmareRules.isBloodMoon(NightmareStage.HARDMODE, true, 18000, 5, true), "bloodmare: every night");
-        assertFalse(NightmareRules.isBloodMoon(NightmareStage.PRE_HARDMODE, true, 18000, 5, true));
+        assertTrue(NightmareRules.isBloodMoon(NightmareStage.PRE_HARDMODE, true, 18000, 5, true), "bloodmare: from the first night");
     }
 
     @Test

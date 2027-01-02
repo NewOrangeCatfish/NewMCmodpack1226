@@ -376,6 +376,31 @@ public class LadderShortcutGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
+    public static void noCobaltCrystalsAndNoIronFromZombiesOrGolems(GameTestHelper h) {
+        if (skip(h)) {
+            return;
+        }
+        var features = h.getLevel().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
+        var ops = net.minecraft.resources.RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE, h.getLevel().registryAccess());
+        var feature = features.get(new ResourceLocation("tconstruct", "ichor_geode"));
+        h.assertTrue(feature != null, "no feature ichor_geode");
+        String json = net.minecraft.world.level.levelgen.feature.ConfiguredFeature.DIRECT_CODEC.encodeStart(ops, feature)
+                .result().orElseThrow().toString();
+        h.assertTrue(json.contains("crystal") && !json.contains("cobalt_cluster"), "ichor geode still grows cobalt: " + json);
+        BlockPos pos = h.absolutePos(new BlockPos(1, 1, 1));
+        BlockState cluster = block("tconstruct:cobalt_cluster").defaultBlockState();
+        List<ItemStack> drops = Block.getDrops(cluster, h.getLevel(), pos, null, null, new ItemStack(Items.IRON_PICKAXE));
+        h.assertTrue(drops.isEmpty(), "a cobalt cluster drops " + drops);
+        var manager = h.getLevel().getRecipeManager();
+        for (String n : List.of("zombie", "iron_golem", "heads/zombie")) {
+            h.assertTrue(manager.byKey(new ResourceLocation("tconstruct", "smeltery/entity_melting/" + n)).isEmpty(), "still melts into iron: " + n);
+        }
+        // the rest of entity melting is left alone
+        h.assertTrue(manager.byKey(new ResourceLocation("tconstruct", "smeltery/entity_melting/drowned")).isPresent(), "lost drowned melting");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH)
     public static void createDrillsStopAboveIron(GameTestHelper h) {
         if (skip(h) || !RealModTestSupport.create()) {
             h.succeed();

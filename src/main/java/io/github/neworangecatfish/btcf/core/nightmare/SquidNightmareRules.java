@@ -70,7 +70,7 @@ public final class SquidNightmareRules {
         return p >= 2;
     }
 
-    /** Damage a parried tentacle does to the shield: 2 to 7 plus 2 for every recent parry. */
+    /** Damage a parried tentacle does to the blocking sword: 2 to 7 plus 2 for every recent parry. */
     public static int parryDamage(int roll6, int recentParries) {
         return roll6 + 2 + 2 * recentParries;
     }

@@ -32,7 +32,7 @@ public abstract class FishingHookMixin implements NibbleAccess {
             return;
         }
         if (!BaitedHooks.mayBite(self, pos)) return;
-        this.nibble = self.level().getRandom().nextInt(30) + 10;
+        this.nibble = self.level().getRandom().nextInt(30) + (BaitedHooks.isIron(self) ? 40 : 10); // the iron rod holds a bite longer
         Vec3 m = self.getDeltaMovement();
         self.setDeltaMovement(m.x, m.y - 0.2, m.z);
         self.getEntityData().set(DATA_BITING, true);

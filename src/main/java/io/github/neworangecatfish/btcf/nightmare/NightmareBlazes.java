@@ -2,6 +2,9 @@ package io.github.neworangecatfish.btcf.nightmare;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.core.nightmare.EclipseBeastRules;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -31,6 +34,7 @@ public final class NightmareBlazes {
     public static final String VARIANT = "btcf_nm_blaze";
     public static final int SHADOW = 1;
     public static final int WATER = 2;
+    public static final float SHADOW_BLOW = 4.0F;
     private static final String DASH = "btcf_nm_blaze_dash";
 
     private NightmareBlazes() {}
@@ -138,6 +142,37 @@ public final class NightmareBlazes {
             blaze.setDeltaMovement(Vec3.ZERO);
         }
         blaze.getPersistentData().putInt(DASH, timer);
+    }
+
+    /** The rest between a blaze's volleys (vanilla 100): 50 for an eclipsed one that carries no potion effect. */
+    public static int volleyRest(Blaze blaze, int vanilla) {
+        return NightmareState.enabled() && NightmareMobs.isEclipsed(blaze) && blaze.getActiveEffects().isEmpty() ? vanilla / 2 : vanilla;
+    }
+
+    /**
+     * A Shadow Blaze's blow is its last: it leaves a creeper where it was. The blow itself does 4 (see {@link #onShadowHurt}).
+     */
+    @SubscribeEvent
+    public static void onShadowHit(LivingAttackEvent e) {
+        if (e.getSource().getDirectEntity() instanceof Blaze blaze && blaze.getType() == EntityType.BLAZE && variant(blaze) == SHADOW
+                && e.getEntity() instanceof Player && blaze.isAlive() && !blaze.isRemoved()
+                && blaze.level() instanceof ServerLevel level && NightmareState.enabled()) {
+            Creeper bomb = EntityType.CREEPER.create(level);
+            if (bomb == null) {
+                return;
+            }
+            bomb.moveTo(blaze.getX(), blaze.getY(), blaze.getZ(), blaze.getYRot(), blaze.getXRot());
+            level.addFreshEntity(bomb);
+            blaze.discard();
+        }
+    }
+
+    @SubscribeEvent
+    public static void onShadowHurt(LivingHurtEvent e) {
+        if (e.getSource().getDirectEntity() instanceof Blaze blaze && variant(blaze) == SHADOW && e.getEntity() instanceof Player
+                && NightmareState.enabled()) {
+            e.setAmount(SHADOW_BLOW);
+        }
     }
 
     /** A hop toward the target, or away from it for an eclipsed blaze that was too close. */
