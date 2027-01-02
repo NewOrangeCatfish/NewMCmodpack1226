@@ -598,6 +598,8 @@ nightmare tconstruct:budding_earth_slime_crystal
 nightmare tconstruct:budding_ender_slime_crystal
 nightmare tconstruct:budding_ichor_slime_crystal
 nightmare tconstruct:budding_sky_slime_crystal
+nightmare tconstruct:cobalt_cluster
+nightmare tconstruct:cobalt_shard
 nightmare tconstruct:coin_cast
 nightmare tconstruct:coin_red_sand_cast
 nightmare tconstruct:coin_sand_cast
@@ -1248,6 +1250,8 @@ plain tconstruct:budding_earth_slime_crystal
 plain tconstruct:budding_ender_slime_crystal
 plain tconstruct:budding_ichor_slime_crystal
 plain tconstruct:budding_sky_slime_crystal
+plain tconstruct:cobalt_cluster
+plain tconstruct:cobalt_shard
 plain tconstruct:coin_cast
 plain tconstruct:coin_red_sand_cast
 plain tconstruct:coin_sand_cast

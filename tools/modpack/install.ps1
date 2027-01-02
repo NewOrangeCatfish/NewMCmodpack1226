@@ -8,6 +8,7 @@ param(
     [string]$GameDir = "",        # playtest game folder (default %APPDATA%\btcf-playtest)
     [string]$JavaExe = "",        # force a java executable
     [switch]$NoJei,               # do not download JEI
+    [switch]$NoJade,              # do not download Jade (the look-at box that names the needed pickaxe)
     [switch]$NoTechTree,          # do not download Tinkers' Construct, Mantle, Create and Mekanism (the tech tree mods, on by default)
     [switch]$IceAndFire,          # also download Ice and Fire CE 1.2.7 + libraries (pinned Modrinth versions) and turn the End fight trial on
     [int]$WindowWidth = 1600,     # game window size written into the launcher profile (vanilla default is a small 854x480)
@@ -233,6 +234,16 @@ try {
             }
             Say "Mod installed: $($f.filename)"
         }
+    }
+    if (-not $NoJade) {
+        try {
+            Get-ChildItem -Path $mods -Filter 'Jade-*.jar' -ErrorAction SilentlyContinue | Remove-Item -Force
+            Install-PinnedMods @('Fsg63VLw')  # Jade 11.13.4 by Snownee (CC BY-NC-SA 4.0)
+        } catch {
+            Warn "Jade download failed, continuing without it: $($_.Exception.Message)"
+        }
+    } else {
+        Say 'Jade skipped (-NoJade).'
     }
     if (-not $NoTechTree) {
         try {

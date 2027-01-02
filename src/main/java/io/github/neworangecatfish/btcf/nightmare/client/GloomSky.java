@@ -19,7 +19,7 @@ public final class GloomSky {
             return false;
         }
         if (GloomModel.skyDarkening(level.getTimeOfDay(1.0F), level.getDayTime(), level.getRainLevel(1.0F),
-                level.getThunderLevel(1.0F)) >= 15) {
+                level.getThunderLevel(1.0F), NightmareSky.eclipseSaid()) >= 15) {
             return true;
         }
         if (!StatusHud.nightmareOn()) {

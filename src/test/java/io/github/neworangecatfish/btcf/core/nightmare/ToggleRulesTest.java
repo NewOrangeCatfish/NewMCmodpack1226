@@ -60,7 +60,7 @@ class ToggleRulesTest {
         long night = 24000L * 3 + 18000L; // day 4, not a full moon, not day 9
         assertFalse(NightmareRules.isBloodMoon(NightmareStage.HARDMODE, true, night, 3, false));
         assertTrue(NightmareRules.isBloodMoon(NightmareStage.HARDMODE, true, night, 3, true));
-        assertFalse(NightmareRules.isBloodMoon(NightmareStage.PRE_HARDMODE, true, night, 3, true));
+        assertTrue(NightmareRules.isBloodMoon(NightmareStage.PRE_HARDMODE, true, night, 3, true), "the source gives it before hardmode too");
         assertFalse(NightmareRules.isBloodMoon(NightmareStage.HARDMODE, true, 24000L * 3 + 2000L, 3, true));
     }
 }

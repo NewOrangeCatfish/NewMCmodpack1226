@@ -25,6 +25,11 @@ import io.github.neworangecatfish.btcf.mea.MeaState;
 public abstract class SwellGoalMixin {
     @Shadow @Final private Creeper creeper;
 
+    /** A Blood Moon creeper, and one marked by an eclipse, starts from three times as far. */
+    private boolean btcf$farFuse() {
+        return NightmareState.bloodMoon() || io.github.neworangecatfish.btcf.nightmare.NightmareMobs.isEclipsed(this.creeper);
+    }
+
     @ModifyConstant(method = "canUse", constant = @Constant(doubleValue = 9.0D))
     private double btcf$startRange(double original) {
         double range = original;
@@ -35,7 +40,7 @@ public abstract class SwellGoalMixin {
         if (!NightmareState.enabled()) {
             return range;
         }
-        return Math.max(range, MobScaling.creeperBreachRangeSq(NightmareState.stage().progress(), NightmareState.bloodMoon()));
+        return Math.max(range, MobScaling.creeperBreachRangeSq(NightmareState.stage().progress(), btcf$farFuse()));
     }
 
     @ModifyConstant(method = "tick", constant = @Constant(doubleValue = 49.0D))
@@ -48,7 +53,7 @@ public abstract class SwellGoalMixin {
         if (!NightmareState.enabled()) {
             return range;
         }
-        return Math.max(range, MobScaling.creeperBreachRangeSq(NightmareState.stage().progress(), NightmareState.bloodMoon()) + 13.0D);
+        return Math.max(range, MobScaling.creeperBreachRangeSq(NightmareState.stage().progress(), btcf$farFuse()) + 13.0D);
     }
 
     /** Nightmare Mode: a creeper right above its target, 1 to 3.6 blocks up, lights its fuse as well. */
