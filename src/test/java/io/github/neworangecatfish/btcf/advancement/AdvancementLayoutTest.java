@@ -26,7 +26,8 @@ class AdvancementLayoutTest {
     private static final Path LAYOUT = Path.of("src/main/resources/data/btcf/advancement_layout.json");
     private static final Path LINKS = Path.of("src/main/resources/assets/btcf/advancement_links.json");
     private static final Path[] DIRS = {Path.of("src/main/resources/data/btcf/advancements"), Path.of("src/main/resources/data/btcf_nightmare/advancements"),
-        Path.of("techtree/pack/btcf_techtree/data/btcf_techtree/advancements")};
+        Path.of("techtree/pack/btcf_techtree/data/btcf_techtree/advancements"),
+        Path.of("src/main/resources/btcf_techtree_tinkers_ladder/data/btcf_ladder/advancements")};
 
     private static Set<String> allIds() throws IOException {
         Set<String> ids = new HashSet<>();
@@ -76,7 +77,7 @@ class AdvancementLayoutTest {
     void everyAdvancementHasAPositionAndNoTwoShareACell() throws IOException {
         Map<ResourceLocation, float[]> pos = positions();
         Set<String> ids = allIds();
-        assertEquals(339, ids.size(), "155 BTW nodes (150 + 5 roots), 116 Nightmare nodes, 68 tech tree nodes");
+        assertEquals(348, ids.size(), "155 BTW nodes (150 + 5 roots), 116 Nightmare nodes, 68 tech tree nodes, 9 pickaxe ladder nodes");
         assertEquals(ids, pos.keySet().stream().map(ResourceLocation::toString).collect(Collectors.toSet()));
         Set<String> cells = new HashSet<>();
         Map<String, String> tabs = tabs();

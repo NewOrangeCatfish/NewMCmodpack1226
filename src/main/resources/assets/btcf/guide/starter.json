@@ -92,9 +92,9 @@
     "- 11. Adamantium. Its head makes the soulforged pickaxe.",
     "- 12. Soulforged steel: the top. It also needs the End.",
     "# Where the ores are",
-    "- Stone: copper and tin.",
+    "- Stone: copper and tin. Tin goes a little into the deepslate too.",
     "- Deepslate: iron and gold, with deep iron in its lower part.",
-    "- Deepest rock (y -64 to -40): manganese and mithril.",
+    "- Deepest rock (y -58 to -40): manganese and mithril.",
     "- Nether: cobalt, ardite and ancient debris. Adamantium sits low, around y 8 to 24."
    ]
   },

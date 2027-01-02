@@ -38,7 +38,7 @@ public class LadderHintGameTests {
         h.assertTrue(copper == 1, "copper ore: rung " + copper);
         h.assertTrue(diamond == 4, "diamond ore: rung " + diamond);
         h.assertTrue(obsidian == 6, "obsidian: rung " + obsidian);
-        h.assertTrue(LadderHints.rungFor(Blocks.STONE.defaultBlockState(), BlockTags.NEEDS_IRON_TOOL) == 0, "not gated, no hint");
+        h.assertTrue(LadderHints.rungFor(Blocks.DIRT.defaultBlockState(), BlockTags.NEEDS_IRON_TOOL) == 0, "not gated, no hint");
         h.succeed();
     }
 
