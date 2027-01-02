@@ -192,7 +192,9 @@ public final class PlayerRules {
         }
         // BTW counts the moon: a clear new moon night takes all of the sky light away
         int darken = GloomModel.skyDarkening(p.level().getTimeOfDay(1.0F), p.level().getDayTime(),
-                p.level().getRainLevel(1.0F), p.level().getThunderLevel(1.0F));
+                p.level().getRainLevel(1.0F), p.level().getThunderLevel(1.0F),
+                p.level().dimension() == Level.OVERWORLD && io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()
+                        && io.github.neworangecatfish.btcf.nightmare.NightmareState.eclipse());
         int light = Math.max(p.level().getMaxLocalRawBrightness(feet, darken), p.level().getMaxLocalRawBrightness(feet.above(), darken));
         return light == 0;
     }
