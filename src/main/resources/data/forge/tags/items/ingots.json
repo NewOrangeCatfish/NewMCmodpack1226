@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:ingots/tin",
+    "#forge:ingots/bronze",
+    "#forge:ingots/deep_iron",
+    "#forge:ingots/manganese",
+    "#forge:ingots/mithril",
+    "#forge:ingots/ardite",
+    "#forge:ingots/adamantium"
+  ]
+}

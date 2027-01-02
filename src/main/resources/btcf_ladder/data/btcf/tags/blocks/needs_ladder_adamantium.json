@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "btcf:nm_steel_ore",
+    "btcf:nm_deepslate_steel_ore",
+    "btcf:nm_deep_strata_steel_ore"
+  ]
+}

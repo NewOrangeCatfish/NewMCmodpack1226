@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "forge:raw_materials/ardite"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "forge:molten_ardite"
+  },
+  "temperature": 1000,
+  "time": 90
+}
