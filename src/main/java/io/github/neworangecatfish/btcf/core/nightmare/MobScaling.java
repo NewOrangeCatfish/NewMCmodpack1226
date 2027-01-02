@@ -99,6 +99,16 @@ public final class MobScaling {
         return Math.min(1.0, p / (bloodMoon ? 5.0 : 10.0));
     }
 
+    /** Chance that a zombie joins with an iron sword or shovel: 0.05, plus 0.03 a stage (twice that on a Blood Moon), 0.3 at the last. */
+    public static float zombieIronToolChance(int p, boolean bloodMoon) {
+        return p >= 3 ? 0.3F : (float) (0.05 + p * 0.03 * (bloodMoon ? 2 : 1));
+    }
+
+    /** What a skeleton hits for with its hands or a weapon's base: 4, 5, 6, 7 by stage. */
+    public static double skeletonMeleeDamage(int p) {
+        return 3.0 + (p + 1);
+    }
+
     public static double zombieDamage(int p) {
         return 3.0 + (p > 0 ? 1 : 0);
     }

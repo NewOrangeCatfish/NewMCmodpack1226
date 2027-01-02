@@ -29,7 +29,7 @@ public final class NightmareFishing {
         hook.getPersistentData().remove(TAG);
         if (!NightmareState.enabled()) return;
         int progress = NightmareState.stage().progress();
-        int roll = rollOverride >= 0 ? rollOverride : level.getRandom().nextInt(NightmareFishingRules.range(progress, level.getMoonPhase()));
+        int roll = rollOverride >= 0 ? rollOverride : level.getRandom().nextInt(NightmareFishingRules.range(progress, level.getMoonPhase(), BaitedHooks.isIron(hook)));
         String item = NightmareFishingRules.catchAt(progress, roll);
         if (item == null) return;
         hook.getPersistentData().putString(TAG, item);

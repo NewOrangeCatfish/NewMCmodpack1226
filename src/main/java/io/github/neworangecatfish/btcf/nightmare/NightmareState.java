@@ -185,10 +185,10 @@ public final class NightmareState {
         return changed;
     }
 
-    /** A Blood Moon is rainy: when it begins the weather turns to rain for the night. */
+    /** A Blood Moon is a thunderstorm for the night. */
     public static void bloodMoonWeather(ServerLevel overworld) {
-        if (bloodMoon && !overworld.getLevelData().isRaining()) {
-            overworld.setWeatherParameters(0, 12000, true, false);
+        if (bloodMoon && !(overworld.getLevelData().isRaining() && overworld.getLevelData().isThundering())) {
+            overworld.setWeatherParameters(0, 12000, true, true);
         }
     }
 

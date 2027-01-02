@@ -91,4 +91,10 @@ class GloomModelTest {
         assertEquals(0, GloomModel.skyDarkening(0.0, 6000L, 0.0, 0.0));
         assertTrue(GloomModel.skyDarkening(0.0, 4 * 24000L + 6000L, 1.0, 1.0) < 15);
     }
+
+    @org.junit.jupiter.api.Test
+    void anEclipseDarkensTheNoonSkyBySeven() {
+        org.junit.jupiter.api.Assertions.assertEquals(0, io.github.neworangecatfish.btcf.core.gloom.GloomModel.skyDarkening(0.0, 6000L, 0.0, 0.0, false));
+        org.junit.jupiter.api.Assertions.assertEquals(7, io.github.neworangecatfish.btcf.core.gloom.GloomModel.skyDarkening(0.0, 6000L, 0.0, 0.0, true));
+    }
 }

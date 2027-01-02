@@ -56,6 +56,8 @@ public final class NightmareDrops {
             n = random.nextInt(3) + 1;
         } else if (mob instanceof EnderMan) {
             n = random.nextInt(4) + 1;
+        } else if (mob instanceof net.minecraft.world.entity.animal.Squid) {
+            n = random.nextInt(4) + 2;
         } else if (mob instanceof net.minecraft.world.entity.monster.Witch) {
             return io.github.neworangecatfish.btcf.core.nightmare.WitchNightmareRules.bloodOrbs(random.nextInt(9), looting, looting > 0 ? random.nextInt(looting + 1) : 0);
         } else {
@@ -168,6 +170,30 @@ public final class NightmareDrops {
         Entity mob = e.getEntity();
         if (!mob.level().isClientSide && NightmareState.enabled() && mob.getType() == net.minecraft.world.entity.EntityType.WITHER) {
             e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(), new ItemStack(NightmareItems.WITHER_SOUL.get())));
+        }
+    }
+
+    /**
+     * What comes however the mob died. A silverfish that is not eclipsed gives 1 to 3 clay. A squid's Mysterious Gland comes
+     * one time in two (BTW's one in eight is already among its drops, so this adds three in seven); an eclipsed squid gives none,
+     * its Void Sack takes that place. Runs after BTW's own drops.
+     */
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOW)
+    public static void anyDeathDrops(LivingDropsEvent e) {
+        Entity mob = e.getEntity();
+        if (mob.level().isClientSide || !NightmareState.enabled()) {
+            return;
+        }
+        if (mob instanceof Silverfish fish && fish.getType() == net.minecraft.world.entity.EntityType.SILVERFISH && !NightmareMobs.isEclipsed(fish)) {
+            e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(),
+                    new ItemStack(net.minecraft.world.item.Items.CLAY_BALL, 1 + fish.getRandom().nextInt(3))));
+        } else if (mob instanceof net.minecraft.world.entity.animal.Squid squid) {
+            net.minecraft.world.item.Item gland = io.github.neworangecatfish.btcf.registry.BtcfItems.get("mysterious_gland");
+            if (NightmareMobs.isEclipsed(squid)) {
+                e.getDrops().removeIf(drop -> drop.getItem().is(gland));
+            } else if (e.getDrops().stream().noneMatch(drop -> drop.getItem().is(gland)) && squid.getRandom().nextInt(7) < 3) {
+                e.getDrops().add(new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(), new ItemStack(gland)));
+            }
         }
     }
 
