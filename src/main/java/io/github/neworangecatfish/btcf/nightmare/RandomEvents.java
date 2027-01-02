@@ -101,7 +101,7 @@ public final class RandomEvents {
             return;
         }
         Mob mob = e.getEntity();
-        if (mob instanceof Slime && (is(Event.JELLY_SLIMES) || NightmareState.eclipse()
+        if (mob instanceof Slime && !(mob instanceof io.github.neworangecatfish.btcf.mite.MiteMob) && (is(Event.JELLY_SLIMES) || NightmareState.eclipse()
                 || NightmareState.evolvedMobs() && mob.getRandom().nextInt(8) == 0)) {
             mob.getPersistentData().putBoolean(JELLY, true);
             return;

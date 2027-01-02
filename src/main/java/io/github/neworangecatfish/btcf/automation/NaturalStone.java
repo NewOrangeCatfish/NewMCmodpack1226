@@ -3,9 +3,11 @@ package io.github.neworangecatfish.btcf.automation;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
 import io.github.neworangecatfish.btcf.difficulty.WorldRules;
 import io.github.neworangecatfish.btcf.item.ChiselItem;
+import io.github.neworangecatfish.btcf.ladder.LadderRules;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import io.github.neworangecatfish.btcf.registry.BtcfItems;
 import io.github.neworangecatfish.btcf.registry.BtcfRegistries;
+import io.github.neworangecatfish.btcf.tinkers.TinkersCompat;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -90,18 +92,20 @@ public final class NaturalStone {
         BlockPos pos = e.getPos();
         Direction side = facing(pos, player);
         if (state.getBlock() instanceof RoughStoneBlock rough) {
-            if (toolLevel < efficientLevel(rough.strata()) || rough.strata() == 0 && !chisel && toolLevel < 2) return;
+            if (!reaches(tool, toolLevel, rough.strata()) || rough.strata() == 0 && !chisel && toolLevel < 2) return;
             if (state.getValue(RoughStoneBlock.DAMAGE) >= 15) {
                 eject(level, pos, side, new ItemStack(BtcfItems.get("gravel_pile")));
                 return; // the block is used up: the break goes on and gives its own last pile
             }
             e.setCanceled(true);
-            rough.chip(level, pos, state, side, toolLevel);
+            if (!chisel && LadderRules.active()) rough.finish(level, pos, state, side); // 3 hits a block, same stone out
+            else rough.chip(level, pos, state, side, toolLevel);
             worked(level, pos, player, tool);
+            TinkersCompat.afterCancelledBreak(level, player, tool, state, pos);
             return;
         }
         int strata = strataOf(state);
-        if (strata < 0 || toolLevel < efficientLevel(strata)) return;
+        if (strata < 0 || !reaches(tool, toolLevel, strata)) return;
         e.setCanceled(true);
         WorldRules.startle(player, pos);
         ItemStack gravel = new ItemStack(BtcfItems.get("gravel_pile"));
@@ -127,6 +131,23 @@ public final class NaturalStone {
             eject(level, pos, side, gravel);
         }
         worked(level, pos, player, tool);
+        TinkersCompat.afterCancelledBreak(level, player, tool, state, pos);
+    }
+
+    /** Whether a hammer's area takes this block of natural stone: BTW stone asks for an iron tool, a bronze one still digs it. */
+    public static boolean takes(ItemStack tool, BlockState state) {
+        int strata = strataOf(state);
+        return strata >= 0 && reaches(tool, OreConversion.toolLevel(tool), strata);
+    }
+
+    /**
+     * Whether a pickaxe or chisel works a layer. With the pickaxe ladder on, a pickaxe goes by its rung (deepslate asks
+     * for bronze, the deep strata stone for deep iron); a chisel, and everything without the ladder, keeps BTW's levels.
+     */
+    private static boolean reaches(ItemStack tool, int toolLevel, int strata) {
+        if (strata == 0 || tool.getItem() instanceof ChiselItem || !LadderRules.active()) return toolLevel >= efficientLevel(strata);
+        Block layer = strata == 1 ? Blocks.DEEPSLATE : BtcfBlocks.get("deep_strata_stone");
+        return tool.isCorrectToolForDrops(layer.defaultBlockState());
     }
 
     private static void worked(ServerLevel level, BlockPos pos, Player player, ItemStack tool) {

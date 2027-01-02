@@ -1,0 +1,17 @@
+{
+  "stats": {
+    "tconstruct:head": {
+      "durability": 470,
+      "mining_speed": 6.0,
+      "melee_attack": 1.5,
+      "mining_tier": "btcf:ladder_deep_iron"
+    },
+    "tconstruct:handle": {
+      "durability": 0.1,
+      "mining_speed": 0.05,
+      "melee_speed": 0.0,
+      "melee_damage": 0.0
+    },
+    "tconstruct:binding": {}
+  }
+}

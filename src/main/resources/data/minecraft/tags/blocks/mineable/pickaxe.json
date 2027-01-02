@@ -293,6 +293,13 @@
   "btcf:nm_mush_upper_floor_purple",
   "btcf:nm_mush_innards",
   "btcf:nm_mush_innards_explosive",
-  "btcf:nm_hellstone"
- ]
+  "btcf:nm_hellstone",
+    "btcf:tin_ore",
+    "btcf:deepslate_tin_ore",
+    "btcf:deep_iron_ore",
+    "btcf:manganese_ore",
+    "btcf:mithril_ore",
+    "btcf:ardite_ore",
+    "btcf:adamantium_ore"
+]
 }

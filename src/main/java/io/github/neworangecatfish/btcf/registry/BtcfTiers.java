@@ -1,8 +1,8 @@
 package io.github.neworangecatfish.btcf.registry;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.ladder.LadderTiers;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.common.ForgeTier;
 import net.minecraftforge.common.TierSortingRegistry;
@@ -19,11 +19,12 @@ public final class BtcfTiers {
 
     private BtcfTiers() {}
 
-    /** Put the steel tier above diamond. Called from common setup. */
+    /** The ladder tiers, then soulforged steel on top of them all. Called from common setup. */
     public static void registerSorting() {
+        LadderTiers.registerSorting();
         if (!TierSortingRegistry.isTierSorted(SOULFORGED_STEEL)) {
             TierSortingRegistry.registerTier(SOULFORGED_STEEL, new ResourceLocation(BtcfInfo.MOD_ID, "soulforged_steel"),
-                    List.of(Tiers.DIAMOND), List.of());
+                    List.of(LadderTiers.ADAMANTIUM), List.of());
         }
     }
 }
