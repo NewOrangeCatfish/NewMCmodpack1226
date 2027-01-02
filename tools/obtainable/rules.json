@@ -363,6 +363,8 @@
   },
 
   "expected": [
+    {"items": "minecraft:shield", "why": "no shields: swords block instead (owner)", "strict": true},
+    {"items": "tconstruct:(travelers_shield|plate_shield|shield_core|battlesign)", "why": "no shields: swords block instead (owner)", "mods": "tconstruct", "strict": true},
     {"items": "mekanismgenerators:(advanced_solar|solar|wind|bio|gas_burning|heat)_generator|mekanismgenerators:module_(geothermal_generator|solar_recharging)_unit", "why": "switched off: power comes from Create until late (owner)", "mods": "mekanism", "strict": true},
     {"items": "mekanismgenerators:bioethanol_bucket", "why": "Mekanism Generators ships no recipe for bioethanol", "mods": "mekanism"},
     {"items": "btcf:grout_block", "why": "pressed from Tinkers grout", "mods": "alone"},

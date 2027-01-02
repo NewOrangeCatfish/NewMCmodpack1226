@@ -395,7 +395,7 @@ public final class SquidEvents {
         Vec3 v = target.getDeltaMovement();
         double[] f = SquidRules.fling(v.x, v.y, v.z, target.getX() - squid.getX(), target.getZ() - squid.getZ(),
                 squid.getRandom().nextDouble(), squid.getRandom().nextDouble());
-        if (target instanceof Player p && p.isBlocking()) {
+        if (target instanceof Player p && io.github.neworangecatfish.btcf.item.ToolBlocking.isBlocking(p)) {
             ItemStack held = p.getUseItem();
             if (!held.isEmpty()) {
                 ItemEntity drop = new ItemEntity(p.level(), p.getX(), p.getY() + 1.0, p.getZ(), held.copy());

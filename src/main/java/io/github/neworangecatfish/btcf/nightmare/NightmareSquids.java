@@ -17,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Nightmare Mode squids (nm054), read from Nightmare Mode 1.1.6 (elmi2305, MIT; new code): stage health, a tentacle that sees through walls
- * from 8 blocks and teleports its prey to the squid, parrying with a shield, faster tentacles, blinding and poisoning heads, hunting
+ * from 8 blocks and teleports its prey to the squid, parrying with a sword, faster tentacles, blinding and poisoning heads, hunting
  * from the Nether on, and no squids near the Bloodwither. Numbers in {@link SquidNightmareRules}. Hooked in from
  * {@link io.github.neworangecatfish.btcf.mob.squid.SquidEvents}; everything is off while Nightmare Mode is off.
  */
@@ -99,9 +99,9 @@ public final class NightmareSquids {
         return on() && target.getPassengers().stream().anyMatch(e -> e instanceof Squid);
     }
 
-    /** A blocking player who faces the squid parries the tentacle: the shield takes damage and the tentacle goes back. */
+    /** A player blocking with a sword or tool who faces the squid parries the tentacle: it takes damage and the tentacle goes back. */
     public static boolean parried(Squid squid, SquidState s, Entity hit) {
-        if (!on() || !(hit instanceof Player p) || !p.isBlocking()) {
+        if (!on() || !(hit instanceof Player p) || !io.github.neworangecatfish.btcf.item.ToolBlocking.isBlocking(p)) {
             return false;
         }
         Vec3 toSquid = new Vec3(squid.getX() - p.getX(), squid.getY() - (p.getY() + p.getEyeHeight()), squid.getZ() - p.getZ()).normalize();

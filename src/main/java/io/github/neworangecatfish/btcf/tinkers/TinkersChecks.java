@@ -219,4 +219,16 @@ public final class TinkersChecks {
         IMaterial wood = MaterialRegistry.getMaterial(new MaterialId("tconstruct:wood"));
         return ToolBuildHandler.buildItemFromMaterials(item, MaterialNBT.of(MaterialRegistry.getMaterial(new MaterialId(head)), wood, wood));
     }
+
+    /** True when no Tinkers equipment replacement is left for piglins (the only one handed them a Battlesign, a shield). */
+    public static boolean piglinsCarryNothing() {
+        try {
+            var field = slimeknights.tconstruct.library.json.loot.equipment.MobEquipmentManager.class.getDeclaredField("INSTANCE");
+            field.setAccessible(true);
+            var manager = (slimeknights.tconstruct.library.json.loot.equipment.MobEquipmentManager) field.get(null);
+            return manager.get(net.minecraft.world.entity.EntityType.PIGLIN).isEmpty();
+        } catch (ReflectiveOperationException e) {
+            return false;
+        }
+    }
 }

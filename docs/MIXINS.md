@@ -42,3 +42,5 @@ Set up in the cooking thread (round 3). Evidence tags: (ran) measured, (read) re
 - Read the BTW source as the spec, but write the mixin new (decision 2).
 - Round 8: `FireBlockMixin` (`FireBlock.tryCatchFire`, HEAD and RETURN, `remap = false` because the 6-parameter method is Forge-added): logs burn into smouldering logs. A mixin class missing from `btcf.mixins.json` is never applied and nothing warns: `SideSeparationTest.everyMixinClassIsListedInTheConfig` checks it.
 - Round 10: `FireBlockMixin` also has a `@Redirect` on the `isEmptyBlock` call in `FireBlock.getIgniteOdds(LevelReader, BlockPos)` (fire spreads into ash).
+- `TinkersSwordBlockMixin` (`@Pseudo`, Tinkers' `ModifiableItem`: `use`, `getUseDuration`, `getUseAnimation` at RETURN): the Tinkers Sword and Cleaver block. Another mod's class is not remapped, so both the development and the SRG method names are listed, with `remap = false` (the one exception to the "no hand-written SRG names" rule).
+- `SwordBlockPoseMixin` (client, `ItemInHandRenderer.renderArmWithItem`): holds a blocking sword or tool across the first-person view.
