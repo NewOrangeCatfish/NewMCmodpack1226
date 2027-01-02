@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "#minecraft:base_stone_nether",
+    "minecraft:cobblestone",
+    "minecraft:cobbled_deepslate",
+    "minecraft:clay",
+    "minecraft:obsidian",
+    "#minecraft:wooden_doors"
+  ]
+}
