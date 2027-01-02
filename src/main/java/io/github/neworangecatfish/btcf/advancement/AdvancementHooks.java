@@ -1,15 +1,17 @@
 package io.github.neworangecatfish.btcf.advancement;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.item.ToolKinds;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Tier;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
@@ -36,13 +38,17 @@ public final class AdvancementHooks {
         }
     }
 
-    /** Reports one stack per distinct item in the player's inventory (main, armor, offhand). */
+    /**
+     * Reports one stack per distinct item in the player's inventory (main, armor, offhand). Tinkers tools of one item but
+     * different tool tiers count as distinct: an old flint pickaxe in an earlier slot must not hide the bronze one.
+     */
     public static void scanInventory(ServerPlayer p) {
         Inventory inv = p.getInventory();
-        Set<Item> seen = new HashSet<>();
+        Set<Object> seen = new HashSet<>();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack s = inv.getItem(i);
-            if (!s.isEmpty() && seen.add(s.getItem())) {
+            Tier tier = s.isEmpty() ? null : ToolKinds.stackTier(s);
+            if (!s.isEmpty() && seen.add(tier == null ? s.getItem() : List.of(s.getItem(), tier))) {
                 BtcfAdvancementApi.itemObtained(p, s);
             }
         }

@@ -27,9 +27,13 @@ ADV_DIRS = {"btcf": ROOT / "src/main/resources/data/btcf/advancements",
             # Tech tree (Tinkers' Construct, Create, Mekanism, Ice and Fire): a built-in pack, every file loads only with its mod.
             # Its nodes hang under BTW nodes, so they show in the BTW tabs. Positions are in the table for every node; a node
             # whose mod is missing is simply not there and its cell stays empty.
-            "btcf_techtree": ROOT / "techtree/pack/btcf_techtree/data/btcf_techtree/advancements"}
+            "btcf_techtree": ROOT / "techtree/pack/btcf_techtree/data/btcf_techtree/advancements",
+            # Pickaxe ladder (tools/gen_ladder_hints.py), loaded only with Tinkers' Construct.
+            "btcf_ladder": ROOT / "src/main/resources/btcf_techtree_tinkers_ladder/data/btcf_ladder/advancements"}
 LAYOUT = ROOT / "src/main/resources/data/btcf/advancement_layout.json"
 LINKS = ROOT / "src/main/resources/assets/btcf/advancement_links.json"
+# namespaces without BTW positions, in the order they are placed
+ADDED = ("btcf_nightmare:", "btcf_techtree:", "btcf_ladder:")
 TAB_ORDER = ["getting_started", "iron_age", "automation", "end_game", "extras"]
 
 
@@ -78,16 +82,17 @@ def build():
         pos[f"btcf:{a['tab']}/{a['id']}"] = (a["x"], a["y"])
     for i, n in nodes.items():
         n["id"] = i
-    missing = [i for i in nodes if not i.endswith("/root") and not i.startswith(("btcf_nightmare:", "btcf_techtree:")) and i not in pos]
+    missing = [i for i in nodes if not i.endswith("/root") and not i.startswith(ADDED) and i not in pos]
     assert not missing, missing
-    # Nightmare nodes, then tech tree nodes (so the Nightmare positions do not move when the tech tree changes): parents first, then by id,
+    # Nightmare nodes, then tech tree nodes, then the ladder (so earlier positions do not move when a later one changes): parents first, then by id,
     # so the result does not depend on directory order.
     def depth(i):
         d = 0
         while nodes[i]["parent"] and not nodes[i]["parent"].endswith("/root") and nodes[i]["parent"] in nodes:
             i = nodes[i]["parent"]; d += 1
         return d
-    nm = sorted([i for i in nodes if i.startswith(("btcf_nightmare:", "btcf_techtree:"))], key=lambda i: (i.startswith("btcf_techtree:"), depth(i), i))
+    nm = sorted([i for i in nodes if i.startswith(ADDED)],
+                key=lambda i: (ADDED.index(i.split(":")[0] + ":"), depth(i), i))
     strip_next = {}
     for i in nm:
         n = nodes[i]

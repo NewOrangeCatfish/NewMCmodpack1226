@@ -27,6 +27,12 @@ public final class TechTreePack {
     public static final String TINKERS_PACK_ID = "builtin/btcf_techtree_tinkers";
     public static final String TINKERS_FOLDER = "btcf_techtree_tinkers";
     public static final String TINKERS_MOD = "tconstruct";
+    /**
+     * The pickaxe ladder's advancements (tools/gen_ladder_hints.py), only with Tinkers. Packs are stacked in id order, so this
+     * one sits on top of {@link #TINKERS_PACK_ID} and wins for the three BTW pickaxe advancements both have.
+     */
+    public static final String LADDER_PACK_ID = "builtin/btcf_techtree_tinkers_ladder";
+    public static final String LADDER_FOLDER = "btcf_techtree_tinkers_ladder";
     /** Third pack, selected only when Create is installed: the recipes and advancements of the Create Java (hand cranks, dynamo, saw). */
     public static final String CREATE_PACK_ID = "builtin/btcf_techtree_create";
     public static final String CREATE_FOLDER = "btcf_techtree_create";
@@ -41,6 +47,7 @@ public final class TechTreePack {
         add(event, PACK_ID, "Better Than Catfish tech tree", FOLDER);
         if (ModList.get().isLoaded(TINKERS_MOD)) {
             add(event, TINKERS_PACK_ID, "Better Than Catfish tech tree: Tinkers tools only", TINKERS_FOLDER);
+            add(event, LADDER_PACK_ID, "Better Than Catfish: the pickaxe ladder", LADDER_FOLDER);
         }
         if (ModList.get().isLoaded(CREATE_MOD)) {
             add(event, CREATE_PACK_ID, "Better Than Catfish tech tree: Create machines", CREATE_FOLDER);

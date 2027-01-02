@@ -47,7 +47,8 @@ public class GearBoxBlock extends Block implements MechanicalConsumer {
 
     protected boolean wantOn(Level level, BlockPos pos, BlockState state) {
         if (forcedOff(level, pos, state)) return false;
-        return MechPower.isPoweredByAxleToSide(level, pos, state.getValue(FACING));
+        return MechPower.isPoweredByAxleToSide(level, pos, state.getValue(FACING))
+                && PowerWalk.fedByAMill(level, pos, state.getValue(FACING));
     }
 
     @Override
