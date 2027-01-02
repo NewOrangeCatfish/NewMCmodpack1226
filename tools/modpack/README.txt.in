@@ -6,7 +6,7 @@ HOW TO USE
 2. Extract this whole zip into a normal folder (not inside the zip viewer), for example your Desktop.
 3. Double-click  Install-BetterThanCatfish.bat
    - If Windows says "Windows protected your PC", click "More info" then "Run anyway".
-   - It needs internet. It downloads Forge, JEI (recipe viewer) and the tech tree mods Tinkers' Construct (+ Mantle), Create, Mekanism and Mekanism Generators from Modrinth (pinned versions, hash checked). A few minutes.
+   - It needs internet. It downloads Forge, JEI (recipe viewer), Jade (shows what you look at and the pickaxe it needs) and the tech tree mods Tinkers' Construct (+ Mantle), Create, Mekanism and Mekanism Generators from Modrinth (pinned versions, hash checked). A few minutes.
    - The tech tree mods open a world together with btcf on the test machine; playing with them is untested. To leave them out, run install.ps1 with -NoTechTree.
    - It uses the Java that comes with the launcher, or downloads a portable Java 17 (Azul Zulu) if there is none.
 4. Open the Minecraft Launcher, log in with your own account (the launcher shows the Minecraft EULA; accepting it is
@@ -43,6 +43,7 @@ OAT: the pack also installs OAT, our optimization mod. F8 shows its meter, Shift
 
 UPDATING: download the new zip, extract it, run the .bat again. It replaces the btcf and OAT jars.
 NO JEI: delete jei-*.jar and mezz_config-*.jar from %APPDATA%\btcf-playtest\mods (JEI is optional).
+NO JADE: delete Jade-*.jar from %APPDATA%\btcf-playtest\mods (Jade is optional).
 UNINSTALL: delete the folder %APPDATA%\btcf-playtest and remove the profile in the launcher.
 WINDOW SIZE: the profile opens the game at 1600x900. Change it in the launcher: Installations > the profile > More options > Resolution.
   In game, F11 is fullscreen; the video settings also have a Borderless Fullscreen button.

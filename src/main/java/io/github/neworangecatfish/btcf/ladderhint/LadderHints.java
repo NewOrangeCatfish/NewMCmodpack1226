@@ -48,9 +48,11 @@ public final class LadderHints {
 
     /** The lowest rung (1 to 12) that gets the block's drops, or 0 when the block is not in {@code gate}. */
     public static int rungFor(BlockState state, TagKey<Block> gate) {
-        if (!state.is(gate)) {
-            return 0;
-        }
+        return state.is(gate) ? lowestRung(state) : 0;
+    }
+
+    /** The lowest rung whose tool tier gets the block's drops, or 0 when none does. */
+    static int lowestRung(BlockState state) {
         for (int i = 0; i < RUNG_TIERS.length; i++) {
             Tier tier = TierSortingRegistry.byName(new ResourceLocation(RUNG_TIERS[i]));
             if (tier != null && TierSortingRegistry.isCorrectTierForDrops(tier, state)) {

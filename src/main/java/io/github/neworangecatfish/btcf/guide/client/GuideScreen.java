@@ -28,7 +28,7 @@ import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * Our own guide book screen: the vanilla book picture, a contents page and the pages of one {@link GuideBook}. Needs no other
+ * Our own guide book screen: the vanilla book picture, the contents and the pages of one {@link GuideBook}. Needs no other
  * mod (Tinkers' Mantle books are separate). Text is wrapped and cut into pages here, because the font width is only known on
  * the client; the cutting rules are in {@link GuidePaginator}.
  */
@@ -40,17 +40,22 @@ public final class GuideScreen extends Screen {
     private static final int TEXT_Y = 32;
     private static final int LINE_H = 9;
     private static final int LINES = 14;
-    /** Contents rows: a title on one line, or on two. Rows of one height for all would run off the page at nine chapters. */
+    /** Contents rows: a title on one line, or on two. */
     private static final int ENTRY_H = 12;
     private static final int ENTRY_TALL_H = 17;
+    private static final int CONTENTS_TOP = TEXT_Y + 14;
+    /** No contents row reaches below this: the page arrow starts here and the page picture ends just under it. */
+    private static final int CONTENTS_BOTTOM = 164;
 
     private final String bookId;
     private GuideBook book;
-    /** Pages after the contents page: the wrapped lines and the chapter they belong to. */
+    /** The first chapter listed on each contents page. */
+    private final List<Integer> contentsFirst = new ArrayList<>();
+    /** Pages after the contents: the wrapped lines and the chapter they belong to. */
     private final List<List<String>> pages = new ArrayList<>();
     private final List<Integer> pageChapter = new ArrayList<>();
     private final List<Integer> chapterFirstPage = new ArrayList<>();
-    private int page; // 0 = contents, n = pages.get(n - 1)
+    private int page; // first the contents pages, then the text pages
     private PageButton back;
     private PageButton forward;
 
@@ -87,6 +92,16 @@ public final class GuideScreen extends Screen {
         pages.clear();
         pageChapter.clear();
         chapterFirstPage.clear();
+        contentsFirst.clear();
+        contentsFirst.add(0);
+        int bottom = CONTENTS_TOP;
+        for (int c = 0; c < book.chapters().size(); c++) {
+            if (bottom + entryHeight(c) > CONTENTS_BOTTOM && c > contentsFirst.get(contentsFirst.size() - 1)) {
+                contentsFirst.add(c);
+                bottom = CONTENTS_TOP;
+            }
+            bottom += entryHeight(c);
+        }
         var splitter = font.getSplitter();
         for (int c = 0; c < book.chapters().size(); c++) {
             GuideBook.Chapter ch = book.chapters().get(c);
@@ -106,7 +121,7 @@ public final class GuideScreen extends Screen {
                     lines.add("");
                 }
             }
-            chapterFirstPage.add(pages.size() + 1);
+            chapterFirstPage.add(contentsFirst.size() + pages.size());
             for (List<String> p : GuidePaginator.paginate(lines, LINES)) {
                 pages.add(p);
                 pageChapter.add(c);
@@ -121,7 +136,7 @@ public final class GuideScreen extends Screen {
     }
 
     private void goTo(int target) {
-        int clamped = Math.max(0, Math.min(pages.size(), target));
+        int clamped = Math.max(0, Math.min(lastPage(), target));
         if (clamped != page) {
             page = clamped;
             Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
@@ -129,10 +144,19 @@ public final class GuideScreen extends Screen {
         updateButtons();
     }
 
+    private int lastPage() {
+        return contentsFirst.size() + pages.size() - 1;
+    }
+
+    /** One past the last chapter listed on a contents page. */
+    private int contentsEnd(int contentsPage) {
+        return contentsPage + 1 < contentsFirst.size() ? contentsFirst.get(contentsPage + 1) : book.chapters().size();
+    }
+
     private void updateButtons() {
         if (back != null) {
             back.visible = page > 0;
-            forward.visible = page < pages.size();
+            forward.visible = page < lastPage();
         }
     }
 
@@ -165,9 +189,9 @@ public final class GuideScreen extends Screen {
         return entryTitle(i).size() > 1 ? ENTRY_TALL_H : ENTRY_H;
     }
 
-    private int entryTop(int i) {
-        int top = TEXT_Y + 14;
-        for (int before = 0; before < i; before++) {
+    private int entryTop(int contentsPage, int i) {
+        int top = CONTENTS_TOP;
+        for (int before = contentsFirst.get(contentsPage); before < i; before++) {
             top += entryHeight(before);
         }
         return top;
@@ -179,10 +203,10 @@ public final class GuideScreen extends Screen {
         if (super.mouseClicked(mx, my, button)) {
             return true;
         }
-        if (page == 0 && button == 0) {
+        if (page < contentsFirst.size() && button == 0) {
             int left = (width - PAGE_W) / 2;
-            for (int i = 0; i < book.chapters().size(); i++) {
-                int top = entryTop(i);
+            for (int i = contentsFirst.get(page); i < contentsEnd(page); i++) {
+                int top = entryTop(page, i);
                 if (mx >= left + TEXT_X && mx < left + TEXT_X + TEXT_W && my >= top && my < top + entryHeight(i)) {
                     goTo(chapterFirstPage.get(i));
                     return true;
@@ -198,11 +222,11 @@ public final class GuideScreen extends Screen {
         int left = (width - PAGE_W) / 2;
         g.blit(BOOK, left, 2, 0, 0, PAGE_W, PAGE_W);
         int x = left + TEXT_X;
-        if (page == 0) {
+        if (page < contentsFirst.size()) {
             g.drawString(font, Component.literal(book.title()).withStyle(ChatFormatting.BOLD), x, TEXT_Y, 0x7A1F1F, false);
-            for (int i = 0; i < book.chapters().size(); i++) {
+            for (int i = contentsFirst.get(page); i < contentsEnd(page); i++) {
                 GuideBook.Chapter ch = book.chapters().get(i);
-                int top = entryTop(i);
+                int top = entryTop(page, i);
                 int height = entryHeight(i);
                 boolean hover = mx >= x && mx < x + TEXT_W && my >= top && my < top + height;
                 if (hover) {
@@ -223,7 +247,8 @@ public final class GuideScreen extends Screen {
                 }
             }
         } else {
-            List<String> lines = pages.get(page - 1);
+            int textPage = page - contentsFirst.size();
+            List<String> lines = pages.get(textPage);
             for (int i = 0; i < lines.size(); i++) {
                 String s = lines.get(i);
                 int y = TEXT_Y + i * LINE_H;
@@ -235,7 +260,7 @@ public final class GuideScreen extends Screen {
                     g.drawString(font, s, x, y, 0x000000, false);
                 }
             }
-            String indicator = page + " / " + pages.size();
+            String indicator = (textPage + 1) + " / " + pages.size();
             g.drawString(font, indicator, left - font.width(indicator) + PAGE_W - 44, 18, 0x000000, false);
         }
         super.render(g, mx, my, partial);
