@@ -1,0 +1,33 @@
+{
+ "type": "btcf:bottle_return",
+ "category": "misc",
+ "ingredients": [
+  {
+   "type": "forge:nbt",
+   "item": "minecraft:potion",
+   "nbt": "{Potion:\"minecraft:water\"}"
+  },
+  {
+   "item": "btcf:flour"
+  },
+  {
+   "item": "btcf:flour"
+  }
+ ],
+ "result": {
+  "item": "btcf:bread_dough"
+ },
+ "btcf": {
+  "source": "Nightmare Mode 1.1.7: the water bottle comes back"
+ },
+ "conditions": [
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:bread_dough"
+  },
+  {
+   "type": "forge:item_exists",
+   "item": "btcf:flour"
+  }
+ ]
+}
