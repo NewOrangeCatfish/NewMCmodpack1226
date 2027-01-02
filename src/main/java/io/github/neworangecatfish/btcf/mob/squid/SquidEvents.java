@@ -37,8 +37,8 @@ import net.minecraftforge.fml.common.Mod;
 
 /**
  * BTW squid behaviour on the vanilla squid, from BTWSquidEntity (BTW CE 3.1.1, CC BY 4.0):
- * aggression in the dark, the tentacle attack (range 6, 100 tick cooldown, 20 ticks, flings what it hits), head crabbing on wolves
- * and zombies, and possession (persistent, fall-proof, leaps, may turn into a ghast). Server side only: the vanilla squid model has no
+ * aggression in the dark, the tentacle attack (range 6, 100 tick cooldown, 20 ticks, flings what it hits), head crabbing on
+ * players, animals, villagers, wolves and zombies, and possession (persistent, fall-proof, leaps, may turn into a ghast). Server side only: the vanilla squid model has no
  * tentacle arm, so the attack is seen as bubbles, sound and the target being flung. Needs a playtest.
  */
 @Mod.EventBusSubscriber(modid = BtcfInfo.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -440,16 +440,118 @@ public final class SquidEvents {
             if (fits && e != s.noReCrab && squid.hasLineOfSight(e)) {
                 squid.startRiding(e);
                 squid.playSound(SoundEvents.SLIME_ATTACK, 1.0F, 1.0F + (squid.getRandom().nextFloat() - squid.getRandom().nextFloat()) * 0.2F);
+                if (squid.getVehicle() == e) {
+                    onHeadCrabbed(squid, e);
+                }
                 s.headCrabCounter = io.github.neworangecatfish.btcf.nightmare.NightmareSquids.headDelay();
                 return;
             }
         }
     }
 
-    /** Wolves and zombies, on land only (a squid in water does not crab), grown and not already carrying something. */
+    /**
+     * BTW getCanBeHeadCrabbed: a player who can be hurt, an animal (babies too) or a villager with nothing on it, also from a squid
+     * in water; a grown wolf or zombie only from a squid on land. Tamed kinds other than wolves (cats, parrots, ocelots) never.
+     */
     public static boolean canBeHeadCrabbed(LivingEntity e, boolean squidInWater) {
-        boolean wet = e instanceof Zombie && e.isInWater();   // a zombie wading in water gets the squid on its head too (owner playtest 2)
-        return (e instanceof Wolf || e instanceof Zombie) && (!squidInWater || wet) && !e.isVehicle() && e.isAlive() && !e.isBaby();
+        if (!e.isAlive() || e.isVehicle()) {
+            return false;
+        }
+        if (e instanceof Player p) {
+            return !p.getAbilities().invulnerable && !p.isSpectator() && !p.isPassenger();
+        }
+        if (e instanceof Zombie) {
+            // a zombie wading in water gets the squid on its head too (owner playtest 2)
+            return (!squidInWater || e.isInWater()) && !e.isBaby();
+        }
+        if (e instanceof Wolf) {
+            return !squidInWater && !e.isBaby();
+        }
+        if (e instanceof net.minecraft.world.entity.TamableAnimal || e instanceof net.minecraft.world.entity.animal.Ocelot) {
+            return false;
+        }
+        return (e instanceof net.minecraft.world.entity.animal.Animal || e instanceof net.minecraft.world.entity.npc.Villager)
+                && !e.isPassenger();
+    }
+
+    /** BTW onHeadCrabbedBySquid: an animal takes a hit of nothing and bolts, a zombie or villager only cries out. */
+    private static void onHeadCrabbed(Squid squid, LivingEntity e) {
+        if (e instanceof net.minecraft.world.entity.animal.Animal) {
+            e.hurt(squid.damageSources().mobAttack(squid), 0.0F);
+        } else if (e instanceof Zombie) {
+            e.playSound(SoundEvents.ZOMBIE_DEATH, 1.0F, e.getVoicePitch());
+        } else if (e instanceof net.minecraft.world.entity.npc.Villager) {
+            e.playSound(SoundEvents.VILLAGER_HURT, 1.0F, e.getVoicePitch());
+        }
+    }
+
+    /** Whether a squid sits on this entity's head. */
+    public static boolean carriesSquid(Entity e) {
+        for (Entity p : e.getPassengers()) {
+            if (p instanceof Squid) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * How high above its carrier's feet a squid sits (BTW getMountedHeightOffset of each carrier). A player's squid starts at eye
+     * level: it covers the face, and the eye stays just under its box, so it is hit by looking up at it and not by every click.
+     */
+    public static double headOffset(LivingEntity carrier) {
+        if (carrier instanceof Player p) {
+            return p.getEyeHeight() + 0.045;
+        }
+        double h = carrier.getBbHeight();
+        if (carrier instanceof net.minecraft.world.entity.animal.Chicken) {
+            return h * 1.3;
+        }
+        if (carrier instanceof net.minecraft.world.entity.animal.Cow || carrier instanceof Wolf
+                || carrier instanceof net.minecraft.world.entity.animal.Pig) {
+            return h * 1.2;
+        }
+        if (carrier instanceof Zombie || carrier instanceof net.minecraft.world.entity.npc.Villager
+                || carrier instanceof net.minecraft.world.entity.animal.Sheep) {
+            return h;
+        }
+        return h * 0.75;
+    }
+
+    /** Zombies shrug the bite off, and so does a player under a soulforged steel helm (BTW isImmuneToHeadCrabDamage). */
+    public static boolean immuneToBite(Entity carrier) {
+        if (carrier instanceof Zombie) {
+            return true;
+        }
+        if (!(carrier instanceof Player p)) {
+            return false;
+        }
+        var helm = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(
+                p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).getItem());
+        return helm != null && helm.getNamespace().equals(BtcfInfo.MOD_ID) && helm.getPath().equals("plate_helmet");
+    }
+
+    /** A squid on a head does not suffocate against a ceiling (BTW). */
+    @SubscribeEvent
+    public static void noSuffocating(net.minecraftforge.event.entity.living.LivingAttackEvent event) {
+        if (event.getEntity() instanceof Squid squid && isHeadCrab(squid)
+                && event.getSource().is(net.minecraft.world.damagesource.DamageTypes.IN_WALL)) {
+            event.setCanceled(true);
+        }
+    }
+
+    /** BTW canSwim: a mob with a squid on its head cannot stay afloat (zombies excepted). Players: WeightedSwimming. */
+    @SubscribeEvent
+    public static void sink(LivingEvent.LivingTickEvent event) {
+        LivingEntity e = event.getEntity();
+        if (e.level().isClientSide() || e instanceof Player || e instanceof Zombie || !e.isVehicle() || !e.isInWater()
+                || !carriesSquid(e)) {
+            return;
+        }
+        Vec3 m = e.getDeltaMovement();
+        if (m.y > io.github.neworangecatfish.btcf.player.WeightedSwimming.SINK_SPEED) {
+            e.setDeltaMovement(m.x, io.github.neworangecatfish.btcf.player.WeightedSwimming.SINK_SPEED, m.z);
+        }
     }
 
     /** BTW: the bite of a squid on the head ignores armour and costs no hunger (Nightmare Mode: a little). */
@@ -467,7 +569,7 @@ public final class SquidEvents {
             return;
         }
         if (--s.headCrabCounter <= 0) {
-            if (!(vehicle instanceof Zombie)) {
+            if (!immuneToBite(vehicle)) {
                 vehicle.hurt(headCrabSource(squid), 1.0F);
             }
             s.headCrabCounter = io.github.neworangecatfish.btcf.nightmare.NightmareSquids.headPeriod();
