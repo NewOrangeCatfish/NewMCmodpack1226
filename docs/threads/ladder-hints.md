@@ -13,9 +13,9 @@ Owner approved the ladder on 2027-01-02. This part shows which pickaxe an ore ne
 - Fixed: the inventory scan looked at one stack per item, so an old flint pickaxe could hide a better one from the advancements.
 
 ## With the ladder merged
-- `btcf:ladder_gated` also holds deepslate and the deep strata stone, so a too-weak pickaxe leaves those standing too.
-  Two older stone and ore tests now expect that while the ladder is on. To let weak picks break rock again, take the two
-  blocks out of the tag.
+- Only ores stay under a too-weak pickaxe. Deepslate, the deep strata stone, obsidian and Underworld cobble name their
+  pickaxe too but still break (and drop nothing), so nobody is shut in a hole they cannot dig out of.
+- The older gold ore test expects the ore to be kept while the ladder is on.
 
 ## Tests (ran)
 1350 GameTests pass with real Tinkers and 1350 without; 649 JUnit tests pass; the generator `--check` tools pass; the
