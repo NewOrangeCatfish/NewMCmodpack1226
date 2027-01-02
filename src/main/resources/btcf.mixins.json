@@ -42,6 +42,7 @@
     "DesertPyramidTableMixin",
     "JunglePyramidVesselMixin",
     "SwampHutBrewingStandMixin",
+    "BaseSpawnerDecayMixin",
     "SpawnerMossMixin",
     "FortressSoulforgeMixin",
     "ThrownEggMixin",
