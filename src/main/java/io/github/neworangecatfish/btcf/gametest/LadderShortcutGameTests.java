@@ -88,7 +88,7 @@ public class LadderShortcutGameTests {
         return stack.is(NO_LOOT) || id.equals("tconstruct:war_pick") || id.startsWith("tconstruct:plate_")
                 || id.equals("tconstruct:pick_head") || id.equals("tconstruct:hammer_head") || id.equals("tconstruct:adze_head")
                 || id.equals("tconstruct:small_axe_head") || id.equals("tconstruct:broad_axe_head") || id.equals("tconstruct:large_plate")
-                || id.equals("tconstruct:steel_shard");
+                || id.equals("tconstruct:steel_shard") || id.equals("tconstruct:battlesign");
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 400)
@@ -241,7 +241,8 @@ public class LadderShortcutGameTests {
         for (Item ingot : bronze) {
             String br = String.valueOf(ForgeRegistries.ITEMS.getKey(ingot));
             gives(h, "btcf:cauldron", 3, br, "minecraft:bone", br, br, "minecraft:water_bucket", br, br, br, br);
-            gives(h, "btcf:saw", 3, br, br, br, "btcf:gear", "btcf:belt", "btcf:gear",
+            // with Create the BTW saw stays switched off, as before
+            gives(h, RealModTestSupport.create() ? "nothing" : "btcf:saw", 3, br, br, br, "btcf:gear", "btcf:belt", "btcf:gear",
                     "btcf:oak_siding", "btcf:gear", "btcf:oak_siding");
         }
         h.succeed();

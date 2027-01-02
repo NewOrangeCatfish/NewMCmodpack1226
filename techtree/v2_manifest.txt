@@ -87,6 +87,7 @@
 ../btcf_techtree_tinkers/data/tconstruct/loot_tables/blocks/steel_cluster.json
 ../btcf_techtree_tinkers/data/tconstruct/loot_tables/entities/sky_slime.json
 ../btcf_techtree_tinkers/data/tconstruct/mantle/loot_injectors/abandoned_mineshaft.json
+../btcf_techtree_tinkers/data/tconstruct/mantle/loot_injectors/bastion_other.json
 ../btcf_techtree_tinkers/data/tconstruct/mantle/loot_injectors/bastion_treasure.json
 ../btcf_techtree_tinkers/data/tconstruct/mantle/loot_injectors/hero_of_the_weaponsmith.json
 ../btcf_techtree_tinkers/data/tconstruct/mantle/loot_injectors/piglin_bartering.json

@@ -185,12 +185,13 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/seared_bricks_oven` | add | Seared bricks come before the Nether: the brick oven cooks grout (owner, 2026-12-25). The stoked crucible still does too. |
 | T1 | Tinkers' Construct | `tconstruct:loot_tables/blocks/steel_cluster` | data | A steel crystal left in an old chunk drops nothing. |
 | T1 | Tinkers' Construct | `tconstruct:loot_tables/entities/sky_slime` | data | Metal sky slimes drop no steel shards. |
-| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/abandoned_mineshaft` | data | No Tinkers pickaxe, metal armour or metal tool part from this loot table. |
-| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/bastion_treasure` | data | No Tinkers pickaxe, metal armour or metal tool part from this loot table. |
-| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/hero_of_the_weaponsmith` | data | No Tinkers pickaxe, metal armour or metal tool part from this loot table. |
-| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/piglin_bartering` | data | No Tinkers pickaxe, metal armour or metal tool part from this loot table. |
-| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/pillager_outpost` | data | No Tinkers pickaxe, metal armour or metal tool part from this loot table. |
-| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/woodland_mansion` | data | No Tinkers pickaxe, metal armour or metal tool part from this loot table. |
+| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/abandoned_mineshaft` | data | No Tinkers pickaxe, metal armour, metal tool part or shield from this loot table. |
+| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/bastion_other` | data | No Tinkers pickaxe, metal armour, metal tool part or shield from this loot table. |
+| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/bastion_treasure` | data | No Tinkers pickaxe, metal armour, metal tool part or shield from this loot table. |
+| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/hero_of_the_weaponsmith` | data | No Tinkers pickaxe, metal armour, metal tool part or shield from this loot table. |
+| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/piglin_bartering` | data | No Tinkers pickaxe, metal armour, metal tool part or shield from this loot table. |
+| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/pillager_outpost` | data | No Tinkers pickaxe, metal armour, metal tool part or shield from this loot table. |
+| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/woodland_mansion` | data | No Tinkers pickaxe, metal armour, metal tool part or shield from this loot table. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/casting/scorched/foundry_controller` | disable | The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/btcf/compass` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/btcf/detector_rail` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
@@ -249,7 +250,7 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T3 | Mekanism | `btcf_techtree:mekanism/condensed_dragon_bone` | add | Dragon bone infused with diamond: the stock of the element blades. |
 | T3 | Mekanism | `btcf_techtree:mekanism/ember_charge` | add | Ember Charge: hellfire dust, lava and oxygen in the reaction chamber. |
 | T3 | Mekanism | `btcf_techtree:mekanism/ember_dragon_blade` | add | The Ember Bone Blade (owner: a new bone blade per element, optional for the End fight). |
-| T3 | Mekanism | `btcf_techtree:mekanism/energy_core_blueprint` | add | Blueprint: nether star, four BTW steel ingots, two redstone blocks and an eye of ender. Needs the Wither. |
+| T3 | Mekanism | `btcf_techtree:mekanism/energy_core_blueprint` | add | Blueprint: nether star, four steel ingots (soulforged steel works too), two redstone blocks and an eye of ender. Needs the Wither. |
 | T3 | Mekanism | `btcf_techtree:mekanism/gloom_lamp` | add | The Gloom Lamp (own block): powered light 15 that never burns out, with a gloom and hostile spawn ward. Needs Mekanism parts and the energy core blueprint era. |
 | T3 | Mekanism | `btcf_techtree:mekanism/rime_charge` | add | Rime Charge: snow blocks, water and hydrogen in the reaction chamber. |
 | T3 | Mekanism | `btcf_techtree:mekanism/rime_dragon_blade` | add | The Rime Bone Blade (owner: a new bone blade per element, optional for the End fight). |

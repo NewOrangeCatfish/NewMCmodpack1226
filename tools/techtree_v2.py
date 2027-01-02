@@ -378,10 +378,10 @@ class V2:
         """The energy core blueprint (our item) is the key of Mekanism: one goes into the metallurgic infuser."""
         self.recipe(self.main, "btcf_techtree:mekanism/energy_core_blueprint",
                     {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SRS", "SNE", "SRS"],
-                     "key": {"S": {"item": "btcf:soulforged_steel_ingot"}, "R": {"item": "minecraft:redstone_block"},
+                     "key": {"S": [{"tag": "forge:ingots/steel"}, {"item": "btcf:soulforged_steel_ingot"}], "R": {"item": "minecraft:redstone_block"},
                              "N": {"item": "minecraft:nether_star"}, "E": {"item": "minecraft:ender_eye"}},
                      "result": {"item": "btcf:energy_core_blueprint"}},
-                    "mekanism", "T3", "add", "Blueprint: nether star, four BTW steel ingots, two redstone blocks and an eye of ender. Needs the Wither.")
+                    "mekanism", "T3", "add", "Blueprint: nether star, four steel ingots (soulforged steel works too), two redstone blocks and an eye of ender. Needs the Wither.")
         # Mekanism Generators is in the pack for its fission chain (MekaSuit, Meka-Tool, QIO, antimatter); its cheap power is not.
         # The two armour modules are built around one of these generators, so they go with them.
         why = "Power comes from Create until late in the game (owner, 2026-12-25): no cheap Mekanism generator. Fission, turbine and fusion stay."
@@ -519,7 +519,8 @@ class V2:
         self.put(self.tinkers, "data/btcf/loot_modifiers/ladder_no_loot.json",
                  {"type": "btcf:remove_tagged", "conditions": [], "tag": "btcf:ladder_no_loot"})
         # Tinkers' own loot: the war pick (a pickaxe), random tier 3 and 4 plate armour and barter tool parts (both melt into metal)
-        gone = lambda table, e: (e.get("name") == "tconstruct:war_pick" or e.get("type") == "tconstruct:tool_part"
+        # the Battlesign is a shield, and the owner wants no shields (2027-01-02)
+        gone = lambda table, e: (e.get("name") in ("tconstruct:war_pick", "tconstruct:battlesign") or e.get("type") == "tconstruct:tool_part"
                                  or (table == "bastion_treasure" and str(e.get("name", "")).startswith("tconstruct:plate_")))
         seen = set()
         for base in self.scan.get(T, []):
@@ -538,7 +539,7 @@ class V2:
                 seen.add(table)
                 out = dict(j, pools=pools) if pools else {"conditions": FALSE, "name": j["name"], "pools": j["pools"]}
                 self.ladder_data(f"data/{T}/mantle/loot_injectors/{table}.json", out, mod, f"tconstruct:mantle/loot_injectors/{table}",
-                                 "No Tinkers pickaxe, metal armour or metal tool part from this loot table.", True)
+                                 "No Tinkers pickaxe, metal armour, metal tool part or shield from this loot table.", True)
         if self.have_scan(T):
             for table in ("abandoned_mineshaft", "bastion_treasure", "hero_of_the_weaponsmith", "piglin_bartering", "pillager_outpost", "woodland_mansion"):
                 if table not in seen:

@@ -25,24 +25,6 @@
      ],
      "name": "tconstruct:scorched_lantern",
      "weight": 20
-    },
-    {
-     "type": "minecraft:item",
-     "functions": [
-      {
-       "function": "tconstruct:add_tool_data",
-       "materials": [
-        {
-         "type": "tconstruct:ancient"
-        },
-        {
-         "type": "tconstruct:ancient"
-        }
-       ]
-      }
-     ],
-     "name": "tconstruct:battlesign",
-     "weight": 5
     }
    ],
    "name": "main"
