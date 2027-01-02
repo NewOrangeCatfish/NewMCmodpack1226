@@ -366,7 +366,7 @@ public final class MeaEvents {
 
     /** Every 10 ticks: counts down, picks three spots, smokes over them for 2 seconds, then the skeletons step out. */
     static void witherSummon(net.minecraft.world.entity.boss.wither.WitherBoss wither) {
-        if (wither instanceof io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither) {
+        if (!MeaMobs.ordinaryWither(wither)) {
             return;
         }
         var data = wither.getPersistentData();

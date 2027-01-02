@@ -66,8 +66,7 @@ public final class MeaMobs {
         } else if (mob instanceof Ghast g) {
             health(g, MeaRules.ghastHealth(level));
             ((GhastAccessor) g).btcf$setExplosionPower(MeaRules.ghastExplosionPower(level));
-        } else if (mob instanceof net.minecraft.world.entity.boss.wither.WitherBoss wb
-                && !(wb instanceof io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither)) {
+        } else if (mob instanceof net.minecraft.world.entity.boss.wither.WitherBoss wb && ordinaryWither(wb)) {
             base(wb, Attributes.ATTACK_DAMAGE, MeaRules.WITHER_HIT_DAMAGE);
             base(wb, Attributes.ATTACK_KNOCKBACK, MeaRules.WITHER_HIT_KNOCKBACK);
         } else if (mob instanceof Silverfish s) {
@@ -78,6 +77,15 @@ public final class MeaMobs {
             return false;
         }
         return true;
+    }
+
+    /**
+     * M.E.A. changes BTW's Wither only. Nightmare Mode's two bosses are their own classes, so of M.E.A. they take just the
+     * longer shooting range.
+     */
+    static boolean ordinaryWither(net.minecraft.world.entity.boss.wither.WitherBoss wither) {
+        return !(wither instanceof io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither)
+                && !(wither instanceof io.github.neworangecatfish.btcf.underworld.mob.AwakenedWither);
     }
 
     /** One mob in 4 senses through walls (a creeper keeps it half the time); targeting ranges grow; the mob stops staring at players. */
@@ -108,8 +116,7 @@ public final class MeaMobs {
         if (mob instanceof Skeleton || mob instanceof Witch) {
             mob.targetSelector.addGoal(3, new HuntVillagers(mob));
         }
-        if (mob instanceof net.minecraft.world.entity.boss.wither.WitherBoss wb
-                && !(wb instanceof io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither)) {
+        if (mob instanceof net.minecraft.world.entity.boss.wither.WitherBoss wb && ordinaryWither(wb)) {
             wb.goalSelector.addGoal(1, new MeaGoals.WitherDash(wb));
         }
         if (mob instanceof Zombie z) {

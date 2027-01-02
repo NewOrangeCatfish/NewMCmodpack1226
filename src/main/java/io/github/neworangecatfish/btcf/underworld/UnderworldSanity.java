@@ -202,7 +202,9 @@ public final class UnderworldSanity {
     /** A kill gives some back: 100 for a boss, else 25 or 10, those up to 100 in any minute. */
     @SubscribeEvent
     public static void onKill(LivingDeathEvent event) {
+        // only a blow by hand counts, not arrows or anything else the player set off
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)
+                || !event.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)
                 || player.level().dimension() != UnderworldTravel.UNDERWORLD) {
             return;
         }

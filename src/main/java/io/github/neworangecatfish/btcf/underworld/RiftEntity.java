@@ -81,7 +81,17 @@ public class RiftEntity extends Entity {
             return false;
         }
         BlockPos here = blockPosition();
-        BlockPos at = first ? UnderworldTravel.surface(there, here.getX(), here.getZ()) : target;
+        BlockPos at = first ? null : target;
+        if (to == UnderworldTravel.UNDERWORLD && (at == null || !UnderworldTravel.inBlightlands(there, at.getX(), at.getZ()))) {
+            at = UnderworldTravel.blightlandsLanding(there, here.getX(), here.getZ());
+        } else if (at == null) {
+            at = UnderworldTravel.surface(there, here.getX(), here.getZ());
+        }
+        if (at == null) {
+            player.setPortalCooldown(COOLDOWN);
+            player.displayClientMessage(Component.translatable("entity.btcf.nm_rift.no_landing"), true);
+            return false;
+        }
         if (link == null) {
             link = UUID.randomUUID();
         }

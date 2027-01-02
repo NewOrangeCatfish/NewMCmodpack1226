@@ -55,7 +55,7 @@ public class PollenCloud extends Entity {
         float r = radius();
         for (LivingEntity living : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(r, r * 0.7F, r))) {
             // a flower creeper is not caught by the cloud it stands in
-            if (living instanceof FlowerCreeper && living.distanceToSqr(this) < 1.0) {
+            if (living instanceof io.github.neworangecatfish.btcf.mob.NightmareCreeper && living.distanceToSqr(this) < 1.0) {
                 continue;
             }
             if (!living.hasEffect(MobEffects.POISON)) {
