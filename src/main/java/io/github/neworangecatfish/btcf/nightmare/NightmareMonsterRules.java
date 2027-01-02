@@ -74,4 +74,53 @@ public final class NightmareMonsterRules {
             e.setResult(Event.Result.DENY);
         }
     }
+
+    private static final String DEFLECTED_AT = "btcf_nm_deflected";
+    private static final int DEFLECT_COOLDOWN = 40;
+
+    /**
+     * A monster with a weapon in hand knocks arrows back: one in 8 before the Nether, one in 2 after the dragon, then not again
+     * for 2 seconds. Endermen are immune to lightning.
+     */
+    @SubscribeEvent
+    public static void onArrowOrLightning(LivingAttackEvent e) {
+        if (e.getEntity().level().isClientSide() || !NightmareState.enabled()) {
+            return;
+        }
+        if (e.getEntity() instanceof net.minecraft.world.entity.monster.EnderMan && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.LIGHTNING_BOLT)) {
+            e.setCanceled(true);
+            return;
+        }
+        if (e.getEntity() instanceof Monster monster && e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.Arrow arrow
+                && tryDeflect(monster, arrow, monster.getRandom().nextInt(deflectBound(NightmareState.stage().progress())))) {
+            e.setCanceled(true);
+        }
+    }
+
+    public static int deflectBound(int progress) {
+        return Math.max(1, 8 - progress * 2);
+    }
+
+    /** Sends a new arrow back the way this one came, at two thirds of its speed, when the roll is 0. */
+    public static boolean tryDeflect(Monster monster, net.minecraft.world.entity.projectile.AbstractArrow arrow, int roll) {
+        long now = monster.level().getGameTime();
+        var data = monster.getPersistentData();
+        if (roll != 0 || arrow.isRemoved() || !HeldWeapons.isFast(monster.getMainHandItem())
+                || data.contains(DEFLECTED_AT) && now - data.getLong(DEFLECTED_AT) < DEFLECT_COOLDOWN) {
+            return false;
+        }
+        var back = EntityType.ARROW.create(monster.level());
+        if (back == null) {
+            return false;
+        }
+        var v = arrow.getDeltaMovement();
+        back.moveTo(arrow.getX(), arrow.getY(), arrow.getZ(), arrow.getYRot() + 180.0F, -arrow.getXRot());
+        back.setDeltaMovement(-v.x / 1.5, -v.y, -v.z / 1.5);
+        arrow.discard();
+        monster.level().addFreshEntity(back);
+        monster.playSound(net.minecraft.sounds.SoundEvents.ITEM_BREAK, 1.0F, 2.0F);
+        monster.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        data.putLong(DEFLECTED_AT, now);
+        return true;
+    }
 }

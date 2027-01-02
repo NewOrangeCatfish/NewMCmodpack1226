@@ -9,6 +9,7 @@ import io.github.neworangecatfish.btcf.endgame.soul.SoulStructures;
 import io.github.neworangecatfish.btcf.nightmare.BloodGear;
 import io.github.neworangecatfish.btcf.nightmare.NightmareItems;
 import io.github.neworangecatfish.btcf.nightmare.NightmareMobs;
+import io.github.neworangecatfish.btcf.nightmare.NightmareMonsterRules;
 import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import io.github.neworangecatfish.btcf.nightmare.WitherEvents;
 import io.github.neworangecatfish.btcf.player.PlayerRules;
@@ -354,6 +355,33 @@ public class NightmareCheckGameTests {
             h.assertTrue(clay.size() == 1 && clay.get(0).getItem().is(Items.CLAY_BALL), "a silverfish gives clay");
             squid.discard();
             fish.discard();
+        } finally {
+            off();
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmCheckDeflect")
+    public static void armedMonstersKnockArrowsBack(GameTestHelper h) {
+        try {
+            on(NightmareStage.HARDMODE, false);
+            ServerLevel level = h.getLevel();
+            net.minecraft.world.entity.monster.Zombie zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, POS);
+            zombie.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
+            var arrow = EntityType.ARROW.create(level);
+            arrow.setPos(zombie.getX() + 1, zombie.getEyeY(), zombie.getZ());
+            arrow.setDeltaMovement(-1.5, 0.0, 0.0);
+            level.addFreshEntity(arrow);
+            h.assertTrue(!NightmareMonsterRules.tryDeflect(zombie, arrow, 1), "a missed roll");
+            h.assertTrue(NightmareMonsterRules.tryDeflect(zombie, arrow, 0) && arrow.isRemoved(), "the sword knocks it back");
+            var back = level.getEntitiesOfClass(net.minecraft.world.entity.projectile.Arrow.class, new AABB(zombie.blockPosition()).inflate(4));
+            h.assertTrue(back.size() == 1 && back.get(0).getDeltaMovement().x > 0.9, "flying the other way");
+            h.assertTrue(!NightmareMonsterRules.tryDeflect(zombie, back.get(0), 0), "not again at once");
+            back.forEach(Entity::discard);
+            zombie.setTarget(h.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(2, 1, 2)));
+            h.assertTrue(!zombie.isPushedByFluid(net.minecraftforge.common.ForgeMod.WATER_TYPE.get()), "water does not push a hunting zombie");
+            zombie.getTarget().discard();
+            zombie.discard();
         } finally {
             off();
         }
