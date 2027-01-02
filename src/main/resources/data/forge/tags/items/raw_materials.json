@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:raw_materials/tin",
+    "#forge:raw_materials/deep_iron",
+    "#forge:raw_materials/manganese",
+    "#forge:raw_materials/mithril",
+    "#forge:raw_materials/ardite",
+    "#forge:raw_materials/adamantium"
+  ]
+}

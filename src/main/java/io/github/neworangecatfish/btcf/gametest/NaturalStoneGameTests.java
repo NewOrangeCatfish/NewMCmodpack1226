@@ -5,6 +5,7 @@ import io.github.neworangecatfish.btcf.automation.NaturalStone;
 import io.github.neworangecatfish.btcf.automation.RoughStoneBlock;
 import io.github.neworangecatfish.btcf.core.difficulty.DifficultyModes;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
+import io.github.neworangecatfish.btcf.ladder.LadderRules;
 import io.github.neworangecatfish.btcf.registry.BtcfBlocks;
 import io.github.neworangecatfish.btcf.registry.BtcfItems;
 import net.minecraft.core.BlockPos;
@@ -90,7 +91,8 @@ public class NaturalStoneGameTests {
 
             sweep(h);
             mine(h, p, iron);
-            rough(h, upper, 8, "an iron pick chips rough stone");
+            // with the pickaxe ladder on, the second hit does all the chipping that is left
+            rough(h, upper, LadderRules.active() ? 15 : 8, "an iron pick chips rough stone");
             got(h, "stone_brick_piece", 1, "chipping at an odd step");
 
             sweep(h);

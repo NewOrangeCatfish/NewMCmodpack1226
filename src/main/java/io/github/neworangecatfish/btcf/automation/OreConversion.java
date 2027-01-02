@@ -3,7 +3,9 @@ package io.github.neworangecatfish.btcf.automation;
 import io.github.neworangecatfish.btcf.difficulty.DifficultyData;
 import io.github.neworangecatfish.btcf.item.ChiselItem;
 import io.github.neworangecatfish.btcf.item.ToolKinds;
+import io.github.neworangecatfish.btcf.ladder.LadderRules;
 import io.github.neworangecatfish.btcf.registry.BtcfItems;
+import io.github.neworangecatfish.btcf.tinkers.TinkersCompat;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -74,7 +76,9 @@ public final class OreConversion {
         if (ore == null) return;
         ItemStack tool = player.getMainHandItem();
         int lvl = toolLevel(tool);
-        if (lvl < requiredLevel(ore) || EnchantmentHelper.getTagEnchantmentLevel(Enchantments.SILK_TOUCH, tool) > 0) return;
+        // with the pickaxe ladder on, the tool's rung decides, not BTW's 0 to 3
+        boolean able = LadderRules.active() ? lvl >= 0 && LadderRules.canTake(tool, e.getState()) : lvl >= requiredLevel(ore);
+        if (!able || EnchantmentHelper.getTagEnchantmentLevel(Enchantments.SILK_TOUCH, tool) > 0) return;
         e.setCanceled(true);
         BlockPos pos = e.getPos();
         List<ItemStack> drops = tool.getItem() instanceof ChiselItem && dropsPiles(level)
@@ -84,6 +88,7 @@ public final class OreConversion {
         eject(level, pos, player, drops);
         level.playSound(null, pos, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.4F, 1.6F + level.random.nextFloat() * 0.3F);
         tool.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(net.minecraft.world.InteractionHand.MAIN_HAND));
+        TinkersCompat.afterCancelledBreak(level, player, tool, e.getState(), pos);
     }
 
     private static boolean dropsPiles(ServerLevel level) {

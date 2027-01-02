@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "btcf:netherite",
+  "result": {
+    "amount": 90,
+    "tag": "forge:molten_netherite"
+  },
+  "temperature": 1000
+}

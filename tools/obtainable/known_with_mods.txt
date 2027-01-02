@@ -9,6 +9,7 @@ nightmare btcf:blight_level_2
 nightmare btcf:blight_level_3
 nightmare btcf:blight_roots_level_2
 nightmare btcf:blight_roots_level_3
+nightmare btcf:bronze_ingot
 nightmare btcf:brown_mushroom_cap
 nightmare btcf:chopping_block_dirty
 nightmare btcf:diamond_pile
@@ -80,6 +81,7 @@ nightmare btcf:solid_snow_slab
 nightmare btcf:sparse_mycelium
 nightmare btcf:stake_string
 nightmare btcf:sugar_cane
+nightmare btcf:tin_ingot
 nightmare btcf:unfired_mould
 nightmare btcf:unfired_pottery
 nightmare btcf:urn_block
@@ -687,6 +689,7 @@ plain btcf:blight_level_2
 plain btcf:blight_level_3
 plain btcf:blight_roots_level_2
 plain btcf:blight_roots_level_3
+plain btcf:bronze_ingot
 plain btcf:brown_mushroom_cap
 plain btcf:chopping_block_dirty
 plain btcf:falling_netherrack
@@ -733,6 +736,7 @@ plain btcf:solid_snow_slab
 plain btcf:sparse_mycelium
 plain btcf:stake_string
 plain btcf:sugar_cane
+plain btcf:tin_ingot
 plain btcf:unfired_mould
 plain btcf:unfired_pottery
 plain btcf:urn_block
