@@ -1,0 +1,10 @@
+{
+  "stats": {
+    "tconstruct:head": {
+      "durability": 125,
+      "mining_speed": 4.0,
+      "melee_attack": 0.75,
+      "mining_tier": "btcf:ladder_copper"
+    }
+  }
+}

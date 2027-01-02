@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "btcf:deep_iron",
+  "result": {
+    "amount": 90,
+    "tag": "forge:molten_deep_iron"
+  },
+  "temperature": 800
+}

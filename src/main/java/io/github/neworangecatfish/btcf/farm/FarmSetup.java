@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.farm;
 
 import io.github.neworangecatfish.btcf.item.ToolKinds;
+import io.github.neworangecatfish.btcf.ladder.LadderRules;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.LevelAccessor;
@@ -86,7 +87,10 @@ public final class FarmSetup {
             }
         } else if (state.is(looseDirt)) {
             BlockState farmland = BtcfBlocks.get("farmland").defaultBlockState();
-            if (ToolKinds.level(event.getHeldItemStack()) >= 2 && wetNeighbour(level, pos)) {
+            // with the pickaxe ladder a bronze hoe counts as an iron one (owner)
+            boolean good = ToolKinds.level(event.getHeldItemStack()) >= 2
+                    || LadderRules.active() && LadderRules.bronzeOrBetter(event.getHeldItemStack());
+            if (good && wetNeighbour(level, pos)) {
                 farmland = farmland.setValue(BtcfFarmlandBlock.HYDRATED, true);
             }
             event.setFinalState(farmland);
