@@ -377,6 +377,11 @@ def loot_table(spec, n, drop_item, k):
         else:
             pools += pools_for(spec["bad_break"], surv)
         return {"type": "minecraft:block", "pools": pools}
+    if n in GD.SILK_KEEPS:
+        silk = {"condition": "minecraft:match_tool", "predicate": {"enchantments": [
+            {"enchantment": "minecraft:silk_touch", "levels": {"min": 1}}]}}
+        own = {"type": "minecraft:alternatives", "children": [
+            {"type": "minecraft:item", "name": "btcf:" + n, "conditions": [silk]}, own]}
     return {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "entries": [own], "conditions": surv}]}
 
 

@@ -152,6 +152,9 @@ DROP_ITEM_OVERRIDE = {"farmland": "loose_dirt", "fertilized_farmland": "loose_di
                       "sparse_mycelium": "minecraft:dirt",
                       "deep_strata_cobblestone": "loose_deep_strata_cobblestone"}  # BTW CobblestoneBlock drops the loose block of its strata  # BTW sparse mycelium drops plain dirt
 
+# vanilla silk touch (BTW canSilkHarvest): these keep themselves under silk touch although their drop is something else
+SILK_KEEPS = {"deep_strata_cobblestone", "sparse_mycelium"}
+
 # saplings (BTW SaplingBlock): 8 growth stages shown with 4 textures, always drop themselves (also when young)
 _SAPLING_STAGE_TEX = [0, 0, 0, 1, 1, 2, 2, 3]
 for _t in ("oak", "spruce", "birch", "jungle"):
