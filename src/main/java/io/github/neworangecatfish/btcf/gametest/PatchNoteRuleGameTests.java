@@ -6,6 +6,7 @@ import io.github.neworangecatfish.btcf.core.nightmare.NightmareStage;
 import io.github.neworangecatfish.btcf.endgame.beacon.BeaconKind;
 import io.github.neworangecatfish.btcf.endgame.beacon.BeaconLocations;
 import io.github.neworangecatfish.btcf.mob.AnimalEvents;
+import io.github.neworangecatfish.btcf.mob.ai.GrazeGoal;
 import io.github.neworangecatfish.btcf.mob.ai.Grazing;
 import io.github.neworangecatfish.btcf.mob.AnimalSpecies;
 import io.github.neworangecatfish.btcf.endgame.beacon.BeaconEffects;
@@ -30,6 +31,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.MushroomCow;
 import net.minecraft.world.entity.monster.Zombie;
@@ -322,24 +324,31 @@ public class PatchNoteRuleGameTests {
         h.succeed();
     }
 
-    /** A calf that cannot reach its mother must still stop to eat (BTW 1.0.0). */
-    @GameTest(template = ARENA, batch = OLD, timeoutTicks = 100)
+    /**
+     * A calf that cannot reach its mother must still stop to eat (BTW 1.0.0). The mother appears only once the calf has
+     * started eating, so the calf cannot walk off its grass before it is hungry.
+     */
+    @GameTest(template = ARENA, batch = OLD, timeoutTicks = 200)
     public static void hungryCalfEatsBeforeFollowingItsMother(GameTestHelper h) {
         for (int x = 0; x <= 8; x++) {
             for (int z = 0; z <= 2; z++) h.setBlock(new BlockPos(x, 1, z), x == 0 ? Blocks.GRASS_BLOCK : Blocks.STONE);
         }
-        Cow mother = h.spawnWithNoFreeWill(EntityType.COW, new BlockPos(8, 2, 1));
-        mother.setNoAi(true);
         Cow calf = h.spawn(EntityType.COW, new BlockPos(0, 2, 1));
         calf.setBaby(true);
+        calf.goalSelector.removeAllGoals(g -> g instanceof RandomStrollGoal);
         double startX = calf.getX();
-        // a new animal draws its starting hunger on its first tick, so make it hungry after that
-        h.runAfterDelay(2, () -> AnimalEvents.cap(calf).ifPresent(x -> x.hunger.load(0, 6000, 24000)));
-        h.runAfterDelay(45, () -> {
-            h.assertBlock(new BlockPos(0, 1, 1), b -> b == Blocks.DIRT, () -> "the calf ate the grass");
-            h.assertTrue(Math.abs(calf.getX() - startX) < 1.0, "the calf stayed to eat, moved " + Math.abs(calf.getX() - startX));
-            h.succeed();
-        });
+        h.startSequence()
+                .thenWaitUntil(() -> {
+                    // a new animal draws its starting hunger on its first tick, so keep it hungry until it starts to eat
+                    AnimalEvents.cap(calf).filter(x -> x.hunger.countdown() > 6000).ifPresent(x -> x.hunger.load(0, 6000, 24000));
+                    h.assertTrue(calf.goalSelector.getRunningGoals().anyMatch(g -> g.getGoal() instanceof GrazeGoal), "the calf starts to eat");
+                })
+                .thenExecute(() -> h.spawnWithNoFreeWill(EntityType.COW, new BlockPos(8, 2, 1)).setNoAi(true))
+                .thenExecuteAfter(30, () -> {
+                    h.assertBlock(new BlockPos(0, 1, 1), b -> b == Blocks.DIRT, () -> "the calf ate the grass");
+                    h.assertTrue(Math.abs(calf.getX() - startX) < 1.0, "the calf stayed to eat, moved " + Math.abs(calf.getX() - startX));
+                })
+                .thenSucceed();
     }
 
     @GameTest(template = ARENA, batch = OLD)
