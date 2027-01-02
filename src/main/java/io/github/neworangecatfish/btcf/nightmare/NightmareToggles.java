@@ -138,12 +138,46 @@ public final class NightmareToggles {
         }
         EntityType<?> type = e.getEntity().getType();
         boolean witch = type == EntityType.WITCH;
+        var level = e.getLevel().getLevel();
+        BlockPos pos = BlockPos.containing(e.getX(), e.getY(), e.getZ());
         if (magicMonsters()) {
-            if (ToggleRules.magicDenies(type.getCategory() == MobCategory.MONSTER, witch)) {
+            if (ToggleRules.magicDenies(type.getCategory() == MobCategory.MONSTER, witch) && magicLand(e.getLevel(), level, pos)) {
                 e.setResult(Event.Result.DENY);
             }
-        } else if (witch && e.getLevel().getLevel().dimension() != Level.OVERWORLD) {
+        } else if (witch && (level.dimension() != Level.OVERWORLD
+                // Nightmare Mode: without Magic Monsters a witch only spawns near the surface or above it
+                || NightmareState.enabled() && e.getY() < level.getSeaLevel() - 5)) {
             e.setResult(Event.Result.DENY);
+        }
+    }
+
+    /** Magic Monsters replaces the monsters of the overworld's land; oceans, rivers, mushroom fields, Nether and End keep theirs. */
+    private static boolean magicLand(net.minecraft.world.level.LevelAccessor access, net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        if (level.dimension() != Level.OVERWORLD) {
+            return false;
+        }
+        var biome = access.getBiome(pos);
+        return !biome.is(net.minecraft.tags.BiomeTags.IS_OCEAN) && !biome.is(net.minecraft.tags.BiomeTags.IS_RIVER)
+                && !biome.is(net.minecraft.world.level.biome.Biomes.MUSHROOM_FIELDS);
+    }
+
+    /**
+     * Magic Monsters: on the overworld's land the witch is the only monster on the spawn list, and its rivers and oceans have
+     * no squid.
+     */
+    @SubscribeEvent
+    public static void potentialSpawns(net.minecraftforge.event.level.LevelEvent.PotentialSpawns e) {
+        if (!magicMonsters() || !(e.getLevel() instanceof net.minecraft.server.level.ServerLevel level)
+                || level.dimension() != Level.OVERWORLD) {
+            return;
+        }
+        boolean land = magicLand(level, level, e.getPos());
+        var list = List.copyOf(e.getSpawnerDataList());
+        if (e.getMobCategory() == MobCategory.MONSTER && land) {
+            list.forEach(e::removeSpawnerData);
+            e.addSpawnerData(new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(EntityType.WITCH, 3, 1, 2));
+        } else if (e.getMobCategory() == MobCategory.WATER_CREATURE && !land) {
+            list.stream().filter(d -> d.type == EntityType.SQUID).forEach(e::removeSpawnerData);
         }
     }
 
@@ -151,7 +185,18 @@ public final class NightmareToggles {
 
     public static boolean isSkybaseBlock(BlockState state) {
         return state.is(BlockTags.LOGS) || state.is(BlockTags.PLANKS) || state.is(BlockTags.WOODEN_SLABS)
-                || state.is(BlockTags.WOODEN_STAIRS) || state.is(BlockTags.WOODEN_TRAPDOORS);
+                || state.is(BlockTags.WOODEN_STAIRS) || state.is(BlockTags.WOODEN_TRAPDOORS) || state.is(BlockTags.WOODEN_FENCES)
+                || state.is(BlockTags.FENCE_GATES) || isWoodPiece(state);
+    }
+
+    /** BTW's wooden sidings, mouldings and corners. */
+    private static boolean isWoodPiece(BlockState state) {
+        if (!state.is(BlockTags.MINEABLE_WITH_AXE)) {
+            return false;
+        }
+        var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        return id != null && BtcfInfo.MOD_ID.equals(id.getNamespace())
+                && (id.getPath().contains("siding") || id.getPath().contains("moulding") || id.getPath().contains("corner"));
     }
 
     @SubscribeEvent

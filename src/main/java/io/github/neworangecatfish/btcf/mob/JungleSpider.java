@@ -58,8 +58,25 @@ public class JungleSpider extends Spider {
             };
             living.addEffect(new MobEffectInstance(MobEffects.POISON, poisonSeconds * 20, 0), this);
             living.addEffect(new MobEffectInstance(MobEffects.HUNGER, Math.round(30 * 20 * MobRules.jungleSpiderFoodPoisoningMultiplier()), 0), this);
+            nightmareBite(living);
         }
         return true;
+    }
+
+    /**
+     * Nightmare Mode (1.1.6 by elmi2305, MIT; new code): a bitten player is blinded for 3 seconds, and from hardmode on also
+     * slowed and poisoned for 5.
+     */
+    private void nightmareBite(LivingEntity target) {
+        if (!(target instanceof net.minecraft.world.entity.player.Player)
+                || !io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()) {
+            return;
+        }
+        if (io.github.neworangecatfish.btcf.nightmare.NightmareState.stage().progress() >= 1) {
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1), this);
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1), this);
+        }
+        target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0), this);
     }
 
     @Nullable

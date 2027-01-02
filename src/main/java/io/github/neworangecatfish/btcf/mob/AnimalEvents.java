@@ -120,7 +120,9 @@ public final class AnimalEvents {
                 CowMilk.init(cow);
             }
         }
-        AnimalHunger.Event ev = h.tick(animal.isBaby());
+        // Nightmare Mode: an eclipsed animal does not get hungry
+        AnimalHunger.Event ev = io.github.neworangecatfish.btcf.nightmare.EclipseBeasts.eclipsed(animal)
+                ? AnimalHunger.Event.NONE : h.tick(animal.isBaby());
         if (MobRules.animalsStarveToDeath()) {
             if (ev == AnimalHunger.Event.STARVE_DAMAGE_ADULT) {
                 animal.hurt(animal.damageSources().starve(), AnimalHunger.ADULT_STARVE_DAMAGE);
