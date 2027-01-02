@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "btcf:ladder_manganese",
+    "btcf:ladder_deep_iron",
+    "btcf:ladder_mithril",
+    "btcf:ladder_tin_small",
+    "btcf:ladder_tin_large"
+  ],
+  "step": "underground_ores"
+}

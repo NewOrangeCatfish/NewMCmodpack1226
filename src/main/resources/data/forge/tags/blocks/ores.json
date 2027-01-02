@@ -8,6 +8,12 @@
     "#forge:ores/redstone",
     "#forge:ores/lapis",
     "#forge:ores/diamond",
-    "#forge:ores/emerald"
-  ]
+    "#forge:ores/emerald",
+    "#forge:ores/adamantium",
+    "#forge:ores/ardite",
+    "#forge:ores/deep_iron",
+    "#forge:ores/manganese",
+    "#forge:ores/mithril",
+    "#forge:ores/tin"
+]
 }

@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "forge:raw_materials/mithril"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "forge:molten_mithril"
+  },
+  "temperature": 1000,
+  "time": 90
+}

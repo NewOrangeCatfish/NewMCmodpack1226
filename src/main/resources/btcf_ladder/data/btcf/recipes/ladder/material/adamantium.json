@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "tag": "forge:ingots/adamantium"
+  },
+  "material": "btcf:adamantium",
+  "needed": 1,
+  "value": 1
+}

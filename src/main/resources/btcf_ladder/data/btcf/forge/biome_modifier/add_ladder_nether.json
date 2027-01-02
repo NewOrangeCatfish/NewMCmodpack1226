@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": [
+    "btcf:ladder_ardite",
+    "btcf:ladder_adamantium",
+    "btcf:ladder_debris"
+  ],
+  "step": "underground_ores"
+}
