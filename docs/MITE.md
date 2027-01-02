@@ -26,15 +26,15 @@ In the overworld, every "dark" and "below y" spawn also needs a roof: none of th
 | Vampire Bat | 6 / 2 | below y 50 | heals by what it bites off; one bite from livestock, then leaves animals alone for 5 minutes |
 | Giant Vampire Bat | 18 / 4 | below y 20 | same, bigger |
 | Nightwing | 10 / 3 | below y 0 | same, bite gives Darkness |
-| Fire Elemental | 30 / 5 | in lava: Nether, or below y 0 | only enchanted weapons, magic and water hurt it (rain, water bucket) |
+| Fire Elemental | 30 / 5 | in lava: Nether, or below y 0 | only the weapons below, magic and water hurt it (rain, water bucket) |
 | Earth Elemental | 30 / 6 | below y 20 on rock; Nether | only a tool that mines its rock hurts it (clay: shovel or axe), also explosions and iron golems; digs through rock (no block drops, never obsidian) and wooden doors (the door drops) |
 | Bone Lord | 40 / 5 | below y 30, rare, one per 64 blocks | calls up to 8 skeletons in its life; skeletons near it are faster, stronger and heal |
 | Jelly | slime +1 | below y 40 | acid wears leather and wool |
 | Blob | slime +2 | below y 10 | as Jelly, 1 touch in 3 paralyses |
-| Ooze | slime +2 | below y 0 | strong acid, climbs walls; only lava and enchanted weapons hurt it |
-| Pudding | slime +3 | below y -20 | strong acid; only fire, lava and enchanted weapons hurt it |
+| Ooze | slime +2 | below y 0 | strong acid, climbs walls; only lava and the weapons below hurt it |
+| Pudding | slime +3 | below y -20 | strong acid; only fire, lava and the weapons below hurt it |
 
-**Weapons rule** (MITE asks for silver or enchantment; we have no silver): an enchanted weapon, a soulforged steel tool, Battle Axe and Mattock included (tag `btcf:harms_the_unliving`), or a Tinkers' tool with Smite. Fire and magic work too, and the player is told when a blow passes through.
+**Weapons rule** (MITE asks for silver or enchantment): an enchanted weapon; a soulforged steel tool, Battle Axe and Mattock included (tag `btcf:harms_the_unliving`); **silver** (owner, 2027-01-02); or a Tinkers' tool with Smite. Fire, water and lava work as the table says, and the player is told when a blow passes through. Silver is Ice and Fire's, so it exists only with that mod installed: its ore in the overworld (y -16 to 112), smelted, then cast into any part of a Tinkers' tool (Tinkers gives silver Smite of its own), long before enchanting. Ice and Fire's own silver tools count too (tag `btcf:silver_weapons`), though the pack has no recipe for them. Silver is no step of the pickaxe ladder. Silver ingots and silver tools say what they hurt in their tooltip, and so does the guide book.
 
 **Acid** wears armour on a touch (4 points) and the weapon on a blow against Ooze or Pudding (2 points). It never destroys an item and never touches blocks. A creative player's weapon does not wear. Proof against it: gold, diamond, netherite, stone tools, soulforged steel (tag `btcf:acid_proof`).
 
