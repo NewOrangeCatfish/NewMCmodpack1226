@@ -6,6 +6,7 @@ import io.github.neworangecatfish.btcf.automation.OreConversion;
 import io.github.neworangecatfish.btcf.item.ToolKinds;
 import io.github.neworangecatfish.btcf.mite.Unliving;
 import io.github.neworangecatfish.btcf.tinkers.TinkersChecks;
+import java.util.List;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.critereon.SerializationContext;
 import net.minecraft.gametest.framework.GameTest;
@@ -140,6 +141,70 @@ public class RealTinkersGameTests {
         wight.discard();
         ooze.discard();
         rock.discard();
+        h.succeed();
+    }
+
+    /**
+     * Silver is the weapon between nothing and enchantment. With Ice and Fire's ingots in the game, a Tinkers' tool with a
+     * silver part and Ice and Fire's own silver tools hurt every mob that a plain weapon passes through.
+     */
+    @GameTest(batch = "realtinkers_silver", template = "empty")
+    public static void silverHurtsTheMiteSpirits(GameTestHelper h) {
+        if (skip(h)) {
+            return;
+        }
+        if (!ModList.get().isLoaded("iceandfire")) {
+            h.succeed();
+            return;
+        }
+        h.assertTrue(Unliving.silverExists(), "no silver ingots");
+        var level = h.getLevel();
+        var recipes = level.getRecipeManager();
+        for (String id : new String[] {"iceandfire:silver_ingot_from_smelting_raw_silver", "tconstruct:tools/materials/casting/silver",
+                "tconstruct:tools/materials/silver/ingot"}) {
+            h.assertTrue(recipes.byKey(new net.minecraft.resources.ResourceLocation(id)).isPresent(), "no recipe " + id);
+        }
+        List<ItemStack> silver = new java.util.ArrayList<>();
+        for (String tool : new String[] {"tconstruct:sword", "tconstruct:pickaxe", "tconstruct:hand_axe", "tconstruct:dagger"}) {
+            silver.add(TinkersChecks.tool(tool, "tconstruct:silver"));
+        }
+        for (String tool : new String[] {"sword", "axe", "pickaxe", "shovel", "hoe"}) {
+            var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                    new net.minecraft.resources.ResourceLocation("iceandfire:silver_" + tool));
+            silver.add(new ItemStack(item));
+        }
+        net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos(2, 2, 2);
+        var player = h.makeMockPlayer();
+        var spirits = List.of(io.github.neworangecatfish.btcf.mite.MiteMobs.WIGHT.get(),
+                io.github.neworangecatfish.btcf.mite.MiteMobs.SHADOW.get(),
+                io.github.neworangecatfish.btcf.mite.MiteMobs.FIRE_ELEMENTAL.get(),
+                io.github.neworangecatfish.btcf.mite.MiteMobs.OOZE.get(), io.github.neworangecatfish.btcf.mite.MiteMobs.PUDDING.get());
+        List<String> wrong = new java.util.ArrayList<>();
+        for (var type : spirits) {
+            var mob = h.spawnWithNoFreeWill(type, at);
+            for (ItemStack weapon : silver) {
+                player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, weapon.copy());
+                mob.setHealth(mob.getMaxHealth());
+                mob.invulnerableTime = 0;
+                if (!mob.hurt(level.damageSources().playerAttack(player), 2.0F)) {
+                    wrong.add(weapon.getItem() + " passes through " + type.toShortString());
+                }
+            }
+            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+                    TinkersChecks.tool("tconstruct:sword", "tconstruct:iron"));
+            mob.setHealth(mob.getMaxHealth());
+            mob.invulnerableTime = 0;
+            if (mob.hurt(level.damageSources().playerAttack(player), 2.0F)) {
+                wrong.add("an iron sword hurts " + type.toShortString());
+            }
+            mob.discard();
+        }
+        h.assertTrue(wrong.isEmpty(), wrong.toString());
+        // an arrow counts by the bow in the shooter's hands
+        ItemStack bow = TinkersChecks.tool("tconstruct:longbow", "tconstruct:silver");
+        h.assertTrue(Unliving.isBane(bow), "a silver bow: " + bow.getTag());
+        h.assertTrue(!Unliving.isSilver(TinkersChecks.tool("tconstruct:sword", "tconstruct:iron")), "iron is not silver");
+        com.mojang.logging.LogUtils.getLogger().info("MITE silver checked with {} weapons", silver.size());
         h.succeed();
     }
 }
