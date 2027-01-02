@@ -146,7 +146,7 @@ public final class EndgameRegistry {
     private static void commonSetup(net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) {
         e.enqueueWork(io.github.neworangecatfish.btcf.endgame.net.EndgameNetwork::register);
         // Dying with a working respawn beacon turns mystery meat into rotten flesh (BTW; hook from the food/death work).
-        io.github.neworangecatfish.btcf.death.PlayerDeathDrops.boundBeacon = BeaconEvents::hasWorkingBeacon;
+        io.github.neworangecatfish.btcf.death.PlayerDeathDrops.boundBeacon = BeaconEvents::boundToBeacon;
         e.enqueueWork(() -> net.minecraft.world.level.block.DispenserBlock.registerBehavior(dynamite(),
                 new net.minecraft.core.dispenser.DefaultDispenseItemBehavior() {
                     @Override

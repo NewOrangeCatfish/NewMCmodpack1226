@@ -185,4 +185,11 @@ public class BtcfFarmlandBlock extends Block {
     public static int hydrationRange(LevelReader level, BlockPos pos) {
         return level.getBiome(pos).value().hasPrecipitation() ? 4 : 2;
     }
+
+    // an item at rest moves every few ticks, which is when this is called for it
+    @Override
+    public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
+        Fertilizer.tossed(level, pos, entity);
+        super.stepOn(level, pos, state, entity);
+    }
 }

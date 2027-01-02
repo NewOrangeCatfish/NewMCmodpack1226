@@ -40,5 +40,6 @@ public final class MobRules {
         burningAnimalsDropCookedMeat = mode.getBool("ShouldBurningAnimalsDropCookedMeat");
         jungleSpidersNeutral = mode.getBool("AreJungleSpidersNeutral");
         jungleSpiderPoisonMultiplier = (float) mode.getDouble("JungleSpiderFoodPoisoningDurationMultiplier");
+        io.github.neworangecatfish.btcf.difficulty.ModeRules.apply(mode);
     }
 }
