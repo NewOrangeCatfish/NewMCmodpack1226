@@ -339,14 +339,10 @@ public class NightmareProofGameTests {
 
     /** nm087: with Bloodmare on, the world clock check makes an ordinary hardmode night a Blood Moon. */
     @GameTest(template = "empty", batch = "nmpBloodmare")
-    public static void bloodmareMakesAnOrdinaryNightABloodMoon(GameTestHelper h) throws Exception {
+    public static void bloodmareMakesAnOrdinaryNightABloodMoon(GameTestHelper h) {
         MinecraftServer server = h.getLevel().getServer();
         ServerLevel overworld = server.overworld();
         var data = server.getWorldData().overworldData();
-        var field = BtcfConfig.class.getDeclaredField("NIGHTMARE_BLOODMARE");
-        field.setAccessible(true);
-        var bloodmare = (net.minecraftforge.common.ForgeConfigSpec.BooleanValue) field.get(null);
-        boolean was = bloodmare.get();
         boolean rain = data.isRaining();
         long day = overworld.getDayTime();
         Runnable restore = PathPlayers.keepWorldProgress(h);
@@ -357,14 +353,14 @@ public class NightmareProofGameTests {
             WorldProgressData.get(server).endReached = false;
             WorldProgressData.get(server).dragonDefeated = false;
             overworld.setDayTime(2 * 24000L + 18000L); // no full moon
-            bloodmare.set(false);
+            BtcfConfig.forceBloodmare(false);
             NightmareState.refresh(server);
             h.assertTrue(!NightmareState.bloodMoon(), "an ordinary night");
-            bloodmare.set(true);
+            BtcfConfig.forceBloodmare(true);
             NightmareState.refresh(server);
             h.assertTrue(NightmareState.bloodMoon(), "Bloodmare makes it a Blood Moon");
         } finally {
-            bloodmare.set(was);
+            BtcfConfig.forceBloodmare(null);
             overworld.setDayTime(day);
             overworld.setWeatherParameters(rain ? 0 : 6000, rain ? 6000 : 0, rain, false);
             off();
