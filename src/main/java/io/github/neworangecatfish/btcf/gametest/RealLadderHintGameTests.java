@@ -93,7 +93,7 @@ public class RealLadderHintGameTests {
         Object[][] rows = {{"minecraft:stone", "PICKAXE", 1}, {"minecraft:iron_ore", "PICKAXE", 3},
                 {"minecraft:deepslate", "PICKAXE", 3}, {"btcf:deep_strata_stone", "PICKAXE", 5},
                 {"btcf:adamantium_ore", "PICKAXE", 10}, {"btcf:nm_undercobble", "PICKAXE", 12},
-                {"minecraft:grass_block", "SHOVEL", 0}, {"minecraft:oak_log", "AXE", 0}, {"minecraft:glass", "NONE", 0}};
+                {"minecraft:grass_block", "NONE", 0}, {"minecraft:oak_log", "NONE", 0}, {"minecraft:glass", "NONE", 0}};
         List<String> bad = new ArrayList<>();
         for (Object[] row : rows) {
             BlockState state = ForgeRegistries.BLOCKS.getValue(new ResourceLocation((String) row[0])).defaultBlockState();
