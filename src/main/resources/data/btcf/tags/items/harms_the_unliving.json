@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "btcf:steel_sword",
+    "btcf:steel_axe",
+    "btcf:steel_pickaxe",
+    "btcf:steel_shovel",
+    "btcf:steel_hoe"
+  ]
+}
