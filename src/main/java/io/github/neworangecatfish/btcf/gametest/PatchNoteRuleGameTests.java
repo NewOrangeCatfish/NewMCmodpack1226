@@ -204,9 +204,10 @@ public class PatchNoteRuleGameTests {
 
     // ------------------------------------------------------------------ NM 1.1.2: no scrolls from bats and creepers
 
-    private static int scrolls(Mob mob) {
+    /** How many scrolls the mob drops in {@code deaths} deaths, stopping at the first. */
+    private static int scrolls(Mob mob, int deaths) {
         int n = 0;
-        for (int i = 0; i < 6000; i++) {
+        for (int i = 0; i < deaths && n == 0; i++) {
             LivingDropsEvent event = new LivingDropsEvent(mob, mob.damageSources().generic(), new ArrayList<>(), 0, true);
             AnimalEvents.drops(event);
             for (ItemEntity it : event.getDrops()) {
@@ -220,10 +221,10 @@ public class PatchNoteRuleGameTests {
     public static void batsAndCreepersDropNoScrollInNightmare(GameTestHelper h) {
         Mob bat = h.spawnWithNoFreeWill(EntityType.BAT, P);
         Mob creeper = h.spawnWithNoFreeWill(EntityType.CREEPER, P);
-        h.assertTrue(scrolls(bat) > 0 && scrolls(creeper) > 0, "without Nightmare both drop a scroll now and then");
+        h.assertTrue(scrolls(bat, 40000) > 0 && scrolls(creeper, 40000) > 0, "without Nightmare both drop a scroll now and then");
         nightmare(NightmareStage.PRE_HARDMODE, false, () -> {
-            h.assertTrue(scrolls(bat) == 0, "no bat scroll in Nightmare");
-            h.assertTrue(scrolls(creeper) == 0, "no creeper scroll in Nightmare");
+            h.assertTrue(scrolls(bat, 6000) == 0, "no bat scroll in Nightmare");
+            h.assertTrue(scrolls(creeper, 6000) == 0, "no creeper scroll in Nightmare");
         });
         bat.discard();
         creeper.discard();
