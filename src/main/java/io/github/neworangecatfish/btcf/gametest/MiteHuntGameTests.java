@@ -79,7 +79,9 @@ public class MiteHuntGameTests {
     private static String naturalRefusal(GameTestHelper h, EntityType<? extends Mob> type, BlockPos abs) {
         ServerLevel level = h.getLevel();
         if (!SpawnPlacements.checkSpawnRules(type, level, MobSpawnType.NATURAL, abs, level.getRandom())) {
-            return "placement rule";
+            return "placement rule (difficulty " + level.getDifficulty() + ", mite " + io.github.neworangecatfish.btcf.config.BtcfConfig.miteEnabled()
+                    + ", biome " + level.getBiome(abs).unwrapKey().map(k -> k.location().getPath()).orElse("?") + ", fluid "
+                    + level.getFluidState(abs).getType() + ", y " + abs.getY() + ", day time " + level.getDayTime() + ")";
         }
         Mob mob = type.create(level);
         mob.moveTo(abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5, 0.0F, 0.0F);
@@ -173,7 +175,9 @@ public class MiteHuntGameTests {
         // noticing livestock is a slow random roll that can outlast the test; what is tested is what happens after the bite
         bat.setTarget(cow);
         float[] afterFirst = {-1.0F};
-        h.startSequence().thenWaitUntil(() -> h.assertTrue(cow.getHealth() < cow.getMaxHealth(), "not bitten yet"))
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(cow.getHealth() < cow.getMaxHealth(), "not bitten yet (difficulty "
+                        + h.getLevel().getDifficulty() + ", bat gone " + bat.isRemoved() + " at " + bat.position() + " after " + bat.getTarget()
+                        + ", cow gone " + cow.isRemoved() + ", players " + h.getLevel().players().stream().map(p -> p.position()).toList() + ")"))
                 .thenExecute(() -> afterFirst[0] = cow.getHealth())
                 .thenIdle(700)
                 .thenExecute(() -> {

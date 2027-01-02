@@ -33,8 +33,9 @@ public final class HardcoreSpawnMath {
         return largeBiomes && largeBiomesConfig ? r * LARGE_BIOMES_MULTIPLIER : r;
     }
 
-    public static double innerRadius(double progress, boolean largeBiomes, boolean largeBiomesConfig) {
-        double r = EXCLUSION_RADIUS * progress;
+    /** The ring's inner edge stays where it is: only the outer one moves out as the world progresses (BTW). */
+    public static double innerRadius(boolean largeBiomes, boolean largeBiomesConfig) {
+        double r = EXCLUSION_RADIUS;
         return largeBiomes && largeBiomesConfig ? r * LARGE_BIOMES_MULTIPLIER : r;
     }
 
