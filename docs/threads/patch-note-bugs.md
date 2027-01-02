@@ -65,3 +65,15 @@ Checks: `tools/run_gametests.sh` 1389 tests passed (ran), four `--check` tools p
 
 MITE: entries were read, none was found to apply to our MITE mobs (inferred, not tested in game).
 
+
+## Third pass: the 1.x and 2.x entries
+
+The "Fixed" lines of the BTW 1.x and 2.x notes that touch gameplay were gone through against our code (read). Three gaps were fixed, each with a GameTest (batch `patchNoteOldRules`):
+
+1. Animals could not eat our grass slab, mycelium slab, loose sparse grass (block and slab) or sparse mycelium. The slabs are eaten like the full blocks, the sparse soils only by a starving animal. A cow that eats mycelium in any of these forms becomes a mooshroom (inferred: the full block already did this).
+2. BTW 1.0.0: a hungry baby animal walked after its mother instead of eating, and could starve if it could not reach her. Vanilla's follow goal now waits while a graze goal runs (`EatFirstGoal`). The test fails without it.
+3. BTW 2.0.0: Endermen and silverfish from the ender antenna beacon ignored the spawning rules. They no longer appear on bedrock, wood, wool or wicker.
+
+Checks (ran): 1446 GameTests, the four `--check` tools. Not run: `REAL_MODS=all`, a real client.
+
+Not ported, so the old fix does not apply yet: saplings in planters and vases (BTW 1.2.1), combining different slab kinds (BTW 1.3.0).
