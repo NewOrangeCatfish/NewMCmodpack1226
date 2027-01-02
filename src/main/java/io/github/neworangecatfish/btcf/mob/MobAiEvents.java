@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.mob;
 
 import io.github.neworangecatfish.btcf.mob.ai.EatFirstGoal;
+import io.github.neworangecatfish.btcf.mob.ai.FetchSquidGoal;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.mob.ai.BreakBarricadeGoal;
 import io.github.neworangecatfish.btcf.mob.ai.GrazeGoal;
@@ -45,6 +46,9 @@ public final class MobAiEvents {
         if (e instanceof Zombie z) {
             z.goalSelector.addGoal(1, new BreakBarricadeGoal(z));
             z.targetSelector.addGoal(3, new ZombieSecondaryTargetGoal(z));
+            if (FetchSquidGoal.fetches(z)) {
+                z.goalSelector.addGoal(3, new FetchSquidGoal(z));
+            }
         } else if (e instanceof AbstractSkeleton s) {
             s.goalSelector.addGoal(4, new SkeletonMountGoal(s, 1.0D));
         } else if (e instanceof Wolf w) {

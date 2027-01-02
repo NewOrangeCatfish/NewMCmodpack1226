@@ -11,8 +11,9 @@ import net.minecraft.world.entity.npc.Villager;
 
 /**
  * BTW zombie secondary targets (isValidZombieSecondaryTarget): cows, sheep, pigs, horses and villagers are always fair game.
- * Squids are no longer targets (owner playtest 2, 2026-12-20: zombies must not hunt squids; the squids go for the zombies and
- * ride their heads, see SquidEvents.findSecondaryTarget). The zombie's own melee goal does the attacking.
+ * Squids are not targets (owner playtest 2, 2026-12-20: zombies must not kill squids): the squids go for the zombies
+ * (SquidEvents.findSecondaryTarget), and an idle zombie goes to get one to wear ({@link FetchSquidGoal}). The zombie's own melee
+ * goal does the attacking.
  */
 public class ZombieSecondaryTargetGoal extends NearestAttackableTargetGoal<LivingEntity> {
     public ZombieSecondaryTargetGoal(Zombie zombie) {

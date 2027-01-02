@@ -214,6 +214,40 @@ public final class SquidHeadGameTests {
                 .thenSucceed();
     }
 
+    /** Vanilla would give a mob's legs to whatever mob rides it; a squid is only a hat. */
+    @GameTest(template = "empty", batch = "squidHeadWalk", timeoutTicks = 200)
+    public static void aMobWithASquidOnItsHeadStillWalks(GameTestHelper h) {
+        floor(h);
+        var zombie = h.spawn(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+        var cow = h.spawn(EntityType.COW, new BlockPos(1, 1, 2));
+        Squid a = h.spawnWithNoFreeWill(EntityType.SQUID, new BlockPos(1, 4, 1));
+        Squid b = h.spawnWithNoFreeWill(EntityType.SQUID, new BlockPos(1, 4, 2));
+        Vec3[] from = new Vec3[2];
+        h.startSequence()
+                .thenIdle(3)
+                .thenExecute(() -> {
+                    h.assertTrue(a.startRiding(zombie) && b.startRiding(cow), "squids on");
+                    from[0] = zombie.position();
+                    from[1] = cow.position();
+                })
+                .thenIdle(3)
+                .thenExecute(() -> {
+                    h.assertTrue(zombie.getControllingPassenger() == null && cow.getControllingPassenger() == null, "no squid at the wheel");
+                    Vec3 to = h.absoluteVec(new Vec3(6.5, 1.0, 1.5));
+                    zombie.getNavigation().moveTo(to.x, to.y, to.z, 1.0);
+                    cow.getNavigation().moveTo(to.x, to.y, to.z + 1.0, 1.0);
+                })
+                .thenWaitUntil(() -> h.assertTrue(zombie.position().distanceTo(from[0]) > 2.0 && cow.position().distanceTo(from[1]) > 2.0,
+                        "both walked, " + zombie.position().distanceTo(from[0]) + " and " + cow.position().distanceTo(from[1])))
+                .thenExecute(() -> {
+                    a.discard();
+                    b.discard();
+                    zombie.discard();
+                    cow.discard();
+                })
+                .thenSucceed();
+    }
+
     @GameTest(template = "empty", batch = "squidHeadSun", timeoutTicks = 400)
     public static void aZombieWithASquidForAHatDoesNotBurn(GameTestHelper h) {
         floor(h);

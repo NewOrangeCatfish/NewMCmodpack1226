@@ -69,6 +69,15 @@ What players will notice: squids near water farms and villages now kill animals 
 
 Mechanical power, machines, kilns and storage have their own check thread.
 
+## Zombies fetching squids (owner asked 2027-01-02, answer B)
+
+- What the sources say: neither BTW CE nor Nightmare Mode 1.1.6 sends zombies into water (read). BTW zombies go after squids that are out of the water. NM changelogs have no zombie and squid rule either. So this is our own rule, built because the owner asked.
+- Now: an idle zombie, husk or zombie villager near a squid goes in, takes it on its head, walks back and hunts as usual. Both with Nightmare on and off.
+- Our own numbers, not from any source (inferred): squid within 12 blocks, solid ground within 3 blocks under it, a look about every 2 s with a 1 in 3 chance, no more if 2 squid zombies are within 32 blocks, a rest of 60 s after a try. Constants at the top of `mob/ai/FetchSquidGoal`.
+- The squid stays on the zombie until the zombie dies, as in BTW. Then it may jump on anyone very close.
+- Fixed on the way: a mob with a squid on its head could not walk (vanilla gives a mob's legs to a mob that rides it). This held for zombies for as long as they have worn squids, and also the skeletons Nightmare witches give a squid, and the animals and villagers from the third pass.
+- (ran) GameTests `SquidFetchGameTests` (the whole walk: land, water, out, a player at the base) and `SquidHeadGameTests.aMobWithASquidOnItsHeadStillWalks`. (unknown) not watched in a real client or a real ocean.
+
 ## Not tested, and why
 
 - Playing by hand: feel of the new mode rules (creeper patience, enderman drag, pyromaniac skeletons) is only tested headless.
