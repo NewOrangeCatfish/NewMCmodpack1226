@@ -1,20 +1,28 @@
 package io.github.neworangecatfish.btcf.nightmare.client;
 
 import io.github.neworangecatfish.btcf.client.StatusHud;
+import io.github.neworangecatfish.btcf.core.gloom.GloomModel;
 import io.github.neworangecatfish.btcf.core.nightmare.NightmareRules;
 import io.github.neworangecatfish.btcf.core.nightmare.NightmareStage;
 import net.minecraft.world.level.Level;
 
 /**
- * Client side of the Nightmare gloom night: the server rule ({@code NightmareRules.isGloomNight}) says the sky gives no light, so
- * the client lightmap must not show moonlight either. The inputs (Nightmare Mode on, stage, Blood Moon) come from the HUD packet.
- * Called only from {@code mixin/ClientLevelSkyMixin} (client only).
+ * Client side of the gloom night: when the server rule says the sky gives no light (BTW's clear new moon night, or a
+ * Nightmare Mode gloom night), the client lightmap must not show moonlight either. The Nightmare inputs (mode on, stage,
+ * Blood Moon) come from the HUD packet. Called only from {@code mixin/ClientLevelSkyMixin} (client only).
  */
 public final class GloomSky {
     private GloomSky() {}
 
     public static boolean active(Level level) {
-        if (!StatusHud.nightmareOn() || level.dimension() != Level.OVERWORLD) {
+        if (level.dimension() != Level.OVERWORLD) {
+            return false;
+        }
+        if (GloomModel.skyDarkening(level.getTimeOfDay(1.0F), level.getDayTime(), level.getRainLevel(1.0F),
+                level.getThunderLevel(1.0F)) >= 15) {
+            return true;
+        }
+        if (!StatusHud.nightmareOn()) {
             return false;
         }
         NightmareStage[] stages = NightmareStage.values();
