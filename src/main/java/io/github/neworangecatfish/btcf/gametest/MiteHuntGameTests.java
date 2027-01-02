@@ -170,6 +170,8 @@ public class MiteHuntGameTests {
         darkBox(h, Blocks.STONE.defaultBlockState(), Blocks.STONE.defaultBlockState());
         Cow cow = h.spawnWithNoFreeWill(EntityType.COW, new BlockPos(3, 2, 3));
         VampireBat bat = h.spawn(MiteMobs.VAMPIRE_BAT.get(), new BlockPos(2, 3, 2));
+        // noticing livestock is a slow random roll that can outlast the test; what is tested is what happens after the bite
+        bat.setTarget(cow);
         float[] afterFirst = {-1.0F};
         h.startSequence().thenWaitUntil(() -> h.assertTrue(cow.getHealth() < cow.getMaxHealth(), "not bitten yet"))
                 .thenExecute(() -> afterFirst[0] = cow.getHealth())
