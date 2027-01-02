@@ -6,7 +6,7 @@ HOW TO USE
 2. Extract this whole zip into a normal folder (not inside the zip viewer), for example your Desktop.
 3. Double-click  Install-BetterThanCatfish.bat
    - If Windows says "Windows protected your PC", click "More info" then "Run anyway".
-   - It needs internet. It downloads Forge, JEI (recipe viewer), Jade (shows what you look at and the pickaxe it needs) and the tech tree mods Tinkers' Construct (+ Mantle), Create, Mekanism and Mekanism Generators from Modrinth (pinned versions, hash checked). A few minutes.
+   - It needs internet. It downloads Forge, JEI (recipe viewer), Jade (shows what you look at and the pickaxe it needs) the tech tree mods Tinkers' Construct (+ Mantle), Create, Mekanism and Mekanism Generators, and Ice and Fire CE 1.2.7 (+ Uranus, Jupiter, Cloth Config, Architectury) from Modrinth (pinned versions, hash checked). A few minutes.
    - The tech tree mods open a world together with btcf on the test machine; playing with them is untested. To leave them out, run install.ps1 with -NoTechTree.
    - It uses the Java that comes with the launcher, or downloads a portable Java 17 (Azul Zulu) if there is none.
 4. Open the Minecraft Launcher, log in with your own account (the launcher shows the Minecraft EULA; accepting it is
@@ -14,14 +14,16 @@ HOW TO USE
 5. Pick the profile "Better Than Catfish (playtest)" and press Play. The first start downloads game files.
 6. Make a NEW world. If Minecraft warns about experimental features, choose to proceed.
 
-END FIGHT TRIAL (optional): run Install-BetterThanCatfish-WithIceAndFire.bat instead. It also downloads Ice and Fire CE 1.2.7 and its libraries (Uranus, Jupiter, Cloth Config, Architectury) and turns the Elemental Trial on for NEW worlds.
+END FIGHT TRIAL: on for every NEW world. Before the Ender Dragon, you fight Ice and Fire's three elemental dragons.
   Ice and Fire's own creatures and structures stay away until the Ender Dragon is dead.
   Test: go to the End (or /execute in minecraft:the_end run tp @s 0 70 0). The fire, ice and lightning dragons appear around you and three boss bars show. Kill all three; about 10 seconds later the Ender Dragon comes. Dying keeps the kills. Each of the three gives 1000 XP.
   Commands (cheats on): /kill @e[tag=btcf_trial]  kills the three dragons;  /endfight status  shows the phase;  /endfight skip  releases the Ender Dragon at once;  /endfight reset  restarts the trial.
   Elemental dragons use special attacks (fire: Ember Rain and Scorched Ring; ice: Frost Nova and Glacier Spikes; lightning: Chain Lightning; all three alive: Convergence, which a block of obsidian stops). Each attack shows particles for 2 seconds first: move.
   The Ender Dragon follows Nightmare rules (emperor-rules): a fireball every 25 ticks, often with a rider, hits over 20 count a sixth, breaking a crystal by hand or arrow strikes you with lightning. It also charges at you.
   Dragons are red (fire), blue (ice) and amethyst (lightning). End crystals heal them. 10 extra crystals appear when the Ender Dragon is released.
-  To change it: <world>\serverconfig\btcf-server.toml, section [endfight].
+  To change it: <world>\serverconfig\btcf-server.toml, section [endfight] (elemental-trial = false turns the trial off).
+
+SILVER: Ice and Fire's silver ore, cast into a part of a Tinkers' tool, hurts Wights, Shadows, Fire Elementals, Oozes and Puddings.
 
 WHAT IT CHANGES
 - Adds Forge @FORGE@ to your launcher folder (%APPDATA%\.minecraft\versions) and ONE new launcher profile.
@@ -44,6 +46,7 @@ OAT: the pack also installs OAT, our optimization mod. F8 shows its meter, Shift
 UPDATING: download the new zip, extract it, run the .bat again. It replaces the btcf and OAT jars.
 NO JEI: delete jei-*.jar and mezz_config-*.jar from %APPDATA%\btcf-playtest\mods (JEI is optional).
 NO JADE: delete Jade-*.jar from %APPDATA%\btcf-playtest\mods (Jade is optional).
+NO ICE AND FIRE: run install.ps1 with -NoIceAndFire into a new game folder (-GameDir). Do not remove it from a world that has had it.
 UNINSTALL: delete the folder %APPDATA%\btcf-playtest and remove the profile in the launcher.
 WINDOW SIZE: the profile opens the game at 1600x900. Change it in the launcher: Installations > the profile > More options > Resolution.
   In game, F11 is fullscreen; the video settings also have a Borderless Fullscreen button.

@@ -344,7 +344,14 @@ public final class BtcfConfig {
     public static boolean nightmareNoHit() { return read(NIGHTMARE_NO_HIT, () -> false); }
     public static boolean nightmareFishingAlerts() { return read(NIGHTMARE_FISHING_ALERTS, () -> true); }
     public static boolean nightmareExtraArmor() { return read(NIGHTMARE_EXTRA_ARMOR, () -> false); }
-    public static boolean nightmareBloodmare() { return read(NIGHTMARE_BLOODMARE, () -> false); }
+    public static boolean nightmareBloodmare() { return bloodmareOverride != null ? bloodmareOverride : read(NIGHTMARE_BLOODMARE, () -> false); }
+
+    private static volatile Boolean bloodmareOverride;
+
+    /** Tests: switches Bloodmare in memory, never through the config file, which may be reloading. Null follows the config. */
+    public static void forceBloodmare(Boolean on) {
+        bloodmareOverride = on;
+    }
     public static boolean endfightElementalTrial() { return read(ENDFIGHT_ELEMENTAL_ENABLED, () -> false); }
     public static double endfightHealthMultiplier() { return read(ENDFIGHT_HEALTH_MULTIPLIER, () -> 1.0); }
     public static double endfightToughnessPerPlayer() { return read(ENDFIGHT_TOUGHNESS_PER_PLAYER, () -> 2.0); }
