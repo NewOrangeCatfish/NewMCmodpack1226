@@ -144,7 +144,10 @@ public final class BeaconEffects {
     public static Mob spawnAntennaMob(ServerLevel level, BlockPos pos) {
         boolean end = level.dimension() == net.minecraft.world.level.Level.END;
         if (!level.getBlockState(pos).getCollisionShape(level, pos).isEmpty() || !level.getFluidState(pos).isEmpty()) return null;
-        if (!level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) return null;
+        var floor = level.getBlockState(pos.below());
+        if (!floor.isFaceSturdy(level, pos.below(), Direction.UP)) return null;
+        // BTW: beacon mobs obey the monster spawning rules (nothing on bedrock, wood, wool or wicker)
+        if (floor.is(net.minecraft.world.level.block.Blocks.BEDROCK) || floor.is(io.github.neworangecatfish.btcf.misc.BedrockSpawnEvents.NO_MONSTER_SPAWNS)) return null;
         EntityType<? extends Mob> type = end ? EntityType.SILVERFISH : EntityType.ENDERMAN;
         Mob mob = type.create(level);
         if (mob == null) return null;

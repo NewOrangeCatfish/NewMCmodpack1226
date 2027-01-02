@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.mob;
 
+import io.github.neworangecatfish.btcf.mob.ai.EatFirstGoal;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.mob.ai.BreakBarricadeGoal;
 import io.github.neworangecatfish.btcf.mob.ai.GrazeGoal;
@@ -10,7 +11,9 @@ import io.github.neworangecatfish.btcf.mob.ai.WildWolfRules;
 import io.github.neworangecatfish.btcf.mob.ai.WolfHowlGoal;
 import io.github.neworangecatfish.btcf.mob.ai.WildWolfTargetGoal;
 import io.github.neworangecatfish.btcf.mob.ai.ZombieSecondaryTargetGoal;
+import java.util.List;
 import net.minecraft.world.entity.ai.goal.target.NonTameRandomTargetGoal;
+import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Cow;
@@ -51,6 +54,16 @@ public final class MobAiEvents {
             if (species != null && species != AnimalSpecies.WOLF && species != AnimalSpecies.OCELOT) {
                 a.goalSelector.addGoal(4, new GrazeGoal(a, species));
                 a.goalSelector.addGoal(5, new MoveToGrazeGoal(a, species));
+                eatBeforeFollowing(a);
+            }
+        }
+    }
+
+    private static void eatBeforeFollowing(Animal a) {
+        for (var wrapped : List.copyOf(a.goalSelector.getAvailableGoals())) {
+            if (wrapped.getGoal() instanceof FollowParentGoal follow) {
+                a.goalSelector.removeGoal(follow);
+                a.goalSelector.addGoal(wrapped.getPriority(), new EatFirstGoal(a, follow));
             }
         }
     }
