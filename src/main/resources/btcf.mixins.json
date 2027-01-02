@@ -6,6 +6,8 @@
   "refmap": "btcf.refmap.json",
   "mixins": [
     "DragonOrbMixin",
+    "SquidHeadMixin",
+    "SquidSunMixin",
     "StructureStartAbandonmentMixin",
     "SinglePoolElementTemplateAccess",
     "SinglePoolElementAbandonmentMixin",
