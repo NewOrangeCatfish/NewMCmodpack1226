@@ -387,6 +387,32 @@ public class EndgameGameTests {
         h.succeed();
     }
 
+    /** BTW 3.0.1: dying where the beacon cannot reach cuts the binding. */
+    @GameTest(template = "endgame_arena", batch = B)
+    public static void dyingOutOfRangeOfTheBeaconUnbinds(GameTestHelper h) {
+        BtcfBeaconBlockEntity be = pyramid(h, BtcfBlocks.get("soulforged_steel_block"), 2);
+        update(h, be);
+        ServerPlayer p = newPlayer(h);
+        BlockPos abs = h.absolutePos(BEACON);
+        RespawnBeacons.bind(p, h.getLevel(), abs);
+        p.moveTo(abs.getX() + 2500.5, abs.getY(), abs.getZ() + 0.5);
+        RespawnBeacons.recordDeath(p, h.getLevel());
+        h.assertTrue(io.github.neworangecatfish.btcf.death.PlayerDeathDrops.boundBeacon.test(p),
+                "still bound while dying far away, so the drops are the bound player's");
+        p.moveTo(abs.getX() + 5.5, abs.getY(), abs.getZ() + 0.5);
+        io.github.neworangecatfish.btcf.endgame.beacon.BeaconEvents.respawn(
+                new net.minecraftforge.event.entity.player.PlayerEvent.PlayerRespawnEvent(p, false));
+        h.assertTrue(RespawnBeacons.binding(p) == null, "the respawn out of range unbinds");
+
+        RespawnBeacons.bind(p, h.getLevel(), abs);
+        p.moveTo(abs.getX() + 100.5, abs.getY(), abs.getZ() + 0.5);
+        RespawnBeacons.recordDeath(p, h.getLevel());
+        io.github.neworangecatfish.btcf.endgame.beacon.BeaconEvents.respawn(
+                new net.minecraftforge.event.entity.player.PlayerEvent.PlayerRespawnEvent(p, false));
+        h.assertTrue(RespawnBeacons.binding(p) != null, "a working beacon in range keeps the binding");
+        h.succeed();
+    }
+
     // ---------------------------------------------------------------- infernal enchanter
 
     private static void bookshelves(GameTestHelper h, BlockPos center, int count) {

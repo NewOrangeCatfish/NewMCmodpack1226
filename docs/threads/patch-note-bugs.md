@@ -41,3 +41,27 @@ Also tested and fine: the block dispenser places beds (BTW 3.1.1 fix).
 
 ## Cloud build trap met on the way
 Forge's maven returned 404 or "429" pages for several build jars. Fix used, outside the repo: a Gradle init script that points `maven.minecraftforge.net` at `/releases/` and Maven Central at Google's mirror, plus fetching the missing jars with curl into the Mavenizer cache.
+
+## Second pass (2027-01-02): the rest of the entries
+
+Fixed, each with a GameTest that failed before the fix (ran), unless said:
+- Silk touch gave the loose or broken drop: stone, cobblestone, cobbled deepslate, bricks, nether bricks, grass block, mycelium, podzol, gravel, bookshelf, deep strata cobblestone, sparse mycelium (BTW 3.0.0). Three of these leave `tools/obtainable/known_alone.txt`.
+- A respawn beacon that is out of range, in another dimension or broken now unbinds the player and says so (BTW 3.0.1, read in the 3.1.1 code). Drops still count the player as bound while the beacon stands. The severed message itself is not tested.
+- Nightmare bread dough gives the glass bottle back (NM 1.1.7), recipe type `btcf:bottle_return`.
+- Blood, Stone and Shadow Zombies spawn without tools or armour (NM 1.1.7).
+- No bat or creeper scrolls in Nightmare (NM 1.1.2 for bats; the creeper half is from NM's code).
+- Eclipsed Endermen drop Eyes of Ender only after the dragon (NM 1.1.6).
+- A jungle repellent beacon also stops the spider to jungle spider swap (NM 1.1.0).
+- A mob that suffocates drops nothing (BTW 3.0.0). It still drops if it carries a saddle, chest, horse armour, an inventory or picked up gear, so a player's items are never lost (our choice).
+- Chopping blocks do not suffocate (BTW 3.0.0).
+
+The two differences listed above as left alone are now fixed (beacon, bread bottle).
+
+Not ported, so no fix applies: animals panicking when pushed, neutral mobs angering on suffocation, netherrack scaring animals, wild wolves turning hunter, crude obsidian, brick oven overcooking.
+
+Handed to the BTW feature check: no monster spawns on wood, wool or wicker (BTW 3.0.0).
+
+Checks: `tools/run_gametests.sh` 1389 tests passed (ran), four `--check` tools pass. `REAL_MODS=all` not run for this pass.
+
+MITE: entries were read, none was found to apply to our MITE mobs (inferred, not tested in game).
+

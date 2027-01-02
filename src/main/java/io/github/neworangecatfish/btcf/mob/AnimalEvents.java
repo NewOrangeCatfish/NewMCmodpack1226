@@ -316,6 +316,34 @@ public final class AnimalEvents {
 
     // ------------------------------------------------------------------ drops
 
+    /** BTW 3.0.0: a mob that suffocated drops nothing, unless it carries something a player gave it or it picked up. */
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
+    public static void suffocationDrops(LivingDropsEvent event) {
+        if (event.getEntity() instanceof net.minecraft.world.entity.Mob mob && !mob.level().isClientSide()
+                && event.getSource().is(net.minecraft.world.damagesource.DamageTypes.IN_WALL) && !carriesPlayerItems(mob)) {
+            event.setCanceled(true);
+        }
+    }
+
+    /** Saddles, chests, horse armour, inventories and picked-up gear: losing these would lose a player's items. */
+    private static boolean carriesPlayerItems(net.minecraft.world.entity.Mob mob) {
+        if (mob instanceof net.minecraft.world.entity.npc.InventoryCarrier
+                || mob instanceof net.minecraft.world.entity.Saddleable saddle && saddle.isSaddled()
+                || mob instanceof net.minecraft.world.entity.animal.horse.AbstractChestedHorse chested && chested.hasChest()
+                || mob instanceof net.minecraft.world.entity.animal.horse.Horse horse && !horse.getArmor().isEmpty()) {
+            return true;
+        }
+        // picking an item up sets that slot's drop chance above 1; vanilla has emptied the slot into the drops by now
+        net.minecraft.nbt.CompoundTag tag = mob.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+        for (String list : new String[] {"HandDropChances", "ArmorDropChances"}) {
+            net.minecraft.nbt.ListTag chances = tag.getList(list, net.minecraft.nbt.Tag.TAG_FLOAT);
+            for (int i = 0; i < chances.size(); i++) {
+                if (chances.getFloat(i) > 1.0F) return true;
+            }
+        }
+        return false;
+    }
+
     @SubscribeEvent
     public static void drops(LivingDropsEvent event) {
         LivingEntity e = event.getEntity();
@@ -334,6 +362,11 @@ public final class AnimalEvents {
         for (ItemStack s : roll(rule, e.getRandom()::nextInt, event.getLootingLevel(), hunger, e.isOnFire(),
                 event.getSource().getEntity() instanceof Player,
                 e.level().dimension() == net.minecraft.world.level.Level.NETHER)) {
+            // Nightmare Mode takes the scroll drop away from bats and creepers
+            if (io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled() && s.getItem() == itemOrNull("btcf:arcane_scroll")
+                    && (e instanceof net.minecraft.world.entity.ambient.Bat || e instanceof net.minecraft.world.entity.monster.Creeper)) {
+                continue;
+            }
             ItemEntity ie = new ItemEntity(e.level(), e.getX(), e.getY(), e.getZ(), s);
             ie.setDefaultPickUpDelay();
             event.getDrops().add(ie);

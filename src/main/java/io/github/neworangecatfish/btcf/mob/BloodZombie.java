@@ -108,4 +108,9 @@ public class BloodZombie extends Zombie {
         }
         return Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
     }
+
+    /** Nightmare Mode: never spawns with tools or armour. */
+    @Override
+    protected void populateDefaultEquipmentSlots(net.minecraft.util.RandomSource random, net.minecraft.world.DifficultyInstance difficulty) {
+    }
 }
