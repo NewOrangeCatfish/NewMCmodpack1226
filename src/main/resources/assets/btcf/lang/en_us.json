@@ -1908,5 +1908,6 @@
   "advancements.btcf_nightmare.automation.find_mycelial_core.title": "Heart of the Colony",
   "advancements.btcf_nightmare.automation.find_mycelial_core.description": "Claim a Mycelial Core from a Big Mushroom dungeon",
   "advancements.btcf_nightmare.automation.mycelial_heart.title": "Second Nature",
-  "advancements.btcf_nightmare.automation.mycelial_heart.description": "Consume a Mycelial Heart"
+  "advancements.btcf_nightmare.automation.mycelial_heart.description": "Consume a Mycelial Heart",
+  "tooltip.btcf.miner_ladder_ores": "Leaves pickaxe-locked ores in the ground. Mine those with a pickaxe."
 }
