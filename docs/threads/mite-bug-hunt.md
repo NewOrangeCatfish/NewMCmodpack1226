@@ -26,6 +26,12 @@ Each of the first nine has a test in `MiteHuntGameTests` that failed without the
 - Server cost: 90 mite mobs cost about what 90 vanilla monsters cost (mean server tick 2.4 to 3.5 ms against 3.0 to 3.8 ms, one machine, no players fighting). (ran)
 - Mob limit: all are ordinary monsters, so they share the monster limit and cannot pass it. About 1 overworld monster pick in 10 is a mite weight, before the depth and roof rules. (read, inferred)
 - Off switch `mite.enabled`: covered by `MiteGameTests.spawnRulesFollowDarknessAndTheSwitch`. (ran)
+- Two real clients on one LAN world: the guest saw the right rock kind, size and eyes; a guest's iron sword passed through a Wight and a Pudding, showed the message, and the Pudding wore it by 2. (ran)
+
+## Also fixed
+
+- The "weapon passes through" message was clipped in a small window; it is shorter now. (ran)
+- `MiteGameTests.spawnRulesFollowDarknessAndTheSwitch` could leave `mite.enabled` off for the rest of a test run (a config autosave race), which failed other threads' runs. It now overrides the switch in memory (`BtcfConfig.forceMiteEnabled`). `ConfigWiringGameTests` still toggles config values the same way. (ran, inferred mechanism)
 
 ## Left as it is
 
@@ -36,5 +42,5 @@ Each of the first nine has a test in `MiteHuntGameTests` that failed without the
 ## Not checked
 
 - No person has fought them; health, damage and spawn weights are guesses. (inferred)
-- Two real players at once. Only the synced data (rock kind, cube size) was read. (unknown)
+- Two players beyond a short LAN session, a dedicated server, lag. (unknown)
 - Sounds, looks in the production client and beside other mods, and Create, Mekanism or Ice and Fire play with these mobs. (unknown)
