@@ -1,0 +1,35 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "mekanism"
+  }
+ ],
+ "type": "mekanism:mek_data",
+ "category": "equipment",
+ "key": {
+  "#": {
+   "tag": "mekanism:alloys/atomic"
+  },
+  "A": {
+   "tag": "mekanism:alloys/infused"
+  },
+  "E": {
+   "item": "mekanism:energy_tablet"
+  },
+  "I": {
+   "tag": "forge:ingots/refined_obsidian"
+  },
+  "M": {
+   "tag": "forge:ingots/adamantium"
+  }
+ },
+ "pattern": [
+  "AEA",
+  "A#A",
+  "MIM"
+ ],
+ "result": {
+  "item": "mekanism:atomic_disassembler"
+ }
+}

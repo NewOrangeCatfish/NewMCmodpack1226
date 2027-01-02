@@ -90,6 +90,16 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T0 | Tinkers' Construct | `tconstruct:tools/materials/copper/ingot` | disable | No copper tools: material recipe off. |
 | T0 | Tinkers' Construct | `tconstruct:tools/materials/copper/nugget` | disable | No copper tools: material recipe off. |
 | T0 | Tinkers' Construct | `tconstruct:tools/materials/copper/oxidized` | disable | No copper tools: material recipe off. |
+| T1 | BTW / btcf | `btcf:btcf_trades/blacksmith` | data | The blacksmith sells no iron, diamond or soulforged pickaxe. |
+| T1 | BTW / btcf | `btcf:crafting/shaped/0011_iron_chisel` | replace | Bronze works in place of iron (owner, 2027-01-02). |
+| T1 | BTW / btcf | `btcf:crafting/shaped/0173_saw` | replace | Bronze works in place of iron (owner, 2027-01-02). |
+| T1 | BTW / btcf | `btcf:crafting/shaped/0176_cauldron` | replace | Bronze works in place of iron (owner, 2027-01-02). |
+| T1 | BTW / btcf | `btcf:crafting/shaped/0265_bucket` | replace | Bronze works in place of iron (owner, 2027-01-02). |
+| T1 | BTW / btcf | `btcf:loot_tables/blocks/nm_deep_strata_steel_ore` | data | Steel ore drops only to a pickaxe that can harvest it (adamantium), not to explosions. |
+| T1 | BTW / btcf | `btcf:loot_tables/blocks/nm_deepslate_steel_ore` | data | Steel ore drops only to a pickaxe that can harvest it (adamantium), not to explosions. |
+| T1 | BTW / btcf | `btcf:loot_tables/blocks/nm_steel_ore` | data | Steel ore drops only to a pickaxe that can harvest it (adamantium), not to explosions. |
+| T1 | BTW / btcf | `btcf:tags/blocks/ladder_ores` | data | The BTW Block Dispenser does not pick ladder ores up whole. |
+| T1 | BTW / btcf | `btcf:tags/ladder_no_loot` | data | No iron, netherite or iron-and-better pickaxes from chests, mobs or barter. |
 | T1 | Create | `btcf_techtree:create/cutting` | summary | 62 saw recipes mirrored, 0 skipped (several inputs). Mill stone recipes: see gen_create_pack.py. |
 | T1 | Create | `btcf_techtree:create/cutting/0000_oak_planks` | add | The BTW saw recipe on the Create mechanical saw. |
 | T1 | Create | `btcf_techtree:create/cutting/0001_spruce_planks` | add | The BTW saw recipe on the Create mechanical saw. |
@@ -160,6 +170,9 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T1 | Create | `create:crafting/kinetics/windmill_bearing` | replace | BTW theme: hemp and BTW gears instead of plain planks and dried kelp. |
 | T1 | Create | `create:crafting/materials/andesite_alloy` | replace | Alloy needs a BTW gear (made from sawn wood), so Create opens after the saw. Yields 2. |
 | T1 | Create | `create:crafting/materials/andesite_alloy_from_zinc` | replace | Same gate for the zinc route. |
+| T1 | Create | `create:tags/blocks/non_breakable` | data | Create drills and saws break only what an iron pickaxe can mine. |
+| T1 | Vanilla | `minecraft:iron_nugget_from_blasting` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Vanilla | `minecraft:iron_nugget_from_smelting` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/grout_block` | add | Seared bricks come before the Nether: the brick oven cooks grout (owner, 2026-12-25). The stoked crucible still does too. |
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/grout_from_block` | add | Seared bricks come before the Nether: the brick oven cooks grout (owner, 2026-12-25). The stoked crucible still does too. |
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/melt_gold_ore_chunk` | add | One gold ore chunk melts to one nugget (10 mB). |
@@ -170,22 +183,65 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/seared_brick_oven` | add | Seared bricks come before the Nether: the brick oven cooks grout (owner, 2026-12-25). The stoked crucible still does too. |
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/seared_bricks_crucible` | add | Seared bricks come before the Nether: the brick oven cooks grout (owner, 2026-12-25). The stoked crucible still does too. |
 | T1 | Tinkers' Construct | `btcf_techtree:tconstruct/seared_bricks_oven` | add | Seared bricks come before the Nether: the brick oven cooks grout (owner, 2026-12-25). The stoked crucible still does too. |
+| T1 | Tinkers' Construct | `tconstruct:loot_tables/blocks/steel_cluster` | data | A steel crystal left in an old chunk drops nothing. |
+| T1 | Tinkers' Construct | `tconstruct:loot_tables/entities/sky_slime` | data | Metal sky slimes drop no steel shards. |
+| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/abandoned_mineshaft` | data | No Tinkers pickaxe, metal armour or metal tool part from this loot table. |
+| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/bastion_treasure` | data | No Tinkers pickaxe, metal armour or metal tool part from this loot table. |
+| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/hero_of_the_weaponsmith` | data | No Tinkers pickaxe, metal armour or metal tool part from this loot table. |
+| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/piglin_bartering` | data | No Tinkers pickaxe, metal armour or metal tool part from this loot table. |
+| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/pillager_outpost` | data | No Tinkers pickaxe, metal armour or metal tool part from this loot table. |
+| T1 | Tinkers' Construct | `tconstruct:mantle/loot_injectors/woodland_mansion` | data | No Tinkers pickaxe, metal armour or metal tool part from this loot table. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/casting/scorched/foundry_controller` | disable | The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/btcf/compass` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/btcf/detector_rail` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/btcf/flint_and_steel` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/btcf/rail` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/fuel/lava` | replace | Smeltery lava fuel: melting rate 6 (was 10) and 50 ticks per 50 mB (was 100). About 1.7x slower and 3.3x the lava per ingot. Solid fuel in the melter is unchanged. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/gold/ore_dense` | replace | gold ore melts 1:1 as in BTW (30 mB), no byproducts. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/gold/ore_singular` | replace | gold ore melts 1:1 as in BTW (10 mB), no byproducts. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/gold/powered_rail` | replace | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/gold/raw` | replace | gold ore melts 1:1 as in BTW (10 mB), no byproducts. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/gold/raw_block` | replace | gold ore melts 1:1 as in BTW (90 mB), no byproducts. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/anvil` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/axes` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/boots` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/bucket` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/cauldron` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/chain` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/chain_boots` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/chain_chestplate` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/chain_helmet` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/chain_leggings` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/chestplate` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/crossbow` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/helmet` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/horse_armor` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/ingot_1` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/ingot_2` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/ingot_4` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/ingot_5` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/lantern` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/leggings` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/nugget_3` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/ore_dense` | replace | iron ore melts 1:1 as in BTW (30 mB), no byproducts. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/ore_singular` | replace | iron ore melts 1:1 as in BTW (10 mB), no byproducts. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/ore_sparse` | replace | iron ore melts 1:1 as in BTW (10 mB), no byproducts. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/raw` | replace | iron ore melts 1:1 as in BTW (10 mB), no byproducts. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/raw_block` | replace | iron ore melts 1:1 as in BTW (90 mB), no byproducts. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/shovel` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/sword` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/tools_complement_hammer` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/tools_costing_11` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/melting/metal/iron/tripwire` | disable | Found iron blocks and iron gear do not melt back: iron comes from ore (pickaxe ladder). |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/alloyer` | replace | The alloyer is made from seared bricks, before the Nether: it mixes bronze. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/fuel_tank` | disable | The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/ingot_tank` | disable | The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/scorched/proxy_tank` | disable | The foundry cannot be crafted yet (Nether metals gate). The seared smeltery can. |
-| T1 | Tinkers' Construct | `tconstruct:smeltery/seared/melter` | replace | The melter needs one iron ingot, and a block of seared bricks instead of a gauge (no glass before the Nether): iron parts can be cast before the Nether. |
+| T1 | Tinkers' Construct | `tconstruct:smeltery/seared/melter` | replace | The melter takes seared bricks only (no iron, no glass), so copper, tin and bronze can be cast first. |
 | T1 | Tinkers' Construct | `tconstruct:smeltery/seared/seared_brick` | disable | The furnace route is off. Seared bricks are made in the BTW stoked crucible (see the added recipe). |
+| T1 | Tinkers' Construct | `tconstruct:tinkering/mob_equipment/war_pick` | disable | Zombie villagers and vindicators no longer hold a war pick. |
+| T1 | Tinkers' Construct | `tconstruct:worldgen/configured_feature/earth_geode` | data | No steel crystals in this geode: steel comes from deep iron. |
+| T1 | Tinkers' Construct | `tconstruct:worldgen/configured_feature/sky_geode` | data | No steel crystals in this geode: steel comes from deep iron. |
 | T2 | Create | `create:crafting/kinetics/steam_engine` | replace | Steam engine sits on a BTW hibachi: heat comes from the Nether tier. |
 | T2 | Create | `create:crafting/materials/electron_tube` | replace | Electron tubes need hellfire dust, so the electronics line starts after the Nether. |
 | T2 | Tinkers' Construct | `btcf_techtree:tconstruct/scorched_brick` | add | Nether grout cooks into a scorched brick in the stoked crucible. |
@@ -199,6 +255,7 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T3 | Mekanism | `btcf_techtree:mekanism/rime_dragon_blade` | add | The Rime Bone Blade (owner: a new bone blade per element, optional for the End fight). |
 | T3 | Mekanism | `btcf_techtree:mekanism/spark_dragon_blade` | add | The Spark Bone Blade (owner: a new bone blade per element, optional for the End fight). |
 | T3 | Mekanism | `btcf_techtree:mekanism/storm_capacitor` | add | The Storm Capacitor (own block) stores Spark Charges from lightning strikes. |
+| T3 | Mekanism | `mekanism:atomic_disassembler` | replace | The Atomic Disassembler takes two adamantium ingots. |
 | T3 | Mekanism | `mekanism:metallurgic_infuser` | replace | Mekanism opens after the Wither: the first machine needs the energy core blueprint (nether star, steel, redstone blocks, eye of ender). |
 | T3 | Mekanism | `mekanism:processing/copper/clump/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain clump). |
 | T3 | Mekanism | `mekanism:processing/copper/shard/from_ore` | replace | Ore multiplying is capped at 2 ingots per ore: 1 ore(s) give at most 2 (chain shard). |
@@ -264,6 +321,8 @@ Era = ladder step, see docs/MODPACK_TECH_TREE.md.
 | T4 | Mekanism | `mekanism:fuelwood_heater` | replace | BTW has no craftable vanilla furnace, so the loose brick oven also counts. |
 | T4 | Mekanism | `mekanism:teleportation_core` | replace | Teleportation needs an eye of ender, so it is End Age. |
 | T4 | Mekanism | `mekanism:tier_installer/elite` | replace | Elite tier needs an eye of ender in the middle. |
+| T5 | BTW / btcf | `btcf:soulforge/0044_steel_pickaxe` | replace | Takes an adamantium pick head (owner, 2027-01-02). |
+| T5 | BTW / btcf | `btcf:soulforge/0045_mattock` | replace | Takes an adamantium pick head (owner, 2027-01-02). |
 | T5 | Create | `create:crafting/kinetics/mechanical_arm` | replace | Robotic arms need soulforged steel, so full factory automation is Dragon Age. |
 | T5 | Ice and Fire | `iceandfire:copper_axe` | disable | No separate tool lines: tools come from Tinkers' Construct. |
 | T5 | Ice and Fire | `iceandfire:copper_hoe` | disable | No separate tool lines: tools come from Tinkers' Construct. |

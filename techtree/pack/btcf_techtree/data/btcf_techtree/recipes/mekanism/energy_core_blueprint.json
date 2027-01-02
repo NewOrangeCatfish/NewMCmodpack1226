@@ -14,7 +14,7 @@
  ],
  "key": {
   "S": {
-   "tag": "forge:ingots/steel"
+   "item": "btcf:soulforged_steel_ingot"
   },
   "R": {
    "item": "minecraft:redstone_block"
