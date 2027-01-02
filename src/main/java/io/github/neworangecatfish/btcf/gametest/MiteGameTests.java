@@ -42,7 +42,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -363,11 +362,9 @@ public class MiteGameTests {
                 MiteMobs.SHADOW.get(), MiteMobs.INVISIBLE_STALKER.get(), MiteMobs.PHASE_SPIDER.get(), MiteMobs.VAMPIRE_BAT.get(),
                 MiteMobs.GIANT_VAMPIRE_BAT.get(), MiteMobs.NIGHTWING.get(), MiteMobs.EARTH_ELEMENTAL.get(), MiteMobs.BONE_LORD.get(),
                 MiteMobs.JELLY.get(), MiteMobs.BLOB.get(), MiteMobs.OOZE.get(), MiteMobs.PUDDING.get());
-        ForgeConfigSpec.BooleanValue enabled = (ForgeConfigSpec.BooleanValue) BtcfConfig.SERVER_SPEC.getValues().get("mite.enabled");
         h.startSequence().thenWaitUntil(() -> h.assertTrue(h.getLevel().getBrightness(LightLayer.SKY, abs) == 0
                 && h.getLevel().getBrightness(LightLayer.BLOCK, abs) == 0, "waiting for the dark"))
                 .thenExecute(() -> {
-                    boolean old = enabled.get();
                     try {
                         h.assertTrue(abs.getY() < -20, "deep enough for all of them: " + abs.getY());
                         for (EntityType<? extends Mob> type : dark) {
@@ -375,12 +372,12 @@ public class MiteGameTests {
                         }
                         h.assertFalse(rule(h, MiteMobs.WOOD_SPIDER.get(), abs), "no wood spider on bare stone");
                         h.assertFalse(rule(h, MiteMobs.FIRE_ELEMENTAL.get(), abs), "no fire elemental out of lava");
-                        enabled.set(false);
+                        BtcfConfig.forceMiteEnabled(false);
                         for (EntityType<? extends Mob> type : dark) {
                             h.assertFalse(rule(h, type, abs), "switched off: " + type);
                         }
                     } finally {
-                        enabled.set(old);
+                        BtcfConfig.forceMiteEnabled(null);
                     }
                 }).thenSucceed();
     }
