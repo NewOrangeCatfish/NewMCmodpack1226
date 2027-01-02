@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.gametest;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.config.BtcfConfig;
 import io.github.neworangecatfish.btcf.core.mite.EarthKind;
 import io.github.neworangecatfish.btcf.core.mite.MiteRules;
 import io.github.neworangecatfish.btcf.mea.MeaMobs;
@@ -132,7 +133,10 @@ public class MiteHuntGameTests {
         h.startSequence().thenIdle(20).thenExecute(() -> {
             h.assertTrue(abs.getY() < 0, "below height 0: " + abs.getY());
             String why = naturalRefusal(h, MiteMobs.FIRE_ELEMENTAL.get(), abs);
-            h.assertTrue(why == null, "refused by " + why);
+            ServerLevel level = h.getLevel();
+            h.assertTrue(why == null, "refused by " + why + ": difficulty " + level.getDifficulty() + ", mite.enabled "
+                    + BtcfConfig.miteEnabled() + ", " + level.getBlockState(abs) + ", " + level.getBiome(abs).unwrapKey().map(
+                    k -> k.location().toString()).orElse("?") + ", y " + abs.getY());
         }).thenSucceed();
     }
 
@@ -168,6 +172,8 @@ public class MiteHuntGameTests {
         darkBox(h, Blocks.STONE.defaultBlockState(), Blocks.STONE.defaultBlockState());
         Cow cow = h.spawnWithNoFreeWill(EntityType.COW, new BlockPos(3, 2, 3));
         VampireBat bat = h.spawn(MiteMobs.VAMPIRE_BAT.get(), new BlockPos(2, 3, 2));
+        // noticing livestock is a slow random roll that can outlast the test; what is tested is what happens after the bite
+        bat.setTarget(cow);
         float[] afterFirst = {-1.0F};
         h.startSequence().thenWaitUntil(() -> h.assertTrue(cow.getHealth() < cow.getMaxHealth(), "not bitten yet (difficulty "
                         + h.getLevel().getDifficulty() + ", bat gone " + bat.isRemoved() + " at " + bat.position() + " after " + bat.getTarget()

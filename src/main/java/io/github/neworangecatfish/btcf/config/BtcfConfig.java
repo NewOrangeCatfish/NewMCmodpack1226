@@ -311,7 +311,17 @@ public final class BtcfConfig {
     public static boolean nightmareDarkStormyNight() { return read(NIGHTMARE_DARK_STORMY_NIGHT, () -> false); }
     public static boolean fearVignette() { return read(FEAR_VIGNETTE, () -> true); }
     public static boolean meaEnabled() { return read(MEA_ENABLED, () -> false); }
-    public static boolean miteEnabled() { return read(MITE_ENABLED, () -> true); }
+    public static boolean miteEnabled() { return miteOverride != null ? miteOverride : read(MITE_ENABLED, () -> true); }
+
+    private static volatile Boolean miteOverride;
+
+    /**
+     * For GameTests: the switch without writing the config file, null to follow the file again. Setting the value and
+     * putting it back in one tick races the file's autosave and reload, and could leave it off for the rest of the run.
+     */
+    public static void forceMiteEnabled(Boolean enabled) {
+        miteOverride = enabled;
+    }
     public static boolean miteWightDrainsLevels() { return read(MITE_WIGHT_DRAINS_LEVELS, () -> false); }
     public static boolean meaDriedCrystals() { return read(MEA_DRIED_CRYSTALS, () -> true); }
     public static boolean nightmareFastVillagers() { return read(NIGHTMARE_FAST_VILLAGERS, () -> true); }
