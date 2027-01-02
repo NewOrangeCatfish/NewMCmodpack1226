@@ -143,7 +143,10 @@ public class BugHunt4GameTests {
         h.succeed();
     }
 
-    /** The amounts are the BTW crucible's, and Tinkers' own recipe for the same item is gone, not merely beside ours. */
+    /**
+     * The amounts are the BTW crucible's, and Tinkers' own recipe for the same item is gone, not merely beside ours.
+     * Found iron blocks and gear give no iron at all: the pickaxe ladder closed that (owner, 2027-01-02).
+     */
     @GameTest(template = "empty", batch = BATCH)
     public static void btwItemsMeltForWhatTheCrucibleGives(GameTestHelper h) {
         if (!ModList.get().isLoaded("tconstruct")) {
@@ -151,17 +154,13 @@ public class BugHunt4GameTests {
             return;
         }
         Object[][] expect = {
-                {"minecraft:anvil", "iron", 420}, {"minecraft:damaged_anvil", "iron", 420}, {"minecraft:bucket", "iron", 50},
-                {"minecraft:compass", "iron", 30}, {"minecraft:clock", "gold", 30}, {"minecraft:rail", "iron", 3},
-                {"minecraft:detector_rail", "iron", 6}, {"minecraft:powered_rail", "gold", 3},
-                {"minecraft:powered_rail", "iron", 6}, {"minecraft:chainmail_helmet", "iron", 130},
-                {"minecraft:chainmail_chestplate", "iron", 210}, {"minecraft:chainmail_leggings", "iron", 190},
-                {"minecraft:chainmail_boots", "iron", 110}, {"minecraft:iron_horse_armor", "iron", 360},
-                {"minecraft:golden_horse_armor", "gold", 360}, {"minecraft:flint_and_steel", "iron", 10},
-                // the items that shared a Tinkers file with these keep their amounts
-                {"minecraft:activator_rail", "iron", 90}, {"minecraft:piston", "iron", 90},
-                {"minecraft:iron_trapdoor", "iron", 360}, {"minecraft:iron_bars", "iron", 30},
-                {"minecraft:iron_shovel", "iron", 90}, {"minecraft:shield", "iron", 90}};
+                {"minecraft:clock", "gold", 30}, {"minecraft:powered_rail", "gold", 3},
+                {"minecraft:golden_horse_armor", "gold", 360}};
+        String[] noIron = {"minecraft:anvil", "minecraft:damaged_anvil", "minecraft:bucket", "minecraft:compass", "minecraft:rail",
+                "minecraft:detector_rail", "minecraft:powered_rail", "minecraft:chainmail_helmet", "minecraft:chainmail_chestplate",
+                "minecraft:chainmail_leggings", "minecraft:chainmail_boots", "minecraft:iron_horse_armor", "minecraft:flint_and_steel",
+                "minecraft:activator_rail", "minecraft:piston", "minecraft:iron_trapdoor", "minecraft:iron_bars",
+                "minecraft:iron_shovel", "minecraft:shield"};
         List<Melt> melts = melts(h);
         List<String> wrong = new ArrayList<>();
         for (Object[] e : expect) {
@@ -172,6 +171,11 @@ public class BugHunt4GameTests {
             if (!got.equals(List.of((Integer) e[2]))) {
                 wrong.add(e[0] + " gives " + got + " mB of " + e[1] + ", expected " + e[2]);
             }
+        }
+        for (String id : noIron) {
+            ItemStack stack = new ItemStack(item(id));
+            melts.stream().filter(m -> m.fluid().endsWith("molten_iron") && m.input().test(stack))
+                    .forEach(m -> wrong.add(id + " still gives " + m.amount() + " mB of iron"));
         }
         h.assertTrue(wrong.isEmpty(), String.join("; ", wrong));
         h.succeed();

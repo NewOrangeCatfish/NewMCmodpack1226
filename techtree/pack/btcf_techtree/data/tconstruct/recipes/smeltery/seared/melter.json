@@ -13,14 +13,11 @@
   },
   "G": {
    "item": "tconstruct:seared_bricks"
-  },
-  "I": {
-   "tag": "forge:ingots/iron"
   }
  },
  "pattern": [
   "BGB",
-  "BIB"
+  "BBB"
  ],
  "result": {
   "item": "tconstruct:seared_melter"
