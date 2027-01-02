@@ -2,10 +2,12 @@ package io.github.neworangecatfish.btcf.endgame.vessel;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerXpEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -40,6 +42,13 @@ public final class DragonXp {
                 mark(orb);
                 return;
             }
+        }
+    }
+
+    @SubscribeEvent
+    public static void tracked(PlayerEvent.StartTracking e) {
+        if (e.getTarget() instanceof ExperienceOrb orb && e.getEntity() instanceof ServerPlayer p && isDragonOrb(orb)) {
+            io.github.neworangecatfish.btcf.endgame.net.EndgameNetwork.dragonOrb(p, orb);
         }
     }
 

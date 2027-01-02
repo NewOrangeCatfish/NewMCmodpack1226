@@ -10,7 +10,8 @@ param(
     [switch]$NoJei,               # do not download JEI
     [switch]$NoJade,              # do not download Jade (the look-at box that names the needed pickaxe)
     [switch]$NoTechTree,          # do not download Tinkers' Construct, Mantle, Create and Mekanism (the tech tree mods, on by default)
-    [switch]$IceAndFire,          # also download Ice and Fire CE 1.2.7 + libraries (pinned Modrinth versions) and turn the End fight trial on
+    [switch]$NoIceAndFire,        # do not download Ice and Fire CE and its libraries (on by default, with the End fight trial for new worlds)
+    [switch]$IceAndFire,          # kept so old instructions still work: Ice and Fire is part of every install now
     [int]$WindowWidth = 1600,     # game window size written into the launcher profile (vanilla default is a small 854x480)
     [int]$WindowHeight = 900,
     [switch]$NoPause,             # do not wait for Enter (tests)
@@ -219,7 +220,7 @@ try {
         Say 'JEI skipped (-NoJei).'
     }
 
-    # 5b. Pinned Modrinth versions (hash checked, no "latest"): the tech tree mods by default, Ice and Fire CE on request.
+    # 5b. Pinned Modrinth versions (hash checked, no "latest"): the tech tree mods and Ice and Fire CE, all by default.
     #     Failure is not fatal. Pins are Modrinth VERSION ids (api.modrinth.com/v2/version/<id>).
     function Install-PinnedMods($ids) {
         foreach ($id in $ids) {
@@ -227,6 +228,8 @@ try {
             $f = @($ver.files | Where-Object { $_.primary })[0]
             if (-not $f) { $f = @($ver.files)[0] }
             $dest = Join-Path $mods $f.filename
+            # A file left over from a broken download fails the hash check and is fetched again.
+            if ((Test-Path $dest) -and (Get-FileHash -Algorithm SHA512 $dest).Hash.ToLower() -ne $f.hashes.sha512.ToLower()) { Remove-Item -Force $dest }
             if (-not (Test-Path $dest)) {
                 Download $f.url $dest
                 $got = (Get-FileHash -Algorithm SHA512 $dest).Hash.ToLower()
@@ -257,9 +260,10 @@ try {
         Say 'Tech tree mods skipped (-NoTechTree).'
     }
 
-    if ($IceAndFire) {
+    if (-not $NoIceAndFire) {
         try {
-            Install-PinnedMods @('er2PNtdp', 'py0cld87', 'm0j5CMqc', 'XDxq18VI', '1MKTLiiG')  # Ice and Fire CE 1.2.7, Uranus, Jupiter, Cloth Config, Architectury
+            # The libraries first and Ice and Fire last: a failed download never leaves it without them (the game would not start).
+            Install-PinnedMods @('py0cld87', 'm0j5CMqc', 'XDxq18VI', '1MKTLiiG', 'er2PNtdp')  # Uranus, Jupiter, Cloth Config, Architectury, Ice and Fire CE 1.2.7
             $cfg = Join-Path $defCfg 'btcf-server.toml'
             if ((Test-Path $cfg) -and -not (Select-String -Path $cfg -Pattern '^\[endfight\]' -Quiet)) {
                 Add-Content -Path $cfg -Value "`r`n[endfight]`r`n`telemental-trial = true`r`n`temperor-rules = true`r`n"
@@ -277,8 +281,11 @@ try {
             [System.IO.File]::WriteAllText($iafCfg, ($iafJson | ConvertTo-Json -Depth 10), (New-Object System.Text.UTF8Encoding($false)))
             Say 'Ice and Fire custom main menu is OFF (config\iceandfire\iaf-client.json).'
         } catch {
-            Warn "Ice and Fire download failed, the End fight trial will not run: $($_.Exception.Message)"
+            Warn "Ice and Fire download failed, continuing without it (no dragons, no silver): $($_.Exception.Message)"
+            Warn 'Run the installer again to get it.'
         }
+    } else {
+        Say 'Ice and Fire skipped (-NoIceAndFire).'
     }
 
     # 6. Launcher profile
@@ -289,7 +296,7 @@ try {
         $json | Add-Member -NotePropertyName 'profiles' -NotePropertyValue (New-Object PSObject) -Force
     }
     $now = (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss.000'Z'")
-    # Memory: Create + Mekanism + Tinkers (+ Ice and Fire) are heavy. Half of the PC's RAM, at least 3 GB, at most 6 GB; 4 GB if unknown.
+    # Memory: Create + Mekanism + Tinkers + Ice and Fire are heavy. Half of the PC's RAM, at least 3 GB, at most 6 GB; 4 GB if unknown.
     $xmx = 4
     try {
         $ramGb = [math]::Floor((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)

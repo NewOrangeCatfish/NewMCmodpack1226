@@ -60,6 +60,7 @@ public final class EndgameClient {
             EntityRenderers.register(EndgameRegistry.DYNAMITE.get(), ThrownItemRenderer::new);
             BlockEntityRenderers.register(EndgameRegistry.BEACON_BE.get(), BeaconBeamRenderer::new);
             BlockEntityRenderers.register(EndgameRegistry.VESSEL_BE.get(), VesselXpRenderer::new);
+            ClientCompass.register();
         });
     }
 }

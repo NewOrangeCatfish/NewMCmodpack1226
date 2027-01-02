@@ -1,10 +1,16 @@
 package io.github.neworangecatfish.btcf.gametest;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.automation.NaturalStone;
 import io.github.neworangecatfish.btcf.ladderhint.LadderHints;
 import io.github.neworangecatfish.btcf.ladderhint.LadderLook;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -15,6 +21,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * The ladder hint rules with vanilla tools and vanilla tags standing in for the ladder's own tag (which is empty without
@@ -44,25 +51,52 @@ public class LadderHintGameTests {
         h.succeed();
     }
 
-    /** The look-at box: the right tool for the block, and stone never the iron pickaxe its tag would suggest. */
+    /**
+     * The look-at box adds nothing but a pickaxe head: every state of every registered block, the other mods' blocks too in a
+     * REAL_MODS run, either needs a pickaxe or shows nothing. No block shows a shovel or axe.
+     */
     @GameTest(template = "empty", batch = BATCH)
-    public static void lookAtBoxNamesTheTool(GameTestHelper h) {
-        LadderLook stone = LadderLook.of(Blocks.STONE.defaultBlockState(), false);
-        h.assertTrue(new LadderLook(LadderLook.Tool.NONE, 0).equals(stone), "no ladder: stone shows no tool, got " + stone);
-        h.assertTrue(LadderLook.of(Blocks.COPPER_ORE.defaultBlockState(), false) == null, "no ladder: ores are left to the box");
-        expect(h, Blocks.COPPER_ORE, LadderLook.Tool.PICKAXE, 1);
-        expect(h, Blocks.GRASS_BLOCK, LadderLook.Tool.SHOVEL, 0);
-        expect(h, Blocks.GLASS, LadderLook.Tool.NONE, 0);
-        for (LadderLook.Tool tool : new LadderLook.Tool[] {LadderLook.Tool.SHOVEL, LadderLook.Tool.AXE}) {
-            String picture = "/assets/" + new LadderLook(tool, 0).icon().replace(':', '/');
-            h.assertTrue(LadderLook.class.getResource(picture) != null, "missing " + picture);
+    public static void lookAtBoxShowsOnlyPickaxes(GameTestHelper h) {
+        List<String> bad = new ArrayList<>();
+        Map<String, int[]> seen = new TreeMap<>(); // per mod: blocks checked, blocks with a pickaxe head
+        for (Block block : ForgeRegistries.BLOCKS) {
+            ResourceLocation id = ForgeRegistries.BLOCKS.getKey(block);
+            boolean shows = false;
+            for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+                if (LadderLook.of(state, false) != null) {
+                    bad.add(id + ": shows something with the ladder off");
+                    break;
+                }
+                LadderLook look = LadderLook.of(state, true);
+                if (look == null) {
+                    continue;
+                }
+                shows = true;
+                boolean pickaxe = NaturalStone.strataOf(state) >= 0 || state.is(LadderHints.LADDER_GATED)
+                        || state.is(BlockTags.MINEABLE_WITH_PICKAXE);
+                if (!pickaxe || look.rung() < 1 || look.rung() > 12
+                        || !look.icon().equals(look.rung() == 12 ? "btcf:steel_pickaxe" : "tconstruct:pick_head")) {
+                    bad.add(id + ": " + look + " " + look.icon());
+                    break;
+                }
+            }
+            int[] count = seen.computeIfAbsent(id.getNamespace(), n -> new int[2]);
+            count[0]++;
+            count[1] += shows ? 1 : 0;
+        }
+        seen.forEach((mod, count) -> System.out.println("look-at box: " + mod + " " + count[0] + " blocks checked, "
+                + count[1] + " show a pickaxe head"));
+        h.assertTrue(bad.isEmpty(), bad.size() + " bad: " + String.join("; ", bad.subList(0, Math.min(10, bad.size()))));
+        for (Block block : new Block[] {Blocks.SNOW, Blocks.SNOW_BLOCK, Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.OAK_LOG,
+                Blocks.GLASS, Blocks.COBWEB}) {
+            h.assertTrue(LadderLook.of(block.defaultBlockState(), true) == null, block + " shows nothing");
+        }
+        h.assertTrue(new LadderLook(1).equals(LadderLook.of(Blocks.COPPER_ORE.defaultBlockState(), true)), "copper ore");
+        for (String gone : new String[] {"shovel_head", "axe_head"}) {
+            h.assertTrue(LadderLook.class.getResource("/assets/btcf/textures/gui/" + gone + ".png") == null,
+                    gone + " picture is back");
         }
         h.succeed();
-    }
-
-    private static void expect(GameTestHelper h, Block block, LadderLook.Tool tool, int rung) {
-        LadderLook got = LadderLook.of(block.defaultBlockState(), true);
-        h.assertTrue(new LadderLook(tool, rung).equals(got), block + ": " + got);
     }
 
     /** A pickaxe that is too weak leaves the block; a good one, a bare hand and other tools do not. */

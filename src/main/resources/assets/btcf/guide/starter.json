@@ -202,7 +202,11 @@
     "- On a Blood Moon light stops nothing, mobs appear as close as 5 blocks, and zombies break blocks.",
     "- On a Blood Moon or in an eclipse, mobs also appear on glass, leaves and slabs.",
     "- On a Blood Moon, mobs more than 20 blocks above or below you vanish now and then, unless they stand on wood.",
-    "- During an eclipse mobs can appear in daylight, and in lit places too."
+    "- During an eclipse mobs can appear in daylight, and in lit places too.",
+    "# Mobs a plain weapon cannot hurt",
+    "Wights, Shadows, Fire Elementals, Oozes and Puddings shrug off ordinary weapons. A silver tool hurts them, and so does an enchanted one, soulforged steel or Smite.",
+    "Silver needs Ice and Fire: smelt its silver ore and cast a part of a Tinkers' tool from it. Without Ice and Fire there is no silver.",
+    "Without those: water hurts a Fire Elemental, fire a Wight or a Shadow, lava an Ooze or a Pudding."
    ]
   },
   {

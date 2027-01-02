@@ -92,6 +92,9 @@ public class VillageZombieGameTests {
         ZombieVillager zombie = villageZombie(h, new BlockPos(3, 1, 3), "btcf:librarian");
         // the villager wanders off in the ticks after its cure, so look well past the arena
         AABB area = new AABB(h.absolutePos(new BlockPos(3, 1, 3))).inflate(24);
+        // a name the villager keeps: other tests' villagers can stand inside the search box
+        var name = net.minecraft.network.chat.Component.literal("cured-" + zombie.getId());
+        zombie.setCustomName(name);
         new UrnEntity(level, zombie.getX(), zombie.getY() + 1, zombie.getZ()).onHit(new EntityHitResult(zombie));
         h.assertTrue(zombie.isConverting(), "the urn starts the cure");
         CompoundTag tag = new CompoundTag();
@@ -99,7 +102,7 @@ public class VillageZombieGameTests {
         tag.putInt("ConversionTime", 20); // BTW's 3 to 5 minutes, cut short
         zombie.readAdditionalSaveData(tag);
         h.runAfterDelay(80, () -> {
-            List<BtcfVillager> cured = level.getEntitiesOfClass(BtcfVillager.class, area);
+            List<BtcfVillager> cured = level.getEntitiesOfClass(BtcfVillager.class, area, x -> name.equals(x.getCustomName()));
             try {
                 h.assertTrue(cured.size() == 1, "one villager comes back: " + cured.size() + ", zombie " + zombie.getRemovalReason() + " after " + zombie.tickCount + " ticks; villagers anywhere " + level.getEntities((net.minecraft.world.entity.Entity) null, area.inflate(300), e -> e instanceof net.minecraft.world.entity.npc.Villager));
                 BtcfVillager v = cured.get(0);
@@ -133,13 +136,16 @@ public class VillageZombieGameTests {
         h.assertTrue("blacksmith".equals(loaded.btcfProfessionName()), "an armorer loads as a blacksmith: " + loaded.btcfProfessionName());
         ZombieVillager zombie = villageZombie(h, new BlockPos(3, 1, 3), "minecraft:cartographer");
         AABB area = new AABB(h.absolutePos(new BlockPos(3, 1, 3))).inflate(24);
+        // a name the villager keeps: other tests' villagers can stand inside the search box
+        var name = net.minecraft.network.chat.Component.literal("cured-" + zombie.getId());
+        zombie.setCustomName(name);
         new UrnEntity(level, zombie.getX(), zombie.getY() + 1, zombie.getZ()).onHit(new EntityHitResult(zombie));
         CompoundTag tag = new CompoundTag();
         zombie.addAdditionalSaveData(tag);
         tag.putInt("ConversionTime", 20);
         zombie.readAdditionalSaveData(tag);
         h.runAfterDelay(80, () -> {
-            List<BtcfVillager> cured = level.getEntitiesOfClass(BtcfVillager.class, area);
+            List<BtcfVillager> cured = level.getEntitiesOfClass(BtcfVillager.class, area, x -> name.equals(x.getCustomName()));
             try {
                 h.assertTrue(cured.size() == 1, "one villager comes back: " + cured.size());
                 BtcfVillager v = cured.get(0);

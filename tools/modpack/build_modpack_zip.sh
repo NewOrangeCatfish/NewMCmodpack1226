@@ -6,8 +6,8 @@
 #
 # The zip holds: Install-BetterThanCatfish.bat (the one click), install.ps1 (does the work), README.txt,
 # defaultconfigs/btcf-server.toml (Nightmare Mode on for new worlds), mods/btcf-<version>.jar and mods/oat-<version>.jar (our own two jars).
-# It holds NO Minecraft, Forge or JEI file: install.ps1 downloads Forge from
-# maven.minecraftforge.net and JEI from Modrinth on the player's machine, and the official launcher downloads Minecraft.
+# It holds NO Minecraft, Forge or other mod's file: install.ps1 downloads Forge from
+# maven.minecraftforge.net and the other mods from Modrinth on the player's machine, and the official launcher downloads Minecraft.
 # It never accepts the Minecraft EULA (the launcher shows it when the player logs in).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -38,7 +38,6 @@ cp tools/modpack/btcf-server.toml "$OUT/defaultconfigs/"
 cp "$JAR" "$OAT_JAR" "$OUT/mods/"
 # Windows wants CRLF in .bat and .ps1; sources in the repo stay LF.
 sed 's/$/\r/' tools/modpack/Install-BetterThanCatfish.bat > "$OUT/Install-BetterThanCatfish.bat"
-sed 's/$/\r/' tools/modpack/Install-BetterThanCatfish-WithIceAndFire.bat > "$OUT/Install-BetterThanCatfish-WithIceAndFire.bat"
 sed "s/\r\$//; s/\$/\r/" tools/modpack/install.ps1 > "$OUT/install.ps1"
 grep -P '[^\x00-\x7F]' "$OUT/install.ps1" && { echo "install.ps1 must be ASCII (Windows PowerShell 5.1 reads BOM-less files as ANSI)"; exit 1; } || true
 

@@ -52,6 +52,7 @@ public class UrnEntity extends ThrowableItemProjectile {
         ServerPlayer cause = getOwner() instanceof ServerPlayer p ? p : null;
         boolean loose = true;
         if (hit instanceof EntityHitResult ehr) {
+            ehr.getEntity().hurt(damageSources().thrown(this, getOwner()), 0.0F); // BTW: a hit with no damage, felt and resented
             if (ehr.getEntity() instanceof net.minecraft.world.entity.monster.ZombieVillager zv && SoulCure.start(zv, cause)) loose = false;
             else if (ehr.getEntity() instanceof Mob m && Possession.possess(m, cause, Possession.SRC_URN)) loose = false;
         } else if (hit instanceof BlockHitResult bhr) {

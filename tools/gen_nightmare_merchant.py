@@ -50,11 +50,18 @@ def healing_splash():
     return trade
 
 
+def healing_buy():
+    """The Merchant buys Potions of Healing II; the source asks for one or two in one stack, they do not stack here."""
+    trade = buy("healing_potion", 2, "minecraft:potion", 1, 1)
+    trade["input"]["potion"] = "minecraft:strong_healing"
+    return trade
+
+
 NM = lambda n: "btcf:nm_" + n
 
 TRADES = [
     buy("rotten_flesh", 1, "minecraft:rotten_flesh", 8, 16, 0.3),
-    buy("black_dye", 1, "minecraft:black_dye", 12, 18, 0.3),
+    buy("black_dye", 1, "minecraft:ink_sac", 12, 18, 0.3),  # 1.6.4 black dye is the ink sac
     buy("magic_feather", 1, NM("magic_feather"), 1, 2, 0.3),
     buy("ender_pearl", 1, "minecraft:ender_pearl", 1, 1),
     buy("fire_rod", 1, NM("hell_fire_rod"), 1, 3, 0.5),
@@ -86,6 +93,7 @@ TRADES = [
     scroll("scroll_blast", 2, NM("darksun_fragment"), 1, 2, "blast_protection", 0.55),
     scroll("scroll_sharpness", 3, NM("darksun_fragment"), 4, 8, "sharpness", 0.55),
     sell("soul_flux", 2, "btcf:soul_flux", 4, 8),
+    healing_buy(),
     buy("creeper_tear_4", 4, NM("creeper_tear"), 1, 1, 0.2),
     sell("blood_bones_3", 3, NM("blood_bones"), 1, 1, 0.02),
     sell("blood_bones_4", 4, NM("blood_bones"), 1, 1, 1.2),

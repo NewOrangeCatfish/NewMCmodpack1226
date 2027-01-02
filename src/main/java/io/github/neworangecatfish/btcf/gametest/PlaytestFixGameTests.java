@@ -117,13 +117,13 @@ public class PlaytestFixGameTests {
         Cow cow = h.spawnWithNoFreeWill(EntityType.COW, POS);
         float before = p.getHealth();
         h.assertTrue(KickBack.kick(cow, p), "an adult cow kicks a player standing next to it");
-        h.assertTrue(Math.abs(before - p.getHealth() - KickBack.COW_DAMAGE) < 0.01F, "7 damage, health went " + before + " to " + p.getHealth());
+        h.assertTrue(Math.abs(before - p.getHealth() - GameTestSupport.mobDamageOnPlayer(h, KickBack.COW_DAMAGE)) < 0.01F, "7 damage on Normal, health went " + before + " to " + p.getHealth());
         h.assertTrue(!KickBack.kick(cow, p), "no second kick inside the cooldown");
         cow.getPersistentData().remove("btcf_last_kick");
         cow.setBaby(true);
         h.assertTrue(!cow.isBaby() || KickBack.damageOf(cow) > 0, "damage table has cows");
         var horse = h.spawnWithNoFreeWill(EntityType.HORSE, new BlockPos(1, 1, 3));
-        h.assertTrue(KickBack.damageOf(horse) == KickBack.HORSE_DAMAGE, "horses kick for 3");
+        h.assertTrue(KickBack.damageOf(horse) == 8.0F, "horses kick for 8 (the owner's number)");
         h.assertTrue(KickBack.damageOf(h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 1, 3))) == 0, "pigs do not kick");
         h.succeed();
     }

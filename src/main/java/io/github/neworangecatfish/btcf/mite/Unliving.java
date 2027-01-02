@@ -10,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -20,21 +21,54 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * Which weapons hurt the mobs that mundane weapons cannot. MITE asks for silver or enchantment; we have no silver, so a weapon
- * counts when it is enchanted, is in {@code btcf:harms_the_unliving} (soulforged steel), or is a Tinkers' tool with Smite.
+ * Which weapons hurt the mobs that mundane weapons cannot. MITE asks for silver or enchantment: a weapon counts when it is
+ * enchanted, is in {@code btcf:harms_the_unliving} (soulforged steel), is silver, or is a Tinkers' tool with Smite.
+ * Silver is Ice and Fire's: its own tools ({@code btcf:silver_weapons}) and any Tinkers' tool with a silver part.
  */
 public final class Unliving {
     private Unliving() {}
 
     public static final TagKey<Item> BANE = TagKey.create(Registries.ITEM, new ResourceLocation(BtcfInfo.MOD_ID, "harms_the_unliving"));
 
+    public static final TagKey<Item> SILVER = ItemTags.create(new ResourceLocation(BtcfInfo.MOD_ID, "silver_weapons"));
+    public static final TagKey<Item> SILVER_INGOTS = ItemTags.create(new ResourceLocation("forge", "ingots/silver"));
+    private static final String SILVER_MATERIAL = "tconstruct:silver";
+
+    /** Whether this game has silver to make a weapon from: Tinkers' tools, and a mod that brings silver ingots. */
+    public static boolean silverExists() {
+        var items = ForgeRegistries.ITEMS.tags();
+        return ModList.get().isLoaded("tconstruct") && items != null && !items.getTag(SILVER_INGOTS).isEmpty();
+    }
+
+    public static boolean isSilver(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        if (stack.is(SILVER)) {
+            return true;
+        }
+        CompoundTag tag = stack.getTag();
+        if (tag != null && tag.contains("tic_materials", Tag.TAG_LIST)) {
+            ListTag materials = tag.getList("tic_materials", Tag.TAG_STRING);
+            for (int i = 0; i < materials.size(); i++) {
+                String material = materials.getString(i);
+                if (material.equals(SILVER_MATERIAL) || material.startsWith(SILVER_MATERIAL + "#")) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     public static boolean isBane(ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
         }
-        if (stack.isEnchanted() || stack.is(BANE)) {
+        if (stack.isEnchanted() || stack.is(BANE) || isSilver(stack)) {
             return true;
         }
         CompoundTag tag = stack.getTag();
@@ -89,7 +123,8 @@ public final class Unliving {
             return true;
         }
         if (!mob.level().isClientSide && source.getEntity() instanceof Player player) {
-            player.displayClientMessage(Component.translatable("message.btcf.mite_immune", mob.getDisplayName()), true);
+            String message = silverExists() ? "message.btcf.mite_immune_silver" : "message.btcf.mite_immune";
+            player.displayClientMessage(Component.translatable(message, mob.getDisplayName()), true);
             mob.playSound(SoundEvents.SHIELD_BLOCK, 0.5F, 1.6F);
         }
         return false;

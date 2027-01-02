@@ -26,6 +26,10 @@ public final class MeaEventsAccess {
         return MeaEvents.summonSkeletonNear(wither);
     }
 
+    public static void witherSummon(net.minecraft.world.entity.boss.wither.WitherBoss wither) {
+        MeaEvents.witherSummon(wither);
+    }
+
     public static void endermanMoveTarget(net.minecraft.world.entity.monster.EnderMan em) {
         MeaEvents.endermanMoveTarget(em);
     }

@@ -84,6 +84,31 @@ public final class BeaconLocations extends SavedData {
         return best;
     }
 
+    /**
+     * Where a compass points from (x, z) in BTW: the beacon with the strongest magnetic field there, or null when the
+     * compass is left to itself. In a natural world the world spawn pulls like a level 2 point and beacons have no range
+     * limit; elsewhere a beacon pulls only within its range.
+     */
+    public BlockPos compassPull(double x, double z, boolean natural, BlockPos spawn) {
+        BlockPos best = null;
+        double strongest = 0.0;
+        if (natural) {
+            double dx = spawn.getX() - x, dz = spawn.getZ() - z;
+            strongest = BeaconRules.MAGNETIC_FIELD_STRENGTH[2] / (dx * dx + dz * dz);
+        }
+        for (Point p : points) {
+            int f = p.fieldLevel();
+            if (f < 1) continue;
+            double dx = p.pos.getX() - x, dz = p.pos.getZ() - z, d2 = dx * dx + dz * dz;
+            double s = natural ? BeaconRules.MAGNETIC_FIELD_STRENGTH[f] / d2 : BeaconRules.magneticStrength(f, d2);
+            if (s > strongest) {
+                best = p.pos;
+                strongest = s;
+            }
+        }
+        return best;
+    }
+
     /** Magnetic field strength at (x, z): sum over beacons in range, or -1 when none is in range. */
     public double magneticStrengthAt(double x, double z) {
         double sum = 0;

@@ -134,6 +134,7 @@ public final class Possession {
             return;
         }
         if (lvl == 1) {
+            if (m.isBaby()) return; // BTW: the soul takes a young animal over only once it has grown
             var tag = m.getPersistentData();
             int t = Math.max(0, tag.getInt(TIMER_TAG) - 1);
             tag.putInt(TIMER_TAG, t);

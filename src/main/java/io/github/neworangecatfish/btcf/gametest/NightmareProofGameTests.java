@@ -339,14 +339,10 @@ public class NightmareProofGameTests {
 
     /** nm087: with Bloodmare on, the world clock check makes an ordinary hardmode night a Blood Moon. */
     @GameTest(template = "empty", batch = "nmpBloodmare")
-    public static void bloodmareMakesAnOrdinaryNightABloodMoon(GameTestHelper h) throws Exception {
+    public static void bloodmareMakesAnOrdinaryNightABloodMoon(GameTestHelper h) {
         MinecraftServer server = h.getLevel().getServer();
         ServerLevel overworld = server.overworld();
         var data = server.getWorldData().overworldData();
-        var field = BtcfConfig.class.getDeclaredField("NIGHTMARE_BLOODMARE");
-        field.setAccessible(true);
-        var bloodmare = (net.minecraftforge.common.ForgeConfigSpec.BooleanValue) field.get(null);
-        boolean was = bloodmare.get();
         boolean rain = data.isRaining();
         long day = overworld.getDayTime();
         Runnable restore = PathPlayers.keepWorldProgress(h);
@@ -357,14 +353,14 @@ public class NightmareProofGameTests {
             WorldProgressData.get(server).endReached = false;
             WorldProgressData.get(server).dragonDefeated = false;
             overworld.setDayTime(2 * 24000L + 18000L); // no full moon
-            bloodmare.set(false);
+            BtcfConfig.forceBloodmare(false);
             NightmareState.refresh(server);
             h.assertTrue(!NightmareState.bloodMoon(), "an ordinary night");
-            bloodmare.set(true);
+            BtcfConfig.forceBloodmare(true);
             NightmareState.refresh(server);
             h.assertTrue(NightmareState.bloodMoon(), "Bloodmare makes it a Blood Moon");
         } finally {
-            bloodmare.set(was);
+            BtcfConfig.forceBloodmare(null);
             overworld.setDayTime(day);
             overworld.setWeatherParameters(rain ? 0 : 6000, rain ? 6000 : 0, rain, false);
             off();
@@ -453,7 +449,7 @@ public class NightmareProofGameTests {
         h.succeed();
     }
 
-    /** nm063: a villager walks to a player holding a refined diamond ingot, and takes it as a breeding gift. */
+    /** nm063: a villager walks to a player holding a refined diamond ingot, and takes a diamond ingot as a breeding gift. */
     @GameTest(template = "arena", batch = "nmpLure", timeoutTicks = 200)
     public static void villagersFollowARefinedDiamondAndTakeItAsAGift(GameTestHelper h) {
         for (int x = 0; x < 9; x++) {
@@ -464,13 +460,14 @@ public class NightmareProofGameTests {
         on(NightmareStage.PRE_HARDMODE);
         var villager = h.spawn(io.github.neworangecatfish.btcf.villager.BtcfVillagers.VILLAGER.get(), new BlockPos(1, 1, 1));
         ServerPlayer p = join(h, new BlockPos(7, 1, 7));
-        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("btcf", "diamond_ingot")), 2));
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("btcf", "nm_refined_diamond_ingot")), 2));
         double before = villager.distanceTo(p);
         h.succeedWhen(() -> {
             h.assertTrue(villager.distanceTo(p) < before - 4.0, "the villager comes, " + before + " then " + villager.distanceTo(p));
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("btcf", "diamond_ingot"))));
             villager.setAge(0);
             villager.mobInteract(p, InteractionHand.MAIN_HAND);
-            h.assertTrue(villager.inLove() > 0, "the ingot puts it in the mood");
+            h.assertTrue(villager.inLove() > 0, "a diamond ingot puts it in the mood");
             off();
             leave(p);
         });

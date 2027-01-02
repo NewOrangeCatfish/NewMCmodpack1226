@@ -258,11 +258,11 @@ public class BtcfVillager extends Villager {
         goalSelector.addGoal(2, new DiamondLure(this));
     }
 
-    /** Nightmare Mode (EntityVillagerMixin.addTemptingItem, MIT): villagers follow a held diamond ingot. */
+    /** Nightmare Mode (EntityVillagerMixin.addTemptingItem, MIT): villagers follow a held refined diamond ingot. */
     public static final class DiamondLure extends net.minecraft.world.entity.ai.goal.TemptGoal {
         public DiamondLure(net.minecraft.world.entity.PathfinderMob villager) {
             super(villager, 0.6D, net.minecraft.world.item.crafting.Ingredient.of(
-                    net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "diamond_ingot"))), false);
+                    net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "nm_refined_diamond_ingot"))), false);
         }
 
         @Override

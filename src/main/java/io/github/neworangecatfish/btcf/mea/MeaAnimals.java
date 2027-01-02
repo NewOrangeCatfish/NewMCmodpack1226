@@ -120,15 +120,15 @@ public final class MeaAnimals {
 
     /** Called every 10 ticks: an animal that has had a player's box against its own for 10 ticks turns on them. */
     public static void pushCheck(Animal animal) {
-        Player near = animal.level().getNearestPlayer(animal, 1.5);
+        pushedBy(animal, animal.level().getNearestPlayer(animal, 1.5));
+    }
+
+    public static void pushedBy(Animal animal, Player near) {
         var data = animal.getPersistentData();
         if (near != null && !near.isCreative() && animal.getBoundingBox().inflate(MeaRules.PUSH_MARGIN).intersects(near.getBoundingBox())) {
             int count = data.getInt("btcf_mea_push") + 10;
             if (count >= MeaRules.PUSH_TICKS * 2) {
-                animal.setLastHurtByMob(near);
-                if (animal instanceof Pig || animal instanceof Cow) {
-                    animal.setTarget(near);
-                }
+                animal.setLastHurtByMob(near); // it bolts; a push is not a blow, so pigs and cows do not fight over it
                 count = 0;
             }
             data.putInt("btcf_mea_push", count);

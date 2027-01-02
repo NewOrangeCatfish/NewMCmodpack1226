@@ -83,6 +83,8 @@ public final class BeaconEffects {
         e.setPickUpDelay(10);
         p.level().addFreshEntity(e);
         p.level().playSound(null, p, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.2F, 1.25F);
+        p.level().playSound(null, p, SoundEvents.PLAYER_HURT, SoundSource.PLAYERS, 1.0F, (p.getRandom().nextFloat() - p.getRandom().nextFloat()) * 0.2F + 1.0F);
+        p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, p.getX() + vx * 0.5, p.getY() + 0.5, p.getZ() + vz * 0.5, 5, 0.1, 0.1, 0.1, 0.0);
         return true;
     }
 
@@ -144,7 +146,10 @@ public final class BeaconEffects {
     public static Mob spawnAntennaMob(ServerLevel level, BlockPos pos) {
         boolean end = level.dimension() == net.minecraft.world.level.Level.END;
         if (!level.getBlockState(pos).getCollisionShape(level, pos).isEmpty() || !level.getFluidState(pos).isEmpty()) return null;
-        if (!level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) return null;
+        var floor = level.getBlockState(pos.below());
+        if (!floor.isFaceSturdy(level, pos.below(), Direction.UP)) return null;
+        // BTW: beacon mobs obey the monster spawning rules (nothing on bedrock, wood, wool or wicker)
+        if (floor.is(net.minecraft.world.level.block.Blocks.BEDROCK) || floor.is(io.github.neworangecatfish.btcf.misc.BedrockSpawnEvents.NO_MONSTER_SPAWNS)) return null;
         EntityType<? extends Mob> type = end ? EntityType.SILVERFISH : EntityType.ENDERMAN;
         Mob mob = type.create(level);
         if (mob == null) return null;

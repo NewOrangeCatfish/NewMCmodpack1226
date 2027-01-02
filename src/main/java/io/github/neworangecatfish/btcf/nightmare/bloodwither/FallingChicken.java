@@ -36,8 +36,8 @@ public class FallingChicken extends Chicken {
         super.aiStep();
         this.eggTime = Integer.MAX_VALUE;
         if (!this.onGround() && this.getDeltaMovement().y < 0.0) {
-            // the vanilla chicken slows a fall to 0.6 a tick; the source speeds it up by 1.2, so undo and apply
-            this.setDeltaMovement(this.getDeltaMovement().multiply(1.0, 2.0, 1.0));
+            // the source speeds the fall by 1.2 after the chicken's own 0.6, so the crystals float down slowly
+            this.setDeltaMovement(this.getDeltaMovement().multiply(1.0, 1.2, 1.0));
         }
         if (!this.level().isClientSide && (this.getY() <= this.level().getMinBuildHeight() || this.tickCount > 1000)) {
             this.discard();

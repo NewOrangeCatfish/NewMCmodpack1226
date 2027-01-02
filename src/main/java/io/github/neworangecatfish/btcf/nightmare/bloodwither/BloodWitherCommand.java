@@ -38,7 +38,8 @@ public final class BloodWitherCommand {
             return 0;
         }
         var pos = src.getPosition();
-        BloodWither w = BloodWither.summon(src.getLevel(), (int) Math.floor(pos.x), y, (int) Math.floor(pos.z), true);
+        BloodWither w = BloodWither.summonFrom(src.getLevel(), (int) Math.floor(pos.x), y, (int) Math.floor(pos.z),
+                net.minecraft.core.BlockPos.containing(pos));
         src.sendSuccess(() -> Component.literal(w == null ? "Could not summon" : "The Bloodwither wakes at height " + y), true);
         return w == null ? 0 : 1;
     }

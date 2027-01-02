@@ -19,11 +19,10 @@ Owner approved the ladder on 2027-01-02. This part shows which pickaxe an ore ne
 
 ## Look-at box (Jade, owner's ask 2027-01-02)
 - Optional mod, Jade 11.13.4 by Snownee (CC BY-NC-SA 4.0), downloaded by the installer (`-NoJade` skips it). Never in the repo.
-- `ladderhint/client/jade/LadderJadePlugin` replaces Jade's harvest tool icons (owner's ask 2027-01-02): top right the head of
-  the tool that digs the block, in the needed material (the Tinkers pick head; our own shovel and axe head pictures,
-  because Tinkers has none that reads at that size), and one line "Harvest Level: Bronze". No tick or cross, nothing
-  about the held item. Blocks without a level (dirt, grass, logs) show a plain grey head and no line; blocks no
-  pickaxe, shovel or axe digs (glass, wool) show neither. Without Tinkers, Jade's own icons stay (except on stone).
+- `ladderhint/client/jade/LadderJadePlugin`: on a block that needs a pickaxe, that pickaxe's head top right (the Tinkers pick
+  head; rung 12 shows BTW's whole soulforged pickaxe, it has no head) and one line "Harvest Level: Bronze". Nothing on any
+  other block, shovel and axe blocks included (owner's ask 2027-01-02). Jade's own harvest tool icons are removed everywhere,
+  also without Tinkers. GameTest `lookAtBoxShowsOnlyPickaxes` goes through every registered block.
 
 ## Looked at in the real client (2027-01-02, Tinkers and Jade installed)
 - Jade box, ore tooltip, weak-hit message, ladder advancements, guide chapter, ores, ingots and pick heads: all render.

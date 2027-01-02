@@ -280,15 +280,19 @@ public class AchievementPathGameTests {
         }
     }
 
+    /** Shelves in a checkerboard: BTW counts one only with air beside it. */
     private static void bookshelves(GameTestHelper h, BlockPos centre, int count) {
         int placed = 0;
-        for (int x = -6; x <= 6 && placed < count; x++) {
-            for (int z = -6; z <= 6 && placed < count; z++) {
-                if (Math.abs(x) <= 2 && Math.abs(z) <= 2) continue;
-                h.setBlock(centre.offset(x, 0, z), Blocks.BOOKSHELF);
-                placed++;
+        for (int y = 0; y <= 2; y++) {
+            for (int x = -6; x <= 6 && placed < count; x++) {
+                for (int z = -6; z <= 6 && placed < count; z++) {
+                    if (Math.abs(x) <= 2 && Math.abs(z) <= 2 || (x + z) % 2 != 0) continue;
+                    h.setBlock(centre.offset(x, y, z), Blocks.BOOKSHELF);
+                    placed++;
+                }
             }
         }
+        h.assertTrue(placed == count, "placed " + placed + " of " + count + " shelves");
     }
 
     private static InfernalEnchanterMenu enchanter(GameTestHelper h, ServerPlayer p, BlockPos table) {

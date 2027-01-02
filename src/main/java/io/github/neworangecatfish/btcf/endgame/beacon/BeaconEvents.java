@@ -40,7 +40,10 @@ public final class BeaconEvents {
         restoreFortune(p);
     }
 
-    /** One update pass for a player: each effect with a cooldown fires every 80 ticks (offset by the player id). */
+    /**
+     * One update pass for a player: each effect with a cooldown fires when the world time is a multiple of 80, as in BTW.
+     * (The nausea beacon poisons on multiples of 25 of that same clock, so an offset per player left some of them unpoisoned.)
+     */
     public static void applyAll(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
         BeaconLocations loc = BeaconLocations.get(level);
@@ -48,7 +51,7 @@ public final class BeaconEvents {
         long t = level.getGameTime();
         for (BeaconKind kind : BeaconKind.values()) {
             if (!kind.ambient) continue;
-            if (kind.hasCooldown() && (t + p.getId()) % kind.cooldownTicks() != 0) continue;
+            if (kind.hasCooldown() && t % kind.cooldownTicks() != 0) continue;
             int lv = loc.levelAt(kind, p.getBlockX(), p.getBlockZ());
             if (lv > 0) BeaconEffects.applyToPlayer(p, kind, lv);
         }
@@ -78,7 +81,7 @@ public final class BeaconEvents {
 
     // ---- looting and fortune ----
 
-    /** Looting level: the killer's looting potion, or the looting beacon where the mob died, whichever is higher. */
+    /** Looting level: the highest of the killer's enchantment, the looting potion and the looting beacon where the mob died. */
     @SubscribeEvent
     public static void looting(LootingLevelEvent e) {
         int bonus = 0;
@@ -89,12 +92,12 @@ public final class BeaconEvents {
         if (e.getEntity().level() instanceof ServerLevel sl) {
             bonus = Math.max(bonus, BeaconLocations.get(sl).levelAt(BeaconKind.LOOTING, e.getEntity().getBlockX(), e.getEntity().getBlockZ()));
         }
-        if (bonus > 0) e.setLootingLevel(e.getLootingLevel() + bonus);
+        if (bonus > e.getLootingLevel()) e.setLootingLevel(bonus); // BTW: the highest of enchantment, potion and beacon
     }
 
     /**
-     * Fortune potion: while a player with the effect breaks a block, the held tool carries extra Fortune levels. The
-     * loot is rolled right after this event; the extra levels are taken off again at the end of the player tick.
+     * Fortune potion: while a player with the effect breaks a block, the held tool carries at least the potion's Fortune
+     * level. The loot is rolled right after this event; the tool gets its own level back at the end of the player tick.
      */
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGH)
     public static void fortune(BlockEvent.BreakEvent e) {
@@ -105,7 +108,9 @@ public final class BeaconEvents {
         if (tool.isEmpty() || tool.getTag() != null && tool.getTag().contains(FORTUNE_BASE)) return;
         if (EnchantmentHelper.getTagEnchantmentLevel(Enchantments.SILK_TOUCH, tool) > 0) return;
         int base = EnchantmentHelper.getTagEnchantmentLevel(Enchantments.BLOCK_FORTUNE, tool);
-        setFortune(tool, base + inst.getAmplifier() + 1);
+        int potion = inst.getAmplifier() + 1;
+        if (potion <= base) return; // BTW: the higher of the two counts, they do not add
+        setFortune(tool, potion);
         tool.getOrCreateTag().putInt(FORTUNE_BASE, base);
     }
 

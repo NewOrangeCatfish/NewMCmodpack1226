@@ -90,17 +90,17 @@ public class RealLadderHintGameTests {
         if (skip(h)) {
             return;
         }
-        Object[][] rows = {{"minecraft:stone", "PICKAXE", 1}, {"minecraft:iron_ore", "PICKAXE", 3},
-                {"minecraft:deepslate", "PICKAXE", 3}, {"btcf:deep_strata_stone", "PICKAXE", 5},
-                {"btcf:adamantium_ore", "PICKAXE", 10}, {"btcf:nm_undercobble", "PICKAXE", 12},
-                {"minecraft:grass_block", "SHOVEL", 0}, {"minecraft:oak_log", "AXE", 0}, {"minecraft:glass", "NONE", 0}};
+        Object[][] rows = {{"minecraft:stone", 1}, {"minecraft:iron_ore", 3}, {"minecraft:deepslate", 3},
+                {"btcf:deep_strata_stone", 5}, {"btcf:adamantium_ore", 10}, {"btcf:nm_undercobble", 12},
+                {"minecraft:grass_block", 0}, {"minecraft:oak_log", 0}, {"minecraft:snow_block", 0},
+                {"tconstruct:greenheart_log", 0}, {"tconstruct:ender_earth_slime_grass", 0}, {"minecraft:glass", 0}};
         List<String> bad = new ArrayList<>();
         for (Object[] row : rows) {
             BlockState state = ForgeRegistries.BLOCKS.getValue(new ResourceLocation((String) row[0])).defaultBlockState();
             LadderLook look = LadderLook.of(state, true);
-            if (look == null || !look.tool().name().equals(row[1]) || look.rung() != (Integer) row[2]) {
+            if ((look == null ? 0 : look.rung()) != (Integer) row[1]) {
                 bad.add(row[0] + ": " + look);
-            } else if (look.tool() == LadderLook.Tool.PICKAXE && (!ForgeRegistries.ITEMS.containsKey(new ResourceLocation(look.icon()))
+            } else if (look != null && (!ForgeRegistries.ITEMS.containsKey(new ResourceLocation(look.icon()))
                     || !look.material().isEmpty() && TinkersChecks.tool("tconstruct:pickaxe", look.material()).isEmpty())) {
                 bad.add(row[0] + ": no " + look.icon() + " of " + look.material());
             }

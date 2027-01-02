@@ -22,7 +22,7 @@ def main():
     ap.add_argument('--work', default='build/client-prod')
     ap.add_argument('--fresh', action='store_true')
     ap.add_argument('--name', default='Dev', help='the offline player name; a second client (its own --work) joins a `lan` host')
-    ap.add_argument('--trial', action='store_true', help="the End fight trial on for new worlds, as the installer's Ice and Fire choice does")
+    ap.add_argument('--trial', action='store_true', help="the End fight trial on for new worlds, as the installer does")
     a = ap.parse_args()
     jars = [j for j in glob.glob('build/libs/btcf-*.jar') if not j.endswith('-unobfuscated.jar')]
     if len(jars) != 1:
