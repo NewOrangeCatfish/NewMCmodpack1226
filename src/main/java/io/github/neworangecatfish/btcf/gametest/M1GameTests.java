@@ -502,8 +502,12 @@ public class M1GameTests {
         ServerPlayer a = survivalPlayer(h);
         ServerPlayer b = survivalPlayer(h);
         HardcoreSpawn.assign(a, Integer.MIN_VALUE, new Random(5));
+        var first = io.github.neworangecatfish.btcf.player.BtcfPlayerData.get(a);
+        first.lastAssignTime -= 1; // as if the first player was cast out a moment ago
         HardcoreSpawn.Outcome o = HardcoreSpawn.assign(b, Integer.MIN_VALUE, new Random(6));
         h.assertTrue(o == HardcoreSpawn.Outcome.TOGETHER, "together, got " + o);
+        h.assertTrue(io.github.neworangecatfish.btcf.player.BtcfPlayerData.get(b).lastAssignTime == first.lastAssignTime,
+                "the second player keeps the first one's cast time, as in BTW");
         double dist = Math.hypot(a.getX() - b.getX(), a.getZ() - b.getZ());
         h.assertTrue(dist <= 101, "within 100 blocks, got " + dist);
         finish(h, a, b);

@@ -83,6 +83,8 @@ public final class BeaconEffects {
         e.setPickUpDelay(10);
         p.level().addFreshEntity(e);
         p.level().playSound(null, p, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.2F, 1.25F);
+        p.level().playSound(null, p, SoundEvents.PLAYER_HURT, SoundSource.PLAYERS, 1.0F, (p.getRandom().nextFloat() - p.getRandom().nextFloat()) * 0.2F + 1.0F);
+        p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, p.getX() + vx * 0.5, p.getY() + 0.5, p.getZ() + vz * 0.5, 5, 0.1, 0.1, 0.1, 0.0);
         return true;
     }
 

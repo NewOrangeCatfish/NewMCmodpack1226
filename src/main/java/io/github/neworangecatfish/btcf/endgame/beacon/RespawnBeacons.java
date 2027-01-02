@@ -145,20 +145,22 @@ public final class RespawnBeacons {
         return RespawnResult.VALID;
     }
 
-    /** Up to 20 random tries around the beacon: solid ground below, two free blocks above. */
+    /**
+     * BTW getRandomValidSpawnAroundBeaconLocation: up to 20 tries, each on a step of the pyramid. The main offset is 0 or
+     * a distance of 1 to the pyramid level along one axis, the other axis takes any offset within the level, and the feet
+     * are as many steps down as the distance says. No other height is tried, so a built over pyramid obstructs the beacon.
+     */
     @Nullable
     public static BlockPos findSpot(ServerLevel level, BlockPos beacon, int levels, RandomSource rnd) {
+        int size = Math.max(1, levels);
         for (int attempt = 0; attempt < SPOT_ATTEMPTS; attempt++) {
-            int dx = (1 + rnd.nextInt(Math.max(1, levels))) * (rnd.nextBoolean() ? 1 : -1);
-            int dz = (1 + rnd.nextInt(Math.max(1, levels))) * (rnd.nextBoolean() ? 1 : -1);
-            if (rnd.nextBoolean()) { // "one or two random offsets": a second draw widens the spread
-                dx += (1 + rnd.nextInt(Math.max(1, levels))) * (rnd.nextBoolean() ? 1 : -1);
-                dz += (1 + rnd.nextInt(Math.max(1, levels))) * (rnd.nextBoolean() ? 1 : -1);
-            }
-            for (int y = beacon.getY() + 1; y >= beacon.getY() - levels - 2; y--) {
-                BlockPos p = new BlockPos(beacon.getX() + dx, y, beacon.getZ() + dz);
-                if (isStandable(level, p)) return p;
-            }
+            int distance = rnd.nextInt(size) + 1;
+            int primary = rnd.nextInt(2) * distance;
+            if (rnd.nextInt(2) == 0) primary = -primary;
+            int secondary = rnd.nextInt(size * 2 + 1) - size;
+            boolean swap = rnd.nextInt(2) == 0;
+            BlockPos p = beacon.offset(swap ? secondary : primary, -(distance - 1), swap ? primary : secondary);
+            if (isStandable(level, p)) return p;
         }
         return null;
     }

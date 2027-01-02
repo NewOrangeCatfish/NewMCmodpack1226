@@ -67,4 +67,11 @@ public class ChiselItem extends Item {
         if (state.is(BlockTags.NEEDS_STONE_TOOL)) return harvestLevel >= 1;
         return true;
     }
+
+    /** BTW ChiselItem.isEnchantmentApplicable: a chisel takes the enchantments of digging tools. */
+    @Override
+    public boolean canApplyAtEnchantingTable(net.minecraft.world.item.ItemStack stack, net.minecraft.world.item.enchantment.Enchantment enchantment) {
+        return enchantment.category == net.minecraft.world.item.enchantment.EnchantmentCategory.DIGGER
+                || super.canApplyAtEnchantingTable(stack, enchantment);
+    }
 }
