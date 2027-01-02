@@ -1,0 +1,39 @@
+# Bugs found through the original mods' patch notes (2027-01-02)
+
+Idea: read what Better Than Wolves, Nightmare Mode, M.E.A. and MITE fixed, and check whether this mod has the same bug.
+
+## Sources
+- BTW CE: the full change log inside the BTW jar, 1.0.0 to 3.1.1 (also on Modrinth).
+- Nightmare Mode: Modrinth changelogs. Newest is 1.1.7 (2026-12-25); this mod ports 1.1.6.
+- MITE: https://avernite.ca/MITE/change_log.txt, R117 to R196. Read only. MITE has no licence, so nothing was copied or decompiled.
+- M.E.A.: no usable patch notes. The repository has 14 short commit messages; the releases page could not be read.
+
+Only the entries that looked like they could apply were checked. This was not a line by line audit of every entry.
+
+## Fixed (ran: each test in `PatchNoteGameTests` failed before its fix, except the bed test)
+1. BTW 3.1.0/3.1.1: a ring of gear boxes kept itself powered after the mill stopped. A gear box now follows its input back and runs only if it reaches a source axle.
+   BTW's own way (force one box off when a mill stops) was tried first: in this port the off and on pulses then circled the ring for ever (ran).
+2. Block dispenser taking blocks back:
+   - a chewed log came back as a new log (endless sticks and saw dust); it now keeps its damage;
+   - a bitten cake came back whole; powder snow came out with a free bucket; budding amethyst, reinforced deepslate and frogspawn could be collected;
+   - double slabs, candles, sea pickles, turtle eggs, snow layers and pink petals gave back only one;
+   - unripe mod crops could be taken (BTW refuses them).
+3. BTW 3.1.0: a carried burning crude torch never ran out and water did not put it out. Same for dropped torches. A lasting torch under water now becomes unlit.
+4. BTW 3.0.0: comparators could not read the millstone, cauldron, crucible, pulley and brick oven.
+5. Nightmare Mode: magic arrows could be multiplied (an Infinity shot paid back if the bow was put away; a piercing arrow paid on every mob and could still be picked up). It now comes back once at most.
+
+Also tested and fine: the block dispenser places beds (BTW 3.1.1 fix).
+
+## Looked at and left alone
+- BTW 3.0.1: dying out of a beacon's range unbinds you. Here the binding stays. Not changed: it is a rules difference, and BTW's own code for it was not found in the sources read here.
+- A spent crude torch placed by a dispenser gets a new full day. BTW's code does the same (read).
+- Nightmare Mode 1.1.7 gives the water bottle back when making bread dough. BTW and this mod use up the bottle.
+- Nightmare Mode 1.1.7 "cauldron has only 9 slots": BTW 3.1.1 also uses 9 for pickup and output (read), so this mod matches BTW.
+- Eclipse drops and the eclipse zombie burst already need a player kill (read).
+
+## Not tested
+- Nobody has played with any of these changes. The torch changes are the ones a player will notice.
+- No client code changed, so the client boot check was not run.
+
+## Cloud build trap met on the way
+Forge's maven returned 404 or "429" pages for several build jars. Fix used, outside the repo: a Gradle init script that points `maven.minecraftforge.net` at `/releases/` and Maven Central at Google's mirror, plus fetching the missing jars with curl into the Mavenizer cache.

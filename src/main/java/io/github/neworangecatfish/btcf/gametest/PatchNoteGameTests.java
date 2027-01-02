@@ -259,4 +259,66 @@ public class PatchNoteGameTests {
         }
         h.succeed();
     }
+
+    // ------------------------------------------------------------------ Nightmare Mode: magic arrows could be multiplied
+
+    private static int magicArrows(Player p) {
+        return p.getInventory().countItem(io.github.neworangecatfish.btcf.nightmare.NightmareItems.MAGIC_ARROW.get());
+    }
+
+    private static net.minecraft.world.entity.projectile.AbstractArrow magicArrow(GameTestHelper h, Player p) {
+        var item = (io.github.neworangecatfish.btcf.nightmare.MagicArrowItem) io.github.neworangecatfish.btcf.nightmare.NightmareItems.MAGIC_ARROW.get();
+        var arrow = item.createArrow(h.getLevel(), new ItemStack(item), p);
+        arrow.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.ALLOWED; // what a bow sets for a player
+        return arrow;
+    }
+
+    private static void hits(net.minecraft.world.entity.projectile.AbstractArrow arrow, net.minecraft.world.entity.LivingEntity target, int times) {
+        for (int i = 0; i < times; i++) {
+            io.github.neworangecatfish.btcf.nightmare.EclipseBeasts.onImpact(new net.minecraftforge.event.entity.ProjectileImpactEvent(
+                    arrow, new net.minecraft.world.phys.EntityHitResult(target)));
+        }
+    }
+
+    @GameTest(template = ARENA, batch = BATCH)
+    public static void aMagicArrowComesBackOnceAndNeverFromAFreeShot(GameTestHelper h) {
+        BlockPos at = new BlockPos(8, 1, 3);
+        h.setBlock(at.below(), Blocks.STONE);
+        var target = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.PIG, at);
+        Player p = survivor(h, new BlockPos(5, 1, 3));
+        p.getInventory().setItem(p.getInventory().selected, new ItemStack(net.minecraft.world.item.Items.STICK));
+
+        var free = magicArrow(h, p);
+        free.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.CREATIVE_ONLY; // an Infinity shot
+        hits(free, target, 60);
+        h.assertTrue(magicArrows(p) == 0, "a free shot pays nothing back, even with the bow put away: " + magicArrows(p));
+
+        var paid = magicArrow(h, p);
+        hits(paid, target, 60); // a piercing arrow crossing a crowd
+        h.assertTrue(magicArrows(p) == 1, "one arrow comes back once: " + magicArrows(p));
+        h.assertTrue(paid.pickup == net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED,
+                "and cannot also be picked up");
+        target.discard();
+        h.succeed();
+    }
+
+    // ------------------------------------------------------------------ BTW 3.1.1: the block dispenser could not place beds
+
+    @GameTest(template = ARENA, timeoutTicks = 200, batch = BATCH)
+    public static void theBlockDispenserPlacesABed(GameTestHelper h) {
+        BlockPos dispenser = new BlockPos(2, 1, 9);
+        for (int x = 2; x <= 5; x++) {
+            for (int z = 8; z <= 10; z++) h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+        }
+        h.setBlock(dispenser, net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                .get(new net.minecraft.resources.ResourceLocation(BtcfInfo.MOD_ID, "block_dispenser")).defaultBlockState()
+                .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING, Direction.EAST));
+        var be = (Container) h.getBlockEntity(dispenser);
+        be.setItem(0, new ItemStack(net.minecraft.world.item.Items.RED_BED));
+        h.startSequence()
+                .thenExecuteAfter(2, () -> h.setBlock(dispenser.above(), Blocks.REDSTONE_BLOCK))
+                .thenWaitUntil(() -> h.assertTrue(h.getBlockState(dispenser.east()).getBlock() == Blocks.RED_BED,
+                        "the bed is placed: " + h.getBlockState(dispenser.east())))
+                .thenSucceed();
+    }
 }
