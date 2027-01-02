@@ -75,4 +75,17 @@ public class MillstoneBlock extends PoweredEntityBlock {
             super.onRemove(state, level, pos, newState, moved);
         }
     }
+
+    // BTW: a comparator reads what is inside
+    @SuppressWarnings("deprecation")
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public int getAnalogOutputSignal(BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos) {
+        return net.minecraft.world.inventory.AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
+    }
 }
