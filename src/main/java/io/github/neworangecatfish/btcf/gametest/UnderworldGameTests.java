@@ -228,6 +228,7 @@ public class UnderworldGameTests {
         h.startSequence().thenExecute(() -> {
             h.assertTrue(rift.cross(player), "the way down is open");
             h.assertTrue(player.level() == under, "the player is in the Underworld");
+            h.assertTrue(UnderworldTravel.inBlightlands(under, player.getBlockX(), player.getBlockZ()), "in the Blightlands");
             h.assertTrue(under.getBlockState(player.blockPosition().below()).is(UnderworldBlocks.UNDERCOBBLE.get()),
                     "on the new landing");
         }).thenWaitUntil(() -> {
@@ -250,6 +251,24 @@ public class UnderworldGameTests {
     }
 
     private static final String[] BIOMES = {"blightlands", "highlands", "flower_fields", "shadow_realm", "underhell"};
+
+    @GameTest(template = "empty", batch = "underworldLanding", timeoutTicks = 200)
+    public static void aRiftFromAboveOnlyLandsInTheBlightlands(GameTestHelper h) {
+        ServerLevel under = h.getLevel().getServer().getLevel(UnderworldTravel.UNDERWORLD);
+        var found = findBiomes(under, new java.util.HashMap<>());
+        for (String biome : new String[]{"shadow_realm", "underhell", "flower_fields"}) {
+            int[] from = found.get(biome);
+            h.assertTrue(from != null, "a column of " + biome);
+            BlockPos at = UnderworldTravel.blightlandsLanding(under, from[0], from[1]);
+            h.assertTrue(at != null, "a landing from " + biome);
+            h.assertTrue(UnderworldTravel.inBlightlands(under, at.getX(), at.getZ()), "Blightlands from " + biome);
+            var floor = under.getBlockState(at.below());
+            h.assertTrue(floor.is(UnderworldBlocks.UNDER_GRASS.get()) || floor.is(UnderworldBlocks.FLOWER_DIRT.get())
+                    || floor.is(UnderworldBlocks.UNDERCOBBLE.get()) || floor.is(UnderworldBlocks.UNDERSTONE.get()),
+                    "on Underworld ground, not " + floor);
+        }
+        h.succeed();
+    }
 
     /** A column of each Underworld biome, found by asking the biome source over a wide grid. */
     private static java.util.Map<String, int[]> findBiomes(ServerLevel under, java.util.Map<String, Integer> counts) {
@@ -453,7 +472,12 @@ public class UnderworldGameTests {
         ServerLevel over = h.getLevel();
         var server = over.getServer();
         ServerLevel under = server.getLevel(UnderworldTravel.UNDERWORLD);
-        BlockPos far = new BlockPos(204_801, 200, 204_801);
+        BlockPos.MutableBlockPos spot = new BlockPos.MutableBlockPos(204_801, 200, 204_801);
+        // a stored end outside the Blightlands would be looked for again, so take one inside
+        while (!UnderworldTravel.inBlightlands(under, spot.getX(), spot.getZ())) {
+            spot.move(64, 0, 0);
+        }
+        BlockPos far = spot.immutable();
         under.getChunk(far.getX() >> 4, far.getZ() >> 4);
         under.setBlock(far.offset(2, -1, 0), Blocks.STONE.defaultBlockState(), 2);
         ServerPlayer player = join(over, "btcf-far-rift");

@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.mea;
 
+import io.github.neworangecatfish.btcf.mixin.RangedAttackGoalAccessor;
 import io.github.neworangecatfish.btcf.core.mea.MeaRules;
 import io.github.neworangecatfish.btcf.mixin.CreeperAccessor;
 import io.github.neworangecatfish.btcf.mixin.GhastAccessor;
@@ -34,7 +35,8 @@ public final class MeaMobs {
         if (mob instanceof net.minecraft.world.entity.Mob m) {
             senses(m);
         }
-        if (mob instanceof Zombie z && mob.getType() == net.minecraft.world.entity.EntityType.ZOMBIE) {
+        if (mob instanceof Zombie z && (mob.getType() == net.minecraft.world.entity.EntityType.ZOMBIE
+                || mob.getType() == net.minecraft.world.entity.EntityType.ZOMBIE_VILLAGER)) {
             health(z, MeaRules.zombieHealth(level));
         } else if (mob instanceof Skeleton sk) {
             health(sk, MeaRules.skeletonHealth(level));
@@ -64,7 +66,7 @@ public final class MeaMobs {
         } else if (mob instanceof Ghast g) {
             health(g, MeaRules.ghastHealth(level));
             ((GhastAccessor) g).btcf$setExplosionPower(MeaRules.ghastExplosionPower(level));
-        } else if (mob instanceof net.minecraft.world.entity.boss.wither.WitherBoss wb) {
+        } else if (mob instanceof net.minecraft.world.entity.boss.wither.WitherBoss wb && ordinaryWither(wb)) {
             base(wb, Attributes.ATTACK_DAMAGE, MeaRules.WITHER_HIT_DAMAGE);
             base(wb, Attributes.ATTACK_KNOCKBACK, MeaRules.WITHER_HIT_KNOCKBACK);
         } else if (mob instanceof Silverfish s) {
@@ -75,6 +77,15 @@ public final class MeaMobs {
             return false;
         }
         return true;
+    }
+
+    /**
+     * M.E.A. changes BTW's Wither only. Nightmare Mode's two bosses are their own classes, so of M.E.A. they take just the
+     * longer shooting range.
+     */
+    static boolean ordinaryWither(net.minecraft.world.entity.boss.wither.WitherBoss wither) {
+        return !(wither instanceof io.github.neworangecatfish.btcf.nightmare.bloodwither.BloodWither)
+                && !(wither instanceof io.github.neworangecatfish.btcf.underworld.mob.AwakenedWither);
     }
 
     /** One mob in 4 senses through walls (a creeper keeps it half the time); targeting ranges grow; the mob stops staring at players. */
@@ -105,21 +116,35 @@ public final class MeaMobs {
         if (mob instanceof Skeleton || mob instanceof Witch) {
             mob.targetSelector.addGoal(3, new HuntVillagers(mob));
         }
-        if (mob instanceof net.minecraft.world.entity.boss.wither.WitherBoss wb) {
+        if (mob instanceof net.minecraft.world.entity.boss.wither.WitherBoss wb && ordinaryWither(wb)) {
             wb.goalSelector.addGoal(1, new MeaGoals.WitherDash(wb));
         }
         if (mob instanceof Zombie z) {
             z.goalSelector.addGoal(1, new MeaGoals.BreakBlock(z));
         }
+        if (mob instanceof Witch && !io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()) {
+            shotRange(mob, MeaRules.WITCH_SHOT_RANGE); // Nightmare's 20 stays when it is on
+        } else if (mob instanceof net.minecraft.world.entity.boss.wither.WitherBoss) {
+            shotRange(mob, MeaRules.WITHER_SHOT_RANGE);
+        }
         if (mob instanceof net.minecraft.world.entity.PathfinderMob pm) {
             if (mob instanceof net.minecraft.world.entity.monster.AbstractSkeleton) {
-                pm.goalSelector.addGoal(2, new MeaGoals.FleeFromExplosion(pm, 1.3, MeaRules.BLAST_FLEE_DISTANCE));
-                pm.goalSelector.addGoal(3, new MeaGoals.FleeFromWeakness(pm, 1.3, MeaRules.SKELETON_FLEE_DISTANCE, MeaRules.SKELETON_FLEE_HEALTH));
+                pm.goalSelector.addGoal(2, new MeaGoals.FleeFromExplosion(pm, MeaRules.FLEE_SPEED_ARMED, MeaRules.BLAST_FLEE_DISTANCE));
+                pm.goalSelector.addGoal(3, new MeaGoals.FleeFromWeakness(pm, MeaRules.FLEE_SPEED_ARMED, MeaRules.SKELETON_FLEE_DISTANCE, MeaRules.SKELETON_FLEE_HEALTH));
                 pm.goalSelector.addGoal(4, new MeaGoals.BreakTorch(pm));
                 pm.goalSelector.addGoal(3, new MeaGoals.KeepDistance(pm, 1.0, MeaRules.SKELETON_KEEP_DISTANCE, MeaRules.SKELETON_KEEP_HEALTH));
             } else if (mob instanceof Witch || mob instanceof net.minecraft.world.entity.npc.Villager
                     || mob instanceof net.minecraft.world.entity.animal.Pig) {
-                pm.goalSelector.addGoal(1, new MeaGoals.FleeFromExplosion(pm, mob instanceof Witch ? 1.3 : 1.4, MeaRules.BLAST_FLEE_DISTANCE));
+                pm.goalSelector.addGoal(1, new MeaGoals.FleeFromExplosion(pm, mob instanceof Witch ? MeaRules.FLEE_SPEED_ARMED
+                        : mob instanceof net.minecraft.world.entity.animal.Pig ? MeaRules.FLEE_SPEED_PIG : MeaRules.FLEE_SPEED_VILLAGER,
+                        MeaRules.BLAST_FLEE_DISTANCE));
+                if (mob instanceof net.minecraft.world.entity.npc.Villager) {
+                    pm.goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.AvoidEntityGoal<>(pm,
+                            net.minecraft.world.entity.monster.AbstractSkeleton.class, (float) MeaRules.VILLAGER_AVOID_RANGE,
+                            MeaRules.VILLAGER_AVOID_SPEED_FAR, MeaRules.VILLAGER_AVOID_SPEED_NEAR));
+                    pm.goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.AvoidEntityGoal<>(pm, Witch.class,
+                            (float) MeaRules.VILLAGER_AVOID_RANGE, MeaRules.VILLAGER_AVOID_SPEED_FAR, MeaRules.VILLAGER_AVOID_SPEED_NEAR));
+                }
                 if (mob instanceof Witch) {
                     pm.goalSelector.addGoal(3, new MeaGoals.KeepDistance(pm, 1.0, MeaRules.WITCH_KEEP_DISTANCE, MeaRules.WITCH_KEEP_HEALTH));
                 }
@@ -132,6 +157,15 @@ public final class MeaMobs {
                 if (wrapped.getGoal() instanceof net.minecraft.world.entity.ai.goal.LookAtPlayerGoal) {
                     mob.goalSelector.removeGoal(wrapped.getGoal());
                 }
+            }
+        }
+    }
+
+    private static void shotRange(net.minecraft.world.entity.Mob mob, float range) {
+        for (var wrapped : mob.goalSelector.getAvailableGoals()) {
+            if (wrapped.getGoal() instanceof net.minecraft.world.entity.ai.goal.RangedAttackGoal goal) {
+                ((RangedAttackGoalAccessor) goal).btcf$setAttackRadius(range);
+                ((RangedAttackGoalAccessor) goal).btcf$setAttackRadiusSqr(range * range);
             }
         }
     }

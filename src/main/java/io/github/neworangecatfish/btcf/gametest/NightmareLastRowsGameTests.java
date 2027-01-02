@@ -61,6 +61,10 @@ public class NightmareLastRowsGameTests {
             h.assertTrue(merchant.top(id).playableLeaves().size() == merchant.top(id).leafCount(), "every item of " + id + " exists");
         }
         h.assertTrue(merchant.leaf("scroll_power") != null && merchant.leaf("scroll_power").playable(), "the Merchant trades scrolls");
+        var potion = merchant.leaf("healing_potion");
+        h.assertTrue(potion != null && potion.playable() && "minecraft:strong_healing".equals(potion.input().potion()),
+                "the Merchant buys Potions of Healing II");
+        h.assertTrue("minecraft:ink_sac".equals(merchant.leaf("black_dye").input().item()), "and ink sacs, the old black dye");
         h.succeed();
     }
 

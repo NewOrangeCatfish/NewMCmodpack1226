@@ -78,5 +78,6 @@ public final class MerchantEvents {
             }
         }
         e.getEntity().heal(e.getAmount() * HEAL_FACTOR);
+        e.getEntity().playSound(net.minecraft.sounds.SoundEvents.WITCH_AMBIENT, 2.0F, 0.1F);
     }
 }

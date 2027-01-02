@@ -5,7 +5,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -42,7 +41,7 @@ public final class MeaSenses {
 
     public static boolean holdsTool(Mob mob) {
         ItemStack held = mob.getMainHandItem();
-        return !held.isEmpty() && held.getItem() instanceof TieredItem;
+        return !held.isEmpty() && held.isDamageableItem() && held.getMaxStackSize() == 1;
     }
 
     /** Eye, top, middle and feet of the target; a clear line to any of them counts. */

@@ -150,6 +150,12 @@ public class BloodWither extends WitherBoss {
         return ACTIVE.stream().anyMatch(w -> w.level() == level && w.position().distanceToSqr(at) <= range * range);
     }
 
+    /** Is a fight going on within {@code range} blocks of this spot, whatever the height? */
+    public static boolean isBossAbove(net.minecraft.world.level.Level level, net.minecraft.world.phys.Vec3 at, double range) {
+        return ACTIVE.stream().anyMatch(w -> w.level() == level
+                && Math.abs(w.getX() - at.x) <= range && Math.abs(w.getZ() - at.z) <= range);
+    }
+
     public static void markActive(BloodWither wither) {
         ACTIVE.add(wither);
     }
@@ -163,6 +169,7 @@ public class BloodWither extends WitherBoss {
     @Override
     public void onRemovedFromWorld() {
         ACTIVE.remove(this);
+        giveBackBuilding();
         super.onRemovedFromWorld();
     }
 
@@ -253,10 +260,19 @@ public class BloodWither extends WitherBoss {
 
     /** Calls the Bloodwither at a spot: it hangs at {@code y}, its arena floor is laid below it. Players near the spot are moved onto the first platform. */
     public static BloodWither summon(ServerLevel level, int x, int y, int z, boolean movePlayers) {
-        return summon(level, x, y, z, movePlayers, BloodWitherRules.ARENA_SIZE);
+        return summon(level, x, y, z, movePlayers ? new BlockPos(x, y, z) : null, BloodWitherRules.ARENA_SIZE);
+    }
+
+    /** As above; players within 25 blocks of {@code callers} (where the ritual was built) are pulled up to the arena. */
+    public static BloodWither summonFrom(ServerLevel level, int x, int y, int z, BlockPos callers) {
+        return summon(level, x, y, z, callers, BloodWitherRules.ARENA_SIZE);
     }
 
     public static BloodWither summon(ServerLevel level, int x, int y, int z, boolean movePlayers, int arenaSize) {
+        return summon(level, x, y, z, movePlayers ? new BlockPos(x, y, z) : null, arenaSize);
+    }
+
+    private static BloodWither summon(ServerLevel level, int x, int y, int z, BlockPos callers, int arenaSize) {
         BloodWither w = BloodWitherMobs.BLOOD_WITHER.get().create(level);
         if (w == null) {
             return null;
@@ -271,7 +287,7 @@ public class BloodWither extends WitherBoss {
             data.setDirty();
         }
         level.addFreshEntity(w);
-        w.firstPlatform(level, movePlayers);
+        w.firstPlatform(level, callers);
         return w;
     }
 
@@ -283,7 +299,7 @@ public class BloodWither extends WitherBoss {
         if (this.origin == null) {
             setOrigin(this.getBlockX(), this.getBlockY(), this.getBlockZ());
             beginIntro();
-            firstPlatform(accessor.getLevel(), false);
+            firstPlatform(accessor.getLevel(), null);
         }
         return result;
     }
@@ -293,13 +309,18 @@ public class BloodWither extends WitherBoss {
         this.setHealth(this.getMaxHealth() / 16.0F);
     }
 
-    private void firstPlatform(ServerLevel level, boolean movePlayers) {
+    /** The source measures 25 blocks from the ritual itself, not from the arena 200 blocks up. */
+    public static boolean pulledUp(net.minecraft.world.phys.Vec3 player, BlockPos callers) {
+        return player.distanceToSqr(callers.getX(), callers.getY(), callers.getZ()) < 625;
+    }
+
+    private void firstPlatform(ServerLevel level, BlockPos callers) {
         int x = origin[0];
         int y = origin[1];
         int z = origin[2];
-        if (movePlayers) {
+        if (callers != null) {
             for (ServerPlayer p : level.players()) {
-                if (p.distanceToSqr(x, y, z) < 625) {
+                if (pulledUp(p.position(), callers)) {
                     p.teleportTo(level, x + 0.5, y + 1, z - 10, p.getYRot(), p.getXRot());
                 }
             }
@@ -330,11 +351,6 @@ public class BloodWither extends WitherBoss {
     @Override
     public boolean isPickable() {
         return !this.isRemoved() && this.activity && (this.getInvulnerableTicks() <= 0 || this.isPowered());
-    }
-
-    @Override
-    public boolean canBeCollidedWith() {
-        return this.isPickable();
     }
 
     @Override
@@ -386,11 +402,8 @@ public class BloodWither extends WitherBoss {
         if (this.getInvulnerableTicks() > 0) {
             introStep(level, this.getInvulnerableTicks() - 1);
         } else {
+            // the middle head shoots through the Wither's own ranged goal once it has a target
             this.setTarget(this.activity ? this.playerTarget : null);
-            if (this.activity && this.playerTarget != null && this.tickCount % 40 == 0 && this.hasLineOfSight(this.playerTarget)
-                    && this.distanceToSqr(this.playerTarget) <= 900.0) {
-                this.performRangedAttack(this.playerTarget, 1.0F);
-            }
         }
         super.customServerAiStep();
     }
@@ -705,7 +718,7 @@ public class BloodWither extends WitherBoss {
                 e.discard();
                 continue;
             }
-            if (e.getY() <= o1 + 1 || e.isRemoved()) {
+            if (e.getY() <= o1 || e.isRemoved()) {
                 if (e.getFirstPassenger() == null) {
                     e.discard();
                 } else {
@@ -863,6 +876,10 @@ public class BloodWither extends WitherBoss {
                         }
                         blaze.setPersistenceRequired();
                         blaze.getPersistentData().putBoolean(SUMMON_TAG, true);
+                        if (i != 2 && i != 3) {
+                            // the source gives these three the potion Nightmare uses to mark an eclipsed mob
+                            blaze.getPersistentData().putBoolean(io.github.neworangecatfish.btcf.nightmare.NightmareMobs.ECLIPSED, true);
+                        }
                         this.tracked.add(blaze);
                         level.addFreshEntity(blaze);
                         blaze.setTarget(player);
@@ -1127,8 +1144,7 @@ public class BloodWither extends WitherBoss {
         super.remove(reason);
     }
 
-    private void cleanUp() {
-        ACTIVE.remove(this);
+    private void giveBackBuilding() {
         if (this.playerTarget != null && !this.lastMayBuild) {
             this.lastMayBuild = true;
             this.playerTarget.getAbilities().mayBuild = true;
@@ -1136,6 +1152,11 @@ public class BloodWither extends WitherBoss {
                 sp.onUpdateAbilities();
             }
         }
+    }
+
+    private void cleanUp() {
+        ACTIVE.remove(this);
+        giveBackBuilding();
         for (Entity e : this.tracked) {
             e.discard();
         }

@@ -71,7 +71,16 @@ public final class SkeletonTactics {
 
     /** Fire rate and bow range of this skeleton. Called whenever the game (re)builds its weapon goals. */
     public static void tune(AbstractSkeleton s, RangedBowAttackGoal<AbstractSkeleton> bow) {
-        if (s.level() == null || s.level().isClientSide || !NightmareState.enabled()) {
+        if (s.level() == null || s.level().isClientSide) {
+            return;
+        }
+        if (!NightmareState.enabled()) {
+            // M.E.A. alone: its own rate and range. With Nightmare on, Nightmare's numbers win.
+            if (io.github.neworangecatfish.btcf.mea.MeaState.enabled() && s instanceof Skeleton) {
+                float range = io.github.neworangecatfish.btcf.core.mea.MeaRules.SKELETON_SHOT_RANGE;
+                bow.setMinAttackInterval(io.github.neworangecatfish.btcf.core.mea.MeaRules.SKELETON_SHOT_CYCLE - SkeletonTacticRules.DRAW_TICKS);
+                ((RangedBowAttackGoalAccessor) bow).btcf$setAttackRadiusSqr(range * range);
+            }
             return;
         }
         boolean lightning = s instanceof Skeleton && SkeletonVariants.of(s) == SkeletonVariant.LIGHTNING;
@@ -80,6 +89,11 @@ public final class SkeletonTactics {
         float range = lightning ? SkeletonTacticRules.LIGHTNING_RANGE : SkeletonTacticRules.shotRange(p);
         bow.setMinAttackInterval(cycle - SkeletonTacticRules.DRAW_TICKS);
         ((RangedBowAttackGoalAccessor) bow).btcf$setAttackRadiusSqr(range * range);
+    }
+
+    /** True while a Blood Moon follow-up arrow is being shot. */
+    public static boolean shootingExtra() {
+        return shootingExtra;
     }
 
     /** Called after a skeleton shot an arrow. */

@@ -686,6 +686,7 @@
   "block.btcf.nm_portal_core.failed": "The ritual has failed. The altar needs time.",
   "entity.btcf.nm_rift": "Rift",
   "entity.btcf.nm_rift.blocked": "The other end of the rift is obstructed.",
+  "entity.btcf.nm_rift.no_landing": "The rift could not find a safe Blightlands landing.",
   "biome.btcf.underworld_blightlands": "Blightlands",
   "block.btcf.nm_flower_grass": "Flower Grass",
   "block.btcf.nm_flower_dirt": "Flower Dirt",

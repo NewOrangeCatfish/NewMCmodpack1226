@@ -49,6 +49,35 @@ public final class BloodWitherEvents {
     }
 
     /** What a player drops during the fight burns: items that are not fire resistant are destroyed. */
+    /** Out of the fight (gone to the sky) it does not use its heads: the source stops the Wither's own thinking then. */
+    @SubscribeEvent
+    public static void onSkull(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
+        if (!e.getLevel().isClientSide && !e.loadedFromDisk() && e.getEntity() instanceof WitherSkull skull
+                && skull.getOwner() instanceof BloodWither w && !w.isActive() && w.getInvulnerableTicks() <= 0
+                && !skull.getPersistentData().getBoolean(BloodWither.LASER_TAG)) {
+            e.setCanceled(true);
+        }
+    }
+
+    /** Nor does it take the Wither's 1 health a second while it is away. */
+    @SubscribeEvent
+    public static void onHeal(net.minecraftforge.event.entity.living.LivingHealEvent e) {
+        if (e.getEntity() instanceof BloodWither w && !w.level().isClientSide && !w.isActive() && w.getInvulnerableTicks() <= 0
+                && e.getAmount() == 1.0F) {
+            e.setCanceled(true);
+        }
+    }
+
+    /** No squid below the arena lives through the fight. */
+    @SubscribeEvent
+    public static void onSquid(net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent e) {
+        if (e.getEntity() instanceof net.minecraft.world.entity.animal.Squid squid && !squid.level().isClientSide
+                && squid.tickCount % 10 == 0 && squid.getY() <= BloodRitual.HEIGHT
+                && BloodWither.isBossAbove(squid.level(), squid.position(), 128.0)) {
+            squid.discard();
+        }
+    }
+
     @SubscribeEvent
     public static void onToss(ItemTossEvent e) {
         // the same reach as the explosion rule below: the arena, not the whole server

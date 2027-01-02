@@ -1,5 +1,7 @@
 package io.github.neworangecatfish.btcf.mea;
 
+import io.github.neworangecatfish.btcf.mite.MiteMob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import io.github.neworangecatfish.btcf.core.mea.MeaRules;
 import net.minecraft.world.entity.monster.MagmaCube;
 import net.minecraft.world.entity.monster.Slime;
@@ -18,11 +20,61 @@ public final class MeaSlimes {
         return s.getPersistentData().getBoolean(CORE);
     }
 
+    /** Set while a slime is splitting: its children are not rolled for a core one by one. */
+    private static boolean splitting;
+    private static boolean splitOwesCore;
+
     /** A freshly spawned slime smaller than size 4 is a core 1 time in 4. */
     public static void join(Slime s) {
-        if (!(s instanceof io.github.neworangecatfish.btcf.mite.MiteMob) && MeaRules.slimeMayBeCore(s.getSize()) && s.getRandom().nextInt(MeaRules.SLIME_CORE_ODDS) == 0) {
-            s.getPersistentData().putBoolean(CORE, true);
-            s.getPersistentData().putInt(COOLDOWN, MeaRules.SLIME_MERGE_COOLDOWN);
+        if (s instanceof MiteMob) {
+            return;
+        }
+        boolean core;
+        if (splitting) {
+            core = splitOwesCore;
+            splitOwesCore = false;
+        } else {
+            core = MeaRules.slimeMayBeCore(s.getSize()) && s.getRandom().nextInt(MeaRules.SLIME_CORE_ODDS) == 0;
+        }
+        if (core) {
+            makeCore(s);
+        }
+    }
+
+    private static void makeCore(Slime s) {
+        s.getPersistentData().putBoolean(CORE, true);
+        s.getPersistentData().putInt(COOLDOWN, MeaRules.SLIME_MERGE_COOLDOWN);
+    }
+
+    public static void splitStarts(Slime parent) {
+        if (parent.level().isClientSide || parent instanceof MagmaCube || parent instanceof MiteMob || !MeaState.enabled()
+                || parent.getSize() <= 1 || !parent.isDeadOrDying()) {
+            return;
+        }
+        splitting = true;
+        splitOwesCore = MeaRules.splitMakesCore(parent.getSize(), isCore(parent));
+    }
+
+    public static void splitEnds() {
+        splitting = false;
+        splitOwesCore = false;
+    }
+
+    /** Health is (size, plus one once the Nether is reached) squared; only the smallest slimes give experience. */
+    public static void sized(Slime s, boolean fullHealth) {
+        if (s.level() == null || s.level().isClientSide || s instanceof MiteMob || !MeaState.enabled()) {
+            return;
+        }
+        boolean magma = s instanceof MagmaCube;
+        var health = s.getAttribute(Attributes.MAX_HEALTH);
+        if (health != null) {
+            health.setBaseValue(magma ? MeaRules.magmaCubeHealth(s.getSize(), MeaState.level()) : MeaRules.slimeHealth(s.getSize(), MeaState.level()));
+            if (fullHealth) {
+                s.setHealth(s.getMaxHealth());
+            }
+        }
+        if (!magma) {
+            ((io.github.neworangecatfish.btcf.mixin.MobXpAccessor) s).btcf$setXpReward(MeaRules.slimeXp(s.getSize()));
         }
     }
 

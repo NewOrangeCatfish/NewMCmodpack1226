@@ -76,6 +76,7 @@ public final class MeaGoals {
     public static Entity nearestThreat(PathfinderMob mob, double distance) {
         List<Entity> close = mob.level().getEntitiesOfClass(Entity.class, mob.getBoundingBox().inflate(distance * MeaRules.TNT_FEAR_FACTOR),
                 e -> (e instanceof PrimedTnt && e.distanceToSqr(mob) <= square(distance * MeaRules.TNT_FEAR_FACTOR))
+                        || (e instanceof io.github.neworangecatfish.btcf.automation.MiningChargeEntity && e.distanceToSqr(mob) <= square(distance))
                         || (e instanceof Creeper c && (c.isIgnited() || c.getSwelling(1.0F) > 0.0F) && e.distanceToSqr(mob) <= square(distance)));
         Entity best = null;
         for (Entity e : close) {
@@ -366,27 +367,39 @@ public final class MeaGoals {
         }
     }
 
-    /** The block in front of the mob it may break: at head height first, then at its feet; null if none. */
+    /** The block the zombie may break: head height first, then feet, in its own cell or one of the three ahead of it. */
     public static BlockPos findBreakable(net.minecraft.world.entity.Mob mob) {
-        net.minecraft.core.Direction facing = net.minecraft.core.Direction.fromYRot(mob.getYHeadRot());
+        float yaw = net.minecraft.util.Mth.wrapDegrees(mob.getYHeadRot());
         BlockPos feet = mob.blockPosition();
+        net.minecraft.core.Direction facing = net.minecraft.core.Direction.fromYRot(yaw);
+        net.minecraft.core.Direction side = facing.getClockWise();
+        BlockPos[] cells = {feet, feet.relative(facing), feet.relative(facing).relative(side), feet.relative(facing).relative(side.getOpposite())};
+        net.minecraft.world.item.ItemStack tool = mob.getMainHandItem();
         for (int dy : new int[] {1, 0}) {
-            BlockPos pos = feet.relative(facing).above(dy);
-            BlockState state = mob.level().getBlockState(pos);
-            if (state.isAir() || mob.level().getBlockEntity(pos) != null) {
-                continue;
-            }
-            float hardness = state.getDestroySpeed(mob.level(), pos);
-            net.minecraft.world.item.ItemStack tool = mob.getMainHandItem();
-            boolean right = !tool.isEmpty() && tool.isCorrectToolForDrops(state);
-            if (right || MeaRules.softEnough(hardness)) {
-                return pos;
+            for (BlockPos cell : cells) {
+                BlockPos pos = cell.above(dy);
+                BlockState state = mob.level().getBlockState(pos);
+                if (state.isAir() || mob.level().getBlockEntity(pos) != null || !reaches(mob, pos, yaw)) {
+                    continue;
+                }
+                float hardness = state.getDestroySpeed(mob.level(), pos);
+                boolean right = !tool.isEmpty() && tool.isCorrectToolForDrops(state);
+                if (hardness >= 0.0F && (right || MeaRules.softEnough(hardness))) {
+                    return pos;
+                }
             }
         }
         return null;
     }
 
-    /** A zombie (and a zombified piglin) with a target it cannot walk to breaks the block in front of it, as fast as its tool allows. */
+    private static boolean reaches(net.minecraft.world.entity.Mob mob, BlockPos pos, float yaw) {
+        double dx = pos.getX() + 0.5 - mob.getX();
+        double dz = pos.getZ() + 0.5 - mob.getZ();
+        double toCell = Math.atan2(-dx, dz) * (180.0 / Math.PI);
+        return dx * dx + dz * dz <= MeaRules.BREAK_RANGE_SQ
+                && Math.abs(net.minecraft.util.Mth.wrapDegrees(toCell - yaw)) <= MeaRules.BREAK_HALF_ANGLE;
+    }
+
     public static final class BreakBlock extends Goal {
         private final net.minecraft.world.entity.Mob mob;
         private BlockPos pos;
@@ -426,7 +439,10 @@ public final class MeaGoals {
 
         @Override
         public boolean canContinueToUse() {
-            return !done && mob.getTarget() != null && !mob.level().getBlockState(pos).isAir();
+            // knocked back or walked off: it cannot go on from a distance
+            double dx = pos.getX() + 0.5 - mob.getX();
+            double dz = pos.getZ() + 0.5 - mob.getZ();
+            return !done && mob.getTarget() != null && !mob.level().getBlockState(pos).isAir() && dx * dx + dz * dz <= MeaRules.BREAK_RANGE_SQ;
         }
 
         @Override

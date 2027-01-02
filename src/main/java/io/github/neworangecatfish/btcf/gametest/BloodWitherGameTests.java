@@ -90,14 +90,14 @@ public class BloodWitherGameTests {
     }
 
     /** Adding a Wither to the level marks the world as having had one (and a summon marks the End as reached): put the flags back. */
-    private record Progress(boolean nether, boolean wither, boolean end, boolean dragon, int monsterCap) {}
+    record Progress(boolean nether, boolean wither, boolean end, boolean dragon, int monsterCap) {}
 
-    private static Progress snap(ServerLevel level) {
+    static Progress snap(ServerLevel level) {
         WorldProgressData d = WorldProgressData.get(level.getServer());
         return new Progress(d.netherReached, d.witherSummoned, d.endReached, d.dragonDefeated, net.minecraft.world.entity.MobCategory.MONSTER.getMaxInstancesPerChunk());
     }
 
-    private static void restore(ServerLevel level, Progress p) {
+    static void restore(ServerLevel level, Progress p) {
         WorldProgressData d = WorldProgressData.get(level.getServer());
         d.netherReached = p.nether();
         d.witherSummoned = p.wither();

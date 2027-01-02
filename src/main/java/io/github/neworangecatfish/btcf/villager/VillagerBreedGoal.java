@@ -59,7 +59,8 @@ public class VillagerBreedGoal extends Goal {
             giveBirth();
             return;
         }
-        if (--thrustDelay <= 0) {
+        // Nightmare Mode (VillagerBreedBehaviorMixin, MIT) takes the noises and the jumping out
+        if (--thrustDelay <= 0 && !io.github.neworangecatfish.btcf.nightmare.NightmareState.enabled()) {
             villager.playSound(SoundEvents.VILLAGER_HURT, 1.0F + villager.getRandom().nextFloat() * 0.25F, villager.getVoicePitch() * 2.0F);
             thrustDelay = villager.getRandom().nextInt(5) + 15;
             if (villager.onGround()) {
