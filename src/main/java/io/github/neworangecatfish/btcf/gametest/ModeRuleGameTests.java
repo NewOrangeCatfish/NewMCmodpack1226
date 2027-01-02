@@ -120,6 +120,8 @@ public class ModeRuleGameTests {
             mode("btw:standard");
             Zombie calm = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 2, 2));
             h.assertTrue(follow(calm) == 16.0, "Standard zombies notice from 16 blocks, was " + follow(calm));
+            Zombie stone = h.spawnWithNoFreeWill(io.github.neworangecatfish.btcf.mob.BtcfMobs.STONE_ZOMBIE.get(), new BlockPos(2, 2, 3));
+            h.assertTrue(follow(stone) == 16.0, "Nightmare's Stone Zombie keeps the same, was " + follow(stone));
             mode("btw:hostile");
             Zombie z = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 2, 4));
             Creeper c = h.spawnWithNoFreeWill(EntityType.CREEPER, new BlockPos(4, 2, 2));

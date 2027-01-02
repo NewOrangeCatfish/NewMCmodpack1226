@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.difficulty;
 
+import io.github.neworangecatfish.btcf.mob.StoneZombie;
 import io.github.neworangecatfish.btcf.BtcfInfo;
 import io.github.neworangecatfish.btcf.mixin.RangedBowAttackGoalAccessor;
 import io.github.neworangecatfish.btcf.mixin.AbstractSkeletonAccessor;
@@ -72,7 +73,8 @@ public final class ModeEvents {
         EntityType<?> type = mob.getType();
         double vanilla;
         double multiplier;
-        if (type == EntityType.ZOMBIE || type == EntityType.ZOMBIE_VILLAGER || type == EntityType.HUSK) {
+        // Nightmare Mode's Stone Zombie keeps BTW's zombie distance in its source
+        if (type == EntityType.ZOMBIE || type == EntityType.ZOMBIE_VILLAGER || type == EntityType.HUSK || mob instanceof StoneZombie) {
             vanilla = 35.0;
             multiplier = ModeRules.zombieFollowMultiplier;
         } else if (type == EntityType.CREEPER) {

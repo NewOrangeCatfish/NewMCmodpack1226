@@ -53,6 +53,11 @@ public final class InfernalRules {
         return Math.min(maxBaseCost, 20);
     }
 
+    /** Nightmare Mode: blood gear needs the whole price in levels but only takes four tenths of it (rounded up). */
+    public static int bloodLevelsTaken(int price) {
+        return Math.max(1, -(int) Math.floor(-price * 0.4));
+    }
+
     private static int[] costs(int[][] ladders, int perEnchant, int maxPower, int existingEnchants, int maxBaseCost) {
         int[] out = new int[MAX_POWER];
         if (maxPower < 1 || maxPower > MAX_POWER || maxBaseCost <= 0) return out;

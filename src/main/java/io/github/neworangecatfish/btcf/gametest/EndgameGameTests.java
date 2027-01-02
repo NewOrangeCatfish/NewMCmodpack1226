@@ -250,7 +250,7 @@ public class EndgameGameTests {
         cow.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
         LootingLevelEvent e = new LootingLevelEvent(cow, h.getLevel().damageSources().generic(), 1);
         BeaconEvents.looting(e);
-        h.assertTrue(e.getLootingLevel() == 4, "level 3 beacon adds 3 to looting 1, got " + e.getLootingLevel());
+        h.assertTrue(e.getLootingLevel() == 3, "level 3 beacon beats looting 1 with 3, got " + e.getLootingLevel());
         Mob far = EntityType.COW.create(h.getLevel());
         BlockPos farAt = h.absolutePos(BEACON.offset(100, 0, 0));
         far.moveTo(farAt.getX() + 0.5, farAt.getY(), farAt.getZ() + 0.5);
@@ -261,14 +261,14 @@ public class EndgameGameTests {
     }
 
     @GameTest(template = "empty", batch = B)
-    public static void fortunePotionAddsFortuneOnlyWhileBreaking(GameTestHelper h) {
+    public static void fortunePotionCountsOnlyWhileBreaking(GameTestHelper h) {
         ServerPlayer p = newPlayer(h);
-        BeaconEffects.applyToPlayer(p, BeaconKind.FORTUNE, 2); // amplifier 1 => +2 levels
+        BeaconEffects.applyToPlayer(p, BeaconKind.FORTUNE, 2); // amplifier 1 => fortune 2, as in BTW the higher one counts
         ItemStack pick = new ItemStack(Items.IRON_PICKAXE);
         pick.enchant(Enchantments.BLOCK_FORTUNE, 1);
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, pick);
         BeaconEvents.fortune(new BlockEvent.BreakEvent(h.getLevel(), h.absolutePos(new BlockPos(1, 1, 1)), Blocks.DIAMOND_ORE.defaultBlockState(), p));
-        h.assertTrue(EnchantmentHelper.getTagEnchantmentLevel(Enchantments.BLOCK_FORTUNE, pick) == 3, "fortune 1 + 2 while breaking");
+        h.assertTrue(EnchantmentHelper.getTagEnchantmentLevel(Enchantments.BLOCK_FORTUNE, pick) == 2, "fortune 2 beats the pick's 1 while breaking");
         BeaconEvents.playerTick(new TickEvent.PlayerTickEvent(TickEvent.Phase.END, p));
         h.assertTrue(EnchantmentHelper.getTagEnchantmentLevel(Enchantments.BLOCK_FORTUNE, pick) == 1, "back to fortune 1 after the tick");
         ItemStack plain = new ItemStack(Items.IRON_PICKAXE);
@@ -415,10 +415,11 @@ public class EndgameGameTests {
 
     // ---------------------------------------------------------------- infernal enchanter
 
+    /** Shelves in a checkerboard: BTW counts one only with air beside it. */
     private static void bookshelves(GameTestHelper h, BlockPos center, int count) {
         int placed = 0;
         for (int x = -6; x <= 6 && placed < count; x++) for (int z = -6; z <= 6 && placed < count; z++) {
-            if (Math.abs(x) <= 2 && Math.abs(z) <= 2) continue;
+            if (Math.abs(x) <= 2 && Math.abs(z) <= 2 || (x + z) % 2 != 0) continue;
             h.setBlock(center.offset(x, 0, z), Blocks.BOOKSHELF);
             placed++;
         }
@@ -447,11 +448,11 @@ public class EndgameGameTests {
         // second enchant on the same sword costs 30 more per rung (1 existing)
         m.table().setItem(0, ArcaneScrollItem.of(EndgameRegistry.arcaneScroll(), Enchantments.UNBREAKING));
         h.assertTrue(m.costOf(0) == 10 + 30, "unbreaking (max 3) on an item with 1 enchant: 10 + 30, got " + m.costOf(0));
-        // sharpness again is refused, smite conflicts
+        // sharpness again is refused; BTW lets smite go on top of it
         m.table().setItem(0, ArcaneScrollItem.of(EndgameRegistry.arcaneScroll(), Enchantments.SHARPNESS));
         h.assertTrue(m.costOf(0) == 0, "same enchantment twice is refused");
         m.table().setItem(0, ArcaneScrollItem.of(EndgameRegistry.arcaneScroll(), Enchantments.SMITE));
-        h.assertTrue(m.costOf(0) == 0, "smite conflicts with sharpness");
+        h.assertTrue(m.costOf(0) > 0, "smite stacks with sharpness, as in BTW");
         h.succeed();
     }
 

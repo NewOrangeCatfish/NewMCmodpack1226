@@ -62,6 +62,16 @@ public final class GameTestSupport {
         }
     }
 
+    /** What a mob hit of this size takes off a player at the world's current difficulty, which earlier tests may have left changed. */
+    static float mobDamageOnPlayer(GameTestHelper h, float damage) {
+        return switch (h.getLevel().getDifficulty()) {
+            case PEACEFUL -> 0.0F;
+            case EASY -> Math.min(damage / 2.0F + 1.0F, damage);
+            case NORMAL -> damage;
+            case HARD -> damage * 1.5F;
+        };
+    }
+
     /**
      * Keeps the chunks of the test area, and one chunk around it, loaded, and waits until they all tick entities. Tests put
      * things just outside their structure, and part of a structure can reach into a chunk the server did not force.
