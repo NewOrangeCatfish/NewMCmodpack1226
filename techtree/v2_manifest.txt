@@ -84,6 +84,7 @@
 ../btcf_techtree_tinkers/data/minecraft/recipes/wooden_pickaxe.json
 ../btcf_techtree_tinkers/data/minecraft/recipes/wooden_shovel.json
 ../btcf_techtree_tinkers/data/minecraft/recipes/wooden_sword.json
+../btcf_techtree_tinkers/data/tconstruct/loot_tables/blocks/cobalt_cluster.json
 ../btcf_techtree_tinkers/data/tconstruct/loot_tables/blocks/steel_cluster.json
 ../btcf_techtree_tinkers/data/tconstruct/loot_tables/entities/sky_slime.json
 ../btcf_techtree_tinkers/data/tconstruct/mantle/loot_injectors/abandoned_mineshaft.json
@@ -93,6 +94,9 @@
 ../btcf_techtree_tinkers/data/tconstruct/mantle/loot_injectors/piglin_bartering.json
 ../btcf_techtree_tinkers/data/tconstruct/mantle/loot_injectors/pillager_outpost.json
 ../btcf_techtree_tinkers/data/tconstruct/mantle/loot_injectors/woodland_mansion.json
+../btcf_techtree_tinkers/data/tconstruct/recipes/smeltery/entity_melting/heads/zombie.json
+../btcf_techtree_tinkers/data/tconstruct/recipes/smeltery/entity_melting/iron_golem.json
+../btcf_techtree_tinkers/data/tconstruct/recipes/smeltery/entity_melting/zombie.json
 ../btcf_techtree_tinkers/data/tconstruct/recipes/smeltery/melting/btcf/compass.json
 ../btcf_techtree_tinkers/data/tconstruct/recipes/smeltery/melting/btcf/detector_rail.json
 ../btcf_techtree_tinkers/data/tconstruct/recipes/smeltery/melting/btcf/flint_and_steel.json
@@ -126,6 +130,7 @@
 ../btcf_techtree_tinkers/data/tconstruct/recipes/smeltery/melting/metal/iron/tripwire.json
 ../btcf_techtree_tinkers/data/tconstruct/tinkering/mob_equipment/war_pick.json
 ../btcf_techtree_tinkers/data/tconstruct/worldgen/configured_feature/earth_geode.json
+../btcf_techtree_tinkers/data/tconstruct/worldgen/configured_feature/ichor_geode.json
 ../btcf_techtree_tinkers/data/tconstruct/worldgen/configured_feature/sky_geode.json
 ../btcf_techtree_tinkers/pack.mcmeta
 data/btcf_techtree/recipes/create/cutting/0000_oak_planks.json
