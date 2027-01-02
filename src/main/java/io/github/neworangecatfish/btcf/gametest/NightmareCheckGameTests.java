@@ -1,6 +1,7 @@
 package io.github.neworangecatfish.btcf.gametest;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.core.gloom.GloomModel;
 import io.github.neworangecatfish.btcf.core.nightmare.NightmareStage;
 import io.github.neworangecatfish.btcf.core.nightmare.WitherRules;
 import io.github.neworangecatfish.btcf.endgame.EndgameRegistry;
@@ -10,6 +11,7 @@ import io.github.neworangecatfish.btcf.nightmare.NightmareItems;
 import io.github.neworangecatfish.btcf.nightmare.NightmareMobs;
 import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import io.github.neworangecatfish.btcf.nightmare.WitherEvents;
+import io.github.neworangecatfish.btcf.player.PlayerRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -212,6 +214,26 @@ public class NightmareCheckGameTests {
             h.assertTrue(goal.canUse(), "an eclipsed creeper starts from about 10 blocks");
             creeper.discard();
             target.discard();
+        } finally {
+            off();
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmCheckGloom")
+    public static void gloomBuildsSixTimesAsFast(GameTestHelper h) {
+        try {
+            GloomModel plain = new GloomModel();
+            GloomModel nightmare = new GloomModel();
+            NightmareState.forceEnabled(false);
+            for (int i = 0; i < 210; i++) {
+                PlayerRules.gloomTick(plain, true, 1.0);
+            }
+            on(NightmareStage.PRE_HARDMODE, false);
+            for (int i = 0; i < 210; i++) {
+                PlayerRules.gloomTick(nightmare, true, 1.0);
+            }
+            h.assertTrue(plain.level() == 1 && nightmare.level() == 2, "after 210 ticks: level " + plain.level() + " without, " + nightmare.level() + " with");
         } finally {
             off();
         }

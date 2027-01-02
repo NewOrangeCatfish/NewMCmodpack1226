@@ -34,6 +34,9 @@ public final class NightmareRules {
         return day + (Math.floorMod(dayTime, 24000L) >= 23459 ? 1 : 0);
     }
 
+    /** Nightmare Mode's extra gloom counter a tick (EntityPlayerMPMixin, "gloom goes up 6x faster"). */
+    public static final int GLOOM_EXTRA_COUNTER = 5;
+
     /**
      * Blood Moon: from the Nether on, in the overworld, at night on a full moon (phase 0) when the day count is 9 modulo 16.
      * Vanilla moon phase 0 is the full moon. Bloodmare config makes every night one.
