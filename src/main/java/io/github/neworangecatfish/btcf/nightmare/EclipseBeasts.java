@@ -313,7 +313,7 @@ public final class EclipseBeasts {
             return;
         }
         ItemStack own = piglin.getMainHandItem();
-        if (own.getItem() instanceof SwordItem || own.getItem() instanceof AxeItem) {
+        if (own.getItem() instanceof SwordItem || own.getItem() instanceof AxeItem || own.getItem() instanceof net.minecraft.world.item.ShovelItem) {
             player.drop(player.getInventory().removeFromSelected(true), false);
             piglin.playSound(SoundEvents.ITEM_BREAK, 0.5F, 2.0F);
         } else if (own.isEmpty()) {

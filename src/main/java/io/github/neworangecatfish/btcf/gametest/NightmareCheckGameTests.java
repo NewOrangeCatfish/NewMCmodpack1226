@@ -13,6 +13,22 @@ import io.github.neworangecatfish.btcf.nightmare.NightmareState;
 import io.github.neworangecatfish.btcf.nightmare.WitherEvents;
 import io.github.neworangecatfish.btcf.player.PlayerRules;
 import net.minecraft.core.BlockPos;
+import io.github.neworangecatfish.btcf.mob.SpiderWebProjectile;
+import io.github.neworangecatfish.btcf.nightmare.GhastRules;
+import io.github.neworangecatfish.btcf.nightmare.NightmareBlazes;
+import io.github.neworangecatfish.btcf.nightmare.NightmareDrops;
+import io.github.neworangecatfish.btcf.nightmare.NightmareEndermen;
+import io.github.neworangecatfish.btcf.nightmare.NightmareSlimes;
+import net.minecraft.world.entity.animal.Squid;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Blaze;
+import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Ghast;
+import net.minecraft.world.entity.monster.MagmaCube;
+import net.minecraft.world.entity.monster.Silverfish;
+import net.minecraft.world.entity.monster.Slime;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
@@ -110,10 +126,15 @@ public class NightmareCheckGameTests {
             WitherBoss shooter = h.spawnWithNoFreeWill(EntityType.WITHER, new BlockPos(1, 3, 1));
             Mob mark = h.spawnWithNoFreeWill(EntityType.IRON_GOLEM, POS);
             AABB around = new AABB(h.absolutePos(POS)).inflate(200);
+            var start = shooter.position();
+            int seen = 0;
             int blue = 0;
             for (int i = 0; i < 3000; i++) {
+                // it blinks away after one shot in ten; skulls fired from an unloaded chunk could not be counted
+                shooter.setPos(start);
                 shooter.performRangedAttack(mark, 1.0F);
                 for (WitherSkull skull : level.getEntitiesOfClass(WitherSkull.class, around)) {
+                    seen++;
                     if (skull.isDangerous()) {
                         blue++;
                     }
@@ -122,7 +143,7 @@ public class NightmareCheckGameTests {
             }
             shooter.discard();
             mark.discard();
-            h.assertTrue(blue >= 12, "about 30 of 3000 aimed skulls are blue (vanilla about 3), got " + blue);
+            h.assertTrue(seen >= 3000 && blue >= 12, "about 30 of 3000 aimed skulls are blue (vanilla about 3), got " + blue + " of " + seen);
 
             SteppedWither w = new SteppedWither(level);
             w.moveTo(h.absolutePos(POS).getX(), h.absolutePos(POS).getY() + 20, h.absolutePos(POS).getZ(), 0.0F, 0.0F);
@@ -234,6 +255,105 @@ public class NightmareCheckGameTests {
                 PlayerRules.gloomTick(nightmare, true, 1.0);
             }
             h.assertTrue(plain.level() == 1 && nightmare.level() == 2, "after 210 ticks: level " + plain.level() + " without, " + nightmare.level() + " with");
+        } finally {
+            off();
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmCheckSlime")
+    public static void slimesSpitWebsAndMagmaCubesSplit(GameTestHelper h) {
+        try {
+            on(NightmareStage.PRE_HARDMODE, false);
+            ServerLevel level = h.getLevel();
+            Slime slime = h.spawnWithNoFreeWill(EntityType.SLIME, POS);
+            slime.setSize(2, true);
+            Player p = h.makeMockPlayer();
+            p.setPos(slime.getX() + 3, slime.getY(), slime.getZ());
+            int shot = 0;
+            for (int i = 1; i <= 60 && shot == 0; i++) {
+                if (NightmareSlimes.step(level, slime, p)) {
+                    shot = i;
+                }
+            }
+            AABB around = new AABB(slime.blockPosition()).inflate(8);
+            var webs = level.getEntitiesOfClass(SpiderWebProjectile.class, around);
+            h.assertTrue(shot == 50 && !webs.isEmpty(), "the first web flies after 50 ticks with a player near: " + shot);
+            webs.forEach(Entity::discard);
+            slime.discard();
+
+            MagmaCube cube = h.spawnWithNoFreeWill(EntityType.MAGMA_CUBE, POS);
+            cube.setSize(4, true);
+            h.assertTrue(!NightmareSlimes.splitCube(level, cube, 0.4F), "a 30 percent roll");
+            h.assertTrue(NightmareSlimes.splitCube(level, cube, 0.2F), "a jumping cube sheds a half-size one");
+            var cubes = level.getEntitiesOfClass(MagmaCube.class, new AABB(cube.blockPosition()).inflate(3));
+            h.assertTrue(cubes.stream().anyMatch(c -> c.getSize() == 2), "of size 2");
+            cubes.forEach(Entity::discard);
+        } finally {
+            off();
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmCheckEnderman")
+    public static void endermenLosePatienceAndGhastsFireSooner(GameTestHelper h) {
+        try {
+            on(NightmareStage.PRE_HARDMODE, false);
+            EnderMan man = h.spawnWithNoFreeWill(EntityType.ENDERMAN, POS);
+            Player p = h.makeMockPlayer();
+            for (int i = 0; i < 44; i++) {
+                NightmareEndermen.step(man, p);
+            }
+            h.assertTrue(man.getTarget() == null, "patient for 44 ticks");
+            NightmareEndermen.step(man, p);
+            h.assertTrue(man.getTarget() == p, "and no longer");
+            man.discard();
+
+            Ghast ghast = h.spawnWithNoFreeWill(EntityType.GHAST, new BlockPos(1, 4, 1));
+            for (int i = 0; i < 20; i++) {
+                int rest = GhastRules.cooldown(ghast, -40);
+                h.assertTrue(rest <= -10 && rest >= -30, "rests 10 to 30 ticks outside the Nether, was " + rest);
+            }
+            NightmareState.forceEnabled(false);
+            h.assertTrue(GhastRules.cooldown(ghast, -40) == -40, "vanilla without Nightmare Mode");
+            ghast.discard();
+        } finally {
+            off();
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "nmCheckShadow")
+    public static void shadowBlazeLeavesACreeperAndSquidsDrop(GameTestHelper h) {
+        try {
+            on(NightmareStage.HARDMODE, true);
+            ServerLevel level = h.getLevel();
+            Blaze blaze = h.spawnWithNoFreeWill(EntityType.BLAZE, POS);
+            NightmareBlazes.become(blaze, NightmareBlazes.SHADOW);
+            Player p = h.makeMockPlayer();
+            p.setPos(blaze.getX() + 1, blaze.getY(), blaze.getZ());
+            AABB around = new AABB(blaze.blockPosition()).inflate(2);
+            p.hurt(level.damageSources().mobAttack(blaze), 6.0F);
+            var bombs = level.getEntitiesOfClass(Creeper.class, around);
+            h.assertTrue(blaze.isRemoved() && bombs.size() == 1, "the blaze is gone and a creeper stands there: " + bombs.size());
+            bombs.forEach(Entity::discard);
+
+            Squid squid = h.spawnWithNoFreeWill(EntityType.SQUID, POS);
+            int orbs = NightmareDrops.bloodOrbCount(squid, squid.getRandom(), 0);
+            h.assertTrue(orbs >= 2 && orbs <= 5, "a squid gives 2 to 5 blood orbs, " + orbs);
+            int glands = 0;
+            for (int i = 0; i < 60; i++) {
+                var drops = new java.util.ArrayList<ItemEntity>();
+                NightmareDrops.anyDeathDrops(new LivingDropsEvent(squid, level.damageSources().generic(), drops, 0, false));
+                glands += drops.size();
+            }
+            Silverfish fish = h.spawnWithNoFreeWill(EntityType.SILVERFISH, new BlockPos(2, 1, 1));
+            var clay = new java.util.ArrayList<ItemEntity>();
+            NightmareDrops.anyDeathDrops(new LivingDropsEvent(fish, level.damageSources().generic(), clay, 0, false));
+            h.assertTrue(glands > 8 && glands < 45, "three in seven on top of BTW's one in eight, got " + glands + " of 60");
+            h.assertTrue(clay.size() == 1 && clay.get(0).getItem().is(Items.CLAY_BALL), "a silverfish gives clay");
+            squid.discard();
+            fish.discard();
         } finally {
             off();
         }

@@ -74,6 +74,8 @@
     "WitherSkullNightmareMixin",
     "ZombieIronToolMixin",
     "BloodArmorEffectMixin",
+    "EnderManDayMixin",
+    "BlazeVolleyMixin",
     "SquidWaterMixin",
     "SensingAccessor",
     "GamePacketListenerAccessor",
