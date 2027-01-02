@@ -387,13 +387,13 @@ public class NightmareGameTests {
             helper.assertTrue(io.github.neworangecatfish.btcf.player.PlayerRules.isInGloom(player, mode), "post-wither night is a gloom night");
             NightmareState.force(NightmareStage.POST_WITHER, true, false);
             helper.assertTrue(!io.github.neworangecatfish.btcf.player.PlayerRules.isInGloom(player, mode), "not on a Blood Moon");
-            // new moon night (moon phase 4, day time 4 * 24000 + 18000): gloomy from the hardmode on, never before the portal
+            // new moon night (moon phase 4, day time 4 * 24000 + 18000): gloomy from the first one, as in BTW
             level.setDayTime(4 * 24000L + 18000);
             helper.assertTrue(level.getMoonPhase() == 4, "moon phase 4, got " + level.getMoonPhase());
             NightmareState.force(NightmareStage.HARDMODE, false, false);
             helper.assertTrue(io.github.neworangecatfish.btcf.player.PlayerRules.isInGloom(player, mode), "a new moon night is a gloom night");
             NightmareState.force(NightmareStage.PRE_HARDMODE, false, false);
-            helper.assertTrue(!io.github.neworangecatfish.btcf.player.PlayerRules.isInGloom(player, mode), "no new moon gloom before the portal is lit");
+            helper.assertTrue(io.github.neworangecatfish.btcf.player.PlayerRules.isInGloom(player, mode), "a new moon night is a gloom night before the portal is lit too");
             helper.succeed();
         } finally {
             level.setDayTime(before);

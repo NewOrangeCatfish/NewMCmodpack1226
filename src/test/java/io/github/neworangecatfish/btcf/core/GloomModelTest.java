@@ -64,4 +64,31 @@ class GloomModelTest {
         }
         assertEquals(10, count);
     }
+
+    // 18000 is midnight, where the celestial angle is 0.5; moon phase 0 is full, 4 is new
+    private static int midnight(int moonDay, double rain) {
+        return GloomModel.skyDarkening(0.5, moonDay * 24000L + 18000L, rain, 0.0);
+    }
+
+    @Test
+    void onlyANewMoonTakesAllTheSkyLight() {
+        assertEquals(15, midnight(4, 0.0));
+        for (int day = 0; day < 8; day++) {
+            if (day != 4) assertTrue(midnight(day, 0.0) < 15, "moon day " + day);
+        }
+    }
+
+    @Test
+    void aThunderstormAlsoBlacksOutACrescentNight() {
+        assertTrue(midnight(3, 0.0) < 15);
+        assertTrue(midnight(3, 1.0) < 15, "plain rain is not enough");
+        assertEquals(15, GloomModel.skyDarkening(0.5, 3 * 24000L + 18000L, 1.0, 1.0));
+        assertTrue(GloomModel.skyDarkening(0.5, 18000L, 1.0, 1.0) < 15, "a full moon still shines through a storm");
+    }
+
+    @Test
+    void noonIsNeverGloom() {
+        assertEquals(0, GloomModel.skyDarkening(0.0, 6000L, 0.0, 0.0));
+        assertTrue(GloomModel.skyDarkening(0.0, 4 * 24000L + 6000L, 1.0, 1.0) < 15);
+    }
 }

@@ -157,7 +157,7 @@ public final class PlayerRules {
         return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(GLOOM_DAMAGE));
     }
 
-    /** The dark test: light level 0 at the feet or head block, daylight counted. */
+    /** The dark test: light level 0 at both the feet and the head block, daylight and the moon counted. */
     public static boolean isInGloom(Player p, DifficultyMode mode) {
         if (p.getAbilities().invulnerable || p.isSpectator()) {
             return false;
@@ -190,7 +190,10 @@ public final class PlayerRules {
             net.minecraft.world.level.LightLayer block = net.minecraft.world.level.LightLayer.BLOCK;
             return Math.max(p.level().getBrightness(block, feet), p.level().getBrightness(block, feet.above())) == 0;
         }
-        int light = Math.max(p.level().getMaxLocalRawBrightness(feet), p.level().getMaxLocalRawBrightness(feet.above()));
+        // BTW counts the moon: a clear new moon night takes all of the sky light away
+        int darken = GloomModel.skyDarkening(p.level().getTimeOfDay(1.0F), p.level().getDayTime(),
+                p.level().getRainLevel(1.0F), p.level().getThunderLevel(1.0F));
+        int light = Math.max(p.level().getMaxLocalRawBrightness(feet, darken), p.level().getMaxLocalRawBrightness(feet.above(), darken));
         return light == 0;
     }
 
