@@ -1,0 +1,41 @@
+{
+ "parent": "btcf_ladder:iron_age/manyullyn_pickaxe",
+ "display": {
+  "icon": {
+   "item": "tconstruct:pickaxe",
+   "nbt": "{tic_materials:[\"btcf:netherite\",\"tconstruct:wood\",\"tconstruct:wood\"]}"
+  },
+  "title": {
+   "translate": "advancements.btcf_ladder.netherite_pickaxe.title"
+  },
+  "description": {
+   "translate": "advancements.btcf_ladder.netherite_pickaxe.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "tconstruct:pickaxe",
+     "tconstruct:pickadze",
+     "tconstruct:sledge_hammer",
+     "tconstruct:vein_hammer"
+    ],
+    "requires": [
+     "btcf_ladder:iron_age/manyullyn_pickaxe"
+    ],
+    "min_tier": "minecraft:netherite"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}

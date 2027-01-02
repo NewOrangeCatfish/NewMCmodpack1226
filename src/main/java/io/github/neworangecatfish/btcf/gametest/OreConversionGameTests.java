@@ -64,7 +64,9 @@ public class OreConversionGameTests {
 
     @GameTest(template = "arena", timeoutTicks = 40)
     public static void aPickThatCannotHarvestTheOreLeavesItAlone(GameTestHelper h) {
-        h.assertTrue(!mine(h, Blocks.GOLD_ORE.defaultBlockState(), new ItemStack(Items.STONE_PICKAXE)), "stone pick, gold ore: nothing special");
+        // with the pickaxe ladder on, the hint rules also cancel the break, so the ore stays; without it nothing happens here
+        h.assertTrue(mine(h, Blocks.GOLD_ORE.defaultBlockState(), new ItemStack(Items.STONE_PICKAXE)) == LadderRules.active(),
+                "stone pick, gold ore: kept by the ladder, else nothing special");
         h.assertBlockPresent(Blocks.GOLD_ORE, P);
         h.succeed();
     }

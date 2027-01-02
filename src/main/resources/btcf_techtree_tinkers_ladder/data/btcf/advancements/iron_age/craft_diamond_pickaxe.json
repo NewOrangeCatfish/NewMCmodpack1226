@@ -1,0 +1,42 @@
+{
+ "parent": "btcf_ladder:iron_age/deep_iron_pickaxe",
+ "display": {
+  "icon": {
+   "item": "tconstruct:pickaxe",
+   "nbt": "{tic_materials:[\"tconstruct:steel\",\"tconstruct:wood\",\"tconstruct:wood\"]}"
+  },
+  "title": {
+   "translate": "advancements.btcf.iron_age.craft_diamond_pickaxe.title"
+  },
+  "description": {
+   "translate": "advancements.btcf_ladder.craft_diamond_pickaxe.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "unlock": {
+   "trigger": "btcf:item_obtained",
+   "conditions": {
+    "items": [
+     "minecraft:diamond_pickaxe",
+     "tconstruct:pickaxe",
+     "tconstruct:pickadze",
+     "tconstruct:sledge_hammer",
+     "tconstruct:vein_hammer"
+    ],
+    "requires": [
+     "btcf_ladder:iron_age/deep_iron_pickaxe"
+    ],
+    "min_tier": "minecraft:diamond"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "unlock"
+  ]
+ ]
+}
