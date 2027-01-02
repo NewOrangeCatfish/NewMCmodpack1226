@@ -126,7 +126,8 @@ public final class BtcfBlocks {
             case "plant" -> new BushBlock(p);
             case "falling" -> new FallingBlock(p);
             case "machine" -> new MachineBlock(p);
-            case "small", "full" -> new Block(p);
+            // BTW 3.0.0: the chopping block is solid but does not suffocate
+            case "small", "full" -> new Block(s.name.startsWith("chopping_block") ? p.isSuffocating((state, level, pos) -> false) : p);
             default -> throw new IllegalStateException("unknown block kind " + s.kind + " for " + s.name);
         };
     }

@@ -269,7 +269,7 @@ public final class NightmareDrops {
             add(out, NightmareItems.MAGIC_FEATHER.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
         } else if (mob instanceof AbstractHorse) {
             add(out, NightmareItems.SPEED_COIL.get(), EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
-        } else if (mob instanceof EnderMan) {
+        } else if (mob instanceof EnderMan && NightmareState.stage().progress() >= 3) { // eyes only after the dragon
             add(out, net.minecraft.world.item.Items.ENDER_EYE, EclipseLootRules.materials(r::nextInt, 3, 0, looting, 3));
         }
         return out;

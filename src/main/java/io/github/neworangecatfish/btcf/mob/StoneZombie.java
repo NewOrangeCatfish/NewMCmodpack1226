@@ -139,4 +139,9 @@ public class StoneZombie extends Zombie {
     public static boolean checkSpawnRules(EntityType<? extends Monster> type, ServerLevelAccessor level, MobSpawnType reason, BlockPos pos, RandomSource random) {
         return NightmareState.moreVariants() && pos.getY() < 63 && NightmareCreeper.nightmareSpawn(type, level, reason, pos, random);
     }
+
+    /** Nightmare Mode: never spawns with tools or armour. */
+    @Override
+    protected void populateDefaultEquipmentSlots(net.minecraft.util.RandomSource random, net.minecraft.world.DifficultyInstance difficulty) {
+    }
 }

@@ -39,7 +39,7 @@ public final class NightmareRecipeRules {
             "0193_loom 0194_gear 0271_diamond_helmet 0272_diamond_chestplate 0273_diamond_leggings 0274_diamond_boots 0198_sail 0211_dynamite 0253_bookshelf 0254_chest 0260_tnt 0297_map 0302_golden_carrot",
             "crafting/shapeless",
             "0007_creeper_oysters 0008_creeper_oysters 0010_spider_eye 0011_spider_eye 0017_bow_drill " +
-            "0123_fishing_rod 0189_tasty_sandwich 0190_tasty_sandwich 0191_tasty_sandwich 0281_gunpowder " +
+            "0123_fishing_rod 0152_bread_dough 0189_tasty_sandwich 0190_tasty_sandwich 0191_tasty_sandwich 0281_gunpowder " +
             "0288_sinew_extracting_beef 0289_sinew_extracting_wolf 0290_book",
             "mill_stone",
             "0017_ground_netherrack");
