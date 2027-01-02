@@ -53,6 +53,8 @@ public class LadderHintGameTests {
         h.assertTrue(!LadderHints.keepsBlock(holding(h, ItemStack.EMPTY), ore, BlockTags.NEEDS_IRON_TOOL), "a bare hand is left alone");
         h.assertTrue(!LadderHints.keepsBlock(holding(h, new ItemStack(Items.IRON_SHOVEL)), ore, BlockTags.NEEDS_IRON_TOOL),
                 "a shovel is left alone");
+        h.assertTrue(!LadderHints.keepsBlock(holding(h, new ItemStack(Items.STONE_PICKAXE)), Blocks.OBSIDIAN.defaultBlockState(),
+                BlockTags.NEEDS_DIAMOND_TOOL), "rock is never kept, only ores");
         Player creative = holding(h, new ItemStack(Items.STONE_PICKAXE));
         creative.getAbilities().instabuild = true;
         h.assertTrue(!LadderHints.keepsBlock(creative, ore, BlockTags.NEEDS_IRON_TOOL), "creative breaks anything");

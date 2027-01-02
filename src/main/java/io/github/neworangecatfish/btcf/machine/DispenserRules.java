@@ -2,6 +2,7 @@ package io.github.neworangecatfish.btcf.machine;
 
 import io.github.neworangecatfish.btcf.advancement.BtcfAdvancementApi;
 import io.github.neworangecatfish.btcf.automation.MiningChargeEntity;
+import io.github.neworangecatfish.btcf.log.ChewedLogBlock;
 import io.github.neworangecatfish.btcf.log.LogChewing;
 import io.github.neworangecatfish.btcf.log.WorkStumpBlock;
 import io.github.neworangecatfish.btcf.endgame.soul.Possession;
@@ -13,6 +14,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.BlockSourceImpl;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -20,15 +22,21 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CakeBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.AABB;
 
 /**
@@ -137,6 +145,12 @@ public final class DispenserRules {
                 || !state.getFluidState().isEmpty() || level.getBlockEntity(pos) != null) {
             return null;
         }
+        if (state.getBlock() instanceof CakeBlock && state.getValue(CakeBlock.BITES) > 0) {
+            return null; // a bitten cake would come back whole
+        }
+        if (state.getBlock() instanceof io.github.neworangecatfish.btcf.farm.BtcfCropBlock plant && !plant.isFullyGrown(state)) {
+            return null; // BTW: only a ripe crop can be taken
+        }
         List<ItemStack> out = new ArrayList<>();
         if (state.getBlock() instanceof CropBlock crop) {
             if (!crop.isMaxAge(state)) {
@@ -151,8 +165,43 @@ public final class DispenserRules {
         if (stack.isEmpty()) {
             return null;
         }
+        stack.setCount(pieces(state));
+        keepChewing(state, stack);
         out.add(stack);
         return out;
+    }
+
+    /** How many items the block in front is made of: a double slab, a cluster of candles, layers of snow. */
+    private static int pieces(BlockState state) {
+        if (state.getBlock() instanceof SlabBlock) {
+            return state.getValue(SlabBlock.TYPE) == SlabType.DOUBLE ? 2 : 1;
+        }
+        for (IntegerProperty stacked : STACKED) {
+            if (state.hasProperty(stacked)) {
+                return state.getValue(stacked);
+            }
+        }
+        return 1;
+    }
+
+    private static final List<IntegerProperty> STACKED = List.of(BlockStateProperties.CANDLES, BlockStateProperties.PICKLES,
+            BlockStateProperties.EGGS, BlockStateProperties.LAYERS, BlockStateProperties.FLOWER_AMOUNT,
+            io.github.neworangecatfish.btcf.extras.CandleBlock.COUNT);
+
+    /**
+     * A chewed log keeps how far it was chewed (BTW keeps it in the item's metadata, and a chewed stump comes out as a
+     * plain chewed log). Without this the dispenser handed back a new log to chew again, for sticks and saw dust for ever.
+     */
+    private static void keepChewing(BlockState state, ItemStack stack) {
+        if (!(state.getBlock() instanceof ChewedLogBlock)) {
+            return;
+        }
+        int damage = state.getValue(ChewedLogBlock.DAMAGE);
+        if (damage > 0) {
+            CompoundTag tag = new CompoundTag();
+            tag.putString(ChewedLogBlock.DAMAGE.getName(), Integer.toString(damage));
+            stack.getOrCreateTag().put(BlockItem.BLOCK_STATE_TAG, tag);
+        }
     }
 
     /**

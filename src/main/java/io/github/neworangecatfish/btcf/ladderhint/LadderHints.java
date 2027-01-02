@@ -1,7 +1,9 @@
 package io.github.neworangecatfish.btcf.ladderhint;
 
 import io.github.neworangecatfish.btcf.BtcfInfo;
+import io.github.neworangecatfish.btcf.automation.NaturalStone;
 import io.github.neworangecatfish.btcf.item.ToolKinds;
+import io.github.neworangecatfish.btcf.underworld.UnderworldBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -11,6 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.TierSortingRegistry;
@@ -22,7 +25,8 @@ import net.minecraftforge.fml.common.Mod;
 
 /**
  * "Which pickaxe do I need": the ores of the pickaxe ladder say it in their tooltip and on a too-weak hit, and a too-weak
- * pickaxe leaves them in place. Only blocks in the block tag {@code btcf:ladder_gated} take part. That tag is filled by the
+ * pickaxe leaves them in place. The locked rock (deepslate, deep strata stone, obsidian, Underworld cobble) says it too,
+ * but still breaks, so nobody is shut in a hole they cannot dig out of. Only blocks in the block tag {@code btcf:ladder_gated} take part. That tag is filled by the
  * ladder's data pack, which loads with Tinkers' Construct, so without Tinkers nothing here happens.
  *
  * The pickaxe named is the lowest rung whose tool tier really gets the block's drops, asked of Forge's tier list, so the
@@ -74,13 +78,18 @@ public final class LadderHints {
         return rung == 0 || ForgeHooks.isCorrectToolForDrops(state, player) ? 0 : rung;
     }
 
+    /** Rock the ladder names but never keeps: someone standing in a hole of it has to be able to dig out. */
+    private static boolean isRock(BlockState state) {
+        return NaturalStone.strataOf(state) >= 0 || state.is(Blocks.OBSIDIAN) || state.is(UnderworldBlocks.UNDERCOBBLE.get());
+    }
+
     /**
-     * A finished dig. With a too-weak pickaxe the block stays and the player is told why; returns true then. A bare hand is
-     * left alone (the ore breaks and gives nothing, as before).
+     * A finished dig. With a too-weak pickaxe an ore stays and the player is told why; returns true then. A bare hand is
+     * left alone (the ore breaks and gives nothing, as before), and so is rock.
      */
     public static boolean keepsBlock(Player player, BlockState state, TagKey<Block> gate) {
         int rung = hintFor(player, state, gate);
-        if (rung == 0 || !ToolKinds.isPickaxe(player.getMainHandItem())) {
+        if (rung == 0 || !ToolKinds.isPickaxe(player.getMainHandItem()) || isRock(state)) {
             return false;
         }
         player.displayClientMessage(message(rung), true);

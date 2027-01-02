@@ -82,6 +82,36 @@ public class RealLadderHintGameTests {
         h.succeed();
     }
 
+    /** The locked rock names its pickaxe but a weaker one still breaks it: nobody is shut in a hole. */
+    @GameTest(template = "empty", batch = BATCH)
+    public static void weakPickaxeStillBreaksRock(GameTestHelper h) {
+        if (skip(h)) {
+            return;
+        }
+        Object[][] rocks = {{"minecraft:deepslate", 3}, {"btcf:deep_strata_stone", 5}, {"minecraft:obsidian", 6},
+                {"btcf:nm_undercobble", 12}};
+        ServerPlayer p = EndgameGameTests.newPlayer(h);
+        BlockPos pos = new BlockPos(1, 2, 1);
+        List<String> bad = new ArrayList<>();
+        for (Object[] row : rocks) {
+            Block rock = ForgeRegistries.BLOCKS.getValue(new ResourceLocation((String) row[0]));
+            int want = (Integer) row[1];
+            int got = LadderHints.rungFor(rock.defaultBlockState(), LadderHints.LADDER_GATED);
+            if (got != want) {
+                bad.add(row[0] + ": names rung " + got + ", the ladder says " + want);
+                continue;
+            }
+            h.setBlock(pos, rock);
+            p.setItemInHand(InteractionHand.MAIN_HAND, pickaxe(2));
+            p.gameMode.destroyBlock(h.absolutePos(pos));
+            if (h.getBlockState(pos).is(rock)) {
+                bad.add(row[0] + ": a copper pickaxe could not break it");
+            }
+        }
+        h.assertTrue(bad.isEmpty(), String.join("; ", bad));
+        h.succeed();
+    }
+
     /** Each pickaxe earns its advancement, even with an older pickaxe in an earlier slot. */
     @GameTest(template = "empty", batch = BATCH)
     public static void everyPickaxeHasItsAdvancement(GameTestHelper h) {
