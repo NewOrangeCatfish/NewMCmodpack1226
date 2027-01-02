@@ -46,7 +46,17 @@ public class KilnBlock extends Block {
 
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moving) {
-        if (level instanceof ServerLevel sl && from.equals(pos.above())) schedule(sl, pos, state);
+        if (!(level instanceof ServerLevel sl)) return;
+        if (from.equals(pos.below()) && !StokedFireBlock.isStokedFire(level, from)) {
+            // BTW: the moment the stoked fire is gone it is a loose brick block again
+            level.setBlock(pos, HeatRegistry.LOOSE_BRICK.get().defaultBlockState(), 3);
+        } else if (from.equals(pos.above())) {
+            if (state.getValue(COOK) != 0 && HeatRecipes.findKiln(sl, level.getBlockState(from)).isEmpty()) {
+                state = state.setValue(COOK, 0); // what was cooking is gone, and its progress with it
+                level.setBlock(pos, state, 3);
+            }
+            schedule(sl, pos, state);
+        }
     }
 
     private static void schedule(ServerLevel level, BlockPos pos, BlockState state) {

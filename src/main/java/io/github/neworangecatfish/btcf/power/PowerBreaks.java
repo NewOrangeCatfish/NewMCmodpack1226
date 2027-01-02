@@ -28,6 +28,24 @@ public final class PowerBreaks {
         level.addFreshEntity(e);
     }
 
+    /** BTW drops stone pieces one by one, each with a 75% chance. */
+    public static void stonePieces(Level level, BlockPos pos, int tries) {
+        int n = 0;
+        for (int i = 0; i < tries; i++) {
+            if (level.random.nextFloat() < 0.75f) n++;
+        }
+        drop(level, pos, modItem("stone_piece"), n);
+    }
+
+    /**
+     * BTW: an overpowered device does not drop itself, it breaks apart with a bang. The caller drops the parts. What was
+     * stored inside still falls out.
+     */
+    public static void explodeDevice(Level level, BlockPos pos) {
+        io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.MECHANICAL_DEVICE_EXPLODE, pos, 0); // BTW effect 2235
+        level.destroyBlock(pos, false);
+    }
+
     /** An overloaded axle breaks into 4 hemp fibres and 2 saw dust, always (power.json axle.break_drops_each). */
     public static void breakAxle(Level level, BlockPos pos) {
         io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.MECHANICAL_DEVICE_EXPLODE, pos, 0); // BTW effect 2235

@@ -17,6 +17,14 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import io.github.neworangecatfish.btcf.power.AxleBlock;
+import io.github.neworangecatfish.btcf.power.HandCrankBlock;
+import io.github.neworangecatfish.btcf.power.PowerBreaks;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -52,6 +60,7 @@ public abstract class VesselBlockEntity extends RandomizableContainerBlockEntity
     /** Last measured fire factor, for tests and the screen. */
     public int lastFireFactor;
     public FireUnder lastFire = FireUnder.NONE;
+    private boolean tipped;
 
     protected VesselBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -125,11 +134,20 @@ public abstract class VesselBlockEntity extends RandomizableContainerBlockEntity
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, VesselBlockEntity be) {
         if (!(level instanceof ServerLevel sl)) return;
-        if (MechPower.isPowered(level, pos)) { // tipped by mechanical power: spill, no cooking
+        Direction from = poweredFrom(level, pos, state);
+        if (from != null) breakOtherSources(sl, pos, from);
+        boolean powered = MechPower.isPowered(level, pos);
+        if (powered != be.tipped) {
+            be.tipped = powered;
+            level.playSound(null, pos, SoundEvents.GRAVEL_STEP, SoundSource.BLOCKS, 2.0F + level.random.nextFloat() * 0.1F,
+                    0.5F + level.random.nextFloat() * 0.1F);
+        }
+        if (powered) { // tipped by mechanical power: spill, no cooking
             be.cook.reset();
-            be.tipOut(sl, pos);
+            be.tipOut(sl, pos, tiltFacing(state, from));
             return;
         }
+        be.collectFromTop(level, pos);
         FireUnder fire = fireUnder(level, pos);
         int factor = HeatMath.fireFactor(ringCount(level, pos, fire));
         be.lastFire = fire;
@@ -141,16 +159,44 @@ public abstract class VesselBlockEntity extends RandomizableContainerBlockEntity
         if (level.getGameTime() % 20 == 0) be.setChanged();
     }
 
+    /** The side an axle or a switched on hand crank (or a running Create shaft) drives the vessel from, or null. */
+    @javax.annotation.Nullable
+    private static Direction poweredFrom(Level level, BlockPos pos, BlockState state) {
+        io.github.neworangecatfish.btcf.power.MechPower.ShaftSource extra = io.github.neworangecatfish.btcf.power.MechPower.shaftSource;
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            if (io.github.neworangecatfish.btcf.power.MechPower.isPoweredByAxleToSide(level, pos, d) || crankOn(level, pos.relative(d))
+                    || (extra != null && extra.powers(level, pos, d))) return d;
+        }
+        return null;
+    }
+
+    private static boolean crankOn(Level level, BlockPos p) {
+        BlockState s = level.getBlockState(p);
+        return s.getBlock() instanceof HandCrankBlock && HandCrankBlock.isOn(s);
+    }
+
+    /** BTW breakPowerSourceThatOpposePoweredFacing (CC BY 4.0, rules only): a vessel is tipped from one side only. */
+    private static void breakOtherSources(ServerLevel level, BlockPos pos, Direction from) {
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            if (d == from) continue;
+            BlockPos p = pos.relative(d);
+            BlockState s = level.getBlockState(p);
+            boolean axle = d == from.getOpposite()
+                    ? io.github.neworangecatfish.btcf.power.MechPower.isPoweredByAxleToSide(level, pos, d)
+                    : s.getBlock() instanceof AxleBlock a && a.axisOf(s) == d.getAxis();
+            if (axle) PowerBreaks.breakAxle(level, p);
+            if (crankOn(level, p)) level.destroyBlock(p, true);
+        }
+    }
+
+    /** BTW: powered from one side, it tips a quarter turn round from that side. */
+    private static Direction tiltFacing(BlockState state, @javax.annotation.Nullable Direction from) {
+        if (from != null) return from.getCounterClockWise();
+        return state.hasProperty(HorizontalDirectionalBlock.FACING) ? state.getValue(HorizontalDirectionalBlock.FACING) : Direction.NORTH;
+    }
+
     /** Spill up to 8 items per tick from the first occupied stack that is not kept (bricks). */
-    private void tipOut(ServerLevel level, BlockPos pos) {
-        Direction facing = Direction.NORTH;
-        BlockState st = getBlockState();
-        if (st.hasProperty(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING)) {
-            facing = st.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING);
-        }
-        for (Direction d : Direction.Plane.HORIZONTAL) { // tips away from the side it is powered from
-            if (io.github.neworangecatfish.btcf.power.MechPower.isPoweredByAxleToSide(level, pos, d)) { facing = d.getOpposite(); break; }
-        }
+    private void tipOut(ServerLevel level, BlockPos pos, Direction facing) {
         BlockPos target = pos.relative(facing);
         BlockState ts = level.getBlockState(target);
         if (!(ts.isAir() || ts.canBeReplaced() || !ts.isSolid())) return;
@@ -163,6 +209,29 @@ public abstract class VesselBlockEntity extends RandomizableContainerBlockEntity
             setChanged();
             return;
         }
+    }
+
+    /** BTW CookingVesselBlock: items lying on an upright vessel drop into it. */
+    private void collectFromTop(Level level, BlockPos pos) {
+        AABB top = new AABB(pos.getX(), pos.getY() + 0.99, pos.getZ(), pos.getX() + 1, pos.getY() + 1.05, pos.getZ() + 1);
+        for (ItemEntity entity : level.getEntitiesOfClass(ItemEntity.class, top, ItemEntity::isAlive)) {
+            ItemStack rest = entity.getItem().copy();
+            int before = rest.getCount();
+            insert(items, rest);
+            if (rest.getCount() == before) continue;
+            level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.25F,
+                    ((level.random.nextFloat() - level.random.nextFloat()) * 0.7F + 1.0F) * 2.0F);
+            if (rest.isEmpty()) entity.discard();
+            else entity.setItem(rest);
+            setChanged();
+        }
+    }
+
+    /** BTW: the screen does not open while a solid block covers the open side. */
+    public boolean openSideBlocked() {
+        if (level == null) return false;
+        Direction open = tipped ? tiltFacing(getBlockState(), poweredFrom(level, worldPosition, getBlockState())) : Direction.UP;
+        return level.getBlockState(worldPosition.relative(open)).isSolid();
     }
 
     // ---- recipes ----

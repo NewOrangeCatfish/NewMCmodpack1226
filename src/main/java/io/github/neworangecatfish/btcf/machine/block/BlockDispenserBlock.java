@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.machine.block;
 
+import io.github.neworangecatfish.btcf.power.BtwPlacement;
 import io.github.neworangecatfish.btcf.machine.DispenserRules;
 import io.github.neworangecatfish.btcf.machine.entity.BlockDispenserBlockEntity;
 import java.util.List;
@@ -14,7 +15,6 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -30,12 +30,12 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * Block dispenser: on a redstone rising edge it places one block from its inventory in front; on the falling edge it
- * takes the item entities, or a collectable block, in front into its inventory (BTW CE behaviour, tick rate 4).
+ * takes a collectable block, or eats an animal, boat or minecart in front (BTW CE behaviour, tick rate 4). Loose items
+ * are left lying: that is the hopper's job.
  */
 public class BlockDispenserBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
@@ -54,7 +54,7 @@ public class BlockDispenserBlock extends BaseEntityBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getNearestLookingDirection().getOpposite());
+        return defaultBlockState().setValue(FACING, BtwPlacement.towardPlayer(context));
     }
 
     @Override
@@ -146,8 +146,8 @@ public class BlockDispenserBlock extends BaseEntityBlock {
     }
 
     /**
-     * BTW order: an entity in front that the dispenser eats (wolf, sheep) first, else the item entities, else the block
-     * in front by {@link DispenserRules#retrieved} (destroyed blocks vanish even when the inventory is full).
+     * BTW order: an entity in front that the dispenser eats first, else the block in front by
+     * {@link DispenserRules#retrieved} (destroyed blocks vanish even when the inventory is full).
      */
     public boolean consume(ServerLevel level, BlockPos pos, BlockState state) {
         BlockPos target = pos.relative(state.getValue(FACING));
@@ -156,21 +156,6 @@ public class BlockDispenserBlock extends BaseEntityBlock {
         }
         if (DispenserRules.consumeEntity(level, pos, target, be)) {
             return true;
-        }
-        List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, new AABB(target));
-        for (ItemEntity e : items) {
-            if (e.isRemoved()) {
-                continue;
-            }
-            ItemStack rest = be.addItem(e.getItem().copy());
-            if (rest.getCount() != e.getItem().getCount()) {
-                if (rest.isEmpty()) {
-                    e.discard();
-                } else {
-                    e.setItem(rest);
-                }
-                return true;
-            }
         }
         BlockState ts = level.getBlockState(target);
         if (ts.isAir()) {

@@ -80,7 +80,7 @@ public class BlockStateGameTests {
     public static void machineScreensMoveStacksBothWays(GameTestHelper h) {
         ServerPlayer p = join(h, new BlockPos(3, 1, 0));
         int z = 0;
-        for (Block block : List.of(MachineRegistry.MILLSTONE.get(), MachineRegistry.BLOCK_DISPENSER.get(), MachineRegistry.HOPPER.get())) {
+        for (Block block : List.of(MachineRegistry.BLOCK_DISPENSER.get(), MachineRegistry.HOPPER.get())) {
             BlockPos at = new BlockPos(3, 2, z += 2);
             h.setBlock(at, block);
             p.closeContainer();

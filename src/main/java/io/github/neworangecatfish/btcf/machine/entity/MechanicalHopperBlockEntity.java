@@ -17,7 +17,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.ExperienceOrb;
+import io.github.neworangecatfish.btcf.mixin.AbstractArrowAccessor;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -120,16 +122,17 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
         if (level.getGameTime() % 2 == 0) {
             be.collect(level, pos);
         }
-        if (!PoweredEntityBlock.isOn(state)) {
-            return;
-        }
-        be.ejectCounter++;
-        if (be.ejectCounter >= EJECT_TICKS) {
+        if (PoweredEntityBlock.isOn(state)) {
+            be.ejectXp(level, pos);
+            if (++be.ejectCounter >= EJECT_TICKS) {
+                be.ejectCounter = 0;
+                be.ejectItems(level, pos);
+            }
+        } else {
             be.ejectCounter = 0;
-            be.ejectItems(level, pos);
-            be.spendSouls(level, pos);
+            be.xpDelay = 0;
         }
-        be.ejectXp(level, pos);
+        be.processSouls(level, pos);
     }
 
     /** The block a filter item stands for (the recipes name filters as blocks). */
@@ -146,11 +149,27 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
                 intake(level, e);
             }
         }
+        collectArrows(level, pos);
         if (hasSoulSandFilter()) {
             for (ExperienceOrb orb : level.getEntitiesOfClass(ExperienceOrb.class, zone)) {
                 if (!orb.isRemoved() && swallowXp(orb.getValue())) {
                     orb.discard();
                 }
+            }
+        }
+    }
+
+    /** BTW: an arrow that has stuck in the top of the hopper goes in too. */
+    private void collectArrows(Level level, BlockPos pos) {
+        AABB top = new AABB(pos.getX(), pos.getY() + 0.9, pos.getZ(), pos.getX() + 1.0, pos.getY() + 1.1, pos.getZ() + 1.0);
+        for (AbstractArrow arrow : level.getEntitiesOfClass(AbstractArrow.class, top)) {
+            AbstractArrowAccessor stuck = (AbstractArrowAccessor) arrow;
+            if (arrow.isRemoved() || !stuck.btcf$inGround() || arrow.pickup != AbstractArrow.Pickup.ALLOWED) {
+                continue;
+            }
+            ItemStack item = stuck.btcf$pickupItem();
+            if (HopperFilters.canProcess(filter(), item) && insertRange(item.copy(), 0, INPUT_LAST).isEmpty()) {
+                arrow.discard();
             }
         }
     }
@@ -184,7 +203,7 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
             out.setCount(stack.getCount() * Math.max(1, out.getCount()));
             drop(level, entity.position(), out);
             entity.discard();
-            addSouls(level, getBlockPos(), stack.getCount());
+            souls += stack.getCount(); // dealt with at the end of this tick
             setChanged();
             return;
         }
@@ -305,73 +324,91 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
         }
     }
 
+    /**
+     * BTW attemptToEjectXPFromInv (CC BY 4.0, rules only): experience leaves in lots of 20, never less, with a pause between
+     * lots. Into a hopper below it goes only when this hopper has the soul sand filter.
+     */
     private void ejectXp(Level level, BlockPos pos) {
-        if (xp <= 0) {
-            return;
-        }
-        if (--xpDelay > 0) {
-            return;
-        }
-        xpDelay = xpDropDelay() + level.random.nextInt(3);
-        BlockPos below = pos.below();
-        int unit = Math.min(XP_EJECT_UNIT, xp);
-        MechanicalHopperBlockEntity other = BlockEntityHost.unwrap(level.getBlockEntity(below), MechanicalHopperBlockEntity.class);
-        if (other != null) {
-            if (other.hasSoulSandFilter() && other.swallowXp(unit)) {
-                xp -= unit;
-                io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.XP_EJECT_POP, pos, 0); // BTW effect 2232
-                setChanged();
+        boolean reset = true;
+        if (xp >= XP_EJECT_UNIT) {
+            BlockPos below = pos.below();
+            MechanicalHopperBlockEntity other = BlockEntityHost.unwrap(level.getBlockEntity(below), MechanicalHopperBlockEntity.class);
+            if (other != null) {
+                int room = xpCapacity() - other.xp;
+                if (hasSoulSandFilter() && room > 0) {
+                    if (xpDelay > 0) {
+                        reset = false;
+                    } else {
+                        int unit = Math.min(XP_EJECT_UNIT, room);
+                        other.xp += unit;
+                        other.setChanged();
+                        xp -= unit;
+                        io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.XP_EJECT_POP, pos, 0); // BTW effect 2232
+                        setChanged();
+                    }
+                }
+            } else if (level.getBlockEntity(below) instanceof io.github.neworangecatfish.btcf.endgame.vessel.ArcaneVesselBlockEntity vessel) {
+                // experience goes into the vessel below unless the vessel is being turned by mechanical power
+                boolean vesselPowered = io.github.neworangecatfish.btcf.power.MechPower.isPowered(level, below, level.getBlockState(below));
+                if (!vesselPowered) {
+                    if (xpDelay > 0) {
+                        reset = false;
+                    } else {
+                        xp -= vessel.insertRegularXp(XP_EJECT_UNIT, false);
+                        setChanged();
+                    }
+                }
+            } else if (level.getBlockState(below).getCollisionShape(level, below).isEmpty()) {
+                if (xpDelay > 0) {
+                    reset = false;
+                } else {
+                    xp -= XP_EJECT_UNIT;
+                    level.addFreshEntity(new ExperienceOrb(level, pos.getX() + 0.5, pos.getY() - 0.3, pos.getZ() + 0.5, XP_EJECT_UNIT));
+                    io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.HOPPER_EJECT_XP, pos, 0); // BTW effect 2230
+                    setChanged();
+                }
             }
-            return;
         }
-        if (level.getBlockEntity(below) instanceof io.github.neworangecatfish.btcf.endgame.vessel.ArcaneVesselBlockEntity vessel) {
-            // BTW attemptToEjectXPIntoArcaneVessel: regular experience goes into the vessel below (20 points a step) unless it is
-            // being turned by a mechanical power source. The vessel keeps dragon xp apart, a hopper never carries it.
-            boolean vesselPowered = io.github.neworangecatfish.btcf.power.MechPower.isPowered(level, below, level.getBlockState(below));
-            xp -= vessel.insertRegularXp(unit, vesselPowered);
-            setChanged();
-            return;
-        }
-        if (level.getBlockState(below).getCollisionShape(level, below).isEmpty()) {
-            xp -= unit;
-            level.addFreshEntity(new ExperienceOrb(level, pos.getX() + 0.5, pos.getY() - 0.3, pos.getZ() + 0.5, unit));
-            io.github.neworangecatfish.btcf.fx.BtcfFx.play(level, io.github.neworangecatfish.btcf.fx.BtcfFx.HOPPER_EJECT_XP, pos, 0); // BTW effect 2230
-            setChanged();
+        if (reset) {
+            xpDelay = xpDropDelay() + level.random.nextInt(3);
+        } else {
+            xpDelay--;
         }
     }
 
     // ---- souls ----
 
-    private void spendSouls(Level level, BlockPos pos) {
-        if (souls <= 0 || !(level instanceof ServerLevel server)) {
+    /**
+     * BTW, every tick, and only with the soul sand filter: a powered hopper with no urn below lets its souls out (each may
+     * possess a creature nearby). Otherwise they pile up, and at 8 they fill the urn below a powered hopper or blow it apart.
+     */
+    private void processSouls(Level level, BlockPos pos) {
+        if (souls <= 0 || !hasSoulSandFilter() || !(level instanceof ServerLevel server)) {
             return;
+        }
+        boolean on = PoweredEntityBlock.isOn(getBlockState());
+        if (on && !urnBelow(level, pos)) {
+            int spent = 0;
+            for (int i = 0; i < souls; i++) {
+                if (level.random.nextInt(POSSESSION_ROLL) == 0) {
+                    spent++;
+                }
+            }
+            souls = 0;
+            setChanged();
+            if (spent > 0) {
+                HopperSouls.possess(server, pos, spent, POSSESSION_RADIUS);
+            }
         }
         if (souls >= OVERLOAD_SOULS) {
             overloadOrFillUrn(server, pos);
-            return;
-        }
-        if (urnBelow(level, pos)) {
-            return; // BTW: souls are only spent on creatures when no urn stands below (the urn is filling up)
-        }
-        int spent = 0;
-        for (int i = 0; i < souls; i++) {
-            if (level.random.nextInt(POSSESSION_ROLL) == 0) {
-                spent++;
-            }
-        }
-        if (spent > 0) {
-            souls -= spent;
-            HopperSouls.possess(server, pos, spent, POSSESSION_RADIUS);
-            setChanged();
         }
     }
 
-    /** Test hook: add souls and run the overload check at once. */
+    /** Test hook: add souls and deal with them at once. */
     public void addSouls(Level level, BlockPos pos, int n) {
         souls += n;
-        if (souls >= OVERLOAD_SOULS && level instanceof ServerLevel server) {
-            overloadOrFillUrn(server, pos);
-        }
+        processSouls(level, pos);
     }
 
     private static boolean urnBelow(Level level, BlockPos pos) {
@@ -380,7 +417,7 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
 
     /**
      * 8 souls: a powered hopper with an urn below turns the urn into a soul urn item (BTW HopperTileEntity, the urn is
-     * consumed and the item is ejected where it stood); otherwise the hopper overloads and blows up with possessions.
+     * consumed and the item is ejected where it stood); otherwise the hopper breaks into its parts and possesses.
      */
     private void overloadOrFillUrn(ServerLevel server, BlockPos pos) {
         souls = 0;
@@ -392,6 +429,9 @@ public class MechanicalHopperBlockEntity extends MachineBlockEntity {
             return;
         }
         HopperSouls.possessOnExplosion(server, pos, POSSESSION_ON_OVERLOAD, POSSESSION_RADIUS);
-        server.destroyBlock(pos, true);
+        BlockState state = getBlockState();
+        if (state.getBlock() instanceof MechanicalHopperBlock hopper) {
+            hopper.onOverpower(server, pos, state);
+        }
     }
 }

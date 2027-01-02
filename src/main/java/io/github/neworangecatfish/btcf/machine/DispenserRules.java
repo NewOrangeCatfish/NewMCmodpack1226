@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.item.BlockItem;
@@ -261,6 +262,15 @@ public final class DispenserRules {
     public static boolean consumeEntity(ServerLevel level, BlockPos dispenserPos, BlockPos target, BlockDispenserBlockEntity be) {
         Direction facing = level.getBlockState(dispenserPos).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING);
         for (Entity e : level.getEntities((Entity) null, new AABB(target), x -> x.isAlive())) {
+            // BTW also swallows boats and minecarts (vanilla ones here); whoever sits in them is put off first
+            ItemStack vehicle = vehicleItem(e);
+            if (!vehicle.isEmpty()) {
+                fire(level, dispenserPos, e);
+                e.ejectPassengers();
+                e.discard(); // a chest minecart drops what it holds
+                give(level, dispenserPos, facing, be, vehicle);
+                return true;
+            }
             if (e instanceof Wolf) {
                 fire(level, dispenserPos, e);
                 // effect 2239 at the wolf: wolf hurt, volume 0.4, pitch 1 +- 0.2
@@ -288,6 +298,17 @@ public final class DispenserRules {
             }
         }
         return false;
+    }
+
+    private static ItemStack vehicleItem(Entity e) {
+        EntityType<?> type = e.getType();
+        if (type == EntityType.BOAT) return new ItemStack(((net.minecraft.world.entity.vehicle.Boat) e).getDropItem());
+        if (type == EntityType.CHEST_MINECART) return new ItemStack(net.minecraft.world.item.Items.CHEST_MINECART);
+        if (type == EntityType.FURNACE_MINECART) return new ItemStack(net.minecraft.world.item.Items.FURNACE_MINECART);
+        if (type == EntityType.MINECART || type == EntityType.HOPPER_MINECART || type == EntityType.TNT_MINECART) {
+            return new ItemStack(net.minecraft.world.item.Items.MINECART);
+        }
+        return ItemStack.EMPTY;
     }
 
     /** Adds to the inventory, spits out what does not fit. */

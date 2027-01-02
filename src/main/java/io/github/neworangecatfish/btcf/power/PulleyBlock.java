@@ -1,5 +1,10 @@
 package io.github.neworangecatfish.btcf.power;
 
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import io.github.neworangecatfish.btcf.machine.entity.BlockEntityHost;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -22,6 +27,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * Rope is put in by right clicking with rope (the rope item is registered by the items thread, looked up by name).
  */
 public class PulleyBlock extends MechanicalConsumerBlock implements EntityBlock {
+    public static final int ROPE_TICKS = 20;
     public PulleyBlock(Properties props) {
         super(props);
     }
@@ -60,6 +66,41 @@ public class PulleyBlock extends MechanicalConsumerBlock implements EntityBlock 
     public void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource rnd) {
         super.tick(state, level, pos, rnd);
         MovingPlatformEntity.tryStart(level, pos);
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (level.isClientSide || type != PowerRegistry.PULLEY_ENTITY_TYPE.get()) return null;
+        return (lvl, pos, st, be) -> {
+            if ((lvl.getGameTime() + pos.asLong()) % ROPE_TICKS == 0) reelRope((ServerLevel) lvl, pos);
+        };
+    }
+
+    /**
+     * BTW PulleyTileEntity: with no anchor on the end, the pulley lets its rope down one block a second, and winds it back
+     * up while it has power. Redstone stops both.
+     */
+    public static void reelRope(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        PulleyBlockEntity be = BlockEntityHost.unwrap(level.getBlockEntity(pos), PulleyBlockEntity.class);
+        if (!(state.getBlock() instanceof PulleyBlock) || be == null) return;
+        if (level.hasNeighborSignal(pos) || level.hasNeighborSignal(pos.above())) return;
+        if (be.getMovingEntityId() != -1 && level.getEntity(be.getMovingEntityId()) instanceof MovingPlatformEntity e && !e.isRemoved()) return;
+        BlockPos end = pos.below();
+        while (level.getBlockState(end).getBlock() instanceof RopeBlock) end = end.below();
+        if (level.getBlockState(end).getBlock() instanceof AnchorBlock) return; // the anchor moves as a platform instead
+        if (MechPower.isPowered(level, pos, state)) {
+            BlockPos last = end.above();
+            if (!(level.getBlockState(last).getBlock() instanceof RopeBlock)) return;
+            level.setBlock(last, Blocks.AIR.defaultBlockState(), 3);
+            if (be.addRope(1) == 0) PowerBreaks.drop(level, pos, PowerRegistry.ROPE_ITEM.get(), 1);
+            level.playSound(null, last, SoundType.WOOL.getBreakSound(), SoundSource.BLOCKS, 0.25F, 0.8F);
+        } else {
+            if (level.isOutsideBuildHeight(end) || !level.getBlockState(end).canBeReplaced() || !be.takeRope(1)) return;
+            level.setBlock(end, PowerRegistry.ROPE.get().defaultBlockState(), 3);
+            level.playSound(null, end, SoundType.WOOL.getPlaceSound(), SoundSource.BLOCKS, 0.25F, 0.8F);
+            MovingPlatformEntity.tryStart(level, pos);
+        }
     }
 
     @Override
@@ -115,5 +156,15 @@ public class PulleyBlock extends MechanicalConsumerBlock implements EntityBlock 
     public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         PulleyBlockEntity be = BlockEntityHost.unwrap(level.getBlockEntity(pos), PulleyBlockEntity.class);
         return be == null ? 0 : net.minecraftforge.items.ItemHandlerHelper.calcRedstoneFromInventory(be.getItems());
+    }
+
+    @Override
+    public void onOverpower(Level level, BlockPos pos, BlockState state) {
+        PowerBreaks.explodeDevice(level, pos);
+        PowerBreaks.drop(level, pos, net.minecraft.world.item.Items.STICK, 2);
+        PowerBreaks.drop(level, pos, PowerBreaks.modItem("saw_dust"), 2);
+        PowerBreaks.drop(level, pos, PowerBreaks.modItem("gear"), 1);
+        PowerBreaks.drop(level, pos, net.minecraft.world.item.Items.GOLD_NUGGET, 2);
+        PowerBreaks.drop(level, pos, net.minecraft.world.item.Items.IRON_INGOT, 1);
     }
 }

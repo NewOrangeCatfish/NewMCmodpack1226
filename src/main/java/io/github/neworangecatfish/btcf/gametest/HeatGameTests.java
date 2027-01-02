@@ -119,7 +119,7 @@ public class HeatGameTests {
     public static void bellowsStokesFireOverHibachiOnly(GameTestHelper h) {
         fireOnHibachi(h, 3, 3, false); // fire over a lit hibachi
         h.setBlock(new BlockPos(4, 1, 3), Blocks.STONE);
-        h.setBlock(new BlockPos(4, 2, 3), Blocks.FIRE); // fire on plain stone: must stay plain
+        h.setBlock(new BlockPos(4, 2, 3), Blocks.FIRE); // fire on plain stone: gets blown out
         BlockPos bellows = new BlockPos(3, 2, 1);
         h.setBlock(bellows, HeatRegistry.BELLOWS.get().defaultBlockState().setValue(BellowsBlock.FACING, net.minecraft.core.Direction.SOUTH));
         MechPower.force(h.getLevel(), h.absolutePos(bellows), true);
@@ -127,7 +127,7 @@ public class HeatGameTests {
         h.assertBlockState(bellows, s -> s.getValue(BellowsBlock.CONTRACTED), () -> "bellows contracts with power");
         h.assertBlock(new BlockPos(3, 2, 3), b -> b == HeatRegistry.STOKED_FIRE.get(), () -> "fire over hibachi is stoked");
         h.assertBlockState(new BlockPos(3, 2, 3), s -> s.getValue(StokedFireBlock.COUNTER) == 0, () -> "counter starts at 0");
-        h.assertBlock(new BlockPos(4, 2, 3), b -> b == Blocks.FIRE, () -> "fire without hibachi is not stoked");
+        h.assertBlock(new BlockPos(4, 2, 3), b -> b == Blocks.AIR, () -> "BTW: fire without a hibachi is blown out");
         MechPower.force(h.getLevel(), h.absolutePos(bellows), false);
         BellowsBlock.refresh(h.getLevel(), h.absolutePos(bellows));
         MechPower.force(h.getLevel(), h.absolutePos(bellows), null);
@@ -650,14 +650,10 @@ public class HeatGameTests {
     }
 
     @GameTest(template = "empty")
-    public static void ovenFuelSlotRefusesWickerPieces(GameTestHelper h) {
-        var player = h.makeMockPlayer();
-        var menu = new io.github.neworangecatfish.btcf.heat.menu.OvenMenu(0, player.getInventory(),
-                new net.minecraft.world.SimpleContainer(3), new net.minecraft.world.inventory.SimpleContainerData(4));
+    public static void ovenRefusesWickerPiecesAsFuel(GameTestHelper h) {
         var wicker = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("btcf", "wicker_pane"));
-        h.assertTrue(!menu.getSlot(1).mayPlace(new ItemStack(wicker)), "no wicker piece in the fuel slot");
-        h.assertTrue(menu.getSlot(1).mayPlace(new ItemStack(Items.COAL)), "coal goes in");
-        h.assertTrue(menu.getSlot(0).mayPlace(new ItemStack(wicker)), "the input slot is not restricted");
+        h.assertTrue(!io.github.neworangecatfish.btcf.heat.entity.OvenBlockEntity.acceptsAsFuel(new ItemStack(wicker)), "no wicker piece as oven fuel");
+        h.assertTrue(io.github.neworangecatfish.btcf.heat.entity.OvenBlockEntity.acceptsAsFuel(new ItemStack(Items.COAL)), "coal goes in");
         h.succeed();
     }
 }

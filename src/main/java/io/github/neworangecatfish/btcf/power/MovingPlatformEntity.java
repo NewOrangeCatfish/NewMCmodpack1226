@@ -88,11 +88,14 @@ public class MovingPlatformEntity extends Entity {
         }
         BlockPos p = pulley.below();
         while (level.getBlockState(p).getBlock() instanceof RopeBlock) p = p.below();
-        if (!(level.getBlockState(p).getBlock() instanceof AnchorBlock)) return;
+        BlockState anchor = level.getBlockState(p);
+        // BTW: only an anchor that stands upright hangs from a pulley; turned ones are for rope ladders
+        if (!(anchor.getBlock() instanceof AnchorBlock) || anchor.getValue(AnchorBlock.FACING) != Direction.UP) return;
         if (dir < 0 && be.getRope() < ropeNeeded(pulley, p)) return;
         List<Member> members = collect(level, p);
-        // BTW only lowers an anchor with air or a platform under it: a rope ladder hung from it holds it where it is
-        if (dir < 0 && level.getBlockState(p.below()).getBlock() instanceof RopeBlock) return;
+        // BTW only starts down with air or a platform under the anchor
+        BlockState under = level.getBlockState(p.below());
+        if (dir < 0 && !under.isAir() && !(under.getBlock() instanceof PlatformBlock)) return;
         if (!canStep(level, p, members, dir)) return;
         MovingPlatformEntity e = PowerRegistry.MOVING_PLATFORM_ENTITY.get().create(level);
         if (e == null) return;
@@ -101,8 +104,6 @@ public class MovingPlatformEntity extends Entity {
         e.pulley = pulley;
         e.dir = dir;
         for (Member m : members) level.setBlock(p.offset(m.rel), Blocks.AIR.defaultBlockState(), 2 | 16);
-        // a rope hung under a rising anchor has lost its support (the removal above sends no shape updates)
-        if (level.getBlockState(p.below()).getBlock() instanceof RopeBlock) level.destroyBlock(p.below(), true);
         e.syncMembers();
         e.setPos(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
         level.addFreshEntity(e);
@@ -131,7 +132,8 @@ public class MovingPlatformEntity extends Entity {
                 BlockPos n = c.relative(d);
                 if (seen.contains(n) || Math.abs(n.getX() - p0.getX()) > BOX_HALF || Math.abs(n.getY() - p0.getY()) > BOX_HALF
                         || Math.abs(n.getZ() - p0.getZ()) > BOX_HALF) continue;
-                if (level.getBlockState(n).getBlock() instanceof PlatformBlock) {
+                // BTW: with several anchors on one platform, each takes the blocks that are closer to it than to the others
+                if (level.getBlockState(n).getBlock() instanceof PlatformBlock && n.distManhattan(p0) <= distToAnchorPoint(level, n)) {
                     seen.add(n);
                     queue.add(n);
                 }
@@ -142,12 +144,49 @@ public class MovingPlatformEntity extends Entity {
         for (BlockPos c : seen) {
             BlockPos top = c.above();
             BlockState ts = level.getBlockState(top);
-            if (ts.getBlock() instanceof BaseRailBlock || ts.getBlock() instanceof RedStoneWireBlock) {
+            // BTW carries only flat rails
+            boolean flatRail = ts.getBlock() instanceof BaseRailBlock rail && !rail.getRailDirection(ts, level, top, null).isAscending();
+            if (flatRail || ts.getBlock() instanceof RedStoneWireBlock) {
                 extra.add(new Member(top.subtract(anchor), ts));
             }
         }
         out.addAll(extra);
         return out;
+    }
+
+    /** Steps to the nearest platform within 2 blocks that has an upright anchor on it and is joined to {@code from}. */
+    private static int distToAnchorPoint(ServerLevel level, BlockPos from) {
+        int best = Integer.MAX_VALUE;
+        for (BlockPos p : BlockPos.betweenClosed(from.offset(-BOX_HALF, -BOX_HALF, -BOX_HALF), from.offset(BOX_HALF, BOX_HALF, BOX_HALF))) {
+            if (p.distManhattan(from) >= best || !(level.getBlockState(p).getBlock() instanceof PlatformBlock)) continue;
+            BlockState above = level.getBlockState(p.above());
+            if (above.getBlock() instanceof AnchorBlock && above.getValue(AnchorBlock.FACING) == Direction.UP
+                    && joined(level, p.immutable(), from)) {
+                best = p.distManhattan(from);
+            }
+        }
+        return best;
+    }
+
+    /** Is {@code target} reached from {@code start} through platforms inside the 5 x 5 x 5 box around {@code start}? */
+    private static boolean joined(ServerLevel level, BlockPos start, BlockPos target) {
+        Set<BlockPos> seen = new HashSet<>();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        queue.add(start);
+        seen.add(start);
+        while (!queue.isEmpty()) {
+            BlockPos c = queue.poll();
+            if (c.equals(target)) return true;
+            for (Direction d : Direction.values()) {
+                BlockPos n = c.relative(d);
+                if (Math.abs(n.getX() - start.getX()) <= BOX_HALF && Math.abs(n.getY() - start.getY()) <= BOX_HALF
+                        && Math.abs(n.getZ() - start.getZ()) <= BOX_HALF && level.getBlockState(n).getBlock() instanceof PlatformBlock
+                        && seen.add(n)) {
+                    queue.add(n);
+                }
+            }
+        }
+        return false;
     }
 
     /** Can every member move one block in {@code dir}? Cells they move into must be free or soft (cobweb, rope, replaceable). */

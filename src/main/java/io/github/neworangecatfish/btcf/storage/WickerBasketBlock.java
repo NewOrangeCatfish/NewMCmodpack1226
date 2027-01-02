@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.storage;
 
+import io.github.neworangecatfish.btcf.power.PowerBreaks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -19,6 +20,12 @@ import net.minecraft.world.phys.BlockHitResult;
 public class WickerBasketBlock extends LidBlock {
     public WickerBasketBlock(Properties props) {
         super(props.noOcclusion());
+    }
+
+    @Override
+    protected void dropParts(Level level, BlockPos pos) {
+        PowerBreaks.drop(level, pos, PowerBreaks.modItem("hemp_fibers"), 1);
+        PowerBreaks.drop(level, pos, PowerBreaks.modItem("wicker_pane"), 2);
     }
 
     @Override

@@ -50,6 +50,7 @@ public final class BtcfItems {
             if (i.burn != null) BURN_TIMES.put(i.name, i.burn);
             ITEMS.put(i.name, BtcfRegistries.ITEMS.register(i.name, () -> create(i)));
         }
+        BURN_TIMES.put("saw_dust", 25); // registered by the power package; BTW FurnaceBurnTime.KINDLING, like soul dust
     }
 
     public static Item get(String name) {

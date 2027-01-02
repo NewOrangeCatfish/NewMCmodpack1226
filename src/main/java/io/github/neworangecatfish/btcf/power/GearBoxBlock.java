@@ -36,8 +36,18 @@ public class GearBoxBlock extends Block implements MechanicalConsumer {
     }
 
     @Override
+    public BlockState rotate(BlockState s, net.minecraft.world.level.block.Rotation r) {
+        return s.setValue(FACING, r.rotate(s.getValue(FACING)));
+    }
+
+    @Override
+    public BlockState mirror(BlockState s, net.minecraft.world.level.block.Mirror m) {
+        return s.rotate(m.getRotation(s.getValue(FACING)));
+    }
+
+    @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return defaultBlockState().setValue(FACING, ctx.getClickedFace());
+        return defaultBlockState().setValue(FACING, BtwPlacement.towardPlayer(ctx));
     }
 
     /** Extra reasons to stay off (the clutch overrides this). */

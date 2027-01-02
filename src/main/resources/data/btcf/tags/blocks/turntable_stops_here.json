@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "btcf:unfired_clay",
+      "required": false
+    },
+    {
+      "id": "btcf:nether_sludge_block",
+      "required": false
+    }
+  ]
+}

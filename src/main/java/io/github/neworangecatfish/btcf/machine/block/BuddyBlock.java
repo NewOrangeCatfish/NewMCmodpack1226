@@ -1,5 +1,6 @@
 package io.github.neworangecatfish.btcf.machine.block;
 
+import io.github.neworangecatfish.btcf.power.BtwPlacement;
 import io.github.neworangecatfish.btcf.machine.MachineTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,7 +37,7 @@ public class BuddyBlock extends Block {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getNearestLookingDirection().getOpposite());
+        return defaultBlockState().setValue(FACING, BtwPlacement.towardPlayer(context));
     }
 
     @SuppressWarnings("deprecation")

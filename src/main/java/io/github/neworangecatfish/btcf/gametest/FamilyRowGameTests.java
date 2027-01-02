@@ -275,6 +275,9 @@ public class FamilyRowGameTests {
         MechanicalHopperBlockEntity be = soulHopper(h, hopper);
         MachineTestSupport.power(h, hopper, true);
         be.addSouls(h.getLevel(), h.absolutePos(hopper), 8);
+        h.assertBlockPresent(MachineRegistry.HOPPER.get(), hopper); // BTW: a turning hopper lets its souls out instead
+        MachineTestSupport.power(h, hopper, false);
+        be.addSouls(h.getLevel(), h.absolutePos(hopper), 8);
         h.assertBlockNotPresent(MachineRegistry.HOPPER.get(), hopper);
         h.succeed();
     }

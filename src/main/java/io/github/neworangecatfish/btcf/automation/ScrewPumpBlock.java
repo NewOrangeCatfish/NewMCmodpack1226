@@ -1,5 +1,7 @@
 package io.github.neworangecatfish.btcf.automation;
 
+import io.github.neworangecatfish.btcf.power.BtwPlacement;
+import io.github.neworangecatfish.btcf.power.PowerBreaks;
 import io.github.neworangecatfish.btcf.power.MechanicalConsumerBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -48,9 +50,7 @@ public class ScrewPumpBlock extends MechanicalConsumerBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        // BTW: placed on a side face it drinks from the side clicked; otherwise from the side facing the player
-        Direction face = ctx.getClickedFace().getAxis().isHorizontal() ? ctx.getClickedFace().getOpposite() : ctx.getHorizontalDirection().getOpposite();
-        return defaultBlockState().setValue(FACING, face);
+        return defaultBlockState().setValue(FACING, BtwPlacement.towardPlayerFlat(ctx));
     }
 
     @Override
@@ -200,5 +200,13 @@ public class ScrewPumpBlock extends MechanicalConsumerBlock {
             if (isWater(a) && a.getValue(LiquidBlock.LEVEL) == 0) sl.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), 3);
         }
         super.onRemove(state, level, pos, newState, moving);
+    }
+
+    @Override
+    public void onOverpower(Level level, BlockPos pos, BlockState state) {
+        PowerBreaks.explodeDevice(level, pos);
+        PowerBreaks.drop(level, pos, PowerBreaks.modItem("screw"), 1);
+        PowerBreaks.drop(level, pos, net.minecraft.world.item.Items.STICK, 4);
+        PowerBreaks.drop(level, pos, PowerBreaks.modItem("saw_dust"), 4);
     }
 }

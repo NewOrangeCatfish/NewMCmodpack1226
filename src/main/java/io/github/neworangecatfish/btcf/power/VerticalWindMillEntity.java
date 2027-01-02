@@ -66,6 +66,8 @@ public class VerticalWindMillEntity extends MillEntity {
 
     @Override
     protected float computeSpeed(ServerLevel level, BlockPos c) {
+        // BTW: the vertical mill turns in the Nether's hot updraught, sky or no sky
+        if (PowerWalk.dimensionKind(level) == 1) return -PowerRules.windSpeed(true, 1, false);
         if (!anyColumn(level, c, false)) return 0f;
         return -PowerRules.windSpeed(true, PowerWalk.dimensionKind(level), anyColumn(level, c, true));
     }
@@ -76,10 +78,20 @@ public class VerticalWindMillEntity extends MillEntity {
     }
 
     @Override
-    protected void applyPower(ServerLevel level, BlockPos c, boolean give) {
+    public int bladeCount() {
+        return 8;
+    }
+
+    @Override
+    protected java.util.List<BlockPos> axleCells(BlockPos c) {
         java.util.List<BlockPos> column = new java.util.ArrayList<>();
         for (int dy = -HALF_HEIGHT; dy <= HALF_HEIGHT; dy++) column.add(c.above(dy));
-        MillAxles.swap(level, column, Direction.Axis.Y, give);
+        return column;
+    }
+
+    @Override
+    protected void applyPower(ServerLevel level, BlockPos c, boolean give) {
+        MillAxles.swap(level, axleCells(c), Direction.Axis.Y, give);
         if (!give) PowerWalk.recheckGearBoxesAlong(level, c);
     }
 

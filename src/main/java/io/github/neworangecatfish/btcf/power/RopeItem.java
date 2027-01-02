@@ -23,7 +23,9 @@ public class RopeItem extends Item {
     public InteractionResult useOn(UseOnContext ctx) {
         Level level = ctx.getLevel();
         BlockState clicked = level.getBlockState(ctx.getClickedPos());
-        if (!(clicked.getBlock() instanceof AnchorBlock) && !(clicked.getBlock() instanceof RopeBlock)) {
+        boolean turnedAnchor = clicked.getBlock() instanceof AnchorBlock
+                && clicked.getValue(AnchorBlock.FACING) != net.minecraft.core.Direction.UP;
+        if (!turnedAnchor && !(clicked.getBlock() instanceof RopeBlock)) {
             return InteractionResult.PASS;
         }
         BlockPos pos = ctx.getClickedPos().below();

@@ -59,13 +59,16 @@ public class HandCrankBlock extends Block {
         if (!level.isClientSide && !canSurvive(s, level, pos)) level.destroyBlock(pos, true);
     }
 
-    /** Number of machines that take power from a crank at this position (any side except the top). */
+    /**
+     * Number of powered devices around a crank (any side except the top). BTW counts every block that takes mechanical
+     * power there, whether or not a crank can drive it, so a gear box or a saw beside the crank also overloads it.
+     */
     public static int touchingMachines(Level level, BlockPos pos) {
         int n = 0;
         for (Direction d : Direction.values()) {
             if (d == Direction.UP) continue;
             BlockState s = level.getBlockState(pos.relative(d));
-            if (s.getBlock() instanceof MechanicalConsumer c && c.acceptsHandCrankFrom(s, d.getOpposite())) n++;
+            if (s.getBlock() instanceof MechanicalConsumer) n++;
         }
         return n;
     }
@@ -115,8 +118,6 @@ public class HandCrankBlock extends Block {
         level.destroyBlock(pos, false);
         PowerBreaks.drop(level, pos, Items.STICK, 1);
         PowerBreaks.drop(level, pos, PowerRegistry.GEAR.get(), 1);
-        for (int i = 0; i < 12; i++) {
-            if (level.random.nextFloat() < 0.75f) PowerBreaks.drop(level, pos, Items.STONE, 1);
-        }
+        PowerBreaks.stonePieces(level, pos, 12);
     }
 }

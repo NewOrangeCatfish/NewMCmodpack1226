@@ -190,9 +190,7 @@ item_model("light_block")
 
 # detector logic: invisible
 model("detector_logic", {"textures": {"particle": tex("detector_block_top")}, "elements": []})
-write(os.path.join(ASSETS, "blockstates/detector_logic.json"), {"variants": {
-    "beam=%s,entity=%s,lit=%s" % (b, e, l): {"model": "btcf:block/detector_logic"}
-    for b in ("false", "true") for e in ("false", "true") for l in ("false", "true")}})
+write(os.path.join(ASSETS, "blockstates/detector_logic.json"), {"variants": {"": {"model": "btcf:block/detector_logic"}}})
 
 # ---- lang ----
 lang = {"block.btcf." + k: v for k, v in names.items()}
@@ -235,8 +233,13 @@ tag("tags/items/block_dispenser_throws", ["minecraft:egg", "minecraft:snowball",
     + [OPT("btcf:" + i) for i in ("soul_urn", "dynamite", "broadhead_arrow", "rotten_arrow", "nether_sludge")])
 tag("tags/blocks/buddy_ignores", ["btcf:buddy_block", "minecraft:redstone_wire", "btcf:detector_logic"])
 tag("tags/blocks/turntable_ignores", ["btcf:detector_logic"])
-tag("tags/blocks/turntable_transmits_vertically", ["#minecraft:stairs", "btcf:saw", "btcf:lens", "btcf:light_block", "btcf:companion_cube"]
-    + [OPT(i) for i in ("btcf:platform", "btcf:soulforge", "btcf:unfired_clay", "btcf:nether_sludge_block")])
+# BTW: which blocks pass the turn on, upwards and sideways, and which end it (redstone conductors always pass it)
+COMPANIONS = ["btcf:light_block", "btcf:companion_cube"]
+MORE = [OPT(i) for i in ("btcf:platform", "btcf:piston_shovel", "btcf:infernal_enchanter")]
+tag("tags/blocks/turntable_transmits_vertically", ["#minecraft:stairs"] + COMPANIONS
+    + [OPT("btcf:platform"), OPT("btcf:soulforge"), OPT("btcf:piston_shovel"), OPT("btcf:infernal_enchanter")])
+tag("tags/blocks/turntable_transmits_horizontally", COMPANIONS + MORE)
+tag("tags/blocks/turntable_stops_here", [OPT("btcf:unfired_clay"), OPT("btcf:nether_sludge_block")])
 tag("tags/blocks/turntable_swings_around", [])
 pick = ["btcf:light_block", "btcf:millstone", "btcf:turntable", "btcf:block_dispenser", "btcf:detector_block", "btcf:lens", "btcf:buddy_block"]
 axe = ["btcf:saw", "btcf:hopper"]

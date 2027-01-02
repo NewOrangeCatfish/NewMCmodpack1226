@@ -23,7 +23,6 @@ public final class HeatClient {
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             MenuScreens.register(HeatRegistry.VESSEL_MENU.get(), VesselScreen::new);
-            MenuScreens.register(HeatRegistry.OVEN_MENU.get(), OvenScreen::new);
             MenuScreens.register(HeatRegistry.SOULFORGE_MENU.get(), SoulforgeScreen::new);
         });
     }

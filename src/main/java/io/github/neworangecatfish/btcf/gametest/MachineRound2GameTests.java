@@ -115,7 +115,7 @@ public class MachineRound2GameTests {
         BlockPos table = new BlockPos(4, 1, 4);
         floor(helper);
         helper.setBlock(table, MachineRegistry.TURNTABLE.get());
-        helper.setBlock(table.above(1), Blocks.STONE);
+        helper.setBlock(table.above(1), Blocks.GLASS);
         helper.setBlock(table.above(2), Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH));
         power(helper, table, true);
         helper.runAfterDelay(25, () -> {

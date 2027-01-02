@@ -2,6 +2,9 @@ package io.github.neworangecatfish.btcf.heat.block;
 
 import io.github.neworangecatfish.btcf.heat.HeatRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
@@ -48,17 +51,29 @@ public class HibachiBlock extends Block {
         update(level, pos, state);
     }
 
+    /** BTW: the fire takes the place of air, and of anything that burns or does not stand in the way (never a fluid). */
+    private static boolean canBurnAway(Level level, BlockPos pos, BlockState s) {
+        return s.isAir() || (s.getFluidState().isEmpty() && (s.isFlammable(level, pos, Direction.DOWN) || !s.blocksMotion()));
+    }
+
     /** Re-reads the signal, sets LIT and the fire above. Public so tests can run it without waiting for the tick. */
     public static void update(ServerLevel level, BlockPos pos, BlockState state) {
         boolean powered = level.hasNeighborSignal(pos) || level.hasNeighborSignal(pos.above());
         if (powered != state.getValue(LIT)) {
+            if (!powered) {
+                level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F,
+                        2.6F + (level.random.nextFloat() - level.random.nextFloat()) * 0.8F);
+            }
             state = state.setValue(LIT, powered);
             level.setBlock(pos, state, 3);
         }
         BlockPos above = pos.above();
         BlockState up = level.getBlockState(above);
         if (state.getValue(LIT)) {
-            if (up.isAir()) level.setBlock(above, Blocks.FIRE.defaultBlockState(), 3);
+            if (!up.is(Blocks.FIRE) && !up.is(HeatRegistry.STOKED_FIRE.get()) && canBurnAway(level, above, up)) {
+                level.playSound(null, pos, SoundEvents.GHAST_SHOOT, SoundSource.BLOCKS, 1.0F, level.random.nextFloat() * 0.4F + 0.8F);
+                level.setBlock(above, Blocks.FIRE.defaultBlockState(), 3);
+            }
         } else if (up.is(Blocks.FIRE) || up.is(HeatRegistry.STOKED_FIRE.get())) {
             level.removeBlock(above, false);
         }

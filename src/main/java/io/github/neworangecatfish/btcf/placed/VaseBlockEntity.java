@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** One slot, one item (BTW VaseTileEntity, read). The contents are thrown out when the vase breaks. */
+/** One slot, one item, open to hoppers like any inventory (BTW VaseTileEntity, read). The contents are thrown out when the vase breaks. */
 public class VaseBlockEntity extends BlockEntity implements Container, Clearable {
     private NonNullList<ItemStack> items = NonNullList.withSize(1, ItemStack.EMPTY);
 
@@ -22,17 +22,6 @@ public class VaseBlockEntity extends BlockEntity implements Container, Clearable
     @Override
     public int getContainerSize() {
         return 1;
-    }
-
-    /** The vase never gives its item back and takes none from a hopper (BTW VaseTileEntity). */
-    @Override
-    public boolean canPlaceItem(int slot, ItemStack stack) {
-        return false;
-    }
-
-    @Override
-    public boolean canTakeItem(Container target, int slot, ItemStack stack) {
-        return false;
     }
 
     @Override

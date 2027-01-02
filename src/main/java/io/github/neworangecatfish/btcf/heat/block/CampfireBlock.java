@@ -53,6 +53,17 @@ public class CampfireBlock extends BaseEntityBlock {
     @Override
     public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 
+    /** BTW: a campfire needs something solid under its middle. */
+    @Override
+    public boolean canSurvive(BlockState state, net.minecraft.world.level.LevelReader level, BlockPos pos) {
+        return canSupportCenter(level, pos.below(), net.minecraft.core.Direction.UP);
+    }
+
+    @Override
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moving) {
+        if (!level.isClientSide && !canSurvive(state, level, pos)) level.destroyBlock(pos, true);
+    }
+
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return SHAPE; }
 

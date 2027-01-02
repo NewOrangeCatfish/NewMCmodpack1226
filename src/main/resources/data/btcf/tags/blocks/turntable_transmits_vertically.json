@@ -2,8 +2,6 @@
   "replace": false,
   "values": [
     "#minecraft:stairs",
-    "btcf:saw",
-    "btcf:lens",
     "btcf:light_block",
     "btcf:companion_cube",
     {
@@ -15,11 +13,11 @@
       "required": false
     },
     {
-      "id": "btcf:unfired_clay",
+      "id": "btcf:piston_shovel",
       "required": false
     },
     {
-      "id": "btcf:nether_sludge_block",
+      "id": "btcf:infernal_enchanter",
       "required": false
     }
   ]

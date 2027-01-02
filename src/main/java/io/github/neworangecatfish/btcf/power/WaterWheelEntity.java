@@ -69,4 +69,8 @@ public class WaterWheelEntity extends MillEntity {
 
     @Override
     protected void overpower(ServerLevel level, BlockPos c) {}
+
+    /** BTW: lightning does not harm a water wheel. */
+    @Override
+    public void thunderHit(ServerLevel level, net.minecraft.world.entity.LightningBolt bolt) {}
 }

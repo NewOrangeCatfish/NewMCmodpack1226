@@ -62,9 +62,7 @@ public class CauldronBlockEntity extends VesselBlockEntity {
     @Override
     protected boolean canCook(ServerLevel level, boolean stoked) {
         if (stoked) {
-            Optional<VesselMatch> r = findRecipe(BulkSystem.STOKED_CAULDRON);
-            if (r.isPresent()) return true;
-            return hasExplosives();
+            return hasExplosives() || findRecipe(BulkSystem.STOKED_CAULDRON).isPresent();
         }
         Optional<VesselMatch> r = findRecipe(BulkSystem.CAULDRON);
         if (r.isPresent()) return true;
@@ -75,12 +73,18 @@ public class CauldronBlockEntity extends VesselBlockEntity {
     @Override
     protected void completeCook(ServerLevel level, BlockPos pos, boolean stoked) {
         if (stoked) {
-            Optional<VesselMatch> r = findRecipe(BulkSystem.STOKED_CAULDRON);
-            if (r.isPresent()) {
-                if (r.get().consume(items)) insertOutputs(r.get().outputs());
-            } else if (hasExplosives()) {
+            if (hasExplosives()) { // BTW: a stoked cook with explosives inside always goes off, whatever else is in
                 explode(level, pos);
+                return;
             }
+            findRecipe(BulkSystem.STOKED_CAULDRON).ifPresent(r -> {
+                if (r.consume(items)) insertOutputs(r.outputs());
+            });
+            setChanged();
+            return;
+        }
+        if (hasDung() && hasTaintableFood()) { // BTW: dung spoils the food before anything else can cook
+            taint();
             setChanged();
             return;
         }
@@ -96,15 +100,17 @@ public class CauldronBlockEntity extends VesselBlockEntity {
                     in.shrink(1);
                     insertOutputs(List.of(out));
                 }
-            } else if (hasDung() && foulFood() != null) {
-                for (int i = 0; i < SLOTS; i++) {
-                    ItemStack s = items.get(i);
-                    if (isFood(s) && !s.is(HeatTags.NEVER_FOUL) && s.getItem() != foulFood()) {
-                        items.set(i, new ItemStack(foulFood(), s.getCount()));
-                    }
-                }
             }
         }
         setChanged();
+    }
+
+    private void taint() {
+        for (int i = 0; i < SLOTS; i++) {
+            ItemStack s = items.get(i);
+            if (isFood(s) && !s.is(HeatTags.NEVER_FOUL) && s.getItem() != foulFood()) {
+                items.set(i, new ItemStack(foulFood(), s.getCount()));
+            }
+        }
     }
 }
