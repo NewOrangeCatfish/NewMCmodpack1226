@@ -10,6 +10,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -43,17 +44,25 @@ public class LadderHintGameTests {
         h.succeed();
     }
 
-    /** The look-at box: stone never shows the iron pickaxe its tag would suggest, and ores get the ladder's names. */
+    /** The look-at box: the right tool for the block, and stone never the iron pickaxe its tag would suggest. */
     @GameTest(template = "empty", batch = BATCH)
-    public static void lookAtBoxNamesThePickaxe(GameTestHelper h) {
-        Player p = holding(h, new ItemStack(Items.STONE_PICKAXE));
-        BlockState copper = Blocks.COPPER_ORE.defaultBlockState();
-        LadderLook stone = LadderLook.of(p, Blocks.STONE.defaultBlockState(), false);
-        h.assertTrue(stone != null && stone.rung() == 0, "no ladder: stone shows no tool, got " + stone);
-        h.assertTrue(LadderLook.of(p, copper, false) == null, "no ladder: ores are left to the box");
-        h.assertTrue(new LadderLook(1, true, true).equals(LadderLook.of(p, copper, true)), "copper ore: " + LadderLook.of(p, copper, true));
-        h.assertTrue(LadderLook.of(p, Blocks.DIRT.defaultBlockState(), true) == null, "dirt is left to the box");
+    public static void lookAtBoxNamesTheTool(GameTestHelper h) {
+        LadderLook stone = LadderLook.of(Blocks.STONE.defaultBlockState(), false);
+        h.assertTrue(new LadderLook(LadderLook.Tool.NONE, 0).equals(stone), "no ladder: stone shows no tool, got " + stone);
+        h.assertTrue(LadderLook.of(Blocks.COPPER_ORE.defaultBlockState(), false) == null, "no ladder: ores are left to the box");
+        expect(h, Blocks.COPPER_ORE, LadderLook.Tool.PICKAXE, 1);
+        expect(h, Blocks.GRASS_BLOCK, LadderLook.Tool.SHOVEL, 0);
+        expect(h, Blocks.GLASS, LadderLook.Tool.NONE, 0);
+        for (LadderLook.Tool tool : new LadderLook.Tool[] {LadderLook.Tool.SHOVEL, LadderLook.Tool.AXE}) {
+            String picture = "/assets/" + new LadderLook(tool, 0).icon().replace(':', '/');
+            h.assertTrue(LadderLook.class.getResource(picture) != null, "missing " + picture);
+        }
         h.succeed();
+    }
+
+    private static void expect(GameTestHelper h, Block block, LadderLook.Tool tool, int rung) {
+        LadderLook got = LadderLook.of(block.defaultBlockState(), true);
+        h.assertTrue(new LadderLook(tool, rung).equals(got), block + ": " + got);
     }
 
     /** A pickaxe that is too weak leaves the block; a good one, a bare hand and other tools do not. */
