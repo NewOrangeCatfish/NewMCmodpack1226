@@ -121,11 +121,12 @@ public final class MiteMobs {
 
     // ---- where they may appear ----
 
-    /** The switch, and no monsters on mushroom islands or in the deep dark. */
+    /** The switch, and none on mushroom islands, in the deep dark or in the warped forest, the game's own quiet places. */
     private static boolean allowed(ServerLevelAccessor level, BlockPos pos) {
         var biome = level.getBiome(pos);
         return BtcfConfig.miteEnabled() && level.getDifficulty() != Difficulty.PEACEFUL
-                && !biome.is(Biomes.MUSHROOM_FIELDS) && !biome.is(Biomes.DEEP_DARK);
+                && !biome.is(Biomes.MUSHROOM_FIELDS) && !biome.is(Biomes.DEEP_DARK)
+                && !biome.is(Biomes.WARPED_FOREST);
     }
 
     /** In the overworld, only below {@code maxY} and under a roof; elsewhere anywhere. */
