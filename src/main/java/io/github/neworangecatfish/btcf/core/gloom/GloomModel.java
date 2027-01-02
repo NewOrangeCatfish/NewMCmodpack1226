@@ -40,6 +40,38 @@ public final class GloomModel {
         }
     }
 
+    /** Moon brightness by phase, 0 full to 4 new (BTW World.moonBrightnessByPhase, read). */
+    private static final double[] MOON = {1.25, 0.875, 0.75, 0.5, 0.0, 0.5, 0.75, 1.25};
+
+    /**
+     * BTW's sun brightness with moon phases (World.computeOverworldSunBrightnessWithMoonPhases, read): 1 by day, at night a floor
+     * of 0.2 times the moon's brightness, so a clear new moon night is 0. Rain and thunder dim both. The moon phase changes at
+     * sunset.
+     *
+     * @param celestialAngle the sun's angle, 0 at noon, 0.5 at midnight
+     */
+    public static double sunBrightness(double celestialAngle, long dayTime, double rain, double thunder) {
+        int phase = (int) (Math.max(0L, dayTime - 12000L) / 24000L % 8L);
+        double night = Math.max(0.0, Math.min(1.0, 1.0 - (Math.cos(celestialAngle * Math.PI * 2.0) * 2.0 + 0.25)));
+        double weather = (1.0 - rain * 5.0 / 16.0) * (1.0 - thunder * 5.0 / 16.0);
+        double sun = (1.0 - night) * weather;
+        double floor = 0.2 * MOON[phase] * weather;
+        if (floor < 0.05) {
+            floor = 0.0;
+        }
+        return sun * (1.0 - floor) + floor;
+    }
+
+    /** How much BTW takes off the sky light for the dark test: all of it (15) when the sun is as good as gone. */
+    public static int skyDarkening(double sunBrightness) {
+        return sunBrightness < 0.02 ? 15 : (int) ((1.0 - sunBrightness) * 11.9);
+    }
+
+    /** {@link #skyDarkening} of {@link #sunBrightness}. */
+    public static int skyDarkening(double celestialAngle, long dayTime, double rain, double thunder) {
+        return skyDarkening(sunBrightness(celestialAngle, dayTime, rain, thunder));
+    }
+
     public static double biteChance(int counter) {
         return BITE_MIN + BITE_SCALE * Math.min(counter / (double) TICKS_PER_LEVEL, 1.0);
     }

@@ -1,14 +1,60 @@
 # Credits
 
+Better Than Catfish exists because of the people below. Thank you.
+
+# Special thanks
+
 ## Better Than Wolves
 Better Than Catfish is a native Minecraft 1.20.1 Forge re-make of Better Than Wolves.
 
-- Better Than Wolves was created by FlowerChild.
-- Better Than Wolves Community Edition (BTW CE) is maintained by the BTW Community team.
-- BTW CE and its assets are licensed **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/).
+- Better Than Wolves was created by FlowerChild, who made it from 2011 to 2020. The Community Edition team reports that FlowerChild passed away in 2024. We remember them with gratitude.
+- Better Than Wolves Community Edition (BTW CE) is maintained by the BTW Community team. They revived the mod and keep it alive.
+- BTW CE and its assets are licensed **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/). Source: https://github.com/BTW-Community/BTW-Public
+- What we changed: the mod is re-made as new code for another Minecraft version, and its rules and numbers are changed in places. Changes to reused assets are listed in the register below.
 
 Credit line (use it in the mod metadata, README and in-game credits):
 "Based on Better Than Wolves by FlowerChild and the BTW Community Edition team (CC BY 4.0)."
+
+### The developers who revived it
+Roles as on the [team page](https://modrinth.com/mod/btwce), thanks as in the [Community Edition README](https://github.com/BTW-Community/BTW-Public#readme) (both read 2027-01-02).
+
+| Who | What they did |
+|---|---|
+| [TheLadyDawn](https://modrinth.com/user/TheLadyDawn) (Dawnraider) | Led the Community Edition effort; Creative Lead |
+| [Zhil](https://modrinth.com/user/Zhil) | Organised the wider community; Community Lead |
+| [Arminias](https://modrinth.com/user/Arminias) | Architecture upgrades, such as the move to Fabric; Tech Lead |
+| [Hiracho](https://modrinth.com/user/Hiracho) | Design, features and bugfixes; Design Lead |
+| [TheWinABagel](https://modrinth.com/user/TheWinABagel) (Bagel) | Ported several major features; Integration Lead |
+| [DraViGen](https://modrinth.com/user/DraViGen) | Bug Lead |
+
+The same README also thanks Battosay (wiki), Sargunster (forums and wiki hosting), Sarudak (forum moderation), Professor Ion (multiplayer servers) and everyone else who has contributed. So do we.
+
+## Nightmare Mode
+- [Nightmare Mode](https://modrinth.com/mod/nightmare-mode-btw) by **elmi2305** (Elmi), MIT. Source: https://github.com/elmi2305/Nightmare-Mode-CE-3.x
+- Copyright (c) 2026 elmi2305. The MIT text is at the end of this file.
+
+## Mobs Enhancement Addon (M.E.A.)
+- [Mobs Enhancement Addon](https://github.com/BTW-Community/Mobs-Enhancement-Addon) by **Pot_Tx**, MIT. Pot_Tx agreed to public sharing with credit and this link ([issue 17](https://github.com/BTW-Community/Mobs-Enhancement-Addon/issues/17)).
+
+# Thanks for the inspiration
+Nothing from these is copied or included: no code, textures or sounds.
+
+- [MITE (Minecraft Is Too Easy)](https://avernite.ca/MITE/) by **Avernite**: ideas for a set of extra mobs.
+- [Blood N Bones](https://www.curseforge.com/minecraft/modpacks/blood-n-bones) by **bloodnbonesgaming** and **Eyamaz**: the idea for the longer pickaxe ladder.
+
+# Thank you for letting us use your mods
+The mod pack can run these next to Better Than Catfish. They are their authors' own work under their own licences. This repo holds none of their jars. A few textures that reach us through BTW CE carry Create's MIT notice; they are listed in `docs/assets-register.tsv`.
+
+- [Tinkers' Construct](https://github.com/SlimeKnights/TinkersConstruct) by **SlimeKnights** (mDiyo, KnightMiner and the team).
+- [Create](https://github.com/Creators-of-Create/Create) by **simibubi** and the Creators of Create.
+- [Mekanism](https://github.com/mekanism/Mekanism) by **aidancbrady** and the Mekanism team.
+- [Ice and Fire](https://github.com/AlexModGuy/Ice_and_Fire) by **Alexthe666** and **Raptorfarian**, and [Ice and Fire Community Edition](https://github.com/IAFEnvoy/IceAndFire-CE) by **IAFEnvoy**.
+- The libraries they need: Mantle by SlimeKnights, Citadel by Alexthe666, Uranus and Jupiter by IAFEnvoy, Cloth Config by shedaniel and Architectury by the Architectury team.
+
+# Also thanks
+- [Master Of Time](https://github.com/BTW-Community/Master-Of-Time) by **Dravigen**, CC BY 4.0: our world speed command follows it (details under "Other").
+
+# Details and licences
 
 ## What is reused from BTW CE
 Owner decision (2026-12-19, see `docs/DECISIONS.md`): BTW CE art, textures, sounds and similar assets may be reused, with credit.

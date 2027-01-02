@@ -14,7 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * The client sky in Nightmare Mode, three rules:
  * <ul>
  *   <li>Hell event: the sky is red (colour of the Nightmare Mode Hell sky) while the server says Hell is on.</li>
- *   <li>Gloom night (new moon, or any night between the Wither and the dragon): the lightmap reads the sky brightness from
+ *   <li>Gloom night (a clear new moon night as in BTW, or in Nightmare Mode any night between the Wither and the dragon; this
+ *       rule also applies with Nightmare Mode off): the lightmap reads the sky brightness from
  *       {@code ClientLevel.getSkyDarken(partialTick)}; it reads 0, so the moon lights nothing, as the server rule says.
  *       The server's light engine and mob spawning are not touched.</li>
  *   <li>Solar eclipse: the sky is black and the sky light is 0.4 of its usual strength (Nightmare Mode 1.1.6

@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "minecraft:bedrock",
+    "minecraft:budding_amethyst",
+    "minecraft:reinforced_deepslate",
+    "minecraft:frogspawn",
+    "minecraft:powder_snow",
     {
       "id": "btcf:cement",
       "required": false
