@@ -219,4 +219,16 @@ public final class TinkersChecks {
         IMaterial wood = MaterialRegistry.getMaterial(new MaterialId("tconstruct:wood"));
         return ToolBuildHandler.buildItemFromMaterials(item, MaterialNBT.of(MaterialRegistry.getMaterial(new MaterialId(head)), wood, wood));
     }
+
+    /** The same tool with one level of a Tinkers modifier on it, such as Smite. */
+    public static ItemStack withModifier(ItemStack stack, String modifier) {
+        ToolStack tool = ToolStack.copyFrom(stack);
+        tool.addModifier(new slimeknights.tconstruct.library.modifiers.ModifierId(modifier), 1);
+        return tool.createStack();
+    }
+
+    /** Whether Tinkers counts the tool as broken. */
+    public static boolean broken(ItemStack stack) {
+        return ToolStack.from(stack).isBroken();
+    }
 }

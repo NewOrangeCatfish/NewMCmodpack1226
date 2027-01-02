@@ -17,6 +17,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Slime;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -110,7 +111,7 @@ public class AcidCube extends Slime implements MiteMob {
         MiteRules.Ward ward = ward();
         // the blow wears the weapon whether or not it does anything to the cube
         if (!level().isClientSide && kind().strongAcid() && source.getDirectEntity() instanceof LivingEntity attacker
-                && eats(attacker.getMainHandItem())) {
+                && !(attacker instanceof Player player && player.getAbilities().instabuild) && eats(attacker.getMainHandItem())) {
             wear(attacker.getMainHandItem(), MiteRules.ACID_BLOW_WEAR);
         }
         if (ward != null && !Unliving.passes(this, ward, source)) {
